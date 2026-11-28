@@ -4,6 +4,8 @@
 // is non-null, then calls createChild through the Instance vtable (slot 0x34) and Instance::setParent 0055a8f0 when the
 // returned child is non-null; returns child.get(). See tests/record_native_app_unit570_2008.py.
 #include "v8tree/Service.h"
+#include "G3D/format.h"   // findServiceByClassNameString 005729c0: G3D::format 00509b10
+#include <stdexcept>
 
 namespace RBX
 {
@@ -42,21 +44,6 @@ namespace RBX
 	{
 		Instance::onDescendentAdded(instance);
 		instance->onServiceProvider(NULL, this);
-	}
-
-	void ServiceProvider::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)   // 005726c0: 0055ae90
-	{
-		instance->onServiceProvider(this, NULL);
-		Instance::onDescendentRemoving(instance);
-	}
-
-	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className)            // 00572e40
-	{
-		boost::shared_ptr<Instance> instance = findServiceByClassName(className);
-		if (instance)
-			return instance;
-
-		return AbstractFactoryProduct<Instance>::create(className);
 	}
 
 	// Batch 11 (mb04): the remaining Service.cpp vtable bodies. All four are slots of ??_7ServiceProvider@RBX@@6B@
@@ -111,6 +98,31 @@ namespace RBX
 		}
 	}
 
+}
+#endif
+
+// Batch 58: v8tree/Service.h now declares the ServiceProvider overrides (slots 5-8, 13), so the bodies that do not
+// need a ServiceAdded / ServiceRemoving (Instance*) constructor left the pending block above. onDescendentAdded
+// 005726a0 stays there because AutoRecover_005726a0.cpp already defines it (clearServices: ServiceLookup.cpp).
+namespace RBX
+{
+	void ServiceProvider::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)   // 005726c0: 0055ae90
+	{
+		instance->onServiceProvider(this, NULL);
+		Instance::onDescendentRemoving(instance);
+	}
+
+	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className)            // 00572e40
+	{
+		boost::shared_ptr<Instance> instance = findServiceByClassName(className);
+		if (instance)
+			return instance;
+
+		return AbstractFactoryProduct<Instance>::create(className);
+	}
+
+#ifdef NATIVE_APPUNIT570_PENDING
+	// Guarded: ServiceLookup.cpp already defines clearServices 00572db0 (batch 58 duplicate check).
 	void ServiceProvider::clearServices()                                    // 00572db0 (129 B)
 	{
 		// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80
@@ -118,8 +130,9 @@ namespace RBX
 		serviceArray.clear();
 		serviceMap.clear();
 	}
-}
 #endif
+}
+
 
 #ifdef NATIVE_SERVICE_ASKADDCHILD_PENDING
 // 00575240 (36 B) ServiceProvider::askAddChild, vtable slot 2. It lies in the DataModel.cpp COMDAT run
@@ -129,7 +142,7 @@ namespace RBX
 // (__RTDynamicCast(instance, 0, Instance, Service); neg/sbb/neg).
 #endif
 
-#ifdef NATIVE_SERVICE_FINDBYSTRING_PENDING
+// Batch 58: v8tree/Service.h now declares findServiceByClassNameString (private), so this body is no longer guarded.
 // Batch 32 measurement (scratch copy of v8tree/Service.h with the proposal below plus the NATIVE_APPUNIT570_PENDING
 // declarations, compiled with this unit's default flags): 005729c0 IDENTICAL (relocs masked, 197 B).
 // 005729c0 (197 B, ret 0x20): ?findServiceByClassNameString@ServiceProvider@RBX@@AAE?AV?$shared_ptr@VInstance@RBX@@@
@@ -150,4 +163,4 @@ namespace RBX
 		return shared_from(create(this, name));
 	}
 }
-#endif
+
