@@ -126,7 +126,11 @@ namespace RBX
 				writeItemType(bitStream, ItemTypeChangeProperty);
 
 				replicator.serializeId(bitStream, instance.get());
+#ifdef REPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
+				replicator.propNames.send(bitStream, &desc);
+#else
 				replicator.propNames.send(bitStream, desc);
+#endif
 
 				if (NetworkSettings::singleton().printProperties)
 				{
@@ -517,12 +521,26 @@ namespace RBX
 		// declared by Network/Replicator2008.h; called by ChangePropertyItem::write 004b6d10 on propNames (+0x2bf4) and by
 		// 004b8781. Body: map::find 00451600 (COMDAT) keyed by the descriptor address, the checked iterator ->second
 		// (two _invalid_parameter_noinfo tests), then BitStream::WriteBits 004a5600 of `bits` (+0x20), right aligned.
+		// Batch 55 r02pn: the target passes the address of the incoming argument slot itself as the map::find key
+		// (`lea eax,[esp+0x20]`, no temporary), so the parameter is the key type `const Descriptor*`, not a reference
+		// (a reference needs a spilled &descriptor temporary: 110 B). With the pointer parameter this body measured
+		// 102 B, IDENTICAL (relocs masked) against 004aeba0 (scratch header copy). Guarded until
+		// Network/Replicator2008.h declares `void send(RakNet::BitStream&, const Descriptor* descriptor);` (proposal).
+#ifdef REPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
+		template<class Descriptor>
+		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
+		{
+			int index = dictionary.find(descriptor)->second;
+			bitStream.WriteBits((const unsigned char*)&index, bits, true);
+		}
+#else
 		template<class Descriptor>
 		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor& descriptor)
 		{
 			int index = dictionary.find(&descriptor)->second;
 			bitStream.WriteBits((const unsigned char*)&index, bits, true);
 		}
+#endif
 
 		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)
