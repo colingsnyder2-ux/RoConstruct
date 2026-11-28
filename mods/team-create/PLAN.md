@@ -32,13 +32,16 @@
 - **Overlay shim**: `__TC.SelectionBox` is a mod-side Lua helper that creates
   local-only `Part` outlines and is filtered from sync. No native
   `SelectionBox` class or C++ port is used.
-- **Throttling/feedback**: camera and selection are sent every 1s, snapshots
-  every 2s with `snapshot_pending` dedupe. Broad `edit_dirty` hooks still
-  trigger immediate snapshots, but Python does not gate edits on a local-dirty
-  flag because 2008 `Name` edits do not always raise that hook.
-- **Avatars/chat/names**: local-only cube avatar parts follow camera ops; chat
-  and player names are relayed and shown in the Players & Chat window. The
-  name field in that window calls `OP_NAME`.
+- **Throttling/feedback**: snapshots are taken every 2s with
+  `snapshot_pending` dedupe; broad `edit_dirty` hooks request immediate
+  snapshots, but Python does not gate edits on a local-dirty flag because 2008
+  `Name` edits do not always raise that hook. Camera/selection polling was
+  removed: repeated `CurrentCamera.CoordinateFrame` and `Selection:Get()` reads
+  destabilized 2008 in longer sessions.
+- **Avatars/chat/names**: the inbound camera path can still move local-only
+  cube avatar parts, but no camera ops are published by the delivered bridge;
+  presence is the peer list in the Players & Chat window. Chat and player names
+  are relayed and shown there; the name field calls `OP_NAME`.
 
 ## Verified 2008 constraints
 
@@ -83,24 +86,43 @@ Confirmed against `work/donorfree-route/run/RobloxQT.exe` and the original
 - The edit harness applies delete and `Source` as separate tagged actions,
   because a native error in the delete statement otherwise hid later edits.
 
+## Rejected experiments
+
+Tried and rejected while stabilizing the 2008 client (do not re-apply blindly):
+
+- Continuous camera/selection polling from `_ticker`: native errors and stalled
+  peers after roughly 30–70s. Baseline-with-polling recheck was 0/3 on the 120s
+  gate.
+- One-shot camera+selection presence, static camera point, selection-only
+  one-shot, and slow polling: all produced mixed or failing 120s runs.
+- Lua `wait()` loop, `spawn(...)`, `RunService.Stepped`/`RenderStepped`, direct
+  `luaL_loadbuffer`/`lua_pcall`, UI-thread capture, startup-created `Script`
+  with `Source`: unstable or non-functional in this build.
+- Snapshot watchdog / `dirty_sent` / snapshot-cadence changes: made the
+  one-tick lag worse (0/3 on the 120s gate); reverted.
+- Synthetic `menu_click_test` dispatch remains the only available harness
+  verification because real XTP `OnExecute` clicks did not fire there.
+
 ## Test checklist and final evidence
 
-Automated gates on the final bridge, with two/three real Studio windows:
+Gates on the delivered bridge, with two/three real Studio windows:
 
 1. Both clients report `frida ready`, `lua state found`, and
-   `native Team Create menu installed` — `test_two_marked2.out`.
-2. A starts with one synced part; B receives `full sync applied (1 objects)`
-   and finds the renamed instance — `test_two_marked2.out`.
-3. Live rename produces `set-prop` on B; avatars, chat, player names, and
-   peer `TC_SEL_*` overlays are present with zero tagged errors —
-   `test_two_marked2.out`.
-4. Move/resize/recolor/reparent/delete/`Source` all reach B with zero errors
-   on both clients — `test_edits_marked.out`.
+   `native Team Create menu installed` — `test_two_final3.out`.
+2. A starts with one synced part; B receives the full sync and finds the
+   renamed instance — `test_two_final3.out`.
+3. Live rename produces `set-prop` on B; textual presence, chat, player names,
+   and a peer `TC_SEL_*` overlay (`sel: "true"`) are present with zero tagged
+   errors — `test_two_final3.out`.
+4. Move/resize/recolor/rename/create/reparent/delete/`Source` all reach B with
+   zero errors on both clients — `test_edits_b_to_a_final.out`.
 5. XTP ids `0x9000`–`0x9004` install and dispatch through the synthetic menu
-   path with zero errors — `test_menu_final5.out`.
-6. A third client receives the current place and 60s of ticked name/selection/
-   camera traffic leaves all three clients at `TC_TICK_1` with no errors —
-   `test_three_final5.out`.
+   path with zero errors — `test_menu_final.out`.
+6. Third-client late join and 120s editing: **not consistently green**. Earlier
+   no-poll runs passed 3/3 (`test_three_120s_origthread_nopoll1-3.out`), but the
+   delivered runs (`test_three_120s_deliverable1-3.out`) were 0/3: intermittent
+   one-tick lag, two native access violations (`0x0`, `0x545f439f`), and one
+   stall with no tagged errors.
 
 `OnExecute` did not fire for the synthetic/direct harness calls, so item 5
 verifies the menu actions rather than a real mouse click. A real user click
@@ -108,11 +130,15 @@ through Studio's message loop remains unverified in this environment.
 
 ## Status notes
 
-- All automated gates above pass on the final bridge. The earlier duplicate
-  instances on third-client join, stale menu pointer, `Enum.PartType.Ball`
-  error, and native-crashing snapshot walker have been fixed and retested.
+- Items 1–5 pass on the delivered bridge. The earlier duplicate instances on
+  third-client join, stale menu pointer, `Enum.PartType.Ball` error, and
+  native-crashing snapshot walker were fixed and retested.
+- Long three-client sessions remain flaky on this 2008 build; treat item 6 as
+  a known limitation, not a passing gate. Short two-client sessions and the
+  functional checklist are stable in the captured evidence.
 - Remaining limitations are inherent to the verified 2008 client: no literal
-  native `SelectionBox`, no reliable selection mutation methods, and no real
-  mouse-click verification for the XTP menu in the harness.
+  native `SelectionBox`, no reliable selection mutation methods, no safe
+  repeated camera/selection reads, presence shown textually instead of via
+  3D camera avatars, and no real mouse-click verification for the XTP menu.
 - `work/team-create/debug_*.py`, `probe_*.py`, and older `*.out` files are
   exploratory artifacts. They are not part of the mod or the final gate.

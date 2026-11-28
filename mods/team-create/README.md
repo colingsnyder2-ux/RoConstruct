@@ -58,10 +58,16 @@ All native/Lua/XTP calls run on the Studio UI thread inside the
 - IDs applied from the relay are marked in `remote_touched` and skipped once by
   the next local snapshot. This is deliberately per-ID: `applying_remote` only
   suppresses outbound edit hooks and never prevents remote Lua from running.
-- Camera and selection are broadcast every second; full snapshots are taken
-  every two seconds with deduplication.
-- Avatars are local-only parts whose bodies/heads follow peer cameras. Peer
-  selection is drawn with local-only `TC_SEL_*` parts. Neither is synced.
+- Full snapshots are taken every two seconds with deduplication; edit hooks
+  request an immediate snapshot. Periodic camera/selection reads were removed:
+  they destabilized the 2008 client in longer sessions, so this build publishes
+  no camera position from Lua. Presence is shown as peer names in the
+  Players & Chat window rather than as camera-driven 3D avatars.
+- The avatar code path remains available for inbound camera ops (local-only
+  parts whose bodies/heads follow a peer camera), but the shipped configuration
+  does not publish camera ops. Peer selection is drawn with local-only
+  `TC_SEL_*` parts when a `SELECT` op arrives. Neither avatars nor overlays are
+  synced.
 - `__TC.SelectionBox` is a documented mod-side Lua shim: it creates a local-only
   `Part` overlay sized/positioned from the adornee. No native `SelectionBox`
   class or C++ port is used.
@@ -89,21 +95,33 @@ The following are verified against `work/donorfree-route/run/RobloxQT.exe`:
   `Error: system error`.
 
 Peer highlights therefore use local-only `TC_SEL_*` parts filtered from sync,
-and avatars avoid `Archivable` and `Ball`.
+and avatars avoid `Archivable` and `Ball`. Reading
+`workspace.CurrentCamera.CoordinateFrame` or calling `Selection:Get()` works
+once, but polling either one repeatedly produced native errors and stalled
+peers; both are left unpolled in the delivered bridge.
 
 ## Tests
 
-Final evidence (under `work/team-create/`, ignored by Git):
+Evidence from the delivered bridge (under `work/team-create/`, ignored by Git):
 
-- `test_two_marked2.out` — two real Studios: full sync, live rename, avatars,
-  chat, player names, peer selection, zero tagged errors.
-- `test_edits_marked.out` — move/resize/recolor/reparent/delete/`Source`
-  checklist on two real Studios, zero tagged errors.
-- `test_menu_final5.out` — native XTP menu installed; ids `0x9000`–`0x9004`
+- `test_two_final3.out` — two real Studios: late full sync, live rename,
+  textual presence (`b_avatars` lists only the peer), chat, player names,
+  peer `TC_SEL_*` overlay (`sel: "true"`), zero tagged errors.
+- `test_edits_b_to_a_final.out` — B→A move/resize/recolor/rename/create/
+  reparent/delete/`Script.Source` checklist all true, zero tagged errors.
+- `test_menu_final.out` — native XTP menu installed; ids `0x9000`–`0x9004`
   dispatched; zero tagged errors. The `OnExecute` hook did not fire in the
   harness, so this uses synthetic menu dispatch rather than a real mouse click.
-- `test_three_final5.out` — third-client late join plus 60s stability, zero
-  tagged errors.
+- Late join with a third client was observed in several 120s runs, but the full
+  gate is **not consistently green** (see below).
+
+Known stability limitation: the 120s, three-client editing gate
+(`test_three_stability.py`) passed 3/3 in earlier no-poll runs
+(`test_three_120s_origthread_nopoll1-3.out`), but the final runs
+(`test_three_120s_deliverable1-3.out`) were 0/3: one peer intermittently lagged
+a tick, two runs showed native access violations (`0x0`, `0x545f439f`), and one
+stalled with no tagged errors. Runs with the original polling were also 0/3 on
+recheck. Treat long three-client sessions as best-effort on this 2008 build.
 
 The `debug_*.py` / `probe_*.py` scripts and older `*.out` files in that folder
 are exploratory artifacts from the 2008 API investigation, not part of the

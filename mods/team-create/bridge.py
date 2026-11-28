@@ -341,10 +341,10 @@ class Bridge:
         if kind == P.OP_PLAYER_LIST:
             self.peers = {p["id"]: p["name"] for p in op.get("players", [])}
             self._send(P.OP_SNAPSHOT, state=self.last_local_state)
-            if self.last_camera is not None:
-                self._send(P.OP_CAMERA, pos=self.last_camera)
-            if self.last_selection:
-                self._send(P.OP_SELECT, ids=self.last_selection)
+            # Camera reads destabilized 2008, so presence is represented in the
+            # Players & Chat list instead of by camera-driven 3D avatar Parts.
+            self.avatars.update(pid for pid, name in self.peers.items()
+                                if name != self.name)
             for peer in list(self.avatars):
                 if peer not in self.peers:
                     self._enqueue({"type": "lua", "code": self._remove_avatar_lua(peer),
@@ -856,9 +856,6 @@ end
         while self.running:
             if self.lua_ready:
                 tick += 1
-                if tick % 2 == 0:
-                    self._enqueue({"type": "lua", "code": "if __TC then pcall(__TC.Camera) end", "tag": "camera"})
-                    self._enqueue({"type": "lua", "code": "if __TC then pcall(__TC.Selection) end", "tag": "selection"})
                 if tick % 4 == 0:
                     self._enqueue({"type": "lua", "code": self._snapshot_lua(),
                                    "tag": "snapshot", "snapshot": True})
