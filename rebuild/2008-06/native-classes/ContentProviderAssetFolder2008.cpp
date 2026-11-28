@@ -1,10 +1,12 @@
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr-len /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/std-noinline-string
 // 2008-06 native (inactive): setAssetFolder 00560590, called with no this pointer from CRobloxApp::initializeSettings.
 // Evidence: LDraw2Lua::originalAssetFolder() 0055c4c0 (result dropped), StandardOut "setAssetFolder %s", CPath checks
 // ("The path '%s' is a relative path" / "does not exist" through G3D::format + std::runtime_error), AddBackslash, then the
 // std::string at 009740f0 is assigned from the path.
 // INFERRED: ContentProvider::setAssetFolder is static here and the target string a namespace-scope global (nativeAssetFolderPath);
 // the exe's own symbol for either is unknown.
+// Batch 58: no mfc-noinline-pcxstr-len here; the target reads CPath's m_strPath inline ([esp+8]) for PathIsRelative,
+// PathIsDirectory, G3D::format and the 009740f0 assignment (the noinline header made 422 B, 400 B without it).
 #include <atlbase.h>
 #include <atlpath.h>
 #include <shlwapi.h>
