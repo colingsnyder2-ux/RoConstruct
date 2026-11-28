@@ -14,6 +14,7 @@
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/Value.h"
+#include "util/boost.hpp"            // RBX::worker_thread: v8datamodel/Visit.h names it without including it (C2065)
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/JointInstance.h"
 

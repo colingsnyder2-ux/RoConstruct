@@ -45,7 +45,8 @@ namespace RBX
 	// object. Asm: char[64] at +0x44 of the frame; scopeLength > 0 -> copy scope->name, substr(min<size_t>(3, size)
 	// (unsigned jb), min(scopeLength, 32) (signed jg)), sprintf "%s_%d" 00834348; else sprintf "%d" 008135d0;
 	// return std::string(result). The donor body (util/Guid.cpp) passes only one substr argument; the 2008 call
-	// pushes the min(scopeLength, 32) count.
+	// pushes the min(scopeLength, 32) count. std::min is parenthesized because the preincluded afx.h brings in
+	// windows.h's min macro (C2589 at this line otherwise).
 	std::string Guid::Data::readableString(int scopeLength) const
 	{
 		char result[64];
@@ -53,7 +54,7 @@ namespace RBX
 		if (scopeLength > 0)
 		{
 			std::string scopeName = this->scope->name;
-			scopeName = scopeName.substr(std::min<size_t>(3, scopeName.size()), std::min(scopeLength, 32));
+			scopeName = scopeName.substr((std::min<size_t>)(3, scopeName.size()), (std::min)(scopeLength, 32));
 			sprintf(result, "%s_%d", scopeName.c_str(), this->index);
 		}
 		else
