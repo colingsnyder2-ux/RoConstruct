@@ -176,6 +176,12 @@ namespace RBX
 	// 00659370 (placeholder sub_00659370, body in native-classes/Inferred_00659370.cpp): the int box shifted from one
 	// grid level to another. Declared here exactly as that unit defines it.
 	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source);
+
+	// 00659b60 (registry placeholder func_00659b60; cdecl, `ret`; caller onPrimitiveAdded 0065a4e0): level = 0, the
+	// extents' integer box at that level (00659510); while the box holds more than 100 cells and level < levels - 1
+	// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name
+	// and parameter types (the pushes at 0065a50b..0065a51e: &level, p, extents, &min, &max). Body not recovered here.
+	void __cdecl sub_00659b60(int& level, Primitive* p, const Extents& extents, Vector3int32& min, Vector3int32& max);
 }
 
 // 00659330 (cdecl int-box overlap, body in native-classes/DonorCtx_00659330.cpp, declared as it defines it).
@@ -208,5 +214,34 @@ namespace RBX
 			*reinterpret_cast<const std::pair<Vector3int32, Vector3int32>*>(&low->oldSpatialMin));
 
 		return intersects(&high->oldSpatialMin, &lowBox.first);
+	}
+
+	// 0065a4e0 (registry func_0065a4e0; `ret 4`; donor SpatialHash::onPrimitiveAdded, reached through the
+	// ContactManager::onPrimitiveAdded forwarder 0060cc30): the primitive's grid level and integer box from its fast fuzzy
+	// extents (getFastFuzzyExtents 005e7a50, then the cdecl level/box helper 00659b60), cached in oldSpatialMin (+0x68)
+	// / oldSpatialMax (+0x74), then one addNode 0065a220 per cell, x outermost and z innermost.
+	// PARKED (batch 56): 205 B vs 233 B, same calls and loop nest. The target keeps `this` in ebp and max.z in ebx (push
+	// ebx, frame 0x2c with its own level slot at +0x14, y counter in the p argument slot, grid x / y stored once per y
+	// iteration); this build spills `this`, puts level in the p slot and stores all three grid words per call. Rejected:
+	// the donor `const Extents& extents` local before the call (getFastFuzzyExtents moves ahead of the pushes, worse);
+	// level declared after newMin / newMax (identical codegen).
+	void SpatialHash::onPrimitiveAdded(Primitive* p)
+	{
+		Vector3int32 newMin;
+		Vector3int32 newMax;
+		int level;
+		sub_00659b60(level, p, p->getFastFuzzyExtents(), newMin, newMax);
+
+		p->oldSpatialMin = newMin;
+		p->oldSpatialMax = newMax;
+
+		for (int i = newMin.x; i <= newMax.x; i++)
+		{
+			for (int j = newMin.y; j <= newMax.y; j++)
+			{
+				for (int k = newMin.z; k <= newMax.z; k++)
+					addNode(level, p, Vector3int32(i, j, k));
+			}
+		}
 	}
 }

@@ -16,4 +16,12 @@ namespace RBX
 
 		mouse->disconnect_all_slots();
 	}
+
+	// 00643070 (registry func_00643070; ScriptMouseCommand vtable 0084a894 slot at 0084a8cc, the MouseCommand
+	// getCursorId slot beside getCursorName 005a0f80): returns mouse (+0x1c)->getIcon() (Mouse::getIcon 00642f80,
+	// called out of line). Statement shape from the 2007 openrbx ScriptMouseCommand.cpp.
+	TextureId ScriptMouseCommand::getCursorId() const
+	{
+		return mouse->getIcon();
+	}
 }
