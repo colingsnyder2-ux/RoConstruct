@@ -53,7 +53,7 @@ namespace RBX
 
 	// 006064a0. The scalar is named (v1) as in the server-verified mining source of 006064a0. Exact on the Body2008.h
 	// whose Body::accumulateTorque loads `SimBody* simBody = root->simBody` once (006060b0); the pointer chain at
-	// 006064f3..006064fe / 0060657b..00606584 and the x87 add order at 006065a9..006065c3 depend on it.
+	// offsets 006064f3..006064fe / 0060657b..00606584 (inside this body) and the x87 add order at 006065a9..006065c3 depend on it.
 	void RotateConnector::computeForce(const float dt, bool throttling)
 	{
 		G3D::Vector3 normal;
