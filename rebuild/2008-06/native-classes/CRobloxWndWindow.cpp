@@ -371,6 +371,34 @@ void CRobloxWnd::OnClose()
     CWnd::OnClose();
 }
 
+// 0045bf90 windowCommand (declared in CRobloxView.h; registry placeholder func_0045bf90; tail-jumped from the CRobloxView
+// handler 00459240, CRobloxView.cpp): under the DxUserInput lock (+0x34, CComCritSecLock: Enter, locked flag, EH state 0) it
+// synthesizes Alt + PrintScreen with SendInput (USER32 import 00802d20, 4 inputs of 0x1c bytes) so Windows copies
+// the window to the clipboard, releasing the DirectInput keyboard (setKeyboardWanted 00468050) around it when it is
+// acquired (+0x193). INFERRED initializer form: the binary stores every INPUT as type + six dwords (dx, dy,
+// mouseData, dwFlags, time, dwExtraInfo), i.e. brace initializers that fill the union's first member MOUSEINPUT:
+// VK at +4, MapVirtualKey(.., 0) at +8 and KEYEVENTF_KEYUP (2) at +0xc for the release events. Scan codes are
+// mapped from VK_MENU (0x12) and VK_PRINT (0x2a) while the key is VK_SNAPSHOT (0x2c), as in the binary.
+// NEAR MISS, parked (batch 58: 346 B vs 338 B): same calls, stores and control flow; the target keeps `this` in edi and
+// the constant 1 in ebp (INPUT types and the setKeyboardWanted(true) push) and reloads the lock's critical-section pointer
+// from the lock object for LeaveCriticalSection, while this build caches that pointer in edi and uses immediates.
+void CRobloxWnd::windowCommand()
+{
+    CComCritSecLock<DxCriticalSection> lock(userInput->mutex);
+    bool acquired = userInput->keyboardAcquired;
+    if (acquired)
+        userInput->setKeyboardWanted(false);
+    INPUT inputs[4] = {
+        { INPUT_KEYBOARD, VK_MENU, MapVirtualKey(VK_MENU, 0), 0, 0, 0 },
+        { INPUT_KEYBOARD, VK_SNAPSHOT, MapVirtualKey(VK_PRINT, 0), 0, 0, 0 },
+        { INPUT_KEYBOARD, VK_SNAPSHOT, MapVirtualKey(VK_PRINT, 0), KEYEVENTF_KEYUP, 0, 0 },
+        { INPUT_KEYBOARD, VK_MENU, MapVirtualKey(VK_MENU, 0), KEYEVENTF_KEYUP, 0, 0 },
+    };
+    SendInput(4, inputs, sizeof(INPUT));
+    if (acquired)
+        userInput->setKeyboardWanted(true);
+}
+
 // 0045bf30 (WM_KILLFOCUS)
 void CRobloxWnd::OnKillFocus(CWnd* newWnd)
 {

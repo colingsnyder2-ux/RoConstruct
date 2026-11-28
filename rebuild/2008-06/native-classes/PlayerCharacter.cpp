@@ -21,6 +21,7 @@
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/SpawnerService.h"
 #include "humanoid/Humanoid2008.h"
+#include "util/RunStateOwner.h"   // RunService::enqueueTask for the appearance callback 00492360
 #include <boost/bind.hpp>
 #include <algorithm>
 #include <stdexcept>
@@ -44,6 +45,34 @@ typedef boost::_bi::bind_t<void, void (*)(boost::shared_ptr<RBX::Instance>, boos
 	boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >, boost::arg<1> > > SetAppearanceParentBinder;
 template SetAppearanceParentBinder std::for_each(std::vector<boost::shared_ptr<RBX::Instance> >::iterator,
 	std::vector<boost::shared_ptr<RBX::Instance> >::iterator, SetAppearanceParentBinder);
+
+// Asynchronous branch of loadCharacterAppearance 00495380 (file-local helpers of the Network/Player.cpp unit; names
+// INFERRED, the registry has only placeholders). Types from the binary RTTI: the boost::function managers 0048d5b0
+// (typeid 009354a8: bind_t<void, void(*)(shared_ptr<Instance>, shared_ptr<vector<shared_ptr<Instance> > >),
+// list2<value<shared_ptr<Instance> >, value<shared_ptr<vector<...> > > > >) and 0048e470 (typeid 00935650:
+// bind_t<void, void(*)(shared_ptr<Instance>, shared_ptr<RunService>, ContentProvider::RequestResult,
+// shared_ptr<vector<...> >), list4<value<shared_ptr<ModelInstance> >, value<shared_ptr<RunService> >, _1, _2> >).
+typedef std::vector<boost::shared_ptr<RBX::Instance> > AppearanceInstances;
+
+// 0048d630 (placeholder func_0048d630; its address is bound by the 00492360 bind below): parents every loaded
+// appearance instance to the character: bind(&setAppearanceParent 0048a690, character, _1) 0048cc00, then
+// std::for_each 0048d0f0 over the vector with checked begin/end iterators.
+void setAppearanceParents(boost::shared_ptr<RBX::Instance> character, boost::shared_ptr<AppearanceInstances> instances)
+{
+	std::for_each(instances->begin(), instances->end(), boost::bind(&setAppearanceParent, character, _1));
+}
+
+// 00492360 (placeholder func_00492360; ContentProvider callback bound by 0048d200 in 00495380): when the request
+// succeeded (cmp result, 1: RBX::Succeeded of util/ContentRequest.h), hands setAppearanceParents to the run service
+// as a task: bind 0048caa0, boost::function<void()> ctor 00491da0, RunService::enqueueTask 00555900.
+void onCharacterAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::shared_ptr<RBX::RunService> runService,
+	RBX::ContentProvider::RequestResult result, boost::shared_ptr<AppearanceInstances> instances)
+{
+	// The binary lays the failure path out first and tail-merges it into the argument releases (early return).
+	if (result != static_cast<RBX::ContentProvider::RequestResult>(RBX::Succeeded))
+		return;
+	runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
+}
 
 namespace RBX
 {
@@ -164,5 +193,8 @@ namespace RBX
 		// boost::function 00493210 binds the file-local callback 00492360 (bind 0048d200) to the character and a
 		// shared_from<> 00618a40 of an object built by 004651c0 (this, _1, _2). Remaining
 		// blocker: registry identities for 00492360 / 004651c0 / 00562f70 / 00493210 / 0048d200 (all placeholders).
+		// Batch 58: the callback 00492360 (onCharacterAppearanceLoaded) and its task 0048d630 (setAppearanceParents) are
+		// now written above (inferred names, exact with bind 0048caa0 and function ctor 00491da0); still open for this
+		// body: 00562f70 (ContentProvider async request), 004651c0 and the function ctor 00493210 / manager 0048e470.
 	}
 }
