@@ -139,7 +139,9 @@ def compiler_flags(source, override=None):
     # The original exe is MFC-integrated ATL (AtlThrowImpl 00401000 throws via AfxThrowOleException/AfxThrowMemoryException).
     # atlbase.h included before afx*.h would otherwise inline ATL's plain RaiseException copy; /EH only: _AFX forbids _ATL_NO_EXCEPTIONS.
     # Opt-out: sources built on ATL's own CString/path classes (MFC's afx.h remaps them) or defining the MFC AtlThrowImpl themselves.
-    if any(f.upper().startswith('/EH') for f in flags) and not re.search(
+    # Skip /MD sources without _AFXDLL: afx.h would stop them with C1189 (they compiled without MFC before this rule).
+    md_without_afxdll = any(f.upper() in ('/MD', '/MDD') for f in flags) and not any(f.upper() == '/D_AFXDLL' for f in flags)
+    if any(f.upper().startswith('/EH') for f in flags) and not md_without_afxdll and not re.search(
             r'ATL::CString|atlpath\.h|atlstr\.h|AtlThrowImpl\s*\([^;)]*\)\s*\{', source.read_text(encoding='utf-8-sig')):
         flags = ['/FIafx.h'] + flags
     flags += ['/I' + headers, '/I' + str(ROOT / 'tools/libs/mfc-9.0-rtm/atlmfc/include')]
