@@ -226,12 +226,15 @@ def main():
             if rel(INFERRED) not in evidence:
                 evidence.append(rel(INFERRED))
         receipt = HERE / ('reference-bindings-prove-%s-%d.json' % (family, int(time.time())))
-        known = [str(ROOT / e) for e in evidence if 'bindings' in e]
+        # Skip receipts deleted since they were registered: one missing path made the binder crash and bind nothing.
+        known = [str(ROOT / e) for e in evidence if 'bindings' in e and (ROOT / e).exists()]
         known_file = out.with_suffix('.known.json')
         known_file.write_text(json.dumps(known), encoding='utf-8')
         bind = subprocess.run([sys.executable, str(HERE / 'batch_reference_bind.py'), str(manifest), '--out', str(receipt),
                                '--known-list', str(known_file)], cwd=ROOT, capture_output=True, text=True)
         found = json.loads(bind.stdout.strip().splitlines()[-1]) if bind.returncode == 0 else {'bindings': 0}
+        if bind.returncode:
+            print('warning: reference binding failed: ' + (bind.stderr or bind.stdout).strip()[-500:], file=sys.stderr, flush=True)
         if found['bindings']:
             evidence.append(rel(receipt))
         elif receipt.exists():
