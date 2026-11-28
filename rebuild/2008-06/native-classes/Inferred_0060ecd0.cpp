@@ -19,4 +19,29 @@ namespace RBX
 		if (world)
 			world->createJointsToWorld(primitives);
 	}
+
+	// 0060ef30 ?joinAndStopDragging@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
+	// (registry placeholder func_0060ef30). Identity: its first call is joinToOutsiders 0060ecd0 (whose only caller it
+	// is), then per part weak_ptr lock 005cab00, PartInstance::nonNullInWorkspace 005995f0, setDragging(false) 0059dd20
+	// and, for a single part, setLinearVelocity 0059da10 / setRotationalVelocity 0059dad0 with the inline
+	// G3D::Vector3::zero() static (guard 0096f050, value 0096f044); called by ~MegaDragger 0060e700. Donor
+	// tools/rbxgs tool/DragUtilities.cpp body.
+	void DragUtilities::joinAndStopDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		joinToOutsiders(parts);
+
+		for (size_t i = 0; i < parts.size(); i++)
+		{
+			boost::shared_ptr<PartInstance> part = parts[i].lock();
+			if (PartInstance::nonNullInWorkspace(part))
+			{
+				part->setDragging(false);
+				if (parts.size() == 1)
+				{
+					part->setLinearVelocity(G3D::Vector3::zero());
+					part->setRotationalVelocity(G3D::Vector3::zero());
+				}
+			}
+		}
+	}
 }

@@ -47,6 +47,8 @@ inline void UnifiedWidget::setMenuState(MenuState state)
 }
 
 // 005746e0 (registry placeholder func_005746e0)
+// Each branch returns used() itself: the target stores GuiResponse +4 before +0 (as UnifiedWidget::process 00574e70);
+// rejected: one trailing `return GuiResponse::used()` after the if/else (openrbx shape), which stores +0 first.
 GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
 {
 	loseFocus();
@@ -55,13 +57,14 @@ GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
 	{
 		if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
 			setMenuState(HOVER);
+		return GuiResponse::used();
 	}
-	else if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+	else
 	{
-		setMenuState(SHOWN);
+		if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+			setMenuState(SHOWN);
+		return GuiResponse::used();
 	}
-
-	return GuiResponse::used();
 }
 
 // 00574760 (registry placeholder func_00574760)

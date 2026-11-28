@@ -13,10 +13,9 @@ void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
 
 // DataModel vtable 008303cc slots 5 / 6 (vtable-slot-base over ??_7ServiceProvider slots 5 / 6, onDescendentAdded
 // 005726a0 / onDescendentRemoving 005726c0): each calls the ServiceProvider override, then setDirty(true) through the
-// IDataState subobject at +0x1f0 (virtual slot 0, tail call). Needs both overrides declared in the core headers
-// v8tree/Service.h (ServiceProvider, protected) and v8datamodel/DataModel.h (DataModel, protected); proposal.
-// Define DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS (or drop the guard) once they are declared.
-#ifdef DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS
+// IDataState subobject at +0x1f0 (virtual slot 0, tail call). Both overrides are now declared in the core headers
+// v8tree/Service.h (ServiceProvider) and v8datamodel/DataModel.h (DataModel), so the former
+// DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS guard is dropped.
 namespace RBX {
 // 0057b040
 void DataModel::onDescendentAdded(Instance* instance)
@@ -32,4 +31,3 @@ void DataModel::onDescendentRemoving(const boost::shared_ptr<Instance>& instance
     setDirty(true);
 }
 }
-#endif

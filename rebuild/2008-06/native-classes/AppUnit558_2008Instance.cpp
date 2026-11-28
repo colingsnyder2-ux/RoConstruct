@@ -195,6 +195,13 @@ void Instance::remove()
         std::for_each(c->begin(), c->end(), boost::bind(&Instance::remove, _1));
 }
 
+// getChildren2 is now declared by v8tree/Instance.h (005580e0), so it left the pending block below.
+// 005580e0
+boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()
+{
+    return children.read();
+}
+
 #ifdef NATIVE_APPUNIT558_PENDING
 // Bodies that need declarations v8tree/Instance.h does not have yet (proposal; the recorder builds them against a
 // generated copy of the header that adds them). Not counted.
@@ -260,12 +267,6 @@ Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) c
             return child;
     }
     return NULL;
-}
-
-// 005580e0
-boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()
-{
-    return children.read();
 }
 
 // 00558970
