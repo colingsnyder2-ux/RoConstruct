@@ -1,5 +1,6 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// Material-cache key ordering; identity inferred from 2008 call sites and donor.
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// Material-cache key ordering; identity inferred from 2008 call sites and donor. /D_AFXDLL: the runner force-includes
+// afx.h for /EH sources, which requires it with /MD (the client is an MFC-DLL application).
 #include "ViewNew/MaterialFactory2008.h"
 
 bool RBX::ViewNew::MaterialFactory::Attributes::operator<(const Attributes& other) const

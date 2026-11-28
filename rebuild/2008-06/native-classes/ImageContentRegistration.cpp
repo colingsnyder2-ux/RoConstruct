@@ -1,6 +1,11 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include <windows.h>
 #include <atlbase.h>
+// ATL (not MFC) CString: the original inlines the CStringT ctor through the ATL string manager (vcall +0xc,
+// GetNilString) and CPathT<CStringT<StrTraitATL>>::Append 0055df40 is the registry identity, so this unit never
+// included afx.h (naming atlstr.h / atlpath.h also keeps the runner from force-including it).
+#include <atlstr.h>
+#include <atlpath.h>
 #include <atlutil.h>
 #include <fstream>
 #include <boost/scoped_ptr.hpp>
@@ -9,15 +14,21 @@
 #include "util/ImageContent.h"
 
 namespace RBX {
+// 0055f940 (registry ?getLocalCachePath@RBX@@YA?AV?$CPathT@V?$CStringT@DV?$StrTraitATL... , placeholder func_0055f940).
+// Callers: this unit (0055fa91 clearFileCache, 0055fcc1 registerImageContent, 0055fdf2 findHashFile) and the
+// ContentProvider unit 00562aeb (00562a30 readContent). File-static as in the donor (openrbx App/util/ContentProvider.cpp
+// keeps its own `static CPath getLocalCachePath`): the static body is byte-identical to 0055f940, while the same body
+// with external linkage schedules the sret load after the string-manager vcall (rejected). So the ContentProvider
+// unit had its own static copy and /OPT:ICF folded the two; the 00562aeb call belongs to that unit's copy.
 static ATL::CPath getLocalCachePath(bool createPath)
 {
     ATL::CPath path;
     if (createPath) {
         static std::string cached = FileSystem::getCacheDirectory(true);
-        path.m_strPath.SetString(cached.c_str());
+        path.m_strPath = cached.c_str();
     } else {
         static std::string cached = FileSystem::getCacheDirectory(false);
-        path.m_strPath.SetString(cached.c_str());
+        path.m_strPath = cached.c_str();
     }
     return path;
 }
