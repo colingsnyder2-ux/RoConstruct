@@ -16,7 +16,9 @@ namespace RBX
 	}
 
 #ifdef SPATIALHASH_HEADER_DECLARES_GRID_QUERIES
-	// GUARDED: v8world/SpatialHash2008.h (not owned here) does not declare these three members. Header proposal, after
+	// GUARDED: v8world/SpatialHash2008.h (not owned here) does not declare these three members. Batch 58: a scratch build
+	// with the proposal lines (and the destroyNode / releaseUnsharedContacts lines below) is byte-identical at 0065a6f0,
+	// 0065a7d0 and 0065abf0 (prove candidates, only the placeholder identity missing). Header proposal, after
 	// shareCommonGrid:
 	//   void getPrimitivesInGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found);   // 0065a6f0
 	//   void getPrimitivesInGrid(const Vector3int32& grid, G3D::Array<Primitive*>& found);              // 0065a7d0
@@ -76,6 +78,7 @@ namespace RBX
 	// Body: the +0x80 array cleared (resize(0) 00599a70), each contact of p (getFirstContact 005e7bd0 / getNextContact
 	// 005e7be0) whose other primitive (+0xc / +0x10) no longer shares a grid cell with p (shareCommonGrid 006593d0) is
 	// collected, then contactManager (+8)->onReleasePair(p, other) 0060cc00 for each. INFERRED: the name.
+	// Batch 58: byte-identical in a scratch build with those three header lines (+0x80 retyped G3D::Array<Primitive*>).
 	void SpatialHash::releaseUnsharedContacts(Primitive* p)
 	{
 		extraNodes.clear();
@@ -101,7 +104,13 @@ namespace RBX
 	// childless (+0x12), destroys it (006597d0) and clears it from its parents (00659920); an unshared level-0 cell is
 	// cleared from its parents too. The node goes back on the level-0 (+0x6c) or level > 0 (+0x70) free list and
 	// nodesOut (+0x78) drops. GUARDED: needs the header declarations of destroyNode and the three helpers
-	// (removeNodeFromHash 00659830, destroyTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names.
+	// (removeNodeFromHash 00659830, releaseTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names; the
+	// 006597d0 name follows the AppUnit658Edge.cpp proposal (releaseTreeNode). Batch 58: byte-identical (415 B) in a
+	// scratch build with the header lines
+	//   void destroyNode(SpatialNode* destroy);                         // 0065a080
+	//   void releaseTreeNode(SpatialTreeNode* node);                    // 006597d0
+	//   void removeNodeFromHash(SpatialNode* remove);                   // 00659830
+	//   void removeTreeChild(int level, const Vector3int32& grid);      // 00659920
 	void SpatialHash::destroyNode(SpatialNode* destroy)
 	{
 		SpatialNode* nextPrimitiveLink = destroy->nextPrimitiveLink;
@@ -148,7 +157,7 @@ namespace RBX
 			SpatialTreeNode* tree = static_cast<SpatialLevelNode*>(destroy)->treeNode;
 			if (--tree->refCount == 0 && tree->childMask == 0)
 			{
-				destroyTreeNode(tree);
+				releaseTreeNode(tree);
 				removeTreeChild(tree->level, tree->gridId);
 			}
 		}
@@ -168,6 +177,30 @@ namespace RBX
 			destroy->nextHashLink = freeNodes2;
 			--nodesOut;
 			freeNodes2 = destroy;
+		}
+	}
+	// 00659920 (registry placeholder func_00659920; thiscall `ret 8`; callers destroyNode 0065a080 at 0065a1xx and the
+	// tree release 006599e2 loop itself): walks the parent levels of a cleared cell (level + 1 .. spatialHashLevels
+	// 009625a8), finds each parent tree node (findTreeNode 00659670 with getHash of the grid shifted by the level
+	// distance), clears the child's bit in childMask (+0x12, child = x + 2y + 4z of the next-lower bits) and its slot
+	// (children[child] = 0xffff), and stops at the first parent still referenced (+0x14) or with children; an emptied
+	// parent goes back to the free list (releaseTreeNode 006597d0). INFERRED name.
+	// NEAR MISS (batch 58, 231 B against 231 B): first divergence at insn 22 (00659960): the target pushes &parentGrid
+	// (`lea ecx, [esp+0x14]; push ecx`) before it finishes the hash xor chain; this build pushes it after. Rejected: the
+	// hash in a named local (unchanged); a const reference to the grid for both arguments (unchanged).
+	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
+	{
+		for (int parentLevel = level + 1; parentLevel < spatialHashLevels; ++parentLevel)
+		{
+			int shift = parentLevel - level;
+			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
+			SpatialTreeNode* tree = findTreeNode(parentLevel, getHash(parentLevel, parentGrid), parentGrid);
+			int child = ((grid.x >> (shift - 1)) & 1) + 2 * (((grid.y >> (shift - 1)) & 1) + 2 * ((grid.z >> (shift - 1)) & 1));
+			tree->childMask &= ~(1 << child);
+			tree->children[child] = 0xffff;
+			if (tree->refCount != 0 || tree->childMask != 0)
+				return;
+			releaseTreeNode(tree);
 		}
 	}
 #endif
