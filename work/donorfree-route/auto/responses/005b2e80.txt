@@ -1,0 +1,563 @@
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:29 api:claude-opus-5-5
+
+============================== 21:12:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// The target is a compiler-generated adjustor thunk: `sub ecx, 0x10; jmp Hat's vector deleting destructor`.
+// It cannot be written by hand. It appears when Hat's vftable is emitted for a secondary
+// base at offset 16 that has a virtual destructor overridden by ~Hat().
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data), so the next base sits at offset 16.
+struct HatPrimaryBase {
+    virtual ~HatPrimaryBase();
+    int pad[3];
+};
+
+// INFERRED: secondary base at offset 16, with a virtual destructor.
+struct HatSecondaryBase {
+    virtual ~HatSecondaryBase();
+};
+
+// INFERRED: Hat derives from both bases. Its destructor overrides both virtual destructors,
+// so the secondary vftable slot gets the `adjustor{16}' thunk.
+class Hat : public HatPrimaryBase, public HatSecondaryBase {
+public:
+    Hat();
+    virtual ~Hat();
+};
+
+HatPrimaryBase::~HatPrimaryBase() {}
+HatSecondaryBase::~HatSecondaryBase() {}
+
+// Defining the constructor and destructor forces the vftable and the thunk to be emitted.
+Hat::Hat() {}
+Hat::~Hat() {}
+
+} // namespace RBX
+```
+============================== 21:12:49 api:claude-opus-5-5
+MSVC generates this adjustor thunk itself. C++ cannot define it directly, so this file can only make the compiler emit it. I also could not confirm the `Hat` header path, so treat this as a best-effort sketch that may not compile or link as written.
+
+- **What the thunk does:** it is `sub ecx,0x10; jmp` into `Hat`'s real vector deleting destructor. It moves `this` from the base subobject at offset 16 back to the full `Hat` object, then deletes it.
+- **Why a helper is needed:** MSVC emits the vtable, its `vector deleting destructor` and the `adjustor{16}` thunks in any translation unit that constructs a `Hat`. The file-local helper constructs one, which forces that emission.
+- **Guesses:** the include path `"v8datamodel/Hat.h"` and the default constructor are both inferred; no header for `Hat` was available.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header location of RBX::Hat in the 2008 native headers.
+#include "v8datamodel/Hat.h"
+
+// [thunk]: RBX::Hat::`vector deleting destructor'`adjustor{16}'(unsigned int)
+//
+//   sub ecx, 0x10
+//   jmp RBX::Hat::`vector deleting destructor'
+//
+// This adjustor thunk is compiler-generated: MSVC emits it together with the
+// vftable of the secondary base located at offset 16 inside RBX::Hat,
+// whenever that vftable is emitted in a translation unit (i.e. wherever a
+// Hat object is constructed). It cannot be expressed directly in C++.
+// The file-local helper below forces the compiler to emit Hat's vftables,
+// the scalar/vector deleting destructors, and this {16} adjustor thunk.
+
+namespace {
+
+// INFERRED: Hat is default-constructible (Instance-derived classes in the
+// 2008 client are created via a default constructor by the class factory).
+RBX::Hat* forceHatVtableEmission()
+{
+    return new RBX::Hat();
+}
+
+} // namespace
+```
+============================== 21:22:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Hat header is available. The target is the compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,0x10 ; jmp real
+// vector-deleting-dtor). It is emitted when Hat has a virtual destructor and a
+// secondary polymorphic base at offset 16. The layout below is a local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 16 bytes (vptr + 12 bytes of data)
+class HatPrimaryBase {
+public:
+    virtual ~HatPrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16 inside Hat
+class HatSecondaryBase {
+public:
+    virtual ~HatSecondaryBase() {}
+};
+
+class Hat : public HatPrimaryBase, public HatSecondaryBase {
+public:
+    Hat() : extra(0) {}
+    virtual ~Hat();
+    int extra;
+};
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+
+// File-local helper that forces the vtable (and its adjustor thunks) to be emitted.
+extern "C" RBX::HatSecondaryBase* fn_keep_Hat_vtable()
+{
+    RBX::Hat* h = new RBX::Hat();
+    return h;
+}
+```
+============================== 21:22:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Hat header is available. The target is the compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,0x10 ; jmp real
+// vector-deleting-dtor). It is emitted when Hat has a virtual destructor and a
+// secondary polymorphic base at offset 16. The layout below is a local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 16 bytes (vptr + 12 bytes of data)
+class HatPrimaryBase {
+public:
+    virtual ~HatPrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16 inside Hat
+class HatSecondaryBase {
+public:
+    virtual ~HatSecondaryBase() {}
+};
+
+class Hat : public HatPrimaryBase, public HatSecondaryBase {
+public:
+    Hat();
+    virtual ~Hat();
+    int extra;
+};
+
+// Out-of-line constructor makes the compiler emit the vtable, which in turn
+// emits the destructor adjustor thunk for the secondary base.
+Hat::Hat() : extra(0)
+{
+}
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:22:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Hat header is available. The target is the compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,0x10 ; jmp real
+// vector-deleting-dtor). It is emitted when Hat has a virtual destructor and a
+// secondary polymorphic base at offset 16. The layout below is a local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 16 bytes (vptr + 12 bytes of data)
+class HatPrimaryBase {
+public:
+    virtual ~HatPrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16 inside Hat
+class HatSecondaryBase {
+public:
+    virtual ~HatSecondaryBase() {}
+};
+
+class Hat : public HatPrimaryBase, public HatSecondaryBase {
+public:
+    Hat();
+    virtual ~Hat();
+    int extra;
+};
+
+// Out-of-line constructor makes the compiler emit the vtable, which in turn
+// emits the destructor adjustor thunk for the secondary base.
+Hat::Hat() : extra(0)
+{
+}
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:23:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Hat header is available. The target is the compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,0x10 ; jmp real
+// vector-deleting-dtor). It is emitted when Hat has a virtual destructor and a
+// secondary polymorphic base at offset 16. The layout below is a local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 16 bytes (vptr + 12 bytes of data)
+class HatPrimaryBase {
+public:
+    virtual ~HatPrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16 inside Hat
+class HatSecondaryBase {
+public:
+    virtual ~HatSecondaryBase() {}
+};
+
+class Hat : public HatPrimaryBase, public HatSecondaryBase {
+public:
+    Hat();
+    virtual ~Hat();
+    int extra;
+};
+
+// Out-of-line constructor makes the compiler emit the vtable, which in turn
+// emits the destructor adjustor thunk for the secondary base.
+Hat::Hat() : extra(0)
+{
+}
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:23:29 api:claude-opus-5-5
+The previous draft already produced an identical 8-byte thunk (`sub ecx,0x10 ; jmp`), so the 0.0% score most likely comes from extra functions in the object file being matched against the wrong unit. That cause is a guess and not confirmed.
+
+This version emits less code:
+- **Destructors:** `Hat::~Hat()` and the base destructors are declared but not defined here, because the compiler-generated deleting destructor can call them as external symbols.
+- **Constructor:** only `Hat::Hat()` is defined. Its job is to make the compiler emit the vtable, which in turn emits the adjustor{16} thunk.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Hat header is available. The target is the compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,0x10 ; jmp real
+// vector-deleting-dtor). It is emitted when Hat has a virtual destructor and a
+// secondary polymorphic base at offset 16. The layout below is a local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 16 bytes (vptr + 12 bytes of data)
+class HatPrimaryBase {
+public:
+    HatPrimaryBase();
+    virtual ~HatPrimaryBase();
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16 inside Hat
+class HatSecondaryBase {
+public:
+    HatSecondaryBase();
+    virtual ~HatSecondaryBase();
+};
+
+class Hat : public HatPrimaryBase, public HatSecondaryBase {
+public:
+    Hat();
+    virtual ~Hat();   // INFERRED: defined elsewhere (real Hat destructor)
+};
+
+// Out-of-line constructor makes the compiler emit the vtable, which in turn
+// emits the destructor adjustor thunk for the secondary base.
+Hat::Hat()
+{
+}
+
+} // namespace RBX
+```
+============================== 17:51:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Hat::`vector deleting destructor') for the
+// secondary-base vtable slot of Hat. Hat is modelled locally as a class with a
+// 16-byte primary polymorphic base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005b2e80_Primary {
+    virtual ~Local_005b2e80_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005b2e80_Secondary {
+    virtual ~Local_005b2e80_Secondary() {}
+};
+
+class Hat : public Local_005b2e80_Primary, public Local_005b2e80_Secondary {
+public:
+    Hat();
+    virtual ~Hat();
+private:
+    int data;
+};
+
+Hat::Hat()
+    : data(0)
+{
+}
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:52:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp Hat::`vector deleting destructor') for the secondary-base
+// vtable slot of Hat. The real class comes from the header. Defining its
+// constructor out of line makes the compiler emit the vtable and the thunk.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+// INFERRED: assumes Hat declares a default constructor in the header and that
+// it is not defined elsewhere. I could not check this against the header.
+Hat::Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:52:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp Hat::`vector deleting destructor') for the secondary-base
+// vtable slot of Hat. The real class comes from the header. Defining its
+// constructor out of line makes the compiler emit the vtable and the thunk.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+// INFERRED: assumes Hat declares a default constructor in the header and that
+// it is not defined elsewhere. I could not check this against the header.
+Hat::Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:14:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Hat::`vector deleting destructor') for the
+// secondary-base vtable slot of Hat. Hat is modelled locally with a 16-byte
+// polymorphic primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005b2e80_Primary {
+    virtual ~Local_005b2e80_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005b2e80_Secondary {
+    virtual ~Local_005b2e80_Secondary() {}
+};
+
+class Hat : public Local_005b2e80_Primary, public Local_005b2e80_Secondary {
+public:
+    Hat();
+    virtual ~Hat();
+private:
+    int data;
+};
+
+Hat::Hat()
+    : data(0)
+{
+}
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:14:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp Hat::`vector deleting destructor') for the secondary-base
+// vtable slot of Hat. The real Hat class comes from the native header; defining
+// its destructor out of line makes the compiler emit the deleting-destructor
+// thunk. This assumes the header declares a user-declared virtual ~Hat().
+
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:14:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp Hat::`vector deleting destructor') for the secondary-base
+// vtable slot of Hat. Hat's destructor is implicitly declared in the header, so
+// it cannot be defined out of line (C2600). Instead, instantiating Hat makes the
+// compiler emit the vtable and its deleting-destructor thunks.
+// INFERRED: assumes Hat has an accessible default constructor.
+
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+// INFERRED: file-local helper that forces the constructor and vtable emission.
+static Hat* Local_005b2e80_make()
+{
+    return new Hat();
+}
+
+Hat* (*volatile Local_005b2e80_keep)() = &Local_005b2e80_make;
+
+} // namespace RBX
+```
+
+============================== 18:26:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Hat::`vector deleting destructor') for the
+// secondary-base vtable slot of Hat. Hat is modelled locally with a 16-byte
+// primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005b2e80_Primary {
+    virtual ~Local_005b2e80_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005b2e80_Secondary {
+    virtual ~Local_005b2e80_Secondary() {}
+};
+
+class Hat : public Local_005b2e80_Primary, public Local_005b2e80_Secondary {
+public:
+    Hat();
+    virtual ~Hat();
+private:
+    int data;
+};
+
+Hat::Hat()
+    : data(0)
+{
+}
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:26:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Accoutrement.h"
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp Hat::`vector deleting destructor') for the secondary-base
+// vtable slot of RBX::Hat. The real Hat class comes from the header. Defining
+// its destructor out of line makes the compiler emit the thunk.
+// INFERRED: the header declares ~Hat() without an inline body.
+namespace RBX {
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:26:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Accoutrement.h"
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp Hat::`vector deleting destructor') for the secondary-base
+// vtable slot of RBX::Hat. The header does not declare ~Hat(), so it cannot be
+// defined out of line (C2600). Instead, instantiating and deleting a Hat makes
+// the compiler emit the implicit virtual destructor, the vtable and its thunks.
+namespace RBX {
+
+// INFERRED: Hat is default-constructible via the header.
+Hat* Local_005b2e80_make()
+{
+    return new Hat();
+}
+
+void Local_005b2e80_destroy(Hat* h)
+{
+    delete h;
+}
+
+} // namespace RBX
+```

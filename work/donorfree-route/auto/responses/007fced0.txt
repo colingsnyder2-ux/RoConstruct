@@ -1,0 +1,69 @@
+
+============================== 16:54:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the atexit destructor of a static BoundProp<TextureId,1>. It frees a
+// heap pointer held at 0x974768 and then resets a vtable-like pointer at 0x974750
+// to 0x80b730 (a base-class vtable).
+extern "C" void* g_00974768;
+extern "C" void* g_00974750;
+
+void __cdecl operator_delete_6a067a(void* p);
+
+// INFERRED: placeholders are used because the real class layout is unknown.
+extern "C" void fn_006a067a(void* p);
+
+extern "C" {
+    void* g_00974768 = 0;
+    void* g_00974750 = 0;
+}
+
+void __cdecl dynamic_atexit_destructor_prop_SkyRt(void)
+{
+    void* p = g_00974768;
+    if (p)
+        fn_006a067a(p);
+    g_00974750 = (void*)0x80b730;
+}
+```
+============================== 16:54:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: the target is the compiler-generated atexit destructor of the static
+// member Sky::prop_SkyRt. Defining the static here makes the compiler emit
+// ??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ.
+// The constructor arguments are guessed from the vendor Sky.cpp.
+namespace RBX {
+
+Reflection::BoundProp<TextureId, true> Sky::prop_SkyRt(
+    "SkyRt", "Appearance", &Sky::getSkyRt, &Sky::setSkyRt,
+    Reflection::PropertyDescriptor::STANDARD);
+
+}
+```
+============================== 16:54:58 api:claude-sonnet-5-5
+I can't see the real Sky.h, so I'm avoiding its API. The previous attempt failed because `getSkyRt` and `setSkyRt` are not members of `Sky`. Defining the static member also depends on whatever the header declares, which I can't confirm.
+
+The disassembly shows what the destructor does. It loads a pointer from 0x974768, calls `operator delete` on it if it is non-null, then stores 0x80b730 (a vtable pointer) into 0x974750. That is the `~BoundProp` pattern: a member `std::string`/`TextureId` buffer is freed, then the vtable is reset to the base class.
+
+Without the headers, the simplest approach is to model this directly. I'll define a file-local struct that mimics the layout, using `extern` globals at the observed addresses. The function must be named `??__F...`, which can't be written as a C++ identifier. So I'll declare it as `extern "C"` with the `fn_007fced0` convention, since this is an unnamed-style target I can't express by its mangled name.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header-free model of the compiler-generated atexit destructor
+// for Sky::prop_SkyRt. The static object lives at 0x974750; its member at
+// 0x974768 is a heap pointer, and the vtable is reset to 0x80b730.
+extern void* g_00974768;
+extern const void* g_00974750;
+extern const char g_0080b730[];
+
+extern "C" void fn_007fced0(void)
+{
+    if (g_00974768)
+        operator delete(g_00974768);
+    g_00974750 = g_0080b730;
+}
+```

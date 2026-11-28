@@ -1,0 +1,111 @@
+
+============================== 14:51:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is really a __thiscall member (ecx is passed through to the callees, ret 4).
+// It is declared as __fastcall(self, edx, arg) per the stated convention.
+// INFERRED: the callees take only the object pointer in ecx, so they are declared __fastcall(self).
+extern "C" void __fastcall fn_004e68b0(void* self); // PartChunk::invalidateMaterial
+extern "C" void __fastcall fn_004e6740(void* self); // PartChunk::invalidateMesh
+
+extern "C" void __fastcall fn_004e6bc0(void* self, int unusedEdx, unsigned int type)
+{
+    if (type == 0x97b57c)
+        goto call_6740;
+    if (type == 0x975f14)
+        goto call_68b0;
+    if (type == 0x975ef8)
+        goto call_68b0;
+    if (type == 0x975f30)
+        goto call_68b0;
+    if (type == 0x975f68)
+        goto call_6740;
+    if (type == 0x975f4c)
+        goto call_6740;
+    return;
+
+call_68b0:
+    fn_004e68b0(self);
+    return;
+
+call_6740:
+    fn_004e6740(self);
+    return;
+}
+```
+============================== 14:51:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is __stdcall with 1 argument (ret 4). It never sets ecx, so ecx
+// reaches the callees unchanged; the callees are declared with no arguments so the
+// compiler leaves ecx alone.
+extern "C" void __cdecl fn_004e68b0(); // PartChunk::invalidateMaterial
+extern "C" void __cdecl fn_004e6740(); // PartChunk::invalidateMesh
+
+extern "C" void __stdcall fn_004e6bc0(unsigned int type)
+{
+    if (type == 0x97b57c)
+        goto call_6740;
+    if (type == 0x975f14)
+        goto call_68b0;
+    if (type == 0x975ef8)
+        goto call_68b0;
+    if (type == 0x975f30)
+        goto call_68b0;
+    if (type == 0x975f68)
+        goto call_6740;
+    if (type == 0x975f4c)
+        goto call_6740;
+    return;
+
+call_68b0:
+    fn_004e68b0();
+    return;
+
+call_6740:
+    fn_004e6740();
+    return;
+}
+```
+============================== 14:51:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is __stdcall with 1 argument (ret 4). It never sets ecx, so ecx
+// reaches the callees unchanged; the callees are declared with no arguments so the
+// compiler leaves ecx alone.
+extern "C" void __cdecl fn_004e68b0(); // PartChunk::invalidateMaterial
+extern "C" void __cdecl fn_004e6740(); // PartChunk::invalidateMesh
+
+// INFERRED: the compared values are addresses of unknown globals (likely property descriptors).
+extern "C" char g_0097b57c;
+extern "C" char g_00975f14;
+extern "C" char g_00975ef8;
+extern "C" char g_00975f30;
+extern "C" char g_00975f68;
+extern "C" char g_00975f4c;
+
+extern "C" void __stdcall fn_004e6bc0(const void* type)
+{
+    if (type == &g_0097b57c)
+        goto call_6740;
+    if (type == &g_00975f14)
+        goto call_68b0;
+    if (type == &g_00975ef8)
+        goto call_68b0;
+    if (type == &g_00975f30)
+        goto call_68b0;
+    if (type == &g_00975f68)
+        goto call_6740;
+    if (type == &g_00975f4c)
+        goto call_6740;
+    return;
+
+call_68b0:
+    fn_004e68b0();
+    return;
+
+call_6740:
+    fn_004e6740();
+    return;
+}
+```

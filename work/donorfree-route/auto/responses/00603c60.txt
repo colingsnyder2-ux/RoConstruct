@@ -1,0 +1,210 @@
+
+============================== 05:58:25 sonnet
+There's an issue with the selected model (api:claude-sonnet-5-5). It may not exist or you may not have access to it. Run --model to pick a different model.
+
+============================== 05:58:28 sonnet
+There's an issue with the selected model (api:claude-sonnet-5-5). It may not exist or you may not have access to it. Run --model to pick a different model.
+
+============================== 05:58:32 sonnet
+There's an issue with the selected model (api:claude-sonnet-5-5). It may not exist or you may not have access to it. Run --model to pick a different model.
+
+============================== 05:59:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "GuiHud2008/GuiBuilder2008.h"
+
+// INFERRED: the header path and the transitive includes are guessed.
+// GuiBuilder2008.h is expected to pull in RelativePanel, ArrowPanel,
+// MenuSpacer, Layout, Controller and Creatable.
+
+namespace RBX
+{
+	boost::shared_ptr<TopMenuBar> GuiBuilder::buildControlHud(Adorn* adorn, int offset)
+	{
+		Layout layout;
+		layout.xLocation = Rect::RIGHT;
+		layout.yLocation = Rect::TOP;
+		layout.offset.y = offset;
+		layout.layoutStyle = Layout::VERTICAL;
+
+		boost::shared_ptr<RelativePanel> hud = Creatable<Instance>::create<RelativePanel>(layout);
+		hud->setName("ControlHud");
+		hud->addGuiItem(Creatable<Instance>::create<ArrowPanel>(adorn, dataModel, Controller::PRIMARY_CONTROLLER));
+		hud->addGuiItem(Creatable<Instance>::create<MenuSpacer>(5.0f, 5.0f));
+		hud->addGuiItem(Creatable<Instance>::create<ArrowPanel>(adorn, dataModel, Controller::SECONDARY_CONTROLLER));
+
+		return hud;
+	}
+}
+```
+============================== 05:59:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "GuiHud2008/GuiBuilder2008.h"
+
+// INFERRED: GuiBuilder2008.h does not declare ArrowPanel or Controller (the
+// previous compile failed on exactly those names), so minimal file-local
+// declarations are provided. The enum values come from the pushed constants:
+// 1 for the first ArrowPanel and 2 for the second.
+namespace RBX
+{
+	class Controller
+	{
+	public:
+		enum ControllerType
+		{
+			NO_CONTROLLER = 0,
+			PRIMARY_CONTROLLER = 1,
+			SECONDARY_CONTROLLER = 2
+		};
+	};
+
+	// INFERRED: ArrowPanel derives from GuiItem.
+	class ArrowPanel : public GuiItem
+	{
+	public:
+		ArrowPanel(Adorn* adorn, DataModel* dataModel, Controller::ControllerType type);
+	};
+
+	boost::shared_ptr<TopMenuBar> GuiBuilder::buildControlHud(Adorn* adorn, int offset)
+	{
+		Layout layout;
+		layout.xLocation = Rect::RIGHT;
+		layout.yLocation = Rect::TOP;
+		layout.offset.y = offset;
+		layout.layoutStyle = Layout::VERTICAL;
+
+		boost::shared_ptr<RelativePanel> hud = Creatable<Instance>::create<RelativePanel>(layout);
+		hud->setName("ControlHud");
+		hud->addGuiItem(Creatable<Instance>::create<ArrowPanel>(adorn, dataModel, Controller::PRIMARY_CONTROLLER));
+		hud->addGuiItem(Creatable<Instance>::create<MenuSpacer>(5.0f, 5.0f));
+		hud->addGuiItem(Creatable<Instance>::create<ArrowPanel>(adorn, dataModel, Controller::SECONDARY_CONTROLLER));
+
+		return hud;
+	}
+}
+```
+============================== 06:00:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "GuiHud2008/GuiBuilder2008.h"
+
+// INFERRED: GuiBuilder2008.h does not declare ArrowPanel or Controller, so
+// minimal file-local declarations are provided. The enum values come from the
+// pushed constants: 1 for the first ArrowPanel and 2 for the second.
+namespace RBX
+{
+	class Controller
+	{
+	public:
+		enum ControllerType
+		{
+			NO_CONTROLLER = 0,
+			PRIMARY_CONTROLLER = 1,
+			SECONDARY_CONTROLLER = 2
+		};
+	};
+
+	// INFERRED: ArrowPanel derives from GuiItem.
+	class ArrowPanel : public GuiItem
+	{
+	public:
+		ArrowPanel(Adorn* adorn, DataModel* dataModel, Controller::ControllerType type);
+	};
+}
+
+// INFERRED: Creatable<Instance>::create<ArrowPanel, Adorn*, DataModel*, ControllerType>
+// takes three parameters. The header's Creatable only supports up to two, so the
+// 0x00602650 instantiation is called directly. It writes the result through the
+// hidden pointer and returns that pointer in eax.
+extern "C" boost::shared_ptr<RBX::ArrowPanel>* fn_00602650(
+	boost::shared_ptr<RBX::ArrowPanel>* ret,
+	RBX::Adorn* adorn,
+	RBX::DataModel* dataModel,
+	int controllerType);
+
+namespace RBX
+{
+	boost::shared_ptr<TopMenuBar> GuiBuilder::buildControlHud(Adorn* adorn, int offset)
+	{
+		Layout layout;
+		layout.xLocation = Rect::RIGHT;
+		layout.yLocation = Rect::TOP;
+		layout.offset.y = offset;
+		layout.layoutStyle = Layout::VERTICAL;
+
+		boost::shared_ptr<RelativePanel> hud = Creatable<Instance>::create<RelativePanel>(layout);
+		hud->setName("ControlHud");
+
+		{
+			boost::shared_ptr<ArrowPanel> tmp;
+			hud->addGuiItem(*fn_00602650(&tmp, adorn, dataModel, Controller::PRIMARY_CONTROLLER));
+		}
+
+		hud->addGuiItem(Creatable<Instance>::create<MenuSpacer>(5.0f, 5.0f));
+
+		{
+			boost::shared_ptr<ArrowPanel> tmp;
+			hud->addGuiItem(*fn_00602650(&tmp, adorn, dataModel, Controller::SECONDARY_CONTROLLER));
+		}
+
+		return hud;
+	}
+}
+```
+============================== 06:00:44 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "GuiHud2008/GuiBuilder2008.h"
+
+// INFERRED: GuiBuilder2008.h does not declare ArrowPanel or Controller, so
+// minimal file-local declarations are provided. The enum values come from the
+// pushed constants: 1 for the first ArrowPanel and 2 for the second.
+namespace RBX
+{
+	class Controller
+	{
+	public:
+		enum ControllerType
+		{
+			NO_CONTROLLER = 0,
+			PRIMARY_CONTROLLER = 1,
+			SECONDARY_CONTROLLER = 2
+		};
+	};
+
+	// INFERRED: ArrowPanel derives from GuiItem.
+	class ArrowPanel : public GuiItem
+	{
+	public:
+		ArrowPanel(Adorn* adorn, DataModel* dataModel, Controller::ControllerType type);
+	};
+}
+
+// INFERRED: the native Creatable<Instance> header only provides 0/1/2-argument
+// create overloads, so the 3-argument instantiation
+// Creatable<Instance>::create<ArrowPanel,Adorn*,DataModel*,Controller::ControllerType>
+// at 0x00602650 is reached through the fixed fn_ naming convention (cdecl,
+// hidden return pointer).
+extern "C" boost::shared_ptr<RBX::ArrowPanel> fn_00602650(RBX::Adorn* adorn, RBX::DataModel* dataModel, RBX::Controller::ControllerType type);
+
+namespace RBX
+{
+	boost::shared_ptr<TopMenuBar> GuiBuilder::buildControlHud(Adorn* adorn, int offset)
+	{
+		Layout layout;
+		layout.xLocation = Rect::RIGHT;
+		layout.yLocation = Rect::TOP;
+		layout.offset.y = offset;
+		layout.layoutStyle = Layout::VERTICAL;
+
+		boost::shared_ptr<RelativePanel> hud = Creatable<Instance>::create<RelativePanel>(layout);
+		hud->setName("ControlHud");
+		hud->addGuiItem(fn_00602650(adorn, dataModel, Controller::PRIMARY_CONTROLLER));
+		hud->addGuiItem(Creatable<Instance>::create<MenuSpacer>(5.0f, 5.0f));
+		hud->addGuiItem(fn_00602650(adorn, dataModel, Controller::SECONDARY_CONTROLLER));
+
+		return hud;
+	}
+}
+```

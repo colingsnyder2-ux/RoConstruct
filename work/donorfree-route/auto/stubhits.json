@@ -1,0 +1,178 @@
+[
+{
+"stub": "func_006bdea0",
+"addr": "00843d28",
+"hits": 23,
+"callers": [
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_00798f70",
+"addr": "00844458",
+"hits": 22,
+"callers": [
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_0072d5f0",
+"addr": "00844120",
+"hits": 21,
+"callers": [
+"?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e",
+"?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e",
+"?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e"
+]
+},
+{
+"stub": "func_006bdec0",
+"addr": "00843d30",
+"hits": 18,
+"callers": [
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_0077cba0",
+"addr": "00844390",
+"hits": 16,
+"callers": [
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_0077da70",
+"addr": "008443a0",
+"hits": 13,
+"callers": [
+"?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e",
+"?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e",
+"?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e"
+]
+},
+{
+"stub": "func_00760990",
+"addr": "008442ac",
+"hits": 5,
+"callers": [
+"?_UpdateSplitters@CXTPDockingPaneSplitterContainer@@AAEXXZ+46",
+"?_UpdateSplitters@CXTPDockingPaneSplitterContainer@@AAEXXZ+46",
+"?_UpdateSplitters@CXTPDockingPaneSplitterContainer@@AAEXXZ+46"
+]
+},
+{
+"stub": "func_0075df20",
+"addr": "008442a4",
+"hits": 4,
+"callers": [
+"@fn_0075ec60@4+79",
+"@fn_0075ec60@4+79",
+"@fn_0075ec60@4+79"
+]
+},
+{
+"stub": "func_0075bfa0",
+"addr": "0084427c",
+"hits": 4,
+"callers": [
+"@fn_0075d550@4+4c",
+"@fn_0075d550@4+4c",
+"@fn_0075d550@4+4c"
+]
+},
+{
+"stub": "func_00745900",
+"addr": "0084419c",
+"hits": 3,
+"callers": [
+"@fn_006c1eb0@4+56",
+"@fn_006c1eb0@4+56",
+"?CreateToolBar@CXTPToolBar@@QAEHKPAVCWnd@@I@Z+78"
+]
+},
+{
+"stub": "func_005bb940",
+"addr": "00842da4",
+"hits": 3,
+"callers": [
+"??__Eg_007f5220@@YAXXZ+22",
+"??__Eg_007f5250@@YAXXZ+22",
+"??__Eg_007f5280@@YAXXZ+22"
+]
+},
+{
+"stub": "func_00778840",
+"addr": "00844378",
+"hits": 2,
+"callers": [
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_006c0bb0",
+"addr": "00843d38",
+"hits": 2,
+"callers": [
+"func_006a1274+6c37486d",
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_00768650",
+"addr": "008442cc",
+"hits": 1,
+"callers": [
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_007214c0",
+"addr": "008440f8",
+"hits": 1,
+"callers": [
+"func_006a1274+6c37486d"
+]
+},
+{
+"stub": "func_005d4ec0",
+"addr": "00843168",
+"hits": 1,
+"callers": [
+"??__Eg_007f6120@@YAXXZ+22"
+]
+},
+{
+"stub": "func_005d4d20",
+"addr": "00843160",
+"hits": 1,
+"callers": [
+"??__Eg_007f6010@@YAXXZ+22"
+]
+},
+{
+"stub": "func_005ad2b0",
+"addr": "00842d94",
+"hits": 1,
+"callers": [
+"??__Eg_007f4f50@@YAXXZ+22"
+]
+},
+{
+"stub": "?registerSound@RBX@@YAXXZ",
+"addr": "00840a54",
+"hits": 1,
+"callers": [
+"??0NativeClassRegistration@@QAE@XZ+ee"
+]
+}
+]

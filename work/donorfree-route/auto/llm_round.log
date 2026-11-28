@@ -1,0 +1,7 @@
+ROC_EVENT {"event": "control", "config": {"workers": 5, "tries": 3, "model": "sonnet", "mix": "api:claude-sonnet-5-5:5", "client": "2008-06", "lease_mode": "native"}, "revision": 1, "paused": false, "stopping": false}
+ROC_EVENT {"event": "log", "slot": 0, "message": "skipped 20 targets already defined natively: 00409db0 0041ad40 0044bee0 0045ebe0 0048bc20 004d7a10 004dab30 004e5b40 004e7810 004e7880 004f0920 005071d0"}
+ROC_EVENT {"event": "slot_stopped", "slot": 0}
+ROC_EVENT {"event": "slot_stopped", "slot": 1}
+ROC_EVENT {"event": "slot_stopped", "slot": 2}
+ROC_EVENT {"event": "slot_stopped", "slot": 3}
+ROC_EVENT {"event": "slot_stopped", "slot": 4}

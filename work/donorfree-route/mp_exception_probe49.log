@@ -1,0 +1,9 @@
+{'type': 'send', 'payload': {'throw': {'caller': '0x6cc974c2', 'object': '0x1ae140', 'info': '0x6cdfd8c0', 'message': '\ufffd\x05\ufffd'}}}
+{'type': 'send', 'payload': {'throw': {'caller': '0x6cc974c2', 'object': '0x1ae140', 'info': '0x6cdfd8c0', 'message': '\ufffd\ufffd\x1a'}}}
+{'type': 'send', 'payload': {'throw': {'caller': '0x6cc974c2', 'object': '0x1ad6d0', 'info': '0x6cdfd8c0', 'message': '\ufffd\x03\ufffd'}}}
+{'type': 'send', 'payload': {'throw': {'caller': '0x6cc974c2', 'object': '0x1ad6d0', 'info': '0x6cdfd8c0', 'message': '$\ufffd\x1a'}}}
+{'type': 'send', 'payload': {'throw': {'caller': '0x6cc974c2', 'object': '0x1ad6d0', 'info': '0x6cdfd8c0', 'message': '|\x07\ufffd'}}}
+{'type': 'send', 'payload': {'throw': {'caller': '0x6cc974c2', 'object': '0x1ad6d0', 'info': '0x6cdfd8c0', 'message': '$\ufffd\x1a'}}}
+{'type': 'send', 'payload': {'fault': '0x100c5974', 'memory': {'operation': 'read', 'address': '0x11'}, 'stack': ['0x100c5180', '0x73963db8', '0x6cc20ba4', '0x5eff6a', '0x48d6a2', '0x48da2e', '0x421a8d', '0x5b1649', '0x1027c618', '0x5b1779', '0x5b23c1', '0x76f00fe2', '0x76f521a6', '0x76f52339', '0x89c290', '0x5b537e']}}
+{'type': 'send', 'payload': {'fault': '0xffffffff', 'memory': {'operation': 'read', 'address': '0xffffffff'}, 'stack': ['0x44b2ea', '0x889d11', '0x6b85c0', '0x851b3b', '0x8a7d6b', '0x755908', '0x8577a9', '0x8541a9', '0x8541cb', '0x6cde6716', '0x6cc37020', '0x853a69', '0x768b931d', '0x768b9009', '0x768b941f', '0x6cc20ba4']}}
+exit= 3221226525

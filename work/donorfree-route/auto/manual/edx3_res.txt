@@ -1,0 +1,2 @@
+AutoRecover_004a4830.cpp                 exact 0/1 [('004a4830', '@fn_004a4830@16', 56.315789)]
+AutoRecover_005ce480.cpp                 exact 7/11 [('00485360', '??DVector3@G3D@@QBE?AV01@M@Z', 91.176471), ('004fab70', '?direction@Vector3@G3D@@QBE?AV12@XZ', 41.610738), ('005187f0', '?lookVector@CoordinateFrame@G3D@@QBE?AVVector3@2@XZ', 60.504202), ('005ce480', '@fn_005ce480@16', 49.205148)]

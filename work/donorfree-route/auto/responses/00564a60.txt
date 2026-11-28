@@ -1,0 +1,188 @@
+
+============================== 14:56:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so everything is expressed with
+// local raw-offset helpers over the object pointer.
+
+struct type_info_stub;
+struct EnumDescErrorReporting;
+
+extern "C" int fn_006a0920(int a1);
+
+// EnumDescriptor::EnumDescriptor(const char* name, const type_info& ti)
+extern "C" void __fastcall fn_0056c590(EnumDescErrorReporting* self, int unusedEdx,
+                                       const char* name, const type_info_stub* ti);
+
+// std::_Tree constructor (comparator / allocator dummies passed by address)
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+
+// EnumDesc<ErrorReporting>::addPair(value, name)
+extern "C" void __fastcall fn_0064d530(EnumDescErrorReporting* self, int unusedEdx,
+                                       int value, const char* name);
+
+extern "C" const type_info_stub g_00945270;
+extern "C" void* g_0082e2f0[];
+
+// INFERRED: a small sentinel-headed container: head node pointer plus three zeroed fields
+static inline void initSentinelContainer(char* base, int off)
+{
+    int* c = (int*)(base + off);
+    int* node = (int*)fn_006a0920(4);
+    if (node)
+        *node = (int)c;
+    else
+        node = 0;
+    c[0] = (int)node;
+    c[3] = 0;
+    c[4] = 0;
+    c[5] = 0;
+}
+
+extern "C" EnumDescErrorReporting* __fastcall fn_00564a60(EnumDescErrorReporting* self, int unusedEdx)
+{
+    char* base = (char*)self;
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, "ErrorReporting", &g_00945270);
+    *(void***)base = g_0082e2f0;
+
+    fn_00446110(base + 0x30, 0, &tmpB, &tmpA);
+    fn_00446110(base + 0x50, 0, &tmpB, &tmpA);
+
+    initSentinelContainer(base, 0x70);
+    initSentinelContainer(base, 0x88);
+    initSentinelContainer(base, 0xa0);
+    initSentinelContainer(base, 0xb8);
+    initSentinelContainer(base, 0xd0);
+
+    fn_0064d530(self, 0, 0, "DontReport");
+    fn_0064d530(self, 0, 1, "Prompt");
+    fn_0064d530(self, 0, 2, "Report");
+    return self;
+}
+```
+============================== 14:57:30 api:claude-sonnet-5-5
+
+============================== 14:57:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so the object is accessed through raw offsets.
+// INFERRED: this is the constructor of Reflection::EnumDesc<DebugSettings::ErrorReporting>.
+// INFERRED: the exception-unwind states (the fs:[0] frame) are not reproduced with explicit destructors.
+
+extern "C" int fn_006a0920(int a1);
+
+// EnumDescriptor::EnumDescriptor(const char* name, const type_info& ti)
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
+
+// std::_Tree constructor (comparator and allocator by reference)
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+
+// EnumDesc<ErrorReporting>::addPair(value, name)
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" char g_00945270[];  // INFERRED: typeid(DebugSettings::ErrorReporting)
+extern "C" char g_0082e2f0[];  // INFERRED: EnumDesc vftable
+extern "C" char g_0082e32c[];  // 'ErrorReporting'
+extern "C" char g_0082e320[];  // 'DontReport'
+extern "C" char g_0082e318[];  // 'Prompt'
+extern "C" char g_0082e310[];  // 'Report'
+
+static inline void initListHead(unsigned char* base, int off)
+{
+    void** member = (void**)(base + off);
+    void** node = (void**)fn_006a0920(4);
+    if (node)
+        *node = member;
+    else
+        node = 0;
+    member[0] = node;
+    member[3] = 0;
+    member[4] = 0;
+    member[5] = 0;
+}
+
+extern "C" void* __fastcall fn_00564a60(void* self, int unusedEdx)
+{
+    unsigned char* p = (unsigned char*)self;
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, g_0082e32c, g_00945270);
+    *(void**)p = (void*)g_0082e2f0;
+
+    fn_00446110(p + 0x30, 0, &tmpB, &tmpA);
+    fn_00446110(p + 0x50, 0, &tmpB, &tmpA);
+
+    initListHead(p, 0x70);
+    initListHead(p, 0x88);
+    initListHead(p, 0xa0);
+    initListHead(p, 0xb8);
+    initListHead(p, 0xd0);
+
+    fn_0064d530(self, 0, 0, g_0082e320);
+    fn_0064d530(self, 0, 1, g_0082e318);
+    fn_0064d530(self, 0, 2, g_0082e310);
+    return self;
+}
+```
+============================== 14:58:11 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+#include <map>
+#include <vector>
+#include <new>
+
+namespace RBX {
+namespace DebugSettings {
+	// INFERRED: enum values from the addPair calls (DontReport=0, Prompt=1, Report=2)
+	enum ErrorReporting { DontReport = 0, Prompt = 1, Report = 2 };
+}
+namespace Reflection {
+	// INFERRED: base class layout (0x30 bytes, vtable at +0) from member offsets
+	class EnumDescriptor
+	{
+	protected:
+		EnumDescriptor(const char* name, const type_info& type);
+	public:
+		virtual ~EnumDescriptor();
+	private:
+		char pad_[0x30 - 4];
+	};
+}
+}
+
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+namespace {
+	// INFERRED: map element types are unknown; any map<int, pointer> folds to the same _Tree ctor
+	struct ErrorReportingEnumDesc : public RBX::Reflection::EnumDescriptor
+	{
+		std::map<int, void*> valueToName;              // +0x30
+		std::map<int, void*> nameToValue;              // +0x50
+		std::vector<int> v0;                           // +0x70
+		std::vector<int> v1;                           // +0x88
+		std::vector<int> v2;                           // +0xa0
+		std::vector<int> v3;                           // +0xb8
+		std::vector<int> v4;                           // +0xd0
+
+		ErrorReportingEnumDesc()
+			: RBX::Reflection::EnumDescriptor("ErrorReporting", typeid(RBX::DebugSettings::ErrorReporting))
+		{
+			fn_0064d530(this, 0, RBX::DebugSettings::DontReport, "DontReport");
+			fn_0064d530(this, 0, RBX::DebugSettings::Prompt, "Prompt");
+			fn_0064d530(this, 0, RBX::DebugSettings::Report, "Report");
+		}
+	};
+}
+
+// INFERRED: constructor of EnumDesc<RBX::DebugSettings::ErrorReporting>
+extern "C" ErrorReportingEnumDesc* __fastcall fn_00564a60(ErrorReportingEnumDesc* self, int unusedEdx)
+{
+	return new (self) ErrorReportingEnumDesc();
+}
+```

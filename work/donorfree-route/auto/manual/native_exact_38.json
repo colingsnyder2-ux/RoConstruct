@@ -1,0 +1,192 @@
+{
+ "0061f050": {
+  "file": "LuaBridge2008Enum.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Enum.cpp                    exact 4/4 []"
+ },
+ "0059eca0": {
+  "file": "SpecialShape.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SpecialShape.cpp compiler failed; see compile.log"
+ },
+ "0040a6c0": {
+  "file": "AuthoringSettings.cpp",
+  "exact": true,
+  "line": "AuthoringSettings.cpp                    exact 61/61 []"
+ },
+ "004a9d00": {
+  "file": "NetworkSettings.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\NetworkSettings.cpp compiler failed; see compile.log"
+ },
+ "005640a0": {
+  "file": "DebugSettings.cpp",
+  "exact": true,
+  "line": "DebugSettings.cpp                        exact 112/118 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490'"
+ },
+ "005e2420": {
+  "file": "Lighting2008.cpp",
+  "exact": true,
+  "line": "Lighting2008.cpp                         exact 101/105 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0046cf40', '??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$alloca', 40.462428), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$c', 98.630137), ('0044"
+ },
+ "0049acd0": {
+  "file": "NetworkPlayers.cpp",
+  "exact": true,
+  "line": "NetworkPlayers.cpp                       exact 185/188 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00443530', '?equalValues@?$TypedPropertyDescriptor@H@Reflection@RBX@@UBE', 96.0), ('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302)]"
+ },
+ "00467550": {
+  "file": "DxUserInput.cpp",
+  "exact": true,
+  "line": "DxUserInput.cpp                          exact 17/18 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "004675e0": {
+  "file": "DxUserInput.cpp",
+  "exact": true,
+  "line": "DxUserInput.cpp                          exact 17/18 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00490a60": {
+  "file": "FunctorInst_00490a60.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FunctorInst_00490a60.cpp compiler failed; see compile.log"
+ },
+ "005d7a90": {
+  "file": "Humanoid2008.cpp",
+  "exact": true,
+  "line": "Humanoid2008.cpp                         exact 184/189 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005d9a50', '?getIntendedMovementVector@Humanoid@RBX@@AAE?AVVector3@G3D@@', 95.845697), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00445b10'"
+ },
+ "0045ebe0": {
+  "file": "NetworkReplicator2008StatsItem.cpp",
+  "exact": true,
+  "line": "NetworkReplicator2008StatsItem.cpp       exact 72/74 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302)]"
+ },
+ "00618cd0": {
+  "file": "Inferred_00618cd0.cpp",
+  "exact": true,
+  "line": "Inferred_00618cd0.cpp                    exact 1/1 []"
+ },
+ "00501400": {
+  "file": "AppUnit500Profiler.cpp",
+  "exact": true,
+  "line": "AppUnit500Profiler.cpp                   exact 18/18 []"
+ },
+ "005e22c0": {
+  "file": "LightingRecovery_005e22c0.cpp",
+  "exact": true,
+  "line": "LightingRecovery_005e22c0.cpp            exact 30/30 []"
+ },
+ "005e2370": {
+  "file": "LightingRecovery_005e22c0.cpp",
+  "exact": true,
+  "line": "LightingRecovery_005e22c0.cpp            exact 30/30 []"
+ },
+ "006147f0": {
+  "file": "AppUnit5F8KernelArrays.cpp",
+  "exact": true,
+  "line": "AppUnit5F8KernelArrays.cpp               exact 3/3 []"
+ },
+ "005e2030": {
+  "file": "Lighting2008.cpp",
+  "exact": true,
+  "line": "Lighting2008.cpp                         exact 101/105 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0046cf40', '??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$alloca', 40.462428), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$c', 98.630137), ('0044"
+ },
+ "004a18c0": {
+  "file": "NetworkClientServer2008Server.cpp",
+  "exact": true,
+  "line": "NetworkClientServer2008Server.cpp        exact 80/82 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00495e70', '?serverIsPresent@Server@Network@RBX@@SA_NPBVInstance@3@_N@Z', 7.843137)]"
+ },
+ "004aa9a0": {
+  "file": "TwinInst_004aa9a0.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TwinInst_004aa9a0.cpp compiler failed; see compile.log"
+ },
+ "005656b0": {
+  "file": "TwinInst_005656b0.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TwinInst_005656b0.cpp compiler failed; see compile.log"
+ },
+ "005b87a0": {
+  "file": "SoundServiceFmod.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SoundServiceFmod.cpp compiler failed; see compile.log"
+ },
+ "0060c180": {
+  "file": "TwinInst_0060c180.cpp",
+  "exact": true,
+  "line": "TwinInst_0060c180.cpp                    exact 18/19 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0062ccd0": {
+  "file": "FlagStandServiceCtor.cpp",
+  "exact": true,
+  "line": "FlagStandServiceCtor.cpp                 exact 3/3 []"
+ },
+ "0059d130": {
+  "file": "TwinInst_0059d130.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TwinInst_0059d130.cpp compiler failed; see compile.log"
+ },
+ "0059d390": {
+  "file": "TwinInst_0059d390.cpp",
+  "exact": true,
+  "line": "TwinInst_0059d390.cpp                    exact 21/22 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005e2570": {
+  "file": "Lighting2008.cpp",
+  "exact": true,
+  "line": "Lighting2008.cpp                         exact 101/105 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0046cf40', '??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$alloca', 40.462428), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$c', 98.630137), ('0044"
+ },
+ "005d8740": {
+  "file": "HumanoidCamera.cpp",
+  "exact": true,
+  "line": "HumanoidCamera.cpp                       exact 66/68 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005187f0', '?lookVector@CoordinateFrame@G3D@@QBE?AVVector3@2@XZ', 64.957265)]"
+ },
+ "00614e00": {
+  "file": "PartTypeEnums.cpp",
+  "exact": false,
+  "line": "PartTypeEnums.cpp                        exact 0/0 []"
+ },
+ "004471e0": {
+  "file": "EnumDescCtors2008.cpp",
+  "exact": true,
+  "line": "EnumDescCtors2008.cpp                    exact 44/46 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968)]"
+ },
+ "0059c4a0": {
+  "file": "PartInstanceProperties.cpp",
+  "exact": false,
+  "line": "COMPILE FAIL C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PartInstanceProperties.cpp compiler failed; see compile.log"
+ },
+ "005d0140": {
+  "file": "Hopper.cpp",
+  "exact": true,
+  "line": "Hopper.cpp                               exact 173/178 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('005978a0', '??0?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX', 73.469388), ('0044"
+ },
+ "005e3870": {
+  "file": "JointInstanceAdorn.cpp",
+  "exact": true,
+  "line": "JointInstanceAdorn.cpp                   exact 30/30 []"
+ },
+ "00430bf0": {
+  "file": "CMainFrameDisplay.cpp",
+  "exact": false,
+  "line": "CMainFrameDisplay.cpp                    exact 14/15 [('00430bf0', '?findDisplayMode@@YA?AU_devicemodeA@@PBDH@Z', 96.603774)]"
+ },
+ "0061c2c0": {
+  "file": "LuaBridge2008Instance.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Instance.cpp                exact 73/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614), ('005978"
+ },
+ "0061abe0": {
+  "file": "LuaBridge2008Instance.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Instance.cpp                exact 73/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614), ('005978"
+ },
+ "0061b190": {
+  "file": "LuaBridge2008Instance.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Instance.cpp                exact 73/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614), ('005978"
+ },
+ "00674790": {
+  "file": "AdornRbxGfxBounds_0066fe30.cpp",
+  "exact": true,
+  "line": "AdornRbxGfxBounds_0066fe30.cpp           exact 9/11 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00675360', '?explosion@AdornRbxGfx@RBX@@UAEXABVSphere@G3D@@ABVColor4@4@1', 71.340629)]"
+ }
+}

@@ -1,0 +1,246 @@
+
+============================== 16:39:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available, so the Lighting-like object is a local struct
+// with padding to reproduce the member offsets used by the original code.
+
+struct LightingLike {
+    char pad0[0x14];
+    char signalSource[0x130 - 0x14];   // this+0x14 (SignalSource)
+    char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
+    long long timeMicro;                // this+0x268
+};
+
+extern char g_0097a91c[]; // property descriptor
+extern char g_0097a88c[]; // signal descriptor
+
+extern "C" void __fastcall fn_007b59b0(void* self, int unusedEdx, double t);          // LightingParameters::setTime
+extern "C" void __fastcall fn_0040db00(void* self, int unusedEdx, void* desc);        // Instance::raisePropertyChanged
+extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, void* src);        // SignalDescriptor::findSignalInstance
+extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, int* arg, int zero); // signal1::operator()
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_00555350(void* self, int unusedEdx);                    // RunService::invalidateRunViews
+
+extern "C" void __fastcall fn_005e2570(LightingLike* self, int unusedEdx, const long long* arg)
+{
+    int secs = (int)(*arg / 1000000);
+    secs = secs % 86400;
+
+    if ((int)(self->timeMicro / 1000000) == secs)
+        return;
+
+    long long mul = 1000000;
+    int a = secs;
+    if (a < 0) {
+        a = -a;
+        mul = -mul;
+    }
+    long long v = (long long)a * mul;
+    self->timeMicro = v;
+
+    int t = (int)(v / 1000000);
+    fn_007b59b0(self->lightingParams, 0, (double)t);
+    fn_0040db00(self, 0, g_0097a91c);
+
+    void* sig = fn_0056b620(g_0097a88c, 0, self->signalSource);
+    if (sig) {
+        fn_005e1f00((char*)sig + 0x10, 0, &t, 0);
+    }
+
+    int rs = fn_004651c0((int)self);
+    if (rs) {
+        fn_00555350((void*)rs, 0);
+    }
+}
+```
+============================== 16:40:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available, so the Lighting-like object is a local struct
+// with padding to reproduce the member offsets used by the original code.
+
+struct LightingLike {
+    char pad0[0x14];
+    char signalSource[0x130 - 0x14];    // this+0x14 (SignalSource)
+    char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
+    long long timeMicro;                // this+0x268
+};
+
+// INFERRED: by-value one-dword structs are passed on the stack under __fastcall, which
+// reproduces the thiscall callees (only ecx set, no edx) without a dummy edx argument.
+struct StackPtr { void* p; };
+struct StackInt { int v; };
+
+extern char g_0097a91c[]; // property descriptor
+extern char g_0097a88c[]; // signal descriptor
+
+extern "C" void __fastcall fn_007b59b0(void* self, double t);                      // LightingParameters::setTime
+extern "C" void __fastcall fn_0040db00(void* self, StackPtr desc);                 // Instance::raisePropertyChanged
+extern "C" void* __fastcall fn_0056b620(void* self, StackPtr src);                 // SignalDescriptor::findSignalInstance
+extern "C" void __fastcall fn_005e1f00(void* self, StackPtr arg, StackInt zero);   // signal1::operator()
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_00555350(void* self);                                // RunService::invalidateRunViews
+
+extern "C" void __fastcall fn_005e2570(LightingLike* self, int unusedEdx, const long long* arg)
+{
+    int secs = (int)(*arg / 1000000);
+    secs = secs % 86400;
+
+    if ((int)(self->timeMicro / 1000000) == secs)
+        return;
+
+    long long v;
+    if (secs < 0)
+        v = (long long)(-secs) * -1000000LL;
+    else
+        v = (long long)secs * 1000000LL;
+    self->timeMicro = v;
+
+    int t = (int)(v / 1000000);
+    fn_007b59b0(self->lightingParams, (double)t);
+    StackPtr d = { g_0097a91c };
+    fn_0040db00(self, d);
+
+    StackPtr s = { self->signalSource };
+    void* sig = fn_0056b620(g_0097a88c, s);
+    if (sig) {
+        StackPtr a = { &t };
+        StackInt z = { 0 };
+        fn_005e1f00((char*)sig + 0x10, a, z);
+    }
+
+    int rs = fn_004651c0((int)self);
+    if (rs) {
+        fn_00555350((void*)rs);
+    }
+}
+```
+============================== 16:41:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available, so the Lighting-like object is a local struct
+// with padding to reproduce the member offsets used by the original code.
+
+struct LightingLike {
+    char pad0[0x14];
+    char signalSource[0x130 - 0x14];    // this+0x14 (SignalSource)
+    char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
+    long long timeMicro;                // this+0x268
+};
+
+// INFERRED: by-value one-dword structs are passed on the stack under __fastcall, which
+// reproduces the thiscall callees (only ecx set, no edx) without a dummy edx argument.
+struct StackPtr { void* p; };
+
+extern char g_0097a91c[]; // property descriptor
+extern char g_0097a88c[]; // signal descriptor
+
+extern "C" void __fastcall fn_007b59b0(void* self, double t);                      // LightingParameters::setTime
+extern "C" void __fastcall fn_0040db00(void* self, StackPtr desc);                 // Instance::raisePropertyChanged
+extern "C" void* __fastcall fn_0056b620(void* self, StackPtr src);                 // SignalDescriptor::findSignalInstance
+extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, int* arg, int zero); // signal1::operator()
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_00555350(void* self);                                // RunService::invalidateRunViews
+
+typedef void (__thiscall *SignalInvokeFn)(void* self, int* arg, int zero);
+
+extern "C" void __fastcall fn_005e2570(LightingLike* self, int unusedEdx, const long long* arg)
+{
+    int secs = (int)(*arg / 1000000);
+    secs = secs % 86400;
+
+    if ((int)(self->timeMicro / 1000000) != secs)
+    {
+        long long mult;
+        if (secs >= 0) {
+            mult = 1000000LL;
+        } else {
+            secs = -secs;
+            mult = -1000000LL;
+        }
+        long long v = (long long)secs * mult;
+        self->timeMicro = v;
+
+        int t = (int)(v / 1000000);
+        fn_007b59b0(self->lightingParams, (double)t);
+        StackPtr d = { g_0097a91c };
+        fn_0040db00(self, d);
+
+        StackPtr s = { self->signalSource };
+        void* sig = fn_0056b620(g_0097a88c, s);
+        if (sig) {
+            ((SignalInvokeFn)fn_005e1f00)((char*)sig + 0x10, &t, 0);
+        }
+
+        int rs = fn_004651c0((int)self);
+        if (rs) {
+            fn_00555350((void*)rs);
+        }
+    }
+}
+```
+============================== 16:42:25 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available, so the Lighting-like object is a local struct
+// with padding to reproduce the member offsets used by the original code.
+
+struct LightingLike {
+    char pad0[0x14];
+    char signalSource[0x130 - 0x14];    // this+0x14 (SignalSource)
+    char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
+    long long timeMicro;                // this+0x268
+};
+
+// INFERRED: by-value one-dword structs (and floats) are passed on the stack under
+// __fastcall, which reproduces the thiscall callees (only ecx set, no edx).
+struct StackPtr { void* p; };
+
+extern char g_0097a91c[]; // property descriptor
+extern char g_0097a88c[]; // signal descriptor
+
+extern "C" void __fastcall fn_007b59b0(void* self, double t);                      // LightingParameters::setTime
+extern "C" void __fastcall fn_0040db00(void* self, StackPtr desc);                 // Instance::raisePropertyChanged
+extern "C" void* __fastcall fn_0056b620(void* self, StackPtr src);                 // SignalDescriptor::findSignalInstance
+extern "C" void __fastcall fn_005e1f00(void* self, StackPtr arg, float zero);     // signal1::operator()
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_00555350(void* self);                                // RunService::invalidateRunViews
+
+extern "C" void __fastcall fn_005e2570(LightingLike* self, int unusedEdx, const long long* arg)
+{
+    int secs = (int)(*arg / 1000000);
+    // INFERRED: magic constant corresponds to division by -86400
+    secs = secs % -86400;
+
+    if ((int)(self->timeMicro / 1000000) == secs)
+        return;
+
+    long long m;
+    if (secs < 0) {
+        secs = -secs;
+        m = -1000000LL;
+    } else {
+        m = 1000000LL;
+    }
+    long long v = (long long)secs * m;
+    self->timeMicro = v;
+
+    int t = (int)(v / 1000000);
+    fn_007b59b0(self->lightingParams, (double)t);
+    StackPtr d = { g_0097a91c };
+    fn_0040db00(self, d);
+
+    StackPtr s = { self->signalSource };
+    void* sig = fn_0056b620(g_0097a88c, s);
+    if (sig) {
+        StackPtr a = { &t };
+        fn_005e1f00((char*)sig + 0x10, a, 0.0f);
+    }
+
+    int rs = fn_004651c0((int)self);
+    if (rs) {
+        fn_00555350((void*)rs);
+    }
+}
+```

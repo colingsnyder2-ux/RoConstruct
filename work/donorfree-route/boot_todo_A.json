@@ -1,0 +1,275 @@
+[
+{
+"addr": "00401de0",
+"name": "func_00401de0",
+"size": 160,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401ea0",
+"name": "func_00401ea0",
+"size": 176,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402190",
+"name": "func_00402190",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402220",
+"name": "func_00402220",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004043f0",
+"name": "func_004043f0",
+"size": 1680,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0040df80",
+"name": "func_0040df80",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004781c0",
+"name": "func_004781c0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056b530",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056fef0",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005964f0",
+"name": "func_005964f0",
+"size": 208,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005a6900",
+"name": "?wait@thread_param@?A0x22efcf7d@@QAEXXZ",
+"size": 144,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005bbeb0",
+"name": "func_005bbeb0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f3850",
+"name": "func_005f3850",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f3b10",
+"name": "func_005f3b10",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f7fbf",
+"name": "func_005f7fbf",
+"size": 49,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a1fbc",
+"name": "func_006a1fbc",
+"size": 69,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2040",
+"name": "func_006a2040",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a30e0",
+"name": "func_006a30e0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b5ba0",
+"name": "func_006b5ba0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b6c50",
+"name": "func_006b6c50",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b8500",
+"name": "func_006b8500",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc0d0",
+"name": "func_006bc0d0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc220",
+"name": "func_006bc220",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bd08d",
+"name": "func_006bd08d",
+"size": 115,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006c6e50",
+"name": "func_006c6e50",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006f9bd0",
+"name": "?ray@Shape@G3D@@UAEAAVRay@2@XZ",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006fa5a0",
+"name": "func_006fa5a0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00703380",
+"name": "func_00703380",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00707460",
+"name": "?IsEmpty@CDockingPanesRow@@UBEHXZ",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071808b",
+"name": "func_0071808b",
+"size": 37,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071c660",
+"name": "??0CPaneContainerGC@@QAE@XZ",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071fa40",
+"name": "func_0071fa40",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007215d0",
+"name": "??A?$CMap@PAUHICON__@@PAU1@HH@@QAEAAHPAUHICON__@@@Z",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007542b0",
+"name": "func_007542b0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00755010",
+"name": "func_00755010",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0077e3b0",
+"name": "func_0077e3b0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a0770",
+"name": "func_007a0770",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a5c23",
+"name": "func_007a5c23",
+"size": 44,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a601d",
+"name": "func_007a601d",
+"size": 160,
+"kind": "recover",
+"mentions": []
+}
+]

@@ -1,0 +1,179 @@
+
+============================== 16:21:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: intrusive threaded-tree node; offset 0 holds a tagged parent pointer
+// (low bit is a flag), offset 4 holds the left link, offset 8 the right link.
+struct ROCNode {
+    unsigned int parentTag;
+    ROCNode* left;
+    ROCNode* right;
+};
+
+// INFERRED: the target is an iterator increment taking a reference to the node pointer
+extern "C" void fn_004c6710(ROCNode** it)
+{
+    ROCNode* node = *it;
+    unsigned int w = node->parentTag;
+
+    if (!(w & 1)) {
+        ROCNode* par = (ROCNode*)(w & 0xfffffffe);
+        if ((par->parentTag & 0xfffffffe) == (unsigned int)node) {
+            *it = node->right;
+            return;
+        }
+    }
+
+    if (node->left) {
+        ROCNode* n = node->left;
+        while (n->right)
+            n = n->right;
+        *it = n;
+        return;
+    }
+
+    ROCNode* par = (ROCNode*)(w & 0xfffffffe);
+    if (node == par->left) {
+        do {
+            *it = par;
+            par = (ROCNode*)(par->parentTag & 0xfffffffe);
+        } while (*it == par->left);
+    }
+    *it = par;
+}
+```
+============================== 16:22:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: intrusive threaded-tree node; offset 0 holds a tagged parent pointer
+// (low bit is a flag), offset 4 holds the left link, offset 8 the right link.
+struct ROCNode {
+    unsigned int parentTag;
+    ROCNode* left;
+    ROCNode* right;
+};
+
+// INFERRED: the target is an iterator increment taking a reference to the node pointer
+extern "C" void fn_004c6710(ROCNode** it)
+{
+    ROCNode* node = *it;
+    unsigned int w = node->parentTag;
+
+    if (!(w & 1) &&
+        (((ROCNode*)(w & 0xfffffffe))->parentTag & 0xfffffffe) == (unsigned int)node) {
+        *it = node->right;
+        return;
+    }
+
+    if (node->left != 0) {
+        node = node->left;
+        ROCNode* r = node->right;
+        if (r) {
+            do {
+                node = r;
+                r = node->right;
+            } while (r);
+        }
+        *it = node;
+        return;
+    }
+
+    ROCNode* par = (ROCNode*)(w & 0xfffffffe);
+    if (node == par->left) {
+        do {
+            *it = par;
+            par = (ROCNode*)(par->parentTag & 0xfffffffe);
+        } while (*it == par->left);
+    }
+    *it = par;
+}
+```
+============================== 16:22:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: intrusive threaded-tree node; offset 0 holds a tagged parent pointer
+// (low bit is a flag), offset 4 holds the left link, offset 8 the right link.
+struct ROCNode {
+    unsigned int parentTag;
+    ROCNode* left;
+    ROCNode* right;
+};
+
+// INFERRED: the target is an iterator increment taking a reference to the node pointer
+extern "C" void fn_004c6710(ROCNode** it)
+{
+    ROCNode* node = *it;
+    unsigned int w = node->parentTag;
+
+    if (!(w & 1) &&
+        (((ROCNode*)(w & 0xfffffffe))->parentTag & 0xfffffffe) == (unsigned int)node) {
+        *it = node->right;
+        return;
+    }
+
+    if (node->left != 0) {
+        node = node->left;
+        while (node->right != 0)
+            node = node->right;
+        *it = node;
+        return;
+    }
+
+    ROCNode* par = (ROCNode*)(w & 0xfffffffe);
+    if (node == par->left) {
+        do {
+            *it = par;
+            par = (ROCNode*)(par->parentTag & 0xfffffffe);
+        } while (*it == par->left);
+    }
+    *it = par;
+}
+```
+============================== 16:22:45 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: compact rbtree node; offset 0 holds a tagged parent pointer
+// (low bit is the color), offset 4 the left link, offset 8 the right link.
+struct ROCNode {
+    unsigned int parentTag;
+    ROCNode* left;
+    ROCNode* right;
+};
+
+static inline ROCNode* roc_parent(const ROCNode* n)
+{
+    return (ROCNode*)(n->parentTag & 0xfffffffe);
+}
+
+static inline bool roc_is_header(const ROCNode* p)
+{
+    return !(p->parentTag & 1) && roc_parent(roc_parent(p)) == p;
+}
+
+// INFERRED: iterator decrement taking a reference to the node pointer
+extern "C" void fn_004c6710(ROCNode** it)
+{
+    ROCNode* p = *it;
+    if (roc_is_header(p)) {
+        *it = p->right;
+        return;
+    }
+    if (p->left) {
+        ROCNode* n = p->left;
+        while (n->right)
+            n = n->right;
+        *it = n;
+        return;
+    }
+    ROCNode* y = roc_parent(p);
+    while (*it == y->left) {
+        *it = y;
+        y = roc_parent(y);
+    }
+    *it = y;
+}
+```

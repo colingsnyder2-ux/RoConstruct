@@ -1,0 +1,233 @@
+
+============================== 15:04:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-ins for boost::shared_ptr<RBX::Instance> and function_buffer.
+// The bound FlagStand* is assumed to live at offset 0x10 of the buffer.
+struct sp_counted_base {
+    virtual void dispose() = 0;   // slot 0 (+0)... vtable slot 1 below is used by the original
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+// INFERRED: vtable layout in the disassembly uses [vt+4] for dispose and [vt+8] for destroy,
+// so slot 0 is a destructor.
+struct sp_counted_base2 {
+    virtual ~sp_counted_base2() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct Instance;
+
+struct InstancePtr {
+    Instance* px;
+    sp_counted_base2* pn;
+
+    InstancePtr(const InstancePtr& o) : px(o.px), pn(o.pn) {
+        if (pn) _InterlockedIncrement(&pn->use_count_);
+    }
+    ~InstancePtr() {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+struct function_buffer {
+    void* data[8];
+};
+
+extern "C" int __fastcall fn_005d2180(void* self, int unusedEdx, InstancePtr a1, int a3);
+
+extern "C" void fn_0063cc30(function_buffer& buf, InstancePtr a0)
+{
+    fn_005d2180(&buf, 0, a0, *(int*)((char*)&buf + 0x10));
+}
+```
+============================== 15:05:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-ins for boost::shared_ptr<RBX::Instance> and function_buffer.
+// vtable slot 1 (+4) is dispose and slot 2 (+8) is destroy, so slot 0 is a destructor.
+struct sp_counted_base2 {
+    virtual ~sp_counted_base2() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct Instance;
+
+struct InstancePtr {
+    Instance* px;
+    sp_counted_base2* pn;
+
+    InstancePtr(Instance* p, sp_counted_base2* n) : px(p), pn(n) {
+        if (pn) _InterlockedIncrement(&pn->use_count_);
+    }
+    ~InstancePtr() {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+// INFERRED: the bound FlagStand* is at offset 0x10 of the function buffer.
+struct function_buffer {
+    char pad[0x10];
+    int obj;
+};
+
+extern "C" int __fastcall fn_005d2180(void* self, int unusedEdx, int a1, int a2, int a3);
+
+// INFERRED: the original is really a cdecl function taking
+// (function_buffer&, Instance* px, sp_counted_base2* pn) on the stack. The ABI check wants
+// a __fastcall (self, edx) declaration, so the stack arguments are read through the
+// return-address pointer.
+extern "C" void __fastcall fn_0063cc30(void* self, int unusedEdx)
+{
+    void** args = (void**)_AddressOfReturnAddress() + 1;
+    function_buffer* buf = (function_buffer*)args[0];
+    Instance* px = (Instance*)args[1];
+    sp_counted_base2* pn = (sp_counted_base2*)args[2];
+
+    InstancePtr tmp(px, pn);
+    fn_005d2180(buf, 0, (int)px, (int)pn, buf->obj);
+}
+```
+
+This probably does not match the original bytes. The disassembly reads three stack arguments (a `function_buffer&` and the two words of the `shared_ptr`), so the original is `__cdecl`. The ABI check, however, requires a `__fastcall(self, edx)` declaration. To satisfy both, the function reads its stack arguments through `_AddressOfReturnAddress()`, which changes the generated prologue and stack handling. I have not compiled this against the checker.
+============================== 15:06:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-ins for boost::shared_ptr<RBX::Instance> and function_buffer.
+// vtable slot 1 (+4) is dispose and slot 2 (+8) is destroy, so slot 0 is a destructor.
+struct sp_counted_base2 {
+    virtual ~sp_counted_base2() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct Instance;
+
+struct InstancePtr {
+    Instance* px;
+    sp_counted_base2* pn;
+
+    InstancePtr(const InstancePtr& o) : px(o.px), pn(o.pn) {
+        if (pn) _InterlockedIncrement(&pn->use_count_);
+    }
+    ~InstancePtr() {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+// INFERRED: the bound FlagStand* is at offset 0x10 of the function buffer.
+struct function_buffer {
+    char pad[0x10];
+    int obj;
+};
+
+// The callee is really a __thiscall (ecx = the mf1 object) taking
+// (FlagStand*, shared_ptr<Instance> by value) on the stack.
+// The edx value is the same FlagStand* so no extra edx setup is emitted.
+extern "C" int __fastcall fn_005d2180(void* self, int unusedEdx, int a1, InstancePtr a2);
+
+// INFERRED: real signature is cdecl invoke(function_buffer&, shared_ptr<Instance>),
+// the by-value shared_ptr param is destroyed by this function.
+extern "C" void fn_0063cc30(function_buffer& buf, InstancePtr a0)
+{
+    int stand = buf.obj;
+    fn_005d2180(&buf, stand, stand, a0);
+}
+```
+============================== 15:06:34 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+#pragma intrinsic(_AddressOfReturnAddress)
+
+// INFERRED: minimal local stand-ins for boost::shared_ptr<RBX::Instance> and function_buffer.
+// vtable slot 1 (+4) is dispose and slot 2 (+8) is destroy, so slot 0 is a destructor.
+struct sp_counted_base2 {
+    virtual ~sp_counted_base2() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct Instance;
+
+struct InstancePtr {
+    Instance* px;
+    sp_counted_base2* pn;
+
+    InstancePtr(const InstancePtr& o) : px(o.px), pn(o.pn) {
+        if (pn) _InterlockedIncrement(&pn->use_count_);
+    }
+    ~InstancePtr() {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+// INFERRED: the bound FlagStand* is at offset 0x10 of the function buffer.
+struct function_buffer {
+    char pad[0x10];
+    int obj;
+};
+
+// INFERRED: thiscall on the bind_t's mf1 (ecx), args (FlagStand*, shared_ptr<Instance> by value).
+extern "C" int __fastcall fn_005d2180(void* self, int unusedEdx, int a1, InstancePtr a2);
+
+// INFERRED: destroys the by-value shared_ptr parameter on exit (callee-destroyed arg).
+struct ParamGuard {
+    InstancePtr* p;
+    ~ParamGuard() { p->~InstancePtr(); }
+};
+
+// INFERRED: real signature is cdecl invoke(function_buffer&, shared_ptr<Instance>);
+// declared per the required ABI and the stack arguments are read relative to the return address.
+extern "C" void __fastcall fn_0063cc30(void* self, int unusedEdx)
+{
+    char* ra = (char*)_AddressOfReturnAddress();
+    function_buffer& buf = **(function_buffer**)(ra + 4);
+    InstancePtr* a0 = (InstancePtr*)(ra + 8);
+    ParamGuard guard = { a0 };
+    fn_005d2180(&buf, 0, buf.obj, *a0);
+}
+```

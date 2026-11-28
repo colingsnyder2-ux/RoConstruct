@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/MainLogManagerRecovery.cpp", "checks": [{"addr": "00428d10", "symbol": "??1MainLogManager@@UAE@XZ"}, {"addr": "0042a1c0", "symbol": "??0MainLogManager@@QAE@PBD@Z"}]}]}

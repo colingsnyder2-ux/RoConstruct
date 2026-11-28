@@ -1,0 +1,143 @@
+C++ throw #1; code addresses on stack:
+    008b0cec __TI2?AVruntime_error@std@@+0
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050b96c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0076006e func_00552ff0+1e
+    00640069 ?GetDefaultCharFormat@CXTPControlComboBox@@UAE?AUCHARFORMAT2A@@XZ+119
+    00610069 ??$get@VTextureId@RBX@@@Value@Reflection@RBX@@QBE?AVTextureId@2@XZ+c9
+    0064005f ?GetDefaultCharFormat@CXTPControlComboBox@@UAE?AUCHARFORMAT2A@@XZ+10f
+    00760065 func_00552ff0+15
+    0057005c ?createVertexData@GeometryBuilder@Ogre@@QAEPAVVertexData@2@PBMI000@Z+6c
+    004e0049 ??0Matrix4@G3D@@QAE@ABVCoordinateFrame@1@@Z+19
+    004f0044 ??0VertexAndPixelShader@G3D@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2+8a4
+    00530057 ??0Kernel@RBX@@QAE@PAVIStage@1@@Z+47
+C++ throw #2; code addresses on stack:
+    008b0cec __TI2?AVruntime_error@std@@+0
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050b96c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008b0cec __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    008b0cec __TI2?AVruntime_error@std@@+0
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050b96c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050ac23 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    008b0cec __TI2?AVruntime_error@std@@+0
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050b96c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008b0cec __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    008b0cec __TI2?AVruntime_error@std@@+0
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050b96c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008b0cec __TI2?AVruntime_error@std@@+0
+    0050ac23 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x15d09fc']
+C++ throw #6; code addresses on stack:
+    00536b50 ?handleDebugAssert@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+30
+    00536b50 ?handleDebugAssert@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+30
+    0073e76b func_00428050+5b
+    00536b50 ?handleDebugAssert@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+30
+    007c1c2a __ehhandler$?func_00428050@MainLogManager@@QAE?AUString@@PBD@Z+0
+    0073f293 func_0045cbf0+483
+    0085576c ??_C@_03NDPGKLDF@gfx?$AA@+0
+    007a22b8 __ehhandler$?singleton@?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3Q+0
+    0073f27e func_0045cbf0+46e
+    00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+    00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+    00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+    007c1dc5 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+C++ throw #7; code addresses on stack:
+C++ throw #8; code addresses on stack:
+exception c0000005 at 00536c5f ?handleG3DFailure@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$alloc+8f (tid 39680, main 39680)
+fault rva 00136c5f
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxDonorFree.exe access 4 addr 00000000
+eax 0384782c ecx 001abcdc edx 00030000 esp 001abcd0 ebp 00000001
+seh chain (teb32 3be000):
+   rec 001abcdc next 001abda4 handler 007b7c99 __ehhandler$?validateWorkspaceSiteUrl@@YAJPB_W@Z+0
+   rec 001abda4 next 001abdcc handler 007aae63 __ehhandler$?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+0
+   rec 001abdcc next 001abde8 handler 007aafde __ehhandler$??1Win32Window@G3D@@UAE@XZ+0
+   rec 001abde8 next 001abed0 handler 007ac55b __ehhandler$?sub_005ad6d0@RBX@@YAXAAV?$auto_ptr@V?$vector@VValue@Reflection@RBX@@V?$alloca+0
+   rec 001abed0 next 001abf68 handler 007c1e02 __ehhandler$?initialize@CRobloxWndNative@@QAEXHH@Z+0
+   rec 001abf68 next 001abfd8 handler 6cd1dbcd __tls_end+6c206bcc
+   rec 001abfd8 next 001ac0fc handler 6cd2cf5e __tls_end+6c215f5d
+   rec 001ac0fc next 001ad1a8 handler 772ea2b0 __tls_end+767d32af
+   rec 001ad1a8 next 001ad258 handler 007c1dc5 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+   rec 001ad258 next 001ad2fc handler 007c1760 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+   rec 001ad2fc next 001ad3a4 handler 6cf8b11a __tls_end+6c474119
+   rec 001ad3a4 next 001ad40c handler 6cf8912d __tls_end+6c47212c
+   rec 001ad40c next 001ad530 handler 6cf8b1c1 __tls_end+6c4741c0
+   rec 001ad530 next 001ad5a0 handler 7574cf10 __tls_end+74c35f0f
+   rec 001ad5a0 next 001ad608 handler 7574cf10 __tls_end+74c35f0f
+   rec 001ad608 next 001adad8 handler 772aa660 __tls_end+7679365f
+   rec 001adad8 next 001adc6c handler 6cf818c2 __tls_end+6c46a8c1
+   rec 001adc6c next 001adcf4 handler 6cf8b11a __tls_end+6c474119
+   rec 001adcf4 next 001add5c handler 6cf8912d __tls_end+6c47212c
+   rec 001add5c next 001ade80 handler 6cf8b1c1 __tls_end+6c4741c0
+   rec 001ade80 next 001adef0 handler 7574cf10 __tls_end+74c35f0f
+   rec 001adef0 next 001adf58 handler 7574cf10 __tls_end+74c35f0f
+   rec 001adf58 next 001ae428 handler 772aa660 __tls_end+7679365f
+   rec 001ae428 next 001ae60c handler 6cf818c2 __tls_end+6c46a8c1
+  stack 007b7c99 __ehhandler$?validateWorkspaceSiteUrl@@YAJPB_W@Z+0
+  stack 004ff250 ?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+3a0
+  stack 0080dc24 ??_C@_0BB@LKLPJDOK@pixelFormat?5?$CB?$DN?50?$AA@+0
+  stack 0080dae8 ??_C@_0BL@JJILKLGJ@?4?2glg3dcpp?2Win32Window?4cpp?$AA@+0
+  stack 007aae63 __ehhandler$?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+0
+  stack 005003da ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@PAUHWND__@@@Z+fa
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 007aafde __ehhandler$??1Win32Window@G3D@@UAE@XZ+0
+  stack 00500463 ?create@Win32Window@G3D@@SAPAV12@ABVSettings@GWindow@2@PAUHWND__@@@Z+43
+  stack 007ac55b __ehhandler$?sub_005ad6d0@RBX@@YAXAAV?$auto_ptr@V?$vector@VValue@Reflection@RBX@@V?$alloca+0
+  stack 0073f53b func_0045d280+9b
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 007c1e02 __ehhandler$?initialize@CRobloxWndNative@@QAEXHH@Z+0
+  stack 0053439c ?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ+17c
+  stack 00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+  stack 0073f6fa func_0045d4c0+1a
+  stack 0073f456 __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+6c
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 008e332c __CT??_R0PAVCObject@@@84+e20c
+  stack 008e331c __CT??_R0PAVCObject@@@84+e1fc
+  stack 0073f3ea __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+  stack 008e332c __CT??_R0PAVCObject@@@84+e20c
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 008e331c __CT??_R0PAVCObject@@@84+e1fc
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 008e3340 __CT??_R0PAVCObject@@@84+e220
+  stack 007c1dc5 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+  stack 007c1dc5 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+  stack 00500050 ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+260
+  stack 00500050 ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+260
+  stack 00505050 ?onMouseHover@GameTool@RBX@@EAEXABVUIEvent@2@@Z+60
+  stack 00500050 ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+260
+  stack 00500050 ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+260
+  stack 00505050 ?onMouseHover@GameTool@RBX@@EAEXABVUIEvent@2@@Z+60
+  stack 00550260 ?lua_tocfunction@@YAP6AHPAUlua_State@@@Z0H@Z+10
+  stack 00536b50 ?handleDebugAssert@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+30
+  stack 00536b50 ?handleDebugAssert@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+30
+  stack 0073e76b func_00428050+5b
+  stack 00536b50 ?handleDebugAssert@MainLogManager@@CA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+30
+  stack 007c1c2a __ehhandler$?func_00428050@MainLogManager@@QAE?AUString@@PBD@Z+0
+  stack 0073f293 func_0045cbf0+483
+  stack 0085576c ??_C@_03NDPGKLDF@gfx?$AA@+0
+  stack 007a22b8 __ehhandler$?singleton@?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3Q+0
+  stack 0073f27e func_0045cbf0+46e
+  stack 00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+  stack 00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+  stack 00450df4 ??0?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@QAE@ABV012@@Z+64
+  stack 007c1dc5 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+  stack 0073915f ?createRenderer@CRobloxWnd@@QAEXHH@Z+2f
+  stack 007392be ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+6e
+  stack 00739250 ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+  stack 007c1760 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+Closed 2 Internet Explorer process(es)

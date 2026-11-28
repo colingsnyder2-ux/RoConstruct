@@ -1,0 +1,199 @@
+Closed 2 Internet Explorer process(es)
+image base 00400000 (delta +0)
+armed import breakpoint _invalid_parameter_noinfo 0x7396ccc9
+armed import breakpoint _purecall 0x739719d7
+armed import breakpoint abort 0x7397256b
+armed import breakpoint _invoke_watson 0x7396cb33
+armed import breakpoint _crt_debugger_hook 0x73971661
+armed import breakpoint _amsg_exit 0x73922157
+armed entry breakpoint
+C++ throw #1 (type .?AVruntime_error@std@@ text: singleton NetworkSettings already exists, thread 33680 main); code addresses on stack:
+    0047d537 ??0?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@IAE@XZ+e7
+    0073676e ??0?$CArray@PAVCXTPPropertyGridVerb@@PAV1@@@QAE@XZ+1e
+    0088cfc8 __ehhandler$??0S@@QAE@XZ+0
+    0047d5d5 ??0NetworkSettings@RBX@@QAE@XZ+25
+    0088cff0 __ehhandler$??0S@@QAE@XZ+0
+    00474599 func_0049e810+49
+    0088463b __ehhandler$?makeResult@@YA?AUResult@@XZ+0
+    0047477a func_0049ea80+2a
+    00884669 __ehhandler$?get@InsertTexture@@QAE?AUResult@@XZ+0
+    00420b1f func_00420190+af
+    008861c1 __ehhandler$?floorPartFromRay@HumanoidState@HUMAN@RBX@@QAE?AV?$shared_ptr@VPartInstance@RB+0
+    004d6fd9 func_0055a470+19
+    004d8155 ?readChild@Instance@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z+65
+    00883f18 __ehhandler$?update@Timer@@QAEXPBUProvider@@PAU2@@Z+0
+C++ throw #2 (type .PAVCOleException@@, thread 33680 main); code addresses on stack:
+    00412d3a func_0040f050+2a
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    006f5ccc ?OnSizeParent@CXTPDockingPane@@MAEXPAVCWnd@@VCRect@@PAX@Z+8c
+    0070ebd2 ?OnSizeParent@CXTPDockingPaneTabbedContainer@@MAEXPAVCWnd@@VCRect@@PAX@Z+1a2
+    0070e27c ?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+34c
+    008ac608 __ehhandler$?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+0
+    006ffd72 ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z+e2
+    00702783 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+33
+    00702750 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+0
+    00786bf2 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@IIJ@Z+42
+    0076e904 ?OnWndMsg@CXTPStatusBar@@MAEHIIJPAJ@Z+34
+    00703a8b ?OnWndMsg@CXTPDockingPaneManager@@MAEHIIJPAJ@Z+5b
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+C++ throw #3 (type .PAVCOleException@@, thread 33680 main); code addresses on stack:
+    00412d3a func_0040f050+2a
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    006f5ccc ?OnSizeParent@CXTPDockingPane@@MAEXPAVCWnd@@VCRect@@PAX@Z+8c
+    0070ebd2 ?OnSizeParent@CXTPDockingPaneTabbedContainer@@MAEXPAVCWnd@@VCRect@@PAX@Z+1a2
+    0070e27c ?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+34c
+    008ac608 __ehhandler$?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+0
+    006ffd72 ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z+e2
+    00702783 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+33
+    00702750 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+0
+    00786bf2 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@IIJ@Z+42
+    0076e904 ?OnWndMsg@CXTPStatusBar@@MAEHIIJPAJ@Z+34
+    00703a8b ?OnWndMsg@CXTPDockingPaneManager@@MAEHIIJPAJ@Z+5b
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+C++ throw #4 (type .PAVCOleException@@ text: glGetTexLevelParameteriv, thread 33680 main); code addresses on stack:
+    0055005c ??$push_impl@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@@?$chain_base@+10c
+    004c0110 ??0DepthBlur@Render@RBX@@QAE@XZ+40
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    007127c0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+    006f5ccc ?OnSizeParent@CXTPDockingPane@@MAEXPAVCWnd@@VCRect@@PAX@Z+8c
+    0070ebd2 ?OnSizeParent@CXTPDockingPaneTabbedContainer@@MAEXPAVCWnd@@VCRect@@PAX@Z+1a2
+    0070e27c ?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+34c
+    008ac608 __ehhandler$?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+0
+    006ffd72 ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z+e2
+    00702783 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+33
+    00702750 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+0
+    00786bf2 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@IIJ@Z+42
+    0076e904 ?OnWndMsg@CXTPStatusBar@@MAEHIIJPAJ@Z+34
+    00703a8b ?OnWndMsg@CXTPDockingPaneManager@@MAEHIIJPAJ@Z+5b
+C++ throw #5 (type .PAVCOleException@@, thread 33680 main); code addresses on stack:
+    0055005c ??$push_impl@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@@?$chain_base@+10c
+    004c0110 ??0DepthBlur@Render@RBX@@QAE@XZ+40
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    007127c0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+    006f5ccc ?OnSizeParent@CXTPDockingPane@@MAEXPAVCWnd@@VCRect@@PAX@Z+8c
+    0070ebd2 ?OnSizeParent@CXTPDockingPaneTabbedContainer@@MAEXPAVCWnd@@VCRect@@PAX@Z+1a2
+    0070e27c ?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+34c
+    008ac608 __ehhandler$?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+0
+    006ffd72 ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z+e2
+    00702783 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+33
+    00702750 ?OnSizeParent@CXTPDockingPaneManager@@IAEJIJ@Z+0
+    00786bf2 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@IIJ@Z+42
+    0076e904 ?OnWndMsg@CXTPStatusBar@@MAEHIIJPAJ@Z+34
+    00703a8b ?OnWndMsg@CXTPDockingPaneManager@@MAEHIIJPAJ@Z+5b
+C++ throw #6 (type .PAVCOleException@@ text: eQuadric, thread 33680 main); code addresses on stack:
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    00412d3a func_0040f050+2a
+    00412d3a func_0040f050+2a
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006f5ccc ?OnSizeParent@CXTPDockingPane@@MAEXPAVCWnd@@VCRect@@PAX@Z+8c
+    0070ebd2 ?OnSizeParent@CXTPDockingPaneTabbedContainer@@MAEXPAVCWnd@@VCRect@@PAX@Z+1a2
+    0070e27c ?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+34c
+    008ac608 __ehhandler$?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+0
+    006ffd72 ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z+e2
+C++ throw #7 (type .PAVCOleException@@, thread 33680 main); code addresses on stack:
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    00412d3a func_0040f050+2a
+    00412d3a func_0040f050+2a
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    005b195e ?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z+3de
+    006b144e ??$?0P8SpawnLocation@RBX@@BE?AVBrickColor@1@XZP801@AEXV21@@Z@?$PropDescriptor@VSpawnLocati+9e
+    006f5ccc ?OnSizeParent@CXTPDockingPane@@MAEXPAVCWnd@@VCRect@@PAX@Z+8c
+    0070ebd2 ?OnSizeParent@CXTPDockingPaneTabbedContainer@@MAEXPAVCWnd@@VCRect@@PAX@Z+1a2
+    0070e27c ?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+34c
+    008ac608 __ehhandler$?OnSizeParent@CXTPDockingPaneSplitterContainer@@UAEXPAVCWnd@@VCRect@@PAX@Z+0
+    006ffd72 ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z+e2
+POSTCMD to ['0x412d3a']
+thread 33680 (main) eip 74b711dc win32u.dll esp 001af4c4
+     main stack mod 7694efc2 user32.dll
+     main stack mod 6ce36f70 mfc90.dll
+     main stack mod 768c8fe0 user32.dll
+     main stack mod 6cc29166 mfc90.dll
+     main stack mod 768c8fe0 user32.dll
+     main stack mod 6cc6a841 mfc90.dll
+     main stack mod 6cc2eb6c mfc90.dll
+     main stack mod 6cc47a76 mfc90.dll
+     main stack mod 6cdf2a55 mfc90.dll
+     main stack mod 6ce2af60 mfc90.dll
+     main stack mod 6cbd8f2c mfc90.dll
+     main stack mod 6cbd8fa0 mfc90.dll
+     main stack mod 76f79780 ntdll.dll
+     main stack mod 01e30dae rgmain.dll
+     main stack mod 6ce2af60 mfc90.dll
+     main stack mod 6cbd8de4 mfc90.dll
+     main stack mod 6cbd8f2c mfc90.dll
+     main stack mod 6cbd8fa0 mfc90.dll
+     main stack mod 6ce32288 mfc90.dll
+     main stack mod 6ce3226c mfc90.dll
+     main stack mod 6ce32288 mfc90.dll
+     main stack mod 6cc59693 mfc90.dll
+     main stack mod 6cc59875 mfc90.dll
+     main stack mod 6cc316b7 mfc90.dll
+     main stack 00412d3a func_0040f050+2a
+     main stack 00412d3a func_0040f050+2a
+     main stack 00442b85 ?handleError@@YAXXZ+115
+     main stack 00532f36 ?scriptShouldRun@Backpack@RBX@@EAEPAVIScriptOwner@2@PAVScript@2@@Z+a6
+     main stack 00888a0b __ehhandler$?handleError@@YAXXZ+0
+     main stack 00412d3a func_0040f050+2a
+     main stack 007127c0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+     main stack 004a182c _fn_004e6740+3c
+     main stack 00412d3a func_0040f050+2a
+     main stack 004a182c _fn_004e6740+3c
+     main stack 005818a4 ?turn@Rocket@RBX@@AAE?AVVector3@G3D@@PAVBody@2@ABV34@@Z+a4
+     main stack 004a182c _fn_004e6740+3c
+     main stack 004a182c _fn_004e6740+3c
+     main stack 006d327b ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+11b
+thread 47896 eip 76f3a1cc ntdll.dll esp 0186fdb4
+thread 32480 eip 76f3a1cc ntdll.dll esp 019afdb4
+thread 46608 eip 76f3a1cc ntdll.dll esp 01aefdb4
+thread 26840 eip 76f3a1cc ntdll.dll esp 0437fdb4
+thread 47436 eip 76f3890c ntdll.dll esp 0595f964
+thread 40344 eip 76f3837c ntdll.dll esp 05d9fd28
+thread 27684 eip 76f3890c ntdll.dll esp 0665fdc0
+thread 46216 eip 76f3a1cc ntdll.dll esp 0685fdb4
+thread 26852 eip 76f3890c ntdll.dll esp 0d0efc2c
+thread 31040 eip 76f3a1cc ntdll.dll esp 0d1efdb4
+thread 24484 eip 76f3a1cc ntdll.dll esp 0d2efdb4
+thread 25508 eip 76f3869c ntdll.dll esp 0d5efc34
+thread 34992 eip 76f3837c ntdll.dll esp 0d9cfe48
+thread 9864 eip 76f3837c ntdll.dll esp 0da5fe48
+thread 36020 eip 76f3890c ntdll.dll esp 0daefd20
+thread 21952 eip 74b75fdc win32u.dll esp 0dc2fdb4
+thread 47680 eip 76f3a1cc ntdll.dll esp 0e43fdb4
+thread 32444 eip 76f3837c ntdll.dll esp 03c6fea0
+thread 47008 eip 76f3890c ntdll.dll esp 03dbfc70
+thread 34576 eip 76f3a1cc ntdll.dll esp 03f9fdb4
+thread 43776 eip 74b711dc win32u.dll esp 0fd3fefc
+thread 15672 eip 76f3837c ntdll.dll esp 060ff700
+thread 35656 eip 76f3890c ntdll.dll esp 07a9feac
+thread 23640 eip 76f3869c ntdll.dll esp 07bdfec4
+thread 2340 eip 76f3837c ntdll.dll esp 07d1fd28
+thread 39360 eip 76f3837c ntdll.dll esp 07e5fcd4
+thread 25528 eip 76f3890c ntdll.dll esp 06b5fcb0
+windows:
+  117175e vis=0 class=OleDdeWndClass title='DDE Server Window'
+  3d2c54 vis=0 class=ListBox title=''
+  d00ebc vis=0 class=ATL:00CEBB10 title=''
+  20a00fa vis=0 class=ListBox title=''
+  7a2d3c vis=0 class=ATL:00CD9050 title=''
+  2110f00 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  cb012a vis=0 class=VSyncHelper-0D868690-3c8a59517c title=''
+  a50d58 vis=0 class=VSyncHelper-0D868AB0-3c8a5aa273 title=''
+  991148 vis=0 class=tooltips_class32 title=''
+  942cce vis=0 class=ListBox title=''
+  861a0e vis=0 class=ListBox title=''
+  532f36 vis=1 class=#32770 title=''
+  412d3a vis=1 class=Afx:00400000:0:00000000:00000000:41BC020D title='Roblox - [Place1]'
+  98160e vis=1 class=Internet Explorer_Hidden title=''
+  1011730 vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  27c036c vis=0 class=IME title='Default IME'
+no crash within time; terminating

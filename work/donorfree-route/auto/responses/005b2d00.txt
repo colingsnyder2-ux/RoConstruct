@@ -1,0 +1,524 @@
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-opus-5-5
+
+============================== 21:20:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// vtordisp-free adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for a
+// secondary base with a virtual destructor located at offset 196 of
+// FactoryProduct<Hat,Accoutrement,&sHat>. The minimal class layout below makes the
+// compiler emit that thunk through an explicit instantiation.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+class Accoutrement {
+public:
+    virtual ~Accoutrement() {}
+    // INFERRED: pad so that Hat is 196 bytes (vptr + 192)
+    char pad[192];
+};
+
+class Hat : public Accoutrement {
+public:
+    virtual ~Hat() {}
+};
+
+// INFERRED: secondary polymorphic base placed after Hat at offset 196
+class IFactoryBase {
+public:
+    virtual ~IFactoryBase() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class FactoryProduct : public T, public IFactoryBase {
+public:
+    virtual ~FactoryProduct() {}
+};
+
+const char* const sHat = "Hat";
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:21:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for a
+// secondary base with a virtual destructor located at offset 196 of
+// FactoryProduct<Hat,Accoutrement,&sHat>. The mangled name has 'O' (protected virtual
+// thunk), so the FactoryProduct destructor is protected. The layout below is a
+// minimal guess that makes the compiler emit that thunk via an explicit instantiation.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+class Accoutrement {
+public:
+    virtual ~Accoutrement() {}
+    // INFERRED: pad so that Hat is 196 bytes (vptr + 192)
+    char pad[192];
+};
+
+class Hat : public Accoutrement {
+public:
+    virtual ~Hat() {}
+};
+
+// INFERRED: secondary polymorphic base placed after Hat at offset 196
+class IFactoryBase {
+public:
+    virtual ~IFactoryBase() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class FactoryProduct : public T, public IFactoryBase {
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+const char* const sHat = "Hat";
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:21:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for a
+// secondary base with a virtual destructor located at offset 196 of
+// FactoryProduct<Hat,Accoutrement,&sHat>. The layout below is a minimal guess.
+// The thunk lives in the secondary vftable, which is emitted by the constructor,
+// so the class gets a user-declared constructor that the explicit instantiation
+// also instantiates.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+class Accoutrement {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+    // INFERRED: pad so that the secondary base starts at offset 196 (vptr + 192)
+    char pad[192];
+};
+
+class Hat : public Accoutrement {
+public:
+    Hat() {}
+    virtual ~Hat() {}
+};
+
+// INFERRED: secondary polymorphic base placed after Hat at offset 196
+class IFactoryBase {
+public:
+    IFactoryBase() {}
+    virtual ~IFactoryBase() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class FactoryProduct : public T, public IFactoryBase {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+const char* const sHat = "Hat";
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+
+I can't confirm this version produces the original bytes. The thunk is `sub ecx, 0xc4` followed by `jmp`. That is 11 bytes, and the original disassembly has the same shape. The earlier draft had no user-declared constructor, so the compiler may never have emitted the secondary vftable that holds this thunk. This draft adds explicit constructors so the explicit instantiation emits it. Whether the emitted thunk now has the right symbol name and layout is a guess, since no class headers were available.
+============================== 21:22:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for a
+// secondary base with a virtual destructor located at offset 196 of
+// FactoryProduct<Hat,Accoutrement,&sHat>. The layout below is a minimal guess.
+// The thunk lives in the secondary vftable, which is emitted by the constructor,
+// so the class gets a user-declared constructor that the explicit instantiation
+// also instantiates.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+class Accoutrement {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+    // INFERRED: pad so that the secondary base starts at offset 196 (vptr + 192)
+    char pad[192];
+};
+
+class Hat : public Accoutrement {
+public:
+    Hat() {}
+    virtual ~Hat() {}
+};
+
+// INFERRED: secondary polymorphic base placed after Hat at offset 196
+class IFactoryBase {
+public:
+    IFactoryBase() {}
+    virtual ~IFactoryBase() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class FactoryProduct : public T, public IFactoryBase {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+const char* const sHat = "Hat";
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:22:26 api:claude-opus-5-5
+The previous draft's diff already reports the thunk as IDENTICAL with relocations masked, so I've resubmitted the same source unchanged. I couldn't find a code-level cause for the 0.0% score. My guess is that it comes from the scoring side: the extra compiler-generated functions this file emits, or the relocated `jmp` target to the real vector-deleting destructor at 0x5b2ea0. That guess is unconfirmed.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for a
+// secondary base with a virtual destructor located at offset 196 of
+// FactoryProduct<Hat,Accoutrement,&sHat>. The layout below is a minimal guess.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+class Accoutrement {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+    // INFERRED: pad so that the secondary base starts at offset 196 (vptr + 192)
+    char pad[192];
+};
+
+class Hat : public Accoutrement {
+public:
+    Hat() {}
+    virtual ~Hat() {}
+};
+
+// INFERRED: secondary polymorphic base placed after Hat at offset 196
+class IFactoryBase {
+public:
+    IFactoryBase() {}
+    virtual ~IFactoryBase() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class FactoryProduct : public T, public IFactoryBase {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+const char* const sHat = "Hat";
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 17:51:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk: `sub ecx,0xc4` followed by
+// `jmp` to the real vector deleting destructor of FactoryProduct<Hat,...>.
+// This source recreates the situation in which the compiler emits it:
+//   - Accoutrement has two polymorphic bases, the secondary one at offset 0xc4.
+//   - FactoryProduct<Hat, Accoutrement, sHat> derives from Accoutrement and
+//     has a protected virtual destructor.
+//   - The secondary base's destructor slot in the FactoryProduct vtable
+//     therefore points at the `vector deleting destructor'`adjustor{196}' thunk.
+
+namespace RBX {
+
+class Hat;
+
+extern const char* const sHat;
+
+// INFERRED: primary polymorphic base, 0xc4 bytes total (vptr plus 0xc0 bytes).
+class AccoutrementPrimaryBase {
+public:
+    virtual ~AccoutrementPrimaryBase() {}
+    char pad[0xc0];
+};
+
+// INFERRED: secondary polymorphic base, placed at offset 0xc4.
+class AccoutrementSecondaryBase {
+public:
+    virtual ~AccoutrementSecondaryBase() {}
+};
+
+class Accoutrement : public AccoutrementPrimaryBase, public AccoutrementSecondaryBase {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+// INFERRED: FactoryProduct template shape from the mangled name.
+template<class Product, class Base, const char* const& Name>
+class FactoryProduct : public Base {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor thunk.
+template class FactoryProduct<Hat, Accoutrement, sHat>;
+
+} // namespace RBX
+```
+
+============================== 17:51:56 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is a compiler-generated adjustor thunk (`sub ecx,0xc4; jmp`)
+// to the vector deleting destructor of FactoryProduct<Hat, Accoutrement, sHat>.
+// It cannot be written directly. Explicitly instantiating the real template from
+// the real headers makes the compiler emit the vtable and the adjustor{196} thunk.
+// INFERRED: header paths for Hat and FactoryProduct are guesses from the build hints.
+
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Hat.h"
+#include "creatable-n-params/util/Object.h"
+
+template class RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, &RBX::sHat>;
+```
+
+============================== 17:52:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk: `sub ecx,0xc4` followed by
+// `jmp` to the real vector deleting destructor.
+// Plain C++ cannot write that thunk directly. This source instead recreates the
+// situation in which the compiler emits it:
+//   - Accoutrement has two polymorphic bases.
+//   - The secondary base sits at offset 0xc4.
+//   - That base's virtual-destructor slot in the Accoutrement vtable therefore
+//     points at the `vector deleting destructor'`adjustor{196}' thunk.
+// The real base class names and members are unknown and are guesses.
+// INFERRED: the previous attempt included v8datamodel/Hat.h, which does not exist
+// under native-headers, so this version uses no includes.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 0xc4 bytes total (vptr plus 0xc0 bytes).
+class AccoutrementPrimaryBase {
+public:
+    virtual ~AccoutrementPrimaryBase() {}
+    char pad[0xc0];
+};
+
+// INFERRED: secondary polymorphic base, placed at offset 0xc4.
+class AccoutrementSecondaryBase {
+public:
+    virtual ~AccoutrementSecondaryBase() {}
+};
+
+class Accoutrement : public AccoutrementPrimaryBase, public AccoutrementSecondaryBase {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+// Out-of-line definitions force the vtable to be emitted, and the thunk with it.
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+} // namespace RBX
+```
+
+============================== 18:14:10 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the
+// secondary base with a virtual destructor at offset 196.
+// The layout below is a minimal guess.
+
+class Local_005b2d00_Primary {
+public:
+    Local_005b2d00_Primary() {}
+    virtual ~Local_005b2d00_Primary() {}
+    // INFERRED: pad so the secondary base starts at offset 196 (vptr + 192)
+    char pad[192];
+};
+
+class Local_005b2d00_Secondary {
+public:
+    Local_005b2d00_Secondary() {}
+    virtual ~Local_005b2d00_Secondary() {}
+};
+
+namespace RBX {
+
+class Hat;
+
+class Accoutrement : public Local_005b2d00_Primary, public Local_005b2d00_Secondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+extern const char* const sHat;
+
+// INFERRED: minimal FactoryProduct shape with a protected virtual destructor
+template<class T, class Base, const char* const* Name>
+class FactoryProduct : public Base {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+
+============================== 18:14:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary base at
+// offset 196 of the FactoryProduct<Hat, Accoutrement, &sHat> instantiation.
+// Explicitly instantiating the real template from the native headers makes the
+// compiler emit the vtable, the vector deleting destructor and this thunk.
+// INFERRED: header locations were taken from the compiler's hint and from the
+// usual naming; Hat.h is assumed to declare RBX::Hat and sHat.
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Hat.h"
+#include "creatable-n-params/util/Object.h"
+
+namespace RBX {
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+
+============================== 18:14:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary base at
+// offset 196 of the FactoryProduct<Hat, Accoutrement, &sHat> instantiation.
+// Explicitly instantiating the real template makes the compiler emit the
+// vtable, the vector deleting destructor and this thunk.
+// INFERRED: v8datamodel/Hat.h does not exist; I assumed RBX::Hat, sHat and
+// the FactoryProduct template are reachable through Accoutrement.h, as in
+// the twin draft that only includes that header.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+
+============================== 18:26:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) in the vtable of
+// RBX::FactoryProduct<Hat,Accoutrement,&sHat>, a secondary polymorphic base
+// of RBX::Hat at offset 196. The real header defines the classes, so no
+// layout is redefined here. Emitting Hat's vtable and destructors from this
+// translation unit generates the thunk.
+// INFERRED: Creatable<T>::operator new/delete may be private, so the object
+// is constructed on the stack instead of with a new expression.
+
+#include "v8datamodel/Hat.h"
+
+namespace RBX {
+
+// INFERRED: forces instantiation of the class's vtable and destructors
+void Local_005b2d00_Instantiate()
+{
+    Hat h;
+}
+
+} // namespace RBX
+```
+
+============================== 18:26:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) in the vtable of
+// RBX::FactoryProduct<Hat,Accoutrement,&sHat>, a secondary base of RBX::Hat
+// at offset 196. Defining Hat's virtual destructor out of line makes the
+// compiler emit the vtable and the thunk.
+// INFERRED: v8datamodel/Hat.h does not exist, so Hat is assumed to be declared
+// in Accoutrement.h (the header the byte-exact twin used), with its destructor
+// declared there.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:26:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) in the vtable of
+// RBX::FactoryProduct<Hat,Accoutrement,&sHat>.
+// INFERRED: Hat's destructor is implicit, so it cannot be defined out of line
+// (C2600). Explicitly instantiating the FactoryProduct template makes the
+// compiler emit its virtual destructor and the adjustor thunk instead.
+// INFERRED: Hat, Accoutrement, FactoryProduct and sHat are all declared in
+// Accoutrement.h (the header the byte-exact twin used).
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```

@@ -1,0 +1,88 @@
+
+============================== 16:19:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no MemoryManager header was given, so a minimal local declaration of G3D::MemoryManager is used.
+// INFERRED: the callee ??3@YAXPAX@Z is ::operator delete(void*), so free() just forwards to it.
+#include <new>
+
+namespace G3D {
+
+class MemoryManager {
+public:
+    virtual void free(void* ptr);
+};
+
+void MemoryManager::free(void* ptr) {
+    ::operator delete(ptr);
+}
+
+}
+```
+============================== 16:19:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no MemoryManager header was given, so a local declaration of G3D::MemoryManager is used.
+// INFERRED: the callee ??3@YAXPAX@Z is ::operator delete(void*), so free() just forwards to it.
+#include <new>
+#include <stddef.h>
+
+namespace G3D {
+
+class MemoryManager {
+protected:
+    MemoryManager();
+public:
+    virtual ~MemoryManager() {}
+    virtual void* alloc(size_t s);
+    virtual void free(void* ptr);
+    virtual bool isThreadSafe() const;
+};
+
+void MemoryManager::free(void* ptr) {
+    ::operator delete(ptr);
+}
+
+}
+```
+
+I could not confirm this matches the original bytes. The earlier draft was already a member `free` that forwards to `::operator delete`, so I could not tell why it scored 0.0%. The one change is a fuller `G3D::MemoryManager` class declaration. The symbol should still mangle to `?free@MemoryManager@G3D@@UAEXPAX@Z`.
+============================== 16:19:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no MemoryManager header was given, so a minimal local declaration of G3D::MemoryManager is used.
+// INFERRED: the callee ??3@YAXPAX@Z is ::operator delete(void*), so free() just forwards to it.
+#include <new>
+#include <stddef.h>
+
+namespace G3D {
+
+class MemoryManager {
+public:
+    virtual void* alloc(size_t s);
+    virtual void free(void* ptr);
+};
+
+void MemoryManager::free(void* ptr) {
+    ::operator delete(ptr);
+}
+
+}
+```
+
+I have not compiled this or compared its bytes. The previous draft's mismatch was never explained. I simplified the class, dropping the protected constructor, virtual destructor and `isThreadSafe`. Those extras were my best guess at what interfered. The `free` body, the `::operator delete(ptr)` call, and the mangled name `?free@MemoryManager@G3D@@UAEXPAX@Z` are unchanged.
+============================== 16:20:08 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is unnamed (func_00401110), so it is defined as fn_00401110 with C linkage.
+// INFERRED: in the vendor source this is G3D::MemoryManager::free(void*). It is a thiscall member
+// that never uses `this`, which is why the code reads its only argument from [esp+4] and ends
+// with ret 4. A __stdcall function with one argument produces the same code.
+// INFERRED: the callee ??3@YAXPAX@Z is ::operator delete(void*).
+#include <new>
+#include <stddef.h>
+
+extern "C" void __stdcall fn_00401110(void* ptr) {
+    ::operator delete(ptr);
+}
+```

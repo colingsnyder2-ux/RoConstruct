@@ -1,0 +1,42 @@
+C++ throw #1; code addresses on stack:
+    005e727c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e ??0CXTPRibbonScrollableBar@@QAE@XZ+e
+    00640069 ??0Events@Metadata@Reflection@RBX@@QAE@XZ+19
+    00610069 ?MoveRelative@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDV12@@Z+c9
+    0064005f ??0Events@Metadata@Reflection@RBX@@QAE@XZ+f
+    00760065 ??0CXTPRibbonScrollableBar@@QAE@XZ+5
+    0057005c ??$addItem@VEnumItem@@@CPropGrid@@QAEXPAVEnumItem@@@Z+cc
+    004e0049 ??0?$_Tree@V?$_Tset_traits@VContentId@RBX@@U?$less@VContentId@RBX@@@std@@V?$allocator@VCon+69
+    004f0044 ??$doDeclare@$1?sRenderSettings@@3PADA@Name@RBX@@CAABV01@XZ+14
+    00530057 ??$for_each@V?$_Iterator@$00@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@i+7
+C++ throw #2; code addresses on stack:
+    0049fe78 func_00721440+18
+    0049ff94 func_007215d0+44
+    0047f88e ?SetIcon@CXTPImageManager@@QAEHVCXTPImageManagerIconHandle@@IVCSize@@W4XTPImageState@@@Z+1de
+    00818142 __ehhandler$?SetIcon@CXTPImageManager@@QAEHVCXTPImageManagerIconHandle@@IVCSize@@W4XTPImag+0
+    0073f082 ?SetIcons@CXTPImageManager@@QAEHAAVCImageList@@PAIHVCSize@@W4XTPImageState@@@Z+142
+    005d5075 ?generateOrthonormalBasis@Vector3@G3D@@SAXAAV12@00_N@Z+25
+    0081692e __ehhandler$?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ+0
+    00493791 ??0CXTPTabClientWnd@@QAE@XZ+1e1
+    0081a8e4 __ehhandler$??0CXTPTabClientWnd@@QAE@XZ+0
+    00569727 ??0CMainFrame@@QAE@XZ+a7
+    00829360 __ehhandler$??0CMainFrame@@QAE@XZ+0
+    004e655c ?initializeFramework@CRobloxApp@@QAEH_N@Z+7c
+    008228ea __ehhandler$?initializeFramework@CRobloxApp@@QAEH_N@Z+0
+    007a45c5 ?InitInstance@CRobloxApp@@UAEHXZ+425
+C++ throw #3; code addresses on stack:
+    0049fe78 func_00721440+18
+    0049ff94 func_007215d0+44
+    0047f88e ?SetIcon@CXTPImageManager@@QAEHVCXTPImageManagerIconHandle@@IVCSize@@W4XTPImageState@@@Z+1de
+    00818142 __ehhandler$?SetIcon@CXTPImageManager@@QAEHVCXTPImageManagerIconHandle@@IVCSize@@W4XTPImag+0
+    0073f082 ?SetIcons@CXTPImageManager@@QAEHAAVCImageList@@PAIHVCSize@@W4XTPImageState@@@Z+142
+    005d5075 ?generateOrthonormalBasis@Vector3@G3D@@SAXAAV12@00_N@Z+25
+    0081692e __ehhandler$?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ+0
+    00493791 ??0CXTPTabClientWnd@@QAE@XZ+1e1
+    0081a8e4 __ehhandler$??0CXTPTabClientWnd@@QAE@XZ+0
+    00569727 ??0CMainFrame@@QAE@XZ+a7
+    00829360 __ehhandler$??0CMainFrame@@QAE@XZ+0
+    004e655c ?initializeFramework@CRobloxApp@@QAEH_N@Z+7c
+    008228ea __ehhandler$?initializeFramework@CRobloxApp@@QAEH_N@Z+0
+    007a45c5 ?InitInstance@CRobloxApp@@UAEHXZ+425
+process exited 3765269347

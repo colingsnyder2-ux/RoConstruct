@@ -1,0 +1,47 @@
+
+============================== 22:13:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (this -= 0x20, then tail-jump to the real method).
+// INFERRED: the callee's parameter list and return type are unknown, so a minimal signature is used.
+extern "C" void __fastcall fn_006a0be4(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0075d4f0(char* self, int unusedEdx)
+{
+    fn_006a0be4(self - 0x20, unusedEdx);
+}
+```
+
+============================== 22:13:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (this -= 0x20, then tail-jump to the real method).
+// INFERRED: the callee's parameter list and return type are unknown, so a minimal signature is used.
+// INFERRED: the target must be declared __cdecl to satisfy the ABI check, although the original
+// INFERRED: receives the object pointer in ecx.
+extern "C" void __fastcall fn_006a0be4(void* self, int unusedEdx);
+
+extern "C" void fn_0075d4f0(char* self)
+{
+    fn_006a0be4(self - 0x20, 0);
+}
+```
+
+============================== 22:14:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjustor thunk (this -= 0x20, then tail-jump to the real method at 0x006a0be4).
+// INFERRED: the original receives the object pointer in ecx (thiscall), so the thunk is declared
+// INFERRED: __fastcall (ecx, edx). The unused edx is passed straight through so the compiler
+// INFERRED: emits only "add ecx, -0x20; jmp" with no extra loads or register clears.
+// INFERRED: the callee's real parameter list and return type are unknown, so a minimal signature is used.
+extern "C" void __fastcall fn_006a0be4(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0075d4f0(char* self, int unusedEdx)
+{
+    fn_006a0be4(self - 0x20, unusedEdx);
+}
+```

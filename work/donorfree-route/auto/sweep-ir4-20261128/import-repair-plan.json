@@ -1,0 +1,42 @@
+{
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepVT.exe",
+  "source_sha256": "779dec811de6e693eafe2a5cec048f1cca29932d59d0b945e3ea9b0b2a266980",
+  "old_import_dir": {
+    "rva": 6900876,
+    "size": 600,
+    "file_offset": 248,
+    "descriptors": 30
+  },
+  "new_import_dir": {
+    "rva": 9690640,
+    "size": 620,
+    "file_offset": 248,
+    "descriptors": 31
+  },
+  "old_descriptor_file_offset": 6894732,
+  "new_descriptor_file_offset": 9683984,
+  "ilt": {
+    "rva": 9691260,
+    "file_offset": 9684604
+  },
+  "iat": {
+    "rva": 9691268,
+    "file_offset": 9684612,
+    "va": 13885572
+  },
+  "hint_name": {
+    "rva": 9691276,
+    "file_offset": 9684620,
+    "hint": 581,
+    "name": "RectVisible"
+  },
+  "gdi_name_rva": 7358406,
+  "caller": {
+    "original": "006ba6b0",
+    "linked": "006cb640",
+    "imm_file_offset": 2927179,
+    "old_iat": "00aa3198",
+    "new_iat": "00d3e084"
+  },
+  "section": ".data"
+}

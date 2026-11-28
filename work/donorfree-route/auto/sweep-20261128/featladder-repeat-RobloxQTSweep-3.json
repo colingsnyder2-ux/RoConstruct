@@ -1,0 +1,157 @@
+{
+ "ours_exe": "run/RobloxQTSweep.exe",
+ "orig_exe": "run/RobloxOrig.exe",
+ "rows": [
+  {
+   "step": "startup",
+   "ours": "ok 3.0s",
+   "orig": "ok 3.3s",
+   "ok": "ok"
+  },
+  {
+   "step": "file_new",
+   "ours": "alive \"Roblox - [Place1]\"",
+   "orig": "alive \"Roblox - [Place1]\"",
+   "ok": "ok"
+  },
+  {
+   "step": "cpu_idle",
+   "ours": "5%",
+   "orig": "7%",
+   "ok": "ok"
+  },
+  {
+   "step": "explorer_roots",
+   "ours": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ],
+   "orig": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ],
+   "ok": "ok"
+  },
+  {
+   "step": "insert_dialog",
+   "ours": "visible",
+   "orig": "visible",
+   "ok": "ok"
+  },
+  {
+   "step": "insert_items",
+   "ours": [
+    "Accoutrement",
+    "Backpack",
+    "BodyColors",
+    "BoolValue",
+    "BrickColorValue",
+    "CFrameValue",
+    "Camera",
+    "ClickDetector",
+    "Clothing",
+    "Color3Value",
+    "Decal",
+    "Explosion",
+    "Flag",
+    "FlagStand",
+    "ForceField",
+    "Hint",
+    "Hole",
+    "HopperBin",
+    "Humanoid",
+    "IntValue",
+    "LocalScript",
+    "Message",
+    "Model",
+    "Motor",
+    "Motor",
+    "NumberValue",
+    "ObjectValue",
+    "Pants",
+    "Part",
+    "Script",
+    "Seat",
+    "Shirt",
+    "ShirtGraphic",
+    "Skin",
+    "Sound",
+    "Sparkles",
+    "SpawnLocation",
+    "StarterPack",
+    "StringValue",
+    "Texture",
+    "Tool",
+    "Vector3Value"
+   ],
+   "orig": [
+    "Accoutrement",
+    "Backpack",
+    "BodyColors",
+    "BoolValue",
+    "BrickColorValue",
+    "CFrameValue",
+    "Camera",
+    "ClickDetector",
+    "Clothing",
+    "Color3Value",
+    "Decal",
+    "Explosion",
+    "Flag",
+    "FlagStand",
+    "ForceField",
+    "Hint",
+    "Hole",
+    "HopperBin",
+    "Humanoid",
+    "IntValue",
+    "LocalScript",
+    "Message",
+    "Model",
+    "Motor",
+    "NumberValue",
+    "ObjectValue",
+    "Pants",
+    "Part",
+    "Script",
+    "Seat",
+    "Shirt",
+    "ShirtGraphic",
+    "Skin",
+    "Sound",
+    "Sparkles",
+    "SpawnLocation",
+    "StarterPack",
+    "StringValue",
+    "Texture",
+    "Tool",
+    "Vector3Value"
+   ],
+   "ok": "ok"
+  },
+  {
+   "step": "run",
+   "ours": "alive",
+   "orig": "alive",
+   "ok": "ok"
+  },
+  {
+   "step": "game_time",
+   "ours": "n/a",
+   "orig": "advanced",
+   "ok": "DIFF"
+  },
+  {
+   "step": "reset",
+   "ours": "alive",
+   "orig": "alive",
+   "ok": "ok"
+  }
+ ]
+}

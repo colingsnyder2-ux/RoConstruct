@@ -1,0 +1,199 @@
+
+============================== 14:56:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this is built from local declarations
+// and raw offsets. The EH state changes in the disassembly (the unwind funclets
+// registered after each member is constructed) are not reproduced, because the real
+// member types are unknown.
+
+extern "C" int fn_006a0920(int a1);
+
+// Reflection::EnumDescriptor::EnumDescriptor(const char*, const type_info&)
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+
+// std::_Tree<...> constructor (two stack args: comparator and allocator references)
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+
+// EnumDesc<ErrorReporting>::addPair(ErrorReporting value, const char* name)
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" const char g_0082e3a0[];   // 'AssertAction'
+extern "C" const char g_0082e390[];   // 'CrashOnAssert'
+extern "C" const char g_0082e380[];   // 'IgnoreAssert'
+extern "C" const char g_009452c4[];   // type_info of ErrorReporting
+extern "C" void* g_vtable_0082e308[]; // vtable at 0x82e308
+
+// INFERRED: initialises the sentinel-head container embedded at the given address.
+static inline void initHead(unsigned char* node)
+{
+    int* p = (int*)fn_006a0920(4);
+    if (p)
+        *p = (int)node;
+    *(int*)node = (int)p;
+    *(int*)(node + 0xc) = 0;
+    *(int*)(node + 0x10) = 0;
+    *(int*)(node + 0x14) = 0;
+}
+
+extern "C" void* __fastcall fn_00564d70(void* self, int unusedEdx)
+{
+    unsigned char* base = (unsigned char*)self;
+    char a1, a2;
+
+    fn_0056c590(self, 0, g_0082e3a0, g_009452c4);
+    *(void***)base = g_vtable_0082e308;
+
+    fn_00446110(base + 0x30, 0, &a1, &a2);
+    fn_00446110(base + 0x50, 0, &a1, &a2);
+
+    initHead(base + 0x70);
+    initHead(base + 0x88);
+    initHead(base + 0xa0);
+    initHead(base + 0xb8);
+    initHead(base + 0xd0);
+
+    fn_0064d530(self, 0, 0, g_0082e390);
+    fn_0064d530(self, 0, 1, g_0082e380);
+    return self;
+}
+```
+============================== 14:58:03 api:claude-sonnet-5-5
+
+============================== 14:58:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no native headers were available for this class, so the layout and the
+// callee signatures below are reconstructed from the disassembly alone.
+// The disassembly has SEH states 0..0xc, so the original has member destructors that
+// this version does not reproduce.
+
+struct TreeHead {
+    void* head;      // +0x00 sentinel node pointer
+    int   pad[2];    // +0x04, +0x08
+    int   f0c;       // +0x0c
+    int   f10;       // +0x10
+    int   f14;       // +0x14
+};
+
+struct ErrorReportingEnumDesc {
+    void*    vtable;          // +0x00
+    char     base[0x2c];      // +0x04 .. +0x2f (base EnumDescriptor data)
+    char     mapA[0x20];      // +0x30
+    char     mapB[0x20];      // +0x50
+    TreeHead t0;              // +0x70
+    TreeHead t1;              // +0x88
+    TreeHead t2;              // +0xa0
+    TreeHead t3;              // +0xb8
+    TreeHead t4;              // +0xd0
+};
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern char g_009452c4[];
+extern char g_0082e308[];
+extern char g_0082e3a0[];
+extern char g_0082e390[];
+extern char g_0082e380[];
+
+static inline void initTree(TreeHead* t)
+{
+    void** node = (void**)fn_006a0920(4);
+    if (node)
+        *node = t;
+    else
+        node = 0;
+    t->head = node;
+    t->f0c = 0;
+    t->f10 = 0;
+    t->f14 = 0;
+}
+
+extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc* self, int unusedEdx)
+{
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, g_0082e3a0, g_009452c4);
+    self->vtable = g_0082e308;
+    fn_00446110(self->mapA, 0, &tmpA, &tmpB);
+    fn_00446110(self->mapB, 0, &tmpA, &tmpB);
+    initTree(&self->t0);
+    initTree(&self->t1);
+    initTree(&self->t2);
+    initTree(&self->t3);
+    initTree(&self->t4);
+    fn_0064d530(self, 0, 0, g_0082e390);
+    fn_0064d530(self, 0, 1, g_0082e380);
+    return self;
+}
+```
+============================== 14:58:50 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <map>
+#include <vector>
+#include <new>
+#include <typeinfo>
+
+namespace RBX {
+namespace Reflection {
+// INFERRED: minimal declaration of the reflection enum descriptor base (0x30 bytes incl. vptr)
+class EnumDescriptor
+{
+protected:
+    EnumDescriptor(const char* name, const type_info& type);   // 0x0056c590
+public:
+    virtual ~EnumDescriptor();
+private:
+    char pad_[0x2c];
+};
+}
+}
+
+// INFERRED: enum reflected under the name "AssertAction"
+namespace {
+enum AssertAction
+{
+    CrashOnAssert = 0,
+    IgnoreAssert = 1
+};
+}
+
+// EnumDesc<...>::addPair (folded with EnumDesc<DebugSettings::ErrorReporting>::addPair)
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+namespace {
+// INFERRED: layout of EnumDesc<AssertAction>
+class AssertActionEnumDesc : public RBX::Reflection::EnumDescriptor
+{
+public:
+    std::map<int, const void*> valueToItem;      // +0x30
+    char padA_[0x50 - 0x30 - sizeof(std::map<int, const void*>)];
+    std::map<int, const void*> indexToItem;      // +0x50
+    char padB_[0x70 - 0x50 - sizeof(std::map<int, const void*>)];
+    std::vector<const void*> v0;                 // +0x70
+    std::vector<const void*> v1;                 // +0x88
+    std::vector<const void*> v2;                 // +0xa0
+    std::vector<const void*> v3;                 // +0xb8
+    std::vector<const void*> v4;                 // +0xd0
+
+    AssertActionEnumDesc()
+        : RBX::Reflection::EnumDescriptor("AssertAction", typeid(AssertAction))
+    {
+        fn_0064d530(this, 0, CrashOnAssert, "CrashOnAssert");
+        fn_0064d530(this, 0, IgnoreAssert, "IgnoreAssert");
+    }
+};
+}
+
+extern "C" AssertActionEnumDesc* __fastcall fn_00564d70(AssertActionEnumDesc* self, int unusedEdx)
+{
+    return new (self) AssertActionEnumDesc();
+}
+```

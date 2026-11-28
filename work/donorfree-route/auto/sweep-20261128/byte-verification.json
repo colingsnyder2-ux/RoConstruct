@@ -1,0 +1,358 @@
+{
+  "baseline_sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+  "candidate_sha256": "a68c187322bb31068f983acb6ea05695942bf87c4047e62a5a128a9113939abd",
+  "different_raw_bytes": 74,
+  "verified_patches": 33,
+  "import_calls": [
+    {
+      "call_instruction": "006342b4",
+      "linked_slot": "0xaa3a60",
+      "from": [
+        "msvcr90.dll",
+        "_mbsnbcpy_s"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "memcpy_s"
+      ]
+    },
+    {
+      "call_instruction": "0076b478",
+      "linked_slot": "0xaa3220",
+      "from": [
+        "user32.dll",
+        "InvalidateRect"
+      ],
+      "to": [
+        "user32.dll",
+        "InvalidateRgn"
+      ]
+    },
+    {
+      "call_instruction": "006d4d54",
+      "linked_slot": "0xaa3bc8",
+      "from": [
+        "msvcr90.dll",
+        "strchr"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_mbschr"
+      ]
+    },
+    {
+      "call_instruction": "006d4f3e",
+      "linked_slot": "0xaa3bc8",
+      "from": [
+        "msvcr90.dll",
+        "strchr"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_mbschr"
+      ]
+    },
+    {
+      "call_instruction": "007f807d",
+      "linked_slot": "0xaa3f18",
+      "from": [
+        "msimg32.dll",
+        "AlphaBlend"
+      ],
+      "to": [
+        "gdi32.dll",
+        "StretchBlt"
+      ]
+    },
+    {
+      "call_instruction": "00796696",
+      "linked_slot": "0xaa3b44",
+      "from": [
+        "msvcr90.dll",
+        "isalpha"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ]
+    },
+    {
+      "call_instruction": "00796713",
+      "linked_slot": "0xaa3b44",
+      "from": [
+        "msvcr90.dll",
+        "isalpha"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ]
+    },
+    {
+      "call_instruction": "0079698f",
+      "linked_slot": "0xaa3b44",
+      "from": [
+        "msvcr90.dll",
+        "isalpha"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ]
+    },
+    {
+      "call_instruction": "00796a0c",
+      "linked_slot": "0xaa3b44",
+      "from": [
+        "msvcr90.dll",
+        "isalpha"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ]
+    },
+    {
+      "call_instruction": "0073b810",
+      "linked_slot": "0xaa3bc8",
+      "from": [
+        "msvcr90.dll",
+        "strchr"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_mbschr"
+      ]
+    },
+    {
+      "call_instruction": "0073881c",
+      "linked_slot": "0xaa3b54",
+      "from": [
+        "msvcr90.dll",
+        "isprint"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcprint"
+      ]
+    },
+    {
+      "call_instruction": "00738ff2",
+      "linked_slot": "0xaa3b4c",
+      "from": [
+        "msvcr90.dll",
+        "isdigit"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ]
+    },
+    {
+      "call_instruction": "00739009",
+      "linked_slot": "0xaa3b4c",
+      "from": [
+        "msvcr90.dll",
+        "isdigit"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ]
+    },
+    {
+      "call_instruction": "0073901e",
+      "linked_slot": "0xaa3b5c",
+      "from": [
+        "msvcr90.dll",
+        "isspace"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcspace"
+      ]
+    },
+    {
+      "call_instruction": "0073903d",
+      "linked_slot": "0xaa3b4c",
+      "from": [
+        "msvcr90.dll",
+        "isdigit"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ]
+    },
+    {
+      "call_instruction": "00739052",
+      "linked_slot": "0xaa3b5c",
+      "from": [
+        "msvcr90.dll",
+        "isspace"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcspace"
+      ]
+    },
+    {
+      "call_instruction": "00739085",
+      "linked_slot": "0xaa3b4c",
+      "from": [
+        "msvcr90.dll",
+        "isdigit"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ]
+    },
+    {
+      "call_instruction": "0073909a",
+      "linked_slot": "0xaa3b5c",
+      "from": [
+        "msvcr90.dll",
+        "isspace"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcspace"
+      ]
+    },
+    {
+      "call_instruction": "00739110",
+      "linked_slot": "0xaa3b40",
+      "from": [
+        "msvcr90.dll",
+        "isalnum"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalnum"
+      ]
+    },
+    {
+      "call_instruction": "0073913e",
+      "linked_slot": "0xaa3b40",
+      "from": [
+        "msvcr90.dll",
+        "isalnum"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalnum"
+      ]
+    },
+    {
+      "call_instruction": "0073929d",
+      "linked_slot": "0xaa3b44",
+      "from": [
+        "msvcr90.dll",
+        "isalpha"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ]
+    },
+    {
+      "call_instruction": "005eafdd",
+      "linked_slot": "0xaa15ac",
+      "from": [
+        "rgmain.dll",
+        "?getWidth@Image@Ogre@@QBEIXZ"
+      ],
+      "to": [
+        "rgmain.dll",
+        "?getHeight@Image@Ogre@@QBEIXZ"
+      ]
+    },
+    {
+      "call_instruction": "005eafe8",
+      "linked_slot": "0xaa0808",
+      "from": [
+        "rgmain.dll",
+        "?getHeight@Image@Ogre@@QBEIXZ"
+      ],
+      "to": [
+        "rgmain.dll",
+        "?getWidth@Image@Ogre@@QBEIXZ"
+      ]
+    }
+  ],
+  "direct_handlers": [
+    {
+      "call_site": "006342bb",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "0063454c",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "006345af",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "00634632",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "0063468f",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "006346ef",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "006349b5",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "00634bab",
+      "from": "00634200",
+      "to": "005f7510"
+    },
+    {
+      "call_site": "00634e85",
+      "from": "00634200",
+      "to": "005f7510"
+    }
+  ],
+  "tokenizer": [
+    {
+      "instruction": "00751b75",
+      "operand": "00751b77",
+      "from": [
+        "msvcr90.dll",
+        "strtok_s"
+      ],
+      "to": [
+        "msvcr90.dll",
+        "_mbstok_s"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "call_instruction": "006cb649",
+      "expected": [
+        "gdi32.dll",
+        "RectVisible"
+      ],
+      "actual": [
+        "user32.dll",
+        "GetMenuItemID"
+      ]
+    }
+  ]
+}

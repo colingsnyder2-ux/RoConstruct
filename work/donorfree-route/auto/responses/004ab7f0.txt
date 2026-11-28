@@ -1,0 +1,150 @@
+
+============================== 17:26:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdio.h>
+
+extern "C" int __fastcall fn_004baa40(void* self, int unusedEdx);
+
+// INFERRED: layout from server analog; base dtor is func_004baa40, vptr 0x82450c, FILE* at 0x20c
+struct FilePacketLogger {
+    virtual ~FilePacketLogger();
+    char padding[0x208];
+    FILE* file;
+};
+
+FilePacketLogger::~FilePacketLogger()
+{
+    if (file)
+        fclose(file);
+    fn_004baa40(this, 0);
+}
+```
+
+============================== 17:26:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdio.h>
+#include "Replicator.h"
+
+// INFERRED: FILE* at +0x20c (from server analog); the base destructor (func_004baa40) runs implicitly
+FilePacketLogger::~FilePacketLogger()
+{
+    FILE* f = *reinterpret_cast<FILE**>(reinterpret_cast<char*>(this) + 0x20c);
+    if (f)
+        fclose(f);
+}
+```
+
+I haven't compiled this. It assumes `Replicator.h` declares `virtual ~FilePacketLogger()` and that the base class destructor is `func_004baa40`. If the header declares no destructor, or the base destructor doesn't map to `func_004baa40`, the compile or link will fail.
+
+============================== 17:26:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog: base with virtual dtor (func_004baa40), FILE* at +0x20c.
+extern "C" int (__cdecl *fclose_import)(void *);
+void __cdecl operator delete(void *);
+
+extern "C" int __fastcall fn_004baa40(void* self, int unusedEdx);
+
+struct B_004baa40 {
+    virtual ~B_004baa40();
+};
+
+struct S_004baa40 : B_004baa40 {
+    ~S_004baa40();
+};
+
+struct FilePacketLogger : S_004baa40 {
+    char padding[0x208];
+    void *file;
+    virtual ~FilePacketLogger();
+};
+
+FilePacketLogger::~FilePacketLogger()
+{
+    if (file)
+        fclose_import(file);
+}
+```
+
+============================== 22:08:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdio.h>
+
+// INFERRED: base class chain collapsed; func_004baa40 is the base destructor body.
+extern "C" int __fastcall fn_004baa40(void* self, int unusedEdx);
+
+struct B_fn_004baa40 {
+    virtual ~B_fn_004baa40();
+};
+
+struct S_fn_004baa40 : B_fn_004baa40 {
+    ~S_fn_004baa40();
+};
+
+struct FilePacketLogger : S_fn_004baa40 {
+    char padding[0x208];
+    void* file;
+    FilePacketLogger* destroy(unsigned int flags);
+};
+
+FilePacketLogger* FilePacketLogger::destroy(unsigned int flags)
+{
+    void* stream = file;
+    *reinterpret_cast<unsigned int*>(this) = 0x82450c;
+    if (stream)
+        fclose((FILE*)stream);
+    S_fn_004baa40::~S_fn_004baa40();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+```
+
+============================== 22:09:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdio.h>
+#include "Replicator.h"
+
+// INFERRED: the vector deleting destructor (??_E) is compiler-generated from the
+// real FilePacketLogger destructor. The base destructor (func_004baa40) is called
+// automatically. The FILE* member lives at offset 0x20c.
+FilePacketLogger::~FilePacketLogger()
+{
+    FILE* f = *reinterpret_cast<FILE**>(reinterpret_cast<char*>(this) + 0x20c);
+    if (f)
+        fclose(f);
+}
+```
+
+============================== 22:09:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdio.h>
+
+// INFERRED: no class header was provided, so the layout follows the verified analog.
+// The base destructor (func_004baa40) is called through the fn_ convention.
+extern "C" int __fastcall fn_004baa40(void* self, int unusedEdx);
+
+struct FilePacketLogger {
+    virtual ~FilePacketLogger();
+    char padding[0x208];
+    FILE* file;
+    FilePacketLogger* destroy(unsigned int flags);
+};
+
+FilePacketLogger* FilePacketLogger::destroy(unsigned int flags)
+{
+    FILE* stream = file;
+    *reinterpret_cast<unsigned int*>(this) = 0x82450c;
+    if (stream)
+        fclose(stream);
+    fn_004baa40(this, 0);
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+```

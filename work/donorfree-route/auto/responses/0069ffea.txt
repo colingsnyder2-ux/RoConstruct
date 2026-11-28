@@ -1,0 +1,93 @@
+
+============================== 21:25:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target at 0x0069ffea is only an import thunk (jmp [IAT]) to
+// rgmain!Ogre::MovableObject::isInScene. No Ogre headers were provided, so this
+// file declares a minimal local layout of the classes involved and uses the stock
+// Ogre 1.x body of the function.
+
+namespace Ogre {
+
+class Node {
+public:
+    virtual ~Node() {}
+};
+
+class SceneNode : public Node {
+public:
+    bool mIsInSceneGraph;
+    bool isInSceneGraph() const { return mIsInSceneGraph; }
+};
+
+class MovableObject;
+
+class TagPoint : public Node {
+public:
+    MovableObject* mParentEntity;
+    MovableObject* getParentEntity() const { return mParentEntity; }
+};
+
+class MovableObject {
+public:
+    virtual ~MovableObject() {}
+    virtual bool isInScene(void) const;
+
+protected:
+    Node* mParentNode;
+    bool  mParentIsTagPoint;
+};
+
+bool MovableObject::isInScene(void) const
+{
+    if (mParentNode != 0)
+    {
+        if (mParentIsTagPoint)
+        {
+            TagPoint* tp = static_cast<TagPoint*>(mParentNode);
+            return tp->getParentEntity()->isInScene();
+        }
+        else
+        {
+            SceneNode* sn = static_cast<SceneNode*>(mParentNode);
+            return sn->isInSceneGraph();
+        }
+    }
+    return false;
+}
+
+} // namespace Ogre
+```
+============================== 21:26:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original at 0x0069ffea is only an import thunk (jmp [IAT]) to
+// rgmain!Ogre::MovableObject::isInScene. Defining that symbol with a body that
+// tail-calls a dllimport function produces the same "jmp dword ptr [__imp_...]".
+// The imported function is declared in a helper class and aliased to the real
+// import symbol, since the real symbol cannot be both defined and dllimport here.
+
+namespace Imp {
+struct MO {
+    __declspec(dllimport) virtual bool isInScene(void) const;
+};
+}
+
+#pragma comment(linker, "/alternatename:__imp_?isInScene@MO@Imp@@UBE_NXZ=__imp_?isInScene@MovableObject@Ogre@@UBE_NXZ")
+
+namespace Ogre {
+
+class MovableObject {
+public:
+    virtual bool isInScene(void) const;
+};
+
+bool MovableObject::isInScene(void) const
+{
+    return reinterpret_cast<const Imp::MO*>(this)->Imp::MO::isInScene();
+}
+
+} // namespace Ogre
+```

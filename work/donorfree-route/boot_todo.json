@@ -1,0 +1,1417 @@
+[
+{
+"addr": "00401de0",
+"name": "func_00401de0",
+"size": 160,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401e80",
+"name": "func_00401e80",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401ea0",
+"name": "func_00401ea0",
+"size": 176,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401f50",
+"name": "func_00401f50",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401fc0",
+"name": "func_00401fc0",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402000",
+"name": "func_00402000",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402060",
+"name": "func_00402060",
+"size": 304,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402190",
+"name": "func_00402190",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004021d0",
+"name": "func_004021d0",
+"size": 80,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402220",
+"name": "func_00402220",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00403a70",
+"name": "func_00403a70",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00403ab0",
+"name": "func_00403ab0",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00403f40",
+"name": "func_00403f40",
+"size": 256,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00404040",
+"name": "func_00404040",
+"size": 944,
+"kind": "recover",
+"mentions": [
+"native-classes\\CChatPromptWindow.cpp"
+]
+},
+{
+"addr": "004043f0",
+"name": "func_004043f0",
+"size": 1680,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00405060",
+"name": "func_00405060",
+"size": 304,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004055f0",
+"name": "func_004055f0",
+"size": 256,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004056f0",
+"name": "func_004056f0",
+"size": 256,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004057f0",
+"name": "func_004057f0",
+"size": 656,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00406ed0",
+"name": "func_00406ed0",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit400_2008Creators.cpp"
+]
+},
+{
+"addr": "00407be0",
+"name": "func_00407be0",
+"size": 272,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit404Templates.cpp"
+]
+},
+{
+"addr": "0040a1c0",
+"name": "func_0040a1c0",
+"size": 208,
+"kind": "recover",
+"mentions": [
+"native-classes\\NotifierRaiseTemplatesB2008.cpp"
+]
+},
+{
+"addr": "0040a530",
+"name": "func_0040a530",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit40C_2008Metadata.cpp",
+"native-classes\\NotifierRaiseTemplatesB2008.cpp"
+]
+},
+{
+"addr": "0040df80",
+"name": "func_0040df80",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00419a40",
+"name": "func_00419a40",
+"size": 128,
+"kind": "recover",
+"mentions": [
+"native-headers\\AppLeaves2008\\Marshaller2008.h"
+]
+},
+{
+"addr": "0041b6f0",
+"name": "func_0041b6f0",
+"size": 320,
+"kind": "recover",
+"mentions": [
+"native-headers\\AppLeaves2008\\DHTMLWindowService2008.h",
+"native-headers\\AppLeaves2008\\Marshaller2008.h"
+]
+},
+{
+"addr": "00427a20",
+"name": "func_00427a20",
+"size": 224,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppLeaves2008CrashReporter.cpp",
+"native-classes\\ClassStaticsCrashReporter2008.cpp",
+"native-classes\\MainLogManagerState.cpp"
+]
+},
+{
+"addr": "0042ba50",
+"name": "func_0042ba50",
+"size": 160,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044a320",
+"name": "func_0044a320",
+"size": 176,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044a3d0",
+"name": "func_0044a3d0",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044a8c0",
+"name": "func_0044a8c0",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit448_2008Services.cpp"
+]
+},
+{
+"addr": "0044b6b0",
+"name": "func_0044b6b0",
+"size": 144,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044bee0",
+"name": "func_0044bee0",
+"size": 272,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit404Templates.cpp",
+"native-classes\\AppUnit650ChatOutput.cpp",
+"native-classes\\GameSettings.cpp"
+]
+},
+{
+"addr": "0044c620",
+"name": "func_0044c620",
+"size": 320,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044d050",
+"name": "func_0044d050",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044d0c0",
+"name": "func_0044d0c0",
+"size": 112,
+"kind": "recover",
+"mentions": [
+"native-classes\\ErrorUploaderState.cpp"
+]
+},
+{
+"addr": "0044d4b0",
+"name": "func_0044d4b0",
+"size": 144,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044df60",
+"name": "?OffsetRect@CRect@@QAEXHH@Z",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0046a4b0",
+"name": "?Unload@CVersionInfo@@IAEXXZ",
+"size": 64,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit468_2008FileVersionInfo.cpp"
+]
+},
+{
+"addr": "004781c0",
+"name": "func_004781c0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00496170",
+"name": "func_00496170",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00497120",
+"name": "func_00497120",
+"size": 160,
+"kind": "recover",
+"mentions": [
+"native-classes\\NetworkPlayersAbuseReporter.cpp"
+]
+},
+{
+"addr": "0049e620",
+"name": "func_0049e620",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\CreatableSharedCount2008.cpp"
+]
+},
+{
+"addr": "0049e890",
+"name": "func_0049e890",
+"size": 272,
+"kind": "recover",
+"mentions": [
+"native-classes\\InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"native-classes\\NetworkPhysics.cpp",
+"native-classes\\NetworkReplicator2008StatsItem.cpp"
+]
+},
+{
+"addr": "004aabc0",
+"name": "??0NetworkSettings@RBX@@QAE@XZ",
+"size": 320,
+"kind": "recover",
+"mentions": [
+"native-headers\\Network\\NetworkSettings.h"
+]
+},
+{
+"addr": "004c9c50",
+"name": "?isAncestorOf@Instance@RBX@@QBE_NPBV12@@Z",
+"size": 48,
+"kind": "recover",
+"mentions": [
+"native-classes\\InstanceRecovery_00559350.cpp",
+"native-classes\\InstanceTreeQueries.cpp",
+"native-classes\\LuaBridge2008Instance.cpp"
+]
+},
+{
+"addr": "004d3f80",
+"name": "??0SimpleMutex@@QAE@XZ",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00508110",
+"name": "func_00508110",
+"size": 704,
+"kind": "recover",
+"mentions": [
+"native-classes\\G3DSystem.cpp"
+]
+},
+{
+"addr": "00554180",
+"name": "func_00554180",
+"size": 240,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit570_2008ServiceProvider.cpp",
+"native-classes\\SurfaceReadValue.cpp",
+"native-classes\\VerbContainerLookup.cpp"
+]
+},
+{
+"addr": "00557920",
+"name": "?readProperties@Instance@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z",
+"size": 48,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit558_2008Instance.cpp",
+"native-classes\\ContactUnit2008PVInstance.cpp"
+]
+},
+{
+"addr": "00558220",
+"name": "?signalDescendentAdded@Instance@RBX@@SAXPAV12@00@Z",
+"size": 336,
+"kind": "recover",
+"mentions": [
+"native-classes\\InstanceRecovery_00559350.cpp"
+]
+},
+{
+"addr": "0055af90",
+"name": "func_0055af90",
+"size": 64,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit558_2008Instance.cpp",
+"native-classes\\AppUnit574TextDisplay.cpp",
+"native-classes\\MotorDefaultCtor.cpp"
+]
+},
+{
+"addr": "0055b060",
+"name": "?predelete@Instance@RBX@@AAEXXZ",
+"size": 768,
+"kind": "recover",
+"mentions": [
+"native-headers\\v8tree\\Instance.h"
+]
+},
+{
+"addr": "0055b6a0",
+"name": "?readChildren@Instance@RBX@@AAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z",
+"size": 80,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit558_2008Instance.cpp",
+"native-classes\\AppUnit568GlobalSettings.cpp",
+"native-classes\\SerializerV2Load.cpp"
+]
+},
+{
+"addr": "0055b6f0",
+"name": "?read@Instance@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z",
+"size": 128,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit558_2008Instance.cpp",
+"native-classes\\SerializerV2Load.cpp"
+]
+},
+{
+"addr": "0055b770",
+"name": "?hashCode@@YAIABVSettings@Texture@G3D@@@Z",
+"size": 16,
+"kind": "recover",
+"mentions": [
+"native-classes\\CreatableGuiTemplates2008.cpp"
+]
+},
+{
+"addr": "0055bf20",
+"name": "func_0055bf20",
+"size": 224,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp",
+"native-classes\\MD5HasherLegacyHash.cpp"
+]
+},
+{
+"addr": "0055d950",
+"name": "func_0055d950",
+"size": 160,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00560590",
+"name": "func_00560590",
+"size": 400,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00568460",
+"name": "func_00568460",
+"size": 112,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit568GlobalSettings.cpp"
+]
+},
+{
+"addr": "00568600",
+"name": "func_00568600",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\CreatableSharedCount2008.cpp"
+]
+},
+{
+"addr": "00568760",
+"name": "?loadState@GlobalSettings@RBX@@QAEXXZ",
+"size": 432,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit568GlobalSettings.cpp"
+]
+},
+{
+"addr": "00569260",
+"name": "func_00569260",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\Leaves2008StandardOut.cpp"
+]
+},
+{
+"addr": "00569910",
+"name": "?setHttpTransportMode@RBX@@YAXH@Z",
+"size": 16,
+"kind": "recover",
+"mentions": [
+"native-classes\\CRobloxApp.cpp"
+]
+},
+{
+"addr": "0056ab90",
+"name": "func_0056ab90",
+"size": 208,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056ac60",
+"name": "func_0056ac60",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056b530",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056b700",
+"name": "func_0056b700",
+"size": 944,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit568Signal.cpp"
+]
+},
+{
+"addr": "0056be10",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056c170",
+"name": "func_0056c170",
+"size": 944,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit568Signal.cpp",
+"native-classes\\PropertyDescriptorCtor.cpp"
+]
+},
+{
+"addr": "0056fe30",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056fef0",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056fff0",
+"name": "func_0056fff0",
+"size": 944,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit568Signal.cpp",
+"native-classes\\FunctionDescriptorCtor.cpp"
+]
+},
+{
+"addr": "00572230",
+"name": "func_00572230",
+"size": 416,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00574fc0",
+"name": "func_00574fc0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0058cab0",
+"name": "func_0058cab0",
+"size": 64,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp"
+]
+},
+{
+"addr": "0058caf0",
+"name": "func_0058caf0",
+"size": 400,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp"
+]
+},
+{
+"addr": "0058cd50",
+"name": "func_0058cd50",
+"size": 992,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp"
+]
+},
+{
+"addr": "0058d130",
+"name": "func_0058d130",
+"size": 208,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp"
+]
+},
+{
+"addr": "0058d530",
+"name": "func_0058d530",
+"size": 128,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp"
+]
+},
+{
+"addr": "0058e590",
+"name": "func_0058e590",
+"size": 640,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit58CXmlSerializer.cpp"
+]
+},
+{
+"addr": "00594d40",
+"name": "func_00594d40",
+"size": 32,
+"kind": "recover",
+"mentions": [
+"native-classes\\InstanceHandleLinkTo.cpp",
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "00596110",
+"name": "func_00596110",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "005964f0",
+"name": "func_005964f0",
+"size": 208,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00596700",
+"name": "func_00596700",
+"size": 208,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005968d0",
+"name": "func_005968d0",
+"size": 320,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "00596a50",
+"name": "func_00596a50",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00596f90",
+"name": "func_00596f90",
+"size": 176,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "00597080",
+"name": "func_00597080",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "00597110",
+"name": "func_00597110",
+"size": 192,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp",
+"native-classes\\ThreadPrioritySetter.cpp"
+]
+},
+{
+"addr": "005a6900",
+"name": "?wait@thread_param@?A0x22efcf7d@@QAEXXZ",
+"size": 144,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005acb00",
+"name": "func_005acb00",
+"size": 240,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit5A8_2008ScriptContext.cpp"
+]
+},
+{
+"addr": "005bbeb0",
+"name": "func_005bbeb0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005c3f00",
+"name": "?init@Profiling@RBX@@YAX_N@Z",
+"size": 32,
+"kind": "recover",
+"mentions": [
+"native-classes\\CRobloxApp.cpp"
+]
+},
+{
+"addr": "005f1dd0",
+"name": "func_005f1dd0",
+"size": 32,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "005f1df0",
+"name": "func_005f1df0",
+"size": 176,
+"kind": "recover",
+"mentions": [
+"native-classes\\ReflectionDescriptors.cpp"
+]
+},
+{
+"addr": "005f24c0",
+"name": "func_005f24c0",
+"size": 54,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f24f6",
+"name": "func_005f24f6",
+"size": 31,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f2515",
+"name": "func_005f2515",
+"size": 43,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f37d0",
+"name": "func_005f37d0",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f3850",
+"name": "func_005f3850",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f3a90",
+"name": "func_005f3a90",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f3b10",
+"name": "func_005f3b10",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f7fbf",
+"name": "func_005f7fbf",
+"size": 49,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f802f",
+"name": "func_005f802f",
+"size": 49,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00630860",
+"name": "?registerBodyMovers@RBX@@YAXXZ",
+"size": 144,
+"kind": "recover",
+"mentions": [
+"native-classes\\BodyMovers.cpp",
+"native-headers\\v8datamodel\\BodyMovers.h"
+]
+},
+{
+"addr": "00637ae0",
+"name": "?registerValueClasses@RBX@@YAXXZ",
+"size": 48,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit634_2008Value.cpp"
+]
+},
+{
+"addr": "006a0920",
+"name": "func_006a0920",
+"size": 6,
+"kind": "recover",
+"mentions": [
+"native-classes\\PrimitiveSurfaceData.cpp",
+"native-headers\\AppDraw\\AdornG3D2008.h"
+]
+},
+{
+"addr": "006a1304",
+"name": "?LoadStdProfileSettings@CWinApp@@IAEXI@Z",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a130a",
+"name": "?SetRegistryKey@CWinApp@@IAEXPBD@Z",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a170a",
+"name": "func_006a170a",
+"size": 165,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a1dd2",
+"name": "func_006a1dd2",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a1fbc",
+"name": "func_006a1fbc",
+"size": 69,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2001",
+"name": "func_006a2001",
+"size": 20,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2040",
+"name": "func_006a2040",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2046",
+"name": "func_006a2046",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a204c",
+"name": "func_006a204c",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a23de",
+"name": "func_006a23de",
+"size": 262,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2546",
+"name": "func_006a2546",
+"size": 10,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2550",
+"name": "func_006a2550",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a30c0",
+"name": "func_006a30c0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a30e0",
+"name": "func_006a30e0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006aca90",
+"name": "func_006aca90",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ae000",
+"name": "func_006ae000",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ae0e0",
+"name": "func_006ae0e0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b4de0",
+"name": "func_006b4de0",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b5ba0",
+"name": "func_006b5ba0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b6c50",
+"name": "func_006b6c50",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b8500",
+"name": "func_006b8500",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b9a60",
+"name": "func_006b9a60",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b9b50",
+"name": "func_006b9b50",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ba510",
+"name": "func_006ba510",
+"size": 64,
+"kind": "recover",
+"mentions": [
+"native-classes\\006ba510.cpp"
+]
+},
+{
+"addr": "006bc0d0",
+"name": "func_006bc0d0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc0f0",
+"name": "?Add@CPtrArray@@QAEHPAX@Z",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc110",
+"name": "func_006bc110",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc160",
+"name": "func_006bc160",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc220",
+"name": "func_006bc220",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bd08d",
+"name": "func_006bd08d",
+"size": 115,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006c6e50",
+"name": "func_006c6e50",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e3490",
+"name": "func_006e3490",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e34b0",
+"name": "func_006e34b0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e50b0",
+"name": "func_006e50b0",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e6010",
+"name": "func_006e6010",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e8030",
+"name": "?box@Shape@G3D@@UAEAAVBox@2@XZ",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e8d40",
+"name": "func_006e8d40",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006f70a0",
+"name": "?supports@GLCaps@G3D@@SA_NPBVTextureFormat@2@@Z",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006f9bd0",
+"name": "?ray@Shape@G3D@@UAEAAVRay@2@XZ",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006fa5a0",
+"name": "func_006fa5a0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006fd220",
+"name": "func_006fd220",
+"size": 16,
+"kind": "recover",
+"mentions": [
+"native-headers\\v8world\\Primitive2008.h"
+]
+},
+{
+"addr": "006fd2e0",
+"name": "?PX_Short@@YAHPAVCXTPPropExchange@@PBDAAFF@Z",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006fd900",
+"name": "func_006fd900",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ff650",
+"name": "??4?$_com_ptr_t@V?$_com_IIID@U_Recordset@XTPADODB@@$1?_GUID_00000556_0000_0010_8000_00aa006d2ea4@@3U__s_GUID@@B@@@@QAEAAV0@ABV0@@Z",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007017e0",
+"name": "func_007017e0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00703380",
+"name": "func_00703380",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00707460",
+"name": "?IsEmpty@CDockingPanesRow@@UBEHXZ",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0070dee0",
+"name": "func_0070dee0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0070e980",
+"name": "func_0070e980",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00718010",
+"name": "func_00718010",
+"size": 123,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071808b",
+"name": "func_0071808b",
+"size": 37,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00718990",
+"name": "func_00718990",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071c510",
+"name": "func_0071c510",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071c660",
+"name": "??0CPaneContainerGC@@QAE@XZ",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071c740",
+"name": "?ray@Shape@G3D@@UAEAAVRay@2@XZ",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071f130",
+"name": "func_0071f130",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071f200",
+"name": "func_0071f200",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071f210",
+"name": "?GetWriteOffset@BitStream@RakNet@@QBEHXZ",
+"size": 16,
+"kind": "recover",
+"mentions": [
+"native-classes\\AppUnit5A0_2008Workspace.cpp",
+"native-classes\\OgreVisualEngine.cpp",
+"native-headers\\OgreRbx\\VisualEngine2008.h"
+]
+},
+{
+"addr": "0071fa40",
+"name": "func_0071fa40",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007215d0",
+"name": "??A?$CMap@PAUHICON__@@PAU1@HH@@QAEAAHPAUHICON__@@@Z",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007542b0",
+"name": "func_007542b0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00754f10",
+"name": "func_00754f10",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00754fd0",
+"name": "func_00754fd0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00755010",
+"name": "func_00755010",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00759030",
+"name": "func_00759030",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0075b120",
+"name": "func_0075b120",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0077d680",
+"name": "func_0077d680",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0077d6a0",
+"name": "func_0077d6a0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0077e3b0",
+"name": "func_0077e3b0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0078e670",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a0770",
+"name": "func_007a0770",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a5c23",
+"name": "func_007a5c23",
+"size": 44,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a5f56",
+"name": "func_007a5f56",
+"size": 181,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a601d",
+"name": "func_007a601d",
+"size": 160,
+"kind": "recover",
+"mentions": []
+}
+]

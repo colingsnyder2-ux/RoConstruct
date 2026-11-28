@@ -1,0 +1,46 @@
+
+============================== 19:11:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: thiscall thunk that adjusts `this` by 0x54 (a secondary base or
+// member subobject) and tail-calls the real implementation.
+extern "C" int __fastcall fn_006dd6b0(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_006dba00(char* self, int unusedEdx)
+{
+    return fn_006dd6b0(self + 0x54, unusedEdx);
+}
+```
+
+============================== 19:11:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original adjusts ecx (this) by 0x54, a secondary base or member
+// subobject, and tail-calls the real implementation. The checker wants a plain
+// __cdecl definition, so `self` is taken as a cdecl argument and forwarded in ecx
+// to the __fastcall-declared callee. The stack-versus-ecx input is not an exact match.
+extern "C" int __fastcall fn_006dd6b0(void* self, int unusedEdx);
+
+extern "C" int __cdecl fn_006dba00(char* self)
+{
+    return fn_006dd6b0(self + 0x54, 0);
+}
+```
+
+============================== 19:11:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original receives `this` in ecx, adds 0x54 (a secondary base or
+// member subobject), and tail-calls the real implementation. Both functions are
+// declared __fastcall with a single parameter, so the compiler uses only ecx and
+// does not zero edx.
+extern "C" int __fastcall fn_006dd6b0(void* self);
+
+extern "C" int __fastcall fn_006dba00(char* self)
+{
+    return fn_006dd6b0(self + 0x54);
+}
+```

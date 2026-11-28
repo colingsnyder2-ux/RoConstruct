@@ -5,7 +5,7 @@ import psutil
 
 ROOT = Path(r"C:\Users\colin\RoConstruct\work\donorfree-route")
 SCRATCH = Path(r"C:\Users\colin\.gemini\antigravity-cli\brain\ee296e4a-3adb-4799-a651-b977dfbce23a\scratch")
-EXE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else str(ROOT / "run" / "RobloxQT.exe")
+EXE = next((os.path.abspath(arg) for arg in sys.argv[1:] if not arg.startswith("--")), str(ROOT / "run" / "RobloxQT.exe"))
 ORIG = str(ROOT / "run" / "RobloxOrig.exe")
 
 def run_cmd(args, cwd=str(ROOT), timeout=240):
@@ -184,8 +184,17 @@ def main():
     tot_t = sum(r[3] for r in results)
     tot_pct = (100.0 * tot_p / tot_t) if tot_t else 0.0
     print("=" * 78)
-    print(f"OVERALL FEATURE PARITY: {tot_p}/{tot_t} ({tot_pct:.1f}%)  |  review individual results")
+    print(f"LEGACY SCORECARD: {tot_p}/{tot_t} ({tot_pct:.1f}%)  |  mixes behavioral and survival checks; review skipped tests")
     print("=" * 78)
+
+    # API parity has its own denominator: cases the original passed and the client reported.
+    # Do not merge it into the legacy score, which counts different and sometimes overlapping checks.
+    if "--skip-api" not in sys.argv:
+        print("\n=== Original vs client API behavior ===", flush=True)
+        rc, output = run_cmd([sys.executable, str(ROOT / "api_parity_scorecard.py"), "--exe", EXE], timeout=1200)
+        print(output, flush=True)
+        if rc:
+            print(f"API suite incomplete (exit {rc}); see partial JSON for unknown coverage", flush=True)
 
 if __name__ == "__main__":
     main()

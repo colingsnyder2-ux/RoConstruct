@@ -1,0 +1,2696 @@
+{
+ "0096cb90": {
+  "initializer": "007ee961",
+  "ctor": "0040ae60 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Browsing",
+  "literals": [
+   "Browsing",
+   "ShowPreliminaryObjects"
+  ],
+  "readers": [
+   "007ee950"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096cbac": {
+  "initializer": "007ee991",
+  "ctor": "0040ae60 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Browsing",
+  "literals": [
+   "Browsing",
+   "ShowDepricatedObjects"
+  ],
+  "readers": [
+   "007ee980"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096cc50": {
+  "initializer": "007eed9b",
+  "ctor": "0041be50 func_0041be50",
+  "literal": "about:blank",
+  "literals": [
+   "about:blank",
+   "url",
+   "Navigate"
+  ],
+  "readers": [
+   "007fa750"
+  ],
+  "suggest": [
+   "HttpTrustCheck.cpp: ATL::CString",
+   "Mfcviewhtml.cpp: _T",
+   "Mfcviewhtml.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0096cc98": {
+  "initializer": "007eedd4",
+  "ctor": "0041c000 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "html",
+  "literals": [
+   "html",
+   "SetBody"
+  ],
+  "readers": [
+   "007fa6d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096cce0": {
+  "initializer": "007eee04",
+  "ctor": "0041c0a0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "function",
+  "literals": [
+   "function",
+   "SetCallback"
+  ],
+  "readers": [
+   "007fa6e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096cd78": {
+  "initializer": "007eee5f",
+  "ctor": "0041c3e0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Show",
+  "literals": [
+   "Show"
+  ],
+  "readers": [
+   "007be2f0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096cdb8": {
+  "initializer": "007eee8f",
+  "ctor": "0041c3e0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Close",
+  "literals": [
+   "Close"
+  ],
+  "readers": [
+   "007be2b0"
+  ],
+  "suggest": [
+   "Mfcafxribboncategory.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0096cdf8": {
+  "initializer": "007eeece",
+  "ctor": "0041c4b0 func_0041c4b0",
+  "literal": "htmlElementId",
+  "literals": [
+   "htmlElementId",
+   "property",
+   "object",
+   "Bind"
+  ],
+  "readers": [
+   "007fa740"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096ce50": {
+  "initializer": "007eeeff",
+  "ctor": "0041c3e0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Unbind",
+  "literals": [
+   "Unbind"
+  ],
+  "readers": [
+   "007be2d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096ce90": {
+  "initializer": "007eef2a",
+  "ctor": "0041bd20 ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z",
+  "literal": "url",
+  "literals": [
+   "url",
+   "DocumentComplete"
+  ],
+  "readers": [
+   "007be310"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096cec4": {
+  "initializer": "007eef4b",
+  "ctor": "00446110 ??0?$_Tree@V?$_Tmap_traits@HPAVLDraw2RobloxColorMap@LDraw2Lua@RBX@@U?$less@H@std",
+  "literal": "DocumentComplete",
+  "literals": [
+   "DocumentComplete"
+  ],
+  "readers": [
+   "0041b6f0",
+   "007fa640",
+   "007eef40"
+  ],
+  "suggest": [
+   "AppLeaves2008DHTMLWindow.cpp: event_DocumentComplete",
+   "AutoRecover_007eef20.cpp: ctor",
+   "AutoRecover_007f69b0.cpp: ctor"
+  ],
+  "auto": null
+ },
+ "0096cee4": {
+  "initializer": "007eef70",
+  "ctor": "00563070 ??0GuidRegistryMutex@RBX@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "0041b6f0",
+   "007fa610"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d2ac": {
+  "initializer": "007ef321",
+  "ctor": "00444680 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Reflection",
+  "literals": [
+   "Reflection",
+   "Browsable"
+  ],
+  "readers": [
+   "007ef310"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d2c8": {
+  "initializer": "007ef351",
+  "ctor": "00444680 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Reflection",
+  "literals": [
+   "Reflection",
+   "Deprecated"
+  ],
+  "readers": [
+   "007ef340"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d2e4": {
+  "initializer": "007ef381",
+  "ctor": "00444680 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Reflection",
+  "literals": [
+   "Reflection",
+   "Preliminary"
+  ],
+  "readers": [
+   "007ef370"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d300": {
+  "initializer": "007ef3b1",
+  "ctor": "00444750 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Reflection",
+  "literals": [
+   "Reflection",
+   "summary"
+  ],
+  "readers": [
+   "007ef3a0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d31c": {
+  "initializer": "007ef3e1",
+  "ctor": "00444820 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Reflection",
+  "literals": [
+   "Reflection",
+   "ExplorerOrder"
+  ],
+  "readers": [
+   "007ef3d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d338": {
+  "initializer": "007ef411",
+  "ctor": "00444820 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Reflection",
+  "literals": [
+   "Reflection",
+   "ExplorerImageIndex"
+  ],
+  "readers": [
+   "007ef400"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d448": {
+  "initializer": "007ef60f",
+  "ctor": "00447aa0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Qaulity",
+  "literals": [
+   "Qaulity",
+   "minShadingQuality"
+  ],
+  "readers": [
+   "00448f40"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d464": {
+  "initializer": "007ef64f",
+  "ctor": "00447aa0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Qaulity",
+  "literals": [
+   "Qaulity",
+   "maxShadingQuality"
+  ],
+  "readers": [
+   "00448fd0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d49c": {
+  "initializer": "007ef6cf",
+  "ctor": "00447aa0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Qaulity",
+  "literals": [
+   "Qaulity",
+   "maxMeshDetail"
+  ],
+  "readers": [
+   "004490c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096d4f8": {
+  "initializer": "007ef781",
+  "ctor": "00447c00 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Performance",
+  "literals": [
+   "Performance",
+   "delaySwapBuffer"
+  ],
+  "readers": [
+   "007ef770"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096fa98": {
+  "initializer": "007fb0e0",
+  "ctor": "00507d20 ?alignedFree@System@G3D@@SAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fb0e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0096fc08": {
+  "initializer": "007f0fe5",
+  "ctor": "00492bc0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "value",
+  "literals": [
+   "value",
+   "SetSuperSafeChat"
+  ],
+  "readers": [
+   "007fb350"
+  ],
+  "suggest": [
+   "XTPResourceManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009702b8": {
+  "initializer": "007f18ff",
+  "ctor": "0049b5f0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "players",
+  "literals": [
+   "players"
+  ],
+  "readers": [
+   "007c7550"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009702f8": {
+  "initializer": "007f1965",
+  "ctor": "0049b010 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "userId",
+  "literals": [
+   "userId",
+   "CreateLocalPlayer"
+  ],
+  "readers": [
+   "007fb8f0"
+  ],
+  "suggest": [
+   "NetworkPlayer.cpp: prop_userId"
+  ],
+  "auto": null
+ },
+ "00970340": {
+  "initializer": "007f1875",
+  "ctor": "0049b010 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "userID",
+  "literals": [
+   "userID",
+   "GetPlayerByID"
+  ],
+  "readers": [
+   "007fb9d0"
+  ],
+  "suggest": [
+   "NetworkPlayersAbuseReporter.cpp: RBX::Name::declare",
+   "NetworkPlayersAbuseReporter.cpp: Name::declare"
+  ],
+  "auto": null
+ },
+ "009703c8": {
+  "initializer": "007f192f",
+  "ctor": "0049b5f0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetPlayers",
+  "literals": [
+   "GetPlayers"
+  ],
+  "readers": [
+   "007c7530"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00970408": {
+  "initializer": "007f18da",
+  "ctor": "0049b3b0 func_0049b3b0",
+  "literal": "message",
+  "literals": [
+   "message",
+   "player",
+   "ReportAbuse"
+  ],
+  "readers": [
+   "007fb8a0"
+  ],
+  "suggest": [
+   "NetworkPlayersAbuseReporter.cpp: RBX::Name::declare"
+  ],
+  "auto": null
+ },
+ "00970458": {
+  "initializer": "007f19f4",
+  "ctor": "0049b770 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "character",
+  "literals": [
+   "character",
+   "GetPlayerFromCharacter"
+  ],
+  "readers": [
+   "007fb880"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009704d8": {
+  "initializer": "007f18a5",
+  "ctor": "0049b230 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "message",
+  "literals": [
+   "message",
+   "Chat"
+  ],
+  "readers": [
+   "007fb890"
+  ],
+  "suggest": [
+   "NetworkPlayersAbuseReporter.cpp: RBX::Name::declare"
+  ],
+  "auto": null
+ },
+ "00970558": {
+  "initializer": "007f1995",
+  "ctor": "0049b230 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "SetAbuseReportUrl"
+  ],
+  "readers": [
+   "007fb870"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009705a0": {
+  "initializer": "007f19c4",
+  "ctor": "0049b770 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "character",
+  "literals": [
+   "character",
+   "playerFromCharacter"
+  ],
+  "readers": [
+   "007fb900"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00970cb0": {
+  "initializer": "007f1bba",
+  "ctor": "004a06b0 func_004a06b0",
+  "literal": "blockDuration",
+  "literals": [
+   "blockDuration",
+   "Disconnect",
+   "replicator"
+  ],
+  "readers": [
+   "007fbad0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00970ef0": {
+  "initializer": "007f1caa",
+  "ctor": "004a4760 func_004a4760",
+  "literal": "blockDuration",
+  "literals": [
+   "blockDuration",
+   "Stop"
+  ],
+  "readers": [
+   "007fbbf0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00970f38": {
+  "initializer": "007f1cd0",
+  "ctor": "004a4930 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetClientCount",
+  "literals": [
+   "GetClientCount"
+  ],
+  "readers": [
+   "007c7e80"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00971210": {
+  "initializer": "007f1f81",
+  "ctor": "004aa500 ??$?0VNetworkSettings@RBX@@@?$BoundProp@H$00@Reflection@RBX@@QAE@PBD0PQNetworkSe",
+  "literal": "Simulator",
+  "literals": [
+   "Simulator",
+   "MaxSendBPS"
+  ],
+  "readers": [
+   "007f1f70"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097122c": {
+  "initializer": "007f20c1",
+  "ctor": "004aa500 ??$?0VNetworkSettings@RBX@@@?$BoundProp@H$00@Reflection@RBX@@QAE@PBD0PQNetworkSe",
+  "literal": "Replication",
+  "literals": [
+   "Replication",
+   "MaxSendBuffer"
+  ],
+  "readers": [
+   "007f20b0"
+  ],
+  "suggest": [
+   "ReplicatorRecovery_004b96b0.cpp: c43a0",
+   "ReplicatorRecovery_004b96b0.cpp: Profiling::CodeProfiler"
+  ],
+  "auto": null
+ },
+ "00971248": {
+  "initializer": "007f1e61",
+  "ctor": "004aa430 ??$?0VNetworkSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQNetworkS",
+  "literal": "Diagnostics",
+  "literals": [
+   "Diagnostics",
+   "PrintPacketBuffer"
+  ],
+  "readers": [
+   "007f1e50"
+  ],
+  "suggest": [
+   "AutoRecover_00565ac0.cpp: setName",
+   "AutoRecover_00565ac0.cpp: setName",
+   "DebugSettings.cpp: setName"
+  ],
+  "auto": null
+ },
+ "00971280": {
+  "initializer": "007f1e31",
+  "ctor": "004aa430 ??$?0VNetworkSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQNetworkS",
+  "literal": "Diagnostics",
+  "literals": [
+   "Diagnostics",
+   "PrintProperties"
+  ],
+  "readers": [
+   "007f1e20"
+  ],
+  "suggest": [
+   "AutoRecover_00565ac0.cpp: setName",
+   "AutoRecover_00565ac0.cpp: setName",
+   "DebugSettings.cpp: setName"
+  ],
+  "auto": null
+ },
+ "00971300": {
+  "initializer": "007f2151",
+  "ctor": "004aa5d0 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Replication",
+  "literals": [
+   "Replication",
+   "SendRate"
+  ],
+  "readers": [
+   "007f2140"
+  ],
+  "suggest": [
+   "ReplicatorRecovery_004b96b0.cpp: c43a0",
+   "ReplicatorRecovery_004b96b0.cpp: Profiling::CodeProfiler"
+  ],
+  "auto": null
+ },
+ "0097131c": {
+  "initializer": "007f1fe1",
+  "ctor": "004aa500 ??$?0VNetworkSettings@RBX@@@?$BoundProp@H$00@Reflection@RBX@@QAE@PBD0PQNetworkSe",
+  "literal": "Simulator",
+  "literals": [
+   "Simulator",
+   "ExtraPingVariance"
+  ],
+  "readers": [
+   "007f1fd0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00971338": {
+  "initializer": "007f2121",
+  "ctor": "004aa500 ??$?0VNetworkSettings@RBX@@@?$BoundProp@H$00@Reflection@RBX@@QAE@PBD0PQNetworkSe",
+  "literal": "Replication",
+  "literals": [
+   "Replication",
+   "ReplicationMtuAdjust"
+  ],
+  "readers": [
+   "007f2110"
+  ],
+  "suggest": [
+   "ReplicatorRecovery_004b96b0.cpp: c43a0",
+   "ReplicatorRecovery_004b96b0.cpp: Profiling::CodeProfiler"
+  ],
+  "auto": null
+ },
+ "00971370": {
+  "initializer": "007f20f1",
+  "ctor": "004aa500 ??$?0VNetworkSettings@RBX@@@?$BoundProp@H$00@Reflection@RBX@@QAE@PBD0PQNetworkSe",
+  "literal": "Replication",
+  "literals": [
+   "Replication",
+   "PhysicsMtuAdjust"
+  ],
+  "readers": [
+   "007f20e0"
+  ],
+  "suggest": [
+   "ReplicatorRecovery_004b96b0.cpp: c43a0",
+   "ReplicatorRecovery_004b96b0.cpp: Profiling::CodeProfiler"
+  ],
+  "auto": null
+ },
+ "0097138c": {
+  "initializer": "007f1e01",
+  "ctor": "004aa430 ??$?0VNetworkSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQNetworkS",
+  "literal": "Diagnostics",
+  "literals": [
+   "Diagnostics",
+   "PrintInstances"
+  ],
+  "readers": [
+   "007f1df0"
+  ],
+  "suggest": [
+   "AutoRecover_00565ac0.cpp: setName",
+   "AutoRecover_00565ac0.cpp: setName",
+   "DebugSettings.cpp: setName"
+  ],
+  "auto": null
+ },
+ "009713a8": {
+  "initializer": "007f1fb1",
+  "ctor": "004aa500 ??$?0VNetworkSettings@RBX@@@?$BoundProp@H$00@Reflection@RBX@@QAE@PBD0PQNetworkSe",
+  "literal": "Simulator",
+  "literals": [
+   "Simulator",
+   "MinExtraPing"
+  ],
+  "readers": [
+   "007f1fa0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009713c4": {
+  "initializer": "007f1e91",
+  "ctor": "004aa430 ??$?0VNetworkSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQNetworkS",
+  "literal": "Diagnostics",
+  "literals": [
+   "Diagnostics",
+   "PrintPhysicsErrors"
+  ],
+  "readers": [
+   "007f1e80"
+  ],
+  "suggest": [
+   "AutoRecover_00565ac0.cpp: setName",
+   "AutoRecover_00565ac0.cpp: setName",
+   "DebugSettings.cpp: setName"
+  ],
+  "auto": null
+ },
+ "00971650": {
+  "initializer": "007f21b0",
+  "ctor": "004b3f30 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "SendMarker",
+  "literals": [
+   "SendMarker"
+  ],
+  "readers": [
+   "007c9210"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00971690": {
+  "initializer": "007f229b",
+  "ctor": "0056bab0 ??0SignalDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@PBD@Z",
+  "literal": "Received",
+  "literals": [
+   "Received"
+  ],
+  "readers": [
+   "004b8490",
+   "007c9230"
+  ],
+  "suggest": [
+   "ReplicatorMarker.cpp: event_Received"
+  ],
+  "auto": null
+ },
+ "009716c8": {
+  "initializer": "007f2275",
+  "ctor": "004b4240 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "value",
+  "literals": [
+   "value",
+   "LogPackets"
+  ],
+  "readers": [
+   "007fc090"
+  ],
+  "suggest": [
+   "XTPResourceManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00971710": {
+  "initializer": "007f21e0",
+  "ctor": "004b40a0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "RequestCharacter",
+  "literals": [
+   "RequestCharacter"
+  ],
+  "readers": [
+   "007c91d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00971750": {
+  "initializer": "007f2210",
+  "ctor": "004b40a0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "CloseConnection",
+  "literals": [
+   "CloseConnection"
+  ],
+  "readers": [
+   "007c91b0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00971790": {
+  "initializer": "007f2240",
+  "ctor": "004b4170 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetPlayer",
+  "literals": [
+   "GetPlayer"
+  ],
+  "readers": [
+   "007c91f0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009717d0": {
+  "initializer": "007f217f",
+  "ctor": "004b3e00 func_004b3e00",
+  "literal": "lostConnection",
+  "literals": [
+   "lostConnection",
+   "peer",
+   "Disconnection"
+  ],
+  "readers": [
+   "004b8c20",
+   "007c9250"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009737e8": {
+  "initializer": "007fc630",
+  "ctor": "0047d410 ??1IRenderable@RBX@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fc630"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097386c": {
+  "initializer": "007f26a3",
+  "ctor": "004782d0 ??0CoordinateFrame@G3D@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fc640"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009738ac": {
+  "initializer": "007f27c3",
+  "ctor": "00481520 ??0?$CircularLinkedList@PAUHuffmanEncodingTreeNode@@@DataStructures@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00547f60",
+   "007fc6d0",
+   "00548000",
+   "00548640"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009738b8": {
+  "initializer": "007f27e3",
+  "ctor": "006a17af _atexit",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "005493e0",
+   "005486e0",
+   "005489b0",
+   "00549610",
+   "007ab0a0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009738c4": {
+  "initializer": "007f27a3",
+  "ctor": "00481520 ??0?$CircularLinkedList@PAUHuffmanEncodingTreeNode@@@DataStructures@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00547f60",
+   "007fc6c0",
+   "00547fc0",
+   "00548000",
+   "00548640"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009738d0": {
+  "initializer": "007f2723",
+  "ctor": "00489470 ??0VAR@G3D@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00548cb0",
+   "00548ec0",
+   "007fc680",
+   "00548c60"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009738f0": {
+  "initializer": "007f26c3",
+  "ctor": "0054feb0 func_0054feb0",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "004e3720",
+   "00547610",
+   "004dcaa0",
+   "00547f60",
+   "004e2c80",
+   "00548cb0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973908": {
+  "initializer": "007f2783",
+  "ctor": "00489470 ??0VAR@G3D@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00548cb0",
+   "00548ec0",
+   "007fc6b0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973928": {
+  "initializer": "007f2703",
+  "ctor": "00481520 ??0?$CircularLinkedList@PAUHuffmanEncodingTreeNode@@@DataStructures@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00547f60",
+   "00548cb0",
+   "007fc670",
+   "00548000"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973934": {
+  "initializer": "007f26e3",
+  "ctor": "00551600 func_00551600",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "004e3720",
+   "00547610",
+   "004dcaa0",
+   "00547f60",
+   "00548cb0",
+   "005493e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973940": {
+  "initializer": "007f2743",
+  "ctor": "00489470 ??0VAR@G3D@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00548cb0",
+   "00548ec0",
+   "007fc690"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973960": {
+  "initializer": "007f2763",
+  "ctor": "00489470 ??0VAR@G3D@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "00548cb0",
+   "00548ec0",
+   "007fc6a0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973988": {
+  "initializer": "007fc6e3",
+  "ctor": "005516d0 func_005516d0",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fc6e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009739bc": {
+  "initializer": "007fc703",
+  "ctor": "006433e0 ??1?$Array@PAVEdge@RBX@@@G3D@@QAE@XZ",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fc700"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973b00": {
+  "initializer": "007f28c0",
+  "ctor": "00556a30 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Reset",
+  "literals": [
+   "Reset"
+  ],
+  "readers": [
+   "007ce0a0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973b40": {
+  "initializer": "007f283a",
+  "ctor": "00556960 ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z",
+  "literal": "interval",
+  "literals": [
+   "interval",
+   "Heartbeat"
+  ],
+  "readers": [
+   "007ce0e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973b78": {
+  "initializer": "007f2890",
+  "ctor": "00556a30 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Pause",
+  "literals": [
+   "Pause"
+  ],
+  "readers": [
+   "007ce080"
+  ],
+  "suggest": [
+   "Mfcafxacceleratorkey.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00973bb8": {
+  "initializer": "007f280f",
+  "ctor": "00556830 ??0?$SignalDesc@VRunService@RBX@@$$A6AXMM@Z@Reflection@RBX@@QAE@PBD00@Z",
+  "literal": "step",
+  "literals": [
+   "step",
+   "time",
+   "Stepped"
+  ],
+  "readers": [
+   "005571b0",
+   "007ce100",
+   "007f2800"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973bf0": {
+  "initializer": "007f2860",
+  "ctor": "00556a30 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Run",
+  "literals": [
+   "Run"
+  ],
+  "readers": [
+   "007ce0c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00973f80": {
+  "initializer": "007f292a",
+  "ctor": "00559cb0 ??0?$BoundFuncDesc@VInstance@RBX@@$$A6A?AV?$shared_ptr@VInstance@RBX@@@boost@@V?",
+  "literal": "recursive",
+  "literals": [
+   "recursive",
+   "name",
+   "FindFirstChild"
+  ],
+  "readers": [
+   "007fcb80"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009744d8": {
+  "initializer": "007f2e81",
+  "ctor": "00565130 ??$?0VDebugSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQDebugSetti",
+  "literal": "Errors",
+  "literals": [
+   "Errors",
+   "SoundWarnings"
+  ],
+  "readers": [
+   "007f2e70"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097456c": {
+  "initializer": "007f2eb1",
+  "ctor": "00565130 ??$?0VDebugSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQDebugSetti",
+  "literal": "Scripts",
+  "literals": [
+   "Scripts",
+   "stackTracingEnabled"
+  ],
+  "readers": [
+   "007f2ea0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009748cc": {
+  "initializer": "007f325f",
+  "ctor": "00566220 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Score"
+  ],
+  "readers": [
+   "005666d0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009749f0": {
+  "initializer": "007f3340",
+  "ctor": "00567f10 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Get",
+  "literals": [
+   "Get"
+  ],
+  "readers": [
+   "007cf600"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974a30": {
+  "initializer": "007f3375",
+  "ctor": "00567fe0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "selection",
+  "literals": [
+   "selection",
+   "Set"
+  ],
+  "readers": [
+   "007fd070"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974ac4": {
+  "initializer": "007fd150",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fd150",
+   "0056b530"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974ad4": {
+  "initializer": "007cfb26",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "0056b700",
+   "007cfaf6",
+   "007cfb0e",
+   "007cfb26",
+   "0056b690"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974c88": {
+  "initializer": "007fd300",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fd300",
+   "0056fe30"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974ce0": {
+  "initializer": "007f33f4",
+  "ctor": "00572f00 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "name",
+  "literals": [
+   "name",
+   "GetService"
+  ],
+  "readers": [
+   "007fd390"
+  ],
+  "suggest": [
+   "AutoRecover_007efc40.cpp: Name::declare",
+   "AutoRecover_007efc40.cpp: RBX::Name::declare",
+   "LDrawMapTags.cpp: RBX::Name::declare",
+   "XTPSyntaxEditLexClass.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00974d28": {
+  "initializer": "007f33c4",
+  "ctor": "00572f00 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "name",
+  "literals": [
+   "name",
+   "service"
+  ],
+  "readers": [
+   "007fd3a0"
+  ],
+  "suggest": [
+   "AutoRecover_007efc40.cpp: Name::declare",
+   "AutoRecover_007efc40.cpp: RBX::Name::declare",
+   "LDrawMapTags.cpp: RBX::Name::declare",
+   "XTPSyntaxEditLexClass.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00974db0": {
+  "initializer": "007f3410",
+  "ctor": "004782d0 ??0CoordinateFrame@G3D@@QAE@XZ",
+  "literal": "GetService",
+  "literals": [
+   "GetService"
+  ],
+  "readers": [
+   "007f3410"
+  ],
+  "suggest": [
+   "BoundFuncDescRecovery_00559cb0.cpp: func_GetService"
+  ],
+  "auto": null
+ },
+ "00974e68": {
+  "initializer": "007f354b",
+  "ctor": "00579360 ??0?$BoundFuncDesc@VInstance@RBX@@$$A6A?AV?$shared_ptr@VInstance@RBX@@@boost@@V?",
+  "literal": "synchronous",
+  "literals": [
+   "synchronous",
+   "url",
+   "HttpGet"
+  ],
+  "readers": [
+   "007fd4e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974eb8": {
+  "initializer": "007f3680",
+  "ctor": "00579920 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "SetMessageBrickCount",
+  "literals": [
+   "SetMessageBrickCount"
+  ],
+  "readers": [
+   "007d0dc0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974ef8": {
+  "initializer": "007f35c0",
+  "ctor": "00579920 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "ClearContent",
+  "literals": [
+   "ClearContent"
+  ],
+  "readers": [
+   "007d0de0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974f38": {
+  "initializer": "007f34b5",
+  "ctor": "00578fa0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "GetObjects"
+  ],
+  "readers": [
+   "007fd4c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974f80": {
+  "initializer": "007f34e5",
+  "ctor": "005791d0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "Load"
+  ],
+  "readers": [
+   "007fd4d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00974fc8": {
+  "initializer": "007f36ab",
+  "ctor": "0056bab0 ??0SignalDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@PBD@Z",
+  "literal": "Close",
+  "literals": [
+   "Close"
+  ],
+  "readers": [
+   "007d0e00"
+  ],
+  "suggest": [
+   "Mfcafxribboncategory.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00975000": {
+  "initializer": "007f3650",
+  "ctor": "00579920 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "ClearMessage",
+  "literals": [
+   "ClearMessage"
+  ],
+  "readers": [
+   "007d0da0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975040": {
+  "initializer": "007f3625",
+  "ctor": "005799f0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "message",
+  "literals": [
+   "message",
+   "SetMessage"
+  ],
+  "readers": [
+   "007fd540"
+  ],
+  "suggest": [
+   "NetworkPlayersAbuseReporter.cpp: RBX::Name::declare"
+  ],
+  "auto": null
+ },
+ "00975088": {
+  "initializer": "007f35f0",
+  "ctor": "00579920 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Close",
+  "literals": [
+   "Close"
+  ],
+  "readers": [
+   "007d0d80"
+  ],
+  "suggest": [
+   "Mfcafxribboncategory.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009750c8": {
+  "initializer": "007f3485",
+  "ctor": "00578fa0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "get"
+  ],
+  "readers": [
+   "007fd550"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975110": {
+  "initializer": "007f3515",
+  "ctor": "005791d0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "Save"
+  ],
+  "readers": [
+   "007fd3f0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975158": {
+  "initializer": "007f3590",
+  "ctor": "00579600 func_00579600",
+  "literal": "synchronous",
+  "literals": [
+   "synchronous",
+   "data",
+   "url",
+   "HttpPost"
+  ],
+  "readers": [
+   "007fd4f0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975470": {
+  "initializer": "007f3e4a",
+  "ctor": "00585890 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8ModelI",
+  "literal": "BreakJoints",
+  "literals": [
+   "BreakJoints"
+  ],
+  "readers": [
+   "007d12d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009759f8": {
+  "initializer": "007f4035",
+  "ctor": "0058aea0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "name",
+  "literals": [
+   "name",
+   "SetWaypoint"
+  ],
+  "readers": [
+   "007fd9c0"
+  ],
+  "suggest": [
+   "AutoRecover_007efc40.cpp: Name::declare",
+   "AutoRecover_007efc40.cpp: RBX::Name::declare",
+   "LDrawMapTags.cpp: RBX::Name::declare",
+   "XTPSyntaxEditLexClass.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00975a40": {
+  "initializer": "007f4005",
+  "ctor": "0058ad20 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "state",
+  "literals": [
+   "state",
+   "SetEnabled"
+  ],
+  "readers": [
+   "007fda50"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975a88": {
+  "initializer": "007f40c0",
+  "ctor": "0058b0f0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetCanUndo",
+  "literals": [
+   "GetCanUndo"
+  ],
+  "readers": [
+   "007d1810"
+  ],
+  "suggest": [
+   "ChangeHistoryServiceRecovery_00589d60.cpp: f40b0"
+  ],
+  "auto": null
+ },
+ "00975ac8": {
+  "initializer": "007f4090",
+  "ctor": "0058b020 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Undo",
+  "literals": [
+   "Undo"
+  ],
+  "readers": [
+   "007d17b0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975b08": {
+  "initializer": "007f40f0",
+  "ctor": "0058b0f0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetCanRedo",
+  "literals": [
+   "GetCanRedo"
+  ],
+  "readers": [
+   "007d17d0"
+  ],
+  "suggest": [
+   "ChangeHistoryServiceRecovery_00589d60.cpp: f40e0"
+  ],
+  "auto": null
+ },
+ "00975b48": {
+  "initializer": "007f4060",
+  "ctor": "0058b020 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Redo",
+  "literals": [
+   "Redo"
+  ],
+  "readers": [
+   "007d17f0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975c70": {
+  "initializer": "007f4149",
+  "ctor": "00593d90 func_00593d90",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "004179b0",
+   "00417360"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00975c98": {
+  "initializer": "007fdad0",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fdad0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097603c": {
+  "initializer": "007f460d",
+  "ctor": "0059d130 func_0059d130",
+  "literal": "Shape",
+  "literals": [
+   "Shape"
+  ],
+  "readers": [
+   "0059eb50"
+  ],
+  "suggest": [
+   "PartInstanceProperties.cpp: prop_shapeUi"
+  ],
+  "auto": null
+ },
+ "009760a8": {
+  "initializer": "007f45ad",
+  "ctor": "0059d130 func_0059d130",
+  "literal": "shape",
+  "literals": [
+   "shape"
+  ],
+  "readers": [
+   "0059eb50",
+   "004e6a30"
+  ],
+  "suggest": [
+   "AutoRecover_007efce0.cpp: RBX::Name::declare",
+   "LDrawMapTags.cpp: RBX::Name::declare"
+  ],
+  "auto": null
+ },
+ "00976148": {
+  "initializer": "007f49cd",
+  "ctor": "0059c930 func_0059c930",
+  "literal": "size",
+  "literals": [
+   "size"
+  ],
+  "readers": [
+   "004e6a30",
+   "0059db90"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009761b8": {
+  "initializer": "007f4b4d",
+  "ctor": "0059cba0 func_0059cba0",
+  "literal": "Friction",
+  "literals": [
+   "Friction"
+  ],
+  "readers": [
+   "0059e090"
+  ],
+  "suggest": [
+   "PartInstanceProperties.cpp: prop_Friction"
+  ],
+  "auto": null
+ },
+ "00976208": {
+  "initializer": "007f44ca",
+  "ctor": "0059cee0 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8ModelI",
+  "literal": "BreakJoints",
+  "literals": [
+   "BreakJoints"
+  ],
+  "readers": [
+   "007d27c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00976250": {
+  "initializer": "007f496d",
+  "ctor": "0059cd40 func_0059cd40",
+  "literal": "Size",
+  "literals": [
+   "Size"
+  ],
+  "readers": [
+   "0059db90"
+  ],
+  "suggest": [
+   "Mfcafxshelllistctrl.cpp: _T",
+   "PartInstanceProperties.cpp: prop_SizeUi"
+  ],
+  "auto": null
+ },
+ "00976288": {
+  "initializer": "007f454a",
+  "ctor": "0059cfd0 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8ModelI",
+  "literal": "GetMass",
+  "literals": [
+   "GetMass"
+  ],
+  "readers": [
+   "007d2780"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009762ec": {
+  "initializer": "007f4a8d",
+  "ctor": "0059d390 func_0059d390",
+  "literal": "FormFactor",
+  "literals": [
+   "FormFactor"
+  ],
+  "readers": [
+   "0059df70",
+   "0059dfa0",
+   "0059eb50"
+  ],
+  "suggest": [
+   "PartInstanceProperties.cpp: prop_formFactor",
+   "PartInstanceProperties.cpp: EnumDescriptor",
+   "PartInstanceProperties.cpp: EnumDescriptor",
+   "TypeSingletonsBoot2008.cpp: type"
+  ],
+  "auto": null
+ },
+ "00976310": {
+  "initializer": "007f4489",
+  "ctor": "0059c930 func_0059c930",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "RotVelocity"
+  ],
+  "readers": [
+   "0059dad0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097632c": {
+  "initializer": "007f4429",
+  "ctor": "0059c930 func_0059c930",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Velocity"
+  ],
+  "readers": [
+   "0059da10"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097683c": {
+  "initializer": "007f4c7f",
+  "ctor": "0059f850 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Scale"
+  ],
+  "readers": [
+   "0059ff10"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097687c": {
+  "initializer": "007f4d3f",
+  "ctor": "0059f850 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "VertexColor"
+  ],
+  "readers": [
+   "0059ff70"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009768e8": {
+  "initializer": "007f4dc0",
+  "ctor": "005a46a0 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXVVector3@G3D@@@Z$00@Reflection@RBX@",
+  "literal": "objects",
+  "literals": [
+   "objects",
+   "MakeJoints"
+  ],
+  "readers": [
+   "007fe130"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00976938": {
+  "initializer": "007f4e00",
+  "ctor": "005a46a0 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXVVector3@G3D@@@Z$00@Reflection@RBX@",
+  "literal": "objects",
+  "literals": [
+   "objects",
+   "BreakJoints"
+  ],
+  "readers": [
+   "007fe0e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00976988": {
+  "initializer": "007f4d80",
+  "ctor": "005a4420 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXVVector3@G3D@@@Z$00@Reflection@RBX@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "InsertContent"
+  ],
+  "readers": [
+   "007fe190"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009769d8": {
+  "initializer": "007f4ed9",
+  "ctor": "005a3be0 func_005a3be0",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "CurrentCamera"
+  ],
+  "readers": [
+   "005a5200"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009769f8": {
+  "initializer": "007f4e40",
+  "ctor": "005a4860 ??0?$BoundFuncDesc@VModelInstance@RBX@@$$A6AXVVector3@G3D@@@Z$00@Reflection@RBX@",
+  "literal": "value",
+  "literals": [
+   "value",
+   "SetPhysicsThrottleEnabled"
+  ],
+  "readers": [
+   "007fe140"
+  ],
+  "suggest": [
+   "XTPResourceManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00976b7c": {
+  "initializer": "007f4f6a",
+  "ctor": "005ad2b0 func_005ad2b0",
+  "literal": "State",
+  "literals": [
+   "State",
+   "ScriptsDisabled"
+  ],
+  "readers": [
+   "007f4f50"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00976b98": {
+  "initializer": "007f4f95",
+  "ctor": "005ad9f0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "seconds",
+  "literals": [
+   "seconds",
+   "SetTimeout"
+  ],
+  "readers": [
+   "007fe1d0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00976ee8": {
+  "initializer": "007fe2c0",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "005b5c20"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00976fd0": {
+  "initializer": "007f548f",
+  "ctor": "005bc090 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Play",
+  "literals": [
+   "Play"
+  ],
+  "readers": [
+   "007d3e90"
+  ],
+  "suggest": [
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00977138": {
+  "initializer": "007f54bf",
+  "ctor": "005bc090 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "Pause",
+  "literals": [
+   "Pause"
+  ],
+  "readers": [
+   "007d3e50"
+  ],
+  "suggest": [
+   "Mfcafxacceleratorkey.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00977178": {
+  "initializer": "007f523a",
+  "ctor": "005bb940 func_005bb940",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "DopplerScale"
+  ],
+  "readers": [
+   "007f5220"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00977194": {
+  "initializer": "007f52cf",
+  "ctor": "005bcb60 func_005bcb60",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "AmbientReverb"
+  ],
+  "readers": [
+   "005bd330"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009771b8": {
+  "initializer": "007f534f",
+  "ctor": "005bbac0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Volume"
+  ],
+  "readers": [
+   "005bd430"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "009776fc": {
+  "initializer": "007f5631",
+  "ctor": "005bf2f0 ??$?0VGameSettings@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQGameSetting",
+  "literal": "Sound",
+  "literals": [
+   "Sound",
+   "SoftwareSound"
+  ],
+  "readers": [
+   "007f5620"
+  ],
+  "suggest": [
+   "SoundChannelRecovery.cpp: setName",
+   "SoundServiceStatsItemCtor.cpp: setName"
+  ],
+  "auto": null
+ },
+ "00977734": {
+  "initializer": "007f55d1",
+  "ctor": "005bf3c0 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Online",
+  "literals": [
+   "Online",
+   "ChatScrollLength"
+  ],
+  "readers": [
+   "007f55c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00977750": {
+  "initializer": "007f55a1",
+  "ctor": "005bf3c0 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Online",
+  "literals": [
+   "Online",
+   "ChatHistory"
+  ],
+  "readers": [
+   "007f5590"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009794a0": {
+  "initializer": "007f5bb5",
+  "ctor": "005c4e00 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "url",
+  "literals": [
+   "url",
+   "SetUploadUrl"
+  ],
+  "readers": [
+   "007fed40"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009794e8": {
+  "initializer": "007f5c1a",
+  "ctor": "005c5050 func_005c5050",
+  "literal": "interval",
+  "literals": [
+   "interval",
+   "pingUrl",
+   "SetPing"
+  ],
+  "readers": [
+   "007fed30"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00979538": {
+  "initializer": "007f5be0",
+  "ctor": "005c4f80 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetUploadUrl",
+  "literals": [
+   "GetUploadUrl"
+  ],
+  "readers": [
+   "007d4a50"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "009797e0": {
+  "initializer": "007f5c60",
+  "ctor": "005c9650 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetValueString",
+  "literals": [
+   "GetValueString"
+  ],
+  "readers": [
+   "007d5250"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00979820": {
+  "initializer": "007f5c90",
+  "ctor": "005c97b0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetValue",
+  "literals": [
+   "GetValue"
+  ],
+  "readers": [
+   "007d5230"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00979860": {
+  "initializer": "007f5ccd",
+  "ctor": "005c9880 func_005c9880",
+  "literal": "window",
+  "literals": [
+   "window",
+   "GetTimes"
+  ],
+  "readers": [
+   "007fede0"
+  ],
+  "suggest": [
+   "G3DWin32Window.cpp: lpszClassName",
+   "G3DWin32Window.cpp: CreateWindow"
+  ],
+  "auto": null
+ },
+ "00979980": {
+  "initializer": "007feec0",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007feec0",
+   "005cd850"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "00979a74": {
+  "initializer": "007f5d8f",
+  "ctor": "005cd6b0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Focus"
+  ],
+  "readers": [
+   "005cdf00"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00979ab0": {
+  "initializer": "007f5d0f",
+  "ctor": "005cdcf0 func_005cdcf0",
+  "literal": "Camera",
+  "literals": [
+   "Camera",
+   "CameraType"
+  ],
+  "readers": [
+   "005cddd0"
+  ],
+  "suggest": [
+   "Camera.cpp: setName",
+   "CMainFrameToolbars.cpp: Add",
+   "OgreVisualEngine.cpp: createCamera"
+  ],
+  "auto": null
+ },
+ "00979ad4": {
+  "initializer": "007f5d4f",
+  "ctor": "005cd600 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "CoordinateFrame"
+  ],
+  "readers": [
+   "005cdf70"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00979cbc": {
+  "initializer": "007f5e0f",
+  "ctor": "005d0370 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "TextureId"
+  ],
+  "readers": [
+   "005d11e0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00979cf4": {
+  "initializer": "007f5e4f",
+  "ctor": "005d0d80 func_005d0d80",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "BinType"
+  ],
+  "readers": [
+   "005d16d0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00979d68": {
+  "initializer": "007f5e9b",
+  "ctor": "0056bab0 ??0SignalDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@PBD@Z",
+  "literal": "Selected",
+  "literals": [
+   "Selected",
+   "Deselected"
+  ],
+  "readers": [
+   "005d1370"
+  ],
+  "suggest": [
+   "AutoRecover_007f5e70.cpp: desc_Selected",
+   "Hopper.cpp: desc_Selected",
+   "XTPCalendarThemeOffice2007.cpp: _T",
+   "XTPDockingPaneLayout.cpp: _T"
+  ],
+  "auto": null
+ },
+ "00979ec4": {
+  "initializer": "007f5fe9",
+  "ctor": "005d2990 func_005d2990",
+  "literal": "Teams",
+  "literals": [
+   "Teams",
+   "TeamColor"
+  ],
+  "readers": [
+   "005d37b0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097a208": {
+  "initializer": "007f62af",
+  "ctor": "005d66e0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetTeams",
+  "literals": [
+   "GetTeams"
+  ],
+  "readers": [
+   "007d5c10"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097a8c0": {
+  "initializer": "007f6a5f",
+  "ctor": "005e1560 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetMoonPhase",
+  "literals": [
+   "GetMoonPhase"
+  ],
+  "readers": [
+   "007d6500"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097a938": {
+  "initializer": "007f6b24",
+  "ctor": "005e18c0 ??0?$BoundFuncDesc@VLighting@RBX@@$$A6AXN@Z$00@Reflection@RBX@@QAE@P8Lighting@2@",
+  "literal": "minutes",
+  "literals": [
+   "minutes",
+   "SetMinutesAfterMidnight"
+  ],
+  "readers": [
+   "007ff870"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097a9b8": {
+  "initializer": "007f6abf",
+  "ctor": "005e1690 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetSunDirection",
+  "literals": [
+   "GetSunDirection"
+  ],
+  "readers": [
+   "007d64a0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097a9f8": {
+  "initializer": "007f6a2f",
+  "ctor": "005e1220 ??$?0P8Lighting@RBX@@BE?AVColor3@G3D@@XZP801@AEXV23@@Z@?$PropDescriptor@VLightin",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "GeographicLatitude"
+  ],
+  "readers": [
+   "005e2670"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097aa18": {
+  "initializer": "007f6a8f",
+  "ctor": "005e1690 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetMoonDirection",
+  "literals": [
+   "GetMoonDirection"
+  ],
+  "readers": [
+   "007d64c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097aa90": {
+  "initializer": "007f6aef",
+  "ctor": "005e1780 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "GetMinutesAfterMidnight",
+  "literals": [
+   "GetMinutesAfterMidnight"
+  ],
+  "readers": [
+   "007d64e0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097aae0": {
+  "initializer": "007f6e1f",
+  "ctor": "005e36e0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "CurrentAngle"
+  ],
+  "readers": [
+   "005e5080"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097ab3c": {
+  "initializer": "007f6d5f",
+  "ctor": "005e3630 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data"
+  ],
+  "readers": [
+   "005e4490"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097ab58": {
+  "initializer": "007f6ddf",
+  "ctor": "005e36e0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "DesiredAngle"
+  ],
+  "readers": [
+   "005e5020"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097ab74": {
+  "initializer": "007f6d9f",
+  "ctor": "005e36e0 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "MaxVelocity"
+  ],
+  "readers": [
+   "005e4fe0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097ab90": {
+  "initializer": "007f6d1f",
+  "ctor": "005e3630 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data"
+  ],
+  "readers": [
+   "005e44c0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097af40": {
+  "initializer": "007fff00",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fff00",
+   "005ed5c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097b184": {
+  "initializer": "007f70d8",
+  "ctor": "0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Front"
+  ],
+  "readers": [
+   "007ffbc0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097b19c": {
+  "initializer": "007f7058",
+  "ctor": "0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Bottom"
+  ],
+  "readers": [
+   "007ffba0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097b210": {
+  "initializer": "007f7158",
+  "ctor": "0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Left"
+  ],
+  "readers": [
+   "007ffbe0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097b2bc": {
+  "initializer": "007f7098",
+  "ctor": "0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Back"
+  ],
+  "readers": [
+   "007ffbb0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097b3dc": {
+  "initializer": "007f7118",
+  "ctor": "0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Right"
+  ],
+  "readers": [
+   "007ffbd0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097b430": {
+  "initializer": "007f7018",
+  "ctor": "0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Top"
+  ],
+  "readers": [
+   "007ffb90"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097b488": {
+  "initializer": "007fff30",
+  "ctor": "006a067a ??3@YAXPAX@Z",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "007fff30",
+   "005ef4c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097b7a8": {
+  "initializer": "007f7679",
+  "ctor": "005fe860 func_005fe860",
+  "literal": "Appearance",
+  "literals": [
+   "Appearance",
+   "Grip"
+  ],
+  "readers": [
+   "005ffb70"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097b7c4": {
+  "initializer": "007f78b9",
+  "ctor": "005fea00 func_005fea00",
+  "literal": "Appearance",
+  "literals": [
+   "Appearance",
+   "ActivationState"
+  ],
+  "readers": [
+   "00600420"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097be1c": {
+  "initializer": "007f7b1f",
+  "ctor": "0060ba00 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "MaxVelocity"
+  ],
+  "readers": [
+   "0060c580"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097be80": {
+  "initializer": "007f7b9f",
+  "ctor": "0060ba00 ??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "CurrentAngle"
+  ],
+  "readers": [
+   "0060c600"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097c060": {
+  "initializer": "007f7efa",
+  "ctor": "0062c8f0 ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z",
+  "literal": "Player",
+  "literals": [
+   "Player",
+   "FlagCaptured"
+  ],
+  "readers": [
+   "0062cde0"
+  ],
+  "suggest": [
+   "ScoreHudLeaderboard2008.cpp: AddField"
+  ],
+  "auto": null
+ },
+ "0097c638": {
+  "initializer": "007f834f",
+  "ctor": "00632880 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunServic",
+  "literal": "lastForce",
+  "literals": [
+   "lastForce"
+  ],
+  "readers": [
+   "007d9e60"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097c678": {
+  "initializer": "007f81d1",
+  "ctor": "006314f0 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Goals",
+  "literals": [
+   "Goals"
+  ],
+  "readers": [
+   "007f81c0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097d58c": {
+  "initializer": "007f8bf1",
+  "ctor": "0063d8e0 ??$?0VInstance@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@QAE@PBD0PQInstance@2@_NW4",
+  "literal": "Data",
+  "literals": [
+   "Data",
+   "Enabled"
+  ],
+  "readers": [
+   "007f8be0"
+  ],
+  "suggest": [
+   "XTPImageManager.cpp: _T",
+   "XTPImageManager.cpp: _T",
+   "XTPReportRecordItem.cpp: _T",
+   "XTPShortcutManager.cpp: _T"
+  ],
+  "auto": null
+ },
+ "0097e16c": {
+  "initializer": "007f9280",
+  "ctor": "006cb5f0 func_006cb5f0",
+  "literal": null,
+  "literals": [],
+  "readers": [
+   "006cf860",
+   "008016b0"
+  ],
+  "suggest": [],
+  "auto": null
+ },
+ "0097f3b4": {
+  "initializer": "007f9f85",
+  "ctor": "006a17af _atexit",
+  "literal": "shadetex",
+  "literals": [
+   "shadetex"
+  ],
+  "readers": [
+   "007aec70",
+   "00801980"
+  ],
+  "suggest": [],
+  "auto": null
+ }
+}

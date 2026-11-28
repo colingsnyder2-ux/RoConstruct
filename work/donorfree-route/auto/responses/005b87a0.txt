@@ -1,0 +1,181 @@
+
+============================== 14:59:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "util/StandardOut.h"
+
+// INFERRED: FMOD_RESULT is a plain enum; FMOD headers are not available here.
+enum FMOD_RESULT { FMOD_OK = 0 };
+
+char* FMOD_ErrorString(FMOD_RESULT errcode);
+
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
+{
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "FMOD %d: %s", result, buf);
+        }
+    }
+}
+```
+============================== 15:00:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "util/StandardOut.h"
+
+// INFERRED: FMOD_RESULT is a plain enum; FMOD headers are not available here.
+enum FMOD_RESULT { FMOD_OK = 0, FMOD_ERR_BADCOMMAND = 1, FMOD_ERR_MEMORY = 2 };
+
+// INFERRED: in the original, FMOD_ErrorString lives in the same translation unit.
+// The compiler passes its argument in eax (custom convention for a TU-local function),
+// so it is defined here with internal linkage rather than declared extern.
+__declspec(noinline) static char* FMOD_ErrorString(FMOD_RESULT errcode)
+{
+    switch (errcode)
+    {
+    case FMOD_OK:
+        return "No errors.";
+    case FMOD_ERR_BADCOMMAND:
+        return "Tried to call a function on a data type that does not allow this type of functionality.";
+    case FMOD_ERR_MEMORY:
+        return "Not enough memory or resources.";
+    default:
+        return "Unknown error.";
+    }
+}
+
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
+{
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            // INFERRED: message type value 2 (MESSAGE_WARNING) per the disassembly.
+            RBX::StandardOut::singleton()->print(static_cast<RBX::MessageType>(2), "FMOD %d: %s", result, buf);
+        }
+    }
+}
+```
+
+I could not confirm that this matches the original bytes. The remaining gap is the `FMOD_ErrorString` call, which the original makes with the argument in `eax` instead of pushing it. My earlier draft declared it as a normal extern, which caused the extra `push esi` and `add esp, 4`. This version defines it as a file-local function in the same file, hoping the compiler picks a register convention for it. MSVC 2008 normally only does that under `/GL`, so this part is a guess.
+
+The message type is now cast from the literal 2 instead of `MESSAGE_ERROR`, because the diff shows `push 2` where my earlier draft emitted `push 3`. Defining `FMOD_ErrorString` locally also means this file no longer links to the real function at 0x005b65b0.
+============================== 15:00:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "util/StandardOut.h"
+
+// INFERRED: FMOD_RESULT is a plain enum; FMOD headers are not available here.
+enum FMOD_RESULT { FMOD_OK = 0, FMOD_ERR_BADCOMMAND = 1, FMOD_ERR_MEMORY = 2 };
+
+// INFERRED: FMOD_ErrorString is defined in the same translation unit, so the
+// compiler passes its argument in eax (as seen at 0x5b87e2).
+__declspec(noinline) static char* FMOD_ErrorString(FMOD_RESULT errcode)
+{
+    switch (errcode)
+    {
+    case FMOD_OK:
+        return "No errors.";
+    case FMOD_ERR_BADCOMMAND:
+        return "Tried to call a function on a data type that does not allow this type of functionality.";
+    case FMOD_ERR_MEMORY:
+        return "Not enough memory or resources.";
+    default:
+        return "Unknown error.";
+    }
+}
+
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings; the flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
+{
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            // INFERRED: message type value 2 per the disassembly.
+            RBX::StandardOut::singleton()->print(static_cast<RBX::MessageType>(2), "FMOD %d: %s", result, buf);
+        }
+    }
+}
+```
+============================== 15:00:54 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "util/StandardOut.h"
+
+// INFERRED: FMOD_RESULT is a plain enum; FMOD headers are not available here.
+enum FMOD_RESULT { FMOD_OK = 0, FMOD_ERR_BADCOMMAND = 1, FMOD_ERR_MEMORY = 2 };
+
+// INFERRED: in the original, FMOD_ErrorString lives in the same translation unit.
+// The compiler passes its argument in eax (custom convention for a TU-local function),
+// so it is defined here with internal linkage rather than declared extern.
+__declspec(noinline) static char* FMOD_ErrorString(FMOD_RESULT errcode);
+
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
+{
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            // INFERRED: message type value 2 (MESSAGE_WARNING) per the disassembly.
+            RBX::StandardOut::singleton()->print(static_cast<RBX::MessageType>(2), "FMOD %d: %s", result, buf);
+        }
+    }
+}
+
+__declspec(noinline) static char* FMOD_ErrorString(FMOD_RESULT errcode)
+{
+    switch (errcode)
+    {
+    case FMOD_OK:
+        return "No errors.";
+    case FMOD_ERR_BADCOMMAND:
+        return "Tried to call a function on a data type that does not allow this type of functionality.";
+    case FMOD_ERR_MEMORY:
+        return "Not enough memory or resources.";
+    default:
+        return "Unknown error.";
+    }
+}
+```

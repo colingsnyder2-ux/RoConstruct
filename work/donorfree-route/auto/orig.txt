@@ -1,0 +1,159 @@
+Closed 3 Internet Explorer process(es)
+C++ throw #1; code addresses on stack:
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    005f9cfc ?flushCache@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAXXZ+6c
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    0076006e __unwindfunclet$?OnPaint@CXTColorHex@@IAEXXZ$1+6
+    00640069 ?RecalcFrameLayout@CXTPDockingPaneManager@@QAEXPAVCXTPDockingPaneBase@@H@Z+e9
+    00610069 ??0CXTPCommandBars@@IAE@XZ+49
+    0064005f ?RecalcFrameLayout@CXTPDockingPaneManager@@QAEXPAVCXTPDockingPaneBase@@H@Z+df
+    00760065 __unwindfunclet$?OnPaint@CXTColorHex@@IAEXXZ$0+5
+    0057005c ?_Copy@?$_Hash@V?$_Hmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@st+6c
+    004e0049 ??4Arg@ArgList@VertexAndPixelShader@G3D@@QAEAAV0123@ABV0123@@Z+99
+    004f0044 ??$?0PAVJoint@RBX@@@?$DescribedCreatable@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBD+4
+    00530057 ?lua_checkstack@@YAHPAUlua_State@@H@Z+17
+C++ throw #2; code addresses on stack:
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    005f9cfc ?flushCache@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAXXZ+6c
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+C++ throw #3; code addresses on stack:
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    005f9cfc ?flushCache@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAXXZ+6c
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    00569ba3 ??0?$vector@VVector4@Ogre@@V?$allocator@VVector4@Ogre@@@std@@@std@@QAE@ABV01@@Z+a3
+C++ throw #4; code addresses on stack:
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    005f9cfc ?flushCache@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAXXZ+6c
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+C++ throw #5; code addresses on stack:
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    005f9cfc ?flushCache@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAXXZ+6c
+    008d1bc8 ??_R0?AVVertexAndPixelShader@G3D@@@8+1d0
+    00569ba3 ??0?$vector@VVector4@Ogre@@V?$allocator@VVector4@Ogre@@@std@@@std@@QAE@ABV01@@Z+a3
+    0059bde0 _png_read_info+100
+C++ throw #6; code addresses on stack:
+C++ throw #7; code addresses on stack:
+    00790053 ??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B?$AbstractFacto+3
+    00740073 __get_sse2_info+28
+    006d0065 ?OnPaint@CXTColorLum@@IAEXXZ+85
+    0052005c _luaX_syntaxerror+1c
+    006d0065 ?OnPaint@CXTColorLum@@IAEXXZ+85
+    0074006f __get_sse2_info+24
+    00540065 ?str_format@@YAHPAUlua_State@@@Z+25
+    00780065 ??__F?creator@?$FactoryProduct@VChangeHistoryService@RBX@@VInstance@2@$1?sChangeHistorySer+35
+    00490074 ??0CPropGrid@@QAE@XZ+e4
+    0070006e ?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+36e
+    00740075 __get_sse2_info+2a
+    00740053 __get_sse2_info+8
+    00740061 __get_sse2_info+16
+    00520065 _luaX_newstring+5
+C++ throw #8; code addresses on stack:
+C++ throw #9; code addresses on stack:
+    00790053 ??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B?$AbstractFacto+3
+    00740073 __get_sse2_info+28
+    006d0065 ?OnPaint@CXTColorLum@@IAEXXZ+85
+    0052005c _luaX_syntaxerror+1c
+    006d0065 ?OnPaint@CXTColorLum@@IAEXXZ+85
+DEBUGSTR: 
+C++ throw #10; code addresses on stack:
+C++ throw #11; code addresses on stack:
+C++ throw #12; code addresses on stack:
+POSTCMD to ['0x480ce4']
+thread 36944 (main) eip 7639123c win32u.dll esp 001a1e5c
+     main stack mod 7579fa39 user32.dll
+     main stack mod 012d0a72 rgmain.dll
+     main stack mod 7579fe84 user32.dll
+     main stack mod 6aab71d0 oledlg.dll
+     main stack mod 6aab0000 oledlg.dll
+     main stack mod 6aab0000 oledlg.dll
+     main stack mod 757418ba user32.dll
+     main stack mod 757973f7 user32.dll
+     main stack mod 6aab71d0 oledlg.dll
+     main stack mod 7579742b user32.dll
+     main stack mod 6aab0000 oledlg.dll
+     main stack mod 6aab71d0 oledlg.dll
+     main stack mod 6aac3fc2 oledlg.dll
+     main stack mod 6aab0000 oledlg.dll
+     main stack mod 6aab71d0 oledlg.dll
+     main stack mod 6aab71c3 oledlg.dll
+     main stack mod 6aab59e3 oledlg.dll
+     main stack mod 757ddb00 user32.dll
+     main stack mod 6ce2f89c mfc90.dll
+     main stack mod 772b0d40 ntdll.dll
+     main stack mod 772c3812 ntdll.dll
+     main stack mod 772c3820 ntdll.dll
+     main stack mod 77291925 ntdll.dll
+     main stack mod 74da5b05 combase.dll
+     main stack 00480ce4 @fn_00446110@16+14
+     main stack 00480ce4 @fn_00446110@16+14
+     main stack 00480ce4 @fn_00446110@16+14
+     main stack 00480ce4 @fn_00446110@16+14
+     main stack 00480ce4 @fn_00446110@16+14
+     main stack 00480ce4 @fn_00446110@16+14
+     main stack 004c002d ?movePrimitivesGoal@Dragger@RBX@@CAXABV?$Array@PAVPrimitive@RBX@@@G3D@@ABVVector3@4@AAV54@+5d
+     main stack 00720064 ??0CXTPReportControl@@QAE@XZ+1c4
+     main stack 006f004c ?onChildChanged@Lighting@RBX@@MAEXPAVInstance@2@ABVPropertyChanged@2@@Z+3c
+     main stack 00640061 ?RecalcFrameLayout@CXTPDockingPaneManager@@QAEXPAVCXTPDockingPaneBase@@H@Z+e1
+     main stack 006c0000 ?GetClientRect@CAppearanceSetVisio@CXTPTabPaintManager@@UAE?AVCRect@@V3@PAVCXTPTabManager@+90
+     main stack 006aab59 ?EndScroll@CXTPScrollBase@@IAEXH@Z+49
+     main stack 006a0c78 ?Draw@CXTPRibbonGroup@@UAEXPAVCDC@@VCRect@@@Z+48
+     main stack 00480ce4 @fn_00446110@16+14
+thread 13980 eip 772aa1cc ntdll.dll esp 00f5fdb4
+thread 29220 eip 772aa1cc ntdll.dll esp 0109fdb4
+thread 35648 eip 772aa1cc ntdll.dll esp 011dfdb4
+thread 21352 eip 76395fdc win32u.dll esp 030bfc24
+thread 33780 eip 772a890c ntdll.dll esp 03c0f964
+thread 38092 eip 772a837c ntdll.dll esp 0482fd28
+thread 31064 eip 772aa1cc ntdll.dll esp 0542fdb4
+thread 39960 eip 772a890c ntdll.dll esp 0bcbfc2c
+thread 9884 eip 772aa1cc ntdll.dll esp 0bdbfdb4
+thread 29876 eip 772aa1cc ntdll.dll esp 0bebfdb4
+thread 38620 eip 772a869c ntdll.dll esp 0bfbfc34
+thread 6168 eip 76395fdc win32u.dll esp 0c0bfccc
+thread 2448 eip 772a8c3c ntdll.dll esp 0c1bebcc
+thread 29636 eip 76395fdc win32u.dll esp 0c2ffe4c
+thread 34768 eip 76395fdc win32u.dll esp 0c48fe00
+thread 33316 eip 76395fdc win32u.dll esp 0c5cfc24
+thread 26484 eip 76395fdc win32u.dll esp 0c70fc24
+thread 6572 eip 772aa1cc ntdll.dll esp 0c84fdb4
+thread 29564 eip 772aa1cc ntdll.dll esp 0d05fdb4
+thread 31688 eip 772aa1cc ntdll.dll esp 0d1cfdb4
+thread 5496 eip 772a837c ntdll.dll esp 05fafe78
+thread 35176 eip 772a890c ntdll.dll esp 061cfd80
+thread 8708 eip 76395fdc win32u.dll esp 06e0fea8
+thread 41396 eip 772a890c ntdll.dll esp 06f0feac
+thread 30980 eip 772a869c ntdll.dll esp 0704fec4
+thread 18000 eip 772a837c ntdll.dll esp 0718fd28
+thread 8448 eip 772a837c ntdll.dll esp 072cfcd4
+windows:
+  a30af6 vis=0 class=Touch Tooltip Window title='Tooltip'
+  16108b6 vis=1 class=UAC_InputIndicatorOverlayWnd title=''
+  b0e22 vis=1 class=UAC Input Indicator title=''
+  1400a26 vis=0 class=NVOpenGLPbuffer title='__wglDummyWindowFodder'
+  112069a vis=0 class=NVOpenGLPbuffer title='NVOGLDC invisible'
+  330d3a vis=0 class=OleDdeWndClass title='DDE Server Window'
+  2a0e64 vis=0 class=ListBox title=''
+  5a0cbc vis=0 class=tooltips_class32 title=''
+  740c18 vis=0 class=ListBox title=''
+  9d0bde vis=0 class=ListBox title=''
+  6e0a88 vis=0 class=window title=''
+  aa0a9a vis=0 class=G3DWindow title=''
+  6a0c78 vis=1 class=#32770 title='Server Busy'
+  480ce4 vis=1 class=Afx:00400000:0:00000000:00000000:10900E39 title='Roblox - Place1'
+  930cb0 vis=0 class=Roblox.MarshalWindow title=''
+  6f0c86 vis=0 class=ListBox title=''
+  5b0cd8 vis=0 class=Roblox.Marshaller title=''
+  5a0b48 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  3b0d36 vis=0 class=CicLoaderWndClass title=''
+  5c0b94 vis=0 class=CiceroUIWndFrame title='CiceroUIWndFrame'
+  500dac vis=0 class=CiceroUIWndFrame title='TF_FloatingLangBar_WndTitle'
+  9c0a00 vis=0 class=IME title='Default IME'
+  a209c8 vis=0 class=IME title='Default IME'
+  300d34 vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  840b5e vis=0 class=IME title='Default IME'
+no crash within time; terminating

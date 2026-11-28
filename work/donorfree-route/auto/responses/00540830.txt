@@ -1,0 +1,161 @@
+
+============================== 18:06:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct Local_00540830_Iter {
+    int a;
+    int b;
+};
+
+struct Local_00540830_Temp {
+    unsigned int value;
+    ~Local_00540830_Temp() { fn_dtor(this); }
+    static void fn_dtor(Local_00540830_Temp* t);
+};
+
+struct Local_00540830_Entry {
+    unsigned int data[4];
+};
+
+extern "C" int __fastcall fn_00541c70(void* self, int unusedEdx, Local_00540830_Iter* ret, const unsigned int* key);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, Local_00540830_Iter* ret);
+extern "C" bool __fastcall fn_00540ed0(void* self, int unusedEdx, int other);
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
+extern "C" int fn_0054c610(int a1);
+extern "C" bool __fastcall fn_00541d70(void* self, int unusedEdx, const unsigned int* key, int value);
+extern "C" void* __fastcall fn_005410b0(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00542680(void* self, int unusedEdx, const unsigned int* key, void* temp);
+extern "C" Local_00540830_Iter* __fastcall fn_00541650(void* self, int unusedEdx, Local_00540830_Iter* ret, int hintA, int hintB, void* entry);
+extern "C" int __fastcall fn_005411e0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00540e20(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00542640(void* self, int unusedEdx);
+
+void Local_00540830_Temp::fn_dtor(Local_00540830_Temp* t)
+{
+    fn_00540e20(t, 0);
+}
+
+extern "C" int __fastcall fn_00540830(void* self, int unusedEdx, const unsigned int* key)
+{
+    Local_00540830_Iter it;
+    fn_00541c70(self, 0, &it, key);
+    Local_00540830_Iter endTmp;
+    if (fn_00540ed0(&it, 0, fn_005409b0(self, 0, &endTmp))
+        || fn_00541d70((char*)self + 8, 0, key, fn_0054c610(fn_0054bf70(&it, 0)))) {
+        Local_00540830_Iter hint = it;
+        Local_00540830_Temp temp;
+        fn_005410b0(&temp, 0);
+        Local_00540830_Entry entry;
+        fn_00542680(&entry, 0, key, &temp);
+        Local_00540830_Iter tmpRet;
+        it = *fn_00541650(self, 0, &tmpRet, hint.a, hint.b, &entry);
+        fn_005411e0(&entry, 0);
+    }
+    return fn_00542640(&it, 0) + 0xc;
+}
+```
+
+Note: `Local_00540830_Temp` has a destructor defined via an out-of-line helper, so the destructor call order matches the disassembly. I haven't compiled this.
+
+============================== 18:06:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct Local_00540830_Iter {
+    int a;
+    int b;
+};
+
+extern "C" int __fastcall fn_00541c70(void* self, int unusedEdx, Local_00540830_Iter* ret, const unsigned int* key);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, Local_00540830_Iter* ret);
+extern "C" bool __fastcall fn_00540ed0(void* self, int unusedEdx, int other);
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
+extern "C" int fn_0054c610(int a1);
+extern "C" bool __fastcall fn_00541d70(void* self, int unusedEdx, const unsigned int* key, int value);
+extern "C" void* __fastcall fn_005410b0(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00542680(void* self, int unusedEdx, const unsigned int* key, void* temp);
+extern "C" Local_00540830_Iter* __fastcall fn_00541650(void* self, int unusedEdx, Local_00540830_Iter* ret, int hintA, int hintB, void* entry);
+extern "C" int __fastcall fn_005411e0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00540e20(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00542640(void* self, int unusedEdx);
+
+struct Local_00540830_Temp {
+    unsigned int value;
+    ~Local_00540830_Temp() { fn_00540e20(this, 0); }
+};
+
+struct Local_00540830_Entry {
+    unsigned int data[4];
+};
+
+extern "C" int __fastcall fn_00540830(void* self, int unusedEdx, const unsigned int* key)
+{
+    Local_00540830_Iter it;
+    fn_00541c70(self, 0, &it, key);
+    Local_00540830_Iter endTmp;
+    if (fn_00540ed0(&it, 0, fn_005409b0(self, 0, &endTmp))
+        || fn_00541d70((char*)self + 8, 0, key, fn_0054c610(fn_0054bf70(&it, 0)))) {
+        Local_00540830_Iter hint = it;
+        Local_00540830_Temp temp;
+        fn_005410b0(&temp, 0);
+        Local_00540830_Entry entry;
+        fn_00542680(&entry, 0, key, &temp);
+        Local_00540830_Iter tmpRet;
+        it = *fn_00541650(self, 0, &tmpRet, hint.a, hint.b, &entry);
+        fn_005411e0(&entry, 0);
+    }
+    return fn_00542640(&it, 0) + 0xc;
+}
+```
+
+============================== 18:07:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /GF /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct Local_00540830_Iter {
+    int a;
+    int b;
+};
+
+extern "C" int __fastcall fn_00541c70(void* self, int unusedEdx, Local_00540830_Iter* ret, const unsigned int* key);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, Local_00540830_Iter* ret);
+extern "C" bool __fastcall fn_00540ed0(void* self, int unusedEdx, int other);
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
+extern "C" int fn_0054c610(int a1);
+extern "C" bool __fastcall fn_00541d70(void* self, int unusedEdx, const unsigned int* key, int value);
+extern "C" void* __fastcall fn_005410b0(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00542680(void* self, int unusedEdx, const unsigned int* key, void* temp);
+extern "C" Local_00540830_Iter* __fastcall fn_00541650(void* self, int unusedEdx, Local_00540830_Iter* ret, int hintA, int hintB, void* entry);
+extern "C" int __fastcall fn_005411e0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00540e20(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00542640(void* self, int unusedEdx);
+
+struct Local_00540830_Temp {
+    unsigned int value;
+    ~Local_00540830_Temp() { fn_00540e20(this, 0); }
+};
+
+struct Local_00540830_Entry {
+    unsigned int data[4];
+    ~Local_00540830_Entry() { fn_005411e0(this, 0); }
+};
+
+extern "C" int __fastcall fn_00540830(void* self, int unusedEdx, const unsigned int* key)
+{
+    Local_00540830_Iter it;
+    fn_00541c70(self, 0, &it, key);
+    Local_00540830_Iter endTmp;
+    if (fn_00540ed0(&it, 0, fn_005409b0(self, 0, &endTmp))
+        || fn_00541d70((char*)self + 8, 0, key, fn_0054c610(fn_0054bf70(&it, 0)))) {
+        Local_00540830_Iter hint = it;
+        Local_00540830_Temp temp;
+        void* t = fn_005410b0(&temp, 0);
+        Local_00540830_Entry entry;
+        void* e = fn_00542680(&entry, 0, key, t);
+        Local_00540830_Iter tmpRet;
+        it = *fn_00541650(self, 0, &tmpRet, hint.a, hint.b, e);
+    }
+    return fn_00542640(&it, 0) + 0xc;
+}
+```

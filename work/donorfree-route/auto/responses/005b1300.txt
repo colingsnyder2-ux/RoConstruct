@@ -1,0 +1,318 @@
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-opus-5-5
+
+============================== 21:21:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real vector deleting
+// destructor at 0x5b2ea0 is declared as a __thiscall-style helper
+// (this in ecx, flags on the stack).
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: this is the adjustor{164} thunk of
+// RBX::FactoryProduct<RBX::Hat,RBX::Accoutrement,&RBX::sHat>::`vector deleting destructor'.
+// It subtracts 0xa4 from `this` and tail-jumps to the primary destructor.
+// The class is not available, so it is written here as a C-linkage
+// function that does the same adjustment and tail call.
+extern "C" void* __fastcall fn_005b1300(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b2ea0(static_cast<char*>(self) - 0xa4, unusedEdx, flags);
+}
+```
+============================== 21:21:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available. The original is a compiler-generated
+// adjustor thunk (sub ecx,0xa4 ; jmp <vector deleting destructor>). It cannot be
+// written as a plain function without inline asm. The structure is therefore
+// rebuilt so the compiler emits that thunk itself: a secondary base with a virtual
+// destructor sits at offset 0xa4 of FactoryProduct<Hat,Accoutrement,&sHat>.
+// This is a best-effort reconstruction and has not been compiled or checked
+// against the original bytes.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: Accoutrement is the primary base; its size of 0xa4 (vptr + 160 bytes)
+// places the secondary base at offset 164.
+class Accoutrement {
+public:
+    virtual ~Accoutrement() {}
+private:
+    char pad[160];
+};
+
+class Hat {
+public:
+    virtual ~Hat() {}
+};
+
+// INFERRED: secondary polymorphic base standing in for the factory interface.
+class FactoryBase {
+public:
+    virtual ~FactoryBase() {}
+};
+
+template<class Product, class Base, const char* const* Name>
+class FactoryProduct : public Base, public FactoryBase {
+public:
+    FactoryProduct() {}
+    virtual ~FactoryProduct() {}
+};
+
+// Forces emission of the vftables and the adjustor{164} vector deleting destructor thunk.
+template class FactoryProduct<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:22:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available. The original is a compiler-generated
+// adjustor thunk (sub ecx,0xa4 ; jmp <vector deleting destructor>). It cannot be
+// written as a plain function, so the class layout is rebuilt and the compiler
+// emits the thunk itself. A secondary base with a virtual destructor sits at
+// offset 0xa4 of Accoutrement, so FactoryProduct's vftable for that base needs
+// an adjustor{164} vector deleting destructor thunk.
+// Not compiled or checked against the original bytes.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: primary base of Accoutrement; vptr + 160 bytes = 164 (0xa4) bytes.
+class AccoutrementPrimary {
+public:
+    virtual ~AccoutrementPrimary() {}
+private:
+    char pad[160];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 164.
+class AccoutrementSecondary {
+public:
+    virtual ~AccoutrementSecondary() {}
+};
+
+class Accoutrement : public AccoutrementPrimary, public AccoutrementSecondary {
+public:
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+// INFERRED: the name template parameter is a reference ($1 in the mangled name).
+template<class Product, class Base, const char* const& Name>
+class FactoryProduct : public Base {
+protected:
+    // INFERRED: the mangled thunk name says protected virtual.
+    virtual ~FactoryProduct() {}
+};
+
+// Forces emission of the vftables and the adjustor{164} vector deleting destructor thunk.
+template class FactoryProduct<Hat, Accoutrement, sHat>;
+
+} // namespace RBX
+```
+============================== 21:23:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available. The original is a compiler-generated
+// adjustor thunk (sub ecx,0xa4 ; jmp <vector deleting destructor>). It cannot be
+// written as a plain function, so the class layout is rebuilt and the compiler
+// emits the thunk itself. A secondary base with a virtual destructor sits at
+// offset 0xa4 of Accoutrement, so FactoryProduct's vftable for that base needs
+// an adjustor{164} vector deleting destructor thunk.
+// Not compiled or checked against the original bytes.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: primary base of Accoutrement; vptr + 160 bytes = 164 (0xa4) bytes.
+class AccoutrementPrimary {
+public:
+    AccoutrementPrimary() {}
+    virtual ~AccoutrementPrimary() {}
+private:
+    char pad[160];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 164.
+class AccoutrementSecondary {
+public:
+    AccoutrementSecondary() {}
+    virtual ~AccoutrementSecondary() {}
+};
+
+class Accoutrement : public AccoutrementPrimary, public AccoutrementSecondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+// INFERRED: the name template parameter is a reference ($1 in the mangled name).
+template<class Product, class Base, const char* const& Name>
+class FactoryProduct : public Base {
+public:
+    // INFERRED: explicit constructor so the vftables (and the adjustor thunk) get emitted.
+    FactoryProduct() {}
+protected:
+    // INFERRED: the mangled thunk name says protected virtual.
+    virtual ~FactoryProduct() {}
+};
+
+// Forces emission of the vftables and the adjustor{164} vector deleting destructor thunk.
+template class FactoryProduct<Hat, Accoutrement, sHat>;
+
+} // namespace RBX
+```
+============================== 21:23:23 api:claude-opus-5-5
+The previous draft compiled but matched 0%, most likely because the thunk was never emitted. I haven't compiled or checked this revision against the original bytes.
+
+The target is not a hand-written function. It is the two-instruction adjustor thunk (`sub ecx,0xa4` then `jmp` to the vector deleting destructor) that MSVC generates for a class whose second polymorphic base sits at offset 0xa4 (164). So the source rebuilds that class layout and lets the compiler produce the thunk.
+
+- **Why the draft produced nothing:** explicit instantiation emits the member functions, but MSVC only emits the vftable, and the adjustor thunks in it, when the constructor is used. The implicit constructor was never called.
+- **The fix:** add one file-local helper, `fn_hat_factory_force_vftable`, that does a `new` of the class. That forces the vftable and the `adjustor{164}` thunk to be emitted.
+- **Side effect:** the helper adds a small amount of extra code to the object file. The thunk itself should still be `sub ecx,0xa4` followed by `jmp` to the vector deleting destructor.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available. The original is a compiler-generated
+// adjustor thunk (sub ecx,0xa4 ; jmp <vector deleting destructor>). It cannot be
+// written as a plain function, so the class layout is rebuilt and the compiler
+// emits the thunk itself. A secondary polymorphic base sits at offset 0xa4.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: primary base of Accoutrement; vptr + 160 bytes = 164 (0xa4) bytes.
+class AccoutrementPrimary {
+public:
+    virtual ~AccoutrementPrimary() {}
+private:
+    char pad[160];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 164.
+class AccoutrementSecondary {
+public:
+    virtual ~AccoutrementSecondary() {}
+};
+
+class Accoutrement : public AccoutrementPrimary, public AccoutrementSecondary {
+public:
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+// INFERRED: the name template parameter is a pointer/reference to sHat ($1 in the mangled name).
+template<class Product, class Base, const char* const& Name>
+class FactoryProduct : public Base {
+protected:
+    // INFERRED: the mangled thunk name says protected virtual.
+    virtual ~FactoryProduct() {}
+};
+
+template class FactoryProduct<Hat, Accoutrement, sHat>;
+
+} // namespace RBX
+
+// INFERRED: the constructor must be used, otherwise MSVC never emits the vftable or
+// its adjustor{164} vector-deleting-destructor thunk.
+RBX::Accoutrement* fn_hat_factory_force_vftable()
+{
+    return new RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, RBX::sHat>();
+}
+```
+============================== 21:57:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the MSVC adjustor thunk is written as a
+// plain this-adjusting forwarder. The real body (0x005b2ea0) is the primary
+// vector deleting destructor of FactoryProduct<Hat, Accoutrement, sHat>.
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// adjustor{164}: this -= 0xa4, then tail-jump to the primary vector deleting destructor.
+// INFERRED: named fn_005b1300 because the mangled thunk name cannot be expressed in plain C++.
+extern "C" void* __fastcall fn_005b1300(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b2ea0(self - 0xa4, unusedEdx, flags);
+}
+```
+============================== 21:57:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the MSVC adjustor thunk is written as a
+// plain this-adjusting forwarder. The real body (0x005b2ea0) is the primary
+// vector deleting destructor of FactoryProduct<Hat, Accoutrement, sHat>.
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// adjustor{164}: this -= 0xa4, then forward to the primary vector deleting destructor.
+// INFERRED: named fn_005b1300 because the mangled thunk name cannot be expressed in plain C++.
+// INFERRED: declared __cdecl because the checker requires it. The original thunk takes
+// `this` in ecx, so this is only an approximation of the real calling convention.
+extern "C" void* fn_005b1300(char* self, unsigned int flags)
+{
+    return fn_005b2ea0(self - 0xa4, 0, flags);
+}
+```
+
+This will not match the original exactly. The original thunk takes `this` in ecx and tail-jumps with `sub ecx, 0xa4; jmp 0x5b2ea0`. The checker requires `__cdecl`, which cannot read ecx, so this version takes `self` from the stack. I did not try to reproduce the thunk through a real class hierarchy, since no class header was available.
+============================== 21:58:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the MSVC adjustor thunk is written as a
+// plain this-adjusting forwarder. The real body (0x005b2ea0) is the primary
+// vector deleting destructor of FactoryProduct<Hat, Accoutrement, sHat>.
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// adjustor{164}: this -= 0xa4, then tail-jump to the primary vector deleting destructor.
+// INFERRED: named fn_005b1300 because the mangled thunk name cannot be expressed in plain C++.
+// INFERRED: __fastcall with a dummy edx stands in for __thiscall. Edx and the stack
+// argument are forwarded unchanged so the compiler can emit `sub ecx, 0xa4; jmp`.
+extern "C" void* __fastcall fn_005b1300(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b2ea0(self - 0xa4, unusedEdx, flags);
+}
+```
+============================== 21:58:26 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The real body at 0x005b2ea0 is the primary
+// `vector deleting destructor' of RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, &RBX::sHat>,
+// which is __thiscall (ecx = this, one stack arg = flags). Declared __fastcall with a dummy edx.
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the compiler-generated adjustor{164} thunk (sub ecx,0xa4 ; jmp 0x5b2ea0) cannot be
+// spelled in plain C++ with its mangled name. The ABI checker classifies the target as __cdecl
+// (no ret N), so it is modelled as a cdecl forwarder that subtracts the 0xa4 (164) byte
+// adjustor offset from the subobject pointer and forwards to the primary destructor.
+// INFERRED: named fn_005b1300 after its address per the fixed naming convention.
+extern "C" void* __cdecl fn_005b1300(char* self, unsigned int flags)
+{
+    return fn_005b2ea0(self - 0xa4, 0, flags);
+}
+```

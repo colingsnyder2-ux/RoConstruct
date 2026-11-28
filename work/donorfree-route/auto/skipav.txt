@@ -1,0 +1,86 @@
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _purecall 0x72f419d7
+armed import breakpoint abort 0x72f4256b
+armed import breakpoint _invoke_watson 0x72f3cb33
+armed import breakpoint _amsg_exit 0x72ef2157
+DEBUGSTR: 
+exception c0000374 at 773317bf $R00017A+740644bf (tid 42836, main 42836)
+crash after 0.17s
+fault rva 001017bf
+fault module \Device\HarddiskVolume3\Windows\SysWOW64\ntdll.dll access 0 addr 00000000
+eax 001afc28 ecx 001afc58 edx 0000fffd esp 001afc00 ebp 001afc38 ebx 00000000 esi 00000002 edi 00000000
+  [eax] 001afcbc 001afcbc __ldused+1a6446 772b0d40 772b0d40 $R00017A+73fe3a40 90a8085c 90a8085c $R00017A+8d7b355c 00000000 00000000 __except_list+0
+  [ecx] c0000374 c0000374 $R00017A+bcd33074 00000001 00000001 __except_list+1 00000000 00000000 __except_list+0 773317bf 773317bf $R00017A+740644bf
+seh chain (teb32 2b0000):
+   rec 001afc28 next 001afcbc handler 772b0d40 $R00017A+73fe3a40
+   rec 001afcbc next 001afcf8 handler 772b0d40 $R00017A+73fe3a40
+   rec 001afcf8 next 001afd9c handler 772b0d40 $R00017A+73fe3a40
+   rec 001afd9c next 001afe08 handler 772b0d40 $R00017A+73fe3a40
+   rec 001afe08 next 001afe44 handler 0090361b __ehhandler$??0?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection+0
+   rec 001afe44 next 001afe5c handler 0090370f __ehhandler$??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z+0
+   rec 001afe5c next 001afe70 handler 0090fbfe __ehhandler$?classDescriptor@?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase+0
+   rec 001afe70 next 001afe98 handler 0090fc1e __ehhandler$?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactory+0
+   rec 001afe98 next 001aff64 handler 0090fc4c __ehhandler$??0?$BoundFuncDesc@VDHTMLWindow@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@+0
+   rec 001aff64 next 001affcc handler 008ef61f __except_handler4+0
+   rec 001affcc next 001affe4 handler 772b0d40 $R00017A+73fe3a40
+   rec 001affe4 next ffffffff handler 772ea3e1 $R00017A+7401d0e1
+  stack 004c9372 func_00563090+12
+  stack 004c9372 func_00563090+12
+  stack 004d27be ??0?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection@RBX@@IAE@PA+8e
+  stack 008ef02c __onexit+9b
+  stack 0090361b __ehhandler$??0?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection+0
+  stack 004d2ba8 ??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z+58
+  stack 008ef043 _atexit+d
+  stack 00943d00 ??__Fc@?3??axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ@YAXXZ+0
+  stack 00408374 ?rootDescriptor@ClassDescriptor@Reflection@RBX@@SAAAV123@XZ+44
+  stack 0090370f __ehhandler$??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z+0
+  stack 005ce3b5 ?classDescriptor@?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@+45
+  stack 0090fbfe __ehhandler$?classDescriptor@?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase+0
+  stack 005ce5da ?nativeRegisterNames1@@YAXXZ+3a
+  stack 0090fc1e __ehhandler$?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactory+0
+  stack 005ce646 ??0?$BoundFuncDesc@VDHTMLWindow@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator+36
+  stack 005ced70 ?navigate@DHTMLWindow@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@+0
+  stack 0090fc4c __ehhandler$??0?$BoundFuncDesc@VDHTMLWindow@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@+0
+  stack 00928685 ??__Efunc_Navigate@@YAXXZ+35
+  stack 005ced70 ?navigate@DHTMLWindow@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@+0
+  stack 006b6e61 _png_write_gAMA+71
+  stack 008eeac4 ___tmainCRTStartup+bd
+  stack 008eecc7 _WinMainCRTStartup+0
+  stack 008eecc7 _WinMainCRTStartup+0
+  stack 008ef61f __except_handler4+0
+  stack 008eecc7 _WinMainCRTStartup+0
+  stack 0057005c ??0ChatWidget@RBX@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V23+3c
+  stack 004e0049 ?isEnabled@ControllerCommand@RBX@@UBE_NXZ+49
+  stack 004f0044 func_005973b0+24
+  stack 00530057 func_005ff1a0+57
+  stack 0057005c ??0ChatWidget@RBX@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V23+3c
+  stack 006e0069 ??$find@VFlagStandService@RBX@@@ServiceProvider@RBX@@QBEPAVFlagStandService@1@XZ+49
+  stack 00780053 ??1CXTPPropertyGridItemBool@@UAE@XZ+13
+  stack 005c0073 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z+c33
+  stack 0069004d ??$_Umove@PAVVector3@Ogre@@@?$vector@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@std+1d
+  stack 00720063 ?DoPropExchange@CXTPControlCustom@@MAEXPAVCXTPPropExchange@@@Z+73
+  stack 0073006f ?DrawShadedRect@CXTPDefaultTheme@XTPPaintThemes@@IAEXPAVCDC@@AAVCRect@@@Z+15f
+  stack 0066006f ?f_read@@YAHPAUlua_State@@@Z+3f
+  stack 00690057 ??$_Umove@PAVVector3@Ogre@@@?$vector@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@std+27
+  stack 0064006e _free_pool+6e
+  stack 0077006f ?RecalcSizeLayout@CXTPPopupBar@@AAEXXZ+7f
+  stack 00790053 ?DrawGlyph@CXTPReportPaintManager@@UAE?AVCSize@@PAVCDC@@VCRect@@H@Z+1e3
+  stack 00740073 ?DoModal@CXTPDockingPaneWindowSelect@@AAEHXZ+f3
+  stack 006d0065 ?GetStatistics@ReliabilityLayer@@QAEQAURakNetStatistics@@XZ+105
+  stack 006f0043 ?OnClick@CXTPReportRecordItem@@UAEXPAUXTP_REPORTRECORDITEM_CLICKARGS@@@Z+b3
+  stack 0070006d ??_EControllerService@RBX@@WME@AEPAXI@Z+d
+  stack 00740061 ?DoModal@CXTPDockingPaneWindowSelect@@AAEHXZ+e1
+  stack 00620069 ?readText@TextXmlParser@@AAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std+a9
+  stack 0065006c _assignment+fc
+  stack 0069004d ??$_Umove@PAVVector3@Ogre@@@?$vector@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@std+1d
+  stack 00720063 ?DoPropExchange@CXTPControlCustom@@MAEXPAVCXTPPropExchange@@@Z+73
+  stack 0073006f ?DrawShadedRect@CXTPDefaultTheme@XTPPaintThemes@@IAEXPAVCDC@@AAVCRect@@@Z+15f
+  stack 0066006f ?f_read@@YAHPAUlua_State@@@Z+3f
+  stack 00690057 ??$_Umove@PAVVector3@Ogre@@@?$vector@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@std+27
+  stack 0064006e _free_pool+6e
+  stack 0077006f ?RecalcSizeLayout@CXTPPopupBar@@AAEXXZ+7f
+  stack 00790053 ?DrawGlyph@CXTPReportPaintManager@@UAE?AVCSize@@PAVCDC@@VCRect@@H@Z+1e3
+  stack 00740073 ?DoModal@CXTPDockingPaneWindowSelect@@AAEHXZ+f3
+  stack 006d0065 ?GetStatistics@ReliabilityLayer@@QAEQAURakNetStatistics@@XZ+105
+  stack 006f0043 ?OnClick@CXTPReportRecordItem@@UAEXPAUXTP_REPORTRECORDITEM_CLICKARGS@@@Z+b3
+  stack 0070006d ??_EControllerService@RBX@@WME@AEPAXI@Z+d

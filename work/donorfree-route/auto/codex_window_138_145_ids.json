@@ -1,0 +1,34 @@
+[
+ {
+  "id": 33012,
+  "label": "menu 128: View/Full Screen"
+ },
+ {
+  "id": 33013,
+  "label": "menu 128: View/Game Layout"
+ },
+ {
+  "id": 33014,
+  "label": "toolbar 150"
+ },
+ {
+  "id": 33015,
+  "label": "menu 103: Selection/Paste Into"
+ },
+ {
+  "id": 33016,
+  "label": "menu 128: Insert/LDraw file..."
+ },
+ {
+  "id": 33022,
+  "label": "menu 128: View/Toolbox"
+ },
+ {
+  "id": 33024,
+  "label": "menu 128: Tools/Report Abuse..."
+ },
+ {
+  "id": 33025,
+  "label": "menu 128: Tools/Report Crashes..."
+ }
+]

@@ -1,0 +1,292 @@
+
+============================== 17:00:55 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "Network/Server2008.h"
+
+// Verified relocations identify 004a42c0 as the DescribedCreatable<Server> constructor.
+// Resolve the address-based fastcall symbol to the constructor without a wrapper.
+#pragma comment(linker, "/alternatename:@fn_004a42c0@8=??0?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@IAE@XZ")
+
+namespace RBX
+{
+    template<class C, class D, const char* N>
+    DescribedCreatable<C, D, N>::DescribedCreatable()
+        : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+    {
+    }
+
+    template DescribedCreatable<Network::Server, Network::Peer, Network::sServer>::DescribedCreatable();
+}
+```
+============================== 17:03:37 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Constructor and callee identities come from verified relocations.
+// x86 syntax checked with clang-cl. MSVC 2008 byte match unverified.
+
+extern "C" char g_00823984[], g_00823978[], g_00823970[], g_00823968[];
+extern "C" char g_00823958[], g_00823948[], g_00823938[], g_00823928[];
+extern "C" char g_00823918[], g_00823908[], g_008238d8[], g_008238cc[];
+
+#pragma comment(linker, "/alternatename:@fn_004a42c0@8=??0?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@IAE@XZ")
+#pragma comment(linker, "/alternatename:??1?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@IAE@XZ=??1?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@MAE@XZ")
+
+namespace RBX
+{
+    namespace Network
+    {
+        class Server;
+        class Peer;
+        extern char sServer[];
+    }
+
+    // INFERRED: Word layout preserves the verified analog's offsets.
+    // The unwind alias binds the stand-in destructor to the native virtual destructor.
+    template<class C, class D, const char* N>
+    class FactoryProduct
+    {
+    protected:
+        unsigned long words[78];
+        FactoryProduct();
+        ~FactoryProduct();
+    };
+
+    namespace Reflection
+    {
+        class ClassDescriptor;
+
+        template<class C, const char* N, class D>
+        class Described
+        {
+        public:
+            static ClassDescriptor& classDescriptor();
+        };
+    }
+
+    template<class C, class D, const char* N>
+    class DescribedCreatable : public FactoryProduct<C, D, N>
+    {
+    protected:
+        DescribedCreatable();
+    };
+
+    template<class C, class D, const char* N>
+    DescribedCreatable<C, D, N>::DescribedCreatable() : FactoryProduct<C, D, N>()
+    {
+        this->words[7] = reinterpret_cast<unsigned long>(
+            &Reflection::Described<C, N, FactoryProduct<C, D, N> >::classDescriptor());
+        this->words[0] = reinterpret_cast<unsigned long>(g_00823984);
+        this->words[4] = reinterpret_cast<unsigned long>(g_00823978);
+        this->words[5] = reinterpret_cast<unsigned long>(g_00823970);
+        this->words[8] = reinterpret_cast<unsigned long>(g_00823968);
+        this->words[9] = reinterpret_cast<unsigned long>(g_00823958);
+        this->words[17] = reinterpret_cast<unsigned long>(g_00823948);
+        this->words[25] = reinterpret_cast<unsigned long>(g_00823938);
+        this->words[33] = reinterpret_cast<unsigned long>(g_00823928);
+        this->words[41] = reinterpret_cast<unsigned long>(g_00823918);
+        this->words[49] = reinterpret_cast<unsigned long>(g_00823908);
+        this->words[76] = reinterpret_cast<unsigned long>(g_008238d8);
+        this->words[77] = reinterpret_cast<unsigned long>(g_008238cc);
+    }
+
+    template DescribedCreatable<Network::Server, Network::Peer, Network::sServer>::DescribedCreatable();
+}
+```
+============================== 17:06:52 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" char g_00823984[], g_00823978[], g_00823970[], g_00823968[];
+extern "C" char g_00823958[], g_00823948[], g_00823938[], g_00823928[];
+extern "C" char g_00823918[], g_00823908[], g_008238d8[], g_008238cc[];
+
+#pragma comment(linker, "/alternatename:??1?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@IAE@XZ=??1?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@MAE@XZ")
+
+namespace RBX
+{
+    namespace Network
+    {
+        class Server;
+        class Peer;
+        extern char sServer[];
+    }
+
+    // INFERRED: Word overlay preserves the constructor's store offsets.
+    // The alias binds the direct unwind call to the native base destructor.
+    template<class C, class D, const char* N>
+    class FactoryProduct
+    {
+    protected:
+        unsigned long words[78];
+        FactoryProduct();
+        ~FactoryProduct();
+    };
+
+    namespace Reflection
+    {
+        class ClassDescriptor;
+
+        template<class C, const char* N, class D>
+        class Described
+        {
+        public:
+            static ClassDescriptor& classDescriptor();
+        };
+    }
+
+    template<class C, class D, const char* N>
+    class DescribedCreatable : public FactoryProduct<C, D, N>
+    {
+    protected:
+        DescribedCreatable();
+    };
+
+    // Verified relocation identities name the constructor and both callees.
+    // This standalone translation unit has no fresh byte-match verification.
+    template<>
+    DescribedCreatable<Network::Server, Network::Peer, Network::sServer>::DescribedCreatable()
+        : FactoryProduct<Network::Server, Network::Peer, Network::sServer>()
+    {
+        words[7] = reinterpret_cast<unsigned long>(&Reflection::Described<
+            Network::Server, Network::sServer,
+            FactoryProduct<Network::Server, Network::Peer, Network::sServer>
+        >::classDescriptor());
+        words[0] = reinterpret_cast<unsigned long>(g_00823984);
+        words[4] = reinterpret_cast<unsigned long>(g_00823978);
+        words[5] = reinterpret_cast<unsigned long>(g_00823970);
+        words[8] = reinterpret_cast<unsigned long>(g_00823968);
+        words[9] = reinterpret_cast<unsigned long>(g_00823958);
+        words[17] = reinterpret_cast<unsigned long>(g_00823948);
+        words[25] = reinterpret_cast<unsigned long>(g_00823938);
+        words[33] = reinterpret_cast<unsigned long>(g_00823928);
+        words[41] = reinterpret_cast<unsigned long>(g_00823918);
+        words[49] = reinterpret_cast<unsigned long>(g_00823908);
+        words[76] = reinterpret_cast<unsigned long>(g_008238d8);
+        words[77] = reinterpret_cast<unsigned long>(g_008238cc);
+    }
+}
+```
+============================== 17:20:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+extern "C" void* __cdecl fn_0049eba0();
+
+// INFERRED: base ctor/dtor of ScriptContext-sized base (0x4a15f0); dtor only needed for EH unwind state.
+struct Local_004a42c0Base {
+    unsigned long words[78];
+    Local_004a42c0Base();
+    ~Local_004a42c0Base();
+};
+
+struct Local_004a42c0 : Local_004a42c0Base {
+    Local_004a42c0();
+};
+
+Local_004a42c0::Local_004a42c0() : Local_004a42c0Base()
+{
+    words[7] = reinterpret_cast<unsigned long>(fn_0049eba0());
+    words[0] = 0x00823984;
+    words[4] = 0x00823978;
+    words[5] = 0x00823970;
+    words[8] = 0x00823968;
+    words[9] = 0x00823958;
+    words[17] = 0x00823948;
+    words[25] = 0x00823938;
+    words[33] = 0x00823928;
+    words[41] = 0x00823918;
+    words[49] = 0x00823908;
+    words[76] = 0x008238D8;
+    words[77] = 0x008238CC;
+}
+
+extern "C" Local_004a42c0* __fastcall fn_004a42c0(Local_004a42c0* self, int unusedEdx)
+{
+    return new (self) Local_004a42c0();
+}
+```
+
+============================== 17:20:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" void* __cdecl fn_0049eba0();
+
+// INFERRED: base ctor/dtor of ScriptContext-sized base (0x4a15f0); dtor only needed for EH unwind state.
+struct Local_004a42c0Base {
+    unsigned long words[78];
+    Local_004a42c0Base();
+    ~Local_004a42c0Base();
+};
+
+struct Local_004a42c0 : Local_004a42c0Base {
+    // INFERRED: non-throwing placement new without a null check, so the wrapper is a plain tail call to the ctor
+    void* operator new(unsigned int, void* where) { return where; }
+    __declspec(noinline) Local_004a42c0();
+};
+
+Local_004a42c0::Local_004a42c0() : Local_004a42c0Base()
+{
+    words[7] = reinterpret_cast<unsigned long>(fn_0049eba0());
+    words[0] = 0x00823984;
+    words[4] = 0x00823978;
+    words[5] = 0x00823970;
+    words[8] = 0x00823968;
+    words[9] = 0x00823958;
+    words[17] = 0x00823948;
+    words[25] = 0x00823938;
+    words[33] = 0x00823928;
+    words[41] = 0x00823918;
+    words[49] = 0x00823908;
+    words[76] = 0x008238D8;
+    words[77] = 0x008238CC;
+}
+
+extern "C" Local_004a42c0* __fastcall fn_004a42c0(Local_004a42c0* self, int unusedEdx)
+{
+    return new (self) Local_004a42c0();
+}
+```
+
+============================== 17:20:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" void* __cdecl fn_0049eba0();
+
+// INFERRED: base ctor/dtor of ScriptContext-sized base (0x4a15f0); dtor only needed for EH unwind state.
+struct Local_004a42c0Base {
+    unsigned long words[78];
+    Local_004a42c0Base();
+    ~Local_004a42c0Base();
+};
+
+// INFERRED: the target is the Server constructor itself (it calls the base ctor and has an EH frame),
+// so the constructor is the only function defined here, with no wrapper.
+struct Local_004a42c0 : Local_004a42c0Base {
+    Local_004a42c0();
+};
+
+Local_004a42c0::Local_004a42c0() : Local_004a42c0Base()
+{
+    words[7] = reinterpret_cast<unsigned long>(fn_0049eba0());
+    words[0] = 0x00823984;
+    words[4] = 0x00823978;
+    words[5] = 0x00823970;
+    words[8] = 0x00823968;
+    words[9] = 0x00823958;
+    words[17] = 0x00823948;
+    words[25] = 0x00823938;
+    words[33] = 0x00823928;
+    words[41] = 0x00823918;
+    words[49] = 0x00823908;
+    words[76] = 0x008238D8;
+    words[77] = 0x008238CC;
+}
+```
+
+I haven't compiled this. I dropped the `fn_004a42c0` wrapper, so the constructor is the only function in the file. The last diff showed the wrapper's `operator new` (5 bytes) being compared against the 166-byte target. That is why it scored 30.8%.
+
+The cost is the naming convention. The constructor's mangled name is not `fn_004a42c0`. If the link needs that exact name, this will fail there.

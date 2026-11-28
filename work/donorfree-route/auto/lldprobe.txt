@@ -1,0 +1,68 @@
+first-chance AV (left to the app) at 00490000 ?update@CDataModelPropGrid@@UAEXV?$shared_ptr@VDataModel@RBX@@@boost@@0@Z+40
+exception c0000005 at 00490000 ?update@CDataModelPropGrid@@UAEXV?$shared_ptr@VDataModel@RBX@@@boost@@0@Z+40 (tid 27760, main 27760)
+fault rva 00000000
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxLld.exe access 4784128 addr 00000000
+eax 0116f9dc ecx 0116fb50 edx 00dd0000 esp 0116f9c4 ebp 00c92d9c
+seh chain (teb32 f66000):
+   rec 0116fb50 next 0116fb94 handler 0087dc76 ??_7Player@Network@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@2@@+1a
+   rec 0116fb94 next 0116fbb0 handler 0088fe26 ??_R1A@?0A@EA@CRbxPlayDocTemplate@@8+a
+   rec 0116fbb0 next 0116fc40 handler 0088f816 ??_R4?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RB+e
+   rec 0116fc40 next 0116fca8 handler 00868f87 ??_7CXTPRibbonSystemPopupBar@@6BCWnd@@@+1f3
+   rec 0116fca8 next 0116fcc0 handler 772b0d40 $R00017A+7660ea40
+   rec 0116fcc0 next ffffffff handler 772ea40d $R00017A+7664810d
+peek esp 00601675 0097dad8 00c92d70 00c92d6c 00c92d9c 00000000 03d11048 772b0d40 161a7e46 fffffffe 0116fa3c 772c3812 03d10fe8 772c0000 03d10ff0 01bd0000 00000000 0116fb38 00000003 0000002f 0016fa2c 00000000 00000030 00000030 00000029 00000000 0116fab0 772b0d40 161a7e46 fffffffe 0116fa8c 772c3812 03d11030 772c3820 03d11038 01bd0000 00000000 0116fa48 00000029 0116faac 772b0d40 161a7b16 fffffffe 0116fabc 72f33c1b 01bd0000 03d11038 00000000 01bd0000 72f069ed 00c92d9c 00000000 0116fab0 72f06a79 03d10fab 03d10fac 00000020 00000003 00c92d9c 0116fac8 72e44f70 03d10fab 0000002c 03d10fac
+  stack 00601675 ?getStringValue@?$SurfaceEnumPropDescriptor@$0A@W4SurfaceType@RBX@@@RBX@@UBE?AV?$basic_str+45
+  stack 0097dad8 __imp___Nan+3b87c
+  stack 005a4732 ??1TwoDManager@Ogre@@UAE@XZ+32
+  stack 009709f4 __imp___Nan+2e798
+  stack 0087dc76 ??_7Player@Network@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@2@@+1a
+  stack 007c3345 ?OnPaint@CXTPReportControl@@IAEXXZ+175
+  stack 0097dad8 __imp___Nan+3b87c
+  stack 0088fe26 ??_R1A@?0A@EA@CRbxPlayDocTemplate@@8+a
+  stack 007be9e2 ?CalcRibbonFrameRegion@CXTPOffice2007Theme@@UAEPAUHRGN__@@PAVCXTPOffice2007FrameHook@@VCSi+f2
+  stack 009709f4 __imp___Nan+2e798
+  stack 0088f816 ??_R4?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RB+e
+  stack 0089c33a ??_R2?$SurfaceEnumPropDescriptor@$0A@W4InputType@Controller@RBX@@@RBX@@8+e
+  stack 0086b4b8 ??_7CXTPTabClientWnd@@6BCWnd@@@+bc
+  stack 0086b6bb ?_messageEntries@?1??GetThisMessageMap@CXTPTabClientWnd@@KGPBUAFX_MSGMAP@@XZ@4QBUAFX_MSGMA+13b
+  stack 0086b6bb ?_messageEntries@?1??GetThisMessageMap@CXTPTabClientWnd@@KGPBUAFX_MSGMAP@@XZ@4QBUAFX_MSGMA+13b
+  stack 00868f87 ??_7CXTPRibbonSystemPopupBar@@6BCWnd@@@+1f3
+  stack 0086b6bb ?_messageEntries@?1??GetThisMessageMap@CXTPTabClientWnd@@KGPBUAFX_MSGMAP@@XZ@4QBUAFX_MSGMA+13b
+  stack 0055005c _body+1c
+  stack 00650073 ?OnSetFocus@CXTPControlEdit@@MAEXPAVCWnd@@@Z+13
+  stack 00730072 ?readTag@TextXmlParser@@AAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+12
+  stack 0063005c ??$buildFace@$04VDeformFront@ViewNew@RBX@@@LevelBuilder@ViewNew@RBX@@IAEXVDeformFront@12@V+6c
+  stack 006c006f ?GetPreviewLinesCount@CXTPReportPaintManager@@QAEHPAVCDC@@AAVCRect@@ABV?$CStringT@DV?$StrT+8f
+  stack 006e0069 ?RemoveAll@?$CMap@IIV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@V12@@@Q+29
+  stack 0041005c ??0?$storage3@V?$value@V?$shared_ptr@VDHTMLWindow@@@boost@@@_bi@boost@@V?$value@V?$shared_+8c
+  stack 00700070 ?OnPaint@CXTColorDialog@@IAEXXZ+1a0
+  stack 00610044 ?FillPropertyButton@CColorSetWinXP@CXTPTabPaintManager@@UAEKPAVCDC@@VCRect@@PAVCXTPTabMana+1c4
+  stack 00610074 ??0CColorSetDefault@CXTPTabPaintManager@@QAE@XZ+4
+  stack 004c005c ??$for_each@V?$_Vector_const_iterator@PAVPVInstance@RBX@@V?$allocator@PAVPVInstance@RBX@@@+3c
+  stack 0063006f ??$buildFace@$04VDeformFront@ViewNew@RBX@@@LevelBuilder@ViewNew@RBX@@IAEXVDeformFront@12@V+7f
+  stack 006c0061 ?GetPreviewLinesCount@CXTPReportPaintManager@@QAEHPAVCDC@@AAVCRect@@ABV?$CStringT@DV?$StrT+81
+  stack 0050005c ?nextToken@TextInput@G3D@@AAE?AVToken@2@XZ+69c
+  stack 006f0072 ?FillTabControl@CAppearanceSetPropertyPage2007@CXTPTabPaintManager@@UAE?AVCRect@@PAVCXTPTa+172
+  stack 00720067 ??_EHumanoid@RBX@@WBDA@AEPAXI@Z+7
+  stack 006d0061 ?CreateKeyboardTips@CXTPRibbonBar@@MAEXXZ+2f1
+  stack 005c0073 ?findParts@PartInstance@RBX@@SAXPAVInstance@2@AAV?$vector@V?$weak_ptr@VPartInstance@RBX@@@+3
+  stack 00790050 func_005b08a0+40
+  stack 00680074 ?OnWndMsg@CXTPDockingPaneTabbedContainer@@MAEHIIJPAJ@Z+34
+  stack 006e006f ?RemoveAll@?$CMap@IIV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@V12@@@Q+2f
+  stack 0050005c ?nextToken@TextInput@G3D@@AAE?AVToken@2@XZ+69c
+  stack 00740079 ??$create@VLighting@RBX@@@ServiceProvider@RBX@@QBEPAVLighting@1@XZ+29
+  stack 006f0068 ?FillTabControl@CAppearanceSetPropertyPage2007@CXTPTabPaintManager@@UAE?AVCRect@@PAVCXTPTa+168
+  stack 0070005c ?OnPaint@CXTColorDialog@@IAEXXZ+18c
+  stack 00740079 ??$create@VLighting@RBX@@@ServiceProvider@RBX@@QBEPAVLighting@1@XZ+29
+  stack 006f0068 ?FillTabControl@CAppearanceSetPropertyPage2007@CXTPTabPaintManager@@UAE?AVCRect@@PAVCXTPTa+168
+  stack 00780065 func_0054cce0+4c5
+  stack 00700041 ?OnPaint@CXTColorDialog@@IAEXXZ+171
+  stack 006c0070 ?GetPreviewLinesCount@CXTPReportPaintManager@@QAEHPAVCDC@@AAVCRect@@ABV?$CStringT@DV?$StrT+90
+  stack 00630069 ??$buildFace@$04VDeformFront@ViewNew@RBX@@@LevelBuilder@ViewNew@RBX@@IAEXVDeformFront@12@V+79
+  stack 00740061 ??$create@VLighting@RBX@@@ServiceProvider@RBX@@QBEPAVLighting@1@XZ+11
+  stack 006f0069 ?FillTabControl@CAppearanceSetPropertyPage2007@CXTPTabPaintManager@@UAE?AVCRect@@PAVCXTPTa+169
+  stack 004d006e ??0Feature@RBX@@QAE@XZ+5e
+  stack 006e006f ?RemoveAll@?$CMap@IIV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@V12@@@Q+2f
+  stack 00740069 ??$create@VLighting@RBX@@@ServiceProvider@RBX@@QBEPAVLighting@1@XZ+19
+  stack 0072006f ??_EHumanoid@RBX@@WBDA@AEPAXI@Z+f
+  stack 008eac00 ??_C@_0BB@JEECHIJH@loop?5in?5gettable?$AA@+10

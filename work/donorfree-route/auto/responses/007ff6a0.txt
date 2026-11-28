@@ -1,0 +1,66 @@
+
+============================== 16:56:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the destructor of the static BoundProp<TextureId,1> frees a heap pointer
+// held in a global, then resets the vtable pointer at 0x97a668 to a base-class vtable (0x80b730).
+// The globals are modelled as extern addresses.
+
+extern "C" void* g_0097a680;
+extern "C" void* g_0097a668;
+
+void __cdecl operator_delete_fn(void* p);
+
+extern "C" void __cdecl fn_006a067a(void* p);
+
+extern "C" void fn_007ff6a0(void)
+{
+    if (g_0097a680) {
+        fn_006a067a(g_0097a680);
+    }
+    g_0097a668 = (void*)0x80b730;
+}
+```
+============================== 16:56:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: dynamic atexit destructor for Sky::prop_SkyRt. The BoundProp member at
+// 0x97a668 has its vtable pointer reset to a base-class vtable (unknown symbol,
+// modelled as an extern global), after freeing a heap pointer at 0x97a680.
+
+extern "C" void* g_0097a680;
+extern "C" void* g_0097a668;
+extern "C" char g_0080b730[];
+
+void __cdecl operator delete(void* p);
+
+extern "C" void fn_007ff6a0(void)
+{
+    if (g_0097a680) {
+        operator delete(g_0097a680);
+    }
+    g_0097a668 = (void*)g_0080b730;
+}
+```
+============================== 16:58:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the destructor of the static BoundProp<TextureId,1> prop_SkyRt frees a
+// pointer-sized member at 0x97a680 (operator delete) and then resets the
+// vtable-like field at 0x97a668 to the base-class vtable at 0x80b730.
+extern "C" void* g_0097a680;
+extern "C" void* g_0097a668;
+extern "C" char g_0080b730[];
+
+void __cdecl operator_delete_stub(void* p);
+
+extern "C" void __cdecl fn_007ff6a0(void)
+{
+    // body reproduces the disassembly
+    void*& member = *reinterpret_cast<void**>(&g_0097a680);
+    if (member) {
+        ::operator delete(member);
+    }
+    *reinterpret_cast<void**>(&g_0097a668) = g_0080b730;
+}
+```

@@ -1,0 +1,103 @@
+27.11.2026 10:46.817 Log "Roblox"
+10:46:38.817           ROBLOX InitInstance
+10:46:38.822           C:\Users\colin\RoConstruct\work\donorfree-route\run\RobloxQT.exe C:\Users\colin\OneDrive\Documents\roblox junk\web-port\maps\2008\2008M - Crossroads.rbxl -script local ns=game:GetService('NetworkServer')
+local plrs=game:GetService('Players')
+local function mark(s) local v=Instance.new('StringValue') v.Name=s v.Parent=workspace end
+local incoming=0 local joined=0
+ns.IncommingConnection:connect(function() incoming=incoming+1 end)
+plrs.PlayerAdded:connect(function(p) joined=joined+1 p:LoadCharacter() end)
+ns:Start(53991,20) game:GetService('RunService'):Run() mark('PROOF server started')
+wait(35) local names='' for _,p in ipairs(plrs:GetChildren()) do names=names..p.Name..':'..tostring(p.Character~=nil)..',' end
+mark('PROOF server incoming '..incoming..' joined '..joined..' players '..names)
+10:46:38.839           setAssetFolder C:\Users\colin\ROCONS~1\work\DONORF~1\run\content
+10:46:38.969           Exception thrown in loadState singleton NetworkSettings already exists
+10:46:38.969           GlobalSettings ---------------------------------------
+10:46:38.969           	Network
+10:46:38.969           		Simulator.ExtraPingVariance: 0
+10:46:38.969           		Simulator.MaxSendBPS: 0
+10:46:38.969           		Replication.MaxSendBuffer: 1
+10:46:38.969           		Simulator.MinExtraPing: 0
+10:46:38.969           		Data.Name: Network
+10:46:38.969           		Replication.PhysicsMtuAdjust: -80
+10:46:38.969           		Replication.PhysicsReceive: Interpolation
+10:46:38.969           		Replication.PhysicsReplicationUpdateRate: 3000
+10:46:38.969           		Replication.PhysicsSend: ErrorComputation
+10:46:38.969           		Diagnostics.PrintInstances: false
+10:46:38.969           		Diagnostics.PrintPacketBuffer: false
+10:46:38.969           		Diagnostics.PrintPhysicsErrors: false
+10:46:38.969           		Diagnostics.PrintProperties: false
+10:46:38.969           		Replication.ReplicationMtuAdjust: -200
+10:46:38.969           		Replication.SendRate: 90
+10:46:38.969           		Diagnostics.Test1: false
+10:46:38.969           		Diagnostics.Test2: false
+10:46:38.969           		Diagnostics.Test3: false
+10:46:38.969           		Diagnostics.Test4: false
+10:46:38.969           		Behavior.archivable: true
+10:46:38.969           		Data.className: NetworkSettings
+10:46:38.969           	Rendering
+10:46:38.969           		Qaulity.AASamples: None
+10:46:38.969           		General.Antialiasing: Off
+10:46:38.969           		General.Bevels: Automatic
+10:46:38.969           		Screen.FullscreenSize: 1024, 768
+10:46:38.969           		Data.Name: Rendering
+10:46:38.969           		General.Shadow: Automatic
+10:46:38.969           		Screen.WindowSize: 800, 600
+10:46:38.969           		Performance._AggregateSize: 1
+10:46:38.969           		Behavior.archivable: true
+10:46:38.969           		Data.className: RenderSettings
+10:46:38.969           		Performance.delaySwapBuffer: true
+10:46:38.969           		General.frameRateManager: Automatic
+10:46:38.969           		General.graphicsMode: Automatic
+10:46:38.969           		Qaulity.maxMeshDetail: 50
+10:46:38.969           		Qaulity.maxShadingQuality: 20
+10:46:38.969           		Qaulity.minMeshDetail: 50
+10:46:38.969           		Qaulity.minShadingQuality: 20
+10:46:38.969           		Qaulity.profileName: 
+10:46:38.969           	Authoring
+10:46:38.969           		Data.Name: Authoring
+10:46:38.969           		Browsing.ShowPreliminaryObjects: true
+10:46:38.969           		Behavior.archivable: true
+10:46:38.969           		Data.className: Authoring
+10:46:38.969           	Diagnostics
+10:46:38.969           		Throttle.30FpsThrottle: true
+10:46:38.969           		Errors.AssertAction: CrashOnAssert
+10:46:39.069           		Profile.CPU: ?
+10:46:39.169           		Profile.CpuCount: 0
+10:46:39.270           		Profile.CpuSpeed: 3609
+10:46:39.270           		Throttle.DistributedPhysics: false
+10:46:39.354           		Profile.GfxCard: NVIDIA GeForce RTX 3070 Ti drv=?
+10:46:39.454           		Profile.GlVendor: ?
+10:46:39.454           		Data.Name: Diagnostics
+10:46:39.454           		Profile.OsPlatformId: 2
+10:46:39.454           		Profile.OsVer: 148.6.2.9200
+10:46:39.454           		Throttle.PhysicsEnviromentalThrottle: DefaultAuto
+10:46:39.454           		Profiling.ProfilerBucketTimeSpan: 0.01
+10:46:39.454           		Profiling.ProfilerWindow: 3
+10:46:39.554           		Profile.RAM: 2047
+10:46:39.654           		Profile.Resolution: 1920x1080
+10:46:39.754           		Profile.ShaderModel: 0
+10:46:39.754           		Display.ShowAnchors: false
+10:46:39.754           		Display.ShowModelCoords: false
+10:46:39.754           		Display.ShowPartCoords: false
+10:46:39.754           		Display.ShowUnalignedParts: false
+10:46:39.754           		Display.ShowWorldCoords: false
+10:46:39.754           		Errors.SoundWarnings: false
+10:46:39.754           		Profile.SystemProductName: ?
+10:46:39.754           		Errors.ValidatingDebug: false
+10:46:39.854           		Profile.VideoMemory: 3072
+10:46:39.854           		Behavior.archivable: true
+10:46:39.854           		Data.className: DebugSettings
+10:46:39.854           		Errors.errorReporting: Prompt
+10:46:39.854           		Scripts.ioEnabled: false
+10:46:39.854           		Scripts.stackTracingEnabled: true
+10:46:39.854           	Game Options
+10:46:39.854           		Online.ChatHistory: 50
+10:46:39.854           		Online.ChatScrollLength: 5
+10:46:39.854           		Debug.FunnyPhysics: false
+10:46:39.854           		Data.Name: Game Options
+10:46:39.854           		Sound.SoftwareSound: false
+10:46:39.854           		Sound.SoundEnabled: true
+10:46:39.854           		Behavior.archivable: true
+10:46:39.854           		Data.className: GameSettings
+10:46:39.854           End GlobalSettings -----------------------------------
+10:46:41.675           Started network server 172.22.16.1:53991

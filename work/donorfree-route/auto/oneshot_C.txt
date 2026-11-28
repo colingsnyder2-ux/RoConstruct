@@ -1,0 +1,158 @@
+image base 00400000 (delta +0)
+
+SKIPAV: invalid CRT parameters return EINVAL instead of ending the process ['0x7396ccc9', '0x7396cc9e']
+
+armed 37554 stub breakpoints
+
+LIVE_STUBFIX: 7 stubs redirected to real DLL exports (auto/live_stubfix.txt)
+
+STUB ??_Eplaceholder@any@boost@@UAEPAXI@Z <- 004f874a ?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVValu
+
+STUB ?getCPUSpeed@Render@RBX@@YAHXZ <- 004ae1ed ??0SpecData@Render@RBX@@QAE@XZ+4d
+
+STUB ?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004ae2a0 ??0SpecData@Render@RBX@@QAE@XZ+100
+
+STUB ?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004ae2cf ??0SpecData@Render@RBX@@QAE@XZ+12f
+
+STUB func_0077da70 <- 0077bd1e ?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e
+
+STUB func_0072d5f0 <- 0077aeae ?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e
+
+STUB func_006c0bb0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_00768650 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_0079b7d0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_006c2230 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_007457e0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_00798f70 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_006c2420 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_0075d4f0 <- 00707690 ?Free@CXTPDockingPaneLayout@@AAEXXZ+30
+
+STUB func_00760990 <- 00714aa6 ?_UpdateSplitters@CXTPDockingPaneSplitterContainer@@AAEXXZ+46
+
+STUB func_0075d8c0 <- 00707690 ?Free@CXTPDockingPaneLayout@@AAEXXZ+30
+
+STUB func_006bdea0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_006bdec0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_006dba00 <- 6cc2beb3 $R00017A+6a501bb3
+
+STUB func_0078e6e0 <- 005cd905 func_00792440+5
+
+STUB func_0077a3c0 <- 0073bd06 ?SetCustomTheme@CXTPPropertyGrid@@QAEXPAVCXTPPropertyGridPaintManager@@@Z+26
+
+STUB func_00778840 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_0077cba0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_00745900 <- 007847b8 ?CreateToolBar@CXTPToolBar@@QAEHKPAVCWnd@@I@Z+78
+
+STUB func_006b5290 <- 6cc2bcf7 $R00017A+6a5019f7
+
+POSTCMD to ['0x2a061a']
+
+STUB func_005a1220 <- 00503f05 func_005a5430+55
+
+STUB func_005a1260 <- 00503d95 func_005a52c0+55
+
+STUB func_005a12a0 <- 00504075 func_005a55a0+55
+
+STUB func_005a12e0 <- 00504075 func_005a55a0+55
+
+STUB func_005a1380 <- 00503d95 func_005a52c0+55
+
+SKIPAV #1 004c4541 func_005549e0+71  [mov dword ptr [esi + 0x1c], edx]  <- 004c67d2 func_00557150+32 <- 004e1c62 func_00578ca0+162 <- 0088a778 __ehhandler$?step@DataModel@@QAEXM@Z+0
+
+STUB func_00595780 <- 004f927b func_00595840+6b
+
+STUB ??_E?$sp_counted_impl_p@VMarker@Network@RBX@@@detail@boost@@UAEPAXI@Z <- 004050ac func_00405e10+c
+
+STUB ??_ELighting@G3D@@UAEPAXI@Z <- 004fbac5 ?setPointer@?$ReferenceCountedPointer@VVertexProgram@G3D@@@G3D@@AAEXPAVVertexProg
+
+SKIPAV #2 004c4503 func_005549e0+33  [mov ecx, dword ptr [esi + 0x14]]  <- 004c67d2 func_00557150+32 <- 004e1c62 func_00578ca0+162 <- 0088a778 __ehhandler$?step@DataModel@@QAEXM@Z+0
+
+SKIPAV #3 004c4506 func_005549e0+36  [sub ecx, dword ptr [esi + 0x10]]  <- 004c67d2 func_00557150+32 <- 004e1c62 func_00578ca0+162 <- 0088a778 __ehhandler$?step@DataModel@@QAEXM@Z+0
+
+exception c0000005 at 3d088889 $R00017A+3a95e589 (tid 7028, main 7872)
+
+crash after 8.78s
+
+fault rva 3d088889
+
+fault module  access 1023969417 addr 00000000
+
+eax 00000003 ecx 00000000 edx 008da2fc esp 108cfd00 ebp 108cfeb0 ebx 3d088889 esi 00000000 edi 00000003
+
+  [edx] 004593c0 004593c0 func_0047d410+0 004c96e0 004c96e0 func_0055af90+0 005b8150 005b8150 func_0068e880+0 005b8150 005b8150 func_0068e880+0
+
+seh chain (teb32 2eb000):
+
+   rec 108cfd70 next 108cfda0 handler 0088a778 __ehhandler$?step@DataModel@@QAEXM@Z+0
+
+   rec 108cfda0 next 108cfdd0 handler 0088a798 __ehhandler$?f@Kernel@@QAEXHM_N0@Z+0
+
+   rec 108cfdd0 next 108cfe08 handler 008884f0 __ehhandler$?f@RunService@@QAEXUShared@@@Z+0
+
+   rec 108cfe08 next 108cfe28 handler 0087d398 __ehhandler$?setValue@XmlNameValuePair@@QAEXVInstanceHandle@RBX@@@Z+0
+
+   rec 108cfe28 next 108cfe78 handler 0087ce08 __ehhandler$?resize@?$vector@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boo+0
+
+   rec 108cfe78 next 108cfea4 handler 0087ca78 __ehhandler$?set@BoundPropGetSet@@QAEXUVector3@@@Z+0
+
+   rec 108cfea4 next 108cff58 handler 0088ba99 __ehhandler$?run_in_background@RBX@@YAXABV?$function0@XV?$allocator@Vfunction_base@boost@@+0
+
+   rec 108cff58 next 108cffcc handler 7396cf5e $R00017A+71242c5e
+
+   rec 108cffcc next 108cffe4 handler 76f40d40 $R00017A+74816a40
+
+   rec 108cffe4 next ffffffff handler 76f7a3f9 $R00017A+748500f9
+
+  stack 004c4514 func_005549e0+44
+
+  stack 004c67d2 func_00557150+32
+
+  stack 004e1c62 func_00578ca0+162
+
+  stack 0088a778 __ehhandler$?step@DataModel@@QAEXM@Z+0
+
+  stack 004e1d03 func_00578e50+53
+
+  stack 0088a798 __ehhandler$?f@Kernel@@QAEXHM_N0@Z+0
+
+  stack 004c4467 func_00554880+77
+
+  stack 008884f0 __ehhandler$?f@RunService@@QAEXUShared@@@Z+0
+
+  stack 004c4d1f func_00555190+af
+
+  stack 0087d398 __ehhandler$?setValue@XmlNameValuePair@@QAEXVInstanceHandle@RBX@@@Z+0
+
+  stack 0042c5ca ??$?RPAVCSelectionPropGrid@@@?$mf1@XVCPropGrid@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi+5a
+
+  stack 0087ce08 __ehhandler$?resize@?$vector@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boo+0
+
+  stack 004c5292 func_00555780+32
+
+  stack 00422a4d ??R?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@QBEXXZ+3d
+
+  stack 0087ca78 __ehhandler$?set@BoundPropGetSet@@QAEXUVector3@@@Z+0
+
+  stack 004fa857 func_00596ea0+77
+
+  stack 0088ba99 __ehhandler$?run_in_background@RBX@@YAXABV?$function0@XV?$allocator@Vfunction_base@boost@@+0
+
+  stack 004f9d87 func_00596400+27
+
+  stack 00636f72 _jinit_d_coef_controller+142
+
+  stack 007a4dca _thread_proxy@4+5a
+
+Closed 2 Internet Explorer process(es)
+

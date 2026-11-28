@@ -1,0 +1,166 @@
+
+============================== 15:03:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout taken from the server analog; Instance subobject starts at +0x14.
+struct S {
+    char pad0[0x144];
+    volatile float threshold;
+    bool flag;
+};
+
+extern "C" void  __fastcall fn_0040db00(S* self, int unusedEdx, void* descriptor);   // Instance::raisePropertyChanged
+extern "C" bool  __cdecl    fn_00495eb0(void* instance, bool b);                      // Players::backendProcessing
+extern "C" void* __fastcall fn_0056b620(void* descriptor, int unusedEdx, void* src);  // SignalDescriptor::findSignalInstance
+extern "C" void  __fastcall fn_004b5950(void* signal, int unusedEdx, float* arg);     // signal0::operator()
+
+extern "C" void __fastcall fn_00629ac0(S* self, int unusedEdx, int arg1, float value)
+{
+    if (self->threshold > value) {
+        self->flag = !self->flag;
+        fn_0040db00(self, 0, reinterpret_cast<void*>(0x97bf64));
+        if (fn_00495eb0(self, true)) {
+            void* inst = fn_0056b620(reinterpret_cast<void*>(0x97bf80), 0,
+                                     reinterpret_cast<char*>(self) + 0x14);
+            if (inst)
+                fn_004b5950(reinterpret_cast<char*>(inst) + 0x10, 0, &value);
+        }
+    }
+}
+```
+============================== 15:03:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout taken from the server analog; Instance subobject starts at +0x14.
+struct S {
+    char pad0[0x144];
+    volatile float threshold;
+    bool flag;
+};
+
+// INFERRED: unknown globals (property descriptor and signal descriptor objects)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
+
+extern "C" void  __fastcall fn_0040db00(S* self, int unusedEdx, void* descriptor);   // Instance::raisePropertyChanged
+extern "C" bool  __cdecl    fn_00495eb0(void* instance, bool b);                      // Players::backendProcessing
+extern "C" void* __fastcall fn_0056b620(void* descriptor, int unusedEdx, void* src);  // SignalDescriptor::findSignalInstance
+extern "C" void  __fastcall fn_004b5950(void* signal, int unusedEdx, float* arg);     // signal0::operator()
+
+extern "C" void __fastcall fn_00629ac0(S* self, int unusedEdx, int arg1, float value)
+{
+    if (self->threshold > value) {
+        self->flag = !self->flag;
+        fn_0040db00(self, 0, g_0097bf64);
+        if (fn_00495eb0(self, true)) {
+            void* inst = fn_0056b620(g_0097bf80, 0,
+                                     reinterpret_cast<char*>(self) + 0x14);
+            if (inst)
+                fn_004b5950(reinterpret_cast<char*>(inst) + 0x10, 0, &value);
+        }
+    }
+}
+```
+============================== 15:03:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout taken from the server analog; Instance subobject starts at +0x14.
+struct S {
+    char pad0[0x144];
+    volatile float threshold;
+    bool flag;
+};
+
+// INFERRED: unknown globals (property descriptor and signal descriptor objects)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
+
+extern "C" void  __fastcall fn_0040db00(S* self, int unusedEdx, void* descriptor);   // Instance::raisePropertyChanged
+extern "C" bool  __cdecl    fn_00495eb0(void* instance, bool b);                      // Players::backendProcessing
+extern "C" void* __fastcall fn_0056b620(void* descriptor, int unusedEdx, void* src);  // SignalDescriptor::findSignalInstance
+extern "C" void  __fastcall fn_004b5950(void* signal, int unusedEdx, float* arg);     // signal0::operator()
+
+// INFERRED: the original was built with fast float semantics (no NaN check on the compare)
+#pragma float_control(precise, off)
+
+extern "C" void __fastcall fn_00629ac0(S* self, int unusedEdx, int arg1, float value)
+{
+    // INFERRED: uninitialised dummy edx argument avoids the "xor edx, edx" that a constant 0 produces
+    int u;
+    if (self->threshold > value) {
+        self->flag = !self->flag;
+        fn_0040db00(self, u, g_0097bf64);
+        if (fn_00495eb0(self, true)) {
+            void* inst = fn_0056b620(g_0097bf80, u,
+                                     reinterpret_cast<char*>(self) + 0x14);
+            if (inst)
+                fn_004b5950(reinterpret_cast<char*>(inst) + 0x10, u, &value);
+        }
+    }
+}
+```
+============================== 15:04:27 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+    namespace Reflection {
+        class PropertyDescriptor;
+        class SignalInstance;
+        class SignalSource;
+        class SignalDescriptor {
+        protected:
+            SignalInstance* findSignalInstance(const SignalSource* source) const;
+        };
+    }
+    class Instance {
+    public:
+        void raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor);
+    };
+    namespace Network {
+        class Players {
+        public:
+            static bool backendProcessing(const Instance* instance, bool b);
+        };
+    }
+}
+
+// INFERRED: helper to reach the protected member without changing its mangled name
+struct SignalDescriptorAccess : RBX::Reflection::SignalDescriptor {
+    using RBX::Reflection::SignalDescriptor::findSignalInstance;
+};
+
+// INFERRED: layout of the ClickDetector-like object
+struct S {
+    char pad0[0x144];
+    float threshold;
+    bool flag;
+};
+
+// INFERRED: unknown globals (property descriptor and signal descriptor objects)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
+
+// signal0<...>::operator() (truncated mangled name)
+extern "C" void __fastcall fn_004b5950(void* signal, int unusedEdx, float* arg);
+
+extern "C" void __fastcall fn_00629ac0(S* self, int unusedEdx, int arg1, float value)
+{
+    if (self->threshold > value) {
+        self->flag = !self->flag;
+        reinterpret_cast<RBX::Instance*>(self)->raisePropertyChanged(
+            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
+        if (RBX::Network::Players::backendProcessing(reinterpret_cast<RBX::Instance*>(self), true)) {
+            RBX::Reflection::SignalInstance* inst =
+                reinterpret_cast<const SignalDescriptorAccess*>(g_0097bf80)->findSignalInstance(
+                    reinterpret_cast<const RBX::Reflection::SignalSource*>(
+                        reinterpret_cast<char*>(self) + 0x14));
+            if (inst)
+                fn_004b5950(reinterpret_cast<char*>(inst) + 0x10, 0, &value);
+        }
+    }
+}
+```

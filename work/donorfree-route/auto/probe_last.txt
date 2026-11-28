@@ -1,0 +1,30 @@
+armed 17857 stub breakpoints
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _amsg_exit 0x72ef2157
+armed import breakpoint abort 0x72f4256b
+armed import breakpoint _purecall 0x72f419d7
+C++ throw #1; code addresses on stack:
+    0044a149 ?set@tss@detail@boost@@QAEXPAX@Z+49
+    00882590 ??_7thread_resource_error@boost@@6B@+0
+    00807fc0 __ehhandler$?set@tss@detail@boost@@QAEXPAX@Z+0
+    0040603c func_0042bc10+5c
+    0079cc75 ?InitInstance@CRobloxApp@@UAEHXZ+95
+    0082d694 __ehhandler$?InitInstance@CRobloxApp@@UAEHXZ+0
+    0080355b ___tmainCRTStartup+140
+    008036db _WinMainCRTStartup+0
+    008036db _WinMainCRTStartup+0
+    0080147f __except_handler4+0
+    008036db _WinMainCRTStartup+0
+C++ throw #2; code addresses on stack:
+    0044a149 ?set@tss@detail@boost@@QAEXPAX@Z+49
+    00882590 ??_7thread_resource_error@boost@@6B@+0
+    00807fc0 __ehhandler$?set@tss@detail@boost@@QAEXPAX@Z+0
+    0040603c func_0042bc10+5c
+    0079cc75 ?InitInstance@CRobloxApp@@UAEHXZ+95
+    0082d694 __ehhandler$?InitInstance@CRobloxApp@@UAEHXZ+0
+    0080355b ___tmainCRTStartup+140
+    008036db _WinMainCRTStartup+0
+    008036db _WinMainCRTStartup+0
+    0080147f __except_handler4+0
+    008036db _WinMainCRTStartup+0
+process exited 3765269347

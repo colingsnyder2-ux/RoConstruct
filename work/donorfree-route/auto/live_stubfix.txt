@@ -1,0 +1,7 @@
+00d47510 ?_BADOFF@std@@3JB -> MSVCP90.dll!6c912300
+01017b60 ?classCDBException@CDBException@@2UCRuntimeClass@@B -> mfc90.dll!6cbe335c
+01019b60 ?classCDatabase@CDatabase@@2UCRuntimeClass@@B -> mfc90.dll!6cbe3378
+01039b60 ?classCRecordset@CRecordset@@2UCRuntimeClass@@B -> mfc90.dll!6cbe3394
+0108a3c0 ?hFileNull@CFile@@2QAXA -> mfc90.dll!6cbd7dec
+010ceb20 ?sizeDefault@CScrollView@@2UtagSIZE@@B -> mfc90.dll!6cbd7cd0
+011006a0 _invalid_parameter -> MSVCR90.dll!7396cc9e

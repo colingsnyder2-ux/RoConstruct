@@ -1,0 +1,103 @@
+
+============================== 17:08:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: vtable of base QueuedRenderableVisitor is an imported rgmain global pointer; derived dtor stores own vtable then base vtable.
+extern "C" void __cdecl fn_006a067a(void *p);
+extern "C" void *g_00804794;
+
+namespace Ogre {
+struct RbxSceneManager {
+    struct SceneMgrQueuedRenderableVisitor {
+        void *vptr;
+        virtual void *__thiscall vdtor(unsigned int flags);
+    };
+};
+
+void *RbxSceneManager::SceneMgrQueuedRenderableVisitor::vdtor(unsigned int flags)
+{
+    vptr = (void *)0x84e9a4;
+    vptr = g_00804794;
+    if (flags & 1)
+        fn_006a067a(this);
+    return this;
+}
+}
+```
+
+============================== 17:08:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: base QueuedRenderableVisitor is a dllimport class from rgmain.dll (its vtable is loaded via the import slot).
+// INFERRED: derived dtor is trivial; the compiler-generated vector deleting dtor stores own vtable, then base vtable, then conditionally deletes.
+namespace Ogre {
+
+class Renderable;
+
+class __declspec(dllimport) QueuedRenderableVisitor {
+public:
+    virtual ~QueuedRenderableVisitor() {}
+    virtual void visit(Renderable *r, unsigned short group, bool onlyIfPassed) = 0;
+};
+
+class RbxSceneManager {
+public:
+    class SceneMgrQueuedRenderableVisitor : public QueuedRenderableVisitor {
+    public:
+        SceneMgrQueuedRenderableVisitor() {}
+        virtual ~SceneMgrQueuedRenderableVisitor() {}
+        virtual void visit(Renderable *r, unsigned short group, bool onlyIfPassed);
+    };
+};
+
+void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(Renderable *, unsigned short, bool)
+{
+}
+
+// Forces emission of the vector deleting destructor.
+void fn_force_delete(RbxSceneManager::SceneMgrQueuedRenderableVisitor *v)
+{
+    delete v;
+}
+
+}
+```
+
+I haven't compiled this, so it's unchecked against the original bytes. The vtable load from `0x804794` should come from the base class being `dllimport`. The `fn_force_delete` helper only exists to make the compiler emit the vector deleting destructor.
+
+============================== 17:08:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: base QueuedRenderableVisitor is a dllimport class from rgmain.dll (its vtable is loaded via the import slot).
+// INFERRED: derived dtor is trivial; the compiler-generated vector deleting dtor stores own vtable, then base vtable, then conditionally deletes.
+namespace Ogre {
+
+class Renderable;
+
+class __declspec(dllimport) QueuedRenderableVisitor {
+public:
+    virtual ~QueuedRenderableVisitor() {}
+    virtual void visit(Renderable *r, unsigned short group, bool onlyIfPassed) = 0;
+};
+
+class RbxSceneManager {
+public:
+    class SceneMgrQueuedRenderableVisitor : public QueuedRenderableVisitor {
+    public:
+        SceneMgrQueuedRenderableVisitor();
+        virtual ~SceneMgrQueuedRenderableVisitor() {}
+        virtual void visit(Renderable *r, unsigned short group, bool onlyIfPassed);
+    };
+};
+
+// INFERRED: out-of-line ctor so the vtable (and its deleting dtor) is emitted in this file.
+RbxSceneManager::SceneMgrQueuedRenderableVisitor::SceneMgrQueuedRenderableVisitor()
+{
+}
+
+void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(Renderable *, unsigned short, bool)
+{
+}
+
+}
+```

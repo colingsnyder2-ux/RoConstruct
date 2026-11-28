@@ -1,0 +1,9 @@
+0040db00 ?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z
+00412d50 ?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ
+004530f0 ??$create@VRunService@RBX@@@ServiceProvider@RBX@@QBEPAVRunService@1@XZ
+005557c0 ?addRunView@RunService@RBX@@QAEXPAVIRunView@2@@Z
+00557330 ?call_once@boost@@YAXP6AXXZAAJ@Z
+0055a8f0 ?setParent@Instance@RBX@@QAEXPAV12@@Z
+00572a90 ?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z
+00600660 ??1?$shared_ptr@VChatEnter@@@boost@@QAE@XZ
+00618a40 ??$shared_from@VPartInstance@RBX@@@RBX@@YA?AV?$shared_ptr@VPartInstance@RBX@@@boost@@PAVPartInstance@0@@Z

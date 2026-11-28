@@ -1,0 +1,12 @@
+{
+"tested": 233,
+"secs": 40,
+"relaunches": 1,
+"killers": [
+{
+"id": "0x88b9",
+"label": "menu 128: View/Toolbars/Customize...",
+"exit": "0xc000041d"
+}
+]
+}

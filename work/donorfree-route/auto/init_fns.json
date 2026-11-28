@@ -1,0 +1,1248 @@
+{
+ "007ee950": {
+  "globals": [
+   "0096cb90"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ee950"
+ },
+ "007ee980": {
+  "globals": [
+   "0096cbac"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ee980"
+ },
+ "007eed70": {
+  "globals": [
+   "0096cc50"
+  ],
+  "status": "renamed",
+  "symbol": "func_007eed70"
+ },
+ "007eedc0": {
+  "globals": [
+   "0096cc98"
+  ],
+  "status": "renamed",
+  "symbol": "??__Efunc_SetBody@@YAXXZ"
+ },
+ "007eedf0": {
+  "globals": [
+   "0096cce0"
+  ],
+  "status": "renamed",
+  "symbol": "??__Efunc_SetCallback@@YAXXZ"
+ },
+ "007eee50": {
+  "globals": [
+   "0096cd78"
+  ],
+  "status": "renamed",
+  "symbol": "??__Efunc_Show@@YAXXZ"
+ },
+ "007eee80": {
+  "globals": [
+   "0096cdb8"
+  ],
+  "status": "renamed",
+  "symbol": "??__EcloseFunction@RBX@@YAXXZ"
+ },
+ "007eeeb0": {
+  "globals": [
+   "0096cdf8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007eeeb0"
+ },
+ "007eeef0": {
+  "globals": [
+   "0096ce50"
+  ],
+  "status": "renamed",
+  "symbol": "??__Efunc_Unbind@@YAXXZ"
+ },
+ "007eef20": {
+  "globals": [
+   "0096ce90"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007eef20"
+ },
+ "007eef40": {
+  "globals": [
+   "0096cec4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007eef40"
+ },
+ "007eef70": {
+  "globals": [
+   "0096cee4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007eef70"
+ },
+ "007ef310": {
+  "globals": [
+   "0096d2ac"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef310"
+ },
+ "007ef340": {
+  "globals": [
+   "0096d2c8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef340"
+ },
+ "007ef370": {
+  "globals": [
+   "0096d2e4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef370"
+ },
+ "007ef3a0": {
+  "globals": [
+   "0096d300"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef3a0"
+ },
+ "007ef3d0": {
+  "globals": [
+   "0096d31c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef3d0"
+ },
+ "007ef400": {
+  "globals": [
+   "0096d338"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef400"
+ },
+ "007ef5f0": {
+  "globals": [
+   "0096d448"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef5f0"
+ },
+ "007ef630": {
+  "globals": [
+   "0096d464"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef630"
+ },
+ "007ef6b0": {
+  "globals": [
+   "0096d49c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef6b0"
+ },
+ "007ef770": {
+  "globals": [
+   "0096d4f8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007ef770"
+ },
+ "007fb0e0": {
+  "globals": [
+   "0096fa98"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fb0e0"
+ },
+ "007f0fd0": {
+  "globals": [
+   "0096fc08"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f0fd0"
+ },
+ "007f18f0": {
+  "globals": [
+   "009702b8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f18f0"
+ },
+ "007f1950": {
+  "globals": [
+   "009702f8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1950"
+ },
+ "007f1860": {
+  "globals": [
+   "00970340"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1860"
+ },
+ "007f1920": {
+  "globals": [
+   "009703c8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1920"
+ },
+ "007f18c0": {
+  "globals": [
+   "00970408"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f18c0"
+ },
+ "007f19e0": {
+  "globals": [
+   "00970458"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f19e0"
+ },
+ "007f1890": {
+  "globals": [
+   "009704d8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1890"
+ },
+ "007f1980": {
+  "globals": [
+   "00970558"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1980"
+ },
+ "007f19b0": {
+  "globals": [
+   "009705a0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f19b0"
+ },
+ "007f1ba0": {
+  "globals": [
+   "00970cb0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1ba0"
+ },
+ "007f1c90": {
+  "globals": [
+   "00970ef0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1c90"
+ },
+ "007f1cc0": {
+  "globals": [
+   "00970f38"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1cc0"
+ },
+ "007f1f70": {
+  "globals": [
+   "00971210"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1f70"
+ },
+ "007f20b0": {
+  "globals": [
+   "0097122c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f20b0"
+ },
+ "007f1e50": {
+  "globals": [
+   "00971248"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1e50"
+ },
+ "007f1e20": {
+  "globals": [
+   "00971280"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1e20"
+ },
+ "007f2140": {
+  "globals": [
+   "00971300"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2140"
+ },
+ "007f1fd0": {
+  "globals": [
+   "0097131c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1fd0"
+ },
+ "007f2110": {
+  "globals": [
+   "00971338"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2110"
+ },
+ "007f20e0": {
+  "globals": [
+   "00971370"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f20e0"
+ },
+ "007f1df0": {
+  "globals": [
+   "0097138c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1df0"
+ },
+ "007f1fa0": {
+  "globals": [
+   "009713a8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1fa0"
+ },
+ "007f1e80": {
+  "globals": [
+   "009713c4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f1e80"
+ },
+ "007f21a0": {
+  "globals": [
+   "00971650"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f21a0"
+ },
+ "007f2290": {
+  "globals": [
+   "00971690"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2290"
+ },
+ "007f2260": {
+  "globals": [
+   "009716c8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2260"
+ },
+ "007f21d0": {
+  "globals": [
+   "00971710"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f21d0"
+ },
+ "007f2200": {
+  "globals": [
+   "00971750"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2200"
+ },
+ "007f2230": {
+  "globals": [
+   "00971790"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2230"
+ },
+ "007f2170": {
+  "globals": [
+   "009717d0"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2170"
+ },
+ "007fc630": {
+  "globals": [
+   "009737e8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fc630"
+ },
+ "007f26a0": {
+  "globals": [
+   "0097386c"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f26a0"
+ },
+ "007f27c0": {
+  "globals": [
+   "009738ac"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f27c0"
+ },
+ "007f27e0": {
+  "globals": [
+   "009738b8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f27e0"
+ },
+ "007f27a0": {
+  "globals": [
+   "009738c4"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f27a0"
+ },
+ "007f2720": {
+  "globals": [
+   "009738d0"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2720"
+ },
+ "007f26c0": {
+  "globals": [
+   "009738f0"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f26c0"
+ },
+ "007f2780": {
+  "globals": [
+   "00973908"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2780"
+ },
+ "007f2700": {
+  "globals": [
+   "00973928"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2700"
+ },
+ "007f26e0": {
+  "globals": [
+   "00973934"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f26e0"
+ },
+ "007f2740": {
+  "globals": [
+   "00973940"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2740"
+ },
+ "007f2760": {
+  "globals": [
+   "00973960"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f2760"
+ },
+ "007fc6e0": {
+  "globals": [
+   "00973988"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fc6e0"
+ },
+ "007fc700": {
+  "globals": [
+   "009739bc"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fc700"
+ },
+ "007f28b0": {
+  "globals": [
+   "00973b00"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f28b0"
+ },
+ "007f2830": {
+  "globals": [
+   "00973b40"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eevent_Heartbeat@RBX@@YAXXZ"
+ },
+ "007f2880": {
+  "globals": [
+   "00973b78"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2880"
+ },
+ "007f2800": {
+  "globals": [
+   "00973bb8"
+  ],
+  "status": "renamed",
+  "symbol": "??__E?event_Stepped@RunService@RBX@@2V?$SignalDesc@VRunService@RBX@@$$A6AXMM@Z@Reflection@2@A@@YAXXZ"
+ },
+ "007f2850": {
+  "globals": [
+   "00973bf0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2850"
+ },
+ "007f2910": {
+  "globals": [
+   "00973f80"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2910"
+ },
+ "007f2e70": {
+  "globals": [
+   "009744d8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2e70"
+ },
+ "007f2ea0": {
+  "globals": [
+   "0097456c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f2ea0"
+ },
+ "007f3240": {
+  "globals": [
+   "009748cc"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_Score@RBX@@YAXXZ"
+ },
+ "007f3330": {
+  "globals": [
+   "009749f0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3330"
+ },
+ "007f3360": {
+  "globals": [
+   "00974a30"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3360"
+ },
+ "007fd150": {
+  "globals": [
+   "00974ac4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fd150"
+ },
+ "007cfb26": {
+  "globals": [
+   "00974ad4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007cfb26"
+ },
+ "007fd300": {
+  "globals": [
+   "00974c88"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fd300"
+ },
+ "007f33e0": {
+  "globals": [
+   "00974ce0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f33e0"
+ },
+ "007f33b0": {
+  "globals": [
+   "00974d28"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f33b0"
+ },
+ "007f3410": {
+  "globals": [
+   "00974db0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3410"
+ },
+ "007f3530": {
+  "globals": [
+   "00974e68"
+  ],
+  "status": "renamed",
+  "symbol": "??__EhttpGetFunction@RBX@@YAXXZ"
+ },
+ "007f3670": {
+  "globals": [
+   "00974eb8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3670"
+ },
+ "007f35b0": {
+  "globals": [
+   "00974ef8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f35b0"
+ },
+ "007f34a0": {
+  "globals": [
+   "00974f38"
+  ],
+  "status": "renamed",
+  "symbol": "??__EgetContentFunction@RBX@@YAXXZ"
+ },
+ "007f34d0": {
+  "globals": [
+   "00974f80"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f34d0"
+ },
+ "007f36a0": {
+  "globals": [
+   "00974fc8"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eevent_Closing@RBX@@YAXXZ"
+ },
+ "007f3640": {
+  "globals": [
+   "00975000"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3640"
+ },
+ "007f3610": {
+  "globals": [
+   "00975040"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3610"
+ },
+ "007f35e0": {
+  "globals": [
+   "00975088"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f35e0"
+ },
+ "007f3470": {
+  "globals": [
+   "009750c8"
+  ],
+  "status": "renamed",
+  "symbol": "??__EgetContentFunctionOld@RBX@@YAXXZ"
+ },
+ "007f3500": {
+  "globals": [
+   "00975110"
+  ],
+  "status": "renamed",
+  "symbol": "??__EsaveFunction@RBX@@YAXXZ"
+ },
+ "007f3570": {
+  "globals": [
+   "00975158"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3570"
+ },
+ "007f3e30": {
+  "globals": [
+   "00975470"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3e30"
+ },
+ "007f4020": {
+  "globals": [
+   "009759f8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4020"
+ },
+ "007f3ff0": {
+  "globals": [
+   "00975a40"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f3ff0"
+ },
+ "007f40b0": {
+  "globals": [
+   "00975a88"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f40b0"
+ },
+ "007f4080": {
+  "globals": [
+   "00975ac8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4080"
+ },
+ "007f40e0": {
+  "globals": [
+   "00975b08"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f40e0"
+ },
+ "007f4050": {
+  "globals": [
+   "00975b48"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4050"
+ },
+ "007f4110": {
+  "globals": [
+   "00975c70"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4110"
+ },
+ "007fdad0": {
+  "globals": [
+   "00975c98"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fdad0"
+ },
+ "007f45d0": {
+  "globals": [
+   "0097603c"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_shapeUi@RBX@@YAXXZ"
+ },
+ "007f4570": {
+  "globals": [
+   "009760a8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4570"
+ },
+ "007f4990": {
+  "globals": [
+   "00976148"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f4990"
+ },
+ "007f4b10": {
+  "globals": [
+   "009761b8"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_Friction@RBX@@YAXXZ"
+ },
+ "007f44b0": {
+  "globals": [
+   "00976208"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f44b0"
+ },
+ "007f4930": {
+  "globals": [
+   "00976250"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_SizeUi@RBX@@YAXXZ"
+ },
+ "007f4530": {
+  "globals": [
+   "00976288"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4530"
+ },
+ "007f4a50": {
+  "globals": [
+   "009762ec"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_formFactor@RBX@@YAXXZ"
+ },
+ "007f4450": {
+  "globals": [
+   "00976310"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_RotVelocity@RBX@@YAXXZ"
+ },
+ "007f43f0": {
+  "globals": [
+   "0097632c"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_Velocity@RBX@@YAXXZ"
+ },
+ "007f4c60": {
+  "globals": [
+   "0097683c"
+  ],
+  "status": "renamed",
+  "symbol": "??__Edesc_scale@@YAXXZ"
+ },
+ "007f4d20": {
+  "globals": [
+   "0097687c"
+  ],
+  "status": "renamed",
+  "symbol": "??__Edesc_vertColor@@YAXXZ"
+ },
+ "007f4da0": {
+  "globals": [
+   "009768e8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4da0"
+ },
+ "007f4de0": {
+  "globals": [
+   "00976938"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4de0"
+ },
+ "007f4d60": {
+  "globals": [
+   "00976988"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4d60"
+ },
+ "007f4ea0": {
+  "globals": [
+   "009769d8"
+  ],
+  "status": "compile",
+  "symbol": "func_007f4ea0"
+ },
+ "007f4e20": {
+  "globals": [
+   "009769f8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4e20"
+ },
+ "007f4f50": {
+  "globals": [
+   "00976b7c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4f50"
+ },
+ "007f4f80": {
+  "globals": [
+   "00976b98"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f4f80"
+ },
+ "007fe2c0": {
+  "globals": [
+   "00976ee8"
+  ],
+  "status": "renamed",
+  "symbol": "??__Fmap@?1??singleton@BrickMap@BrickColor@RBX@@SAAAV123@XZ@YAXXZ"
+ },
+ "007f5480": {
+  "globals": [
+   "00976fd0"
+  ],
+  "status": "renamed",
+  "symbol": "??__Esound_playFunction@Soundscape@RBX@@YAXXZ"
+ },
+ "007f54b0": {
+  "globals": [
+   "00977138"
+  ],
+  "status": "renamed",
+  "symbol": "??__EpauseFunction@RBX@@YAXXZ"
+ },
+ "007f5220": {
+  "globals": [
+   "00977178"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5220"
+ },
+ "007f52b0": {
+  "globals": [
+   "00977194"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f52b0"
+ },
+ "007f5330": {
+  "globals": [
+   "009771b8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5330"
+ },
+ "007f5620": {
+  "globals": [
+   "009776fc"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5620"
+ },
+ "007f55c0": {
+  "globals": [
+   "00977734"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f55c0"
+ },
+ "007f5590": {
+  "globals": [
+   "00977750"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5590"
+ },
+ "007f5ba0": {
+  "globals": [
+   "009794a0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5ba0"
+ },
+ "007f5c00": {
+  "globals": [
+   "009794e8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5c00"
+ },
+ "007f5bd0": {
+  "globals": [
+   "00979538"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5bd0"
+ },
+ "007f5c50": {
+  "globals": [
+   "009797e0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5c50"
+ },
+ "007f5c80": {
+  "globals": [
+   "00979820"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5c80"
+ },
+ "007f5cb0": {
+  "globals": [
+   "00979860"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5cb0"
+ },
+ "007feec0": {
+  "globals": [
+   "00979980"
+  ],
+  "status": "renamed",
+  "symbol": "func_007feec0"
+ },
+ "007f5d70": {
+  "globals": [
+   "00979a74"
+  ],
+  "status": "renamed",
+  "symbol": "??__Edesc_Focus@RBX@@YAXXZ"
+ },
+ "007f5cf0": {
+  "globals": [
+   "00979ab0"
+  ],
+  "status": "renamed",
+  "symbol": "??__Edesc_cameraType@RBX@@YAXXZ"
+ },
+ "007f5d30": {
+  "globals": [
+   "00979ad4"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5d30"
+ },
+ "007f5df0": {
+  "globals": [
+   "00979cbc"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f5df0"
+ },
+ "007f5e30": {
+  "globals": [
+   "00979cf4"
+  ],
+  "status": "renamed",
+  "symbol": "??__Edesc_BinType@RBX@@YAXXZ"
+ },
+ "007f5e90": {
+  "globals": [
+   "00979d68"
+  ],
+  "status": "renamed",
+  "symbol": "??__Edesc_Deselected@RBX@@YAXXZ"
+ },
+ "007f5fb0": {
+  "globals": [
+   "00979ec4"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_TeamColor@RBX@@YAXXZ"
+ },
+ "007f62a0": {
+  "globals": [
+   "0097a208"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f62a0"
+ },
+ "007f6a50": {
+  "globals": [
+   "0097a8c0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6a50"
+ },
+ "007f6b10": {
+  "globals": [
+   "0097a938"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6b10"
+ },
+ "007f6ab0": {
+  "globals": [
+   "0097a9b8"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6ab0"
+ },
+ "007f6a10": {
+  "globals": [
+   "0097a9f8"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_GeographicLatitude@RBX@@YAXXZ"
+ },
+ "007f6a80": {
+  "globals": [
+   "0097aa18"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6a80"
+ },
+ "007f6ae0": {
+  "globals": [
+   "0097aa90"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6ae0"
+ },
+ "007f6e00": {
+  "globals": [
+   "0097aae0"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6e00"
+ },
+ "007f6d40": {
+  "globals": [
+   "0097ab3c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6d40"
+ },
+ "007f6dc0": {
+  "globals": [
+   "0097ab58"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6dc0"
+ },
+ "007f6d80": {
+  "globals": [
+   "0097ab74"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6d80"
+ },
+ "007f6d00": {
+  "globals": [
+   "0097ab90"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f6d00"
+ },
+ "007fff00": {
+  "globals": [
+   "0097af40"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fff00"
+ },
+ "007f70c0": {
+  "globals": [
+   "0097b184"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f70c0"
+ },
+ "007f7040": {
+  "globals": [
+   "0097b19c"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f7040"
+ },
+ "007f7140": {
+  "globals": [
+   "0097b210"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f7140"
+ },
+ "007f7080": {
+  "globals": [
+   "0097b2bc"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f7080"
+ },
+ "007f7100": {
+  "globals": [
+   "0097b3dc"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f7100"
+ },
+ "007f7000": {
+  "globals": [
+   "0097b430"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f7000"
+ },
+ "007fff30": {
+  "globals": [
+   "0097b488"
+  ],
+  "status": "renamed",
+  "symbol": "func_007fff30"
+ },
+ "007f7640": {
+  "globals": [
+   "0097b7a8"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_Grip@RBX@@YAXXZ"
+ },
+ "007f7880": {
+  "globals": [
+   "0097b7c4"
+  ],
+  "status": "renamed",
+  "symbol": "??__Eprop_FrontendActivationState@RBX@@YAXXZ"
+ },
+ "007f7b00": {
+  "globals": [
+   "0097be1c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f7b00"
+ },
+ "007f7b80": {
+  "globals": [
+   "0097be80"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f7b80"
+ },
+ "007f7ef0": {
+  "globals": [
+   "0097c060"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f7ef0"
+ },
+ "007f8340": {
+  "globals": [
+   "0097c638"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f8340"
+ },
+ "007f81c0": {
+  "globals": [
+   "0097c678"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f81c0"
+ },
+ "007f8be0": {
+  "globals": [
+   "0097d58c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f8be0"
+ },
+ "007f9280": {
+  "globals": [
+   "0097e16c"
+  ],
+  "status": "renamed",
+  "symbol": "func_007f9280"
+ },
+ "007f9f80": {
+  "globals": [
+   "0097f3b4"
+  ],
+  "status": "nomatch",
+  "symbol": "func_007f9f80"
+ }
+}

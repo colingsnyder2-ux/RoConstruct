@@ -1,0 +1,442 @@
+{
+  "zero_call_patch_count": 3,
+  "zero_call_skipped": {},
+  "zero_call_patches": [
+    {
+      "site": 5095825,
+      "current": 0,
+      "target": 6535408,
+      "caller_masked": true,
+      "callee_masked": true,
+      "unique": true,
+      "original_function": "0055fa70",
+      "original_target": "0055f940",
+      "linked_function": "004dc170"
+    },
+    {
+      "site": 5105723,
+      "current": 0,
+      "target": 6535408,
+      "caller_masked": true,
+      "callee_masked": true,
+      "unique": true,
+      "original_function": "00562a30",
+      "original_target": "0055f940",
+      "linked_function": "004de780"
+    },
+    {
+      "site": 5676569,
+      "current": 0,
+      "target": 5674528,
+      "caller_masked": true,
+      "callee_masked": true,
+      "unique": true,
+      "original_function": "006203a0",
+      "original_target": "0061fb20",
+      "linked_function": "00569dd0"
+    }
+  ],
+  "source_sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+  "counts": {
+    "paired_code_functions": 17842,
+    "original_import_references": 20009,
+    "already_matching_references": 19809,
+    "unpaired_instruction": 127,
+    "unpaired_operand": 48,
+    "candidate_references": 25,
+    "zero_call_candidates": 3
+  },
+  "skipped": {
+    "missing_or_ambiguous_import": 1
+  },
+  "candidate_patch_count": 24,
+  "patches": [
+    {
+      "site": 6505140,
+      "displacement": 2,
+      "current": 11156064,
+      "target": 11156356,
+      "original_function": "00401810",
+      "linked_function": "006342a0",
+      "desired": [
+        "msvcr90.dll",
+        "memcpy_s"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "_mbsnbcpy_s"
+      ]
+    },
+    {
+      "site": 7779448,
+      "displacement": 2,
+      "current": 11153952,
+      "target": 11153956,
+      "original_function": "0045c870",
+      "linked_function": "0076b470",
+      "desired": [
+        "user32.dll",
+        "InvalidateRgn"
+      ],
+      "current_import": [
+        "user32.dll",
+        "InvalidateRect"
+      ]
+    },
+    {
+      "site": 7163220,
+      "displacement": 2,
+      "current": 11156424,
+      "target": 11156044,
+      "original_function": "006aaef0",
+      "linked_function": "006d4d40",
+      "desired": [
+        "msvcr90.dll",
+        "_mbschr"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "strchr"
+      ]
+    },
+    {
+      "site": 7163710,
+      "displacement": 2,
+      "current": 11156424,
+      "target": 11156044,
+      "original_function": "006ab030",
+      "linked_function": "006d4f20",
+      "desired": [
+        "msvcr90.dll",
+        "_mbschr"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "strchr"
+      ]
+    },
+    {
+      "site": 8355965,
+      "displacement": 2,
+      "current": 11157272,
+      "target": 11154588,
+      "original_function": "006aebd0",
+      "linked_function": "007f8040",
+      "desired": [
+        "gdi32.dll",
+        "StretchBlt"
+      ],
+      "current_import": [
+        "msimg32.dll",
+        "AlphaBlend"
+      ]
+    },
+    {
+      "site": 7956118,
+      "displacement": 2,
+      "current": 11156292,
+      "target": 11156008,
+      "original_function": "006dc360",
+      "linked_function": "00796550",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalpha"
+      ]
+    },
+    {
+      "site": 7956243,
+      "displacement": 2,
+      "current": 11156292,
+      "target": 11156008,
+      "original_function": "006dc360",
+      "linked_function": "00796550",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalpha"
+      ]
+    },
+    {
+      "site": 7956879,
+      "displacement": 2,
+      "current": 11156292,
+      "target": 11156008,
+      "original_function": "006dc620",
+      "linked_function": "00796810",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalpha"
+      ]
+    },
+    {
+      "site": 7957004,
+      "displacement": 2,
+      "current": 11156292,
+      "target": 11156008,
+      "original_function": "006dc620",
+      "linked_function": "00796810",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalpha"
+      ]
+    },
+    {
+      "site": 7583760,
+      "displacement": 2,
+      "current": 11156424,
+      "target": 11156044,
+      "original_function": "00710d70",
+      "linked_function": "0073b800",
+      "desired": [
+        "msvcr90.dll",
+        "_mbschr"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "strchr"
+      ]
+    },
+    {
+      "site": 7674741,
+      "displacement": 2,
+      "current": 11156484,
+      "target": 11156072,
+      "original_function": "0074a520",
+      "linked_function": "00751aa0",
+      "desired": [
+        "msvcr90.dll",
+        "_mbstok_s"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "strtok_s"
+      ]
+    },
+    {
+      "site": 7571484,
+      "displacement": 2,
+      "current": 11156308,
+      "target": 11156016,
+      "original_function": "00773910",
+      "linked_function": "00738810",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcprint"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isprint"
+      ]
+    },
+    {
+      "site": 7573490,
+      "displacement": 2,
+      "current": 11156300,
+      "target": 11156012,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isdigit"
+      ]
+    },
+    {
+      "site": 7573513,
+      "displacement": 2,
+      "current": 11156300,
+      "target": 11156012,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isdigit"
+      ]
+    },
+    {
+      "site": 7573534,
+      "displacement": 2,
+      "current": 11156316,
+      "target": 11156020,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcspace"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isspace"
+      ]
+    },
+    {
+      "site": 7573565,
+      "displacement": 2,
+      "current": 11156300,
+      "target": 11156012,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isdigit"
+      ]
+    },
+    {
+      "site": 7573586,
+      "displacement": 2,
+      "current": 11156316,
+      "target": 11156020,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcspace"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isspace"
+      ]
+    },
+    {
+      "site": 7573637,
+      "displacement": 2,
+      "current": 11156300,
+      "target": 11156012,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcdigit"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isdigit"
+      ]
+    },
+    {
+      "site": 7573658,
+      "displacement": 2,
+      "current": 11156316,
+      "target": 11156020,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcspace"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isspace"
+      ]
+    },
+    {
+      "site": 7573776,
+      "displacement": 2,
+      "current": 11156288,
+      "target": 11156004,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalnum"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalnum"
+      ]
+    },
+    {
+      "site": 7573822,
+      "displacement": 2,
+      "current": 11156288,
+      "target": 11156004,
+      "original_function": "00774060",
+      "linked_function": "00738fa0",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalnum"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalnum"
+      ]
+    },
+    {
+      "site": 7574173,
+      "displacement": 2,
+      "current": 11156292,
+      "target": 11156008,
+      "original_function": "00774330",
+      "linked_function": "00739270",
+      "desired": [
+        "msvcr90.dll",
+        "_ismbcalpha"
+      ],
+      "current_import": [
+        "msvcr90.dll",
+        "isalpha"
+      ]
+    },
+    {
+      "site": 6205405,
+      "displacement": 2,
+      "current": 11146668,
+      "target": 11143176,
+      "original_function": "007aec70",
+      "linked_function": "005ead50",
+      "desired": [
+        "rgmain.dll",
+        "?getHeight@Image@Ogre@@QBEIXZ"
+      ],
+      "current_import": [
+        "rgmain.dll",
+        "?getWidth@Image@Ogre@@QBEIXZ"
+      ]
+    },
+    {
+      "site": 6205416,
+      "displacement": 2,
+      "current": 11143176,
+      "target": 11146668,
+      "original_function": "007aec70",
+      "linked_function": "005ead50",
+      "desired": [
+        "rgmain.dll",
+        "?getWidth@Image@Ogre@@QBEIXZ"
+      ],
+      "current_import": [
+        "rgmain.dll",
+        "?getHeight@Image@Ogre@@QBEIXZ"
+      ]
+    }
+  ],
+  "warning": "Experimental candidates, not proven correct. Function identity and masked comparisons are inferred; run feature and targeted tests.",
+  "output_sha256": "bcf71754610afc78708303b7feade640df686ce5fe84d50e4276e64fec54a3a1",
+  "output": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\clientwide-batch\\clientwide-mixed-test.exe"
+}

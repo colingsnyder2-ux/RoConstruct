@@ -1,0 +1,59 @@
+
+============================== 16:55:47 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`. It deletes a heap pointer held at 0x979cd4 if it is non-null, then resets a vtable pointer at 0x979cbc to 0x80b730. That vtable address is the base-class vtable, so this matches a derived destructor that runs the base destructor inline.
+
+The static is a `BoundProp<TextureId,1>`. I am assuming its layout from the disassembly. The 0x979cd4 member sits 0x18 bytes after the object start at 0x979cbc, and it is probably a std::string-like or heap-allocated member. `operator delete` (`??3@YAXPAX@Z`) frees it.
+
+I did not have the real header for `BoundProp`, so the code models the layout with a local struct. The generated code only needs the two global accesses, not the real class. To get the real symbol name, I define the static member `Sky::prop_SkyRt` using the real headers. That needs `Sky.h` to declare it, but its exact contents are unknown. The safest approach, given the constraints, is to write the function body directly with a file-local helper. The symbol name cannot be given as a `__F` function in C++ source, so I emit the equivalent function under a plain name and mark that as inferred.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout modeled; the real object is Sky::prop_SkyRt (BoundProp<TextureId,1>) at 0x979cbc
+struct FakeBoundProp {
+    const void* vtable;   // 0x979cbc
+    int pad[4];
+    void* heapMember;     // 0x979cd4
+};
+
+extern FakeBoundProp g_00979cbc;
+extern const char g_0080b730[];
+
+// INFERRED: dynamic atexit destructor body
+extern "C" void __cdecl fn_007feef0(void)
+{
+    if (g_00979cbc.heapMember) {
+        operator delete(g_00979cbc.heapMember);
+    }
+    g_00979cbc.vtable = g_0080b730;
+}
+```
+============================== 16:58:26 api:claude-sonnet-5-5
+The target is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`. The disassembly does two things:
+
+1. It loads a pointer from a global at 0x979cd4, and if it is non-null, calls `operator delete` on it. That pointer is most likely a heap-allocated member of the `BoundProp`, such as a descriptor or string.
+2. It stores 0x80b730 into the global at 0x979cbc. That is a vtable pointer, which means the base-class destructor ran and reset the vptr. The address 0x979cbc is the static object itself, and 0x979cd4 is the object plus 0x18.
+
+I can't write a real destructor body without the headers, so I model the object as a file-local struct. The offset 0x18 member is a raw pointer that gets `operator delete`d. The vptr is set to the base vtable value. This is a guess.
+
+The cleanest way to reproduce the bytes is a plain function that does the delete and the vptr store. The declarations are file-local and the addresses are plain externs, so everything links as `extern` globals. The function itself is a named target, so I define it under its mangled name with `extern "C"`. The mangled name begins with `??__F`, which is not a valid C++ identifier, so I use `__pragma(comment(linker, "/export"))`-free naming via `__declspec(naked)`-free means: I use `extern "C"` with an `asm` label. That is not available in MSVC, so I name it `fn_007feef0` instead.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: static BoundProp layout: vptr at +0, heap-owned pointer at +0x18
+extern "C" void* g_00979cd4;
+extern "C" void* g_00979cbc;
+
+// INFERRED: vtable address of the base class (0x80b730) written back by the dtor
+extern "C" char g_0080b730[];
+
+extern "C" void fn_007feef0(void)
+{
+    void* p = g_00979cd4;
+    if (p) {
+        operator delete(p);
+    }
+    g_00979cbc = (void*)g_0080b730;
+}
+```

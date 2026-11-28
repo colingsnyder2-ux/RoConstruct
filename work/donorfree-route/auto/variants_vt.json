@@ -1,0 +1,18 @@
+[
+ {
+  "tag": "A",
+  "env": {}
+ },
+ {
+  "tag": "E",
+  "pre": [
+   "vtorig.py --all"
+  ],
+  "pre_env": {
+   "VTORIG_OUT": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/vt_orig_E.obj"
+  },
+  "env": {
+   "VTORIG_OBJ": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/vt_orig_E.obj"
+  }
+ }
+]

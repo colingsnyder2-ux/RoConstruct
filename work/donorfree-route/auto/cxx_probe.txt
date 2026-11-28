@@ -1,0 +1,221 @@
+image base 00400000 (delta +0)
+C++ throw #1 (type .PAVCUserException@@, thread 44168 main); code addresses on stack:
+    004c0bf4 _fn_00557330+114
+    008ef9db ___tmainCRTStartup+140
+    008efb5b _WinMainCRTStartup+0
+    008efb5b _WinMainCRTStartup+0
+    008f03ef __except_handler4+0
+    008efb5b _WinMainCRTStartup+0
+    0057005c ?setWorldPos@Point@RBX@@QAEXABVVector3@G3D@@@Z+2c
+    004e0049 ?doIt@TrackCameraCommand@RBX@@UAEXPAVIDataState@2@@Z+39
+    004f0044 func_00595a80+14
+    00530057 func_005fbd80+a7
+    0057005c ?setWorldPos@Point@RBX@@QAEXABVVector3@G3D@@@Z+2c
+    006e0069 ?singleton@?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@SAA+39
+    00780053 ?SetColor@CXTPPropertyGridItemColor@@UAEXK@Z+3
+    005c0073 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z+113
+    esp+00c 76c3d444 KernelBase.dll
+    esp+01c 6d1fd780 mfc90.dll
+    esp+030 76cbebdc KernelBase.dll
+    esp+038 772b0d40 ntdll.dll
+    esp+048 76c31256 KernelBase.dll
+    esp+058 76c3122e KernelBase.dll
+    esp+060 72f2df60 msvcr90.dll
+    esp+090 6d1fd780 mfc90.dll
+    esp+098 6d055cdf mfc90.dll
+    esp+0a0 6d1fd780 mfc90.dll
+    esp+0a4 6d22b210 mfc90.dll
+    esp+0ac 6d06c687 mfc90.dll
+    esp+0b0 03370850 RobloxQT.exe
+    esp+0b4 01c6f010 RobloxQT.exe
+    esp+0d8 01f82031 RobloxQT.exe
+    esp+0e8 772b0d40 ntdll.dll
+    esp+0f8 7727e4e6 ntdll.dll
+    esp+118 772c5c5e ntdll.dll
+    esp+11c 01c6f010 RobloxQT.exe
+    esp+120 7727e2fe ntdll.dll
+    esp+128 01c6f010 RobloxQT.exe
+    esp+14c 772b0d40 ntdll.dll
+    esp+15c 76c21c2f KernelBase.dll
+    esp+168 76cbebdc KernelBase.dll
+    esp+174 01c6f010 RobloxQT.exe
+    esp+178 02080000 RobloxQT.exe
+    esp+184 6d02818b mfc90.dll
+    esp+188 01c6f010 RobloxQT.exe
+    esp+194 03370850 RobloxQT.exe
+    esp+198 6d028247 mfc90.dll
+    esp+1a0 76d579f8 KernelBase.dll
+    esp+1c0 0336ff88 RobloxQT.exe
+    esp+1c8 7728f4b6 ntdll.dll
+    esp+1cc 772c0000 ntdll.dll
+    esp+1d0 00d50000 RobloxQT.exe
+    esp+1dc 00f80000 RobloxQT.exe
+    esp+1e0 00fffffe RobloxQT.exe
+    esp+1fc 772b0d40 ntdll.dll
+    esp+200 00f830d9 RobloxQT.exe
+    esp+208 772b0d40 ntdll.dll
+    esp+21c 772b0d40 ntdll.dll
+    esp+22c 772c3812 ntdll.dll
+    esp+234 772c3820 ntdll.dll
+    esp+240 76582160 kernel32.dll
+    esp+274 0336ff88 RobloxQT.exe
+    esp+27c 7726d1fa ntdll.dll
+    esp+288 0336ff88 RobloxQT.exe
+    esp+290 76582160 kernel32.dll
+    esp+2a0 772b0d40 ntdll.dll
+    esp+2b0 72f33c1b msvcr90.dll
+    esp+2bc 72f33c3a msvcr90.dll
+    esp+2c4 0336ff88 RobloxQT.exe
+    esp+2cc 76582160 kernel32.dll
+    esp+2d4 72e793fd msvcp90.dll
+    esp+2d8 72ec7308 msvcp90.dll
+    esp+2e4 72ec7308 msvcp90.dll
+    esp+2ec 72f3cf5e msvcr90.dll
+    esp+2f8 72f33c3a msvcr90.dll
+    esp+2fc 72e4be9a msvcp90.dll
+    esp+30c 72e762c3 msvcp90.dll
+    esp+31c 72e54324 msvcp90.dll
+    esp+32c 01c7e010 RobloxQT.exe
+    esp+330 00a9585c RobloxQT.exe
+    esp+338 72e42134 msvcp90.dll
+    esp+33c 72e41814 msvcp90.dll
+    esp+36c 772c5c5e ntdll.dll
+    esp+370 6d232288 mfc90.dll
+    esp+374 77281819 ntdll.dll
+    esp+37c 6d23226c mfc90.dll
+    esp+380 6d232288 mfc90.dll
+    esp+384 6d23226c mfc90.dll
+    esp+388 6d236f70 mfc90.dll
+    esp+390 6d028e57 mfc90.dll
+    esp+394 6d232288 mfc90.dll
+    esp+398 03370850 RobloxQT.exe
+    esp+39c 6d0291eb mfc90.dll
+    esp+3a4 03370850 RobloxQT.exe
+    esp+3a8 01c6f010 RobloxQT.exe
+    esp+3b0 01c6f010 RobloxQT.exe
+    esp+3bc 6d1e429c mfc90.dll
+    esp+3c4 6d0291eb mfc90.dll
+    esp+3d0 6d06c5e7 mfc90.dll
+    esp+3d4 03370850 RobloxQT.exe
+    esp+3dc 6d0371aa mfc90.dll
+    esp+3e0 01c6f010 RobloxQT.exe
+    esp+3f0 01c7e010 RobloxQT.exe
+    esp+404 01c6f010 RobloxQT.exe
+    esp+490 76565d49 kernel32.dll
+    esp+498 76565d30 kernel32.dll
+    esp+4a0 7729c88b ntdll.dll
+    esp+4e8 772b0d40 ntdll.dll
+    esp+4f8 7729c811 ntdll.dll
+    esp+500 772ea3f8 ntdll.dll
+    esp+818 01da8405 RobloxQT.exe
+C++ throw #2 (type .PAVCUserException@@, thread 44168 main); code addresses on stack:
+    004c0bf4 _fn_00557330+114
+    008ef9db ___tmainCRTStartup+140
+    008efb5b _WinMainCRTStartup+0
+    008efb5b _WinMainCRTStartup+0
+    008f03ef __except_handler4+0
+    008efb5b _WinMainCRTStartup+0
+    0057005c ?setWorldPos@Point@RBX@@QAEXABVVector3@G3D@@@Z+2c
+    004e0049 ?doIt@TrackCameraCommand@RBX@@UAEXPAVIDataState@2@@Z+39
+    004f0044 func_00595a80+14
+    00530057 func_005fbd80+a7
+    0057005c ?setWorldPos@Point@RBX@@QAEXABVVector3@G3D@@@Z+2c
+    006e0069 ?singleton@?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@SAA+39
+    00780053 ?SetColor@CXTPPropertyGridItemColor@@UAEXK@Z+3
+    005c0073 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z+113
+    esp+00c 76c3d444 KernelBase.dll
+    esp+01c 6d1fd780 mfc90.dll
+    esp+030 76cbebdc KernelBase.dll
+    esp+038 772b0d40 ntdll.dll
+    esp+048 76c31256 KernelBase.dll
+    esp+058 76c3122e KernelBase.dll
+    esp+060 72f2df60 msvcr90.dll
+    esp+090 6d1fd780 mfc90.dll
+    esp+098 6d055cdf mfc90.dll
+    esp+0a0 6d1fd780 mfc90.dll
+    esp+0a4 6d22b210 mfc90.dll
+    esp+0ac 6d06c687 mfc90.dll
+    esp+0b0 03370850 RobloxQT.exe
+    esp+0b4 01c6f010 RobloxQT.exe
+    esp+0d8 01f82031 RobloxQT.exe
+    esp+0e8 772b0d40 ntdll.dll
+    esp+0f8 7727e4e6 ntdll.dll
+    esp+118 772c5c5e ntdll.dll
+    esp+11c 01c6f010 RobloxQT.exe
+    esp+120 7727e2fe ntdll.dll
+    esp+128 01c6f010 RobloxQT.exe
+    esp+14c 772b0d40 ntdll.dll
+    esp+15c 76c21c2f KernelBase.dll
+    esp+168 76cbebdc KernelBase.dll
+    esp+174 01c6f010 RobloxQT.exe
+    esp+178 02080000 RobloxQT.exe
+    esp+184 6d02818b mfc90.dll
+    esp+188 01c6f010 RobloxQT.exe
+    esp+194 03370850 RobloxQT.exe
+    esp+198 6d028247 mfc90.dll
+    esp+1a0 76d579f8 KernelBase.dll
+    esp+1c0 0336ff88 RobloxQT.exe
+    esp+1c8 7728f4b6 ntdll.dll
+    esp+1cc 772c0000 ntdll.dll
+    esp+1d0 00d50000 RobloxQT.exe
+    esp+1dc 00f80000 RobloxQT.exe
+    esp+1e0 00fffffe RobloxQT.exe
+    esp+1fc 772b0d40 ntdll.dll
+    esp+200 00f830d9 RobloxQT.exe
+    esp+208 772b0d40 ntdll.dll
+    esp+21c 772b0d40 ntdll.dll
+    esp+22c 772c3812 ntdll.dll
+    esp+234 772c3820 ntdll.dll
+    esp+240 76582160 kernel32.dll
+    esp+274 0336ff88 RobloxQT.exe
+    esp+27c 7726d1fa ntdll.dll
+    esp+288 0336ff88 RobloxQT.exe
+    esp+290 76582160 kernel32.dll
+    esp+2a0 772b0d40 ntdll.dll
+    esp+2b0 72f33c1b msvcr90.dll
+    esp+2bc 72f33c3a msvcr90.dll
+    esp+2c4 0336ff88 RobloxQT.exe
+    esp+2cc 76582160 kernel32.dll
+    esp+2d4 72e793fd msvcp90.dll
+    esp+2d8 72ec7308 msvcp90.dll
+    esp+2e4 72ec7308 msvcp90.dll
+    esp+2ec 72f3cf5e msvcr90.dll
+    esp+2f8 72f33c3a msvcr90.dll
+    esp+2fc 72e4be9a msvcp90.dll
+    esp+30c 72e762c3 msvcp90.dll
+    esp+31c 72e54324 msvcp90.dll
+    esp+32c 01c7e010 RobloxQT.exe
+    esp+330 00a9585c RobloxQT.exe
+    esp+338 72e42134 msvcp90.dll
+    esp+33c 72e41814 msvcp90.dll
+    esp+36c 772c5c5e ntdll.dll
+    esp+370 6d232288 mfc90.dll
+    esp+374 77281819 ntdll.dll
+    esp+37c 6d23226c mfc90.dll
+    esp+380 6d232288 mfc90.dll
+    esp+384 6d23226c mfc90.dll
+    esp+388 6d236f70 mfc90.dll
+    esp+390 6d028e57 mfc90.dll
+    esp+394 6d232288 mfc90.dll
+    esp+398 03370850 RobloxQT.exe
+    esp+39c 6d0291eb mfc90.dll
+    esp+3a4 03370850 RobloxQT.exe
+    esp+3a8 01c6f010 RobloxQT.exe
+    esp+3b0 01c6f010 RobloxQT.exe
+    esp+3bc 6d1e429c mfc90.dll
+    esp+3c4 6d0291eb mfc90.dll
+    esp+3d0 6d06c5e7 mfc90.dll
+    esp+3d4 03370850 RobloxQT.exe
+    esp+3dc 6d0371aa mfc90.dll
+    esp+3e0 01c6f010 RobloxQT.exe
+    esp+3f0 01c7e010 RobloxQT.exe
+    esp+404 01c6f010 RobloxQT.exe
+    esp+490 76565d49 kernel32.dll
+    esp+498 76565d30 kernel32.dll
+    esp+4a0 7729c88b ntdll.dll
+    esp+4bc 76d2e570 KernelBase.dll
+    esp+4e8 772b0d40 ntdll.dll
+    esp+4f8 7729c811 ntdll.dll
+    esp+500 772ea3f8 ntdll.dll
+    esp+818 01da8405 RobloxQT.exe
+process exited 3765269347

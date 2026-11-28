@@ -1,0 +1,62 @@
+armed 12 trace breakpoints
+STUB HIT CMultiDocTemplate::OpenDocumentFile <- 0042a994 ?initializeEmptyDocument@CRobloxApp@@QAEXXZ+14
+STUB HIT CDocTemplate::CreateNewDocument <- 6d2fb924 $R00017A+6a8ef624
+RET CDocTemplate::CreateNewDocument 059fa518
+STUB HIT CRbxDocTemplate::CreateNewFrame <- 6d2fb94f $R00017A+6a8ef64f
+STUB HIT CDocTemplate::CreateNewFrame <- 0042a940 ?CreateNewFrame@CRbxDocTemplate@@UAEPAVCFrameWnd@@PAVCDocument@@PAV2@@Z+20
+RET CDocTemplate::CreateNewFrame 00000000
+RET CRbxDocTemplate::CreateNewFrame 00000000
+thread 43092 (main) eip 7639123c win32u.dll esp 001af89c
+     main stack mod 7579fa39 user32.dll
+     main stack mod 772aa716 ntdll.dll
+     main stack mod 733770c0 uxtheme.dll
+     main stack mod 7579fe84 user32.dll
+     main stack mod 757c0a27 user32.dll
+     main stack mod 75710000 user32.dll
+     main stack mod 757c0a83 user32.dll
+     main stack mod 757bee20 user32.dll
+     main stack mod 77281819 ntdll.dll
+     main stack mod 7574cf10 user32.dll
+     main stack mod 7639212c win32u.dll
+     main stack mod 757bf812 user32.dll
+     main stack mod 75719514 user32.dll
+     main stack mod 6d2c855d mfc90.dll
+     main stack mod 6d2ca691 mfc90.dll
+     main stack mod 6d2ca8c9 mfc90.dll
+     main stack mod 7656ce10 kernel32.dll
+     main stack mod 6d2c87a3 mfc90.dll
+     main stack mod 772693ec ntdll.dll
+     main stack mod 7574a33f user32.dll
+     main stack mod 6d2c855d mfc90.dll
+     main stack mod 7573931d user32.dll
+     main stack mod 75739427 user32.dll
+     main stack mod 75739009 user32.dll
+     main stack 004b0000 ?writeProperties@Instance@RBX@@ABEXPAVXmlElement@@@Z+c0
+     main stack 0042a994 ?initializeEmptyDocument@CRobloxApp@@QAEXXZ+14
+     main stack 0042cf6a ?InitInstance@CRobloxApp@@UAEHXZ+4ba
+     main stack 008d1144 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+     main stack 008c6d97 ___tmainCRTStartup+140
+     main stack 008c6f17 _WinMainCRTStartup+0
+     main stack 008c6f17 _WinMainCRTStartup+0
+     main stack 008c786f __except_handler4+0
+     main stack 008c6f17 _WinMainCRTStartup+0
+thread 48828 eip 772aa1cc ntdll.dll esp 02f7fdb4
+thread 40296 eip 772aa1cc ntdll.dll esp 030bfdb4
+thread 47048 eip 772aa1cc ntdll.dll esp 031ffdb4
+thread 30696 eip 772aa1cc ntdll.dll esp 050efdb4
+thread 30612 eip 772a890c ntdll.dll esp 0676f964
+thread 13764 eip 772a837c ntdll.dll esp 073dfd28
+thread 16736 eip 772a890c ntdll.dll esp 07d4fdc0
+thread 24852 eip 772aa1cc ntdll.dll esp 0801fdb4
+thread 23436 eip 772a890c ntdll.dll esp 0e8afc2c
+thread 44964 eip 772aa1cc ntdll.dll esp 0e9afdb4
+thread 9336 eip 772aa1cc ntdll.dll esp 0eaafdb4
+windows:
+  1ad0cbc vis=0 class=OleDdeWndClass title='DDE Server Window'
+  1960ad4 vis=0 class=ATL:00CFE4E8 title=''
+  bd0f00 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  17800fa vis=1 class=#32770 title='Roblox'
+  9c0ec6 vis=1 class=Afx:00400000:0:00000000:00000000:0425061D title='Roblox'
+  430d66 vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  ac0c5c vis=0 class=IME title='Default IME'
+no crash within time; terminating

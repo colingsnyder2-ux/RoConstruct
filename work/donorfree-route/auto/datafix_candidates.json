@@ -1,0 +1,3522 @@
+{
+"00427b60": [
+[
+"?_debugHook@_internal@G3D@@3P6A_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HAA_N_N@ZA",
+"?mainLogManager@@3PAVMainLogManager@@A"
+]
+],
+"00402a00": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402a00"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402a00"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402a00"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402a00"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402a00"
+]
+],
+"00438030": [
+[
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A",
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A_roc00438030"
+],
+[
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A",
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A_roc00438030"
+]
+],
+"0072df70": [
+[
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A",
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A_roc0072df70"
+],
+[
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A",
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A_roc0072df70"
+]
+],
+"0071c660": [
+[
+"?m_bMaintainPercentage@CPaneContainer@@2HA",
+"?m_bMaintainPercentage@CPaneContainer@@2HA_roc0071c660"
+],
+[
+"?m_bRetainInternalSliderPosition@CPaneContainer@@2HA",
+"?m_bRetainInternalSliderPosition@CPaneContainer@@2HA_roc0071c660"
+]
+],
+"007462e0": [
+[
+"?classCXTHeaderCtrlThemeFactory@CXTHeaderCtrlThemeFactory@@2UCRuntimeClass@@B",
+"?classCXTHeaderCtrlThemeFactory@CXTHeaderCtrlThemeFactory@@2UCRuntimeClass@@B_roc007462e0"
+]
+],
+"007965f0": [
+[
+"?classCMFCRibbonBar@CMFCRibbonBar@@2UCRuntimeClass@@B",
+"?classCMFCRibbonBar@CMFCRibbonBar@@2UCRuntimeClass@@B_roc007965f0"
+]
+],
+"00402a80": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402a80"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402a80"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402a80"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402a80"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402a80"
+]
+],
+"0040be10": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sProperties@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"006a72f0": [
+[
+"?classCMFCVisualManager@CMFCVisualManager@@2UCRuntimeClass@@B",
+"?classCMFCVisualManager@CMFCVisualManager@@2UCRuntimeClass@@B_roc006a72f0"
+],
+[
+"?OnFillBarBackground@CMFCVisualManager@@UAEXPAVCDC@@PAVCBasePane@@VCRect@@2H@Z",
+"?OnFillBarBackground@CMFCVisualManager@@UAEXPAVCDC@@PAVCBasePane@@VCRect@@2H@Z_roc006a72f0"
+],
+[
+"?OnDrawMenuShadow@CMFCVisualManager@@UAEXPAVCDC@@ABVCRect@@1HHHPAVCBitmap@@2H@Z",
+"?OnDrawMenuShadow@CMFCVisualManager@@UAEXPAVCDC@@ABVCRect@@1HHHPAVCBitmap@@2H@Z_roc006a72f0"
+],
+[
+"?OnDrawMiniFrameBorder@CMFCVisualManager@@UAEXPAVCDC@@PAVCPaneFrameWnd@@VCRect@@2@Z",
+"?OnDrawMiniFrameBorder@CMFCVisualManager@@UAEXPAVCDC@@PAVCPaneFrameWnd@@VCRect@@2@Z_roc006a72f0"
+],
+[
+"?OnDrawFloatingToolbarBorder@CMFCVisualManager@@UAEXPAVCDC@@PAVCMFCBaseToolBar@@VCRect@@2@Z",
+"?OnDrawFloatingToolbarBorder@CMFCVisualManager@@UAEXPAVCDC@@PAVCMFCBaseToolBar@@VCRect@@2@Z_roc006a72f0"
+],
+[
+"?GetTabFrameColors@CMFCVisualManager@@UAEXPBVCMFCBaseTabCtrl@@AAK11111AAPAVCBrush@@2@Z",
+"?GetTabFrameColors@CMFCVisualManager@@UAEXPBVCMFCBaseTabCtrl@@AAK11111AAPAVCBrush@@2@Z_roc006a72f0"
+],
+[
+"?OnDrawRibbonPanel@CMFCVisualManager@@UAEKPAVCDC@@PAVCMFCRibbonPanel@@VCRect@@2@Z",
+"?OnDrawRibbonPanel@CMFCVisualManager@@UAEKPAVCDC@@PAVCMFCRibbonPanel@@VCRect@@2@Z_roc006a72f0"
+],
+[
+"?OnDrawRibbonProgressBar@CMFCVisualManager@@UAEXPAVCDC@@PAVCMFCRibbonProgressBar@@VCRect@@2H@Z",
+"?OnDrawRibbonProgressBar@CMFCVisualManager@@UAEXPAVCDC@@PAVCMFCRibbonProgressBar@@VCRect@@2H@Z_roc006a72f0"
+],
+[
+"?OnDrawRibbonCaption@CMFCVisualManager@@UAEXPAVCDC@@PAVCMFCRibbonBar@@VCRect@@2@Z",
+"?OnDrawRibbonCaption@CMFCVisualManager@@UAEXPAVCDC@@PAVCMFCRibbonBar@@VCRect@@2@Z_roc006a72f0"
+],
+[
+"?OnDrawPaneCaption@CMFCVisualManager@@UAEKPAVCDC@@PAVCDockablePane@@HVCRect@@2@Z",
+"?OnDrawPaneCaption@CMFCVisualManager@@UAEKPAVCDC@@PAVCDockablePane@@HVCRect@@2@Z_roc006a72f0"
+]
+],
+"006b55f0": [
+[
+"?classCAutoHideDockSite@CAutoHideDockSite@@2UCRuntimeClass@@B",
+"?classCAutoHideDockSite@CAutoHideDockSite@@2UCRuntimeClass@@B_roc006b55f0"
+]
+],
+"006dbd00": [
+[
+"?classCXTListView@CXTListView@@2UCRuntimeClass@@B",
+"?classCXTListView@CXTListView@@2UCRuntimeClass@@B_roc006dbd00"
+]
+],
+"007f6120": [
+[
+"?prop_SkinColor@Skin@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A",
+"?prop_TorsoColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A"
+]
+],
+"004018f0": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc004018f0"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc004018f0"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc004018f0"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004018f0"
+]
+],
+"006e5270": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006e5270"
+]
+],
+"00741c60": [
+[
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A",
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A_roc00741c60"
+],
+[
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A",
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A_roc00741c60"
+]
+],
+"00402ae0": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402ae0"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402ae0"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402ae0"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402ae0"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402ae0"
+]
+],
+"0040c0d0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sFunctions@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"006aec20": [
+[
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A",
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A_roc006aec20"
+],
+[
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A",
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A_roc006aec20"
+]
+],
+"006ce090": [
+[
+"?m_nCaptionButtonMargin@CPaneFrameWnd@@2HA",
+"?m_nCaptionButtonMargin@CPaneFrameWnd@@2HA_roc006ce090"
+],
+[
+"?m_nCaptionButtonSpacing@CPaneFrameWnd@@2HA",
+"?m_nCaptionButtonSpacing@CPaneFrameWnd@@2HA_roc006ce090"
+],
+[
+"?m_nToolbarBorderSize@CPaneFrameWnd@@2HB",
+"?m_nToolbarBorderSize@CPaneFrameWnd@@2HB_roc006ce090"
+],
+[
+"?m_nRollTimeOut@CPaneFrameWnd@@2IA",
+"?m_nRollTimeOut@CPaneFrameWnd@@2IA_roc006ce090"
+],
+[
+"?m_bUseSaveBits@CPaneFrameWnd@@2HA",
+"?m_bUseSaveBits@CPaneFrameWnd@@2HA_roc006ce090"
+],
+[
+"?classCPaneFrameWnd@CPaneFrameWnd@@2UCRuntimeClass@@A",
+"?classCPaneFrameWnd@CPaneFrameWnd@@2UCRuntimeClass@@A_roc006ce090"
+]
+],
+"007554a0": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc007554a0"
+]
+],
+"0049ea10": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sPeer@Network@RBX@@3PADA"
+]
+],
+"007efa80": [
+[
+"?dwStyleDefault@CEditView@@2KB",
+"?dwStyleDefault@CEditView@@2KB_roc007efa80"
+],
+[
+"?nMaxSize@CEditView@@2IB",
+"?nMaxSize@CEditView@@2IB_roc007efa80"
+]
+],
+"0040c3c0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sEvents@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"006cb060": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006cb060"
+]
+],
+"0044f180": [
+[
+"?classCDialog@CDialog@@2UCRuntimeClass@@B",
+"?classCDialog@CDialog@@2UCRuntimeClass@@B_roc0044f180"
+]
+],
+"00607cc0": [
+[
+"?contactPairMisses@Contact@RBX@@2HA",
+"?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+],
+[
+"?contactPairMatches@Contact@RBX@@2HA",
+"?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"00459550": [
+[
+"?classCDialog@CDialog@@2UCRuntimeClass@@B",
+"?classCDialog@CDialog@@2UCRuntimeClass@@B_roc00459550"
+]
+],
+"006dbac0": [
+[
+"?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A",
+"?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A_roc006dbac0"
+]
+],
+"00406770": [
+[
+"?sDecal@RBX@@3PADA",
+"?sRenderSettings@@3PADA"
+]
+],
+"00409c60": [
+[
+"?sDecal@RBX@@3PADA",
+"?sMember@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"00643410": [
+[
+"?sDecal@RBX@@3PADA",
+"?sLanded@HUMAN@RBX@@3QBDB"
+]
+],
+"006a3100": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006a3100"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006a3100"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006a3100"
+]
+],
+"006c4990": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc006c4990"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc006c4990"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc006c4990"
+]
+],
+"0071edd0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071edd0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071edd0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0071edd0"
+]
+],
+"00754fa0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00754fa0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00754fa0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00754fa0"
+]
+],
+"00630ff0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyAngularVelocity@RBX@@3PADA"
+]
+],
+"00643480": [
+[
+"?sDecal@RBX@@3PADA",
+"?sClimbing@HUMAN@RBX@@3QBDB"
+]
+],
+"00754fe0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00754fe0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00754fe0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00754fe0"
+]
+],
+"007215d0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc007215d0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc007215d0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc007215d0"
+]
+],
+"00761540": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00761540"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00761540"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00761540"
+]
+],
+"0076f870": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076f870"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076f870"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0076f870"
+]
+],
+"004d72b0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSky@RBX@@3PADA"
+]
+],
+"00409a30": [
+[
+"?sDecal@RBX@@3PADA",
+"?sClasses@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"00412ac0": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc00412ac0"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc00412ac0"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc00412ac0"
+]
+],
+"00491f40": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sPants@RBX@@3QBDB"
+]
+],
+"00556430": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sRunService@RBX@@3PADA"
+]
+],
+"005bfdb0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sObjectValue@RBX@@3PADA"
+]
+],
+"00630af0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyVelocity@RBX@@3PADA"
+]
+],
+"006332d0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sVector3Value@RBX@@3PADA"
+]
+],
+"006e5fe0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006e5fe0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006e5fe0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006e5fe0"
+]
+],
+"00409b10": [
+[
+"?sDecal@RBX@@3PADA",
+"?sProperties@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"0048a020": [
+[
+"?sDecal@RBX@@3PADA",
+"?sPants@RBX@@3QBDB"
+]
+],
+"00491fb0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sShirt@RBX@@3QBDB"
+]
+],
+"005788c0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sDataModel@RBX@@3PADA"
+]
+],
+"006333b0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sColor3Value@RBX@@3PADA"
+]
+],
+"00666c50": [
+[
+"?sDecal@RBX@@3PADA",
+"?sDead@HUMAN@RBX@@3QBDB"
+]
+],
+"006bc130": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc130"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc130"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006bc130"
+]
+],
+"0071c490": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071c490"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071c490"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0071c490"
+]
+],
+"0076a670": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076a670"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076a670"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0076a670"
+]
+],
+"00409b80": [
+[
+"?sDecal@RBX@@3PADA",
+"?sFunctions@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"0042e3e0": [
+[
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA",
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA_roc0042e3e0"
+],
+[
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A",
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A_roc0042e3e0"
+],
+[
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B",
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B_roc0042e3e0"
+]
+],
+"0048a090": [
+[
+"?sDecal@RBX@@3PADA",
+"?sShirt@RBX@@3QBDB"
+]
+],
+"006bc170": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc170"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc170"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006bc170"
+]
+],
+"00754ee0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00754ee0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00754ee0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00754ee0"
+]
+],
+"0076a6b0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076a6b0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076a6b0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0076a6b0"
+]
+],
+"00409bf0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sEvents@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"00585100": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sModel@RBX@@3PADA"
+]
+],
+"006bc260": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc260"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc260"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006bc260"
+]
+],
+"0071e350": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071e350"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071e350"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0071e350"
+]
+],
+"00754f20": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00754f20"
+]
+],
+"0076d0b0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076d0b0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0076d0b0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0076d0b0"
+]
+],
+"0060b700": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sVelocityMotor@RBX@@3QBDB"
+]
+],
+"004388c0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc004388c0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc004388c0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc004388c0"
+]
+],
+"00721440": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00721440"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00721440"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00721440"
+]
+],
+"0071dad0": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc0071dad0"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc0071dad0"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc0071dad0"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0071dad0"
+]
+],
+"006e34d0": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc006e34d0"
+]
+],
+"0079a8d0": [
+[
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A_roc0079a8d0"
+],
+[
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A_roc0079a8d0"
+],
+[
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A_roc0079a8d0"
+]
+],
+"004112a0": [
+[
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA",
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA_roc004112a0"
+],
+[
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A",
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A_roc004112a0"
+],
+[
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B",
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B_roc004112a0"
+]
+],
+"005bfe20": [
+[
+"?sDecal@RBX@@3PADA",
+"?sDebrisService@RBX@@3PADA"
+]
+],
+"00716b20": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc00716b20"
+]
+],
+"00401960": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00401960"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00401960"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00401960"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00401960"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00401960"
+]
+],
+"00716990": [
+[
+"?classCTasksPaneNavigateButton@CTasksPaneNavigateButton@@2UCRuntimeClass@@A",
+"?classCTasksPaneNavigateButton@CTasksPaneNavigateButton@@2UCRuntimeClass@@A_roc00716990"
+],
+[
+"?classCTasksPaneHistoryButton@CTasksPaneHistoryButton@@2UCRuntimeClass@@A",
+"?classCTasksPaneHistoryButton@CTasksPaneHistoryButton@@2UCRuntimeClass@@A_roc00716990"
+],
+[
+"?classCTasksPaneMenuButton@CTasksPaneMenuButton@@2UCRuntimeClass@@A",
+"?classCTasksPaneMenuButton@CTasksPaneMenuButton@@2UCRuntimeClass@@A_roc00716990"
+],
+[
+"?classCMFCTasksPaneToolBar@CMFCTasksPaneToolBar@@2UCRuntimeClass@@A",
+"?classCMFCTasksPaneToolBar@CMFCTasksPaneToolBar@@2UCRuntimeClass@@A_roc00716990"
+],
+[
+"?classCMFCTasksPane@CMFCTasksPane@@2UCRuntimeClass@@A",
+"?classCMFCTasksPane@CMFCTasksPane@@2UCRuntimeClass@@A_roc00716990"
+]
+],
+"006ba690": [
+[
+"?classCMFCCaptionBar@CMFCCaptionBar@@2UCRuntimeClass@@B",
+"?classCMFCCaptionBar@CMFCCaptionBar@@2UCRuntimeClass@@B_roc006ba690"
+]
+],
+"00702d70": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc00702d70"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc00702d70"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc00702d70"
+]
+],
+"005bb860": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSoundChannel@Soundscape@RBX@@3PADA"
+]
+],
+"00630f80": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyThrust@RBX@@3PADA"
+]
+],
+"006368d0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sIntValue@RBX@@3PADA"
+]
+],
+"0040adf0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sAuthoringSettings@@3PADA"
+]
+],
+"005c02b0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sClickDetector@RBX@@3PADA"
+]
+],
+"005d6000": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sTeams@RBX@@3QBDB"
+]
+],
+"00636b50": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sDoubleValue@RBX@@3PADA"
+]
+],
+"0040b6c0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sClasses@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"0049ec80": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sNetworkSettings@RBX@@3QBDB"
+]
+],
+"005c0320": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sExplosion@RBX@@3PADA"
+]
+],
+"00636c90": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sStringValue@RBX@@3PADA"
+]
+],
+"0040bae0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sClass@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"0045dc70": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sStatsItem@Stats@RBX@@3PADA"
+]
+],
+"005661b0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sTeam@RBX@@3QBDB"
+]
+],
+"005c0780": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSparkles@RBX@@3QBDB"
+]
+],
+"00630a80": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyPosition@RBX@@3PADA"
+]
+],
+"00636f10": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sCFrameValue@RBX@@3PADA"
+]
+],
+"0040c760": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sMember@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"00438850": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00438850"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00438850"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00438850"
+]
+],
+"00447980": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sRenderSettings@@3PADA"
+]
+],
+"005671a0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSelection@RBX@@3PADA"
+]
+],
+"005b1950": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sAccoutrement@RBX@@3QBDB"
+]
+],
+"00630ea0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyGyro@RBX@@3PADA"
+]
+],
+"00637050": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sColor3Value@RBX@@3PADA"
+]
+],
+"006a3130": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006a3130"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006a3130"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006a3130"
+]
+],
+"0040ba70": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sItem@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"00564ee0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sDebugSettings@RBX@@3QBDB"
+]
+],
+"005eb290": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSky@RBX@@3PADA"
+]
+],
+"00636dd0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sVector3Value@RBX@@3PADA"
+]
+],
+"00631060": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sRocket@RBX@@3PADA"
+]
+],
+"00637190": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBrickColorValue@RBX@@3PADA"
+]
+],
+"00491360": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sPlayer@Network@RBX@@3PADA"
+]
+],
+"00586540": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sScript@RBX@@3PADA"
+]
+],
+"005bf280": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sGameSettings@RBX@@3QBDB"
+]
+],
+"005a3b70": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sWorkspace@RBX@@3PADA"
+]
+],
+"005fe7f0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sMouse@RBX@@3QBDB"
+]
+],
+"005c2c60": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sObjectValue@RBX@@3PADA"
+]
+],
+"0049a8a0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sPlayers@Network@RBX@@3PADA"
+]
+],
+"00401740": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00401740"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00401740"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00401740"
+]
+],
+"00402b20": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00402b20"
+]
+],
+"004068c0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSelection@RBX@@3PADA"
+]
+],
+"00442ce0": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc00442ce0"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc00442ce0"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc00442ce0"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00442ce0"
+]
+],
+"00444550": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sReflection@Metadata@RBX@@3PADA"
+]
+],
+"00565c50": [
+[
+"?showAnchoredParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"005755c0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sTool@RBX@@3QBDB"
+]
+],
+"00591510": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sRootInstance@RBX@@3PADA"
+]
+],
+"0059f7e0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSpecialShape@RBX@@3PADA"
+]
+],
+"005bfb10": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyForce@RBX@@3PADA"
+]
+],
+"005c0630": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sControllerService@RBX@@3PADA"
+]
+],
+"005fd690": [
+[
+"?sDecal@RBX@@3PADA",
+"?sMouse@RBX@@3QBDB"
+]
+],
+"006a6ef0": [
+[
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A_roc006a6ef0"
+],
+[
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A_roc006a6ef0"
+],
+[
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A_roc006a6ef0"
+]
+],
+"006cf580": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc006cf580"
+]
+],
+"006fbb10": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006fbb10"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006fbb10"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006fbb10"
+]
+],
+"007f68f0": [
+[
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A",
+"?event_GettingUp@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007fb180": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ClientSimulateLow@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fcfd0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_AutoColorCharacters@Team@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"007fdd30": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007ff0a0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Outfit2@Clothing@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"007ff400": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_FreeFalling@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007ffb10": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_SkyUp@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"00800020": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"00401140": [
+[
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A",
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A_roc00401140"
+],
+[
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A",
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A_roc00401140"
+]
+],
+"00401bf0": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00401bf0"
+]
+],
+"00402280": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402280"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402280"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402280"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402280"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402280"
+]
+],
+"0040df50": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc0040df50"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc0040df50"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc0040df50"
+]
+],
+"004162f0": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc004162f0"
+]
+],
+"0042f000": [
+[
+"?sDecal@RBX@@3PADA",
+"?sHat@RBX@@3QBDB"
+]
+],
+"00442f70": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc00442f70"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc00442f70"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc00442f70"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00442f70"
+]
+],
+"0044a0e0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sGameSettings@RBX@@3QBDB"
+]
+],
+"005bfbf0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyPosition@RBX@@3PADA"
+]
+],
+"005c0710": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sTimerService@RBX@@3PADA"
+]
+],
+"00633110": [
+[
+"?sDecal@RBX@@3PADA",
+"?sIntValue@RBX@@3PADA"
+]
+],
+"006b52b0": [
+[
+"?classCPaneDivider@CPaneDivider@@2UCRuntimeClass@@B",
+"?classCPaneDivider@CPaneDivider@@2UCRuntimeClass@@B_roc006b52b0"
+],
+[
+"?m_nDefaultWidth@CPaneDivider@@2HA",
+"?m_nDefaultWidth@CPaneDivider@@2HA_roc006b52b0"
+],
+[
+"?m_pContainerManagerRTC@CPaneDivider@@2PAUCRuntimeClass@@A",
+"?m_pContainerManagerRTC@CPaneDivider@@2PAUCRuntimeClass@@A_roc006b52b0"
+],
+[
+"?m_pSliderRTC@CPaneDivider@@2PAUCRuntimeClass@@A",
+"?m_pSliderRTC@CPaneDivider@@2PAUCRuntimeClass@@A_roc006b52b0"
+]
+],
+"00730c20": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc00730c20"
+]
+],
+"0078eee0": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0078eee0"
+]
+],
+"007f6930": [
+[
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A",
+"?event_FallingDown@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007fb1c0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerDemandHigh@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fdbf0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fdd70": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fe450": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?sound_desc_playOnRemove@SoundChannel@Soundscape@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007ff2c0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_FallingDown@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"00800570": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CartoonFactor@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"008006f0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CartoonFactor@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00401c50": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00401c50"
+]
+],
+"0041fa30": [
+[
+"?sDecal@RBX@@3PADA",
+"?sDataModel@RBX@@3PADA"
+]
+],
+"00461be0": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc00461be0"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc00461be0"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc00461be0"
+]
+],
+"0046b230": [
+[
+"?IID_IWorkspace@@3U_GUID@@B",
+"?workspaceSiteErrorContext@@3U_GUID@@B"
+]
+],
+"00489c30": [
+[
+"?sDecal@RBX@@3PADA",
+"?sWorkspace@RBX@@3PADA"
+]
+],
+"004b18d0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sMarker@Network@RBX@@3QBDB"
+]
+],
+"005bfc60": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyVelocity@RBX@@3PADA"
+]
+],
+"005c0860": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sHumanoid@RBX@@3PADA"
+]
+],
+"005cf540": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBackpackItem@RBX@@3QBDB"
+]
+],
+"005d4cb0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSkin@RBX@@3QBDB"
+]
+],
+"00633180": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBoolValue@RBX@@3PADA"
+]
+],
+"00666cc0": [
+[
+"?sFallingDown@RBX@@3QBDB",
+"?sFallingDown@HUMAN@RBX@@3QBDB"
+]
+],
+"007903e0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc007903e0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc007903e0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc007903e0"
+]
+],
+"007f6950": [
+[
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A",
+"?event_Seated@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007fb1e0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_SuperSafeChat@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007fc8c0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?propArchivable@Instance@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"007ff2e0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_Died@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXXZ@Reflection@2@A"
+]
+],
+"00800350": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_MaxActivationDistance@ClickDetector@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800590": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_MaxTorque@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A"
+]
+],
+"00800710": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CartoonFactor@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00401c80": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00401c80"
+]
+],
+"0044df30": [
+[
+"?classCMFCCaptionBar@CMFCCaptionBar@@2UCRuntimeClass@@B",
+"?classCMFCCaptionBar@CMFCCaptionBar@@2UCRuntimeClass@@B_roc0044df30"
+]
+],
+"0046cac0": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc0046cac0"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc0046cac0"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc0046cac0"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0046cac0"
+]
+],
+"00489ca0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sHopperBin@RBX@@3QBDB"
+]
+],
+"0049e510": [
+[
+"?sDecal@RBX@@3PADA",
+"?sNetworkSettings@RBX@@3QBDB"
+]
+],
+"00565d10": [
+[
+"?showAnchoredParts@PartInstance@RBX@@2_NA",
+"?throttleAt30Fps@RBX@@3_NA"
+]
+],
+"00597fb0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sFaceInstance@RBX@@3PADA"
+]
+],
+"005bfcd0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyAngularVelocity@RBX@@3PADA"
+]
+],
+"005c09b0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBackpackItem@RBX@@3QBDB"
+]
+],
+"006331f0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sDoubleValue@RBX@@3PADA"
+]
+],
+"006aeb40": [
+[
+"?classCMFCAutoHideButton@CMFCAutoHideButton@@2UCRuntimeClass@@B",
+"?classCMFCAutoHideButton@CMFCAutoHideButton@@2UCRuntimeClass@@B_roc006aeb40"
+],
+[
+"?m_nBorderSize@CMFCAutoHideButton@@2HA",
+"?m_nBorderSize@CMFCAutoHideButton@@2HA_roc006aeb40"
+],
+[
+"?m_nMarginSize@CMFCAutoHideButton@@2HA",
+"?m_nMarginSize@CMFCAutoHideButton@@2HA_roc006aeb40"
+],
+[
+"?m_nTextMargin@CMFCAutoHideButton@@2HA",
+"?m_nTextMargin@CMFCAutoHideButton@@2HA_roc006aeb40"
+],
+[
+"?m_nTextSizeNoIcon@CMFCAutoHideButton@@2HA",
+"?m_nTextSizeNoIcon@CMFCAutoHideButton@@2HA_roc006aeb40"
+],
+[
+"?m_bOverlappingTabs@CMFCAutoHideButton@@2HA",
+"?m_bOverlappingTabs@CMFCAutoHideButton@@2HA_roc006aeb40"
+]
+],
+"006b6c10": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc006b6c10"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc006b6c10"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc006b6c10"
+]
+],
+"006fd860": [
+[
+"?m_nTimeOutBeforeAutoHide@CDockablePane@@2HA",
+"?m_nTimeOutBeforeAutoHide@CDockablePane@@2HA_roc006fd860"
+],
+[
+"?m_bHideInAutoHideMode@CDockablePane@@2HA",
+"?m_bHideInAutoHideMode@CDockablePane@@2HA_roc006fd860"
+],
+[
+"?m_nSlideSteps@CDockablePane@@2HA",
+"?m_nSlideSteps@CDockablePane@@2HA_roc006fd860"
+],
+[
+"?m_bDisableAnimation@CDockablePane@@2HA",
+"?m_bDisableAnimation@CDockablePane@@2HA_roc006fd860"
+],
+[
+"?classCDockablePane@CDockablePane@@2UCRuntimeClass@@A",
+"?classCDockablePane@CDockablePane@@2UCRuntimeClass@@A_roc006fd860"
+]
+],
+"0070ec40": [
+[
+"?classCMFCRibbonBar@CMFCRibbonBar@@2UCRuntimeClass@@B",
+"?classCMFCRibbonBar@CMFCRibbonBar@@2UCRuntimeClass@@B_roc0070ec40"
+]
+],
+"0071d890": [
+[
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B",
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B_roc0071d890"
+]
+],
+"00744a70": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc00744a70"
+]
+],
+"00757870": [
+[
+"?classCXTPTabToolBar@CXTPTabToolBar@@2UCRuntimeClass@@A",
+"?classCXTPTabToolBar@CXTPTabToolBar@@2UCRuntimeClass@@A_roc00757870"
+],
+[
+"?classCXTPTabToolBarControls@CXTPTabToolBarControls@@2UCRuntimeClass@@B",
+"?classCXTPTabToolBarControls@CXTPTabToolBarControls@@2UCRuntimeClass@@B_roc00757870"
+],
+[
+"?OnCustomizeDrop@CXTPTabToolBar@@MAEXPAVCXTPControl@@AAKVCPoint@@2@Z",
+"?OnCustomizeDrop@CXTPTabToolBar@@MAEXPAVCXTPControl@@AAKVCPoint@@2@Z_roc00757870"
+]
+],
+"0076e2c0": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc0076e2c0"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc0076e2c0"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc0076e2c0"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc0076e2c0"
+]
+],
+"007fb200": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007fdae0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileV@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fdc30": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fe310": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?sound_desc_playOnRemove@SoundChannel@Soundscape@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007fef10": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Duration@SpawnLocation@RBX@@2V?$BoundProp@H$00@Reflection@2@A"
+]
+],
+"007ff120": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_TorsoColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A"
+]
+],
+"007ff300": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A"
+]
+],
+"008003b0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?propPosition@Explosion@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A"
+]
+],
+"00800730": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ThrustP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00801120": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A"
+]
+],
+"00401ce0": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00401ce0"
+]
+],
+"00412f90": [
+[
+"?classCTasksPaneNavigateButton@CTasksPaneNavigateButton@@2UCRuntimeClass@@A",
+"?classCTasksPaneNavigateButton@CTasksPaneNavigateButton@@2UCRuntimeClass@@A_roc00412f90"
+],
+[
+"?classCTasksPaneHistoryButton@CTasksPaneHistoryButton@@2UCRuntimeClass@@A",
+"?classCTasksPaneHistoryButton@CTasksPaneHistoryButton@@2UCRuntimeClass@@A_roc00412f90"
+],
+[
+"?classCTasksPaneMenuButton@CTasksPaneMenuButton@@2UCRuntimeClass@@A",
+"?classCTasksPaneMenuButton@CTasksPaneMenuButton@@2UCRuntimeClass@@A_roc00412f90"
+],
+[
+"?classCMFCTasksPaneToolBar@CMFCTasksPaneToolBar@@2UCRuntimeClass@@A",
+"?classCMFCTasksPaneToolBar@CMFCTasksPaneToolBar@@2UCRuntimeClass@@A_roc00412f90"
+],
+[
+"?classCMFCTasksPane@CMFCTasksPane@@2UCRuntimeClass@@A",
+"?classCMFCTasksPane@CMFCTasksPane@@2UCRuntimeClass@@A_roc00412f90"
+]
+],
+"00422700": [
+[
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A",
+"?classCMFCToolBarColorButton@CMFCToolBarColorButton@@2UCRuntimeClass@@A_roc00422700"
+],
+[
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A",
+"?classCMFCColorBar@CMFCColorBar@@2UCRuntimeClass@@A_roc00422700"
+]
+],
+"0044df60": [
+[
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA",
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA_roc0044df60"
+],
+[
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A",
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A_roc0044df60"
+],
+[
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B",
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B_roc0044df60"
+]
+],
+"0045b160": [
+[
+"?sDecal@RBX@@3PADA",
+"?sControllerService@RBX@@3PADA"
+]
+],
+"00489f40": [
+[
+"?sDecal@RBX@@3PADA",
+"?sShirtGraphic@RBX@@3QBDB"
+]
+],
+"004ba400": [
+[
+"?VARIABLE_NUMBER_OF_PARAMETERS@CommandParserInterface@@2EB",
+"?VARIABLE_NUMBER_OF_PARAMETERS@CommandParserInterface@@2EB_roc004ba400"
+]
+],
+"00598020": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sDecal@RBX@@3PADA"
+]
+],
+"005bfd40": [
+[
+"?sDecal@RBX@@3PADA",
+"?sRocket@RBX@@3PADA"
+]
+],
+"005c3810": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sTool@RBX@@3QBDB"
+]
+],
+"00633260": [
+[
+"?sDecal@RBX@@3PADA",
+"?sStringValue@RBX@@3PADA"
+]
+],
+"00635c20": [
+[
+"?flag@@3JA",
+"?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A"
+]
+],
+"006b55c0": [
+[
+"?classCXTPFloatingPopupBar@CXTPFloatingPopupBar@@2UCRuntimeClass@@A",
+"?classCXTPFloatingPopupBar@CXTPFloatingPopupBar@@2UCRuntimeClass@@A_roc006b55c0"
+]
+],
+"006db6e0": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc006db6e0"
+]
+],
+"006fd8b0": [
+[
+"?m_nTimeOutBeforeAutoHide@CDockablePane@@2HA",
+"?m_nTimeOutBeforeAutoHide@CDockablePane@@2HA_roc006fd8b0"
+],
+[
+"?m_bHideInAutoHideMode@CDockablePane@@2HA",
+"?m_bHideInAutoHideMode@CDockablePane@@2HA_roc006fd8b0"
+],
+[
+"?m_nSlideSteps@CDockablePane@@2HA",
+"?m_nSlideSteps@CDockablePane@@2HA_roc006fd8b0"
+],
+[
+"?m_bDisableAnimation@CDockablePane@@2HA",
+"?m_bDisableAnimation@CDockablePane@@2HA_roc006fd8b0"
+],
+[
+"?classCDockablePane@CDockablePane@@2UCRuntimeClass@@A",
+"?classCDockablePane@CDockablePane@@2UCRuntimeClass@@A_roc006fd8b0"
+]
+],
+"0071d970": [
+[
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B",
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B_roc0071d970"
+]
+],
+"00732a60": [
+[
+"?classCMFCRibbonEdit@CMFCRibbonEdit@@2UCRuntimeClass@@B",
+"?classCMFCRibbonEdit@CMFCRibbonEdit@@2UCRuntimeClass@@B_roc00732a60"
+]
+],
+"007874f0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc007874f0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc007874f0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc007874f0"
+]
+],
+"007fb220": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007fc900": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_ancestryChanged@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A"
+]
+],
+"007fdb00": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fdc50": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_RenderImportance@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B"
+]
+],
+"007ff140": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_LeftLegColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A"
+]
+],
+"007ff320": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_Died@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXXZ@Reflection@2@A"
+]
+],
+"008003d0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?propBlastPressure@Explosion@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800750": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CartoonFactor@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800a80": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"00401d00": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00401d00"
+]
+],
+"00402a20": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402a20"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402a20"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402a20"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402a20"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402a20"
+]
+],
+"004099c0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sReflection@Metadata@RBX@@3PADA"
+]
+],
+"0040b790": [
+[
+"?sDecal@RBX@@3PADA",
+"?sItem@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"00413650": [
+[
+"?sDecal@RBX@@3PADA",
+"?sModel@RBX@@3PADA"
+]
+],
+"0041de90": [
+[
+"?sDecal@RBX@@3PADA",
+"?sTexture@RBX@@3PADA"
+]
+],
+"00455dc0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sStats@Stats@RBX@@3PADA"
+]
+],
+"0045b1d0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sStatsItem@Stats@RBX@@3PADA"
+]
+],
+"00489fb0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sClothing@RBX@@3QBDB"
+]
+],
+"0055be30": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc0055be30"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc0055be30"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc0055be30"
+]
+],
+"00598090": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sTexture@RBX@@3PADA"
+]
+],
+"005a0320": [
+[
+"?sDecal@RBX@@3PADA",
+"?sFlag@RBX@@3QBDB"
+]
+],
+"005bff00": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSparkles@RBX@@3QBDB"
+]
+],
+"005c3880": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sFlag@RBX@@3QBDB"
+]
+],
+"00633340": [
+[
+"?sDecal@RBX@@3PADA",
+"?sCFrameValue@RBX@@3PADA"
+]
+],
+"006bc0f0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc0f0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006bc0f0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006bc0f0"
+]
+],
+"006ce030": [
+[
+"?classCMFCRibbonEdit@CMFCRibbonEdit@@2UCRuntimeClass@@B",
+"?classCMFCRibbonEdit@CMFCRibbonEdit@@2UCRuntimeClass@@B_roc006ce030"
+]
+],
+"006dd960": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006dd960"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006dd960"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006dd960"
+]
+],
+"006fd8e0": [
+[
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatDouble@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+],
+[
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatULong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+],
+[
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+],
+[
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatLong@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+],
+[
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatChar@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+],
+[
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatFloat@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+],
+[
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strFormatUShort@CMFCPropertyGridProperty@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc006fd8e0"
+]
+],
+"0071d9c0": [
+[
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B",
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B_roc0071d9c0"
+]
+],
+"007fb240": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerRequestLow@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fdb20": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Shiny@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@M@Reflection@2@B"
+]
+],
+"007fddf0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_BrickColor@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VBrickColor@2@@Reflection@2@B"
+]
+],
+"007ff160": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_RightLegColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A"
+]
+],
+"008005f0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_TurnD@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800770": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_MaxTorque@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A"
+]
+],
+"00800aa0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"00401dd0": [
+[
+"?classCMFCCaptionBar@CMFCCaptionBar@@2UCRuntimeClass@@B",
+"?classCMFCCaptionBar@CMFCCaptionBar@@2UCRuntimeClass@@B_roc00401dd0"
+]
+],
+"00409cd0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sAuthoringSettings@@3PADA"
+]
+],
+"0048a170": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSkin@RBX@@3QBDB"
+]
+],
+"005bf870": [
+[
+"?sDecal@RBX@@3PADA",
+"?sExplosion@RBX@@3PADA"
+]
+],
+"005c01d0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sShirtGraphic@RBX@@3QBDB"
+]
+],
+"0060cb10": [
+[
+"?classCMFCRibbonEdit@CMFCRibbonEdit@@2UCRuntimeClass@@B",
+"?classCMFCRibbonEdit@CMFCRibbonEdit@@2UCRuntimeClass@@B_roc0060cb10"
+]
+],
+"006180a0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sNewNullTool@RBX@@3PADA"
+]
+],
+"006fe710": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc006fe710"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc006fe710"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc006fe710"
+]
+],
+"00701c20": [
+[
+"?m_nTimeOutBeforeAutoHide@CDockablePane@@2HA",
+"?m_nTimeOutBeforeAutoHide@CDockablePane@@2HA_roc00701c20"
+],
+[
+"?m_bHideInAutoHideMode@CDockablePane@@2HA",
+"?m_bHideInAutoHideMode@CDockablePane@@2HA_roc00701c20"
+],
+[
+"?m_nSlideSteps@CDockablePane@@2HA",
+"?m_nSlideSteps@CDockablePane@@2HA_roc00701c20"
+],
+[
+"?m_bDisableAnimation@CDockablePane@@2HA",
+"?m_bDisableAnimation@CDockablePane@@2HA_roc00701c20"
+],
+[
+"?classCDockablePane@CDockablePane@@2UCRuntimeClass@@A",
+"?classCDockablePane@CDockablePane@@2UCRuntimeClass@@A_roc00701c20"
+]
+],
+"007f41d0": [
+[
+"?prop_Texture@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@VTextureId@2@@Reflection@2@B",
+"?prop_Specular@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@M@Reflection@2@B"
+]
+],
+"007fb280": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerRequestLow@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007ff1a0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Outfit1@Clothing@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"008004b0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A"
+]
+],
+"00800630": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CartoonFactor@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"008007b0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_MaxSpeed@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800ae0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"00401a00": [
+[
+"?sDecal@RBX@@3PADA",
+"?sRunService@RBX@@3PADA"
+]
+],
+"00402520": [
+[
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA",
+"?m_bDisableTrueColorAlpha@CMFCToolBarImages@@2HA_roc00402520"
+],
+[
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA",
+"?m_bMultiThreaded@CMFCToolBarImages@@2HA_roc00402520"
+],
+[
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA",
+"?m_bIsDrawOnGlass@CMFCToolBarImages@@2HA_roc00402520"
+],
+[
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+"?m_strPngResType@CMFCToolBarImages@@2V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A_roc00402520"
+]
+],
+"00402aa0": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402aa0"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402aa0"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402aa0"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402aa0"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402aa0"
+]
+],
+"00402b00": [
+[
+"?classCWnd@CWnd@@2UCRuntimeClass@@B",
+"?classCWnd@CWnd@@2UCRuntimeClass@@B_roc00402b00"
+],
+[
+"?wndNoTopMost@CWnd@@2V1@B",
+"?wndNoTopMost@CWnd@@2V1@B_roc00402b00"
+],
+[
+"?wndBottom@CWnd@@2V1@B",
+"?wndBottom@CWnd@@2V1@B_roc00402b00"
+],
+[
+"?wndTopMost@CWnd@@2V1@B",
+"?wndTopMost@CWnd@@2V1@B_roc00402b00"
+],
+[
+"?wndTop@CWnd@@2V1@B",
+"?wndTop@CWnd@@2V1@B_roc00402b00"
+]
+],
+"00402b40": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00402b40"
+]
+],
+"00406700": [
+[
+"?sDecal@RBX@@3PADA",
+"?sDebugSettings@RBX@@3QBDB"
+]
+],
+"004067e0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sTeam@RBX@@3QBDB"
+]
+],
+"00406850": [
+[
+"?sDecal@RBX@@3PADA",
+"?sPlayer@Network@RBX@@3PADA"
+]
+],
+"00409aa0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sClass@Metadata@Reflection@RBX@@3PADA"
+]
+],
+"004112c0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc004112c0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc004112c0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc004112c0"
+]
+],
+"00411420": [
+[
+"?sDecal@RBX@@3PADA",
+"?sPlayers@Network@RBX@@3PADA"
+]
+],
+"004130a0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc004130a0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc004130a0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc004130a0"
+]
+],
+"004136c0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sScript@RBX@@3PADA"
+]
+],
+"004166a0": [
+[
+"?IID_IContent@@3U_GUID@@B",
+"?CLSID_Content@@3U_GUID@@B"
+]
+],
+"0041df70": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSpecialShape@RBX@@3PADA"
+]
+],
+"00422590": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc00422590"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc00422590"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc00422590"
+]
+],
+"0042ef90": [
+[
+"?sDecal@RBX@@3PADA",
+"?sAccoutrement@RBX@@3QBDB"
+]
+],
+"00437f20": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSoundService@Soundscape@RBX@@3PADA"
+]
+],
+"00437f90": [
+[
+"?sDecal@RBX@@3PADA",
+"?sSoundChannel@Soundscape@RBX@@3PADA"
+]
+],
+"00438ba0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00438ba0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00438ba0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00438ba0"
+]
+],
+"00449ea0": [
+[
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B",
+"?classCSettingsStore@CSettingsStore@@2UCRuntimeClass@@B_roc00449ea0"
+]
+],
+"00457af0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sStats@Stats@RBX@@3PADA"
+]
+],
+"00459660": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc00459660"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc00459660"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc00459660"
+]
+],
+"00461b70": [
+[
+"?classCMFCAutoHideButton@CMFCAutoHideButton@@2UCRuntimeClass@@B",
+"?classCMFCAutoHideButton@CMFCAutoHideButton@@2UCRuntimeClass@@B_roc00461b70"
+],
+[
+"?m_nBorderSize@CMFCAutoHideButton@@2HA",
+"?m_nBorderSize@CMFCAutoHideButton@@2HA_roc00461b70"
+],
+[
+"?m_nMarginSize@CMFCAutoHideButton@@2HA",
+"?m_nMarginSize@CMFCAutoHideButton@@2HA_roc00461b70"
+],
+[
+"?m_nTextMargin@CMFCAutoHideButton@@2HA",
+"?m_nTextMargin@CMFCAutoHideButton@@2HA_roc00461b70"
+],
+[
+"?m_nTextSizeNoIcon@CMFCAutoHideButton@@2HA",
+"?m_nTextSizeNoIcon@CMFCAutoHideButton@@2HA_roc00461b70"
+],
+[
+"?m_bOverlappingTabs@CMFCAutoHideButton@@2HA",
+"?m_bOverlappingTabs@CMFCAutoHideButton@@2HA_roc00461b70"
+]
+],
+"0046c430": [
+[
+"?IID_IWorkspace@@3U_GUID@@B",
+"?workspaceSiteErrorContext@@3U_GUID@@B"
+]
+],
+"0048a1e0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sTeams@RBX@@3QBDB"
+]
+],
+"0048a250": [
+[
+"?sDecal@RBX@@3PADA",
+"?sTimerService@RBX@@3PADA"
+]
+],
+"004a1680": [
+[
+"?sDecal@RBX@@3PADA",
+"?sMessage@RBX@@3QBDB"
+]
+],
+"004a3cd0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sMessage@RBX@@3QBDB"
+]
+],
+"0057d750": [
+[
+"?sDecal@RBX@@3PADA",
+"?sVelocityMotor@RBX@@3QBDB"
+]
+],
+"0059e4d0": [
+[
+"?highlightSleepParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+],
+[
+"?highlightAwakeParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+],
+[
+"?showPartCoord@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+],
+[
+"?showAnchoredParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+],
+[
+"?showUnalignedParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+],
+[
+"?showSpanningTree@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"005bfb80": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyThrust@RBX@@3PADA"
+]
+],
+"005c06a0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sDebrisService@RBX@@3PADA"
+]
+],
+"006672d0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sRunningNoPhysics@HUMAN@RBX@@3QBDB"
+]
+],
+"006ab780": [
+[
+"?m_bIgnoreLargeIconsMode@CMFCCustomizeButton@@2HA",
+"?m_bIgnoreLargeIconsMode@CMFCCustomizeButton@@2HA_roc006ab780"
+],
+[
+"?classCMFCCustomizeButton@CMFCCustomizeButton@@2UCRuntimeClass@@A",
+"?classCMFCCustomizeButton@CMFCCustomizeButton@@2UCRuntimeClass@@A_roc006ab780"
+]
+],
+"006d05d0": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc006d05d0"
+]
+],
+"006e1c10": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc006e1c10"
+]
+],
+"004909f0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sClothing@RBX@@3QBDB"
+]
+],
+"00633420": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBrickColorValue@RBX@@3PADA"
+]
+],
+"007f4210": [
+[
+"?prop_Texture@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@VTextureId@2@@Reflection@2@B",
+"?prop_Shiny@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@M@Reflection@2@B"
+]
+],
+"007fe3f0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?sound_desc_playOnRemove@SoundChannel@Soundscape@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007ff080": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Outfit1@Clothing@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"007ff180": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Outfit2@Clothing@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"008007f0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_targetOffset@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A"
+]
+],
+"00800b20": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"00461e10": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc00461e10"
+]
+],
+"0048a2c0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sHumanoid@RBX@@3PADA"
+]
+],
+"005732d0": [
+[
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA",
+"?m_nShowAHWndDelay@CMFCAutoHideBar@@2HA_roc005732d0"
+],
+[
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A",
+"?m_pAutoHideButtonRTS@CMFCAutoHideBar@@2PAUCRuntimeClass@@A_roc005732d0"
+],
+[
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B",
+"?classCMFCAutoHideBar@CMFCAutoHideBar@@2UCRuntimeClass@@B_roc005732d0"
+]
+],
+"005bf800": [
+[
+"?sDecal@RBX@@3PADA",
+"?sClickDetector@RBX@@3PADA"
+]
+],
+"0071da10": [
+[
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B",
+"?classCXTPReBar@CXTPReBar@@2UCRuntimeClass@@B_roc0071da10"
+]
+],
+"007594d0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc007594d0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc007594d0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc007594d0"
+]
+],
+"007f4250": [
+[
+"?prop_Texture@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@VTextureId@2@@Reflection@2@B",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fb120": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerRequestLow@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007ff420": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_FreeFalling@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"008004d0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_MaxThrust@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800810": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_TurnP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800b40": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"005bf9c0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sForceField@RBX@@3PADA"
+]
+],
+"005d0420": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sHopperBin@RBX@@3QBDB"
+]
+],
+"00636110": [
+[
+"?flag@@3JA",
+"?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A"
+]
+],
+"00667170": [
+[
+"?sDecal@RBX@@3PADA",
+"?sStrafingNoPhysics@HUMAN@RBX@@3QBDB"
+]
+],
+"00720c50": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc00720c50"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc00720c50"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc00720c50"
+]
+],
+"0078eeb0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0078eeb0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0078eeb0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0078eeb0"
+]
+],
+"007f4290": [
+[
+"?prop_Texture@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@VTextureId@2@@Reflection@2@B",
+"?prop_StudsPerTileV@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007fb140": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerDemandLow@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fd8d0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Disabled@Script@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"007ff0c0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_LeftArmColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A"
+]
+],
+"008004f0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ThrustP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800610": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_targetOffset@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A"
+]
+],
+"00800b80": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"0055e250": [
+[
+"?m_bSetTooltipTopmost@CBasePane@@2HA",
+"?m_bSetTooltipTopmost@CBasePane@@2HA_roc0055e250"
+],
+[
+"?m_bMultiThreaded@CBasePane@@2HA",
+"?m_bMultiThreaded@CBasePane@@2HA_roc0055e250"
+],
+[
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B",
+"?classCBasePane@CBasePane@@2UCRuntimeClass@@B_roc0055e250"
+]
+],
+"005bfa30": [
+[
+"?sDecal@RBX@@3PADA",
+"?sGeometryService@RBX@@3PADA"
+]
+],
+"006fb940": [
+[
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A_roc006fb940"
+],
+[
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A_roc006fb940"
+],
+[
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A_roc006fb940"
+]
+],
+"006fd910": [
+[
+"?cnGripperSize@CXTPCalendarThemeOffice2007@@2HB",
+"?cnGripperSize@CXTPCalendarThemeOffice2007@@2HB_roc006fd910"
+]
+],
+"0071c4d0": [
+[
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_TEXT_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071c4d0"
+],
+[
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA",
+"?AFX_TAB_IMAGE_MARGIN@CMFCBaseTabCtrl@@2HA_roc0071c4d0"
+],
+[
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B",
+"?classCMFCBaseTabCtrl@CMFCBaseTabCtrl@@2UCRuntimeClass@@B_roc0071c4d0"
+]
+],
+"007285c0": [
+[
+"?cnGripperSize@CXTPCalendarThemeOffice2007@@2HB",
+"?cnGripperSize@CXTPCalendarThemeOffice2007@@2HB_roc007285c0"
+]
+],
+"0072f840": [
+[
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlSizeComboBox@CXTPControlSizeComboBox@@2UCRuntimeClass@@A_roc0072f840"
+],
+[
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBox@CXTPControlFontComboBox@@2UCRuntimeClass@@A_roc0072f840"
+],
+[
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A",
+"?classCXTPControlFontComboBoxList@CXTPControlFontComboBoxList@@2UCRuntimeClass@@A_roc0072f840"
+]
+],
+"007fb160": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerDemandHigh@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fb260": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerRequestHigh@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fbbb0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_IncommingConnection@Server@Network@RBX@@2V?$SignalDesc@VServer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A"
+]
+],
+"007fdcf0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"007ff1e0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_TorsoColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A"
+]
+],
+"007ff360": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_Died@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXXZ@Reflection@2@A"
+]
+],
+"007ffab0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_SkyFt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"00800510": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_MaxSpeed@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00565bf0": [
+[
+"?showAnchoredParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"005b19c0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sHat@RBX@@3QBDB"
+]
+],
+"005bfaa0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyGyro@RBX@@3PADA"
+]
+],
+"005c0240": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyColors@RBX@@3QBDB"
+]
+],
+"0066eac0": [
+[
+"?sDecal@RBX@@3PADA",
+"?sMovingNoPhysicsBase@HUMAN@RBX@@3QBDB"
+]
+],
+"0072e130": [
+[
+"?cnGripperSize@CXTPCalendarThemeOffice2007@@2HB",
+"?cnGripperSize@CXTPCalendarThemeOffice2007@@2HB_roc0072e130"
+]
+],
+"007fde10": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Color@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VColor3@G3D@@@Reflection@2@B"
+]
+],
+"00800550": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_TurnD@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800650": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CartoonFactor@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00565c20": [
+[
+"?showAnchoredParts@PartInstance@RBX@@2_NA",
+"?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B"
+]
+],
+"005c0400": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sForceField@RBX@@3PADA"
+]
+],
+"007f6890": [
+[
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A",
+"?event_Climbing@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A"
+]
+],
+"007fb1a0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ClientSimulateHigh@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fb2a0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ServerDemandLow@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+]
+],
+"007fe370": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?sound_desc_playOnRemove@SoundChannel@Soundscape@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007feff0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_AllowTeamChangeOnTouch@SpawnLocation@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"007ff2a0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_Climbing@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A"
+]
+],
+"007ff3a0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?event_FreeFalling@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007ffaf0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_SkyLf@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A"
+]
+],
+"00800670": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_TurnP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800790": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ThrustP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00800ac0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A"
+]
+],
+"0048a100": [
+[
+"?sDecal@RBX@@3PADA",
+"?sBodyColors@RBX@@3QBDB"
+]
+],
+"005c0470": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sGeometryService@RBX@@3PADA"
+]
+],
+"00716fd0": [
+[
+"?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A",
+"?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A_roc00716fd0"
+]
+],
+"0071b110": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc0071b110"
+]
+],
+"007f68b0": [
+[
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A",
+"?event_Jumping@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007ff3c0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?propJump@RBX@@3V?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@1@A"
+]
+],
+"00800690": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_ThrustP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+]
+],
+"00585090": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sPVInstance@RBX@@3PADA"
+]
+],
+"005bb7f0": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sSoundService@Soundscape@RBX@@3PADA"
+]
+],
+"0071eac0": [
+[
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B",
+"?classCBaseTabbedPane@CBaseTabbedPane@@2UCRuntimeClass@@B_roc0071eac0"
+]
+],
+"007f48d0": [
+[
+"?prop_Color@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VColor3@G3D@@@Reflection@2@B",
+"?prop_RenderImportance@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B"
+]
+],
+"007f68d0": [
+[
+"?event_Running@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AXM@Z@Reflection@2@A",
+"?event_FreeFalling@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+]
+],
+"007fdb40": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_Specular@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@M@Reflection@2@B"
+]
+],
+"007fe3d0": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?sound_desc_playOnRemove@SoundChannel@Soundscape@RBX@@2V?$BoundProp@_N$00@Reflection@3@A"
+]
+],
+"007ffb30": [
+[
+"?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+"?prop_CelestialBodiesShown@Sky@RBX@@2V?$BoundProp@_N$00@Reflection@2@A"
+]
+],
+"00630f10": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBodyForce@RBX@@3PADA"
+]
+],
+"00636a10": [
+[
+"?sInstance@RBX@@3QBDB",
+"?sBoolValue@RBX@@3PADA"
+]
+]
+}

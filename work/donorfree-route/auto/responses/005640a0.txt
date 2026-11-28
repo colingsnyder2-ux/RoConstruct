@@ -1,0 +1,88 @@
+
+============================== 17:29:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: object is a multiply-inherited class destructor-tail; layout is vtable slots only (0xc8 bytes).
+struct Local_005640a0
+{
+    unsigned long data[50];
+    void func_005640a0();
+};
+
+// __thiscall member helper
+extern "C" void __fastcall fn_00563b40(Local_005640a0* self, int unusedEdx);
+
+extern "C" unsigned long g_0096c318;
+
+extern "C" void __fastcall fn_005640a0(Local_005640a0* self, int unusedEdx)
+{
+    self->data[0] = 0x82e2ac;
+    self->data[4] = 0x82e29c;
+    self->data[5] = 0x82e294;
+    self->data[8] = 0x82e28c;
+    self->data[9] = 0x82e27c;
+    self->data[17] = 0x82e26c;
+    self->data[25] = 0x82e25c;
+    self->data[33] = 0x82e24c;
+    self->data[41] = 0x82e23c;
+    self->data[49] = 0x82e22c;
+    g_0096c318 = 0;
+    fn_00563b40(self, 0);
+}
+```
+
+============================== 17:29:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: vtable-slots-only object (0xc8 bytes). Target is __thiscall (ecx) and tail-jumps to 0x563b40, so the "cdecl" ABI guess comes from the jmp. A member function matches the server-verified analog.
+struct Local_005640a0
+{
+    unsigned long data[50];
+    void fn_005640a0();
+    void fn_00563b40();
+};
+
+void Local_005640a0::fn_005640a0()
+{
+    data[0] = 0x82e2ac;
+    data[4] = 0x82e29c;
+    data[5] = 0x82e294;
+    data[8] = 0x82e28c;
+    data[9] = 0x82e27c;
+    data[17] = 0x82e26c;
+    data[25] = 0x82e25c;
+    data[33] = 0x82e24c;
+    data[41] = 0x82e23c;
+    data[49] = 0x82e22c;
+    *(unsigned long*)0x96c318 = 0;
+    fn_00563b40();
+}
+```
+
+============================== 17:29:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: vtable-slots-only object (0xc8 bytes), __thiscall (ecx) tail-jumping to 0x563b40.
+struct Local_005640a0
+{
+    unsigned long data[50];
+};
+
+extern "C" void __fastcall fn_00563b40(Local_005640a0* self, int unusedEdx);
+
+extern "C" void __fastcall fn_005640a0(Local_005640a0* self, int unusedEdx)
+{
+    self->data[0] = 0x82e2ac;
+    self->data[4] = 0x82e29c;
+    self->data[5] = 0x82e294;
+    self->data[8] = 0x82e28c;
+    self->data[9] = 0x82e27c;
+    self->data[17] = 0x82e26c;
+    self->data[25] = 0x82e25c;
+    self->data[33] = 0x82e24c;
+    self->data[41] = 0x82e23c;
+    self->data[49] = 0x82e22c;
+    *(unsigned long*)0x96c318 = 0;
+    fn_00563b40(self, unusedEdx);
+}
+```

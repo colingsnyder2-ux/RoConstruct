@@ -1,0 +1,43 @@
+{
+ "orig": {
+  "R1": {
+   "pass": 0,
+   "fail": []
+  },
+  "R2": {
+   "pass": 0,
+   "fail": [
+    "signal_wait_argument"
+   ]
+  },
+  "_workspace": 6,
+  "_roots": [
+   "Workspace",
+   "Players",
+   "Lighting",
+   "StarterPack",
+   "Soundscape"
+  ]
+ },
+ "ours": {
+  "R1": {
+   "pass": 0,
+   "fail": []
+  },
+  "R2": {
+   "pass": 0,
+   "fail": [
+    "signal_wait_argument"
+   ]
+  },
+  "_workspace": 6,
+  "_roots": [
+   "Workspace",
+   "Players",
+   "Lighting",
+   "StarterPack",
+   "Soundscape"
+  ]
+ },
+ "bad": []
+}

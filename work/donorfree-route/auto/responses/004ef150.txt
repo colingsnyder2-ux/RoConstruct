@@ -1,0 +1,716 @@
+
+============================== 17:44:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /GF /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstructed cached CylinderAlongXMesh factory (registry singleton, mutex, map keyed by Vector3 + NormalId).
+#include <stddef.h>
+
+struct Local_004ef150Key {
+    float x, y, z;
+    int n;
+};
+
+extern "C" {
+    extern char* g_0097272c;
+    extern long g_00972744;
+    void fn_004d9810();
+    void fn_00557330(void (*f)(), long* flag);
+    void __fastcall fn_00563090(void* self);
+    void __fastcall fn_005630e0(void* self);
+    int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+    void* fn_006a0920(size_t sz);
+    void* __fastcall fn_004fd800(void* self, int unusedEdx, const float* v, int n);
+    void** __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+    void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+}
+
+extern "C" void* fn_004ef150(const float* v, int normalId)
+{
+    fn_00557330(fn_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    void* mutex = reg + 0x10;
+    void* map = reg + 0x1c;
+    fn_00563090(mutex);
+
+    Local_004ef150Key key;
+    key.x = v[0];
+    key.y = v[1];
+    key.z = v[2];
+    key.n = normalId;
+
+    char* iter = 0;
+    fn_004e8690(map, 0, (int)&iter, (int)&key);
+    char* endNode = *(char**)((char*)map + 0x18);
+
+    if (iter == endNode) {
+        void* mem = fn_006a0920(0x8c);
+        void* mesh = 0;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, v, normalId);
+        void** slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0(slot, 0, mesh);
+        fn_005630e0(mutex);
+        return mesh;
+    }
+
+    void* result = *(void**)(iter + 0x1c);
+    fn_005630e0(mutex);
+    return result;
+}
+```
+
+============================== 17:45:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstructed cached CylinderAlongXMesh factory (registry singleton, mutex, map keyed by Vector3 + NormalId).
+#include <stddef.h>
+
+struct Local_004ef150Key {
+    float x, y, z;
+    int n;
+};
+
+struct Local_004ef150Iter {
+    char* cont;
+    char* node;
+};
+
+extern "C" {
+    extern char* g_0097272c;
+    extern long g_00972744;
+    void fn_004d9810();
+    void fn_00557330(void (*f)(), long* flag);
+    void __fastcall fn_00563090(void* self);
+    void __fastcall fn_005630e0(void* self);
+    int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+    void* fn_006a0920(size_t sz);
+    void* __fastcall fn_004fd800(void* self, int unusedEdx, const float* v, int n);
+    void** __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+    void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+    void __cdecl _invalid_parameter_noinfo(void);
+}
+
+// INFERRED: scoped lock over the registry mutex
+struct Local_004ef150Lock {
+    void* m;
+    bool locked;
+    explicit Local_004ef150Lock(void* mtx) : m(mtx), locked(false) {
+        fn_00563090(m);
+        locked = true;
+    }
+    ~Local_004ef150Lock() {
+        if (locked)
+            fn_005630e0(m);
+    }
+};
+
+extern "C" void* fn_004ef150(const float* v, int normalId)
+{
+    fn_00557330(fn_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150Lock lock(reg + 0x10);
+    char* map = reg + 0x1c;
+
+    Local_004ef150Key key;
+    key.x = v[0];
+    key.y = v[1];
+    key.z = v[2];
+    key.n = normalId;
+
+    Local_004ef150Iter it;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+    char* endNode = *(char**)(map + 0x18);
+    char* c = it.cont;
+    char* head = *(char**)map;
+
+    if (!c || c != head)
+        _invalid_parameter_noinfo();
+
+    if (it.node == endNode) {
+        void* mem = fn_006a0920(0x8c);
+        void* mesh = 0;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, v, normalId);
+        void** slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0(slot, 0, mesh);
+        return mesh;
+    }
+
+    if (!c)
+        _invalid_parameter_noinfo();
+    else
+        c = *(char**)c;
+    if (it.node == *(char**)(c + 0x18))
+        _invalid_parameter_noinfo();
+    return *(void**)(it.node + 0x1c);
+}
+```
+
+============================== 17:45:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <crtdefs.h>
+// INFERRED: reconstructed cached CylinderAlongXMesh factory (registry singleton, mutex, map keyed by Vector3 + NormalId).
+#include <stddef.h>
+
+struct Local_004ef150Key {
+    float x, y, z;
+    int n;
+};
+
+struct Local_004ef150Iter {
+    char* cont;
+    char* node;
+};
+
+extern "C" {
+    extern char* g_0097272c;
+    extern long g_00972744;
+    void fn_004d9810();
+    void fn_00557330(void (*f)(), long* flag);
+    void __fastcall fn_00563090(void* self);
+    void __fastcall fn_005630e0(void* self);
+    int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+    void* fn_006a0920(size_t sz);
+    void* __fastcall fn_004fd800(void* self, int unusedEdx, const float* v, int n);
+    void** __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+    void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+    void __cdecl _invalid_parameter_noinfo(void);
+}
+
+// INFERRED: scoped lock over the registry mutex
+struct Local_004ef150Lock {
+    void* m;
+    bool locked;
+    __forceinline explicit Local_004ef150Lock(void* mtx) : m(mtx), locked(false) {
+        fn_00563090(m);
+        locked = true;
+    }
+    __forceinline ~Local_004ef150Lock() {
+        if (locked)
+            fn_005630e0(m);
+    }
+};
+
+extern "C" void* fn_004ef150(const float* v, int normalId)
+{
+    fn_00557330(fn_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150Lock lock(reg + 0x10);
+    char* map = reg + 0x1c;
+
+    Local_004ef150Key key;
+    key.x = v[0];
+    key.y = v[1];
+    key.z = v[2];
+    key.n = normalId;
+
+    Local_004ef150Iter it;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+    char* endNode = *(char**)(map + 0x18);
+    char* c = it.cont;
+    char* head = *(char**)map;
+
+    if (!c || c != head)
+        _invalid_parameter_noinfo();
+
+    if (it.node == endNode) {
+        void* mem = fn_006a0920(0x8c);
+        void* mesh = 0;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, v, normalId);
+        void** slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0(slot, 0, mesh);
+        return mesh;
+    }
+
+    if (!c)
+        _invalid_parameter_noinfo();
+    else
+        c = *(char**)c;
+    if (it.node == *(char**)(c + 0x18))
+        _invalid_parameter_noinfo();
+    return *(void**)(it.node + 0x1c);
+}
+```
+
+============================== 18:09:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /GF /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the flags line above must be exactly the one given in the task; see next line.
+```
+
+Correction: the first line must be exactly as specified, so here is the full file.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstructed from disassembly; types and struct layouts are guesses.
+
+extern "C" void fn_00557330(void (*init)(), long& flag);
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_0004fd800_unused();
+extern "C" void* __fastcall fn_004fd800(void* self, int unusedEdx, const float* v, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+
+extern "C" void fn_004d9810();
+extern long g_00972744;
+extern char* g_0097272c;
+
+// INFERRED: scoped lock over the registry mutex
+struct Local_004ef150Lock {
+    void* m;
+    explicit Local_004ef150Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~Local_004ef150Lock() { fn_005630e0(m, 0); }
+};
+
+// INFERRED: map key (Vector3 + NormalId)
+struct Local_004ef150Key {
+    float x, y, z;
+    int normalId;
+};
+
+extern "C" void* fn_004ef150(const float* v, int normalId)
+{
+    fn_00557330(fn_004d9810, g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150Lock lock(reg + 0x10);
+
+    char* map = reg + 0x1c;
+    Local_004ef150Key key;
+    key.x = v[0];
+    key.y = v[1];
+    key.z = v[2];
+    key.normalId = normalId;
+
+    int it = 0;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+
+    int endNode = *(int*)(map + 0x18);
+    if (it == endNode) {
+        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        void* mesh = 0;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, v, normalId);
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, mesh);
+        return mesh;
+    }
+    return *(void**)(it + 0x1c);
+}
+```
+
+============================== 18:09:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: all types below are file-local reconstructions; the real headers were not available.
+struct Local_004ef150_Vec3 { float x, y, z; };
+
+extern "C" void fn_00557330(void (*init)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004fd800(void* self, int unusedEdx, const Local_004ef150_Vec3* v, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+
+extern "C" void g_004d9810();
+extern long g_00972744;
+extern char* g_0097272c;
+
+// INFERRED: node layout of the cache map (iterator node: +0 next/head, +0x18 key end, +0x1c value)
+struct Local_004ef150_Node {
+    Local_004ef150_Node* next;
+    int pad[5];
+    int keyEnd;
+    void* value;
+};
+
+struct Local_004ef150_Lock {
+    void* m;
+    explicit Local_004ef150_Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~Local_004ef150_Lock() { fn_005630e0(m, 0); }
+};
+
+struct Local_004ef150_Key {
+    float x, y, z;
+    int normalId;
+};
+
+extern "C" void* fn_004ef150(const Local_004ef150_Vec3* v, int normalId)
+{
+    fn_00557330(g_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150_Lock lock(reg + 0x10);
+
+    Local_004ef150_Key key;
+    key.x = v->x;
+    key.y = v->y;
+    key.z = v->z;
+    key.normalId = normalId;
+
+    char* map = reg + 0x1c;
+    Local_004ef150_Node* it;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+
+    Local_004ef150_Node* head = *(Local_004ef150_Node**)map;
+    int endMark = *(int*)(map + 0x18);
+    if ((int)it == endMark) {
+        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        void* mesh = 0;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, v, normalId);
+        fn_00598fa0((void*)fn_004ea140(map, 0, (int)&key), 0, mesh);
+        (void)head;
+        return mesh;
+    }
+    return it->value;
+}
+```
+
+============================== 18:10:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: all types below are file-local reconstructions; the real headers were not available.
+struct Local_004ef150_Vec3 { float x, y, z; };
+
+extern "C" void fn_00557330(void (*init)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004fd800(void* self, int unusedEdx, const Local_004ef150_Vec3* v, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" void g_004d9810();
+extern long g_00972744;
+extern char* g_0097272c;
+
+// INFERRED: node layout of the cache map (iterator node: +0x18 key end, +0x1c value)
+struct Local_004ef150_Node {
+    Local_004ef150_Node* next;
+    int pad[5];
+    int keyEnd;
+    void* value;
+};
+
+struct Local_004ef150_Iter {
+    Local_004ef150_Node** cont;
+    Local_004ef150_Node* node;
+};
+
+struct Local_004ef150_Guard {
+    void* m;
+    bool locked;
+    __forceinline explicit Local_004ef150_Guard(void* mm) : m(mm), locked(false) {
+        fn_00563090(m, 0);
+        locked = true;
+    }
+    __forceinline ~Local_004ef150_Guard() { fn_005630e0(m, 0); }
+};
+
+struct Local_004ef150_Key {
+    float x, y, z;
+    int normalId;
+};
+
+extern "C" void* fn_004ef150(const Local_004ef150_Vec3* v, int normalId)
+{
+    fn_00557330(g_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150_Guard lock(reg + 0x10);
+
+    Local_004ef150_Key key;
+    key.x = v->x;
+    key.y = v->y;
+    key.z = v->z;
+    key.normalId = normalId;
+
+    char* map = reg + 0x1c;
+    Local_004ef150_Iter it;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+
+    int endMark = *(int*)(map + 0x18);
+    Local_004ef150_Node* head = *(Local_004ef150_Node**)map;
+    if (it.cont && (void*)it.cont != (void*)head)
+        _invalid_parameter_noinfo();
+    if ((int)it.node == endMark) {
+        void* mem = fn_006a0920(0, 0, 0x8c);
+        void* mesh;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, v, normalId);
+        else
+            mesh = 0;
+        fn_00598fa0((void*)fn_004ea140(map, 0, (int)&key), 0, mesh);
+        return mesh;
+    }
+    Local_004ef150_Node** c = it.cont;
+    for (;;) {
+        if (c) {
+            if ((int)it.node == (int)((Local_004ef150_Node*)c)->keyEnd)
+                _invalid_parameter_noinfo();
+            break;
+        }
+        _invalid_parameter_noinfo();
+        c = (Local_004ef150_Node**)*c;
+    }
+    return it.node->value;
+}
+```
+
+============================== 18:20:56 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: types are reconstructed from the disassembly alone, with no real headers.
+// Original is a cached mesh factory (std::map keyed on size + NormalId, guarded by a mutex).
+
+extern "C" void fn_004d9810();
+extern "C" void __cdecl fn_00557330(void (*fn)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004fd800(void* self, int unusedEdx, const void* size, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+
+extern "C" long g_00972744;
+extern "C" char* g_0097272c;
+
+struct Local_004ef150Key {
+    float x, y, z;
+    int normalId;
+};
+
+struct Local_004ef150Node {
+    Local_004ef150Node* next;
+    int pad[5];
+    int unused18;
+    void* value;
+};
+
+extern "C" void* __cdecl fn_004ef150(const float* size, int normalId)
+{
+    fn_00557330(fn_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    void* mutex = reg + 0x10;
+    void* map = reg + 0x1c;
+    fn_00563090(mutex, 0);
+
+    Local_004ef150Key key;
+    key.x = size[0];
+    key.y = size[1];
+    key.z = size[2];
+    key.normalId = normalId;
+
+    Local_004ef150Node* iter = 0;
+    fn_004e8690(map, 0, (int)&iter, (int)&key);
+    Local_004ef150Node* endNode = *(Local_004ef150Node**)map;
+    (void)endNode;
+
+    void* result;
+    if (iter == *(Local_004ef150Node**)((char*)map + 0x18)) {
+        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        void* mesh = 0;
+        if (mem)
+            mesh = fn_004fd800(mem, 0, size, normalId);
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, mesh);
+        result = mesh;
+    } else {
+        result = iter->value;
+    }
+    fn_005630e0(mutex, 0);
+    return result;
+}
+```
+
+============================== 18:21:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: types are reconstructed from the disassembly alone, with no real headers.
+// Original is a cached mesh factory (std::map keyed on size + NormalId, guarded by a mutex).
+#include <stdlib.h>
+
+extern "C" void fn_004d9810();
+extern "C" void __cdecl fn_00557330(void (*fn)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" void* __cdecl fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004fd800(void* self, int unusedEdx, const void* size, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+
+extern "C" long g_00972744;
+extern "C" char* g_0097272c;
+
+struct Local_004ef150Key {
+    float x, y, z;
+    int normalId;
+};
+
+struct Local_004ef150Node;
+
+struct Local_004ef150Iter {
+    Local_004ef150Node* owner;
+    Local_004ef150Node* node;
+};
+
+struct Local_004ef150Node {
+    Local_004ef150Node* next;
+    int pad[5];
+    Local_004ef150Node* unused18;
+    void* value;
+};
+
+struct Local_004ef150Lock {
+    void* m;
+    explicit Local_004ef150Lock(void* p) : m(p) { fn_00563090(p, 0); }
+    ~Local_004ef150Lock() { fn_005630e0(m, 0); }
+};
+
+struct Local_004ef150Mesh {
+    char data[0x8c];
+    static void* operator new(size_t n) { return fn_006a0920((unsigned int)n); }
+    static void operator delete(void*) {}
+    Local_004ef150Mesh(const float* size, int normalId) {
+        fn_004fd800(this, 0, size, normalId);
+    }
+};
+
+extern "C" void* __cdecl fn_004ef150(const float* size, int normalId)
+{
+    fn_00557330(fn_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150Lock lock(reg + 0x10);
+    char* map = reg + 0x1c;
+
+    Local_004ef150Key key;
+    key.x = size[0];
+    key.y = size[1];
+    key.z = size[2];
+    key.normalId = normalId;
+
+    Local_004ef150Iter it;
+    it.owner = 0;
+    it.node = 0;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+    Local_004ef150Node* endNode = *(Local_004ef150Node**)map;
+    Local_004ef150Node* endMark = *(Local_004ef150Node**)(map + 0x18);
+    if (it.owner && it.owner != endNode)
+        _invalid_parameter_noinfo();
+
+    if (it.node == endMark) {
+        Local_004ef150Mesh* mesh = new Local_004ef150Mesh(size, normalId);
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, mesh);
+        return mesh;
+    }
+    if (!it.owner)
+        it.owner = *(Local_004ef150Node**)0; // INFERRED: debug-iterator deref of null owner
+    if (it.node == (Local_004ef150Node*)it.owner->unused18)
+        _invalid_parameter_noinfo();
+    return it.node->value;
+}
+```
+
+============================== 18:21:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: types are reconstructed from the disassembly alone, with no real headers.
+// Original is a cached mesh factory (std::map keyed on size + NormalId, guarded by a mutex).
+#include <stdlib.h>
+
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" void fn_004d9810();
+extern "C" void __cdecl fn_00557330(void (*fn)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" void* __cdecl fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004fd800(void* self, int unusedEdx, const void* size, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+
+extern "C" long g_00972744;
+extern "C" char* g_0097272c;
+
+struct Local_004ef150Key {
+    float x, y, z;
+    int normalId;
+};
+
+struct Local_004ef150Node;
+
+struct Local_004ef150Iter {
+    Local_004ef150Node* owner;
+    Local_004ef150Node* node;
+};
+
+struct Local_004ef150Node {
+    Local_004ef150Node* next;
+    int pad[5];
+    Local_004ef150Node* unused18;
+    void* value;
+};
+
+struct Local_004ef150Lock {
+    void* m;
+    explicit Local_004ef150Lock(void* p) : m(p) { fn_00563090(p, 0); }
+    ~Local_004ef150Lock() { fn_005630e0(m, 0); }
+};
+
+struct Local_004ef150Mesh {
+    char data[0x8c];
+    static void* operator new(size_t n) { return fn_006a0920((unsigned int)n); }
+    static void operator delete(void*) {}
+    Local_004ef150Mesh(const float* size, int normalId) {
+        fn_004fd800(this, 0, size, normalId);
+    }
+};
+
+extern "C" void* __cdecl fn_004ef150(const float* size, int normalId)
+{
+    fn_00557330(fn_004d9810, &g_00972744);
+    char* reg = g_0097272c;
+    Local_004ef150Lock lock(reg + 0x10);
+    char* map = reg + 0x1c;
+
+    Local_004ef150Key key;
+    key.x = size[0];
+    key.y = size[1];
+    key.z = size[2];
+    key.normalId = normalId;
+
+    Local_004ef150Iter it;
+    it.owner = 0;
+    it.node = 0;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+    Local_004ef150Node* endNode = *(Local_004ef150Node**)map;
+    Local_004ef150Node* endMark = *(Local_004ef150Node**)(map + 0x18);
+    if (it.owner && it.owner != endNode)
+        _invalid_parameter_noinfo();
+
+    if (it.node == endMark) {
+        Local_004ef150Mesh* mesh = new Local_004ef150Mesh(size, normalId);
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, mesh);
+        return mesh;
+    }
+    if (!it.owner)
+        it.owner = *(Local_004ef150Node**)0; // INFERRED: debug-iterator deref of null owner
+    if (it.node == (Local_004ef150Node*)it.owner->unused18)
+        _invalid_parameter_noinfo();
+    return it.node->value;
+}
+```

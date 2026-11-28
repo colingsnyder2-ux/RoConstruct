@@ -1,0 +1,21 @@
+{
+  "source_sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+  "output_sha256": "2e1d44cd7c615eb7cb1d503c746a4b5ce59ae9069ee4ccef55161c14dfb997dd",
+  "patched": 23,
+  "skipped": [
+    {
+      "original_function": "0x6ba6b0",
+      "offset": "0x9",
+      "expected": [
+        "gdi32.dll",
+        "RectVisible"
+      ],
+      "linked_slot": "0xaa3198",
+      "actual": [
+        "user32.dll",
+        "GetMenuItemID"
+      ]
+    }
+  ],
+  "warning": "Static experimental test copy; mapped function identities and runtime behavior unverified."
+}

@@ -1,0 +1,9776 @@
+{
+"alive": {
+"orig": true,
+"ours": true
+},
+"rows": [
+{
+"orig": "0097e6fa",
+"size": 490,
+"unconstructed": 120,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e6fa"
+},
+{
+"orig": "0097c678",
+"size": 512,
+"unconstructed": 117,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0097c678"
+},
+{
+"orig": "0097e1a8",
+"size": 512,
+"unconstructed": 114,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e1a8"
+},
+{
+"orig": "0097edd0",
+"size": 512,
+"unconstructed": 108,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097edd0"
+},
+{
+"orig": "00979ff8",
+"size": 512,
+"unconstructed": 92,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979ff8"
+},
+{
+"orig": "00975c9c",
+"size": 512,
+"unconstructed": 83,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975c9c"
+},
+{
+"orig": "0097ac54",
+"size": 428,
+"unconstructed": 74,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0097ac54"
+},
+{
+"orig": "0096fefc",
+"size": 468,
+"unconstructed": 74,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fefc"
+},
+{
+"orig": "009772cc",
+"size": 512,
+"unconstructed": 72,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009772cc"
+},
+{
+"orig": "009787d8",
+"size": 396,
+"unconstructed": 70,
+"valdiff": 0,
+"name": "?foo@?1??classDescriptor@?$Described@VFeature@RBX@@$1?sFeature@2@3PADAV?$NonFactoryProduct@VInstance",
+"ours": "dat_009787d8"
+},
+{
+"orig": "0097a4e8",
+"size": 384,
+"unconstructed": 70,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a4e8"
+},
+{
+"orig": "0097e930",
+"size": 340,
+"unconstructed": 69,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e930"
+},
+{
+"orig": "0097cb60",
+"size": 512,
+"unconstructed": 65,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097cb60"
+},
+{
+"orig": "00977a88",
+"size": 512,
+"unconstructed": 60,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977a88"
+},
+{
+"orig": "00978190",
+"size": 512,
+"unconstructed": 60,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978190"
+},
+{
+"orig": "00979170",
+"size": 408,
+"unconstructed": 59,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979170"
+},
+{
+"orig": "0096bde0",
+"size": 336,
+"unconstructed": 58,
+"valdiff": 5,
+"name": "",
+"ours": "dat_0096bde0"
+},
+{
+"orig": "0097c240",
+"size": 512,
+"unconstructed": 57,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0097c240"
+},
+{
+"orig": "0096c6c4",
+"size": 416,
+"unconstructed": 57,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0096c6c4"
+},
+{
+"orig": "00977010",
+"size": 264,
+"unconstructed": 57,
+"valdiff": 0,
+"name": "_playCountProperty",
+"ours": "dat_00977010"
+},
+{
+"orig": "0096c460",
+"size": 404,
+"unconstructed": 56,
+"valdiff": 0,
+"name": "??_B?1??rootDescriptor@ClassDescriptor@Reflection@RBX@@SAAAV123@XZ@51",
+"ours": "dat_0096c460"
+},
+{
+"orig": "0096dbb1",
+"size": 315,
+"unconstructed": 51,
+"valdiff": 3,
+"name": "",
+"ours": "dat_0096dbb1"
+},
+{
+"orig": "0096fd68",
+"size": 264,
+"unconstructed": 51,
+"valdiff": 0,
+"name": "_prop_teamColor",
+"ours": "dat_0096fd68"
+},
+{
+"orig": "00976d3c",
+"size": 428,
+"unconstructed": 50,
+"valdiff": 10,
+"name": "",
+"ours": "dat_00976d3c"
+},
+{
+"orig": "00977e70",
+"size": 408,
+"unconstructed": 47,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977e70"
+},
+{
+"orig": "00961ed4",
+"size": 512,
+"unconstructed": 42,
+"valdiff": 19,
+"name": "",
+"ours": "dat_00961ed4"
+},
+{
+"orig": "0096fc08",
+"size": 228,
+"unconstructed": 40,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fc08"
+},
+{
+"orig": "00931800",
+"size": 512,
+"unconstructed": 37,
+"valdiff": 22,
+"name": "",
+"ours": "dat_00931800"
+},
+{
+"orig": "009747c8",
+"size": 260,
+"unconstructed": 37,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009747c8"
+},
+{
+"orig": "00970d20",
+"size": 208,
+"unconstructed": 36,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970d20"
+},
+{
+"orig": "00973d50",
+"size": 240,
+"unconstructed": 36,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973d50"
+},
+{
+"orig": "00975598",
+"size": 208,
+"unconstructed": 36,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975598"
+},
+{
+"orig": "00975fac",
+"size": 144,
+"unconstructed": 36,
+"valdiff": 0,
+"name": "_prop_PositionUi",
+"ours": "_prop_PositionUi"
+},
+{
+"orig": "00976490",
+"size": 232,
+"unconstructed": 36,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976490"
+},
+{
+"orig": "0097af40",
+"size": 232,
+"unconstructed": 36,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097af40"
+},
+{
+"orig": "0096d5f8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d5f8"
+},
+{
+"orig": "0096d6e8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d6e8"
+},
+{
+"orig": "0096d7d8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d7d8"
+},
+{
+"orig": "0096d8c8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d8c8"
+},
+{
+"orig": "0096d9b8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d9b8"
+},
+{
+"orig": "0096daa8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096daa8"
+},
+{
+"orig": "00971028",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971028"
+},
+{
+"orig": "00971118",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971118"
+},
+{
+"orig": "009741e0",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009741e0"
+},
+{
+"orig": "009742d0",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009742d0"
+},
+{
+"orig": "009743c0",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009743c0"
+},
+{
+"orig": "0097578c",
+"size": 212,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "_helloWorld",
+"ours": "_helloWorld"
+},
+{
+"orig": "009763a0",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009763a0"
+},
+{
+"orig": "00977528",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977528"
+},
+{
+"orig": "00979980",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979980"
+},
+{
+"orig": "00979b00",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979b00"
+},
+{
+"orig": "0097b030",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b030"
+},
+{
+"orig": "0097b488",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b488"
+},
+{
+"orig": "0097b8a0",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b8a0"
+},
+{
+"orig": "0097bad8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bad8"
+},
+{
+"orig": "0097bbc8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bbc8"
+},
+{
+"orig": "0097bcb8",
+"size": 232,
+"unconstructed": 35,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bcb8"
+},
+{
+"orig": "00975b48",
+"size": 260,
+"unconstructed": 34,
+"valdiff": 8,
+"name": "",
+"ours": "dat_00975b48"
+},
+{
+"orig": "0096de9c",
+"size": 200,
+"unconstructed": 34,
+"valdiff": 3,
+"name": "",
+"ours": "dat_0096de9c"
+},
+{
+"orig": "009740ed",
+"size": 243,
+"unconstructed": 34,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009740ed"
+},
+{
+"orig": "00975668",
+"size": 192,
+"unconstructed": 34,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975668"
+},
+{
+"orig": "00976580",
+"size": 192,
+"unconstructed": 34,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976580"
+},
+{
+"orig": "00978710",
+"size": 192,
+"unconstructed": 34,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978710"
+},
+{
+"orig": "00933830",
+"size": 512,
+"unconstructed": 33,
+"valdiff": 84,
+"name": "??_R0?AVVARArea@G3D@@@8",
+"ours": "dat_00933830"
+},
+{
+"orig": "009611e8",
+"size": 384,
+"unconstructed": 31,
+"valdiff": 13,
+"name": "",
+"ours": "dat_009611e8"
+},
+{
+"orig": "00974904",
+"size": 236,
+"unconstructed": 30,
+"valdiff": 5,
+"name": "",
+"ours": "dat_00974904"
+},
+{
+"orig": "00970f38",
+"size": 176,
+"unconstructed": 30,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970f38"
+},
+{
+"orig": "00979ec4",
+"size": 228,
+"unconstructed": 30,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979ec4"
+},
+{
+"orig": "00971ad8",
+"size": 512,
+"unconstructed": 29,
+"valdiff": 0,
+"name": "?foo@?1??classDescriptor@?$Described@VPhysicsService@RBX@@$1?sPhysicsService@2@3PADAV?$NonFactoryPro",
+"ours": "dat_00971ad8"
+},
+{
+"orig": "00970ab8",
+"size": 236,
+"unconstructed": 28,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970ab8"
+},
+{
+"orig": "00973bf0",
+"size": 176,
+"unconstructed": 26,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973bf0"
+},
+{
+"orig": "0096dd9c",
+"size": 220,
+"unconstructed": 24,
+"valdiff": 4,
+"name": "",
+"ours": "dat_0096dd9c"
+},
+{
+"orig": "0096c5f8",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0096c5f8"
+},
+{
+"orig": "0096cac0",
+"size": 208,
+"unconstructed": 24,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0096cac0"
+},
+{
+"orig": "0096d1d0",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d1d0"
+},
+{
+"orig": "0096d52c",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d52c"
+},
+{
+"orig": "0096fcec",
+"size": 124,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fcec"
+},
+{
+"orig": "00975920",
+"size": 216,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975920"
+},
+{
+"orig": "00976644",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976644"
+},
+{
+"orig": "00977614",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977614"
+},
+{
+"orig": "00978640",
+"size": 208,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978640"
+},
+{
+"orig": "00978998",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978998"
+},
+{
+"orig": "00979be8",
+"size": 204,
+"unconstructed": 24,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979be8"
+},
+{
+"orig": "0096c868",
+"size": 196,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "?foo@?1??classDescriptor@?$Described@VProperties@Metadata@Reflection@RBX@@$1?sProperties@234@3PADAV?",
+"ours": "dat_0096c868"
+},
+{
+"orig": "0096c930",
+"size": 196,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "?foo@?1??classDescriptor@?$Described@VFunctions@Metadata@Reflection@RBX@@$1?sFunctions@234@3PADAV?$F",
+"ours": "dat_0096c930"
+},
+{
+"orig": "0096c9f8",
+"size": 196,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "?foo@?1??classDescriptor@?$Described@VEvents@Metadata@Reflection@RBX@@$1?sEvents@234@3PADAV?$Factory",
+"ours": "dat_0096c9f8"
+},
+{
+"orig": "009753d9",
+"size": 123,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009753d9"
+},
+{
+"orig": "00979cf4",
+"size": 116,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979cf4"
+},
+{
+"orig": "0097a2d8",
+"size": 112,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a2d8"
+},
+{
+"orig": "0097b5e4",
+"size": 212,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b5e4"
+},
+{
+"orig": "0097c0b4",
+"size": 204,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c0b4"
+},
+{
+"orig": "0097e078",
+"size": 124,
+"unconstructed": 23,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e078"
+},
+{
+"orig": "00962c54",
+"size": 304,
+"unconstructed": 22,
+"valdiff": 10,
+"name": "",
+"ours": "dat_00962c54"
+},
+{
+"orig": "00976a80",
+"size": 208,
+"unconstructed": 22,
+"valdiff": 4,
+"name": "",
+"ours": "dat_00976a80"
+},
+{
+"orig": "0097c560",
+"size": 216,
+"unconstructed": 22,
+"valdiff": 4,
+"name": "",
+"ours": "dat_0097c560"
+},
+{
+"orig": "009700d0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009700d0"
+},
+{
+"orig": "00970198",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970198"
+},
+{
+"orig": "00970df0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970df0"
+},
+{
+"orig": "00971580",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971580"
+},
+{
+"orig": "00973a30",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973a30"
+},
+{
+"orig": "00975158",
+"size": 140,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975158"
+},
+{
+"orig": "00975238",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975238"
+},
+{
+"orig": "00975860",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975860"
+},
+{
+"orig": "00976be8",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976be8"
+},
+{
+"orig": "00977838",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977838"
+},
+{
+"orig": "00977900",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977900"
+},
+{
+"orig": "009779c8",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009779c8"
+},
+{
+"orig": "00977db0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977db0"
+},
+{
+"orig": "00978008",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978008"
+},
+{
+"orig": "009780d0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009780d0"
+},
+{
+"orig": "00978580",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978580"
+},
+{
+"orig": "00978a70",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978a70"
+},
+{
+"orig": "00978b38",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978b38"
+},
+{
+"orig": "00978c00",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978c00"
+},
+{
+"orig": "00978cc8",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978cc8"
+},
+{
+"orig": "00978d90",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978d90"
+},
+{
+"orig": "00978e58",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978e58"
+},
+{
+"orig": "00978f20",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978f20"
+},
+{
+"orig": "00978fe8",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978fe8"
+},
+{
+"orig": "009790b0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009790b0"
+},
+{
+"orig": "00979308",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979308"
+},
+{
+"orig": "009793d0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009793d0"
+},
+{
+"orig": "00979708",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979708"
+},
+{
+"orig": "009798b8",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009798b8"
+},
+{
+"orig": "00979da8",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979da8"
+},
+{
+"orig": "0097a7c0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a7c0"
+},
+{
+"orig": "0097ba10",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ba10"
+},
+{
+"orig": "0097c180",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c180"
+},
+{
+"orig": "0097c4a0",
+"size": 192,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c4a0"
+},
+{
+"orig": "0097d3cc",
+"size": 92,
+"unconstructed": 22,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d3cc"
+},
+{
+"orig": "0096cce0",
+"size": 152,
+"unconstructed": 21,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cce0"
+},
+{
+"orig": "00961af0",
+"size": 232,
+"unconstructed": 20,
+"valdiff": 10,
+"name": "",
+"ours": "dat_00961af0"
+},
+{
+"orig": "00937e78",
+"size": 512,
+"unconstructed": 20,
+"valdiff": 8,
+"name": "??_R0?AV?$TSignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@@8",
+"ours": "dat_00937e78"
+},
+{
+"orig": "00944260",
+"size": 464,
+"unconstructed": 19,
+"valdiff": 5,
+"name": "??_R0?AV?$NonFactoryProduct@VInstance@RBX@@$1?sContentProvider@2@3PADA@RBX@@@8",
+"ours": "dat_00944260"
+},
+{
+"orig": "00977788",
+"size": 76,
+"unconstructed": 19,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977788"
+},
+{
+"orig": "0097d4fc",
+"size": 108,
+"unconstructed": 19,
+"valdiff": 0,
+"name": "_prop_MaxItems",
+"ours": "_prop_MaxItems"
+},
+{
+"orig": "00931c30",
+"size": 168,
+"unconstructed": 18,
+"valdiff": 6,
+"name": "",
+"ours": "dat_00931c30"
+},
+{
+"orig": "00973f80",
+"size": 104,
+"unconstructed": 18,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973f80"
+},
+{
+"orig": "0097a260",
+"size": 120,
+"unconstructed": 18,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a260"
+},
+{
+"orig": "00931d44",
+"size": 512,
+"unconstructed": 17,
+"valdiff": 21,
+"name": "??_R0?AVCSaveModelToRobloxDialog@@@8",
+"ours": "dat_00931d44"
+},
+{
+"orig": "0097a348",
+"size": 388,
+"unconstructed": 17,
+"valdiff": 16,
+"name": "?event_Strafing@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A",
+"ours": "dat_0097a348"
+},
+{
+"orig": "0096ee18",
+"size": 76,
+"unconstructed": 17,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096ee18"
+},
+{
+"orig": "00971490",
+"size": 204,
+"unconstructed": 17,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971490"
+},
+{
+"orig": "0097603c",
+"size": 108,
+"unconstructed": 17,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097603c"
+},
+{
+"orig": "00953810",
+"size": 512,
+"unconstructed": 16,
+"valdiff": 9,
+"name": "??_R0?AVKernelIndex@RBX@@@8",
+"ours": "dat_00953810"
+},
+{
+"orig": "00970be8",
+"size": 96,
+"unconstructed": 16,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970be8"
+},
+{
+"orig": "009760cc",
+"size": 64,
+"unconstructed": 16,
+"valdiff": 0,
+"name": "?prop_Locked@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@_N@Reflection@2@B",
+"ours": "dat_009760cc"
+},
+{
+"orig": "0097687c",
+"size": 108,
+"unconstructed": 16,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097687c"
+},
+{
+"orig": "0093c744",
+"size": 512,
+"unconstructed": 15,
+"valdiff": 107,
+"name": "",
+"ours": "dat_0093c744"
+},
+{
+"orig": "0093a2a4",
+"size": 512,
+"unconstructed": 15,
+"valdiff": 5,
+"name": "",
+"ours": "dat_0093a2a4"
+},
+{
+"orig": "00975734",
+"size": 88,
+"unconstructed": 15,
+"valdiff": 4,
+"name": "_flagInitScriptCpp",
+"ours": "_flagInitScriptCpp"
+},
+{
+"orig": "00976288",
+"size": 100,
+"unconstructed": 15,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976288"
+},
+{
+"orig": "00976ca8",
+"size": 64,
+"unconstructed": 15,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976ca8"
+},
+{
+"orig": "00979e68",
+"size": 64,
+"unconstructed": 15,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979e68"
+},
+{
+"orig": "0097c060",
+"size": 80,
+"unconstructed": 15,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c060"
+},
+{
+"orig": "0097d768",
+"size": 60,
+"unconstructed": 15,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d768"
+},
+{
+"orig": "009378a8",
+"size": 512,
+"unconstructed": 14,
+"valdiff": 14,
+"name": "??_R0?AVPluginInterface@@@8",
+"ours": "dat_009378a8"
+},
+{
+"orig": "00941658",
+"size": 512,
+"unconstructed": 14,
+"valdiff": 13,
+"name": "??_R0?AV_WeakPtr@G3D@@@8",
+"ours": "dat_00941658"
+},
+{
+"orig": "0096265c",
+"size": 140,
+"unconstructed": 14,
+"valdiff": 6,
+"name": "",
+"ours": "dat_0096265c"
+},
+{
+"orig": "00941230",
+"size": 360,
+"unconstructed": 14,
+"valdiff": 3,
+"name": "",
+"ours": "dat_00941230"
+},
+{
+"orig": "0096fe90",
+"size": 56,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "_prop_characterAppearance",
+"ours": "_prop_characterAppearance"
+},
+{
+"orig": "00970cb0",
+"size": 80,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970cb0"
+},
+{
+"orig": "009713e0",
+"size": 56,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "_prop_Test2",
+"ours": "dat_009713e0"
+},
+{
+"orig": "00974534",
+"size": 56,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974534"
+},
+{
+"orig": "009746c4",
+"size": 56,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009746c4"
+},
+{
+"orig": "009776fc",
+"size": 56,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009776fc"
+},
+{
+"orig": "00979fa8",
+"size": 56,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979fa8"
+},
+{
+"orig": "0097d828",
+"size": 80,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "_event_WheelForward",
+"ours": "dat_0097d828"
+},
+{
+"orig": "0097f310",
+"size": 92,
+"unconstructed": 14,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097f310"
+},
+{
+"orig": "0096b1b4",
+"size": 484,
+"unconstructed": 13,
+"valdiff": 70,
+"name": "??_R0?AVCXTPOffice2007Image@@@8",
+"ours": "dat_0096b1b4"
+},
+{
+"orig": "00950634",
+"size": 512,
+"unconstructed": 13,
+"valdiff": 23,
+"name": "??_R0?AVModelTool@RBX@@@8",
+"ours": "dat_00950634"
+},
+{
+"orig": "0094e370",
+"size": 512,
+"unconstructed": 13,
+"valdiff": 17,
+"name": "",
+"ours": "dat_0094e370"
+},
+{
+"orig": "009587f4",
+"size": 512,
+"unconstructed": 13,
+"valdiff": 12,
+"name": "??_R0?AVLocalBackpackItem@RBX@@@8",
+"ours": "dat_009587f4"
+},
+{
+"orig": "0096fec8",
+"size": 52,
+"unconstructed": 13,
+"valdiff": 0,
+"name": "_prop_neutral",
+"ours": "dat_0096fec8"
+},
+{
+"orig": "00974e68",
+"size": 80,
+"unconstructed": 13,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974e68"
+},
+{
+"orig": "00976250",
+"size": 56,
+"unconstructed": 13,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976250"
+},
+{
+"orig": "009769f8",
+"size": 96,
+"unconstructed": 13,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009769f8"
+},
+{
+"orig": "0097bfd4",
+"size": 52,
+"unconstructed": 13,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bfd4"
+},
+{
+"orig": "0096bf30",
+"size": 512,
+"unconstructed": 12,
+"valdiff": 71,
+"name": "",
+"ours": "?profile@ToneMap@G3D@@0W4Profile@12@A"
+},
+{
+"orig": "0096cdf8",
+"size": 88,
+"unconstructed": 12,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cdf8"
+},
+{
+"orig": "00970408",
+"size": 80,
+"unconstructed": 12,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970408"
+},
+{
+"orig": "00970ef0",
+"size": 72,
+"unconstructed": 12,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970ef0"
+},
+{
+"orig": "009794e8",
+"size": 80,
+"unconstructed": 12,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009794e8"
+},
+{
+"orig": "00979860",
+"size": 88,
+"unconstructed": 12,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979860"
+},
+{
+"orig": "009689a0",
+"size": 512,
+"unconstructed": 11,
+"valdiff": 46,
+"name": "??_R0?AVCXTPShortcutManager@@@8",
+"ours": "dat_009689a0"
+},
+{
+"orig": "00974020",
+"size": 204,
+"unconstructed": 11,
+"valdiff": 21,
+"name": "?$S1@?4??getLocalCachePath@RBX@@YA?AV?$CPathT@V?$CStringT@DV?$StrTraitATL@DV?$ChTraitsCRT@D@ATL@@@AT",
+"ours": "?$S1@?4??getLocalCachePath@RBX@@YA?AV?$CPathT@V?$CStringT@DV?$StrTraitATL@DV?$ChTraitsCRT@D@ATL@@@AT"
+},
+{
+"orig": "0096cc50",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc50"
+},
+{
+"orig": "0096fb44",
+"size": 44,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb44"
+},
+{
+"orig": "00970340",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970340"
+},
+{
+"orig": "009704d8",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009704d8"
+},
+{
+"orig": "009716c8",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009716c8"
+},
+{
+"orig": "00974a30",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974a30"
+},
+{
+"orig": "00974f38",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974f38"
+},
+{
+"orig": "00974f80",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974f80"
+},
+{
+"orig": "00975040",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975040"
+},
+{
+"orig": "009750c8",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009750c8"
+},
+{
+"orig": "00975110",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975110"
+},
+{
+"orig": "00975a40",
+"size": 72,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975a40"
+},
+{
+"orig": "009768e8",
+"size": 80,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009768e8"
+},
+{
+"orig": "00976938",
+"size": 80,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976938"
+},
+{
+"orig": "00976988",
+"size": 80,
+"unconstructed": 11,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976988"
+},
+{
+"orig": "00950874",
+"size": 512,
+"unconstructed": 10,
+"valdiff": 19,
+"name": "??_R0?AVNullTool@RBX@@@8",
+"ours": "dat_00950874"
+},
+{
+"orig": "009540b8",
+"size": 496,
+"unconstructed": 10,
+"valdiff": 14,
+"name": "??_R0?AV?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@RBX@@@8",
+"ours": "dat_009540b8"
+},
+{
+"orig": "0096cc98",
+"size": 72,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc98"
+},
+{
+"orig": "009705a0",
+"size": 76,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009705a0"
+},
+{
+"orig": "00974ce0",
+"size": 72,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974ce0"
+},
+{
+"orig": "00974d28",
+"size": 76,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974d28"
+},
+{
+"orig": "009771b8",
+"size": 40,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009771b8"
+},
+{
+"orig": "00977800",
+"size": 40,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977800"
+},
+{
+"orig": "0097a938",
+"size": 72,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a938"
+},
+{
+"orig": "0097b98c",
+"size": 44,
+"unconstructed": 10,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b98c"
+},
+{
+"orig": "0092ba04",
+"size": 512,
+"unconstructed": 9,
+"valdiff": 20,
+"name": "??_R0?AVCBitmap@@@8",
+"ours": "dat_0092ba04"
+},
+{
+"orig": "009479c8",
+"size": 512,
+"unconstructed": 9,
+"valdiff": 12,
+"name": "",
+"ours": "dat_009479c8"
+},
+{
+"orig": "00979538",
+"size": 364,
+"unconstructed": 9,
+"valdiff": 12,
+"name": "",
+"ours": "dat_00979538"
+},
+{
+"orig": "0092d96c",
+"size": 452,
+"unconstructed": 9,
+"valdiff": 10,
+"name": "",
+"ours": "dat_0092d96c"
+},
+{
+"orig": "0092b7a8",
+"size": 304,
+"unconstructed": 9,
+"valdiff": 9,
+"name": "??_R0?AVCGdiObject@@@8",
+"ours": "dat_0092b7a8"
+},
+{
+"orig": "00930668",
+"size": 512,
+"unconstructed": 9,
+"valdiff": 8,
+"name": "",
+"ours": "dat_00930668"
+},
+{
+"orig": "0096d380",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_frameRateManager",
+"ours": "_prop_frameRateManager"
+},
+{
+"orig": "0096d3a4",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d3a4"
+},
+{
+"orig": "0096d3c8",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_shadow",
+"ours": "_prop_shadow"
+},
+{
+"orig": "0096d3ec",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_antialiasing",
+"ours": "_prop_antialiasing"
+},
+{
+"orig": "0096d4d4",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d4d4"
+},
+{
+"orig": "00970eb0",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970eb0"
+},
+{
+"orig": "0097129c",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_PhysicsReceive",
+"ours": "_prop_PhysicsReceive"
+},
+{
+"orig": "009712c0",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_PhysicsSend",
+"ours": "_prop_PhysicsSend"
+},
+{
+"orig": "00971650",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971650"
+},
+{
+"orig": "00971710",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971710"
+},
+{
+"orig": "00971750",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971750"
+},
+{
+"orig": "00971790",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971790"
+},
+{
+"orig": "009728f0",
+"size": 512,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009728f0"
+},
+{
+"orig": "00973b00",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973b00"
+},
+{
+"orig": "00973b78",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973b78"
+},
+{
+"orig": "009744f4",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009744f4"
+},
+{
+"orig": "00974630",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974630"
+},
+{
+"orig": "0097476c",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097476c"
+},
+{
+"orig": "009749f0",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009749f0"
+},
+{
+"orig": "00974eb8",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974eb8"
+},
+{
+"orig": "00974ef8",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974ef8"
+},
+{
+"orig": "00975000",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975000"
+},
+{
+"orig": "00975088",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975088"
+},
+{
+"orig": "00975a88",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975a88"
+},
+{
+"orig": "00975ac8",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975ac8"
+},
+{
+"orig": "00975b08",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975b08"
+},
+{
+"orig": "009760a8",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009760a8"
+},
+{
+"orig": "00976858",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_desc_meshType",
+"ours": "_desc_meshType"
+},
+{
+"orig": "009797e0",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009797e0"
+},
+{
+"orig": "00979820",
+"size": 64,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979820"
+},
+{
+"orig": "00979ab0",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979ab0"
+},
+{
+"orig": "0097b57c",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "?prop_Face@FaceInstance@RBX@@2V?$EnumPropDescriptor@VFaceInstance@RBX@@W4NormalId@2@@Reflection@2@B",
+"ours": "_g_0097b57c"
+},
+{
+"orig": "0097bdb4",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_LeftRight",
+"ours": "dat_0097bdb4"
+},
+{
+"orig": "0097bdd8",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_TopBottom",
+"ours": "dat_0097bdd8"
+},
+{
+"orig": "0097be38",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "_prop_InOut",
+"ours": "dat_0097be38"
+},
+{
+"orig": "0097be5c",
+"size": 36,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097be5c"
+},
+{
+"orig": "0097c024",
+"size": 60,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c024"
+},
+{
+"orig": "0097eb48",
+"size": 512,
+"unconstructed": 9,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097eb48"
+},
+{
+"orig": "0095c388",
+"size": 440,
+"unconstructed": 8,
+"valdiff": 17,
+"name": "??_R0?AVFlagStand@RBX@@@8",
+"ours": "dat_0095c388"
+},
+{
+"orig": "009322f8",
+"size": 380,
+"unconstructed": 8,
+"valdiff": 12,
+"name": "??_R0?AVCRobloxReportView@@@8",
+"ours": "dat_009322f8"
+},
+{
+"orig": "0095ab18",
+"size": 512,
+"unconstructed": 8,
+"valdiff": 12,
+"name": "??_R0?AV?$Named@VMouseCommand@RBX@@$1?sNullTool@2@3PADA@RBX@@@8",
+"ours": "dat_0095ab18"
+},
+{
+"orig": "009705f0",
+"size": 208,
+"unconstructed": 8,
+"valdiff": 12,
+"name": "",
+"ours": "dat_009705f0"
+},
+{
+"orig": "009511b8",
+"size": 512,
+"unconstructed": 8,
+"valdiff": 9,
+"name": "??_R0?AVSteppingController@RBX@@@8",
+"ours": "dat_009511b8"
+},
+{
+"orig": "009288dc",
+"size": 156,
+"unconstructed": 8,
+"valdiff": 2,
+"name": "",
+"ours": "dat_009288dc"
+},
+{
+"orig": "0094c6a0",
+"size": 512,
+"unconstructed": 8,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0094c6a0"
+},
+{
+"orig": "00961aa0",
+"size": 80,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00961aa0"
+},
+{
+"orig": "0096cd78",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cd78"
+},
+{
+"orig": "0096cdb8",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cdb8"
+},
+{
+"orig": "0096ce50",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096ce50"
+},
+{
+"orig": "0096fe70",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "_prop_Character",
+"ours": "_prop_Character"
+},
+{
+"orig": "009702b8",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009702b8"
+},
+{
+"orig": "00970388",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970388"
+},
+{
+"orig": "009703c8",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009703c8"
+},
+{
+"orig": "009704a0",
+"size": 56,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009704a0"
+},
+{
+"orig": "00970520",
+"size": 56,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970520"
+},
+{
+"orig": "00970bb4",
+"size": 52,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970bb4"
+},
+{
+"orig": "00970c48",
+"size": 52,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970c48"
+},
+{
+"orig": "00970c7c",
+"size": 52,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970c7c"
+},
+{
+"orig": "009717d0",
+"size": 52,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009717d0"
+},
+{
+"orig": "00973b40",
+"size": 56,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "_g_00973b40"
+},
+{
+"orig": "00973bb8",
+"size": 56,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973bb8"
+},
+{
+"orig": "00976fd0",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976fd0"
+},
+{
+"orig": "00977138",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977138"
+},
+{
+"orig": "00979a90",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979a90"
+},
+{
+"orig": "0097a8c0",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a8c0"
+},
+{
+"orig": "0097a9b8",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a9b8"
+},
+{
+"orig": "0097aa18",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097aa18"
+},
+{
+"orig": "0097aa90",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097aa90"
+},
+{
+"orig": "0097aafc",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097aafc"
+},
+{
+"orig": "0097ab1c",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ab1c"
+},
+{
+"orig": "0097b128",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b128"
+},
+{
+"orig": "0097b164",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b164"
+},
+{
+"orig": "0097b1d0",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b1d0"
+},
+{
+"orig": "0097b1f0",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b1f0"
+},
+{
+"orig": "0097b260",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b260"
+},
+{
+"orig": "0097b280",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b280"
+},
+{
+"orig": "0097b30c",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b30c"
+},
+{
+"orig": "0097b348",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b348"
+},
+{
+"orig": "0097b384",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b384"
+},
+{
+"orig": "0097b3f4",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b3f4"
+},
+{
+"orig": "0097b448",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b448"
+},
+{
+"orig": "0097b468",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b468"
+},
+{
+"orig": "0097bdfc",
+"size": 32,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "_prop_Hole",
+"ours": "_prop_Hole"
+},
+{
+"orig": "0097c638",
+"size": 64,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c638"
+},
+{
+"orig": "0097d878",
+"size": 52,
+"unconstructed": 8,
+"valdiff": 0,
+"name": "_event_KeyDown",
+"ours": "dat_0097d878"
+},
+{
+"orig": "0093cee0",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 42,
+"name": "??_R0?AV?$Described@VPhysicsService@RBX@@$1?sPhysicsService@2@3QBDBV?$NonFactoryProduct@VInstance@RB",
+"ours": "dat_0093cee0"
+},
+{
+"orig": "0092c4e8",
+"size": 304,
+"unconstructed": 7,
+"valdiff": 24,
+"name": "??_R0?AV?$CComAggObject@VCLuaFunction@@@ATL@@@8",
+"ours": "dat_0092c4e8"
+},
+{
+"orig": "009464a8",
+"size": 360,
+"unconstructed": 7,
+"valdiff": 14,
+"name": "??_R0?AV?$EnumDesc@W4NormalId@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_009464a8"
+},
+{
+"orig": "0094bc90",
+"size": 456,
+"unconstructed": 7,
+"valdiff": 13,
+"name": "??_R0?AV?$NonFactoryProduct@VRootInstance@RBX@@$1?sWorkspace@2@3PADA@RBX@@@8",
+"ours": "dat_0094bc90"
+},
+{
+"orig": "00958db8",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 13,
+"name": "??_R0?AV?$PropDescriptor@VTool@RBX@@H@Reflection@RBX@@@8",
+"ours": "dat_00958db8"
+},
+{
+"orig": "0094f6cc",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 12,
+"name": "?sVisit@RBX@@3PADA",
+"ours": "dat_0094f6cc"
+},
+{
+"orig": "00962838",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 12,
+"name": "??_R0?AV?$Named@VHumanoidState@HUMAN@RBX@@$1?sSeated@23@3QBDB@RBX@@@8",
+"ours": "dat_00962838"
+},
+{
+"orig": "00950c78",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 11,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVProfilingItem@@VDeleter@?$Creatable@VInstance@RBX@@@RBX@@@detail@boo",
+"ours": "dat_00950c78"
+},
+{
+"orig": "0092c13c",
+"size": 188,
+"unconstructed": 7,
+"valdiff": 10,
+"name": "??_R0?AUIContent@@@8",
+"ours": "dat_0092c13c"
+},
+{
+"orig": "0095bc68",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 8,
+"name": "??_R0?AV?$PropDescriptor@VExplosion@RBX@@M@Reflection@RBX@@@8",
+"ours": "dat_0095bc68"
+},
+{
+"orig": "0092eb1c",
+"size": 292,
+"unconstructed": 7,
+"valdiff": 7,
+"name": "??_R0?AV?$holder@M@any@boost@@@8",
+"ours": "dat_0092eb1c"
+},
+{
+"orig": "00934d90",
+"size": 440,
+"unconstructed": 7,
+"valdiff": 6,
+"name": "??_R0?AV?$FactoryProduct@VPlayer@Network@RBX@@VInstance@3@$1?sPlayer@23@3PADA@RBX@@@8",
+"ours": "dat_00934d90"
+},
+{
+"orig": "00932028",
+"size": 204,
+"unconstructed": 7,
+"valdiff": 5,
+"name": "",
+"ours": "dat_00932028"
+},
+{
+"orig": "00961a50",
+"size": 80,
+"unconstructed": 7,
+"valdiff": 1,
+"name": "",
+"ours": "dat_00961a50"
+},
+{
+"orig": "0096cb90",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cb90"
+},
+{
+"orig": "0096cbac",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cbac"
+},
+{
+"orig": "0096d134",
+"size": 32,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d134"
+},
+{
+"orig": "0096d158",
+"size": 60,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d158"
+},
+{
+"orig": "0096d2ac",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d2ac"
+},
+{
+"orig": "0096d2c8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d2c8"
+},
+{
+"orig": "0096d2e4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d2e4"
+},
+{
+"orig": "0096d300",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d300"
+},
+{
+"orig": "0096d31c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d31c"
+},
+{
+"orig": "0096d410",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d410"
+},
+{
+"orig": "0096d42c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_fullscreenSize",
+"ours": "_prop_fullscreenSize"
+},
+{
+"orig": "0096d448",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d448"
+},
+{
+"orig": "0096d464",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d464"
+},
+{
+"orig": "0096d480",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d480"
+},
+{
+"orig": "0096d49c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d49c"
+},
+{
+"orig": "0096d4b8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_aggregateSize",
+"ours": "_prop_aggregateSize"
+},
+{
+"orig": "0097029c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097029c"
+},
+{
+"orig": "009703a8",
+"size": 32,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009703a8"
+},
+{
+"orig": "00971210",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971210"
+},
+{
+"orig": "00971264",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_PhysicsReplicationUpdateRate",
+"ours": "dat_00971264"
+},
+{
+"orig": "00971280",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971280"
+},
+{
+"orig": "009712e4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_Test1",
+"ours": "dat_009712e4"
+},
+{
+"orig": "00971300",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971300"
+},
+{
+"orig": "0097131c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097131c"
+},
+{
+"orig": "00971370",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971370"
+},
+{
+"orig": "0097138c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097138c"
+},
+{
+"orig": "00971690",
+"size": 56,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971690"
+},
+{
+"orig": "00972d00",
+"size": 512,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00972d00"
+},
+{
+"orig": "009744bc",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009744bc"
+},
+{
+"orig": "00974518",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974518"
+},
+{
+"orig": "0097456c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097456c"
+},
+{
+"orig": "00974588",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974588"
+},
+{
+"orig": "009745a4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009745a4"
+},
+{
+"orig": "009745c0",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009745c0"
+},
+{
+"orig": "009745f8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009745f8"
+},
+{
+"orig": "00974614",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_IoEnabled",
+"ours": "dat_00974614"
+},
+{
+"orig": "00974654",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974654"
+},
+{
+"orig": "00974670",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974670"
+},
+{
+"orig": "0097468c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097468c"
+},
+{
+"orig": "009746a8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009746a8"
+},
+{
+"orig": "009746fc",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009746fc"
+},
+{
+"orig": "00974718",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974718"
+},
+{
+"orig": "00974734",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974734"
+},
+{
+"orig": "00974750",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974750"
+},
+{
+"orig": "00974790",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974790"
+},
+{
+"orig": "009747ac",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009747ac"
+},
+{
+"orig": "00974fc8",
+"size": 56,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974fc8"
+},
+{
+"orig": "00975454",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975454"
+},
+{
+"orig": "00976128",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "?prop_Transparency@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B",
+"ours": "dat_00976128"
+},
+{
+"orig": "00976148",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976148"
+},
+{
+"orig": "00976198",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflecti",
+"ours": "dat_00976198"
+},
+{
+"orig": "009761b8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009761b8"
+},
+{
+"orig": "00976804",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_desc_textureId",
+"ours": "_desc_textureId"
+},
+{
+"orig": "00976820",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_desc_meshId",
+"ours": "_desc_meshId"
+},
+{
+"orig": "0097683c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097683c"
+},
+{
+"orig": "00976ce8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976ce8"
+},
+{
+"orig": "00976d04",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976d04"
+},
+{
+"orig": "00976d20",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_AttachmentPoint",
+"ours": "dat_00976d20"
+},
+{
+"orig": "00977118",
+"size": 32,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_loopedProperty",
+"ours": "dat_00977118"
+},
+{
+"orig": "009776e0",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_FunnyPhysics",
+"ours": "dat_009776e0"
+},
+{
+"orig": "00979a74",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979a74"
+},
+{
+"orig": "00979ad4",
+"size": 44,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979ad4"
+},
+{
+"orig": "00979d68",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979d68"
+},
+{
+"orig": "00979ea8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979ea8"
+},
+{
+"orig": "0097a4cc",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a4cc"
+},
+{
+"orig": "0097a900",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a900"
+},
+{
+"orig": "0097a91c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a91c"
+},
+{
+"orig": "0097a980",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a980"
+},
+{
+"orig": "0097a99c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "_g_0097a99c"
+},
+{
+"orig": "0097a9f8",
+"size": 32,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a9f8"
+},
+{
+"orig": "0097aa58",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097aa58"
+},
+{
+"orig": "0097aa74",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097aa74"
+},
+{
+"orig": "0097ab3c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ab3c"
+},
+{
+"orig": "0097ab58",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ab58"
+},
+{
+"orig": "0097ab74",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ab74"
+},
+{
+"orig": "0097ab90",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ab90"
+},
+{
+"orig": "0097b148",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b148"
+},
+{
+"orig": "0097b1b4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b1b4"
+},
+{
+"orig": "0097b228",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b228"
+},
+{
+"orig": "0097b244",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b244"
+},
+{
+"orig": "0097b2a0",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b2a0"
+},
+{
+"orig": "0097b2d4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b2d4"
+},
+{
+"orig": "0097b2f0",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b2f0"
+},
+{
+"orig": "0097b32c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b32c"
+},
+{
+"orig": "0097b368",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b368"
+},
+{
+"orig": "0097b3a4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b3a4"
+},
+{
+"orig": "0097b3c0",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b3c0"
+},
+{
+"orig": "0097b414",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b414"
+},
+{
+"orig": "0097b6b8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b6b8"
+},
+{
+"orig": "0097b73c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b73c"
+},
+{
+"orig": "0097b7a8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b7a8"
+},
+{
+"orig": "0097b7c4",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b7c4"
+},
+{
+"orig": "0097b9d4",
+"size": 36,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_ControllerFlagShown",
+"ours": "dat_0097b9d4"
+},
+{
+"orig": "0097be1c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097be1c"
+},
+{
+"orig": "0097be9c",
+"size": 32,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_prop_MaxVelocity",
+"ours": "_prop_MaxVelocity"
+},
+{
+"orig": "0097c008",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097c008"
+},
+{
+"orig": "0097d380",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d380"
+},
+{
+"orig": "0097d610",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_Button2Up",
+"ours": "dat_0097d610"
+},
+{
+"orig": "0097d644",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_WheelBackward",
+"ours": "dat_0097d644"
+},
+{
+"orig": "0097d678",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_Button1Down",
+"ours": "dat_0097d678"
+},
+{
+"orig": "0097d6ac",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d6ac"
+},
+{
+"orig": "0097d6c8",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d6c8"
+},
+{
+"orig": "0097d6e4",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_Button1Up",
+"ours": "dat_0097d6e4"
+},
+{
+"orig": "0097d718",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d718"
+},
+{
+"orig": "0097d734",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_Button2Down",
+"ours": "dat_0097d734"
+},
+{
+"orig": "0097d7a4",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_Move",
+"ours": "dat_0097d7a4"
+},
+{
+"orig": "0097d7d8",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "_event_Idle",
+"ours": "dat_0097d7d8"
+},
+{
+"orig": "0097d80c",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d80c"
+},
+{
+"orig": "0097d8ac",
+"size": 28,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d8ac"
+},
+{
+"orig": "0097f2ac",
+"size": 52,
+"unconstructed": 7,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097f2ac"
+},
+{
+"orig": "00963090",
+"size": 512,
+"unconstructed": 6,
+"valdiff": 41,
+"name": "??_R0?AVRbxSky@Ogre@@@8",
+"ours": "dat_00963090"
+},
+{
+"orig": "00973e40",
+"size": 320,
+"unconstructed": 6,
+"valdiff": 32,
+"name": "?event_descendentAdded@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX",
+"ours": "dat_00973e40"
+},
+{
+"orig": "0092ec40",
+"size": 196,
+"unconstructed": 6,
+"valdiff": 29,
+"name": "",
+"ours": "dat_0092ec40"
+},
+{
+"orig": "0092f128",
+"size": 248,
+"unconstructed": 6,
+"valdiff": 25,
+"name": "",
+"ours": "dat_0092f128"
+},
+{
+"orig": "009358a0",
+"size": 512,
+"unconstructed": 6,
+"valdiff": 23,
+"name": "??_R0?AV?$TSignalDesc@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_",
+"ours": "dat_009358a0"
+},
+{
+"orig": "0093ae10",
+"size": 512,
+"unconstructed": 6,
+"valdiff": 20,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVReplicatorStatsItem@Replicator@Network@RBX@@VDeleter@?$Creatable@VIn",
+"ours": "dat_0093ae10"
+},
+{
+"orig": "009491bc",
+"size": 512,
+"unconstructed": 6,
+"valdiff": 14,
+"name": "??_R0?AVChangeHistoryService@RBX@@@8",
+"ours": "??_R0?AVChangeHistoryService@RBX@@@8"
+},
+{
+"orig": "0092f3cc",
+"size": 300,
+"unconstructed": 6,
+"valdiff": 13,
+"name": "??_R0?AVEnumDescriptor@Reflection@RBX@@@8",
+"ours": "dat_0092f3cc"
+},
+{
+"orig": "0095d720",
+"size": 512,
+"unconstructed": 6,
+"valdiff": 13,
+"name": "??_R0?AVBodyAngularVelocity@RBX@@@8",
+"ours": "dat_0095d720"
+},
+{
+"orig": "00947f1c",
+"size": 340,
+"unconstructed": 6,
+"valdiff": 9,
+"name": "??_R0?AVPVInstance@RBX@@@8",
+"ours": "dat_00947f1c"
+},
+{
+"orig": "0094d24c",
+"size": 184,
+"unconstructed": 6,
+"valdiff": 8,
+"name": "",
+"ours": "dat_0094d24c"
+},
+{
+"orig": "0095c754",
+"size": 388,
+"unconstructed": 6,
+"valdiff": 8,
+"name": "??_R0?AVBodyMover@RBX@@@8",
+"ours": "dat_0095c754"
+},
+{
+"orig": "0092c204",
+"size": 140,
+"unconstructed": 6,
+"valdiff": 5,
+"name": "",
+"ours": "dat_0092c204"
+},
+{
+"orig": "00940ac0",
+"size": 512,
+"unconstructed": 6,
+"valdiff": 5,
+"name": "??_R0?AV?$Table@VRenderSurfaceTypes@ViewNew@RBX@@V?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VW",
+"ours": "dat_00940ac0"
+},
+{
+"orig": "00976b98",
+"size": 72,
+"unconstructed": 6,
+"valdiff": 4,
+"name": "",
+"ours": ""
+},
+{
+"orig": "009334c8",
+"size": 148,
+"unconstructed": 6,
+"valdiff": 2,
+"name": "",
+"ours": "dat_009334c8"
+},
+{
+"orig": "0094e0e8",
+"size": 216,
+"unconstructed": 6,
+"valdiff": 2,
+"name": "??_R0?AV?$PropDescriptor@VSoundChannel@Soundscape@RBX@@_N@Reflection@RBX@@@8",
+"ours": "dat_0094e0e8"
+},
+{
+"orig": "0096c2e8",
+"size": 32,
+"unconstructed": 6,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0096c2e8"
+},
+{
+"orig": "00971354",
+"size": 28,
+"unconstructed": 6,
+"valdiff": 1,
+"name": "_prop_Test4",
+"ours": ""
+},
+{
+"orig": "00976310",
+"size": 28,
+"unconstructed": 6,
+"valdiff": 1,
+"name": "",
+"ours": "dat_00973908"
+},
+{
+"orig": "0097632c",
+"size": 28,
+"unconstructed": 6,
+"valdiff": 1,
+"name": "",
+"ours": "dat_009738d0"
+},
+{
+"orig": "0096d4f8",
+"size": 24,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d4f8"
+},
+{
+"orig": "0096d514",
+"size": 24,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "_prop_profileName",
+"ours": "dat_0096d514"
+},
+{
+"orig": "0096dfb4",
+"size": 40,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dfb4"
+},
+{
+"orig": "0096fbd4",
+"size": 28,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbd4"
+},
+{
+"orig": "00973810",
+"size": 52,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973810"
+},
+{
+"orig": "009745dc",
+"size": 24,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009745dc"
+},
+{
+"orig": "00979fe0",
+"size": 24,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979fe0"
+},
+{
+"orig": "0097b9b8",
+"size": 28,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "_desc_CoordFrame",
+"ours": "dat_0097b9b8"
+},
+{
+"orig": "0097cb3c",
+"size": 28,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097cb3c"
+},
+{
+"orig": "0097dc38",
+"size": 32,
+"unconstructed": 6,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097dc38"
+},
+{
+"orig": "009427b0",
+"size": 364,
+"unconstructed": 5,
+"valdiff": 45,
+"name": "??_R0?AVPlane@G3D@@@8",
+"ours": "dat_009427b0"
+},
+{
+"orig": "00947da8",
+"size": 372,
+"unconstructed": 5,
+"valdiff": 15,
+"name": "??_R0?AVISelectionBase@RBX@@@8",
+"ours": "dat_00947da8"
+},
+{
+"orig": "0094b384",
+"size": 512,
+"unconstructed": 5,
+"valdiff": 12,
+"name": "??_R0?AV?$holder@VMeshId@RBX@@@any@boost@@@8",
+"ours": "dat_0094b384"
+},
+{
+"orig": "009303c0",
+"size": 352,
+"unconstructed": 5,
+"valdiff": 10,
+"name": "??_R0?AV?$TypedPropertyDescriptor@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Ref",
+"ours": "dat_009303c0"
+},
+{
+"orig": "00934f48",
+"size": 480,
+"unconstructed": 5,
+"valdiff": 9,
+"name": "??_R0?AVAccoutrement@RBX@@@8",
+"ours": "dat_00934f48"
+},
+{
+"orig": "00944f28",
+"size": 512,
+"unconstructed": 5,
+"valdiff": 9,
+"name": "??_R0?AVGetSet@?$TypedPropertyDescriptor@W4ErrorReporting@DebugSettings@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_00944f28"
+},
+{
+"orig": "00930038",
+"size": 240,
+"unconstructed": 5,
+"valdiff": 8,
+"name": "??_R0?AVRBXImage@@@8",
+"ours": "dat_00930038"
+},
+{
+"orig": "00932474",
+"size": 292,
+"unconstructed": 5,
+"valdiff": 8,
+"name": "??_R0?AVCRobloxReportDocView@@@8",
+"ours": "dat_00932474"
+},
+{
+"orig": "00948dd4",
+"size": 372,
+"unconstructed": 5,
+"valdiff": 8,
+"name": "??_R0?AVLocalScript@RBX@@@8",
+"ours": "dat_00948dd4"
+},
+{
+"orig": "00955908",
+"size": 220,
+"unconstructed": 5,
+"valdiff": 8,
+"name": "??_R0?AVMotor@RBX@@@8",
+"ours": "dat_00955908"
+},
+{
+"orig": "0092b704",
+"size": 124,
+"unconstructed": 5,
+"valdiff": 7,
+"name": "??_R0?AUIEnumConnections@@@8",
+"ours": "dat_0092b704"
+},
+{
+"orig": "0094f640",
+"size": 140,
+"unconstructed": 5,
+"valdiff": 7,
+"name": "",
+"ours": "dat_0094f640"
+},
+{
+"orig": "0093ccc0",
+"size": 400,
+"unconstructed": 5,
+"valdiff": 6,
+"name": "??_R0?AV?$NonFactoryProduct@VInstance@RBX@@$1?sPhysicsService@2@3QBDB@RBX@@@8",
+"ours": "dat_0093ccc0"
+},
+{
+"orig": "00939030",
+"size": 416,
+"unconstructed": 5,
+"valdiff": 4,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@",
+"ours": "dat_00939030"
+},
+{
+"orig": "00977750",
+"size": 44,
+"unconstructed": 5,
+"valdiff": 3,
+"name": "",
+"ours": ""
+},
+{
+"orig": "00951018",
+"size": 176,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "??_R0?AV?$Described@VProfilingItem@@$1?sProfilingItem@@3QBDBV?$NonFactoryProduct@VItem@Stats@RBX@@$1",
+"ours": "dat_00951018"
+},
+{
+"orig": "0096fb24",
+"size": 20,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb24"
+},
+{
+"orig": "00976f98",
+"size": 40,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "?$S1@?1??singleton@BrickMap@BrickColor@RBX@@SAAAV234@XZ@4IA",
+"ours": "dat_00976f98"
+},
+{
+"orig": "009777e8",
+"size": 20,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009777e8"
+},
+{
+"orig": "0097b184",
+"size": 24,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b184"
+},
+{
+"orig": "0097b19c",
+"size": 24,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b19c"
+},
+{
+"orig": "0097b210",
+"size": 24,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b210"
+},
+{
+"orig": "0097b2bc",
+"size": 24,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b2bc"
+},
+{
+"orig": "0097b3dc",
+"size": 24,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b3dc"
+},
+{
+"orig": "0097b430",
+"size": 24,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b430"
+},
+{
+"orig": "0097e620",
+"size": 148,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e620"
+},
+{
+"orig": "0097e900",
+"size": 20,
+"unconstructed": 5,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e900"
+},
+{
+"orig": "00929644",
+"size": 116,
+"unconstructed": 4,
+"valdiff": 7,
+"name": "??_R0_N@8",
+"ours": "??_R0_N@8"
+},
+{
+"orig": "009598b0",
+"size": 344,
+"unconstructed": 4,
+"valdiff": 7,
+"name": "??_R0?AV?$EnumDesc@W4ControllerType@Controller@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_009598b0"
+},
+{
+"orig": "00929b60",
+"size": 324,
+"unconstructed": 4,
+"valdiff": 6,
+"name": "??_R0?AV?$NonFactoryProduct@VInstance@RBX@@$1?sItem@Metadata@Reflection@2@3PADA@RBX@@@8",
+"ours": "dat_00929b60"
+},
+{
+"orig": "0092dff8",
+"size": 296,
+"unconstructed": 4,
+"valdiff": 6,
+"name": "??_R0?AV?$Listener@VInstance@RBX@@UDescendantRemoving@2@@RBX@@@8",
+"ours": "dat_0092dff8"
+},
+{
+"orig": "00942ebc",
+"size": 136,
+"unconstructed": 4,
+"valdiff": 6,
+"name": "",
+"ours": "dat_00942ebc"
+},
+{
+"orig": "00944158",
+"size": 264,
+"unconstructed": 4,
+"valdiff": 6,
+"name": "??_R0?AV?$BoundFuncDesc@VInstance@RBX@@$$A6A_NV?$shared_ptr@VInstance@RBX@@@boost@@@Z$00@Reflection@",
+"ours": "dat_00944158"
+},
+{
+"orig": "0095a898",
+"size": 128,
+"unconstructed": 4,
+"valdiff": 6,
+"name": "?p@?1??getNextStateIndex@Body@RBX@@SAHXZ@4HA",
+"ours": "dat_0095a898"
+},
+{
+"orig": "00943350",
+"size": 232,
+"unconstructed": 4,
+"valdiff": 5,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXMM@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_00943350"
+},
+{
+"orig": "0094f068",
+"size": 296,
+"unconstructed": 4,
+"valdiff": 5,
+"name": "??_R0?AVCreator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PADA@RBX@@@8",
+"ours": "dat_0094f068"
+},
+{
+"orig": "0095af1c",
+"size": 64,
+"unconstructed": 4,
+"valdiff": 5,
+"name": "",
+"ours": "dat_0095af1c"
+},
+{
+"orig": "00929844",
+"size": 108,
+"unconstructed": 4,
+"valdiff": 4,
+"name": "??_R0?AVService@RBX@@@8",
+"ours": "dat_00929844"
+},
+{
+"orig": "0092acc4",
+"size": 148,
+"unconstructed": 4,
+"valdiff": 4,
+"name": "",
+"ours": "dat_0092acc4"
+},
+{
+"orig": "00932a98",
+"size": 136,
+"unconstructed": 4,
+"valdiff": 4,
+"name": "??_R0?AVIMetric@RBX@@@8",
+"ours": "dat_00932a98"
+},
+{
+"orig": "00941de4",
+"size": 184,
+"unconstructed": 4,
+"valdiff": 4,
+"name": "??_R0?AVLevelBuilder@ViewNew@RBX@@@8",
+"ours": "dat_00941de4"
+},
+{
+"orig": "00977194",
+"size": 36,
+"unconstructed": 4,
+"valdiff": 4,
+"name": "",
+"ours": ""
+},
+{
+"orig": "0092cdb8",
+"size": 408,
+"unconstructed": 4,
+"valdiff": 3,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV",
+"ours": "dat_0092cdb8"
+},
+{
+"orig": "0093b500",
+"size": 224,
+"unconstructed": 4,
+"valdiff": 3,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXXZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_0093b500"
+},
+{
+"orig": "0095e258",
+"size": 232,
+"unconstructed": 4,
+"valdiff": 3,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXN@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_0095e258"
+},
+{
+"orig": "00961d2c",
+"size": 148,
+"unconstructed": 4,
+"valdiff": 3,
+"name": "??_R0?AVPointToPointBreakConnector@RBX@@@8",
+"ours": "dat_00961d2c"
+},
+{
+"orig": "0094b6e8",
+"size": 224,
+"unconstructed": 4,
+"valdiff": 2,
+"name": "??_R0?AV?$Named@VArrowToolBase@RBX@@$1?sArrowTool@2@3PADA@RBX@@@8",
+"ours": "dat_0094b6e8"
+},
+{
+"orig": "0094c8d0",
+"size": 264,
+"unconstructed": 4,
+"valdiff": 2,
+"name": "??_R0?AV?$TItem@V?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@@?$Association@VInstance@RBX@@@RBX@@@",
+"ours": "dat_0094c8d0"
+},
+{
+"orig": "00955d78",
+"size": 208,
+"unconstructed": 4,
+"valdiff": 2,
+"name": "??_R0?AV?$Described@VSky@RBX@@$1?sSky@2@3PADAV?$FactoryProduct@VSky@RBX@@VInstance@2@$1?sSky@2@3PADA",
+"ours": "dat_00955d78"
+},
+{
+"orig": "00971248",
+"size": 28,
+"unconstructed": 4,
+"valdiff": 2,
+"name": "",
+"ours": ""
+},
+{
+"orig": "00928154",
+"size": 92,
+"unconstructed": 4,
+"valdiff": 1,
+"name": "?_dhtmlEventEntries@?1??GetDHtmlEventMap@CAboutRobloxDialog@@MAEPBUDHtmlEventMapEntry@@XZ@4QBU3@B",
+"ours": "dat_00928154"
+},
+{
+"orig": "00949d40",
+"size": 240,
+"unconstructed": 4,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VFaceInstance@RBX@@$1?sFaceInstance@2@3QBDBVInstance@2@@Reflection@RBX@@@8",
+"ours": "dat_00949d40"
+},
+{
+"orig": "00933590",
+"size": 96,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "??_R0?AVLDraw2RobloxMapRoot@LDraw2Lua@RBX@@@8",
+"ours": "dat_00933590"
+},
+{
+"orig": "0096c308",
+"size": 20,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c308"
+},
+{
+"orig": "0096c370",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c370"
+},
+{
+"orig": "0096d1a0",
+"size": 20,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d1a0"
+},
+{
+"orig": "0096dcfc",
+"size": 24,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dcfc"
+},
+{
+"orig": "0096fb98",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb98"
+},
+{
+"orig": "00970274",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970274"
+},
+{
+"orig": "0097362c",
+"size": 204,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097362c"
+},
+{
+"orig": "00974b58",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974b58"
+},
+{
+"orig": "00974c5c",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974c5c"
+},
+{
+"orig": "00975588",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975588"
+},
+{
+"orig": "00976a58",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976a58"
+},
+{
+"orig": "0097b9f8",
+"size": 16,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b9f8"
+},
+{
+"orig": "0097d39c",
+"size": 40,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d39c"
+},
+{
+"orig": "0097da68",
+"size": 28,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097da68"
+},
+{
+"orig": "0097daa0",
+"size": 40,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097daa0"
+},
+{
+"orig": "0097dad4",
+"size": 28,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097dad4"
+},
+{
+"orig": "0097dba8",
+"size": 28,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097dba8"
+},
+{
+"orig": "0097f3b4",
+"size": 28,
+"unconstructed": 4,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097f3b4"
+},
+{
+"orig": "00962318",
+"size": 512,
+"unconstructed": 3,
+"valdiff": 80,
+"name": "??_R0?AVKeyButton@RBX@@@8",
+"ours": "dat_00962318"
+},
+{
+"orig": "00973ca0",
+"size": 176,
+"unconstructed": 3,
+"valdiff": 14,
+"name": "?event_descendentRemoving@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@",
+"ours": "dat_00973ca0"
+},
+{
+"orig": "00937360",
+"size": 456,
+"unconstructed": 3,
+"valdiff": 13,
+"name": "??_R0?AV?$SignalDesc@VPlayer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@",
+"ours": "dat_00937360"
+},
+{
+"orig": "0092a898",
+"size": 512,
+"unconstructed": 3,
+"valdiff": 11,
+"name": "??_R0?AV?$Described@VEvents@Metadata@Reflection@RBX@@$1?sEvents@234@3PADAV?$FactoryProduct@VEvents@M",
+"ours": "dat_0092a898"
+},
+{
+"orig": "0092bef8",
+"size": 304,
+"unconstructed": 3,
+"valdiff": 9,
+"name": "??_R0?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@8",
+"ours": "dat_0092bef8"
+},
+{
+"orig": "0095a38c",
+"size": 180,
+"unconstructed": 3,
+"valdiff": 7,
+"name": "??_R0?AV?$EnumDesc@W4InOut@Feature@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0095a38c"
+},
+{
+"orig": "0092e486",
+"size": 94,
+"unconstructed": 3,
+"valdiff": 6,
+"name": "",
+"ours": "dat_0092e486"
+},
+{
+"orig": "009385b0",
+"size": 512,
+"unconstructed": 3,
+"valdiff": 6,
+"name": "??_R0?AV?$RefPropDescriptor@VPlayers@Network@RBX@@VPlayer@23@@Reflection@RBX@@@8",
+"ours": "dat_009385b0"
+},
+{
+"orig": "00951f60",
+"size": 472,
+"unconstructed": 3,
+"valdiff": 6,
+"name": "??_R0?AV?$Described@VBackpackItem@RBX@@$1?sBackpackItem@2@3QBDBV?$NonFactoryProduct@VWidget@RBX@@$1?",
+"ours": "dat_00951f60"
+},
+{
+"orig": "00970558",
+"size": 72,
+"unconstructed": 3,
+"valdiff": 6,
+"name": "",
+"ours": "?prop_RenderImportance@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B"
+},
+{
+"orig": "0092bd68",
+"size": 348,
+"unconstructed": 3,
+"valdiff": 5,
+"name": "??_R0?AVCreator@?$FactoryProduct@VChangeHistoryService@RBX@@VInstance@2@$1?sChangeHistoryService@2@3",
+"ours": "dat_0092bd68"
+},
+{
+"orig": "00951acc",
+"size": 412,
+"unconstructed": 3,
+"valdiff": 5,
+"name": "??_R0?AVWidget@RBX@@@8",
+"ours": "dat_00951acc"
+},
+{
+"orig": "0095c938",
+"size": 512,
+"unconstructed": 3,
+"valdiff": 5,
+"name": "??_R0?AV?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@",
+"ours": "dat_0095c938"
+},
+{
+"orig": "009615a0",
+"size": 384,
+"unconstructed": 3,
+"valdiff": 5,
+"name": "??_R0?AV?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@@8",
+"ours": "dat_009615a0"
+},
+{
+"orig": "00935c38",
+"size": 232,
+"unconstructed": 3,
+"valdiff": 4,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXM@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_00935c38"
+},
+{
+"orig": "00937760",
+"size": 172,
+"unconstructed": 3,
+"valdiff": 4,
+"name": "??_R0?AVShirt@RBX@@@8",
+"ours": "dat_00937760"
+},
+{
+"orig": "0094b840",
+"size": 512,
+"unconstructed": 3,
+"valdiff": 4,
+"name": "??_R0?AV?$bind_t@NV?$cmf0@NVRunService@RBX@@@_mfi@boost@@V?$list1@V?$value@PBVRunService@RBX@@@_bi@b",
+"ours": "dat_0094b840"
+},
+{
+"orig": "0094c450",
+"size": 304,
+"unconstructed": 3,
+"valdiff": 4,
+"name": "??_R0?AV?$FactoryProduct@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@3PADA@RBX@@@8",
+"ours": "dat_0094c450"
+},
+{
+"orig": "00952360",
+"size": 296,
+"unconstructed": 3,
+"valdiff": 4,
+"name": "??_R0?AVStarterPackService@RBX@@@8",
+"ours": "dat_00952360"
+},
+{
+"orig": "009321f8",
+"size": 256,
+"unconstructed": 3,
+"valdiff": 3,
+"name": "??_R0?AV?$MarshaledListener@VInstance@RBX@@UChildRemoved@2@V12@U32@@RBX@@@8",
+"ours": "dat_009321f8"
+},
+{
+"orig": "00932690",
+"size": 104,
+"unconstructed": 3,
+"valdiff": 3,
+"name": "??_R0?AVHashable@G3D@@@8",
+"ours": "dat_00932690"
+},
+{
+"orig": "009336c0",
+"size": 260,
+"unconstructed": 3,
+"valdiff": 3,
+"name": "??_R0?AV?$Table@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@G3D@@@8",
+"ours": "dat_009336c0"
+},
+{
+"orig": "00952648",
+"size": 288,
+"unconstructed": 3,
+"valdiff": 3,
+"name": "??_R0?AV?$FactoryProduct@VSpawnerService@RBX@@VInstance@2@$1?sSpawnerService@2@3QBDB@RBX@@@8",
+"ours": "dat_00952648"
+},
+{
+"orig": "009462e8",
+"size": 124,
+"unconstructed": 3,
+"valdiff": 2,
+"name": "??_R0?AV?$sp_counted_impl_p@VSignalInstance@Reflection@RBX@@@detail@boost@@@8",
+"ours": "dat_009462e8"
+},
+{
+"orig": "00946c58",
+"size": 448,
+"unconstructed": 3,
+"valdiff": 2,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflec",
+"ours": "dat_00946c58"
+},
+{
+"orig": "00948304",
+"size": 204,
+"unconstructed": 3,
+"valdiff": 2,
+"name": "??_R0?AVICameraSubject@RBX@@@8",
+"ours": "dat_00948304"
+},
+{
+"orig": "0094df08",
+"size": 152,
+"unconstructed": 3,
+"valdiff": 2,
+"name": "??_R0?AVCreator@?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RB",
+"ours": "dat_0094df08"
+},
+{
+"orig": "0092b780",
+"size": 40,
+"unconstructed": 3,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0092b780"
+},
+{
+"orig": "009494e0",
+"size": 276,
+"unconstructed": 3,
+"valdiff": 1,
+"name": "",
+"ours": "dat_009494e0"
+},
+{
+"orig": "009706c0",
+"size": 24,
+"unconstructed": 3,
+"valdiff": 1,
+"name": "",
+"ours": "dat_009706c0"
+},
+{
+"orig": "00937660",
+"size": 232,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "??_R0?AV?$Described@VShirt@RBX@@$1?sShirt@2@3QBDBV?$FactoryProduct@VShirt@RBX@@VClothing@2@$1?sShirt",
+"ours": "dat_00937660"
+},
+{
+"orig": "0096c230",
+"size": 56,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "?$S1@?1??GetDHtmlEventMap@CAboutRobloxDialog@@MAEPBUDHtmlEventMapEntry@@XZ@4IA",
+"ours": "dat_0096c230"
+},
+{
+"orig": "0096c2d8",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c2d8"
+},
+{
+"orig": "0096c348",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c348"
+},
+{
+"orig": "0096c394",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c394"
+},
+{
+"orig": "0096cfc8",
+"size": 192,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cfc8"
+},
+{
+"orig": "0096d0a0",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0a0"
+},
+{
+"orig": "0096fbc4",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbc4"
+},
+{
+"orig": "009706d8",
+"size": 192,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009706d8"
+},
+{
+"orig": "009707a0",
+"size": 196,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "?foo@?1??classDescriptor@?$Described@VPeer@Network@RBX@@$1?sPeer@23@3PADAVInstance@3@@Reflection@RBX",
+"ours": "dat_009707a0"
+},
+{
+"orig": "00970868",
+"size": 192,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970868"
+},
+{
+"orig": "00970930",
+"size": 192,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970930"
+},
+{
+"orig": "009709f8",
+"size": 192,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009709f8"
+},
+{
+"orig": "009739e4",
+"size": 32,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "?d@?1??dictionary@Name@RBX@@CAAAV?$map@HPAVName@RBX@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAVNam",
+"ours": "?d@?1??dictionary@Name@RBX@@CAAAV?$map@HPAVName@RBX@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAVNam"
+},
+{
+"orig": "00974d7c",
+"size": 52,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974d7c"
+},
+{
+"orig": "009751f0",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009751f0"
+},
+{
+"orig": "0097539c",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097539c"
+},
+{
+"orig": "009777d8",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009777d8"
+},
+{
+"orig": "0097da84",
+"size": 28,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097da84"
+},
+{
+"orig": "0097daf0",
+"size": 28,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097daf0"
+},
+{
+"orig": "0097db0c",
+"size": 28,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097db0c"
+},
+{
+"orig": "0097e04c",
+"size": 12,
+"unconstructed": 3,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e04c"
+},
+{
+"orig": "0095b530",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 35,
+"name": "??_R0?AV?$PropDescriptor@VClickDetector@RBX@@_N@Reflection@RBX@@@8",
+"ours": "dat_0095b530"
+},
+{
+"orig": "0092e4e4",
+"size": 300,
+"unconstructed": 2,
+"valdiff": 12,
+"name": "",
+"ours": "dat_0092e4e4"
+},
+{
+"orig": "009313c0",
+"size": 352,
+"unconstructed": 2,
+"valdiff": 9,
+"name": "??_R0?AV?$EnumDesc@W4ShadowMode@CRenderSettings@@@Reflection@RBX@@@8",
+"ours": "dat_009313c0"
+},
+{
+"orig": "00941f60",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 9,
+"name": "??_R0?AVTorsoBuilder@ViewNew@RBX@@@8",
+"ours": "dat_00941f60"
+},
+{
+"orig": "0095a768",
+"size": 304,
+"unconstructed": 2,
+"valdiff": 7,
+"name": "??_R0?AV?$Described@VHole@RBX@@$1?sHole@2@3QBDBV?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3Q",
+"ours": "dat_0095a768"
+},
+{
+"orig": "009759f8",
+"size": 72,
+"unconstructed": 2,
+"valdiff": 7,
+"name": "",
+"ours": "?RGB5@TextureFormat@G3D@@2PBV12@B"
+},
+{
+"orig": "0095b360",
+"size": 216,
+"unconstructed": 2,
+"valdiff": 6,
+"name": "??_R0?AVlua_exception@@@8",
+"ours": "dat_0095b360"
+},
+{
+"orig": "00930fe8",
+"size": 168,
+"unconstructed": 2,
+"valdiff": 5,
+"name": "??_R0?AV?$TypedPropertyDescriptor@VVector2int16@G3D@@@Reflection@RBX@@@8",
+"ours": "dat_00930fe8"
+},
+{
+"orig": "009328d8",
+"size": 360,
+"unconstructed": 2,
+"valdiff": 5,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAV?$TypedStatsItem@H@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3",
+"ours": "dat_009328d8"
+},
+{
+"orig": "0093b810",
+"size": 416,
+"unconstructed": 2,
+"valdiff": 5,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@",
+"ours": "dat_0093b810"
+},
+{
+"orig": "009439f8",
+"size": 336,
+"unconstructed": 2,
+"valdiff": 5,
+"name": "??_R0?AV?$TSignalDesc@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@Z@Reflection@RBX@@@8",
+"ours": "dat_009439f8"
+},
+{
+"orig": "00952be8",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 5,
+"name": "??_R0?AV?$GetSetImpl@P8Pants@RBX@@BE?AVTextureId@2@XZP812@AEXV32@@Z@?$PropDescriptor@VPants@RBX@@VTe",
+"ours": "dat_00952be8"
+},
+{
+"orig": "00959b80",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 5,
+"name": "??_R0?AVFeature@RBX@@@8",
+"ours": "dat_00959b80"
+},
+{
+"orig": "00933360",
+"size": 104,
+"unconstructed": 2,
+"valdiff": 4,
+"name": "??_R0?AVCXTThemeManagerStyleHost@@@8",
+"ours": "dat_00933360"
+},
+{
+"orig": "009388a0",
+"size": 328,
+"unconstructed": 2,
+"valdiff": 4,
+"name": "??_R0?AV?$holder@V?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$sh",
+"ours": "dat_009388a0"
+},
+{
+"orig": "0093cb70",
+"size": 44,
+"unconstructed": 2,
+"valdiff": 4,
+"name": "",
+"ours": "dat_0093cb70"
+},
+{
+"orig": "0095a490",
+"size": 392,
+"unconstructed": 2,
+"valdiff": 4,
+"name": "??_R0?AV?$PropDescriptor@VVelocityMotor@RBX@@M@Reflection@RBX@@@8",
+"ours": "dat_0095a490"
+},
+{
+"orig": "00962250",
+"size": 200,
+"unconstructed": 2,
+"valdiff": 4,
+"name": "??_R0?AV?$SignalDesc@VMouse@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@",
+"ours": "dat_00962250"
+},
+{
+"orig": "0092e8d8",
+"size": 452,
+"unconstructed": 2,
+"valdiff": 3,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boos",
+"ours": "dat_0092e8d8"
+},
+{
+"orig": "009510c8",
+"size": 240,
+"unconstructed": 2,
+"valdiff": 3,
+"name": "??_R0?AVHardwareController@RBX@@@8",
+"ours": "dat_009510c8"
+},
+{
+"orig": "009545f0",
+"size": 164,
+"unconstructed": 2,
+"valdiff": 3,
+"name": "??_R0?AV?$GetSetImpl@P8Lighting@RBX@@BE?AVColor3@G3D@@XZP812@AEXV34@@Z@?$PropDescriptor@VLighting@RB",
+"ours": "dat_009545f0"
+},
+{
+"orig": "00954b68",
+"size": 96,
+"unconstructed": 2,
+"valdiff": 3,
+"name": "??_R0?AVMultiJoint@RBX@@@8",
+"ours": "dat_00954b68"
+},
+{
+"orig": "00929418",
+"size": 128,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AVItem@GlobalSettings@RBX@@@8",
+"ours": "dat_00929418"
+},
+{
+"orig": "00929d38",
+"size": 288,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AV?$Described@VItem@Metadata@Reflection@RBX@@$1?sItem@234@3PADAV?$NonFactoryProduct@VInstance@",
+"ours": "dat_00929d38"
+},
+{
+"orig": "0092c638",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0092c638"
+},
+{
+"orig": "0092e1c8",
+"size": 64,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AVScript@RBX@@@8",
+"ours": "dat_0092e1c8"
+},
+{
+"orig": "00936ff0",
+"size": 104,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AVIIDREF@RBX@@@8",
+"ours": "dat_00936ff0"
+},
+{
+"orig": "00937858",
+"size": 80,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "",
+"ours": "dat_00937858"
+},
+{
+"orig": "00943648",
+"size": 176,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AV?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@@8",
+"ours": "dat_00943648"
+},
+{
+"orig": "00949878",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AV?$sp_counted_impl_p@Udata@worker_thread@RBX@@@detail@boost@@@8",
+"ours": "dat_00949878"
+},
+{
+"orig": "00949c94",
+"size": 136,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AV?$holder@VTextureId@RBX@@@any@boost@@@8",
+"ours": "dat_00949c94"
+},
+{
+"orig": "0094a248",
+"size": 40,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0094a248"
+},
+{
+"orig": "00955e80",
+"size": 96,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "??_R0?AV?$holder@W4InputType@Controller@RBX@@@any@boost@@@8",
+"ours": "dat_00955e80"
+},
+{
+"orig": "00962f68",
+"size": 40,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "",
+"ours": "dat_00962f68"
+},
+{
+"orig": "0097e060",
+"size": 24,
+"unconstructed": 2,
+"valdiff": 2,
+"name": "?s_pInstance@CXTPPaintManager@@1PAV1@A",
+"ours": "?s_pInstance@CXTPPaintManager@@1PAV1@A"
+},
+{
+"orig": "00928604",
+"size": 76,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "",
+"ours": "dat_00928604"
+},
+{
+"orig": "009353ec",
+"size": 188,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "??_R0?AVBackpack@RBX@@@8",
+"ours": "dat_009353ec"
+},
+{
+"orig": "0094c3fc",
+"size": 36,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0094c3fc"
+},
+{
+"orig": "00958180",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "??_R0?AVzlib_error@iostreams@boost@@@8",
+"ours": "??_R0?AVzlib_error@iostreams@boost@@@8"
+},
+{
+"orig": "00959aa8",
+"size": 216,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "??_R0?AV?$NonFactoryProduct@VInstance@RBX@@$1?sFeature@2@3QBDB@RBX@@@8",
+"ours": "dat_00959aa8"
+},
+{
+"orig": "0095aafc",
+"size": 28,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0095aafc"
+},
+{
+"orig": "0097bf5c",
+"size": 36,
+"unconstructed": 2,
+"valdiff": 1,
+"name": "",
+"ours": "_allEnumDescriptors"
+},
+{
+"orig": "00942350",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00942350"
+},
+{
+"orig": "009481dc",
+"size": 20,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009481dc"
+},
+{
+"orig": "0094af50",
+"size": 104,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "??_R0?AV?$EnumPropDescriptor@VPartInstance@RBX@@W4FormFactor@12@@Reflection@RBX@@@8",
+"ours": "dat_0094af50"
+},
+{
+"orig": "00961eb0",
+"size": 36,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00961eb0"
+},
+{
+"orig": "0096c338",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c338"
+},
+{
+"orig": "0096c380",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c380"
+},
+{
+"orig": "0096cc1c",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "??_B?1???$doGetClassIndex@VSelection@RBX@@@ServiceProvider@RBX@@SAIXZ@51",
+"ours": "dat_0096cc1c"
+},
+{
+"orig": "0096cc28",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc28"
+},
+{
+"orig": "0096cee4",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cee4"
+},
+{
+"orig": "0096d0b8",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "??_B?1???$doGetClassIndex@VContentProvider@RBX@@@ServiceProvider@RBX@@SAIXZ@51",
+"ours": "dat_0096d0b8"
+},
+{
+"orig": "0096d0c4",
+"size": 16,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0c4"
+},
+{
+"orig": "0096d1c0",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d1c0"
+},
+{
+"orig": "0096dcec",
+"size": 16,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dcec"
+},
+{
+"orig": "0096dd1c",
+"size": 20,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "?$S2@?BI@??InitInstance@CRobloxApp@@UAEHXZ@4IA",
+"ours": "dat_0096dd1c"
+},
+{
+"orig": "0096dd34",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dd34"
+},
+{
+"orig": "0096fac8",
+"size": 56,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fac8"
+},
+{
+"orig": "0096fba8",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fba8"
+},
+{
+"orig": "00972cf0",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00972cf0"
+},
+{
+"orig": "00972cf8",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00972cf8"
+},
+{
+"orig": "00973100",
+"size": 512,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973100"
+},
+{
+"orig": "00974a98",
+"size": 20,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974a98"
+},
+{
+"orig": "00974ac4",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974ac4"
+},
+{
+"orig": "00974af4",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974af4"
+},
+{
+"orig": "00975208",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975208"
+},
+{
+"orig": "009752f8",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009752f8"
+},
+{
+"orig": "009753bc",
+"size": 16,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009753bc"
+},
+{
+"orig": "00975c84",
+"size": 20,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975c84"
+},
+{
+"orig": "00977828",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977828"
+},
+{
+"orig": "00977830",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977830"
+},
+{
+"orig": "00979490",
+"size": 16,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979490"
+},
+{
+"orig": "0097cb2c",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097cb2c"
+},
+{
+"orig": "0097cb58",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097cb58"
+},
+{
+"orig": "0097d5e8",
+"size": 40,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097d5e8"
+},
+{
+"orig": "0097e6b4",
+"size": 8,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e6b4"
+},
+{
+"orig": "0097f2e0",
+"size": 12,
+"unconstructed": 2,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097f2e0"
+},
+{
+"orig": "00948f48",
+"size": 512,
+"unconstructed": 1,
+"valdiff": 64,
+"name": "",
+"ours": "dat_00948f48"
+},
+{
+"orig": "00969984",
+"size": 64,
+"unconstructed": 1,
+"valdiff": 6,
+"name": "??_R0?AVCXTPDockingPaneLayout@@@8",
+"ours": "dat_00969984"
+},
+{
+"orig": "0093cbd8",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 5,
+"name": "??_R0?AV?$TItem@UTimeStamp@@@?$Association@VInstance@RBX@@@RBX@@@8",
+"ours": "dat_0093cbd8"
+},
+{
+"orig": "00943d78",
+"size": 304,
+"unconstructed": 1,
+"valdiff": 5,
+"name": "??_R0?AV?$PropDescriptor@VInstance@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std",
+"ours": "dat_00943d78"
+},
+{
+"orig": "00928714",
+"size": 92,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "??_R0?AV?$CComObjectNoLock@VCComClassFactory@ATL@@@ATL@@@8",
+"ours": "dat_00928714"
+},
+{
+"orig": "0092cd00",
+"size": 184,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "??_R0?AV?$sp_counted_impl_p@Udata_t@slot_base@detail@signals@boost@@@detail@boost@@@8",
+"ours": "dat_0092cd00"
+},
+{
+"orig": "0092f35c",
+"size": 112,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "??_R0?AVCClassTreeView@@@8",
+"ours": "dat_0092f35c"
+},
+{
+"orig": "0094672c",
+"size": 108,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "??_R0?AVTopMenuBar@RBX@@@8",
+"ours": "dat_0094672c"
+},
+{
+"orig": "0095a918",
+"size": 108,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "??_R0?AVHitTestFilter@RBX@@@8",
+"ours": "dat_0095a918"
+},
+{
+"orig": "0095c6c0",
+"size": 148,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "??_R0?AVGeometryService@RBX@@@8",
+"ours": "dat_0095c6c0"
+},
+{
+"orig": "009702f8",
+"size": 72,
+"unconstructed": 1,
+"valdiff": 4,
+"name": "",
+"ours": "?event_IncommingConnection@Server@Network@RBX@@2V?$SignalDesc@VServer@Network@RBX@@$$A6AXV?$basic_st"
+},
+{
+"orig": "0092c290",
+"size": 100,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "",
+"ours": "dat_0092c290"
+},
+{
+"orig": "0092e338",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "??_R0?AVCXTTreeBase@@@8",
+"ours": "dat_0092e338"
+},
+{
+"orig": "009330e8",
+"size": 216,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "??_R0?AVEventData@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V12@V32@@RBX@@@8",
+"ours": "dat_009330e8"
+},
+{
+"orig": "00934d00",
+"size": 104,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "??_R0?AVVertexAndPixelShader@G3D@@@8",
+"ours": "dat_00934d00"
+},
+{
+"orig": "009516f0",
+"size": 112,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "??_R0?AV?$EnumDesc@W4CameraType@Camera@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_009516f0"
+},
+{
+"orig": "0095bed8",
+"size": 288,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "??_R0?AV?$FactoryProduct@VFlagStandService@RBX@@VInstance@2@$1?sFlagStandService@2@3QBDB@RBX@@@8",
+"ours": "dat_0095bed8"
+},
+{
+"orig": "00962fd4",
+"size": 104,
+"unconstructed": 1,
+"valdiff": 3,
+"name": "??_R0?AVListener@Resource@Ogre@@@8",
+"ours": "dat_00962fd4"
+},
+{
+"orig": "0092e15c",
+"size": 84,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "??_R0?AVServiceProvider@RBX@@@8",
+"ours": "dat_0092e15c"
+},
+{
+"orig": "0094116c",
+"size": 128,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "??_R0?AVViewRbxGfx@ViewNew@RBX@@@8",
+"ours": "dat_0094116c"
+},
+{
+"orig": "0094cc18",
+"size": 280,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "??_R0?AV?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@@8",
+"ours": "dat_0094cc18"
+},
+{
+"orig": "00966694",
+"size": 76,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "??_R0?AVCXTPReportRecordItemEditOptions@@@8",
+"ours": "dat_00966694"
+},
+{
+"orig": "0096cbf4",
+"size": 20,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "??_B?1??getClipboardFormat@@YAIXZ@51",
+"ours": "??_B?1??getClipboardFormat@@YAIXZ@51"
+},
+{
+"orig": "009713c4",
+"size": 28,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "",
+"ours": ""
+},
+{
+"orig": "009794a0",
+"size": 72,
+"unconstructed": 1,
+"valdiff": 2,
+"name": "",
+"ours": "?event_ancestryChanged@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX"
+},
+{
+"orig": "0092b8f4",
+"size": 80,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AVGuiTarget@RBX@@@8",
+"ours": "dat_0092b8f4"
+},
+{
+"orig": "0092dcc0",
+"size": 144,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVSpecialShape@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boo",
+"ours": "dat_0092dcc0"
+},
+{
+"orig": "00942f44",
+"size": 60,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AVAggregateChunk@RenderBase@RBX@@@8",
+"ours": "dat_00942f44"
+},
+{
+"orig": "00946228",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AV?$Notifier@VStandardOut@RBX@@UStandardOutMessage@2@@RBX@@@8",
+"ours": "dat_00946228"
+},
+{
+"orig": "009496f4",
+"size": 60,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AVSky@RBX@@@8",
+"ours": "dat_009496f4"
+},
+{
+"orig": "00949c60",
+"size": 52,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "",
+"ours": "dat_00949c60"
+},
+{
+"orig": "0094d304",
+"size": 20,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "?sStockSound@@3PADA",
+"ours": "dat_0094d304"
+},
+{
+"orig": "00953dd0",
+"size": 136,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AV?$TSignalDesc@$$A6AX_N@Z@Reflection@RBX@@@8",
+"ours": "dat_00953dd0"
+},
+{
+"orig": "0095eec8",
+"size": 280,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXVBrickColor@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_0095eec8"
+},
+{
+"orig": "00961e64",
+"size": 76,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AVClumpStage@RBX@@@8",
+"ours": "dat_00961e64"
+},
+{
+"orig": "009625e4",
+"size": 120,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AVFilterCharacterOcclusion@RBX@@@8",
+"ours": "dat_009625e4"
+},
+{
+"orig": "00966ef0",
+"size": 80,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "??_R0?AV?$CArray@PAVCXTPReportRecord@@PAV1@@@@8",
+"ours": "dat_00966ef0"
+},
+{
+"orig": "0097dac8",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 1,
+"name": "",
+"ours": "dat_0097dac8"
+},
+{
+"orig": "00928e38",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@VPlayer@Network@RBX@@VInstance@3@$1?sPlayer@23@3PADA@RBX@@@8",
+"ours": "dat_00928e38"
+},
+{
+"orig": "009296b8",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX@@@8",
+"ours": "dat_009296b8"
+},
+{
+"orig": "00929788",
+"size": 188,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$Described@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDBV?$FactoryProduct@VAuthoringSett",
+"ours": "dat_00929788"
+},
+{
+"orig": "0092c1f8",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0092c1f8"
+},
+{
+"orig": "0092c368",
+"size": 80,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$CComCoClass@VCLuaFunction@@$1?CLSID_LuaFunction@@3U_GUID@@B@ATL@@@8",
+"ours": "dat_0092c368"
+},
+{
+"orig": "0092c4b0",
+"size": 56,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$CComContainedObject@VCLuaFunction@@@ATL@@@8",
+"ours": "dat_0092c4b0"
+},
+{
+"orig": "0092c8b0",
+"size": 280,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0092c8b0"
+},
+{
+"orig": "0092d0c8",
+"size": 232,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0092d0c8"
+},
+{
+"orig": "00931cd8",
+"size": 36,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCPublishAsPlaceDialog@@@8",
+"ours": "dat_00931cd8"
+},
+{
+"orig": "00932fb8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00932fb8"
+},
+{
+"orig": "00932fbc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00932fbc"
+},
+{
+"orig": "00932fc4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00932fc4"
+},
+{
+"orig": "0093340c",
+"size": 36,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVUserInputBase@RBX@@@8",
+"ours": "dat_0093340c"
+},
+{
+"orig": "009335f0",
+"size": 44,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVLuaObjectWriter@LDraw2Lua@RBX@@@8",
+"ours": "dat_009335f0"
+},
+{
+"orig": "00933670",
+"size": 64,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVLuaWriter@LDraw2Lua@RBX@@@8",
+"ours": "dat_00933670"
+},
+{
+"orig": "009336b0",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009336b0"
+},
+{
+"orig": "00934be8",
+"size": 46,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVWin32Window@G3D@@@8",
+"ours": "dat_00934be8"
+},
+{
+"orig": "00935650",
+"size": 432,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00935650"
+},
+{
+"orig": "00937844",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00937844"
+},
+{
+"orig": "00938218",
+"size": 464,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00938218"
+},
+{
+"orig": "009387c8",
+"size": 216,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009387c8"
+},
+{
+"orig": "00938bf8",
+"size": 116,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@VNetworkSettings@RBX@@VItem@GlobalSettings@2@$1?sNetworkSettings@2@",
+"ours": "dat_00938bf8"
+},
+{
+"orig": "00938fb8",
+"size": 120,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$TSignalDesc@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Refle",
+"ours": "dat_00938fb8"
+},
+{
+"orig": "009391d0",
+"size": 136,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVTSignalInstance@?$TSignalDesc@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@",
+"ours": "dat_009391d0"
+},
+{
+"orig": "00939530",
+"size": 136,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$SignalDesc@VClient@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@",
+"ours": "dat_00939530"
+},
+{
+"orig": "00939cb8",
+"size": 104,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVMessage@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost@@@",
+"ours": "dat_00939cb8"
+},
+{
+"orig": "0093a0c8",
+"size": 80,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$BoundFuncDesc@VServer@Network@RBX@@$$A6AXHH@Z$01@Reflection@RBX@@@8",
+"ours": "dat_0093a0c8"
+},
+{
+"orig": "0093a208",
+"size": 128,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$Described@VHint@RBX@@$1?sHint@2@3QBDBV?$FactoryProduct@VHint@RBX@@VMessage@2@$1?sHint@2@3Q",
+"ours": "dat_0093a208"
+},
+{
+"orig": "0093aaf8",
+"size": 48,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVMarkerItem@Replicator@Network@RBX@@@8",
+"ours": "dat_0093aaf8"
+},
+{
+"orig": "0093ad30",
+"size": 84,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_p@VMarkerItem@Replicator@Network@RBX@@@detail@boost@@@8",
+"ours": "dat_0093ad30"
+},
+{
+"orig": "0093b378",
+"size": 280,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0093b378"
+},
+{
+"orig": "0093bb30",
+"size": 240,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0093bb30"
+},
+{
+"orig": "0093bc80",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@@8",
+"ours": "dat_0093bc80"
+},
+{
+"orig": "0093bd40",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@VWeld@RBX@@VJointInstance@2@$1?sWeld@2@3QBDB@RBX@@@8",
+"ours": "dat_0093bd40"
+},
+{
+"orig": "0093be00",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@VGlue@RBX@@VJointInstance@2@$1?sGlue@2@3QBDB@RBX@@@8",
+"ours": "dat_0093be00"
+},
+{
+"orig": "0093bec0",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@@8",
+"ours": "dat_0093bec0"
+},
+{
+"orig": "0093c26c",
+"size": 60,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$FuncDesc@VPeer@Network@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0093c26c"
+},
+{
+"orig": "009413cc",
+"size": 40,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVLevel@Mesh@RenderBase@RBX@@@8",
+"ours": "dat_009413cc"
+},
+{
+"orig": "00941d10",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$Listener@VPartInstance@RBX@@UCanAggregateChanged@2@@RBX@@@8",
+"ours": "dat_00941d10"
+},
+{
+"orig": "00942dcc",
+"size": 48,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00942dcc"
+},
+{
+"orig": "009432dc",
+"size": 60,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$SignalDescImpl@$01$$A6AXMM@Z@Reflection@RBX@@@8",
+"ours": "dat_009432dc"
+},
+{
+"orig": "00943480",
+"size": 128,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$signal@$$A6AXMM@ZU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXMM@ZV?$allocator",
+"ours": "dat_00943480"
+},
+{
+"orig": "00943998",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$SignalDescImpl@$00$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@Z@Reflection@RBX@@@8",
+"ours": "dat_00943998"
+},
+{
+"orig": "00943bb8",
+"size": 200,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$signal@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZU?$last_value@X@boost@@HU?$less@H@std",
+"ours": "dat_00943bb8"
+},
+{
+"orig": "00943d40",
+"size": 56,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$FuncDesc@VInstance@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_00943d40"
+},
+{
+"orig": "00945e08",
+"size": 104,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$DescribedNonCreatable@VServiceProvider@RBX@@VInstance@2@$1?sServiceProvider@2@3QBDB@RBX@@@",
+"ours": "dat_00945e08"
+},
+{
+"orig": "00946424",
+"size": 56,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$holder@VCoordinateFrame@G3D@@@any@boost@@@8",
+"ours": "dat_00946424"
+},
+{
+"orig": "009487e8",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009487e8"
+},
+{
+"orig": "009497c4",
+"size": 76,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$holder@VFunctionRef@Lua@RBX@@@any@boost@@@8",
+"ours": "dat_009497c4"
+},
+{
+"orig": "00949810",
+"size": 100,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_p@Ubasic_connection@detail@signals@boost@@@detail@boost@@@8",
+"ours": "dat_00949810"
+},
+{
+"orig": "0094aad8",
+"size": 72,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$EnumDesc@W4FormFactor@PartInstance@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0094aad8"
+},
+{
+"orig": "0094ab8c",
+"size": 60,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$FuncDesc@VPartInstance@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0094ab8c"
+},
+{
+"orig": "0094abc8",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@RBX@@@8",
+"ours": "dat_0094abc8"
+},
+{
+"orig": "0094b7c8",
+"size": 120,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$bind_t@MV?$cmf0@MVWorld@RBX@@@_mfi@boost@@V?$list1@V?$value@PBVWorld@RBX@@@_bi@boost@@@_bi",
+"ours": "dat_0094b7c8"
+},
+{
+"orig": "0094ba80",
+"size": 128,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$bind_t@NV?$cmf0@NVWorkspace@RBX@@@_mfi@boost@@V?$list1@V?$value@PBVWorkspace@RBX@@@_bi@boo",
+"ours": "dat_0094ba80"
+},
+{
+"orig": "0094d22c",
+"size": 32,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVHat@RBX@@@8",
+"ours": "dat_0094d22c"
+},
+{
+"orig": "0094d978",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVGetSet@?$TypedPropertyDescriptor@W4ReverbType@Soundscape@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0094d978"
+},
+{
+"orig": "0094d9d8",
+"size": 168,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$GetSetImpl@P8SoundChannel@Soundscape@RBX@@BE?AVSoundId@23@XZP8123@AEXV423@@Z@?$PropDescrip",
+"ours": "dat_0094d9d8"
+},
+{
+"orig": "0094da80",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVGetSet@?$TypedPropertyDescriptor@VSoundId@Soundscape@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0094da80"
+},
+{
+"orig": "0094dad8",
+"size": 140,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$GetSetImpl@P8SoundChannel@Soundscape@RBX@@BEHXZP8123@AEXH@Z@?$PropDescriptor@VSoundChannel",
+"ours": "dat_0094dad8"
+},
+{
+"orig": "009542b0",
+"size": 240,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009542b0"
+},
+{
+"orig": "009543a0",
+"size": 140,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$PropDescriptor@VMessage@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@",
+"ours": "dat_009543a0"
+},
+{
+"orig": "00954694",
+"size": 60,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$FuncDesc@VLighting@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_00954694"
+},
+{
+"orig": "00954980",
+"size": 88,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$BoundFuncDesc@VLighting@RBX@@$$A6A?AVVector3@G3D@@XZ$0A@@Reflection@RBX@@@8",
+"ours": "dat_00954980"
+},
+{
+"orig": "00954cb8",
+"size": 168,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$GetSetImpl@P8JointInstance@RBX@@BEABVCoordinateFrame@G3D@@XZP812@AEXABV34@@Z@?$PropDescrip",
+"ours": "dat_00954cb8"
+},
+{
+"orig": "00955a00",
+"size": 24,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVBlock@RBX@@@8",
+"ours": "dat_00955a00"
+},
+{
+"orig": "009562e0",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$SurfaceGetSet@$0A@W4SurfaceType@RBX@@P8Surface@2@BE?AW412@XZP832@AEXW412@@Z@RBX@@@8",
+"ours": "dat_009562e0"
+},
+{
+"orig": "0095aa18",
+"size": 132,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAV?$FilteredSelection@VInstance@RBX@@@RBX@@VDeleter@?$Creatable@VInsta",
+"ours": "dat_0095aa18"
+},
+{
+"orig": "0095b288",
+"size": 64,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVGenericSlotWrapper@Reflection@RBX@@@8",
+"ours": "dat_0095b288"
+},
+{
+"orig": "0095b318",
+"size": 72,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_p@VThreadRef@Lua@RBX@@@detail@boost@@@8",
+"ours": "dat_0095b318"
+},
+{
+"orig": "0095c8d8",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX@@@8",
+"ours": "dat_0095c8d8"
+},
+{
+"orig": "0095d298",
+"size": 96,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$DescribedCreatable@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX@@@8",
+"ours": "dat_0095d298"
+},
+{
+"orig": "0095f548",
+"size": 136,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAV?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@VDeleter@?$Creatable@VInsta",
+"ours": "dat_0095f548"
+},
+{
+"orig": "0095f800",
+"size": 136,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCreator@?$FactoryProduct@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@VInstance@2",
+"ours": "dat_0095f800"
+},
+{
+"orig": "0095f888",
+"size": 128,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$FactoryProduct@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@VInstance@2@$1?sVec",
+"ours": "dat_0095f888"
+},
+{
+"orig": "0095fc60",
+"size": 144,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAV?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@VDeleter@?$Crea",
+"ours": "dat_0095fc60"
+},
+{
+"orig": "00960030",
+"size": 216,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00960030"
+},
+{
+"orig": "00960980",
+"size": 136,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$DescribedCreatable@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@VInstance@2@$1?",
+"ours": "dat_00960980"
+},
+{
+"orig": "00961098",
+"size": 72,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@@8",
+"ours": "dat_00961098"
+},
+{
+"orig": "00961800",
+"size": 40,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVSeat@RBX@@@8",
+"ours": "dat_00961800"
+},
+{
+"orig": "00961cf8",
+"size": 52,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVClimbing@HUMAN@RBX@@@8",
+"ours": "dat_00961cf8"
+},
+{
+"orig": "00962810",
+"size": 40,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVFallingDown@HUMAN@RBX@@@8",
+"ours": "dat_00962810"
+},
+{
+"orig": "00962e48",
+"size": 64,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVRenderable@Ogre@@@8",
+"ours": "dat_00962e48"
+},
+{
+"orig": "00962edc",
+"size": 32,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVVisualEngine@Ogre@@@8",
+"ours": "dat_00962edc"
+},
+{
+"orig": "00962f40",
+"size": 40,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVException@Ogre@@@8",
+"ours": "dat_00962f40"
+},
+{
+"orig": "00965d5c",
+"size": 32,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00965d5c"
+},
+{
+"orig": "00966578",
+"size": 28,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00966578"
+},
+{
+"orig": "00966c20",
+"size": 112,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AV?$CArray@V?$CXTPSmartPtrInternalT@VCXTPReportRow@@@@ABV1@@@@8",
+"ours": "dat_00966c20"
+},
+{
+"orig": "00967690",
+"size": 48,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCXTPCustomizeCommandsPage@@@8",
+"ours": "dat_00967690"
+},
+{
+"orig": "00967a30",
+"size": 40,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCXTPDrawHelpers@@@8",
+"ours": "dat_00967a30"
+},
+{
+"orig": "0096bc40",
+"size": 44,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_R0?AVCXTPDialogBar@@@8",
+"ours": "dat_0096bc40"
+},
+{
+"orig": "0096c268",
+"size": 36,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "?_pAtlModule@ATL@@3PAVCAtlModule@1@A",
+"ours": "?_pAtlModule@ATL@@3PAVCAtlModule@1@A"
+},
+{
+"orig": "0096c2ac",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c2ac"
+},
+{
+"orig": "0096c31c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c31c"
+},
+{
+"orig": "0096c320",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c320"
+},
+{
+"orig": "0096c324",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c324"
+},
+{
+"orig": "0096c328",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c328"
+},
+{
+"orig": "0096c32c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c32c"
+},
+{
+"orig": "0096c344",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c344"
+},
+{
+"orig": "0096c354",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c354"
+},
+{
+"orig": "0096c358",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c358"
+},
+{
+"orig": "0096c35c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c35c"
+},
+{
+"orig": "0096c360",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c360"
+},
+{
+"orig": "0096c364",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c364"
+},
+{
+"orig": "0096c368",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c368"
+},
+{
+"orig": "0096c36c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c36c"
+},
+{
+"orig": "0096c388",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c388"
+},
+{
+"orig": "0096c38c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c38c"
+},
+{
+"orig": "0096c390",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c390"
+},
+{
+"orig": "0096c5f4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c5f4"
+},
+{
+"orig": "0096c864",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c864"
+},
+{
+"orig": "0096c92c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c92c"
+},
+{
+"orig": "0096c9f4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096c9f4"
+},
+{
+"orig": "0096cabc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cabc"
+},
+{
+"orig": "0096cbe0",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_B?1???$doGetClassIndex@VPlayers@Network@RBX@@@ServiceProvider@RBX@@SAIXZ@51",
+"ours": "dat_0096cbe0"
+},
+{
+"orig": "0096cc08",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc08"
+},
+{
+"orig": "0096cc0c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc0c"
+},
+{
+"orig": "0096cc34",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc34"
+},
+{
+"orig": "0096cc38",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc38"
+},
+{
+"orig": "0096cc3c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc3c"
+},
+{
+"orig": "0096cc40",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cc40"
+},
+{
+"orig": "0096cef0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cef0"
+},
+{
+"orig": "0096cef4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cef4"
+},
+{
+"orig": "0096cef8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cef8"
+},
+{
+"orig": "0096cfc4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096cfc4"
+},
+{
+"orig": "0096d08c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "?name@?1???$doDeclare@$1?sDecal@RBX@@3PADA@Name@RBX@@CAABV12@XZ@4ABV12@B",
+"ours": "dat_0096d08c"
+},
+{
+"orig": "0096d090",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "?$S2@?1???$doDeclare@$1?sDecal@RBX@@3PADA@Name@RBX@@CAABV12@XZ@4IA",
+"ours": "dat_0096d090"
+},
+{
+"orig": "0096d094",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "?name@?1???$doDeclare@$1?sTexture@RBX@@3PADA@Name@RBX@@CAABV12@XZ@4ABV12@B",
+"ours": "dat_0096d094"
+},
+{
+"orig": "0096d098",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "?$S3@?1???$doDeclare@$1?sTexture@RBX@@3PADA@Name@RBX@@CAABV12@XZ@4IA",
+"ours": "dat_0096d098"
+},
+{
+"orig": "0096d09c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d09c"
+},
+{
+"orig": "0096d0d4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0d4"
+},
+{
+"orig": "0096d0d8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0d8"
+},
+{
+"orig": "0096d0dc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0dc"
+},
+{
+"orig": "0096d0e0",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0e0"
+},
+{
+"orig": "0096d0f0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0f0"
+},
+{
+"orig": "0096d0f4",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d0f4"
+},
+{
+"orig": "0096d100",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d100"
+},
+{
+"orig": "0096d10c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d10c"
+},
+{
+"orig": "0096d110",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d110"
+},
+{
+"orig": "0096d11c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d11c"
+},
+{
+"orig": "0096d120",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d120"
+},
+{
+"orig": "0096d12c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d12c"
+},
+{
+"orig": "0096d154",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d154"
+},
+{
+"orig": "0096d1cc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d1cc"
+},
+{
+"orig": "0096d510",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d510"
+},
+{
+"orig": "0096d6e0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d6e0"
+},
+{
+"orig": "0096d7d0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d7d0"
+},
+{
+"orig": "0096d8c0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d8c0"
+},
+{
+"orig": "0096d9b0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096d9b0"
+},
+{
+"orig": "0096daa0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096daa0"
+},
+{
+"orig": "0096db90",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096db90"
+},
+{
+"orig": "0096db94",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096db94"
+},
+{
+"orig": "0096db98",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096db98"
+},
+{
+"orig": "0096db9c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096db9c"
+},
+{
+"orig": "0096dba0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dba0"
+},
+{
+"orig": "0096dba4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dba4"
+},
+{
+"orig": "0096dba8",
+"size": 9,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dba8"
+},
+{
+"orig": "0096dd14",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dd14"
+},
+{
+"orig": "0096dd30",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dd30"
+},
+{
+"orig": "0096dd64",
+"size": 24,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "??_B?1???$doGetClassIndex@VVisit@RBX@@@ServiceProvider@RBX@@SAIXZ@51",
+"ours": "dat_0096dd64"
+},
+{
+"orig": "0096dd7c",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096dd7c"
+},
+{
+"orig": "0096de78",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096de78"
+},
+{
+"orig": "0096de7c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096de7c"
+},
+{
+"orig": "0096de84",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096de84"
+},
+{
+"orig": "0096de90",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096de90"
+},
+{
+"orig": "0096de98",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096de98"
+},
+{
+"orig": "0096df88",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096df88"
+},
+{
+"orig": "0096efe1",
+"size": 19,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096efe1"
+},
+{
+"orig": "0096fb00",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb00"
+},
+{
+"orig": "0096fb04",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb04"
+},
+{
+"orig": "0096fb08",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb08"
+},
+{
+"orig": "0096fb0c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb0c"
+},
+{
+"orig": "0096fb10",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb10"
+},
+{
+"orig": "0096fb14",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb14"
+},
+{
+"orig": "0096fb18",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb18"
+},
+{
+"orig": "0096fb1c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb1c"
+},
+{
+"orig": "0096fb20",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb20"
+},
+{
+"orig": "0096fb38",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb38"
+},
+{
+"orig": "0096fb3c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb3c"
+},
+{
+"orig": "0096fb40",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fb40"
+},
+{
+"orig": "0096fbb4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbb4"
+},
+{
+"orig": "0096fbb8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbb8"
+},
+{
+"orig": "0096fbbc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbbc"
+},
+{
+"orig": "0096fbc0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbc0"
+},
+{
+"orig": "0096fbd0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0096fbd0"
+},
+{
+"orig": "00970190",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970190"
+},
+{
+"orig": "00970258",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970258"
+},
+{
+"orig": "0097025c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097025c"
+},
+{
+"orig": "00970260",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970260"
+},
+{
+"orig": "00970264",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970264"
+},
+{
+"orig": "00970268",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970268"
+},
+{
+"orig": "00970284",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970284"
+},
+{
+"orig": "00970288",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970288"
+},
+{
+"orig": "0097028c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097028c"
+},
+{
+"orig": "009705ec",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009705ec"
+},
+{
+"orig": "00970864",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970864"
+},
+{
+"orig": "00970d00",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970d00"
+},
+{
+"orig": "00970d04",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970d04"
+},
+{
+"orig": "00970d0c",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970d0c"
+},
+{
+"orig": "00970d14",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970d14"
+},
+{
+"orig": "00970d1c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00970d1c"
+},
+{
+"orig": "00971110",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971110"
+},
+{
+"orig": "00971200",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971200"
+},
+{
+"orig": "00971204",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971204"
+},
+{
+"orig": "00971208",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971208"
+},
+{
+"orig": "0097122c",
+"size": 28,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973e40"
+},
+{
+"orig": "00971338",
+"size": 24,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009761d4"
+},
+{
+"orig": "00971418",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971418"
+},
+{
+"orig": "0097141c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097141c"
+},
+{
+"orig": "00971420",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971420"
+},
+{
+"orig": "00971424",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971424"
+},
+{
+"orig": "00971428",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971428"
+},
+{
+"orig": "0097142c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097142c"
+},
+{
+"orig": "00971430",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971430"
+},
+{
+"orig": "00971434",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971434"
+},
+{
+"orig": "00971438",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971438"
+},
+{
+"orig": "0097143c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097143c"
+},
+{
+"orig": "00971440",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971440"
+},
+{
+"orig": "00971444",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971444"
+},
+{
+"orig": "00971448",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971448"
+},
+{
+"orig": "0097144c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097144c"
+},
+{
+"orig": "00971450",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971450"
+},
+{
+"orig": "00971454",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971454"
+},
+{
+"orig": "00971470",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971470"
+},
+{
+"orig": "00971474",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971474"
+},
+{
+"orig": "00971478",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971478"
+},
+{
+"orig": "0097147c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097147c"
+},
+{
+"orig": "00971480",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971480"
+},
+{
+"orig": "00971484",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971484"
+},
+{
+"orig": "00971488",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971488"
+},
+{
+"orig": "0097148c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097148c"
+},
+{
+"orig": "0097155c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097155c"
+},
+{
+"orig": "00971560",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971560"
+},
+{
+"orig": "00971564",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971564"
+},
+{
+"orig": "00971568",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971568"
+},
+{
+"orig": "0097156c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097156c"
+},
+{
+"orig": "00971570",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971570"
+},
+{
+"orig": "00971574",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971574"
+},
+{
+"orig": "00971578",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971578"
+},
+{
+"orig": "00971640",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00971640"
+},
+{
+"orig": "0097270c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097270c"
+},
+{
+"orig": "00972710",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00972710"
+},
+{
+"orig": "00972714",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00972714"
+},
+{
+"orig": "00972720",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00972720"
+},
+{
+"orig": "009728e8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009728e8"
+},
+{
+"orig": "00973505",
+"size": 7,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973505"
+},
+{
+"orig": "0097350c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097350c"
+},
+{
+"orig": "00973510",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973510"
+},
+{
+"orig": "00973514",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973514"
+},
+{
+"orig": "009735a8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009735a8"
+},
+{
+"orig": "009735b0",
+"size": 36,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009735b0"
+},
+{
+"orig": "009738b8",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009738b8"
+},
+{
+"orig": "009739d0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "_nullName",
+"ours": "?g_009739d0@@3PBVName@RBX@@B"
+},
+{
+"orig": "00973af0",
+"size": 16,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00973af0"
+},
+{
+"orig": "009742c8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009742c8"
+},
+{
+"orig": "009743b8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009743b8"
+},
+{
+"orig": "009744a8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009744a8"
+},
+{
+"orig": "009744ac",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009744ac"
+},
+{
+"orig": "009744b0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "_g_009744b0"
+},
+{
+"orig": "009744b4",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009744b4"
+},
+{
+"orig": "009745f4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009745f4"
+},
+{
+"orig": "00974ad0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974ad0"
+},
+{
+"orig": "00974b00",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974b00"
+},
+{
+"orig": "00974b68",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974b68"
+},
+{
+"orig": "00974c6c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00974c6c"
+},
+{
+"orig": "00974c80",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "?$S15@?1???$singleton@VBrickColor@RBX@@@Type@Reflection@RBX@@SAABV123@XZ@4IA",
+"ours": "dat_00974c80"
+},
+{
+"orig": "009751e4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009751e4"
+},
+{
+"orig": "009751e8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009751e8"
+},
+{
+"orig": "009751ec",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009751ec"
+},
+{
+"orig": "00975204",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975204"
+},
+{
+"orig": "00975228",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975228"
+},
+{
+"orig": "0097522c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097522c"
+},
+{
+"orig": "00975230",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975230"
+},
+{
+"orig": "00975390",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975390"
+},
+{
+"orig": "00975394",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975394"
+},
+{
+"orig": "00975398",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975398"
+},
+{
+"orig": "009753b8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009753b8"
+},
+{
+"orig": "009753cc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009753cc"
+},
+{
+"orig": "009753d0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009753d0"
+},
+{
+"orig": "009753d4",
+"size": 5,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009753d4"
+},
+{
+"orig": "00975728",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00975728"
+},
+{
+"orig": "00976164",
+"size": 52,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009761d4"
+},
+{
+"orig": "00976488",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976488"
+},
+{
+"orig": "0097648c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097648c"
+},
+{
+"orig": "00976578",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976578"
+},
+{
+"orig": "00976640",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976640"
+},
+{
+"orig": "009767fc",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009767fc"
+},
+{
+"orig": "00976a68",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976a68"
+},
+{
+"orig": "00976a70",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976a70"
+},
+{
+"orig": "00976fc0",
+"size": 9,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00976fc0"
+},
+{
+"orig": "00977610",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977610"
+},
+{
+"orig": "00977734",
+"size": 28,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "?event_FallingDown@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A"
+},
+{
+"orig": "0097777c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097777c"
+},
+{
+"orig": "00977780",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977780"
+},
+{
+"orig": "00977784",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00977784"
+},
+{
+"orig": "009777d4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009777d4"
+},
+{
+"orig": "009777e4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009777e4"
+},
+{
+"orig": "009777fc",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009777fc"
+},
+{
+"orig": "009778f8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009778f8"
+},
+{
+"orig": "009779c0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009779c0"
+},
+{
+"orig": "009780c8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009780c8"
+},
+{
+"orig": "009787d0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009787d0"
+},
+{
+"orig": "00978964",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978964"
+},
+{
+"orig": "00978968",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978968"
+},
+{
+"orig": "0097896c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097896c"
+},
+{
+"orig": "00978970",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978970"
+},
+{
+"orig": "00978974",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978974"
+},
+{
+"orig": "00978978",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978978"
+},
+{
+"orig": "0097897c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097897c"
+},
+{
+"orig": "00978980",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978980"
+},
+{
+"orig": "00978984",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978984"
+},
+{
+"orig": "00978988",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978988"
+},
+{
+"orig": "0097898c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097898c"
+},
+{
+"orig": "00978990",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978990"
+},
+{
+"orig": "00978994",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978994"
+},
+{
+"orig": "00978a64",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978a64"
+},
+{
+"orig": "00978a68",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978a68"
+},
+{
+"orig": "00978a6c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978a6c"
+},
+{
+"orig": "00978b30",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978b30"
+},
+{
+"orig": "00978bf8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978bf8"
+},
+{
+"orig": "00978cc0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978cc0"
+},
+{
+"orig": "00978d88",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978d88"
+},
+{
+"orig": "00978e50",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978e50"
+},
+{
+"orig": "00978f18",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978f18"
+},
+{
+"orig": "00978fe0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00978fe0"
+},
+{
+"orig": "009790a8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009790a8"
+},
+{
+"orig": "009793c8",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009793c8"
+},
+{
+"orig": "009797c8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_009797c8"
+},
+{
+"orig": "00979978",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979978"
+},
+{
+"orig": "00979a68",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979a68"
+},
+{
+"orig": "00979a6c",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979a6c"
+},
+{
+"orig": "00979cb4",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_00979cb4"
+},
+{
+"orig": "0097a668",
+"size": 28,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "_desc_Text",
+"ours": "dat_0097a88c"
+},
+{
+"orig": "0097a880",
+"size": 12,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097a880"
+},
+{
+"orig": "0097b028",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b028"
+},
+{
+"orig": "0097b118",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b118"
+},
+{
+"orig": "0097b11c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b11c"
+},
+{
+"orig": "0097b120",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "_g_0097b120"
+},
+{
+"orig": "0097b570",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b570"
+},
+{
+"orig": "0097b574",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b574"
+},
+{
+"orig": "0097b988",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097b988"
+},
+{
+"orig": "0097ba08",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ba08"
+},
+{
+"orig": "0097bad0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bad0"
+},
+{
+"orig": "0097bbc0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bbc0"
+},
+{
+"orig": "0097bcb0",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bcb0"
+},
+{
+"orig": "0097bda0",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bda0"
+},
+{
+"orig": "0097bda4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bda4"
+},
+{
+"orig": "0097bda8",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "_g_0097bda8"
+},
+{
+"orig": "0097bdac",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bdac"
+},
+{
+"orig": "0097bf20",
+"size": 28,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bf80"
+},
+{
+"orig": "0097bf58",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097bf58"
+},
+{
+"orig": "0097e058",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e058"
+},
+{
+"orig": "0097e0f4",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e0f4"
+},
+{
+"orig": "0097e16c",
+"size": 8,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e16c"
+},
+{
+"orig": "0097e614",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e614"
+},
+{
+"orig": "0097e914",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e914"
+},
+{
+"orig": "0097e92c",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097e92c"
+},
+{
+"orig": "0097ea84",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097ea84"
+},
+{
+"orig": "0097edac",
+"size": 4,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097edac"
+},
+{
+"orig": "0097edcb",
+"size": 5,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097edcb"
+},
+{
+"orig": "0097f220",
+"size": 24,
+"unconstructed": 1,
+"valdiff": 0,
+"name": "",
+"ours": "dat_0097f220"
+},
+{
+"orig": "0095af74",
+"size": 484,
+"unconstructed": 0,
+"valdiff": 23,
+"name": "",
+"ours": "dat_0095af74"
+},
+{
+"orig": "0097b7e0",
+"size": 56,
+"unconstructed": 0,
+"valdiff": 14,
+"name": "_prop_BackendToolState",
+"ours": "_prop_BackendToolState"
+},
+{
+"orig": "00965cc0",
+"size": 56,
+"unconstructed": 0,
+"valdiff": 9,
+"name": "___security_cookie",
+"ours": "dat_00965cc0"
+},
+{
+"orig": "0097a208",
+"size": 64,
+"unconstructed": 0,
+"valdiff": 8,
+"name": "",
+"ours": "?creator@?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@0VCreator@12@B"
+},
+{
+"orig": "0097d4c4",
+"size": 56,
+"unconstructed": 0,
+"valdiff": 8,
+"name": "?desc_ValueChanged@?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$V",
+"ours": "dat_0097d45c"
+},
+{
+"orig": "0097d218",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 7,
+"name": "?desc_ValueChanged@?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$Value@_N$1?sBoolValue@R",
+"ours": "dat_0097d45c"
+},
+{
+"orig": "0097d2ec",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 7,
+"name": "",
+"ours": "dat_0097d45c"
+},
+{
+"orig": "0097d428",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 7,
+"name": "?desc_ValueChanged@?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringV",
+"ours": "dat_0097d45c"
+},
+{
+"orig": "0097d45c",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 7,
+"name": "",
+"ours": "dat_0097d45c"
+},
+{
+"orig": "0097d490",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 7,
+"name": "?desc_ValueChanged@?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$Value@N$1?sDoubleValue",
+"ours": "dat_0097d45c"
+},
+{
+"orig": "00931788",
+"size": 116,
+"unconstructed": 0,
+"valdiff": 6,
+"name": "??_R0?AV?$EnumPropDescriptor@VCRenderSettings@@W4AASamples@1@@Reflection@RBX@@@8",
+"ours": "dat_00931788"
+},
+{
+"orig": "0097b818",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 6,
+"name": "",
+"ours": "?event_Activated@RBX@@3V?$SignalDesc@VTool@RBX@@$$A6AXXZ@Reflection@1@A"
+},
+{
+"orig": "0092dd7c",
+"size": 116,
+"unconstructed": 0,
+"valdiff": 5,
+"name": "",
+"ours": "dat_0092dd7c"
+},
+{
+"orig": "009429c4",
+"size": 96,
+"unconstructed": 0,
+"valdiff": 5,
+"name": "??_R0?AVWrongSymbol@TextInput@G3D@@@8",
+"ours": "dat_009429c4"
+},
+{
+"orig": "0092e668",
+"size": 312,
+"unconstructed": 0,
+"valdiff": 3,
+"name": "??_R0?AV?$sp_counted_impl_p@VBinder@CLuaHtmlView@@@detail@boost@@@8",
+"ours": "dat_0092e668"
+},
+{
+"orig": "0092ed04",
+"size": 72,
+"unconstructed": 0,
+"valdiff": 3,
+"name": "??_R0?AVCXTPCommandBars@@@8",
+"ours": "dat_0092ed04"
+},
+{
+"orig": "00935348",
+"size": 164,
+"unconstructed": 0,
+"valdiff": 3,
+"name": "??_R0?AVGetSet@?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_00935348"
+},
+{
+"orig": "00966158",
+"size": 44,
+"unconstructed": 0,
+"valdiff": 3,
+"name": "??_R0?AVCXTPPaintManager@@@8",
+"ours": "dat_00966158"
+},
+{
+"orig": "009663ac",
+"size": 64,
+"unconstructed": 0,
+"valdiff": 3,
+"name": "??_R0?AVCXTPImageManagerIcon@@@8",
+"ours": "dat_009663ac"
+},
+{
+"orig": "009289f4",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVCView@@@8",
+"ours": "dat_009289f4"
+},
+{
+"orig": "00929498",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVGetSet@?$TypedPropertyDescriptor@_N@Reflection@RBX@@@8",
+"ours": "dat_00929498"
+},
+{
+"orig": "0092cc58",
+"size": 168,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AV?$sp_counted_impl_p@VGenericSlotWrapper@Reflection@RBX@@@detail@boost@@@8",
+"ours": "dat_0092cc58"
+},
+{
+"orig": "0092eeb8",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AV?$CXTPFrameWndBase@VCMDIFrameWnd@@@@@8",
+"ours": "dat_0092eeb8"
+},
+{
+"orig": "00932fd0",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVCFont@@@8",
+"ours": "dat_00932fd0"
+},
+{
+"orig": "00934c16",
+"size": 10,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "",
+"ours": "?valid@TextureFormat@G3D@@2_NA"
+},
+{
+"orig": "00941418",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVMesh@RenderBase@RBX@@@8",
+"ours": "dat_00941418"
+},
+{
+"orig": "00942d88",
+"size": 68,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVLineSegment@G3D@@@8",
+"ours": "dat_00942d88"
+},
+{
+"orig": "009448a8",
+"size": 104,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AV?$basic_ifstream@DU?$char_traits@D@std@@@std@@@8",
+"ours": "dat_009448a8"
+},
+{
+"orig": "00953d04",
+"size": 120,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AV?$Listener@VRunService@RBX@@VStepped@2@@RBX@@@8",
+"ours": "dat_00953d04"
+},
+{
+"orig": "0095e510",
+"size": 272,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXVVector3@G3D@@@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_0095e510"
+},
+{
+"orig": "0095eba0",
+"size": 272,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXVColor3@G3D@@@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_0095eba0"
+},
+{
+"orig": "009661d0",
+"size": 40,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVCRgn@@@8",
+"ours": "dat_009661d0"
+},
+{
+"orig": "00967764",
+"size": 44,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_R0?AVCXTPOriginalControls@@@8",
+"ours": "dat_00967764"
+},
+{
+"orig": "0096cbd0",
+"size": 12,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "??_B?1??GetConnMap@CBrowserViewExternal@@SAPBU_ATL_CONNMAP_ENTRY@ATL@@PAH@Z@51",
+"ours": "dat_0096cbd0"
+},
+{
+"orig": "009748cc",
+"size": 56,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "",
+"ours": "?creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@"
+},
+{
+"orig": "00979cbc",
+"size": 56,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "",
+"ours": "?prop_ServerRequestHigh@Player@Network@RBX@@2V?$BoundProp@VVector2int16@G3D@@$00@Reflection@3@A"
+},
+{
+"orig": "0097bf80",
+"size": 84,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "",
+"ours": "dat_0097bf80"
+},
+{
+"orig": "0097e030",
+"size": 16,
+"unconstructed": 0,
+"valdiff": 2,
+"name": "",
+"ours": "?m_pMenuBarClass@CXTPCommandBars@@1PAUCRuntimeClass@@A"
+},
+{
+"orig": "009281e0",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCWorkspace@@@8",
+"ours": "dat_009281e0"
+},
+{
+"orig": "009282bc",
+"size": 28,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AUIUnknown@@@8",
+"ours": "dat_009282bc"
+},
+{
+"orig": "009285c4",
+"size": 64,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVlength_error@std@@@8",
+"ours": "dat_009285c4"
+},
+{
+"orig": "00928770",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVActiveDocView@@@8",
+"ours": "dat_00928770"
+},
+{
+"orig": "00928978",
+"size": 84,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$IObjectSafetyRobloxImpl@VCApp@@$00@@@8",
+"ours": "dat_00928978"
+},
+{
+"orig": "0092ada8",
+"size": 56,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCScrollView@@@8",
+"ours": "dat_0092ada8"
+},
+{
+"orig": "0092aec8",
+"size": 124,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$_ICPLocator@$1?_GUID_dd754d30_321a_45a2_a40c_75783afabfab@@3U__s_GUID@@B@ATL@@@8",
+"ours": "dat_0092aec8"
+},
+{
+"orig": "0092b000",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$ISupportErrorInfoImpl@$1?IID_IBrowserViewExternal@@3U_GUID@@B@ATL@@@8",
+"ours": "dat_0092b000"
+},
+{
+"orig": "0092b190",
+"size": 128,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$CComContainedObject@VCBrowserViewExternal@@@ATL@@@8",
+"ours": "dat_0092b190"
+},
+{
+"orig": "0092bee8",
+"size": 16,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0N@8",
+"ours": "??_R0N@8"
+},
+{
+"orig": "0092caec",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCMessageMap@ATL@@@8",
+"ours": "dat_0092caec"
+},
+{
+"orig": "0092e120",
+"size": 60,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPReportView@@@8",
+"ours": "dat_0092e120"
+},
+{
+"orig": "0092e284",
+"size": 96,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Listener@VInstance@RBX@@UChildRemoved@2@@RBX@@@8",
+"ours": "dat_0092e284"
+},
+{
+"orig": "0092edcc",
+"size": 60,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPAccessible@@@8",
+"ours": "dat_0092edcc"
+},
+{
+"orig": "0092ef2c",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPMDIFrameWnd@@@8",
+"ours": "dat_0092ef2c"
+},
+{
+"orig": "0092f614",
+"size": 44,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPPropertyGridItemBool@@@8",
+"ours": "dat_0092f614"
+},
+{
+"orig": "0092f700",
+"size": 128,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescriptor@VColor3@G3D@@@Re",
+"ours": "dat_0092f700"
+},
+{
+"orig": "0092fb94",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$ContentItem@VTextureId@RBX@@@@@8",
+"ours": "dat_0092fb94"
+},
+{
+"orig": "0092fdb0",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVTextureItem@@@8",
+"ours": "dat_0092fdb0"
+},
+{
+"orig": "0092fdd0",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$TypedPropertyDescriptor@VSoundId@Soundscape@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0092fdd0"
+},
+{
+"orig": "0092ff20",
+"size": 80,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0092ff20"
+},
+{
+"orig": "00931258",
+"size": 40,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVType@Reflection@RBX@@@8",
+"ours": "dat_00931258"
+},
+{
+"orig": "00931280",
+"size": 80,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumDesc@W4GraphicsMode@CRenderSettings@@@Reflection@RBX@@@8",
+"ours": "dat_00931280"
+},
+{
+"orig": "009312d0",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumDesc@W4FrameRateManagerMode@CRenderSettings@@@Reflection@RBX@@@8",
+"ours": "dat_009312d0"
+},
+{
+"orig": "00931578",
+"size": 72,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$PropDescriptor@VCRenderSettings@@M@Reflection@RBX@@@8",
+"ours": "dat_00931578"
+},
+{
+"orig": "00931678",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumPropDescriptor@VCRenderSettings@@W4BevelMode@1@@Reflection@RBX@@@8",
+"ours": "dat_00931678"
+},
+{
+"orig": "009316d0",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumPropDescriptor@VCRenderSettings@@W4ShadowMode@1@@Reflection@RBX@@@8",
+"ours": "dat_009316d0"
+},
+{
+"orig": "00931728",
+"size": 96,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumPropDescriptor@VCRenderSettings@@W4AntialiasingMode@1@@Reflection@RBX@@@8",
+"ours": "dat_00931728"
+},
+{
+"orig": "00932168",
+"size": 64,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCValueItem@CStatsItemRecord@CRobloxReportView@@@8",
+"ours": "dat_00932168"
+},
+{
+"orig": "00932b3c",
+"size": 28,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVAdorn@RBX@@@8",
+"ours": "dat_00932b3c"
+},
+{
+"orig": "00932ca8",
+"size": 68,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVMovableObject@Ogre@@@8",
+"ours": "dat_00932ca8"
+},
+{
+"orig": "00932cec",
+"size": 60,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVNode@Ogre@@@8",
+"ours": "dat_00932cec"
+},
+{
+"orig": "00935bfc",
+"size": 60,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$TSignalDesc@$$A6AXM@Z@Reflection@RBX@@@8",
+"ours": "dat_00935bfc"
+},
+{
+"orig": "009372c0",
+"size": 160,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VPlayer@Network@RBX@@$1?sPlayer@23@3PADAV?$FactoryProduct@VPlayer@Network@RBX@@V",
+"ours": "dat_009372c0"
+},
+{
+"orig": "00938b10",
+"size": 120,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVReplicator@Network@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@deta",
+"ours": "dat_00938b10"
+},
+{
+"orig": "00939b38",
+"size": 40,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVServer@Network@RBX@@@8",
+"ours": "dat_00939b38"
+},
+{
+"orig": "0093acd0",
+"size": 96,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_p@VDeleteInstanceItem@Replicator@Network@RBX@@@detail@boost@@@8",
+"ours": "dat_0093acd0"
+},
+{
+"orig": "0093b33c",
+"size": 60,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVDeleteInstanceItem@Replicator@Network@RBX@@@8",
+"ours": "dat_0093b33c"
+},
+{
+"orig": "0093b718",
+"size": 128,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$SignalDescImpl@$01$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z",
+"ours": "dat_0093b718"
+},
+{
+"orig": "0093b798",
+"size": 120,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$TSignalDesc@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Refle",
+"ours": "dat_0093b798"
+},
+{
+"orig": "0093c2a8",
+"size": 144,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$SignalDesc@VReplicator@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$alloca",
+"ours": "dat_0093c2a8"
+},
+{
+"orig": "0093cc90",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVIPhysicsSender@Network@RBX@@@8",
+"ours": "dat_0093cc90"
+},
+{
+"orig": "00940df0",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@@G3D@",
+"ours": "dat_00940df0"
+},
+{
+"orig": "0094276c",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVLog@G3D@@@8",
+"ours": "dat_0094276c"
+},
+{
+"orig": "00942a24",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVDialogTemplate@_internal@G3D@@@8",
+"ours": "dat_00942a24"
+},
+{
+"orig": "009459f8",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVSelection@RBX@@@8",
+"ours": "dat_009459f8"
+},
+{
+"orig": "0094614c",
+"size": 44,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVGlobalSettings@RBX@@@8",
+"ours": "dat_0094614c"
+},
+{
+"orig": "00946288",
+"size": 96,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_p@Vsignal_base_impl@detail@signals@boost@@@detail@boost@@@8",
+"ours": "dat_00946288"
+},
+{
+"orig": "00946380",
+"size": 64,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCoordinateFrame@G3D@@@8",
+"ours": "??_R0?AVCoordinateFrame@G3D@@@8"
+},
+{
+"orig": "00946658",
+"size": 212,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$BoundFuncDesc@VServiceProvider@RBX@@$$A6A?AV?$shared_ptr@VInstance@RBX@@@boost@@V?$basic_s",
+"ours": "dat_00946658"
+},
+{
+"orig": "009471a8",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCreator@?$FactoryProduct@VLocalBackpack@RBX@@VRelativePanel@2@$1?sLocalBackpack@2@3QBDB@RBX@",
+"ours": "dat_009471a8"
+},
+{
+"orig": "009484c8",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVGetSet@?$TypedPropertyDescriptor@PAVPartInstance@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_009484c8"
+},
+{
+"orig": "00948618",
+"size": 464,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVISelectable3d@RBX@@@8",
+"ours": "dat_00948618"
+},
+{
+"orig": "00948cb4",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVIScriptOwner@RBX@@@8",
+"ours": "dat_00948cb4"
+},
+{
+"orig": "009495f4",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVRootInstance@RBX@@@8",
+"ours": "dat_009495f4"
+},
+{
+"orig": "0094aab8",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVIMoving@RBX@@@8",
+"ours": "dat_0094aab8"
+},
+{
+"orig": "0094ad10",
+"size": 72,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$PropDescriptor@VPartInstance@RBX@@M@Reflection@RBX@@@8",
+"ours": "dat_0094ad10"
+},
+{
+"orig": "0094ad58",
+"size": 72,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$PropDescriptor@VPartInstance@RBX@@_N@Reflection@RBX@@@8",
+"ours": "dat_0094ad58"
+},
+{
+"orig": "0094b320",
+"size": 100,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$TypedPropertyDescriptor@VMeshId@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0094b320"
+},
+{
+"orig": "0094bb00",
+"size": 120,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVWorkspaceStatsItem@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@deta",
+"ours": "dat_0094bb00"
+},
+{
+"orig": "0094bb78",
+"size": 128,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAV?$TypedStatsItem@N@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3",
+"ours": "dat_0094bb78"
+},
+{
+"orig": "0094bbf8",
+"size": 152,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAV?$TypedStatsItem@M@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3",
+"ours": "dat_0094bbf8"
+},
+{
+"orig": "0094bfac",
+"size": 68,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Notifier@VWorkspace@RBX@@VToolChanged@2@@RBX@@@8",
+"ours": "dat_0094bfac"
+},
+{
+"orig": "0094c430",
+"size": 16,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?tss_data_native_key@?A0x51639a6a@@3KA",
+"ours": "dat_0094c430"
+},
+{
+"orig": "0094cba0",
+"size": 120,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$BoundFuncDesc@VScriptContext@RBX@@$$A6AXN@Z$00@Reflection@RBX@@@8",
+"ours": "dat_0094cba0"
+},
+{
+"orig": "0094cfec",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVIEquipable@RBX@@@8",
+"ours": "dat_0094cfec"
+},
+{
+"orig": "0094d108",
+"size": 72,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$PropDescriptor@VAccoutrement@RBX@@H@Reflection@RBX@@@8",
+"ours": "dat_0094d108"
+},
+{
+"orig": "0094d380",
+"size": 144,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$FactoryProduct@VSoundChannel@Soundscape@RBX@@VInstance@3@$1?sSoundChannel@23@3PADA@RBX@@@8",
+"ours": "dat_0094d380"
+},
+{
+"orig": "0094d5f0",
+"size": 168,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_p@VSound@Soundscape@RBX@@@detail@boost@@@8",
+"ours": "dat_0094d5f0"
+},
+{
+"orig": "0094dcc0",
+"size": 104,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RBX@@@8",
+"ours": "dat_0094dcc0"
+},
+{
+"orig": "0094dd70",
+"size": 104,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumDesc@W4SoundType@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_0094dd70"
+},
+{
+"orig": "0094de48",
+"size": 192,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VSoundService@Soundscape@RBX@@$1?sSoundService@23@3PADAV?$FactoryProduct@VSoundS",
+"ours": "dat_0094de48"
+},
+{
+"orig": "0094e778",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVExplosion@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost@",
+"ours": "dat_0094e778"
+},
+{
+"orig": "0094ea08",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVForceField@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost",
+"ours": "dat_0094ea08"
+},
+{
+"orig": "0094ebb8",
+"size": 112,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$sp_counted_impl_pd@PAVBodyGyro@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost@@",
+"ours": "dat_0094ebb8"
+},
+{
+"orig": "009516c8",
+"size": 40,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVICharacterSubject@RBX@@@8",
+"ours": "dat_009516c8"
+},
+{
+"orig": "009517b8",
+"size": 80,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$RefPropDescriptor@VCamera@RBX@@VInstance@2@@Reflection@RBX@@@8",
+"ours": "dat_009517b8"
+},
+{
+"orig": "00951860",
+"size": 144,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VCamera@RBX@@$1?sCamera@2@3PADAV?$FactoryProduct@VCamera@RBX@@VInstance@2@$1?sCa",
+"ours": "dat_00951860"
+},
+{
+"orig": "009525cc",
+"size": 20,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_C@_0O@NOAILLBP@SpawnLocation?$AA@",
+"ours": "??_C@_0O@NOAILLBP@SpawnLocation?$AA@"
+},
+{
+"orig": "00953fd0",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$RefPropDescriptor@VHumanoid@RBX@@VPartInstance@2@@Reflection@RBX@@@8",
+"ours": "dat_00953fd0"
+},
+{
+"orig": "00954790",
+"size": 80,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$PropDescriptor@VLighting@RBX@@VColor3@G3D@@@Reflection@RBX@@@8",
+"ours": "dat_00954790"
+},
+{
+"orig": "00954838",
+"size": 152,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VLighting@RBX@@$1?sLighting@2@3PADAV?$FactoryProduct@VLighting@RBX@@VInstance@2@",
+"ours": "dat_00954838"
+},
+{
+"orig": "00955c28",
+"size": 256,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$BoundPropGetSet@VSky@RBX@@@?$BoundProp@VTextureId@RBX@@$00@Reflection@RBX@@@8",
+"ours": "dat_00955c28"
+},
+{
+"orig": "00956628",
+"size": 64,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$EnumDesc@W4SurfaceType@RBX@@@Reflection@RBX@@@8",
+"ours": "dat_00956628"
+},
+{
+"orig": "00956c3c",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$SurfaceDescriptor@$01@RBX@@@8",
+"ours": "dat_00956c3c"
+},
+{
+"orig": "00958480",
+"size": 104,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$FactoryProduct@VLocalBackpackItem@RBX@@VWidget@2@$1?sLocalBackpackItem@2@3QBDB@RBX@@@8",
+"ours": "dat_00958480"
+},
+{
+"orig": "009585d8",
+"size": 176,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VLocalBackpack@RBX@@$1?sLocalBackpack@2@3QBDBV?$FactoryProduct@VLocalBackpack@RB",
+"ours": "dat_009585d8"
+},
+{
+"orig": "0095a250",
+"size": 96,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@@8",
+"ours": "dat_0095a250"
+},
+{
+"orig": "0095a9c8",
+"size": 80,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Named@VMouseCommand@RBX@@$1?sBoxSelectCommand@2@3PADA@RBX@@@8",
+"ours": "dat_0095a9c8"
+},
+{
+"orig": "0095aea8",
+"size": 84,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$PropDescriptor@VFlag@RBX@@VBrickColor@2@@Reflection@RBX@@@8",
+"ours": "dat_0095aea8"
+},
+{
+"orig": "0095af6c",
+"size": 8,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?tls_key@?A0x601b6251@@3KA"
+},
+{
+"orig": "0095c088",
+"size": 40,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVFlagStandService@RBX@@@8",
+"ours": "dat_0095c088"
+},
+{
+"orig": "0095c118",
+"size": 184,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VFlagStandService@RBX@@$1?sFlagStandService@2@3QBDBV?$FactoryProduct@VFlagStandS",
+"ours": "dat_0095c118"
+},
+{
+"orig": "0095c280",
+"size": 160,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$Described@VFlagStand@RBX@@$1?sFlagStand@2@3PADAV?$FactoryProduct@VFlagStand@RBX@@VPartInst",
+"ours": "dat_0095c280"
+},
+{
+"orig": "0095dfc0",
+"size": 232,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXH@ZV?$allocator@X@std@@@boost@@@any@boost@@@8",
+"ours": "dat_0095dfc0"
+},
+{
+"orig": "0095e408",
+"size": 120,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$signal1@XNU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXN@ZV?$allocator@X@std@@",
+"ours": "dat_0095e408"
+},
+{
+"orig": "0095e840",
+"size": 296,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$holder@V?$function@$$A6AXVCoordinateFrame@G3D@@@ZV?$allocator@X@std@@@boost@@@any@boost@@@",
+"ours": "dat_0095e840"
+},
+{
+"orig": "00961880",
+"size": 88,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AV?$BoundPropGetSet@VSparkles@RBX@@@?$BoundProp@_N$00@Reflection@RBX@@@8",
+"ours": "dat_00961880"
+},
+{
+"orig": "009619e0",
+"size": 40,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVEffect@RBX@@@8",
+"ours": "dat_009619e0"
+},
+{
+"orig": "00962754",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVDead@HUMAN@RBX@@@8",
+"ours": "dat_00962754"
+},
+{
+"orig": "009657bc",
+"size": 44,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVSceneQueryListener@Ogre@@@8",
+"ours": "dat_009657bc"
+},
+{
+"orig": "00965ca4",
+"size": 28,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVtype_info@@@8",
+"ours": "??_R0?AVtype_info@@@8"
+},
+{
+"orig": "0096673c",
+"size": 44,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AUCXTPReportRow_BatchData@@@8",
+"ours": "dat_0096673c"
+},
+{
+"orig": "009667c8",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AUCXTPReportGroupRow_BatchData@@@8",
+"ours": "dat_009667c8"
+},
+{
+"orig": "00966ea8",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPReportColumn@@@8",
+"ours": "dat_00966ea8"
+},
+{
+"orig": "00966fcc",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "dat_00966fcc"
+},
+{
+"orig": "009684a4",
+"size": 52,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPPropertyGridItemConstraints@@@8",
+"ours": "dat_009684a4"
+},
+{
+"orig": "00969a00",
+"size": 72,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCAutoHidePanelTabManager@CXTPDockingPaneAutoHidePanel@@@8",
+"ours": "dat_00969a00"
+},
+{
+"orig": "00969b60",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPDockingPaneBaseContainer@@@8",
+"ours": "dat_00969b60"
+},
+{
+"orig": "00969c94",
+"size": 48,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_R0?AVCXTPDockingPaneKeyboardHook@@@8",
+"ours": "dat_00969c94"
+},
+{
+"orig": "0096c2b4",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?creators@?1??getCreators@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@KAAAV?$map@PBVName@RBX@@PBVI",
+"ours": "dat_0096c2b4"
+},
+{
+"orig": "0096f9e0",
+"size": 92,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?glBindFramebufferEXT@@3P6GXII@ZA",
+"ours": "?glBindFramebufferEXT@@3P6GXII@ZA"
+},
+{
+"orig": "009728a4",
+"size": 20,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "??_B?1??unitY@Vector3@G3D@@SAABV12@XZ@51",
+"ours": "??_B?1??unitY@Vector3@G3D@@SAABV12@XZ@51"
+},
+{
+"orig": "00973a08",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?n@?1??namMap@Name@RBX@@CAAAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV",
+"ours": "dat_00973a08"
+},
+{
+"orig": "009744d8",
+"size": 28,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?creator@?$FactoryProduct@VLocalScript@RBX@@VScript@2@$1?sLocalScript@2@3PADA@RBX@@0VCreator@12@B"
+},
+{
+"orig": "00974b34",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "dat_00974b34"
+},
+{
+"orig": "00974d74",
+"size": 8,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?guiContentProvider@RBX@@3RAVContentProvider@1@A",
+"ours": "?guiContentProvider@RBX@@3RAVContentProvider@1@A"
+},
+{
+"orig": "009762ec",
+"size": 36,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?prop_MaxThrust@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A"
+},
+{
+"orig": "0097634c",
+"size": 4,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?_Module@@3VCComModule@ATL@@A"
+},
+{
+"orig": "009769d8",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?propParent@Instance@RBX@@2V?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@2@B"
+},
+{
+"orig": "00976b60",
+"size": 4,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?tss_data_use@?A0x51639a6a@@3HA",
+"ours": "dat_00976b60"
+},
+{
+"orig": "00976b64",
+"size": 8,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "?localScope@@3PBVName@RBX@@B",
+"ours": "dat_00976b64"
+},
+{
+"orig": "0097aae0",
+"size": 28,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?creator@?$FactoryProduct@VProperties@Metadata@Reflection@RBX@@VMembers@234@$1?sProperties@234@3PADA"
+},
+{
+"orig": "0097be80",
+"size": 28,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?creator@?$FactoryProduct@VProperties@Metadata@Reflection@RBX@@VMembers@234@$1?sProperties@234@3PADA"
+},
+{
+"orig": "0097bed8",
+"size": 20,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "_worldBodyFlag",
+"ours": "_worldBodyFlag"
+},
+{
+"orig": "0097eda0",
+"size": 12,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "_ptMouse"
+},
+{
+"orig": "0097f28c",
+"size": 32,
+"unconstructed": 0,
+"valdiff": 1,
+"name": "",
+"ours": "?m_mapHooks@CXTWindowMap@@1V1@A"
+}
+]
+}

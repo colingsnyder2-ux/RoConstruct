@@ -1,0 +1,1436 @@
+{
+"00406020.obj": {
+"?AfxGetAppModuleState@@YGPAVAFX_MODULE_STATE@@XZ": "func_006a095c",
+"?GetInterface@CCmdTarget@@QAEPAUIUnknown@@PBX@Z": "func_006a095c"
+},
+"0046b070.obj": {
+"??$find@VSelection@RBX@@@ServiceProvider@RBX@@QBEPAVSelection@1@XZ": "func_00415200"
+},
+"0047fd70.obj": {
+"?realloc@?$Array@PAVEdge@RBX@@@G3D@@AAEXH@Z": "func_0047fd70"
+},
+"004a2950.obj": {
+"?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z": "func_004a6560"
+},
+"004dc430.obj": {
+"?compare@@YIHPBUS@@0@Z": "func_004dc360"
+},
+"004ddf80.obj": {
+"?compare@@YIHPBUS@@0@Z": "func_004dc360",
+"?orderedCompare@@YIHABVVector3@G3D@@0@Z": "func_004dc360"
+},
+"004e3570.obj": {
+"?appendQuad@@YAXAAV?$vector@FV?$allocator@F@std@@@std@@GGGG@Z": "func_004de1d0"
+},
+"00545f50.obj": {
+"??$_Uninit_fill_n@PAVVertex@?$ConvexClipper@M@Wml@@IV123@V?$allocator@VVertex@?$ConvexClipper@M@Wml@@@std@@@std@@YAXPAVVertex@?$ConvexClipper@M@Wml@@IABV123@AAV?$allocator@VVertex@?$ConvexClipper@M@Wml@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z": "func_005469e0"
+},
+"0059c3b0.obj": {
+"?classDescriptor@?$Described@VPVInstance@RBX@@$1?sPVInstance@2@3QBDBVInstance@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ": "func_00614e00"
+},
+"005ad000.obj": {
+"??1?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@XZ": "func_00611c10"
+},
+"005b6fe0.obj": {
+"?FMOD_ErrorString@@YAPADH@Z": "func_005b65b0"
+},
+"006287a0.obj": {
+"?lua_gettop@@YAHPAUlua_State@@@Z": "func_00611690",
+"?lua_pushboolean@@YAXPAUlua_State@@H@Z": "func_00611d10",
+"?lua_pushthread@@YAHPAUlua_State@@@Z": "func_006125b0"
+},
+"0064cf10.obj": {
+"?_Incsize@?$list@PAVListener@Resource@Ogre@@V?$allocator@PAVListener@Resource@Ogre@@@std@@@std@@IAEXI@Z": "func_006a0920"
+},
+"0064d2a0.obj": {
+"?getMechanism@Assembly@RBX@@QAEPAVMechanism@2@XZ": "func_005e6110"
+},
+"006a17f0.obj": {
+"func_00416690": "func_006a2001",
+"__RTC_Terminate": "func_006a218e",
+"?Compare@CXTPControlPopup@@MAEHPAVCXTPControl@@@Z": "func_006a2348",
+"?calculateSize@Material@Ogre@@MBEIXZ": "func_006a2001"
+},
+"006a189b.obj": {
+"func_00416690": "func_006a2001",
+"__RTC_Terminate": "func_006a218e"
+},
+"006a80a0.obj": {
+"?getDescription@Exception@Ogre@@UBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "func_006a88e0",
+"func_006b9a60": "func_006a88e0"
+},
+"006cfd10.obj": {
+"?OnMouseMove@CXTPScrollBar@@IAEXIVCPoint@@@Z_roc006cfd10": "func_006cda30"
+},
+"004057f0.obj": {
+"??1CRegObject@ATL@@UAE@XZ": "func_004035a0"
+},
+"0041b3f0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00439810.obj": {
+"?getCategory@CPropGrid@@QAEPAVCXTPPropertyGridItem@@ABVName@RBX@@@Z": "func_00438630"
+},
+"00439940.obj": {
+"?getCategory@CPropGrid@@QAEPAVCXTPPropertyGridItem@@ABVName@RBX@@@Z": "func_00438630"
+},
+"00439a70.obj": {
+"?getCategory@CPropGrid@@QAEPAVCXTPPropertyGridItem@@ABVName@RBX@@@Z": "func_00438630"
+},
+"00439ba0.obj": {
+"?getCategory@CPropGrid@@QAEPAVCXTPPropertyGridItem@@ABVName@RBX@@@Z": "func_00438630"
+},
+"0048e2d0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"0048e340.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00499cf0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"0049f960.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"004b1c60.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"004b20e0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"004b3960.obj": {
+"??$create@VStarterPackService@RBX@@@ServiceProvider@RBX@@QBEPAVStarterPackService@1@XZ": "func_00490d70"
+},
+"005443c0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"005445d0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"005450f0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"005454d0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00545510.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"00546b20.obj": {
+"??$_Copy_backward_opt@PAVVertex@?$ConvexClipper@M@Wml@@PAV123@@std@@YAPAVVertex@?$ConvexClipper@M@Wml@@PAV123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z": "func_00546e00"
+},
+"00546fd0.obj": {
+"??$_Uninit_copy@PAVVertex@?$ConvexClipper@M@Wml@@PAV123@V?$allocator@VVertex@?$ConvexClipper@M@Wml@@@std@@@std@@YAPAVVertex@?$ConvexClipper@M@Wml@@PAV123@00AAV?$allocator@VVertex@?$ConvexClipper@M@Wml@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z": "func_005468e0"
+},
+"00546fe0.obj": {
+"??$_Uninit_copy@PAVVertex@?$ConvexClipper@M@Wml@@PAV123@V?$allocator@VVertex@?$ConvexClipper@M@Wml@@@std@@@std@@YAPAVVertex@?$ConvexClipper@M@Wml@@PAV123@00AAV?$allocator@VVertex@?$ConvexClipper@M@Wml@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z": "func_005468e0"
+},
+"0054c610.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054ce40.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054ce80.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054cec0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054f060.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00553620.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"00556220.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00559620.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00575750.obj": {
+"?setDefaultMouseCommand@Workspace@RBX@@QAEXXZ": "func_005a0610"
+},
+"00577ec0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"005947f0.obj": {
+"??0FunctionRef@Lua@RBX@@QAE@XZ": "func_00417360"
+},
+"00595840.obj": {
+"?reset@connection@signals@boost@@AAEXPAUbasic_connection@detail@23@@Z": "func_00595780"
+},
+"005da220.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"005e81b0.obj": {
+"?getFaceInObject@Primitive@RBX@@QAE?AVFace@2@W4NormalId@2@@Z": "func_005e76f0"
+},
+"0062a680.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00633ac0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00633ec0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"006342c0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"006346c0.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00634b50.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"00634f50.obj": {
+"??0?$signal0@XU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXXZV?$allocator@X@std@@@2@@boost@@QAE@ABU?$last_value@X@1@ABU?$less@H@std@@@Z": "func_00499c00"
+},
+"0064a200.obj": {
+"?projectOverlapOnMe@Face@RBX@@QBE?AV12@ABV12@@Z": "func_00649f20"
+},
+"0064bd80.obj": {
+"?shouldSleep@SleepStage@RBX@@AAE_NPAVAssembly@2@@Z": "func_0064a950"
+},
+"0066f800.obj": {
+"??0ClumpStage@RBX@@QAE@PAVIStage@1@PAVWorld@1@@Z": "func_0064b8e0"
+},
+"006a15fd.obj": {
+"?terminate@@YAXXZ": "func_006a203a"
+},
+"006cf580.obj": {
+"??$SerializeElements@PAUHICON__@@@@YGXAAVCArchive@@PAPAUHICON__@@H@Z": "func_006cb930"
+},
+"006d9980.obj": {
+"??0CXTPReportRecordItemText@@QAE@PBD@Z": "func_006d8600"
+},
+"006d9ba0.obj": {
+"??0CXTPReportRecordItemPreview@@QAE@PBD@Z": "func_006d88c0"
+},
+"00708c00.obj": {
+"?GetTheme@CXTColorSelectorCtrl@@QBEPAVCXTColorSelectorCtrlTheme@@XZ": "func_00708260"
+},
+"00718cb0.obj": {
+"?GetTheme@CXTColorSelectorCtrl@@QBEPAVCXTColorSelectorCtrlTheme@@XZ": "func_0078e6e0"
+},
+"00791870.obj": {
+"?XTPDrawHelpers@@YAPAVCXTPDrawHelpers@@XZ": "func_006f9bd0"
+},
+"00792440.obj": {
+"?compare@?$basic_regex@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@QBIHABV12@@Z": "func_0078e6e0"
+},
+"007a1900.obj": {
+"?GetThemeColor@CXTPWinThemeWrapper@@QAEJHHHPAK@Z": "func_00718220"
+},
+"007a19c0.obj": {
+"?OpenThemeData@CXTPWinThemeWrapper@@QAEXPAUHWND__@@PB_W@Z": "func_00718570"
+},
+"007a27b0.obj": {
+"?DrawThemeBackground@CXTPWinThemeWrapper@@QAEJPAUHDC__@@HHPBUtagRECT@@1@Z": "func_007180b0"
+},
+"0043d3a0.obj": {
+"?DrawThemeBackground@CXTPWinThemeWrapper@@QAEJPAUHDC__@@HHPBUtagRECT@@1@Z": "func_007180b0",
+"?IsAppThemed@CXTPWinThemeWrapper@@QBEHXZ": "func_00718430"
+},
+"00541ef0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00542410.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00543580.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00543670.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00543e50.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00544070.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0",
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"005458a0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054b520.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054c6c0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0",
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054cd10.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054cee0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0",
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054dbf0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0",
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054e3c0.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0",
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054e6b0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054eb30.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054f170.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054f340.obj": {
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0",
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"0054f3f0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054f870.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054ff70.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"005500a0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00550900.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00550d60.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"005ad270.obj": {
+"??4Value@Reflection@RBX@@QAEAAV012@ABV012@@Z": "func_005ad270"
+},
+"00717d20.obj": {
+"?DrawThemeBackground@CXTPWinThemeWrapper@@QAEJPAUHDC__@@HHPBUtagRECT@@1@Z": "func_007180b0",
+"?IsAppThemed@CXTPWinThemeWrapper@@QBEHXZ": "func_00718430"
+},
+"007a17f0.obj": {
+"?OpenThemeData@CXTPWinThemeWrapper@@QAEXPAUHWND__@@PB_W@Z": "func_00718570"
+},
+"00403650.obj": {
+"?StrFromMap@CRegObject@ATL@@QAEPB_WPAD@Z": "func_00403610"
+},
+"004060d0.obj": {
+"?AfxGetAppModuleState@@YGPAVAFX_MODULE_STATE@@XZ": "func_006a095c",
+"?GetInterface@CCmdTarget@@QAEPAUIUnknown@@PBX@Z": "func_006a095c"
+},
+"0040b8a0.obj": {
+"?foo@?1??classDescriptor@?$Described@VItem@Metadata@Reflection@RBX@@$1?sItem@234@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sItem@Metadata@Reflection@2@3PADA@4@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A": "func_0040b800"
+},
+"0040e470.obj": {
+"?GetParentFrame@CWnd@@QBEPAVCFrameWnd@@XZ": "func_006a067a",
+"?OnInitDialog@CDialog@@UAEHXZ": "func_006a067a"
+},
+"00420db0.obj": {
+"??0CXTPReportRecordItemText@@QAE@PBD@Z": "func_006d8600"
+},
+"00426bf0.obj": {
+"??$find@VSelection@RBX@@@ServiceProvider@RBX@@QBEPAVSelection@1@XZ": "func_00415200"
+},
+"004335d0.obj": {
+"?G1@@YAHPBUItem@@@Z": "func_00433500"
+},
+"00435860.obj": {
+"?lookup@Reflection@Metadata@RBX@@QBEPAVMember@213@ABVPropertyDescriptor@13@@Z": "func_00443ab0"
+},
+"00436090.obj": {
+"?OnInitialUpdate@COutputView@@UAEXXZ": "func_006a0ad0"
+},
+"00463380.obj": {
+"??1CDialog@@UAE@XZ": "func_006a0926"
+},
+"0046b0e0.obj": {
+"??$find@VSelection@RBX@@@ServiceProvider@RBX@@QBEPAVSelection@1@XZ": "func_00415200"
+},
+"0049b2d0.obj": {
+"??_R0?AVDescribedBase@Reflection@RBX@@@8": "func_007be140"
+},
+"004a6700.obj": {
+"?isBrickLocation@Network@RBX@@YA_NABVVector3@G3D@@AAFAAG1@Z": "func_004a5c00"
+},
+"004add50.obj": {
+"?checkDisconnect@@YAXPAVInstance@RBX@@@Z": "func_004aaf50"
+},
+"004daf10.obj": {
+"?release@Control@@QAEXXZ": "func_00557330"
+},
+"004e5710.obj": {
+"?initCache@ViewNew@RBX@@YAXXZ": "func_004e5360"
+},
+"004f66d0.obj": {
+"??_V@YAXPAX@Z": "func_006a067a"
+},
+"004f6a80.obj": {
+"??_V@YAXPAX@Z": "func_006a067a"
+},
+"004f9ca0.obj": {
+"??_V@YAXPAX@Z": "func_006a067a"
+},
+"00505860.obj": {
+"?depthGreaterThan@G3D@@YA_NABV?$ReferenceCountedPointer@VPosedModel2D@G3D@@@1@0@Z": "func_005051e0"
+},
+"00505890.obj": {
+"?depthGreaterThan@G3D@@YA_NABV?$ReferenceCountedPointer@VPosedModel2D@G3D@@@1@0@Z": "func_00505220"
+},
+"005058c0.obj": {
+"?depthGreaterThan@G3D@@YA_NABV?$ReferenceCountedPointer@VPosedModel2D@G3D@@@1@0@Z": "func_00505240"
+},
+"00544730.obj": {
+"func_00544720": "func_005423f0"
+},
+"00545e60.obj": {
+"??$_Copy_opt@PAVVertex@?$ConvexClipper@M@Wml@@PAV123@@std@@YAPAVVertex@?$ConvexClipper@M@Wml@@PAV123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z": "func_00546910"
+},
+"0054e240.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"005508e0.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630"
+},
+"00554270.obj": {
+"?initLocalScope@RBX@@YAXXZ": "func_00554160"
+},
+"0056a2e0.obj": {
+"?initializeTrustCheck@RBX@@YAXXZ": "func_00569bf0"
+},
+"0057d4f0.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"0057d8c0.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"0057d8e0.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"0057fb10.obj": {
+"?promoteChildren@Instance@RBX@@QAEXXZ": "func_0055b360"
+},
+"00580ae0.obj": {
+"??$create@VStarterPackService@RBX@@@ServiceProvider@RBX@@QBEPAVStarterPackService@1@XZ": "func_00490d70"
+},
+"00580b20.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250",
+"??$create@VStarterPackService@RBX@@@ServiceProvider@RBX@@QBEPAVStarterPackService@1@XZ": "func_00490d70"
+},
+"00582230.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"00582740.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"00582790.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"00582800.obj": {
+"?prepare@@YAXPAUContext@@@Z": "func_0057d250"
+},
+"00584c00.obj": {
+"_IID_IOleClientSite": "func_00584ba0"
+},
+"005bca50.obj": {
+"?countSounds@@YAXABV?$map@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$allocator@U?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@std@@@7@@std@@AAI1@Z": "func_005bca50",
+"?checkResult@@YAXH@Z": "func_005b83d0"
+},
+"005bceb0.obj": {
+"?isPlaying@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z": "func_0069fbe2",
+"?setPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z": "func_0069fc72",
+"?setVolume@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z": "func_0069fc66",
+"?setUserData@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z": "func_0069fbf4"
+},
+"005c6f00.obj": {
+"?setDefaultMouseCommand@Workspace@RBX@@QAEXXZ": "func_005a0610"
+},
+"005d0910.obj": {
+"??$create@VStarterPackService@RBX@@@ServiceProvider@RBX@@QBEPAVStarterPackService@1@XZ": "func_00490d70"
+},
+"005d9310.obj": {
+"?getRightLeg@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_005d8420"
+},
+"005db560.obj": {
+"?onLocalHumanoidEnteringWorkspace@Humanoid@RBX@@AAEXXZ": "func_005db4c0"
+},
+"005dc740.obj": {
+"?stepState@HumanoidState@HUMAN@RBX@@SAXAAV?$auto_ptr@VHumanoidState@HUMAN@RBX@@@std@@MPAVController@3@@Z": "func_00645450"
+},
+"005e91d0.obj": {
+"?onPrimitiveExtentsChanged@ContactManager@RBX@@QAEXPAVPrimitive@2@@Z": "func_0060cc50"
+},
+"00607c20.obj": {
+"?getBestPlaneEdge@BlockBlockContact@RBX@@AAE_NM@Z": "func_00607280"
+},
+"00608830.obj": {
+"?getBestPlaneEdge@BlockBlockContact@RBX@@AAE_NM@Z": "func_00607280"
+},
+"00614bb0.obj": {
+"?initLocalScope@RBX@@YAXXZ": "func_00614b40"
+},
+"006196b0.obj": {
+"?setParamB@Surface@RBX@@QAEXM@Z": "func_0058c5c0"
+},
+"00619ff0.obj": {
+"__imp___invalid_parameter_noinfo": "func_0061a110",
+"MSVCR90.dll!_invalid_parameter_noinfo": "func_0061a110"
+},
+"0061a030.obj": {
+"__imp___invalid_parameter_noinfo": "func_0061a110",
+"MSVCR90.dll!_invalid_parameter_noinfo": "func_0061a110"
+},
+"0061c6f0.obj": {
+"?lua_setmetatable@@YAHPAUlua_State@@H@Z": "func_00612200"
+},
+"0061c740.obj": {
+"?lua_setmetatable@@YAHPAUlua_State@@H@Z": "func_00612200"
+},
+"00625140.obj": {
+"_io_readline": "func_00624ac0"
+},
+"00628d10.obj": {
+"_luaB_auxwrap": "func_00628c50"
+},
+"0063f630.obj": {
+"?onMouseHover@ArrowToolBase@RBX@@MAEXABVUIEvent@2@@Z": "func_0063f040"
+},
+"00645980.obj": {
+"?getFaceCoordInObject@Primitive@RBX@@QAE?AVCoordinateFrame@G3D@@W4NormalId@2@@Z": "func_005e7680"
+},
+"00645f60.obj": {
+"?getFaceCoordInObject@Primitive@RBX@@QAE?AVCoordinateFrame@G3D@@W4NormalId@2@@Z": "func_005e7680"
+},
+"00646cc0.obj": {
+"?getFaceInObject@Primitive@RBX@@QAE?AVFace@2@W4NormalId@2@@Z": "func_005e76f0",
+"?projectOverlapOnMe@Face@RBX@@QBE?AV12@ABV12@@Z": "func_00649f20"
+},
+"00646f60.obj": {
+"?projectOverlapOnMe@Face@RBX@@QBE?AV12@ABV12@@Z": "func_00649f20",
+"?getFaceCoordInObject@Primitive@RBX@@QAE?AVCoordinateFrame@G3D@@W4NormalId@2@@Z": "func_005e7680"
+},
+"0064ecd0.obj": {
+"?clear@Color4@G3D@@SAABV12@XZ": "func_005731d0"
+},
+"0064edb0.obj": {
+"?menuEnabledFill@GuiItem@RBX@@SAABVColor4@G3D@@XZ": "func_005731d0",
+"?menuDisabledFill@GuiItem@RBX@@SAABVColor4@G3D@@XZ": "func_00573210"
+},
+"00658880.obj": {
+"?initLocalScope@RBX@@YAXXZ": "func_006587e0"
+},
+"00658c50.obj": {
+"?pvAtLocalCoord@PV@RBX@@QBE?AV12@ABVCoordinateFrame@G3D@@@Z": "func_00658a00"
+},
+"0066f070.obj": {
+"?onTorsoAncestryChanged@MovingNoPhysicsBase@HUMAN@RBX@@QAEXXZ": "func_0066edc0"
+},
+"0068e2b0.obj": {
+"??2@YAPAXIABUnothrow_t@std@@@Z": "func_006a1f8a"
+},
+"007a5c83.obj": {
+"??0_ATL_BASE_MODULE70@ATL@@QAE@XZ": "func_007a5c4f"
+},
+"007a5cd2.obj": {
+"??0_ATL_BASE_MODULE70@ATL@@QAE@XZ": "func_007a5c4f"
+},
+"007a6196.obj": {
+"??0_ATL_WIN_MODULE70@ATL@@QAE@XZ": "func_007a6116"
+},
+"00593480.obj": {
+"?buildIsolationMap@@YAXPAVXmlElement@@AAV?$map@PAVInstance@RBX@@VInstanceHandle@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@U?$pair@QAVInstance@RBX@@VInstanceHandle@2@@std@@@5@@std@@@Z": "func_00592780",
+"?isolate@@YAXPAVXmlElement@@ABV?$map@PAVInstance@RBX@@VInstanceHandle@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@U?$pair@QAVInstance@RBX@@VInstanceHandle@2@@std@@@5@@std@@@Z": "func_00591d30"
+},
+"006203a0.obj": {
+"?pushArgs@@YAIPAUlua_State@@ABV?$vector@Vany@boost@@V?$allocator@Vany@boost@@@std@@@std@@@Z": "func_0061fb20"
+},
+"00628c50.obj": {
+"?optsnum@?1??luaB_collectgarbage@@9@9": "func_00628540"
+},
+"006d8920.obj": {
+"?ReadCount@CArchive@@QAEKXZ": "func_006a17af",
+"?OnLButtonDown@CXTTreeBase@@IAEXIVCPoint@@@Z": "func_006a17af"
+},
+"005ba2e0.obj": {
+"_convert@4": "func_0069fc12"
+},
+"005ba3d0.obj": {
+"_probe@8": "func_0069fbdc"
+},
+"005bc6f0.obj": {
+"_createSound@20": "func_0069fc54"
+},
+"0041a530.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00431040.obj": {
+"?color3@BrickColor@RBX@@QBE?AVColor3@G3D@@XZ": "func_006a067a"
+},
+"00436ce0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"004373a0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00437520.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"0049c710.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"0053f580.obj": {
+"??0?$BoundFuncDesc@VDHTMLWindow@@$$A6AXHH@Z$01@Reflection@RBX@@QAE@P8DHTMLWindow@@AEXHH@ZPBD11W4Security@FunctionDescriptor@12@@Z": "func_006e4dc0"
+},
+"00545b90.obj": {
+"func_00546880": "func_00542770"
+},
+"00554e10.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00554ed0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005550a0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00555350.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005555e0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005557c0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00555830.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00555900.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005559a0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"0055f7b0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00561980.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00562730.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005693a0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00593e40.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00593f70.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00594060.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00594100.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00594210.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00595cb0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00595d70.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00595de0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00595e40.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005a6900.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005a6ff0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005a71e0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005a7410.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005a7500.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"005e6920.obj": {
+"?setAssembly@Clump@RBX@@QAEXPAVAssembly@2@@Z": "func_005e6ba0"
+},
+"0041a410.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00545260.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"00545550.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"0054fa00.obj": {
+"?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_0054c630",
+"?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z": "func_00541da0"
+},
+"005a75d0.obj": {
+"?do_lock@recursive_mutex@boost@@AAEXXZ": "func_00594ce0"
+},
+"00431160.obj": {
+"?AddPage@CXTPCustomizeSheet@@QAEXPAVCPropertyPage@@@Z": "func_007065f0"
+},
+"004314e0.obj": {
+"?AddListener@CXTColorSelectorCtrl@@QAEXPAUHWND__@@@Z": "func_00708c50"
+},
+"00433420.obj": {
+"?AddListener@CXTColorSelectorCtrl@@QAEXPAUHWND__@@@Z": "func_00708c50"
+},
+"00466e10.obj": {
+"?AddListener@CXTColorSelectorCtrl@@QAEXPAUHWND__@@@Z": "func_00708c50"
+},
+"004690f0.obj": {
+"?writeCompareFunction@MaterialSerializer@Ogre@@IAEXW4CompareFunction@2@@Z": "func_0069fbd0"
+},
+"0046a200.obj": {
+"?writeGpuProgramRef@MaterialSerializer@Ogre@@IAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVGpuProgramPtr@2@ABV?$SharedPtr@VGpuProgramParameters@Ogre@@@2@@Z": "func_007a6374",
+"?clearQueue@MaterialSerializer@Ogre@@QAEXXZ": "func_007a636e",
+"?finishProgramDefinition@MaterialSerializer@Ogre@@IAEXXZ": "func_007a6368"
+},
+"0046a220.obj": {
+"?writeGpuProgramRef@MaterialSerializer@Ogre@@IAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVGpuProgramPtr@2@ABV?$SharedPtr@VGpuProgramParameters@Ogre@@@2@@Z": "func_007a6374",
+"?clearQueue@MaterialSerializer@Ogre@@QAEXXZ": "func_007a636e",
+"?finishProgramDefinition@MaterialSerializer@Ogre@@IAEXXZ": "func_007a6368"
+},
+"0046a370.obj": {
+"?finishProgramDefinition@MaterialSerializer@Ogre@@IAEXXZ": "func_007a6368"
+},
+"00494940.obj": {
+"__imp_??1CreateGpuProgramScriptCompilerEvent@Ogre@@UAE@XZ": "func_004941d0",
+"__imp_??1CreateGpuSharedParametersScriptCompilerEvent@Ogre@@UAE@XZ": "func_00494250"
+},
+"004949f0.obj": {
+"__imp_??1CreateGpuSharedParametersScriptCompilerEvent@Ogre@@UAE@XZ": "func_00494250"
+},
+"0049e290.obj": {
+"?invokeParser@MaterialSerializer@Ogre@@IAE_NAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A_NAAV12@AAUMaterialScriptContext@Ogre@@@ZU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A_NAAV12@AAUMaterialScriptContext@Ogre@@@Z@std@@@2@@4@@Z": "func_007a6264"
+},
+"00598b60.obj": {
+"?getPlane@Extents@RBX@@QBE?AVPlane@G3D@@W4NormalId@2@@Z": "func_0060fc20"
+},
+"005ac4f0.obj": {
+"??R?$mf1@XVIdManager@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVIdManager@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "func_00622ae0"
+},
+"005ad190.obj": {
+"??$?4_N@Value@Reflection@RBX@@QAEAAV012@AB_N@Z": "func_005ad380"
+},
+"005ad200.obj": {
+"??$?4_N@Value@Reflection@RBX@@QAEAAV012@AB_N@Z": "func_005ad380"
+},
+"005ae730.obj": {
+"?create_time@?$second_clock@Vptime@posix_time@boost@@@date_time@boost@@CA?AVptime@posix_time@3@PAUtm@@@Z": "func_006a067a"
+},
+"005bcc40.obj": {
+"?readValue@?$TypedPropertyDescriptor@VSoundId@Soundscape@RBX@@@Reflection@RBX@@EBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": "func_005c9dc0"
+},
+"005c5300.obj": {
+"??0BoolPropertyVerb@RBX@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVDataModel@1@PBD@Z": "func_00553f90"
+},
+"005c5380.obj": {
+"??0BoolPropertyVerb@RBX@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVDataModel@1@PBD@Z": "func_00553f90"
+},
+"005c5400.obj": {
+"??0BoolPropertyVerb@RBX@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVDataModel@1@PBD@Z": "func_00553f90"
+},
+"005c5490.obj": {
+"??0BoolPropertyVerb@RBX@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVDataModel@1@PBD@Z": "func_00553f90"
+},
+"005c5520.obj": {
+"??0BoolPropertyVerb@RBX@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVDataModel@1@PBD@Z": "func_00553f90"
+},
+"005c5590.obj": {
+"??0BoolPropertyVerb@RBX@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVDataModel@1@PBD@Z": "func_00553f90"
+},
+"005c67b0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6820.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6840.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6870.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c68a0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6970.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6990.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c69c0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c69f0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6a50.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6ac0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6ae0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6b10.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6b40.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6ba0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6c10.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6c30.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6c60.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005c6c90.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_00619de0"
+},
+"005cc890.obj": {
+"?realloc@?$Array@PAVEdge@RBX@@@G3D@@AAEXH@Z": "func_005cbe70"
+},
+"005cc930.obj": {
+"?realloc@?$Array@PAVEdge@RBX@@@G3D@@AAEXH@Z": "func_005cbe70"
+},
+"005cc9a0.obj": {
+"?realloc@?$Array@PAVEdge@RBX@@@G3D@@AAEXH@Z": "func_005cbe70"
+},
+"005ccaa0.obj": {
+"?realloc@?$Array@PAVEdge@RBX@@@G3D@@AAEXH@Z": "func_005cbe70"
+},
+"005cd3f0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_006a17af"
+},
+"005d0980.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_005d0420"
+},
+"005d37b0.obj": {
+"??4scoped_connection@signals@boost@@QAEAAV012@ABVconnection@12@@Z": "func_005d8b10"
+},
+"005d3920.obj": {
+"??4scoped_connection@signals@boost@@QAEAAV012@ABVconnection@12@@Z": "func_005d8b10"
+},
+"005d3990.obj": {
+"??4scoped_connection@signals@boost@@QAEAAV012@ABVconnection@12@@Z": "func_005d8b10"
+},
+"005d3a00.obj": {
+"??4scoped_connection@signals@boost@@QAEAAV012@ABVconnection@12@@Z": "func_005d8b10"
+},
+"005d3a30.obj": {
+"??4scoped_connection@signals@boost@@QAEAAV012@ABVconnection@12@@Z": "func_005d8b10"
+},
+"005dbad0.obj": {
+"?xyxy@Rect2D@G3D@@SA?AV12@ABVVector2@2@0@Z": "func_004213a0"
+},
+"005dcae0.obj": {
+"?xyxy@Rect2D@G3D@@SA?AV12@ABVVector2@2@0@Z": "func_005dcb50"
+},
+"005dcc60.obj": {
+"?xyxy@Rect2D@G3D@@SA?AV12@ABVVector2@2@0@Z": "func_005dcb50"
+},
+"005dcd90.obj": {
+"?xyxy@Rect2D@G3D@@SA?AV12@ABVVector2@2@0@Z": "func_005dcb50"
+},
+"005dd2c0.obj": {
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z": "func_004abe40"
+},
+"005dd330.obj": {
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z": "func_004abe40"
+},
+"005dd360.obj": {
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z": "func_004abe40"
+},
+"005dd390.obj": {
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z": "func_004abe40"
+},
+"005dd400.obj": {
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z": "func_004abe40"
+},
+"005e0ae0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005e01b0"
+},
+"005e0ba0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005e01b0"
+},
+"005e0be0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005e01b0"
+},
+"005e2790.obj": {
+"?invalidateRunViews@RunService@RBX@@QAEXXZ": "func_006a0920"
+},
+"005e4a60.obj": {
+"??_7ServiceProvider@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@": "func_007bf43b"
+},
+"005e4ad0.obj": {
+"??_7ServiceProvider@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@": "func_007bf43b"
+},
+"005e4b90.obj": {
+"??_7ServiceProvider@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@": "func_007bf43b"
+},
+"005e83c0.obj": {
+"?setCoordinateFrame@Primitive@RBX@@QAEXABVCoordinateFrame@G3D@@@Z": "func_005e8610"
+},
+"005e8470.obj": {
+"?setCoordinateFrame@Primitive@RBX@@QAEXABVCoordinateFrame@G3D@@@Z": "func_005e8610",
+"func_005e8610": "func_005e8200"
+},
+"005e85b0.obj": {
+"?setCoordinateFrame@Primitive@RBX@@QAEXABVCoordinateFrame@G3D@@@Z": "func_005e8610"
+},
+"005e85e0.obj": {
+"?setCoordinateFrame@Primitive@RBX@@QAEXABVCoordinateFrame@G3D@@@Z": "func_005e8610"
+},
+"005e8610.obj": {
+"?setCoordinateFrame@Primitive@RBX@@QAEXABVCoordinateFrame@G3D@@@Z": "func_005e8610"
+},
+"005e86a0.obj": {
+"?setCoordinateFrame@Primitive@RBX@@QAEXABVCoordinateFrame@G3D@@@Z": "func_005e8610"
+},
+"005e98c0.obj": {
+"?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ": "func_0059a190"
+},
+"005e98f0.obj": {
+"?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ": "func_0059a190"
+},
+"005edaf0.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_0040a3f0",
+"__imp__WinHttpQueryDataAvailable@8": "func_005ed690"
+},
+"005edb80.obj": {
+"__imp__WinHttpQueryDataAvailable@8": "func_005ed690"
+},
+"005edc00.obj": {
+"__imp__WinHttpQueryDataAvailable@8": "func_005ed690"
+},
+"005fb900.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_004f35d0"
+},
+"005fe140.obj": {
+"?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ": "func_0060a2f0"
+},
+"005fe1d0.obj": {
+"?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ": "func_0060a2f0"
+},
+"005fe240.obj": {
+"?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ": "func_0060a2f0"
+},
+"005fe260.obj": {
+"?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ": "func_0060a2f0"
+},
+"005fed60.obj": {
+"??1connection@signals@boost@@QAE@XZ": "func_0059dd80"
+},
+"005feed0.obj": {
+"??1connection@signals@boost@@QAE@XZ": "func_0059dd80"
+},
+"005ff050.obj": {
+"??1connection@signals@boost@@QAE@XZ": "func_0059dd80"
+},
+"006001d0.obj": {
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z": "func_00495eb0"
+},
+"00608c90.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_006a0920"
+},
+"00608cd0.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_006a0920"
+},
+"00608d10.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_006a0920"
+},
+"00608da0.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_006a0920"
+},
+"00609a60.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006a17c6"
+},
+"0060f2d0.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_0060f480"
+},
+"0060f340.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_0060f480"
+},
+"0060f3d0.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_0060f480"
+},
+"0060f3e0.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_0060f480"
+},
+"0060f480.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_0060f480"
+},
+"0060f4e0.obj": {
+"?numChildren@Instance@RBX@@QBEIXZ": "func_0060f480"
+},
+"006156c0.obj": {
+"?convertToValue@?$StringConverter@VContentId@RBX@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVContentId@2@@Z": "func_006a17c6"
+},
+"00615780.obj": {
+"?convertToValue@?$StringConverter@VContentId@RBX@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVContentId@2@@Z": "func_006a17c6"
+},
+"006157a0.obj": {
+"?convertToValue@?$StringConverter@VContentId@RBX@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVContentId@2@@Z": "func_006a17c6"
+},
+"00615d90.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_004213a0"
+},
+"00615f10.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_004213a0"
+},
+"00615f90.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_004213a0"
+},
+"00616000.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_004213a0"
+},
+"00616080.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_004213a0"
+},
+"006160b0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_004213a0"
+},
+"00616540.obj": {
+"__imp__ChoosePixelFormat@8": "func_007bfdab"
+},
+"00617ec0.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"00617f50.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"00617ff0.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"006180a0.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"00618110.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"00618130.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"00618160.obj": {
+"?findLocalCharacter@Players@Network@RBX@@SAPAVModelInstance@3@PBVInstance@3@@Z": "func_006a0920"
+},
+"00619e50.obj": {
+"?setParent@Instance@RBX@@QAEXPAV12@@Z": "func_0058c5c0"
+},
+"00619f00.obj": {
+"?setParent@Instance@RBX@@QAEXPAV12@@Z": "func_0058c5c0"
+},
+"0061a5f0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_006a158c"
+},
+"0061dcf0.obj": {
+"??0Matrix3@G3D@@QAE@ABV01@@Z": "func_006115b0"
+},
+"0061dd60.obj": {
+"??0Matrix3@G3D@@QAE@ABV01@@Z": "func_006115b0"
+},
+"0061de60.obj": {
+"??0Matrix3@G3D@@QAE@ABV01@@Z": "func_006115b0"
+},
+"0061e050.obj": {
+"??0Matrix3@G3D@@QAE@ABV01@@Z": "func_006115b0"
+},
+"0061f220.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061f2c0.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061f350.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061f3d0.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061f3f0.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061f410.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061f480.obj": {
+"??1ThreadRef@Lua@RBX@@QAE@XZ": "func_006a158c"
+},
+"0061ff70.obj": {
+"??D?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QBEABV?$shared_ptr@VInstance@RBX@@@boost@@XZ": "func_00594060"
+},
+"00620620.obj": {
+"??0connection@signals@boost@@QAE@ABV012@@Z": "func_006a158c"
+},
+"00620760.obj": {
+"??0connection@signals@boost@@QAE@ABV012@@Z": "func_006a158c"
+},
+"00627170.obj": {
+"func_00626ff0": "func_00611c20"
+},
+"006293a0.obj": {
+"?setParent@Instance@RBX@@QAEXPAV12@@Z": "func_00629340"
+},
+"00630a80.obj": {
+"?call_once@boost@@YAXP6AXXZAAJ@Z": "func_006a17af"
+},
+"006347c0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006346c0"
+},
+"00638dd0.obj": {
+"?equal@?$slot_call_iterator@U?$caller@V?$shared_ptr@VInstance@RBX@@@boost@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@?$call_bound1@X@detail@signals@boost@@Vnamed_slot_map_iterator@345@@detail@signals@boost@@QBE_NABV1234@@Z": "func_0060a2f0"
+},
+"00638e60.obj": {
+"?equal@?$slot_call_iterator@U?$caller@V?$shared_ptr@VInstance@RBX@@@boost@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@?$call_bound1@X@detail@signals@boost@@Vnamed_slot_map_iterator@345@@detail@signals@boost@@QBE_NABV1234@@Z": "func_0060a2f0"
+},
+"00639010.obj": {
+"?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0"
+},
+"006390a0.obj": {
+"?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0",
+"?begin@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0"
+},
+"006391d0.obj": {
+"?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0",
+"?begin@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0"
+},
+"00639300.obj": {
+"?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0",
+"?begin@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_004908a0"
+},
+"00639a80.obj": {
+"?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_00638d40"
+},
+"00639b00.obj": {
+"?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ": "func_00638d40"
+},
+"0063a080.obj": {
+"func_005e47e0": "func_00639a80"
+},
+"0063a130.obj": {
+"func_005e47e0": "func_00639a80"
+},
+"0063a1e0.obj": {
+"func_005e47e0": "func_00639a80"
+},
+"0063a290.obj": {
+"func_005e47e0": "func_00639a80"
+},
+"0063a340.obj": {
+"func_005e47e0": "func_00639a80"
+},
+"0063a3f0.obj": {
+"func_005e47e0": "func_00639a80"
+},
+"0063ea30.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005bd820"
+},
+"0063eb20.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005bd820"
+},
+"0063ec10.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005bd820"
+},
+"0063ec40.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005bd820"
+},
+"0063fea0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00598cb0"
+},
+"0063ff30.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00598cb0"
+},
+"0063ff50.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00598cb0"
+},
+"00641c40.obj": {
+"func_00491e50": "func_006a0920"
+},
+"00641d20.obj": {
+"func_00491e50": "func_006a0920"
+},
+"00641e00.obj": {
+"func_00491e50": "func_006a0920"
+},
+"00641f40.obj": {
+"func_00491e50": "func_006a0920"
+},
+"006432e0.obj": {
+"?getLeftArm@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_00572690"
+},
+"00643330.obj": {
+"?getLeftArm@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_00572690"
+},
+"00643360.obj": {
+"?getLeftArm@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_00572690"
+},
+"006433e0.obj": {
+"?getLeftArm@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_00572690"
+},
+"00643400.obj": {
+"?getLeftArm@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_00572690"
+},
+"00645e40.obj": {
+"?getMaxForce@GlueJoint@RBX@@AAEMXZ": "func_00649e90"
+},
+"006468a0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00646900.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00646920.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00646960.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00646970.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00646980.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"006469d0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"006469e0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00646a80.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_00645490"
+},
+"00647190.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005e7560"
+},
+"006473e0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_005e7560"
+},
+"0064acf0.obj": {
+"?_Lrotate@?$_Tree@V?$_Tset_traits@PAVJoint@RBX@@U?$less@PAVJoint@RBX@@@std@@V?$allocator@PAVJoint@RBX@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@PAVJoint@RBX@@U?$less@PAVJoint@RBX@@@std@@V?$allocator@PAVJoint@RBX@@@4@$0A@@std@@@2@@Z": "func_0064d200"
+},
+"0064ad30.obj": {
+"?_Lrotate@?$_Tree@V?$_Tset_traits@PAVJoint@RBX@@U?$less@PAVJoint@RBX@@@std@@V?$allocator@PAVJoint@RBX@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@PAVJoint@RBX@@U?$less@PAVJoint@RBX@@@std@@V?$allocator@PAVJoint@RBX@@@4@$0A@@std@@@2@@Z": "func_0064d200"
+},
+"0064ae10.obj": {
+"?_Lrotate@?$_Tree@V?$_Tset_traits@PAVJoint@RBX@@U?$less@PAVJoint@RBX@@@std@@V?$allocator@PAVJoint@RBX@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@PAVJoint@RBX@@U?$less@PAVJoint@RBX@@@std@@V?$allocator@PAVJoint@RBX@@@4@$0A@@std@@@2@@Z": "func_0064d200"
+},
+"0064cac0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00668d30"
+},
+"0064cad0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00668d30"
+},
+"0064cae0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00668d30"
+},
+"0064d530.obj": {
+"?push_back@?$vector@PBVItem@EnumDescriptor@Reflection@RBX@@V?$allocator@PBVItem@EnumDescriptor@Reflection@RBX@@@std@@@std@@QAEXABQBVItem@EnumDescriptor@Reflection@RBX@@@Z": "func_006a0920"
+},
+"0064d750.obj": {
+"?push_back@?$vector@PBVItem@EnumDescriptor@Reflection@RBX@@V?$allocator@PBVItem@EnumDescriptor@Reflection@RBX@@@std@@@std@@QAEXABQBVItem@EnumDescriptor@Reflection@RBX@@@Z": "func_006a0920"
+},
+"0064ea20.obj": {
+"?fire@?$SignalDescImpl@$00$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_00491d50"
+},
+"006515a0.obj": {
+"?findFirstChildByName@Instance@RBX@@QBEPAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_00670740"
+},
+"006515e0.obj": {
+"?findFirstChildByName@Instance@RBX@@QBEPAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_00670740"
+},
+"006546d0.obj": {
+"?push_back@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z": "func_006a17c6"
+},
+"00654860.obj": {
+"?push_back@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z": "func_006a17c6"
+},
+"00666410.obj": {
+"?recordCameraHistory@RBX@@YAXPBDPBVInstance@1@@Z": "func_005cbec0"
+},
+"00666520.obj": {
+"?findSignalInstance@SignalDescriptor@Reflection@RBX@@IBEPAVSignalInstance@23@PBVSignalSource@23@@Z": "func_006663a0"
+},
+"00666f70.obj": {
+"func_004937f0": "func_00553f90"
+},
+"00667c10.obj": {
+"?getLeftLeg@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_0056b620"
+},
+"00667c20.obj": {
+"?getLeftLeg@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_0056b620"
+},
+"00667c40.obj": {
+"?getLeftLeg@Humanoid@RBX@@QBEPAVPartInstance@2@XZ": "func_0056b620"
+},
+"00668af0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_005e6cf0"
+},
+"00668bb0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_005e6cf0"
+},
+"00668c60.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_005e6cf0"
+},
+"006740e0.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_0067ca20"
+},
+"00674210.obj": {
+"?GetCurrentMessage@CWnd@@KGPBUtagMSG@@XZ": "func_00699b30"
+},
+"0068fde0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006a067a"
+},
+"0068fe50.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006a067a"
+},
+"0068fef0.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006a067a"
+},
+"0068ff20.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006a067a"
+},
+"00697ca0.obj": {
+"??$_Umove@PAI@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAI00@Z": "func_00697e40"
+},
+"00697cd0.obj": {
+"??$_Umove@PAI@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAI00@Z": "func_00697e40"
+},
+"00697e40.obj": {
+"??$_Umove@PAI@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAI00@Z": "func_00697e40"
+},
+"006d39f0.obj": {
+"??0BatchInstance@InstancedGeometry@Ogre@@QAE@PAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSceneManager@2@I@Z": "func_006a0be4"
+},
+"006dbfa0.obj": {
+"?GetMessageMap@CHtmlView@@MBEPBUAFX_MSGMAP@@XZ": "func_007bc00a"
+},
+"006e3f90.obj": {
+"??0CmdResolution@Font@Ogre@@QAE@XZ": "func_006fd3a0"
+},
+"0070d5a0.obj": {
+"?LoadStdProfileSettings@CWinApp@@IAEXI@Z": "func_006a067a"
+},
+"0070fee0.obj": {
+"?GetThisEventSinkMap@CDHtmlDialog@@KGPBUAFX_EVENTSINKMAP@@XZ": "func_006dfd40",
+"?SetWindowExt@CDC@@UAE?AVCSize@@HH@Z": "func_006df520"
+},
+"0070ff10.obj": {
+"?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ": "func_006df520"
+},
+"007359e0.obj": {
+"?GetMessageMap@CHtmlView@@MBEPBUAFX_MSGMAP@@XZ": "func_007356e0"
+},
+"00742780.obj": {
+"??0CmdResolution@Font@Ogre@@QAE@XZ": "func_007420a0"
+},
+"0074e6b0.obj": {
+"??0ParticleSystem@Ogre@@QAE@ABV01@@Z": "func_0074d290"
+},
+"00754020.obj": {
+"??0ParticleSystem@Ogre@@QAE@ABV01@@Z": "func_006a0c62"
+},
+"00797b50.obj": {
+"?LoadToolBar@CToolBar@@QAEHPBD@Z": "func_00797ae0"
+},
+"007a5e04.obj": {
+"?InitApplication@CWinApp@@UAEHXZ": "func_007a5f56"
+},
+"007a5e12.obj": {
+"?InitApplication@CWinApp@@UAEHXZ": "func_007a5f56"
+},
+"007ae4b0.obj": {
+"?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ": "func_0045ad90"
+},
+"007ae4e0.obj": {
+"?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ": "func_0045ad90"
+},
+"004a7fa0.obj": {
+"?trySend@StringSender@Network@RBX@@QAE_NAAVBitStream@RakNet@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_004a72c0"
+},
+"004badc0.obj": {
+"?registerGuid@?$GuidItem@VInstance@RBX@@@RBX@@QAEXXZ": "func_006a067a"
+},
+"00630570.obj": {
+"?getWorldIfInWorkspace@Workspace@RBX@@SAPAVWorld@2@PBVInstance@2@@Z": "func_005bfb10",
+"?removeJoint@World@RBX@@QAEXPAVJoint@2@@Z": "func_00557330"
+},
+"00642750.obj": {
+"?silentGetTextureProxyBase@RBX@@YA?AV?$ReferenceCountedPointer@VTextureProxyBase@RBX@@@G3D@@PAVAdorn@1@ABVContentId@1@@Z": "func_006426f0"
+},
+"00408f50.obj": {
+"??_C@_0EL@ILDGMDCM@Cube?5map?5filenames?5must?5contain?5@": "func_007bcfb0",
+"??_C@_17LMDJEKJN@?$AAF?$AAe?$AAb?$AA?$AA@": "func_007bcfb0",
+"??_C@_0BN@MPIJFAJM@AFX_WM_ON_PRESS_CLOSE_BUTTON?$AA@": "func_007bcfb0",
+"??_C@_0BI@MLMIKECB@CONTEXTTAB?$CFsGROUPBUTTON?$AA@": "func_007bcfb0",
+"??_C@_0CA@LIGLHLI@CONTROLGALLERYSCROLLARROWGLYPHS?$AA@": "func_007bcfb0"
+},
+"005b9920.obj": {
+"_setAttributes@12": "func_0069fc0c"
+},
+"00624f80.obj": {
+"_io_pclose": "func_00624160",
+"_io_fclose": "func_006241e0"
+},
+"00658660.obj": {
+"?getChatTreeFile@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "func_00657c40"
+},
+"006a1598.obj": {
+"?terminate@@YAXXZ": "func_006a203a"
+}
+}

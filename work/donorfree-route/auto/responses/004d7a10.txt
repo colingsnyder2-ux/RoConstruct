@@ -1,0 +1,658 @@
+
+============================== 21:10:53 api:claude-sonnet-5-5
+
+============================== 21:10:56 api:claude-sonnet-5-5
+
+============================== 21:11:03 api:claude-sonnet-5-5
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:21 api:claude-opus-5-5
+
+============================== 21:13:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-in for boost::function1<void, shared_ptr<Instance>> layout.
+struct FnVTable {
+    void (*manager)(const void* in, void* out, int op);
+};
+
+struct __declspec(align(8)) FnFunctor {
+    char buf[8];
+};
+
+struct FnFunction {
+    FnVTable* vtable;
+    FnFunctor functor;
+
+    FnFunction(const FnFunction& f)
+    {
+        vtable = 0;
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0);
+        }
+    }
+    ~FnFunction()
+    {
+        if (vtable)
+            vtable->manager(&functor, &functor, 2);
+    }
+};
+
+// INFERRED: any::holder<function<...>> : placeholder (vptr) + held value at +8
+struct FnHolder {
+    void* vptr;
+    FnFunction held;
+    FnHolder(const FnFunction& f) : held(f) {}
+};
+
+extern "C" char g_00826bd4[];
+
+extern "C" FnHolder* __fastcall fn_004d7a10(FnHolder* self, int unusedEdx, const FnFunction* value)
+{
+    self->vptr = (void*)g_00826bd4;
+    new (&self->held) FnFunction(*value);
+    return self;
+}
+```
+============================== 21:14:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-in for boost::function1<void, shared_ptr<Instance>> layout.
+struct FnVTable {
+    void (*manager)(const void* in, void* out, int op);
+};
+
+struct __declspec(align(8)) FnFunctor {
+    char buf[8];
+};
+
+struct FnFunction {
+    FnVTable* vtable;
+    FnFunctor functor;
+
+    FnFunction(const FnFunction& f)
+    {
+        vtable = 0;
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0);
+        }
+    }
+    ~FnFunction()
+    {
+        if (vtable)
+            vtable->manager(&functor, &functor, 2);
+    }
+};
+
+extern "C" char g_00826bd4[];
+
+// INFERRED: placeholder base sets the vptr first
+struct FnPlaceholder {
+    void* vptr;
+    FnPlaceholder() { vptr = (void*)g_00826bd4; }
+};
+
+// INFERRED: any::holder<function<...>> : placeholder (vptr) + held value at +8
+struct FnHolder : FnPlaceholder {
+    FnFunction held;
+    FnHolder(const FnFunction& f) : held(f) {}
+
+    // INFERRED: non-null-checking placement new (throw() suppresses the check)
+    static void* operator new(size_t, void* p) throw() { return p; }
+    static void operator delete(void*, void*) throw() {}
+};
+
+extern "C" FnHolder* __fastcall fn_004d7a10(FnHolder* self, int unusedEdx, const FnFunction* value)
+{
+    return new (self) FnHolder(*value);
+}
+```
+============================== 21:14:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-in for boost::function1<void, shared_ptr<Instance>> layout.
+struct FnVTable {
+    void (*manager)(const void* in, void* out, int op);
+};
+
+struct __declspec(align(8)) FnFunctor {
+    char buf[8];
+};
+
+// INFERRED: function_base has a destructor, so the base subobject registers an EH state
+struct FnFunctionBase {
+    FnVTable* vtable;
+    FnFunctor functor;
+
+    FnFunctionBase() : vtable(0) {}
+    ~FnFunctionBase()
+    {
+        if (vtable)
+            vtable->manager(&functor, &functor, 2);
+    }
+};
+
+struct FnFunction : FnFunctionBase {
+    FnFunction(const FnFunction& f)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0);
+        }
+    }
+};
+
+extern "C" char g_00826bd4[];
+
+// INFERRED: placeholder base sets the vptr first
+struct FnPlaceholder {
+    void* vptr;
+    FnPlaceholder() { vptr = (void*)g_00826bd4; }
+};
+
+// INFERRED: any::holder<function<...>> : placeholder (vptr) + held value at +8
+struct FnHolder : FnPlaceholder {
+    FnFunction held;
+    FnHolder(const FnFunction& f) : held(f) {}
+
+    // INFERRED: class-specific placement new without throw() so no null check is emitted
+    static void* operator new(size_t, void* p) { return p; }
+    static void operator delete(void*, void*) {}
+};
+
+extern "C" FnHolder* __fastcall fn_004d7a10(FnHolder* self, int unusedEdx, const FnFunction* value)
+{
+    return new (self) FnHolder(*value);
+}
+```
+============================== 21:15:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-in for boost::function1<void, shared_ptr<Instance>> layout.
+struct FnVTable {
+    void (*manager)(const void* in, void* out, int op);
+};
+
+struct __declspec(align(8)) FnFunctor {
+    char buf[8];
+};
+
+// INFERRED: function_base has a destructor, so the base subobject registers an EH state
+struct FnFunctionBase {
+    FnVTable* vtable;
+    FnFunctor functor;
+
+    __forceinline FnFunctionBase() : vtable(0) {}
+    ~FnFunctionBase()
+    {
+        if (vtable)
+            vtable->manager(&functor, &functor, 2);
+    }
+};
+
+struct FnFunction : FnFunctionBase {
+    __forceinline FnFunction(const FnFunction& f)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0);
+        }
+    }
+};
+
+extern "C" char g_00826bd4[];
+
+// INFERRED: placeholder base sets the vptr first
+struct FnPlaceholder {
+    void* vptr;
+    __forceinline FnPlaceholder() { vptr = (void*)g_00826bd4; }
+};
+
+// INFERRED: any::holder<function<...>> : placeholder (vptr) + held value at +8
+struct FnHolder : FnPlaceholder {
+    FnFunction held;
+    __forceinline FnHolder(const FnFunction& f) : held(f) {}
+
+    // INFERRED: class-specific placement new with a non-empty exception spec so no null check is emitted
+    static void* operator new(size_t, void* p) throw(int) { return p; }
+    static void operator delete(void*, void*) {}
+};
+
+extern "C" FnHolder* __fastcall fn_004d7a10(FnHolder* self, int unusedEdx, const FnFunction* value)
+{
+    return new (self) FnHolder(*value);
+}
+```
+============================== 21:15:52 api:claude-opus-5-5
+The previous draft built the object with placement new. That made the compiler add a null check on `self` and emit the holder constructor as a separate call instead of inlining it.
+
+This version calls the constructor directly with MSVC's `self->FnHolder::FnHolder(*value)` syntax. That should remove the null check and let `/Ob2` inline the constructor.
+
+The only exception-handling state left comes from the `function_base` destructor. In the original it is set to 0 just after the held function's vtable pointer is zeroed. I have not compiled or byte-checked this version. The direct constructor-call syntax is an MSVC extension I'm relying on from memory.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-in for boost::function1<void, shared_ptr<Instance>> layout.
+struct FnVTable {
+    void (*manager)(const void* in, void* out, int op);
+};
+
+struct __declspec(align(8)) FnFunctor {
+    char buf[8];
+};
+
+// INFERRED: function_base has a destructor, so the base subobject registers an EH state
+struct FnFunctionBase {
+    FnVTable* vtable;
+    FnFunctor functor;
+
+    FnFunctionBase() : vtable(0) {}
+    ~FnFunctionBase()
+    {
+        if (vtable)
+            vtable->manager(&functor, &functor, 2);
+    }
+};
+
+struct FnFunction : FnFunctionBase {
+    FnFunction(const FnFunction& f)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0);
+        }
+    }
+};
+
+extern "C" char g_00826bd4[];
+
+// INFERRED: placeholder base sets the vptr first
+struct FnPlaceholder {
+    void* vptr;
+    FnPlaceholder() { vptr = (void*)g_00826bd4; }
+};
+
+// INFERRED: any::holder<function<...>> : placeholder (vptr) + held value at +8
+struct FnHolder : FnPlaceholder {
+    FnFunction held;
+    FnHolder(const FnFunction& f) : held(f) {}
+};
+
+extern "C" FnHolder* __fastcall fn_004d7a10(FnHolder* self, int unusedEdx, const FnFunction* value)
+{
+    // INFERRED: direct (MSVC-extension) constructor call so no null check is emitted
+    self->FnHolder::FnHolder(*value);
+    return self;
+}
+```
+============================== 21:48:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local reconstruction of boost::any::holder<boost::function<void(shared_ptr<Instance>)>>
+// layout: holder { vptr@0, held@8 { vtable@0, functor buffer@8 (8-aligned) } }.
+
+struct FnBuffer {
+    union {
+        void* obj_ptr;
+        char data[16];
+        long long align_;
+    };
+};
+
+struct FnVTable {
+    void (*manager)(const FnBuffer* in, FnBuffer* out, int op);
+    void* invoker;
+};
+
+struct Function1 {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    Function1(const Function1& f) : vtable(0)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0); // clone_functor_tag
+        }
+    }
+    ~Function1()
+    {
+        if (vtable) {
+            vtable->manager(&functor, &functor, 2); // destroy_functor_tag
+            vtable = 0;
+        }
+    }
+};
+
+struct AnyPlaceholder {
+    virtual ~AnyPlaceholder() {}
+};
+
+struct Holder : AnyPlaceholder {
+    Function1 held;
+    Holder(const Function1& f) : held(f) {}
+};
+
+extern "C" Holder* __fastcall fn_004d7a10(Holder* self, int unusedEdx, const Function1* f)
+{
+    return new (self) Holder(*f);
+}
+```
+============================== 21:48:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local reconstruction of boost::any::holder<boost::function<void(shared_ptr<Instance>)>>
+// layout: holder { vptr@0, held@8 { vtable@0, functor buffer@8 (8-aligned) } }.
+
+struct FnBuffer {
+    union {
+        void* obj_ptr;
+        char data[16];
+        long long align_;
+    };
+};
+
+struct FnVTable {
+    void (*manager)(const FnBuffer* in, FnBuffer* out, int op);
+    void* invoker;
+};
+
+// INFERRED: function_base subobject has a destructor, which gives the EH state 0 seen in the original
+struct FnBase {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    FnBase() : vtable(0) {}
+    ~FnBase()
+    {
+        if (vtable) {
+            vtable->manager(&functor, &functor, 2); // destroy_functor_tag
+            vtable = 0;
+        }
+    }
+};
+
+struct Function1 : FnBase {
+    Function1(const Function1& f) : FnBase()
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0); // clone_functor_tag
+        }
+    }
+};
+
+struct AnyPlaceholder {
+    virtual ~AnyPlaceholder() {}
+};
+
+struct Holder : AnyPlaceholder {
+    Function1 held;
+    Holder(const Function1& f) : held(f) {}
+
+    // INFERRED: class-specific placement new (no throw spec) so no null check is emitted
+    static void* operator new(unsigned int, void* p) { return p; }
+    static void operator delete(void*, void*) {}
+};
+
+extern "C" Holder* __fastcall fn_004d7a10(Holder* self, int unusedEdx, const Function1* f)
+{
+    return new (self) Holder(*f);
+}
+```
+============================== 21:49:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local reconstruction of boost::any::holder<boost::function<void(shared_ptr<Instance>)>>
+// layout: holder { vptr@0, held@8 { vtable@0, functor buffer@8 (8-aligned) } }.
+
+struct FnBuffer {
+    union {
+        void* obj_ptr;
+        char data[16];
+        long long align_;
+    };
+};
+
+struct FnVTable {
+    void (*manager)(const FnBuffer* in, FnBuffer* out, int op);
+    void* invoker;
+};
+
+// INFERRED: function_base subobject has a destructor, which gives the EH state 0 seen in the original
+struct FnBase {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    __forceinline FnBase() : vtable(0) {}
+    __forceinline ~FnBase()
+    {
+        if (vtable) {
+            vtable->manager(&functor, &functor, 2); // destroy_functor_tag
+            vtable = 0;
+        }
+    }
+};
+
+struct Function1 : FnBase {
+    __forceinline Function1(const Function1& f) : FnBase()
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0); // clone_functor_tag
+        }
+    }
+};
+
+struct AnyPlaceholder {
+    virtual ~AnyPlaceholder() {}
+};
+
+struct Holder : AnyPlaceholder {
+    Function1 held;
+    __forceinline Holder(const Function1& f) : held(f) {}
+
+    // INFERRED: class-specific placement new so the object is built in place
+    static void* operator new(unsigned int, void* p) { return p; }
+};
+
+extern "C" Holder* __fastcall fn_004d7a10(Holder* self, int unusedEdx, const Function1* f)
+{
+    // INFERRED: original is a real constructor, so no null check on 'this'
+    __assume(self != 0);
+    return new (self) Holder(*f);
+}
+```
+============================== 21:50:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local reconstruction of boost::any::holder<boost::function<void(shared_ptr<Instance>)>>
+// layout: holder { vptr@0, held@8 { vtable@0, functor buffer@8 (8-aligned) } }.
+
+struct FnBuffer {
+    union {
+        void* obj_ptr;
+        char data[16];
+        long long align_;
+    };
+};
+
+struct FnVTable {
+    void (*manager)(const FnBuffer* in, FnBuffer* out, int op);
+    void* invoker;
+};
+
+// INFERRED: single function object with a destructor gives the single EH state (0) seen in the original
+struct Function1 {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    __forceinline Function1(const Function1& f) : vtable(0)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0); // clone_functor_tag
+        }
+    }
+    __forceinline ~Function1()
+    {
+        if (vtable) {
+            vtable->manager(&functor, &functor, 2); // destroy_functor_tag
+            vtable = 0;
+        }
+    }
+};
+
+struct Holder {
+    Function1 held;
+    // INFERRED: a virtual member provides the vptr without registering a base-destructor unwind state
+    virtual void dummy() {}
+    __forceinline Holder(const Function1& f) : held(f) {}
+
+    // INFERRED: class-specific placement new so the object is built in place (no delete cleanup state)
+    static void* operator new(unsigned int, void* p) { return p; }
+};
+
+extern "C" Holder* __fastcall fn_004d7a10(Holder* self, int unusedEdx, const Function1* f)
+{
+    // INFERRED: original is a real constructor, so no null check on 'this'
+    __assume(self != 0);
+    return new (self) Holder(*f);
+}
+```
+============================== 21:50:50 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local reconstruction of boost::any::holder<boost::function<void(shared_ptr<Instance>)>>
+// layout: holder { vptr@0, held@8 { vtable@0, functor buffer@8 (8-aligned) } }.
+
+struct FnBuffer {
+    union {
+        void* obj_ptr;
+        char data[16];
+        long long align_;
+    };
+};
+
+struct FnVTable {
+    void (*manager)(const FnBuffer* in, FnBuffer* out, int op);
+    void* invoker;
+};
+
+// INFERRED: single function object with a destructor gives the single EH state (0) seen in the original
+struct Function1 {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    __forceinline Function1(const Function1& f) : vtable(0)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0); // clone_functor_tag
+        }
+    }
+    __forceinline ~Function1()
+    {
+        if (vtable) {
+            vtable->manager(&functor, &functor, 2); // destroy_functor_tag
+            vtable = 0;
+        }
+    }
+};
+
+// INFERRED: boost::any::placeholder base with virtual destructor
+struct Placeholder {
+    virtual ~Placeholder() {}
+    virtual const void* type() const { return 0; }
+    virtual Placeholder* clone() const { return 0; }
+};
+
+struct Holder : Placeholder {
+    Function1 held;
+    Holder(const Function1& f) : held(f) {}
+    virtual const void* type() const { return 0; }
+    virtual Placeholder* clone() const { return 0; }
+};
+
+extern "C" Holder* __fastcall fn_004d7a10(Holder* self, int unusedEdx, const Function1* f)
+{
+    // INFERRED: explicit constructor call (MSVC extension) so the function is a real ctor body
+    self->Holder::Holder(*f);
+    return self;
+}
+```
+============================== 21:51:04 api:claude-opus-5-5
+The extra stack slot in the previous draft came from placement `new`. It kept both the returned pointer and `this` as separate spilled locals. This version calls the constructor explicitly on `self`, an MSVC extension, so only `this` should be spilled for the EH frame. I haven't compiled it or checked it against the original bytes.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local reconstruction of boost::any::holder<boost::function<void(shared_ptr<Instance>)>>
+// layout: holder { vptr@0, held@8 { vtable@0, functor buffer@8 (8-aligned) } }.
+
+struct FnBuffer {
+    union {
+        void* obj_ptr;
+        char data[16];
+        long long align_;
+    };
+};
+
+struct FnVTable {
+    void (*manager)(const FnBuffer* in, FnBuffer* out, int op);
+    void* invoker;
+};
+
+// INFERRED: single function object with a destructor gives the single EH state (0) seen in the original
+struct Function1 {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    __forceinline Function1(const Function1& f) : vtable(0)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0); // clone_functor_tag
+        }
+    }
+    __forceinline ~Function1()
+    {
+        if (vtable) {
+            vtable->manager(&functor, &functor, 2); // destroy_functor_tag
+            vtable = 0;
+        }
+    }
+};
+
+struct Holder {
+    Function1 held;
+    // INFERRED: a virtual member provides the vptr without registering a base-destructor unwind state
+    virtual void dummy() {}
+    __forceinline Holder(const Function1& f) : held(f) {}
+};
+
+extern "C" Holder* __fastcall fn_004d7a10(Holder* self, int unusedEdx, const Function1* f)
+{
+    // INFERRED: original is a real constructor; explicit constructor call avoids the extra placement-new temp
+    self->Holder::Holder(*f);
+    return self;
+}
+```

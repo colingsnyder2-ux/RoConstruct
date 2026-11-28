@@ -1,0 +1,6 @@
+link              370s  ok
+file_new         | CRASH 0xC0000005                   | alive "Roblox - [Place1]"          | DIFF
+insert_items     | SKIP                               | Accoutrement, Backpack, BodyColors | DIFF
+score: 1/9
+feature_test.lua     5s  CRASH 0xC0000005
+solo_test.lua       4s  CRASH 0xC0000005

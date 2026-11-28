@@ -1,0 +1,371 @@
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-opus-5-5
+
+============================== 21:22:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. RBX::Point is declared locally with a
+// virtual destructor so the compiler emits the vector deleting destructor
+// (??_EPoint@RBX@@UAEPAXI@Z). That function stores the vtable pointer, then
+// calls operator delete when bit 0 of the flag argument is set.
+namespace RBX {
+
+class Point {
+public:
+    Point();
+    virtual ~Point();
+};
+
+// INFERRED: out-of-line constructor so the vtable and the deleting-destructor thunk are emitted here.
+Point::Point() {}
+
+// Trivial body: the generated deleting destructor only resets the vtable and conditionally deletes.
+Point::~Point() {}
+
+} // namespace RBX
+```
+============================== 21:22:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so RBX::Point is declared locally.
+// It has an inline virtual destructor, so the compiler synthesizes the deleting
+// destructor itself. That thunk stores the vtable pointer, then calls
+// operator delete(this) when bit 0 of the flag argument is set.
+// Not verified against the original bytes: the target is named ??_E (vector
+// deleting) but its body has no array path, which matches the scalar form (??_G).
+namespace RBX {
+
+class Point {
+public:
+    Point();
+    virtual ~Point() {}
+};
+
+// INFERRED: out-of-line constructor so the vtable and the deleting-destructor thunk are emitted in this unit.
+Point::Point() {}
+
+} // namespace RBX
+```
+============================== 21:23:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so RBX::Point is declared locally.
+// Its inline virtual destructor makes the compiler synthesize the deleting
+// destructor. That thunk stores the vtable pointer, then calls operator
+// delete(this) when bit 0 of the flag argument is set.
+// INFERRED: the original symbol is ??_E (vector deleting destructor), but its
+// body has no array path. I could not find a way to force ??_E over the scalar
+// ??_G form, so this draft may still emit the wrong symbol name.
+namespace RBX {
+
+class Point {
+public:
+    Point();
+    virtual ~Point() {}
+};
+
+// INFERRED: out-of-line constructor so the vtable and the deleting-destructor
+// thunk are emitted in this unit.
+Point::Point() {}
+
+} // namespace RBX
+```
+============================== 21:23:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so RBX::Point is declared locally.
+// INFERRED: the original body stores the vtable pointer (0x84b24c) and then
+// calls operator delete(this) when bit 0 of the flag argument is set. That is
+// the synthesized deleting destructor of a class with an empty inline virtual
+// destructor.
+// INFERRED: I could not confirm that this source makes MSVC emit the ??_E
+// symbol rather than ??_G, and I have not checked the output against the
+// original bytes.
+namespace RBX {
+
+class Point {
+public:
+    Point();
+    virtual ~Point() {}
+};
+
+// INFERRED: out-of-line constructor so the vtable and the deleting-destructor
+// thunk are emitted in this unit.
+Point::Point() {}
+
+} // namespace RBX
+```
+============================== 21:24:24 api:claude-opus-5-5
+I couldn't confirm a fix for the symbol name, so this version may still score 0%. The original code is plain scalar-delete code (no array path), but it carries the `??_E` (vector deleting destructor) name. Every way I know to force `??_E` would also add an array path that the original lacks.
+
+The one change from the previous draft: the destructor is now defined out-of-line, as a `Point.cpp` would. This emits the vtable and the deleting destructor in this unit. That body (store the vtable pointer, then call `operator delete(this)` when bit 0 is set) matches the disassembly. Whether the emitted symbol is `??_E` or `??_G` is the open question.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so RBX::Point is declared locally.
+// The virtual destructor is defined out-of-line (as in the original Point.cpp),
+// which anchors the vtable and the compiler-generated deleting destructor in
+// this unit. The deleting destructor inlines the empty ~Point body: it stores
+// the vtable pointer, then calls operator delete(this) if (flags & 1).
+namespace RBX {
+
+class Point {
+public:
+    virtual ~Point();
+};
+
+// INFERRED: empty destructor body.
+Point::~Point()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:59:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::Point was available. The target is the
+// compiler-generated deleting destructor of a class whose destructor body is
+// empty. It only stores the vtable pointer and calls operator delete when bit 0
+// of the flag argument is set.
+namespace RBX {
+    class Point {
+    public:
+        virtual ~Point() {}
+    };
+}
+
+// INFERRED: this helper forces the compiler to emit the vtable and the
+// deleting destructor for RBX::Point.
+extern "C" RBX::Point* fn_makePoint_helper()
+{
+    return new RBX::Point;
+}
+```
+============================== 21:59:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::Point was available. The target is the
+// compiler-generated vector (scalar) deleting destructor of a class whose
+// destructor body is empty. It stores the vtable pointer and calls
+// operator delete when bit 0 of the flag argument is set.
+// INFERRED: the class layout is a guess (vtable pointer only). The
+// out-of-line constructor and destructor make the compiler emit the vtable
+// and the deleting destructor in this translation unit.
+namespace RBX {
+    class Point {
+    public:
+        Point();
+        virtual ~Point();
+    };
+
+    Point::Point()
+    {
+    }
+
+    Point::~Point()
+    {
+    }
+}
+```
+============================== 22:00:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::Point was available. The target is the
+// compiler-generated vector (scalar) deleting destructor.
+// INFERRED: the original schedules "test flags" before "push esi", and stores
+// only a single vptr. That pattern fits a derived class whose inlined base
+// destructor leaves a single vptr store. So Point is guessed to derive from a
+// polymorphic base with an empty inline virtual destructor.
+// INFERRED: the layout is a guess (vtable pointer only).
+namespace RBX {
+    class PointBase {
+    public:
+        PointBase() {}
+        virtual ~PointBase() {}
+    };
+
+    class Point : public PointBase {
+    public:
+        Point();
+        virtual ~Point();
+    };
+
+    // The out-of-line constructor makes the compiler emit the vtable
+    // and the deleting destructor in this translation unit.
+    Point::Point()
+    {
+    }
+
+    Point::~Point()
+    {
+    }
+}
+```
+============================== 22:00:48 api:claude-opus-5-5
+This is a best guess and is not confirmed to be byte-exact. The 31-byte body only tests bit 0 before calling `operator delete`, which is the scalar-deleting shape. Two likely outcomes:
+
+- **It matches:** the original symbol came from the linker merging identical functions.
+- **It doesn't:** MSVC's real vector-deleting destructor adds an array path (a bit-1 test and an element-destructor loop), so its body will be longer than the original.
+
+The previous draft probably scored 0% because an empty virtual destructor alone only makes MSVC emit the scalar deleting destructor (`??_G`), never `??_E`. Using `delete[]` on `Point` in a file-local helper should make the compiler generate `??_E` in this file.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::Point was available. The target is the
+// compiler-generated deleting destructor of a class whose destructor body
+// is empty: it stores the vtable pointer and calls operator delete when
+// bit 0 of the flag argument is set.
+// INFERRED: the class layout is a guess (vtable pointer only).
+namespace RBX {
+    class Point {
+    public:
+        Point();
+        virtual ~Point();
+    };
+
+    Point::Point()
+    {
+    }
+
+    Point::~Point()
+    {
+    }
+}
+
+// INFERRED: array deletion of Point somewhere in the original code base made
+// MSVC reference the `vector deleting destructor' (??_E) in the vtable; this
+// file-local helper forces the same symbol to be emitted here.
+static void destroyPointArray(RBX::Point* p)
+{
+    delete[] p;
+}
+
+void (*volatile g_forcePointVectorDtor)(RBX::Point*) = &destroyPointArray;
+```
+============================== 22:18:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so RBX::Point is declared locally as a class
+// with a virtual destructor and no data members.
+// The disassembly only sets the vtable pointer and calls operator delete when bit 0 of the
+// flag is set, which is what the compiler emits for a trivial virtual destructor.
+// The helper below forces the compiler to emit the vtable and the vector deleting destructor.
+
+namespace RBX {
+
+class Point {
+public:
+    virtual ~Point() {}
+};
+
+// INFERRED: file-local helper that references the constructor and the deleting destructor.
+Point* rbx_point_make_helper()
+{
+    return new Point;
+}
+
+void rbx_point_destroy_helper(Point* p)
+{
+    delete p;
+}
+
+}
+```
+============================== 22:18:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so RBX::Point is declared locally as a class
+// with a virtual destructor and no base class.
+// The disassembly only stores the vtable pointer and then calls operator delete
+// when bit 0 of the flag argument is set. That is the compiler-generated
+// vector deleting destructor of a class with a trivial virtual destructor.
+// INFERRED: the destructor is defined out of line in this file, so the compiler
+// emits the vtable and ??_EPoint@RBX@@UAEPAXI@Z here.
+
+namespace RBX {
+
+class Point {
+public:
+    Point();
+    virtual ~Point();
+};
+
+Point::Point() {}
+
+Point::~Point() {}
+
+}
+```
+============================== 22:19:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so RBX::Point is declared locally with a
+// trivial inline virtual destructor and no base class. The target only stores the
+// vtable pointer and calls operator delete when bit 0 of the flag is set, which is
+// what the compiler-generated deleting destructor does for a trivial destructor.
+// INFERRED: a key function (out of line, defined below) makes the compiler emit the
+// vtable and the deleting destructor in this unit. The constructor from the previous
+// draft is removed so only the destructor wrapper is generated.
+
+namespace RBX {
+
+class Point {
+public:
+    virtual ~Point() {}
+    virtual void keyFunction();
+};
+
+void Point::keyFunction() {}
+
+}
+```
+
+I could not confirm this will match byte for byte, and I did not compile it. The mangled name asks for the vector deleting destructor (`??_E`), but the disassembly only tests bit 0 of the flag, which is the scalar deleting form (`??_G`). I could not work out what makes MSVC 2008 emit the `??_E` symbol with this body, so the symbol name may still differ from the target.
+============================== 22:19:46 api:claude-opus-5-5
+This is likely still not byte-exact; I couldn't find a source change that makes it so. The 31-byte body only stores the vtable pointer and calls `operator delete` when bit 0 of the flag is set. That is the shape of MSVC's scalar deleting destructor (`??_G`), not a real vector deleting destructor (`??_E`).
+
+- **Why the names differ:** a genuine `??_E` for this class would also test bit 1 and call the vector destructor iterator, so it would be longer. The original was probably a `??_G` body that the linker folded with an identical function and labelled with the `??_E` name.
+- **Why I left it as is:** in plain C++ I can't make the compiler emit a function named `??_E` with only the scalar body. Using `delete[]` on the type or exporting the class would give the `??_E` name, but with the extra vector branch.
+- **What changed from the last draft:** only the `// INFERRED:` comments. The class is unchanged, with an out-of-line constructor and trivial virtual destructor so the vtable and deleting destructor are emitted here. Whether the matcher accepts the `??_G` symbol for this address is untested; the previous draft scored 0%, which may mean it does not.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so RBX::Point is declared locally as a
+// polymorphic class with a trivial virtual destructor and no base with a
+// non-trivial destructor (the body only re-stores the vtable pointer).
+// INFERRED: the 31-byte body (test flag&1, store vtable, operator delete) is the
+// scalar deleting destructor shape; the original symbol name ??_E is the result
+// of identical-COMDAT folding of the compiler-generated deleting destructor.
+
+namespace RBX {
+
+class Point {
+public:
+    Point();
+    virtual ~Point();
+};
+
+Point::Point() {}
+
+Point::~Point() {}
+
+}
+```

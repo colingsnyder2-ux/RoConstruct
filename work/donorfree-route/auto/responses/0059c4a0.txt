@@ -1,0 +1,224 @@
+
+============================== 14:58:50 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so every layout and callee below is reconstructed
+// from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
+// INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.
+
+struct HeadNode { void* owner; };
+
+struct NodeContainer {
+    HeadNode* head;   // +0x00
+    int       pad[2]; // +0x04, +0x08 left untouched
+    int       a;      // +0x0c
+    int       b;      // +0x10
+    int       c;      // +0x14
+};
+
+struct FormFactorEnumDesc {
+    void*         vtable;      // +0x00
+    char          base[0x2c];  // EnumDescriptor base data up to +0x30
+    char          mapA[0x20];  // +0x30
+    char          mapB[0x20];  // +0x50
+    NodeContainer c0;          // +0x70
+    NodeContainer c1;          // +0x88
+    NodeContainer c2;          // +0xa0
+    NodeContainer c3;          // +0xb8
+    NodeContainer c4;          // +0xd0
+};
+
+extern "C" int g_0094ab60;     // type_info for the enum type
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+extern "C" const void* fn_00553f90(const char* name, int n);
+extern "C" int* __fastcall fn_005644a0(void* self, int unusedEdx, const void** key);
+
+extern "C" void* g_vtable_00832db8;
+
+static inline void initContainer(NodeContainer* c)
+{
+    HeadNode* n = (HeadNode*)fn_006a0920(4);
+    if (n)
+        n->owner = c;
+    else
+        n = 0;
+    c->head = n;
+    c->a = 0;
+    c->b = 0;
+    c->c = 0;
+}
+
+extern "C" FormFactorEnumDesc* __fastcall fn_0059c4a0(FormFactorEnumDesc* self, int unusedEdx)
+{
+    char t1, t2;
+    fn_0056c590(self, 0, "FormFactor", &g_0094ab60);
+    self->vtable = (void*)0x832db8; // INFERRED: vtable address
+    fn_00446110(self->mapA, 0, &t2, &t1);
+    fn_00446110(self->mapB, 0, &t2, &t1);
+    initContainer(&self->c0);
+    initContainer(&self->c1);
+    initContainer(&self->c2);
+    initContainer(&self->c3);
+    initContainer(&self->c4);
+    fn_0064d530(self, 0, 0, "Symmetric");
+    fn_0064d530(self, 0, 1, "Brick");
+    fn_0064d530(self, 0, 2, "Plate");
+    const void* key = fn_00553f90("Block", -1);
+    *fn_005644a0(self->mapB, 0, &key) = 1;
+    return self;
+}
+```
+============================== 14:59:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so every layout and callee below is reconstructed
+// from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
+// INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.
+
+struct HeadNode { void* owner; };
+
+struct NodeContainer {
+    HeadNode* head;   // +0x00
+    int       pad[2]; // +0x04, +0x08 left untouched
+    int       a;      // +0x0c
+    int       b;      // +0x10
+    int       c;      // +0x14
+};
+
+struct FormFactorEnumDesc {
+    const void*   vtable;      // +0x00
+    char          base[0x2c];  // EnumDescriptor base data up to +0x30
+    char          mapA[0x20];  // +0x30
+    char          mapB[0x20];  // +0x50
+    NodeContainer c0;          // +0x70
+    NodeContainer c1;          // +0x88
+    NodeContainer c2;          // +0xa0
+    NodeContainer c3;          // +0xb8
+    NodeContainer c4;          // +0xd0
+};
+
+extern "C" int g_0094ab60;     // type_info for the enum type
+extern "C" char g_00832db8[];  // INFERRED: vtable of the FormFactor enum descriptor
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+extern "C" const void* fn_00553f90(const char* name, int n);
+extern "C" int* __fastcall fn_005644a0(void* self, int unusedEdx, const void** key);
+
+static inline void initContainer(NodeContainer* c)
+{
+    HeadNode* n = (HeadNode*)fn_006a0920(4);
+    if (n)
+        n->owner = c;
+    else
+        n = 0;
+    c->head = n;
+    c->a = 0;
+    c->b = 0;
+    c->c = 0;
+}
+
+extern "C" FormFactorEnumDesc* __fastcall fn_0059c4a0(FormFactorEnumDesc* self, int unusedEdx)
+{
+    char t1, t2;
+    fn_0056c590(self, 0, "FormFactor", &g_0094ab60);
+    self->vtable = g_00832db8;
+    fn_00446110(self->mapA, 0, &t2, &t1);
+    fn_00446110(self->mapB, 0, &t2, &t1);
+    initContainer(&self->c0);
+    initContainer(&self->c1);
+    initContainer(&self->c2);
+    initContainer(&self->c3);
+    initContainer(&self->c4);
+    fn_0064d530(self, 0, 0, "Symmetric");
+    fn_0064d530(self, 0, 1, "Brick");
+    fn_0064d530(self, 0, 2, "Plate");
+    const void* key = fn_00553f90("Block", -1);
+    *fn_005644a0(self->mapB, 0, &key) = 1;
+    return self;
+}
+```
+============================== 15:00:13 api:claude-sonnet-5-5
+
+============================== 15:00:35 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+namespace RBX {
+    class Name {
+    public:
+        static const Name& declare(const char* sName, int dictionaryIndex);
+    };
+    // INFERRED: enum type described by this EnumDesc ("FormFactor")
+    class PartInstance {
+    public:
+        enum FormFactor { SYMETRIC = 0, BRICK = 1, PLATE = 2 };
+    };
+}
+
+// INFERRED: layout of EnumDesc<PartInstance::FormFactor> (only offsets touched here)
+struct EnumDescFormFactor;
+
+struct VecSlot {               // 0x18 bytes, secure-SCL vector with container proxy
+    void* proxy;               // +0x00
+    int   pad4;                // +0x04
+    int   pad8;                // +0x08
+    void* first;               // +0x0c
+    void* last;                // +0x10
+    void* end;                 // +0x14
+};
+
+struct EnumDescFormFactor {
+    void*         vftable;     // +0x00
+    char          base[0x2c];  // +0x04 .. +0x2f (EnumDescriptor)
+    char          map0[0x20];  // +0x30
+    char          map1[0x20];  // +0x50
+    VecSlot       vec[5];      // +0x70, +0x88, +0xa0, +0xb8, +0xd0
+};
+
+extern "C" void* __fastcall fn_0056c590(EnumDescriptorDummy_t* self, int unusedEdx, const char* name, const std::type_info& type);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* pred, void* alloc);
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0064d530(EnumDescFormFactor* self, int unusedEdx, int value, const char* name);
+extern "C" int* __fastcall fn_005644a0(void* self, int unusedEdx, const RBX::Name** key);
+
+static inline void initVec(VecSlot* v)
+{
+    void** p = (void**)fn_006a0920(4);
+    if (p)
+        *p = v;
+    else
+        p = 0;
+    v->proxy = p;
+    v->first = 0;
+    v->last = 0;
+    v->end = 0;
+}
+
+extern "C" EnumDescFormFactor* __fastcall fn_0059c4a0(EnumDescFormFactor* self, int unusedEdx)
+{
+    char pred, alloc;
+    fn_0056c590((EnumDescriptorDummy_t*)self, 0, "FormFactor", typeid(RBX::PartInstance::FormFactor));
+    *(unsigned int*)&self->vftable = 0x832db8; // INFERRED: EnumDesc<FormFactor> vftable
+    fn_00446110(self->map0, 0, &pred, &alloc);
+    fn_00446110(self->map1, 0, &pred, &alloc);
+    initVec(&self->vec[0]);
+    initVec(&self->vec[1]);
+    initVec(&self->vec[2]);
+    initVec(&self->vec[3]);
+    initVec(&self->vec[4]);
+
+    fn_0064d530(self, 0, RBX::PartInstance::SYMETRIC, "Symmetric");
+    fn_0064d530(self, 0, RBX::PartInstance::BRICK, "Brick");
+    fn_0064d530(self, 0, RBX::PartInstance::PLATE, "Plate");
+
+    const RBX::Name* key = &RBX::Name::declare("Block", -1);
+    *fn_005644a0(self->map1, 0, &key) = RBX::PartInstance::BRICK;
+    return self;
+}
+```

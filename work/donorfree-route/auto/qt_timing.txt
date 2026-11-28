@@ -1,0 +1,14 @@
+--results: 87 objects replaced, 738 added
+  [qt    3.1s] results swap + draft scan
+defined now: 271035 names (47 libraries)
+  [qt   11.7s] draft/gap-fill strip
+class-name pointer copies stripped from 4 objects (array definitions win)
+dropped 23 objects that copy DLL code: candidate.obj ns_20261124_113150_125ddc1a_unit_098_candidate_obj_ed50bdcb.obj ns_20261124_113150_125ddc1a_unit_107_candidate_obj_6faf4634.obj ns_20261124_113150_125ddc1a_unit_114_candidate_obj_fcfea829.obj ns_20261124_113150_125ddc1a_unit_115_candidate_obj_5a84c8ee.obj
+  [qt   20.2s] aliases + base stubs + chain prep
+lld exit 0 in 30s (1 conflict rounds); undefined 830
+  [qt   50.4s] first lld link
+  [qt   53.2s] stub classification (qualname, ret bytes, data relocs)
+stubbed 19436 new names; lld exit 0 in 29s (1 conflict rounds); undefined 2
+stubbed 2 remaining; lld exit 0 in 29s (1 conflict rounds); undefined 0
+  [qt  114.0s] second/third link + copy
+linked (no probe)

@@ -1,0 +1,119 @@
+
+============================== 13:29:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the third stack argument is an object with a virtual method taking
+// (outer object, arg1, arg2) via __thiscall (callee pops 12 bytes).
+struct FnCallback_00554510 {
+    virtual void invoke(void* outer, int a, int b) = 0;
+};
+
+// INFERRED: self is a secondary-base subobject located 0x130 bytes into the outer
+// object; this thunk adjusts it back (null-safe) and forwards to the callback.
+extern "C" void __fastcall fn_00554510(void* self, int unusedEdx, int arg1, int arg2, FnCallback_00554510* cb)
+{
+    void* outer = 0;
+    if (self != 0)
+        outer = (char*)self - 0x130;
+    cb->invoke(outer, arg1, arg2);
+}
+```
+============================== 13:31:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <exception>
+
+// INFERRED: the third stack argument is an object with a virtual method taking
+// (outer object, arg1, arg2) via __thiscall (callee pops 12 bytes).
+struct FnCallback_00554510 {
+    virtual void invoke(void* outer, int a, int b) = 0;
+};
+
+// INFERRED: 8-byte shared_ptr-like handle returned through a hidden return
+// pointer, with an out-of-line destructor.
+struct LogHandle_00554510 {
+    void* p;
+    void* rc;
+    ~LogHandle_00554510();
+};
+
+// INFERRED: callees below are unnamed in the disassembly (only masked relocations),
+// so these are guessed: a "get current log" call returning a handle by value,
+// and a cdecl 4-arg log-write call (log, type, 0, text).
+extern "C" LogHandle_00554510 fn_getLog_00554510();
+extern "C" void fn_logWrite_00554510(void* log, int type, int zero, const char* msg);
+
+// INFERRED: self is a secondary-base subobject located 0x130 bytes into the outer
+// object; this thunk adjusts it back (null-safe) and forwards to the callback,
+// logging any std::exception that is thrown.
+extern "C" void __fastcall fn_00554510(void* self, int unusedEdx, int arg1, int arg2, FnCallback_00554510* cb)
+{
+    void* outer = 0;
+    if (self != 0)
+        outer = (char*)self - 0x130;
+    try {
+        cb->invoke(outer, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        fn_logWrite_00554510(fn_getLog_00554510().p, 2, 0, msg.c_str());
+    }
+}
+```
+============================== 13:31:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the third stack argument is an object whose first virtual method
+// takes (outer object, arg1, arg2) via __thiscall (callee pops 12 bytes).
+struct FnCallback_00554510 {
+    virtual void invoke(void* outer, int a, int b) = 0;
+};
+
+// INFERRED: self is a secondary-base subobject located 0x130 bytes into the outer
+// object; this thunk adjusts it back (null-safe) and forwards to the callback.
+// The EH frame (state 0 inside the call) suggests the call sits in a try block;
+// the handler body lives outside this function's range, so it is not visible.
+extern "C" void __fastcall fn_00554510(void* self, int unusedEdx, int arg1, int arg2, FnCallback_00554510* cb)
+{
+    void* outer = 0;
+    if (self != 0)
+        outer = (char*)self - 0x130;
+    try {
+        cb->invoke(outer, arg1, arg2);
+    }
+    catch (...) {
+        // INFERRED: handler contents unknown (not part of this disassembly).
+        throw;
+    }
+}
+```
+============================== 13:31:25 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the third stack argument is an object whose first virtual method
+// is a __thiscall taking (outer object, arg1, arg2) and popping 12 bytes.
+struct FnCallback_00554510 {
+    virtual void invoke(void* outer, int a, int b) = 0;
+};
+
+// INFERRED: self is a secondary-base subobject located 0x130 bytes into the
+// outer object. The function adjusts it back (null-safe) and forwards to the
+// callback inside a try block. The catch handler body is not visible in the
+// listing, so it is guessed as a swallow-all handler.
+extern "C" void __fastcall fn_00554510(void* self, int unusedEdx, int arg1, int arg2, FnCallback_00554510* cb)
+{
+    try {
+        void* outer = 0;
+        if (self != 0)
+            outer = (char*)self - 0x130;
+        cb->invoke(outer, arg1, arg2);
+    }
+    catch (...) {
+        // INFERRED: handler body not shown in the disassembly
+    }
+}
+```

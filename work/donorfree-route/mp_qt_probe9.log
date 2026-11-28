@@ -1,0 +1,31 @@
+{'type': 'send', 'payload': {'permission': 1, 'identity': 1, 'message': 'ChangeHistoryService.enabled', 'caller': '0x500066'}}
+{'type': 'send', 'payload': {'image': None, 'caller': '0x5ea2e9'}}
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_crash_probe.py", line 22, in <lambda>
+    script.on('message',lambda m,d: print(m,flush=True))
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 39-40: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_crash_probe.py", line 22, in <lambda>
+    script.on('message',lambda m,d: print(m,flush=True))
+                                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 39-40: character maps to <undefined>
+{'type': 'send', 'payload': {'image': '', 'caller': '0x5ea2e9'}}
+{'type': 'send', 'payload': {'image': None, 'caller': '0x5ea2e9'}}
+{'type': 'send', 'payload': {'image': None, 'caller': '0x5ea2e9'}}
+{'type': 'send', 'payload': {'image': None, 'caller': '0x5ea2e9'}}
+{'type': 'send', 'payload': {'cpp_message': None, 'caller': '0x7abd7e'}}
+{'type': 'send', 'payload': {'image': '', 'caller': '0x5eb1b0'}}
+{'type': 'send', 'payload': {'cpp_message': None, 'caller': '0x1008ddb6'}}
+{'type': 'send', 'payload': {'recent': [{'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1ad628', 'eax': '0x1ad628', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x0', 'esp': '0x1ad628', 'ebp': '0x1ad680', 'esi': '0x1ad6f0', 'edi': '0x0', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x76efdc49', '0x76f3838c', '0x7395df60', '0x6cc974c2', '0x6cc8d8ff', '0x6cdfdc04', '0x768c1b6a', '0x768c1b88', '0x6cdea93e', '0x6ccab9d0', '0x6ccaba61', '0x6ccaba80', '0x6ccabb87', '0x6cde4133']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1ad628', 'eax': '0x1ad628', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x0', 'esp': '0x1ad628', 'ebp': '0x1ad680', 'esi': '0x1ad6f0', 'edi': '0x0', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x76efdc49', '0x76f3838c', '0x7395df60', '0x6cc974c2', '0x6cc8d8ff', '0x768c1b6a', '0x768c1b88', '0x6cdea93e', '0x6ccab9d0', '0x6ccaba61', '0x6ccaba80', '0x6ccabb44', '0x6cde4133', '0x6cca482e']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1ad628', 'eax': '0x1ad628', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x0', 'esp': '0x1ad628', 'ebp': '0x1ad680', 'esi': '0x1ad6f0', 'edi': '0x0', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x76efdc49', '0x76f3838c', '0x7395df60', '0x6cc974c2', '0x6cc8d8ff', '0x6cdfdc04', '0x768c1b6a', '0x768c1b88', '0x6cdea93e', '0x6ccab9d0', '0x6ccaba61', '0x6ccaba80', '0x6ccabb87', '0x6cde4133']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1ae7c0', 'eax': '0x1ae7c0', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0xf859428', 'esp': '0x1ae7c0', 'ebp': '0x1ae81c', 'esi': '0x0', 'edi': '0xdd1fa88', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x6c9159d5', '0x6c9163aa', '0x6c9163b5', '0x7395df60', '0x6cc974c2', '0x41f905', '0x41fa30', '0x8b52cb', '0x495d32', '0x76f55c5e', '0x76f11819', '0x7497364b', '0x739238b3', '0x739238c5']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1aeae0', 'eax': '0x1aeae0', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0xffffffff', 'esp': '0x1aeae0', 'ebp': '0x1aeb38', 'esi': '0x1af540', 'edi': '0x1029dac', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x1006f73d', '0x10279978', '0x100012b0', '0x7395df60', '0x6cc974c2', '0x6c3a3a65', '0x6c914f2a', '0x6c9159d5', '0x6c3a3a65', '0x6c91642f', '0x1027bc2a', '0x5eb1b0', '0x76f55c5e', '0x76f11819']}], 'fault': {'type': 'access-violation', 'address': '0x4741f6', 'memory': {'operation': 'read', 'address': '0x0'}, 'context': {'pc': '0x4741f6', 'sp': '0x1ae3dc', 'eax': '0x30008', 'ecx': '0x0', 'edx': '0x30008', 'ebx': '0x1', 'esp': '0x1ae3dc', 'ebp': '0x1ae474', 'esi': '0x0', 'edi': '0x0', 'eip': '0x4741f6'}, 'stack': ['0x75bce6f2', '0x5e51608e', '0x7497364b', '0x739238b3', '0x76fe0fe0', '0x76f0e2fe', '0x76f555fb', '0x76f0e1b0', '0x739238b3', '0x76f2de7b', '0x76f2e030', '0x768ccf47', '0x76f3a686', '0x76f7a292', '0x76f7a264', '0x76f2dd83']}}}
+exit= 3221225477

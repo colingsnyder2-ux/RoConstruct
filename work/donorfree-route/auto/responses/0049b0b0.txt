@@ -1,0 +1,195 @@
+
+============================== 16:27:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: minimal local declarations, since no native headers were shown.
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type;
+        class Value {
+        public:
+            const Type* type;
+            boost::any value;
+        };
+    }
+}
+
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+
+// RBX::Reflection::Value::convert<int>()
+extern "C" int* __fastcall fn_0056ea60(RBX::Reflection::Value* self, int unusedEdx);
+// RBX::Reflection::Type::singleton<shared_ptr<Instance>>()
+extern "C" const RBX::Reflection::Type* fn_0056cae0();
+
+// INFERRED: a bound member-function invoker, with the function pointer at +0x38 and the this adjustment at +0x3c.
+struct InstanceMethodInvoker {
+    char pad[0x38];
+    InstancePtr* (__thiscall *fn)(void* obj, InstancePtr* ret, int arg);
+    int thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b0b0(InstanceMethodInvoker* self, int unusedEdx,
+                                       int object,
+                                       RBX::Reflection::Value* result,
+                                       RBX::Reflection::Value* args)
+{
+    int a = *fn_0056ea60(args, 0);
+    InstancePtr tmp;
+    InstancePtr* r = self->fn((void*)(self->thisAdjust + object), &tmp, a);
+    result->type = fn_0056cae0();
+    result->value = *r;
+}
+```
+============================== 16:28:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: minimal local declarations, since no native headers were shown.
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type;
+        class Value {
+        public:
+            const Type* type;
+            boost::any value;
+        };
+    }
+}
+
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+
+// RBX::Reflection::Value::convert<int>()
+extern "C" int* __fastcall fn_0056ea60(RBX::Reflection::Value* self, int unusedEdx);
+// RBX::Reflection::Type::singleton<shared_ptr<Instance>>()
+extern "C" const RBX::Reflection::Type* fn_0056cae0();
+
+// INFERRED: a bound member-function invoker, with the function pointer at +0x38 and the this adjustment at +0x3c.
+struct InstanceMethodInvoker {
+    char pad[0x38];
+    InstancePtr (__thiscall *fn)(void* obj, int arg);
+    int thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b0b0(InstanceMethodInvoker* self, int unusedEdx,
+                                       int object,
+                                       RBX::Reflection::Value* result,
+                                       RBX::Reflection::Value* args)
+{
+    int a = *fn_0056ea60(args, unusedEdx);
+    InstancePtr r = self->fn((void*)(self->thisAdjust + object), a);
+    result->type = fn_0056cae0();
+    result->value = r;
+}
+```
+============================== 16:28:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: minimal local declarations, since no native headers were shown.
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type;
+        class Value {
+        public:
+            const Type* type;
+            boost::any value;
+        };
+    }
+}
+
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+
+// RBX::Reflection::Value::convert<int>()
+extern "C" int* __fastcall fn_0056ea60(RBX::Reflection::Value* self, int unusedEdx);
+// RBX::Reflection::Type::singleton<shared_ptr<Instance>>()
+extern "C" const RBX::Reflection::Type* fn_0056cae0();
+// boost::any::operator=<shared_ptr<Instance>>(const shared_ptr<Instance>&), not inlined in the original
+extern "C" void* __fastcall fn_0048dd00(boost::any* self, int unusedEdx, const InstancePtr& rhs);
+
+// INFERRED: a bound member-function invoker, with the function pointer at +0x38 and the this adjustment at +0x3c.
+struct InstanceMethodInvoker {
+    char pad[0x38];
+    InstancePtr (__thiscall *fn)(void* obj, int arg);
+    int thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b0b0(InstanceMethodInvoker* self, int unusedEdx,
+                                       int object,
+                                       RBX::Reflection::Value* result,
+                                       RBX::Reflection::Value* args)
+{
+    int a = *fn_0056ea60(args, unusedEdx);
+    const InstancePtr& r = self->fn((void*)(self->thisAdjust + object), a);
+    result->type = fn_0056cae0();
+    fn_0048dd00(&result->value, 0, r);
+}
+```
+============================== 16:29:20 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: minimal local declarations, since no native headers were shown.
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type;
+    }
+}
+
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+
+// RBX::Reflection::Value::convert<int>()
+extern "C" int* __fastcall fn_0056ea60(void* self, int unusedEdx);
+// RBX::Reflection::Type::singleton<shared_ptr<Instance>>()
+extern "C" const RBX::Reflection::Type* fn_0056cae0();
+
+// INFERRED: a reflection value holding a type pointer and a boost::any.
+struct ReflValue {
+    const RBX::Reflection::Type* type;
+    boost::any value;
+
+    template<class T>
+    void set(const T& v)
+    {
+        type = fn_0056cae0();
+        value = v;
+    }
+};
+
+// INFERRED: a single-inheritance target class, so the member pointer is 4 bytes.
+class InvokeTarget {
+public:
+    InstancePtr callFn(int);
+};
+
+typedef InstancePtr (InvokeTarget::*InstanceMethod)(int);
+
+// INFERRED: a bound member-function descriptor, with the member pointer at +0x38 and the object offset at +0x3c.
+struct InstanceMethodInvoker {
+    char pad[0x38];
+    InstanceMethod fn;
+    int thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b0b0(InstanceMethodInvoker* self, int unusedEdx,
+                                       int object,
+                                       ReflValue* result,
+                                       void* args)
+{
+    int a = *fn_0056ea60(args, unusedEdx);
+    InvokeTarget* o = (InvokeTarget*)(object + self->thisAdjust);
+    result->set((o->*(self->fn))(a));
+}
+```

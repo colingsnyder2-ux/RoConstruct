@@ -1,0 +1,60 @@
+{
+  "baseline": {
+    "sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+    "direct_matches": 41946,
+    "direct_different": 677,
+    "direct_zero": 3,
+    "direct_groups_different": 677,
+    "direct_groups_same_bytes": 303,
+    "import_call_same": 17914,
+    "import_call_different": 24,
+    "import_data_same": 1895,
+    "import_data_different": 1
+  },
+  "sweep": {
+    "sha256": "a68c187322bb31068f983acb6ea05695942bf87c4047e62a5a128a9113939abd",
+    "direct_matches": 41955,
+    "direct_different": 668,
+    "direct_zero": 3,
+    "direct_groups_different": 668,
+    "direct_groups_same_bytes": 304,
+    "import_call_same": 17937,
+    "import_call_different": 1,
+    "import_data_same": 1896,
+    "import_data_different": 0
+  },
+  "max": {
+    "sha256": "a29214e46cf21070783060c7d00d1495f690fd3d7d341878f231fc35ace1a886",
+    "direct_matches": 42258,
+    "direct_different": 365,
+    "direct_zero": 3,
+    "direct_groups_different": 365,
+    "direct_groups_same_bytes": 1,
+    "import_call_same": 17937,
+    "import_call_different": 1,
+    "import_data_same": 1896,
+    "import_data_different": 0
+  },
+  "max_vs_baseline": {
+    "direct_matches": 312,
+    "direct_different": -312,
+    "direct_zero": 0,
+    "direct_groups_different": -312,
+    "direct_groups_same_bytes": -302,
+    "import_call_same": 23,
+    "import_call_different": -23,
+    "import_data_same": 1,
+    "import_data_different": -1
+  },
+  "max_vs_sweep": {
+    "direct_matches": 303,
+    "direct_different": -303,
+    "direct_zero": 0,
+    "direct_groups_different": -303,
+    "direct_groups_same_bytes": -303,
+    "import_call_same": 0,
+    "import_call_different": 0,
+    "import_data_same": 0,
+    "import_data_different": 0
+  }
+}

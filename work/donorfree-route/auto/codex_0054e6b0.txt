@@ -1,0 +1,7 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Byte-exact recovery blocked: supplied analog body is empty.
+// Helper declarations conflict with observed stack cleanup and argument counts.
+// Exact implementation and ABI cannot be established from supplied evidence.
+```

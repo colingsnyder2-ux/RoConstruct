@@ -1,0 +1,2 @@
+candidates 232
+17:42:18 excluded 0 -> exception c0000005 at 00000000 __except_list+0 (tid 17828, main 17828)

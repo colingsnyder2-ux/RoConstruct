@@ -1,0 +1,338 @@
+﻿results C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-201034-4011c36f\results.json
+AutoRecover_0054e6b0.cpp                 exact 0/3 [('00402420', '??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@', 57.142857), ('00409db0', '?what@logic_error@std@@UBEPBDXZ', 50.0), ('0054e6b0', '@fn_0054e6b0@24', 33.967271)]
+== 0054e6b0 1142 bytes unit=RBX::RenderBase::Mesh
+candidate @fn_0054e6b0@24 1119 bytes: first divergence at insn 2 (0054e6b3)
+--- target
++++ candidate
+@@ -1,110 +1,109 @@
+ push ebp
+ mov ebp, esp
+-push -1
++sub esp, 0x54
++push esi
++mov dword ptr [ebp - 0x54], edx
++mov dword ptr [ebp - 0x50], ecx
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++sub eax, 1
++mov ecx, dword ptr [ebp - 0x50]
++cmp eax, dword ptr [ecx + 0x1c]
++ja 0x54e703
+ push 0
+-mov eax, dword ptr fs:[0]
+-push eax
+-sub esp, 0x50
+-push esi
+-mov eax, dword ptr [0]
+-xor eax, ebp
+-push eax
+-lea eax, [ebp - 0xc]
+-mov dword ptr fs:[0], eax
+-mov dword ptr [ebp - 0x5c], ecx
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-sub eax, 1
+-mov ecx, dword ptr [ebp - 0x5c]
+-cmp eax, dword ptr [ecx + 0x1c]
+-ja 0x54e72b
++lea ecx, [ebp - 0x4c]
++call dword ptr [0]
++lea edx, [ebp - 0x4c]
++push edx
++lea ecx, [ebp - 0x30]
++call <out>
+ push 0
+-lea ecx, [ebp - 0x58]
+-call dword ptr [0]
+-mov dword ptr [ebp - 4], 0
+-lea edx, [ebp - 0x58]
+-push edx
+-lea ecx, [ebp - 0x3c]
+-call <out>
+-push 0
+-lea eax, [ebp - 0x3c]
+-push eax
+-call <out>
+-mov dword ptr [ebp - 4], 0xffffffff
+-lea ecx, [ebp - 0x58]
++lea eax, [ebp - 0x30]
++push eax
++call <out>
++lea ecx, [ebp - 0x4c]
+ call dword ptr [0]
+ push 0
+ mov ecx, dword ptr [ebp + 0x14]
+ push ecx
+-mov edx, dword ptr [ebp - 0x5c]
++mov edx, dword ptr [ebp - 0x50]
+ mov eax, dword ptr [edx + 0x18]
+ push eax
+ mov ecx, dword ptr [ebp + 0x10]
+ push ecx
+-mov edx, dword ptr [ebp - 0x5c]
++mov edx, dword ptr [ebp - 0x50]
+ mov eax, dword ptr [edx + 0x18]
+ push eax
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov dword ptr [ebp - 0x10], eax
+-mov ecx, dword ptr [ebp - 0x5c]
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov dword ptr [ebp - 4], eax
++mov ecx, dword ptr [ebp - 0x50]
+ mov edx, dword ptr [ecx + 0x1c]
+ add edx, 1
+-mov eax, dword ptr [ebp - 0x5c]
++mov eax, dword ptr [ebp - 0x50]
+ mov dword ptr [eax + 0x1c], edx
+-mov ecx, dword ptr [ebp - 0x5c]
++mov ecx, dword ptr [ebp - 0x50]
+ mov edx, dword ptr [ebp + 0x10]
+ cmp edx, dword ptr [ecx + 0x18]
+-jne 0x54e791
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov ecx, dword ptr [ebp - 0x10]
+-mov dword ptr [eax], ecx
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov edx, dword ptr [ebp - 0x10]
++jne 0x54e771
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov ecx, dword ptr [ebp - 4]
++mov dword ptr [eax], ecx
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov edx, dword ptr [ebp - 4]
+ mov dword ptr [eax], edx
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov ecx, dword ptr [ebp - 0x10]
+-mov dword ptr [eax], ecx
+-jmp 0x54e7f5
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov ecx, dword ptr [ebp - 4]
++mov dword ptr [eax], ecx
++jmp 0x54e7dd
+ movzx edx, byte ptr [ebp + 0xc]
+ test edx, edx
+-je 0x54e7c8
++je 0x54e7ac
+ mov eax, dword ptr [ebp + 0x10]
+ push eax
+ call <out>
+ add esp, 4
+-mov ecx, dword ptr [ebp - 0x10]
+-mov dword ptr [eax], ecx
+-mov ecx, dword ptr [ebp - 0x5c]
++mov ecx, dword ptr [ebp - 4]
++mov dword ptr [eax], ecx
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
+ call <out>
+ mov edx, dword ptr [ebp + 0x10]
+ cmp edx, dword ptr [eax]
+-jne 0x54e7c6
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov ecx, dword ptr [ebp - 0x10]
+-mov dword ptr [eax], ecx
+-jmp 0x54e7f5
+-mov edx, dword ptr [ebp + 0x10]
+-push edx
+-call <out>
+-add esp, 4
+-mov ecx, dword ptr [ebp - 0x10]
+-mov dword ptr [eax], ecx
+-mov ecx, dword ptr [ebp - 0x5c]
++jne 0x54e7aa
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov ecx, dword ptr [ebp - 4]
++mov dword ptr [eax], ecx
++jmp 0x54e7dd
++mov edx, dword ptr [ebp + 0x10]
++push edx
++call <out>
++add esp, 4
++mov ecx, dword ptr [ebp - 4]
++mov dword ptr [eax], ecx
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
+ call <out>
+ mov edx, dword ptr [ebp + 0x10]
+ cmp edx, dword ptr [eax]
+-jne 0x54e7f5
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov ecx, dword ptr [ebp - 0x10]
+-mov dword ptr [eax], ecx
+-mov edx, dword ptr [ebp - 0x10]
+-mov dword ptr [ebp - 0x14], edx
+-mov eax, dword ptr [ebp - 0x14]
++jne 0x54e7dd
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov ecx, dword ptr [ebp - 4]
++mov dword ptr [eax], ecx
++mov edx, dword ptr [ebp - 4]
++mov dword ptr [ebp - 8], edx
++mov eax, dword ptr [ebp - 8]
+ push eax
+ call <out>
+@@ -116,11 +115,11 @@
+ movsx edx, byte ptr [eax]
+ test edx, edx
+-jne 0x54eaeb
+-mov eax, dword ptr [ebp - 0x14]
++jne 0x54eadb
++mov eax, dword ptr [ebp - 8]
+ push eax
+ call <out>
+ add esp, 4
+ mov esi, eax
+-mov ecx, dword ptr [ebp - 0x14]
++mov ecx, dword ptr [ebp - 8]
+ push ecx
+ call <out>
+@@ -136,6 +135,6 @@
+ mov ecx, dword ptr [esi]
+ cmp ecx, dword ptr [eax]
+-jne 0x54e9a1
+-mov edx, dword ptr [ebp - 0x14]
++jne 0x54e98d
++mov edx, dword ptr [ebp - 8]
+ push edx
+ call <out>
+@@ -157,6 +156,6 @@
+ movsx ecx, byte ptr [eax]
+ test ecx, ecx
+-jne 0x54e900
+-mov edx, dword ptr [ebp - 0x14]
++jne 0x54e8e8
++mov edx, dword ptr [ebp - 8]
+ push edx
+ call <out>
+@@ -172,5 +171,5 @@
+ add esp, 4
+ mov byte ptr [eax], 1
+-mov edx, dword ptr [ebp - 0x14]
++mov edx, dword ptr [ebp - 8]
+ push edx
+ call <out>
+@@ -185,46 +184,47 @@
+ add esp, 4
+ mov byte ptr [eax], 0
+-mov edx, dword ptr [ebp - 0x14]
+-push edx
+-call <out>
+-add esp, 4
+-mov eax, dword ptr [eax]
+-push eax
+-call <out>
+-add esp, 4
+-mov ecx, dword ptr [eax]
+-mov dword ptr [ebp - 0x14], ecx
+-jmp 0x54e99c
+-mov edx, dword ptr [ebp - 0x14]
+-push edx
+-call <out>
+-add esp, 4
+-mov eax, dword ptr [eax]
+-push eax
+-call <out>
+-add esp, 4
+-mov ecx, dword ptr [ebp - 0x14]
++mov edx, dword ptr [ebp - 8]
++push edx
++call <out>
++add esp, 4
++mov eax, dword ptr [eax]
++push eax
++call <out>
++add esp, 4
++mov ecx, dword ptr [eax]
++mov dword ptr [ebp - 8], ecx
++jmp 0x54e988
++mov edx, dword ptr [ebp - 8]
++push edx
++call <out>
++add esp, 4
++mov eax, dword ptr [eax]
++push eax
++call <out>
++add esp, 4
++mov ecx, dword ptr [ebp - 8]
+ cmp ecx, dword ptr [eax]
+-jne 0x54e93b
+-mov edx, dword ptr [ebp - 0x14]
+-push edx
+-call <out>
+-add esp, 4
+-mov eax, dword ptr [eax]
+-mov dword ptr [ebp - 0x14], eax
+-mov ecx, dword ptr [ebp - 0x14]
+-push ecx
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-mov edx, dword ptr [ebp - 0x14]
+-push edx
+-call <out>
+-add esp, 4
+-mov eax, dword ptr [eax]
+-push eax
+-call <out>
+-add esp, 4
+-mov byte ptr [eax], 1
+-mov ecx, dword ptr [ebp - 0x14]
++jne 0x54e925
++mov edx, dword ptr [ebp - 8]
++push edx
++call <out>
++add esp, 4
++mov eax, dword ptr [eax]
++mov dword ptr [ebp - 8], eax
++mov ecx, dword ptr [ebp - 8]
++push ecx
++xor edx, edx
++mov ecx, dword ptr [ebp - 0x50]
++call <out>
++mov edx, dword ptr [ebp - 8]
++push edx
++call <out>
++add esp, 4
++mov eax, dword ptr [eax]
++push eax
++call <out>
++add esp, 4
++mov byte ptr [eax], 1
++mov ecx, dword ptr [ebp - 8]
+ push ecx
+ call <out>
+@@ -239,18 +239,19 @@
+ add esp, 4
+ mov byte ptr [eax], 0
+-mov ecx, dword ptr [ebp - 0x14]
+-push ecx
+-call <out>
+-add esp, 4
+-mov edx, dword ptr [eax]
+-push edx
+-call <out>
+-add esp, 4
+-mov eax, dword ptr [eax]
+-push eax
+-mov ecx, dword ptr [ebp - 0x5c]
+-call <out>
+-jmp 0x54eae6
+-mov ecx, d

@@ -1,0 +1,3 @@
+link              225s  ok
+file_new         | alive "Roblox - [Place1]"          | alive "Roblox - [Place1]"          | ok
+score: 9/9

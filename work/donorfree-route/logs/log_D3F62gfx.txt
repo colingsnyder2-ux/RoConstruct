@@ -1,0 +1,176 @@
+10:48:25: Creating resource group General
+10:48:25: Creating resource group Internal
+10:48:25: Creating resource group Autodetect
+10:48:25: SceneManagerFactory for type 'DefaultSceneManager' registered.
+10:48:25: Registering ResourceManager for type Material
+10:48:25: Registering ResourceManager for type Mesh
+10:48:25: Registering ResourceManager for type Skeleton
+10:48:25: MovableObjectFactory for type 'ParticleSystem' registered.
+10:48:25: OverlayElementFactory for type Panel registered.
+10:48:25: OverlayElementFactory for type BorderPanel registered.
+10:48:25: OverlayElementFactory for type TextArea registered.
+10:48:25: Registering ResourceManager for type Font
+10:48:25: ArchiveFactory for archive type FileSystem registered.
+10:48:25: ArchiveFactory for archive type Zip registered.
+10:48:25: FreeImage version: 3.10.0
+10:48:25: This program uses FreeImage, a free, open source image library supporting all common bitmap formats. See http://freeimage.sourceforge.net for details
+10:48:25: Supported formats: bmp,ico,jpg,jif,jpeg,jpe,jng,koa,iff,lbm,mng,pbm,pbm,pcd,pcx,pgm,pgm,png,ppm,ppm,ras,tga,targa,tif,tiff,wap,wbmp,wbm,psd,cut,xbm,xpm,gif,hdr,g3,sgi,exr,j2k,j2c,jp2
+10:48:25: DDS codec registering
+10:48:25: Registering ResourceManager for type HighLevelGpuProgram
+10:48:25: Registering ResourceManager for type Compositor
+10:48:25: MovableObjectFactory for type 'Entity' registered.
+10:48:25: MovableObjectFactory for type 'Light' registered.
+10:48:25: MovableObjectFactory for type 'BillboardSet' registered.
+10:48:25: MovableObjectFactory for type 'ManualObject' registered.
+10:48:25: MovableObjectFactory for type 'BillboardChain' registered.
+10:48:25: MovableObjectFactory for type 'RibbonTrail' registered.
+10:48:25: *-*-* OGRE Initialising
+10:48:25: *-*-* Version 1.4.4 (Eihort)
+10:48:25: SceneManagerFactory for type 'RbxSceneManager' registered.
+10:48:25: Initialising resource group General
+10:48:25: Parsing scripts for resource group General
+10:48:25: Finished parsing scripts for resource group General
+10:48:25: Added resource location '.' of type 'FileSystem' to resource group 'General'
+10:48:25: Loading library rgdx.dll
+10:48:25: Installing plugin: D3D9 RenderSystem
+10:48:25: D3D9 : Direct3D9 Rendering Subsystem created.
+10:48:25: D3D9: Driver Detection Starts
+10:48:25: D3D9: Driver Detection Ends
+10:48:25: Plugin successfully installed
+10:48:25: Loading library rgpar.dll
+10:48:25: Installing plugin: ParticleFX
+10:48:25: Particle Emitter Type 'Point' registered
+10:48:25: Particle Emitter Type 'Box' registered
+10:48:25: Particle Emitter Type 'Ellipsoid' registered
+10:48:25: Particle Emitter Type 'Cylinder' registered
+10:48:25: Particle Emitter Type 'Ring' registered
+10:48:25: Particle Emitter Type 'HollowEllipsoid' registered
+10:48:25: Particle Affector Type 'LinearForce' registered
+10:48:25: Particle Affector Type 'ColourFader' registered
+10:48:25: Particle Affector Type 'ColourFader2' registered
+10:48:25: Particle Affector Type 'ColourImage' registered
+10:48:25: Particle Affector Type 'ColourInterpolator' registered
+10:48:25: Particle Affector Type 'Scaler' registered
+10:48:25: Particle Affector Type 'Rotator' registered
+10:48:25: Particle Affector Type 'DirectionRandomiser' registered
+10:48:25: Particle Affector Type 'DeflectorPlane' registered
+10:48:25: Plugin successfully installed
+10:48:25: NOTE forcing Floating-point mode to be Consistent
+10:48:25: CPU Identifier & Features
+10:48:25: -------------------------
+10:48:25:  *   CPU ID: GenuineIntel: 12th Gen Intel(R) Core(TM) i7-12700K
+10:48:25:  *      SSE: yes
+10:48:25:  *     SSE2: yes
+10:48:25:  *     SSE3: yes
+10:48:25:  *      MMX: yes
+10:48:25:  *   MMXEXT: yes
+10:48:25:  *    3DNOW: no
+10:48:25:  * 3DNOWEXT: no
+10:48:25:  *     CMOV: yes
+10:48:25:  *      TSC: yes
+10:48:25:  *      FPU: yes
+10:48:25:  *      PRO: yes
+10:48:25:  *       HT: no
+10:48:25: -------------------------
+10:48:25: D3D9 : Subsystem Initialising
+10:48:25: ***************************************
+10:48:25: *** D3D9 : Subsystem Initialised OK ***
+10:48:25: ***************************************
+10:48:25: D3D9RenderSystem::createRenderWindow "win0", 100x100 windowed  miscParams: externalWindowHandle=10162744 
+10:48:25: D3D9 : Created D3D9 Rendering Window 'win0' : 100x100, 32bpp
+10:48:25: D3D9 : WARNING - disabling VSync in windowed mode can cause timing issues at lower frame rates, turn VSync on if you observe this problem.
+10:48:25: Registering ResourceManager for type Texture
+10:48:25: Registering ResourceManager for type GpuProgram
+10:48:25: Multiple render targets with independent bit depths supported
+10:48:25: D3D9: Vertex texture format supported - PF_A8R8G8B8
+10:48:25: D3D9: Vertex texture format supported - PF_B8G8R8A8
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT16_RGB
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT16_RGBA
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT32_RGB
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT32_RGBA
+10:48:25: D3D9: Vertex texture format supported - PF_R8G8B8A8
+10:48:25: D3D9: Vertex texture format supported - PF_DEPTH
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT16_R
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT32_R
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT16_GR
+10:48:25: D3D9: Vertex texture format supported - PF_FLOAT32_GR
+10:48:25: RenderSystem capabilities
+10:48:25: -------------------------
+10:48:25:  * Hardware generation of mipmaps: yes
+10:48:25:  * Texture blending: yes
+10:48:25:  * Anisotropic texture filtering: yes
+10:48:25:  * Dot product texture operation: yes
+10:48:25:  * Cube mapping: yes
+10:48:25:  * Hardware stencil buffer: yes
+10:48:25:    - Stencil depth: 8
+10:48:25:    - Two sided stencil support: yes
+10:48:25:    - Wrap stencil values: yes
+10:48:25:  * Hardware vertex / index buffers: yes
+10:48:25:  * Vertex programs: yes
+10:48:25:    - Max vertex program version: vs_3_0
+10:48:25:  * Fragment programs: yes
+10:48:25:    - Max fragment program version: ps_3_0
+10:48:25:  * Texture Compression: yes
+10:48:25:    - DXT: yes
+10:48:25:    - VTC: no
+10:48:25:  * Scissor Rectangle: yes
+10:48:25:  * Hardware Occlusion Query: yes
+10:48:25:  * User clip planes: yes
+10:48:25:  * VET_UBYTE4 vertex element type: yes
+10:48:25:  * Infinite far plane projection: yes
+10:48:25:  * Hardware render-to-texture: yes
+10:48:25:  * Floating point textures: yes
+10:48:25:  * Non-power-of-two textures: yes
+10:48:25:  * Volume textures: yes
+10:48:25:  * Multiple Render Targets: 4
+10:48:25:  * Point Sprites: yes
+10:48:25:  * Extended point parameters: yes
+10:48:25:  * Max Point Size: 8192
+10:48:25:  * Vertex texture fetch: yes
+10:48:25:    - Max vertex textures: 4
+10:48:25:    - Vertex textures shared: no
+10:48:25: ResourceBackgroundQueue - threading disabled
+10:48:25: Particle Renderer Type 'billboard' registered
+10:48:25: RBX zbuffer bits 24
+10:48:25: RBX maxVertexIndex=16777215
+10:48:25: RBX softwareVertexProcessing=false
+10:48:25: RBX textureSquareOnly=false
+10:48:25: RBX supportDepthBias=true
+10:48:25: RBX device=NVIDIA GeForce RTX 3070 Ti
+10:48:25: RBX vidMemSize=3221225472
+10:48:25: RBX useLargeVertexBuffer=true
+10:48:25: Creating viewport on target 'win0', rendering from camera 'Camera', relative dimensions L: 0.00 T: 0.00 W: 1.00 H: 1.00 ZOrder: 0
+10:48:25: Parsing scripts for resource group Autodetect
+10:48:25: Finished parsing scripts for resource group Autodetect
+10:48:25: Parsing scripts for resource group Internal
+10:48:25: Finished parsing scripts for resource group Internal
+10:48:25: !!! Direct3D Device Lost!
+10:48:25: !!! Direct3D Device Lost!
+10:48:26: Texture: ft0: Loading 1 faces(PF_A8,1024x512x1) with 10 generated mipmaps from Image. Internal format is PF_A8,1024x512x1.
+10:48:26: !!! Direct3D Device Lost!
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\PaintballIcon.png: Loading 1 faces(PF_A8R8G8B8,128x128x1) with  hardware generated mipmaps from Image. Internal format is PF_A8R8G8B8,128x128x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\PaintballIcon.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Slingshot.png: Loading 1 faces(PF_A8R8G8B8,80x80x1) with 6 generated mipmaps from Image. Internal format is PF_A8R8G8B8,80x80x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Slingshot.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Rocket.png: Loading 1 faces(PF_A8R8G8B8,80x80x1) with 6 generated mipmaps from Image. Internal format is PF_A8R8G8B8,80x80x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Rocket.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Wall.png: Loading 1 faces(PF_A8R8G8B8,80x80x1) with 6 generated mipmaps from Image. Internal format is PF_A8R8G8B8,80x80x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Wall.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Bomb.png: Loading 1 faces(PF_A8R8G8B8,80x80x1) with 6 generated mipmaps from Image. Internal format is PF_A8R8G8B8,80x80x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Bomb.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Superball.png: Loading 1 faces(PF_A8R8G8B8,80x80x1) with 6 generated mipmaps from Image. Internal format is PF_A8R8G8B8,80x80x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Superball.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Sword128.png: Loading 1 faces(PF_A8R8G8B8,128x128x1) with  hardware generated mipmaps from Image. Internal format is PF_A8R8G8B8,128x128x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\Sword128.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\FirstPersonIndicator_ds.png: Loading 1 faces(PF_A8R8G8B8,72x24x1) with 6 generated mipmaps from Image. Internal format is PF_A8R8G8B8,72x24x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\FirstPersonIndicator_ds.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\ReportAbuse_ds.png: Loading 1 faces(PF_A8R8G8B8,48x48x1) with 5 generated mipmaps from Image. Internal format is PF_A8R8G8B8,48x48x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\ReportAbuse_ds.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraTiltUp.png: Loading 1 faces(PF_A8R8G8B8,24x24x1) with 4 generated mipmaps from Image. Internal format is PF_A8R8G8B8,24x24x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraTiltUp.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraTiltDown.png: Loading 1 faces(PF_A8R8G8B8,24x24x1) with 4 generated mipmaps from Image. Internal format is PF_A8R8G8B8,24x24x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraTiltDown.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraZoomIn.png: Loading 1 faces(PF_A8R8G8B8,24x24x1) with 4 generated mipmaps from Image. Internal format is PF_A8R8G8B8,24x24x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraZoomIn.png
+10:48:26: Texture: C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraZoomOut.png: Loading 1 faces(PF_A8R8G8B8,24x24x1) with 4 generated mipmaps from Image. Internal format is PF_A8R8G8B8,24x24x1.
+10:48:26: create tex=C:\Users\colin\ROCONS~1\work\DONORF~1\run\content\Textures\CameraZoomOut.png

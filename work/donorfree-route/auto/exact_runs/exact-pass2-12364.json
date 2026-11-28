@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0069ff60.cpp", "checks": [{"addr": "004d71d0", "symbol": "?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z"}, {"addr": "0069ff60", "symbol": "?flipVisibility@SceneNode@Ogre@@UAEX_N@Z"}]}]}

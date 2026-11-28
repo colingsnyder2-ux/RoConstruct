@@ -286,5 +286,25 @@
 "dat_0096fc84": [
 "_prop_userId",
 0
+],
+"dat_0097d218": [
+"?desc_ValueChanged@?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@$$A6AX_N@Z@Reflection@2@A",
+0
+],
+"dat_0097d330": [
+"?desc_ValueChanged@ObjectValue@RBX@@2V?$SignalDesc@VObjectValue@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+0
+],
+"dat_0097d428": [
+"?desc_ValueChanged@?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@Reflection@2@A",
+0
+],
+"dat_0097d490": [
+"?desc_ValueChanged@?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@$$A6AXN@Z@Reflection@2@A",
+0
+],
+"dat_0097d4c4": [
+"?desc_ValueChanged@?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@2V?$SignalDesc@V?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@$$A6AXVCoordinateFrame@G3D@@@Z@Reflection@2@A",
+0
 ]
 }

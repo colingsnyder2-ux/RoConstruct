@@ -1,0 +1,128 @@
+C++ throw #1; code addresses on stack:
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f3a6c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    0076006e __unwindfunclet$??0CXTColorPageStandard@@QAE@PAVCXTColorDialog@@@Z$1+6
+    00640069 ?FloatPane@CXTPDockingPaneManager@@QAEPAVCXTPDockingPaneMiniWnd@@PAVCXTPDockingPaneBase@@V+69
+    00610069 ?InvalidateCommandBars@CXTPCommandBars@@QAEXXZ+19
+    0064005f ?FloatPane@CXTPDockingPaneManager@@QAEPAVCXTPDockingPaneMiniWnd@@PAVCXTPDockingPaneBase@@V+5f
+    00760065 __unwindfunclet$??0CXTColorPageStandard@@QAE@PAVCXTColorDialog@@@Z$0+5
+    0057005c ??4RenderSystem@Ogre@@QAEAAV01@ABV01@@Z+18c
+    004e0049 ?set@ArgList@VertexAndPixelShader@G3D@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$all+119
+    004f0044 ??MData@Guid@RBX@@QBE_NABU012@@Z+14
+    00530057 ?lua_pushlstring@@YAXPAUlua_State@@PBDI@Z+27
+C++ throw #2; code addresses on stack:
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f3a6c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842bf8 __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f3a6c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f2d23 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f3a6c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842bf8 __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f3a6c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842bf8 __TI2?AVruntime_error@std@@+0
+    004f2d23 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+    007f4608 ??_C@_0BJ@DIKMBNHC@0123456789ABCDEFGabcdefg?$AA@+a70
+POSTCMD to ['0x6909de']
+first-chance AV (left to the app) at 007122c4 _fn_004d71a0+4
+exception c000041d at 007122c4 _fn_004d71a0+4 (tid 40728, main 40728)
+fault rva 003122c4
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxDonorFree.exe access 0 addr 00000000
+eax 00000000 ecx 00000000 edx 00000000 esp 0019f180 ebp 0019f280
+seh chain (teb32 31e000):
+   rec 0019f274 next 0019f318 handler 00763bc7 __ehhandler$@fn_0045cbf0@16+0
+   rec 0019f318 next 0019f3bc handler 00763b10 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+   rec 0019f3bc next 0019f464 handler 6c90b11a __tls_end+6bf65119
+   rec 0019f464 next 0019f4cc handler 6c90912d __tls_end+6bf6312c
+   rec 0019f4cc next 0019f5f0 handler 6c90b1c1 __tls_end+6bf651c0
+   rec 0019f5f0 next 0019f660 handler 7574cf10 __tls_end+74da6f0f
+   rec 0019f660 next 0019f6c8 handler 7574cf10 __tls_end+74da6f0f
+   rec 0019f6c8 next 0019fb98 handler 772aa660 __tls_end+7690465f
+   rec 0019fb98 next 0019fd2c handler 6c9018c2 __tls_end+6bf5b8c1
+   rec 0019fd2c next 0019fdb4 handler 6c90b11a __tls_end+6bf65119
+   rec 0019fdb4 next 0019fe1c handler 6c90912d __tls_end+6bf6312c
+   rec 0019fe1c next 0019ff40 handler 6c90b1c1 __tls_end+6bf651c0
+   rec 0019ff40 next 0019ffb0 handler 7574cf10 __tls_end+74da6f0f
+   rec 0019ffb0 next 001a0018 handler 7574cf10 __tls_end+74da6f0f
+   rec 001a0018 next 001a04e8 handler 772aa660 __tls_end+7690465f
+   rec 001a04e8 next 001a06cc handler 6c9018c2 __tls_end+6bf5b8c1
+   rec 001a06cc next 001a0754 handler 6c90b11a __tls_end+6bf65119
+   rec 001a0754 next 001a07bc handler 6c90912d __tls_end+6bf6312c
+   rec 001a07bc next 001a08e0 handler 6c90b1c1 __tls_end+6bf651c0
+   rec 001a08e0 next 001a0950 handler 7574cf10 __tls_end+74da6f0f
+   rec 001a0950 next 001a09b8 handler 7574cf10 __tls_end+74da6f0f
+   rec 001a09b8 next 001a0ff0 handler 772aa660 __tls_end+7690465f
+   rec 001a0ff0 next 001a1144 handler 7574cf10 __tls_end+74da6f0f
+   rec 001a1144 next 001a11a8 handler 6c90b11a __tls_end+6bf65119
+  stack 00712015 @fn_0045cbf0@16+355
+  stack 00763bc7 __ehhandler$@fn_0045cbf0@16+0
+  stack 0074cf10 __unwindfunclet$??0VertexAndPixelShader@G3D@@IAE@ABV?$basic_string@DU?$char_traits@D@std@@+8
+  stack 0071182f ?createRenderer@CRobloxWnd@@QAEXHH@Z+2f
+  stack 0071198e ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+6e
+  stack 00711920 ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+  stack 00763b10 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+  stack 007ef350 ??_C@_06FPCPIBOB@a3dr?$CFd?$AA@+3c
+  stack 007ef348 ??_C@_06FPCPIBOB@a3dr?$CFd?$AA@+34
+  stack 00711a1d ?OnWndMsg@CRobloxWnd@@UAEHIIJPAJ@Z+4d
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 00560054 ?_Insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@+14
+  stack 00560054 ?_Insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@+14
+  stack 007cec90 ??_7CXTPDockingPaneGripperedTheme@XTPDockingPanePaintThemes@@6B@+64
+  stack 00560054 ?_Insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@+14
+  stack 007ef40c ??_7CRobloxWnd@@6BCWnd@@@+0
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 007ef40c ??_7CRobloxWnd@@6BCWnd@@@+0
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 0049c534 ?OnCreate@CRobloxView@@QAEHPAUtagCREATESTRUCTA@@@Z+54
+  stack 0079d85c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+  stack 0049c4e0 ?OnCreate@CRobloxView@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+  stack 0079d8e0 ??_C@_0BA@IFCPCAPL@?1Game?1Help?4aspx?$AA@+7c
+  stack 0079d874 ??_C@_0BA@IFCPCAPL@?1Game?1Help?4aspx?$AA@+10
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 006f0067 ??$?0VBinder@CLuaHtmlView@@@shared_count@detail@boost@@QAE@PAVBinder@CLuaHtmlView@@@Z+47
+  stack 00490055 ??$addItem@VXBoolItem@@@CPropGrid@@QAEXPAVXBoolItem@@@Z+85
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 0078ace8 ??_C@_0L@JHDCOEAN@rbxsparkle?$AA@+4
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 0079da94 ??_7CRobloxView@@6B?$VerbBinder@VCRobloxView@@VCView@@@@@+0
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 0079da94 ??_7CRobloxView@@6B?$VerbBinder@VCRobloxView@@VCView@@@@@+0
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00484630 ?OnCreate@CChildFrame@@IAEHPAUtagCREATESTRUCTA@@@Z+0
+  stack 0048463d ?OnCreate@CChildFrame@@IAEHPAUtagCREATESTRUCTA@@@Z+d
+  stack 00797ab0 ??_7CRbxChildFrame@@6B@+1ac
+  stack 00797aa8 ??_7CRbxChildFrame@@6B@+1a4
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00850ada __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+393a
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00440dac ?clone@?$holder@VTextureId@RBX@@@any@boost@@UBEPAVplaceholder@23@XZ+c
+  stack 00850ada __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+393a
+  stack 00850ada __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+393a
+  stack 00850ada __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+393a

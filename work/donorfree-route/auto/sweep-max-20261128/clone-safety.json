@@ -1,0 +1,205 @@
+[
+  {
+    "original_target": "006a17f0",
+    "expected": "005db510",
+    "actual": "0087e1b0",
+    "size": 171,
+    "sites": 199,
+    "absolute_memory_operands": 2,
+    "direct_transfer_targets": [
+      "005db546",
+      "005db546",
+      "005db519",
+      "005db5a5",
+      "005db58d",
+      "005db5b9",
+      "005db5b9",
+      "005db569"
+    ],
+    "address_sensitive_transfers": [
+      {
+        "reason": "resolved call/jmp targets differ",
+        "expected": [
+          "005db546",
+          "005db546",
+          "005db519",
+          "005db5a5",
+          "005db58d",
+          "005db5b9",
+          "005db5b9",
+          "005db569"
+        ],
+        "actual": [
+          "0087e1e6",
+          "0087e1e6",
+          "0087e1b9",
+          "0087e245",
+          "0087e22d",
+          "0087e259",
+          "0087e259",
+          "0087e209"
+        ]
+      }
+    ]
+  },
+  {
+    "original_target": "006f7b30",
+    "expected": "005dd2e0",
+    "actual": "0085aa40",
+    "size": 81,
+    "sites": 95,
+    "absolute_memory_operands": 4,
+    "direct_transfer_targets": [
+      "005dd2f0",
+      "005dd2f3",
+      "005dd323",
+      "005dd311"
+    ],
+    "address_sensitive_transfers": [
+      {
+        "reason": "resolved call/jmp targets differ",
+        "expected": [
+          "005dd2f0",
+          "005dd2f3",
+          "005dd323",
+          "005dd311"
+        ],
+        "actual": [
+          "0085aa50",
+          "0085aa53",
+          "0085aa83",
+          "0085aa71"
+        ]
+      }
+    ]
+  },
+  {
+    "original_target": "00563090",
+    "expected": "004ded40",
+    "actual": "007a1d20",
+    "size": 68,
+    "sites": 2,
+    "absolute_memory_operands": 4,
+    "direct_transfer_targets": [
+      "004ded54",
+      "004ded5f",
+      "004ded82",
+      "004ded79"
+    ],
+    "address_sensitive_transfers": [
+      {
+        "reason": "resolved call/jmp targets differ",
+        "expected": [
+          "004ded54",
+          "004ded5f",
+          "004ded82",
+          "004ded79"
+        ],
+        "actual": [
+          "007a1d34",
+          "007a1d3f",
+          "007a1d62",
+          "007a1d59"
+        ]
+      }
+    ]
+  },
+  {
+    "original_target": "005630e0",
+    "expected": "004ded90",
+    "actual": "007a1d70",
+    "size": 32,
+    "sites": 2,
+    "absolute_memory_operands": 2,
+    "direct_transfer_targets": [
+      "004dedaf",
+      "004deda6"
+    ],
+    "address_sensitive_transfers": [
+      {
+        "reason": "resolved call/jmp targets differ",
+        "expected": [
+          "004dedaf",
+          "004deda6"
+        ],
+        "actual": [
+          "007a1d8f",
+          "007a1d86"
+        ]
+      }
+    ]
+  },
+  {
+    "original_target": "005dd7d0",
+    "expected": "0053a200",
+    "actual": "0053a2e0",
+    "size": 80,
+    "sites": 2,
+    "absolute_memory_operands": 3,
+    "direct_transfer_targets": [
+      "0053a248",
+      "0053a248",
+      "0053a248",
+      "0053a24a"
+    ],
+    "address_sensitive_transfers": [
+      {
+        "reason": "resolved call/jmp targets differ",
+        "expected": [
+          "0053a248",
+          "0053a248",
+          "0053a248",
+          "0053a24a"
+        ],
+        "actual": [
+          "0053a328",
+          "0053a328",
+          "0053a328",
+          "0053a32a"
+        ]
+      }
+    ]
+  },
+  {
+    "original_target": "004789e0",
+    "expected": "0060e120",
+    "actual": "0060e140",
+    "size": 25,
+    "sites": 1,
+    "absolute_memory_operands": 0,
+    "direct_transfer_targets": [
+      "0060ab40"
+    ],
+    "address_sensitive_transfers": [
+      {
+        "reason": "resolved call/jmp targets differ",
+        "expected": [
+          "0060ab40"
+        ],
+        "actual": [
+          "0060ab60"
+        ]
+      }
+    ]
+  },
+  {
+    "original_target": "006f6a30",
+    "expected": "005dd1f0",
+    "actual": "0085adb0",
+    "size": 21,
+    "sites": 1,
+    "absolute_memory_operands": 1,
+    "direct_transfer_targets": [],
+    "address_sensitive_transfers": []
+  },
+  {
+    "original_target": "0074d190",
+    "expected": "005deed0",
+    "actual": "00749b80",
+    "size": 33,
+    "sites": 1,
+    "absolute_memory_operands": 1,
+    "direct_transfer_targets": [],
+    "address_sensitive_transfers": []
+  }
+]

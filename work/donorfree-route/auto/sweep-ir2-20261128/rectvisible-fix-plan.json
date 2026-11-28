@@ -1,0 +1,23 @@
+{
+  "source_sha256": "779dec811de6e693eafe2a5cec048f1cca29932d59d0b945e3ea9b0b2a266980",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepVT.exe",
+  "original_caller": "006ba6b0",
+  "linked_caller": "006cb640",
+  "call_file_offset": 2927179,
+  "old_call_iat": "00aa3198",
+  "rectvisible_hint": 581,
+  "rectvisible_name_rva": 5403644,
+  "eligible_slots": [],
+  "candidate_only_gdi32_names": [
+    "CreateEllipticRgn",
+    "CreateHatchBrush",
+    "CreatePalette",
+    "EnumFontFamiliesA",
+    "GetPaletteEntries",
+    "GetTextAlign",
+    "Polyline",
+    "RealizePalette",
+    "SetDIBColorTable",
+    "SetRectRgn"
+  ]
+}

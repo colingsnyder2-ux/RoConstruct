@@ -1,0 +1,573 @@
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:50 api:claude-sonnet-5-5
+
+============================== 21:10:50 api:claude-opus-5-5
+
+============================== 21:15:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX { namespace RenderNew {
+    class TextureProxy;
+} }
+
+// INFERRED: the real destructor ??1TextureProxy@RenderNew@RBX@@UAE@XZ at 0x7ae3b0 is declared
+// with the fn_<addr> convention, since the class header is not available.
+extern "C" void __fastcall fn_007ae3b0(RBX::RenderNew::TextureProxy* self, int unusedEdx);
+
+// INFERRED: the disassembly is a scalar/vector deleting destructor wrapper
+// (the library note says it is Wml's Triangle one), written as a free function.
+extern "C" void* __fastcall fn_00551f00(RBX::RenderNew::TextureProxy* self, int unusedEdx, unsigned int flags)
+{
+    fn_007ae3b0(self, 0);
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```
+============================== 21:15:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX { namespace RenderNew {
+    class TextureProxy;
+} }
+
+// INFERRED: the real destructor ??1TextureProxy@RenderNew@RBX@@UAE@XZ at 0x7ae3b0 is declared
+// with one fastcall parameter (this in ecx only), so no edx setup is emitted at the call.
+extern "C" void __fastcall fn_007ae3b0(RBX::RenderNew::TextureProxy* self);
+
+// INFERRED: the original is a compiler-generated deleting destructor built without
+// optimization (ebp frame, this spilled to [ebp-4]); reproduced with optimization off.
+#pragma optimize("", off)
+extern "C" void* __fastcall fn_00551f00(RBX::RenderNew::TextureProxy* self, int /*unusedEdx*/, unsigned int flags)
+{
+    fn_007ae3b0(self);
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+#pragma optimize("", on)
+```
+============================== 21:16:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX { namespace RenderNew {
+
+// INFERRED: minimal class shell; the real layout is unknown and not needed here.
+class TextureProxy
+{
+public:
+    virtual ~TextureProxy();   // real out-of-line dtor at 0x7ae3b0
+    void* vectorDeletingDtor(unsigned int flags);
+};
+
+// INFERRED: the original is a compiler-generated deleting destructor, which is
+// emitted with an unoptimized-looking ebp frame (this spilled to [ebp-4]).
+// It is reproduced as a real __thiscall member so ecx is the only incoming
+// register, with optimization off for the frame shape.
+#pragma optimize("", off)
+void* TextureProxy::vectorDeletingDtor(unsigned int flags)
+{
+    this->TextureProxy::~TextureProxy();   // direct (non-virtual) call
+    if (flags & 1)
+        ::operator delete((void*)this);
+    return this;
+}
+#pragma optimize("", on)
+
+} }
+```
+============================== 21:16:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX { namespace RenderNew {
+
+// INFERRED: minimal class shell; the real layout is unknown. The destructor is
+// defined out of line (0x7ae3b0), so the compiler only generates the
+// deleting-destructor thunk (the target) from the vftable emission.
+class TextureProxy
+{
+public:
+    TextureProxy();
+    virtual ~TextureProxy();
+};
+
+// INFERRED: the original thunk has an unoptimized ebp frame, so the class's
+// implicit virtual-deleting-destructor is emitted with optimization off.
+// Defining the constructor inline here forces the vftable and the
+// compiler-generated deleting destructor to be emitted.
+#pragma optimize("", off)
+inline TextureProxy::TextureProxy() {}
+
+// INFERRED: helper that references the inline constructor so it is instantiated.
+TextureProxy* fn_makeTextureProxyShell()
+{
+    return new TextureProxy();
+}
+#pragma optimize("", on)
+
+} }
+```
+============================== 21:16:46 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX { namespace RenderNew {
+
+// INFERRED: minimal class shell; the real layout is unknown. The destructor is
+// defined out of line (??1TextureProxy@RenderNew@RBX@@UAE@XZ at 0x7ae3b0), so
+// the compiler only generates the deleting-destructor thunk (the target,
+// equivalent to Wml::ConvexHull3<float>::Triangle's ??_G) when it emits the vftable.
+class TextureProxy
+{
+public:
+    TextureProxy();
+    virtual ~TextureProxy();
+};
+
+// INFERRED: the original thunk has an unoptimized ebp frame, so the class's
+// implicit deleting destructor is emitted with optimization off. Using the
+// inline constructor here forces the vftable and the compiler-generated
+// deleting destructor to be emitted in this translation unit.
+#pragma optimize("", off)
+inline TextureProxy::TextureProxy() {}
+
+namespace {
+// INFERRED: file-local helper that only references the inline constructor so
+// the vftable (and thus the deleting destructor) is instantiated.
+TextureProxy* ensureTextureProxyVftable()
+{
+    return new TextureProxy();
+}
+}
+
+TextureProxy* (*volatile g_keepTextureProxyVftable)() = &ensureTextureProxyVftable;
+#pragma optimize("", on)
+
+} }
+```
+============================== 21:49:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+namespace RenderNew {
+// INFERRED: minimal class declaration; the real header was not provided.
+class TextureProxy {
+public:
+    virtual ~TextureProxy();
+};
+}
+}
+
+// INFERRED: the compiler-generated deleting destructor cannot be written as a
+// source-level member. It is reproduced as a free function taking the same
+// this/flags arguments: destroy the object non-virtually (call 0x7ae3b0),
+// and if (flags & 1) free it with operator delete (0x6a067a).
+extern "C" void* __fastcall fn_00551f00(RBX::RenderNew::TextureProxy* self, int unusedEdx, unsigned int flags)
+{
+    self->RBX::RenderNew::TextureProxy::~TextureProxy();
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}
+```
+============================== 21:49:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original unit was compiled without optimization (ebp frame,
+// "this" spilled to [ebp-4]), so optimization is turned off for this code.
+#pragma optimize("", off)
+
+namespace RBX {
+namespace RenderNew {
+// INFERRED: minimal class declaration; the real header was not provided.
+// The destructor is declared but not defined here, so the compiler emits a
+// call to ??1TextureProxy@RenderNew@RBX@@UAE@XZ (0x7ae3b0).
+// Defining the constructor makes the compiler emit the vtable and with it the
+// compiler-generated deleting destructor ??_ETextureProxy (this function).
+class TextureProxy {
+public:
+    TextureProxy() {}
+    virtual ~TextureProxy();
+};
+}
+}
+```
+============================== 21:49:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original unit was compiled without optimization (ebp frame,
+// "this" spilled to [ebp-4]), so optimization is turned off for this code.
+#pragma optimize("", off)
+
+namespace RBX {
+namespace RenderNew {
+// INFERRED: minimal class declaration; the real header was not provided.
+// The destructor is declared but not defined here, so the compiler emits a
+// call to ??1TextureProxy@RenderNew@RBX@@UAE@XZ (0x7ae3b0).
+class TextureProxy {
+public:
+    TextureProxy() {}
+    virtual ~TextureProxy();
+};
+}
+}
+
+// INFERRED: the compiler only emits the vtable (and with it the compiler-generated
+// vector deleting destructor ??_ETextureProxy, this function) when the constructor
+// is actually used, so odr-use it here with a placement new.
+RBX::RenderNew::TextureProxy* fn_force_vtable_TextureProxy(void* mem)
+{
+    return new (mem) RBX::RenderNew::TextureProxy();
+}
+```
+============================== 21:50:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original unit was compiled without optimization (ebp frame,
+// "this" spilled to [ebp-4]), so optimization is turned off for this code.
+#pragma optimize("", off)
+
+namespace RBX {
+namespace RenderNew {
+// INFERRED: minimal class declaration; the real header was not provided.
+// The destructor is declared but not defined here, so the compiler emits a
+// call to ??1TextureProxy@RenderNew@RBX@@UAE@XZ (0x7ae3b0).
+class TextureProxy {
+public:
+    TextureProxy() {}
+    virtual ~TextureProxy();
+};
+}
+}
+
+// INFERRED: the compiler only emits the vtable (and with it the compiler-generated
+// vector deleting destructor ??_ETextureProxy, which is this function) when the
+// constructor is actually used. Odr-use it here with a placement new.
+// The helper is named after the target address to follow the fn_<addr> convention.
+extern "C" RBX::RenderNew::TextureProxy* fn_00551f00(void* mem)
+{
+    return new (mem) RBX::RenderNew::TextureProxy();
+}
+```
+============================== 21:50:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original unit was compiled without optimization (ebp frame,
+// "this" spilled to [ebp-4]), so optimization is turned off for this code.
+#pragma optimize("", off)
+
+namespace RBX {
+namespace RenderNew {
+// INFERRED: minimal class declaration; the real header was not provided.
+// The destructor is declared but not defined here, so the compiler emits a
+// direct call to ??1TextureProxy@RenderNew@RBX@@UAE@XZ (0x7ae3b0).
+class TextureProxy {
+public:
+    virtual ~TextureProxy();
+};
+}
+}
+
+// The target is the compiler-generated vector deleting destructor (scalar form):
+// it runs the destructor, then frees the object if bit 0 of the flags is set.
+// Unnamed-style target: __thiscall expressed as __fastcall with a dummy edx.
+extern "C" RBX::RenderNew::TextureProxy* __fastcall fn_00551f00(
+    RBX::RenderNew::TextureProxy* self, int unusedEdx, unsigned int flags)
+{
+    self->RBX::RenderNew::TextureProxy::~TextureProxy();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```
+============================== 21:50:41 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original unit was compiled without optimization (ebp frame,
+// "this" spilled to [ebp-4]), so optimization is turned off for this code.
+#pragma optimize("", off)
+
+namespace RBX {
+namespace RenderNew {
+// INFERRED: minimal class declaration; the real header was not provided.
+// The destructor is only declared, not defined, so the compiler emits a
+// call to ??1TextureProxy@RenderNew@RBX@@UAE@XZ (0x7ae3b0) from the
+// compiler-generated deleting destructor (the target function).
+class TextureProxy {
+public:
+    TextureProxy() {}
+    virtual ~TextureProxy();
+};
+}
+}
+
+namespace {
+// INFERRED: file-local helper that odr-uses the inline constructor, forcing the
+// compiler to emit TextureProxy's vtable and with it the compiler-generated
+// __thiscall deleting destructor (this function). Not a definition of the target.
+RBX::RenderNew::TextureProxy* emitTextureProxyVtable(void* mem)
+{
+    return new (mem) RBX::RenderNew::TextureProxy();
+}
+
+// Keep the helper referenced so it (and the vtable) is not discarded.
+RBX::RenderNew::TextureProxy* (* volatile s_keepTextureProxyVtable)(void*) = &emitTextureProxyVtable;
+}
+```
+============================== 17:46:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX { namespace RenderNew { class TextureProxy; } }
+
+// INFERRED: the TextureProxy destructor body is at 0x007ae3b0 and no header was found,
+// so it is declared as an unknown thiscall helper using the fn_<addr> convention.
+extern "C" void __fastcall fn_007ae3b0(RBX::RenderNew::TextureProxy* self, int unusedEdx);
+
+// INFERRED: the target is a vector deleting destructor, thiscall with one stack arg
+// (ret 4). It is declared with the extern "C" fn_<addr> convention because the class
+// definition is not available.
+extern "C" RBX::RenderNew::TextureProxy* __fastcall fn_00551f00(RBX::RenderNew::TextureProxy* self, int unusedEdx, unsigned int flags)
+{
+    fn_007ae3b0(self, 0);
+    if (flags & 1) {
+        ::operator delete((void*)self);
+    }
+    return self;
+}
+```
+
+============================== 17:46:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX { namespace RenderNew { class TextureProxy; } }
+
+// INFERRED: the original was compiled without optimization (frame pointer, self spilled
+// to [ebp-4]), as in the vendor analog (/Od), so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: the TextureProxy destructor body is at 0x007ae3b0 and no header was found.
+// It is declared with only the ecx argument so no edx setup is emitted.
+extern "C" void __fastcall fn_007ae3b0(RBX::RenderNew::TextureProxy* self);
+
+// INFERRED: vector deleting destructor, thiscall with one stack arg (ret 4).
+extern "C" RBX::RenderNew::TextureProxy* __fastcall fn_00551f00(RBX::RenderNew::TextureProxy* self, int unusedEdx, unsigned int flags)
+{
+    fn_007ae3b0(self);
+    if (flags & 1) {
+        ::operator delete((void*)self);
+    }
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 17:46:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX { namespace RenderNew { class TextureProxy; } }
+
+// INFERRED: the TextureProxy destructor body is at 0x007ae3b0 and no header was found.
+// Only ecx is passed, so no edx setup is emitted.
+extern "C" void __fastcall fn_007ae3b0(RBX::RenderNew::TextureProxy* self);
+
+// INFERRED: the original was compiled without optimization (frame pointer, self spilled
+// to [ebp-4]), as in the vendor analog (/Od), so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: a file-local type with a __thiscall member reproduces the "push ecx" frame
+// (one ecx spill, no edx spill) that a __fastcall free function cannot produce.
+struct Local_00551f00 {
+    void* __thiscall vectorDeletingDtor(unsigned int flags);
+};
+
+void* __thiscall Local_00551f00::vectorDeletingDtor(unsigned int flags)
+{
+    fn_007ae3b0((RBX::RenderNew::TextureProxy*)this);
+    if (flags & 1) {
+        ::operator delete((void*)this);
+    }
+    return this;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 18:09:30 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Op /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no TextureProxy class header was provided, so this uses the extern "C" fn_<addr> convention instead of a class-member definition.
+#include <new>
+
+struct Local_00551f00;
+
+// RBX::RenderNew::TextureProxy::~TextureProxy (0x007ae3b0), __thiscall
+extern "C" void __fastcall fn_007ae3b0(Local_00551f00* self, int unusedEdx);
+
+// RBX::RenderNew::TextureProxy::`vector deleting destructor'(unsigned int)
+extern "C" Local_00551f00* __fastcall fn_00551f00(Local_00551f00* self, int unusedEdx, unsigned int flags)
+{
+    fn_007ae3b0(self, 0);
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}
+```
+
+============================== 18:09:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the original body has an ebp frame and spills ecx to a local, which is /Od codegen
+// (the vendor analog was built with /Od). I use pragma optimize to reproduce that.
+// INFERRED: no TextureProxy header was provided, so this uses the extern "C" fn_<addr> convention.
+#include <new>
+
+struct Local_00551f00;
+
+// RBX::RenderNew::TextureProxy::~TextureProxy (0x007ae3b0), __thiscall: only ecx is set
+extern "C" void __fastcall fn_007ae3b0(Local_00551f00* self);
+
+#pragma optimize("", off)
+
+// RBX::RenderNew::TextureProxy::`vector deleting destructor'(unsigned int)
+extern "C" Local_00551f00* __fastcall fn_00551f00(Local_00551f00* self, int, unsigned int flags)
+{
+    fn_007ae3b0(self);
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 18:10:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the original body has an ebp frame and spills ecx to a local, which is /Od codegen
+// (the vendor analog was built with /Od). I use pragma optimize to reproduce that.
+// INFERRED: no TextureProxy header was provided, so this uses the extern "C" fn_<addr> convention.
+// INFERRED: __thiscall is declared directly on the free function so no edx spill is emitted.
+#include <new>
+
+struct Local_00551f00;
+
+// RBX::RenderNew::TextureProxy::~TextureProxy (0x007ae3b0), __thiscall: only ecx is set
+extern "C" void __fastcall fn_007ae3b0(Local_00551f00* self, int unusedEdx);
+
+#pragma optimize("", off)
+
+// RBX::RenderNew::TextureProxy::`vector deleting destructor'(unsigned int)
+extern "C" Local_00551f00* __thiscall fn_00551f00(Local_00551f00* self, unsigned int flags)
+{
+    fn_007ae3b0(self, 0);
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 18:21:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: no TextureProxy header is available, so the class is treated as opaque.
+// The destructor at 0x007ae3b0 is ??1TextureProxy@RenderNew@RBX@@UAE@XZ (thiscall).
+extern "C" void __fastcall fn_007ae3b0(void* self, int unusedEdx);
+
+// INFERRED: compiler-generated vector deleting destructor, written as a C-linkage helper.
+extern "C" void* __fastcall fn_00551f00(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_007ae3b0(self, 0);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+
+============================== 18:21:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original vendor code was compiled unoptimized (/Od), so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: no TextureProxy header is available, so the class is treated as opaque.
+// 0x007ae3b0 is ??1TextureProxy@RenderNew@RBX@@UAE@XZ (thiscall, only ecx used).
+extern "C" void __fastcall fn_007ae3b0(void* self);
+
+// INFERRED: compiler-generated vector deleting destructor written as a C-linkage helper.
+// The unnamed edx parameter keeps the frame to the single spilled 'this' slot.
+extern "C" void* __fastcall fn_00551f00(void* self, int, unsigned int flags)
+{
+    fn_007ae3b0(self);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+
+============================== 18:22:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original vendor code was compiled unoptimized (/Od), so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: no TextureProxy header is available, so the class is treated as opaque.
+// 0x007ae3b0 is ??1TextureProxy@RenderNew@RBX@@UAE@XZ (thiscall, only ecx used).
+extern "C" void __thiscall fn_007ae3b0(void* self);
+
+// INFERRED: compiler-generated vector deleting destructor, written as a C-linkage thiscall helper
+// so that ecx carries 'this' and the single stack argument is the flags dword (ret 4).
+extern "C" void* __thiscall fn_00551f00(void* self, unsigned int flags)
+{
+    fn_007ae3b0(self);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```

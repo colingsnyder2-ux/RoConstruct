@@ -1,0 +1,88 @@
+
+============================== 16:51:39 api:claude-sonnet-5-5
+This is a static initializer: it constructs a `SignalDesc<RunService, void(float)>` global at 0x97abec with the strings "AssemblyAdded" and "part", then registers its destructor with `_atexit`. I could not include the real header or confirm the signature, so the code below is a guess.
+
+I declare the constructor and `_atexit` through `extern "C"` names, since the callee is named in the disassembly but has no native definition. The constructor is `__thiscall`, so I declare it `__fastcall` with an unused edx. The object's address is 0x97abec, so I declare it as a global `g_0097abec`. The `_atexit` argument 0x7ffa30 is the destructor stub, declared as `fn_007ffa30`. I use `fn_007f6e40` as the target name, with a cdecl `void` signature.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque storage for the SignalDesc global at 0x97abec
+struct SignalDescObj;
+extern SignalDescObj g_0097abec;
+
+extern "C" SignalDescObj* __fastcall fn_005e8df0(SignalDescObj* self, int unusedEdx, const char* name, const char* part);
+extern "C" void fn_007ffa30(void);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" void fn_007f6e40(void)
+{
+    fn_005e8df0(&g_0097abec, 0, (const char*)0x83f878, (const char*)0x81c960);
+    atexit(fn_007ffa30);
+}
+```
+============================== 16:51:44 api:claude-sonnet-5-5
+The constructor `SignalDesc<RunService, void(float)>` is called with the string literals "AssemblyAdded" and "part", so I replaced the hardcoded addresses with literals. I didn't include any headers because I can't confirm the exact header paths. Instead I declare the constructor as a `fn_` extern with the `__fastcall` convention.
+
+The function name is the target's address, `fn_007f6e40`. The atexit handler at 0x7ffa30 is an unknown function, so it is declared as `fn_007ffa30`. The global at 0x97abec is declared as `g_0097abec`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque storage for the SignalDesc global at 0x97abec
+struct SignalDescObj;
+extern "C" SignalDescObj g_0097abec;
+
+extern "C" SignalDescObj* __fastcall fn_005e8df0(SignalDescObj* self, int unusedEdx, const char* name, const char* part);
+extern "C" void fn_007ffa30(void);
+
+extern "C" void fn_007f6e40(void)
+{
+    fn_005e8df0(&g_0097abec, 0, "AssemblyAdded", "part");
+    atexit(fn_007ffa30);
+}
+```
+
+Note: `atexit` needs `<stdlib.h>`, so I should include it; the corrected file is:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: opaque storage for the SignalDesc global at 0x97abec
+struct SignalDescObj;
+extern "C" SignalDescObj g_0097abec;
+
+extern "C" SignalDescObj* __fastcall fn_005e8df0(SignalDescObj* self, int unusedEdx, const char* name, const char* part);
+extern "C" void __cdecl fn_007ffa30(void);
+
+extern "C" void fn_007f6e40(void)
+{
+    fn_005e8df0(&g_0097abec, 0, "AssemblyAdded", "part");
+    atexit(fn_007ffa30);
+}
+```
+============================== 16:51:55 api:claude-sonnet-5-5
+The extra `xor edx, edx` came from passing the dummy edx argument. The original is a thiscall with two stack arguments and only ecx set, so I declared the callee as a member function of an opaque struct, as in the analog. The compiler then emits only `mov ecx` and the two pushes. The atexit target is cdecl and takes no arguments, so I declared it with plain C linkage.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <stdlib.h>
+
+// INFERRED: opaque storage for the SignalDesc global at 0x97abec
+struct SignalDescObj {
+    void ctor(const char* name, const char* part);
+};
+extern SignalDescObj g_0097abec;
+
+extern "C" void fn_007ffa30(void);
+
+extern "C" void fn_007f6e40(void)
+{
+    g_0097abec.ctor("AssemblyAdded", "part");
+    atexit(fn_007ffa30);
+}
+```
+
+The member `ctor` has no `fn_005e8df0` symbol in this form, so this version may not link by name. The original callee is the mangled `??0?$SignalDesc@...` constructor. If it must link as `fn_005e8df0`, an `extern "C"` thiscall declaration is needed, and I have not found a form that avoids the dummy edx argument.

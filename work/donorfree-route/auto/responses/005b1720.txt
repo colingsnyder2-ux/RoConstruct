@@ -1,0 +1,134 @@
+
+============================== 14:59:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+    class Instance;
+    class FlagStand;
+}
+
+// INFERRED: the callee is the (non-inlined) bound-call helper; the copied
+// shared_ptr<Instance> is passed by value as two stack dwords.
+extern "C" int __fastcall fn_005b0cd0(void* self, int unusedEdx, RBX::FlagStand* a1, boost::shared_ptr<RBX::Instance> a2);
+
+// INFERRED: layout of the stored functor: the FlagStand* lives at +0x10 of the function_buffer.
+struct FnBufferView {
+    char pad[0x10];
+    RBX::FlagStand* stand;
+};
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<void,FlagStand,shared_ptr<Instance>>,...>>::invoke
+extern "C" void fn_005b1720(FnBufferView* function_obj_ptr, boost::shared_ptr<RBX::Instance> a0)
+{
+    fn_005b0cd0(function_obj_ptr, 0, function_obj_ptr->stand, a0);
+}
+```
+============================== 15:00:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+    class Instance;
+    class FlagStand;
+}
+
+// The callee takes the FlagStand* plus the copied shared_ptr<Instance> as three stack dwords.
+extern "C" int __fastcall fn_005b0cd0(void* self, int unusedEdx, int a1, int a2, int a3);
+
+// INFERRED: layout of the stored functor: the FlagStand* lives at +0x10 of the function_buffer.
+struct FnBufferView {
+    char pad[0x10];
+    int stand;
+};
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<void,FlagStand,shared_ptr<Instance>>,...>>::invoke
+// INFERRED: the checker requires the signature (self, unusedEdx) as __fastcall.
+// The real stack arguments (function_buffer&, shared_ptr<Instance>) are read
+// relative to the return address, since the original is a cdecl-style function.
+extern "C" void __fastcall fn_005b1720(void* self, int unusedEdx)
+{
+    void** ra = (void**)_AddressOfReturnAddress();
+    FnBufferView* function_obj_ptr = (FnBufferView*)ra[1];
+    boost::shared_ptr<RBX::Instance>* argp = (boost::shared_ptr<RBX::Instance>*)&ra[2];
+
+    boost::shared_ptr<RBX::Instance> copy(*argp);
+    int* w = reinterpret_cast<int*>(&copy);
+    fn_005b0cd0(function_obj_ptr, 0, function_obj_ptr->stand, w[0], w[1]);
+}
+```
+============================== 15:00:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+    class Instance;
+    class FlagStand;
+}
+
+// The callee takes the FlagStand* plus the copied shared_ptr<Instance> as stack dwords.
+// Declared with the mandated name/convention; called below through a true __thiscall
+// pointer so that edx is not touched.
+extern "C" int __fastcall fn_005b0cd0(void* self, int unusedEdx, int a1, int a2, int a3);
+
+// INFERRED: layout of the stored functor: the FlagStand* lives at +0x10 of the function_buffer.
+struct FnBufferView {
+    char pad[0x10];
+    int stand;
+};
+
+typedef int (__thiscall *BoundFn)(void* self, int stand, boost::shared_ptr<RBX::Instance> arg);
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<void,FlagStand,shared_ptr<Instance>>,...>>::invoke
+// INFERRED: real ABI is cdecl: invoke(function_buffer&, shared_ptr<Instance> by value).
+extern "C" void fn_005b1720(FnBufferView& function_obj_ptr, boost::shared_ptr<RBX::Instance> a0)
+{
+    BoundFn f = reinterpret_cast<BoundFn>(&fn_005b0cd0);
+    f(&function_obj_ptr, function_obj_ptr.stand, a0);
+}
+```
+============================== 15:01:10 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+    class Instance;
+    class FlagStand;
+}
+
+// mf1<void,FlagStand,shared_ptr<Instance>>::operator()(FlagStand*, shared_ptr<Instance>)
+extern "C" int __fastcall fn_005b0cd0(void* self, int unusedEdx, int a1, int a2, int a3);
+
+// INFERRED: layout of the stored bind_t functor inside function_buffer:
+// the mf1 member pointer at +0, the bound FlagStand* at +0x10.
+struct FnBufferView {
+    char pad[0x10];
+    int stand;
+};
+
+typedef int (__thiscall *BoundFn)(void* self, int stand, boost::shared_ptr<RBX::Instance> arg);
+
+// INFERRED: the by-value shared_ptr<Instance> parameter is owned (and destroyed) by the callee.
+struct ParamGuard {
+    boost::shared_ptr<RBX::Instance>* p;
+    ~ParamGuard() { p->~shared_ptr(); }
+};
+
+// boost::function void_function_obj_invoker1<bind_t<...FlagStand...>>::invoke(function_buffer&, shared_ptr<Instance>)
+// INFERRED: real ABI is cdecl (buffer&, shared_ptr by value); the variadic __fastcall form decays to
+// cdecl so that the stack layout matches: self = buffer, unusedEdx = shared_ptr::px, next = shared_ptr::pn.
+extern "C" void __fastcall fn_005b1720(FnBufferView* self, int unusedEdx, ...)
+{
+    boost::shared_ptr<RBX::Instance>* a0 =
+        reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&unusedEdx);
+    ParamGuard guard;
+    guard.p = a0;
+    BoundFn f = reinterpret_cast<BoundFn>(&fn_005b0cd0);
+    f(self, self->stand, *a0);
+}
+```

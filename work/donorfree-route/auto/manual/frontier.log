@@ -1,0 +1,228 @@
+[w-] control
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w4] compiling draft 1
+[w3] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w3] compiling draft 2
+[w3] draft 3/3 (sonnet)
+[w0] compiling draft 1
+[w0] draft 2/3 (codex)
+[w1] compiling draft 1
+[w1] draft 2/3 (codex)
+[w4] byte score 66.7%: retrying with the diff
+[w4] draft 2/3 (sonnet)
+[w2] compiling draft 1
+[w2] draft 2/3 (codex)
+[w3] compiling draft 3
+[w4] compiling draft 2
+[w3] AutoRecover_00427620.cpp                 exact 0/1 [('00427620', '_fn_00427620', 45.454545)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w0] compiling draft 2
+[w1] compiling draft 2
+[w2] compiling draft 2
+[w4] byte score 66.7%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w3] compiling draft 1
+[w0] byte score 36.4%: retrying with the diff
+[w0] draft 3/3 (codex)
+[w1] byte score 37.0%: retrying with the diff
+[w1] draft 3/3 (codex)
+[w2] byte score 45.5%: retrying with the diff
+[w2] draft 3/3 (codex)
+[w4] compiling draft 3
+[w3] byte score 66.7%: retrying with the diff
+[w3] draft 2/3 (sonnet)
+[w4] AutoRecover_0043a1d0.cpp                 exact 0/1 [('0043a1d0', '@fn_0043a1d0@8', 66.666667)]
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w0] compiling draft 3
+[w0] AutoRecover_0040ee70.cpp                 exact 0/1 [('0040ee70', '_fn_0040ee70', 36.363636)]
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w3] compiling draft 2
+[w2] compiling draft 3
+[w2] AutoRecover_00416870.cpp                 exact 0/1 [('00416870', '_fn_00416870', 45.454545)]
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w4] compiling draft 1
+[w3] byte score 61.5%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w4] byte score 66.7%: retrying with the diff
+[w4] draft 2/3 (sonnet)
+[w0] compiling draft 1
+[w0] draft 2/3 (codex)
+[w3] compiling draft 3
+[w4] compiling draft 2
+[w2] compiling draft 1
+[w2] draft 2/3 (codex)
+[w1] compiling draft 3
+[w1] AutoRecover_00413460.cpp                 exact 0/1 [('00413460', '_fn_00413460', 37.037037)]
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w3] AutoRecover_0043a720.cpp                 exact 0/1 [('0043a720', '@fn_0043a720@8', 66.666667)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w0] compiling draft 2
+[w4] byte score 66.7%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w2] compiling draft 2
+[w3] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w0] byte score 45.5%: retrying with the diff
+[w0] draft 3/3 (codex)
+[w2] byte score 45.5%: retrying with the diff
+[w2] draft 3/3 (codex)
+[w4] compiling draft 3
+[w3] compiling draft 2
+[w1] compiling draft 1
+[w1] draft 2/3 (codex)
+[w4] AutoRecover_0043c500.cpp                 exact 0/1 [('0043c500', '@fn_0043c500@8', 66.666667)]
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] byte score 45.5%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w0] compiling draft 3
+[w0] AutoRecover_0043d0c0.cpp                 exact 0/1 [('0043d0c0', '_fn_0043d0c0', 45.454545)]
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w2] compiling draft 3
+[w2] AutoRecover_0043d0d0.cpp                 exact 0/1 [('0043d0d0', '_fn_0043d0d0', 45.454545)]
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w4] compiling draft 1
+[w4] draft 2/3 (sonnet)
+[w3] compiling draft 3
+[w3] AutoRecover_00485420.cpp                 exact 0/1 [('00485420', '_fn_00485420', 45.454545)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w1] compiling draft 2
+[w3] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w1] byte score 36.4%: retrying with the diff
+[w1] draft 3/3 (codex)
+[w4] compiling draft 2
+[w0] compiling draft 1
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w3] compiling draft 2
+[w0] byte score 36.4%: retrying with the diff
+[w0] draft 2/3 (codex)
+[w2] compiling draft 1
+[w4] compiling draft 3
+[w4] AutoRecover_0048d0a0.cpp                 exact 0/0 []
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] byte score 36.4%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w2] byte score 0.0%: retrying with the diff
+[w2] draft 2/3 (codex)
+[w1] compiling draft 3
+[w1] AutoRecover_00444540.cpp                 exact 0/1 [('00444540', '_fn_00444540', 36.363636)]
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w3] compiling draft 3
+[w3] AutoRecover_005897d0.cpp                 exact 0/1 [('005897d0', '_fn_005897d0', 36.363636)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w4] compiling draft 1
+[w4] draft 2/3 (sonnet)
+[w0] compiling draft 2
+[w0] draft 3/3 (codex)
+[w4] compiling draft 2
+[w3] compiling draft 1
+[w2] compiling draft 2
+[w2] draft 3/3 (codex)
+[w4] byte score 36.4%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w3] byte score 48.6%: retrying with the diff
+[w3] draft 2/3 (sonnet)
+[w0] compiling draft 3
+[w4] compiling draft 3
+[w4] AutoRecover_005965c0.cpp                 exact 0/1 [('005965c0', '_fn_005965c0', 36.363636)]
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] compiling draft 2
+[w2] compiling draft 3
+[w1] compiling draft 1
+[w0] AutoRecover_004ab950.cpp                 exact 0/1 [('004ab950', '_fn_004ab950', 36.363636)]
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w4] compiling draft 1
+[w3] byte score 85.0%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w2] AutoRecover_00555090.cpp                 exact 0/1 [('00555090', '_fn_00555090', 36.363636)]
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 2/3 (sonnet)
+[w3] compiling draft 3
+[w4] compiling draft 2
+[w3] AutoRecover_006a2550.cpp                 exact 0/1 [('006a2550', '_fn_006a2550@4', 85.0)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 2/3 (codex)
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w2] compiling draft 1
+[w2] draft 2/3 (codex)
+[w3] compiling draft 1
+[w0] compiling draft 1
+[w3] AutoRecover_007a16a0.cpp                 exact 3/3 []
+[w0] exact draft 007a16a0 held for review (own-class), not auto-accepted
+[w4] compiling draft 3
+[w1] compiling draft 2
+[w4] AutoRecover_006cb760.cpp                 exact 3/3 []
+[w0] exact draft 006cb760 held for review (own-class), not auto-accepted
+[w2] compiling draft 2
+[w0] byte score 45.5%: retrying with the diff
+[w0] draft 2/3 (codex)
+[w2] byte score 36.4%: retrying with the diff
+[w2] draft 3/3 (codex)
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 3/3 (codex)
+[w0] compiling draft 2
+[w0] draft 3/3 (codex)
+[w2] compiling draft 3
+[w2] AutoRecover_0076d120.cpp                 exact 0/1 [('0076d120', '_fn_0076d120', 36.363636)]
+[w1] compiling draft 3
+[w0] compiling draft 3
+[w1] AutoRecover_006347a0.cpp                 exact 2/3 [('00634730', '??1TSignalInstance@?$TSignalDesc@$$A6AXV?$shared_ptr@VInstan', 72.222222)]
+[w0] AutoRecover_00710ed0.cpp                 exact 0/1 [('00710ed0', '_fn_00710ed0', 45.454545)]
+00427620 func_00427620 compiled AutoRecover_00427620.cpp                 exact 0/1 [('00427620', '_fn_00427620', 45.454545)]
+0043a1d0 func_0043a1d0 compiled AutoRecover_0043a1d0.cpp                 exact 0/1 [('0043a1d0', '@fn_0043a1d0@8', 66.666667)]
+0040ee70 func_0040ee70 FAILED AutoRecover_0040ee70.cpp                 exact 0/1 [('0040ee70', '_fn_0040ee70', 36.363636)]
+00416870 func_00416870 FAILED AutoRecover_00416870.cpp                 exact 0/1 [('00416870', '_fn_00416870', 45.454545)]
+00413460 func_00413460 FAILED AutoRecover_00413460.cpp                 exact 0/1 [('00413460', '_fn_00413460', 37.037037)]
+0043a720 func_0043a720 compiled AutoRecover_0043a720.cpp                 exact 0/1 [('0043a720', '@fn_0043a720@8', 66.666667)]
+0043c500 func_0043c500 compiled AutoRecover_0043c500.cpp                 exact 0/1 [('0043c500', '@fn_0043c500@8', 66.666667)]
+0043d0c0 func_0043d0c0 FAILED AutoRecover_0043d0c0.cpp                 exact 0/1 [('0043d0c0', '_fn_0043d0c0', 45.454545)]
+0043d0d0 func_0043d0d0 FAILED AutoRecover_0043d0d0.cpp                 exact 0/1 [('0043d0d0', '_fn_0043d0d0', 45.454545)]
+00485420 func_00485420 FAILED AutoRecover_00485420.cpp                 exact 0/1 [('00485420', '_fn_00485420', 45.454545)]
+0048d0a0 func_0048d0a0 FAILED AutoRecover_0048d0a0.cpp                 exact 0/0 []
+00444540 func_00444540 FAILED AutoRecover_00444540.cpp                 exact 0/1 [('00444540', '_fn_00444540', 36.363636)]
+005897d0 func_005897d0 FAILED AutoRecover_005897d0.cpp                 exact 0/1 [('005897d0', '_fn_005897d0', 36.363636)]
+005965c0 func_005965c0 FAILED AutoRecover_005965c0.cpp                 exact 0/1 [('005965c0', '_fn_005965c0', 36.363636)]
+004ab950 func_004ab950 compiled AutoRecover_004ab950.cpp                 exact 0/1 [('004ab950', '_fn_004ab950', 36.363636)]
+00555090 func_00555090 compiled AutoRecover_00555090.cpp                 exact 0/1 [('00555090', '_fn_00555090', 36.363636)]
+006a2550 func_006a2550 compiled AutoRecover_006a2550.cpp                 exact 0/1 [('006a2550', '_fn_006a2550@4', 85.0)]
+007a16a0 func_007a16a0 compiled AutoRecover_007a16a0.cpp                 exact 3/3 []
+006cb760 func_006cb760 compiled AutoRecover_006cb760.cpp                 exact 3/3 []
+0076d120 func_0076d120 FAILED AutoRecover_0076d120.cpp                 exact 0/1 [('0076d120', '_fn_0076d120', 36.363636)]
+006347a0 func_006347a0 compiled AutoRecover_006347a0.cpp                 exact 2/3 [('00634730', '??1TSignalInstance@?$TSignalDesc@$$A6AXV?$shared_ptr@V
+00710ed0 func_00710ed0 compiled AutoRecover_00710ed0.cpp                 exact 0/1 [('00710ed0', '_fn_00710ed0', 45.454545)]
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped
+[w3] slot_stopped
+[w4] slot_stopped

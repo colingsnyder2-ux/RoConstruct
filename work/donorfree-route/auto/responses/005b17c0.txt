@@ -1,0 +1,66 @@
+
+============================== 17:51:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header path for Accoutrement; the disassembly shows this body is a thin forwarder to Accoutrement::dropAllOthers(model, 0)
+#include "v8datamodel/Accoutrement.h"
+
+// INFERRED: the symbol is named _str_match, but the code only forwards its first stack argument
+extern "C" void str_match(RBX::ModelInstance* model)
+{
+    RBX::Accoutrement::dropAllOthers(model, 0);
+}
+```
+
+============================== 18:13:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Accoutrement.h"
+
+struct lua_State;
+
+// INFERRED: the 2008 bytes at 0x005b17c0 are a thunk that forwards its first
+// argument to RBX::Accoutrement::dropAllOthers(ModelInstance*, 0). The linker
+// most likely folded this vendor function (_str_match) with that thunk, so the
+// body below reproduces those bytes rather than the vendor lstrlib.c code.
+// INFERRED: the header path "v8datamodel/Accoutrement.h" is a guess.
+extern "C" int __cdecl str_match(lua_State* L)
+{
+    RBX::Accoutrement::dropAllOthers(reinterpret_cast<RBX::ModelInstance*>(L), 0);
+    return 0;
+}
+```
+
+============================== 18:14:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Accoutrement.h"
+
+struct lua_State;
+
+// INFERRED: the 2008 bytes at 0x005b17c0 are a thunk that forwards its first
+// argument to RBX::Accoutrement::dropAllOthers(ModelInstance*, 0). The linker
+// most likely folded this vendor function (_str_match) with that thunk, so the
+// body below reproduces those bytes rather than the vendor lstrlib.c code.
+// INFERRED: the original leaves eax untouched after the call (no xor eax,eax),
+// so the function is declared void here.
+// INFERRED: the header path "v8datamodel/Accoutrement.h" is a guess.
+extern "C" void __cdecl str_match(lua_State* L)
+{
+    RBX::Accoutrement::dropAllOthers(reinterpret_cast<RBX::ModelInstance*>(L), 0);
+}
+```
+
+============================== 18:25:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the analog is a 16-byte stub that forwards its first argument to
+// Accoutrement::dropAllOthers(model, 0), so the body is just that call.
+// INFERRED: the header path below is a guess at where Accoutrement is declared.
+#include "v8datamodel/Accoutrement.h"
+
+extern "C" void str_match(RBX::ModelInstance* model)
+{
+    RBX::Accoutrement::dropAllOthers(model, 0);
+}
+```

@@ -1,0 +1,522 @@
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-opus-5-5
+
+============================== 21:17:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to
+// the primary vector deleting destructor at 0x005837e0). It cannot be written by hand.
+// Explicitly instantiating the template makes MSVC emit the thunk.
+// The header paths and the template argument form below are guesses.
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/PVInstance.h"
+#include "v8datamodel/Factory.h" // INFERRED: header that defines RBX::FactoryProduct
+
+namespace RBX {
+    // INFERRED: sModel is declared in the headers as a char* variable.
+    template class FactoryProduct<ModelInstance, PVInstance, &sModel>;
+}
+```
+============================== 21:18:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to
+// the primary vector deleting destructor at 0x005837e0). It cannot be written by hand.
+// No native headers were available, so minimal local stand-in declarations are used.
+// Explicitly instantiating the template makes MSVC emit the thunk.
+// INFERRED: layout is a 16-byte polymorphic primary base followed by a second
+// polymorphic base with a virtual destructor, so the destructor thunk adjusts by 16.
+
+namespace RBX {
+
+    extern char* sModel; // INFERRED: declared as a non-const char* variable
+
+    class Instance {
+    public:
+        virtual void instanceHook() {}
+        int instancePad[3];
+    };
+
+    class PVInstance : public Instance {
+    };
+
+    class ModelInstance : public PVInstance {
+    };
+
+    class DtorBase {
+    public:
+        virtual ~DtorBase() {}
+    };
+
+    template<class T, class Base, char*& name>
+    class FactoryProduct : public T, public DtorBase {
+    protected:
+        virtual ~FactoryProduct() {}
+    };
+
+    template class FactoryProduct<ModelInstance, PVInstance, sModel>;
+}
+```
+============================== 21:18:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to
+// the primary vector deleting destructor at 0x005837e0). It cannot be written by hand.
+// No native headers were available, so minimal local stand-in declarations are used.
+// INFERRED: the previous draft emitted nothing because the implicit constructor was never
+// instantiated, so the vftables and their thunks were never generated. This version gives
+// the template an explicit constructor, so explicit instantiation emits the vftables
+// and the adjustor{16} thunk.
+// INFERRED: layout is a 16-byte polymorphic primary base (with virtual destructor)
+// followed by a second polymorphic base with a virtual destructor at offset 16.
+
+namespace RBX {
+
+    char* sModel; // INFERRED: non-const char* variable used as the template argument
+
+    class Instance {
+    public:
+        Instance() {}
+        virtual ~Instance() {}
+        int instancePad[3];
+    };
+
+    class PVInstance : public Instance {
+    public:
+        PVInstance() {}
+    };
+
+    class ModelInstance : public PVInstance {
+    public:
+        ModelInstance() {}
+    };
+
+    class DtorBase {
+    public:
+        DtorBase() {}
+        virtual ~DtorBase() {}
+    };
+
+    template<class T, class Base, char*& name>
+    class FactoryProduct : public T, public DtorBase {
+    public:
+        FactoryProduct() {}
+    protected:
+        virtual ~FactoryProduct() {}
+    };
+
+    template class FactoryProduct<ModelInstance, PVInstance, sModel>;
+}
+```
+============================== 21:19:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to
+// the primary vector deleting destructor at 0x005837e0). It cannot be written by hand.
+// No native headers were available, so minimal local stand-in declarations are used.
+// INFERRED: layout is a 16-byte polymorphic primary base (with virtual destructor)
+// followed by a second polymorphic base with a virtual destructor at offset 16.
+// INFERRED: the explicit instantiation at the bottom forces the vftables and the
+// adjustor{16} thunk to be emitted.
+
+namespace RBX {
+
+    extern char* sModel; // INFERRED: non-const char* global used as the template argument
+    char* sModel = 0;
+
+    class Instance {
+    public:
+        Instance() {}
+        virtual ~Instance() {}
+        int instancePad[3];
+    };
+
+    class PVInstance : public Instance {
+    public:
+        PVInstance() {}
+        virtual ~PVInstance() {}
+    };
+
+    class ModelInstance : public PVInstance {
+    public:
+        ModelInstance() {}
+        virtual ~ModelInstance() {}
+    };
+
+    class DtorBase {
+    public:
+        DtorBase() {}
+        virtual ~DtorBase() {}
+    };
+
+    template<class T, class Base, char*& name>
+    class FactoryProduct : public T, public DtorBase {
+    public:
+        FactoryProduct() {}
+    protected:
+        virtual ~FactoryProduct() {}
+    };
+
+    template class FactoryProduct<ModelInstance, PVInstance, sModel>;
+}
+```
+
+I could not confirm this is byte-exact. The previous draft scored 0.0%, and I could not tell why from the diff. This version makes small changes to the stand-in declarations: `sModel` is now declared `extern` and then defined, and `PVInstance` and `ModelInstance` now have explicit virtual destructors. The thunk itself still cannot be written by hand, so the explicit instantiation at the bottom is what makes the compiler emit it.
+============================== 21:19:35 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk: it subtracts 16 from `this`
+// and jumps to the primary vector deleting destructor at 0x005837e0. It cannot be written
+// directly, so this file arranges for the compiler to emit it.
+// INFERRED: no native headers were found, so minimal local stand-in declarations are used.
+// INFERRED: layout is a 16-byte polymorphic primary base (vptr + 12 bytes), followed by a
+// second polymorphic base at offset 16 that has a virtual destructor.
+// INFERRED: MSVC only puts the vector deleting destructor (??_E) in the vftable, instead of
+// the scalar one (??_G), when delete[] is applied to the class type. A helper that does
+// delete[] forces this, so the ??_E adjustor{16} thunk gets emitted.
+
+namespace RBX {
+
+    char* sModel; // INFERRED: non-const char* variable used as the template argument
+
+    class Instance {
+    public:
+        Instance() {}
+        virtual ~Instance() {}
+        int instancePad[3];
+    };
+
+    class PVInstance : public Instance {
+    public:
+        PVInstance() {}
+    };
+
+    class ModelInstance : public PVInstance {
+    public:
+        ModelInstance() {}
+    };
+
+    class DtorBase {
+    public:
+        DtorBase() {}
+        virtual ~DtorBase() {}
+    };
+
+    template<class T, class Base, char*& name>
+    class FactoryProduct : public T, public DtorBase {
+    public:
+        FactoryProduct() {}
+        // INFERRED: helper that forces vector deleting destructor generation
+        static void destroyArray(FactoryProduct* p) { delete[] p; }
+    protected:
+        virtual ~FactoryProduct() {}
+    };
+
+    template class FactoryProduct<ModelInstance, PVInstance, sModel>;
+}
+```
+============================== 17:48:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the layout is modelled locally,
+// following the twin 00455f30. The target is the compiler-generated adjustor
+// thunk (this -= 16; jmp FactoryProduct::`vector deleting destructor') for the
+// secondary-base vtable slot. FactoryProduct is modelled with a 16-byte
+// polymorphic primary base and a second polymorphic base at offset 16.
+// ModelInstance and PVInstance are only forward-declared and used as
+// template arguments, so no existing class is redefined.
+
+namespace RBX {
+
+class ModelInstance;
+class PVInstance;
+
+extern char* sModel;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00583840_Primary {
+    virtual ~Local_00583840_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00583840_Secondary {
+    virtual ~Local_00583840_Secondary() {}
+};
+
+template<class T, class Base, char** Name>
+class FactoryProduct : public Local_00583840_Primary, public Local_00583840_Secondary {
+public:
+    FactoryProduct() : data(0) {}
+    virtual ~FactoryProduct() {}
+private:
+    int data;
+};
+
+template class FactoryProduct<ModelInstance, PVInstance, &sModel>;
+
+} // namespace RBX
+```
+
+============================== 17:49:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the real FactoryProduct template comes from the native header.
+// The target is the compiler-generated adjustor{16} thunk of its vector
+// deleting destructor. Explicitly instantiating the template makes the
+// compiler emit it.
+#include "creatable-n-params/util/Object.h"
+
+namespace RBX {
+
+// INFERRED: ModelInstance and PVInstance are only forward-declared here, in
+// case the header does not already provide them.
+class ModelInstance;
+class PVInstance;
+
+extern char* sModel;
+
+template class FactoryProduct<ModelInstance, PVInstance, &sModel>;
+
+} // namespace RBX
+```
+
+============================== 17:49:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk of
+// FactoryProduct<ModelInstance,PVInstance,sModel>::`vector deleting destructor'.
+// Explicitly instantiating the real template makes the compiler emit it.
+// INFERRED: header paths for PVInstance and ModelInstance are guesses based on
+// the "v8datamodel/..." layout.
+#include "v8datamodel/PVInstance.h"
+#include "v8datamodel/ModelInstance.h"
+#include "creatable-n-params/util/Object.h"
+
+namespace RBX {
+
+// INFERRED: the template parameter is the sModel name itself, not its address
+// (the previous attempt's &sModel failed with char** -> const char*).
+template class FactoryProduct<ModelInstance, PVInstance, sModel>;
+
+} // namespace RBX
+```
+
+============================== 18:11:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp <vector deleting destructor>) for the
+// secondary-base vtable slot. The class is modelled locally with a 16-byte
+// primary base and a second polymorphic base placed at offset 16.
+
+struct Local_00583840_Primary {
+    virtual ~Local_00583840_Primary() {}
+    int a, b, c;
+};
+
+struct Local_00583840_Secondary {
+    virtual ~Local_00583840_Secondary() {}
+};
+
+class Local_00583840_Product : public Local_00583840_Primary, public Local_00583840_Secondary {
+public:
+    Local_00583840_Product();
+    virtual ~Local_00583840_Product();
+private:
+    int data;
+};
+
+Local_00583840_Product::Local_00583840_Product()
+    : data(0)
+{
+}
+
+Local_00583840_Product::~Local_00583840_Product()
+{
+}
+```
+
+============================== 18:11:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of the product class. It is modelled locally with
+// a 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00583840_PrimaryBase {
+    virtual ~Local_00583840_PrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00583840_SecondaryBase {
+    virtual ~Local_00583840_SecondaryBase() {}
+};
+
+class Local_00583840_Product : public Local_00583840_PrimaryBase, public Local_00583840_SecondaryBase {
+public:
+    Local_00583840_Product();
+    virtual ~Local_00583840_Product();
+private:
+    int data;
+};
+
+Local_00583840_Product::Local_00583840_Product()
+    : data(0)
+{
+}
+
+Local_00583840_Product::~Local_00583840_Product()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:12:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of the product class. To make the compiler emit
+// it, the product is modelled locally as a class with a 16-byte primary base
+// and a second polymorphic base placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00583840_PrimaryBase {
+    virtual ~Local_00583840_PrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00583840_SecondaryBase {
+    virtual ~Local_00583840_SecondaryBase() {}
+};
+
+class Local_00583840_Product : public Local_00583840_PrimaryBase, public Local_00583840_SecondaryBase {
+public:
+    Local_00583840_Product();
+    virtual ~Local_00583840_Product();
+private:
+    int data;
+};
+
+Local_00583840_Product::Local_00583840_Product()
+    : data(0)
+{
+}
+
+Local_00583840_Product::~Local_00583840_Product()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:23:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. This target is the compiler-generated
+// adjustor thunk (this -= 16; jmp FactoryProduct::`vector deleting destructor')
+// for the secondary-base vtable slot of FactoryProduct<ModelInstance, PVInstance, &sModel>.
+// The class is modelled locally with a 16-byte primary base and a second
+// polymorphic base at offset 16, mirroring the byte-exact twin 00455f30.
+
+namespace RBX {
+
+class ModelInstance;
+class PVInstance;
+
+extern char* sModel;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00583840_Primary {
+    virtual ~Local_00583840_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00583840_Secondary {
+    virtual ~Local_00583840_Secondary() {}
+};
+
+template<class T, class Base, char** Name>
+class FactoryProduct : public Local_00583840_Primary, public Local_00583840_Secondary {
+public:
+    FactoryProduct() : data(0) {}
+    virtual ~FactoryProduct() {}
+private:
+    int data;
+};
+
+template class FactoryProduct<ModelInstance, PVInstance, &sModel>;
+
+} // namespace RBX
+```
+
+============================== 18:23:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp FactoryProduct::`vector deleting destructor').
+// Instead of redefining FactoryProduct, this file includes the real header
+// and explicitly instantiates the template so the compiler emits the thunk.
+// The header paths for ModelInstance and PVInstance are guesses.
+
+#include "creatable-n-params/util/Object.h"
+#include "v8datamodel/PVInstance.h"
+#include "v8datamodel/ModelInstance.h"
+
+namespace RBX {
+
+extern char* sModel;
+
+template class FactoryProduct<ModelInstance, PVInstance, &sModel>;
+
+} // namespace RBX
+```
+
+============================== 18:23:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp FactoryProduct::`vector deleting destructor').
+// The earlier attempt included util/Object.h through two different paths,
+// and that header has no include guard, so it was defined twice.
+// This version leaves Object.h to the ModelInstance header chain.
+// It explicitly instantiates the real template so the compiler emits the thunk.
+
+#include "v8datamodel/ModelInstance.h"
+
+namespace RBX {
+
+extern char* sModel;
+
+template class FactoryProduct<ModelInstance, PVInstance, &sModel>;
+
+} // namespace RBX
+```

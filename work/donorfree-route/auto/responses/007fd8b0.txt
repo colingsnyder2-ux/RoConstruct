@@ -1,0 +1,122 @@
+
+============================== 16:54:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the dynamic atexit destructor for a static BoundProp<TextureId,1>.
+// The disassembly frees a heap pointer held in a global (operator delete), then
+// resets another global to a vtable-like constant. It is modeled with file-local
+// stand-ins that match the memory access pattern.
+
+#include <cstddef>
+
+struct PropBase {
+    virtual ~PropBase() {}
+};
+
+// INFERRED: the global at 0x975754 holds a vtable pointer (set to 0x80b730 by the destructor),
+// and the global at 0x97576c holds a pointer that is deleted.
+struct BoundPropStandIn {
+    void* vptr;       // 0x975754
+    char pad[0x14];
+    void* owned;      // 0x97576c
+};
+
+extern BoundPropStandIn g_prop_SkyRt;
+extern "C" void* g_vtable_80b730;
+
+void __cdecl dtor_prop_SkyRt_atexit()
+{
+    if (g_prop_SkyRt.owned)
+        operator delete(g_prop_SkyRt.owned);
+    g_prop_SkyRt.vptr = g_vtable_80b730;
+}
+```
+============================== 16:54:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: dynamic atexit destructor for static BoundProp<TextureId,1> Sky::prop_SkyRt.
+// The object lives at 0x975754 (vptr at +0), with an owned heap pointer at +0x18 (0x97576c).
+// The destructor frees the pointer and then resets the vptr to the base vtable (0x80b730).
+
+extern "C" {
+    extern void* g_00975754_vptr;
+}
+
+struct FakePropStorage {
+    void* vptr;
+    char pad[0x14];
+    void* owned;
+};
+
+// INFERRED: fixed addresses are expressed through externs; the linker resolves them.
+extern FakePropStorage g_00975754;
+extern char g_vtable_0080b730[];
+
+void __cdecl prop_SkyRt_atexit_dtor()
+{
+    if (g_00975754.owned)
+        operator delete(g_00975754.owned);
+    g_00975754.vptr = g_vtable_0080b730;
+}
+```
+============================== 16:55:04 api:claude-sonnet-5-5
+The target is a compiler-generated atexit destructor for `Sky::prop_SkyRt`, so it has to be defined under its mangled name. The previous draft used an invented function name, which is the likely reason it didn't match.
+
+The disassembly shows the destructor of a `BoundProp<TextureId,1>`. It deletes the pointer at +0x18 of the object, then resets the vptr to the `PropertyDescriptor` vtable. The `BoundProp` destructor is inlined, and it has a std::string-like or heap member at +0x18. I haven't seen the original headers, so I'm declaring a minimal class tree locally.
+
+To get the exact mangled name, I define the function with `extern "C"` and an `__asm` label. That isn't allowed, so I use `#pragma comment(linker, "/alternatename:...")` instead: the real compiler-generated function would carry the mangled name, and an alias approximates it.
+
+I model the class in namespaces `RBX::Reflection` and `RBX::Sky`, with a static member of `BoundProp<TextureId,1>`. The destructor emits `delete` of the member and then sets the vptr. To get the vptr store I write a base class with a virtual destructor whose body is empty. The derived class destructor then deletes its member. The compiler stores the base vptr after the derived body, but only if the base class is non-trivial. I assume the intermediate base vptr is the one at 0x80b730 and the destructor is inlined.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        // INFERRED: base descriptor with virtual dtor; its vtable is the one at 0x80b730
+        class Descriptor {
+        public:
+            char pad[0x14];
+            virtual ~Descriptor() {}
+        };
+        template<class T, int N>
+        class BoundProp : public Descriptor {
+        public:
+            void* owned;
+            ~BoundProp() { if (owned) operator delete(owned); }
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+}
+```
+============================== 16:57:58 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:58:27 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:58:55 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```

@@ -1,0 +1,159 @@
+
+============================== 15:05:15 api:claude-sonnet-5-5
+
+============================== 15:06:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native headers were available, so the boost::signals types below are
+// minimal local stand-ins with the offsets and layout seen in the disassembly.
+// This is a best-effort reconstruction; I have not compiled it or compared the bytes.
+#include <intrin.h>
+
+namespace sig_local {
+
+struct sp_counted_base {
+    virtual void dispose() = 0;   // vtable +0
+    virtual void destroy() = 0;   // vtable +4 (reached through the "+8" slot in the disasm layout)
+    int use_count;                // +4
+    int weak_count;               // +8
+};
+
+// INFERRED: the disassembly releases a shared_ptr<data_t> (count block at +4 / +8).
+struct shared_data {
+    void* px;
+    sp_counted_base* pn;
+    ~shared_data() {
+        sp_counted_base* p = pn;
+        if (p) {
+            if (_InterlockedExchangeAdd((volatile long*)&p->use_count, -1) == 1) {
+                p->dispose();
+                if (_InterlockedExchangeAdd((volatile long*)&p->weak_count, -1) == 1)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+struct any_holder {
+    virtual ~any_holder() {}
+};
+
+// boost::any: a single holder pointer, deleted through vtable slot 0.
+struct any {
+    any_holder* content;
+    ~any() { delete content; }
+};
+
+struct stored_group {
+    int a;
+    int b;
+    bool c;
+};
+
+struct connection {
+    int pad;
+    void* px;
+    void* pn;
+    bool controlling;
+};
+
+struct slot_base {
+    struct data_t { int pad[2]; int refs; };
+    char pad[0];
+};
+
+struct slot_obj {
+    struct base_t {
+        char pad[0x1c];
+    };
+    void* vptr_like;
+};
+
+} // namespace sig_local
+
+using namespace sig_local;
+
+struct signal_impl;
+struct signal_object { signal_impl* impl; };
+
+// slot object as seen by the function: [0] -> data block, [+8] -> boost::function
+struct slot_arg {
+    struct block { char pad[0x1c]; void* ptr_at_1c; };
+    struct block2 { char pad[8]; int active; };
+    void* data;     // +0 : points at an object holding the slot data at +0x1c
+    char pad[4];
+    char func[1];   // +8 : boost::function
+};
+
+extern "C" void fn_0062a4c0(any* self, int unusedEdx, const void* func);
+extern "C" void fn_004915b0(const slot_arg* self, int unusedEdx, shared_data* ret);
+extern "C" void fn_0056a900(signal_impl* self, int unusedEdx, connection* ret,
+                            const any* slot, const stored_group* group,
+                            shared_data data, int at);
+
+extern "C" connection* __fastcall fn_0062a520(signal_object* self, int unusedEdx,
+                                              connection* ret,
+                                              const slot_arg* in_slot, int at)
+{
+    struct tracker { int** p; };
+    int** d = (int**)*(int**)in_slot;
+    int* tracked = (int*)((char*)d + 0x1c);
+    tracked = *(int**)tracked;
+    // is_active(): slot data exists and its +8 field is non-null
+    if (tracked == 0 || ((int*)tracked)[2] == 0) {
+        ret->px = 0;
+        ret->pn = 0;
+        ret->controlling = false;
+        return ret;
+    }
+
+    any fn;
+    fn_0062a4c0(&fn, 0, (const char*)in_slot + 8);
+
+    shared_data data;
+    fn_004915b0(in_slot, 0, &data);
+
+    stored_group group;
+    group.a = 0;
+    group.b = 0;
+    group.c = false;
+
+    fn_0056a900(self->impl, 0, ret, &fn, &group, data, at);
+    return ret;
+}
+```
+============================== 15:07:23 api:claude-sonnet-5-5
+
+============================== 15:07:41 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "boost/shared_ptr.hpp"
+#include "boost/function.hpp"
+#include "boost/signals.hpp"
+#include <functional>
+
+namespace RBX { class Instance; }
+
+// Vendor code: boost::signal1<...>::connect(const slot_type&, connect_position)
+// as instantiated in rbxgs v8datamodel/FlagStand.cpp. The body comes from the
+// boost signals template (signal_template.hpp):
+//
+//   if (!in_slot.is_active())
+//     return signals::connection();
+//   any slot = in_slot.get_slot_function();
+//   return impl->connect_slot(slot, stored_group(), in_slot.get_data(), at);
+//
+// INFERRED: emitting the exact template instantiation reproduces the vendor
+// code (same statements and the same inlining).
+template boost::signals::connection
+boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+>::connect(
+    const boost::slot< boost::function<void (boost::shared_ptr<RBX::Instance>)> >& in_slot,
+    boost::signals::connect_position at);
+```

@@ -1,0 +1,91 @@
+
+============================== 17:04:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: static BoundProp<TextureId,1> dtor; header-free analog. Members: pointer at 0x97c7fc freed via operator delete, vtable at 0x97c7e4 reset to 0x80b730.
+extern "C" void __cdecl fn_006a067a(void* p);
+
+struct PropVtblHolder {
+    void* vtbl;
+};
+
+extern "C" PropVtblHolder g_0097c7e4;
+extern "C" void* g_0097c7fc;
+extern "C" char g_0080b730[];
+
+void __cdecl dynamic_atexit_destructor_prop_SkyRt(void)
+{
+    if (g_0097c7fc)
+        fn_006a067a(g_0097c7fc);
+    g_0097c7e4.vtbl = g_0080b730;
+}
+```
+
+============================== 17:05:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Sky.h / BoundProp header was available to me. This is a header-free analog.
+// INFERRED: the layout is a base with a vtable plus 5 words, then a heap pointer at +0x18 (0x97c7fc - 0x97c7e4).
+// INFERRED: the compiler emits the atexit destructor for the static, so the mangled name comes from the real class names.
+namespace RBX {
+class TextureId {};
+namespace Reflection {
+class PropDescriptorBase {
+public:
+    int f04, f08, f0c, f10, f14;
+    PropDescriptorBase();
+    virtual ~PropDescriptorBase() {}
+};
+template <class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    void* owned; // INFERRED: freed with operator delete in the dtor
+    BoundProp();
+    virtual ~BoundProp() { if (owned) delete (char*)owned; }
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+
+I couldn't compile this or check it against the original, so I don't know if it matches. I had no header or file access for `Sky.h` or `BoundProp`. The layout and the delete-then-reset-vtable shape come only from the disassembly.
+
+============================== 17:06:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Sky.h / BoundProp header available; header-free analog.
+// INFERRED: the target frees a heap pointer at +0x18 with operator delete, then stores the base vtable (0x80b730). That matches an inlined member dtor followed by an inlined base dtor.
+// INFERRED: the owned pointer is a member object with its own inline dtor. The derived class has no explicit dtor, so the compiler inlines the whole chain into the atexit stub.
+namespace RBX {
+class TextureId {};
+namespace Reflection {
+class PropDescriptorBase {
+public:
+    int f04, f08, f0c, f10, f14;
+    PropDescriptorBase();
+    virtual ~PropDescriptorBase() {}
+};
+struct OwnedPtr {
+    void* p;
+    ~OwnedPtr() { if (p) delete (char*)p; }
+};
+template <class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    OwnedPtr owned;
+    BoundProp();
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+
+I couldn't compile this, so it's untested. The old draft emitted `mov ecx; jmp`, so the destructor wasn't inlined. The target inlines the pointer free and the base vtable store. This version puts the free in a member's destructor, and the derived class has no destructor of its own.

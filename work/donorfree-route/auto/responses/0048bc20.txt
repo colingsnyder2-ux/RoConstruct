@@ -1,0 +1,57 @@
+
+============================== 17:16:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8datamodel/Gyro.h"
+
+// INFERRED: the disassembly was folded by the linker. It shows the Backpack
+// constructor (0x5d1a80), a 0x16c-byte allocation and a shared_ptr<Script>
+// constructor taking Deleter. The vendor source is the generic
+// Creatable<Instance>::create<T>, instantiated here for BodyVelocity.
+namespace RBX {
+template<>
+boost::shared_ptr<BodyVelocity> Creatable<Instance>::create<BodyVelocity>()
+{
+    return boost::shared_ptr<BodyVelocity>(new BodyVelocity(), Deleter());
+}
+}
+```
+
+I haven't compiled this. I couldn't see the native headers, so `v8datamodel/Gyro.h` and the `Creatable`/`Deleter` declarations are guesses.
+
+============================== 17:16:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8datamodel/Gyro.h"
+
+// INFERRED: the target is the generic Creatable<Instance>::create<T> instantiated
+// for BodyVelocity. The linker folded it with the Backpack instantiation (same
+// 0x16c size). This is an explicit instantiation, not a specialization, because
+// the previous attempt's "template<>" form was rejected (C2768).
+namespace RBX {
+template boost::shared_ptr<BodyVelocity> Creatable<Instance>::create<BodyVelocity>();
+}
+```
+
+I haven't compiled this. A tool permission was denied, so I couldn't read `Gyro.h` or the `Creatable` header.
+
+- **C2768 errors:** the explicit instantiation should fix these. The old `template<>` form isn't valid for a member template of a class template.
+- **C2440 errors in `Gyro.h`:** I haven't fixed these. They come from the header itself (lines 35, 58, 83, 111, 130, 151). The `char **` to `const char *` mismatch is probably in how the `TypedPropertyDescriptor` names are declared.
+- **If the header errors persist:** they have to be fixed in `Gyro.h`, or the includes reordered.
+
+============================== 17:17:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8datamodel/Gyro.h"
+
+// INFERRED: generic Creatable<Instance>::create<T> instantiated for BodyVelocity.
+// The linker folded it with the Backpack instantiation (same 0x16c size).
+namespace RBX {
+template boost::shared_ptr<BodyVelocity> Creatable<Instance>::create<BodyVelocity>();
+}
+```
+
+This file is unchanged from the last attempt, and it will probably still fail to compile. All six errors are in `v8datamodel/Gyro.h` (lines 35, 58, 83, 111, 130, 151), not in this file. Each passes `char **` where a template argument expects `const char *`, so the header needs fixing. I couldn't read the header because `read_file` permission was denied.

@@ -1,0 +1,160 @@
+C++ throw #1; code addresses on stack:
+    00842bb8 ___safe_se_handler_table+2178
+    00842bb8 ___safe_se_handler_table+2178
+    004f514c ?setTorso@Humanoid@RBX@@QAEXPAVPartInstance@2@@Z+3c
+    00842bb8 ___safe_se_handler_table+2178
+    0076006e __unwindfunclet$?processRequests@AbuseReporter@Network@RBX@@CA?AW4work_result@worker_threa+8
+    00640069 ?SetTheme@CXTPDockingPaneManager@@QAEXW4XTPDockingPanePaintTheme@@@Z+29
+    00610069 ?FindAccel@CXTPCommandBars@@IBEPAVCXTPControl@@PAVCXTPCommandBar@@IAAH@Z+c9
+    0064005f ?SetTheme@CXTPDockingPaneManager@@QAEXW4XTPDockingPanePaintTheme@@@Z+1f
+    00760065 __unwindfunclet$?processRequests@AbuseReporter@Network@RBX@@CA?AW4work_result@worker_threa+b
+C++ throw #2; code addresses on stack:
+    00842bb8 ___safe_se_handler_table+2178
+    00842bb8 ___safe_se_handler_table+2178
+    004f514c ?setTorso@Humanoid@RBX@@QAEXPAVPartInstance@2@@Z+3c
+    00842bb8 ___safe_se_handler_table+2178
+C++ throw #3; code addresses on stack:
+    00842bb8 ___safe_se_handler_table+2178
+    00842bb8 ___safe_se_handler_table+2178
+    004f514c ?setTorso@Humanoid@RBX@@QAEXPAVPartInstance@2@@Z+3c
+    00842bb8 ___safe_se_handler_table+2178
+    004f4403 __catch$?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDA+2
+C++ throw #4; code addresses on stack:
+    00842bb8 ___safe_se_handler_table+2178
+    00842bb8 ___safe_se_handler_table+2178
+    004f514c ?setTorso@Humanoid@RBX@@QAEXPAVPartInstance@2@@Z+3c
+    00842bb8 ___safe_se_handler_table+2178
+C++ throw #5; code addresses on stack:
+    00842bb8 ___safe_se_handler_table+2178
+    00842bb8 ___safe_se_handler_table+2178
+    004f514c ?setTorso@Humanoid@RBX@@QAEXPAVPartInstance@2@@Z+3c
+    00842bb8 ___safe_se_handler_table+2178
+    004f4403 __catch$?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDA+2
+POSTCMD to ['0x8f0b4c']
+C++ throw #6; code addresses on stack:
+C++ throw #7; code addresses on stack:
+    00790053 ??_7?$SurfaceEnumPropDescriptor@$0A@W4SurfaceType@RBX@@@RBX@@6B@+27
+    00740073 __ehhandler$??$doDeclare@$1?sPlayer@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ+5
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+795
+    0052005c _read_long_string+8c
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+795
+    0074006f __ehhandler$??$doDeclare@$1?sPlayer@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ+1
+    00540065 ?unbound_search@@YAHPAUTable@@I@Z+35
+    00780065 ??__Fprop_Test3@RBX@@YAXXZ+15
+    00490074 ?equalValues@?$XItem@VVector3@G3D@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VVect+14
+    0070006e ?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+55e
+    00740075 __ehhandler$??$doDeclare@$1?sPlayer@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ+7
+    00740053 __ehhandler$??$doDeclare@$1?sTeam@RBX@@3QBDB@Name@RBX@@CAABV01@XZ+5
+    00740061 __unwindfunclet$??$doDeclare@$1?sPlayer@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ$0+1
+    00520065 _read_long_string+95
+C++ throw #8; code addresses on stack:
+C++ throw #9; code addresses on stack:
+    00790053 ??_7?$SurfaceEnumPropDescriptor@$0A@W4SurfaceType@RBX@@@RBX@@6B@+27
+    00740073 __ehhandler$??$doDeclare@$1?sPlayer@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ+5
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+795
+    0052005c _read_long_string+8c
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+795
+DEBUGSTR: 
+C++ throw #10; code addresses on stack:
+    00690054 ?DrawString@CXTPReportPaintManager@@MAEHPAHPAVCDC@@ABV?$CStringT@DV?$StrTraitMFC_DLL@DV?$C+264
+C++ throw #11; code addresses on stack:
+    00842bb8 ___safe_se_handler_table+2178
+    00842bb8 ___safe_se_handler_table+2178
+    00593e33 ?getCanCollide@PartInstance@RBX@@QBE_NXZ+3
+    00842bb8 ___safe_se_handler_table+2178
+    00593dc6 ?computePosition@GeoPair@RBX@@QAE?AVVector3@G3D@@XZ+46
+    00593dc6 ?computePosition@GeoPair@RBX@@QAE?AVVector3@G3D@@XZ+46
+    0085ee70 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+1fec
+    0085ee70 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+1fec
+    00593dc6 ?computePosition@GeoPair@RBX@@QAE?AVVector3@G3D@@XZ+46
+    0085eed0 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+204c
+    0085ee30 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+1fac
+    00593dc6 ?computePosition@GeoPair@RBX@@QAE?AVVector3@G3D@@XZ+46
+    0085eed0 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+204c
+    0085ee70 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+1fec
+C++ throw #12; code addresses on stack:
+first-chance AV (left to the app) at 0070f8ec ?setDataModel@CRobloxWnd@@QAEXPAX@Z+1ec
+exception c0000005 at 0070f8ec ?setDataModel@CRobloxWnd@@QAEXPAX@Z+1ec (tid 5988, main 5988)
+fault rva 0030f8ec
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxDonorFree.exe access 0 addr 00000000
+eax 065ab6a0 ecx 00000000 edx 00000000 esp 001a1518 ebp 02f1af18
+seh chain (teb32 2c8000):
+   rec 001a155c next 001a15a0 handler 007638e3 __ehhandler$?CreateGradientCircle@CXTPOffice2003Theme@XTPPaintThemes@@IAEXXZ+2
+   rec 001a15a0 next 001a1644 handler 00748e37 __unwindfunclet$??1StandardVerbs@RBX@@QAE@XZ$25+8
+   rec 001a1644 next 001a16d0 handler 6cf8b11a __tls_end+6c67e119
+   rec 001a16d0 next 001a1768 handler 6cf8912d __tls_end+6c67c12c
+   rec 001a1768 next 001a179c handler 6cf8f945 __tls_end+6c682944
+   rec 001a179c next 001a1804 handler 007415f0 __unwindfunclet$?_Buynode@?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentPr+10
+   rec 001a1804 next 001a1844 handler 6cf8e26b __tls_end+6c68126a
+   rec 001a1844 next 001a199c handler 6cf8e26b __tls_end+6c68126a
+   rec 001a199c next 001a1a4c handler 6cf8b11a __tls_end+6c67e119
+   rec 001a1a4c next 001a1ab4 handler 6cf8912d __tls_end+6c67c12c
+   rec 001a1ab4 next 001a1bd8 handler 6cf8b1c1 __tls_end+6c67e1c0
+   rec 001a1bd8 next 001a1ca8 handler 7574cf10 __tls_end+74e3ff0f
+   rec 001a1ca8 next 001a1dc8 handler 0075b6f8 __unwindfunclet$?nativeCommandLineBaseUrl@@YAXV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraits+8
+   rec 001a1dc8 next 001a1e48 handler 7574cf10 __tls_end+74e3ff0f
+   rec 001a1e48 next 001a2478 handler 7574cf10 __tls_end+74e3ff0f
+   rec 001a2478 next 001a2558 handler 6cf923c3 __tls_end+6c6853c2
+   rec 001a2558 next 001a2e28 handler 74dfabc0 __tls_end+744edbbf
+   rec 001a2e28 next 001a816c handler 75686550 __tls_end+74d7954f
+   rec 001a816c next 001a82dc handler 6cf8a707 __tls_end+6c67d706
+   rec 001a82dc next 001a8350 handler 00746fc4 __unwindfunclet$?hasChildren@CRobloxTreeCtrlNode@@QAE_NXZ$0+4
+   rec 001a8350 next 001a8468 handler 6cf88683 __tls_end+6c67b682
+   rec 001a8468 next 001a84d4 handler 6cf862e1 __tls_end+6c6792e0
+   rec 001a84d4 next 001a8544 handler 6cf8d716 __tls_end+6c680715
+   rec 001a8544 next 001ac7c8 handler 6cf8cf0c __tls_end+6c67ff0b
+  stack 0074f008 __unwindfunclet$??0?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@+7
+  stack 007638e3 __ehhandler$?CreateGradientCircle@CXTPOffice2003Theme@XTPPaintThemes@@IAEXXZ+2
+  stack 0049e076 ?OnReplaceSel@CScintillaView@Scintilla@@MAEXPBDHHHH0@Z+d6
+  stack 00748e37 __unwindfunclet$??1StandardVerbs@RBX@@QAE@XZ$25+8
+  stack 007f04ce ??_7CCustomizeButton@CXTPCustomizeSheet@@6BCCmdTarget@@@+1b2
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 007f04ce ??_7CCustomizeButton@CXTPCustomizeSheet@@6BCCmdTarget@@@+1b2
+  stack 0040ff60 ??0CIDEDocManager@@QAE@_N@Z+130
+  stack 007415f0 __unwindfunclet$?_Buynode@?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentPr+10
+  stack 0048a93d ?OnSetPreviewMode@CMainFrame@@UAEXHPAUCPrintPreviewState@@@Z+2d
+  stack 0061162b ?ShowKeyboardTips@CXTPCommandBars@@QAEXPAVCXTPCommandBar@@H@Z+45b
+  stack 007c6d78 ??_7CXTPControlFontComboBox@@6BCCmdTarget@@@+54
+  stack 0048a628 ?handle_431160@CMainFrame@@QAEXPAUtagNMHDR@@PAJ@Z+88
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 0079f700 ??_7ClickDetector@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@+8
+  stack 0079f634 ??_7?$FactoryProduct@VClickDetector@RBX@@VInstance@2@$1?sClickDetector@2@3PADA@RBX@@6B?$No+0
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 0065057e ?FixAlphaLayer@CXTPImageEditorDlg@@AAEXPAEI@Z+4e
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 006504a0 ?CopyBitmap@CXTPImageEditorPicture@@SAXPAVCAlphaBitmap@1@0VCSize@@VCPoint@@KKPAVCDC@@@Z+e0
+  stack 00760bf4 __unwindfunclet$?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ$4+4
+  stack 0075b6f8 __unwindfunclet$?nativeCommandLineBaseUrl@@YAXV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraits+8
+  stack 006504a0 ?CopyBitmap@CXTPImageEditorPicture@@SAXPAVCAlphaBitmap@1@0VCSize@@VCPoint@@KKPAVCDC@@@Z+e0
+  stack 006504a0 ?CopyBitmap@CXTPImageEditorPicture@@SAXPAVCAlphaBitmap@1@0VCSize@@VCPoint@@KKPAVCDC@@@Z+e0
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 006504a0 ?CopyBitmap@CXTPImageEditorPicture@@SAXPAVCAlphaBitmap@1@0VCSize@@VCPoint@@KKPAVCDC@@@Z+e0
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 006504a0 ?CopyBitmap@CXTPImageEditorPicture@@SAXPAVCAlphaBitmap@1@0VCSize@@VCPoint@@KKPAVCDC@@@Z+e0
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 006504a0 ?CopyBitmap@CXTPImageEditorPicture@@SAXPAVCAlphaBitmap@1@0VCSize@@VCPoint@@KKPAVCDC@@@Z+e0
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 006c0000 ?OnLButtonDown@CXTPTabToolBar@@IAEXIVCPoint@@@Z+20
+  stack 006b4659 ?CheckCommandBarsTheme@CXTPTabClientWnd@@MAEXXZ+1e9
+  stack 008f0b4c ??_R0?AV?$CTypedPtrList@VCPtrList@@PAU_TREEITEM@@@@@8+18
+  stack 00440032 ?erase@?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@V?$allocator@V?$weak_ptr@VPartInsta+82
+  stack 0062a300 ?DrawControlComboBoxButton@CXTPDefaultTheme@XTPPaintThemes@@MAEXPAVCDC@@VCRect@@HHH@Z+0
+  stack 005e5da7 ??$?0P8CRenderSettings@@BE?AW4FrameRateManagerMode@0@XZP80@AEXW410@@Z@?$EnumPropDescriptor+27
+  stack 00490053 ?OnValueChanged@?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescripto+73
+  stack 005c0044 ?push@?$SingletonBridge@PBVEnumDescriptor@Reflection@RBX@@@Lua@RBX@@SAXPAUlua_State@@PBVEn+64

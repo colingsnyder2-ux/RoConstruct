@@ -1,0 +1,338 @@
+
+============================== 18:01:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: boost 1.34.1 signals slot_base::create_connection, written with
+// file-local layouts and extern helpers (no boost headers are shown).
+// Not compiled or checked against the disassembly.
+#include <cstddef>
+
+struct Local_00595840_Connection {
+    void* a;
+    void* b;
+    void* c;
+};
+
+struct Local_00595840_Data {
+    Local_00595840_Connection** begin;  // +0x00 bound_objects vector begin
+    void* unused4;
+    void* unused8;
+    Local_00595840_Connection** cur;    // +0x0c
+    Local_00595840_Connection** end;    // +0x10
+    int pad14;
+    Local_00595840_Connection watch;    // +0x18 watch_bound_objects connection
+    unsigned char created;              // +0x24
+};
+
+struct Local_00595840_Slot {
+    Local_00595840_Data* data;
+};
+
+// operator new (declared with one arg; the inferred 8-arg signature is wrong for this call)
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_00595780(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" void __fastcall fn_00591e00(void* listSelf, int unusedEdx);
+extern "C" void __fastcall fn_00595470(void* scoped, int unusedEdx, void* conn);
+extern "C" void __fastcall fn_005950f0(void* self, int unusedEdx, void* src);
+extern "C" void __fastcall fn_00595020(void* trackable, int unusedEdx, void* conn, void* boundObj);
+extern "C" void* __fastcall fn_00595500(void* scoped, int unusedEdx, void* out);
+extern "C" void __fastcall fn_00595370(void* conn, int unusedEdx);
+extern "C" void __fastcall fn_005954b0(void* scoped, int unusedEdx);
+
+struct Local_00595840_BasicConn {
+    Local_00595840_Slot* owner;
+    int x4;
+    void* vt;
+    unsigned char flag;
+    char pad[3];
+    char list[0x1c];
+};
+
+extern "C" void __fastcall fn_00595840(Local_00595840_Slot* self, int unusedEdx)
+{
+    Local_00595840_BasicConn* con =
+        (Local_00595840_BasicConn*)fn_006a0920(0x2c);
+    if (con)
+        fn_00591e00(con->list, 0);
+    con->owner = self;
+    con->x4 = 0;
+    con->flag = 0;
+    con->vt = (void*)0x47d410;
+
+    fn_00595780(&self->data->watch, 0, (int)con, 0, 0);
+
+    char scoped[12];
+    fn_00595470(scoped, 0, &self->data->watch);
+
+    Local_00595840_Data* d = self->data;
+    for (Local_00595840_Connection** it = d->cur; it != d->end; ++it) {
+        Local_00595840_Connection c;
+        fn_005950f0(&c, 0, &self->data->watch);
+        fn_00595020(*it, 0, &c, 0);
+        fn_00595370(&c, 0);
+    }
+
+    Local_00595840_Connection out;
+    fn_00595500(scoped, 0, &out);
+    fn_00595370(&out, 0);
+    self->data->created = 1;
+    fn_005954b0(scoped, 0);
+}
+```
+
+============================== 18:01:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: boost 1.34.1 signals slot_base::create_connection, written with
+// file-local layouts and extern helpers (no boost headers are shown).
+// Not compiled or checked against the disassembly.
+#include <new>
+#include <cstddef>
+
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" void* fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+// INFERRED: the original pushes only one stack argument here
+extern "C" int __fastcall fn_00595780(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00591e00(void* listSelf, int unusedEdx);
+extern "C" void __fastcall fn_00595470(void* scoped, int unusedEdx, void* conn);
+extern "C" void __fastcall fn_005950f0(void* self, int unusedEdx, void* src);
+extern "C" void __fastcall fn_00595020(void* trackable, int unusedEdx, void* conn, void* boundObj);
+extern "C" void __fastcall fn_00595500(void* scoped, int unusedEdx, void* out);
+extern "C" void __fastcall fn_00595370(void* conn, int unusedEdx);
+extern "C" void __fastcall fn_005954b0(void* scoped, int unusedEdx);
+extern "C" void* __fastcall fn_00595140(void* list, int unusedEdx, void* next, void* prev, void* val);
+extern "C" void __fastcall fn_00595190(void* list, int unusedEdx, int n);
+
+struct Local_00595840_Conn {
+    void* a;
+    void* b;
+    void* c;
+    Local_00595840_Conn(Local_00595840_Conn& o) { fn_005950f0(this, 0, &o); }
+    Local_00595840_Conn() {}
+    ~Local_00595840_Conn() { fn_00595370(this, 0); }
+};
+
+struct Local_00595840_Scoped {
+    void* a;
+    void* b;
+    void* c;
+    explicit Local_00595840_Scoped(Local_00595840_Conn& o) { fn_00595470(this, 0, &o); }
+    ~Local_00595840_Scoped() { fn_005954b0(this, 0); }
+};
+
+struct Local_00595840_Bound {
+    Local_00595840_Conn c;
+    unsigned char flag;
+};
+
+struct Local_00595840_Basic;
+
+struct Local_00595840_Data {
+    void** begin;       // +0x00
+    void* unused4;
+    void* unused8;
+    void** cur;         // +0x0c
+    void** end;         // +0x10
+    int pad14;
+    Local_00595840_Conn watch;  // +0x18
+    unsigned char created;      // +0x24
+};
+
+struct Local_00595840_BasicConn {
+    Local_00595840_Data** owner;
+    int x4;
+    void* vt;
+    unsigned char flag;
+    char pad[3];
+    char list[0x1c];
+    char pad2[0x24 - 0x1c - 0x10 + 0x10];
+};
+
+extern "C" char g_0047d410[];
+
+extern "C" void __fastcall fn_00595840(Local_00595840_Data** self, int unusedEdx)
+{
+    Local_00595840_BasicConn* con =
+        (Local_00595840_BasicConn*)fn_006a0920(0x2c, 0, 0, 0, 0, 0, 0, 0);
+    if (con)
+        fn_00591e00(con->list, 0);
+    else
+        con = 0;
+    con->owner = self;
+    con->x4 = 0;
+    con->flag = 0;
+    con->vt = (void*)g_0047d410;
+
+    fn_00595780(&(*self)->watch, 0, (int)con);
+
+    Local_00595840_Scoped sc((*self)->watch);
+
+    Local_00595840_Data* d = *self;
+    void** it = d->cur;
+    if (it > d->end) _invalid_parameter_noinfo();
+    void** first = d->begin;
+    void** cur = it;
+    for (;;) {
+        d = *self;
+        void** end = d->end;
+        if (d->cur > end) _invalid_parameter_noinfo();
+        void** b = d->begin;
+        if (!first || first != b) _invalid_parameter_noinfo();
+        if (cur == end) break;
+
+        Local_00595840_Conn c((*self)->watch);
+        if (!first) _invalid_parameter_noinfo();
+        fn_00595020(*cur, 0, &c, 0);
+        if (!first) _invalid_parameter_noinfo();
+        ++cur;
+    }
+
+    Local_00595840_Conn out;
+    fn_00595500(&sc, 0, &out);
+    (*self)->created = 1;
+}
+```
+
+============================== 18:02:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <crtdefs.h>
+// INFERRED: boost 1.34.1 signals slot_base::create_connection, written with
+// file-local layouts and extern helpers (no boost headers are shown).
+#include <new>
+#include <cstddef>
+
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" void* fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+// INFERRED: the original pushes only one stack argument here
+extern "C" int __fastcall fn_00595780(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00591e00(void* listSelf, int unusedEdx);
+extern "C" void __fastcall fn_00595470(void* scoped, int unusedEdx, void* conn);
+extern "C" void __fastcall fn_005950f0(void* self, int unusedEdx, void* src);
+extern "C" void __fastcall fn_00595020(void* trackable, int unusedEdx, void* boundObj);
+extern "C" void __fastcall fn_00595500(void* scoped, int unusedEdx, void* out);
+extern "C" void __fastcall fn_00595370(void* conn, int unusedEdx);
+extern "C" void __fastcall fn_005954b0(void* scoped, int unusedEdx);
+extern "C" void* __fastcall fn_00595140(void* list, int unusedEdx, void* next, void* prev, void* val);
+extern "C" void __fastcall fn_00595190(void* list, int unusedEdx, int n);
+
+struct Local_00595840_Conn {
+    void* a;
+    void* b;
+    void* c;
+    Local_00595840_Conn() {}
+    Local_00595840_Conn(const Local_00595840_Conn& o) { fn_005950f0(this, 0, (void*)&o); }
+    ~Local_00595840_Conn() { fn_00595370(this, 0); }
+};
+
+// INFERRED: 16-byte by-value connection argument of signal_connected
+struct Local_00595840_ConnArg {
+    void* a;
+    void* b;
+    void* c;
+    int d;
+    Local_00595840_ConnArg(const Local_00595840_Conn& o) { fn_005950f0(this, 0, (void*)&o); }
+};
+
+struct Local_00595840_Scoped {
+    void* a;
+    void* b;
+    void* c;
+    explicit Local_00595840_Scoped(Local_00595840_Conn& o) { fn_00595470(this, 0, &o); }
+    ~Local_00595840_Scoped() { fn_005954b0(this, 0); }
+};
+
+struct Local_00595840_Bound {
+    void* a;
+    void* b;
+    void* c;
+};
+
+struct Local_00595840_Entry {
+    Local_00595840_Bound b;
+    unsigned char flag;
+};
+
+struct Local_00595840_Data {
+    void** begin;       // +0x00
+    void* unused4;
+    void* unused8;
+    void** cur;         // +0x0c
+    void** end;         // +0x10
+    int pad14;
+    Local_00595840_Conn watch;  // +0x18
+    unsigned char pad24;
+    unsigned char created;
+};
+
+struct Local_00595840_ListNode {
+    Local_00595840_Entry* next;
+    Local_00595840_Entry* prev;
+};
+
+struct Local_00595840_BasicConn {
+    Local_00595840_Data** owner;   // +0
+    int x4;
+    void* vt;                      // +8
+    unsigned char flag;            // +0xc
+    char pad[3];
+    char list[0x10];               // +0x10
+    Local_00595840_ListNode* head; // +0x20
+    int sz;                        // +0x24
+};
+
+extern "C" char g_0047d410[];
+
+extern "C" void __fastcall fn_00595840(Local_00595840_Data** self, int unusedEdx)
+{
+    Local_00595840_BasicConn* con =
+        (Local_00595840_BasicConn*)fn_006a0920(0x2c, 0, 0, 0, 0, 0, 0, 0);
+    if (con)
+        fn_00591e00(con->list, 0);
+    else
+        con = 0;
+    con->owner = self;
+    con->x4 = 0;
+    con->flag = 0;
+    con->vt = (void*)g_0047d410;
+
+    fn_00595780(&(*self)->watch, 0, (int)con);
+
+    Local_00595840_Scoped sc((*self)->watch);
+
+    Local_00595840_Data* d = *self;
+    void** it = d->cur;
+    if (it > d->end) _invalid_parameter_noinfo();
+    void** first = d->begin;
+    void** cur = it;
+    for (;;) {
+        d = *self;
+        void** end = d->end;
+        if (d->cur > end) _invalid_parameter_noinfo();
+        void** b = d->begin;
+        if (!first || first != b) _invalid_parameter_noinfo();
+        if (cur == end) break;
+
+        Local_00595840_Bound bo;
+        Local_00595840_ConnArg arg((*self)->watch);
+        if (!first) _invalid_parameter_noinfo();
+        fn_00595020(*cur, 0, &bo);
+        Local_00595840_Entry e;
+        e.b = bo;
+        e.flag = 1;
+        Local_00595840_ListNode* h = con->head;
+        void* n = fn_00595140(con->list, 0, h, h->prev, &bo);
+        fn_00595190(con->list, 0, 1);
+        h->prev = (Local_00595840_Entry*)n;
+        ((Local_00595840_ListNode*)((Local_00595840_ListNode*)n)->prev)->next = (Local_00595840_Entry*)n;
+        if (!first) _invalid_parameter_noinfo();
+        ++cur;
+    }
+
+    Local_00595840_Conn out;
+    fn_00595500(&sc, 0, &out);
+    (*self)->created = 1;
+}
+```

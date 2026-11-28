@@ -1,0 +1,201 @@
+
+============================== 15:02:44 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-in for boost::shared_ptr<RBX::Instance>
+// (px at +0, pn at +4), with an inlined atomic refcount matching the
+// disassembly (use count at +4, weak count at +8, vtable slots 1 and 2).
+struct sp_counted_base_local {
+    virtual void dummy0() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct InstanceSP {
+    void* px;
+    sp_counted_base_local* pn;
+
+    InstanceSP(const InstanceSP& o) : px(o.px), pn(o.pn) {
+        if (pn)
+            _InterlockedExchangeAdd(&pn->use_count_, 1);
+    }
+    ~InstanceSP() {
+        if (pn) {
+            if (_InterlockedExchangeAdd(&pn->use_count_, -1) == 1) {
+                pn->dispose();
+                if (_InterlockedExchangeAdd(&pn->weak_count_, -1) == 1)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+extern "C" int __fastcall fn_005fda30(void* self, int unusedEdx, int a1, InstanceSP a2);
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<...FlagStand...>>>::invoke
+extern "C" void fn_00618cd0(void* function_obj_ptr, InstanceSP a0)
+{
+    // INFERRED: the original passes the buffer itself as 'this' and the
+    // dword at buffer+0x10 as first argument, then the shared_ptr copy.
+    fn_005fda30(function_obj_ptr, 0,
+                *(int*)((unsigned char*)function_obj_ptr + 0x10), a0);
+}
+```
+============================== 15:03:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-in for boost::shared_ptr<RBX::Instance>
+// (px at +0, pn at +4), with an inlined atomic refcount matching the
+// disassembly (use count at +4, weak count at +8, vtable slots 1 and 2).
+struct sp_counted_base_local {
+    virtual void dummy0() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct InstanceSP {
+    void* px;
+    sp_counted_base_local* pn;
+
+    InstanceSP(const InstanceSP& o) : px(o.px), pn(o.pn) {
+        if (pn)
+            _InterlockedExchangeAdd(&pn->use_count_, 1);
+    }
+    ~InstanceSP() {
+        if (pn) {
+            if (_InterlockedExchangeAdd(&pn->use_count_, -1) == 1) {
+                pn->dispose();
+                if (_InterlockedExchangeAdd(&pn->weak_count_, -1) == 1)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+extern "C" int __fastcall fn_005fda30(void* self, int unusedEdx, int a1, InstanceSP a2);
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<...FlagStand...>>>::invoke
+// INFERRED: the real function is a cdecl static invoke(function_buffer&, shared_ptr)
+// taking its arguments on the stack. It is declared with the required
+// __fastcall (self, edx) signature, and the stack arguments are read relative
+// to the return address.
+extern "C" void __fastcall fn_00618cd0(void* self, int unusedEdx)
+{
+    unsigned int* sp = (unsigned int*)_AddressOfReturnAddress();
+    unsigned char* buf = (unsigned char*)sp[1];       // function_buffer&
+    InstanceSP& a0 = *(InstanceSP*)(sp + 2);          // shared_ptr by value
+
+    fn_005fda30(buf, 0, *(int*)(buf + 0x10), a0);
+    a0.~InstanceSP();
+}
+```
+============================== 15:03:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-in for boost::shared_ptr<RBX::Instance>
+// (px at +0, pn at +4), with inlined atomic refcounting as in the disassembly
+// (use count at +4, weak count at +8, vtable slots 1 (dispose) and 2 (destroy)).
+struct sp_counted_base_local {
+    virtual void dummy0() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct InstanceSP {
+    void* px;
+    sp_counted_base_local* pn;
+
+    InstanceSP(const InstanceSP& o) : px(o.px), pn(o.pn) {
+        if (pn)
+            _InterlockedIncrement(&pn->use_count_);
+    }
+    ~InstanceSP() {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+extern "C" int __fastcall fn_005fda30(void* self, int unusedEdx, int a1, InstanceSP a2);
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<void,FlagStand,shared_ptr<Instance>>,...>>::invoke
+// INFERRED: static cdecl invoke(function_buffer&, shared_ptr<Instance>); the bound
+// functor lives in-place in the buffer; the shared_ptr is copied by value for the
+// inlined member-function call, then the copy is released (EH frame for the temp).
+extern "C" void fn_00618cd0(void* buf, InstanceSP a0)
+{
+    fn_005fda30(buf, 0, *(int*)((char*)buf + 0x10), a0);
+}
+```
+============================== 15:04:02 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: minimal local stand-in for boost::shared_ptr<RBX::Instance>
+// (px at +0, pn at +4), with inlined atomic refcounting as in the disassembly
+// (use count at +4, weak count at +8, vtable slots 1 (dispose) and 2 (destroy)).
+struct sp_counted_base_local {
+    virtual void dummy0() {}
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+struct InstanceSP {
+    void* px;
+    sp_counted_base_local* pn;
+
+    InstanceSP(const InstanceSP& o) : px(o.px), pn(o.pn) {
+        if (pn)
+            _InterlockedIncrement(&pn->use_count_);
+    }
+    ~InstanceSP() {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+// INFERRED: guard that releases the by-value shared_ptr parameter (callee-destroyed)
+struct InstanceSPParamGuard {
+    InstanceSP* p;
+    ~InstanceSPParamGuard() { p->~InstanceSP(); }
+};
+
+extern "C" int __fastcall fn_005fda30(void* self, int unusedEdx, int a1, InstanceSP a2);
+
+// boost::function void_function_obj_invoker1<bind_t<mf1<void,FlagStand,shared_ptr<Instance>>,...>>::invoke
+// INFERRED: the real routine is static invoke(function_buffer&, shared_ptr<Instance>) with
+// stack args; the required ABI here exposes no stack params, so the arguments are read
+// relative to the return address (buf at +4, shared_ptr at +8).
+extern "C" void __fastcall fn_00618cd0(void* self, int unusedEdx)
+{
+    char* ra = (char*)_AddressOfReturnAddress();
+    char* buf = *(char**)(ra + 4);
+    InstanceSPParamGuard g;
+    g.p = (InstanceSP*)(ra + 8);
+    fn_005fda30(buf, 0, *(int*)(buf + 0x10), *g.p);
+}
+```

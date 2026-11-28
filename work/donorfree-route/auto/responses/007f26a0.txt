@@ -1,0 +1,291 @@
+
+============================== 16:48:49 api:claude-sonnet-5-5
+This is a static initializer: it runs the `CoordinateFrame` constructor on a global at 0x97386c, then registers an atexit handler at 0x7fc640.
+
+The disassembly shows `push ebp; mov ebp, esp` and a `ret` with no stack adjustment beyond the atexit pop. The analog uses `#pragma optimize("g", off)` to get this frame shape, so I keep it.
+
+The global is a `G3D::CoordinateFrame` at 0x97386c. I declare it as `extern G3D::CoordinateFrame g_0097386c;`, but constructing an extern does not call the constructor. The generated code calls the constructor through `ecx` with no arguments, so a plain definition would also emit its own dtor-registration function, which I want to avoid. I therefore follow the analog shape: a struct with a member function declared on an external global, plus an extern "C" tail function taking a pointer.
+
+The constructor call is `??0CoordinateFrame@G3D@@QAE@XZ`. I get that by declaring a local struct named `CoordinateFrame` in namespace `G3D`, with a constructor declared but not defined, and calling it by placement new on the global's address. That gives `mov ecx, addr; call ctor`.
+
+The atexit callee 0x6a17af is `_atexit`, so I call `atexit` with the function pointer 0x7fc640. `_atexit` takes a function pointer and returns int, so I declare `extern "C" int __cdecl atexit(void(__cdecl*)(void))` and pass a cast of 0x7fc640. The result is discarded and the stack is cleaned up with `add esp, 4`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+#include <new>
+
+namespace G3D {
+// INFERRED: minimal stand-in so the constructor mangles as ??0CoordinateFrame@G3D@@QAE@XZ
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+    float data[12];
+};
+}
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: global at 0x97386c is a CoordinateFrame
+extern G3D::CoordinateFrame g_0097386c;
+
+void fn_007f26a0_impl();
+
+extern "C" void fn_007f26a0()
+{
+    new (&g_0097386c) G3D::CoordinateFrame();
+    // INFERRED: 0x7fc640 is the global's destructor stub
+    atexit((void (__cdecl *)(void))0x7fc640);
+}
+```
+============================== 16:48:54 api:claude-sonnet-5-5
+This is the static initializer for a global `CoordinateFrame` at 0x97386c. It calls the constructor on that global, then registers the destructor stub at 0x7fc640 with `atexit`.
+
+The earlier attempt failed because of the leftover `fn_007f26a0_impl` declaration, an invented helper name. I removed it. The function is now `fn_007f26a0`, which matches the address-based naming rule.
+
+Two choices I could not confirm from the disassembly:
+- **Constructor call:** I call `G.CoordinateFrame()` through a plain member call on the global, as in the analog (`G.m()`), rather than placement new. Placement new would be a different form, though it should compile to the same constructor call. The original calls with `ecx` set to the global, which `G.m()` reproduces.
+- **`atexit` argument:** The stub at 0x7fc640 is not a named callee, so I cast the address to a function pointer. I declare `atexit` as `extern "C"` with the `int (__cdecl *)(void (__cdecl *)(void))` signature.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+#include <new>
+
+namespace G3D {
+// INFERRED: minimal stand-in so the constructor mangles as ??0CoordinateFrame@G3D@@QAE@XZ
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+    float data[12];
+};
+}
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: global at 0x97386c is a CoordinateFrame
+extern G3D::CoordinateFrame g_0097386c;
+
+extern "C" void fn_007f26a0()
+{
+    new (&g_0097386c) G3D::CoordinateFrame();
+    // INFERRED: 0x7fc640 is the global's destructor stub
+    atexit((void (__cdecl *)(void))0x7fc640);
+}
+```
+============================== 16:48:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+namespace G3D {
+// INFERRED: minimal stand-in so the constructor mangles as ??0CoordinateFrame@G3D@@QAE@XZ
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+    float data[12];
+};
+}
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: global at 0x97386c is a CoordinateFrame
+G3D::CoordinateFrame g_0097386c_obj;
+
+// INFERRED: destructor stub at 0x7fc640 for the global
+extern "C" void __cdecl fn_007fc640(void);
+
+extern "C" void fn_007f26a0()
+{
+    // The object is constructed in place by the static initializer.
+    atexit(fn_007fc640);
+}
+```
+============================== 16:49:11 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+#include <new>
+
+namespace G3D {
+// INFERRED: minimal stand-in so the constructor mangles as ??0CoordinateFrame@G3D@@QAE@XZ
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+    float data[12];
+};
+}
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: global at 0x97386c is a CoordinateFrame
+extern "C" G3D::CoordinateFrame g_0097386c;
+
+// INFERRED: 0x7fc640 is the global's atexit destructor stub
+extern "C" void __cdecl fn_007fc640(void);
+
+extern "C" void fn_007f26a0()
+{
+    new (&g_0097386c) G3D::CoordinateFrame();
+    atexit(fn_007fc640);
+}
+```
+============================== 16:50:05 api:claude-sonnet-5-5
+This is a static initializer: it constructs a global `G3D::CoordinateFrame` at 0x97386c, then registers its destructor (at 0x7fc640) with `atexit`.
+
+The disassembly has `push ebp` / `mov ebp, esp`, so the function was compiled with a frame pointer. The server-verified analog uses `#pragma optimize("g", off)`, which presumably produces that prologue, so I keep it. I assume the constructor takes no arguments and the destructor is a `__cdecl` function.
+
+I declare the global as `extern G3D::CoordinateFrame g_0097386c;` and write the constructor call as a placement new. An `extern "C"` fn_ name for the destructor would also be possible, but I use a file-local `static` function whose address is 0x7fc640. That would not link to the real address, so I declare it as an `extern "C"` function `fn_007fc640` instead. `_atexit` is `int __cdecl atexit(void(__cdecl*)(void))`.
+
+To avoid depending on the G3D headers, I define the call to the constructor through a local struct declaration of `G3D::CoordinateFrame` that is not tied to any header. I declare it in namespace G3D with a default constructor, which is not defined here, so the call links to the real mangled constructor `??0CoordinateFrame@G3D@@QAE@XZ`.
+
+The `#pragma optimize` is placed before the function.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+namespace G3D {
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+};
+}
+
+// INFERRED: global object at 0x97386c, its exit-time destructor thunk at 0x7fc640
+extern G3D::CoordinateFrame g_0097386c;
+extern "C" void __cdecl fn_007fc640(void);
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
+{
+    new (&g_0097386c) G3D::CoordinateFrame();
+    atexit(fn_007fc640);
+}
+```
+
+One problem: placement new needs `<new>`, so I include it.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <new>
+
+namespace G3D {
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+};
+}
+
+// INFERRED: global object at 0x97386c, its exit-time destructor thunk at 0x7fc640
+extern G3D::CoordinateFrame g_0097386c;
+extern "C" void __cdecl fn_007fc640(void);
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
+{
+    new (&g_0097386c) G3D::CoordinateFrame();
+    atexit(fn_007fc640);
+}
+```
+============================== 16:50:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace G3D {
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+};
+}
+
+// INFERRED: global object at 0x97386c, its exit-time destructor thunk at 0x7fc640
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" void __cdecl fn_007fc640(void);
+
+extern G3D::CoordinateFrame g_0097386c;
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
+{
+    G3D::CoordinateFrame* p = &g_0097386c;
+    (void)p;
+    // INFERRED: static-initializer: construct global then register its destructor
+    ::new (static_cast<void*>(0)) char; // placeholder removed below
+}
+```
+
+Sorry — that draft is wrong; here is the corrected file:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace G3D {
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+};
+}
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" void __cdecl fn_007fc640(void);
+
+// INFERRED: a global defined here; the compiler emits ctor call + atexit
+G3D::CoordinateFrame g_0097386c;
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
+{
+    g_0097386c.CoordinateFrame::CoordinateFrame();
+    atexit(fn_007fc640);
+}
+```
+============================== 16:50:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct CoordinateFrameLike {
+    void m();
+};
+
+// INFERRED: global object at 0x97386c, its exit-time destructor thunk at 0x7fc640
+extern CoordinateFrameLike g_0097386c;
+extern "C" void fn_007fc640(void*);
+extern "C" void fn_006a17af(void*);
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
+{
+    g_0097386c.m();
+    fn_006a17af((void*)0x7fc640);
+}
+```
+============================== 16:50:39 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+namespace G3D {
+// INFERRED: minimal declaration; only the out-of-line default ctor is referenced
+// (??0CoordinateFrame@G3D@@QAE@XZ at 0x4782d0).
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+private:
+    float storage[12];
+};
+}
+
+// INFERRED: global G3D::CoordinateFrame object at 0x97386c
+extern G3D::CoordinateFrame g_0097386c;
+// INFERRED: exit-time destructor thunk for the global above (0x7fc640)
+extern "C" void __cdecl fn_007fc640(void);
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
+{
+    g_0097386c.G3D::CoordinateFrame::CoordinateFrame();
+    atexit(fn_007fc640);
+}
+```

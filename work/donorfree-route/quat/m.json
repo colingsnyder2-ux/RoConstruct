@@ -1,0 +1,4 @@
+{"compiler_build":21022,"jobs":[{"source":"native-classes/AppUnit5DC_2008Quaternion.cpp","checks":[
+ {"addr":"005dd550","symbol":"??4Quaternion@RBX@@QAEAAV01@ABV01@@Z"},
+ {"addr":"005dd570","symbol":"??0Quaternion@RBX@@QAE@ABVMatrix3@G3D@@@Z"},
+ {"addr":"005dd6d0","symbol":"?toRotationMatrix@Quaternion@RBX@@QBEXAAVMatrix3@G3D@@@Z"}]}]}

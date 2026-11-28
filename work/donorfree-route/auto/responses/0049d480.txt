@@ -1,0 +1,437 @@
+
+============================== 17:42:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/World.h"
+#include "v8datamodel/Player.h"
+#include "security/Context.h"
+
+// INFERRED: function is World/Workspace-like member that creates the local player.
+// INFERRED: arg1 = shared_ptr<Player>* out (hidden return), arg2 = userId.
+extern "C" boost::shared_ptr<RBX::Network::Player>* __fastcall
+fn_0049d480(RBX::World* self, int unusedEdx,
+            boost::shared_ptr<RBX::Network::Player>* out, int userId)
+{
+    if (self->localPlayer)
+        throw std::runtime_error("Local player already exists");
+
+    RBX::Security::Impersonator impersonate(RBX::Security::Identities(6));
+
+    self->localPlayer = RBX::Creatable<RBX::Instance>::create<RBX::Network::Player>();
+
+    self->localPlayer->setUserID(userId);
+    self->localPlayer->setParent(self);
+    self->raisePropertyChanged(RBX::World::desc_LocalPlayer);
+
+    self->raise(RBX::World::AutoJoin(self->localPlayer.get() != 0
+                    ? RBX::Network::Player::isNetworkOwner(self->localPlayer.get())
+                    : false));
+
+    *out = self->localPlayer;
+    return out;
+}
+```
+
+============================== 17:42:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: no native headers were shown, so every type here is a file-local
+// stand-in and every callee is an fn_<addr> extern. Layout follows the disassembly.
+struct Local_0049d480_Player;
+struct Local_0049d480_Impersonator { void* prev; void* cur; };
+
+struct Local_0049d480_World {
+    char pad[0x1a0];
+    Local_0049d480_Player* localPlayer;               // +0x1a0
+    boost::detail::shared_count localPlayerCount;     // +0x1a4
+};
+
+extern "C" {
+void __fastcall fn_00409d50(void* self, int unusedEdx, const std::string* msg); // runtime_error ctor
+void __fastcall fn_0042bc10(Local_0049d480_Impersonator* self, int unusedEdx, int identity);
+boost::shared_ptr<Local_0049d480_Player>* __cdecl fn_004093b0(Local_0049d480_Impersonator* ret);
+void __fastcall fn_00494830(Local_0049d480_Player* self, int unusedEdx, int userId);
+void __fastcall fn_0055a8f0(Local_0049d480_Player* self, int unusedEdx, void* parent);
+void __fastcall fn_0040db00(void* self, int unusedEdx, const void* desc);
+void __fastcall fn_00496e20(void* notifier, int unusedEdx, bool autoJoin);
+void __fastcall fn_0042bbb0_dtor(Local_0049d480_Impersonator* self);
+}
+
+extern "C" boost::shared_ptr<Local_0049d480_Player>* __fastcall
+fn_0049d480(Local_0049d480_World* self, int unusedEdx,
+            boost::shared_ptr<Local_0049d480_Player>* out, int userId)
+{
+    if (self->localPlayer)
+        throw std::runtime_error("Local player already exists");
+
+    Local_0049d480_Impersonator imp;
+    fn_0042bc10(&imp, 0, 6);
+
+    boost::shared_ptr<Local_0049d480_Player>* p = fn_004093b0(&imp);
+    self->localPlayer = p->get();
+    self->localPlayerCount = p->_internal_count();
+
+    fn_0042bbb0_dtor(&imp);
+
+    fn_00494830(self->localPlayer, 0, userId);
+    fn_0055a8f0(self->localPlayer, 0, self);
+    fn_0040db00(self, 0, 0);
+
+    bool joined = false;
+    if (self->localPlayer)
+        joined = false; // INFERRED: virtual query on the player, result passed to raise
+    fn_00496e20((char*)self + 0x150, 0, joined);
+
+    new (out) boost::shared_ptr<Local_0049d480_Player>(
+        boost::shared_ptr<Local_0049d480_Player>(*(boost::shared_ptr<Local_0049d480_Player>*)&self->localPlayer));
+    return out;
+}
+```
+
+============================== 17:43:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: no native headers were shown, so every type here is a file-local
+// stand-in and every callee is an fn_<addr> extern. Layout follows the disassembly.
+struct Local_0049d480_Player;
+struct Local_0049d480_Impersonator { void* a; void* prev; };
+
+struct Local_0049d480_World {
+    char pad[0x1a0];
+    Local_0049d480_Player* localPlayer;               // +0x1a0
+    boost::detail::shared_count localPlayerCount;     // +0x1a4
+};
+
+extern "C" {
+void __fastcall fn_00409d50(void* self, int unusedEdx, const std::string* msg); // runtime_error ctor
+void __fastcall fn_0042bc10(Local_0049d480_Impersonator* self, int unusedEdx, int identity);
+boost::shared_ptr<Local_0049d480_Player>* __cdecl fn_004093b0(Local_0049d480_Impersonator* ret);
+void* __cdecl fn_0042bbb0();                                              // Context::ptr (tss)
+void* __fastcall fn_005a7570(void* tss, int unusedEdx);                   // tss::get
+void __fastcall fn_005a76b0(void* tss, int unusedEdx, void* p);           // tss::set
+void __fastcall fn_005a6ff0(void* tss, int unusedEdx, void* p);           // tss::cleanup
+void __fastcall fn_00494830(Local_0049d480_Player* self, int unusedEdx, int userId);
+void __fastcall fn_0055a8f0(Local_0049d480_Player* self, int unusedEdx, void* parent);
+void __fastcall fn_0040db00(void* self, int unusedEdx, const void* desc);
+void __fastcall fn_00496e20(void* notifier, int unusedEdx, bool autoJoin);
+}
+
+extern "C" boost::shared_ptr<Local_0049d480_Player>* __fastcall
+fn_0049d480(Local_0049d480_World* self, int unusedEdx,
+            boost::shared_ptr<Local_0049d480_Player>* out, int userId)
+{
+    if (self->localPlayer)
+        throw std::runtime_error("Local player already exists");
+
+    Local_0049d480_Impersonator imp;
+    fn_0042bc10(&imp, 0, 6);
+
+    boost::shared_ptr<Local_0049d480_Player>* p = fn_004093b0(&imp);
+    self->localPlayer = p->get();
+    self->localPlayerCount = p->_internal_count();
+
+    // inlined ~Impersonator: restore previous security context
+    void* tss = fn_0042bbb0();
+    void* cur = fn_005a7570(tss, 0);
+    if (cur != imp.prev) {
+        fn_005a76b0(tss, 0, imp.prev);
+        if (cur)
+            fn_005a6ff0(tss, 0, cur);
+    }
+
+    fn_00494830(self->localPlayer, 0, userId);
+    fn_0055a8f0(self->localPlayer, 0, self);
+    fn_0040db00(self, 0, 0);
+
+    bool joined = false;
+    if (self->localPlayer)
+        joined = false; // INFERRED: virtual query on the player, result passed to raise
+    fn_00496e20((char*)self + 0x150, 0, joined);
+
+    new (out) boost::shared_ptr<Local_0049d480_Player>(
+        boost::shared_ptr<Local_0049d480_Player>(*(boost::shared_ptr<Local_0049d480_Player>*)&self->localPlayer));
+    return out;
+}
+```
+
+============================== 22:09:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: no class headers were available, so all types here are file-local with offsets taken from the disassembly.
+struct Local_0049d480_Ptr {
+    void* px;
+    void* pn;
+};
+
+struct Local_0049d480_World {
+    char pad0[0x150];
+    char notifier[0x50];       // 0x150: Notifier<World, AutoJoin>
+    void* player;              // 0x1a0
+    void* playerCount;         // 0x1a4: boost shared_count
+};
+
+struct Local_0049d480_Imp {
+    void* saved;
+    void* prev;
+    char pad[0x10];
+};
+
+extern "C" void __fastcall fn_0042bc10(Local_0049d480_Imp* self, int unusedEdx, int identity);
+extern "C" Local_0049d480_Ptr* fn_004093b0(Local_0049d480_Imp* imp);
+extern "C" void __fastcall fn_004025b0(void* self, int unusedEdx, void* other);
+extern "C" void* fn_0042bbb0();
+extern "C" void* __fastcall fn_005a7570(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005a76b0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_005a6ff0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_00494830(void* self, int unusedEdx, int id);
+extern "C" void __fastcall fn_0055a8f0(void* self, int unusedEdx, void* parent);
+extern "C" void __fastcall fn_0040db00(void* self, int unusedEdx, void* desc);
+extern "C" void __fastcall fn_00496e20(void* self, int unusedEdx, int arg);
+extern "C" void* g_0096fcec;
+extern "C" char g_00970388[];
+
+extern "C" Local_0049d480_Ptr* __fastcall fn_0049d480(Local_0049d480_World* self, int unusedEdx, Local_0049d480_Ptr* ret, int userId)
+{
+    if (self->player) {
+        throw std::runtime_error(std::string("Local player already exists"));
+    }
+
+    Local_0049d480_Imp imp;
+    fn_0042bc10(&imp, 0, 6);
+
+    Local_0049d480_Ptr* created = fn_004093b0(&imp);
+    self->player = created->px;
+    fn_004025b0(&self->playerCount, 0, &created->pn);
+
+    // Impersonator destructor: restore previous security context
+    void* tss = fn_0042bbb0();
+    void* cur = fn_005a7570(tss, 0);
+    if (cur != imp.prev) {
+        fn_005a76b0(tss, 0, imp.prev);
+        if (cur)
+            fn_005a6ff0(tss, 0, cur);
+    }
+
+    fn_00494830(self->player, 0, userId);
+    fn_0055a8f0(self->player, 0, self);
+    fn_0040db00(self, 0, g_00970388);
+
+    int flag = 0;
+    if (self->player) {
+        void** obj = (void**)g_0096fcec;
+        typedef char (__thiscall *Fn)(void*, void*);
+        flag = ((Fn)((void**)*obj)[2])(obj, (char*)self->player + 0x14);
+    }
+    fn_00496e20(self->notifier, 0, flag);
+
+    ret->px = self->player;
+    ret->pn = self->playerCount;
+    if (self->playerCount)
+        _InterlockedIncrement((long*)((char*)self->playerCount + 4));
+    return ret;
+}
+```
+
+============================== 22:09:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <intrin.h>
+
+// INFERRED: no class headers were available, so all types here are file-local with offsets taken from the disassembly.
+struct Local_0049d480_Ptr {
+    void* px;
+    void* pn;
+};
+
+struct Local_0049d480_World {
+    char pad0[0x150];
+    char notifier[0x50];       // 0x150: Notifier<World, AutoJoin>
+    void* player;              // 0x1a0
+    void* playerCount;         // 0x1a4: boost shared_count
+};
+
+struct Local_0049d480_Imp {
+    void* saved;
+    void* prev;
+    char pad[0x10];
+};
+
+extern "C" void __fastcall fn_0042bc10(Local_0049d480_Imp* self, int unusedEdx, int identity);
+extern "C" Local_0049d480_Ptr* fn_004093b0(Local_0049d480_Imp* imp);
+extern "C" void __fastcall fn_004025b0(void* self, int unusedEdx, void* other);
+extern "C" void* fn_0042bbb0();
+extern "C" void* __fastcall fn_005a7570(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005a76b0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_005a6ff0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_00494830(void* self, int unusedEdx, int id);
+extern "C" void __fastcall fn_0055a8f0(void* self, int unusedEdx, void* parent);
+extern "C" void __fastcall fn_0040db00(void* self, int unusedEdx, void* desc);
+extern "C" void __fastcall fn_00496e20(void* self, int unusedEdx, int arg);
+extern "C" void* g_0096fcec;
+extern "C" char g_00970388[];
+
+extern "C" Local_0049d480_Ptr* __fastcall fn_0049d480(Local_0049d480_World* self, int unusedEdx, Local_0049d480_Ptr* ret, int userId)
+{
+    if (self->player) {
+        throw std::runtime_error(std::string("Local player already exists"));
+    }
+
+    Local_0049d480_Imp imp;
+    fn_0042bc10(&imp, 0, 6);
+
+    Local_0049d480_Ptr* created = fn_004093b0(&imp);
+    self->player = created->px;
+    fn_004025b0(&self->playerCount, 0, &created->pn);
+
+    // Impersonator destructor: restore previous security context
+    void* tss = fn_0042bbb0();
+    void* cur = fn_005a7570(tss, 0);
+    if (cur != imp.prev) {
+        fn_005a76b0(tss, 0, imp.prev);
+        if (cur)
+            fn_005a6ff0(tss, 0, cur);
+    }
+
+    fn_00494830(self->player, 0, userId);
+    fn_0055a8f0(self->player, 0, self);
+    fn_0040db00(self, 0, g_00970388);
+
+    int flag = 0;
+    if (self->player) {
+        void** obj = (void**)g_0096fcec;
+        typedef char (__thiscall *Fn)(void*, void*);
+        flag = ((Fn)((void**)*obj)[2])(obj, (char*)self->player + 0x14);
+    }
+    fn_00496e20(self->notifier, 0, flag);
+
+    ret->px = self->player;
+    ret->pn = self->playerCount;
+    if (self->playerCount)
+        _InterlockedIncrement((volatile long*)((char*)self->playerCount + 4));
+    return ret;
+}
+```
+
+============================== 22:10:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <intrin.h>
+
+// INFERRED: no class headers were available, so all types here are file-local with offsets taken from the disassembly.
+struct Local_0049d480_Counted {
+    virtual void v0();
+    virtual void dispose();
+    virtual void destroy();
+    long use;   // +4
+    long weak;  // +8
+};
+
+struct Local_0049d480_Ptr {
+    void* px;
+    Local_0049d480_Counted* pn;
+    Local_0049d480_Ptr() : px(0), pn(0) {}
+    ~Local_0049d480_Ptr()
+    {
+        if (pn) {
+            if (_InterlockedDecrement(&pn->use) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement(&pn->weak) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+struct Local_0049d480_World {
+    char pad0[0x150];
+    char notifier[0x50];                 // 0x150: Notifier<World, AutoJoin>
+    void* player;                        // 0x1a0
+    Local_0049d480_Counted* playerCount; // 0x1a4: boost shared_count
+};
+
+struct Local_0049d480_AutoJoin {
+    bool joined;
+};
+
+extern "C" void __fastcall fn_0042bc10(void* self, int unusedEdx, int identity);
+extern "C" Local_0049d480_Ptr* fn_004093b0(Local_0049d480_Ptr* ret);
+extern "C" void __fastcall fn_004025b0(void* self, int unusedEdx, void* other);
+extern "C" void* fn_0042bbb0();
+extern "C" void* __fastcall fn_005a7570(void* self);
+extern "C" void __fastcall fn_005a76b0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_005a6ff0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_00494830(void* self, int unusedEdx, int id);
+extern "C" void __fastcall fn_0055a8f0(void* self, int unusedEdx, void* parent);
+extern "C" void __fastcall fn_0040db00(void* self, int unusedEdx, void* desc);
+extern "C" void __fastcall fn_00496e20(void* self, int unusedEdx, Local_0049d480_AutoJoin aj);
+extern "C" void** g_0096fcec;
+extern "C" char g_00970388[];
+
+struct Local_0049d480_Imp {
+    void* prev;
+    Local_0049d480_Imp() : prev(0) { fn_0042bc10(this, 0, 6); }
+    ~Local_0049d480_Imp()
+    {
+        void* tss = fn_0042bbb0();
+        void* cur = fn_005a7570(tss);
+        if (cur != prev) {
+            fn_005a76b0(tss, 0, prev);
+            if (cur)
+                fn_005a6ff0(tss, 0, cur);
+        }
+    }
+};
+
+extern "C" Local_0049d480_Ptr* __fastcall fn_0049d480(Local_0049d480_World* self, int unusedEdx, Local_0049d480_Ptr* ret, int userId)
+{
+    if (self->player) {
+        throw std::runtime_error(std::string("Local player already exists"));
+    }
+
+    {
+        Local_0049d480_Imp imp;
+        Local_0049d480_Ptr temp;
+        Local_0049d480_Ptr* created = fn_004093b0(&temp);
+        self->player = created->px;
+        fn_004025b0(&self->playerCount, 0, &created->pn);
+    }
+
+    fn_00494830(self->player, 0, userId);
+    fn_0055a8f0(self->player, 0, self);
+    fn_0040db00(self, 0, g_00970388);
+
+    Local_0049d480_AutoJoin aj;
+    if (self->player) {
+        void** obj = g_0096fcec;
+        typedef char (__thiscall *Fn)(void*, void*);
+        aj.joined = ((Fn)((void**)*obj)[2])(obj, (char*)self->player + 0x14) != 0;
+    } else {
+        aj.joined = false;
+    }
+    fn_00496e20(self->notifier, 0, aj);
+
+    ret->px = self->player;
+    ret->pn = self->playerCount;
+    if (self->playerCount)
+        _InterlockedIncrement(&self->playerCount->use);
+    return ret;
+}
+```

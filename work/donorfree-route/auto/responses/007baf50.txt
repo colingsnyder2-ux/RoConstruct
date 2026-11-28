@@ -1,0 +1,164 @@
+
+============================== 16:38:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// Minimal local stand-in for G3D::Vector4 (g3d-6.09); layout x,y,z,w floats.
+struct Vector4 {
+    float x, y, z, w;
+};
+
+// Shared function-static guard/value, as in the original disassembly
+// (one guard at 0x96f020, one value at 0x96f018, inlined four times).
+static inline double g3dInf() {
+    static double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+// INFERRED: G3D Vector4::operator/=(float) - divides by k, or sets all components to inf when k == 0.
+extern "C" Vector4* __fastcall fn_007baf50(Vector4* self, int unusedEdx, float k)
+{
+    if (k != 0.0f) {
+        float r = 1.0f / k;
+        self->x *= r;
+        self->y *= r;
+        self->z *= r;
+        self->w *= r;
+    } else {
+        self->x = (float)g3dInf();
+        self->y = (float)g3dInf();
+        self->z = (float)g3dInf();
+        self->w = (float)g3dInf();
+    }
+    return self;
+}
+```
+============================== 16:39:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// Minimal local stand-in for G3D::Vector4 (g3d-6.09); layout x,y,z,w floats.
+struct Vector4 {
+    float x, y, z, w;
+};
+
+// INFERRED: the vendor object was built with /fp:fast; approximate it with float_control.
+#pragma float_control(precise, off, push)
+
+// Shared function-static guard/value, as in the original disassembly
+// (one guard at 0x96f020, one value at 0x96f018, inlined four times).
+static inline double g3dInf() {
+    static double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+// INFERRED: G3D Vector4::operator/=(float) - divides by k, or sets all components to inf when k == 0.
+extern "C" Vector4* __fastcall fn_007baf50(Vector4* self, int unusedEdx, float k)
+{
+    if (k != 0.0f) {
+        float r = 1.0f / k;
+        self->x *= r;
+        self->y *= r;
+        self->z *= r;
+        self->w *= r;
+    } else {
+        self->x = (float)g3dInf();
+        self->y = (float)g3dInf();
+        self->z = (float)g3dInf();
+        self->w = (float)g3dInf();
+    }
+    return self;
+}
+
+#pragma float_control(pop)
+```
+============================== 16:39:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Minimal local stand-in for G3D::Vector4 (g3d-6.09); layout x,y,z,w floats.
+struct Vector4 {
+    float x, y, z, w;
+};
+
+// INFERRED: MSVCP90 exports _Inf as a data object (imported via pointer at 0x8024ac);
+// the first member of the _Dconst union is the double infinity value.
+extern "C" __declspec(dllimport) const double _Inf;
+
+// INFERRED: the vendor object was built with /fp:fast; approximate it with float_control.
+#pragma float_control(precise, off, push)
+
+// Shared function-static guard/value (guard at 0x96f020, value at 0x96f018), inlined four times.
+static inline double g3dInf() {
+    static double i = _Inf;
+    return i;
+}
+
+// INFERRED: G3D Vector4::operator/=(float) - multiplies by 1/k, or sets all components to inf when k == 0.
+extern "C" Vector4* __fastcall fn_007baf50(Vector4* self, int unusedEdx, float k)
+{
+    if (k != 0.0f) {
+        float r = 1.0f / k;
+        self->x *= r;
+        self->y *= r;
+        self->z *= r;
+        self->w *= r;
+    } else {
+        self->x = (float)g3dInf();
+        self->y = (float)g3dInf();
+        self->z = (float)g3dInf();
+        self->w = (float)g3dInf();
+    }
+    return self;
+}
+
+#pragma float_control(pop)
+```
+============================== 16:40:11 api:claude-opus-5-5
+The main fix is to read `_Inf._Double` from `<ymath.h>` directly instead of calling `numeric_limits<double>::infinity()`. This should match the original's data load of MSVCP90's `_Inf`, but it hasn't been recompiled or diffed yet.
+
+1. **The `_Inf` access.**
+   - In the original, `0x8024ac` is the import address for MSVCP90's `_Inf` variable. Each inlined copy loads through that pointer (`mov edx,[0x8024ac]; fld qword ptr [edx]`).
+   - My previous draft used `numeric_limits<double>::infinity()`. Under `/MD` that compiled to `call dword ptr [...]`, a call into the DLL rather than a data load.
+
+2. **The `float_control` pragma.**
+   - I removed `#pragma float_control(precise, off, push)`.
+   - The original writes the static to memory and reloads it each time (`fstp qword` then `fld qword`). My `/fp:fast` approximation instead kept the value on the FPU stack (`fst`).
+   - Without the pragma, the default precise mode should re-read memory each time. That should also stop the compiler from saving `esi`/`ebx`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <ymath.h>
+
+// Minimal local stand-in for G3D::Vector4 (g3d-6.09); layout x,y,z,w floats.
+struct Vector4 {
+    float x, y, z, w;
+};
+
+// Shared function-static guard/value (guard at 0x96f020, value at 0x96f018),
+// initialized from MSVCP90!_Inf, inlined four times.
+static inline double g3dInf() {
+    static const double i = _CSTD _Inf._Double;
+    return i;
+}
+
+// INFERRED: G3D Vector4::operator/=(float) - divides by k, or sets all components to inf when k == 0.
+extern "C" Vector4* __fastcall fn_007baf50(Vector4* self, int unusedEdx, float k)
+{
+    if (k != 0.0f) {
+        float r = 1.0f / k;
+        self->x *= r;
+        self->y *= r;
+        self->z *= r;
+        self->w *= r;
+    } else {
+        self->x = (float)g3dInf();
+        self->y = (float)g3dInf();
+        self->z = (float)g3dInf();
+        self->w = (float)g3dInf();
+    }
+    return self;
+}
+```

@@ -1,0 +1,19 @@
+ROC dashboard: http://127.0.0.1:60456/
+Browser refresh/close keeps jobs running. Ctrl+C stops dashboard and jobs.
+Session link: http://127.0.0.1:60456/#z2fKhwwsd-uRaPei5Qdr1azZ3zL3tsBYQUZK3NEu9zQ
+Exception in thread Thread-7946 (consume):
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\colin\RoConstruct\roc\gui.py", line 554, in consume
+    self.save()
+  File "C:\Users\colin\RoConstruct\roc\gui.py", line 210, in save
+    self.write_json("history.json", list(self.jobs.values()))
+  File "C:\Users\colin\RoConstruct\roc\gui.py", line 195, in write_json
+    temp.write_text(json.dumps(data, indent=1), encoding="utf-8")
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device

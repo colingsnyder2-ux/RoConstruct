@@ -1,0 +1,151 @@
+
+============================== 16:56:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this is the compiler-generated atexit destructor for the static
+// BoundProp<TextureId,1> Sky::prop_SkyRt. It deletes a heap pointer held at
+// 0x97a478 (a member of the static object at 0x97a460) and then resets the
+// vtable pointer at 0x97a460 to the base-class vtable at 0x80b730.
+
+extern "C" void __cdecl fn_006a067a(void* p); // operator delete (??3@YAXPAX@Z)
+
+struct FakeDescriptorBase {
+    void* vtable;
+};
+
+// INFERRED: the object layout is not known; only the touched fields are modeled.
+extern "C" {
+    extern void* g_0097a478; // pointer member at object+0x18
+    extern void* g_0097a460; // vtable slot at object+0
+}
+
+extern "C" void __cdecl fn_007ff380(void)
+{
+    if (g_0097a478)
+        fn_006a067a(g_0097a478);
+    g_0097a460 = (void*)0x0080b730;
+}
+```
+============================== 16:56:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: compiler-generated atexit destructor for static
+// BoundProp<TextureId,1> Sky::prop_SkyRt. It deletes a heap pointer held at
+// object+0x18 and then resets the vtable pointer to the base-class vtable.
+
+extern "C" void __cdecl fn_006a067a(void* p); // operator delete (??3@YAXPAX@Z)
+
+// INFERRED: object layout is not known; model it as a flat struct with the touched fields.
+struct FakePropObject {
+    void* vtable;       // +0x00
+    char pad[0x14];
+    void* heapPtr;      // +0x18
+};
+
+extern "C" FakePropObject g_0097a460;   // the static prop_SkyRt object
+extern "C" char g_0080b730;             // base-class vtable (unknown symbol)
+
+extern "C" void __cdecl fn_007ff380(void)
+{
+    if (g_0097a460.heapPtr)
+        fn_006a067a(g_0097a460.heapPtr);
+    g_0097a460.vtable = &g_0080b730;
+}
+```
+============================== 16:58:47 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for the static `BoundProp<TextureId,1> Sky::prop_SkyRt`. The disassembly does two things:
+
+1. It loads a pointer from `[0x97a478]` and, if non-null, calls `operator delete` on it. That pointer is a member of the property (likely a std::string or similar buffer) that the destructor frees.
+2. It stores `0x80b730` into `[0x97a460]`, which is the vtable pointer of the base class (`PropDescriptor` or similar) reset by the destructor chain.
+
+I can't reproduce the real class layout without the headers, so I model the object at 0x97a460 as a local struct. The pointer sits at offset 0x18 and the vtable at offset 0. The result is a plain cdecl function.
+
+Because the real function is the mangled name, I define a stand-in using `extern "C"` and a pragma comment to give it the correct symbol name. The delete callee `??3@YAXPAX@Z` is `operator delete(void*)`, which I call through `::operator delete`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout of the static BoundProp object; only the vtable and one owned pointer matter here.
+struct BoundPropLayout {
+    const void* vtable;      // 0x97a460
+    int pad[5];              // 0x97a464..0x97a477
+    void* owned;             // 0x97a478
+};
+
+extern BoundPropLayout g_prop_SkyRt_obj;
+extern const void* const g_vtbl_80b730;
+
+#pragma comment(linker, "/alternatename:?g_prop_SkyRt_obj@@3UBoundPropLayout@@A=?g_prop_SkyRt_obj@@3UBoundPropLayout@@A")
+
+void __cdecl atexit_destructor_prop_SkyRt()
+{
+    if (g_prop_SkyRt_obj.owned)
+        ::operator delete(g_prop_SkyRt_obj.owned);
+    g_prop_SkyRt_obj.vtable = g_vtbl_80b730;
+}
+```
+============================== 16:58:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        struct PropBase {
+            virtual ~PropBase() {}
+        };
+        template<class T, int N>
+        class BoundProp : public PropBase {
+        public:
+            int pad[4];
+            void* owned;
+            virtual ~BoundProp() {
+                if (owned)
+                    ::operator delete(owned);
+            }
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:59:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        struct PropBase {
+            virtual ~PropBase() {}
+        };
+        // INFERRED: owning member destroyed after the BoundProp body, before the base vptr reset
+        struct Owned {
+            void* p;
+            ~Owned() {
+                if (p)
+                    ::operator delete(p);
+            }
+        };
+        template<class T, int N>
+        class BoundProp : public PropBase {
+        public:
+            int pad[5];
+            Owned owned;
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```

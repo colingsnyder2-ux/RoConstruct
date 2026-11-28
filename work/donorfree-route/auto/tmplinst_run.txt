@@ -1,0 +1,2 @@
+17816 stubbed template members, 17816 demangled, 2758 distinct class instances
+instantiated 1231 / 2758 classes, covering 4470 of 17816 stubbed template members -> tmplinst.lib

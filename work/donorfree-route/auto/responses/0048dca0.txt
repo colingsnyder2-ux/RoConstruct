@@ -1,0 +1,68 @@
+
+============================== 17:28:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void* fn_006a0920(int size);
+extern "C" int __fastcall fn_0048dc30(void* self, int unusedEdx, int a1);
+extern "C" void fn_006a0900(void* p); // INFERRED: operator delete for the new-expression unwind
+
+struct Local_0048dca0 {
+    char pad[0x28];
+    // INFERRED: holder copy-ctor, 0x28-byte object, allocated through func_006a0920
+    static void* operator new(unsigned int) { return fn_006a0920(0x28); }
+    static void operator delete(void* p) { fn_006a0900(p); }
+    Local_0048dca0(const void* held) { fn_0048dc30(this, 0, (int)held); }
+};
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone
+extern "C" Local_0048dca0* __fastcall fn_0048dca0(char* self, int unusedEdx)
+{
+    return new Local_0048dca0(self + 8);
+}
+```
+
+============================== 17:29:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+extern "C" int __fastcall fn_0048dc30(void* self, int unusedEdx, int a1);
+
+struct Local_0048dca0 {
+    char pad[0x28];
+    // INFERRED: holder copy-ctor, 0x28-byte object; 0x6a0920 is the global operator new
+    Local_0048dca0(const void* held) { fn_0048dc30(this, 0, (int)held); }
+};
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone
+extern "C" Local_0048dca0* __fastcall fn_0048dca0(char* self, int unusedEdx)
+{
+    return new Local_0048dca0(self + 8);
+}
+```
+
+I haven't compiled this, so it may still not match.
+
+The last draft defined a class-level `operator new`. The diff showed the compiler emitting that operator as its own 13-byte function instead of the clone body. This version uses the global `operator new` from `<new>`, which is probably what 0x6a0920 is. The constructor call, the 0x28-byte allocation and the exception frame should then come from the new-expression itself.
+
+============================== 17:29:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+extern "C" int __fastcall fn_0048dc30(void* self, int unusedEdx, int a1);
+
+struct Local_0048dca0 {
+    char pad[0x28];
+    // INFERRED: holder copy-ctor, 0x28-byte object; 0x6a0920 is the global operator new
+    __forceinline Local_0048dca0(const void* held) { fn_0048dc30(this, 0, (int)held); }
+};
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone
+extern "C" Local_0048dca0* __fastcall fn_0048dca0(char* self, int unusedEdx)
+{
+    return new Local_0048dca0(self + 8);
+}
+```
+
+I haven't compiled this. The previous diff showed the harness comparing the out-of-line constructor, not `fn_0048dca0`. I marked the constructor `__forceinline` so it inlines into the `new` expression. That should give the EH frame and the `fn_0048dc30` call that the original has.

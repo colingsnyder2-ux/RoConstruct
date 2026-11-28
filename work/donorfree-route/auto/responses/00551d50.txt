@@ -1,0 +1,604 @@
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:46 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-opus-5-5
+
+============================== 21:15:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated deleting destructor of
+// PlayerNativeMaterial::TextureProxyBase. Its only visible work is calling the
+// base destructor RBX::TextureProxyBase::~TextureProxyBase (0x00551cf0) and
+// then operator delete(this) when bit 0 of the flag is set. Source cannot spell
+// that function directly, so a derived class with a virtual destructor is
+// declared and a constructor is defined so the vtable and deleting destructor
+// get emitted.
+// INFERRED: the 2008 header was not available, so RBX::TextureProxyBase is
+// declared here with an externally defined virtual destructor, and no real
+// members are known.
+
+namespace RBX {
+    class TextureProxyBase {
+    public:
+        TextureProxyBase();
+        virtual ~TextureProxyBase();   // defined elsewhere (0x00551cf0)
+    };
+}
+
+namespace PlayerNativeMaterial {
+    class TextureProxyBase : public RBX::TextureProxyBase {
+    public:
+        TextureProxyBase();
+        virtual ~TextureProxyBase() {} // implicit dtor body; the deleting dtor wraps it
+    };
+
+    TextureProxyBase::TextureProxyBase()
+        : RBX::TextureProxyBase()
+    {
+    }
+}
+```
+============================== 21:15:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated vector deleting destructor of
+// PlayerNativeMaterial::TextureProxyBase. It cannot be written directly, so a
+// class is declared whose implicit virtual destructor makes the compiler emit it.
+// The original bytes have an unoptimized frame (push ebp / mov [ebp-4], ecx), so
+// optimization is switched off for this unit.
+// INFERRED: the 2008 header was not available, so RBX::TextureProxyBase is
+// declared with an externally defined virtual destructor (0x00551cf0).
+
+#pragma optimize("", off)
+
+namespace RBX {
+    class TextureProxyBase {
+    public:
+        TextureProxyBase();
+        virtual ~TextureProxyBase();   // defined elsewhere (0x00551cf0)
+    };
+}
+
+namespace PlayerNativeMaterial {
+    // INFERRED: no declared destructor; the implicit virtual one calls the base
+    // destructor, and the deleting destructor wraps that.
+    class TextureProxyBase : public RBX::TextureProxyBase {
+    public:
+        TextureProxyBase();
+    };
+
+    TextureProxyBase::TextureProxyBase()
+        : RBX::TextureProxyBase()
+    {
+    }
+}
+
+#pragma optimize("", on)
+```
+============================== 21:16:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated deleting destructor of
+// PlayerNativeMaterial::TextureProxyBase. It has no source body, so a derived
+// class with an implicit virtual destructor is declared and the compiler emits
+// ??_E for it. The original bytes use an unoptimized frame (push ebp /
+// mov [ebp-4], ecx), so optimization is switched off around the class.
+// INFERRED: the 2008 header was not available, so RBX::TextureProxyBase is
+// declared with an externally defined virtual destructor (0x00551cf0).
+
+#pragma optimize("", off)
+
+namespace RBX {
+    class TextureProxyBase {
+    public:
+        TextureProxyBase();
+        virtual ~TextureProxyBase();   // defined elsewhere (0x00551cf0)
+    };
+}
+
+namespace PlayerNativeMaterial {
+    // INFERRED: no declared destructor. The implicit virtual one calls the base
+    // destructor, and the deleting destructor wraps that.
+    class TextureProxyBase : public RBX::TextureProxyBase {
+    public:
+        TextureProxyBase() : RBX::TextureProxyBase() {}
+    };
+
+    // INFERRED: this out-of-line function uses the class, which makes the
+    // compiler emit the vftable and the deleting destructor.
+    TextureProxyBase* makeTextureProxyBase()
+    {
+        return new TextureProxyBase();
+    }
+
+    void destroyTextureProxyBase(TextureProxyBase* p)
+    {
+        delete p;
+    }
+}
+
+#pragma optimize("", on)
+```
+============================== 21:16:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated deleting destructor of
+// PlayerNativeMaterial::TextureProxyBase. The original bytes show an
+// unoptimized frame (push ebp / mov [ebp-4], ecx), so optimization is turned
+// off. INFERRED: the pragma is not restored at the end of the file, because
+// the compiler emits implicit member functions at end of translation unit,
+// when the restored /O2 setting would apply and change the code.
+// INFERRED: the 2008 header was not available, so RBX::TextureProxyBase is
+// declared with an externally defined virtual destructor (0x00551cf0).
+
+#pragma optimize("", off)
+
+namespace RBX {
+    class TextureProxyBase {
+    public:
+        TextureProxyBase();
+        virtual ~TextureProxyBase();   // defined elsewhere (0x00551cf0)
+    };
+}
+
+namespace PlayerNativeMaterial {
+    // INFERRED: no declared destructor. The implicit virtual one calls the base
+    // destructor, and the deleting destructor wraps that.
+    class TextureProxyBase : public RBX::TextureProxyBase {
+    public:
+        TextureProxyBase() : RBX::TextureProxyBase() {}
+    };
+
+    // INFERRED: this out-of-line function uses the class, which makes the
+    // compiler emit the vftable and the deleting destructor.
+    TextureProxyBase* makeTextureProxyBase()
+    {
+        return new TextureProxyBase();
+    }
+
+    void destroyTextureProxyBase(TextureProxyBase* p)
+    {
+        delete p;
+    }
+}
+```
+============================== 21:16:41 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a compiler-generated deleting destructor. Its body calls
+// ??1TextureProxyBase@RBX@@UAE@XZ (0x00551cf0) directly. That means it belongs
+// to RBX::TextureProxyBase itself, and identical COMDAT folding gave it the
+// PlayerNativeMaterial name. The original was built with /Od and the scalar
+// form, so optimization is switched off here.
+
+#pragma optimize("", off)
+
+namespace RBX {
+    class TextureProxyBase {
+    public:
+        // INFERRED: an inline constructor makes this TU emit the vftable and the
+        // deleting destructor.
+        TextureProxyBase() {}
+        virtual ~TextureProxyBase();   // defined elsewhere (0x00551cf0)
+    };
+}
+
+namespace PlayerNativeMaterial {
+    // INFERRED: helpers that instantiate the class so the compiler emits the
+    // vftable and the deleting destructor.
+    RBX::TextureProxyBase* makeTextureProxyBase()
+    {
+        return new RBX::TextureProxyBase();
+    }
+
+    void destroyTextureProxyBase(RBX::TextureProxyBase* p)
+    {
+        delete p;
+    }
+}
+
+#pragma optimize("", on)
+```
+============================== 21:49:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the class layout is unknown. The original is a compiler-generated
+// vector deleting destructor, which plain C++ cannot spell out directly. This
+// version therefore writes the same logic by hand: it calls the non-virtual
+// base destructor (0x551cf0), then calls operator delete if bit 0 of the flag
+// argument is set.
+#include <new>
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    virtual ~TextureProxyBase();
+};
+}
+
+namespace PlayerNativeMaterial {
+class TextureProxyBase : public RBX::TextureProxyBase {
+};
+}
+
+extern "C" void* __fastcall fn_00551d50(PlayerNativeMaterial::TextureProxyBase* self, int unusedEdx, unsigned int flags)
+{
+    // INFERRED: explicit non-virtual call to the destructor at 0x551cf0
+    self->RBX::TextureProxyBase::~TextureProxyBase();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+============================== 21:49:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the original body has an ebp frame and a spilled `this`, i.e. unoptimized
+// codegen. I use #pragma optimize("", off) to reproduce that frame.
+// INFERRED: the class layout is unknown. The compiler-generated deleting destructor
+// is written by hand as a thiscall member: it makes a direct call to the base
+// destructor (0x551cf0), then calls operator delete if bit 0 of the flag is set.
+// This version has not been compiled or byte-checked.
+#include <new>
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    virtual ~TextureProxyBase();
+};
+}
+
+namespace PlayerNativeMaterial {
+class TextureProxyBase : public RBX::TextureProxyBase {
+public:
+    void* deletingDtor(unsigned int flags);
+};
+}
+
+#pragma optimize("", off)
+void* PlayerNativeMaterial::TextureProxyBase::deletingDtor(unsigned int flags)
+{
+    // INFERRED: explicit non-virtual call to the destructor at 0x551cf0
+    this->RBX::TextureProxyBase::~TextureProxyBase();
+    if (flags & 1)
+        ::operator delete(this);
+    return this;
+}
+#pragma optimize("", on)
+```
+============================== 21:50:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the ebp frame and spilled `this` in the original are the normal output for a
+// compiler-generated deleting destructor, so I do not write the function by hand.
+// PlayerNativeMaterial::TextureProxyBase has no user-declared destructor. Its implicit
+// virtual destructor is inlined into the generated deleting destructor, which calls
+// RBX::TextureProxyBase::~TextureProxyBase (0x551cf0) and then operator delete.
+// INFERRED: the class layout is unknown. The compiler only emits the deleting destructor
+// once the vtable is emitted, so an inline constructor plus an instantiating helper forces that.
+// This version has not been compiled or byte-checked.
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    TextureProxyBase();
+    virtual ~TextureProxyBase();
+};
+}
+
+namespace PlayerNativeMaterial {
+class TextureProxyBase : public RBX::TextureProxyBase {
+public:
+    TextureProxyBase() {}
+    // implicit virtual destructor
+};
+}
+
+// File-local helper (external linkage so it is not discarded) that instantiates the class.
+extern "C" PlayerNativeMaterial::TextureProxyBase* fn_make_texture_proxy_base()
+{
+    return new PlayerNativeMaterial::TextureProxyBase();
+}
+```
+============================== 21:50:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is the compiler-generated vector deleting destructor of
+// PlayerNativeMaterial::TextureProxyBase, so no destructor is written by hand.
+// The implicit virtual destructor calls RBX::TextureProxyBase::~TextureProxyBase
+// (0x551cf0) and then operator delete.
+// INFERRED: the class layout is unknown. An out-of-line constructor makes the compiler
+// emit the vtable, and with it the deleting destructor. No invented helper names are used.
+// Not compiled or byte-checked.
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    TextureProxyBase();
+    virtual ~TextureProxyBase();
+};
+}
+
+namespace PlayerNativeMaterial {
+class TextureProxyBase : public RBX::TextureProxyBase {
+public:
+    TextureProxyBase();
+    // implicit virtual destructor
+};
+
+TextureProxyBase::TextureProxyBase()
+{
+}
+}
+```
+============================== 21:50:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is the compiler-generated deleting destructor of
+// PlayerNativeMaterial::TextureProxyBase (the vendor Wml::ConvexHull3<float>::Triangle
+// analog is the same shape). No destructor body is written by hand.
+// INFERRED: the original bytes have the /Od frame (this saved to [ebp-4]), so
+// optimization is switched off for this file.
+// INFERRED: the class layout is unknown. An out-of-line constructor makes the compiler
+// emit the vtable and, with it, the deleting destructor.
+
+#pragma optimize("", off)
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    TextureProxyBase();
+    virtual ~TextureProxyBase();   // defined elsewhere (0x00551cf0)
+};
+}
+
+namespace PlayerNativeMaterial {
+class TextureProxyBase : public RBX::TextureProxyBase {
+public:
+    TextureProxyBase();
+    // implicit virtual destructor: its deleting form calls ~RBX::TextureProxyBase
+    // directly and then operator delete
+};
+
+TextureProxyBase::TextureProxyBase()
+{
+}
+}
+
+#pragma optimize("", on)
+```
+============================== 21:51:05 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the original deleting destructor has unoptimized (/Od-style) codegen:
+// it spills ecx to [ebp-4] and calls the destructor out of line. To reproduce that,
+// optimization is turned off for this translation unit.
+#pragma optimize("", off)
+
+// INFERRED: this is the compiler-generated scalar deleting destructor. Its body tests
+// only bit 0 of the flags, so no destructor is written by hand. It calls
+// ~TextureProxyBase (0x551cf0) and then operator delete (0x6a067a).
+// INFERRED: the class layout is unknown. An out-of-line constructor makes the compiler
+// emit the vtable, and with it the deleting destructor.
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    TextureProxyBase();
+    virtual ~TextureProxyBase();
+};
+}
+
+namespace PlayerNativeMaterial {
+class TextureProxyBase : public RBX::TextureProxyBase {
+public:
+    TextureProxyBase();
+    // implicit virtual destructor
+};
+
+TextureProxyBase::TextureProxyBase()
+{
+}
+}
+
+#pragma optimize("", on)
+```
+============================== 17:45:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: no class header was available, so the RBX::TextureProxyBase destructor is declared as a plain extern helper (0x00551cf0).
+extern "C" void __fastcall fn_00551cf0(void* self, int unusedEdx);
+
+// INFERRED: written as a free C-linkage function, not as the real class member, because the class definition is not in the headers shown.
+extern "C" void* __fastcall fn_00551d50(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_00551cf0(self, 0);
+    if (flags & 1) {
+        operator delete(self);
+    }
+    return self;
+}
+```
+
+============================== 17:46:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original analog was built with /Od, so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: no class header was available, so the RBX::TextureProxyBase destructor is declared as a plain extern helper (0x00551cf0).
+// Only ecx is passed (edx is not set up by the original code).
+extern "C" void __fastcall fn_00551cf0(void* self);
+
+// INFERRED: written as a free C-linkage function, not as the real class member, because the class definition is not in the headers shown.
+extern "C" void* __fastcall fn_00551d50(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_00551cf0(self);
+    if (flags & 1) {
+        operator delete(self);
+    }
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 17:46:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original analog was built with /Od, so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: no class header was available, so the RBX::TextureProxyBase destructor (0x00551cf0)
+// is declared as a plain extern helper. Only ecx is passed.
+extern "C" void __thiscall fn_00551cf0(void* self);
+
+// INFERRED: written as a free C-linkage __thiscall function (no edx spill, ret 4) because the
+// class definition is not in the headers shown.
+extern "C" void* __thiscall fn_00551d50(void* self, unsigned int flags)
+{
+    fn_00551cf0(self);
+    if (flags & 1) {
+        operator delete(self);
+    }
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 18:09:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header path below is a guess; no class header excerpt was provided.
+// INFERRED: the target is the compiler-generated deleting destructor. It calls the base
+// RBX::TextureProxyBase destructor, then operator delete when bit 0 of the flag argument is set.
+// Defining the virtual destructor here makes the compiler emit that thunk.
+#include "v8datamodel/PlayerNativeMaterial.h"
+
+PlayerNativeMaterial::TextureProxyBase::~TextureProxyBase()
+{
+}
+```
+
+============================== 18:09:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available and the earlier guessed include path does not exist.
+// INFERRED: minimal local declarations stand in for the real headers. They are declaration-only,
+// so no symbols are emitted for them.
+// INFERRED: the target is the compiler-generated deleting destructor. It calls the base
+// RBX::TextureProxyBase destructor (0x551cf0), then operator delete when bit 0 of the flag is set.
+// Defining the derived virtual destructor makes the compiler emit that thunk.
+
+namespace RBX {
+class TextureProxyBase {
+public:
+    virtual ~TextureProxyBase();
+};
+}
+
+struct PlayerNativeMaterial {
+    class TextureProxyBase : public RBX::TextureProxyBase {
+    public:
+        virtual ~TextureProxyBase();
+    };
+};
+
+PlayerNativeMaterial::TextureProxyBase::~TextureProxyBase()
+{
+}
+```
+
+============================== 18:09:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is the compiler-generated deleting destructor of the nested
+// PlayerNativeMaterial::TextureProxyBase. It calls RBX::TextureProxyBase::~TextureProxyBase
+// (0x551cf0), then operator delete when bit 0 of the flag is set.
+// INFERRED: PlayerNativeMaterial is not in the available headers, so a minimal declaration
+// of it and its nested class is given here.
+#include "RbxGraphics/TextureProxyBase2008.h"
+
+struct PlayerNativeMaterial {
+    class TextureProxyBase : public RBX::TextureProxyBase {
+    public:
+        virtual ~TextureProxyBase();
+    };
+};
+
+PlayerNativeMaterial::TextureProxyBase::~TextureProxyBase()
+{
+}
+```
+
+============================== 18:20:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so this is a minimal local shape for
+// PlayerNativeMaterial::TextureProxyBase. The destructor body lives elsewhere
+// (0x551cf0) and is only declared here.
+// The compiler-generated deleting destructor is emitted because the constructor
+// below references the vftable.
+namespace PlayerNativeMaterial {
+    struct TextureProxyBase {
+        TextureProxyBase();
+        virtual ~TextureProxyBase();
+    };
+
+    TextureProxyBase::TextureProxyBase() {}
+}
+```
+
+============================== 18:21:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RbxGraphics/TextureProxyBase2008.h"
+
+// INFERRED: PlayerNativeMaterial::TextureProxyBase derives from RBX::TextureProxyBase
+// and adds no members of its own. Its compiler-generated vector deleting destructor
+// calls the base destructor (0x551cf0) and then operator delete.
+// INFERRED: the constructor is defined only so the vftable and the deleting
+// destructor get emitted. It assumes the base class has a default constructor.
+namespace PlayerNativeMaterial {
+    struct TextureProxyBase : public RBX::TextureProxyBase {
+        TextureProxyBase();
+        virtual ~TextureProxyBase();
+    };
+
+    TextureProxyBase::TextureProxyBase() {}
+    TextureProxyBase::~TextureProxyBase() {}
+}
+```
+
+============================== 18:21:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RbxGraphics/TextureProxyBase2008.h"
+
+// INFERRED: the header already declares PlayerNativeMaterial::TextureProxyBase
+// (derived from RBX::TextureProxyBase) with a virtual destructor, so only the
+// destructor is defined here. The compiler-generated vector deleting destructor
+// (0x551d50) then calls the base destructor (0x551cf0) and operator delete.
+PlayerNativeMaterial::TextureProxyBase::~TextureProxyBase()
+{
+}
+```

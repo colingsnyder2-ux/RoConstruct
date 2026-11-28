@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_00501590.cpp", "checks": [{"addr": "00501590", "symbol": "?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"}, {"addr": "007cb31c", "symbol": "__ehhandler$?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"}]}]}

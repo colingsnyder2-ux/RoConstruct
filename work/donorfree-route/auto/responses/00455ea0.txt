@@ -1,0 +1,130 @@
+
+============================== 17:13:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: ServiceProvider::newIndex is a static member returning unsigned; declared as a
+// C-linkage extern here to avoid pulling in headers. The mangled name in the disassembly is
+// ?newIndex@ServiceProvider@RBX@@SAIXZ.
+namespace RBX {
+struct ServiceProvider {
+    static unsigned int newIndex();
+};
+}
+
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 17:14:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Service.h"
+
+// INFERRED: newIndex is a static member of RBX::ServiceProvider returning unsigned (mangled ?newIndex@ServiceProvider@RBX@@SAIXZ).
+// Function-local static with a guard bit at 0x96dd94 and value at 0x96dd90.
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 17:43:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+// INFERRED: function-local static initialised from ServiceProvider::newIndex()
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 17:43:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/ServiceProvider.h"
+
+// INFERRED: function-local static initialised from ServiceProvider::newIndex()
+// INFERRED: header path v8tree/ServiceProvider.h (v8datamodel/ was not found)
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 17:43:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the header path for RBX::ServiceProvider is unknown (v8tree/ and v8datamodel/ both failed to resolve),
+// so the callee ?newIndex@ServiceProvider@RBX@@SAIXZ at 0x00572690 is declared as an extern "C" fn_ helper instead.
+extern "C" unsigned int fn_00572690();
+
+// INFERRED: function-local static initialised from ServiceProvider::newIndex()
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = fn_00572690();
+    return value;
+}
+```
+
+============================== 18:08:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: function-local static initialized with ServiceProvider::newIndex()
+namespace RBX {
+class ServiceProvider {
+public:
+    static unsigned int newIndex();
+};
+}
+
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:08:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Service.h"
+
+// INFERRED: function-local static initialized with ServiceProvider::newIndex()
+extern "C" unsigned int fn_00455ea0() {
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:19:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+// INFERRED: function-local static initialized with ServiceProvider::newIndex()
+extern "C" unsigned int fn_00455ea0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:19:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for it.
+// The header 'v8datamodel/ServiceProvider.h' does not exist in native-headers, so I declare it directly.
+extern "C" unsigned int fn_00572690();
+
+// INFERRED: function-local static initialized once with ServiceProvider::newIndex()
+extern "C" unsigned int fn_00455ea0()
+{
+    static unsigned int value = fn_00572690();
+    return value;
+}
+```

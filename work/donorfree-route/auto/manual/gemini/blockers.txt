@@ -1,0 +1,4 @@
+00550f60 93.33 /Od free extern "C" __thiscall forbidden (C3865); __fastcall spills unused edx under /Od while /Og reorders ecx load
+0054aed0 89.67 /Od free extern "C" __thiscall forbidden (C3865); __fastcall spills unused edx ([ebp-0x3c]=edx, +3B/+4 frame)
+005ce480 99.16 x87 stack register scheduling swap (3 insns in look*10+translation); Camera::setImageServerViewNoLerp in Camera.cpp is 598B exact
+0068b6a0 0.00 symbol-map ??_E vs ??_G mismatch (MSVC emits ??_G 38B exact; delete[] emits ??_E vector loop 38.8%; exact_check 1/1 only matched header COMDAT ??_H 004066c0)

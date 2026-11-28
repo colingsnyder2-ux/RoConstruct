@@ -1,0 +1,4 @@
+13:44:04 round 1: exception 800706be at 76c3d444 __tls_end+7627a443 (tid 39704, main 39704) | no draft frame to fix (frames: )
+13:44:44 round 1: exception c0000005 at 004016fb @fn_004025b0@12+2b (tid 39960, main 39960) | no draft frame to fix (frames: )
+13:49:19 round 1: exception c0000005 at 004016fb @fn_004025b0@12+2b (tid 36684, main 36684) | crash frame @fn_0045de20@8+73 -> redraft 0045de20
+13:51:11 round 2: no crash within 40s: File->New survived

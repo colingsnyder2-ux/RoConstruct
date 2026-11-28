@@ -1,0 +1,4 @@
+C:\Users\colin\RoConstruct\work\donorfree-route\linkexp\libalias\0005_locale0_implib.obj
+C:\Users\colin\RoConstruct\work\donorfree-route\linkexp\libalias\0057_ti_inst.obj
+C:\Users\colin\RoConstruct\work\donorfree-route\linkexp\libalias\0062_newaopnt.obj
+C:\Users\colin\RoConstruct\work\donorfree-route\linkexp\libalias\0076_atonexit.obj

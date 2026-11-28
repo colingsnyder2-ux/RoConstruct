@@ -1,0 +1,1 @@
+00473350 blocker: 2008 G3D::GImage::Error object is 0x60 bytes (0x28 before reason, per frame 0xb4); native-headers/g3d-image-2008/G3D/GImage.h gives 0x44 (runtime_error base). Fake-class pad gives exact but exports Error dtor/copy-ctor/throw-info under real names -> header fix needed.

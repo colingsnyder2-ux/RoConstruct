@@ -1,0 +1,38 @@
+{
+"func_00409620": [
+"Selection",
+372
+],
+"func_005c0b60": [
+"ClickDetector",
+332
+],
+"func_005c2150": [
+"BodyPosition",
+372
+],
+"func_0048f220": [
+"SpawnerService",
+332
+],
+"func_0048f700": [
+"Clothing",
+372
+],
+"func_0048ff70": [
+"BodyColors",
+332
+],
+"func_005c12b0": [
+"FlagStandService",
+332
+],
+"func_004941d0": [
+"Pants",
+372
+],
+"func_00494250": [
+"Shirt",
+372
+]
+}

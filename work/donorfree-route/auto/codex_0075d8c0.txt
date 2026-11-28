@@ -1,0 +1,10 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "MyXTPCommandBars.h"
+
+// INFERRED: This is a register-based adjustment thunk.
+extern "C" unsigned long __fastcall fn_0075d8c0(char* self, int)
+{
+    return reinterpret_cast<CCmdTarget*>(self - 0x54)->InternalRelease();
+}
+```

@@ -1,0 +1,262 @@
+
+============================== 15:02:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the layout is reconstructed from the
+// disassembly: a 0x30-byte EnumDescriptor base, two tree maps at +0x30 and +0x50,
+// then five 0x18-byte list-like containers at +0x70, +0x88, +0xa0, +0xb8 and +0xd0.
+// This is the constructor of EnumDesc<PartType>. Exception-unwind state stores and
+// destructors are not reproduced, because their callees are unknown.
+
+struct type_info_stub;
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+// INFERRED: type_info of PartType at 0x95a8a4, names are string constants in .rdata
+extern "C" char g_00095a8a4[];
+extern "C" const char g_008438d8[];  // 'PartType'
+extern "C" const char g_008438d0[];  // 'Ball'
+extern "C" const char g_00832dcc[];  // 'Block'
+extern "C" const char g_00833370[];  // 'Cylinder'
+
+struct ListLike {
+    int* head;
+    int pad[2];
+    int f3;
+    int f4;
+    int f5;
+
+    ListLike()
+    {
+        int* p = (int*)fn_006a0920(4);
+        if (p)
+            *p = (int)this;
+        else
+            p = 0;
+        head = p;
+        f3 = 0;
+        f4 = 0;
+        f5 = 0;
+    }
+};
+
+struct PartTypeEnumDesc {
+    char base[0x30];
+    char map1[0x20];
+    char map2[0x20];
+    ListLike l0;
+    ListLike l1;
+    ListLike l2;
+    ListLike l3;
+    ListLike l4;
+};
+
+extern "C" PartTypeEnumDesc* __fastcall fn_00614e00(PartTypeEnumDesc* self, int unusedEdx)
+{
+    fn_0056c590(self, 0, g_008438d8, g_00095a8a4);
+    *(int*)self = 0x832dc4;  // vtable
+
+    char a, b;
+    fn_00446110(self->map1, 0, &b, &a);
+    fn_00446110(self->map2, 0, &b, &a);
+
+    new (&self->l0) ListLike();
+    new (&self->l1) ListLike();
+    new (&self->l2) ListLike();
+    new (&self->l3) ListLike();
+    new (&self->l4) ListLike();
+
+    fn_0064d530(self, 0, 0, g_008438d0);
+    fn_0064d530(self, 0, 1, g_00832dcc);
+    fn_0064d530(self, 0, 2, g_00833370);
+    return self;
+}
+```
+
+Because `new` is used for the placement construction without `<new>` being included, this will not compile as written; add `#include <new>` at the top.
+============================== 15:02:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the layout is reconstructed from the
+// disassembly: a 0x30-byte EnumDescriptor base, two tree maps at +0x30 and +0x50,
+// then five 0x18-byte list-like containers at +0x70, +0x88, +0xa0, +0xb8 and +0xd0.
+// This is the constructor of EnumDesc<PartType>. Exception-unwind state stores and
+// destructors are not reproduced, because their callees are unknown.
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+// INFERRED: type_info of PartType and the vtable are unknown globals in the exe.
+extern "C" char g_0095a8a4[];
+extern "C" char g_00832dc4[];
+
+struct ListLike {
+    int* head;
+    int pad[2];
+    int f3;
+    int f4;
+    int f5;
+};
+
+static inline void initList(ListLike* l)
+{
+    int* p = (int*)fn_006a0920(4);
+    if (p)
+        *p = (int)l;
+    else
+        p = 0;
+    l->head = p;
+    l->f3 = 0;
+    l->f4 = 0;
+    l->f5 = 0;
+}
+
+struct PartTypeEnumDesc {
+    char base[0x30];
+    char map1[0x20];
+    char map2[0x20];
+    ListLike l0;
+    ListLike l1;
+    ListLike l2;
+    ListLike l3;
+    ListLike l4;
+};
+
+extern "C" PartTypeEnumDesc* __fastcall fn_00614e00(PartTypeEnumDesc* self, int unusedEdx)
+{
+    fn_0056c590(self, 0, "PartType", g_0095a8a4);
+    *(void**)self = g_00832dc4;  // vtable
+
+    char a, b;
+    fn_00446110(self->map1, 0, &b, &a);
+    fn_00446110(self->map2, 0, &b, &a);
+
+    initList(&self->l0);
+    initList(&self->l1);
+    initList(&self->l2);
+    initList(&self->l3);
+    initList(&self->l4);
+
+    fn_0064d530(self, 0, 0, "Ball");
+    fn_0064d530(self, 0, 1, "Block");
+    fn_0064d530(self, 0, 2, "Cylinder");
+    return self;
+}
+```
+============================== 15:04:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+#include <typeinfo>
+
+// INFERRED: no class headers were provided, so the layout is reconstructed from the
+// disassembly. This is the constructor of EnumDesc<PartType>. It is written as a real
+// constructor (inlined into a placement-new wrapper) so the compiler emits the same
+// SEH/EH frame and unwind-state stores as the original. Callees are declared as class
+// members so they use __thiscall and the compiler does not set up a dummy edx.
+
+extern "C" int fn_006a0920(int a1);
+
+namespace RBX {
+namespace Reflection {
+class EnumDescriptor {
+public:
+    virtual ~EnumDescriptor();
+protected:
+    EnumDescriptor(const char* name, const std::type_info& ti);
+    char data[0x2c];
+};
+}
+}
+
+enum PartType {
+============================== 15:04:33 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: object is RBX::Reflection::EnumDesc<RBX::PartType>; laid out raw here.
+// Base EnumDescriptor occupies [0x00,0x30), two std::map at 0x30/0x50,
+// five vector-like containers (proxy + first/last/end) at 0x70..0xd0 (0x18 each).
+struct EnumDescPartType;
+
+namespace RBX { enum PartType { BALL = 0, BLOCK = 1, CYLINDER = 2 }; }
+
+// INFERRED: EnumDescriptor ctor (protected member, called via thiscall)
+extern "C" void* __fastcall fn_0056c590(EnumDescPartType* self, int unusedEdx,
+                                        const char* name, const std::type_info* type);
+// INFERRED: std::_Tree ctor (identical-code-folded instantiation)
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx,
+                                        const void* comp, const void* alloc);
+// operator new style allocator
+extern "C" int fn_006a0920(int a1);
+// INFERRED: EnumDesc::addPair (folded instantiation)
+extern "C" void __fastcall fn_0064d530(EnumDescPartType* self, int unusedEdx,
+                                       int value, const char* name);
+
+extern "C" char g_00832dc4;   // INFERRED: vftable of EnumDesc<PartType>
+
+struct VecLike
+{
+    void** proxy;
+    int    pad[2];
+    void*  first;
+    void*  last;
+    void*  end;
+};
+
+struct EnumDescPartType
+{
+    void*   vfptr;
+    char    base[0x2c];
+    char    mapA[0x20];
+    char    mapB[0x20];
+    VecLike v0;
+    VecLike v1;
+    VecLike v2;
+    VecLike v3;
+    VecLike v4;
+};
+
+static inline void initVec(VecLike* v)
+{
+    void** p = (void**)fn_006a0920(4);
+    if (p != 0)
+        *p = v;
+    else
+        p = 0;
+    v->proxy = p;
+    v->first = 0;
+    v->last = 0;
+    v->end = 0;
+}
+
+extern "C" EnumDescPartType* __fastcall fn_00614e00(EnumDescPartType* self, int unusedEdx)
+{
+    char comp;
+    char alloc;
+
+    fn_0056c590(self, 0, "PartType", &typeid(RBX::PartType));
+    self->vfptr = &g_00832dc4;
+    fn_00446110(self->mapA, 0, &comp, &alloc);
+    fn_00446110(self->mapB, 0, &comp, &alloc);
+    initVec(&self->v0);
+    initVec(&self->v1);
+    initVec(&self->v2);
+    initVec(&self->v3);
+    initVec(&self->v4);
+
+    fn_0064d530(self, 0, RBX::BALL, "Ball");
+    fn_0064d530(self, 0, RBX::BLOCK, "Block");
+    fn_0064d530(self, 0, RBX::CYLINDER, "Cylinder");
+    return self;
+}
+```

@@ -1,0 +1,103 @@
+
+============================== 14:51:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Scalar deleting destructor of Wml::ConvexHull3<float>::Triangle
+// (??_GTriangle@?$ConvexHull3@M@Wml@@UAEPAXI@Z).
+
+#include <new>
+
+// INFERRED: fn_00548a90 is Triangle::~Triangle (destructor body). The
+// disassembly pushes no stack arguments before the call, so it is declared
+// here with none, which differs from the inferred 2-argument declaration.
+extern "C" int __fastcall fn_00548a90(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_0054a9c0(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_00548a90(self, 0);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+============================== 14:51:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Scalar deleting destructor of Wml::ConvexHull3<float>::Triangle
+// (??_GTriangle@?$ConvexHull3@M@Wml@@UAEPAXI@Z).
+
+#include <new>
+
+// INFERRED: fn_00548a90 is Triangle::~Triangle (destructor body). The original
+// call pushes no stack args and does not set edx, so it is declared with only
+// the 'this' register argument.
+extern "C" int __fastcall fn_00548a90(void* self);
+
+// INFERRED: the original was compiled without optimization (frame pointer,
+// 'this' spilled to a local), so optimization is turned off for this function.
+#pragma optimize("", off)
+
+extern "C" void* __fastcall fn_0054a9c0(void* self, int, unsigned int flags)
+{
+    void* const thisPtr = self;
+    fn_00548a90(thisPtr);
+    if (flags & 1)
+        ::operator delete(thisPtr);
+    return thisPtr;
+}
+
+#pragma optimize("", on)
+```
+============================== 14:52:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Scalar deleting destructor of Wml::ConvexHull3<float>::Triangle
+// (??_GTriangle@?$ConvexHull3@M@Wml@@UAEPAXI@Z).
+
+#include <new>
+
+// INFERRED: fn_00548a90 is Triangle::~Triangle (destructor body); the original
+// call passes no stack args and only sets ecx.
+extern "C" int __thiscall fn_00548a90(void* self);
+
+// INFERRED: the original was compiled without optimization (frame pointer,
+// 'this' spilled to a local), so optimization is turned off for this function.
+// INFERRED: declared __thiscall so 'this' arrives in ecx only (no edx spill).
+#pragma optimize("", off)
+
+extern "C" void* __thiscall fn_0054a9c0(void* self, unsigned int flags)
+{
+    fn_00548a90(self);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+
+#pragma optimize("", on)
+```
+============================== 14:52:18 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Scalar deleting destructor of Wml::ConvexHull3<float>::Triangle
+// (??_GTriangle@?$ConvexHull3@M@Wml@@UAEPAXI@Z).
+
+#include <new>
+
+// INFERRED: fn_00548a90 is Triangle::~Triangle (the destructor body). The
+// original call pushes no stack arguments and only sets ecx = this.
+extern "C" int __fastcall fn_00548a90(void* self, int unusedEdx);
+
+// INFERRED: vendor code compiled without optimization (frame pointer, 'this'
+// spilled to a local), so optimization is disabled for this function.
+#pragma optimize("", off)
+
+extern "C" void* __fastcall fn_0054a9c0(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_00548a90(self, 0);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+
+#pragma optimize("", on)
+```

@@ -1,0 +1,132 @@
+image base 00400000 (delta +0)
+
+SKIPAV: invalid CRT parameters return EINVAL instead of ending the process ['0x7396ccc9', '0x7396cc9e']
+
+armed 37465 stub breakpoints
+
+LIVE_STUBFIX: 14 stubs redirected to real DLL exports (auto/live_stubfix.txt)
+
+STUB ??_Eplaceholder@any@boost@@UAEPAXI@Z <- 004f5a7a ?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVValu
+
+SKIPAV #1 004e1023 ?getValue@XmlNameValuePair@@QBE_NAAH@Z+3  [mov eax, dword ptr [esi + 4]]  <- 004d5e73 ?readValue@?$TypedPropertyDescriptor@VVector2int16@G3D@@@Reflection@RBX <- 004c54c1 func_00559170+51 <- 004c5522 func_00559170+b2
+
+STUB ?getCPUSpeed@Render@RBX@@YAHXZ <- 004ad7ad ??0SpecData@Render@RBX@@QAE@XZ+4d
+
+STUB ?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004ad860 ??0SpecData@Render@RBX@@QAE@XZ+100
+
+STUB ?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004ad88f ??0SpecData@Render@RBX@@QAE@XZ+12f
+
+STUB func_0077da70 <- 00779a8e ?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e
+
+STUB func_0072d5f0 <- 00778c1e ?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e
+
+STUB func_006c0bb0 <- 6cc59931 $R00017A+6a56d631
+
+POSTCMD to ['0xee012e']
+
+thread 31804 (main) eip 004289b0 RobloxQTE.exe esp 001aea48
+
+     main stack mod 6cde0d12 mfc90.dll
+
+     main stack mod 6cc37b9d mfc90.dll
+
+     main stack mod 6cbda790 mfc90.dll
+
+     main stack mod 6cc2bd09 mfc90.dll
+
+     main stack mod 6c9cd3f0 comctl32.dll
+
+     main stack mod 76f798f0 ntdll.dll
+
+     main stack mod 74b711ec win32u.dll
+
+     main stack mod 76913a12 user32.dll
+
+     main stack mod 6cdeb11a mfc90.dll
+
+     main stack mod 6cc2ba49 mfc90.dll
+
+     main stack mod 6cc379ff mfc90.dll
+
+     main stack mod 6cc2a63d mfc90.dll
+
+     main stack mod 6cc2855d mfc90.dll
+
+     main stack mod 6cc29166 mfc90.dll
+
+     main stack mod 6cc2869a mfc90.dll
+
+     main stack mod 6cc2871f mfc90.dll
+
+     main stack mod 6cc2a784 mfc90.dll
+
+     main stack mod 6cc2855d mfc90.dll
+
+     main stack mod 6cde912d mfc90.dll
+
+     main stack mod 6cc2a8c9 mfc90.dll
+
+     main stack mod 6cc285b3 mfc90.dll
+
+     main stack mod 6cdeb1c1 mfc90.dll
+
+     main stack mod 768ca33f user32.dll
+
+     main stack mod 6cc2855d mfc90.dll
+
+     main stack 005c767d func_0070e840+d
+
+     main stack 005c7670 func_0070e840+0
+
+     main stack 007874b1 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@PAUtagMSG@@@Z+11
+
+     main stack 00787652 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@IIJ@Z+42
+
+     main stack 0076fda4 ?OnWndMsg@CXTPStatusBar@@MAEHIIJPAJ@Z+34
+
+     main stack 006d0021 ??5CArchive@@QAEAAV0@AAK@Z+41
+
+     main stack 00630073 _jpeg_default_colorspace+263
+
+     main stack 006c0074 ??1?$EnumDesc@W4AntialiasingMode@CRenderSettings@@@Reflection@RBX@@EAE@XZ+84
+
+     main stack 005f0073 ?set@?$Table@PAV?$Array@H@G3D@@_N@G3D@@QAEXABQAV?$Array@H@2@AB_N@Z+93
+
+     main stack 00740073 ?InsertChildItem@CXTPPropertyGridItem@@QAEPAV1@HPAV1@@Z+73
+
+     main stack 00740061 ?InsertChildItem@CXTPPropertyGridItem@@QAEPAV1@HPAV1@@Z+61
+
+     main stack 00730075 ?FillCompositeAlpha@CXTPPaintManager@@SAXPAVCDC@@VCRect@@@Z+45
+
+     main stack 00610062 ?parseFilename@G3D@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV+2e2
+
+     main stack 00630073 _jpeg_default_colorspace+263
+
+thread 36956 eip 76f3a1cc ntdll.dll esp 02fcfdb4
+
+thread 25372 eip 76f3a1cc ntdll.dll esp 0310fdb4
+
+thread 34892 eip 76f3a1cc ntdll.dll esp 0324fdb4
+
+thread 29200 eip 76f3a1cc ntdll.dll esp 058ffdb4
+
+thread 38720 eip 76f3890c ntdll.dll esp 0673f964
+
+thread 22736 eip 76f3837c ntdll.dll esp 073bfd28
+
+thread 36060 eip 76f3890c ntdll.dll esp 07dbfdc0
+
+thread 34432 eip 76f3a1cc ntdll.dll esp 0809fdb4
+
+windows:
+
+  ee012e vis=0 class=Afx:00400000:0:00000000:00000000:09D506B3 title='Roblox'
+
+  420162 vis=0 class=ATL:00C9EE10 title=''
+
+  43038a vis=0 class=ROBLOX-ATOM title='ROBLOX'
+
+  3400da vis=0 class=IME title='Default IME'
+
+no crash within time; terminating
+

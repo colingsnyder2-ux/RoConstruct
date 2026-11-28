@@ -1,0 +1,12 @@
+{
+ "headers": [
+  "RbxGraphics/TextureProxyBase.h"
+ ],
+ "dependents": 574,
+ "preprocess_identical": 5,
+ "identical": 574,
+ "changed": [],
+ "unproven": [],
+ "kept": true,
+ "scope": "object-identity proof of header ports; no link, runtime, gate or server credit"
+}

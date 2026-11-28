@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/WF_ATL_CWin32Heap_007a5d12.cpp", "checks": [{"addr": "004018f0", "symbol": "_HRESULT_FROM_WIN32"}, {"addr": "00401000", "symbol": "?AtlThrowImpl@ATL@@YGXJ@Z"}]}]}

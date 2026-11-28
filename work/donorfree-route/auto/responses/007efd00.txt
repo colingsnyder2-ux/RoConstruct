@@ -1,0 +1,64 @@
+
+============================== 16:47:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Name.h was not shown, so the RBX::Name::declare declaration is local; it matches the mangled name.
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: a file-local reference initialised dynamically; the compiler stores the returned address in the global.
+static const RBX::Name& tag_form_factor = RBX::Name::declare("form_factor", -1);
+```
+============================== 16:49:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Name.h"
+
+// INFERRED: header path and Name::declare signature; tag_form_factor is a file-local const Name&.
+namespace RBX {
+    static const Name& tag_form_factor = Name::declare("form_factor", -1);
+}
+```
+============================== 16:49:55 api:claude-sonnet-5-5
+Since the header path could not be found, I avoided guessing at includes. The file declares a minimal `RBX::Name` locally, with `declare` as a static member so the mangled name matches `?declare@Name@RBX@@SAABV12@PBDH@Z`. The global stores the returned reference, so it is a `const Name&` at 0x96ee50.
+
+`tag_form_factor` is a file-level global, so the compiler generates `??__Etag_form_factor@@YAXXZ`. A reference with a dynamic initializer is stored as a pointer, which matches `mov [0x96ee50], eax`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local declaration of RBX::Name (header path unknown).
+namespace RBX {
+    class Name {
+    public:
+        static const Name& declare(const char* name, int id);
+    };
+
+    // INFERRED: tag_form_factor is a namespace-scope const Name& initialized dynamically.
+    const Name& tag_form_factor = Name::declare("form_factor", -1);
+}
+```
+============================== 16:50:06 api:claude-sonnet-5-5
+The mangled name `??__Etag_form_factor@@YAXXZ` has no namespace, so `tag_form_factor` is a global, not `RBX::tag_form_factor`. The previous draft put it inside `namespace RBX`, which mangled differently and gave 0% match. The callee is `?declare@Name@RBX@@SAABV12@PBDH@Z`, which is `static const Name& RBX::Name::declare(const char*, int)`.
+
+The disassembly stores the returned pointer to 0x96ee50, so the global is a reference or pointer to Name. A global `const RBX::Name&` would be emitted as a pointer store, which fits. The assembly also has no guard and no extra work, so the initializer is the plain dynamic one.
+
+I could not confirm the type of the global from the code alone. A reference mangles as `?tag_form_factor@@3ABVName@RBX@@B`, and the target's own name does not depend on that, so either form would link.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+    class Name {
+    public:
+        static const Name& declare(const char* name, int id);
+    };
+}
+
+// INFERRED: global-scope const Name& initialized dynamically (name has no namespace).
+const RBX::Name& tag_form_factor = RBX::Name::declare("form_factor", -1);
+```

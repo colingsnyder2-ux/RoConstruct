@@ -1,0 +1,431 @@
+
+============================== 21:10:50 api:claude-sonnet-5-5
+
+============================== 21:10:57 api:claude-sonnet-5-5
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:14 api:claude-sonnet-5-5
+
+============================== 21:11:24 api:claude-opus-5-5
+
+============================== 21:13:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: body follows the sibling ClassDescriptorCtor2008.cpp and the donor reflection_object.cpp shape.
+// The disassembly shows Name::declare for the Descriptor base, the three MemberDescriptorContainer
+// constructors taking &base, a vptr store, the derivedClasses vector initialised empty, and base = &base.
+// It then takes the registry lock (sync()) and does base.derivedClasses.push_back(this), which is inlined.
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			{
+				boost::recursive_mutex::scoped_lock lock(sync());
+				base.derivedClasses.push_back(this);
+			}
+		}
+	}
+}
+```
+============================== 21:14:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstructed from the disassembly. This is a best-effort draft and has not been compared against the target bytes.
+// The constructor registers `this` twice under the registry lock:
+//   1. into base.derivedClasses, positioned by lower_bound with the comparator at 0x56b500;
+//   2. into a second global vector, positioned by a linear Name::compare scan.
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+#include <vector>
+#include <algorithm>
+
+namespace boost
+{
+	// INFERRED: signature taken from the mangled name ?call_once@boost@@YAXP6AXXZAAJ@Z
+	void call_once(void (*func)(), long& flag);
+}
+
+extern "C" void fn_0056ff50();
+extern long g_00974cb4;
+
+namespace
+{
+	using RBX::Reflection::ClassDescriptor;
+
+	// INFERRED: the Descriptor name reference lives at offset 4 (stored from Name::declare).
+	inline const RBX::Name& nameOf(const ClassDescriptor* c)
+	{
+		return **(const RBX::Name* const*)((const char*)c + 4);
+	}
+
+	// INFERRED: comparator at 0x56b500
+	bool lessByName(const ClassDescriptor* a, const ClassDescriptor* b)
+	{
+		return RBX::Name::compare(const_cast<RBX::Name&>(nameOf(a)), const_cast<RBX::Name&>(nameOf(b))) < 0;
+	}
+
+	// INFERRED: the global registry vector at 0x974c98, backed by a function-local static.
+	std::vector<ClassDescriptor*>& registryStatic()
+	{
+		static std::vector<ClassDescriptor*> v;
+		return v;
+	}
+
+	// INFERRED: the call_once guard (0x56ff50 / 0x974cb4) precedes each access.
+	std::vector<ClassDescriptor*>& registry()
+	{
+		boost::call_once(&fn_0056ff50, g_00974cb4);
+		return registryStatic();
+	}
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+
+			base.derivedClasses.insert(
+				std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, lessByName),
+				this);
+
+			std::vector<ClassDescriptor*>::iterator it = registry().begin();
+			while (it != registry().end()) {
+				if (RBX::Name::compare(const_cast<RBX::Name&>(nameOf(this)),
+									   const_cast<RBX::Name&>(nameOf(*it))) < 0)
+					break;
+				++it;
+			}
+			registry().insert(it, this);
+		}
+	}
+}
+```
+============================== 21:16:21 api:claude-sonnet-5-5
+
+============================== 21:16:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		// INFERRED: body follows the donor reflection_object.cpp shape; the lock/push_back
+		// are inlined from sync() and derivedClasses.push_back.
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+			base.derivedClasses.push_back(this);
+		}
+	}
+}
+```
+============================== 21:16:57 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+#include <vector>
+#include <algorithm>
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		class ClassDescriptor;
+	}
+}
+
+// INFERRED: comparator passed to std::lower_bound (0x56b500), plain cdecl function pointer
+extern "C" bool fn_0056b500(const RBX::Reflection::ClassDescriptor* a, const RBX::Reflection::ClassDescriptor* b);
+// INFERRED: accessor for the global sorted class list (call_once-initialized static vector at 0x974c98)
+extern "C" std::vector<RBX::Reflection::ClassDescriptor*>& fn_0056fef0();
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+
+			// INFERRED: derived classes kept sorted via lower_bound with comparator 0x56b500
+			std::vector<ClassDescriptor*>::iterator pos =
+				std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, fn_0056b500);
+			base.derivedClasses.insert(pos, this);
+
+			// INFERRED: global class list kept sorted by name
+			std::vector<ClassDescriptor*>::iterator iter = fn_0056fef0().begin();
+			while (iter != fn_0056fef0().end())
+			{
+				if (Name::compare(this->name, (*iter)->name) < 0)
+					break;
+				++iter;
+			}
+			fn_0056fef0().insert(iter, this);
+		}
+	}
+}
+```
+============================== 21:47:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: body follows the donor reflection_object.cpp shape and the sibling ClassDescriptorCtor2008.cpp.
+// I did not compile this or compare it byte-for-byte against the original.
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			{
+				// INFERRED: sync() is the registry mutex accessor (the disassembly calls two small
+				// local helpers around the lock, insert and unlock).
+				boost::recursive_mutex::scoped_lock lock(sync());
+				base.derivedClasses.push_back(this);
+			}
+		}
+	}
+}
+```
+============================== 21:48:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstruction of the vendor ClassDescriptor ctor. It has two sorted inserts under the registry
+// mutex: one into base.derivedClasses via lower_bound, and one into a global all-classes vector ordered by Name::compare.
+// I did not compile this or compare it against the original bytes.
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+#include <vector>
+#include <algorithm>
+
+namespace boost
+{
+	// INFERRED: old boost call_once(void(*)(), once_flag&) with once_flag == long
+	void call_once(void (*func)(), long& flag);
+}
+
+extern "C" bool fn_0056b500(const RBX::Reflection::ClassDescriptor* a, const RBX::Reflection::ClassDescriptor* b);
+extern "C" void fn_0056ff50();
+extern "C" std::vector<RBX::Reflection::ClassDescriptor*>& fn_0056fef0();
+extern long g_00974cb4;
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		// INFERRED: inlined copy of the all-classes accessor used for end() inside the loop
+		static std::vector<ClassDescriptor*>& allClassesInline()
+		{
+			boost::call_once(fn_0056ff50, g_00974cb4);
+			static std::vector<ClassDescriptor*> v;
+			return v;
+		}
+
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+
+			base.derivedClasses.insert(
+				std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, fn_0056b500),
+				this);
+
+			std::vector<ClassDescriptor*>::iterator it = fn_0056fef0().begin();
+			while (it != allClassesInline().end())
+			{
+				if (Name::compare(Descriptor::name, (*it)->Descriptor::name) < 0)
+					break;
+				++it;
+			}
+			fn_0056fef0().insert(it, this);
+		}
+	}
+}
+```
+============================== 21:49:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstruction of the vendor ClassDescriptor ctor. It has two sorted inserts under the registry
+// mutex: one into base.derivedClasses via lower_bound, and one into a global all-classes vector ordered by Name::compare.
+// I did not compile this or compare it against the original bytes.
+// Fix for the C2665 error: Name::compare takes non-const Name& (mangled AAV12), so const_cast the const Name& members.
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+#include <vector>
+#include <algorithm>
+
+namespace boost
+{
+	// INFERRED: old boost call_once(void(*)(), once_flag&) with once_flag == long
+	void call_once(void (*func)(), long& flag);
+}
+
+extern "C" bool fn_0056b500(const RBX::Reflection::ClassDescriptor* a, const RBX::Reflection::ClassDescriptor* b);
+extern "C" void fn_0056ff50();
+extern "C" std::vector<RBX::Reflection::ClassDescriptor*>& fn_0056fef0();
+extern long g_00974cb4;
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		// INFERRED: inlined copy of the all-classes accessor used for end() inside the loop
+		static std::vector<ClassDescriptor*>& allClassesInline()
+		{
+			boost::call_once(fn_0056ff50, g_00974cb4);
+			static std::vector<ClassDescriptor*> v;
+			return v;
+		}
+
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+
+			base.derivedClasses.insert(
+				std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, fn_0056b500),
+				this);
+
+			std::vector<ClassDescriptor*>::iterator it = fn_0056fef0().begin();
+			while (it != allClassesInline().end())
+			{
+				if (Name::compare(const_cast<Name&>(this->Descriptor::name),
+				                  const_cast<Name&>((*it)->Descriptor::name)) < 0)
+					break;
+				++it;
+			}
+			fn_0056fef0().insert(it, this);
+		}
+	}
+}
+```
+============================== 21:51:08 api:claude-sonnet-5-5
+
+============================== 21:51:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		// INFERRED: body follows the donor reflection_object.cpp shape; the lock is the
+		// recursive mutex returned by sync(), and the derived-class list is pushed under it.
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+			base.derivedClasses.push_back(this);
+		}
+	}
+}
+```
+============================== 21:52:11 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+#include <vector>
+#include <algorithm>
+
+// INFERRED: 0x0056b500 is the ClassDescriptor* ordering predicate used for derivedClasses (by name).
+extern "C" bool fn_0056b500(const RBX::Reflection::ClassDescriptor* a, const RBX::Reflection::ClassDescriptor* b);
+// INFERRED: 0x0056fef0 returns the global (call_once-guarded static) list of all class descriptors.
+extern "C" std::vector<RBX::Reflection::ClassDescriptor*>& fn_0056fef0();
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+
+			// sorted insertion into base's derived class list
+			{
+				std::vector<ClassDescriptor*>::iterator it =
+					std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, fn_0056b500);
+				base.derivedClasses.insert(it, this);
+			}
+
+			// INFERRED: sorted insertion into the global list of all classes, ordered by name
+			std::vector<ClassDescriptor*>::iterator iter = fn_0056fef0().begin();
+			while (iter != fn_0056fef0().end())
+			{
+				if (Name::compare(const_cast<Name&>(this->name), const_cast<Name&>((*iter)->name)) < 0)
+					break;
+				++iter;
+			}
+			fn_0056fef0().insert(iter, this);
+		}
+	}
+}
+```

@@ -1,0 +1,113 @@
+005f3d80 95.2 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-133025-c08498f2\results.json
+005f24c0 97.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-133042-77486376\results.json
+00584590 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145801-53d20252\results.json
+00597a00 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145819-be441c86\results.json
+0059a880 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145823-bd8eb9fe\results.json
+0059a910 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145834-2c34a03f\results.json
+005a12e0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145909-86515f0e\results.json
+005ab090 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145924-7012ed8d\results.json
+005ab120 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-145937-f4811473\results.json
+004c6980 97.9 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-162148-767928f9\results.json
+0062b5c0 97.3 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-162402-5dd837b9\results.json
+005ad2b0 96.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-163345-9e7b4fe5\results.json
+005d7d20 96.5 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-164353-3533270d\results.json
+007fe600 98.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-165709-31fbea24\results.json
+007fe410 98.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-165713-b36ce1c8\results.json
+007fe5c0 96.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-165732-d1ef4bd9\results.json
+007fd8f0 98.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-165852-e357fc85\results.json
+007fd8b0 98.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-165856-5df712e8\results.json
+007fe040 98.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-165915-23cc250c\results.json
+008005b0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-170527-f25e5aa8\results.json RISKY:static-initializer
+008010c0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-170659-fb8988a6\results.json RISKY:static-initializer
+0049d450 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-170759-7cca17a6\results.json RISKY:own-class
+00795760 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-170832-d6c9d8b6\results.json RISKY:own-class
+007f12c0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-170906-b785aff5\results.json RISKY:own-class
+007f1830 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-170918-b87fd4a3\results.json RISKY:own-class
+00406ed0 95.5 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-171014-a1c26d39\results.json
+0045b790 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-171601-05db95c1\results.json RISKY:own-class
+0048f220 99.2 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-171622-36dd4f00\results.json
+00492320 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-171706-bc951a16\results.json RISKY:own-class
+00401ab0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172757-345cab80\results.json RISKY:own-class
+0040f280 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172759-17f64104\results.json RISKY:own-class
+0043d6c0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172811-8cd774ed\results.json RISKY:own-class
+005ee210 96.1 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172815-31c26b99\results.json
+006eaec0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172828-90cb03a0\results.json RISKY:own-class
+005d5690 96.3 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172837-0b075fd8\results.json
+00407ef0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-172845-1d1b0cdf\results.json RISKY:own-class
+005ee970 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173202-b45e33dc\results.json RISKY:own-class
+005ee860 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173203-0bee54e9\results.json RISKY:own-class
+0062c160 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173226-c53b8164\results.json RISKY:own-class
+007f6570 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173239-7e0028ec\results.json RISKY:static-initializer
+0062f780 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173413-1528ae0b\results.json RISKY:own-class
+0062f800 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173426-0a40567f\results.json RISKY:own-class
+004459f0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173426-84ab543a\results.json
+00607f90 95.3 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173456-6fee17ce\results.json
+005d8690 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-173510-98ab93a7\results.json RISKY:own-class
+005d1bb0 98.8 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-174019-28b6a878\results.json
+0062b970 98.6 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-174020-415ad9d6\results.json
+0061aac0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-174047-e7b19a5e\results.json RISKY:own-class
+0062c660 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-174139-1b93409d\results.json RISKY:own-class
+00406ed0 96.2 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-174242-6fa448b4\results.json
+0056d020 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-174837-6ce8157e\results.json RISKY:own-class
+005ae6e0 98.7 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-175059-42d15826\results.json
+005ca240 99.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-175252-0a9325f3\results.json
+0060cb70 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-175620-50a8d8a2\results.json RISKY:own-class
+004c6980 97.9 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180103-085446d6\results.json
+004729d0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180116-8c01603c\results.json RISKY:own-class
+005ee210 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180321-c4699e1e\results.json RISKY:own-class
+005a12e0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180321-519d78cf\results.json
+004d8700 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180332-24b0e3bc\results.json RISKY:own-class
+004d8760 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180334-76ab7083\results.json RISKY:own-class
+004dba40 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180340-7fcdf408\results.json RISKY:own-class
+004e9ee0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180349-68413d4a\results.json RISKY:own-class
+004e9e80 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180350-b0083abd\results.json RISKY:own-class
+004ea260 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180352-3a2470ea\results.json RISKY:own-class
+004ea2c0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180401-f6046ca1\results.json RISKY:own-class
+004ea320 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180402-89c45f76\results.json RISKY:own-class
+004ea380 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180405-6dc3f310\results.json RISKY:own-class
+004d8ea0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180453-f2c58637\results.json RISKY:own-class
+004d8e30 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180456-ee159a5e\results.json RISKY:own-class
+004d8f10 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180503-bea1457e\results.json RISKY:own-class
+004d8f80 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180509-aef4aef6\results.json RISKY:own-class
+00597a00 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180517-b5fcfe48\results.json
+004d8ff0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180530-60a03ab7\results.json RISKY:own-class
+004459f0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180530-c5ce0c90\results.json
+00491690 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180532-258c3142\results.json
+00584590 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180535-f89fc1a7\results.json
+0059a880 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180545-730370f9\results.json
+005ab090 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180545-0beb3e18\results.json
+005d1bb0 98.8 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180605-5ed1ca42\results.json
+0059a910 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180607-545f1a42\results.json
+005ab120 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180617-7163d08c\results.json
+0062b970 98.8 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180624-a9ed776e\results.json
+00406ed0 96.2 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180715-b56c9e8e\results.json
+005d5700 96.3 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-180737-23da2446\results.json
+0041c8f0 100.0 native-classes/AutoRecover_0041c8f0.cpp RISKY:own-class (Opus CLI draft, recovered after stop 18:10)
+0056d020 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181221-5f1e3788\results.json RISKY:own-class
+005ae6e0 98.7 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181344-ddaa3e08\results.json
+005ca240 99.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181524-f83f38f3\results.json
+005e4dd0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181615-51556655\results.json RISKY:own-class
+005d1bb0 98.8 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181847-35107123\results.json
+0062b970 98.8 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181847-9776d307\results.json
+00597a00 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181849-26df671b\results.json
+005ab090 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181850-7c7f4b14\results.json
+004c6980 97.9 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181853-1b94013e\results.json
+00406ed0 96.2 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181919-170c10a0\results.json
+004138f0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181945-c73ab5bd\results.json RISKY:own-class
+005d5700 96.3 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-181947-efb689ca\results.json
+0056d020 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-182334-d6c2838d\results.json RISKY:own-class
+005ae6e0 98.7 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-182534-736b1324\results.json
+0060cb70 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-182819-99d2e73d\results.json RISKY:own-class
+0048b250 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-220845-be8d0328\results.json RISKY:own-class
+0048b250 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221204-f8ff910d\results.json RISKY:own-class
+006bdea0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221232-1ea3e877\results.json RISKY:own-class
+006c0bb0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221302-565ca14a\results.json RISKY:own-class
+00707950 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221325-11c61099\results.json RISKY:own-class
+007457e0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221328-e81c83d4\results.json RISKY:own-class
+006bdec0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221338-533a984c\results.json RISKY:own-class
+0077a3c0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221451-8d63e199\results.json RISKY:own-class
+00798f70 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-221515-abd88676\results.json RISKY:own-class
+007a16a0 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-225743-123f56d8\results.json RISKY:own-class
+006cb760 100.0 C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-225752-098741ae\results.json RISKY:own-class
+0043d0c0 100.0 (hand) RISKY:fake std::basic_string
+00416870 100.0 (hand) RISKY:fake std::basic_stringstream

@@ -1,0 +1,357 @@
+
+============================== 18:01:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <GL/gl.h>
+#include <string>
+
+// INFERRED: layout of the G3D Texture::Settings-like struct, from the member offsets used.
+struct Local_00472f10 {
+    int interpolateMode;   // +0
+    int wrapMode;          // +4
+    int depthReadMode;     // +8
+    float maxAnisotropy;   // +0xc
+    bool mipmap;           // +0x10
+    int maxMipMap;         // +0x14
+    int minMipMap;         // +0x18
+};
+
+extern "C" int fn_00471060(const std::string& name);
+extern "C" int fn_004729d0(void);
+
+// INFERRED: capability flags in .data
+extern unsigned char g_0096ee7f; // clamp to edge
+extern unsigned char g_0096ee80; // clamp to border
+extern unsigned char g_0096ee81; // 3D textures / wrap R
+extern unsigned char g_0096ee87; // depth texture / shadow compare
+
+// INFERRED: GL texture target arrives in esi in the original (custom convention);
+// here it is passed as an ordinary second argument.
+extern "C" void fn_00472f10(const Local_00472f10* settings, unsigned int target)
+{
+    unsigned int wrap = 0;
+    bool wrapR = g_0096ee81 != 0;
+
+    switch (settings->wrapMode) {
+    case 0:
+        wrap = g_0096ee7f ? 0x812F : GL_CLAMP;
+        break;
+    case 1:
+        wrap = GL_REPEAT;
+        break;
+    case 2: {
+        float black[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        wrap = g_0096ee80 ? 0x812D : GL_CLAMP;
+        glTexParameterfv(target, GL_TEXTURE_BORDER_COLOR, black);
+        break;
+    }
+    }
+
+    glTexParameteri(target, GL_TEXTURE_WRAP_S, wrap);
+    glTexParameteri(target, GL_TEXTURE_WRAP_T, wrap);
+    if (wrapR) {
+        glTexParameteri(target, 0x8072, wrap);
+    }
+
+    bool hasLod = fn_00471060(std::string("GL_EXT_texture_lod")) != 0;
+    if (hasLod) {
+        glTexParameteri(target, 0x813B, settings->maxMipMap);
+        glTexParameteri(target, 0x813A, settings->minMipMap);
+    }
+
+    switch (settings->interpolateMode) {
+    case 1:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+        if (fn_004729d0()) {
+            glTexParameteri(target, 0x8191, 1);
+        }
+        break;
+    case 2:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+        if (fn_004729d0()) {
+            if (settings->mipmap) {
+                glTexParameteri(target, 0x8191, 1);
+            }
+        }
+        break;
+    case 3:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
+        if (fn_004729d0()) {
+            if (settings->mipmap) {
+                glTexParameteri(target, 0x8191, 1);
+            }
+        }
+        break;
+    case 4:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        break;
+    case 5:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        break;
+    default:
+        break;
+    }
+
+    static bool hasAniso = fn_00471060(std::string("GL_EXT_texture_filter_anisotropic")) != 0;
+    if (hasAniso) {
+        glTexParameterf(target, 0x84FE, settings->maxAnisotropy);
+    }
+
+    if (g_0096ee87) {
+        if (settings->depthReadMode == 0) {
+            glTexParameteri(target, 0x884C, 0);
+        } else {
+            glTexParameteri(target, 0x884C, 0x884E);
+            glTexParameteri(target, 0x884D, (settings->depthReadMode == 1) ? 0x203 : 0x206);
+        }
+    }
+}
+```
+
+============================== 18:02:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <GL/gl.h>
+#include <string>
+
+// INFERRED: layout of the G3D Texture::Settings-like struct, from the member offsets used.
+struct Local_00472f10 {
+    int interpolateMode;   // +0
+    int wrapMode;          // +4
+    int depthReadMode;     // +8
+    float maxAnisotropy;   // +0xc
+    bool mipmap;           // +0x10
+    int maxMipMap;         // +0x14
+    int minMipMap;         // +0x18
+};
+
+extern "C" bool fn_00471060(const std::string& name);
+extern "C" bool fn_004729d0(void);
+
+// INFERRED: capability flags in .data
+extern unsigned char g_0096ee7f; // clamp to edge
+extern unsigned char g_0096ee80; // clamp to border
+extern unsigned char g_0096ee81; // 3D textures / wrap R
+extern unsigned char g_0096ee87; // depth texture / shadow compare
+
+// INFERRED: GL texture target arrives in esi in the original (custom convention);
+// here it is passed as an ordinary second argument.
+extern "C" void fn_00472f10(const Local_00472f10* settings, unsigned int target)
+{
+    unsigned int wrap = 0;
+    unsigned char wrapR = g_0096ee81;
+
+    switch (settings->wrapMode) {
+    case 0:
+        wrap = g_0096ee7f ? 0x812F : GL_CLAMP;
+        break;
+    case 1:
+        wrap = GL_REPEAT;
+        break;
+    case 2: {
+        float black[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        wrap = g_0096ee80 ? 0x812D : GL_CLAMP;
+        glTexParameterfv(target, GL_TEXTURE_BORDER_COLOR, black);
+        break;
+    }
+    }
+
+    glTexParameteri(target, GL_TEXTURE_WRAP_S, wrap);
+    glTexParameteri(target, GL_TEXTURE_WRAP_T, wrap);
+    if (wrapR) {
+        glTexParameteri(target, 0x8072, wrap);
+    }
+
+    bool hasLod = fn_00471060(std::string("GL_EXT_texture_lod"));
+    if (hasLod) {
+        glTexParameteri(target, 0x813B, settings->maxMipMap);
+        glTexParameteri(target, 0x813A, settings->minMipMap);
+    }
+
+    switch (settings->interpolateMode) {
+    case 1:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+        if (fn_004729d0()) {
+            glTexParameteri(target, 0x8191, 1);
+        }
+        break;
+    case 2:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+        if (fn_004729d0()) {
+            if (settings->mipmap) {
+                glTexParameteri(target, 0x8191, 1);
+            }
+        }
+        break;
+    case 3:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
+        if (fn_004729d0()) {
+            if (settings->mipmap) {
+                glTexParameteri(target, 0x8191, 1);
+            }
+        }
+        break;
+    case 4:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        break;
+    case 5:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        break;
+    case 6:
+        break;
+    default:
+        break;
+    }
+
+    static bool hasAniso = fn_00471060(std::string("GL_EXT_texture_filter_anisotropic"));
+    if (hasAniso) {
+        glTexParameterf(target, 0x84FE, settings->maxAnisotropy);
+    }
+
+    if (g_0096ee87) {
+        if (settings->depthReadMode == 0) {
+            glTexParameteri(target, 0x884C, 0);
+        } else {
+            glTexParameteri(target, 0x884C, 0x884E);
+            glTexParameteri(target, 0x884D, (settings->depthReadMode == 1) ? 0x203 : 0x206);
+        }
+    }
+}
+```
+
+============================== 18:02:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <GL/gl.h>
+#include <string>
+
+// INFERRED: layout of the G3D Texture::Settings-like struct, from the member offsets used.
+struct Local_00472f10 {
+    int interpolateMode;   // +0
+    int wrapMode;          // +4
+    int depthReadMode;     // +8
+    float maxAnisotropy;   // +0xc
+    bool mipmap;           // +0x10
+    int maxMipMap;         // +0x14
+    int minMipMap;         // +0x18
+};
+
+extern "C" int fn_00471060(int a1);
+extern "C" int fn_004729d0(void);
+
+// INFERRED: capability flags in .data
+extern unsigned char g_0096ee7f; // clamp to edge
+extern unsigned char g_0096ee80; // clamp to border
+extern unsigned char g_0096ee81; // 3D textures / wrap R
+extern unsigned char g_0096ee87; // depth texture / shadow compare
+
+// INFERRED: GL texture target arrives in esi in the original (custom convention);
+// here it is passed as an ordinary second argument.
+extern "C" void fn_00472f10(const Local_00472f10* settings, unsigned int target)
+{
+    unsigned int wrap = 0;
+    unsigned char wrapR = g_0096ee81;
+
+    switch (settings->wrapMode) {
+    case 0:
+        wrap = g_0096ee7f ? 0x812F : GL_CLAMP;
+        break;
+    case 1:
+        wrap = GL_REPEAT;
+        break;
+    case 2: {
+        float black[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        wrap = g_0096ee80 ? 0x812D : GL_CLAMP;
+        glTexParameterfv(target, GL_TEXTURE_BORDER_COLOR, black);
+        break;
+    }
+    }
+
+    glTexParameteri(target, GL_TEXTURE_WRAP_S, wrap);
+    glTexParameteri(target, GL_TEXTURE_WRAP_T, wrap);
+    if (wrapR) {
+        glTexParameteri(target, 0x8072, wrap);
+    }
+
+    bool hasLod;
+    {
+        std::string s("GL_EXT_texture_lod");
+        hasLod = fn_00471060((int)&s) != 0;
+    }
+    if (hasLod) {
+        glTexParameteri(target, 0x813B, settings->maxMipMap);
+        glTexParameteri(target, 0x813A, settings->minMipMap);
+    }
+
+    switch (settings->interpolateMode) {
+    case 1:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+        if (fn_004729d0()) {
+            glTexParameteri(target, 0x8191, 1);
+        }
+        break;
+    case 2:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+        if (fn_004729d0()) {
+            if (settings->mipmap) {
+                glTexParameteri(target, 0x8191, 1);
+            }
+        }
+        break;
+    case 3:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
+        if (fn_004729d0()) {
+            if (settings->mipmap) {
+                glTexParameteri(target, 0x8191, 1);
+            }
+        }
+        break;
+    case 4:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        break;
+    case 5:
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        break;
+    case 6:
+        break;
+    }
+
+    static bool hasAniso;
+    static bool anisoInit;
+    if (!anisoInit) {
+        anisoInit = true;
+        std::string s("GL_EXT_texture_filter_anisotropic");
+        hasAniso = fn_00471060((int)&s) != 0;
+    }
+    if (hasAniso) {
+        glTexParameterf(target, 0x84FE, settings->maxAnisotropy);
+    }
+
+    if (g_0096ee87) {
+        if (settings->depthReadMode == 0) {
+            glTexParameteri(target, 0x884C, 0);
+        } else {
+            glTexParameteri(target, 0x884C, 0x884E);
+            glTexParameteri(target, 0x884D, (settings->depthReadMode == 1) ? 0x203 : 0x206);
+        }
+    }
+}
+```

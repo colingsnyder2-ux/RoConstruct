@@ -1,0 +1,901 @@
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:51 api:claude-sonnet-5-5
+
+============================== 21:10:53 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:57 api:claude-opus-5-5
+
+============================== 21:15:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so the class below is a local reconstruction.
+// The compiler emits the deleting destructor from it. The disassembly shows the
+// scalar-deleting shape (test byte 1 / operator delete), despite the "vector" name.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// zeroPointer callee at 0x4f0840 (merged identical code, so one shared body)
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: trivial polymorphic base; its vtable (0x826e94) is stored after zeroPointer.
+class WeakPtrBaseStub {
+public:
+    virtual ~WeakPtrBaseStub() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPtrBaseStub {
+    void* m_handle;
+    T* m_pointer;
+    void zeroPointer() { fn_004f0840(this); }
+public:
+    WeakReferenceCountedPointer() : m_handle(0), m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() { zeroPointer(); }
+};
+
+} // namespace G3D
+
+// Forces instantiation of the vftable and the deleting destructor.
+void* fn_force_instantiate_chunk_weakptr(bool del)
+{
+    G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>* p =
+        new G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>();
+    if (del) {
+        delete p;
+        return 0;
+    }
+    return p;
+}
+```
+============================== 21:15:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so the class below is a local reconstruction.
+// The compiler emits the deleting destructor from it. The disassembly shows the
+// scalar-deleting shape (test byte 1 / operator delete), despite the "vector" name.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// zeroPointer callee at 0x4f0840 (merged identical code, so one shared body)
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: trivial polymorphic base; its vtable (0x826e94) is stored after zeroPointer.
+class WeakPtrBaseStub {
+public:
+    virtual ~WeakPtrBaseStub() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPtrBaseStub {
+    void* m_handle;
+    T* m_pointer;
+    void zeroPointer() { fn_004f0840(this); }
+public:
+    WeakReferenceCountedPointer() : m_handle(0), m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() { zeroPointer(); }
+};
+
+} // namespace G3D
+
+// INFERRED: the target is a compiler-generated deleting destructor, which cannot be
+// written directly. This function, named by the fn_<addr> convention, forces the
+// compiler to instantiate the vftable and the deleting destructor.
+extern "C" void* fn_004f0b60(bool del)
+{
+    G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>* p =
+        new G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>();
+    if (del) {
+        delete p;
+        return 0;
+    }
+    return p;
+}
+```
+============================== 21:15:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so the class below is a local reconstruction.
+// The target is a compiler-generated deleting destructor, which cannot be written
+// directly. It is expressed as an fn_<addr> __fastcall function (ecx = this, edx dummy,
+// one stack dword = flags) that runs the destructor body and then conditionally
+// calls operator delete. The disassembly shows the scalar-deleting shape
+// (test byte 1 / operator delete), despite the "vector" name.
+// This was not compiled or checked against the target bytes. The destructor is called
+// explicitly, so the SEH prologue and the exact vtable stores may not match.
+
+#include <new>
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// zeroPointer callee at 0x4f0840 (merged identical code, so one shared body)
+extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);
+
+namespace G3D {
+
+// INFERRED: trivial polymorphic base; its vtable (0x826e94) is stored after zeroPointer.
+class WeakPtrBaseStub {
+public:
+    virtual ~WeakPtrBaseStub() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPtrBaseStub {
+    void* m_handle;
+    T* m_pointer;
+    void zeroPointer() { fn_004f0840(this, 0); }
+public:
+    WeakReferenceCountedPointer() : m_handle(0), m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() { zeroPointer(); }
+};
+
+} // namespace G3D
+
+typedef G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> ChunkWeakPtr;
+
+extern "C" void* __fastcall fn_004f0b60(ChunkWeakPtr* self, int unusedEdx, unsigned int flags)
+{
+    self->ChunkWeakPtr::~ChunkWeakPtr();
+    if (flags & 1) {
+        ::operator delete(self);
+    }
+    return self;
+}
+```
+============================== 21:15:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so the class below is a local reconstruction.
+// The target is a compiler-generated deleting destructor (??_E, the scalar-deleting
+// shape: test byte 1 / operator delete). It cannot be written by hand, so the class
+// gets a virtual destructor and the constructor/destroy helpers force the vtable and
+// its deleting-destructor thunk to be emitted.
+// The previous draft's "xor edx, edx" came from passing a dummy edx to the callee.
+// zeroPointer is now declared with a single argument (ecx = this), so edx is not
+// loaded. That also removes the 2-byte size difference in the je offset.
+// This version was not compiled or checked against the target bytes.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// zeroPointer callee at 0x4f0840 (merged identical code, shared body).
+// INFERRED: declared with only ecx, since the callee takes no other arguments.
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: trivial polymorphic base; its vtable (0x826e94) is stored after zeroPointer.
+class WeakPtrBaseStub {
+public:
+    virtual ~WeakPtrBaseStub() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPtrBaseStub {
+    void* m_handle;
+    T* m_pointer;
+    void zeroPointer() { fn_004f0840(this); }
+public:
+    WeakReferenceCountedPointer() : m_handle(0), m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() { zeroPointer(); }
+};
+
+} // namespace G3D
+
+typedef G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> ChunkWeakPtr;
+
+// These force instantiation of the vtable and the vector deleting destructor.
+ChunkWeakPtr* fn_make_chunk_weak_ptr()
+{
+    return new ChunkWeakPtr();
+}
+
+void fn_destroy_chunk_weak_ptr(ChunkWeakPtr* p)
+{
+    delete p;
+}
+```
+============================== 21:15:58 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so the class below is a local reconstruction.
+// The target is a compiler-generated deleting destructor. Explicitly instantiating the
+// template emits its vtable together with the deleting destructor.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// zeroPointer callee at 0x4f0840 (identical code folded across instantiations).
+// INFERRED: declared with only ecx (this), since the callee takes no other arguments.
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: trivial polymorphic base. Its vtable (0x826e94) is stored after zeroPointer.
+class WeakPtrBaseStub {
+public:
+    virtual ~WeakPtrBaseStub() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPtrBaseStub {
+    void* m_handle;
+    T* m_pointer;
+    void zeroPointer() { fn_004f0840(this); }
+public:
+    WeakReferenceCountedPointer() : m_handle(0), m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() { zeroPointer(); }
+};
+
+// Explicit instantiation emits the vtable and the vector deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 21:47:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: zeroPointer() at 0x004f0840 is shared (identical code folded) across
+// WeakReferenceCountedPointer<T> instantiations, so it is called through the fn_ convention.
+extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);
+
+namespace RBX {
+namespace RenderBase {
+class Chunk;
+}
+}
+
+namespace G3D {
+
+// INFERRED: the second vtable store (0x826e94) after the body call implies a base
+// class with a virtual destructor, which the compiler inlines into this destructor.
+class WeakReferenceCountedPointerBase {
+public:
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+    void* m_handle; // INFERRED: layout beyond the vptr is not visible in this function
+public:
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+private:
+    void zeroPointer() {
+        fn_004f0840(this, 0);
+    }
+};
+
+// Forces emission of the vftable and the deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 21:47:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: zeroPointer() at 0x004f0840 is shared (identical code folded) across
+// WeakReferenceCountedPointer<T> instantiations, so it is called through the fn_ convention.
+extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);
+
+namespace RBX {
+namespace RenderBase {
+class Chunk;
+}
+}
+
+namespace G3D {
+
+// INFERRED: the second vtable store (0x826e94) after the body call implies a base
+// class with a virtual destructor, which the compiler inlines into this destructor.
+class WeakReferenceCountedPointerBase {
+public:
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+    void* m_handle; // INFERRED: layout beyond the vptr is not visible in this function
+public:
+    // INFERRED: no default constructor, so the compiler emits the vector deleting
+    // destructor without the array (flag & 2) path, matching the original code.
+    explicit WeakReferenceCountedPointer(T* p) : m_handle(p) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+private:
+    void zeroPointer() {
+        fn_004f0840(this, 0);
+    }
+};
+
+// Forces emission of the vftable and the deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 21:48:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace RenderBase {
+class Chunk;
+}
+}
+
+// INFERRED: the callee at 0x004f0840 is the zeroPointer() of the
+// WeakReferenceCountedPointer<PlayerNativeMaterial::MaterialBase> instantiation,
+// which the linker folded with the identical Chunk version.
+namespace PlayerNativeMaterial {
+class MaterialBase;
+}
+
+namespace G3D {
+
+// INFERRED: the second vtable store (0x826e94) after the body call implies a base
+// class with a virtual destructor, which the compiler inlines into this destructor.
+class WeakReferenceCountedPointerBase {
+public:
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+    template <class U> friend class WeakReferenceCountedPointer;
+    void* m_handle; // INFERRED: layout beyond the vptr is not visible in this function
+public:
+    explicit WeakReferenceCountedPointer(T* p) : m_handle(p) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        // Calls the (folded) zeroPointer of the MaterialBase instantiation.
+        ((WeakReferenceCountedPointer<PlayerNativeMaterial::MaterialBase>*)this)->zeroPointer();
+    }
+private:
+    void zeroPointer();
+};
+
+// External definition lives at 0x004f0840; never define it here.
+template <>
+void WeakReferenceCountedPointer<PlayerNativeMaterial::MaterialBase>::zeroPointer();
+
+// Forces emission of the vftable and the deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 21:48:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace RenderBase {
+class Chunk;
+}
+}
+
+// INFERRED: the callee at 0x004f0840 is zeroPointer() of the
+// WeakReferenceCountedPointer<PlayerNativeMaterial::MaterialBase> instantiation.
+// The linker folded it with the identical Chunk version, so it is declared as
+// an external C function taking only `this` in ecx.
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: the second vtable store (0x826e94) after the body call implies a base
+// class with a virtual destructor, which the compiler inlines into this destructor.
+class WeakReferenceCountedPointerBase {
+public:
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+    void* m_handle; // INFERRED: layout beyond the vptr is not visible in this function
+public:
+    explicit WeakReferenceCountedPointer(T* p) : m_handle(p) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        fn_004f0840(this);
+    }
+};
+
+// Forces emission of the vftable and the deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 21:49:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace RenderBase {
+class Chunk;
+}
+}
+
+namespace G3D {
+
+template <class T> class WeakReferenceCountedPointer;
+
+}
+
+// INFERRED: the callee at 0x004f0840 is zeroPointer(); the linker folded the identical
+// instantiations together, so it is declared as an external C function taking only `this`.
+extern "C" void __fastcall fn_004f0840(G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>* self);
+
+namespace G3D {
+
+// INFERRED: the second vtable store (0x826e94) after the body call implies a base
+// class with a virtual destructor, which the compiler inlines into this destructor.
+// That base also explains the EH unwind state.
+class WeakReferenceCountedPointerBase {
+public:
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+    void* m_handle; // INFERRED: layout beyond the vptr is not visible in this function
+public:
+    WeakReferenceCountedPointer() : m_handle(0) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        fn_004f0840(this);
+    }
+};
+
+// Forces emission of the vftable and the deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+
+I could not confirm that this version compiles to the original bytes. The previous draft scored 0.0% and its diff showed no usable detail, so I could not tell what was wrong. The changes this time are small:
+
+- The `fn_004f0840` declaration now takes a `WeakReferenceCountedPointer<Chunk>*` instead of `void*`.
+- I replaced the explicit constructor with a default constructor.
+
+The base class and its trivial virtual destructor are kept, since they explain the second vtable store and the EH state. Any remaining mismatch is most likely in how the base class and EH frame are modelled.
+============================== 21:49:53 api:claude-opus-5-5
+The previous draft scored 0%, most likely for two reasons. I have not compiled or checked this version against the original bytes.
+
+- **Missing EH frame:** the destructor called an `extern "C"` function. Under `/EHsc` the compiler treats those as non-throwing, so it would drop the exception frame the original sets up.
+- **Destructor never emitted:** the explicit instantiation alone may not have caused the deleting destructor to be generated.
+
+Changes in this version:
+
+- **Real callee:** the destructor now calls the actual named callee. That is the private `zeroPointer()` of the `PlayerNativeMaterial::MaterialBase` instantiation, reached through a friend declaration. The call can throw as far as the compiler knows, which should restore the exception frame.
+- **Forced emission:** a small helper constructs one object with `new`. This should make the compiler emit the vtable and the deleting destructor.
+
+One open risk: the original symbol is the vector form (`??_E`), but its body is the scalar form. My code will produce the scalar form (`??_G`), on the guess that the linker merged the two. If the checker matches by symbol name, this may still not line up.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace RenderBase {
+class Chunk;
+}
+}
+
+namespace PlayerNativeMaterial {
+class MaterialBase;
+}
+
+namespace G3D {
+
+// INFERRED: G3D weak pointer base with an inline virtual destructor (vtable 0x826e94)
+class _WeakPtr {
+public:
+    inline virtual ~_WeakPtr() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public _WeakPtr {
+    template <class U> friend class WeakReferenceCountedPointer;
+
+    T* pointer; // INFERRED: layout beyond the vptr not visible here
+
+    void zeroPointer();
+
+public:
+    explicit WeakReferenceCountedPointer(T* p) : pointer(p) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        // INFERRED: linker folded the identical zeroPointer bodies; the call
+        // site targets the MaterialBase instantiation.
+        reinterpret_cast<WeakReferenceCountedPointer<PlayerNativeMaterial::MaterialBase>*>(this)->zeroPointer();
+    }
+};
+
+} // namespace G3D
+
+// INFERRED: helper that forces emission of the vtable and deleting destructor.
+extern "C" void* rbx_force_weakptr_chunk_dtor(RBX::RenderBase::Chunk* p)
+{
+    return new G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>(p);
+}
+```
+============================== 21:53:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated scalar/vector deleting destructor
+// of a G3D weak pointer template with a virtual destructor. It cannot be written
+// as a function body, so I define the template and instantiate it for Chunk.
+// INFERRED: the vtable reset to a second vtable after zeroPointer() implies an
+// empty polymorphic base class. The EH state store (state 0) matches that base subobject.
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+namespace G3D {
+
+class WeakPointerBase_ {
+public:
+    virtual ~WeakPointerBase_() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPointerBase_ {
+private:
+    T* m_pointer;
+    // Defined elsewhere (0x004f0840 in the original binary).
+    void zeroPointer();
+public:
+    WeakReferenceCountedPointer() : m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+}
+
+// Forces instantiation of the vtable, which emits the deleting destructor.
+G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>* g_forceInstantiate_004f0b60()
+{
+    return new G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>();
+}
+```
+============================== 21:53:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated vector deleting destructor of a G3D
+// weak pointer template with a virtual destructor. It cannot be written as a function
+// body, so I define the template and explicitly instantiate it for Chunk.
+// INFERRED: the vtable reset to a second vtable after zeroPointer() implies an
+// empty polymorphic base class. The EH state store (state 0) matches that base subobject.
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+namespace G3D {
+
+class WeakPointerBase_ {
+public:
+    virtual ~WeakPointerBase_() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPointerBase_ {
+private:
+    T* m_pointer;
+    // Defined elsewhere (0x004f0840 in the original binary).
+    void zeroPointer();
+public:
+    WeakReferenceCountedPointer() : m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+}
+
+// Explicit instantiation emits the vtable and the vector deleting destructor
+// (the symbol that is the target).
+template class G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+```
+============================== 21:54:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated deleting destructor of a G3D weak
+// pointer template with a virtual destructor. It cannot be written as a function
+// body, so I define the template and explicitly instantiate it for Chunk.
+// INFERRED: the vtable reset to a second vtable after zeroPointer() implies an
+// empty polymorphic base class. The EH state store (state 0) matches that base subobject.
+// INFERRED: the disassembly only tests flag bit 0 (no array loop), so this is the
+// scalar-deleting form (??_G) that the compiler emits for the virtual destructor.
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+namespace G3D {
+
+class WeakPointerBase_ {
+public:
+    virtual ~WeakPointerBase_() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakPointerBase_ {
+private:
+    T* m_pointer;
+    // Defined elsewhere (0x004f0840 in the original binary).
+    void zeroPointer();
+public:
+    WeakReferenceCountedPointer() : m_pointer(0) {}
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+}
+
+// Explicit instantiation emits the vtable and the deleting destructor
+// (the symbol that is the target).
+template class G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+```
+============================== 21:54:43 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated deleting destructor (??_E, which here
+// has the same body as ??_G) of G3D's weak pointer template. Its body cannot be written
+// by hand. Instead the template is reproduced the way G3D 7 lays it out, and
+// instantiating it makes the compiler emit the target.
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+namespace G3D {
+
+// INFERRED: G3D's _WeakPtr. It is the polymorphic base whose vtable (0x826e94) is
+// restored after zeroPointer(). Its destructor is EH state 0.
+class _WeakPtr {
+public:
+    inline virtual ~_WeakPtr() {}
+protected:
+    virtual void objectCollected() = 0;
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public _WeakPtr {
+private:
+    T* pointer;
+
+    // Defined elsewhere (0x004f0840 in the original binary; COMDAT-folded).
+    void zeroPointer();
+
+protected:
+    virtual void objectCollected() {
+        pointer = 0;
+    }
+
+public:
+    WeakReferenceCountedPointer() : pointer(0) {}
+
+    ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+}
+
+// Explicit instantiation emits the vtable and the deleting destructor (the target).
+template class G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+// INFERRED: file-local helper that makes sure the vtable, and through it ??_E, is emitted.
+static G3D::_WeakPtr* forceWeakPtrVtable()
+{
+    return new G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>();
+}
+
+G3D::_WeakPtr* (*volatile g_forceWeakPtrVtable)() = &forceWeakPtrVtable;
+```
+============================== 22:14:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no G3D header was provided, so the class layout below is a guess.
+// The destructor sets the vtable to 0x826fec, calls zeroPointer (0x4f0840), then
+// resets the vtable to 0x826e94. That pattern implies a polymorphic base class.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// zeroPointer is shared (identical code folding) at 0x004f0840, so call it through the fn_ convention.
+extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);
+
+namespace G3D {
+
+// INFERRED: base with a virtual destructor, giving the second vtable store.
+class WeakReferenceCountedPointerBase {
+public:
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+private:
+    void* m_weakProxy;   // INFERRED: member layout
+    T*    m_pointer;     // INFERRED: member layout
+
+    void zeroPointer() {
+        fn_004f0840(this, 0);
+    }
+
+public:
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+// Explicit instantiation emits the vector deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 22:15:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no G3D header was provided, so the class layout below is a guess.
+// The destructor sets the vtable to 0x826fec, calls zeroPointer (0x4f0840), then
+// resets the vtable to 0x826e94 (base class), then conditionally calls operator delete.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// INFERRED: zeroPointer is shared (identical code folding) at 0x004f0840 and takes only ecx.
+// It is declared with a single fastcall argument so that no edx setup is emitted.
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: base with a virtual destructor, giving the second vtable store.
+class WeakReferenceCountedPointerBase {
+public:
+    WeakReferenceCountedPointerBase() {}
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+private:
+    void* m_weakProxy;   // INFERRED: member layout
+    T*    m_pointer;     // INFERRED: member layout
+
+    void zeroPointer() {
+        fn_004f0840(this);
+    }
+
+public:
+    // INFERRED: user-provided constructor so the vftable (and the vector deleting
+    // destructor) is emitted by the explicit instantiation.
+    WeakReferenceCountedPointer() : m_weakProxy(0), m_pointer(0) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+// Explicit instantiation emits the vector deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 22:15:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no G3D header was provided, so the class layout below is a guess.
+// Sequence in the original: store derived vtable (0x826fec), set EH state 0,
+// call zeroPointer (0x4f0840, shared/folded code), store base vtable (0x826e94)
+// via the inlined base destructor, then operator delete if bit 0 of the flag is set.
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// INFERRED: zeroPointer is shared (identical code folding) at 0x004f0840 and takes only ecx.
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: polymorphic base with a virtual destructor, giving the second vtable store.
+class WeakReferenceCountedPointerBase {
+public:
+    WeakReferenceCountedPointerBase() {}
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+private:
+    void* m_weakProxy;   // INFERRED: member layout
+    T*    m_pointer;     // INFERRED: member layout
+
+    void zeroPointer() {
+        fn_004f0840(this);
+    }
+
+public:
+    WeakReferenceCountedPointer() : m_weakProxy(0), m_pointer(0) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+// Explicit instantiation emits the deleting destructor via the vftable.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+// INFERRED: forces emission of the scalar deleting destructor body.
+void fn_force_delete_chunkptr(WeakReferenceCountedPointer<RBX::RenderBase::Chunk>* p) {
+    delete p;
+}
+
+} // namespace G3D
+```
+============================== 22:15:47 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no G3D header was provided, so the class layout below is a guess.
+// Order of operations in the original:
+//   1. store the derived vtable (0x826fec) and set EH state 0
+//   2. call zeroPointer (0x4f0840, shared/folded code)
+//   3. store the base vtable (0x826e94) via the inlined base destructor
+//   4. call operator delete if bit 0 of the flag is set
+
+namespace RBX { namespace RenderBase { class Chunk; } }
+
+// INFERRED: zeroPointer is shared (identical code folding) at 0x004f0840 and takes only ecx.
+extern "C" void __fastcall fn_004f0840(void* self);
+
+namespace G3D {
+
+// INFERRED: polymorphic base with a virtual destructor, which produces the second vtable store.
+class WeakReferenceCountedPointerBase {
+public:
+    WeakReferenceCountedPointerBase() {}
+    virtual ~WeakReferenceCountedPointerBase() {}
+};
+
+template <class T>
+class WeakReferenceCountedPointer : public WeakReferenceCountedPointerBase {
+private:
+    void* m_weakProxy;   // INFERRED: member layout
+    T*    m_pointer;     // INFERRED: member layout
+
+    void zeroPointer() {
+        fn_004f0840(this);
+    }
+
+public:
+    WeakReferenceCountedPointer() : m_weakProxy(0), m_pointer(0) {}
+
+    virtual ~WeakReferenceCountedPointer() {
+        zeroPointer();
+    }
+};
+
+// Explicit instantiation emits the vftable and the deleting destructor.
+template class WeakReferenceCountedPointer<RBX::RenderBase::Chunk>;
+
+} // namespace G3D
+```
+============================== 22:09:59 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Recovery blocked: supplied analog contains no source statements.
+// The native headers lack the WeakReferenceCountedPointer definition needed
+// to define its destructor without inventing a conflicting class.
+```
+============================== 22:10:31 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Recovery blocked: the supplied analog has no source statements,
+// and the native headers lack the target template's class definition.
+```

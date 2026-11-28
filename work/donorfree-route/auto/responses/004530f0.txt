@@ -1,0 +1,236 @@
+
+============================== 17:13:30 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+#include "v8datamodel/RunService.h"
+
+namespace RBX {
+
+// INFERRED: header names and the `services` member (vector<shared_ptr<Instance>> at +0x19c)
+// are guesses from the disassembly. find<RunService>() is func_00452c80.
+// doGetClassIndex<RunService> runs boost::call_once first, which is inlined from its header.
+template<>
+RunService* ServiceProvider::create<RunService>() const
+{
+    RunService* result = find<RunService>();
+    if (!result)
+    {
+        boost::shared_ptr<RunService> svc = Creatable<Instance>::create<RunService>();
+        result = svc.get();
+        const_cast<ServiceProvider*>(this)->services[doGetClassIndex<RunService>()] = svc;
+        result->setParent(const_cast<ServiceProvider*>(this));
+    }
+    return result;
+}
+
+}
+```
+
+============================== 17:13:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: no ServiceProvider.h exists in native-headers. Local stand-in types are
+// used and the target is exported under the C name fn_004530f0. Layout comes from
+// the disassembly and the server-verified analog: the services vector begins at +0x19c.
+
+struct Local_004530f0_Control
+{
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+
+    void release();
+};
+
+struct Local_004530f0_Handle
+{
+    Local_004530f0_Control* p;
+};
+
+struct Local_004530f0_Object;
+
+struct Local_004530f0_Shared
+{
+    Local_004530f0_Object* px;
+    Local_004530f0_Handle pn;
+    ~Local_004530f0_Shared();
+};
+
+struct Local_004530f0_Provider
+{
+    char padding[0x19c];
+    Local_004530f0_Shared* first;
+    Local_004530f0_Shared* last;
+};
+
+__forceinline void Local_004530f0_Control::release()
+{
+    if (_InterlockedDecrement(&strong) == 0)
+    {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+__forceinline Local_004530f0_Shared::~Local_004530f0_Shared()
+{
+    if (pn.p)
+        pn.p->release();
+}
+
+// func_00452c80: find<RunService>(), thiscall
+extern "C" Local_004530f0_Object* __fastcall fn_00452c80(Local_004530f0_Provider* self, int unusedEdx);
+// Creatable<Instance>::create<RunService>(): returns shared_ptr through a hidden pointer, cdecl
+extern "C" Local_004530f0_Shared* __cdecl fn_00405fa0(Local_004530f0_Shared* out);
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), void* flag);
+extern "C" void __cdecl fn_00450860();
+extern "C" char g_0096dd70;
+// doGetClassIndex<RunService>()
+extern "C" unsigned __cdecl fn_0044f3c0();
+// shared_count::operator=, thiscall
+extern "C" void __fastcall fn_004025b0(Local_004530f0_Handle* self, int unusedEdx, const Local_004530f0_Handle* other);
+// Instance::setParent, thiscall
+extern "C" void __fastcall fn_0055a8f0(Local_004530f0_Object* self, int unusedEdx, Local_004530f0_Provider* parent);
+extern "C" void (__cdecl* _invalid_parameter_noinfo)();
+
+extern "C" Local_004530f0_Object* __fastcall fn_004530f0(Local_004530f0_Provider* self, int unusedEdx)
+{
+    Local_004530f0_Object* result = fn_00452c80(self, 0);
+    if (!result)
+    {
+        Local_004530f0_Shared value;
+        fn_00405fa0(&value);
+        result = value.px;
+        fn_00557330(fn_00450860, &g_0096dd70);
+
+        unsigned index = fn_0044f3c0();
+        if (index >= static_cast<unsigned>(self->last - self->first))
+            _invalid_parameter_noinfo();
+
+        Local_004530f0_Shared* slot = &self->first[index];
+        slot->px = value.px;
+        fn_004025b0(&slot->pn, 0, &value.pn);
+        fn_0055a8f0(result, 0, self);
+    }
+    return result;
+}
+```
+
+============================== 17:14:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: no ServiceProvider.h exists in native-headers. Local stand-in types are
+// used for the shared_ptr pieces. RBX::ServiceProvider is declared only as far as the
+// target needs: the services vector begins at +0x19c (from disassembly and analog).
+
+struct Local_004530f0_Control
+{
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+
+    void release();
+};
+
+struct Local_004530f0_Handle
+{
+    Local_004530f0_Control* p;
+};
+
+namespace RBX
+{
+    class RunService;
+
+    class ServiceProvider
+    {
+    public:
+        template<class T> T* create() const;
+
+    private:
+        char padding[0x19c];
+    public:
+        struct Local_Slot* first;
+        struct Local_Slot* last;
+    };
+}
+
+struct Local_004530f0_Shared
+{
+    RBX::RunService* px;
+    Local_004530f0_Handle pn;
+    ~Local_004530f0_Shared();
+};
+
+namespace RBX
+{
+    struct Local_Slot : Local_004530f0_Shared {};
+}
+
+__forceinline void Local_004530f0_Control::release()
+{
+    if (_InterlockedDecrement(&strong) == 0)
+    {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+__forceinline Local_004530f0_Shared::~Local_004530f0_Shared()
+{
+    if (pn.p)
+        pn.p->release();
+}
+
+// func_00452c80: find<RunService>(), thiscall
+extern "C" RBX::RunService* __fastcall fn_00452c80(const RBX::ServiceProvider* self, int unusedEdx);
+// Creatable<Instance>::create<RunService>(): returns shared_ptr through a hidden pointer, cdecl
+extern "C" Local_004530f0_Shared* __cdecl fn_00405fa0(Local_004530f0_Shared* out);
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), void* flag);
+extern "C" void __cdecl fn_00450860();
+extern "C" char g_0096dd70;
+// doGetClassIndex<RunService>()
+extern "C" unsigned __cdecl fn_0044f3c0();
+// shared_count::operator=, thiscall
+extern "C" void __fastcall fn_004025b0(Local_004530f0_Handle* self, int unusedEdx, const Local_004530f0_Handle* other);
+// Instance::setParent, thiscall
+extern "C" void __fastcall fn_0055a8f0(RBX::RunService* self, int unusedEdx, const RBX::ServiceProvider* parent);
+extern "C" void (__cdecl* _invalid_parameter_noinfo)();
+
+template<>
+RBX::RunService* RBX::ServiceProvider::create<RBX::RunService>() const
+{
+    RBX::RunService* result = fn_00452c80(this, 0);
+    if (!result)
+    {
+        Local_004530f0_Shared value;
+        fn_00405fa0(&value);
+        result = value.px;
+        fn_00557330(fn_00450860, &g_0096dd70);
+
+        unsigned index = fn_0044f3c0();
+        if (index >= static_cast<unsigned>(last - first))
+            _invalid_parameter_noinfo();
+
+        Local_004530f0_Shared* slot = &first[index];
+        slot->px = value.px;
+        fn_004025b0(&slot->pn, 0, &value.pn);
+        fn_0055a8f0(result, 0, this);
+    }
+    return result;
+}
+
+template RBX::RunService* RBX::ServiceProvider::create<RBX::RunService>() const;
+```

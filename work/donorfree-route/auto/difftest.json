@@ -1,0 +1,91 @@
+{
+ "prefix": 0,
+ "order_orig": [
+  "00557330",
+  "0044a450",
+  "0044a320",
+  "0044a3d0",
+  "00401a00",
+  "00553f90",
+  "00553910",
+  "00594c90",
+  "00594c10",
+  "00594ce0",
+  "00553f20",
+  "00699b30",
+  "00670740",
+  "00696f30",
+  "00553980",
+  "00671910",
+  "006713b0",
+  "00691d90",
+  "00690030",
+  "00553df0"
+ ],
+ "order_ours": [
+  "00416690",
+  "00569870",
+  "005c0160",
+  "0040ad20",
+  "00570820",
+  "00553f90",
+  "00557330",
+  "0044a450",
+  "0044a320",
+  "0044a3d0",
+  "00553910",
+  "00594c90",
+  "00594c10",
+  "00594ce0",
+  "00553f20",
+  "00699b30",
+  "00670740",
+  "00696f30",
+  "00553980",
+  "006713b0"
+ ],
+ "ret_diff": [
+  {
+   "addr": "0055dee0",
+   "name": "?AddBackslash@?$CPathT@V?$CStringT@DV?$StrTraitATL@DV?$ChTraitsCRT@D@A",
+   "orig": 41,
+   "ours": 5
+  },
+  {
+   "addr": "0055ae20",
+   "name": "?onDescendentAdded@Instance@RBX@@UAEXPAV12@@Z",
+   "orig": 5,
+   "ours": 4
+  },
+  {
+   "addr": "0049d200",
+   "name": "?fire@?$SignalDescImpl@$00$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@",
+   "orig": 5,
+   "ours": 4
+  },
+  {
+   "addr": "0056a160",
+   "name": "?isRobloxSite@Http@RBX@@SA_NPBD@Z",
+   "orig": 4294967040,
+   "ours": 0
+  },
+  {
+   "addr": "00408960",
+   "name": "?CrackUrl@CUrl@ATL@@QAEHPBDK@Z",
+   "orig": 0,
+   "ours": 1
+  },
+  {
+   "addr": "004082b0",
+   "name": "?Parse@CUrl@ATL@@AAEHPBD@Z",
+   "orig": 0,
+   "ours": 1
+  },
+  {
+   "addr": "0052be70",
+   "name": "_png_get_uint_32",
+   "orig": 63999,
+   "ours": 13
+  }
+ ]
+}

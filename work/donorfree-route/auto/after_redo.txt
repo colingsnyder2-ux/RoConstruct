@@ -1,0 +1,21 @@
+== relink with reconverted analogs 12:54
+  0 stubbed addresses with exact analogs (269 known failures skipped)
+  converted 0 / 0; newly active 153
+  0 stubbed addresses with exact analogs (269 known failures skipped)
+  converted 0 / 0; newly active 0
+  exception c0000005 at 004cc458 ?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@Bri+78 (tid 37756, main 37756)
+    stack 004cca3a ?insert@BrickMap@BrickColor@RBX@@AAEXW4Number@23@EEEV?$basic_string@DU?$char_traits@D@std@+ba
+    stack 008b24c8 __ehhandler$?f@S@@QAEXHEEEUString@@@Z+0
+    stack 004ccbdc ??0BrickMap@BrickColor@RBX@@AAE@XZ+fc
+    stack 008a0065 ?LoadSysFonts@CXTAuxData@@QAEHPBD0@Z+25
+    stack 004ccbab ??0BrickMap@BrickColor@RBX@@AAE@XZ+cb
+    stack 008b2532 __ehhandler$??0BrickMap@BrickColor@RBX@@AAE@XZ+0
+    stack 004ce10a ?singleton@BrickMap@BrickColor@RBX@@SAAAV123@XZ+3a
+    stack 008b254e __ehhandler$?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ+0
+  28 of 1963 shared classes have a different subobject layout
+  8 data symbols defined with different sizes by different native objects
+timing: link 0s, qt-link 4s, stub_exact 6s, link 0s, qt-link 3s, stub_exact 1s, probe 2s
+UNKNOWN crash class at 004cc458 ?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@Bri
+== stubhits 12:54
+0 distinct stubs hit (0 with an address) | exception c0000005 at 004cc458 ?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@Br
+== done 12:54

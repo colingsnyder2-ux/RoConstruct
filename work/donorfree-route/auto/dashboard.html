@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="20"><title>Auto recovery</title>
+<style>body{font:14px system-ui;margin:20px;background:#111;color:#ddd}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:4px 8px;vertical-align:top}
+tr.compiled td:nth-child(3){color:#6c6}tr.failed td:nth-child(3){color:#e66}pre{margin:0;white-space:pre-wrap;font-size:12px}a{color:#8af}</style>
+<h2>autorecover.py results (3 targets, 2 compiled)</h2>
+<table><tr><th>addr</th><th>function</th><th>status</th><th>tries</th><th>exact_check / errors</th><th>packet</th></tr><tr class="compiled"><td>0045f7b0</td><td>?setDataModel@CRobloxWnd@@QAEXPAX@Z</td><td>compiled</td><td>2</td><td><pre>AutoRecover_0045f7b0.cpp                 exact 1/2 [(&#x27;0045f7b0&#x27;, &#x27;?setDataModel@CRobloxWnd@@QAEXPAX@Z&#x27;, 20.675944)]</pre></td><td><a href="packet_0045f7b0.md">packet</a></td></tr>
+<tr class="compiled"><td>00555190</td><td>func_00555190</td><td>compiled</td><td>2</td><td><pre>AutoRecover_00555190.cpp                 exact 0/0 []</pre></td><td><a href="packet_00555190.md">packet</a></td></tr>
+<tr class="failed"><td>0040db00</td><td>?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflecti</td><td>failed</td><td>3</td><td><pre>AutoRecover_0040db00.cpp(13) : error C2079: &#x27;event&#x27; uses undefined class &#x27;RBX::PropertyChanged&#x27;
+AutoRecover_0040db00.cpp(13) : error C2078: too many initializers
+AutoRecover_0040db00.cpp(13) : error C2440: &#x27;initializing&#x27; : cannot convert from &#x27;RBX::Instance *const &#x27; to &#x27;int&#x27;
+AutoRecover_0040db00.cpp(16) : error C2664: &#x27;void RBX::Notifier&lt;Class,Event&gt;::raise(Event) throw() const&#x27; : cannot convert parameter 1 from &#x27;int&#x27; to &#x27;RBX::PropertyChanged&#x27;
+AutoRecover_0040db00.cpp(21) : error C2664: &#x27;RBX::Reflection::SignalDescImpl&lt;ArgCount,CallbackSignature&gt;::fire&#x27; : cannot convert parameter 2 from &#x27;RBX::</pre></td><td><a href="packet_0040db00.md">packet</a></td></tr></table>

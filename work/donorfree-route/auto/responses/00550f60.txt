@@ -1,0 +1,91 @@
+
+============================== 22:15:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+
+// INFERRED: layout is {4-byte value, std::string}, consistent with a std::pair<T, std::string> copy constructor
+struct fn_00550f60_Pair {
+    int first;
+    std::string second;
+};
+
+extern "C" fn_00550f60_Pair* __fastcall fn_00550f60(fn_00550f60_Pair* self, int unusedEdx, const fn_00550f60_Pair* other)
+{
+    self->first = other->first;
+    new (&self->second) std::string(other->second);
+    return self;
+}
+```
+============================== 22:16:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+
+// INFERRED: layout is {4-byte value, std::string}, consistent with a std::pair<T, std::string> copy constructor
+struct IntStringPair {
+    int first;
+    std::string second;
+};
+
+extern "C" IntStringPair* __fastcall fn_00550f60(IntStringPair* self, int unusedEdx, const IntStringPair* other)
+{
+    self->first = other->first;
+    new (&self->second) std::string(other->second);
+    return self;
+}
+```
+============================== 22:16:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: layout is {4-byte value, std::string}, consistent with the boost/std pair<int, std::string> copy constructor
+struct IntStringPair {
+    int first;
+    std::string second;
+};
+
+// INFERRED: the original is unoptimized (/Od-style) vendor code with a plain ebp frame
+#pragma optimize("", off)
+
+extern "C" IntStringPair* __fastcall fn_00550f60(IntStringPair* self, int unusedEdx, const IntStringPair* other)
+{
+    self->first = other->first;
+    // INFERRED: explicit constructor call, so no placement-new null check or EH frame is emitted
+    self->second.std::basic_string<char>::basic_string(other->second);
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+I have not compiled this. The explicit constructor call `self->second.std::basic_string<char>::basic_string(other->second)` is an MSVC extension I'm unsure this compiler accepts. I used it because a placement `new` would put back the null check and EH frame that the target lacks.
+
+The `#pragma optimize("", off)` is there to get the target's `push ebp` / `mov ebp, esp` frame and the stored `ecx` local, since the original looks like /Od output rather than /O2.
+============================== 22:16:59 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: layout is {4-byte value, std::string}, consistent with a std::pair<T, std::string> copy constructor
+struct IntStringPair {
+    int first;
+    std::string second;
+};
+
+// The original is an unoptimized (/Od) template instantiation from the vendor code.
+#pragma optimize("", off)
+
+extern "C" IntStringPair* __fastcall fn_00550f60(IntStringPair* self, int unusedEdx, const IntStringPair* other)
+{
+    self->first = other->first;
+    // INFERRED: in-place copy construction of the string member (MSVC explicit constructor call extension)
+    self->second.std::string::basic_string(other->second);
+    return self;
+}
+
+#pragma optimize("", on)
+```

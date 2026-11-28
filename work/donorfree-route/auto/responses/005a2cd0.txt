@@ -1,0 +1,381 @@
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:13 api:claude-sonnet-5-5
+
+============================== 21:11:13 api:claude-sonnet-5-5
+
+============================== 21:11:13 api:claude-opus-5-5
+
+============================== 21:19:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x288; jmp
+// Workspace::`vector deleting destructor'). It exists because a secondary
+// base at offset 648 has a virtual destructor that Workspace overrides.
+// Defining Workspace with that layout and a real destructor makes the
+// compiler emit the thunk. The constructor is only there to force the vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 648 bytes in total (vptr + 644 bytes of data).
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    char pad[644];
+};
+
+// INFERRED: secondary base placed at offset 0x288 (648).
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+    int field;
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+    int extra;
+};
+
+Workspace::Workspace()
+{
+    extra = 0;
+}
+
+Workspace::~Workspace()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:19:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x288; jmp
+// Workspace::`vector deleting destructor'). It exists because a secondary
+// base at offset 648 has a virtual destructor that Workspace overrides.
+// Defining Workspace with that layout and a real destructor makes the
+// compiler emit the thunk. The constructor is only there to force the vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 648 bytes in total (vptr + 644 bytes of data).
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    char pad[644];
+};
+
+// INFERRED: secondary base placed at offset 0x288 (648).
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+    int field;
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+    int extra;
+};
+
+Workspace::Workspace()
+{
+    extra = 0;
+}
+
+Workspace::~Workspace()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:20:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x288; jmp
+// Workspace::`vector deleting destructor'). It exists because a secondary
+// base at offset 648 has a virtual destructor that Workspace overrides.
+// Defining Workspace with that layout and a real destructor makes the
+// compiler emit the thunk. The constructor is only there to force the vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 648 bytes in total (vptr + 644 bytes of data).
+class WorkspacePrimaryBase {
+public:
+    virtual ~WorkspacePrimaryBase() {}
+    char pad[644];
+};
+
+// INFERRED: secondary base placed at offset 0x288 (648).
+class WorkspaceSecondaryBase {
+public:
+    virtual ~WorkspaceSecondaryBase() {}
+    int field;
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+    int extra;
+};
+
+Workspace::Workspace()
+{
+    extra = 0;
+}
+
+Workspace::~Workspace()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:20:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x288; jmp
+// Workspace::`vector deleting destructor'). It exists because a secondary
+// base at offset 648 has a virtual destructor that Workspace overrides.
+// Defining Workspace with that layout and a real destructor makes the
+// compiler emit the thunk. The constructor is only there to force the vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 648 bytes in total (vptr + 644 bytes of data).
+class WorkspacePrimaryBase {
+public:
+    virtual ~WorkspacePrimaryBase() {}
+    char pad[644];
+};
+
+// INFERRED: secondary base placed at offset 0x288 (648).
+class WorkspaceSecondaryBase {
+public:
+    virtual ~WorkspaceSecondaryBase() {}
+    int field;
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+    int extra;
+};
+
+Workspace::Workspace()
+{
+    extra = 0;
+}
+
+Workspace::~Workspace()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:20:39 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed.
+// The target is a compiler-generated adjustor thunk: sub ecx,0x288 followed by
+// a jmp to Workspace::`vector deleting destructor'. The compiler emits it
+// because a secondary base at offset 648 has a virtual destructor that
+// Workspace overrides. Defining Workspace with that layout and a virtual
+// destructor makes the compiler emit the thunk. The constructor is only
+// there to force the vtable to be emitted.
+
+namespace RBX {
+
+// INFERRED: primary base, 648 bytes in total (vptr plus 644 bytes of data).
+class WorkspacePrimaryBase {
+public:
+    virtual ~WorkspacePrimaryBase() {}
+    char pad[644];
+};
+
+// INFERRED: secondary base placed at offset 0x288 (648).
+class WorkspaceSecondaryBase {
+public:
+    virtual ~WorkspaceSecondaryBase() {}
+    int field;
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+    int extra;
+};
+
+Workspace::Workspace()
+{
+    extra = 0;
+}
+
+Workspace::~Workspace()
+{
+}
+
+} // namespace RBX
+```
+============================== 17:49:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 0x288, then jmp to
+// the primary vector deleting destructor). It cannot be written directly in source.
+// MSVC emits it when the class's virtual destructor is defined and the vtable is built.
+// The destructor body below is therefore a placeholder.
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+
+============================== 17:49:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 0x288, then jmp to
+// the primary vector deleting destructor). It cannot be written directly in source.
+// MSVC emits it when the class's virtual destructor is defined and the vtable is built.
+// The destructor body below is therefore a placeholder.
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+
+============================== 17:50:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 0x288, then jmp to
+// the primary vector deleting destructor). It cannot be written directly in source.
+// MSVC emits it when the class's virtual destructor is defined and the vtable is built.
+// The destructor body below is therefore a placeholder.
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+
+============================== 18:12:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: C++ cannot spell a compiler-generated adjustor thunk directly.
+// Reproduced as a this-adjusting tail call to the primary vector deleting destructor at 0x005a3050.
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005a2cd0(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 0x288, unusedEdx, flags);
+}
+```
+
+============================== 18:12:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: C++ cannot spell a compiler-generated adjustor thunk directly.
+// The original is `sub ecx, 0x288; jmp 0x5a3050`, a this-adjusting tail call to the
+// primary vector deleting destructor. The ABI check requires a __cdecl definition,
+// so it is written with plain cdecl signatures and an explicit this-adjust.
+extern "C" void* fn_005a3050(void* self, unsigned int flags);
+
+extern "C" void* fn_005a2cd0(void* self, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 0x288, flags);
+}
+```
+
+============================== 18:13:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: C++ cannot spell a compiler-generated adjustor thunk directly.
+// The original is `sub ecx, 0x288; jmp 0x5a3050`, a this-adjusting tail call to the
+// primary vector deleting destructor. __fastcall passes `this` in ecx, so the adjust
+// is a plain `sub ecx`, and the identical stack argument lets the compiler emit a jmp.
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005a2cd0(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 0x288, unusedEdx, flags);
+}
+```
+
+============================== 18:24:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this target is a compiler-generated adjustor thunk (this -= 0x288, then jmp to
+// Workspace's vector deleting destructor). It cannot be written by hand in C++.
+// The compiler emits it when the virtual destructor of Workspace is defined and the
+// secondary base subobject sits at offset 648. The header path below is a guess.
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+// INFERRED: the real destructor body is unknown and lives elsewhere. Defining it here
+// makes the compiler emit the vector deleting destructor and its adjustor thunks.
+Workspace::~Workspace()
+{
+}
+}
+```
+
+============================== 18:24:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this target is a compiler-generated adjustor thunk (this -= 0x288, then jmp to
+// Workspace's vector deleting destructor). It cannot be written by hand in C++.
+// The compiler emits it when the virtual destructor of Workspace is defined and the
+// secondary base subobject sits at offset 648. The header path below is a guess.
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+// INFERRED: the real destructor body is unknown and lives elsewhere. Defining it here
+// makes the compiler emit the vector deleting destructor and its adjustor thunks.
+Workspace::~Workspace()
+{
+}
+}
+```
+
+============================== 18:24:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this target is a compiler-generated adjustor thunk (this -= 0x288, then jmp to
+// Workspace's vector deleting destructor). It cannot be written by hand in C++.
+// The compiler emits it when the virtual destructor of Workspace is defined and the
+// secondary base subobject sits at offset 648. The header path below is a guess.
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+// INFERRED: the real destructor body is unknown and lives elsewhere. Defining it here
+// makes the compiler emit the vector deleting destructor and its adjustor thunks.
+Workspace::~Workspace()
+{
+}
+}
+```

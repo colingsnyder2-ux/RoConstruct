@@ -1,0 +1,38 @@
+[w-] control
+[w0] drafting
+[w0] draft 1/2 (sonnet)
+[w1] drafting
+[w2] drafting
+[w1] draft 1/2 (sonnet)
+[w2] draft 1/2 (sonnet)
+[w0] compiling draft 1
+[w2] compiling draft 1
+[w2] draft 2/2 (sonnet)
+[w1] compiling draft 1
+[w0] AutoRecover_0045de20.cpp                 exact 2/2 []
+[w0] drafting
+[w0] draft 1/2 (sonnet)
+[w1] AutoRecover_00458610.cpp                 exact 2/2 []
+[w1] drafting
+[w1] draft 1/2 (sonnet)
+[w2] compiling draft 2
+[w2] AutoRecover_0045f730.cpp                 exact 1/1 []
+[w2] drafting
+[w2] draft 1/2 (sonnet)
+[w1] compiling draft 1
+[w0] compiling draft 1
+[w0] draft 2/2 (sonnet)
+[w1] AutoRecover_00554ed0.cpp                 exact 0/1 [('00407160', '??1?$scoped_lock@Vmutex@boost@@@thread@detail@boost@@QAE@XZ', 50.0)]
+[w2] compiling draft 1
+[w2] AutoRecover_005550a0.cpp                 exact 1/1 []
+[w0] compiling draft 2
+[w0] AutoRecover_004690f0.cpp                 exact 1/1 []
+0045de20 func_0045de20 compiled AutoRecover_0045de20.cpp                 exact 2/2 []
+00458610 func_00458610 compiled AutoRecover_00458610.cpp                 exact 2/2 []
+0045f730 func_0045f730 compiled AutoRecover_0045f730.cpp                 exact 1/1 []
+004690f0 func_004690f0 compiled AutoRecover_004690f0.cpp                 exact 1/1 []
+00554ed0 func_00554ed0 compiled AutoRecover_00554ed0.cpp                 exact 0/1 [('00407160', '??1?$scoped_lock@Vmutex@boost@@@thread@detail@boost@@Q
+005550a0 func_005550a0 compiled AutoRecover_005550a0.cpp                 exact 1/1 []
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped

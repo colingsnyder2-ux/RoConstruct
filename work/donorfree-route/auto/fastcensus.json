@@ -1,0 +1,12 @@
+{
+"tested": 233,
+"secs": 49,
+"relaunches": 1,
+"killers": [
+{
+"id": "0xe129",
+"label": "menu 128: Edit/Find and Replace/Replace...",
+"exit": "0xc000041d"
+}
+]
+}

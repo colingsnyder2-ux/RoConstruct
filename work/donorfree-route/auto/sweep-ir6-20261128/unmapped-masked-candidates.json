@@ -1,0 +1,1274 @@
+{
+  "accepted": [
+    {
+      "original_target": "0076e0c0",
+      "expected": "005df470",
+      "actual": "00713ae0",
+      "sites": [
+        "00714470",
+        "007144a0"
+      ],
+      "site_count": 2,
+      "size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "0040df80",
+      "expected": "004124a0",
+      "actual": "007a2fa0",
+      "sites": [
+        "007a2e9c"
+      ],
+      "site_count": 1,
+      "size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "00516a10",
+      "expected": "0048cad0",
+      "actual": "0061c0a0",
+      "sites": [
+        "0061d198"
+      ],
+      "site_count": 1,
+      "size": 112,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "005624b0",
+      "expected": "004de200",
+      "actual": "00640480",
+      "sites": [
+        "0062f35d"
+      ],
+      "site_count": 1,
+      "size": 120,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "00759030",
+      "expected": "005df380",
+      "actual": "006fdae0",
+      "sites": [
+        "007037d5"
+      ],
+      "site_count": 1,
+      "size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "00773700",
+      "expected": "005df690",
+      "actual": "00738560",
+      "sites": [
+        "0074509d"
+      ],
+      "site_count": 1,
+      "size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "00721f40",
+      "expected": "005deb30",
+      "actual": "00759a10",
+      "sites": [
+        "00759dba"
+      ],
+      "site_count": 1,
+      "size": 104,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    },
+    {
+      "original_target": "007567d0",
+      "expected": "005df310",
+      "actual": "006f7000",
+      "sites": [
+        "0070fa48"
+      ],
+      "site_count": 1,
+      "size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true,
+      "notes": []
+    }
+  ],
+  "rejected": [
+    {
+      "original_target": "006f9bd0",
+      "expected": "005dd340",
+      "actual": "0085cb60",
+      "sites": [
+        "0072bf7e",
+        "00716fb5",
+        "00716fc8",
+        "0071704f",
+        "0071705c",
+        "00716c32",
+        "00716c63",
+        "007171eb",
+        "00717262",
+        "007172be",
+        "0071735b",
+        "007173d2",
+        "00717430",
+        "00703773",
+        "00703785",
+        "00703798",
+        "007037aa",
+        "007037bf",
+        "00735b90",
+        "00786fc6",
+        "00787002",
+        "0078703e",
+        "0078707e",
+        "00787207",
+        "007656dc",
+        "00766683",
+        "0076a1e9",
+        "0074c56a",
+        "00750db7",
+        "00750f19",
+        "0074d823",
+        "0074df08",
+        "0074f9b4",
+        "0074fc44",
+        "0074ffee",
+        "00750008",
+        "0075000d",
+        "00750067",
+        "0075006c",
+        "0075009e",
+        "007500ee",
+        "0075010c",
+        "00750128",
+        "00750174",
+        "006ff2a3",
+        "007063ac",
+        "007063dc",
+        "007063f6",
+        "00706440",
+        "00706470",
+        "0070648a",
+        "00706be2",
+        "00707518",
+        "007075a3",
+        "00707f84",
+        "00709723",
+        "007097f4",
+        "007099ea",
+        "00709a35",
+        "00709c8a",
+        "0070ae5f",
+        "0074089a",
+        "0077f606",
+        "0077fb7a",
+        "0077fed3",
+        "0078c527",
+        "0078c6e3",
+        "0078c71f",
+        "00788d48",
+        "006bb27d",
+        "006bc637",
+        "006bb8c4",
+        "0078946d",
+        "0078960b",
+        "0078a343"
+      ],
+      "site_count": 75,
+      "size": 48,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0077bc00",
+      "expected": "005df7f0",
+      "actual": "006c88a0",
+      "sites": [
+        "006d7037",
+        "00754314",
+        "0075443b",
+        "0073ce0f",
+        "006f4c56",
+        "006e9ea2",
+        "006e9fbb",
+        "006ea098",
+        "006ea1ee",
+        "00812dc1",
+        "00812e6f",
+        "00772bb1",
+        "00772c23",
+        "0073d083",
+        "007459b2",
+        "006f18a6",
+        "006f18b5",
+        "006f18e6",
+        "006f18f7",
+        "006f1f10",
+        "006f1f33",
+        "006c8a5c",
+        "00776b35",
+        "007617ec"
+      ],
+      "site_count": 24,
+      "size": 169,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0055af90",
+      "expected": "004d7b00",
+      "actual": "00605bc0",
+      "sites": [
+        "006b4214",
+        "007acc6f",
+        "007b284b",
+        "0063ec28",
+        "006b25da",
+        "006aeca3",
+        "00644785",
+        "007a8a6e",
+        "007aa4b8",
+        "006b46ff",
+        "0065dff1",
+        "006bfda2",
+        "006b7203",
+        "006c70cf"
+      ],
+      "site_count": 14,
+      "size": 57,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0071f260",
+      "expected": "004dedc0",
+      "actual": "00758b60",
+      "sites": [
+        "00758bb3",
+        "00758c30",
+        "00759246",
+        "0075933a",
+        "0075935c",
+        "007594a7",
+        "007595e7",
+        "007596b6",
+        "00759786"
+      ],
+      "site_count": 9,
+      "size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": false,
+      "notes": [
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0057d250",
+      "expected": "004f2e70",
+      "actual": "004f6160",
+      "sites": [
+        "004f61ff",
+        "004f641b",
+        "004f6544",
+        "004f68c3",
+        "004f6aca",
+        "004f6e5f",
+        "004f6f7f",
+        "004f7b0c"
+      ],
+      "site_count": 8,
+      "size": 120,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005c08d0",
+      "expected": "00525dc0",
+      "actual": "0062ea70",
+      "sites": [
+        "00668975",
+        "006689e5",
+        "0062eb15",
+        "0062eb85",
+        "0062ebf5",
+        "0062ec65",
+        "0062ecd5",
+        "007b20e5"
+      ],
+      "site_count": 8,
+      "size": 101,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "00483a00",
+      "expected": "004621f0",
+      "actual": "0062bd20",
+      "sites": [
+        "00613c11",
+        "00613c53",
+        "00613c75",
+        "00613c9a",
+        "00613cbf",
+        "00613fa2"
+      ],
+      "site_count": 6,
+      "size": 5268,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "004bfde0",
+      "expected": "0048ac20",
+      "actual": "0068f9f0",
+      "sites": [
+        "0068fb3e",
+        "0068fb9e",
+        "00690884",
+        "00696c11",
+        "0068fcba",
+        "00690fa5"
+      ],
+      "site_count": 6,
+      "size": 245,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00401810",
+      "expected": "006342a0",
+      "actual": "00635200",
+      "sites": [
+        "006c82d0",
+        "00743dbc",
+        "006f0a99",
+        "0076d0c4",
+        "006e4414",
+        "006d018c"
+      ],
+      "site_count": 6,
+      "size": 36,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "004c0420",
+      "expected": "0048ad20",
+      "actual": "006975c0",
+      "sites": [
+        "00696d87",
+        "00690f8a",
+        "0069353a",
+        "00696ee7",
+        "00698493"
+      ],
+      "site_count": 5,
+      "size": 812,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0054ad70",
+      "expected": "004ca280",
+      "actual": "00604540",
+      "sites": [
+        "00609045",
+        "0060920f",
+        "00609ab2",
+        "00609b16",
+        "0060a67e"
+      ],
+      "site_count": 5,
+      "size": 186,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005b70c0",
+      "expected": "0051fda0",
+      "actual": "006af4c0",
+      "sites": [
+        "006aee66",
+        "006aeea8",
+        "006aeed2",
+        "006aef39"
+      ],
+      "site_count": 4,
+      "size": 193,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "005bc5b0",
+      "expected": "005228e0",
+      "actual": "006ae900",
+      "sites": [
+        "006ae980",
+        "006ae9ef",
+        "006aeae9",
+        "006aeb1a"
+      ],
+      "site_count": 4,
+      "size": 94,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "004739f0",
+      "expected": "00460e70",
+      "actual": "0061f6b0",
+      "sites": [
+        "00623ddd",
+        "0062400e",
+        "006240ab",
+        "00624183"
+      ],
+      "site_count": 4,
+      "size": 736,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "00420a80",
+      "expected": "004211e0",
+      "actual": "006b8910",
+      "sites": [
+        "007a3bd9",
+        "00753ec4",
+        "00754105"
+      ],
+      "site_count": 3,
+      "size": 91,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0048cc00",
+      "expected": "00466570",
+      "actual": "00678f30",
+      "sites": [
+        "00679363",
+        "00679431",
+        "006794ff"
+      ],
+      "site_count": 3,
+      "size": 258,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "004bfd30",
+      "expected": "0048ab70",
+      "actual": "0068f940",
+      "sites": [
+        "00696d44",
+        "00696287",
+        "0069839e"
+      ],
+      "site_count": 3,
+      "size": 161,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00509f30",
+      "expected": "004c02e0",
+      "actual": "007c1af0",
+      "sites": [
+        "007c1ab9",
+        "007c1bf0",
+        "007c1c1e"
+      ],
+      "site_count": 3,
+      "size": 152,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0057d250",
+      "expected": "004f2e70",
+      "actual": "004f7e60",
+      "sites": [
+        "004f7eea",
+        "004f7fca",
+        "004f8121"
+      ],
+      "site_count": 3,
+      "size": 120,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "006d9db0",
+      "expected": "005dc4a0",
+      "actual": "006b9770",
+      "sites": [
+        "006b9cf9",
+        "006b9d09",
+        "006ba780"
+      ],
+      "site_count": 3,
+      "size": 339,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0054d430",
+      "expected": "004cc5b0",
+      "actual": "00604f70",
+      "sites": [
+        "0060908b",
+        "006096bc",
+        "006098f4"
+      ],
+      "site_count": 3,
+      "size": 552,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0040c0d0",
+      "expected": "00410a40",
+      "actual": "005f8c20",
+      "sites": [
+        "00668cea",
+        "00667e43"
+      ],
+      "site_count": 2,
+      "size": 101,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0040be10",
+      "expected": "004107d0",
+      "actual": "005f8bb0",
+      "sites": [
+        "00668cf4",
+        "00667e32"
+      ],
+      "site_count": 2,
+      "size": 101,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0042dfd0",
+      "expected": "0042d780",
+      "actual": "005fac70",
+      "sites": [
+        "007af0b9",
+        "007af29a"
+      ],
+      "site_count": 2,
+      "size": 228,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0056fef0",
+      "expected": "004e7ec0",
+      "actual": "004e8960",
+      "sites": [
+        "004e8b22",
+        "004e8c43"
+      ],
+      "site_count": 2,
+      "size": 90,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "004651c0",
+      "expected": "00457300",
+      "actual": "006adc30",
+      "sites": [
+        "0065e5dc",
+        "0065e573"
+      ],
+      "site_count": 2,
+      "size": 65,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "006c8e20",
+      "expected": "006c8f20",
+      "actual": "00851cc0",
+      "sites": [
+        "00753370",
+        "006ba5af"
+      ],
+      "site_count": 2,
+      "size": 32,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0054d6e0",
+      "expected": "004cc860",
+      "actual": "006051a0",
+      "sites": [
+        "006090ab",
+        "00609177"
+      ],
+      "site_count": 2,
+      "size": 552,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0040c3c0",
+      "expected": "00410cb0",
+      "actual": "005f8c90",
+      "sites": [
+        "00667e54"
+      ],
+      "site_count": 1,
+      "size": 101,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "00475fb0",
+      "expected": "007c0380",
+      "actual": "00625b70",
+      "sites": [
+        "00625ebe"
+      ],
+      "site_count": 1,
+      "size": 373,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "00478a00",
+      "expected": "00461470",
+      "actual": "0060e160",
+      "sites": [
+        "0060fee8"
+      ],
+      "site_count": 1,
+      "size": 460,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005acb00",
+      "expected": "00516ad0",
+      "actual": "00606210",
+      "sites": [
+        "006065cf"
+      ],
+      "site_count": 1,
+      "size": 234,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "004a67c0",
+      "expected": "0047a5a0",
+      "actual": "00600370",
+      "sites": [
+        "0066c13d"
+      ],
+      "site_count": 1,
+      "size": 480,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00509cc0",
+      "expected": "004c01f0",
+      "actual": "007c1880",
+      "sites": [
+        "007c19d7"
+      ],
+      "site_count": 1,
+      "size": 228,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00568460",
+      "expected": "004e12d0",
+      "actual": "0062b860",
+      "sites": [
+        "0062bb33"
+      ],
+      "site_count": 1,
+      "size": 109,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0056fe30",
+      "expected": "004e7e00",
+      "actual": "004e7fc0",
+      "sites": [
+        "004e803e"
+      ],
+      "site_count": 1,
+      "size": 90,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "0056fe30",
+      "expected": "004e7e00",
+      "actual": "004e8900",
+      "sites": [
+        "004e8a95"
+      ],
+      "site_count": 1,
+      "size": 90,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "00585c60",
+      "expected": "004fa470",
+      "actual": "0063d0d0",
+      "sites": [
+        "0063d2a3"
+      ],
+      "site_count": 1,
+      "size": 83,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "006214e0",
+      "expected": "0056af10",
+      "actual": "00662750",
+      "sites": [
+        "006412fe"
+      ],
+      "site_count": 1,
+      "size": 161,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005aba50",
+      "expected": "00404330",
+      "actual": "006c2470",
+      "sites": [
+        "006c214f"
+      ],
+      "site_count": 1,
+      "size": 1330,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0055afd0",
+      "expected": "004d7b40",
+      "actual": "006060d0",
+      "sites": [
+        "006af857"
+      ],
+      "site_count": 1,
+      "size": 143,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005bd600",
+      "expected": "00523480",
+      "actual": "006af7a0",
+      "sites": [
+        "006af94a"
+      ],
+      "site_count": 1,
+      "size": 120,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00448360",
+      "expected": "0043f780",
+      "actual": "00633050",
+      "sites": [
+        "006af97b"
+      ],
+      "site_count": 1,
+      "size": 114,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005b97f0",
+      "expected": "00520fc0",
+      "actual": "006ae790",
+      "sites": [
+        "006aeb86"
+      ],
+      "site_count": 1,
+      "size": 66,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005c2e10",
+      "expected": "00527d60",
+      "actual": "0063eed0",
+      "sites": [
+        "006ada7f"
+      ],
+      "site_count": 1,
+      "size": 120,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005d1d70",
+      "expected": "005332a0",
+      "actual": "006ad1b0",
+      "sites": [
+        "006adaa2"
+      ],
+      "site_count": 1,
+      "size": 91,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "005f2e30",
+      "expected": "0054bae0",
+      "actual": "006353e0",
+      "sites": [
+        "006355a2"
+      ],
+      "site_count": 1,
+      "size": 103,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005a3330",
+      "expected": "00511260",
+      "actual": "006adcd0",
+      "sites": [
+        "007ab428"
+      ],
+      "site_count": 1,
+      "size": 65,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "0061c830",
+      "expected": "004028c0",
+      "actual": "0065ef20",
+      "sites": [
+        "0065f4ee"
+      ],
+      "site_count": 1,
+      "size": 142,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    },
+    {
+      "original_target": "00415ff0",
+      "expected": "004181b0",
+      "actual": "00662280",
+      "sites": [
+        "005697dd"
+      ],
+      "site_count": 1,
+      "size": 136,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00416080",
+      "expected": "00418240",
+      "actual": "00662310",
+      "sites": [
+        "00569814"
+      ],
+      "site_count": 1,
+      "size": 136,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ed6c0",
+      "expected": "00546c90",
+      "actual": "00657b50",
+      "sites": [
+        "008bbf9b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005eda40",
+      "expected": "00547010",
+      "actual": "00657c00",
+      "sites": [
+        "008bbfcb"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005edde0",
+      "expected": "00547310",
+      "actual": "00657d50",
+      "sites": [
+        "008bc05b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005edf00",
+      "expected": "00547430",
+      "actual": "00657e00",
+      "sites": [
+        "008bc08b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ee120",
+      "expected": "005475b0",
+      "actual": "00657f50",
+      "sites": [
+        "008bc11b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ee260",
+      "expected": "005476f0",
+      "actual": "00658000",
+      "sites": [
+        "008bc14b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ee4a0",
+      "expected": "00547890",
+      "actual": "00658150",
+      "sites": [
+        "008bc1db"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ee650",
+      "expected": "00547a40",
+      "actual": "00658200",
+      "sites": [
+        "008bc20b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ee7a0",
+      "expected": "00547af0",
+      "actual": "00658350",
+      "sites": [
+        "008bc29b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005ee8c0",
+      "expected": "00547c10",
+      "actual": "00658400",
+      "sites": [
+        "008bc2cb"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005eea70",
+      "expected": "00547d20",
+      "actual": "00658550",
+      "sites": [
+        "008bc35b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "005eeb20",
+      "expected": "00547dd0",
+      "actual": "00658600",
+      "sites": [
+        "008bc38b"
+      ],
+      "site_count": 1,
+      "size": 163,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": true,
+      "notes": [
+        "relative transfer targets differ"
+      ]
+    },
+    {
+      "original_target": "00401a00",
+      "expected": "00408680",
+      "actual": "007af390",
+      "sites": [
+        "008db59d"
+      ],
+      "site_count": 1,
+      "size": 101,
+      "relative_targets_equal": false,
+      "absolute_targets_equal": false,
+      "notes": [
+        "relative transfer targets differ",
+        "absolute memory targets differ"
+      ]
+    }
+  ]
+}

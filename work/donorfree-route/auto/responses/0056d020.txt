@@ -1,0 +1,303 @@
+
+============================== 14:57:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+namespace RBX {
+namespace Reflection {
+
+// INFERRED: minimal local stand-in for Reflection::Type (size 16 taken from the analog).
+class Type
+{
+protected:
+    unsigned char data[16];
+    Type(const char* name, const std::type_info& ti);
+public:
+    ~Type();
+};
+
+}
+}
+
+namespace {
+
+// INFERRED: helper deriving from Type so the protected constructor is reachable.
+struct TupleType : RBX::Reflection::Type
+{
+    TupleType()
+        : RBX::Reflection::Type("Tuple",
+            *reinterpret_cast<const std::type_info*>(0x00946340))
+    {
+    }
+};
+
+}
+
+// INFERRED: function-local static singleton returning the Tuple type object.
+extern "C" const void* fn_0056d020()
+{
+    static TupleType instance;
+    return &instance;
+}
+```
+============================== 14:57:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: unknown global at 0x00946340, treated as a type_info object.
+extern "C" char g_00946340;
+
+namespace RBX {
+namespace Reflection {
+
+// INFERRED: minimal local stand-in for Reflection::Type (size 16 taken from the analog).
+class Type
+{
+protected:
+    unsigned char data[16];
+    Type(const char* name, const std::type_info& ti);
+public:
+    ~Type();
+};
+
+}
+}
+
+namespace {
+
+// INFERRED: helper deriving from Type so the protected constructor is reachable.
+struct TupleType : RBX::Reflection::Type
+{
+    TupleType()
+        : RBX::Reflection::Type("Tuple",
+            reinterpret_cast<const std::type_info&>(g_00946340))
+    {
+    }
+};
+
+}
+
+// INFERRED: function-local static singleton returning the Tuple type object.
+extern "C" const void* fn_0056d020()
+{
+    static TupleType instance;
+    return &instance;
+}
+```
+============================== 17:47:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: local stand-in for RBX::Reflection::Type (protected ctor at 0x0056bd90, thiscall).
+extern "C" void* __fastcall fn_0056bd90(void* self, int unusedEdx, const char* name, const std::type_info& ti);
+
+// INFERRED: the type that Tuple's type_info describes is unknown here, so a placeholder is used.
+struct Local_0056d020_Tag {};
+
+struct Local_0056d020
+{
+    unsigned char data[16];
+    Local_0056d020(const char* name, const std::type_info& ti)
+    {
+        fn_0056bd90(this, 0, name, ti);
+    }
+    ~Local_0056d020();
+};
+
+extern "C" const Local_0056d020& fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", typeid(Local_0056d020_Tag));
+    return instance;
+}
+```
+
+============================== 17:48:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: local stand-in for RBX::Reflection::Type (protected ctor at 0x0056bd90, thiscall).
+extern "C" void* __fastcall fn_0056bd90(void* self, int unusedEdx, const char* name, const std::type_info& ti);
+
+// INFERRED: the type that Tuple's type_info describes is unknown here, so a placeholder is used.
+struct Local_0056d020_Tag {};
+
+struct Local_0056d020
+{
+    unsigned char data[16];
+    inline Local_0056d020(const char* name, const std::type_info& ti)
+    {
+        fn_0056bd90(this, 0, name, ti);
+    }
+    ~Local_0056d020();
+};
+
+extern "C" const Local_0056d020& fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", typeid(Local_0056d020_Tag));
+    return instance;
+}
+```
+
+============================== 17:48:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: local stand-in for RBX::Reflection::Type (protected ctor at 0x0056bd90, thiscall).
+// INFERRED: the ctor is declared as a member so the call is a true thiscall with no extra edx setup.
+struct Local_0056d020
+{
+    unsigned char data[16];
+    Local_0056d020(const char* name, const std::type_info& ti);
+    ~Local_0056d020();
+};
+
+// INFERRED: type_info object at 0x00946340 (the Tuple type's RTTI descriptor).
+extern "C" const std::type_info g_00946340;
+
+extern "C" const Local_0056d020& fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", g_00946340);
+    return instance;
+}
+```
+
+============================== 18:11:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Local stand-in for RBX::Reflection::Type, since its header is not shown.
+// The real constructor is 0x0056bd90 (thiscall, so __fastcall with a dummy edx).
+extern "C" void __fastcall fn_0056bd90(void* self, int unusedEdx, const char* name, const void* typeInfo);
+
+// INFERRED: type_info object at 0x946340.
+extern "C" char g_00946340[];
+
+struct Local_0056d020
+{
+    unsigned char data[16];
+    Local_0056d020(const char* name, const void* ti)
+    {
+        fn_0056bd90(this, 0, name, ti);
+    }
+    ~Local_0056d020();
+};
+
+extern "C" const Local_0056d020* fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", g_00946340);
+    return &instance;
+}
+```
+
+============================== 18:11:56 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Local stand-in for RBX::Reflection::Type, since its header is not shown.
+// The real constructor is 0x0056bd90 (thiscall, so __fastcall with a dummy edx).
+extern "C" void __fastcall fn_0056bd90(void* self, int unusedEdx, const char* name, const void* typeInfo);
+
+// INFERRED: type_info object at 0x946340.
+extern "C" char g_00946340[];
+
+struct Local_0056d020
+{
+    unsigned char data[16];
+    __forceinline Local_0056d020(const char* name, const void* ti)
+    {
+        fn_0056bd90(this, 0, name, ti);
+    }
+    ~Local_0056d020();
+};
+
+extern "C" const Local_0056d020* fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", g_00946340);
+    return &instance;
+}
+```
+
+============================== 18:12:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Local stand-in for RBX::Reflection::Type (real ctor at 0x0056bd90, thiscall).
+// Declared as an out-of-line member ctor so the call is a plain thiscall (no edx setup),
+// as in the byte-exact analog. The dtor is the one atexit registers via 0x7fd2e0.
+struct Local_0056d020
+{
+    unsigned char data[16];
+    Local_0056d020(const char* name, const void* typeInfo);
+    ~Local_0056d020();
+};
+
+// INFERRED: type_info object at 0x946340.
+extern "C" char g_00946340[];
+
+extern "C" const Local_0056d020* fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", g_00946340);
+    return &instance;
+}
+```
+
+============================== 18:23:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Reflection::Type::Type(const char*, const type_info&) is declared as an
+// extern because the native headers weren't shown; it is __thiscall, so it uses
+// the __fastcall convention here.
+extern "C" void __fastcall fn_0056bd90(void* self, int unusedEdx, const char* name, const void* typeInfo);
+// INFERRED: Destructor routine registered through atexit (0x7fd2e0).
+extern "C" void __fastcall fn_007fd2e0(void* self, int unusedEdx);
+// INFERRED: type_info object at 0x946340 for the Tuple type.
+extern "C" const char g_00946340[];
+
+struct Local_0056d020
+{
+    unsigned char data[16];
+    Local_0056d020()
+    {
+        fn_0056bd90(this, 0, "Tuple", g_00946340);
+    }
+    ~Local_0056d020()
+    {
+        fn_007fd2e0(this, 0);
+    }
+};
+
+extern "C" Local_0056d020* fn_0056d020()
+{
+    static Local_0056d020 instance;
+    return &instance;
+}
+```
+
+============================== 18:23:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: type_info object at 0x946340 for the Tuple type.
+extern "C" const char g_00946340[];
+
+// INFERRED: file-local stand-in for RBX::Reflection::Type; ctor (0x56bd90) and dtor
+// (reached through the atexit stub at 0x7fd2e0) are external.
+struct Local_0056d020
+{
+    unsigned char data[16];
+    Local_0056d020(const char* name, const void* typeInfo);
+    ~Local_0056d020();
+};
+
+extern "C" const Local_0056d020* fn_0056d020()
+{
+    static Local_0056d020 instance("Tuple", g_00946340);
+    return &instance;
+}
+```

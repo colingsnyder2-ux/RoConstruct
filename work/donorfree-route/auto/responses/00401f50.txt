@@ -1,0 +1,139 @@
+
+============================== 10:23:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local declaration of ATL::CRegParser so the real mangled
+// name ?ChToByte@CRegParser@ATL@@KAED@Z (protected static, char arg, BYTE ret)
+// is produced without pulling in the ATL headers.
+namespace ATL {
+
+class CRegParser {
+protected:
+    static unsigned char ChToByte(const char ch);
+};
+
+unsigned char CRegParser::ChToByte(const char ch)
+{
+    switch (ch) {
+    case '0': case '1': case '2': case '3': case '4':
+    case '5': case '6': case '7': case '8': case '9':
+        return (unsigned char)(ch - '0');
+    case 'A': case 'B': case 'C':
+    case 'D': case 'E': case 'F':
+        return (unsigned char)(ch - 'A' + 10);
+    case 'a': case 'b': case 'c':
+    case 'd': case 'e': case 'f':
+        return (unsigned char)(ch - 'a' + 10);
+    default:
+        // ATLASSERT(FALSE) compiled out in release
+        return 0;
+    }
+}
+
+} // namespace ATL
+```
+============================== 10:23:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local declaration of ATL::CRegParser so the vendor symbol
+// ?ChToByte@CRegParser@ATL@@KAED@Z (static, char arg, BYTE return) is produced
+// without pulling in the ATL headers. The access is public here only so the
+// fn_ wrapper below can call it. Protected and public statics mangle differently
+// ('K' vs 'S'), so the protected spelling is kept for the real symbol and a
+// friend gives the wrapper access.
+extern "C" unsigned char fn_00401f50(char ch);
+
+namespace ATL {
+
+class CRegParser {
+protected:
+    static unsigned char ChToByte(const char ch);
+    friend unsigned char ::fn_00401f50(char ch);
+};
+
+unsigned char CRegParser::ChToByte(const char ch)
+{
+    switch (ch) {
+    case '0': case '1': case '2': case '3': case '4':
+    case '5': case '6': case '7': case '8': case '9':
+        return (unsigned char)(ch - '0');
+    case 'A': case 'B': case 'C':
+    case 'D': case 'E': case 'F':
+        return (unsigned char)(10 + (ch - 'A'));
+    case 'a': case 'b': case 'c':
+    case 'd': case 'e': case 'f':
+        return (unsigned char)(10 + (ch - 'a'));
+    default:
+        // ATLASSERT(FALSE) compiled out in release
+        return 0;
+    }
+}
+
+} // namespace ATL
+
+// INFERRED: C-linkage alias under the fixed fn_<address> naming convention.
+extern "C" unsigned char fn_00401f50(char ch)
+{
+    return ATL::CRegParser::ChToByte(ch);
+}
+```
+============================== 10:24:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local declaration of ATL::CRegParser so the vendor symbol
+// ?ChToByte@CRegParser@ATL@@KAED@Z (protected static, char arg, BYTE return)
+// is produced without pulling in the ATL headers.
+namespace ATL {
+
+class CRegParser {
+protected:
+    static unsigned char ChToByte(const char ch);
+};
+
+unsigned char CRegParser::ChToByte(const char ch)
+{
+    switch (ch) {
+    case '0': case '1': case '2': case '3': case '4':
+    case '5': case '6': case '7': case '8': case '9':
+        return (unsigned char)(ch - '0');
+    case 'A': case 'B': case 'C':
+    case 'D': case 'E': case 'F':
+        return (unsigned char)(10 + (ch - 'A'));
+    case 'a': case 'b': case 'c':
+    case 'd': case 'e': case 'f':
+        return (unsigned char)(10 + (ch - 'a'));
+    default:
+        // ATLASSERT(FALSE) compiled out in release
+        return 0;
+    }
+}
+
+} // namespace ATL
+```
+============================== 10:24:08 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: body of ATL::CRegParser::ChToByte (atl-8.0 atl.cpp), emitted
+// directly under the fixed fn_<address> C-linkage name.
+extern "C" unsigned char fn_00401f50(const char ch)
+{
+    switch (ch) {
+    case '0': case '1': case '2': case '3': case '4':
+    case '5': case '6': case '7': case '8': case '9':
+        return (unsigned char)(ch - '0');
+    case 'A': case 'B': case 'C':
+    case 'D': case 'E': case 'F':
+        return (unsigned char)(10 + (ch - 'A'));
+    case 'a': case 'b': case 'c':
+    case 'd': case 'e': case 'f':
+        return (unsigned char)(10 + (ch - 'a'));
+    default:
+        // ATLASSERT(FALSE) compiled out in release
+        return 0;
+    }
+}
+```

@@ -1,0 +1,82 @@
+
+============================== 18:03:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /GF /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: unnamed target, class unknown; declared per fixed convention.
+struct Local_0059eca0 {
+    char pad[0x104];
+    void* field_104;
+};
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" float __fastcall fn_0059eca0(Local_0059eca0* self, int unusedEdx)
+{
+    void* p = self->field_104;
+    if (p) {
+        // INFERRED: type descriptor addresses taken from the disassembly
+        void* r = __RTDynamicCast(p, 0, (void*)0x92907c, (void*)0x92dd50, 0);
+        if (r) {
+            float a = *(float*)((char*)r + 0x1e8);
+            float b = *(float*)((char*)r + 0x328);
+            return 1.0f - (1.0f - a) * b;
+        }
+    }
+    return 0.0f;
+}
+```
+
+============================== 18:03:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0092907c[];   // INFERRED: unnamed global at 0x0092907c in the original
+extern "C" char g_0092dd50[];   // INFERRED: unnamed global at 0x0092dd50 in the original
+// INFERRED: unnamed target, class unknown; declared per fixed convention.
+struct Local_0059eca0 {
+    char pad[0x104];
+    void* field_104;
+};
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+// INFERRED: returns double so the x87 result stays in st0 without a float rounding store
+extern "C" double __fastcall fn_0059eca0(Local_0059eca0* self, int unusedEdx)
+{
+    void* p = self->field_104;
+    if (p) {
+        void* r = __RTDynamicCast(p, 0, (void*)g_0092907c, (void*)g_0092dd50, 0);
+        if (r) {
+            return 1.0f - (1.0f - *(float*)((char*)r + 0x1e8)) * *(float*)((char*)r + 0x328);
+        }
+    }
+    return 0.0;
+}
+```
+
+============================== 18:04:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0092907c[];   // INFERRED: unnamed global at 0x0092907c in the original
+extern "C" char g_0092dd50[];   // INFERRED: unnamed global at 0x0092dd50 in the original
+// INFERRED: unnamed target, class unknown; declared per fixed convention.
+struct Local_0059eca0 {
+    char pad[0x104];
+    void* field_104;
+};
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" float __fastcall fn_0059eca0(Local_0059eca0* self, int unusedEdx)
+{
+    void* p = self->field_104;
+    if (p) {
+        void* r = __RTDynamicCast(p, 0, (void*)g_0092907c, (void*)g_0092dd50, 0);
+        if (r) {
+            float a = *(float*)((char*)r + 0x1e8);
+            float b = *(float*)((char*)r + 0x328);
+            return 1.0f - (1.0f - a) * b;
+        }
+    }
+    return 0.0f;
+}
+```

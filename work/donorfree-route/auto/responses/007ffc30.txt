@@ -1,0 +1,79 @@
+
+============================== 16:59:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native headers available for BoundProp/Descriptor. Layout is taken
+// from the disassembly: the object is at 0x97b414, and the owned pointer at +0x18
+// (0x97b42c) is freed. The base vtable is then stored at +0.
+struct DescriptorBase {
+    virtual ~DescriptorBase() {}
+    int pad[5];
+};
+
+struct BoundPropTextureId : DescriptorBase {
+    void* owned; // INFERRED: freed by operator delete in the dtor
+    ~BoundPropTextureId() { delete owned; }
+};
+
+BoundPropTextureId prop_SkyRt;
+
+// dynamic atexit destructor for Sky::prop_SkyRt
+extern "C" void fn_007ffc30(void)
+{
+    prop_SkyRt.~BoundPropTextureId();
+}
+```
+
+I couldn't compile or diff this, so it is untested. The vtable address 0x80b730 comes from my own base class, not the real one. The function name is the `fn_` convention, not the mangled atexit-destructor name.
+
+============================== 16:59:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: BoundProp<TextureId,1> layout from disassembly: object at 0x97b414,
+// owned pointer at +0x18, vtable pointer at +0 reset to base descriptor vtable (0x80b730).
+extern "C" char g_vtbl_0080b730[];
+
+struct BoundPropTextureIdLayout {
+    void* vtbl;
+    int pad[5];
+    char* owned;
+};
+
+BoundPropTextureIdLayout prop_SkyRt;
+
+// dynamic atexit destructor for Sky::prop_SkyRt
+extern "C" void fn_007ffc30(void)
+{
+    delete prop_SkyRt.owned;
+    prop_SkyRt.vtbl = g_vtbl_0080b730;
+}
+```
+
+============================== 17:00:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: BoundProp<TextureId,1> layout from disassembly: object at 0x97b414,
+// owned pointer at +0x18, vtable pointer at +0 reset to base descriptor vtable (0x80b730).
+// INFERRED: owned type has an empty non-trivial dtor, so delete keeps its null check.
+extern "C" char g_vtbl_0080b730[];
+
+struct OwnedValue {
+    int v;
+    ~OwnedValue() {}
+};
+
+struct BoundPropTextureIdLayout {
+    void* vtbl;
+    int pad[5];
+    OwnedValue* owned;
+};
+
+BoundPropTextureIdLayout prop_SkyRt;
+
+// dynamic atexit destructor for Sky::prop_SkyRt
+extern "C" void fn_007ffc30(void)
+{
+    delete prop_SkyRt.owned;
+    prop_SkyRt.vtbl = g_vtbl_0080b730;
+}
+```

@@ -1,0 +1,23 @@
+
+============================== 16:22:01 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: This is a compiler-generated cleanup funclet.
+// The supplied analog is empty, and the parent function and destructor are
+// unidentified. Standalone C++ cannot reproduce its inherited EBP-relative
+// access without the parent function or prohibited assembly.
+```
+============================== 16:22:25 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Target is an exception-unwind funclet using its parent’s EBP frame.
+// The parent function and array element destructor are unidentified.
+// Standalone C++ cannot reproduce this funclet without that context.
+```
+============================== 16:22:51 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: This is an exception-unwind funclet that accesses its parent's EBP frame.
+// The supplied analog is empty, so the parent function and destructor are unknown.
+// A standalone C++ definition cannot reproduce this funclet from the supplied evidence.
+```

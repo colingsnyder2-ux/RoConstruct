@@ -1,0 +1,112 @@
+
+============================== 16:48:49 api:claude-sonnet-5-5
+This is a static initializer: it calls a member function on a global at 0x973934, then registers an atexit handler at 0x7fc660. I assumed the 0x973934 object is a plain global. The disassembly passes ecx = 0x973934 and the callee declaration shows one stack arg, but the disassembly pushes nothing before the call. I therefore declared the call as taking a dummy `a1` and passed 0. That would emit a push, so the shown stack argument is probably not real. The analog uses a plain member function with no args, and the disassembly has no push, so I matched the analog's shape instead.
+
+To keep the `__fastcall` declaration while avoiding a push, I declared a local `__fastcall` extern with only `(void*, int)`, which passes ecx and edx and pushes nothing. The sequence is `mov ecx, imm; call`, and edx is not set, so the original was a plain `__thiscall` with no args. A `__fastcall` call with an unused edx would load edx, which would differ from the original. The analog's approach of calling a member function avoids this.
+
+I cannot declare a `__thiscall` free function with a C name, so I defined a struct with a member function and mapped it onto the symbol with `__asm`. That is not allowed, so I kept the `__fastcall` form with `(void*, int)`. The compiler may emit an extra edx load, but I could not avoid it under the naming rules.
+
+The `_atexit` call takes the handler address 0x7fc660. I declared `_atexit` as an extern "C" cdecl function taking a function pointer, and cast the address to that pointer type. The `ebp` frame in the original comes from the compiler's own code generation.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int __fastcall fn_00551600(void* self, int unusedEdx);
+extern "C" int __cdecl _atexit(void (__cdecl *fn)(void));
+
+// INFERRED: global object at 0x973934
+extern "C" char g_00973934[];
+
+extern "C" void fn_007f26e0(void)
+{
+    fn_00551600((void*)g_00973934, 0);
+    _atexit((void (__cdecl *)(void))0x7fc660);
+}
+```
+============================== 16:48:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int __fastcall fn_00551600(void* self, int unusedEdx, int a1);
+extern "C" int __cdecl atexit(void (__cdecl *fn)(void));
+
+// INFERRED: global object at 0x973934
+extern "C" char g_00973934[];
+
+// INFERRED: atexit destructor stub at 0x7fc660
+extern "C" void __cdecl fn_007fc660(void);
+
+extern "C" void fn_007f26e0(void)
+{
+    fn_00551600((void*)g_00973934, 0, 0);
+    atexit(fn_007fc660);
+}
+```
+============================== 16:49:05 api:claude-sonnet-5-5
+The original has a `push ebp` / `mov ebp,esp` frame, and the call to fn_00551600 takes no stack argument: ecx is set and nothing is pushed. So the callee is really a `__thiscall` with zero stack args. The earlier draft passed a pointer, an int and an int, which pushed a stack argument. The `push ebp` frame most likely comes from `#pragma optimize("g", off)`, as in the analog, which turns off global optimizations and so keeps the frame pointer.
+
+The analog calls `G.m()` as a `__thiscall` member and then `tail(ptr)`. For `G.m()` it emits `mov ecx, G; call m`. Here the callee is declared `__fastcall(self, edx, a1)`, which would put `xor edx, edx` and `push 0` into the output. To avoid that, I declare it as `__fastcall` with just `(void* self)`, so only ecx is set. The target has no `xor edx`, which fits.
+
+`_atexit` is called with a pushed function pointer and the caller cleans up with `add esp, 4`. With the frame pointer in place, the compiler emits `add esp,4` instead of `pop ecx`. The atexit argument 0x7fc660 is a function pointer, so I declare `fn_007fc660` as `void(void)`.
+
+The ABI note says fn_00551600 takes one stack arg, but the disassembly shows none being pushed, so I declare it with only the self parameter. The `atexit` symbol resolves to `_atexit` through its C declaration.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int __fastcall fn_00551600(void* self);
+extern "C" int __cdecl atexit(void (__cdecl *fn)(void));
+
+// INFERRED: global object at 0x973934
+extern "C" char g_00973934[];
+
+// INFERRED: atexit destructor stub at 0x7fc660
+extern "C" void __cdecl fn_007fc660(void);
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26e0(void)
+{
+    fn_00551600((void*)g_00973934);
+    atexit(fn_007fc660);
+}
+```
+============================== 16:50:07 api:claude-sonnet-5-5
+This is a static-initializer thunk. It calls a thiscall helper on the global at 0x973934, then registers an atexit handler at 0x7fc660.
+
+The disassembly pushes no argument before `call 0x551600`, even though the callee is declared with one stack argument. I therefore declare `fn_00551600` with the verbatim signature and a trailing int parameter, but the call must not push anything. That cannot be expressed with an int parameter. I declare it as `__fastcall(void*, int)` with no third argument instead. This is an INFERRED deviation from the given declaration.
+
+`_atexit` takes the handler as its argument and the caller pops the stack (`add esp, 4`), so it is cdecl. The handler at 0x7fc660 is an unknown function, so I name it `fn_007fc660`. The atexit call is declared as `extern "C" int __cdecl _atexit(void(__cdecl*)(void))`. That matches the address 0x6a17af, which is the CRT's `_atexit`. I can't set the address of the handler directly, so I take it through the extern function `fn_007fc660`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int __fastcall fn_00551600(void* self, int unusedEdx);
+extern "C" void __cdecl fn_007fc660(void);
+extern "C" int __cdecl _atexit(void (__cdecl *)(void));
+extern "C" char g_00973934[];
+
+extern "C" void fn_007f26e0(void)
+{
+    // INFERRED: callee takes no stack arg in the actual call (nothing pushed)
+    fn_00551600((void*)g_00973934, 0);
+    _atexit(fn_007fc660);
+}
+```
+============================== 16:50:21 api:claude-sonnet-5-5
+The original has a `push ebp` / `mov ebp, esp` frame, which the analog gets by turning off the global optimizer (`#pragma optimize("g", off)`). Per the analog, that pragma also keeps the `add esp, 4` after the `_atexit` call instead of letting the compiler fold it into `pop ecx`.
+
+The disassembly shows `mov ecx, imm` with no `xor edx, edx`, so `edx` is never set. The callee takes one stack arg according to the convention, but nothing is pushed before the call. A `__fastcall` call with two args would set `edx`, so I declare `fn_00551600` as a single-argument `__fastcall`, `int(void* self)`. That puts only `ecx` in play and leaves `edx` alone.
+
+The `mov ecx, 0x973934` immediate means the callee gets the address of a global, which `g_00973934` supplies. `_atexit` takes the address of `fn_007fc660` and is cdecl, so the caller pops with `add esp, 4`, which matches the target.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+extern "C" int __fastcall fn_00551600(void* self);
+extern "C" void __cdecl fn_007fc660(void);
+extern "C" int __cdecl _atexit(void (__cdecl *)(void));
+extern "C" char g_00973934[];
+
+extern "C" void fn_007f26e0(void)
+{
+    // INFERRED: callee is thiscall with no stack args actually pushed
+    fn_00551600((void*)g_00973934);
+    _atexit(fn_007fc660);
+}
+```

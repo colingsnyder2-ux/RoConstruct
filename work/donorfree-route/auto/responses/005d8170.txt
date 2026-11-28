@@ -1,0 +1,121 @@
+
+============================== 17:31:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Vendor getset<> helper (PropDescriptor<FlagStand,BrickColor>): builds a GetSet object, returns it via auto_ptr.
+extern "C" void* fn_006a0920(int size);
+extern "C" char g_0083d308[]; // INFERRED: GetSet vtable at 0x83d308
+
+struct Local_005d8170 {
+    void* vtable;
+    int pad4; // INFERRED: untouched by this code
+    int a, b, c;
+    int pad14; // INFERRED: untouched by this code
+    int d, e, f;
+    int pad24; // INFERRED: size 0x28 requires it
+};
+
+extern "C" void** fn_005d8170(void** ret, int a, int b, int c, int d, int e, int f)
+{
+    Local_005d8170* tmp = 0;
+    Local_005d8170* p = (Local_005d8170*)fn_006a0920(sizeof(Local_005d8170));
+    if (p) {
+        p->vtable = g_0083d308;
+        p->a = a;
+        p->b = b;
+        p->c = c;
+        p->d = d;
+        p->e = e;
+        p->f = f;
+        tmp = p;
+    }
+    *ret = tmp;
+    return ret;
+}
+```
+
+============================== 17:32:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdarg.h>
+
+// Vendor getset<> helper (PropDescriptor<FlagStand,BrickColor>): builds a GetSet object, returns it via auto_ptr.
+// INFERRED: caller-cleaned (ret 0) with no register args used, so the stack args are read through va_list.
+extern "C" int fn_006a0920(int a1, int a2);
+extern "C" char g_0083d308[]; // INFERRED: GetSet vtable at 0x83d308
+
+struct Local_005d8170 {
+    void* vtable;
+    int pad4; // INFERRED: untouched by this code
+    int a, b, c;
+    int pad14; // INFERRED: untouched by this code
+    int d, e;
+    int f;
+    int pad24; // INFERRED: size 0x28 requires it
+};
+
+extern "C" void** fn_005d8170(void** ret, ...)
+{
+    va_list ap;
+    va_start(ap, ret);
+    Local_005d8170* tmp = 0;
+    Local_005d8170* p = (Local_005d8170*)fn_006a0920(sizeof(Local_005d8170), 0);
+    if (p) {
+        p->vtable = g_0083d308;
+        p->a = va_arg(ap, int);
+        p->b = va_arg(ap, int);
+        p->c = va_arg(ap, int);
+        p->d = va_arg(ap, int);
+        p->e = va_arg(ap, int);
+        p->f = va_arg(ap, int);
+        tmp = p;
+    }
+    *ret = tmp;
+    va_end(ap);
+    return ret;
+}
+```
+
+============================== 17:32:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdarg.h>
+
+// Vendor getset<> helper (PropDescriptor<FlagStand,BrickColor>): builds a GetSet object, returns it via auto_ptr.
+// INFERRED: original is cdecl (ret 0) taking the out-pointer plus 6 dwords on the stack.
+// A variadic function drops __fastcall, so the named params stay on the stack:
+// self = out pointer, unusedEdx = first stack dword (stored at +8), rest via va_list.
+extern "C" int fn_006a0920(int a1, int a2);
+extern "C" char g_0083d308[]; // INFERRED: GetSet vtable at 0x83d308
+
+struct Local_005d8170 {
+    void* vtable;
+    int pad4; // INFERRED: untouched by this code
+    int a, b, c;
+    int pad14; // INFERRED: untouched by this code
+    int d, e;
+    int f;
+    int pad24; // INFERRED: size 0x28 requires it
+};
+
+extern "C" void** __fastcall fn_005d8170(void** self, int unusedEdx, ...)
+{
+    va_list ap;
+    va_start(ap, unusedEdx);
+    Local_005d8170* tmp = 0;
+    Local_005d8170* p = (Local_005d8170*)fn_006a0920(sizeof(Local_005d8170), 0);
+    if (p) {
+        p->vtable = g_0083d308;
+        p->a = unusedEdx;
+        p->b = va_arg(ap, int);
+        p->c = va_arg(ap, int);
+        p->d = va_arg(ap, int);
+        p->e = va_arg(ap, int);
+        p->f = va_arg(ap, int);
+        tmp = p;
+    }
+    *self = tmp;
+    va_end(ap);
+    return self;
+}
+```

@@ -1,0 +1,5814 @@
+{
+"aliases_override.txt": [
+[
+"func_0048fb50=??0?$FactoryProduct@VPants@RBX@@VClothing@2@$1?sPants@2@3QBDB@RBX@@IAE@XZ",
+[
+"sub ecx, 0xc4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_005a19e0=?roc_invoke_005a19e0@@YAXPAPAX@Z",
+[
+"mov eax, dword ptr [esp + 4]",
+"mov ecx, dword ptr [eax + 4]",
+"mov dword ptr [esp + 4], ecx",
+"mov edx, dword ptr [eax]"
+],
+[
+"mov eax, dword ptr [esp + 4]",
+"mov ecx, dword ptr [eax + 4]",
+"mov edx, dword ptr [eax]",
+"mov dword ptr [esp + 4], ecx"
+]
+],
+[
+"func_005cf250=??0?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@IAE@XZ",
+[
+"sub ecx, 0x24",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_005cf260=??0?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@IAE@XZ",
+[
+"sub ecx, 0x84",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_005cf270=??0?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@IAE@XZ",
+[
+"sub ecx, 0xa4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_0060a820=??0?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@IAE@XZ",
+[
+"sub ecx, 0xc4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_0060a830=??0?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@IAE@XZ",
+[
+"sub ecx, 0x84",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_006a1e85=??_U@YAPAXIABUnothrow_t@std@@@Z",
+[
+"mov edi, edi",
+"push ebp",
+"mov ebp, esp",
+"pop ebp"
+],
+[
+"mov edi, edi",
+"push ebp",
+"mov ebp, esp",
+"pop ebp"
+]
+],
+[
+"func_006448f0=??$create@VGeometryService@RBX@@@ServiceProvider@RBX@@QBEPAVGeometryService@1@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+]
+]
+],
+"aliases_auto.txt": [
+[
+"func_00594ce0=?do_lock@mutex@boost@@AAEXXZ",
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+],
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+]
+],
+[
+"func_00594d00=?do_unlock@mutex@boost@@AAEXXZ",
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+],
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+]
+],
+[
+"func_00678510=_fn_00678510",
+[
+"sub esp, 0xc",
+"push ebx",
+"xor ebx, ebx",
+"cmp byte ptr [X], bl"
+],
+[
+"sub esp, 0xc",
+"push ebx",
+"xor ebx, ebx",
+"cmp byte ptr [X], bl"
+]
+],
+[
+"func_007a5c6b=??1CAtlBaseModule@ATL@@QAE@XZ",
+[
+"mov edi, edi",
+"push esi",
+"mov esi, ecx",
+"lea eax, [esi + 0x14]"
+],
+[
+"mov edi, edi",
+"push esi",
+"mov esi, ecx",
+"lea eax, [esi + 0x14]"
+]
+]
+],
+"aliases_renamed.txt": [
+[
+"func_004017e0=?ocscpy_s@@YA_NPA_WIPB_W@Z",
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x10]",
+"push esi",
+"call dword ptr [lstrlenW]"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x10]",
+"push esi",
+"call dword ptr [X]"
+]
+],
+[
+"func_004018d0=?AtlHresultFromLastError@ATL@@YAJXZ",
+[
+"call dword ptr [GetLastError]",
+"test eax, eax",
+"jle X",
+"and eax, 0xffff"
+],
+[
+"call dword ptr [X]",
+"test eax, eax",
+"jle X",
+"and eax, 0xffff"
+]
+],
+[
+"func_00401bf0=?DeleteSubKey@CRegKey@ATL@@QAEJPBD@Z",
+[
+"cmp byte ptr [X], 0",
+"push esi",
+"mov esi, ecx",
+"jne X"
+],
+[
+"cmp byte ptr [X], 0",
+"push esi",
+"mov esi, ecx",
+"jne X"
+]
+],
+[
+"func_00402550=?Lock@?$CComCritSecLock@VCComCriticalSection@ATL@@@ATL@@QAEJXZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push eax"
+]
+],
+[
+"func_004039f0=?Add@?$CSimpleMap@PADPA_WVCExpansionVectorEqualHelper@ATL@@@ATL@@QAEHABQADABQA_W@Z",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 8]",
+"mov ecx, dword ptr [esi]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 8]",
+"mov ecx, dword ptr [esi]"
+]
+],
+[
+"func_00403cf0=?AddRef@CBlobProperty@@UAGKXZ",
+[
+"mov eax, dword ptr [esp + 4]",
+"add eax, 4",
+"mov dword ptr [esp + 4], eax",
+"jmp dword ptr [InterlockedIncrement]"
+],
+[
+"mov eax, dword ptr [esp + 4]",
+"add eax, 4",
+"mov dword ptr [esp + 4], eax",
+"jmp dword ptr [X]"
+]
+],
+[
+"func_00403d10=?Release@?$CComObjectNoLock@VCComClassFactory@ATL@@@ATL@@UAGKXZ",
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"push edi",
+"lea eax, [esi + 4]"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"push edi",
+"lea eax, [esi + 4]"
+]
+],
+[
+"func_00406b80=??0thread_exception@boost@@QAE@ABV01@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+]
+],
+[
+"func_00409dc0=??_EBadConversion@RenderNew@RBX@@UAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 0xc]",
+"mov dword ptr [esi], X"
+],
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 0xc]",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_00409f60=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0040a070=?equal@named_slot_map_iterator@detail@signals@boost@@QBE_NABV1234@@Z",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, ecx"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_0040a8e0=?init_next_group@named_slot_map_iterator@detail@signals@boost@@AAEXXZ",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [_invalid_parameter_noinfo]",
+"mov esi, ecx"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [X]",
+"mov esi, ecx"
+]
+],
+[
+"func_0040aaa0=?increment@named_slot_map_iterator@detail@signals@boost@@QAEXXZ",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, ecx"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_0040ac30=??$_Find_if@Vnamed_slot_map_iterator@detail@signals@boost@@Uis_callable@234@@std@@YA?AVnamed_slot_map_iterator@detail@signals@boost@@V1234@0Uis_ca",
+[
+"push esi",
+"mov esi, dword ptr [_invalid_parameter_noinfo]",
+"mov eax, dword ptr [esp + 0xc]",
+"test eax, eax"
+],
+[
+"push esi",
+"mov esi, dword ptr [X]",
+"mov eax, dword ptr [esp + 0xc]",
+"test eax, eax"
+]
+],
+[
+"func_0040e470=?DeleteItem@CXTPControlComboBox@@QAEXJ@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [SendMessageA]",
+"push 0"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [X]",
+"push 0"
+]
+],
+[
+"func_0040f7c0=??$_Find@V?$_Iterator@$0A@@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std",
+[
+"mov ecx, dword ptr [esp + 0xc]",
+"push esi",
+"mov esi, dword ptr [esp + 0x1c]",
+"push edi"
+],
+[
+"mov ecx, dword ptr [esp + 0xc]",
+"push esi",
+"mov esi, dword ptr [esp + 0x1c]",
+"push edi"
+]
+],
+[
+"func_00410350=?erase@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@",
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_00411640=?Initialize@CBrush@@QAEHPAX@Z",
+[
+"push esi",
+"push X",
+"mov esi, ecx",
+"call dword ptr [CreateSolidBrush]"
+],
+[
+"push esi",
+"push X",
+"mov esi, ecx",
+"call dword ptr [X]"
+]
+],
+[
+"func_00411840=?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x110"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x110"
+]
+],
+[
+"func_00412180=?erase@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$sha",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [esp + 0x14]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [esp + 0x14]"
+]
+],
+[
+"func_00412b40=?ActivateFrame@CChildFrame@@UAEXH@Z",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x20]",
+"push eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x20]",
+"push eax"
+]
+],
+[
+"func_00413970=??D?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QBEABV?$shared_ptr@",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_004139b0=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_tr",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00413b00=??$setSelection@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Selection@",
+[
+"push esi",
+"push edi",
+"mov edi, ecx",
+"call REL"
+],
+[
+"push esi",
+"push edi",
+"mov edi, ecx",
+"call REL"
+]
+],
+[
+"func_004145f0=?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_004154a0=?isEnabled@PasteVerb@@UBE_NXZ",
+[
+"test byte ptr [X], 1",
+"push esi",
+"mov esi, ecx",
+"jne X"
+],
+[
+"test byte ptr [X], 1",
+"push esi",
+"mov esi, ecx",
+"jne X"
+]
+],
+[
+"func_00415d10=??$isType@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Value@Reflection@RBX@@QBE_NXZ",
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+],
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+]
+],
+[
+"func_00415d30=??$isType@VContentId@RBX@@@Value@Reflection@RBX@@QBE_NXZ",
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+],
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+]
+],
+[
+"func_00415d50=??$isType@V?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@@Value@Reflection@RBX@@QBE_NXZ",
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+],
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+]
+],
+[
+"func_00415ea0=??1?$CComSafeArray@UtagVARIANT@@$0M@@ATL@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"test eax, eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"test eax, eax"
+]
+],
+[
+"func_004174b0=??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection@RBX@@QBE?AVProperty@23@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 4]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 4]",
+"push edi"
+]
+],
+[
+"func_0041b310=??0Marshaller@@QAE@K@Z",
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_00420bb0=??1?$CComCritSecLock@VCComCriticalSection@ATL@@@ATL@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"cmp byte ptr [esi + 4], 0",
+"je X"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp byte ptr [esi + 4], 0",
+"je X"
+]
+],
+[
+"func_00420ce0=??E?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@PAVPropertyDescriptor@Reflection@RBX@@@std@@@std@@QAEAAV01@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_00420d20=??$setSelection@V?$_Vector_iterator@PAVInstance@RBX@@V?$allocator@PAVInstance@RBX@@@std@@@std@@@Selection@RBX@@QAEXV?$_Vector_iterator@PAVInstance",
+[
+"push esi",
+"push edi",
+"mov edi, ecx",
+"call REL"
+],
+[
+"push esi",
+"push edi",
+"mov edi, ecx",
+"call REL"
+]
+],
+[
+"func_004211b0=?onEvent@?$MarshaledListener@VInstance@RBX@@UDescendantAdded@2@V12@U32@@RBX@@UAEXPBVInstance@2@UDescendantAdded@2@@Z",
+[
+"push ecx",
+"push esi",
+"push edi",
+"mov edi, ecx"
+],
+[
+"push ecx",
+"push esi",
+"push edi",
+"mov edi, ecx"
+]
+],
+[
+"func_00422720=?showContextMenu@CSelectionTreeCtrl@@QAEXVCPoint@@@Z",
+[
+"sub esp, 0x3c",
+"push ebx",
+"push esi",
+"mov ebx, ecx"
+],
+[
+"sub esp, 0x3c",
+"push ebx",
+"push esi",
+"mov ebx, ecx"
+]
+],
+[
+"func_00422e90=?OnBeginLabelEdit@CRobloxTreeCtrl@@QAEXPAUtagNMHDR@@PAJ@Z",
+[
+"mov eax, dword ptr [ecx + 0x20]",
+"push esi",
+"mov esi, dword ptr [SendMessageA]",
+"push 0"
+],
+[
+"mov eax, dword ptr [ecx + 0x20]",
+"push esi",
+"mov esi, dword ptr [X]",
+"push 0"
+]
+],
+[
+"func_00423700=?canAcceptChildren@Instance@RBX@@QAE_NV?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@bo",
+[
+"mov eax, dword ptr [esp + 4]",
+"push ebx",
+"push esi",
+"push edi"
+],
+[
+"mov eax, dword ptr [esp + 4]",
+"push ebx",
+"push esi",
+"push edi"
+]
+],
+[
+"func_00423980=??$_Distance2@Viterator@?$_Tree@V?$_Tmap_traits@PBVInstance@RBX@@PAVCRobloxTreeCtrlNode@@U?$less@PBVInstance@RBX@@@std@@V?$allocator@U?$pair@QBVIn",
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x18]",
+"push edi",
+"mov edi, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x18]",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_00424430=?erase@?$_Tree@V?$_Tset_traits@V?$shared_ptr@VInstance@RBX@@@boost@@U?$less@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@V?$allocator@V?$shared_ptr@",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00427e50=??Y?$_Vector_const_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$a",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"push edi"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"push edi"
+]
+],
+[
+"func_00429870=?insert@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0042a8f0=??D?$_Const_iterator@$00@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_00432950=?post@CMarshalWindow@RBX@@QAEXPAVEventDataBase@2@@Z",
+[
+"mov eax, dword ptr [esp + 4]",
+"mov ecx, dword ptr [ecx + 4]",
+"push eax",
+"push 0"
+],
+[
+"mov eax, dword ptr [esp + 4]",
+"mov ecx, dword ptr [ecx + 4]",
+"push eax",
+"push 0"
+]
+],
+[
+"func_00432c50=??0CMarshalWindow@RBX@@QAE@K@Z",
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_00433ea0=?addEnumItem@CMemberTreeView@@QAEXPBVDescriptor@Reflection@RBX@@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"mov eax, dword ptr [edi + 4]"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"mov eax, dword ptr [edi + 4]"
+]
+],
+[
+"func_00436420=??D?$_Deque_const_iterator@PAUHistoryItem@RBX@@V?$allocator@PAUHistoryItem@RBX@@@std@@$00@std@@QBEABQAUHistoryItem@RBX@@XZ",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push ebp",
+"push esi"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push ebp",
+"push esi"
+]
+],
+[
+"func_00438630=?getCategory@CPropGrid@@QAEPAVCXTPPropertyGridItem@@ABVName@RBX@@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"mov esi, ecx"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"mov esi, ecx"
+]
+],
+[
+"func_004386e0=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@PBVClassDescriptor@Reflection@RBX@@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$sha",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00438770=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@PBVClassDescriptor@Reflection@RBX@@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$sha",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00438c60=??$for_each@Viterator@?$_Tree@V?$_Tset_traits@PAVItem@CPropGrid@@U?$less@PAVItem@CPropGrid@@@std@@V?$allocator@PAVItem@CPropGrid@@@4@$0A@@std@@@st",
+[
+"sub esp, 0x10",
+"mov eax, dword ptr [esp + 0x24]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 0x10",
+"mov eax, dword ptr [esp + 0x24]",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_0043d0a0=??4ContentId@RBX@@QAEAAV01@ABV01@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+]
+],
+[
+"func_00442270=?erase@?$_Tree@V?$_Tmap_traits@PBVClassDescriptor@Reflection@RBX@@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInsta",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00445dc0=?erase@?$vector@PAVLDrawItem@LDraw2Lua@RBX@@V?$allocator@PAVLDrawItem@LDraw2Lua@RBX@@@std@@@std@@QAE?AV?$_Vector_iterator@PAVLDrawItem@LDraw2Lua@R",
+[
+"push ebx",
+"mov ebx, dword ptr [esp + 8]",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [esp + 8]",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00446020=?erase@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2",
+[
+"push ecx",
+"push ebx",
+"mov ebx, dword ptr [esp + 0xc]",
+"push ebp"
+],
+[
+"push ecx",
+"push ebx",
+"mov ebx, dword ptr [esp + 0xc]",
+"push ebp"
+]
+],
+[
+"func_004495a0=?nativeInitializeCom@@YAXXZ",
+[
+"sub esp, 0x28",
+"mov eax, dword ptr [DefWindowProcA]",
+"mov dword ptr [esp], 3",
+"mov dword ptr [esp + 4], eax"
+],
+[
+"sub esp, 0x28",
+"mov eax, dword ptr [X]",
+"mov dword ptr [esp], 3",
+"mov dword ptr [esp + 4], eax"
+]
+],
+[
+"func_0044bff0=??$for_each@VIterator@?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection@RBX@@V?$bind_t@XP6AXPBDPAV?$basic_stringstream@D",
+[
+"sub esp, 0x14",
+"mov eax, dword ptr [esp + 0x28]",
+"mov ecx, dword ptr [esp + 0x2c]",
+"mov edx, dword ptr [esp + 0x30]"
+],
+[
+"sub esp, 0x14",
+"mov eax, dword ptr [esp + 0x28]",
+"mov ecx, dword ptr [esp + 0x2c]",
+"mov edx, dword ptr [esp + 0x30]"
+]
+],
+[
+"func_0044f1b0=?getUploadUrl@Visit@RBX@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x130"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x130"
+]
+],
+[
+"func_00455744=?load@SerializerV2@@SAXPAVXmlElement@@PAVDataModel@RBX@@@Z",
+[
+"call REL",
+"mov eax, dword ptr [esp + 0x18]",
+"add esp, 8",
+"mov byte ptr [esp + 0x30], 2"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_00458ea0=?onEvent@CRobloxView@@UAEXPBVPlayers@Network@RBX@@VSuperSafeChanged@4@@Z",
+[
+"mov eax, dword ptr [ecx - 0x88]",
+"push 0",
+"push 0",
+"push 0x46b"
+],
+[
+"mov eax, dword ptr [ecx - 0x88]",
+"push 0",
+"push 0",
+"push 0x46b"
+]
+],
+[
+"func_00458fb0=?doIt@InsertModelFromRobloxVerb@@UAEXPAVIDataState@RBX@@@Z",
+[
+"mov eax, dword ptr [ecx + 0xc]",
+"mov ecx, dword ptr [eax + 0x20]",
+"push 0",
+"push 0x80fe"
+],
+[
+"mov eax, dword ptr [ecx + 0xc]",
+"mov ecx, dword ptr [eax + 0x20]",
+"push 0",
+"push 0x80fe"
+]
+],
+[
+"func_00459150=?doIt@HelpCommand@@UAEXPAVIDataState@RBX@@@Z",
+[
+"mov eax, dword ptr [ecx + 0xc]",
+"mov ecx, dword ptr [eax + 0x20]",
+"push 0",
+"push 0x80fd"
+],
+[
+"mov eax, dword ptr [ecx + 0xc]",
+"mov ecx, dword ptr [eax + 0x20]",
+"push 0",
+"push 0x80fd"
+]
+],
+[
+"func_0045ba60=?AdjustThrottle@CRobloxWnd@@UAEXN@Z",
+[
+"push esi",
+"push X",
+"mov esi, ecx",
+"call dword ptr [EnterCriticalSection]"
+],
+[
+"push esi",
+"push X",
+"mov esi, ecx",
+"call dword ptr [X]"
+]
+],
+[
+"func_004619b0=?TextNotFound@CScintillaView@Scintilla@@MAEXPBDHHHHH@Z",
+[
+"push 0x10",
+"mov dword ptr [ecx + 0xd8], 1",
+"call dword ptr [MessageBeep]",
+"ret 0x18"
+],
+[
+"push 0x10",
+"mov dword ptr [ecx + 0xd8], 1",
+"call dword ptr [X]",
+"ret 0x18"
+]
+],
+[
+"func_00463930=?OnCreate@CScriptEditor@@IAEHPAUtagCREATESTRUCTA@@@Z",
+[
+"cmp dword ptr [X], 0",
+"push esi",
+"mov esi, ecx",
+"jne X"
+],
+[
+"cmp dword ptr [X], 0",
+"push esi",
+"mov esi, ecx",
+"jne X"
+]
+],
+[
+"func_00463980=?PostNcDestroy@CScriptEditor@@MAEXXZ",
+[
+"sub dword ptr [X], 1",
+"push esi",
+"mov esi, ecx",
+"jne X"
+],
+[
+"sub dword ptr [X], 1",
+"push esi",
+"mov esi, ecx",
+"jne X"
+]
+],
+[
+"func_00464590=?OnDwellStart@CScriptEditor@@MAEXPAUSCNotification@@@Z",
+[
+"sub esp, 0x20",
+"push esi",
+"call REL",
+"mov esi, eax"
+],
+[
+"sub esp, 0x20",
+"push esi",
+"call REL",
+"mov esi, eax"
+]
+],
+[
+"func_004649f0=?onEvent@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V12@V32@@RBX@@UAEXPBVInstance@2@VPropertyChanged@2@@Z",
+[
+"push ecx",
+"push esi",
+"push edi",
+"mov edi, ecx"
+],
+[
+"push ecx",
+"push esi",
+"push edi",
+"mov edi, ecx"
+]
+],
+[
+"func_00464ac0=?onEvent@?$MarshaledListener@VRunService@RBX@@W4RunState@2@V12@W432@@RBX@@UAEXPBVRunService@2@W4RunState@2@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, ecx",
+"mov esi, dword ptr [edi + 0x20]"
+],
+[
+"push esi",
+"push edi",
+"mov edi, ecx",
+"mov esi, dword ptr [edi + 0x20]"
+]
+],
+[
+"func_00465ae0=?PreCreateWindow@CSecureHtmlView@@UAEHAAUtagCREATESTRUCTA@@@Z",
+[
+"push esi",
+"push 0",
+"push 0",
+"push 0x7f00"
+],
+[
+"push esi",
+"push 0",
+"push 0",
+"push 0x7f00"
+]
+],
+[
+"func_004673f0=?method@CSettingsDialog@@QAE?AVRect2D@G3D@@XZ",
+[
+"sub esp, 0x14",
+"mov ecx, dword ptr [ecx + 0x16c]",
+"mov edx, dword ptr [ecx + 0x20]",
+"lea eax, [esp + 4]"
+],
+[
+"sub esp, 0x14",
+"mov ecx, dword ptr [ecx + 0x16c]",
+"mov edx, dword ptr [ecx + 0x20]",
+"lea eax, [esp + 4]"
+]
+],
+[
+"func_00467440=?getSize@CSettingsDialog@@QAE?AUVector2int16@@XZ",
+[
+"sub esp, 0x14",
+"mov ecx, dword ptr [ecx + 0x16c]",
+"mov edx, dword ptr [ecx + 0x20]",
+"push esi"
+],
+[
+"sub esp, 0x14",
+"mov ecx, dword ptr [ecx + 0x16c]",
+"mov edx, dword ptr [ecx + 0x20]",
+"push esi"
+]
+],
+[
+"func_00467ad0=?getPosition@DxUserInput@@QAE?AVVector2@G3D@@XZ",
+[
+"sub esp, 0x14",
+"push ebx",
+"push esi",
+"push edi"
+],
+[
+"sub esp, 0x14",
+"push ebx",
+"push esi",
+"push edi"
+]
+],
+[
+"func_00467c50=?getCursorPosition@DxUserInput@@MAE?AVVector2@G3D@@XZ",
+[
+"sub esp, 0x10",
+"push esi",
+"push edi",
+"mov esi, ecx"
+],
+[
+"sub esp, 0x10",
+"push esi",
+"push edi",
+"mov esi, ecx"
+]
+],
+[
+"func_004685b0=?postMouseEvent@DxUserInput@RBX@@QAEXHABVVector2@G3D@@@Z",
+[
+"push ebp",
+"mov ebp, esp",
+"and esp, X",
+"push -1"
+],
+[
+"sub esp, 0x18",
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0x24]"
+]
+],
+[
+"func_0046af90=?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basi",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0046cb00=?getFilename@LDraw2RobloxPartMap@LDraw2Lua@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x3c"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x3c"
+]
+],
+[
+"func_0046f100=??1LDrawParser@LDraw2Lua@RBX@@UAE@XZ",
+[
+"mov dword ptr [ecx], X",
+"add ecx, 4",
+"jmp dword ptr [??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ]",
+"int3 "
+],
+[
+"mov dword ptr [ecx], X",
+"add ecx, 4",
+"jmp dword ptr [X]",
+"int3 "
+]
+],
+[
+"func_0046f1d0=??_GLDrawParser@LDraw2Lua@RBX@@UAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 4]",
+"mov dword ptr [esi], X"
+],
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 4]",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_00481320=?window_proc@_internal@G3D@@YGJPAUHWND__@@IIJ@Z",
+[
+"push ebp",
+"mov ebp, dword ptr [esp + 8]",
+"push esi",
+"push -0x15"
+],
+[
+"push ebp",
+"mov ebp, dword ptr [esp + 8]",
+"push esi",
+"push -0x15"
+]
+],
+[
+"func_004856b0=?toGLType@G3D@@YAIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+[
+"push edi",
+"mov edi, dword ptr [??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z]",
+"push X",
+"push esi"
+],
+[
+"push edi",
+"mov edi, dword ptr [X]",
+"push X",
+"push esi"
+]
+],
+[
+"func_00485c60=??1RenderSurface@Render@RBX@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x40]",
+"test eax, eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x40]",
+"test eax, eax"
+]
+],
+[
+"func_00489970=?getCharacterAppearance@Player@Network@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x194"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x194"
+]
+],
+[
+"func_0048a330=??E?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"cmp eax, -4"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"cmp eax, -4"
+]
+],
+[
+"func_0048a370=?_Dec@const_iterator@?$_Tree@V?$_Tset_traits@EU?$less@E@std@@V?$allocator@E@2@$0A@@std@@@std@@QAEXXZ",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0048b230=??$isType@VBrickColor@RBX@@@Value@Reflection@RBX@@QBE_NXZ",
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+],
+[
+"mov ecx, dword ptr [ecx]",
+"mov eax, dword ptr [ecx + 8]",
+"push eax",
+"mov ecx, X"
+]
+],
+[
+"func_0048b970=?front@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEAAV?$shared_ptr@VInstance@RB",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, ecx"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_00490c30=?onServiceProvider@SpawnLocation@RBX@@MAEXPBVServiceProvider@2@0@Z",
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+],
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+]
+],
+[
+"func_00496020=??D?$_Deque_const_iterator@V?$function@$$A6AXXZV?$allocator@X@std@@@boost@@V?$allocator@V?$function@$$A6AXXZV?$allocator@X@std@@@boost@@@std@@$00@",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, ecx"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_004983f0=?erase@?$_Tree@V?$_Tmap_traits@UData@Guid@RBX@@PAVInstance@3@U?$less@UData@Guid@RBX@@@std@@V?$allocator@U?$pair@$$CBUData@Guid@RBX@@PAVInstance@3@",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_004986d0=?erase@?$list@UMessage@AbuseReport@Network@RBX@@V?$allocator@UMessage@AbuseReport@Network@RBX@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iter",
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_0049e290=?ProcessException@CrashReporter@@UAEJPAU_EXCEPTION_POINTERS@@@Z",
+[
+"sub esp, 0x318",
+"push ebx",
+"mov ebx, ecx",
+"test byte ptr [ebx + 4], 8"
+],
+[
+"sub esp, 0x318",
+"push ebx",
+"mov ebx, ecx",
+"test byte ptr [ebx + 4], 8"
+]
+],
+[
+"func_0049e4a0=?PreventSetUnhandledExceptionFilter@@YAHXZ",
+[
+"sub esp, 0x68",
+"push X",
+"call dword ptr [LoadLibraryA]",
+"test eax, eax"
+],
+[
+"sub esp, 0x68",
+"push X",
+"call dword ptr [X]",
+"test eax, eax"
+]
+],
+[
+"func_0049e500=?Start@CrashReporter@@QAEXXZ",
+[
+"push X",
+"call dword ptr [SetUnhandledExceptionFilter]",
+"jmp REL",
+"mov eax, dword ptr fs:[0]"
+],
+[
+"push X",
+"call dword ptr [X]",
+"jmp REL",
+"mov eax, dword ptr fs:[0]"
+]
+],
+[
+"func_004a7ba0=?trySend@StringSender@Network@RBX@@QAE_NAAVBitStream@RakNet@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+[
+"sub esp, 8",
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0x18]"
+],
+[
+"sub esp, 8",
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0x18]"
+]
+],
+[
+"func_004abf40=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@VValue@23@U?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_004ad520=??$_Distance2@Viterator@?$_Tree@V?$_Tmap_traits@UData@Guid@RBX@@PAVInstance@3@U?$less@UData@Guid@RBX@@@std@@V?$allocator@U?$pair@$$CBUData@Guid@RB",
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x18]",
+"push edi",
+"mov edi, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x18]",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_004af100=?erase@?$list@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@V?$allocator@U?$pair@V?$shared_ptr@",
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"push esi"
+],
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"push esi"
+]
+],
+[
+"func_004b1160=?erase@?$_Tree@V?$_Tmap_traits@W4SoundType@RBX@@V?$shared_ptr@VSoundChannel@Soundscape@RBX@@@boost@@U?$less@W4SoundType@RBX@@@std@@V?$allocator@U?",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_004b8a80=?erase@?$_Tree@V?$_Tmap_traits@UData@Guid@RBX@@V?$vector@UWaitItem@IdSerializer@Network@RBX@@V?$allocator@UWaitItem@IdSerializer@Network@RBX@@@std",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_004cc720=?run@@YA?AUFunctor@@UPosition@@0U1@@Z",
+[
+"sub esp, 0x18",
+"mov eax, dword ptr [esp + 0x28]",
+"mov ecx, dword ptr [esp + 0x2c]",
+"push ebp"
+],
+[
+"sub esp, 0x18",
+"mov eax, dword ptr [esp + 0x28]",
+"mov ecx, dword ptr [esp + 0x2c]",
+"push ebp"
+]
+],
+[
+"func_004d7240=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$C",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_004d7680=??1?$pair@$$CBVTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@@std@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x18]",
+"test eax, eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x18]",
+"test eax, eax"
+]
+],
+[
+"func_004d76e0=??_G?$ReferenceCountedPointer@VLevel@Mesh@RenderBase@RBX@@@G3D@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"test eax, eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"test eax, eax"
+]
+],
+[
+"func_004e6270=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$C",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_004fab30=??1LevelBuilder@ViewNew@RBX@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x14]",
+"test eax, eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x14]",
+"test eax, eax"
+]
+],
+[
+"func_005014b0=?Delay@Render@RBX@@YAXI@Z",
+[
+"sub esp, 0x18",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [QueryPerformanceFrequency]"
+],
+[
+"sub esp, 0x18",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [X]"
+]
+],
+[
+"func_00501520=?DelayOverhead@Render@RBX@@YAXI@Z",
+[
+"sub esp, 0x18",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [QueryPerformanceFrequency]"
+],
+[
+"sub esp, 0x18",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [X]"
+]
+],
+[
+"func_00501860=??0bad_lexical_cast@boost@@QAE@ABV01@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+]
+],
+[
+"func_00501890=??$throw_exception@Vbad_lexical_cast@boost@@@boost@@YAXABVbad_lexical_cast@0@@Z",
+[
+"sub esp, 0x14",
+"push esi",
+"mov esi, dword ptr [esp + 0x1c]",
+"push esi"
+],
+[
+"sub esp, 0x14",
+"push esi",
+"mov esi, dword ptr [esp + 0x1c]",
+"push esi"
+]
+],
+[
+"func_00507990=?initTime@G3D@@YAXXZ",
+[
+"sub esp, 0x14",
+"push X",
+"call dword ptr [QueryPerformanceFrequency]",
+"test eax, eax"
+],
+[
+"sub esp, 0x14",
+"push X",
+"call dword ptr [X]",
+"test eax, eax"
+]
+],
+[
+"func_0050a1c0=?postToClipboard@_internal@G3D@@YAXPBD@Z",
+[
+"push esi",
+"push 0",
+"mov esi, eax",
+"call dword ptr [OpenClipboard]"
+],
+[
+"push esi",
+"push 0",
+"mov esi, eax",
+"call dword ptr [X]"
+]
+],
+[
+"func_00513e80=?getKeyFromString@G3D@@YAPAUHKEY__@@PBDI@Z",
+[
+"test esi, esi",
+"je X",
+"push edi",
+"mov edi, dword ptr [strncmp]"
+],
+[
+"test esi, esi",
+"je X",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_00519110=?textPrompt@G3D@@YAHPBD0PAPBDH@Z",
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [esp + 0x14]",
+"push esi"
+],
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [esp + 0x14]",
+"push esi"
+]
+],
+[
+"func_0054c490=??1AutoConstantDefinition@GpuProgramParameters@Ogre@@QAE@XZ",
+[
+"push ebp",
+"mov ebp, esp",
+"push ecx",
+"mov dword ptr [ebp - 4], ecx"
+],
+[
+"push ebp",
+"mov ebp, esp",
+"push ecx",
+"mov dword ptr [ebp - 4], ecx"
+]
+],
+[
+"func_00551d80=??_ETextureProxy@Render@RBX@@UAEPAXI@Z",
+[
+"push ebp",
+"mov ebp, esp",
+"push ecx",
+"mov dword ptr [ebp - 4], ecx"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00551f00=??_ETextureProxy@RenderNew@RBX@@UAEPAXI@Z",
+[
+"push ebp",
+"mov ebp, esp",
+"push ecx",
+"mov dword ptr [ebp - 4], ecx"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00553ca0=?erase@?$_Tree@V?$_Tmap_traits@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@Vcon",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_005587c0=?back@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QBEABV?$shared_ptr@VInstance@RBX",
+[
+"sub esp, 8",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"sub esp, 8",
+"push ebp",
+"mov ebp, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_0055b360=?promoteChildren@Instance@RBX@@QAEXXZ",
+[
+"push edi",
+"mov edi, ecx",
+"call REL",
+"test eax, eax"
+],
+[
+"push edi",
+"mov edi, ecx",
+"call REL",
+"test eax, eax"
+]
+],
+[
+"func_0055bd10=?isUrl@ContentProvider@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"push 7",
+"push 0"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"push 7",
+"push 0"
+]
+],
+[
+"func_0055c000=??R?$less@VContentId@RBX@@@std@@QBE_NABVContentId@RBX@@0@Z",
+[
+"mov eax, dword ptr [esp + 8]",
+"mov ecx, dword ptr [esp + 4]",
+"push eax",
+"push ecx"
+],
+[
+"mov eax, dword ptr [esp + 8]",
+"mov ecx, dword ptr [esp + 4]",
+"push eax",
+"push ecx"
+]
+],
+[
+"func_0055c390=??_Ebad_day_of_month@gregorian@boost@@UAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 0xc]",
+"mov dword ptr [esi], X"
+],
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 0xc]",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_0055ca20=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V?$allocator@U?$pair@$",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0055cb20=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V?$allocator@U?$pair@$",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0055d210=??0?$pair@$$CBVContentId@RBX@@UCachedContent@ContentProvider@2@@std@@QAE@ABVContentId@RBX@@ABUCachedContent@ContentProvider@3@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+]
+],
+[
+"func_0055d400=??0?$pair@$$CBVContentId@RBX@@UCachedContent@ContentProvider@2@@std@@QAE@ABU01@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"push edi"
+]
+],
+[
+"func_0055d6b0=?dispose@?$sp_counted_impl_p@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@detail@boost@@UAEXXZ",
+[
+"push esi",
+"mov esi, dword ptr [ecx + 0xc]",
+"test esi, esi",
+"je X"
+],
+[
+"push esi",
+"mov esi, dword ptr [ecx + 0xc]",
+"test esi, esi",
+"je X"
+]
+],
+[
+"func_0055ddd0=?back@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_traits@D@std@@@deta",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, dword ptr [ecx]"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, dword ptr [ecx]"
+]
+],
+[
+"func_0055e690=?erase@?$list@UFailedUrl@ContentProvider@RBX@@V?$allocator@UFailedUrl@ContentProvider@RBX@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iterator",
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_005608d0=?erase@?$vector@V?$function@$$A6AXW4RequestResult@RBX@@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@@ZV?$allocator@X@4@@boost@@V?$allocator@V?$",
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_00560960=?erase@?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V?$allocator@U?$pair@$$CBVContentId@",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_005617c0=?erase@?$list@UContentRequest@RBX@@V?$allocator@UContentRequest@RBX@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iterator@$00@12@@Z",
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_005670f0=?removeFilteredSelection@Selection@RBX@@QAEXPAVISelectionBase@2@@Z",
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [ecx + 0x16c]",
+"push ebp"
+],
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [ecx + 0x16c]",
+"push ebp"
+]
+],
+[
+"func_005683f0=??0lock_error@boost@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"call dword ptr [??0exception@std@@QAE@XZ]",
+"mov dword ptr [esi + 0xc], 0"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call dword ptr [X]",
+"mov dword ptr [esi + 0xc], 0"
+]
+],
+[
+"func_00568430=??0thread_resource_error@boost@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"call dword ptr [??0exception@std@@QAE@XZ]",
+"mov dword ptr [esi + 0xc], 0"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call dword ptr [X]",
+"mov dword ptr [esi + 0xc], 0"
+]
+],
+[
+"func_00569bf0=?initializeTrustCheck@RBX@@YAXXZ",
+[
+"sub esp, 0x14",
+"push esi",
+"push edi",
+"mov edi, dword ptr [RegOpenKeyExA]"
+],
+[
+"sub esp, 0x14",
+"push esi",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_0056b060=?erase@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_sl",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0056bff0=?enumsBegin@EnumDescriptor@Reflection@RBX@@SA?AV?$_Vector_const_iterator@PBVEnumDescriptor@Reflection@RBX@@V?$allocator@PBVEnumDescriptor@Reflecti",
+[
+"push esi",
+"push edi",
+"call REL",
+"mov esi, eax"
+],
+[
+"push esi",
+"push edi",
+"call REL",
+"mov esi, eax"
+]
+],
+[
+"func_0056c020=?enumsEnd@EnumDescriptor@Reflection@RBX@@SA?AV?$_Vector_const_iterator@PBVEnumDescriptor@Reflection@RBX@@V?$allocator@PBVEnumDescriptor@Reflection",
+[
+"push esi",
+"push edi",
+"call REL",
+"mov esi, eax"
+],
+[
+"push esi",
+"push edi",
+"call REL",
+"mov esi, eax"
+]
+],
+[
+"func_0056cd80=??$singleton@VTextureId@RBX@@@Type@Reflection@RBX@@SAABV012@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"jmp REL",
+"int3 "
+]
+],
+[
+"func_0056d410=??$genericConvert@H@Value@Reflection@RBX@@QAEAAHXZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056d530=??$genericConvert@_N@Value@Reflection@RBX@@QAEAA_NXZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056d650=??$genericConvert@M@Value@Reflection@RBX@@QAEAAMXZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056d770=??$genericConvert@N@Value@Reflection@RBX@@QAEAANXZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056d890=??$genericConvert@VVector3@G3D@@@Value@Reflection@RBX@@QAEAAVVector3@G3D@@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056d9b0=??$genericConvert@VCoordinateFrame@G3D@@@Value@Reflection@RBX@@QAEAAVCoordinateFrame@G3D@@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056dae0=??$genericConvert@VVector2int16@G3D@@@Value@Reflection@RBX@@QAEAAVVector2int16@G3D@@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056dc00=??$genericConvert@VColor3@G3D@@@Value@Reflection@RBX@@QAEAAVColor3@G3D@@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056dd20=??$genericConvert@VBrickColor@RBX@@@Value@Reflection@RBX@@QAEAAVBrickColor@2@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056de80=??$genericConvert@VContentId@RBX@@@Value@Reflection@RBX@@QAEAAVContentId@2@XZ",
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+],
+[
+"mov eax, dword ptr fs:[0]",
+"push -1",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056ea60=??$convert@H@Value@Reflection@RBX@@QAEAAHXZ",
+[
+"sub esp, 0xc",
+"push ebx",
+"mov ebx, dword ptr [??8type_info@@QBE_NABV0@@Z]",
+"push esi"
+],
+[
+"sub esp, 0xc",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_0056ebb0=??$convert@_N@Value@Reflection@RBX@@QAEAA_NXZ",
+[
+"push ecx",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [??8type_info@@QBE_NABV0@@Z]"
+],
+[
+"push ecx",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0056ed00=??$convert@M@Value@Reflection@RBX@@QAEAAMXZ",
+[
+"push ecx",
+"push ebx",
+"mov ebx, dword ptr [??8type_info@@QBE_NABV0@@Z]",
+"push esi"
+],
+[
+"push ecx",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_0056ee50=??$convert@N@Value@Reflection@RBX@@QAEAANXZ",
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [??8type_info@@QBE_NABV0@@Z]",
+"push esi"
+],
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_0056f0b0=??$convert@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Value@Reflection@RBX@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$all",
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+],
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+]
+],
+[
+"func_0056f8c0=??$convert@V?$shared_ptr@VInstance@RBX@@@boost@@@Value@Reflection@RBX@@QAEAAV?$shared_ptr@VInstance@RBX@@@boost@@XZ",
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+],
+[
+"push -1",
+"mov eax, dword ptr fs:[0]",
+"push X",
+"push eax"
+]
+],
+[
+"func_00571120=?empty@named_slot_map@detail@signals@boost@@ABE_NVconst_iterator@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_s",
+[
+"mov eax, dword ptr [esp + 4]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"mov eax, dword ptr [esp + 4]",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_005713e0=?erase@named_slot_map@detail@signals@boost@@QAEXVnamed_slot_map_iterator@234@@Z",
+[
+"mov eax, dword ptr [esp + 0x14]",
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"mov eax, dword ptr [esp + 0x14]",
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_00572690=?newIndex@ServiceProvider@RBX@@SAIXZ",
+[
+"push X",
+"call dword ptr [InterlockedIncrement]",
+"ret "
+],
+[
+"push X",
+"call dword ptr [X]",
+"ret "
+]
+],
+[
+"func_00574580=?getLabel@TextDisplay@RBX@@MBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x144"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x144"
+]
+],
+[
+"func_0057c210=?getValue@XmlNameValuePair@@QBE_NAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+[
+"cmp dword ptr [ecx + 4], 2",
+"jne X",
+"mov eax, dword ptr [ecx + 8]",
+"mov ecx, dword ptr [esp + 4]"
+],
+[
+"cmp dword ptr [ecx + 4], 2",
+"jne X",
+"mov eax, dword ptr [ecx + 8]",
+"mov ecx, dword ptr [esp + 4]"
+]
+],
+[
+"func_005843c0=?onCameraNear@ModelInstance@RBX@@UAEXM@Z",
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_00584b10=?getPrimaryPartInternal@ModelInstance@RBX@@QBEPAVPartInstance@2@XZ",
+[
+"add ecx, X",
+"jmp REL",
+"int3 "
+],
+[
+"sub esp, 0x1c",
+"push ebx",
+"mov ebx, ecx",
+"mov eax, dword ptr [ebx + 0x1e0]"
+]
+],
+[
+"func_00587140=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@PAVInstance@RBX@@UHistoryItem@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@U?$pair@QAVInstance@RBX@@",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_005882f0=??$for_each@VIterator@?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection@RBX@@V?$bind_t@XV?$mf1@XUHistoryItem@RBX@@ABVPro",
+[
+"sub esp, 0x14",
+"mov eax, dword ptr [esp + 0x28]",
+"mov ecx, dword ptr [esp + 0x2c]",
+"mov edx, dword ptr [esp + 0x30]"
+],
+[
+"sub esp, 0x14",
+"mov eax, dword ptr [esp + 0x28]",
+"mov ecx, dword ptr [esp + 0x2c]",
+"mov edx, dword ptr [esp + 0x30]"
+]
+],
+[
+"func_005888f0=?erase@?$list@PAVFlagStand@RBX@@V?$allocator@PAVFlagStand@RBX@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iterator@$00@12@@Z",
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_00588970=?erase@?$list@PAVHistoryRecord@RBX@@V?$allocator@PAVHistoryRecord@RBX@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iterator@$00@12@0@Z",
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_00588c10=?erase@?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@VValue@23@U?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0058b550=?erase@?$_Tree@V?$_Tmap_traits@PAVInstance@RBX@@UHistoryItem@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@U?$pair@QAVInstance@RBX@@UHistoryItem@2",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0058bf80=?mergeFirst@ChangeHistoryService@RBX@@QAEXXZ",
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push ebp"
+],
+[
+"sub esp, 8",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push ebp"
+]
+],
+[
+"func_0058d5f0=??D?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBEDXZ",
+[
+"push esi",
+"mov esi, ecx",
+"cmp byte ptr [esi + 4], 0",
+"jne X"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp byte ptr [esi + 4], 0",
+"jne X"
+]
+],
+[
+"func_0058d630=??E?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QAEAAV01@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov ecx, dword ptr [esi]",
+"test ecx, ecx"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov ecx, dword ptr [esi]",
+"test ecx, ecx"
+]
+],
+[
+"func_0058d6f0=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_tr",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00591880=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VInstanceHandle@RBX@@U?$less@V?$basic_s",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00592530=?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VInstanceHandle@RBX@@U?$less@V?$basic_string@DU?$char",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00594ce0=?do_lock@recursive_mutex@boost@@AAEXXZ",
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp byte ptr [esi + 4], 0",
+"je X"
+]
+],
+[
+"func_00594d20=?do_lock@mutex@boost@@AAEXAAPAX@Z",
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"mov dword ptr [esp + 4], eax"
+],
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"mov dword ptr [esp + 4], eax"
+]
+],
+[
+"func_00595ae0=??1ThreadPrioritySetter@RBX@@QAE@XZ",
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+],
+[
+"cmp byte ptr [ecx + 4], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+]
+],
+[
+"func_00595b70=??$checked_delete@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D",
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"test esi, esi",
+"je X"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"test esi, esi",
+"je X"
+]
+],
+[
+"func_005a0f80=?getCursorName@MouseCommand@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005a6840=??1thread@boost@@QAE@XZ",
+[
+"cmp byte ptr [ecx + 8], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+],
+[
+"cmp byte ptr [ecx + 8], 0",
+"je X",
+"mov eax, dword ptr [ecx]",
+"push eax"
+]
+],
+[
+"func_005a6870=?sleep@thread@boost@@SAXABUxtime@2@@Z",
+[
+"sub esp, 0x14",
+"push ebx",
+"mov ebx, dword ptr [Sleep]",
+"push ebp"
+],
+[
+"sub esp, 0x14",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push ebp"
+]
+],
+[
+"func_005a6b40=?xtime_get@boost@@YAHPAUxtime@1@H@Z",
+[
+"sub esp, 8",
+"cmp dword ptr [esp + 0x10], 1",
+"jne X",
+"push ebx"
+],
+[
+"sub esp, 8",
+"cmp dword ptr [esp + 0x10], 1",
+"jne X",
+"push ebx"
+]
+],
+[
+"func_005a6c60=?formatTime@Log@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z",
+[
+"sub esp, 0x44",
+"fldz ",
+"push esi",
+"fld qword ptr [esp + 0x50]"
+],
+[
+"sub esp, 0x44",
+"fldz ",
+"push esi",
+"fld qword ptr [esp + 0x50]"
+]
+],
+[
+"func_005a6ef0=?writeEntry@Log@RBX@@QAEXW4Severity@12@PBD@Z",
+[
+"sub esp, 0x110",
+"push esi",
+"lea eax, [esp + 4]",
+"push eax"
+],
+[
+"sub esp, 0x110",
+"push esi",
+"lea eax, [esp + 4]",
+"push eax"
+]
+],
+[
+"func_005a80d0=?makeGuidString@RBX@@YAXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+[
+"sub esp, 0xd0",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [CoCreateGuid]"
+],
+[
+"sub esp, 0xd0",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [X]"
+]
+],
+[
+"func_005a8260=?initLocalScope@@YAXXZ",
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_005a87f0=??E?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEAAV01@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_005b0fa0=?onCameraNear@Accoutrement@RBX@@UAEXM@Z",
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_005b34a0=?erase@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@Bric",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_005b7250=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@VInstanceHandle@RBX@@HU?$less@VInstanceHandle@RBX@@@std@@V?$allocator@U?$pair@$$CBVInstanceHandle@RBX",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_005ba890=?erase@?$_Tree@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$all",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_005bde60=?convertToValue@?$StringConverter@_N@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA_N@Z",
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"push edi",
+"mov edi, dword ptr [??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z]"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 8]",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_005c3ed0=??_GProfiler@Profiling@RBX@@UAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 0xc020]",
+"mov dword ptr [esi], X"
+],
+[
+"push esi",
+"mov esi, ecx",
+"lea ecx, [esi + 0xc020]",
+"mov dword ptr [esi], X"
+]
+],
+[
+"func_005c3f00=?init@Profiling@RBX@@YAX_N@Z",
+[
+"cmp byte ptr [esp + 4], 0",
+"je X",
+"call dword ptr [TlsAlloc]",
+"mov dword ptr [X], eax"
+],
+[
+"cmp byte ptr [esp + 4], 0",
+"je X",
+"call dword ptr [X]",
+"mov dword ptr [X], eax"
+]
+],
+[
+"func_005c65b0=?getCursorName@FlatTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c6700=?getCursorName@GlueTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c6870=?getCursorName@WeldTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c69c0=?getCursorName@StudsTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c6b10=?getCursorName@InletTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c6c60=?getCursorName@HingeTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c6f70=?getCursorName@LeftMotorTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c7060=?getCursorName@ModelSetFrontTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c73b0=?getCursorName@FillTool@RBX@@MBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c7500=?getCursorName@DropperTool@RBX@@MBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c7cd0=?getCursorName@LaserTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"push X"
+]
+],
+[
+"func_005c8aa0=?instance@?$singleton_default@Upool_type@?$singleton_pool@VLuaAllocator@@$0CA@Udefault_user_allocator_new_delete@boost@@Vwin32_mutex@pool@details@",
+[
+"mov eax, 1",
+"test byte ptr [X], al",
+"jne X",
+"or dword ptr [X], eax"
+],
+[
+"mov eax, 1",
+"test byte ptr [X], al",
+"jne X",
+"or dword ptr [X], eax"
+]
+],
+[
+"func_005c8b00=?instance@?$singleton_default@Upool_type@?$singleton_pool@VLuaAllocator@@$0BA@Udefault_user_allocator_new_delete@boost@@Vwin32_mutex@pool@details@",
+[
+"mov eax, 1",
+"test byte ptr [X], al",
+"jne X",
+"or dword ptr [X], eax"
+],
+[
+"mov eax, 1",
+"test byte ptr [X], al",
+"jne X",
+"or dword ptr [X], eax"
+]
+],
+[
+"func_005d6d10=?erase@?$list@VItem@TimerService@RBX@@V?$allocator@VItem@TimerService@RBX@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iterator@$00@12@@Z",
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"mov eax, dword ptr [esp + 0x10]",
+"push ebx",
+"mov ebx, dword ptr [X]"
+]
+],
+[
+"func_005d7560=?renderMultiplayer@Humanoid@RBX@@AAEXPAVAdorn@2@ABVGCamera@G3D@@@Z",
+[
+"mov eax, 1",
+"test byte ptr [X], al",
+"jne X",
+"fld dword ptr [X]"
+],
+[
+"sub esp, 0x94",
+"push ebx",
+"push edi",
+"mov edi, ecx"
+]
+],
+[
+"func_005d8740=?getIgnorePrims@Humanoid@RBX@@UAEXAAV?$vector@PBVPrimitive@RBX@@V?$allocator@PBVPrimitive@RBX@@@std@@@std@@@Z",
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+],
+[
+"push ecx",
+"push ebp",
+"push esi",
+"lea esi, [ecx - 0x14c]"
+]
+],
+[
+"func_005dd7d0=?isNanInfDenorm@Math@RBX@@SA_NM@Z",
+[
+"mov ecx, dword ptr [_FInf]",
+"fld dword ptr [ecx]",
+"fld dword ptr [esp + 4]",
+"fucom st(1)"
+],
+[
+"mov ecx, dword ptr [X]",
+"fld dword ptr [ecx]",
+"fld dword ptr [esp + 4]",
+"fucom st(1)"
+]
+],
+[
+"func_005dfa20=??$?RV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@?$char_se",
+[
+"sub esp, 0xc",
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push ebp"
+],
+[
+"sub esp, 0xc",
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push ebp"
+]
+],
+[
+"func_005e8287=?onAssemblyExtentsChanged@World@RBX@@QAEXPAVAssembly@2@@Z",
+[
+"call REL",
+"cmp byte ptr [esi + 0xa8], 0",
+"jne X",
+"cmp byte ptr [esi + 0xa9], 0"
+],
+[
+"sub esp, 0x10",
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0x1c]"
+]
+],
+[
+"func_005e92b0=?_Dec@const_iterator@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPartInstance@RBX@@@std@@V?$allocator@PAVPartInstance@RBX@@@4@$0A@@std",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_005e9340=?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPartInstance@RBX@@@std@@V?$allocator@PAVPartInstance@RBX@@@4@$0A@@std",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_005f1bd0=??0condition@boost@@QAE@XZ",
+[
+"sub esp, 0x10",
+"push esi",
+"push edi",
+"mov edi, dword ptr [CreateSemaphoreA]"
+],
+[
+"sub esp, 0x10",
+"push esi",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_005f1c70=??1condition_impl@detail@boost@@QAE@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_005f1d30=?notify_all@condition_impl@detail@boost@@QAEXXZ",
+[
+"push ebx",
+"mov ebx, dword ptr [WaitForSingleObject]",
+"push esi",
+"push edi"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"push edi"
+]
+],
+[
+"func_005f2000=?getRealTime@RBX@@YANXZ",
+[
+"sub esp, 0x10",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [QueryPerformanceCounter]"
+],
+[
+"sub esp, 0x10",
+"lea eax, [esp]",
+"push eax",
+"call dword ptr [X]"
+]
+],
+[
+"func_005f3630=?seek_impl@?$indirect_streambuf@V?$basic_null_device@DUoutput@iostreams@boost@@@iostreams@boost@@U?$char_traits@D@std@@V?$allocator@D@5@Uoutput@23",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+]
+],
+[
+"func_005f3960=?reset@chain_impl@?$chain_base@V?$chain@Uoutput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@@iostreams@boost@@DU?$char_traits@D@std@@",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_005f4c90=??_D?$filtering_stream@Uoutput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@Upublic_@23@@iostreams@boost@@QAEXXZ",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [X]"
+]
+],
+[
+"func_005f4cc0=??_D?$filtering_stream@Uinput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@Upublic_@23@@iostreams@boost@@QAEXXZ",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [X]"
+]
+],
+[
+"func_005f4cf0=??_E?$filtering_stream@Uoutput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@Upublic_@23@@iostreams@boost@@UAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [X]"
+]
+],
+[
+"func_005f4d30=??_E?$filtering_stream@Uinput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@Upublic_@23@@iostreams@boost@@UAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [X]"
+]
+],
+[
+"func_005f55c0=?seek_impl@?$indirect_streambuf@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@U?$char_traits@D@std@@V?$allocator@D@5@Uoutput@23@@",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+]
+],
+[
+"func_005f6080=?seek_impl@?$indirect_streambuf@V?$basic_gzip_decompressor@V?$allocator@D@std@@@iostreams@boost@@U?$char_traits@D@std@@V?$allocator@D@5@Uinput@23@",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+]
+],
+[
+"func_005f8920=??_E?$filtering_stream_base@V?$chain@Uoutput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@@iostreams@boost@@Upublic_@23@@detail@iostre",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [X]"
+]
+],
+[
+"func_005f8a20=??_E?$filtering_stream_base@V?$chain@Uinput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@@iostreams@boost@@Upublic_@23@@detail@iostrea",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"mov ecx, dword ptr [X]"
+]
+],
+[
+"func_005f9770=?seek_impl@?$indirect_streambuf@UString_sink@@U?$char_traits@D@std@@V?$allocator@D@3@Uoutput@iostreams@boost@@@detail@iostreams@boost@@AAE?AV?$fpo",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi + 0x24]",
+"cmp dword ptr [eax], 0"
+]
+],
+[
+"func_006064f3=?computeForce@RotateConnector@RBX@@UAEXM_N@Z",
+[
+"mov eax, dword ptr [esi + 0x14]",
+"mov ecx, dword ptr [eax + 0xc]",
+"fsubrp st(1)",
+"mov edx, dword ptr [ecx + 0x10]"
+],
+[
+"sub esp, 0x2c",
+"fldz ",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_00609bd0=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@$0A@@std@@@std@@QAEXXZ",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0060e390=?erase@?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@V?$allocator@V?$weak_ptr@VPartInstance@RBX@@@boost@@@std@@@std@@QAE?AV?$_Vector_iterator@V?",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [esp + 0x14]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [esp + 0x14]"
+]
+],
+[
+"func_0060f9b0=?express@Extents@RBX@@QAE?AV12@ABVCoordinateFrame@G3D@@0@Z",
+[
+"mov eax, dword ptr [X]",
+"mov edx, dword ptr [_FInf]",
+"sub esp, 0x24",
+"test al, 1"
+],
+[
+"mov eax, dword ptr [X]",
+"mov edx, dword ptr [X]",
+"sub esp, 0x24",
+"test al, 1"
+]
+],
+[
+"func_0060fc20=?toWorldSpace@Extents@RBX@@QAE?AV12@ABVCoordinateFrame@G3D@@@Z",
+[
+"mov eax, dword ptr [X]",
+"mov edx, dword ptr [_FInf]",
+"sub esp, 0x24",
+"test al, 1"
+],
+[
+"mov eax, dword ptr [X]",
+"mov edx, dword ptr [X]",
+"sub esp, 0x24",
+"test al, 1"
+]
+],
+[
+"func_00614c20=?remove@IMovingManager@RBX@@IAEXPAVIMoving@2@@Z",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00617e40=?getCursorName@GrabTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x1c"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x1c"
+]
+],
+[
+"func_0061c830=?tonumberClamped@Lua@RBX@@YAMPAUlua_State@@H@Z",
+[
+"mov eax, dword ptr [esp + 8]",
+"mov ecx, dword ptr [esp + 4]",
+"push eax",
+"push ecx"
+],
+[
+"mov eax, dword ptr [esp + 8]",
+"mov ecx, dword ptr [esp + 4]",
+"push eax",
+"push ecx"
+]
+],
+[
+"func_0062dccc=?getHitLocationFilterStairs@GeometryService@RBX@@QAE?AVVector3@G3D@@PAVInstance@2@VRay@4@@Z",
+[
+"cmp eax, ebx",
+"jne X",
+"lea eax, [esp + 0x38]",
+"push eax"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_00638c90=??$?RV?$slot_call_iterator@U?$caller@VVector3@G3D@@V?$function@$$A6AXVVector3@G3D@@@ZV?$allocator@X@std@@@boost@@@?$call_bound1@X@detail@signals@b",
+[
+"push esi",
+"lea eax, [esp + 0x4c]",
+"push eax",
+"lea ecx, [esp + 0x10]"
+],
+[
+"push esi",
+"lea eax, [esp + 0x4c]",
+"push eax",
+"lea ecx, [esp + 0x10]"
+]
+],
+[
+"func_0063b400=??D?$_Deque_const_iterator@V?$weak_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$weak_ptr@VInstance@RBX@@@boost@@@std@@$00@std@@QBEABV?$weak_ptr@VIns",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push ebp",
+"push esi"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push ebp",
+"push esi"
+]
+],
+[
+"func_006405f0=?getCursorName@AxisMoveTool@RBX@@EBE?BV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x24"
+],
+[
+"push ecx",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]",
+"add ecx, 0x24"
+]
+],
+[
+"func_00648120=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@VVector3@G3D@@PAVBlockTemplate@RBX@@UmyLess@4@V?$allocator@U?$pair@$$CBVVector3@G3D@@PAVBlockTemplate",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_006481e0=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@VVector3@G3D@@PAVBlockTemplate@RBX@@UmyLess@4@V?$allocator@U?$pair@$$CBVVector3@G3D@@PAVBlockTemplate",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00648a90=?erase@?$_Tree@V?$_Tmap_traits@VVector3@G3D@@PAVBlockTemplate@RBX@@UmyLess@4@V?$allocator@U?$pair@$$CBVVector3@G3D@@PAVBlockTemplate@RBX@@@std@@@s",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0064acf0=??$_Distance2@Viterator@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPartInstance@RBX@@@std@@V?$allocator@PAVPartInstance@RBX@@@4@$0A@@",
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x18]",
+"push edi",
+"mov edi, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"push esi",
+"mov esi, dword ptr [esp + 0x18]",
+"push edi",
+"mov edi, dword ptr [X]"
+]
+],
+[
+"func_0064ad30=?erase@?$_Tree@V?$_Tset_traits@PAVItem@CPropGrid@@U?$less@PAVItem@CPropGrid@@@std@@V?$allocator@PAVItem@CPropGrid@@@4@$0A@@std@@@std@@QAE?AViterat",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0064e180=?setIcon@Mouse@RBX@@QAEXABVTextureId@2@@Z",
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"lea esi, [ecx + 0x144]"
+],
+[
+"push esi",
+"push edi",
+"mov edi, dword ptr [esp + 0xc]",
+"lea esi, [ecx + 0x144]"
+]
+],
+[
+"func_0064fe10=?onEvent@ChatOutput@RBX@@EAEXPBVRunService@2@VHeartbeat@2@@Z",
+[
+"fld dword ptr [esp + 0xc]",
+"sub esp, 8",
+"fadd dword ptr [ecx + 0x4c]",
+"push ebx"
+],
+[
+"fld dword ptr [esp + 0xc]",
+"sub esp, 8",
+"fadd dword ptr [ecx + 0x4c]",
+"push ebx"
+]
+],
+[
+"func_006510f0=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@PAVInstance@RBX@@UHistoryItem@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@U?$pair@QAVInstance@RBX@@",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00651160=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@PAVTeam@RBX@@V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_s",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00652de0=?erase@?$vector@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$all",
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]",
+"push esi"
+],
+[
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]",
+"push esi"
+]
+],
+[
+"func_00653170=?erase@?$_Tree@V?$_Tmap_traits@PAVTeam@RBX@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@D",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00654470=?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allo",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00654550=?erase@?$_Tree@V?$_Tmap_traits@PAVTeam@RBX@@V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_string@DU?$char",
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 8",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_0066ff20=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_00677de0=?rawSphere@DrawPrimitives@RBX@@SAXMPAVRenderDevice@G3D@@@Z",
+[
+"push esi",
+"call dword ptr [glPushMatrix]",
+"call REL",
+"mov esi, eax"
+],
+[
+"push esi",
+"call dword ptr [X]",
+"call REL",
+"mov esi, eax"
+]
+],
+[
+"func_00677e20=?rawCylinderAlongX@DrawPrimitives@RBX@@SAXMMPAVRenderDevice@G3D@@@Z",
+[
+"push ebx",
+"push esi",
+"push edi",
+"call dword ptr [glPushMatrix]"
+],
+[
+"push ebx",
+"push esi",
+"push edi",
+"call dword ptr [X]"
+]
+],
+[
+"func_006787f0=??Dconst_iterator@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_0067c5a0=??E?$_Vector_const_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$a",
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"mov eax, dword ptr [esi]",
+"push edi"
+]
+],
+[
+"func_0067c910=??H?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QBE?AV01@H@Z",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, dword ptr [ecx]"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, dword ptr [ecx]"
+]
+],
+[
+"func_00682ad0=??E?$_Const_iterator@$00@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, ecx"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_00685170=?getEdgeList@RbxSubEntity@Ogre@@UAEPAVEdgeData@2@XZ",
+[
+"sub esp, 0x10",
+"lea eax, [esp]",
+"push eax",
+"lea ecx, [esp + 8]"
+],
+[
+"sub esp, 0x10",
+"lea eax, [esp]",
+"push eax",
+"lea ecx, [esp + 8]"
+]
+],
+[
+"func_006851a0=?hasEdgeList@RbxSubEntity@Ogre@@UAE_NXZ",
+[
+"sub esp, 0x10",
+"lea eax, [esp]",
+"push eax",
+"lea ecx, [esp + 8]"
+],
+[
+"sub esp, 0x10",
+"lea eax, [esp]",
+"push eax",
+"lea ecx, [esp + 8]"
+]
+],
+[
+"func_0068cf00=?initMetaData@RbxSceneManagerFactory@Ogre@@MBEXXZ",
+[
+"push esi",
+"mov esi, ecx",
+"push X",
+"lea ecx, [esi + 4]"
+],
+[
+"push esi",
+"mov esi, ecx",
+"push X",
+"lea ecx, [esi + 4]"
+]
+],
+[
+"func_0068d1a0=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0068d350=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0068d450=??Y?$_Vector_const_iterator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, ecx"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_0068dfa0=?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@",
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+],
+[
+"push esi",
+"mov esi, ecx",
+"cmp dword ptr [esi], 0",
+"push edi"
+]
+],
+[
+"func_0068e060=??$_Advance@V?$_Vector_iterator@PAVPose@Ogre@@V?$allocator@PAVPose@Ogre@@@std@@@std@@G@std@@YAXAAV?$_Vector_iterator@PAVPose@Ogre@@V?$allocator@PA",
+[
+"push ebx",
+"mov ebx, dword ptr [_invalid_parameter_noinfo]",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]"
+],
+[
+"push ebx",
+"mov ebx, dword ptr [X]",
+"push esi",
+"mov esi, dword ptr [esp + 0xc]"
+]
+],
+[
+"func_00693200=?fireShadowTexturesUpdated@SceneManager@Ogre@@MAEXI@Z",
+[
+"sub esp, 0xc",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [_invalid_parameter_noinfo]"
+],
+[
+"sub esp, 0xc",
+"push ebx",
+"push ebp",
+"mov ebp, dword ptr [X]"
+]
+],
+[
+"func_00697630=?erase@?$vector@VTexturePtr@Ogre@@V?$allocator@VTexturePtr@Ogre@@@std@@@std@@QAE?AV?$_Vector_iterator@VTexturePtr@Ogre@@V?$allocator@VTexturePtr@O",
+[
+"push ecx",
+"push ebx",
+"mov ebx, dword ptr [esp + 0xc]",
+"push ebp"
+],
+[
+"push ecx",
+"push ebx",
+"mov ebx, dword ptr [esp + 0xc]",
+"push ebp"
+]
+],
+[
+"func_006ba690=?RemoveMenu@CMenu@@QAEHII@Z",
+[
+"mov eax, dword ptr [esp + 8]",
+"mov edx, dword ptr [esp + 4]",
+"push eax",
+"mov eax, dword ptr [ecx + 4]"
+],
+[
+"mov eax, dword ptr [esp + 8]",
+"mov edx, dword ptr [esp + 4]",
+"push eax",
+"mov eax, dword ptr [ecx + 4]"
+]
+],
+[
+"func_006ea4c0=?IsDescendant@@YAHPAUHWND__@@0@Z",
+[
+"push esi",
+"test eax, eax",
+"je X",
+"mov esi, dword ptr [GetParent]"
+],
+[
+"push esi",
+"test eax, eax",
+"je X",
+"mov esi, dword ptr [X]"
+]
+],
+[
+"func_006f7050=?XTPEnumFontFamExProc@@YGHPAUtagENUMLOGFONTEXA@@PAUtagNEWTEXTMETRICEXA@@HPAX@Z",
+[
+"mov eax, dword ptr [esp + 4]",
+"add eax, 0x1c",
+"push eax",
+"lea ecx, [esp + 8]"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_0070e8b0=?OnNcCalcSize@CStatusBar@@IAEXHPAUtagNCCALCSIZE_PARAMS@@@Z",
+[
+"sub esp, 0x10",
+"push esi",
+"lea eax, [esp + 4]",
+"push eax"
+],
+[
+"sub esp, 0x10",
+"push esi",
+"lea eax, [esp + 4]",
+"push eax"
+]
+],
+[
+"func_007ee760=??__E?creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX@@0VCreator@12@B@@YAXXZ",
+[
+"push ecx",
+"push X",
+"push X",
+"call REL"
+],
+[
+"mov ecx, X",
+"call REL",
+"push X",
+"call REL"
+]
+],
+[
+"func_007eee20=??__Edesc_setPing@@YAXXZ",
+[
+"xor ecx, ecx",
+"push ecx",
+"push X",
+"push X"
+],
+[
+"push 4",
+"push X",
+"push X",
+"xor ecx, ecx"
+]
+],
+[
+"func_007efa80=??__E_afxMsgFindReplace@@YAXXZ",
+[
+"push X",
+"call dword ptr [RegisterWindowMessageA]",
+"mov dword ptr [X], eax",
+"ret "
+],
+[
+"push X",
+"call dword ptr [X]",
+"mov dword ptr [X], eax",
+"ret "
+]
+],
+[
+"func_007efaa0=??__Extp_wm_NotificationSinkMTOnEvent@@YAXXZ",
+[
+"mov eax, dword ptr [X]",
+"push eax",
+"call dword ptr [RegisterWindowMessageA]",
+"mov dword ptr [X], eax"
+],
+[
+"mov eax, dword ptr [X]",
+"push eax",
+"call dword ptr [X]",
+"mov dword ptr [X], eax"
+]
+],
+[
+"func_007efb00=??__Extp_wm_SwitchView@@YAXXZ",
+[
+"push X",
+"call dword ptr [RegisterWindowMessageA]",
+"mov dword ptr [X], eax",
+"ret "
+],
+[
+"push X",
+"call dword ptr [X]",
+"mov dword ptr [X], eax",
+"ret "
+]
+],
+[
+"func_007efb20=??__Extp_wm_UserAction@@YAXXZ",
+[
+"push X",
+"call dword ptr [RegisterWindowMessageA]",
+"mov dword ptr [X], eax",
+"ret "
+],
+[
+"push X",
+"call dword ptr [X]",
+"mov dword ptr [X], eax",
+"ret "
+]
+]
+],
+"aliases_stubalias.txt": [
+[
+"func_004035a0=??1CRegObject@ATL@@UAE@XZ",
+[
+"push esi",
+"lea esi, [ecx + 4]",
+"mov dword ptr [ecx], X",
+"push edi"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_006cda30=?OnMouseMove@CXTPScrollBar@@IAEXIVCPoint@@@Z",
+[
+"sub esp, 0x10",
+"push ebx",
+"push esi",
+"mov esi, ecx"
+],
+[
+"mov eax, dword ptr [esp + 0xc]",
+"sub esp, 0x10",
+"push esi",
+"mov esi, ecx"
+]
+],
+[
+"func_0078c580=?GetPropPageIDs@COleControl@@MAEPAU_GUID@@AAK@Z",
+[
+"mov eax, dword ptr [esp + 4]",
+"mov dword ptr [eax], 0",
+"xor eax, eax",
+"ret 4"
+],
+[
+"jmp dword ptr [#3424]",
+"jmp dword ptr [#3472]",
+"jmp dword ptr [#3474]",
+"jmp dword ptr [#3477]"
+]
+]
+],
+"aliases_libalias.txt": [
+[
+"func_006a1e85=??_U@YAPAXIABUnothrow_t@std@@@Z",
+[
+"mov edi, edi",
+"push ebp",
+"mov ebp, esp",
+"pop ebp"
+],
+[
+"mov edi, edi",
+"push ebp",
+"mov ebp, esp",
+"pop ebp"
+]
+]
+],
+"aliases_bytealias.txt": [
+[
+"func_00420800=??1Settings@GWindow@G3D@@QAE@XZ",
+[
+"add ecx, 0x40",
+"jmp dword ptr [#820]",
+"int3 "
+],
+[
+"add ecx, 0x40",
+"jmp dword ptr [X]",
+"int3 "
+]
+],
+[
+"func_0043d0d0=??1?$bind_t@XV?$mf2@XV?$XItem@VSoundId@Soundscape@RBX@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VSoundId@Soundscape@RBX@@@Reflection@3@@@",
+[
+"add ecx, 0x14",
+"jmp dword ptr [??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ]",
+"int3 "
+],
+[
+"add ecx, 0x14",
+"jmp dword ptr [X]",
+"int3 "
+]
+],
+[
+"func_005a7770=??1VistaAPIs@RBX@@QAE@XZ",
+[
+"mov eax, dword ptr [ecx + 4]",
+"test eax, eax",
+"je X",
+"push eax"
+],
+[
+"mov eax, dword ptr [ecx + 4]",
+"test eax, eax",
+"je X",
+"push eax"
+]
+]
+],
+"auto/stub_aliases_renamed.txt": [
+[
+"func_00403610=?StrFromMap@CRegObject@ATL@@QAEPB_WPAD@Z",
+[
+"push esi",
+"lea esi, [ecx + 4]",
+"lea eax, [esp + 8]",
+"push eax"
+],
+[
+"push esi",
+"push edi",
+"mov esi, ecx",
+"lea edi, [esi + 0x10]"
+]
+],
+[
+"func_007a6380=_IsNetworkAlive@4",
+[
+"jmp dword ptr [IsNetworkAlive]",
+"jmp dword ptr [gluScaleImage]",
+"jmp dword ptr [gluBuild2DMipmaps]",
+"jmp dword ptr [gluDeleteQuadric]"
+],
+[
+"jmp dword ptr [X]",
+"jmp dword ptr [X]",
+"jmp dword ptr [X]",
+"jmp dword ptr [X]"
+]
+]
+],
+"auto/stub_aliases_thunks.txt": [
+[
+"func_00657c00=?f@Th_00657c00@@QAEXXZ",
+[
+"add ecx, 4",
+"jmp dword ptr [??1locale@std@@QAE@XZ]",
+"int3 "
+],
+[
+"add ecx, 4",
+"jmp dword ptr [X]",
+"int3 "
+]
+]
+],
+"aliases_createfix.txt": [
+[
+"func_004a4d10=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
+[
+"sub ecx, 0x10",
+"jmp REL",
+"int3 "
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_004a4d20=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+],
+[
+"func_00569060=??$create@VGlobalSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ",
+[
+"sub ecx, 0x24",
+"jmp REL",
+"int3 "
+],
+[
+"push -1",
+"push X",
+"mov eax, dword ptr fs:[0]",
+"push eax"
+]
+]
+],
+"aliases_gemini.txt": [
+[
+"func_00518650=?random@Vector3@G3D@@SA?AV12@XZ",
+[
+"fldz ",
+"sub esp, 8",
+"push esi",
+"mov esi, dword ptr [esp + 0x10]"
+],
+[
+"fldz ",
+"sub esp, 8",
+"push esi",
+"mov esi, dword ptr [esp + 0x10]"
+]
+]
+],
+"aliases_deldtor.txt": [
+[
+"func_00407df0=?g@Dx_00407df0@@QAE_KI@Z",
+[
+"sub ecx, 0xc",
+"jmp REL",
+"int3 "
+],
+[
+"add ecx, -0xc",
+"jmp REL",
+"int3 "
+]
+],
+[
+"func_00407fb0=?g@Dx_00407fb0@@QAE_KI@Z",
+[
+"sub ecx, 0xc",
+"jmp REL",
+"int3 "
+],
+[
+"add ecx, -0xc",
+"jmp REL",
+"int3 "
+]
+],
+[
+"func_0040b510=?g@Dd_0040b510@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0040c1e0=?g@Dd_0040c1e0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0040ca50=?g@Dd_0040ca50@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0040cb40=?g@Dd_0040cb40@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0040dae0=?g@Dd_0040dae0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0041caa0=?g@Dd_0041caa0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0048fb30=?g@Da_0048fb30@@QAEPAXI@Z",
+[
+"sub ecx, 0x44",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x44]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_0048fb40=?g@Da_0048fb40@@QAEPAXI@Z",
+[
+"sub ecx, 0xa4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xa4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493360=?g@Da_00493360@@QAEPAXI@Z",
+[
+"sub ecx, 0x64",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x64]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493370=?g@Da_00493370@@QAEPAXI@Z",
+[
+"sub ecx, 0x84",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x84]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493380=?g@Da_00493380@@QAEPAXI@Z",
+[
+"sub ecx, 0x10",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x10]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493390=?g@Da_00493390@@QAEPAXI@Z",
+[
+"sub ecx, 0x14",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x14]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493460=?g@Da_00493460@@QAEPAXI@Z",
+[
+"sub ecx, 0x130",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x130]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493470=?g@Da_00493470@@QAEPAXI@Z",
+[
+"sub ecx, 0x24",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x24]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493480=?g@Da_00493480@@QAEPAXI@Z",
+[
+"sub ecx, 0x44",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x44]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493490=?g@Da_00493490@@QAEPAXI@Z",
+[
+"sub ecx, 0xa4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xa4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493990=?g@Da_00493990@@QAEPAXI@Z",
+[
+"sub ecx, 0x24",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x24]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_004939a0=?g@Da_004939a0@@QAEPAXI@Z",
+[
+"sub ecx, 0x130",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x130]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493a20=?g@Da_00493a20@@QAEPAXI@Z",
+[
+"sub ecx, 0x64",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x64]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493a30=?g@Da_00493a30@@QAEPAXI@Z",
+[
+"sub ecx, 0x84",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x84]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493a40=?g@Da_00493a40@@QAEPAXI@Z",
+[
+"sub ecx, 0xc4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xc4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493a50=?g@Da_00493a50@@QAEPAXI@Z",
+[
+"sub ecx, 0x10",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x10]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00493a60=?g@Da_00493a60@@QAEPAXI@Z",
+[
+"sub ecx, 0x14",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x14]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_004a0000=?g@Dd_004a0000@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_004a3690=?g@Da_004a3690@@QAEPAXI@Z",
+[
+"sub ecx, 0x130",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x130]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_004a36a0=?g@Da_004a36a0@@QAEPAXI@Z",
+[
+"sub ecx, 0x134",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x134]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_004a36f0=?g@Da_004a36f0@@QAEPAXI@Z",
+[
+"sub ecx, 0xa4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xa4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_004a3700=?g@Da_004a3700@@QAEPAXI@Z",
+[
+"sub ecx, 0xc4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xc4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_004a43e0=?g@Dd_004a43e0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_004b9aa0=?g@Da_004b9aa0@@QAEPAXI@Z",
+[
+"sub ecx, 0x2b74",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x2b74]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00568d40=?g@Dd_00568d40@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00586d50=?g@Dd_00586d50@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00586f10=?g@Dd_00586f10@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005b7860=?g@Da_005b7860@@QAEPAXI@Z",
+[
+"sub ecx, 0xa4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xa4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005b7870=?g@Da_005b7870@@QAEPAXI@Z",
+[
+"sub ecx, 0xc4",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xc4]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005b7880=?g@Da_005b7880@@QAEPAXI@Z",
+[
+"sub ecx, 0x14",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x14]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005b7890=?g@Da_005b7890@@QAEPAXI@Z",
+[
+"sub ecx, 0x130",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x130]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005bd190=?g@Da_005bd190@@QAEPAXI@Z",
+[
+"sub ecx, 0x10",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x10]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005bd1a0=?g@Da_005bd1a0@@QAEPAXI@Z",
+[
+"sub ecx, 0x24",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x24]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005bd300=?g@Da_005bd300@@QAEPAXI@Z",
+[
+"sub ecx, 0x44",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x44]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005bd310=?g@Da_005bd310@@QAEPAXI@Z",
+[
+"sub ecx, 0x64",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x64]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005bd320=?g@Da_005bd320@@QAEPAXI@Z",
+[
+"sub ecx, 0x84",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x84]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_005c2a90=?g@Dd_005c2a90@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005cc1f0=?g@Dd_005cc1f0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005cf340=?g@Dd_005cf340@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005d0a60=?g@Dd_005d0a60@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005d1b80=?g@Dd_005d1b80@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005d30a0=?g@Dd_005d30a0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005d3380=?g@Dd_005d3380@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e1470=?g@Dd_005e1470@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e34b0=?g@Dd_005e34b0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e34d0=?g@Dd_005e34d0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e34f0=?g@Dd_005e34f0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e3ff0=?g@Dd_005e3ff0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e4380=?g@Dd_005e4380@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e45e0=?g@Dd_005e45e0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e4c40=?g@Dd_005e4c40@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005e4db0=?g@Dd_005e4db0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005eb0f0=?g@Dd_005eb0f0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005fb870=?g@Dd_005fb870@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_005fcba0=?g@Dd_005fcba0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0060c720=?g@Dd_0060c720@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0060c820=?g@Dd_0060c820@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0062bbb0=?g@Dd_0062bbb0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0062c800=?g@Dd_0062c800@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00631c90=?g@Dd_00631c90@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_006323e0=?g@Dd_006323e0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00638790=?g@Dd_00638790@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_006389d0=?g@Dd_006389d0@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_0063c630=?g@Dd_0063c630@@QAEPAXI@Z",
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+],
+[
+"push esi",
+"mov esi, ecx",
+"call REL",
+"test byte ptr [esp + 8], 1"
+]
+],
+[
+"func_00707840=?g@Da_00707840@@QAEPAXI@Z",
+[
+"sub ecx, 0x58",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x58]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00707850=?g@Da_00707850@@QAEPAXI@Z",
+[
+"sub ecx, 0x20",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x20]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_007586c0=?g@Da_007586c0@@QAEPAXI@Z",
+[
+"sub ecx, 0x54",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x54]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_0075b410=?g@Da_0075b410@@QAEPAXI@Z",
+[
+"sub ecx, 0xf8",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0xf8]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_0075ed30=?g@Da_0075ed30@@QAEPAXI@Z",
+[
+"sub ecx, 0x138",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x138]",
+"mov ecx, esi",
+"call REL"
+]
+],
+[
+"func_00761690=?g@Da_00761690@@QAEPAXI@Z",
+[
+"sub ecx, 0x20",
+"jmp REL",
+"int3 "
+],
+[
+"push esi",
+"lea esi, [ecx - 0x20]",
+"mov ecx, esi",
+"call REL"
+]
+]
+]
+}

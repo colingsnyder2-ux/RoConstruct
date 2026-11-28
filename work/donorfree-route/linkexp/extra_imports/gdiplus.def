@@ -1,0 +1,5 @@
+LIBRARY gdiplus.dll
+EXPORTS
+    GdipCreateBitmapFromFile
+    GdipCreateBitmapFromFileICM
+    GdipCreateBitmapFromStreamICM

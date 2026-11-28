@@ -1,0 +1,34 @@
+
+============================== 22:54:21 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: The disassembly receives the object pointer in ECX; a plain return does not establish cdecl.
+extern "C" void __fastcall fn_0043d0d0(void* self, int)
+{
+    reinterpret_cast<std::string*>(static_cast<char*>(self) + 0x14)->~basic_string();
+}
+```
+============================== 22:54:44 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: Object contains a string at offset 0x14.
+extern "C" void __cdecl fn_0043d0d0(void* self)
+{
+    reinterpret_cast<std::string*>(static_cast<char*>(self) + 0x14)->~basic_string();
+}
+```
+============================== 22:55:13 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: Object pointer arrives in ECX; string is at offset 0x14.
+extern "C" void __fastcall fn_0043d0d0(void* self, int unusedEdx)
+{
+    reinterpret_cast<std::string*>(static_cast<char*>(self) + 0x14)->~basic_string();
+}
+```

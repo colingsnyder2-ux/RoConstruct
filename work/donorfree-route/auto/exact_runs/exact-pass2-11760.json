@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0062d7e0.cpp", "checks": [{"addr": "0062d6b0", "symbol": "??0ForceField@RBX@@QAE@XZ"}, {"addr": "0062d7e0", "symbol": "??_EForceField@RBX@@WBA@AEPAXI@Z"}]}]}

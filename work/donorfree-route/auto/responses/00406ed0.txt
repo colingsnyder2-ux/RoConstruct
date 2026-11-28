@@ -1,0 +1,203 @@
+
+============================== 17:10:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: shared_count-style control block (refcount 1/1, vtable-ish table, object, deleter) from the server exact analog.
+extern "C" void* __cdecl fn_006a0920(unsigned int size);
+extern "C" void __fastcall fn_00405e30(void* deleter, int unusedEdx, void* object);
+
+extern const unsigned char g_0080b3f8[];
+
+struct Local_00406ed0_Control {
+    const void* table;
+    long strong;
+    long weak;
+    void* object;
+};
+
+struct Local_00406ed0 {
+    Local_00406ed0_Control* control;
+};
+
+extern "C" Local_00406ed0* __fastcall fn_00406ed0(Local_00406ed0* self, int unusedEdx, void* object, int deleterArg)
+{
+    self->control = 0;
+    try {
+        Local_00406ed0_Control* p = static_cast<Local_00406ed0_Control*>(fn_006a0920(sizeof(Local_00406ed0_Control) + 4 - 4 + 0));
+        if (p) {
+            p->strong = 1;
+            p->weak = 1;
+            p->table = g_0080b3f8;
+            p->object = object;
+        } else {
+            p = 0;
+        }
+        self->control = p;
+    } catch (...) {
+        fn_00405e30(&deleterArg, 0, object);
+        throw;
+    }
+    return self;
+}
+```
+
+============================== 17:42:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: shared_ptr-like control block constructor; types are file-local stand-ins.
+extern void* __cdecl operator new(unsigned int);
+extern const unsigned char g_0080b3f8[];
+
+struct Local_00406ed0_Object {
+    virtual ~Local_00406ed0_Object();
+};
+
+struct Local_00406ed0_Deleter {
+    char pad;
+};
+
+struct Local_00406ed0_Control {
+    const void* table;
+    long strong;
+    long weak;
+    Local_00406ed0_Object* object;
+};
+
+struct Local_00406ed0_Holder {
+    Local_00406ed0_Control* control;
+};
+
+// RBX::Creatable<RBX::Instance>::Deleter::operator()(Instance*)
+extern "C" void __fastcall fn_00405e30(Local_00406ed0_Deleter* self, int unusedEdx, Local_00406ed0_Object* obj);
+
+extern "C" Local_00406ed0_Holder* __fastcall fn_00406ed0(Local_00406ed0_Holder* self, int unusedEdx,
+                                                         Local_00406ed0_Object* object,
+                                                         Local_00406ed0_Deleter deleter)
+{
+    self->control = 0;
+    try {
+        Local_00406ed0_Control* p = static_cast<Local_00406ed0_Control*>(operator new(sizeof(Local_00406ed0_Control) + 4));
+        if (p) {
+            p->strong = 1;
+            p->weak = 1;
+            p->table = g_0080b3f8;
+            p->object = object;
+        } else {
+            p = 0;
+        }
+        self->control = p;
+    } catch (...) {
+        fn_00405e30(&deleter, 0, object);
+        throw;
+    }
+    return self;
+}
+```
+
+============================== 18:07:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: operator new at 0x6a0920 (analog uses plain operator new)
+extern void* __cdecl operator new(unsigned int);
+// INFERRED: control block vtable/table at 0x80b3f8
+extern const unsigned char g_0080b3f8[];
+
+// INFERRED: RBX::Creatable<RBX::Instance>::Deleter::operator() at 0x405e30
+extern "C" void __fastcall fn_00405e30(void* self, int unusedEdx, void* obj);
+
+struct Local_00406ed0_Object {
+    virtual ~Local_00406ed0_Object();
+};
+
+struct Local_00406ed0_Deleter { int pad; };
+
+struct Local_00406ed0_Control {
+    const void* table;
+    long strong;
+    long weak;
+    Local_00406ed0_Object* object;
+    Local_00406ed0_Deleter deleter;
+};
+
+struct Local_00406ed0_S {
+    Local_00406ed0_Control* control;
+};
+
+extern "C" Local_00406ed0_S* __fastcall fn_00406ed0(Local_00406ed0_S* self, int unusedEdx,
+                                                    Local_00406ed0_Object* object,
+                                                    Local_00406ed0_Deleter deleter)
+{
+    self->control = 0;
+    try {
+        Local_00406ed0_Control* p = static_cast<Local_00406ed0_Control*>(operator new(sizeof(Local_00406ed0_Control)));
+        if (p) {
+            p->strong = 1;
+            p->weak = 1;
+            p->table = g_0080b3f8;
+            p->object = object;
+        } else {
+            p = 0;
+        }
+        self->control = p;
+    } catch (...) {
+        fn_00405e30(&deleter, 0, object);
+        throw;
+    }
+    return self;
+}
+```
+
+============================== 18:19:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: local stand-ins for RBX::Instance and RBX::Creatable<Instance>::Deleter
+// (shared_ptr-style control block construction with a custom deleter).
+struct Local_00406ed0_Object {
+    virtual ~Local_00406ed0_Object();
+};
+
+struct Local_00406ed0_Deleter {
+    char pad;
+};
+
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" void __fastcall fn_00405e30(Local_00406ed0_Deleter* self, int unusedEdx, Local_00406ed0_Object* obj);
+extern const unsigned char g_0080b3f8[];
+
+struct Local_00406ed0_Control {
+    const void* table;
+    long strong;
+    long weak;
+    Local_00406ed0_Object* object;
+};
+
+struct Local_00406ed0_S {
+    Local_00406ed0_Control* control;
+};
+
+extern "C" Local_00406ed0_S* __fastcall fn_00406ed0(Local_00406ed0_S* self, int unusedEdx,
+                                                    Local_00406ed0_Object* object,
+                                                    Local_00406ed0_Deleter deleter)
+{
+    self->control = 0;
+    try {
+        Local_00406ed0_Control* p = static_cast<Local_00406ed0_Control*>(fn_006a0920(sizeof(Local_00406ed0_Control) + 4));
+        if (p) {
+            p->strong = 1;
+            p->weak = 1;
+            p->table = g_0080b3f8;
+            p->object = object;
+        } else {
+            p = 0;
+        }
+        self->control = p;
+    } catch (...) {
+        fn_00405e30(&deleter, 0, object);
+        throw;
+    }
+    return self;
+}
+```

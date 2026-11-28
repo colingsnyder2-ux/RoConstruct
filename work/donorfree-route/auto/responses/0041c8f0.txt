@@ -1,0 +1,240 @@
+
+============================== 17:34:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00419010(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_00497740(void* self, int unusedEdx);
+// INFERRED: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue, cdecl, one pointer arg
+extern "C" bool fn_0060a2f0(void* str);
+
+struct Local_0041c8f0 {
+    const void* manager;
+    unsigned int reserved;
+    void* storage;
+};
+
+// INFERRED: guard runs the by-value argument's destructor (shared member at +8)
+struct Local_0041c8f0_Guard {
+    void* p;
+    ~Local_0041c8f0_Guard() { fn_00497740(p, 0); }
+};
+
+extern "C" void __fastcall fn_0041c8f0(Local_0041c8f0* self, int unusedEdx,
+    int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int a8, int a9, int a10, int a11, int a12, int a13)
+{
+    Local_0041c8f0_Guard guard;
+    guard.p = &a3;
+    self->manager = 0;
+    if (!fn_0060a2f0(&a1)) {
+        int p = fn_006a0920(0x30);
+        fn_00419010((void*)p, 0, (int)&a1, 0);
+        self->storage = (void*)p;
+        self->manager = (const void*)0x0080ee30;
+    } else {
+        self->manager = 0;
+    }
+}
+```
+
+============================== 17:34:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" int __fastcall fn_00497740(void* self, int unusedEdx);
+
+struct Local_0041c8f0_Shared {
+    unsigned int object;
+    unsigned int control;
+    ~Local_0041c8f0_Shared() { fn_00497740(this, 0); }
+};
+
+struct Local_0041c8f0_Arg {
+    unsigned int prefix[2];
+    Local_0041c8f0_Shared shared;
+    unsigned char remainder[36];
+};
+
+struct Local_0041c8f0 {
+    const void* manager;
+    unsigned int reserved;
+    void* storage;
+};
+
+// INFERRED: StringConverter<CoordinateFrame>::convertToValue, cdecl, pointer arg
+extern "C" bool __cdecl fn_0060a2f0(...);
+extern "C" int __cdecl fn_006a0920(int a1);
+// INFERRED: disassembly shows cdecl (add esp,0xc) with (ptr, &arg)
+extern "C" void __cdecl fn_00419010(void* p, const Local_0041c8f0_Arg* a);
+
+extern "C" void __fastcall fn_0041c8f0(Local_0041c8f0* self, int unusedEdx, Local_0041c8f0_Arg value)
+{
+    self->manager = 0;
+    if (!fn_0060a2f0(&value)) {
+        void* p = (void*)fn_006a0920(0x30);
+        fn_00419010(p, &value);
+        self->storage = p;
+        self->manager = (const void*)0x0080ee30;
+    } else {
+        self->manager = 0;
+    }
+}
+```
+
+============================== 17:34:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" int __fastcall fn_00497740(void* self, int unusedEdx);
+
+struct Local_0041c8f0_Shared {
+    unsigned int object;
+    unsigned int control;
+    ~Local_0041c8f0_Shared() { fn_00497740(this, 0); }
+};
+
+struct Local_0041c8f0_Arg {
+    unsigned int prefix[2];
+    Local_0041c8f0_Shared shared;
+    unsigned char remainder[36];
+};
+
+struct Local_0041c8f0 {
+    const void* manager;
+    unsigned int reserved;
+    void* storage;
+};
+
+// INFERRED: StringConverter<CoordinateFrame>::convertToValue, cdecl, pointer arg
+extern "C" bool __cdecl fn_0060a2f0(...);
+extern "C" int __cdecl fn_006a0920(int a1);
+// INFERRED: disassembly shows cdecl (add esp,0xc) with (ptr, &arg)
+extern "C" void __cdecl fn_00419010(void* p, const Local_0041c8f0_Arg* a);
+
+// INFERRED: the by-value 52-byte argument is passed as 13 stack dwords; its destructor runs at exit
+struct Local_0041c8f0_Guard {
+    Local_0041c8f0_Shared* s;
+    ~Local_0041c8f0_Guard() { fn_00497740(s, 0); }
+};
+
+extern "C" void __fastcall fn_0041c8f0(Local_0041c8f0* self, int unusedEdx,
+    int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int a8, int a9, int a10, int a11, int a12, int a13)
+{
+    Local_0041c8f0_Arg* value = (Local_0041c8f0_Arg*)&a1;
+    Local_0041c8f0_Guard guard;
+    guard.s = &value->shared;
+    self->manager = 0;
+    if (!fn_0060a2f0(value)) {
+        void* p = (void*)fn_006a0920(0x30);
+        fn_00419010(p, value);
+        self->storage = p;
+        self->manager = (const void*)0x0080ee30;
+    } else {
+        self->manager = 0;
+    }
+}
+```
+
+============================== 18:08:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Thiscall helper with 0 stack args, modelled as __fastcall with only the object pointer (ecx).
+extern "C" void __fastcall fn_00497740(void* self);
+// The disassembly calls this with 1 pushed arg and the caller pops the stack.
+extern "C" bool __cdecl fn_0060a2f0(const void* a1);
+extern "C" void* __cdecl fn_006a0920(unsigned int a1);
+// The caller pops the stack ("add esp, 0xc" covers both pushes plus the 0x30 push), so this is cdecl.
+extern "C" void __cdecl fn_00419010(void* a1, const void* a2);
+
+// INFERRED: shared-pointer-like member at offset 8 of the by-value argument.
+struct Local_0041c8f0_Shared {
+    unsigned int object;
+    unsigned int control;
+    ~Local_0041c8f0_Shared() { fn_00497740(this); }
+};
+
+// INFERRED: 52-byte (13 dword) by-value argument, destroyed by the callee.
+struct Local_0041c8f0_Argument {
+    unsigned int prefix[2];
+    Local_0041c8f0_Shared shared;
+    unsigned char remainder[36];
+};
+
+// INFERRED: object layout from the stores at [esi], [esi+8].
+struct Local_0041c8f0_Self {
+    const void* manager;
+    unsigned int reserved;
+    void* storage;
+};
+
+// INFERRED: the 13 stack dwords are a single by-value argument with a destructor.
+// The by-value argument is needed for the callee-side destructor/EH state to match.
+extern "C" Local_0041c8f0_Self* __fastcall fn_0041c8f0(Local_0041c8f0_Self* self, int unusedEdx,
+                                                     Local_0041c8f0_Argument value)
+{
+    self->manager = 0;
+    if (!fn_0060a2f0(&value)) {
+        void* p = fn_006a0920(48);
+        fn_00419010(p, &value);
+        self->storage = p;
+        self->manager = reinterpret_cast<const void*>(0x0080ee30);
+    } else {
+        self->manager = 0;
+    }
+    return self;
+}
+```
+
+============================== 18:08:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Thiscall helper with 0 stack args, modelled as __fastcall with only the object pointer (ecx).
+extern "C" void __fastcall fn_00497740(void* self);
+// StringConverter<CoordinateFrame>::convertToValue analog: 1 pushed arg, caller pops.
+extern "C" bool __cdecl fn_0060a2f0(const void* a1);
+extern "C" void* __cdecl fn_006a0920(unsigned int a1);
+// The caller pops all pushes ("add esp, 0xc" covers the 0x30 push plus these two), so this is cdecl.
+extern "C" void __cdecl fn_00419010(void* a1, const void* a2);
+
+// INFERRED: shared-pointer-like dword at stack offset 8 of the by-value argument block,
+// destroyed by the callee (fn_00497740 on [esp+0x20]).
+struct Local_0041c8f0_Shared {
+    unsigned int object;
+    ~Local_0041c8f0_Shared() { fn_00497740(this); }
+};
+
+// INFERRED: object layout from the stores at [esi], [esi+8].
+struct Local_0041c8f0_Self {
+    const void* manager;
+    unsigned int reserved;
+    void* storage;
+};
+
+// INFERRED: the 13 stack dwords form one contiguous by-value argument block;
+// only the dword at offset 8 has a destructor.
+extern "C" Local_0041c8f0_Self* __fastcall fn_0041c8f0(Local_0041c8f0_Self* self, int unusedEdx,
+                                                     unsigned int a1, unsigned int a2,
+                                                     Local_0041c8f0_Shared a3,
+                                                     unsigned int a4, unsigned int a5,
+                                                     unsigned int a6, unsigned int a7,
+                                                     unsigned int a8, unsigned int a9,
+                                                     unsigned int a10, unsigned int a11,
+                                                     unsigned int a12, unsigned int a13)
+{
+    self->manager = 0;
+    if (!fn_0060a2f0(&a1)) {
+        void* p = fn_006a0920(48);
+        fn_00419010(p, &a1);
+        self->storage = p;
+        self->manager = reinterpret_cast<const void*>(0x0080ee30);
+    } else {
+        self->manager = 0;
+    }
+    return self;
+}
+```

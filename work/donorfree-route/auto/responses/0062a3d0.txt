@@ -1,0 +1,147 @@
+
+============================== 15:03:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size,
+// so it is declared with one argument rather than the six in the convention note.
+// INFERRED: fn_0062a360 is the out-of-line holder constructor. It sets up the vptr and
+// copies the boost::function held at +8, so no vptr store appears in this function.
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
+
+struct FuncHolder
+{
+    // INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
+    char raw[0x28];
+
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
+    static void operator delete(void*) {}
+
+    FuncHolder(const void* value)
+    {
+        fn_0062a360(this, 0, (int)value);
+    }
+
+    FuncHolder* clone() const
+    {
+        return new FuncHolder(raw + 8);
+    }
+};
+
+extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
+{
+    return self->clone();
+}
+```
+============================== 15:04:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size,
+// so it is declared with one argument rather than the six in the convention note.
+// INFERRED: fn_0062a360 is the out-of-line holder constructor. It sets up the vptr and
+// copies the boost::function held at +8, so no vptr store appears in this function.
+// INFERRED: a real (non-empty) operator delete is needed so the new-expression gets an
+// EH frame (state 0 during construction), as in the original.
+#include <new>
+
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
+
+struct FuncHolder
+{
+    // INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
+    char raw[0x28];
+
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+
+    FuncHolder(const void* value)
+    {
+        fn_0062a360(this, 0, (int)value);
+    }
+
+    FuncHolder* clone() const
+    {
+        return new FuncHolder(raw + 8);
+    }
+};
+
+extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
+{
+    return self->clone();
+}
+```
+============================== 15:04:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size,
+// so it is declared with one argument rather than the six in the convention note.
+// INFERRED: fn_0062a360 is the out-of-line holder constructor (returns this in eax,
+// sets the vptr and copies the boost::function at +8). It is modelled as a real
+// constructor aliased to that symbol, so the compiler uses its eax result as the
+// returned pointer, as the original does.
+// INFERRED: a real (non-empty) operator delete gives the new-expression an EH frame
+// (state 0 during construction), as in the original.
+#include <new>
+
+extern "C" void* fn_006a0920(unsigned size);
+
+struct FuncHolder
+{
+    // INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
+    char raw[0x28];
+
+    static void* operator new(size_t size) { return fn_006a0920((unsigned)size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+
+    // Defined elsewhere: this is fn_0062a360 (thiscall, one stack arg).
+    FuncHolder(const void* value);
+
+    FuncHolder* clone() const
+    {
+        return new FuncHolder(raw + 8);
+    }
+};
+
+// INFERRED: alias the constructor symbol to the external fn_0062a360 (fastcall decoration, 12 bytes of args).
+#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
+
+extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
+{
+    return self->clone();
+}
+```
+============================== 15:05:04 api:claude-opus-5-5
+The previous draft tail-called an out-of-line `clone()` (`jmp <out>`) instead of inlining it. This version puts the new-expression directly in `fn_0062a3d0`. That should restore the original's exception-handling frame (state 0 during construction) and the null check after allocation. Byte-exactness hasn't been checked yet.
+
+The other fix is the constructor call. The original calls `0x62a360` with only `ecx` set, using `mov ecx, eax`. Calling the `__fastcall` declaration with a dummy argument would also load `edx`, which the original never does. So the holder constructor is declared as a real `__thiscall` member and not defined here. A `/alternatename` linker pragma redirects its mangled name to `@fn_0062a360@12`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size.
+// INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
+// The constructor is declared as a real thiscall member and aliased to fn_0062a360 at link
+// time so no edx dummy load is emitted (original only sets ecx).
+#include <new>
+
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
+
+struct FuncHolder
+{
+    // INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
+    char raw[0x28];
+
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+
+    FuncHolder(const void* value); // INFERRED: == fn_0062a360 (thiscall, 1 stack arg)
+};
+
+#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
+
+extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
+{
+    return new FuncHolder(self->raw + 8);
+}
+```

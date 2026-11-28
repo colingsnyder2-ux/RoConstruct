@@ -1,0 +1,400 @@
+
+============================== 17:37:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: Replicator base destructor (RBX::Network::Replicator::~Replicator at 0x4b96b0)
+extern "C" void __fastcall fn_004b96b0(void* self, int unusedEdx);
+
+struct Local_004a18c0_Control {
+    virtual void unused() = 0;
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+};
+
+// INFERRED: layout of the derived replicator-like object; only the touched offsets matter
+struct Local_004a18c0 {
+    volatile unsigned long words[0x2d68 / 4];
+    void* object;
+    Local_004a18c0_Control* volatile control;
+};
+
+extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
+{
+    self->words[0x0000 / 4] = 0x823474;
+    self->words[0x0010 / 4] = 0x823464;
+    self->words[0x0014 / 4] = 0x82345c;
+    self->words[0x0020 / 4] = 0x823454;
+    self->words[0x0024 / 4] = 0x823444;
+    self->words[0x0044 / 4] = 0x823434;
+    self->words[0x0064 / 4] = 0x823424;
+    self->words[0x0084 / 4] = 0x823414;
+    self->words[0x00a4 / 4] = 0x823404;
+    self->words[0x00c4 / 4] = 0x8233f4;
+    self->words[0x2b74 / 4] = 0x8233c4;
+
+    Local_004a18c0_Control* p = self->control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+    fn_004b96b0(self, 0);
+}
+```
+
+============================== 17:38:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_004a18c0_Control {
+    virtual void unused() = 0;
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+};
+
+struct Local_004a18c0_Shared {
+    void* object;
+    Local_004a18c0_Control* volatile control;
+    ~Local_004a18c0_Shared();
+};
+
+__forceinline Local_004a18c0_Shared::~Local_004a18c0_Shared()
+{
+    Local_004a18c0_Control* p = control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+}
+
+// INFERRED: stands in for RBX::Network::Replicator (base dtor at 0x4b96b0)
+struct Local_004a18c0_Base {
+    volatile unsigned long words[0x2d68 / 4];
+    ~Local_004a18c0_Base();
+};
+
+struct Local_004a18c0 : Local_004a18c0_Base {
+    Local_004a18c0_Shared shared;
+    ~Local_004a18c0();
+};
+
+Local_004a18c0::~Local_004a18c0()
+{
+    words[0x0000 / 4] = 0x823474;
+    words[0x0010 / 4] = 0x823464;
+    words[0x0014 / 4] = 0x82345c;
+    words[0x0020 / 4] = 0x823454;
+    words[0x0024 / 4] = 0x823444;
+    words[0x0044 / 4] = 0x823434;
+    words[0x0064 / 4] = 0x823424;
+    words[0x0084 / 4] = 0x823414;
+    words[0x00a4 / 4] = 0x823404;
+    words[0x00c4 / 4] = 0x8233f4;
+    words[0x2b74 / 4] = 0x8233c4;
+}
+
+extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
+{
+    self->~Local_004a18c0();
+}
+```
+
+============================== 17:38:30 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_004a18c0_Control {
+    virtual void unused() = 0;
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+};
+
+struct Local_004a18c0_Shared {
+    void* object;
+    Local_004a18c0_Control* volatile control;
+    ~Local_004a18c0_Shared();
+};
+
+__forceinline Local_004a18c0_Shared::~Local_004a18c0_Shared()
+{
+    Local_004a18c0_Control* p = control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+}
+
+// INFERRED: stands in for RBX::Network::Replicator (base dtor at 0x4b96b0)
+struct Local_004a18c0_Base {
+    volatile unsigned long words[0x2d68 / 4];
+    ~Local_004a18c0_Base();
+};
+
+struct Local_004a18c0 : Local_004a18c0_Base {
+    Local_004a18c0_Shared shared;
+    ~Local_004a18c0();
+};
+
+Local_004a18c0::~Local_004a18c0()
+{
+    words[0x0000 / 4] = 0x823474;
+    words[0x0010 / 4] = 0x823464;
+    words[0x0014 / 4] = 0x82345c;
+    words[0x0020 / 4] = 0x823454;
+    words[0x0024 / 4] = 0x823444;
+    words[0x0044 / 4] = 0x823434;
+    words[0x0064 / 4] = 0x823424;
+    words[0x0084 / 4] = 0x823414;
+    words[0x00a4 / 4] = 0x823404;
+    words[0x00c4 / 4] = 0x8233f4;
+    words[0x2b74 / 4] = 0x8233c4;
+}
+
+extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
+{
+    self->~Local_004a18c0();
+}
+```
+
+============================== 17:42:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// ??1Replicator@Network@RBX@@UAE@XZ
+extern "C" void __fastcall fn_004b96b0(void* self, int unusedEdx);
+
+struct Local_004a18c0_Control {
+    virtual void unused() = 0;
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+};
+
+// INFERRED: shared_ptr-style member (object + control block) at 0x2d68, from the lock xadd release at 0x2d6c
+struct Local_004a18c0_Shared {
+    void* object;
+    Local_004a18c0_Control* volatile control;
+    ~Local_004a18c0_Shared();
+};
+
+__forceinline Local_004a18c0_Shared::~Local_004a18c0_Shared()
+{
+    Local_004a18c0_Control* p = control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+}
+
+// INFERRED: stand-in for the Replicator base subobject (size 0x2d68)
+struct Local_004a18c0_Base {
+    volatile unsigned long words[0x2d68 / 4];
+    ~Local_004a18c0_Base() { fn_004b96b0(this, 0); }
+};
+
+struct Local_004a18c0 : Local_004a18c0_Base {
+    Local_004a18c0_Shared shared;
+    ~Local_004a18c0();
+};
+
+Local_004a18c0::~Local_004a18c0()
+{
+    words[0x0000 / 4] = 0x823474;
+    words[0x0010 / 4] = 0x823464;
+    words[0x0014 / 4] = 0x82345c;
+    words[0x0020 / 4] = 0x823454;
+    words[0x0024 / 4] = 0x823444;
+    words[0x0044 / 4] = 0x823434;
+    words[0x0064 / 4] = 0x823424;
+    words[0x0084 / 4] = 0x823414;
+    words[0x00a4 / 4] = 0x823404;
+    words[0x00c4 / 4] = 0x8233f4;
+    words[0x2b74 / 4] = 0x8233c4;
+}
+
+extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
+{
+    self->~Local_004a18c0();
+}
+```
+
+============================== 17:43:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_008233c4[];   // INFERRED: unnamed global at 0x008233c4 in the original
+extern "C" char g_008233f4[];   // INFERRED: unnamed global at 0x008233f4 in the original
+extern "C" char g_00823404[];   // INFERRED: unnamed global at 0x00823404 in the original
+extern "C" char g_00823414[];   // INFERRED: unnamed global at 0x00823414 in the original
+extern "C" char g_00823424[];   // INFERRED: unnamed global at 0x00823424 in the original
+extern "C" char g_00823434[];   // INFERRED: unnamed global at 0x00823434 in the original
+extern "C" char g_00823444[];   // INFERRED: unnamed global at 0x00823444 in the original
+extern "C" char g_00823454[];   // INFERRED: unnamed global at 0x00823454 in the original
+extern "C" char g_0082345c[];   // INFERRED: unnamed global at 0x0082345c in the original
+extern "C" char g_00823464[];   // INFERRED: unnamed global at 0x00823464 in the original
+extern "C" char g_00823474[];   // INFERRED: unnamed global at 0x00823474 in the original
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// ??1Replicator@Network@RBX@@UAE@XZ
+extern "C" void __fastcall fn_004b96b0(void* self, int unusedEdx);
+
+struct Local_004a18c0_Control {
+    virtual void unused() = 0;
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+};
+
+// INFERRED: shared_ptr-style member (object + control block) at 0x2d68, from the lock xadd release at 0x2d6c
+struct Local_004a18c0_Shared {
+    void* object;
+    Local_004a18c0_Control* volatile control;
+    ~Local_004a18c0_Shared();
+};
+
+__forceinline Local_004a18c0_Shared::~Local_004a18c0_Shared()
+{
+    Local_004a18c0_Control* p = control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+}
+
+// INFERRED: stand-in for the Replicator base subobject (size 0x2d68)
+struct Local_004a18c0_Base {
+    volatile unsigned long words[0x2d68 / 4];
+    __forceinline ~Local_004a18c0_Base() { fn_004b96b0(this, 0); }
+};
+
+struct Local_004a18c0 : Local_004a18c0_Base {
+    Local_004a18c0_Shared shared;
+    __forceinline ~Local_004a18c0();
+};
+
+__forceinline Local_004a18c0::~Local_004a18c0()
+{
+    words[0x0000 / 4] = (unsigned long)&g_00823474;
+    words[0x0010 / 4] = (unsigned long)&g_00823464;
+    words[0x0014 / 4] = (unsigned long)&g_0082345c;
+    words[0x0020 / 4] = (unsigned long)&g_00823454;
+    words[0x0024 / 4] = (unsigned long)&g_00823444;
+    words[0x0044 / 4] = (unsigned long)&g_00823434;
+    words[0x0064 / 4] = (unsigned long)&g_00823424;
+    words[0x0084 / 4] = (unsigned long)&g_00823414;
+    words[0x00a4 / 4] = (unsigned long)&g_00823404;
+    words[0x00c4 / 4] = (unsigned long)&g_008233f4;
+    words[0x2b74 / 4] = (unsigned long)&g_008233c4;
+}
+
+extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
+{
+    self->~Local_004a18c0();
+}
+```
+
+============================== 17:43:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_008233c4[];   // INFERRED: unnamed global at 0x008233c4 in the original
+extern "C" char g_008233f4[];   // INFERRED: unnamed global at 0x008233f4 in the original
+extern "C" char g_00823404[];   // INFERRED: unnamed global at 0x00823404 in the original
+extern "C" char g_00823414[];   // INFERRED: unnamed global at 0x00823414 in the original
+extern "C" char g_00823424[];   // INFERRED: unnamed global at 0x00823424 in the original
+extern "C" char g_00823434[];   // INFERRED: unnamed global at 0x00823434 in the original
+extern "C" char g_00823444[];   // INFERRED: unnamed global at 0x00823444 in the original
+extern "C" char g_00823454[];   // INFERRED: unnamed global at 0x00823454 in the original
+extern "C" char g_0082345c[];   // INFERRED: unnamed global at 0x0082345c in the original
+extern "C" char g_00823464[];   // INFERRED: unnamed global at 0x00823464 in the original
+extern "C" char g_00823474[];   // INFERRED: unnamed global at 0x00823474 in the original
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// ??1Replicator@Network@RBX@@UAE@XZ
+extern "C" void __fastcall fn_004b96b0(void* self, int unusedEdx);
+
+struct Local_004a18c0_Control {
+    virtual void unused() = 0;
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+};
+
+// INFERRED: shared_ptr-style member (object + control block) at 0x2d68, from the lock xadd release at 0x2d6c
+struct Local_004a18c0_Shared {
+    void* object;
+    Local_004a18c0_Control* volatile control;
+    ~Local_004a18c0_Shared()
+    {
+        Local_004a18c0_Control* p = control;
+        if (p) {
+            if (_InterlockedDecrement(&p->strong) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak) == 0)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+// INFERRED: stand-in for the Replicator base subobject (size 0x2d68)
+struct Local_004a18c0_Base {
+    volatile unsigned long words[0x2d68 / 4];
+    ~Local_004a18c0_Base() { fn_004b96b0(this, 0); }
+};
+
+struct Local_004a18c0 : Local_004a18c0_Base {
+    Local_004a18c0_Shared shared;
+    ~Local_004a18c0()
+    {
+        words[0x0000 / 4] = (unsigned long)&g_00823474;
+        words[0x0010 / 4] = (unsigned long)&g_00823464;
+        words[0x0014 / 4] = (unsigned long)&g_0082345c;
+        words[0x0020 / 4] = (unsigned long)&g_00823454;
+        words[0x0024 / 4] = (unsigned long)&g_00823444;
+        words[0x0044 / 4] = (unsigned long)&g_00823434;
+        words[0x0064 / 4] = (unsigned long)&g_00823424;
+        words[0x0084 / 4] = (unsigned long)&g_00823414;
+        words[0x00a4 / 4] = (unsigned long)&g_00823404;
+        words[0x00c4 / 4] = (unsigned long)&g_008233f4;
+        words[0x2b74 / 4] = (unsigned long)&g_008233c4;
+    }
+};
+
+extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
+{
+    self->~Local_004a18c0();
+}
+```

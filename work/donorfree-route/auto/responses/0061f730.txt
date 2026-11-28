@@ -1,0 +1,75 @@
+
+============================== 16:29:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: the element type of the shared_ptr is unknown; the type_info at 0x935980 identifies it.
+struct InferredHeld;
+
+// INFERRED: signature is boost::any_cast<boost::shared_ptr<T> >(any&), returning the shared_ptr by value
+// through a hidden first argument (cdecl); the second argument is the any reference.
+extern "C" boost::shared_ptr<InferredHeld> fn_0061f730(boost::any* operand)
+{
+    return boost::any_cast< boost::shared_ptr<InferredHeld> >(*operand);
+}
+```
+============================== 16:29:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: the element type of the shared_ptr is unknown; the type_info at 0x935980 identifies it.
+struct InferredHeld;
+
+// INFERRED: boost::any_cast<boost::shared_ptr<T> >(any&) returning the shared_ptr by value through a
+// hidden first argument (cdecl). C linkage forbids returning a C++ class, so the hidden out-pointer
+// is declared explicitly and the result is copy-constructed into it. The out-pointer is returned in eax.
+extern "C" boost::shared_ptr<InferredHeld>* fn_0061f730(boost::shared_ptr<InferredHeld>* out, boost::any* operand)
+{
+    return new (out) boost::shared_ptr<InferredHeld>(
+        boost::any_cast< boost::shared_ptr<InferredHeld>& >(*operand));
+}
+```
+============================== 16:29:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: the element type of the shared_ptr is unknown; the type_info at 0x935980 identifies it.
+struct InferredHeld;
+
+// INFERRED: this is boost::any_cast<boost::shared_ptr<T> >(any&), returning by value.
+// The compiler turns the by-value return into a hidden first argument, so the out-pointer
+// appears as arg1 and the any* as arg2. The out-pointer is returned in eax.
+extern "C" boost::shared_ptr<InferredHeld> fn_0061f730(boost::any& operand)
+{
+    return boost::any_cast< boost::shared_ptr<InferredHeld> >(operand);
+}
+```
+============================== 16:30:07 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: the shared_ptr's element type is unknown. The type_info at 0x935980 identifies it.
+struct InferredHeld;
+
+// INFERRED: this is boost::any_cast<boost::shared_ptr<T> >(any&), returning by value.
+// A C-linkage function cannot return a C++ class, so the hidden return slot is made explicit
+// as the first argument. The disassembly shows it as arg1, with the any& as arg2.
+extern "C" boost::shared_ptr<InferredHeld>* fn_0061f730(boost::shared_ptr<InferredHeld>* result,
+                                                        boost::any& operand)
+{
+    ::new (static_cast<void*>(result)) boost::shared_ptr<InferredHeld>(
+        boost::any_cast< boost::shared_ptr<InferredHeld> >(operand));
+    return result;
+}
+```

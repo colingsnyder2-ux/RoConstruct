@@ -1,0 +1,113 @@
+{
+  "name": "vtable-masked-20261128",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR5Z.exe",
+  "source_sha256": "6109e75a18040a9f933e8910520bc1300ecd8402b91dd0c47734123ad37610bd",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR6.exe",
+  "output_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "patched_slots": 426,
+  "strong_slots": 111,
+  "redirect_only_slots": 315,
+  "criteria": "original target body masked-identical at current and expected addresses; layout-shift and duplicate offsets excluded; normalized transfers match original or each other",
+  "patch_pairs": [
+    [
+      "0068abc0",
+      "00435f20",
+      "00438580"
+    ],
+    [
+      "006d5db0",
+      "005de320",
+      "007115f0"
+    ],
+    [
+      "006f6b30",
+      "005dd620",
+      "00707830"
+    ],
+    [
+      "007027a0",
+      "005de730",
+      "007141b0"
+    ],
+    [
+      "00731020",
+      "005dcef0",
+      "006f1810"
+    ],
+    [
+      "0073b7f0",
+      "005de140",
+      "00710d60"
+    ],
+    [
+      "0073c430",
+      "005de320",
+      "007115f0"
+    ],
+    [
+      "0073dac0",
+      "005de850",
+      "00717500"
+    ],
+    [
+      "0073e370",
+      "005de6c0",
+      "00713750"
+    ],
+    [
+      "007431d0",
+      "005de6f0",
+      "007140f0"
+    ],
+    [
+      "00743960",
+      "005de730",
+      "007141b0"
+    ],
+    [
+      "00783fd0",
+      "005dbe30",
+      "006c47c0"
+    ],
+    [
+      "00799b60",
+      "005dc750",
+      "006dbaa0"
+    ],
+    [
+      "007a2830",
+      "0040dba0",
+      "00408150"
+    ],
+    [
+      "007a2950",
+      "0040d940",
+      "00407e60"
+    ],
+    [
+      "007a62a0",
+      "0044b610",
+      "00457010"
+    ],
+    [
+      "007a7550",
+      "00452b20",
+      "0045fe10"
+    ],
+    [
+      "007a7560",
+      "00408160",
+      "004012c0"
+    ],
+    [
+      "007ae0c0",
+      "004e3010",
+      "0056a560"
+    ],
+    [
+      "00850f50",
+      "005dfc00",
+      "0078fd30"
+    ]
+  ]
+}

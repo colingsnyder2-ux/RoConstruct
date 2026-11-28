@@ -1,0 +1,169 @@
+
+============================== 16:24:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value arguments are getter/setter descriptors
+// (member-function-pointer-like: code ptr, this-adjust, 0).
+struct FnDesc {
+    int fn;
+    int adj;
+    int extra;
+};
+
+// INFERRED: the property descriptor object being constructed (static at 0x97a5dc).
+extern char g_0097a5dc[];
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc setter, FnDesc getter, int flag);
+
+// INFERRED: atexit destructor for the static property object.
+extern "C" void fn_007ff2a0(void);
+
+namespace RBX {
+
+static void __cdecl dynamicInitializer_propRightLeg(void)
+{
+    FnDesc getter = { 0x5dc540, (int)0xfffffeb4, 0 };
+    FnDesc setter = { 0x5d8d10, (int)0xfffffeb4, 0 };
+    fn_005da4e0(g_0097a5dc, 0, "RightLeg", "Data", setter, getter, 1);
+    atexit(fn_007ff2a0);
+}
+
+}
+```
+============================== 16:24:44 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the two 12-byte by-value arguments are accessor descriptors
+// (member-function-pointer-like: code ptr, this-adjust, 0).
+struct FnDesc {
+    int fn;
+    int adj;
+    int extra;
+};
+
+// INFERRED: unknown accessor functions referenced by the descriptors.
+extern "C" void fn_005dc540(void);
+extern "C" void fn_005d8d10(void);
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc setter, FnDesc getter, int flag);
+
+namespace RBX {
+
+// INFERRED: property descriptor object; its constructor forwards to fn_005da4e0.
+// The non-trivial destructor makes the compiler register an atexit stub.
+struct PropDescriptor {
+    char data[1];
+
+    PropDescriptor(const char* name, const char* category, FnDesc setter, FnDesc getter, int flag)
+    {
+        fn_005da4e0(this, 0, name, category, setter, getter, flag);
+    }
+    ~PropDescriptor() {}
+};
+
+static PropDescriptor propRightLeg(
+    "RightLeg", "Data",
+    []() { FnDesc d = { (int)&fn_005d8d10, (int)0xfffffeb4, 0 }; return d; }(),
+    []() { FnDesc d = { (int)&fn_005dc540, (int)0xfffffeb4, 0 }; return d; }(),
+    1);
+
+}
+```
+============================== 16:25:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the two 12-byte by-value arguments are accessor descriptors
+// (member-function-pointer-like: code ptr, this-adjust, 0).
+struct FnDesc {
+    int fn;
+    int adj;
+    int extra;
+};
+
+// INFERRED: unknown accessor functions referenced by the descriptors.
+extern "C" void fn_005dc540(void);
+extern "C" void fn_005d8d10(void);
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flag);
+
+namespace RBX {
+
+// INFERRED: property descriptor object; its constructor forwards to fn_005da4e0.
+// The non-trivial destructor makes the compiler register an atexit stub.
+struct PropDescriptor {
+    char data[1];
+
+    PropDescriptor(const char* name, const char* category)
+    {
+        FnDesc a = { (int)&fn_005d8d10, (int)0xfffffeb4, 0 };
+        FnDesc b = { (int)&fn_005dc540, (int)0xfffffeb4, 0 };
+        fn_005da4e0(this, 0, name, category, a, b, 1);
+    }
+    ~PropDescriptor() {}
+};
+
+static PropDescriptor propRightLeg("RightLeg", "Data");
+
+}
+```
+============================== 16:25:25 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the two 12-byte by-value arguments are accessor descriptors
+// (member-function-pointer-like: code ptr, this-adjust, 0).
+struct FnDesc {
+    int fn;
+    int adj;
+    int extra;
+};
+
+// INFERRED: unknown accessor functions referenced by the descriptors.
+extern "C" void fn_005dc540(void);
+extern "C" void fn_005d8d10(void);
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc setter, FnDesc getter, int flag);
+
+static inline FnDesc makeFnDesc(int fn, int adj)
+{
+    FnDesc d;
+    d.fn = fn;
+    d.adj = adj;
+    d.extra = 0;
+    return d;
+}
+
+namespace RBX {
+
+// INFERRED: property descriptor object; its constructor forwards to fn_005da4e0.
+// The non-trivial destructor makes the compiler register an atexit stub.
+struct PropDescriptor {
+    char data[1];
+
+    PropDescriptor(const char* name, const char* category, FnDesc setter, FnDesc getter, int flag)
+    {
+        fn_005da4e0(this, 0, name, category, setter, getter, flag);
+    }
+    ~PropDescriptor() {}
+};
+
+PropDescriptor propRightLeg(
+    "RightLeg", "Data",
+    makeFnDesc((int)&fn_005d8d10, (int)0xfffffeb4),
+    makeFnDesc((int)&fn_005dc540, (int)0xfffffeb4),
+    1);
+
+}
+```

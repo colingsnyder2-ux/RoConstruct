@@ -1,0 +1,175 @@
+
+============================== 16:55:33 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for a static `BoundProp<TextureId,1>`. The disassembly loads a pointer at 0x977114 and calls `operator delete` on it if it is non-null. It then stores 0x80b730 into the global at 0x9770fc, which looks like a vtable pointer reset by the base destructor.
+
+The static is `Sky::prop_SkyRt`, so the destructor is the one for that object. I could not recover the real `BoundProp` or `Sky` class layouts, since no headers were provided. I therefore modelled the object as a file-local struct with two members at the observed addresses, and named the vtable constant as a guess.
+
+The destructor's behaviour as seen in the disassembly:
+- It deletes a pointer member, probably a `std::string` buffer or descriptor-owned memory. The compiler reads the member at 0x977114, which is the object base plus 0x18.
+- It then resets the vtable pointer at the base address to the base-class vtable.
+
+I could not use the exact mangled symbol as a real class-member definition without the class declarations. I defined a plain `extern "C"` function named `fn_007fe390` and modelled the two accesses with externs. The `operator delete` call is `??3@YAXPAX@Z`, which is `::operator delete(void*)`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: globals at fixed addresses modelled as externs
+extern void* g_00977114;      // owned pointer member of prop_SkyRt (offset 0x18)
+extern const void* g_009770fc; // vtable slot of prop_SkyRt
+extern const char g_0080b730[]; // base-class vtable
+
+extern "C" void fn_007fe390(void)
+{
+    if (g_00977114)
+        ::operator delete(g_00977114);
+    g_009770fc = g_0080b730;
+}
+```
+============================== 16:58:03 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for a static `BoundProp<TextureId,1>`, so it has no source of its own. The disassembly shows it loading a pointer at 0x977114 and calling `operator delete` (`??3@YAXPAX@Z`) on it when non-null. It then stores 0x80b730 at 0x9770fc, which is a vtable pointer reset in the base destructor.
+
+The object starts at 0x9770fc, and the pointer at 0x977114 is offset 0x18 into it. That is probably a `std::string` member's heap pointer or a similar member, such as the `TextureId` default value.
+
+I could not recover the real member layout, so I reproduce the destructor with a file-local stand-in type placed at those exact addresses. The real static is `Sky::prop_SkyRt`, but I cannot define it with a matching layout here, so I use extern globals instead.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: object at 0x9770fc has a vtable pointer at +0 and a heap pointer at +0x18.
+extern "C" {
+    extern void* g_00977114;
+    extern void* g_009770fc;
+}
+
+// INFERRED: the vtable address 0x80b730 is a placeholder for the base-class vtable.
+extern "C" char g_0080b730[];
+
+void __cdecl dtor_prop_SkyRt_atexit(void)
+{
+    void* p = g_00977114;
+    if (p)
+        operator delete(p);
+    g_009770fc = (void*)g_0080b730;
+}
+```
+============================== 16:58:16 api:claude-sonnet-5-5
+The target is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`, so it has to be defined under its mangled name and not as a plain function. The previous draft failed because it used an invented name and invented globals instead of the real class members.
+
+What the disassembly shows:
+
+- The object sits at 0x9770fc, and the pointer at 0x977114 is offset 0x18 into it.
+- The destructor deletes that pointer if it is non-null. The delete is `??3@YAXPAX@Z`, which is `operator delete(void*)`.
+- It then stores a vtable at offset 0, which is the base-class destructor's vtable assignment.
+- The member at +0x18 is most likely a `std::string` or similar. It is a heap pointer deleted directly with no size check, which suggests a `std::string` `_Ptr` freed inline. A `std::string` has its `_Ptr` at +4 (after the allocator), and the destructor would call `_Tidy`, which does not match this code. A plain `void*` member that is deleted and then followed by a vtable store is simpler, so I use that.
+
+To get the mangled symbol, I declare the class `RBX::Reflection::BoundProp<RBX::TextureId,1>` and the class `RBX::Sky` with the static member `prop_SkyRt`. The destructor must be the compiler-generated `__F` function, which I cannot define directly in C++. The way to get it is to define the static with a real destructor, so the compiler emits the atexit stub. The static is defined in the translation unit, and `~BoundProp` is inlined into the stub, with `operator delete` on the member and then the vtable store for the base class.
+
+I use two layers, a base class `PropDescriptor` with a virtual destructor and a `BoundProp` deriving from it. The destructor of `BoundProp` deletes its pointer member, and the base destructor then stores the base vtable. The base destructor is trivial, so only the vtable store remains. The 0x18 offset is reached by placing the base's fields before the pointer member.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        // INFERRED: base descriptor with a vtable and padding up to offset 0x18.
+        class PropDescriptor {
+        public:
+            int pad[5];
+            virtual ~PropDescriptor() {}
+        };
+        template<class T, int B>
+        class BoundProp : public PropDescriptor {
+        public:
+            // INFERRED: heap pointer owned by the property object.
+            void* owned;
+            BoundProp() : owned(0) {}
+            ~BoundProp() { if (owned) operator delete(owned); }
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:58:29 api:claude-sonnet-5-5
+The target loads a pointer at 0x977114, deletes it if non-null, then writes a vtable pointer (0x80b730) to 0x9770fc. It does not zero the pointer, so the destructor is a base-class one that sets the vtable and frees a member without clearing it.
+
+My previous draft's destructor emitted a store of 0 to the pointer. To drop that store, the member must not be a plain pointer that gets nulled. A `BoundProp` whose base destructor releases the pointer would look like this: the derived destructor frees the member, then the base destructor sets the base vtable. The compiler merges those into a single vtable store, with the delete in between. The pointer sits at 0x977114 and the object at 0x9770fc, so the member is at offset 0x18.
+
+The earlier draft zeroed the pointer because its constructor initialized the member, and the compiler saw the zero-initialized static and emitted the store. It likely did that because `owned` was `0`. I will avoid a constructor-visible store and write the destructor so the delete is the only use.
+
+The member store of 0 likely came from a `std::string`-style reset in my model. I will use a plain destructor: `if (owned) operator delete(owned);` should not emit a store. The previous output did store 0, so the compiler must have reasoned about the final vtable write. In reality the original has the vtable store after the delete, so the base class's vtable is a different one. I will give the base a distinct virtual destructor so the final vtable store targets the base vtable. Then the derived destructor's own vtable store is dead and removed, and the member is not touched after the delete.
+
+The extra `mov [0], 0` probably came from a `PropDescriptor` destructor that stored the vtable at the start. I will put the member in a derived class and keep the base destructor trivial but virtual.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        // INFERRED: base descriptor with a vtable and padding up to offset 0x18.
+        class PropDescriptor {
+        public:
+            int pad[5];
+            PropDescriptor() {}
+            virtual ~PropDescriptor() {}
+        };
+        template<class T, int B>
+        class BoundProp : public PropDescriptor {
+        public:
+            // INFERRED: heap pointer owned by the property object.
+            void* owned;
+            BoundProp() {}
+            ~BoundProp() { if (owned) operator delete(owned); }
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:58:48 api:claude-opus-5-5
+The original stores only one vtable pointer, at the end. That points to the derived class's own vtable store being suppressed, so I've marked `BoundProp` with `__declspec(novtable)`. The base destructor then writes the base vtable after the conditional delete. This rests on reading the masked relocation in your diff as the derived vtable store; I haven't compiled it to confirm the bytes now match.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        // INFERRED: base descriptor with a vtable and padding up to offset 0x18.
+        class PropDescriptor {
+        public:
+            int pad[5];
+            virtual ~PropDescriptor() {}
+        };
+        // INFERRED: derived vtable store absent in original destructor.
+        template<class T, int B>
+        class __declspec(novtable) BoundProp : public PropDescriptor {
+        public:
+            // INFERRED: heap pointer owned by the property object.
+            void* owned;
+            BoundProp() : owned(0) {}
+            ~BoundProp() { if (owned) operator delete(owned); }
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```

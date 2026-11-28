@@ -1,0 +1,25 @@
+
+============================== 16:51:39 api:claude-sonnet-5-5
+The target is a static initializer that calls `RBX::Name::declare("CFrame", 1001)` and stores the returned reference's address in the global at 0x976144. The mangled callee `?declare@Name@RBX@@SAABV12@PBDH@Z` is `static const Name& RBX::Name::declare(const char*, int)`, so I declare the callee in the header-free form below and avoid including headers whose contents I can't see.
+
+The target itself is unnamed, so it gets the extern "C" name `fn_007f42f0`. The global at 0x976144 is declared as `g_00976144`, an extern pointer. I'm assuming the stored value is a `const Name*`, since `eax` holds the returned reference's address.
+
+I reproduce the `RBX::Name` class locally with a forward declaration and declare `declare` as a static member of `RBX::Name`, so its mangled name matches the call target. Because the mangled name has `SAABV12@`, the return type is `const Name&` and the parameters are `(const char*, int)`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: global at 0x976144 holds the address of the declared Name
+extern const RBX::Name* g_00976144;
+
+extern "C" void fn_007f42f0()
+{
+    g_00976144 = &RBX::Name::declare("CFrame", 1001);
+}
+```

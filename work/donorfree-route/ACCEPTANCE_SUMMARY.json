@@ -1,0 +1,147 @@
+[
+  {
+    "label": "max2",
+    "exe": "run/RobloxQTSweepMax2.exe",
+    "direct_matches": 42257,
+    "direct_different": 366,
+    "direct_zero": 3,
+    "vtable_matches": 48357,
+    "runtime_ok": true,
+    "runtime": {
+      "scorecard": "137",
+      "api": {
+        "pass": 122,
+        "original_failed": 34,
+        "fail": 5
+      },
+      "api_fails": [
+        "stringvalue_default",
+        "weld_c0",
+        "weld_c1",
+        "weld_part0",
+        "weld_part1"
+      ],
+      "errors": []
+    },
+    "camera_ok": false,
+    "camera": {
+      "gui": "missing",
+      "run": "missing"
+    },
+    "accepted": false
+  },
+  {
+    "label": "vt",
+    "exe": "run/RobloxQTSweepVT.exe",
+    "direct_matches": 42257,
+    "direct_different": 366,
+    "direct_zero": 3,
+    "vtable_matches": 48359,
+    "runtime_ok": true,
+    "runtime": {
+      "scorecard": "137",
+      "api": {
+        "pass": 122,
+        "original_failed": 34,
+        "fail": 5
+      },
+      "api_fails": [
+        "stringvalue_default",
+        "weld_c0",
+        "weld_c1",
+        "weld_part0",
+        "weld_part1"
+      ],
+      "errors": []
+    },
+    "camera_ok": false,
+    "camera": {
+      "gui": "missing",
+      "run": "missing"
+    },
+    "accepted": false
+  },
+  {
+    "label": "ir2",
+    "exe": "run/RobloxQTSweepIR2.exe",
+    "direct_matches": 42258,
+    "direct_different": 365,
+    "direct_zero": 3,
+    "vtable_matches": 48359,
+    "runtime_ok": false,
+    "runtime": {
+      "scorecard": "137",
+      "api": {},
+      "api_fails": [],
+      "errors": [
+        "API parity incomplete or new failures: []"
+      ]
+    },
+    "camera_ok": false,
+    "camera": {
+      "gui": "missing",
+      "run": "missing"
+    },
+    "accepted": false
+  },
+  {
+    "label": "ir5",
+    "exe": "run/RobloxQTSweepIR5.exe",
+    "direct_matches": 42289,
+    "direct_different": 334,
+    "direct_zero": 3,
+    "vtable_matches": 48359,
+    "runtime_ok": false,
+    "runtime": {
+      "errors": [
+        "scorecard.log missing"
+      ]
+    },
+    "camera_ok": false,
+    "camera": {
+      "gui": "missing",
+      "run": "missing"
+    },
+    "accepted": false
+  },
+  {
+    "label": "ir5z",
+    "exe": "run/RobloxQTSweepIR5Z.exe",
+    "direct_matches": 42292,
+    "direct_different": 331,
+    "direct_zero": 0,
+    "vtable_matches": 48359,
+    "runtime_ok": false,
+    "runtime": {
+      "errors": [
+        "scorecard.log missing"
+      ]
+    },
+    "camera_ok": false,
+    "camera": {
+      "gui": "missing",
+      "run": "missing"
+    },
+    "accepted": false
+  },
+  {
+    "label": "ir6",
+    "exe": "run/RobloxQTSweepIR6.exe",
+    "direct_matches": 42292,
+    "direct_different": 331,
+    "direct_zero": 0,
+    "vtable_matches": 48785,
+    "runtime_ok": false,
+    "runtime": {
+      "errors": [
+        "scorecard.log missing"
+      ]
+    },
+    "camera_ok": false,
+    "camera": {
+      "gui": "missing",
+      "run": "missing"
+    },
+    "accepted": false
+  }
+]

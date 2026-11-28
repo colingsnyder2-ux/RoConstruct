@@ -1,0 +1,232 @@
+[
+[
+"aliases_override.txt",
+"func_0048fb50=??0?$FactoryProduct@VPants@RBX@@VClothing@2@$1?sPants@2@3QBDB@RBX@@IAE@XZ",
+"sub ecx, 0xc4"
+],
+[
+"aliases_override.txt",
+"func_005cf250=??0?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@IAE@XZ",
+"sub ecx, 0x24"
+],
+[
+"aliases_override.txt",
+"func_005cf260=??0?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@IAE@XZ",
+"sub ecx, 0x84"
+],
+[
+"aliases_override.txt",
+"func_005cf270=??0?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@IAE@XZ",
+"sub ecx, 0xa4"
+],
+[
+"aliases_override.txt",
+"func_0060a820=??0?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@IAE@XZ",
+"sub ecx, 0xc4"
+],
+[
+"aliases_override.txt",
+"func_0060a830=??0?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@IAE@XZ",
+"sub ecx, 0x84"
+],
+[
+"aliases_renamed.txt",
+"func_00584b10=?getPrimaryPartInternal@ModelInstance@RBX@@QBEPAVPartInstance@2@XZ",
+"add ecx, X"
+],
+[
+"aliases_createfix.txt",
+"func_004a4d10=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
+"sub ecx, 0x10"
+],
+[
+"aliases_createfix.txt",
+"func_00569060=??$create@VGlobalSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ",
+"sub ecx, 0x24"
+],
+[
+"aliases_deldtor.txt",
+"func_0048fb30=?g@Da_0048fb30@@QAEPAXI@Z",
+"sub ecx, 0x44"
+],
+[
+"aliases_deldtor.txt",
+"func_0048fb40=?g@Da_0048fb40@@QAEPAXI@Z",
+"sub ecx, 0xa4"
+],
+[
+"aliases_deldtor.txt",
+"func_00493360=?g@Da_00493360@@QAEPAXI@Z",
+"sub ecx, 0x64"
+],
+[
+"aliases_deldtor.txt",
+"func_00493370=?g@Da_00493370@@QAEPAXI@Z",
+"sub ecx, 0x84"
+],
+[
+"aliases_deldtor.txt",
+"func_00493380=?g@Da_00493380@@QAEPAXI@Z",
+"sub ecx, 0x10"
+],
+[
+"aliases_deldtor.txt",
+"func_00493390=?g@Da_00493390@@QAEPAXI@Z",
+"sub ecx, 0x14"
+],
+[
+"aliases_deldtor.txt",
+"func_00493460=?g@Da_00493460@@QAEPAXI@Z",
+"sub ecx, 0x130"
+],
+[
+"aliases_deldtor.txt",
+"func_00493470=?g@Da_00493470@@QAEPAXI@Z",
+"sub ecx, 0x24"
+],
+[
+"aliases_deldtor.txt",
+"func_00493480=?g@Da_00493480@@QAEPAXI@Z",
+"sub ecx, 0x44"
+],
+[
+"aliases_deldtor.txt",
+"func_00493490=?g@Da_00493490@@QAEPAXI@Z",
+"sub ecx, 0xa4"
+],
+[
+"aliases_deldtor.txt",
+"func_00493990=?g@Da_00493990@@QAEPAXI@Z",
+"sub ecx, 0x24"
+],
+[
+"aliases_deldtor.txt",
+"func_004939a0=?g@Da_004939a0@@QAEPAXI@Z",
+"sub ecx, 0x130"
+],
+[
+"aliases_deldtor.txt",
+"func_00493a20=?g@Da_00493a20@@QAEPAXI@Z",
+"sub ecx, 0x64"
+],
+[
+"aliases_deldtor.txt",
+"func_00493a30=?g@Da_00493a30@@QAEPAXI@Z",
+"sub ecx, 0x84"
+],
+[
+"aliases_deldtor.txt",
+"func_00493a40=?g@Da_00493a40@@QAEPAXI@Z",
+"sub ecx, 0xc4"
+],
+[
+"aliases_deldtor.txt",
+"func_00493a50=?g@Da_00493a50@@QAEPAXI@Z",
+"sub ecx, 0x10"
+],
+[
+"aliases_deldtor.txt",
+"func_00493a60=?g@Da_00493a60@@QAEPAXI@Z",
+"sub ecx, 0x14"
+],
+[
+"aliases_deldtor.txt",
+"func_004a3690=?g@Da_004a3690@@QAEPAXI@Z",
+"sub ecx, 0x130"
+],
+[
+"aliases_deldtor.txt",
+"func_004a36a0=?g@Da_004a36a0@@QAEPAXI@Z",
+"sub ecx, 0x134"
+],
+[
+"aliases_deldtor.txt",
+"func_004a36f0=?g@Da_004a36f0@@QAEPAXI@Z",
+"sub ecx, 0xa4"
+],
+[
+"aliases_deldtor.txt",
+"func_004a3700=?g@Da_004a3700@@QAEPAXI@Z",
+"sub ecx, 0xc4"
+],
+[
+"aliases_deldtor.txt",
+"func_004b9aa0=?g@Da_004b9aa0@@QAEPAXI@Z",
+"sub ecx, 0x2b74"
+],
+[
+"aliases_deldtor.txt",
+"func_005b7860=?g@Da_005b7860@@QAEPAXI@Z",
+"sub ecx, 0xa4"
+],
+[
+"aliases_deldtor.txt",
+"func_005b7870=?g@Da_005b7870@@QAEPAXI@Z",
+"sub ecx, 0xc4"
+],
+[
+"aliases_deldtor.txt",
+"func_005b7880=?g@Da_005b7880@@QAEPAXI@Z",
+"sub ecx, 0x14"
+],
+[
+"aliases_deldtor.txt",
+"func_005b7890=?g@Da_005b7890@@QAEPAXI@Z",
+"sub ecx, 0x130"
+],
+[
+"aliases_deldtor.txt",
+"func_005bd190=?g@Da_005bd190@@QAEPAXI@Z",
+"sub ecx, 0x10"
+],
+[
+"aliases_deldtor.txt",
+"func_005bd1a0=?g@Da_005bd1a0@@QAEPAXI@Z",
+"sub ecx, 0x24"
+],
+[
+"aliases_deldtor.txt",
+"func_005bd300=?g@Da_005bd300@@QAEPAXI@Z",
+"sub ecx, 0x44"
+],
+[
+"aliases_deldtor.txt",
+"func_005bd310=?g@Da_005bd310@@QAEPAXI@Z",
+"sub ecx, 0x64"
+],
+[
+"aliases_deldtor.txt",
+"func_005bd320=?g@Da_005bd320@@QAEPAXI@Z",
+"sub ecx, 0x84"
+],
+[
+"aliases_deldtor.txt",
+"func_00707840=?g@Da_00707840@@QAEPAXI@Z",
+"sub ecx, 0x58"
+],
+[
+"aliases_deldtor.txt",
+"func_00707850=?g@Da_00707850@@QAEPAXI@Z",
+"sub ecx, 0x20"
+],
+[
+"aliases_deldtor.txt",
+"func_007586c0=?g@Da_007586c0@@QAEPAXI@Z",
+"sub ecx, 0x54"
+],
+[
+"aliases_deldtor.txt",
+"func_0075b410=?g@Da_0075b410@@QAEPAXI@Z",
+"sub ecx, 0xf8"
+],
+[
+"aliases_deldtor.txt",
+"func_0075ed30=?g@Da_0075ed30@@QAEPAXI@Z",
+"sub ecx, 0x138"
+],
+[
+"aliases_deldtor.txt",
+"func_00761690=?g@Da_00761690@@QAEPAXI@Z",
+"sub ecx, 0x20"
+]
+]

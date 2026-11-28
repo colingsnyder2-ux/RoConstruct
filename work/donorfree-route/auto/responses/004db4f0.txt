@@ -1,0 +1,284 @@
+
+============================== 17:23:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+void __cdecl operator delete(void*);
+
+extern "C" int fn_004db130(void);
+extern "C" int fn_004db040(void);
+extern "C" int fn_004daf50(void);
+extern "C" void __cdecl fn_004e5670(void); // BrickMesh::flushCache
+extern "C" int fn_004db310(void);
+extern "C" int fn_004db220(void);
+extern "C" int fn_004db400(void);
+
+// INFERRED: local stand-ins for the real types; layout from the disassembly offsets.
+struct Local_004db4f0_Interface {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void release();
+};
+
+struct Local_004db4f0_OwnedVirtual {
+    virtual ~Local_004db4f0_OwnedVirtual();
+};
+
+struct Local_004db4f0_OwnedDirect {
+    ~Local_004db4f0_OwnedDirect(); // MaterialFactory dtor (0x4d7460)
+};
+
+struct Local_004db4f0_ProductBase {
+    virtual void slot0();
+    ~Local_004db4f0_ProductBase(); // table freeMemory (0x45c680)
+};
+
+struct Local_004db4f0_Product : Local_004db4f0_ProductBase {
+    virtual void slot0();
+    ~Local_004db4f0_Product() {}
+};
+
+struct Local_004db4f0_Resource {
+    void release(); // 0x4b3380
+};
+
+struct Local_004db4f0_ViewBase {
+    virtual ~Local_004db4f0_ViewBase(); // 0x4d8920
+};
+
+struct Local_004db4f0_View : Local_004db4f0_ViewBase {
+    Local_004db4f0_Interface* interface_;
+    Local_004db4f0_OwnedVirtual* owned_;
+    Local_004db4f0_Product* product_;
+    Local_004db4f0_OwnedDirect* direct_;
+    Local_004db4f0_Resource* resource_;
+    virtual ~Local_004db4f0_View();
+};
+
+Local_004db4f0_View::~Local_004db4f0_View()
+{
+    interface_->release();
+
+    delete owned_;
+    owned_ = 0;
+    _ReadWriteBarrier();
+
+    delete direct_;
+    direct_ = 0;
+    _ReadWriteBarrier();
+
+    delete product_;
+    product_ = 0;
+    _ReadWriteBarrier();
+
+    if (resource_)
+        resource_->release();
+
+    fn_004db130();
+    fn_004db040();
+    fn_004daf50();
+    fn_004e5670();
+    fn_004db310();
+    fn_004db220();
+    fn_004db400();
+}
+
+extern "C" void __fastcall fn_004db4f0(Local_004db4f0_View* self, int unusedEdx)
+{
+    self->Local_004db4f0_View::~Local_004db4f0_View();
+}
+```
+
+============================== 17:23:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+void __cdecl operator delete(void*);
+
+extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
+extern "C" int fn_004db130(void);
+extern "C" int fn_004db040(void);
+extern "C" int fn_004daf50(void);
+extern "C" void __cdecl fn_004e5670(void); // BrickMesh::flushCache
+extern "C" int fn_004db310(void);
+extern "C" int fn_004db220(void);
+extern "C" int fn_004db400(void);
+
+// INFERRED: local stand-ins for the real types; layout from the disassembly offsets.
+struct Local_004db4f0_Interface {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void release();
+};
+
+struct Local_004db4f0_OwnedVirtual {
+    virtual ~Local_004db4f0_OwnedVirtual();
+};
+
+struct Local_004db4f0_OwnedDirect {
+    ~Local_004db4f0_OwnedDirect(); // MaterialFactory dtor (0x4d7460)
+};
+
+struct Local_004db4f0_ProductBase {
+    virtual void slot0();
+    ~Local_004db4f0_ProductBase(); // table freeMemory (0x45c680)
+};
+
+struct Local_004db4f0_Product : Local_004db4f0_ProductBase {
+    virtual void slot0();
+    __forceinline ~Local_004db4f0_Product() {}
+};
+
+struct Local_004db4f0_Resource {
+    void release();
+};
+
+struct Local_004db4f0_ViewBase {
+    virtual ~Local_004db4f0_ViewBase(); // 0x4d8920
+};
+
+struct Local_004db4f0_View : Local_004db4f0_ViewBase {
+    Local_004db4f0_Interface* interface_;
+    Local_004db4f0_OwnedVirtual* owned_;
+    Local_004db4f0_Product* product_;
+    Local_004db4f0_OwnedDirect* direct_;
+    Local_004db4f0_Resource* resource_;
+    virtual ~Local_004db4f0_View();
+};
+
+void Local_004db4f0_Resource::release()
+{
+    fn_004b3380(this, 0);
+}
+
+Local_004db4f0_View::~Local_004db4f0_View()
+{
+    interface_->release();
+
+    delete owned_;
+    owned_ = 0;
+    _ReadWriteBarrier();
+
+    delete direct_;
+    direct_ = 0;
+    _ReadWriteBarrier();
+
+    delete product_;
+    product_ = 0;
+    _ReadWriteBarrier();
+
+    if (resource_)
+        resource_->release();
+
+    fn_004db130();
+    fn_004db040();
+    fn_004daf50();
+    fn_004e5670();
+    fn_004db310();
+    fn_004db220();
+    fn_004db400();
+}
+
+extern "C" void __fastcall fn_004db4f0(Local_004db4f0_View* self, int unusedEdx)
+{
+    self->Local_004db4f0_View::~Local_004db4f0_View();
+}
+```
+
+============================== 17:24:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+void __cdecl operator delete(void*);
+
+extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
+extern "C" int fn_004db130(void);
+extern "C" int fn_004db040(void);
+extern "C" int fn_004daf50(void);
+extern "C" void __cdecl fn_004e5670(void); // BrickMesh::flushCache
+extern "C" int fn_004db310(void);
+extern "C" int fn_004db220(void);
+extern "C" int fn_004db400(void);
+
+// INFERRED: local stand-ins for the real types; layout from the disassembly offsets.
+struct Local_004db4f0_Interface {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void release();
+};
+
+struct Local_004db4f0_OwnedVirtual {
+    virtual ~Local_004db4f0_OwnedVirtual();
+};
+
+struct Local_004db4f0_OwnedDirect {
+    ~Local_004db4f0_OwnedDirect(); // MaterialFactory dtor (0x4d7460)
+};
+
+struct Local_004db4f0_ProductBase {
+    virtual void slot0();
+    ~Local_004db4f0_ProductBase(); // table freeMemory (0x45c680)
+};
+
+struct Local_004db4f0_Product : Local_004db4f0_ProductBase {
+    virtual void slot0();
+    ~Local_004db4f0_Product() {}
+};
+
+struct Local_004db4f0_Resource {
+    void release();
+};
+
+struct Local_004db4f0_ViewBase {
+    virtual ~Local_004db4f0_ViewBase(); // 0x4d8920
+};
+
+struct Local_004db4f0_View : Local_004db4f0_ViewBase {
+    Local_004db4f0_Interface* interface_;
+    Local_004db4f0_OwnedVirtual* owned_;
+    Local_004db4f0_Product* product_;
+    Local_004db4f0_OwnedDirect* direct_;
+    Local_004db4f0_Resource* resource_;
+    virtual ~Local_004db4f0_View();
+};
+
+void Local_004db4f0_Resource::release()
+{
+    fn_004b3380(this, 0);
+}
+
+// INFERRED: target 0x4db4f0 is the View destructor body itself (sets vptr, ends in ViewBase dtor).
+Local_004db4f0_View::~Local_004db4f0_View()
+{
+    interface_->release();
+
+    delete owned_;
+    owned_ = 0;
+    _ReadWriteBarrier();
+
+    delete direct_;
+    direct_ = 0;
+    _ReadWriteBarrier();
+
+    delete product_;
+    product_ = 0;
+    _ReadWriteBarrier();
+
+    if (resource_)
+        resource_->release();
+
+    fn_004db130();
+    fn_004db040();
+    fn_004daf50();
+    fn_004e5670();
+    fn_004db310();
+    fn_004db220();
+    fn_004db400();
+}
+```

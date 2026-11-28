@@ -1,0 +1,142 @@
+0045cbf0 push   ebp                          
+0045cbf1 lea    ebp, [esp - 0x6c]            
+0045cbf5 sub    esp, 0x6c                    
+0045cbf8 push   -1                           
+0045cbfa push   0x7c2dd5                     
+0045cbff mov    eax, dword ptr fs:[0]        
+0045cc05 push   eax                          
+0045cc06 mov    dword ptr fs:[0], esp        
+0045cc0d sub    esp, 0xf8                    
+0045cc13 push   ebx                          
+0045cc14 push   esi                          
+0045cc15 push   edi                          
+0045cc16 mov    edi, ecx                     
+0045cc18 xor    esi, esi                     
+0045cc1a lea    ecx, [ebp - 0xdc]            
+0045cc20 mov    dword ptr [ebp - 0x10], esp  
+0045cc23 mov    dword ptr [ebp + 0x60], edi  
+0045cc26 mov    dword ptr [ebp + 0x64], esi  
+0045cc29 call   0x45ace0                     ; ??0Settings@GWindow@G3D@@QAE@XZ
+0045cc2e movzx  edx, byte ptr [edi + 0x88]   
+0045cc35 mov    eax, dword ptr [ebp + 0x74]  
+0045cc38 mov    ecx, dword ptr [ebp + 0x78]  
+0045cc3b neg    edx                          
+0045cc3d mov    dword ptr [ebp - 0xdc], eax  
+0045cc43 mov    eax, 8                       
+0045cc48 sbb    edx, edx                     
+0045cc4a and    edx, eax                     
+0045cc4c mov    dword ptr [ebp - 0xbc], eax  
+0045cc52 mov    dword ptr [ebp - 0xc8], eax  
+0045cc58 mov    eax, dword ptr [0x930668]    
+0045cc5d mov    dword ptr [ebp - 0xd8], ecx  
+0045cc63 push   edi                          
+0045cc64 lea    ecx, [ebp - 0x7c]            
+0045cc67 mov    dword ptr [ebp - 4], esi     
+0045cc6a mov    dword ptr [ebp - 0xc0], 0x18 
+0045cc74 mov    dword ptr [ebp - 0xc4], edx  
+0045cc7a mov    dword ptr [ebp - 0xb8], eax  
+0045cc80 call   0x6a13ee                     ; ??0CClientDC@@QAE@PAVCWnd@@@Z
+0045cc85 mov    edx, dword ptr [edi + 0x20]  
+0045cc88 lea    ecx, [ebp - 0x2c]            
+0045cc8b push   ecx                          
+0045cc8c push   edx                          
+0045cc8d mov    byte ptr [ebp - 4], 1        
+0045cc91 call   dword ptr [0x802d84]         ; USER32!GetClientRect
+0045cc97 call   0x678510                     ; func_00678510
+0045cc9c push   0x808                        
+0045cca1 mov    dword ptr [ebp + 0x5c], eax  
+0045cca4 call   0x6a0920                     ; func_006a0920
+0045cca9 add    esp, 4                       
+0045ccac mov    dword ptr [ebp + 0x58], eax  
+0045ccaf mov    byte ptr [ebp - 4], 2        
+0045ccb3 cmp    eax, esi                     
+0045ccb5 je     0x45ccc0                     
+0045ccb7 mov    ecx, eax                     
+0045ccb9 call   0x6786c0                     ; func_006786c0
+0045ccbe jmp    0x45ccc2                     
+0045ccc0 xor    eax, eax                     
+0045ccc2 mov    dword ptr [edi + 0xb8], eax  
+0045ccc8 lea    eax, [ebp + 0xc]             
+0045cccb push   eax                          
+0045cccc mov    byte ptr [ebp - 4], 1        
+0045ccd0 call   0x407be0                     ; func_00407be0
+0045ccd5 mov    ecx, eax                     
+0045ccd7 call   0x5634b0                     ; ?gfxcard@DebugSettings@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@
+0045ccdc mov    byte ptr [ebp - 4], 3        
+0045cce0 call   0x412d50                     ; ?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRen
+0045cce5 mov    ecx, dword ptr [eax + 0x13c] 
+0045cceb mov    dword ptr [ebp + 0x58], ecx  
+0045ccee mov    ecx, 0xbebc200               
+0045ccf3 mov    eax, 0x17d78400              
+0045ccf8 mov    dword ptr [ebp - 0x14], eax  
+0045ccfb mov    dword ptr [ebp + 4], eax     
+0045ccfe mov    eax, 0x2faf0800              
+0045cd03 mov    dword ptr [ebp - 0x18], ecx  
+0045cd06 mov    dword ptr [ebp], ecx         
+0045cd09 mov    dword ptr [ebp + 0x48], ecx  
+0045cd0c push   0x819bf4                     ; '*XPRESS*'
+0045cd11 lea    ecx, [ebp + 0x28]            
+0045cd14 mov    byte ptr [ebp + 0x6a], 0     
+0045cd18 mov    dword ptr [ebp - 0x1c], 0x5f5e100 
+0045cd1f mov    dword ptr [ebp + 8], eax     
+0045cd22 mov    dword ptr [ebp + 0x4c], eax  
+0045cd25 mov    dword ptr [ebp + 0x50], 0x5f5e1000 
+0045cd2c lea    edi, [ebp - 0x1c]            
+0045cd2f call   dword ptr [0x802458]         ; MSVCP90!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+0045cd35 push   esi                          
+0045cd36 mov    esi, dword ptr [0x804e94]    ; rgmain!?match@StringUtil@Ogre@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0_N@Z
+0045cd3c lea    edx, [ebp + 0x28]            
+0045cd3f push   edx                          
+0045cd40 lea    eax, [ebp + 0xc]             
+0045cd43 mov    ebx, 1                       
+0045cd48 push   eax                          
+0045cd49 mov    byte ptr [ebp - 4], 4        
+0045cd4d mov    dword ptr [ebp + 0x64], ebx  
+0045cd50 call   esi                          
+0045cd52 add    esp, 0xc                     
+0045cd55 test   al, al                       
+0045cd57 jne    0x45cdbd                     
+0045cd59 push   0x819be8                     ; '*Radeon*'
+0045cd5e lea    ecx, [ebp - 0x68]            
+0045cd61 call   dword ptr [0x802458]         ; MSVCP90!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+0045cd67 push   0                            
+0045cd69 lea    ecx, [ebp - 0x68]            
+0045cd6c push   ecx                          
+0045cd6d lea    edx, [ebp + 0xc]             
+0045cd70 mov    ebx, 3                       
+0045cd75 push   edx                          
+0045cd76 mov    dword ptr [ebp - 4], 5       
+0045cd7d mov    dword ptr [ebp + 0x64], ebx  
+0045cd80 call   esi                          
+0045cd82 add    esp, 0xc                     
+0045cd85 test   al, al                       
+0045cd87 jne    0x45cdbd                     
+0045cd89 push   0x819bd8                     ; '*ALL-IN-WONDER*'
+0045cd8e lea    ecx, [ebp - 0x4c]            
+0045cd91 call   dword ptr [0x802458]         ; MSVCP90!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+0045cd97 push   0                            
+0045cd99 lea    eax, [ebp - 0x4c]            
+0045cd9c push   eax                          
+0045cd9d lea    ecx, [ebp + 0xc]             
+0045cda0 mov    ebx, 7                       
+0045cda5 push   ecx                          
+0045cda6 mov    dword ptr [ebp - 4], 6       
+0045cdad mov    dword ptr [ebp + 0x64], ebx  
+0045cdb0 call   esi                          
+0045cdb2 add    esp, 0xc                     
+0045cdb5 mov    byte ptr [ebp + 0x6b], 0     
+0045cdb9 test   al, al                       
+0045cdbb je     0x45cdc1                     
+0045cdbd mov    byte ptr [ebp + 0x6b], 1     
+0045cdc1 mov    dword ptr [ebp - 4], 5       
+0045cdc8 test   bl, 4                        
+0045cdcb je     0x45cddc                     
+0045cdcd and    ebx, 0xfffffffb              
+0045cdd0 lea    ecx, [ebp - 0x4c]            
+0045cdd3 mov    dword ptr [ebp + 0x64], ebx  
+0045cdd6 call   dword ptr [0x802468]         ; MSVCP90!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+0045cddc mov    dword ptr [ebp - 4], 4       
+0045cde3 test   bl, 2                        
+0045cde6 je     0x45cdf7                     
+0045cde8 and    ebx, 0xfffffffd              
+0045cdeb lea    ecx, [ebp - 0x68]            

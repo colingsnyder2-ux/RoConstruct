@@ -1,0 +1,98 @@
+
+============================== 17:48:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+class Instance;
+namespace Network {
+class Player;
+class Client {
+public:
+    static bool clientIsPresent(const Instance* i, bool b);
+};
+class Server {
+public:
+    static bool serverIsPresent(const Instance* i, bool b);
+};
+class Players {
+public:
+    static Player* findLocalPlayer(const Instance* i);
+};
+}
+}
+
+// INFERRED: one cdecl argument (Instance*), plain ret; result is 0..4 state code
+extern "C" int fn_00574fe0(RBX::Instance* inst)
+{
+    bool v1 = RBX::Network::Client::clientIsPresent(inst, true);
+    bool v2 = RBX::Network::Server::serverIsPresent(inst, true);
+    bool v4 = (RBX::Network::Players::findLocalPlayer(inst) != 0);
+    if (v2)
+        return 0;
+    if (v1)
+        return v4 ? 1 : 2;
+    return v4 ? 3 : 4;
+}
+```
+
+============================== 17:48:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+class Instance;
+namespace Network {
+class Player;
+class Client {
+public:
+    static bool clientIsPresent(const Instance* i, bool b);
+};
+class Server {
+public:
+    static bool serverIsPresent(const Instance* i, bool b);
+};
+class Players {
+public:
+    static Player* findLocalPlayer(const Instance* i);
+};
+}
+}
+
+// INFERRED: declared with the required __fastcall(self, unusedEdx) signature; self is passed on as the Instance*
+// INFERRED: result is a 0..4 state code
+extern "C" int __fastcall fn_00574fe0(RBX::Instance* self, int unusedEdx)
+{
+    bool v1 = RBX::Network::Client::clientIsPresent(self, true);
+    bool v2 = RBX::Network::Server::serverIsPresent(self, true);
+    bool v4 = (RBX::Network::Players::findLocalPlayer(self) != 0);
+    if (v2)
+        return 0;
+    if (v1)
+        return v4 ? 1 : 2;
+    return v4 ? 3 : 4;
+}
+```
+
+============================== 17:49:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "Network/Client2008.h"
+#include "Network/Players.h"
+#include "Network/ClientProxy2008.h"
+
+// INFERRED: the code reads its argument from the stack ([esp+0x10]) and ends with a plain ret,
+// so this is a cdecl function taking an Instance*, not a true __thiscall.
+// INFERRED: result is a 0..4 state code.
+extern "C" int __cdecl fn_00574fe0(const RBX::Instance* self)
+{
+    bool v1 = RBX::Network::Client::clientIsPresent(self, true);
+    bool v2 = RBX::Network::Server::serverIsPresent(self, true);
+    bool v4 = (RBX::Network::Players::findLocalPlayer(self) != 0);
+    if (v2)
+        return 0;
+    if (v1)
+        return v4 ? 1 : 2;
+    return v4 ? 3 : 4;
+}
+```

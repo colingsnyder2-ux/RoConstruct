@@ -1,0 +1,17 @@
+{
+  "name": "RobloxQTSweepIR4Z",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR3Z.exe",
+  "source_sha256": "0b9fe71b36cba307d721781eebcb6a1d5aa9711b1ca5b59f107a3bc9e1f39b09",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR4Z.exe",
+  "output_sha256": "0d03b8f27423aaf962db056887b841d665302407e17d3201715fa0bc53bab198",
+  "sites_patched": 1,
+  "site": "00625b21",
+  "file_offset": 2248481,
+  "old_target": "0060e140",
+  "new_target": "0060e120",
+  "rationale": "IR3/IR3Z makes the expected wrapper call 0060ab60, matching the actual wrapper; redirect is now behavior preserving.",
+  "wrapper_internal_targets": {
+    "expected": "0060ab60",
+    "actual": "0060ab60"
+  }
+}

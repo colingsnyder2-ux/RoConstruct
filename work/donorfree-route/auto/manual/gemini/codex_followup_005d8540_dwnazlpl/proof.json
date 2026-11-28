@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "addr": "005d8540",
+      "requested_symbol": "??$visitDescendents@",
+      "status": "exact",
+      "symbol": "??$visitDescendents@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@ZV?$list2@V?$arg@$00@boost@@V?$reference_wrapper@V?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@2@@_bi@2@@_bi@boost@@@Instance@RBX@@QBEXV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@ZV?$list2@V?$arg@$00@boost@@V?$reference_wrapper@V?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@2@@_bi@2@@_bi@boost@@@Z",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 95.718654,
+        "target_bytes": 327,
+        "candidate_bytes": 327,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 311,
+        "unmasked_differences": 0,
+        "masked_bytes": 16,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 2,
+        "candidate_relocations": 4,
+        "missing_relocations": [],
+        "extra_relocations": [
+          49,
+          209
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 327,
+      "object_size": 327,
+      "target_sha256": "a0a342f06e74389ee92b46378dd85e7fb212cbed7e14190a72cff058dfc07ed7",
+      "first_byte_difference": null,
+      "data_matches": [],
+      "data_errors": [],
+      "check_seconds": 0.359
+    }
+  ],
+  "coverage": [],
+  "layouts": []
+}

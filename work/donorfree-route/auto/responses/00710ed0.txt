@@ -1,0 +1,37 @@
+
+============================== 22:57:50 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "CBrowserDoc.h"
+
+// INFERRED: Ordinal 601 destroys a CString at offset 4.
+// The supplied __cdecl ABI conflicts with the ECX-based disassembly;
+// this draft uses a stack argument and cannot match the target bytes.
+extern "C" void __cdecl fn_00710ed0(void* self)
+{
+    reinterpret_cast<CString*>(static_cast<char*>(self) + 4)->~CString();
+}
+```
+============================== 22:58:28 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "CBrowserDoc.h"
+
+// INFERRED: ECX holds the object; the plain return also permits __fastcall.
+extern "C" void __fastcall fn_00710ed0(void* self, int)
+{
+    reinterpret_cast<CString*>(static_cast<char*>(self) + 4)->~CString();
+}
+```
+============================== 22:58:51 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "CBrowserDoc.h"
+
+// INFERRED: The target destroys a CString at offset 4.
+// A cdecl parameter is stack-passed, so this cannot reproduce the ECX-based thunk.
+extern "C" void __cdecl fn_00710ed0(void* self)
+{
+    reinterpret_cast<CString*>(static_cast<char*>(self) + 4)->~CString();
+}
+```

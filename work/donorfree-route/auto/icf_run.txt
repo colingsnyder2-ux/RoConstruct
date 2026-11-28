@@ -1,0 +1,8 @@
+Counter({'renamed': 1030})
+5215 converted analogs ready; 0 draft objects replaced
+exception c0000005 at 0045c48f ??A?$map@PBX_NU?$less@PBX@std@@V?$allocator@U?$pair@QBX_N@std@@@2@@std@@QAEAA_NABQBX@Z+f (tid 33768, main 33768)
+  stack 0046af2f ?do_lock@recursive_mutex@boost@@AAEXXZ+f
+  stack 0045c5ba @fn_005557c0@12+4a
+  stack 008404d8 __ehhandler$?wake@worker_thread@RBX@@QAEXXZ+0
+  stack 004192b4 ?setDataModel@CRobloxWnd@@QAEXPAX@Z+3f4
+  stack 0083dca8 __ehhandler$??1WaitScriptSlot@@QAE@XZ+0

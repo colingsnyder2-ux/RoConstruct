@@ -1,0 +1,165 @@
+
+============================== 14:58:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct TypeInfo {};
+
+// INFERRED: imported MSVCR90 type_info::operator== and std::bad_cast ctor, called through IAT slots
+typedef bool (__thiscall *TypeEqualFn)(const TypeInfo *, const TypeInfo &);
+typedef void (__thiscall *BadCastCtorFn)(void *, const char *);
+extern TypeEqualFn g_00802878;
+extern BadCastCtorFn g_00802864;
+
+struct BadCast {
+    unsigned long table;
+    unsigned long data[2];
+
+    BadCast(const char *);
+    ~BadCast();
+};
+
+inline BadCast::BadCast(const char *message)
+{
+    g_00802864(this, message);
+    table = 0x0080BA2CUL;
+}
+
+// boost::throw_exception<boost::bad_any_cast>
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+struct Placeholder {
+    virtual void destroy();
+    virtual const TypeInfo &type() const;
+};
+
+struct Any {
+    Placeholder *content;
+};
+
+extern "C" void *__cdecl fn_0059a880(Any *value)
+{
+    if (value) {
+        const TypeInfo &actual = value->content
+            ? value->content->type()
+            : *reinterpret_cast<const TypeInfo *>(0x00929614UL);
+
+        if (g_00802878(&actual,
+                       *reinterpret_cast<const TypeInfo *>(0x009463A4UL))) {
+            void *result = reinterpret_cast<char *>(value->content) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    BadCast error("bad cast");
+    fn_0040a3f0(&error);
+}
+```
+============================== 18:05:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: types below are file-local reconstructions of boost::any cast to a 4-byte-offset payload.
+struct Local_0059a880_TypeInfo {};
+
+extern "C" bool (__thiscall *g_00802878)(const Local_0059a880_TypeInfo *, const Local_0059a880_TypeInfo &);
+extern "C" void (__thiscall *g_00802864)(void *, const char *);
+
+struct Local_0059a880_BadCast {
+    unsigned long table;
+    unsigned long data[2];
+
+    Local_0059a880_BadCast(const char *message)
+    {
+        g_00802864(this, message);
+        table = 0x0080BA2CUL;
+    }
+    ~Local_0059a880_BadCast() {}
+};
+
+// boost::throw_exception<boost::bad_any_cast>
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+struct Local_0059a880_Placeholder {
+    virtual void destroy();
+    virtual const Local_0059a880_TypeInfo &type() const;
+};
+
+struct Local_0059a880_Any {
+    Local_0059a880_Placeholder *content;
+};
+
+extern "C" void *__cdecl fn_0059a880(Local_0059a880_Any *value)
+{
+    if (value) {
+        const Local_0059a880_TypeInfo &actual = value->content
+            ? value->content->type()
+            : *reinterpret_cast<const Local_0059a880_TypeInfo *>(0x00929614UL);
+
+        if (g_00802878(&actual,
+                       *reinterpret_cast<const Local_0059a880_TypeInfo *>(0x009463A4UL))) {
+            void *result = reinterpret_cast<char *>(value->content) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    Local_0059a880_BadCast error("bad cast");
+    fn_0040a3f0(&error);
+}
+```
+
+============================== 18:05:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: types below are file-local reconstructions of boost::any cast to a 4-byte-offset payload.
+struct Local_0059a880_TypeInfo {};
+
+extern bool (__thiscall *g_00802878)(const Local_0059a880_TypeInfo *, const Local_0059a880_TypeInfo &);
+extern void (__thiscall *g_00802864)(void *, const char *);
+
+struct Local_0059a880_BadCast {
+    unsigned long table;
+    unsigned long data[2];
+
+    Local_0059a880_BadCast(const char *);
+    ~Local_0059a880_BadCast();
+};
+
+inline Local_0059a880_BadCast::Local_0059a880_BadCast(const char *message)
+{
+    g_00802864(this, message);
+    table = 0x0080BA2CUL;
+}
+
+// boost::throw_exception<boost::bad_any_cast>
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+struct Local_0059a880_Placeholder {
+    virtual void destroy();
+    virtual const Local_0059a880_TypeInfo &type() const;
+};
+
+struct Local_0059a880_Any {
+    Local_0059a880_Placeholder *content;
+};
+
+extern "C" void *__cdecl fn_0059a880(Local_0059a880_Any *value)
+{
+    if (value) {
+        const Local_0059a880_TypeInfo &actual = value->content
+            ? value->content->type()
+            : *reinterpret_cast<const Local_0059a880_TypeInfo *>(0x00929614UL);
+
+        if (g_00802878(&actual,
+                       *reinterpret_cast<const Local_0059a880_TypeInfo *>(0x009463A4UL))) {
+            void *result = reinterpret_cast<char *>(value->content) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    Local_0059a880_BadCast error("bad cast");
+    fn_0040a3f0(&error);
+}
+```

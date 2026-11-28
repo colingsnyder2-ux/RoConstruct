@@ -1,0 +1,614 @@
+[
+[
+"006a17af",
+"_atexit",
+"native file mentions it",
+null,
+[
+"AppUnit404Templates.cpp",
+"func_007f1c20.cpp"
+]
+],
+[
+"00682cc0",
+"?_Incsize@?$list@UItem@SignatureDescriptor@Reflect",
+"analog 100%",
+100.0,
+[
+"ReflectionDescriptors.cpp"
+]
+],
+[
+"004471e0",
+"func_004471e0",
+"analog 100%",
+100.0,
+[
+"EnumDescCtors2008.cpp",
+"EnumDescCtors2008.cpp"
+]
+],
+[
+"0048b250",
+"??_Eplaceholder@any@boost@@UAEPAXI@Z",
+"autorecover draft",
+null,
+[
+"AppUnit480_2008Player.cpp"
+]
+],
+[
+"004aa9a0",
+"func_004aa9a0",
+"analog 100%",
+100.0,
+[
+"TwinInst_004aa9a0.cpp"
+]
+],
+[
+"004aa150",
+"func_004aa150",
+"analog 100%",
+100.0,
+[
+"NetworkSettings.cpp"
+]
+],
+[
+"004aa2c0",
+"func_004aa2c0",
+"analog 100%",
+100.0,
+[
+"NetworkSettings.cpp"
+]
+],
+[
+"005656b0",
+"func_005656b0",
+"analog 100%",
+100.0,
+[
+"TwinInst_005656b0.cpp"
+]
+],
+[
+"00564be0",
+"func_00564be0",
+"analog 100%",
+100.0,
+[
+"DebugSettings.cpp"
+]
+],
+[
+"00564d70",
+"func_00564d70",
+"analog 100%",
+100.0,
+[
+"DebugSettings.cpp"
+]
+],
+[
+"00564a60",
+"func_00564a60",
+"analog 100%",
+100.0,
+[
+"DebugSettings.cpp"
+]
+],
+[
+"0056d020",
+"func_0056d020",
+"analog 100%",
+100.0,
+[]
+],
+[
+"0059d130",
+"func_0059d130",
+"analog 100%",
+100.0,
+[
+"PartInstanceProperties.cpp",
+"TwinInst_0059d130.cpp"
+]
+],
+[
+"00614e00",
+"func_00614e00",
+"analog 100%",
+100.0,
+[
+"PartTypeEnums.cpp"
+]
+],
+[
+"0059a7c0",
+"func_0059a7c0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"0059d390",
+"func_0059d390",
+"analog 100%",
+100.0,
+[
+"TwinInst_0059d390.cpp"
+]
+],
+[
+"0059c4a0",
+"func_0059c4a0",
+"analog 100%",
+100.0,
+[
+"PartInstanceProperties.cpp"
+]
+],
+[
+"005ad2b0",
+"func_005ad2b0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005b13d0",
+"func_005b13d0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005bb940",
+"func_005bb940",
+"analog 100%",
+100.0,
+[
+"AppUnit5B4SoundReflection.cpp"
+]
+],
+[
+"005d0140",
+"func_005d0140",
+"analog 100%",
+100.0,
+[
+"Hopper.cpp"
+]
+],
+[
+"005d2990",
+"func_005d2990",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005d4d20",
+"func_005d4d20",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005d4ec0",
+"func_005d4ec0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005d8170",
+"func_005d8170",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005d81d0",
+"func_005d81d0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005edde0",
+"func_005edde0",
+"analog 100%",
+100.0,
+[
+"SurfacePropDescriptor.cpp"
+]
+],
+[
+"005ee120",
+"func_005ee120",
+"analog 100%",
+100.0,
+[
+"SurfacePropDescriptor.cpp"
+]
+],
+[
+"005ee4a0",
+"func_005ee4a0",
+"analog 100%",
+100.0,
+[
+"SurfacePropDescriptor.cpp"
+]
+],
+[
+"005eea70",
+"func_005eea70",
+"analog 100%",
+100.0,
+[
+"SurfacePropDescriptor.cpp"
+]
+],
+[
+"005eeb20",
+"func_005eeb20",
+"analog 100%",
+100.0,
+[
+"SurfacePropDescriptor.cpp"
+]
+],
+[
+"005fdcf0",
+"func_005fdcf0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005fe930",
+"func_005fe930",
+"analog 100%",
+100.0,
+[]
+],
+[
+"0060c180",
+"func_0060c180",
+"analog 100%",
+100.0,
+[
+"Feature.cpp",
+"TwinInst_0060c180.cpp"
+]
+],
+[
+"006188e0",
+"func_006188e0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"00631280",
+"func_00631280",
+"analog 100%",
+100.0,
+[]
+],
+[
+"006372d0",
+"func_006372d0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"006373a0",
+"func_006373a0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"00637470",
+"func_00637470",
+"analog 100%",
+100.0,
+[]
+],
+[
+"00637540",
+"func_00637540",
+"analog 100%",
+100.0,
+[]
+],
+[
+"00637610",
+"func_00637610",
+"analog 100%",
+100.0,
+[]
+],
+[
+"006376e0",
+"func_006376e0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"006377b0",
+"func_006377b0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"00637880",
+"func_00637880",
+"analog 100%",
+100.0,
+[]
+],
+[
+"0044bdc0",
+"??$create@VTeam@RBX@@@?$Creatable@VInstance@RBX@@@",
+"analog 100%",
+100.0,
+[
+"AppUnit448_2008Services.cpp"
+]
+],
+[
+"00557630",
+"func_00557630",
+"autorecover draft",
+null,
+[]
+],
+[
+"00409620",
+"??$create@VSelection@RBX@@@?$Creatable@VInstance@R",
+"analog 100%",
+100.0,
+[
+"AppUnit400_2008Creators.cpp",
+"SelectionLifetime.cpp"
+]
+],
+[
+"005016f0",
+"?getCPUSpeed@Render@RBX@@YAHXZ",
+"analog 100%",
+100.0,
+[]
+],
+[
+"006c0bb0",
+"func_006c0bb0",
+"autorecover draft",
+null,
+[]
+],
+[
+"00768650",
+"func_00768650",
+"autorecover draft",
+null,
+[]
+],
+[
+"00798f70",
+"func_00798f70",
+"autorecover draft",
+null,
+[]
+],
+[
+"007457e0",
+"func_007457e0",
+"autorecover draft",
+null,
+[]
+],
+[
+"0075d4f0",
+"func_0075d4f0",
+"autorecover draft",
+null,
+[]
+],
+[
+"00761800",
+"func_00761800",
+"autorecover draft",
+null,
+[]
+],
+[
+"00760990",
+"func_00760990",
+"autorecover draft",
+null,
+[]
+],
+[
+"0075d8c0",
+"func_0075d8c0",
+"autorecover draft",
+null,
+[]
+],
+[
+"0075df20",
+"func_0075df20",
+"autorecover draft",
+null,
+[]
+],
+[
+"00707950",
+"func_00707950",
+"autorecover draft",
+null,
+[]
+],
+[
+"006bdea0",
+"func_006bdea0",
+"autorecover draft",
+null,
+[]
+],
+[
+"006bdec0",
+"func_006bdec0",
+"autorecover draft",
+null,
+[]
+],
+[
+"006dba00",
+"func_006dba00",
+"autorecover draft",
+null,
+[]
+],
+[
+"0077a3c0",
+"func_0077a3c0",
+"autorecover draft",
+null,
+[]
+],
+[
+"00778840",
+"func_00778840",
+"autorecover draft",
+null,
+[]
+],
+[
+"005a8dd0",
+"func_005a8dd0",
+"analog 100%",
+100.0,
+[
+"AppUnit5ACStatsItem.cpp"
+]
+],
+[
+"005a1220",
+"func_005a1220",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005a1260",
+"func_005a1260",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005a12a0",
+"func_005a12a0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005a12e0",
+"func_005a12e0",
+"analog 100%",
+100.0,
+[
+"AppUnit5A0_2008Workspace.cpp"
+]
+],
+[
+"005a1380",
+"func_005a1380",
+"analog 100%",
+100.0,
+[
+"AppUnit5A0_2008Workspace.cpp"
+]
+],
+[
+"005fceb0",
+"??0LocalBackpack@RBX@@QAE@XZ",
+"analog 100%",
+100.0,
+[
+"AppUnit574Creators.cpp"
+]
+],
+[
+"005b87a0",
+"func_005b87a0",
+"analog 100%",
+100.0,
+[
+"SoundChannel.cpp",
+"SoundServiceFmod.cpp"
+]
+],
+[
+"0055d670",
+"func_0055d670",
+"analog 100%",
+100.0,
+[]
+],
+[
+"006159f0",
+"??0MouseCommand@RBX@@IAE@PAVWorkspace@1@@Z",
+"analog 100%",
+100.0,
+[
+"AppUnit610_2008NullTool.cpp",
+"AppUnit660_2008GroupDragTool.cpp"
+]
+],
+[
+"005e0c20",
+"func_005e0c20",
+"analog 100%",
+100.0,
+[
+"Lighting2008.cpp"
+]
+],
+[
+"0043d6c0",
+"func_0043d6c0",
+"analog 100%",
+100.0,
+[]
+],
+[
+"0043d560",
+"func_0043d560",
+"analog 100%",
+100.0,
+[]
+],
+[
+"005cfc30",
+"func_005cfc30",
+"analog 100%",
+100.0,
+[
+"HopperBinSelect.cpp"
+]
+]
+]

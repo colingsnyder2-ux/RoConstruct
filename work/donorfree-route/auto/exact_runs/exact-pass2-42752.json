@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/BlockBlockContactRecovery_00607f90.cpp", "checks": [{"addr": "0043d880", "symbol": "??AVector3@G3D@@QBEABMH@Z"}, {"addr": "00607ea0", "symbol": "?loadGeoPairEdgeEdge@BlockBlockContact@RBX@@AAEXHHHH@Z"}, {"addr": "00608030", "symbol": "?loadGeoPairEdgeEdgePlane@BlockBlockContact@RBX@@AAEXHHHH@Z"}]}]}

@@ -1,0 +1,96 @@
+
+============================== 22:12:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+// INFERRED: no class header was provided, so the object is treated as an opaque pointer.
+// The target looks like the vector deleting destructor of a CXTPNotifySinkImpl-derived
+// sink. It calls the base destructor at 0x6bdce0, then the global operator delete when
+// bit 0 of the flags argument is set.
+
+extern "C" void __fastcall fn_006bdce0(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_006bdec0(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_006bdce0(self, 0);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+
+============================== 22:13:10 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// The target is the compiler-generated vector deleting destructor of a class derived
+// from CXTPNotifySinkImpl<CXTPCalendarControl, CXTPCalendarControl::C_m_Sink_DP_Informator>.
+// Its inlined empty destructor calls the base destructor (0x6bdce0), then the global
+// operator delete when bit 0 of the flags argument is set.
+// INFERRED: the derived class name is a guess. Defining its constructor out of line
+// makes this translation unit emit the vtable and the deleting destructor (the target).
+
+class CXTPCalendarControl
+{
+public:
+    class C_m_Sink_DP_Informator;
+};
+
+template <class T, class S>
+class CXTPNotifySinkImpl
+{
+public:
+    CXTPNotifySinkImpl();
+    virtual ~CXTPNotifySinkImpl();
+};
+
+class Local_006bdec0 : public CXTPNotifySinkImpl<CXTPCalendarControl, CXTPCalendarControl::C_m_Sink_DP_Informator>
+{
+public:
+    Local_006bdec0();
+    virtual ~Local_006bdec0() {}
+};
+
+Local_006bdec0::Local_006bdec0()
+{
+}
+```
+
+============================== 22:13:35 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// The target is the compiler-generated vector deleting destructor of a class derived
+// from CXTPNotifySinkImpl<CXTPCalendarControl, CXTPCalendarControl::C_m_Sink_DP_Informator>.
+// The previous draft compiled the constructor instead of this function, so the deleting
+// destructor is written out directly here: a non-virtual call to the base destructor
+// (0x6bdce0), then the global operator delete when bit 0 of the flags argument is set.
+
+class CXTPCalendarControl
+{
+public:
+    class C_m_Sink_DP_Informator;
+};
+
+template <class T, class S>
+class CXTPNotifySinkImpl
+{
+public:
+    CXTPNotifySinkImpl();
+    virtual ~CXTPNotifySinkImpl();
+};
+
+typedef CXTPNotifySinkImpl<CXTPCalendarControl, CXTPCalendarControl::C_m_Sink_DP_Informator> Local_006bdec0;
+
+extern "C" Local_006bdec0* __fastcall fn_006bdec0(Local_006bdec0* self, int unusedEdx, unsigned int flags)
+{
+    self->Local_006bdec0::~Local_006bdec0();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```

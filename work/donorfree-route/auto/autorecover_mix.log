@@ -1,0 +1,24 @@
+[w-] control
+[w0] watch: queued 00401110 from worker_queue.txt
+[w0] watch: queued 004c66c0 from worker_queue.txt
+[w0] watch: queued 004c6710 from worker_queue.txt
+[w0] watch: queued 004c6980 from worker_queue.txt
+[w0] watch: queued 004c69e0 from worker_queue.txt
+[w0] watch: queued 004c9930 from worker_queue.txt
+[w0] watch: queued 0054b520 from worker_queue.txt
+[w0] watch: idle, waiting for targets in worker_queue.txt, stub_hit_targets.txt (7 attempted so far)
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w5] drafting
+[w5] draft 1/3 (api:claude-sonnet-5-5)
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w6] drafting
+[w6] draft 1/3 (api:claude-sonnet-5-5)
+[w0] watch: idle, waiting for targets in worker_queue.txt, stub_hit_targets.txt (7 attempted so far)

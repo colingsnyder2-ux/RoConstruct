@@ -1,0 +1,839 @@
+objects 329 dep archives 5
+duplicates 0
+unresolved (not counting system/import libs) 144
+  UND ??0?$_String_val@DV?$allocator@D@std@@@std@@IAE@V?$allocator@D@1@@Z from verified_0004
+  UND ??0?$_String_val@DV?$allocator@D@std@@@std@@QAE@ABV01@@Z from verified_0004
+  UND ??0?$allocator@D@std@@QAE@ABV01@@Z from verified_0004
+  UND ??0?$allocator@D@std@@QAE@XZ from verified_0004
+  UND ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z from verified_0004
+  UND ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z from verified_0004
+  UND ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ from verified_0004
+  UND ??0bad_cast@std@@QAE@ABV01@@Z from Camera
+  UND ??0exception@std@@QAE@ABQBD@Z from verified_0004
+  UND ??0exception@std@@QAE@ABV01@@Z from Accoutrement
+  UND ??0exception@std@@QAE@XZ from verified_0004
+  UND ??0id@locale@std@@QAE@I@Z from verified_0004
+  UND ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ from verified_0004
+  UND ??1bad_cast@std@@UAE@XZ from Camera
+  UND ??1exception@std@@UAE@XZ from verified_0004
+  UND ??2@YAPAXI@Z from Accoutrement
+  UND ??3@YAXPAX@Z from Accoutrement
+  UND ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z from verified_0004
+  UND ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z from verified_0004
+  UND ??_7type_info@@6B@ from Accoutrement
+  UND ??_L@YGXPAXIHP6EX0@Z1@Z from BrickMesh
+  UND ??_M@YGXPAXIHP6EX0@Z@Z from BrickMesh
+  UND ??_U@YAPAXI@Z from ContentProvider
+  UND ??_U@YAPAXIABUnothrow_t@std@@@Z from LuaMemory
+  UND ??_V@YAXPAX@Z from ContentProvider
+  UND ??__C@YGXPAX0IHP6EX00@ZP6EX0@Z@Z from BrickMesh
+  UND ?GetHInstanceAt@CAtlBaseModule@ATL@@QAEPAUHINSTANCE__@@H@Z from ContentProvider
+  UND ?_AtlBaseModule@ATL@@3VCAtlBaseModule@1@A from ContentProvider
+  UND ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z from verified_0004
+  UND ?_Copy_s@?$char_traits@D@std@@SAPADPADIPBDI@Z from verified_0004
+  UND ?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXI@Z from verified_0004
+  UND ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAE_NI_N@Z from verified_0004
+  UND ?_Inside@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAE_NPBD@Z from verified_0004
+  UND ?_Move_s@?$char_traits@D@std@@SAPADPADIPBDI@Z from verified_0004
+  UND ?_Myptr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEPADXZ from verified_0004
+  UND ?_Myptr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IBEPBDXZ from verified_0004
+  UND ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEX_NI@Z from verified_0004
+  UND ?_Xlen@_String_base@std@@SAXXZ from verified_0004
+  UND ?_Xran@_String_base@std@@SAXXZ from verified_0004
+  UND ?_Xsgetn_s@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHPADIH@Z from Http
+004023f0 renamed 
+00402400 renamed 
+00402410 renamed 
+00402480 renamed 
+004024a0 renamed 
+004034a0 renamed 
+00406ed0 renamed 
+00409dc0 error error('not enough data to unpack 40 bytes at offset -20')
+0040a1c0 renamed 
+0040a530 renamed 
+00414510 renamed 
+0041ae30 renamed 
+00420950 renamed 
+00428050 renamed 
+004299c0 renamed 
+0042a6c0 renamed 
+0042a8a0 renamed 
+0042aba0 renamed 
+0042abe0 renamed 
+0042b010 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc2d' : cannot access private member declared in class 'RBX::IRenderable'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc3d' : cannot access private member declared in class 'RBX::IRenderable'"]
+0042b070 renamed 
+0042b080 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc2d' : cannot access private member declared in class 'RBX::IRenderable'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc3d' : cannot access private member declared in class 'RBX::IRenderable'"]
+0042b400 renamed 
+0042b550 renamed 
+0042b680 renamed 
+0042b870 nomatch no object function is byte-identical to the target
+0042b910 renamed 
+004306c0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espeon_globalpair_31391fc200652c51.cpp(1) : fatal error C1083: Cannot open include file: 'boost/shared_ptr.hpp': No such file or directory"]
+00449440 renamed 
+0044a320 renamed 
+0044a3d0 renamed 
+00452c80 renamed 
+00455ea0 renamed 
+00456410 renamed 
+00457b60 renamed 
+00458590 renamed 
+00458610 renamed 
+0045af20 renamed 
+0045aff0 renamed 
+0045b0d0 renamed 
+0045b700 renamed 
+0045b790 renamed 
+0045b830 renamed 
+0045b8c0 renamed 
+0045ba90 renamed 
+0045bc80 renamed 
+0045bf30 renamed 
+0045bf80 renamed 
+0045c3b0 renamed 
+0045c410 renamed 
+0045cbf0 renamed 
+0045d280 renamed 
+0045d650 renamed 
+0045d7c0 renamed 
+0045d850 renamed 
+0045e3f0 renamed 
+0045e6c0 renamed 
+0045e7a0 renamed 
+0045e910 renamed 
+0045ecc0 renamed 
+0045eef0 renamed 
+0045f020 renamed 
+0045f0a0 renamed 
+0045f120 renamed 
+0045f230 renamed 
+0045f340 renamed 
+0045f730 renamed 
+0045fd80 renamed 
+004651c0 renamed 
+004674a0 renamed 
+00469080 renamed 
+004692f0 renamed 
+00469360 renamed 
+004697e0 renamed 
+00469c60 renamed 
+00469f50 renamed 
+0046a010 renamed 
+0046a130 renamed 
+0046f940 renamed 
+0046f980 renamed 
+00471060 renamed 
+004711a0 renamed 
+00471590 renamed 
+00472920 nomatch no object function is byte-identical to the target
+004729d0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\g3d-6.09\\source\\GLG3Dcpp\\roc_export_a69fe47bb0e6952c.cpp(1) : fatal error C1083: Cannot open include file: 'C:/Users/colin/RoConstruct/tools/libs/g3d-6.09/source/include/GLG3D/roc_export_a4482a3a22a70903.h': No such file or directory"]
+00472f10 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\g3d-6.09\\source\\GLG3Dcpp\\roc_export_a69fe47bb0e6952c.cpp(1) : fatal error C1083: Cannot open include file: 'C:/Users/colin/RoConstruct/tools/libs/g3d-6.09/source/include/GLG3D/roc_export_a4482a3a22a70903.h': No such file or directory"]
+004739f0 renamed 
+00476a70 renamed 
+00477850 renamed 
+00477860 renamed 
+004781b0 renamed 
+004781c0 renamed 
+004781d0 renamed 
+004781e0 renamed 
+00478690 renamed 
+00478a00 renamed 
+0047edc0 renamed 
+0047edf0 renamed 
+0047f7e0 renamed 
+0047fa00 renamed 
+0047fbe0 renamed 
+00483a00 renamed 
+00489aa0 renamed 
+00489bd0 renamed 
+0048a7c0 renamed 
+0048a8c0 renamed 
+0048bb80 renamed 
+0048d7a0 renamed 
+0048d9e0 renamed 
+0048e620 renamed 
+00491ef0 renamed 
+00492110 renamed 
+00492320 renamed 
+004950a0 renamed 
+004952f0 renamed 
+00496480 renamed 
+00496680 renamed 
+00497f40 renamed 
+0049ba80 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espeon_guidconst_dfc950d9e2ef96aa.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+0049d630 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espeon_eventfront_9136a3c85628154f.cpp(3) : fatal error C1083: Cannot open include file: 'boost/shared_ptr.hpp': No such file or directory"]
+0049fc50 renamed 
+004a22c0 renamed 
+004a6610 renamed 
+004ab470 renamed 
+004ac4c0 renamed 
+004adb60 renamed 
+004af270 renamed 
+004b1940 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc2d' : cannot access private member declared in class 'RBX::IRenderable'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc3d' : cannot access private member declared in class 'RBX::IRenderable'"]
+004b19a0 renamed 
+004b19b0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc2d' : cannot access private member declared in class 'RBX::IRenderable'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc3d' : cannot access private member declared in class 'RBX::IRenderable'"]
+004b3380 renamed 
+004c71b0 renamed 
+004c7700 renamed 
+004c7a90 renamed 
+004c7d20 renamed 
+004d7460 renamed 
+004d77b0 renamed 
+004d7810 renamed 
+004d7a10 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc2d' : cannot access private member declared in class 'RBX::IRenderable'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc3d' : cannot access private member declared in class 'RBX::IRenderable'"]
+004d7a70 renamed 
+004d7a80 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc2d' : cannot access private member declared in class 'RBX::IRenderable'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\v8datamodel/Workspace.h(72) : error C2248: 'RBX::IRenderable::indexFunc3d' : cannot access private member declared in class 'RBX::IRenderable'"]
+004d7c00 renamed 
+004d7dc0 renamed 
+004d7e30 renamed 
+004d81c0 renamed 
+004d8390 renamed 
+004d8700 nomatch no object function is byte-identical to the target
+004d8760 nomatch no object function is byte-identical to the target
+004d8dc0 nomatch no object function is byte-identical to the target
+004d8e30 nomatch no object function is byte-identical to the target
+004d8ea0 nomatch no object function is byte-identical to the target
+004d8f10 nomatch no object function is byte-identical to the target
+004d8f80 nomatch no object function is byte-identical to the target
+004d8ff0 nomatch no object function is byte-identical to the target
+004d9610 renamed 
+004d96b0 renamed 
+004d9e00 renamed 
+004daf50 renamed 
+004db040 renamed 
+004db130 renamed 
+004db220 nomatch no object function is byte-identical to the target
+004db310 renamed 
+004db400 nomatch no object function is byte-identical to the target
+004db4f0 renamed 
+004db700 renamed 
+004db760 renamed 
+004db9e0 nomatch no object function is byte-identical to the target
+004dba40 nomatch no object function is byte-identical to the target
+004dbaa0 renamed 
+004dbb40 renamed 
+004dc360 renamed 
+004dc3e0 renamed 
+004dc400 renamed 
+004dc430 renamed 
+004dc4e0 renamed 
+004dc540 renamed 
+004dc560 renamed 
+004dc570 renamed 
+004dc590 renamed 
+004dccd0 renamed 
+004dcd60 renamed 
+004dcd90 renamed 
+004dcdd0 renamed 
+004dd360 renamed 
+004dd610 renamed 
+004dd7a0 renamed 
+004dd7d0 renamed 
+004dd9a0 renamed 
+004ddf10 renamed 
+004ddf80 renamed 
+004de100 renamed 
+004de1d0 renamed 
+004de250 renamed 
+004de360 renamed 
+004def80 renamed 
+004dfbb0 renamed 
+004e07e0 renamed 
+004e1410 renamed 
+004e2040 renamed 
+004e2c80 renamed 
+004e3570 renamed 
+004e3720 renamed 
+004e54e0 renamed 
+004e58b0 renamed 
+004e5b70 renamed 
+004e5c10 renamed 
+004e5c70 renamed 
+004e5cd0 renamed 
+004e5d30 renamed 
+004e5d90 renamed 
+004e6050 renamed 
+004e60f0 renamed 
+004e6170 renamed 
+004e61a0 renamed 
+004e61e0 renamed 
+004e6220 renamed 
+004e63a0 renamed 
+004e6c30 renamed 
+004e6c90 renamed 
+004e6cf0 renamed 
+004e6d50 renamed 
+004e6e00 renamed 
+004e6eb0 renamed 
+004e6f50 renamed 
+004e70c0 renamed 
+004e7100 renamed 
+004e7160 renamed 
+004e71c0 renamed 
+004e7220 renamed 
+004e7280 renamed 
+004e72e0 renamed 
+004e7340 renamed 
+004e7450 renamed 
+004e7630 renamed 
+004e7810 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\g3d-6.09\\source\\GLG3Dcpp\\roc_export_f0499c5346eca619.cpp(1) : fatal error C1083: Cannot open include file: 'C:/Users/colin/RoConstruct/tools/libs/g3d-6.09/source/include/GLG3D/roc_export_a40c1f8b309ec411.h': No such file or directory"]
+004e7880 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\g3d-6.09\\source\\GLG3Dcpp\\roc_export_f0499c5346eca619.cpp(1) : fatal error C1083: Cannot open include file: 'C:/Users/colin/RoConstruct/tools/libs/g3d-6.09/source/include/GLG3D/roc_export_a40c1f8b309ec411.h': No such file or directory"]
+004e7ad0 renamed 
+004e7cd0 renamed 
+004e7ff0 renamed 
+004e8550 renamed 
+004e85f0 renamed 
+004e8690 renamed 
+004e8720 renamed 
+004e87c0 renamed 
+004e8880 renamed 
+004e8940 renamed 
+004e8a00 renamed 
+004e8ac0 renamed 
+004e8b80 renamed 
+004e8c40 renamed 
+004e8d50 renamed 
+004e8e70 renamed 
+004e9020 renamed 
+004e9070 renamed 
+004e9210 renamed 
+004e93b0 renamed 
+004e9550 renamed 
+004e96f0 renamed 
+004e9890 renamed 
+004e9a30 renamed 
+004e9c50 renamed 
+004e9e80 nomatch no object function is byte-identical to the target
+004e9ee0 nomatch no object function is byte-identical to the target
+004e9fa0 renamed 
+004ea000 renamed 
+004ea140 renamed 
+004ea260 nomatch no object function is byte-identical to the target
+004ea2c0 nomatch no object function is byte-identical to the target
+004ea320 nomatch no object function is byte-identical to the target
+004ea380 nomatch no object function is byte-identical to the target
+004ea490 renamed 
+004ea720 renamed 
+004ea7c0 renamed 
+004ea860 renamed 
+004ea900 renamed 
+004ea9a0 renamed 
+004eaa40 renamed 
+004eaae0 renamed 
+004eae10 renamed 
+004eafd0 renamed 
+004ebcc0 renamed 
+004ec070 renamed 
+004ec220 renamed 
+004ec630 renamed 
+004eca60 renamed 
+004ece90 renamed 
+004ed2c0 renamed 
+004ed6f0 renamed 
+004edb20 renamed 
+004edd50 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004edeb0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ee030 renamed 
+004ee250 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ee3b0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ee530 renamed 
+004ee750 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ee8b0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004eea30 renamed 
+004eec50 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004eedb0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004eef30 renamed 
+004ef150 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ef2b0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ef430 renamed 
+004ef650 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004ef7b0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_meshfac_c11e8ada3ae173a3.cpp(2) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+004f0540 renamed 
+004f0920 nomatch no object function is byte-identical to the target
+004f1a60 renamed 
+004f1c60 renamed 
+004f4cb0 renamed 
+004fac10 renamed 
+004faf00 renamed 
+004fb1f0 renamed 
+004fb4e0 renamed 
+004fb7d0 renamed 
+004fbac0 renamed 
+004fcfb0 renamed 
+004fd270 renamed 
+004fd960 renamed 
+004fdaf0 renamed 
+004fef10 renamed 
+004ff1e0 renamed 
+004ff4b0 renamed 
+004ff790 renamed 
+004ffa60 renamed 
+004ffd40 renamed 
+00500180 renamed 
+00500350 renamed 
+005004d0 renamed 
+00502100 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\Rendering\\RenderLib\\include\\renderlib/DepthBlur.h(6) : fatal error C1083: Cannot open include file: 'G3D/Rect2D.h': No such file or directory"]
+00502370 renamed 
+00502b90 renamed 
+00503540 renamed 
+005075e0 renamed 
+00508110 renamed 
+00509cc0 renamed 
+00509f30 renamed 
+0050ab80 renamed 
+0050ad90 renamed 
+0050cb40 nomatch no object function is byte-identical to the target
+0050d3a0 renamed 
+0050d3c0 renamed 
+0050ddc0 renamed 
+0050e260 renamed 
+0050e280 renamed 
+0050e600 renamed 
+0050eef0 renamed 
+0050f2e0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\g3d-6.09\\source\\G3Dcpp\\roc_export_df9dd825b863ce4d.cpp(1) : fatal error C1083: Cannot open include file: 'C:/Users/colin/RoConstruct/tools/libs/g3d-6.09/source/include/G3D/roc_export_733069ae7cc5d5c7.h': No such file or directory"]
+005102d0 renamed 
+00510490 nomatch no object function is byte-identical to the target
+00518650 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\g3d-6.09\\source\\G3Dcpp\\roc_export_2e510945f61df65f.cpp(1) : fatal error C1083: Cannot open include file: 'C:/Users/colin/RoConstruct/tools/libs/g3d-6.09/source/include/G3D/roc_export_30c6126ba3ad0bd9.h': No such file or directory"]
+00518b80 renamed 
+0051cae0 renamed 
+0051dd50 renamed 
+0051dd60 renamed 
+0051dd80 renamed 
+0051e380 renamed 
+0051e390 error KeyError('include')
+0051e780 error KeyError('include')
+0051eb90 renamed 
+0051f140 renamed 
+00529760 renamed 
+0052bad0 error KeyError('include')
+00530760 renamed 
+005308e0 renamed 
+0053f0d0 renamed 
+0053f160 renamed 
+0053f340 renamed 
+0053f470 renamed 
+0053f4e0 renamed 
+0053f580 renamed 
+0053f6a0 renamed 
+0053f720 renamed 
+0053f920 renamed 
+0053f970 renamed 
+0053f9e0 renamed 
+0053fa50 nomatch no object function is byte-identical to the target
+0053fe10 renamed 
+005400f0 renamed 
+00540240 nomatch no object function is byte-identical to the target
+00540300 error error('not enough data to unpack 40 bytes at offset -20')
+00540370 renamed 
+00540390 renamed 
+005404b0 renamed 
+005404d0 renamed 
+00540530 renamed 
+00540560 renamed 
+005405d0 renamed 
+00540630 renamed 
+00540660 renamed 
+00540690 renamed 
+00540710 renamed 
+00540780 renamed 
+005407e0 renamed 
+00540830 nomatch no object function is byte-identical to the target
+00540950 renamed 
+005409b0 renamed 
+00540a80 renamed 
+00540b10 renamed 
+00540ce0 renamed 
+00540d60 renamed 
+00540e40 renamed 
+00540ed0 renamed 
+00540f20 renamed 
+00540f70 renamed 
+00540fb0 renamed 
+00541090 renamed 
+005410d0 renamed 
+00541120 renamed 
+005411e0 renamed 
+005412b0 renamed 
+00541360 renamed 
+00541380 renamed 
+00541400 renamed 
+005414a0 renamed 
+005414d0 renamed 
+00541540 renamed 
+00541c70 renamed 
+00541ca0 renamed 
+00541d90 renamed 
+00541da0 renamed 
+00541e20 renamed 
+00541ef0 renamed 
+00541f70 compile ['library file roc_large_tree_c038c7cd2fa8574a.cpp not found']
+005423f0 renamed 
+00542410 renamed 
+00542500 renamed 
+00542580 renamed 
+005425f0 renamed 
+00542680 renamed 
+00542710 renamed 
+00542770 renamed 
+00542820 renamed 
+00542930 renamed 
+00542990 renamed 
+005429e0 renamed 
+00542a30 renamed 
+00542a50 renamed 
+00542de0 renamed 
+00542e00 renamed 
+00542e10 renamed 
+00542fe0 renamed 
+00543090 renamed 
+00543100 compile ['library file roc_large_tree_c038c7cd2fa8574a.cpp not found']
+00543630 renamed 
+00543640 renamed 
+00543650 renamed 
+00543670 compile ['library file roc_large_tree_c038c7cd2fa8574a.cpp not found']
+00543e50 renamed 
+00544000 renamed 
+00544070 renamed 
+005441a0 renamed 
+005442d0 renamed 
+005442f0 renamed 
+00544320 renamed 
+00544350 renamed 
+005443a0 renamed 
+005443c0 renamed 
+005444a0 renamed 
+00544500 renamed 
+00544570 renamed 
+005445d0 renamed 
+005446f0 renamed 
+00544720 renamed 
+00544760 renamed 
+00544780 compile ['library file roc_large_tree_c038c7cd2fa8574a.cpp not found']
+00544f60 renamed 
+00544fc0 renamed 
+005450f0 renamed 
+00545130 renamed 
+00545260 renamed 
+005453e0 renamed 
+005454d0 renamed 
+00545510 renamed 
+00545550 renamed 
+00545710 renamed 
+00545730 renamed 
+00545770 renamed 
+005458a0 renamed 
+00545a10 renamed 
+00545ae0 renamed 
+00545b20 renamed 
+00545bd0 renamed 
+00545c50 renamed 
+00545d40 renamed 
+00545da0 renamed 
+00545e30 renamed 
+005461d0 renamed 
+00546290 renamed 
+005467e0 renamed 
+00546800 renamed 
+00546880 renamed 
+00546910 renamed 
+005469b0 renamed 
+005469e0 renamed 
+00546af0 renamed 
+00546da0 renamed 
+00547020 renamed 
+00547440 renamed 
+00547610 renamed 
+00547f60 renamed 
+00548cb0 renamed 
+00548ec0 renamed 
+00548f80 renamed 
+00548fe0 renamed 
+00549030 renamed 
+00549050 renamed 
+0054a9f0 renamed 
+0054aca0 renamed 
+0054ad30 renamed 
+0054ad70 renamed 
+0054ae30 renamed 
+0054ae50 renamed 
+0054ae90 renamed 
+0054aeb0 renamed 
+0054aed0 nomatch no object function is byte-identical to the target
+0054b070 renamed 
+0054bda0 renamed 
+0054bdc0 renamed 
+0054bec0 renamed 
+0054bf50 renamed 
+0054bf90 renamed 
+0054bfc0 renamed 
+0054bfe0 renamed 
+0054c000 renamed 
+0054c030 renamed 
+0054c1d0 renamed 
+0054c290 renamed 
+0054c2b0 renamed 
+0054c500 renamed 
+0054c610 renamed 
+0054c630 renamed 
+0054c640 renamed 
+0054cec0 renamed 
+0054d120 renamed 
+0054d160 renamed 
+0054d390 renamed 
+0054d3e0 renamed 
+0054d430 renamed 
+0054d660 renamed 
+0054d690 renamed 
+0054d6e0 renamed 
+0054d910 renamed 
+0054d940 renamed 
+0054dba0 renamed 
+0054e3a0 renamed 
+0054ecf0 renamed 
+0054ed10 renamed 
+0054ee30 renamed 
+00550de0 renamed 
+00551400 renamed 
+005514a0 renamed 
+00551560 renamed 
+00551920 renamed 
+00551a30 renamed 
+00551d50 error error('not enough data to unpack 40 bytes at offset -20')
+00551d80 error error('not enough data to unpack 40 bytes at offset -20')
+00551f30 renamed 
+00552160 renamed 
+00552690 renamed 
+005526b0 renamed 
+005526e0 renamed 
+00552720 renamed 
+00552760 renamed 
+005527b0 renamed 
+005527d0 renamed 
+005527f0 renamed 
+00552810 renamed 
+00552830 renamed 
+00552860 renamed 
+005528a0 renamed 
+005528e0 renamed 
+005529b0 renamed 
+00552a60 renamed 
+00552bb0 renamed 
+00552e00 renamed 
+00552e60 renamed 
+00552ec0 renamed 
+00552f10 renamed 
+00552fa0 renamed 
+00552fd0 renamed 
+00552ff0 renamed 
+005530e0 renamed 
+00553160 renamed 
+005531e0 renamed 
+00553250 renamed 
+00553270 renamed 
+005532f0 renamed 
+00553340 renamed 
+00553380 renamed 
+005533e0 renamed 
+00553480 renamed 
+005534a0 renamed 
+005534e0 renamed 
+00553620 renamed 
+00553810 renamed 
+00553830 renamed 
+00553850 renamed 
+00554180 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espclaude_f9f79afeaf76f4f4.cpp(1) : fatal error C1083: Cannot open include file: 'boost/thread/mutex.hpp': No such file or directory"]
+0055cfa0 renamed 
+0055d670 nomatch no object function is byte-identical to the target
+0055d950 renamed 
+0055edd0 renamed 
+0055f6a0 renamed 
+00560f00 renamed 
+005613b0 nomatch no object function is byte-identical to the target
+00562670 renamed 
+00565ff0 renamed 
+00568410 renamed 
+00568600 renamed 
+00568d70 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\App\\include\\util/Name.h(4) : fatal error C1083: Cannot open include file: 'boost/noncopyable.hpp': No such file or directory"]
+00569260 renamed 
+0056ab70 renamed 
+0056ab90 renamed 
+0056ac60 renamed 
+0056b590 renamed 
+0056b700 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2039: 'Describing' : is not a member of 'RBX::Reflection::PropertyDescriptor'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2146: syntax error : missing ',' before identifier 'Describing'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2065: 'Describing' : undeclared identifier"]
+0056c170 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2039: 'Describing' : is not a member of 'RBX::Reflection::PropertyDescriptor'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2146: syntax error : missing ',' before identifier 'Describing'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2065: 'Describing' : undeclared identifier"]
+0056fff0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2039: 'Describing' : is not a member of 'RBX::Reflection::PropertyDescriptor'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2146: syntax error : missing ',' before identifier 'Describing'", "C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\include\\../roc_member_registry_native_header_9d65f5dc84cdc322.cpp(79) : error C2065: 'Describing' : undeclared identifier"]
+00571230 renamed 
+00571540 renamed 
+005715a0 renamed 
+00572230 renamed 
+005726a0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\App\\include\\util/Name.h(4) : fatal error C1083: Cannot open include file: 'boost/noncopyable.hpp': No such file or directory"]
+00572b40 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\App\\include\\util/Name.h(4) : fatal error C1083: Cannot open include file: 'boost/noncopyable.hpp': No such file or directory"]
+00572ca0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\App\\include\\util/Name.h(4) : fatal error C1083: Cannot open include file: 'boost/noncopyable.hpp': No such file or directory"]
+00572e40 renamed 
+00574fe0 renamed 
+00575820 renamed 
+00575ba0 renamed 
+00577690 renamed 
+00578c20 renamed 
+0057a1b0 renamed 
+0057a6c0 renamed 
+00587710 renamed 
+00588240 renamed 
+00592350 renamed 
+00594ae0 renamed 
+00594d40 renamed 
+00594ec0 renamed 
+00595840 compile ['library file roc_boost_resume_c61d1bd756da77ae.cpp not found']
+00596110 renamed 
+00596400 renamed 
+005964f0 renamed 
+00596700 renamed 
+005968d0 renamed 
+00596a50 renamed 
+00596cd0 renamed 
+00596f90 renamed 
+00597040 renamed 
+00597080 renamed 
+0059eca0 nomatch no object function is byte-identical to the target
+005a3330 renamed 
+005a38f0 renamed 
+005a6900 compile ["C:\\Users\\colin\\RoConstruct\\tools\\libs\\boost_1_34_1\\libs\\thread\\src\\thread.cpp(7) : fatal error C1083: Cannot open include file: 'boost/thread/detail/config.hpp': No such file or directory"]
+005acb00 renamed 
+005b1520 renamed 
+005b17c0 error KeyError('include')
+005be120 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espeon_lexicalnumericfamilya52e07e2b09c48ec.cpp(4) : fatal error C1083: Cannot open include file: 'boost/lexical_cast.hpp': No such file or directory"]
+005c91b0 renamed 
+005c9f70 nomatch no object function is byte-identical to the target
+005ca1c0 renamed 
+005cbf50 renamed 
+005cc0c0 renamed 
+005cc690 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\roc_unit_5cb02dbeca051387.cpp(12) : error C2373: 'RBX::sCamera' : redefinition; different type modifiers"]
+005e0020 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espeon_lexicalint64_4634dd74d4413aa3.cpp(4) : fatal error C1083: Cannot open include file: 'boost/lexical_cast.hpp': No such file or directory"]
+005e01b0 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_manual_lexical_08dcad64789e8cca.cpp(4) : fatal error C1083: Cannot open include file: 'boost/lexical_cast.hpp': No such file or directory"]
+005e0c20 compile ["C:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\App\\roc_unit_90b7c5827cc97187.cpp(6) : error C2373: 'RBX::sLighting' : redefinition; different type modifiers"]
+005eaef0 renamed 
+005ef840 renamed 
+005f1dd0 renamed 
+005f1df0 renamed 
+005f3850 renamed 
+005fbff0 renamed 
+005fc0a0 renamed 
+005fdf00 renamed 
+00608890 compile ["C:\\Users\\colin\\RoConstruct\\tools\\openrbx\\Client\\roc_espclaude_4bb330cc49725021.cpp(1) : fatal error C1083: Cannot open include file: 'G3D/Array.h': No such file or directory"]
+0064fa80 renamed 
+0064fd00 renamed 
+00656640 renamed 
+00656c30 renamed 
+00657d60 renamed 
+00658020 renamed 
+00659f60 renamed 
+0065a830 renamed 
+0065ac20 renamed 
+0065aee0 renamed 
+0065af80 renamed 
+0065b430 renamed 
+0066fe30 renamed 
+006700e0 renamed 
+00670210 renamed 
+00670400 renamed 
+00670710 renamed 
+00670820 renamed 
+00670d50 renamed 
+00671830 renamed 
+00671b60 renamed 
+00671c90 renamed 
+006740e0 renamed 
+006764a0 renamed 
+006764b0 renamed 
+00676570 renamed 
+00678660 renamed 
+00678720 renamed 
+00678780 renamed 
+00678830 renamed 
+00678880 renamed 
+00678910 renamed 
+00678950 renamed 
+006789e0 renamed 
+00678d70 renamed 
+006790b0 renamed 
+00679120 renamed 
+006791e0 renamed 
+006798b0 renamed 
+00679920 renamed 
+0067c510 renamed 
+0067c520 renamed 
+0067c640 renamed 
+0067c780 renamed 
+0067c800 renamed 
+0067ca20 renamed 
+0067cae0 renamed 
+0067cb30 renamed 
+0067cc00 renamed 
+0067d1a0 renamed 
+0067d3d0 renamed 
+0067d5b0 renamed 
+0067da50 renamed 
+0067daf0 renamed 
+0067f230 renamed 
+0067f550 renamed 
+0067f7f0 renamed 
+0067f850 renamed 
+0067fa80 renamed 
+0067fc70 renamed 
+0067fd60 renamed 
+006825b0 renamed 
+006829a0 renamed 
+006843f0 renamed 
+00684640 renamed 
+00684730 renamed 
+00684b10 renamed 
+00684eb0 renamed 
+00685e10 renamed 
+00685e30 renamed 
+00685ea0 renamed 
+00687860 renamed 
+006892d0 renamed 
+0068b5c0 renamed 
+0068bf80 renamed 
+0068bfe0 renamed 
+0068c410 renamed 
+0068c480 renamed 
+0068d100 renamed 
+0068d120 renamed 
+0068d140 renamed 
+0068d210 renamed 
+0068d280 renamed 
+0068d2a0 renamed 
+0068d2c0 renamed 
+0068d3e0 renamed 
+0068df50 renamed 
+0068e0b0 renamed 
+0068e150 renamed 
+0068e250 renamed 
+0068e350 renamed 
+0068e390 renamed 
+0068e440 renamed 
+0068e4a0 renamed 
+0068e7c0 renamed 
+0068efd0 renamed 
+0068f360 renamed 
+0068fff0 renamed 
+00690120 renamed 
+006901e0 renamed 
+006902a0 renamed 
+006903a0 renamed 
+00691f90 renamed 
+006922f0 renamed 
+00692520 renamed 
+006939b0 renamed 
+00693dc0 renamed 
+00693eb0 renamed 
+006971a0 renamed 
+006976f0 renamed 
+00697c10 renamed 
+00697ca0 renamed 
+00697e40 renamed 
+006999f0 renamed 
+00699c60 renamed 
+0069b070 renamed 
+0069e220 renamed 
+Counter({'renamed': 711, 'compile': 49, 'nomatch': 31, 'error': 8})

@@ -1,0 +1,64 @@
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_exception_probe.py", line 41, in <lambda>
+    script.on('message', lambda m, data: print(m, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\ufffd' in position 119: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_exception_probe.py", line 41, in <lambda>
+    script.on('message', lambda m, data: print(m, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 119-120: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_exception_probe.py", line 41, in <lambda>
+    script.on('message', lambda m, data: print(m, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\ufffd' in position 119: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_exception_probe.py", line 41, in <lambda>
+    script.on('message', lambda m, data: print(m, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\ufffd' in position 120: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_exception_probe.py", line 41, in <lambda>
+    script.on('message', lambda m, data: print(m, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\ufffd' in position 124: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\site-packages\frida\core.py", line 562, in _on_message
+    callback(message, data)
+  File "C:\Users\colin\RoConstruct\work\donorfree-route\mp_exception_probe.py", line 41, in <lambda>
+    script.on('message', lambda m, data: print(m, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\colin\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\ufffd' in position 120: character maps to <undefined>
+{'type': 'send', 'payload': {'throw': {'caller': '0x7abc3e', 'object': '0x1ae890', 'info': '0xb2bbac', 'message': 'Unable to load rbxasset://../../../shareddata/assets/1010386'}}}
+{'type': 'send', 'payload': {'throw': {'caller': '0x1deddb6', 'object': '0x1aec24', 'info': '0x20da7f0', 'message': '\x02'}}}
+{'type': 'send', 'payload': {'fault': '0xffffffff', 'memory': {'operation': 'read', 'address': '0xffffffff'}, 'stack': ['0x44b2ca', '0x889b91', '0x6b81e0', '0x8519bb', '0x8a7beb', '0x755788', '0x857629', '0x854029', '0x85404b', '0x6cde6716', '0x6cc37020', '0x8538e9', '0x768b931d', '0x768b9009', '0x768b941f', '0x6cc20ba4']}}
+exit= 3221226525

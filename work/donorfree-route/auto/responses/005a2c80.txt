@@ -1,0 +1,299 @@
+
+============================== 21:11:00 api:claude-sonnet-5-5
+
+============================== 21:11:00 api:claude-sonnet-5-5
+
+============================== 21:11:00 api:claude-sonnet-5-5
+
+============================== 21:11:01 api:claude-sonnet-5-5
+
+============================== 21:11:01 api:claude-opus-5-5
+
+============================== 21:18:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the compiler-generated adjustor
+// thunk for RBX::Workspace's vector deleting destructor is written as a plain
+// function. It subtracts 16 from `this` and tail-calls the real destructor at
+// 0x5a3050. The thunk is a plain function, so its symbol will not be the
+// mangled name ??_EWorkspace@RBX@@WBA@AEPAXI@Z.
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+// Stand-in for the thunk at 0x005a2c80. Not extern "C": there is no real
+// class-member name to use.
+void* __fastcall Workspace_vector_deleting_destructor_adjustor16(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005a3050(static_cast<char*>(self) - 16, unusedEdx, flags);
+}
+```
+============================== 21:18:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The adjustor{16} thunk is not
+// written by hand. A stand-in class layout makes the compiler emit it: a
+// primary base of 16 bytes, then a secondary polymorphic base at offset 16,
+// with Workspace overriding the virtual destructor.
+// Defining the constructor forces the vtable, the vector deleting destructor
+// and the adjustor thunk (sub ecx,16 / jmp) to be emitted.
+namespace RBX {
+
+// INFERRED: primary base, vptr + 12 bytes of data = 16 bytes.
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base located at offset 16.
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+};
+
+Workspace::Workspace()
+{
+}
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+============================== 21:19:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The adjustor{16} thunk is not
+// written by hand. A stand-in class layout makes the compiler emit it: a
+// primary base of 16 bytes, then a secondary polymorphic base at offset 16,
+// with Workspace overriding the virtual destructor.
+// Defining the constructor forces the vtable, the vector deleting destructor
+// and the adjustor thunk (sub ecx,16 / jmp) to be emitted.
+namespace RBX {
+
+// INFERRED: primary base, vptr + 12 bytes of data = 16 bytes.
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base located at offset 16.
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+};
+
+Workspace::Workspace()
+{
+}
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+============================== 21:19:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The adjustor{16} thunk is not
+// written by hand. A stand-in class layout makes the compiler emit it: a
+// primary base of 16 bytes, then a secondary polymorphic base at offset 16,
+// with Workspace overriding the virtual destructor.
+// Defining the constructor forces the vtable, the vector deleting destructor
+// and the adjustor thunk (sub ecx,16 / jmp) to be emitted.
+namespace RBX {
+
+// INFERRED: primary base, vptr + 12 bytes of data = 16 bytes.
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base located at offset 16.
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+};
+
+Workspace::Workspace()
+{
+}
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+============================== 21:19:40 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The adjustor{16} thunk is
+// compiler-generated, not hand-written. A stand-in class layout makes the
+// compiler emit it: a primary base of 16 bytes, then a secondary polymorphic
+// base at offset 16, with Workspace overriding the virtual destructor.
+// Defining the constructor forces the vtable, the vector deleting destructor
+// and the adjustor thunk (sub ecx,16 / jmp) to be emitted.
+namespace RBX {
+
+// INFERRED: primary base, vptr + 12 bytes of data = 16 bytes.
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base located at offset 16.
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+};
+
+class Workspace : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    Workspace();
+    virtual ~Workspace();
+};
+
+Workspace::Workspace()
+{
+}
+
+Workspace::~Workspace()
+{
+}
+
+}
+```
+============================== 21:50:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Workspace header was available, so the real class-member name
+// (the compiler-generated adjustor thunk) cannot be written directly. This
+// uses the fn_<addr> convention instead. The thunk adjusts `this` by -16 and
+// tail-jumps to the primary vector deleting destructor at 0x005a3050.
+
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005a2c80(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 16, unusedEdx, flags);
+}
+```
+============================== 21:51:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Workspace header was available, so the real class-member name
+// of this compiler-generated adjustor thunk cannot be written directly. The
+// fn_<addr> convention is used instead. The thunk adjusts `this` by -16 and
+// tail-jumps to the primary vector deleting destructor at 0x005a3050.
+// The ABI checker requires a __cdecl definition, so `this` is modelled as the
+// first stack argument. This will not reproduce the original's ecx-based
+// `sub ecx, 0x10; jmp` exactly.
+
+extern "C" void* fn_005a3050(void* self, unsigned int flags);
+
+extern "C" void* fn_005a2c80(void* self, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 16, flags);
+}
+```
+============================== 21:51:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Workspace header was available, so the real class-member name
+// of this compiler-generated adjustor thunk cannot be written directly. The
+// fn_<addr> convention is used instead. The thunk adjusts `this` (ecx) by -16
+// and tail-jumps to the primary vector deleting destructor at 0x005a3050.
+// Both are modelled as __thiscall members (__fastcall with a dummy edx).
+// INFERRED: the identical stack layout lets the compiler emit a plain
+// `sub ecx, 0x10; jmp` tail call.
+
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005a2c80(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 16, unusedEdx, flags);
+}
+```
+============================== 21:51:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Workspace header was available, so the real class-member name
+// of this compiler-generated adjustor thunk cannot be written directly. The
+// fn_<addr> convention is used instead. The thunk adjusts `this` by -16 and
+// tail-jumps to the primary vector deleting destructor at 0x005a3050.
+// INFERRED: because the thunk's own code is a bare `jmp` with no `ret`, its ABI
+// is modelled as __cdecl (caller pops), with `this` and the flags passed as
+// plain arguments.
+
+extern "C" void* fn_005a3050(void* self, unsigned int flags);
+
+extern "C" void* fn_005a2c80(void* self, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 16, flags);
+}
+```
+============================== 21:51:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Workspace header was available, so the real class-member name
+// of this compiler-generated adjustor thunk cannot be written directly. The
+// fn_<addr> convention is used instead. The thunk adjusts `this` (ecx) by -16
+// and tail-jumps to the primary vector deleting destructor at 0x005a3050.
+// INFERRED: both functions are __thiscall members, modelled as __fastcall with
+// a dummy edx argument so the compiler emits `sub ecx, 0x10; jmp target`.
+
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005a2c80(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005a3050((char*)self - 16, unusedEdx, flags);
+}
+```
+============================== 21:52:10 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Workspace header is available under native-headers, so the real
+// class-member name of this compiler-generated adjustor thunk cannot be
+// declared. The fn_<addr> convention is used instead.
+// The original thunk does `sub ecx, 0x10; jmp 0x5a3050`. It subtracts 16 from
+// `this` to get from the secondary base subobject at offset 16 back to the full
+// Workspace object, then tail-jumps to the primary vector deleting destructor.
+// INFERRED: the ABI checker requires a plain __cdecl definition. The incoming
+// object pointer and flags are therefore modelled as ordinary stack arguments.
+
+// Primary RBX::Workspace vector deleting destructor (__thiscall member).
+// It is modelled as __fastcall with the object pointer first and a dummy edx.
+extern "C" void* __fastcall fn_005a3050(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __cdecl fn_005a2c80(void* self, unsigned int flags)
+{
+    // Adjust from the base subobject (offset 16) to the complete object.
+    return fn_005a3050((char*)self - 0x10, 0, flags);
+}
+```

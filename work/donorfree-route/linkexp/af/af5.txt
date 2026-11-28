@@ -1,0 +1,53 @@
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _purecall 0x72f419d7
+armed import breakpoint abort 0x72f4256b
+C++ throw #1; code addresses on stack:
+    0052ce5c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e ?RepositionTabControlEx@CXTPTabPaintManager@@IAEXPAVCXTPTabManager@@PAVCDC@@VCRect@@@Z+14e
+    00640069 func_00549610+2a9
+    00610069 ?resize@PartInstance@RBX@@QAE_NW4NormalId@2@H@Z+1e9
+    0064005f func_00549610+29f
+    00760065 ?RepositionTabControlEx@CXTPTabPaintManager@@IAEXPAVCXTPTabManager@@PAVCDC@@VCRect@@@Z+145
+    0057005c _jpeg_idct_ifast+18c
+    004e0049 ??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ+29
+    004f0044 ?setState@RenderDevice@G3D@@AAEXABVRenderState@12@@Z+134
+    00530057 ??0?$DescribedCreatable@VHumanoid@RBX@@VInstance@2@$1?sHumanoid@2@3PADA@RBX@@IAE@XZ+17
+C++ throw #2; code addresses on stack:
+    0052ce5c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #3; code addresses on stack:
+    0052ce5c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00524613 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    0052ce5c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #5; code addresses on stack:
+    0052ce5c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00524613 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x820eba']
+ENTRY hit (eip 72f3ccc9) eax 00000001 ecx 00000001 edx 00030040 esi 03749f90 edi 00000001 ebp 001af5dc
+crash after 10.41s
+   [Esi] 008fc864 baadf000 036ce7c0 00000006 008fc858 008fc850 | [[Esi]] 0041a320 004e1c60 00461540 00499f20
+   [Ebp] 001af68c 0041052a 03718f3c 036ce548 03718ea8 001af68c | [[Ebp]] 001af6b4 6d2fb996 d6a162cc 00000111
+code addresses on stack:
+    00534502 ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ+72
+    00831e78 __ehhandler$?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+0
+    007bded8 ?initializeContents@DataModel@RBX@@QAEX_N@Z+48
+    00849998 __ehhandler$?onChildAdded@Players@Network@RBX@@MAEXPAVInstance@3@@Z+0
+    004631d8 ?createDataModel@DataModel@RBX@@SA?AV?$shared_ptr@VDataModel@RBX@@@boost@@_N@Z+78
+    00838411 __ehhandler$?function@@YA?AUShared@@PAX@Z+0
+    00419438 ?FinalConstruct@CWorkspace@@QAEJXZ+28
+    00644b4a ?Lock@CAtlModule@ATL@@UAEJXZ+a
+    00833cb8 __ehhandler$?initialize@Object@@QAEJXZ+0
+    0040fdf3 ?CreateInstance@?$CComObject@VCWorkspace@@@ATL@@SGJPAPAV12@@Z+83
+    00832f50 __ehhandler$?func_00450370@@YGJPAPAUObject@@@Z+0
+    0041052a ?initializeCommands@CRobloxDoc@@QAEXXZ+2a
+    00831f88 __ehhandler$??1WaitScriptSlot@@QAE@XZ+0
+    004104de ?DeleteContents@CRobloxDoc@@UAEXXZ+1ae
+    00831e78 __ehhandler$?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+0
+    008333e9 __ehhandler$?initializeCommands@CRobloxDocNativeView@@QAEXXZ+0
+    007a0a3a ?OnNewDocument@CRobloxDoc@@UAEHXZ+3a
+    0085ba50 __ehhandler$?OnNewDocument@CRobloxDoc@@UAEHXZ+0
+    0040e600 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+    00832d60 __ehhandler$?run@Manager@@QAEXXZ+0
+    006f63f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+    00770dc0 ?OnPushPinButton@CXTCaption@@IAEXXZ+c0
+    00820eba ?RefreshMetrics@CXTPOffice2007Theme@@MAEXXZ+8ca

@@ -1,0 +1,370 @@
+
+============================== 21:11:09 api:claude-sonnet-5-5
+
+============================== 21:11:09 api:claude-sonnet-5-5
+
+============================== 21:11:09 api:claude-sonnet-5-5
+
+============================== 21:11:09 api:claude-sonnet-5-5
+
+============================== 21:11:10 api:claude-opus-5-5
+
+============================== 21:17:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were supplied, so this uses minimal stand-in types.
+// The adjustor{16} vector-deleting-destructor thunk is emitted by the compiler when the
+// class below is explicitly instantiated. The destructor is virtual through a secondary
+// base at offset 16, which gives the `sub ecx,0x10; jmp real_dtor` thunk.
+
+namespace RBX {
+
+extern char* sWorkspace;
+
+// INFERRED: primary polymorphic base occupying the first 16 bytes
+struct InstancePrimary {
+    virtual void primaryVirtual() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base at offset 16 that carries the virtual destructor
+struct InstanceSecondary {
+    virtual ~InstanceSecondary() {}
+};
+
+class RootInstance : public InstancePrimary, public InstanceSecondary {
+public:
+    virtual ~RootInstance() {}
+};
+
+class Workspace;
+
+template<class T, class Base, char*& Name>
+class DescribedNonCreatable : public Base {
+public:
+    DescribedNonCreatable() {}
+    virtual ~DescribedNonCreatable() {}
+};
+
+// Explicit instantiation emits the vtable and the destructor thunks.
+template class DescribedNonCreatable<Workspace, RootInstance, sWorkspace>;
+
+}
+```
+============================== 21:18:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were supplied, so this uses minimal stand-in types.
+// The adjustor{16} vector-deleting-destructor thunk (sub ecx,0x10; jmp real_vdtor) is emitted
+// by the compiler for the secondary-base vftable slot of the explicitly instantiated class.
+
+namespace RBX {
+
+char* sWorkspace;
+
+// INFERRED: primary polymorphic base occupying the first 16 bytes, with a virtual destructor
+struct InstancePrimary {
+    virtual ~InstancePrimary() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base at offset 16 that also carries a virtual destructor
+struct InstanceSecondary {
+    virtual ~InstanceSecondary() {}
+    int pad2;
+};
+
+class RootInstance : public InstancePrimary, public InstanceSecondary {
+public:
+    virtual ~RootInstance() {}
+};
+
+class Workspace;
+
+template<class T, class Base, char*& Name>
+class DescribedNonCreatable : public Base {
+public:
+    DescribedNonCreatable() {}
+    virtual ~DescribedNonCreatable() {}
+};
+
+// Explicit instantiation emits the vtables and the destructor thunks.
+template class DescribedNonCreatable<Workspace, RootInstance, sWorkspace>;
+
+}
+```
+============================== 21:18:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were supplied, so this uses minimal stand-in types.
+// The adjustor{16} vector-deleting-destructor thunk (sub ecx,0x10; jmp real_vdtor) is emitted
+// by the compiler for the secondary-base vftable slot of the explicitly instantiated class.
+
+namespace RBX {
+
+char* sWorkspace;
+
+// INFERRED: primary polymorphic base occupying the first 16 bytes, with a virtual destructor
+struct InstancePrimary {
+    virtual ~InstancePrimary() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base at offset 16 that also carries a virtual destructor
+struct InstanceSecondary {
+    virtual ~InstanceSecondary() {}
+    int pad2;
+};
+
+class RootInstance : public InstancePrimary, public InstanceSecondary {
+public:
+    virtual ~RootInstance() {}
+};
+
+class Workspace;
+
+// INFERRED: the template argument is a pointer to the object (mangled $1?sWorkspace@2@3PADA),
+// so the non-type parameter is a char** and not a reference.
+template<class T, class Base, char** Name>
+class DescribedNonCreatable : public Base {
+public:
+    DescribedNonCreatable() {}
+    virtual ~DescribedNonCreatable() {}
+};
+
+// Explicit instantiation emits the vtables and the destructor thunks.
+template class DescribedNonCreatable<Workspace, RootInstance, &sWorkspace>;
+
+}
+```
+============================== 17:49:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Workspace's `vector deleting destructor') for the
+// secondary-base vtable slot. Explicitly instantiating the template makes the
+// compiler emit its vtable, destructors and thunks.
+// INFERRED: header path and the declaration of sWorkspace are guesses, since no class header was provided.
+#include "v8datamodel/Workspace.h"
+
+template class RBX::DescribedNonCreatable<RBX::Workspace, RBX::RootInstance, &RBX::sWorkspace>;
+```
+
+============================== 17:49:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, and the real header declares sWorkspace
+// as an array, which cannot be used as the template's pointer argument (C2440).
+// The target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp `vector deleting destructor'). To get the compiler to emit it,
+// the class is modelled locally as a type with a 16-byte polymorphic primary base
+// and a second polymorphic base at offset 16.
+
+namespace Local_005a08f0 {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct PrimaryBase {
+    virtual ~PrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct SecondaryBase {
+    virtual ~SecondaryBase() {}
+};
+
+class WorkspaceModel : public PrimaryBase, public SecondaryBase {
+public:
+    WorkspaceModel();
+    virtual ~WorkspaceModel();
+private:
+    int data;
+};
+
+WorkspaceModel::WorkspaceModel()
+    : data(0)
+{
+}
+
+WorkspaceModel::~WorkspaceModel()
+{
+}
+
+} // namespace Local_005a08f0
+```
+
+============================== 17:49:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp `vector deleting destructor') for the
+// secondary-base vtable slot of the Workspace object. The class is modelled
+// locally with a 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+namespace Local_005a08f0 {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct WorkspacePrimaryBase {
+    virtual ~WorkspacePrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct WorkspaceSecondaryBase {
+    virtual ~WorkspaceSecondaryBase() {}
+};
+
+class WorkspaceModel : public WorkspacePrimaryBase, public WorkspaceSecondaryBase {
+public:
+    WorkspaceModel();
+    virtual ~WorkspaceModel();
+private:
+    int data;
+};
+
+WorkspaceModel::WorkspaceModel()
+    : data(0)
+{
+}
+
+WorkspaceModel::~WorkspaceModel()
+{
+}
+
+} // namespace Local_005a08f0
+} // namespace RBX
+```
+
+============================== 18:12:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header excerpt was provided, so the include path below is a guess.
+// The target is the compiler-generated adjustor{16} thunk (this -= 16; jmp the real
+// vector deleting destructor) for the secondary-base vtable slot. Explicitly
+// instantiating the real template makes the compiler emit it, so no class is redefined here.
+#include "v8datamodel/Workspace.h"
+
+// INFERRED: sWorkspace is assumed to be declared in the header as a `char*` variable,
+// matching the mangled non-type template argument.
+template class RBX::DescribedNonCreatable<RBX::Workspace, RBX::RootInstance, &RBX::sWorkspace>;
+```
+
+============================== 18:12:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header excerpt was provided, so the include path below is a guess.
+// The target is the compiler-generated adjustor{16} thunk (this -= 16; jmp the real
+// vector deleting destructor) for the secondary-base vtable slot. Explicitly
+// instantiating the real template makes the compiler emit it, so no class is redefined here.
+#include "v8datamodel/Workspace.h"
+
+// INFERRED: the previous attempt failed because sWorkspace is declared as an array
+// (char[]), so &sWorkspace has type char(*)[]. The template parameter is a
+// const char*, so the array name is passed directly and decays to a pointer.
+template class RBX::DescribedNonCreatable<RBX::Workspace, RBX::RootInstance, RBX::sWorkspace>;
+```
+
+============================== 18:24:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor{16} thunk (this -= 16; jmp the real vector deleting destructor)
+// for the secondary-base vtable slot of
+// DescribedNonCreatable<Workspace, RootInstance, &sWorkspace>.
+// To make the compiler emit it, the types are modelled minimally: RootInstance
+// has a 16-byte primary polymorphic base plus a second polymorphic base at
+// offset 16, and the explicit instantiation emits the vtables and thunk.
+
+namespace RBX {
+
+extern char* sWorkspace;
+char* sWorkspace = 0;
+
+class Workspace;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005a08f0_Primary {
+    virtual ~Local_005a08f0_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005a08f0_Secondary {
+    virtual ~Local_005a08f0_Secondary() {}
+};
+
+// INFERRED: local stand-in for RootInstance (no header available)
+class RootInstance : public Local_005a08f0_Primary, public Local_005a08f0_Secondary {
+public:
+    RootInstance() {}
+    virtual ~RootInstance() {}
+};
+
+template<class T, class Base, char** Name>
+class DescribedNonCreatable : public Base {
+public:
+    DescribedNonCreatable() {}
+    virtual ~DescribedNonCreatable() {}
+};
+
+template class DescribedNonCreatable<Workspace, RootInstance, &sWorkspace>;
+
+} // namespace RBX
+```
+
+============================== 18:24:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/RootInstance.h"
+#include "v8datamodel/Workspace.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp the real vector deleting destructor) for the
+// secondary-base vtable slot. Explicitly instantiating the real template
+// with the real headers makes the compiler emit it.
+
+namespace RBX {
+
+// INFERRED: mangled template argument type is char* (PADA)
+extern char* sWorkspace;
+
+template class DescribedNonCreatable<Workspace, RootInstance, &sWorkspace>;
+
+} // namespace RBX
+```
+
+============================== 18:24:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/RootInstance.h"
+#include "v8datamodel/Workspace.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp the real vector deleting destructor) for the
+// secondary-base vtable slot. Explicitly instantiating the real template
+// with the real headers makes the compiler emit it.
+// The earlier attempt failed because reflection.h has no include guard and was
+// pulled in twice (once through a odd path); the headers below already include it.
+
+namespace RBX {
+
+// INFERRED: mangled template argument type is char* (PADA)
+extern char* sWorkspace;
+
+template class DescribedNonCreatable<Workspace, RootInstance, &sWorkspace>;
+
+} // namespace RBX
+```

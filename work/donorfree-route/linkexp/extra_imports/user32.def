@@ -1,0 +1,6 @@
+LIBRARY USER32.dll
+EXPORTS
+    IsWindow
+    MapVirtualKeyA
+    SendInput
+    SendMessageA

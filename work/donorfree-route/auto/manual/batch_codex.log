@@ -1,0 +1,88 @@
+[w-] control
+[w2] drafting
+[w0] drafting
+[w3] drafting
+[w1] drafting
+[w4] drafting
+[w2] draft 1/3 (codex)
+[w0] draft 1/3 (codex)
+[w3] draft 1/3 (sonnet)
+[w1] draft 1/3 (codex)
+[w4] draft 1/3 (sonnet)
+[w3] compiling draft 1
+[w3] AutoRecover_0048b250.cpp                 exact 1/1 []
+[w0] exact draft 0048b250 held for review (own-class), not auto-accepted
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w3] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w4] compiling draft 1
+[w4] draft 2/3 (sonnet)
+[w0] compiling draft 1
+[w1] compiling draft 1
+[w3] compiling draft 2
+[w2] compiling draft 1
+[w4] compiling draft 2
+[w0] byte score 0.0%: retrying with the diff
+[w0] draft 2/3 (codex)
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 2/3 (codex)
+[w4] byte score 47.0%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w2] AutoRecover_00409620.cpp                 exact 7/7 []
+[w0] exact draft 00409620 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w0] twin: queued 0041e550 (same shape as exact 00409620)
+[w0] twin: queued 0048f700 (same shape as exact 00409620)
+[w0] twin: queued 004941d0 (same shape as exact 00409620)
+[w0] twin: queued 00494250 (same shape as exact 00409620)
+[w0] twin: queued 005c2150 (same shape as exact 00409620)
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w0] compiling draft 2
+[w0] byte score 0.0%: retrying with the diff
+[w0] draft 3/3 (codex)
+[w1] compiling draft 2
+[w3] compiling draft 3
+[w3] AutoRecover_004ab7f0.cpp                 exact 0/0 []
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 3/3 (codex)
+[w2] compiling draft 1
+[w2] byte score 0.0%: retrying with the diff
+[w2] draft 2/3 (codex)
+[w3] compiling draft 1
+[w0] compiling draft 3
+[w0] AutoRecover_0054f3f0.cpp                 exact 0/0 []
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 2/3 (sonnet)
+[w1] compiling draft 3
+[w4] compiling draft 3
+[w3] compiling draft 2
+[w1] AutoRecover_0054e6b0.cpp                 exact 0/0 []
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w2] compiling draft 2
+[w4] AutoRecover_0049d480.cpp                 exact 3/4 [('0049d480', '@fn_0049d480@16', 49.651972)]
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w2] byte score 0.0%: retrying with the diff
+[w2] draft 3/3 (codex)
+[w0] compiling draft 1
+[w3] compiling draft 3
+[w0] byte score 0.0%: retrying with the diff
+[w0] draft 2/3 (codex)
+[w3] AutoRecover_0050f2e0.cpp                 exact 0/0 []
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w1] compiling draft 1
+[w1] byte score 81.6%: retrying with the diff
+[w1] draft 2/3 (codex)
+[w0] compiling draft 2
+[w4] compiling draft 1

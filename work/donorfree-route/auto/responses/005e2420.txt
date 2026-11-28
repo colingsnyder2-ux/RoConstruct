@@ -1,0 +1,104 @@
+
+============================== 17:33:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native class header available; file-local layout mirrors the verified analog.
+struct Local_005e2420_Instance {
+    char padding[0x288];
+    float value;
+};
+
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_0040db00(Local_005e2420_Instance* self, int unusedEdx, void* descriptor);
+extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
+extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, const float* value, int flags);
+extern "C" void __fastcall fn_00555350(int self);
+
+extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unusedEdx, float v)
+{
+    if (v != self->value) {
+        self->value = v;
+        fn_0040db00(self, 0, (void*)0x97a980);
+        void* entry = fn_0056b620((void*)0x97a88c, 0, self->padding + 0x14);
+        if (entry)
+            fn_005e1f00((char*)entry + 0x10, 0, &v, 0);
+        int provider = fn_004651c0((int)self);
+        if (provider)
+            fn_00555350(provider);
+    }
+}
+```
+
+============================== 17:33:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native class header available; file-local layout mirrors the verified analog.
+struct Local_005e2420_Instance {
+    char padding[0x288];
+    float value;
+};
+
+// INFERRED: structs passed by value always go on the stack under __fastcall, so these
+// wrappers force the original __thiscall stack-argument layout (no edx dummy is set up).
+struct Local_005e2420_Ptr {
+    const void* p;
+};
+struct Local_005e2420_Int {
+    int i;
+};
+
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_0040db00(Local_005e2420_Instance* self, Local_005e2420_Ptr descriptor);
+extern "C" void* __fastcall fn_0056b620(void* self, Local_005e2420_Ptr source);
+extern "C" void __fastcall fn_005e1f00(void* self, Local_005e2420_Ptr value, Local_005e2420_Int flags);
+extern "C" void __fastcall fn_00555350(int self);
+
+extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, float v)
+{
+    if (self->value != v) {
+        self->value = v;
+        Local_005e2420_Ptr d = { (void*)0x97a980 };
+        fn_0040db00(self, d);
+        Local_005e2420_Ptr src = { self->padding + 0x14 };
+        void* entry = fn_0056b620((void*)0x97a88c, src);
+        if (entry) {
+            Local_005e2420_Ptr pv = { &v };
+            Local_005e2420_Int z = { 0 };
+            fn_005e1f00((char*)entry + 0x10, pv, z);
+        }
+        int provider = fn_004651c0((int)self);
+        if (provider)
+            fn_00555350(provider);
+    }
+}
+```
+
+============================== 17:33:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native class header available; file-local layout mirrors the verified analog.
+struct Local_005e2420_Instance {
+    char padding[0x288];
+    float value;
+};
+
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_0040db00(Local_005e2420_Instance* self, int unusedEdx, const void* descriptor);
+extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, const void* source);
+extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, const float* value, int flags);
+extern "C" void __fastcall fn_00555350(int self);
+
+extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unusedEdx, float v)
+{
+    if (self->value != v) {
+        self->value = v;
+        fn_0040db00(self, 0, (const void*)0x97a980);
+        void* entry = fn_0056b620((void*)0x97a88c, 0, self->padding + 0x14);
+        if (entry)
+            fn_005e1f00((char*)entry + 0x10, 0, &v, 0);
+        int provider = fn_004651c0((int)self);
+        if (provider)
+            fn_00555350(provider);
+    }
+}
+```

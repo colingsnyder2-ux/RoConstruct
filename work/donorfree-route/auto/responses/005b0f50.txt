@@ -1,0 +1,432 @@
+
+============================== 21:11:13 api:claude-sonnet-5-5
+
+============================== 21:11:13 api:claude-sonnet-5-5
+
+============================== 21:11:13 api:claude-sonnet-5-5
+
+============================== 21:11:13 api:claude-sonnet-5-5
+
+============================== 21:11:14 api:claude-opus-5-5
+
+============================== 21:19:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so I could not write the real member
+// symbol RBX::Accoutrement::`vector deleting destructor'`adjustor{196}'.
+// This is an extern "C" stand-in under the fn_<address> convention instead.
+// Both functions use __fastcall so that ecx carries the object pointer, edx is a
+// dummy and the unsigned flag arrives on the stack. The callee pops it (ret 4).
+// A tail call through that same signature should compile to
+// `sub ecx, 0xc4; jmp 0x5b15c0`.
+
+// Real vector deleting destructor, also treated as an unknown callee.
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// Adjustor thunk: move `this` back 196 bytes to the start of the full
+// Accoutrement object, then tail-call the real vector deleting destructor.
+extern "C" void* __fastcall fn_005b0f50(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b15c0((char*)self - 0xc4, unusedEdx, flags);
+}
+```
+============================== 21:20:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk (`sub ecx,0xc4; jmp real`),
+// and plain C code cannot write one because it needs ecx and a __cdecl
+// signature cannot reach it. Instead I reproduce the situation that makes the
+// compiler emit it:
+//   - Accoutrement has two polymorphic bases.
+//   - The secondary base sits at offset 0xc4, so its virtual destructor slot
+//     in the Accoutrement vtable points at the
+//     `vector deleting destructor'`adjustor{196}' thunk.
+// The real Accoutrement bases are unknown; these names and members are guesses.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 0xc4 bytes in total (vptr + 0xc0 bytes).
+class AccoutrementPrimaryBase {
+public:
+    virtual ~AccoutrementPrimaryBase() {}
+    char pad[0xc0];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 0xc4.
+class AccoutrementSecondaryBase {
+public:
+    virtual ~AccoutrementSecondaryBase() {}
+};
+
+class Accoutrement : public AccoutrementPrimaryBase, public AccoutrementSecondaryBase {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+// Out-of-line definitions force the vtable, and with it the thunk, to be emitted.
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+} // namespace RBX
+```
+============================== 21:20:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk (`sub ecx,0xc4; jmp real`).
+// Plain C++ cannot write that thunk directly. Instead this source recreates
+// the situation in which the compiler emits it:
+//   - Accoutrement has two polymorphic bases.
+//   - The secondary base sits at offset 0xc4, so its virtual-destructor slot
+//     in the Accoutrement vtable points at the
+//     `vector deleting destructor'`adjustor{196}' thunk.
+// The real base classes are unknown, so the names and members are guesses.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 0xc4 bytes in total (vptr + 0xc0 bytes).
+class AccoutrementPrimaryBase {
+public:
+    virtual ~AccoutrementPrimaryBase() {}
+    char pad[0xc0];
+};
+
+// INFERRED: secondary polymorphic base, placed at offset 0xc4.
+class AccoutrementSecondaryBase {
+public:
+    virtual ~AccoutrementSecondaryBase() {}
+};
+
+class Accoutrement : public AccoutrementPrimaryBase, public AccoutrementSecondaryBase {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+// Out-of-line definitions force the vtable, and with it the thunk, to be emitted.
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+} // namespace RBX
+```
+============================== 21:20:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk (`sub ecx,0xc4; jmp real`),
+// emitted into the Accoutrement vtable slot for the secondary base's
+// virtual destructor. Plain C++ cannot write that thunk directly, so this
+// source recreates the situation in which the compiler emits it:
+//   - Accoutrement has two polymorphic bases.
+//   - The secondary base sits at offset 0xc4 (196), so its destructor slot
+//     in the Accoutrement vtable points at the
+//     `vector deleting destructor'`adjustor{196}' thunk.
+// The real base classes are unknown, so the names and members are guesses.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 0xc4 bytes in total (vptr + 0xc0 bytes).
+class AccoutrementPrimaryBase {
+public:
+    virtual ~AccoutrementPrimaryBase() {}
+    char pad[0xc0];
+};
+
+// INFERRED: secondary polymorphic base, placed at offset 0xc4.
+class AccoutrementSecondaryBase {
+public:
+    virtual ~AccoutrementSecondaryBase() {}
+};
+
+class Accoutrement : public AccoutrementPrimaryBase, public AccoutrementSecondaryBase {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+// Out-of-line definitions force the vtable, and with it the thunk, to be emitted.
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+} // namespace RBX
+```
+============================== 21:20:47 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so the layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk: `sub ecx,0xc4` followed by
+// `jmp` to the real vector deleting destructor.
+// Plain C++ cannot write that thunk directly. This source instead recreates the
+// situation in which the compiler emits it:
+//   - Accoutrement has two polymorphic bases.
+//   - The secondary base sits at offset 0xc4.
+//   - That base's virtual-destructor slot in the Accoutrement vtable therefore
+//     points at the `vector deleting destructor'`adjustor{196}' thunk.
+// The real base class names and members are unknown and are guesses.
+
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 0xc4 bytes total (vptr plus 0xc0 bytes).
+class AccoutrementPrimaryBase {
+public:
+    virtual ~AccoutrementPrimaryBase() {}
+    char pad[0xc0];
+};
+
+// INFERRED: secondary polymorphic base, placed at offset 0xc4.
+class AccoutrementSecondaryBase {
+public:
+    virtual ~AccoutrementSecondaryBase() {}
+};
+
+class Accoutrement : public AccoutrementPrimaryBase, public AccoutrementSecondaryBase {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+// Out-of-line definitions force the vtable to be emitted, and the thunk with it.
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+} // namespace RBX
+```
+============================== 17:50:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for a
+// secondary base with a virtual destructor located at offset 196 of
+// RBX::Accoutrement. The layout below is a minimal guess.
+
+namespace RBX {
+
+// INFERRED: primary base of size 196 (vptr + 192 bytes)
+class Local_005b0f50_Primary {
+public:
+    Local_005b0f50_Primary() {}
+    virtual ~Local_005b0f50_Primary() {}
+    char pad[192];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 196
+class Local_005b0f50_Secondary {
+public:
+    Local_005b0f50_Secondary() {}
+    virtual ~Local_005b0f50_Secondary() {}
+};
+
+class Accoutrement : public Local_005b0f50_Primary, public Local_005b0f50_Secondary {
+public:
+    Accoutrement();
+    virtual ~Accoutrement() {}
+};
+
+Accoutrement::Accoutrement() {}
+
+} // namespace RBX
+```
+
+============================== 17:51:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,0xc4 ; jmp
+// real vector-deleting destructor). Its layout is not visible in the headers, so
+// it is written as a tail call to the real destructor, with the this-adjustment
+// done by an offset cast.
+#include "v8datamodel/Accoutrement.h"
+
+// real vector deleting destructor at 0x005b15c0 (thiscall: ecx = this, one stack arg)
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: thunk entry, this adjusted by -196 to reach the full object
+extern "C" void* __fastcall fn_005b0f50(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b15c0((char*)self - 0xc4, unusedEdx, flags);
+}
+```
+
+============================== 17:51:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary
+// base with a virtual destructor located at offset 196 of RBX::Accoutrement.
+// The layout below is a minimal guess; the compiler emits the thunk itself.
+
+namespace RBX {
+
+// INFERRED: primary base of 196 bytes (vptr + 192 bytes)
+class Local_005b0f50_Primary {
+public:
+    Local_005b0f50_Primary() {}
+    virtual ~Local_005b0f50_Primary() {}
+    char pad[192];
+};
+
+// INFERRED: secondary polymorphic base at offset 196
+class Local_005b0f50_Secondary {
+public:
+    Local_005b0f50_Secondary() {}
+    virtual ~Local_005b0f50_Secondary() {}
+};
+
+class Accoutrement : public Local_005b0f50_Primary, public Local_005b0f50_Secondary {
+public:
+    Accoutrement();
+    virtual ~Accoutrement() {}
+};
+
+// out-of-line constructor forces the vftable and the destructor thunks to be emitted
+Accoutrement::Accoutrement() {}
+
+} // namespace RBX
+```
+
+============================== 18:13:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the
+// secondary base with a virtual destructor at offset 196 of RBX::Accoutrement.
+// The layout below is a minimal guess.
+
+class Local_005b0f50_Primary {
+public:
+    Local_005b0f50_Primary() {}
+    virtual ~Local_005b0f50_Primary() {}
+    // INFERRED: pad so the secondary base starts at offset 196 (vptr + 192)
+    char pad[192];
+};
+
+class Local_005b0f50_Secondary {
+public:
+    Local_005b0f50_Secondary() {}
+    virtual ~Local_005b0f50_Secondary() {}
+};
+
+namespace RBX {
+
+class Accoutrement : public Local_005b0f50_Primary, public Local_005b0f50_Secondary {
+public:
+    Accoutrement();
+    virtual ~Accoutrement();
+};
+
+Accoutrement::Accoutrement() {}
+Accoutrement::~Accoutrement() {}
+
+} // namespace RBX
+```
+
+============================== 18:13:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary base at
+// offset 196 of RBX::Accoutrement. Defining the real class's virtual
+// destructor out of line makes the compiler emit the vtable and the thunk.
+// INFERRED: the header was not visible; I assumed it declares the destructor.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+Accoutrement::~Accoutrement()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:25:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// adjustor thunk (sub ecx,0xc4 ; jmp real vector-deleting dtor) in
+// Accoutrement's vtable for a secondary polymorphic base at offset 196.
+// The layout below is a minimal guess.
+
+namespace RBX {
+
+// INFERRED: primary base occupying offsets 0..195 (vptr + 192 bytes)
+class Local_005b0f50_Primary {
+public:
+    Local_005b0f50_Primary() {}
+    virtual ~Local_005b0f50_Primary() {}
+    char pad[192];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 196
+class Local_005b0f50_Secondary {
+public:
+    Local_005b0f50_Secondary() {}
+    virtual ~Local_005b0f50_Secondary() {}
+};
+
+class Accoutrement : public Local_005b0f50_Primary, public Local_005b0f50_Secondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+// force vtable / thunk emission
+template<class T> struct Local_005b0f50_Force {
+    static T* make() { return new T(); }
+};
+Accoutrement* Local_005b0f50_Instantiate() { return Local_005b0f50_Force<Accoutrement>::make(); }
+
+} // namespace RBX
+```
+
+============================== 18:25:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) in RBX::Accoutrement's
+// vtable for a secondary polymorphic base at offset 196. The real header
+// defines the class, so no layout is redefined here. Emitting the class's
+// vtable and destructors from a translation unit generates the thunk.
+
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+// INFERRED: forces instantiation of the class's vtable and deleting destructors
+Accoutrement* Local_005b0f50_Instantiate()
+{
+    return new Accoutrement();
+}
+
+} // namespace RBX
+```
+
+============================== 18:25:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) in RBX::Accoutrement's
+// vtable for a secondary polymorphic base at offset 196. The real header
+// defines the class, so no layout is redefined here. Emitting the class's
+// vtable and destructors from a translation unit generates the thunk.
+// INFERRED: Creatable<T>::operator new/delete are private, so the object is
+// constructed on the stack instead of with a new expression.
+
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+// INFERRED: forces instantiation of the class's vtable and destructors
+void Local_005b0f50_Instantiate()
+{
+    Accoutrement a;
+}
+
+} // namespace RBX
+```

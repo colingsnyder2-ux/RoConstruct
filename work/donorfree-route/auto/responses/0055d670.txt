@@ -1,0 +1,38 @@
+
+============================== 18:02:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int __fastcall fn_0055cfa0(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: signature (a, b, c) cdecl; helper is a thiscall with ecx = first arg
+extern "C" void __cdecl fn_0055d670(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_0055cfa0((void*)a, 0, b, c, *(int*)&zero, 0);
+        return;
+    }
+    *(int*)b = 0x944328;
+}
+```
+
+============================== 18:03:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the disassembly pushes four stack args and the caller pops them (add esp, 0x10), so the helper is plain cdecl here.
+extern "C" void __cdecl fn_0055cfa0(int a1, int a2, int a3, int a4);
+
+// INFERRED: signature (a, b, c), cdecl
+extern "C" void __cdecl fn_0055d670(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_0055cfa0(a, b, c, *(int*)&zero);
+        return;
+    }
+    // INFERRED: 0x944328 is an address in the original, written as a plain immediate.
+    *(int*)b = 0x944328;
+}
+```

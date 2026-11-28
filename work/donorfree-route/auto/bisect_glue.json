@@ -1,0 +1,1 @@
+[{"tag":"A","env":{"QT_NO_GLUE":"1"}},{"tag":"B","env":{"QT_NO_SRO":"1"}},{"tag":"C","env":{"QT_NO_GLUE":"1","QT_NO_SRO":"1"}}]

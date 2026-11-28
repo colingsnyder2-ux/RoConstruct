@@ -1,0 +1,198 @@
+image base 00400000 (delta +0)
+
+SKIPAV: invalid CRT parameters return EINVAL instead of ending the process ['0x7396ccc9', '0x7396cc9e']
+
+armed 37554 stub breakpoints
+
+LIVE_STUBFIX: 7 stubs redirected to real DLL exports (auto/live_stubfix.txt)
+
+STUB ??_Eplaceholder@any@boost@@UAEPAXI@Z <- 004f874a ?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVValu
+
+STUB ?getCPUSpeed@Render@RBX@@YAHXZ <- 004ae1ed ??0SpecData@Render@RBX@@QAE@XZ+4d
+
+STUB ?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004ae2a0 ??0SpecData@Render@RBX@@QAE@XZ+100
+
+STUB ?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004ae2cf ??0SpecData@Render@RBX@@QAE@XZ+12f
+
+STUB func_0077da70 <- 0077bd1e ?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e
+
+STUB func_0072d5f0 <- 0077aeae ?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e
+
+STUB func_006c0bb0 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_00768650 <- 6cc59931 $R00017A+6a52f631
+
+STUB func_0079b7d0 <- 6cc59931 $R00017A+6a52f631
+
+exception c0000005 at 04ef9fb9 $R00017A+27cfcb9 (tid 10284, main 10284)
+
+crash after 2.50s
+
+fault rva 000c9fb9
+
+fault module  access 0 addr 00000000
+
+eax 00000000 ecx 04ef9fb8 edx 00030018 esp 001af2c9 ebp 001af2fc ebx 00000001 esi 00000001 edi 00000000
+
+  [ecx] 008f6b44 008f6b44 ??_7CXTPControlComboBoxList@@6BCWnd@@@+0 00000000 00000000 func_00800330+0 00000000 00000000 func_00800330+0 00000000 00000000 func_00800330+0
+
+  [edx] 00000000 00000000 func_00800330+0 00000000 00000000 func_00800330+0 00000000 00000000 func_00800330+0 00000000 00000000 func_00800330+0
+
+seh chain (teb32 3fa000):
+
+   rec 001af2f0 next 001af334 handler 6cde5c21 $R00017A+6a6bb921
+
+   rec 001af334 next 001af37c handler 0087f639 __ehhandler$?update@Item@@QAEXUText@@@Z+0
+
+   rec 001af37c next 001af41c handler 008a954a __ehhandler$?CreateOriginalControls@CXTPControls@@QAEXXZ+0
+
+   rec 001af41c next 001af438 handler 0087f038 __ehhandler$?restore@Frame@@QAEXH@Z+0
+
+   rec 001af438 next 001af4dc handler 0087cafb __ehhandler$?setSource@Script@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D+0
+
+   rec 001af4dc next 001af58c handler 6cdeb11a $R00017A+6a6c0e1a
+
+   rec 001af58c next 001af5f4 handler 6cde912d $R00017A+6a6bee2d
+
+   rec 001af5f4 next 001af718 handler 6cdeb1c1 $R00017A+6a6c0ec1
+
+   rec 001af718 next 001af788 handler 768ccf10 $R00017A+741a2c10
+
+   rec 001af788 next 001af7f0 handler 768ccf10 $R00017A+741a2c10
+
+   rec 001af7f0 next 001afcbc handler 76f3a660 $R00017A+74810360
+
+   rec 001afcbc next 001afdc0 handler 6cde18c2 $R00017A+6a6b75c2
+
+   rec 001afdc0 next 001afe24 handler 6cdefde4 $R00017A+6a6c5ae4
+
+   rec 001afe24 next 001afec4 handler 0089657a __ehhandler$?initializeFramework@CRobloxApp@@QAEH_N@Z+0
+
+   rec 001afec4 next 001aff64 handler 00880764 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+
+   rec 001aff64 next 001affcc handler 008762af __except_handler4+0
+
+   rec 001affcc next 001affe4 handler 76f40d40 $R00017A+74816a40
+
+   rec 001affe4 next ffffffff handler 76f7a3ec $R00017A+748500ec
+
+  stack 006cde5c ??$getset@P8PVInstance@RBX@@BE?AW4ControllerType@Controller@2@XZP812@AEXW4342@@Z@?$PropDes+4c
+
+  stack 007693af ?DrawControlGroupOption@CXTPRibbonTheme@@UAE?AVCSize@@PAVCDC@@PAVCXTPControl@@H@Z+3f
+
+  stack 006cdeb1 ??1?$EnumDesc@W4ControllerType@Controller@RBX@@@Reflection@RBX@@EAE@XZ+41
+
+  stack 0076f118 ?PerformTrackInit@CXTPScrollBase@@QAEXPAUHWND__@@VCPoint@@PAUSCROLLBARPOSINFO@1@H@Z+288
+
+  stack 006cde91 ??1?$EnumDesc@W4ControllerType@Controller@RBX@@@Reflection@RBX@@EAE@XZ+21
+
+  stack 006cc2a8 ??1?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@EAE@XZ+8
+
+  stack 006cdeb1 ??1?$EnumDesc@W4ControllerType@Controller@RBX@@@Reflection@RBX@@EAE@XZ+41
+
+  stack 00768b90 ?RefreshMetrics@CXTPRibbonTheme@@UAEXXZ+360
+
+  stack 00768b94 ?RefreshMetrics@CXTPRibbonTheme@@UAEXXZ+364
+
+  stack 00800060 ?OnSetRollUpTimer@CPaneFrameWnd@@UAEXXZ+10
+
+  stack 006cc285 ??$getset@P8CRenderSettings@@BE?AW4AASamples@1@XZP81@AEXW421@@Z@?$PropDescriptor@VCRenderS+35
+
+  stack 006cc285 ??$getset@P8CRenderSettings@@BE?AW4AASamples@1@XZP81@AEXW421@@Z@?$PropDescriptor@VCRenderS+35
+
+  stack 00768c64 ?RefreshMetrics@CXTPRibbonTheme@@UAEXXZ+434
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 0076f798 ?XTPShadowsManager@@YAPAVCXTPShadowsManager@@XZ+28
+
+  stack 00768be6 ?RefreshMetrics@CXTPRibbonTheme@@UAEXXZ+3b6
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 0076f538 ?LongShadow@CShadowWnd@CXTPShadowsManager@@QAEXPAVCShadowList@2@@Z+8
+
+  stack 0076efd1 ?PerformTrackInit@CXTPScrollBase@@QAEXPAUHWND__@@VCPoint@@PAUSCROLLBARPOSINFO@1@H@Z+141
+
+  stack 007694ec ?DrawControlGroupPopup@CXTPRibbonTheme@@UAE?AVCSize@@PAVCDC@@PAVCXTPControlPopup@@H@Z+8c
+
+  stack 007694ec ?DrawControlGroupPopup@CXTPRibbonTheme@@UAE?AVCSize@@PAVCDC@@PAVCXTPControlPopup@@H@Z+8c
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 007694eb ?DrawControlGroupPopup@CXTPRibbonTheme@@UAE?AVCSize@@PAVCDC@@PAVCXTPControlPopup@@H@Z+8b
+
+  stack 0076f256 ?PerformTrackInit@CXTPScrollBase@@QAEXPAUHWND__@@VCPoint@@PAUSCROLLBARPOSINFO@1@H@Z+3c6
+
+  stack 0076f796 ?XTPShadowsManager@@YAPAVCXTPShadowsManager@@XZ+26
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 006cc302 ??1?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@EAE@XZ+62
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 006cc2ae ??1?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@EAE@XZ+e
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 006cc310 ??1?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@EAE@XZ+70
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+
+  stack 00800000 ?OnMouseMove@CPaneFrameWnd@@IAEXIVCPoint@@@Z+8c0
+

@@ -1,0 +1,254 @@
+
+============================== 17:23:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog; State/Tree/Mutex are file-local types.
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), void*); // boost::call_once
+extern "C" void __cdecl fn_004d9930();
+extern "C" void* __cdecl fn_00508580(unsigned int, unsigned int); // G3D::System::alignedMalloc
+extern "C" void* __cdecl fn_00508a30(void*, int, unsigned int);   // G3D::System::memset
+extern "C" int __fastcall fn_004d8ff0(void* self, int unusedEdx);
+
+struct Local_004db400_Mutex {
+    unsigned char data[12];
+    void lock();   // RBX::GuidRegistryMutex::lock @0x563090
+    void unlock(); // RBX::GuidRegistryMutex::unlock @0x5630e0
+};
+
+struct Local_004db400_Guard {
+    Local_004db400_Mutex* mutex;
+    bool acquired;
+    Local_004db400_Guard(Local_004db400_Mutex* p) : mutex(p) { mutex->lock(); acquired = true; }
+    ~Local_004db400_Guard() { mutex->unlock(); }
+};
+
+struct Local_004db400_Node {
+    Local_004db400_Node* left;
+    Local_004db400_Node* parent;
+    Local_004db400_Node* right;
+};
+
+struct Local_004db400_TreeA { // _Tree<DecalKey map> @0x4d83e0
+    unsigned char data[24];
+    Local_004db400_Node* head;
+    unsigned int count;
+    void erase(Local_004db400_Node*);
+};
+
+struct Local_004db400_TreeB { // _Tree<TextureKey map> @0x4d8470
+    unsigned char data[24];
+    Local_004db400_Node* head;
+    unsigned int count;
+    void erase(Local_004db400_Node*);
+};
+
+struct Local_004db400_State {
+    unsigned int unknown;
+    unsigned int count;
+    void* storage;
+    unsigned int capacity;
+    Local_004db400_Mutex mutex;
+    Local_004db400_TreeA first;
+    Local_004db400_TreeB second;
+};
+
+extern "C" void __cdecl fn_004db400()
+{
+    fn_00557330(fn_004d9930, reinterpret_cast<void*>(0x972750));
+    Local_004db400_State* s = *reinterpret_cast<Local_004db400_State**>(0x972738);
+    Local_004db400_Guard guard(&s->mutex);
+    fn_004d8ff0(s, 0);
+    s->capacity = 20;
+    s->count = 0;
+    s->storage = fn_00508580(80, 16);
+    fn_00508a30(s->storage, 0, s->capacity * 4);
+
+    Local_004db400_TreeA* first = &s->first;
+    first->erase(first->head->parent);
+    first->head->parent = first->head;
+    first->count = 0;
+    first->head->left = first->head;
+    first->head->right = first->head;
+
+    Local_004db400_TreeB* second = &s->second;
+    second->erase(second->head->parent);
+    second->head->parent = second->head;
+    second->count = 0;
+    second->head->left = second->head;
+    second->head->right = second->head;
+}
+```
+
+============================== 17:23:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog; State/Tree/Mutex are file-local types.
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), void*); // boost::call_once
+extern "C" void __cdecl fn_004d9930();
+extern "C" void* __cdecl fn_00508580(unsigned int, unsigned int); // G3D::System::alignedMalloc
+extern "C" void* __cdecl fn_00508a30(void*, int, unsigned int);   // G3D::System::memset
+extern "C" int __fastcall fn_004d8ff0(void* self, int unusedEdx);
+
+struct Local_004db400_Mutex {
+    unsigned char data[12];
+    void lock();   // RBX::GuidRegistryMutex::lock @0x563090
+    void unlock(); // RBX::GuidRegistryMutex::unlock @0x5630e0
+};
+
+struct Local_004db400_Guard {
+    Local_004db400_Mutex* mutex;
+    bool acquired;
+    Local_004db400_Guard(Local_004db400_Mutex* p);
+    ~Local_004db400_Guard();
+};
+
+inline Local_004db400_Guard::Local_004db400_Guard(Local_004db400_Mutex* p) : mutex(p) {
+    mutex->lock();
+    acquired = true;
+}
+
+inline Local_004db400_Guard::~Local_004db400_Guard() {
+    mutex->unlock();
+}
+
+struct Local_004db400_Node {
+    Local_004db400_Node* left;
+    Local_004db400_Node* parent;
+    Local_004db400_Node* right;
+};
+
+struct Local_004db400_TreeA { // _Tree<DecalKey map> @0x4d83e0
+    unsigned char data[24];
+    Local_004db400_Node* head;
+    unsigned int count;
+    void erase(Local_004db400_Node*);
+};
+
+struct Local_004db400_TreeB { // _Tree<TextureKey map> @0x4d8470
+    unsigned char data[24];
+    Local_004db400_Node* head;
+    unsigned int count;
+    void erase(Local_004db400_Node*);
+};
+
+struct Local_004db400_State {
+    unsigned int unknown;
+    unsigned int count;
+    void* storage;
+    unsigned int capacity;
+    Local_004db400_Mutex mutex;
+    Local_004db400_TreeA first;
+    Local_004db400_TreeB second;
+};
+
+extern "C" void __cdecl fn_004db400()
+{
+    fn_00557330(fn_004d9930, reinterpret_cast<void*>(0x972750));
+    Local_004db400_State* s = *reinterpret_cast<Local_004db400_State**>(0x972738);
+    Local_004db400_Guard guard(&s->mutex);
+    fn_004d8ff0(s, 0);
+    s->capacity = 20;
+    s->count = 0;
+    s->storage = fn_00508580(80, 16);
+    fn_00508a30(s->storage, 0, s->capacity * 4);
+
+    Local_004db400_TreeA* first = &s->first;
+    first->erase(first->head->parent);
+    first->head->parent = first->head;
+    first->count = 0;
+    first->head->left = first->head;
+    first->head->right = first->head;
+
+    Local_004db400_TreeB* second = &s->second;
+    second->erase(second->head->parent);
+    second->head->parent = second->head;
+    second->count = 0;
+    second->head->left = second->head;
+    second->head->right = second->head;
+}
+```
+
+============================== 17:23:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog; State/Tree/Mutex are file-local types.
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), void*); // boost::call_once
+extern "C" void __cdecl fn_004d9930();
+extern "C" void* __cdecl fn_00508580(unsigned int, unsigned int); // G3D::System::alignedMalloc
+extern "C" void* __cdecl fn_00508a30(void*, int, unsigned int);   // G3D::System::memset
+extern "C" int __fastcall fn_004d8ff0(void* self, int unusedEdx);
+
+struct Local_004db400_Mutex {
+    unsigned char data[12];
+    void lock();   // RBX::GuidRegistryMutex::lock @0x563090
+    void unlock(); // RBX::GuidRegistryMutex::unlock @0x5630e0
+};
+
+struct Local_004db400_Guard {
+    Local_004db400_Mutex* mutex;
+    bool acquired;
+    __forceinline Local_004db400_Guard(Local_004db400_Mutex* p) : mutex(p) {
+        mutex->lock();
+        acquired = true;
+    }
+    __forceinline ~Local_004db400_Guard() {
+        mutex->unlock();
+    }
+};
+
+struct Local_004db400_Node {
+    Local_004db400_Node* left;
+    Local_004db400_Node* parent;
+    Local_004db400_Node* right;
+};
+
+struct Local_004db400_TreeA { // _Tree<DecalKey map> @0x4d83e0
+    unsigned char data[24];
+    Local_004db400_Node* head;
+    unsigned int count;
+    void erase(Local_004db400_Node*);
+};
+
+struct Local_004db400_TreeB { // _Tree<TextureKey map> @0x4d8470
+    unsigned char data[24];
+    Local_004db400_Node* head;
+    unsigned int count;
+    void erase(Local_004db400_Node*);
+};
+
+struct Local_004db400_State {
+    unsigned int unknown;
+    unsigned int count;
+    void* storage;
+    unsigned int capacity;
+    Local_004db400_Mutex mutex;
+    Local_004db400_TreeA first;
+    Local_004db400_TreeB second;
+};
+
+extern "C" void __cdecl fn_004db400()
+{
+    fn_00557330(fn_004d9930, reinterpret_cast<void*>(0x972750));
+    Local_004db400_State* s = *reinterpret_cast<Local_004db400_State**>(0x972738);
+    Local_004db400_Guard guard(&s->mutex);
+    fn_004d8ff0(s, 0);
+    s->capacity = 20;
+    s->count = 0;
+    s->storage = fn_00508580(80, 16);
+    fn_00508a30(s->storage, 0, s->capacity * 4);
+
+    Local_004db400_TreeA* first = &s->first;
+    first->erase(first->head->parent);
+    first->head->parent = first->head;
+    first->count = 0;
+    first->head->left = first->head;
+    first->head->right = first->head;
+
+    Local_004db400_TreeB* second = &s->second;
+    second->erase(second->head->parent);
+    second->head->parent = second->head;
+    second->count = 0;
+    second->head->left = second->head;
+    second->head->right = second->head;
+}
+```

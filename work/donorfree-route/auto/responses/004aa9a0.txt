@@ -1,0 +1,337 @@
+
+============================== 17:37:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: all callees are unnamed-by-class, so they use the fn_<addr> convention.
+extern "C" void __cdecl fn_00557330(void *, void *);   // boost::call_once
+extern "C" void * __cdecl fn_004aa6a0();               // descriptor-ish getter
+extern "C" void * __cdecl fn_0049ec80();               // classDescriptor
+
+extern void *g_00824 22c_placeholder_unused;
+EOF_MARK
+```
+
+Correction: here is the clean, final file.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: callees use the fn_<addr> convention; types are guesses from the analog.
+extern "C" void __cdecl fn_00557330(void *, void *);   // boost::call_once
+extern "C" void * __cdecl fn_004aa6a0();
+extern "C" void * __cdecl fn_0049ec80();               // classDescriptor
+
+// INFERRED: vtable of the derived class at 0x82422c.
+extern void *g_0082422c[];
+
+struct Local_004aa9a0Owner {
+    int *pointer;
+    Local_004aa9a0Owner(int *p) : pointer(p) {}
+    ~Local_004aa9a0Owner() { if (pointer) delete pointer; }
+    int *release() { int *p = pointer; pointer = 0; return p; }
+};
+
+// INFERRED: getset helper returning an owning pointer by hidden return slot.
+extern "C" Local_004aa9a0Owner __cdecl fn_004a9c50(int, int, int, int);
+
+struct Local_004aa9a0Base {
+    unsigned char data[24];
+    void *descriptor;
+
+    Local_004aa9a0Base(int a, int b, int g)
+    {
+        fn_00557330(reinterpret_cast<void *>(0x4aa700),
+                    reinterpret_cast<void *>(0x971204));
+        void *d = fn_004aa6a0();
+        void *creator = fn_0049ec80();
+        initialize(creator, d, a, b, g);
+        descriptor = d;
+    }
+    // INFERRED: PropertyDescriptor ctor 0x56c650
+    void initialize(void *, void *, int, int, int);
+};
+
+struct Local_004aa9a0S : Local_004aa9a0Base {
+    Local_004aa9a0Owner owned;
+    void *secondary;
+
+    Local_004aa9a0S(int a, int b, int c, int d, int e, int f, int g)
+        : Local_004aa9a0Base(a, b, g),
+          owned((*reinterpret_cast<void ***>(this) = g_0082422c,
+                 fn_004a9c50(c, d, e, f).release()))
+    {
+        fn_00557330(reinterpret_cast<void *>(0x4aa700),
+                    reinterpret_cast<void *>(0x971204));
+        secondary = fn_004aa6a0();
+    }
+};
+
+extern "C" void * __fastcall fn_004aa9a0(void *self, int unusedEdx, int a, int b, int c, int d, int e, int f, int g)
+{
+    return new (self) Local_004aa9a0S(a, b, c, d, e, f, g);
+}
+```
+
+============================== 17:37:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callees keep the fn_<addr> convention.
+extern "C" void __cdecl fn_00557330(void *, void *);   // boost::call_once
+extern "C" void * __cdecl fn_004aa6a0();               // Shape::axes-named getter
+extern "C" void * __cdecl fn_0049ec80();               // classDescriptor
+
+extern void *g_0082422c[];                             // INFERRED: vtable at 0x82422c
+
+struct Local_004aa9a0_Owner {
+    int *pointer;
+    Local_004aa9a0_Owner(int *p) : pointer(p) {}
+    ~Local_004aa9a0_Owner() { if (pointer) delete pointer; }
+    int *release() { int *p = pointer; pointer = 0; return p; }
+};
+
+// INFERRED: getset helper at 0x4a9c50
+extern Local_004aa9a0_Owner __cdecl fn_004a9c50(int, int, int, int);
+
+struct Local_004aa9a0_Base {
+    unsigned char data[24];
+    void *descriptor;
+
+    Local_004aa9a0_Base(int a, int b, int g);
+};
+
+// INFERRED: PropertyDescriptor ctor at 0x56c650
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *creator, void *d, int a, int b, int g);
+
+inline Local_004aa9a0_Base::Local_004aa9a0_Base(int a, int b, int g)
+{
+    fn_00557330((void *)0x004aa700, (void *)0x00971204);
+    void *d = fn_004aa6a0();
+    void *creator = fn_0049ec80();
+    fn_0056c650(this, 0, creator, d, a, b, g);
+    descriptor = d;
+}
+
+struct Local_004aa9a0_S : Local_004aa9a0_Base {
+    Local_004aa9a0_Owner owned;
+    void *secondary;
+
+    Local_004aa9a0_S(int, int, int, int, int, int, int);
+};
+
+Local_004aa9a0_S::Local_004aa9a0_S(int a, int b, int c, int d, int e, int f, int g)
+    : Local_004aa9a0_Base(a, b, g),
+      owned((*reinterpret_cast<void ***>(this) = g_0082422c,
+             fn_004a9c50(c, d, e, f).release()))
+{
+    fn_00557330((void *)0x004aa700, (void *)0x00971204);
+    secondary = fn_004aa6a0();
+}
+```
+
+============================== 17:38:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_004aa700[];   // INFERRED: unnamed global at 0x004aa700 in the original
+extern "C" char g_00971204[];   // INFERRED: unnamed global at 0x00971204 in the original
+
+// INFERRED: callees keep the fn_<addr> convention.
+extern "C" void __cdecl fn_00557330(void *, void *);   // boost::call_once
+extern "C" void * __cdecl fn_004aa6a0();               // getter
+extern "C" void * __cdecl fn_0049ec80();               // classDescriptor
+
+extern void *g_0082422c[];                             // INFERRED: vtable at 0x82422c
+
+struct Local_004aa9a0_Owner {
+    int *pointer;
+    Local_004aa9a0_Owner(int *p) : pointer(p) {}
+    ~Local_004aa9a0_Owner() { if (pointer) delete pointer; }
+    int *release() { int *p = pointer; pointer = 0; return p; }
+};
+
+// INFERRED: getset helper at 0x4a9c50
+extern Local_004aa9a0_Owner __cdecl fn_004a9c50(int, int, int, int);
+
+struct Local_004aa9a0_S {
+    unsigned char data[24];
+    void *descriptor;
+    int *owned;
+    void *secondary;
+};
+
+// INFERRED: PropertyDescriptor ctor at 0x56c650
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *creator, void *d, int a, int b, int g);
+
+extern "C" Local_004aa9a0_S * __fastcall fn_004aa9a0(Local_004aa9a0_S *self, int unusedEdx,
+                                                     int a, int b, int c, int d, int e, int f, int g)
+{
+    fn_00557330((void *)g_004aa700, (void *)g_00971204);
+    void *desc = fn_004aa6a0();
+    void *creator = fn_0049ec80();
+    fn_0056c650(self, 0, creator, desc, a, b, g);
+    self->descriptor = desc;
+    *reinterpret_cast<void ***>(self) = g_0082422c;
+    self->owned = fn_004a9c50(c, d, e, f).release();
+    fn_00557330((void *)g_004aa700, (void *)g_00971204);
+    self->secondary = fn_004aa6a0();
+    return self;
+}
+```
+
+============================== 17:44:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void __cdecl fn_00557330(void*, void*);
+extern "C" void* __cdecl fn_004aa6a0();
+extern "C" void* __cdecl fn_0049ec80();
+
+struct Local_004aa9a0Owner {
+    int* pointer;
+    Local_004aa9a0Owner(int* p) : pointer(p) {}
+    ~Local_004aa9a0Owner() { if (pointer) delete pointer; }
+    int* release() { int* p = pointer; pointer = 0; return p; }
+};
+
+// INFERRED: getset returns an owner by value (hidden return slot), args c,d,e,f
+extern "C" Local_004aa9a0Owner __cdecl fn_004a9c50(int, int, int, int);
+
+struct Local_004aa9a0Base {
+    unsigned char data[24];
+    void* descriptor;
+    Local_004aa9a0Base(int a, int b, int g);
+    void initialize(void*, void*, int, int, int);
+};
+
+extern "C" void __fastcall fn_0056c650(void* self, int unusedEdx, void*, void*, int, int, int);
+extern void* Local_004aa9a0Table[];
+
+inline Local_004aa9a0Base::Local_004aa9a0Base(int a, int b, int g)
+{
+    fn_00557330((void*)0x4aa700, (void*)0x971204);
+    void* d = fn_004aa6a0();
+    void* creator = fn_0049ec80();
+    fn_0056c650(this, 0, creator, d, a, b, g);
+    descriptor = d;
+}
+
+struct Local_004aa9a0 : Local_004aa9a0Base {
+    Local_004aa9a0Owner owned;
+    void* secondary;
+    Local_004aa9a0(int, int, int, int, int, int, int);
+};
+
+extern "C" void __fastcall fn_004aa9a0(Local_004aa9a0* self, int unusedEdx, int a, int b, int c, int d, int e, int f, int g)
+{
+    new (self) Local_004aa9a0(a, b, c, d, e, f, g);
+}
+
+Local_004aa9a0::Local_004aa9a0(int a, int b, int c, int d, int e, int f, int g)
+    : Local_004aa9a0Base(a, b, g),
+      owned((*reinterpret_cast<void***>(this) = Local_004aa9a0Table,
+             fn_004a9c50(c, d, e, f).release()))
+{
+    fn_00557330((void*)0x4aa700, (void*)0x971204);
+    secondary = fn_004aa6a0();
+}
+```
+
+============================== 17:44:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void __cdecl fn_00557330(void*, void*);
+extern "C" void* __cdecl fn_004aa6a0();
+extern "C" void* __cdecl fn_0049ec80();
+extern "C" char g_004aa700[];   // INFERRED: call_once init routine at 0x004aa700
+extern "C" char g_00971204[];   // INFERRED: call_once flag at 0x00971204
+extern void* Local_004aa9a0Table[];  // INFERRED: derived vtable at 0x0082422c
+
+struct Local_004aa9a0Owner {
+    int* pointer;
+    Local_004aa9a0Owner(int* p) : pointer(p) {}
+    ~Local_004aa9a0Owner() { if (pointer) delete pointer; }
+    int* release() { int* p = pointer; pointer = 0; return p; }
+};
+
+// INFERRED: getset returns an owner by value (hidden return slot), args c,d,e,f
+extern "C" Local_004aa9a0Owner __cdecl fn_004a9c50(int, int, int, int);
+extern "C" void __fastcall fn_0056c650(void* self, int unusedEdx, void*, void*, int, int, int);
+
+struct Local_004aa9a0 {
+    void* vtable;
+    unsigned char data[20];
+    void* descriptor;
+    int* owned;
+    void* secondary;
+};
+
+extern "C" void __fastcall fn_004aa9a0(Local_004aa9a0* self, int unusedEdx, int a, int b, int c, int d, int e, int f, int g)
+{
+    fn_00557330(g_004aa700, g_00971204);
+    void* desc = fn_004aa6a0();
+    void* creator = fn_0049ec80();
+    fn_0056c650(self, 0, creator, desc, a, b, g);
+    self->descriptor = desc;
+    self->vtable = Local_004aa9a0Table;
+    self->owned = fn_004a9c50(c, d, e, f).release();
+    fn_00557330(g_004aa700, g_00971204);
+    self->secondary = fn_004aa6a0();
+}
+```
+
+============================== 17:45:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: structure copied from server-verified analog; names mapped to call order.
+extern "C" void __cdecl fn_00557330(void*, void*);   // boost::call_once
+extern "C" void* __cdecl fn_004aa6a0();
+extern "C" void* __cdecl fn_0049ec80();
+extern "C" void __fastcall fn_0056c650(void* self, int unusedEdx, void*, void*, int, int, int);
+
+extern void* Local_004aa9a0Table[];  // INFERRED: derived vtable at 0x0082422c
+
+struct Local_004aa9a0Owner {
+    int* pointer;
+    Local_004aa9a0Owner(int* p) : pointer(p) {}
+    ~Local_004aa9a0Owner() { if (pointer) delete pointer; }
+    int* release() { int* p = pointer; pointer = 0; return p; }
+};
+
+extern "C" Local_004aa9a0Owner __cdecl fn_004a9c50(int, int, int, int);
+
+struct Local_004aa9a0Base {
+    unsigned char data[24];
+    void* descriptor;
+    Local_004aa9a0Base(int a, int b, int g)
+    {
+        fn_00557330((void*)0x4aa700, (void*)0x971204);
+        void* d = fn_004aa6a0();
+        void* creator = fn_0049ec80();
+        fn_0056c650(this, 0, creator, d, a, b, g);
+        descriptor = d;
+    }
+    ~Local_004aa9a0Base();
+};
+
+struct Local_004aa9a0 : Local_004aa9a0Base {
+    Local_004aa9a0Owner owned;
+    void* secondary;
+    Local_004aa9a0(int a, int b, int c, int d, int e, int f, int g)
+        : Local_004aa9a0Base(a, b, g),
+          owned((*reinterpret_cast<void***>(this) = Local_004aa9a0Table,
+                 fn_004a9c50(c, d, e, f).release()))
+    {
+        fn_00557330((void*)0x4aa700, (void*)0x971204);
+        secondary = fn_004aa6a0();
+    }
+};
+
+inline void* operator new(unsigned int, void* p) throw() { return p; }
+
+extern "C" void __fastcall fn_004aa9a0(Local_004aa9a0* self, int unusedEdx, int a, int b, int c, int d, int e, int f, int g)
+{
+    new (self) Local_004aa9a0(a, b, c, d, e, f, g);
+}
+```

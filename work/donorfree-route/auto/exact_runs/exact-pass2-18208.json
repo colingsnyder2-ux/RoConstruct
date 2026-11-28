@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_006cb760.cpp", "checks": [{"addr": "00401120", "symbol": "?BeginModalState@CWnd@@UAEXXZ"}, {"addr": "00401130", "symbol": "?EndModalState@CWnd@@UAEXXZ"}, {"addr": "00401140", "symbol": "?Create@CDialog@@UAEHIPAVCWnd@@@Z"}]}]}

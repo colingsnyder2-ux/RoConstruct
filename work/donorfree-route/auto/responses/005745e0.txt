@@ -1,0 +1,479 @@
+
+============================== 21:10:57 api:claude-sonnet-5-5
+
+============================== 21:10:57 api:claude-sonnet-5-5
+
+============================== 21:10:57 api:claude-sonnet-5-5
+
+============================== 21:10:57 api:claude-sonnet-5-5
+
+============================== 21:10:57 api:claude-opus-5-5
+
+============================== 21:17:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. The target is a compiler-generated
+// adjustor thunk (this -= 16, then jmp to the real vector deleting destructor).
+// I model TextDisplay as two bases, with the second at offset 16 and carrying
+// a virtual destructor, so the compiler emits that thunk itself.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+struct TextDisplayPrimaryBase {
+    int pad[3];
+    virtual ~TextDisplayPrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data[4];
+};
+
+// Defined here so the vtable and the vector deleting destructor
+// (with its adjustor{16} thunk) are emitted in this translation unit.
+TextDisplay::TextDisplay()
+{
+    data[0] = 0;
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:18:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. The target is a compiler-generated
+// adjustor thunk (this -= 16, then jmp to the real vector deleting destructor).
+// I model TextDisplay as two bases, with the second at offset 16 and carrying
+// a virtual destructor, so the compiler emits that thunk itself.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+struct TextDisplayPrimaryBase {
+    int pad[3];
+    virtual ~TextDisplayPrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data[4];
+};
+
+// Defined here so the vtable and the vector deleting destructor
+// (with its adjustor{16} thunk) are emitted in this translation unit.
+TextDisplay::TextDisplay()
+{
+    data[0] = 0;
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:18:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. The target is a compiler-generated
+// adjustor thunk (this -= 16, then jmp to the real vector deleting destructor).
+// I model TextDisplay as two bases, with the second at offset 16 and carrying
+// a virtual destructor, so the compiler emits that thunk itself.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+struct TextDisplayPrimaryBase {
+    int pad[3];
+    virtual ~TextDisplayPrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data[4];
+};
+
+// Defined here so the vtable and the vector deleting destructor
+// (with its adjustor{16} thunk) are emitted in this translation unit.
+TextDisplay::TextDisplay()
+{
+    data[0] = 0;
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:18:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. The target is a compiler-generated
+// adjustor thunk (this -= 16, then jmp to the real vector deleting destructor).
+// TextDisplay is modelled as two bases, with the second at offset 16 and carrying
+// a virtual destructor, so the compiler emits the thunk itself.
+// INFERRED: the destructor body is defined elsewhere (declared only), so this
+// file contains little beyond the vtable, the vector deleting destructor and
+// the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+struct TextDisplayPrimaryBase {
+    int pad[3];
+    virtual ~TextDisplayPrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data[4];
+};
+
+// Emits the vtable, the vector deleting destructor and its adjustor{16} thunk.
+TextDisplay::TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+============================== 17:48:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp TextDisplay::`vector deleting destructor')
+// for the secondary-base vtable slot of TextDisplay. TextDisplay is modelled
+// as a class with a 16-byte polymorphic primary base and a second polymorphic
+// base placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005745e0_Primary {
+    virtual ~Local_005745e0_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005745e0_Secondary {
+    virtual ~Local_005745e0_Secondary() {}
+};
+
+class TextDisplay : public Local_005745e0_Primary, public Local_005745e0_Secondary {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data;
+};
+
+TextDisplay::TextDisplay()
+    : data(0)
+{
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:48:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp TextDisplay::`vector deleting destructor') for the
+// secondary-base vtable slot. The header was not shown, so I assume
+// TextDisplay has a virtual destructor declared but not defined there, and a
+// second polymorphic base at offset 16. Defining the destructor out of line
+// makes the compiler emit the vector deleting destructor and its thunk.
+
+namespace RBX {
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:48:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp TextDisplay::`vector deleting destructor') for the
+// secondary-base vtable slot. TextDisplay's destructor is implicitly declared
+// in the header, so it cannot be defined out of line (C2600). Instead, odr-use
+// the implicit virtual destructor so the compiler generates it, its vector
+// deleting destructor and the adjustor thunk.
+
+namespace RBX {
+
+void Local_005745e0_destroy(TextDisplay* p)
+{
+    delete p;
+}
+
+} // namespace RBX
+```
+
+============================== 18:11:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp TextDisplay::`vector deleting destructor')
+// for the secondary-base vtable slot of TextDisplay. To make the compiler emit
+// it, TextDisplay is modelled locally as a class with a 16-byte primary base
+// and a second polymorphic base placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct TextDisplayPrimaryBase {
+    virtual ~TextDisplayPrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data;
+};
+
+TextDisplay::TextDisplay()
+    : data(0)
+{
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:11:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp TextDisplay::`vector deleting destructor').
+// Defining the real destructor out of line makes the compiler emit the
+// vector deleting destructor and its secondary-base thunk.
+
+namespace RBX {
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:11:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp TextDisplay::`vector deleting destructor').
+// The native headers declare TextDisplay's destructor implicitly, so it cannot be
+// defined out of line (C2600). Following the byte-exact twin, TextDisplay is modelled
+// locally as a class with a 16-byte polymorphic primary base and a second
+// polymorphic base at offset 16, so the compiler emits the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct TextDisplayPrimaryBase {
+    virtual ~TextDisplayPrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data;
+};
+
+TextDisplay::TextDisplay()
+    : data(0)
+{
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:23:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp TextDisplay::`vector deleting destructor')
+// for the secondary-base vtable slot of TextDisplay. TextDisplay is modelled
+// locally as a class with a 16-byte primary base and a second polymorphic
+// base placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005745e0_Primary {
+    virtual ~Local_005745e0_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005745e0_Secondary {
+    virtual ~Local_005745e0_Secondary() {}
+};
+
+class TextDisplay : public Local_005745e0_Primary, public Local_005745e0_Secondary {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data;
+};
+
+TextDisplay::TextDisplay()
+    : data(0)
+{
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:23:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp TextDisplay::`vector deleting destructor') for the
+// secondary-base vtable slot of RBX::TextDisplay. The real class comes from
+// the header; defining its virtual destructor here makes the compiler emit
+// the vtable and the adjustor{16} thunk for that slot.
+
+namespace RBX {
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:23:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided for TextDisplay, and the destructor is
+// implicitly declared in the real class, so it cannot be defined from outside.
+// The target is the compiler-generated adjustor thunk
+// (this -= 16; jmp TextDisplay::`vector deleting destructor').
+// To make the compiler emit it, TextDisplay is modelled locally with a 16-byte
+// polymorphic primary base and a second polymorphic base at offset 16,
+// following the byte-exact twin draft.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct TextDisplayPrimaryBase_005745e0 {
+    virtual ~TextDisplayPrimaryBase_005745e0() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TextDisplaySecondaryBase_005745e0 {
+    virtual ~TextDisplaySecondaryBase_005745e0() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase_005745e0, public TextDisplaySecondaryBase_005745e0 {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+private:
+    int data;
+};
+
+TextDisplay::TextDisplay()
+    : data(0)
+{
+}
+
+TextDisplay::~TextDisplay()
+{
+}
+
+} // namespace RBX
+```

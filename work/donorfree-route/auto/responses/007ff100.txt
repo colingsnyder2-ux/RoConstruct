@@ -1,0 +1,208 @@
+
+============================== 16:55:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the dynamic atexit destructor for BodyColors::prop_RightArmColor.
+// The compiler frees a heap pointer held in the object, then resets a vtable pointer.
+// Raw addresses are modeled as externs because no headers were provided.
+
+extern "C" {
+    extern void* g_0097a0f4;
+    extern const void* g_0097a0dc;
+    extern const char g_0080b730[];
+}
+
+void __cdecl dynamic_atexit_destructor_prop_RightArmColor(void)
+{
+    // INFERRED: delete the owned pointer if non-null
+    if (g_0097a0f4)
+        operator delete(g_0097a0f4);
+    // INFERRED: base-class vtable restore
+    g_0097a0dc = g_0080b730;
+}
+```
+============================== 16:55:57 api:claude-sonnet-5-5
+The target is the atexit destructor for a static `BoundProp<BrickColor,1>`. It frees a pointer inside the object, then resets the vtable pointer to the base-class one, which is what the disassembly shows.
+
+I did not see the headers, so this is a guess at how the real source produces that code. The previous draft failed on two counts. It did not define the function under its mangled name, so a different symbol was emitted. It also used extern globals, which does not reproduce the original's addresses.
+
+The fix is to define the real static member, `BodyColors::prop_RightArmColor`, so the compiler generates the atexit destructor itself. The `BoundProp` destructor probably releases a member at +0x18 (0x97a0f4 minus 0x97a0dc is 0x18) and then sets the vtable. I did not include the headers, so I declare minimal stand-in types in the `RBX` and `Reflection` namespaces so the mangled name matches. The destructor has to be non-trivial, and the `delete` has to be inlined from a member pointer.
+
+I model `BoundProp` as a template with a vtable, a virtual destructor in a base class, and a `void*` member at offset 0x18. The destructor body is `if (p) operator delete(p);`, and the base's vtable assignment comes from the base destructor, which is inlined.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: minimal stand-in types; real headers were not available.
+namespace RBX {
+class BrickColor {};
+namespace Reflection {
+struct PropDescriptorBase {
+    virtual ~PropDescriptorBase() {}
+    int pad[5];
+};
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    void* owned; // INFERRED: heap pointer at +0x18
+    BoundProp() : owned(0) {}
+    ~BoundProp() {
+        if (owned)
+            operator delete(owned);
+    }
+};
+}
+class BodyColors {
+public:
+    static Reflection::BoundProp<BrickColor, 1> prop_RightArmColor;
+};
+Reflection::BoundProp<BrickColor, 1> BodyColors::prop_RightArmColor;
+}
+```
+============================== 16:56:12 api:claude-sonnet-5-5
+The target reads a pointer at global 0x97a0f4, calls `operator delete` on it if non-null, then stores 0x80b730 into the global at 0x97a0dc. That store is a vtable pointer, so this is an inlined destructor that frees an owned member and then resets the vptr to the base class vtable.
+
+The previous draft failed because the compiler tail-called the destructor. The original destructor body is inlined, and it ends by setting the vptr to the base vtable, which the compiler does not elide because the object is static. To get that store I need a base class with a virtual destructor that is not trivial, and I need the member at +0x18 (0x97a0f4 − 0x97a0dc = 0x18).
+
+In the derived destructor, the compiler would normally write the derived vptr first (which is a dead store) and then the base vptr. It would skip the derived one and write only the base one, which matches the disassembly. The `delete` with a null check is the `if (owned)` guard.
+
+The base destructor must be inline and empty. The base class has a non-trivial virtual destructor, so the vptr store to the base vtable remains. The destructor of the base is inlined as nothing, but the vptr store stays. The previous draft's base destructor was virtual and empty, so it should have produced that store. The most likely cause of the tail call is that the BoundProp destructor was not inlined into the atexit function, and there was a `mov ecx` because the destructor was called as a member function.
+
+To force the inlining, I'll make the destructor body simple and mark it `__forceinline`. The vptr store in the original is to a specific address (0x80b730), the base's vtable, so the base must have the virtual destructor defined inline. In my version, the call to `operator delete` goes through `::operator delete(void*)`, which is `??3@YAXPAX@Z`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: minimal stand-in types; real headers were not available.
+namespace RBX {
+class BrickColor {};
+namespace Reflection {
+struct PropDescriptorBase {
+    int pad[5];
+    virtual ~PropDescriptorBase() {}
+};
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    void* owned; // INFERRED: heap pointer at +0x18
+    BoundProp() : owned(0) {}
+    __forceinline ~BoundProp() {
+        if (owned)
+            ::operator delete(owned);
+    }
+};
+}
+class BodyColors {
+public:
+    static Reflection::BoundProp<BrickColor, 1> prop_RightArmColor;
+};
+Reflection::BoundProp<BrickColor, 1> BodyColors::prop_RightArmColor;
+}
+```
+
+I have not compiled this against the original bytes, so the output is unverified.
+============================== 16:56:26 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: minimal stand-in types; real headers were not available.
+namespace RBX {
+class BrickColor {};
+namespace Reflection {
+struct PropDescriptorBase {
+    __forceinline virtual ~PropDescriptorBase() {}
+    int pad[5];
+};
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    void* owned; // INFERRED: heap pointer at +0x18
+    BoundProp() : owned(0) {}
+    __forceinline ~BoundProp() {
+        if (owned)
+            operator delete(owned);
+    }
+};
+}
+class BodyColors {
+public:
+    static Reflection::BoundProp<BrickColor, 1> prop_RightArmColor;
+};
+Reflection::BoundProp<BrickColor, 1> BodyColors::prop_RightArmColor;
+}
+```
+============================== 16:58:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the atexit destructor of a static BoundProp<BrickColor,1> deletes a heap pointer member, then resets a vtable pointer.
+// The addresses below are the globals touched by the disassembly.
+extern "C" void* g_0097a0f4_ptr;
+extern "C" void* g_0097a0dc_vtbl;
+
+extern "C" void __cdecl fn_007ff100(void)
+{
+}
+```
+============================== 16:58:43 api:claude-sonnet-5-5
+The disassembly is the atexit destructor for a static `BoundProp<BrickColor,1>`. It deletes a heap pointer member (at 0x97a0f4) and then resets the vtable pointer (at 0x97a0dc) to the base class vtable at 0x80b730.
+
+I can't use the real class headers here, so this is a minimal stand-in. It models the static as a struct with a vtable pointer at offset 0 and a heap pointer at offset 0x18, which is 0x97a0f4 − 0x97a0dc. The compiler then emits the same loads, the delete call and the vtable store. The delete call goes to `operator delete`, matching `??3@YAXPAX@Z`.
+
+The stand-in's destructor body is what the compiler inlined: delete the pointer member, then set the vtable pointer to the base vtable. I could not reproduce the mangled name or the `__F` atexit wrapper naturally, so the function is defined as a plain function with a global static whose destructor does the work.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: BoundProp<BrickColor,1> modelled minimally; member at +0x18 is a heap pointer, vtable at +0.
+struct PropBase {
+    virtual ~PropBase() {}
+};
+
+struct BoundPropModel : PropBase {
+    int pad[5];
+    char* heapMember;
+    ~BoundPropModel() {
+        delete heapMember;
+    }
+};
+
+extern BoundPropModel g_prop_RightArmColor;
+
+extern "C" void __cdecl fn_007ff100(void)
+{
+    g_prop_RightArmColor.~BoundPropModel();
+}
+```
+============================== 16:58:55 api:claude-sonnet-5-5
+The target loads a global pointer at 0x97a0f4 (a member of the property object), calls `operator delete` on it if it is non-null, then stores the 0x80b730 vtable pointer into 0x97a0dc. So this is the inlined destructor of a class whose member is deleted and whose vtable is reset to a base class.
+
+My previous draft had an explicit destructor call, which produced an EH frame. The fix is to avoid unwinding state and write the sequence directly. Expressed as plain code, the pointer member is deleted and the vtable pointer is set to a base class's vtable. The base class destructor is trivial and inlined, so no EH is needed.
+
+The base vtable store at the end comes from the base class destructor being inlined. The EH frame in my draft came from the `PropBase` destructor being virtual with a derived destructor body. To avoid it I need a derived destructor that cannot throw. Under /EHsc the frame is only emitted because the destructor runs a base destructor after the body. Making the member's destructor a trivial-looking operation fixes this. The simplest way is a member whose own destructor does the delete (a holder type), with the object's own destructor body empty, so the compiler emits only the inlined member destructor followed by the vtable store.
+
+The two addresses are `vtable` at 0x97a0dc and the pointer at 0x97a0f4, an offset of 0x18, which matches the model. I'll give the holder a `delete` destructor and mark the class `nothrow` via an empty throw specification, which with /EHsc removes the frame. A `delete` of a null pointer would compile to the same test, so the null check is explicit in the original.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: BoundProp<BrickColor,1> modelled minimally; member at +0x18 is a heap pointer, vtable at +0.
+struct PropBase {
+    virtual ~PropBase() {}
+};
+
+struct HeapHolder {
+    char* p;
+    ~HeapHolder() throw() {
+        if (p)
+            ::operator delete(p);
+    }
+};
+
+struct BoundPropModel : PropBase {
+    int pad[5];
+    HeapHolder heapMember;
+    virtual ~BoundPropModel() throw() {}
+};
+
+extern BoundPropModel g_prop_RightArmColor;
+
+extern "C" void __cdecl fn_007ff100(void)
+{
+    g_prop_RightArmColor.~BoundPropModel();
+}
+```

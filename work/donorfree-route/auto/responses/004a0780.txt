@@ -1,0 +1,376 @@
+
+============================== 10:32:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: all types below are local reconstructions; the real headers were not provided.
+#include <typeinfo>
+
+struct ValueHolder {
+    virtual ~ValueHolder() {}                 // slot 0: deleting destructor
+    virtual void slot1() {}
+    virtual ValueHolder* clone() const = 0;   // slot 2
+};
+
+struct Value {
+    const void* type;
+    ValueHolder* holder;
+    Value(const Value& o) : type(o.type), holder(o.holder ? o.holder->clone() : 0) {}
+    ~Value() { if (holder) delete holder; }
+};
+
+// INFERRED: Value::convert<int>() lives at 0x0056ea60 (RBX::Reflection::Value::convert<int>)
+extern "C" int* __fastcall fn_0056ea60(Value* self, int unusedEdx);
+
+struct Instance {
+    virtual ~Instance() {}
+};
+
+struct Target : public Instance {
+};
+
+// INFERRED: argument source object; vtable slot 1 fills a Value (e.g. fetch argument)
+struct ArgSource {
+    virtual void slot0() {}
+    virtual void get(int index, Value* out) = 0;
+};
+
+// INFERRED: bound property setter: member function pointer (fn + this adjustor) plus a stored Value
+struct BoundSetter {
+    char pad[0x38];
+    void (__thiscall* setter)(void*, int);   // +0x38
+    int adjust;                              // +0x3c
+    const void* valueType;                   // +0x40
+    ValueHolder* valueHolder;                // +0x44
+};
+
+extern "C" void __fastcall fn_004a0780(BoundSetter* self, int unusedEdx, Instance* arg1, ArgSource* arg2)
+{
+    Value v(*reinterpret_cast<Value*>(&self->valueType));
+    arg2->get(1, &v);
+    Target& t = dynamic_cast<Target&>(*arg1);
+    int n = *fn_0056ea60(&v, 0);
+    self->setter(reinterpret_cast<char*>(&t) + self->adjust, n);
+}
+```
+============================== 10:33:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: all types below are local reconstructions; the real headers were not provided.
+#include <typeinfo>
+
+struct ValueHolder {
+    virtual ~ValueHolder() {}                 // slot 0: deleting destructor
+    virtual void slot1() {}
+    virtual ValueHolder* clone() const = 0;   // slot 2
+};
+
+struct Value {
+    const void* type;
+    ValueHolder* holder;
+    Value(const Value& o) : type(o.type)
+    {
+        ValueHolder* h = o.holder;
+        holder = h ? h->clone() : 0;
+    }
+    ~Value() { if (holder) delete holder; }
+};
+
+// INFERRED: Value::convert<int>() lives at 0x0056ea60 (RBX::Reflection::Value::convert<int>)
+extern "C" int* __fastcall fn_0056ea60(Value* self, int unusedEdx);
+
+struct Instance {
+    virtual ~Instance() {}
+};
+
+struct Target : public Instance {
+};
+
+// INFERRED: argument source object; vtable slot 1 fills a Value (e.g. fetch argument)
+struct ArgSource {
+    virtual void slot0() {}
+    virtual void get(int index, Value* out) = 0;
+};
+
+// INFERRED: bound property setter: member function pointer (fn + this adjustor) plus a stored Value
+struct BoundSetter {
+    char pad[0x38];
+    void (__thiscall* setter)(void*, int);   // +0x38
+    int adjust;                              // +0x3c
+    const void* valueType;                   // +0x40
+    ValueHolder* valueHolder;                // +0x44
+};
+
+extern "C" void __fastcall fn_004a0780(BoundSetter* self, int unusedEdx, Instance* arg1, ArgSource* arg2)
+{
+    Value v(*reinterpret_cast<Value*>(&self->valueType));
+    arg2->get(1, &v);
+    Target* t = dynamic_cast<Target*>(arg1);
+    if (!t)
+        throw std::bad_cast("bad cast");
+    int n = *fn_0056ea60(&v, 0);
+    self->setter(reinterpret_cast<char*>(t) + self->adjust, n);
+}
+```
+============================== 10:33:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: all types below are local reconstructions; the real headers were not provided.
+#include <typeinfo>
+
+struct ValueHolder {
+    virtual ~ValueHolder() {}                 // slot 0: deleting destructor
+    virtual void slot1() {}
+    virtual ValueHolder* clone() const = 0;   // slot 2
+};
+
+struct Value {
+    const void* type;
+    ValueHolder* holder;
+    Value(const Value& o)
+        : type(o.type),
+          holder(o.holder ? o.holder->clone() : 0)
+    {
+    }
+    ~Value() { if (holder) delete holder; }
+};
+
+// INFERRED: Value::convert<int>() lives at 0x0056ea60 (RBX::Reflection::Value::convert<int>)
+extern "C" int* __fastcall fn_0056ea60(Value* self, int unusedEdx);
+
+struct Instance {
+    virtual ~Instance() {}
+};
+
+struct Target : public Instance {
+};
+
+// INFERRED: argument source object; vtable slot 1 fills a Value (e.g. fetch argument)
+struct ArgSource {
+    virtual void slot0() {}
+    virtual void get(int index, Value* out) = 0;
+};
+
+// INFERRED: bound property setter: member function pointer (fn + this adjustor) plus a stored Value
+struct BoundSetter {
+    char pad[0x38];
+    void (__thiscall* setter)(void*, int);   // +0x38
+    int adjust;                              // +0x3c
+    Value value;                             // +0x40
+};
+
+extern "C" void __fastcall fn_004a0780(BoundSetter* self, int unusedEdx, Instance* arg1, ArgSource* arg2)
+{
+    Value v(self->value);
+    arg2->get(1, &v);
+    Target* t = dynamic_cast<Target*>(arg1);
+    if (!t)
+        throw std::bad_cast("bad cast");
+    int n = *fn_0056ea60(&v, 0);
+    self->setter(reinterpret_cast<char*>(t) + self->adjust, n);
+}
+```
+============================== 10:33:47 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: all types below are local reconstructions; the real headers were not provided.
+#include <typeinfo>
+
+namespace RBX {
+namespace Reflection {
+
+struct ValueHolder {
+    virtual ~ValueHolder() {}                 // slot 0: deleting destructor
+    virtual void slot1() {}
+    virtual ValueHolder* clone() const = 0;   // slot 2
+};
+
+class Value {
+public:
+    const void* type;
+    ValueHolder* holder;
+    Value(const Value& o)
+        : type(o.type), holder(o.holder ? o.holder->clone() : 0)
+    {
+    }
+    ~Value() { if (holder) delete holder; }
+
+    template<class T> T& convert();
+};
+
+} // namespace Reflection
+} // namespace RBX
+
+struct Instance {
+    virtual ~Instance() {}
+};
+
+struct OtherBase {
+    virtual void ob() {}
+};
+
+// INFERRED: multiple inheritance so the member function pointer is {fn, adjustor}
+struct Target : public Instance, public OtherBase {
+    void set(int);
+};
+
+// INFERRED: argument source object; vtable slot 1 fills a Value
+struct ArgSource {
+    virtual void slot0() {}
+    virtual void get(int index, RBX::Reflection::Value* out) = 0;
+};
+
+// INFERRED: bound property setter: member function pointer plus a stored default Value
+struct BoundSetter {
+    char pad[0x38];
+    void (Target::*setter)(int);              // +0x38 fn, +0x3c adjustor
+    RBX::Reflection::Value value;             // +0x40
+};
+
+extern "C" void __fastcall fn_004a0780(BoundSetter* self, int unusedEdx, Instance* arg1, ArgSource* arg2)
+{
+    RBX::Reflection::Value v(self->value);
+    arg2->get(1, &v);
+    Target* t = dynamic_cast<Target*>(arg1);
+    if (!t)
+        throw std::bad_cast("bad cast");
+    (t->*(self->setter))(v.convert<int>());
+}
+```
+============================== 17:20:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: layouts from disassembly only; no native header found.
+struct Local_004a0780Obj;
+struct Local_004a0780Iface {
+    virtual void v0();
+    virtual void get(int index, void* outValue);
+};
+struct Local_004a0780Clone {
+    virtual void destroy(int flag);
+    virtual void v1();
+    virtual Local_004a0780Clone* clone();
+};
+struct Local_004a0780Value {
+    void* data;
+    Local_004a0780Clone* held;
+    Local_004a0780Value(void* d, Local_004a0780Clone* h)
+        : data(d), held(h ? h->clone() : 0) {}
+    ~Local_004a0780Value() { if (held) held->destroy(1); }
+};
+struct Local_004a0780Self {
+    char pad[0x38];
+    int (__fastcall *fn)(char* thisPtr, int unusedEdx, int arg); // member fn ptr
+    int adjustor;
+    void* data;
+    Local_004a0780Clone* held;
+};
+struct Local_004a0780Target { virtual ~Local_004a0780Target(); };
+struct Local_004a0780Src { virtual ~Local_004a0780Src(); };
+
+extern "C" int* __fastcall fn_0056ea60(Local_004a0780Value* self, int unusedEdx);
+
+extern "C" void __fastcall fn_004a0780(Local_004a0780Self* self, int unusedEdx,
+                                       Local_004a0780Src* arg1, Local_004a0780Iface* arg2)
+{
+    Local_004a0780Value value(self->data, self->held);
+    arg2->get(1, &value);
+    Local_004a0780Target& t = dynamic_cast<Local_004a0780Target&>(*arg1);
+    int v = *fn_0056ea60(&value, 0);
+    self->fn((char*)&t + self->adjustor, 0, v);
+}
+```
+
+============================== 17:20:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: layouts from disassembly only; no native header found.
+struct Local_004a0780Iface {
+    virtual void v0();
+    virtual void get(int index, void* outValue);
+};
+struct Local_004a0780Clone {
+    virtual void destroy(int flag);
+    virtual void v1();
+    virtual Local_004a0780Clone* clone();
+};
+struct Local_004a0780Value {
+    void* data;
+    Local_004a0780Clone* held;
+    __forceinline Local_004a0780Value(void* d, Local_004a0780Clone* h)
+        : data(d), held(h ? h->clone() : 0) {}
+    __forceinline ~Local_004a0780Value() { if (held) held->destroy(1); }
+};
+struct Local_004a0780Self {
+    char pad[0x38];
+    int (__fastcall *fn)(char* thisPtr, int unusedEdx, int arg); // member fn ptr
+    int adjustor;
+    void* data;
+    Local_004a0780Clone* held;
+};
+struct Local_004a0780Target { virtual ~Local_004a0780Target(); };
+struct Local_004a0780Src { virtual ~Local_004a0780Src(); };
+
+extern "C" int* __fastcall fn_0056ea60(Local_004a0780Value* self, int unusedEdx);
+
+extern "C" void __fastcall fn_004a0780(Local_004a0780Self* self, int unusedEdx,
+                                       Local_004a0780Src* arg1, Local_004a0780Iface* arg2)
+{
+    Local_004a0780Value value(self->data, self->held);
+    arg2->get(1, &value);
+    Local_004a0780Target* t = dynamic_cast<Local_004a0780Target*>(arg1);
+    if (!t)
+        throw std::bad_cast("bad cast");
+    int v = *fn_0056ea60(&value, 0);
+    self->fn((char*)t + self->adjustor, 0, v);
+}
+```
+
+============================== 17:21:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: layouts from disassembly only; no native header found.
+struct Local_004a0780Iface {
+    virtual void v0();
+    virtual void get(int index, void* outValue);
+};
+struct Local_004a0780Clone {
+    virtual void destroy(int flag);
+    virtual void v1();
+    virtual Local_004a0780Clone* clone();
+};
+// INFERRED: aggregate with destructor only, so the copy is inlined in the caller
+struct Local_004a0780Value {
+    void* data;
+    Local_004a0780Clone* held;
+    ~Local_004a0780Value() { if (held) held->destroy(1); }
+};
+struct Local_004a0780Self {
+    char pad[0x38];
+    int (__fastcall *fn)(char* thisPtr, int unusedEdx, int arg); // member fn ptr
+    int adjustor;
+    void* data;
+    Local_004a0780Clone* held;
+};
+struct Local_004a0780Target { virtual ~Local_004a0780Target(); };
+struct Local_004a0780Src { virtual ~Local_004a0780Src(); };
+
+extern "C" int* __fastcall fn_0056ea60(Local_004a0780Value* self, int unusedEdx);
+
+extern "C" void __fastcall fn_004a0780(Local_004a0780Self* self, int unusedEdx,
+                                       Local_004a0780Src* arg1, Local_004a0780Iface* arg2)
+{
+    Local_004a0780Value value = { self->data, self->held ? self->held->clone() : 0 };
+    arg2->get(1, &value);
+    Local_004a0780Target* t = dynamic_cast<Local_004a0780Target*>(arg1);
+    if (!t)
+        throw std::bad_cast("bad cast");
+    int v = *fn_0056ea60(&value, 0);
+    self->fn((char*)t + self->adjustor, 0, v);
+}
+```

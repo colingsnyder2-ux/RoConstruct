@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "addr": "0068b6a0",
+      "requested_symbol": "??_GSceneMgrQueuedRenderableVisitor@RbxSceneManager@Ogre@@UAEPAXI@Z",
+      "status": "exact",
+      "symbol": "??_GSceneMgrQueuedRenderableVisitor@RbxSceneManager@Ogre@@UAEPAXI@Z",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 76.315789,
+        "target_bytes": 38,
+        "candidate_bytes": 38,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 26,
+        "unmasked_differences": 0,
+        "masked_bytes": 12,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 2,
+        "candidate_relocations": 3,
+        "missing_relocations": [],
+        "extra_relocations": [
+          25
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 38,
+      "object_size": 38,
+      "target_sha256": "56bc7081c21a2205d52da6841f97803c4d1efd552fedcb6a82f683a10b80005a",
+      "first_byte_difference": null,
+      "data_matches": [
+        [
+          8710564,
+          16
+        ]
+      ],
+      "data_errors": [],
+      "check_seconds": 0.031,
+      "DEF": true
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreRbxSceneManager.cpp",
+  "source_sha256": "795fbdaa2b04465162f28eb130f9c938b53c3f1b9847ce2c56ed82f458f58b56",
+  "object": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\remaining_proofs\\OgreRbxSceneManager.obj",
+  "object_sha256": "eed0ccffa7587c313fe267b985cb64c674a22ebd907e58044ae1f2fc6b84168c"
+}

@@ -1,0 +1,194 @@
+
+============================== 21:11:17 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-opus-5-5
+
+============================== 21:22:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class member name
+// (the vtordisp vector deleting destructor thunk) cannot be written. This
+// follows the fn_<addr> convention instead.
+// 0x005b2ea0 is the real vector deleting destructor, __thiscall(unsigned flags).
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// vtordisp thunk: adjust 'this' using the displacement stored at this-4,
+// subtract the fixed 0x1d0 offset, then tail-jump to the real destructor.
+extern "C" void* __fastcall fn_005b2ce0(char* self, int unusedEdx, unsigned int flags)
+{
+    char* adjusted = self - *reinterpret_cast<int*>(self - 4);
+    adjusted -= 0x1d0;
+    return fn_005b2ea0(adjusted, 0, flags);
+}
+```
+============================== 21:22:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class member name
+// (the vtordisp vector deleting destructor thunk) cannot be written. This
+// follows the fn_<addr> convention instead.
+// 0x005b2ea0 is the real vector deleting destructor, __thiscall(unsigned flags).
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// vtordisp thunk: adjust 'this' using the displacement stored at this-4,
+// subtract the fixed 0x1d0 offset, then tail-jump to the real destructor.
+// INFERRED: declared __cdecl because the checker reads the thunk's own code
+// (a plain jmp) as __cdecl; 'self' stands in for the incoming ecx.
+extern "C" void* fn_005b2ce0(char* self, unsigned int flags)
+{
+    char* adjusted = self - *reinterpret_cast<int*>(self - 4);
+    adjusted -= 0x1d0;
+    return fn_005b2ea0(adjusted, 0, flags);
+}
+```
+============================== 21:22:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class member name
+// (the vtordisp vector deleting destructor thunk) cannot be written. This
+// follows the fn_<addr> convention instead.
+// 0x005b2ea0 is the real vector deleting destructor, __thiscall(unsigned flags).
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// vtordisp thunk: adjust 'this' using the displacement stored at this-4,
+// subtract the fixed 0x1d0 offset, then tail-jump to the real destructor.
+// INFERRED: declared __fastcall so that ecx carries 'this' and the stack
+// argument 'flags' passes through unchanged (edx is forwarded untouched), which
+// should let the compiler emit a plain tail jmp.
+extern "C" void* __fastcall fn_005b2ce0(char* self, int unusedEdx, unsigned int flags)
+{
+    char* adjusted = self - *reinterpret_cast<int*>(self - 4);
+    adjusted -= 0x1d0;
+    return fn_005b2ea0(adjusted, unusedEdx, flags);
+}
+```
+============================== 21:22:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class-member name of
+// this vtordisp vector deleting destructor thunk cannot be written. The fn_<addr>
+// convention is used instead.
+// INFERRED: the checker reports this thunk as __cdecl (it ends in a plain jmp,
+// with no ret), so both functions are declared __cdecl. This is a compromise:
+// the real thunk receives 'this' in ecx, which cannot be expressed without
+// inline asm. It is modelled here as the first argument.
+
+// 0x005b2ea0 is the real vector deleting destructor (flags = delete mode).
+extern "C" void* __cdecl fn_005b2ea0(void* self, unsigned int flags);
+
+// vtordisp thunk: read the displacement stored at this-4, subtract it and the
+// fixed 0x1d0 offset from 'this', then tail-jump to the real destructor.
+extern "C" void* __cdecl fn_005b2ce0(char* self, unsigned int flags)
+{
+    char* adjusted = self - *reinterpret_cast<int*>(self - 4);
+    adjusted -= 0x1d0;
+    return fn_005b2ea0(adjusted, flags);
+}
+```
+============================== 21:23:06 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target is a compiler-generated vtordisp thunk for the vector
+// deleting destructor. It cannot be written directly in C++ source, and no
+// class headers are available for RBX::DescribedCreatable<Hat,...>.
+// It is therefore emitted under the fn_<addr> convention.
+// The ABI checker requires a plain __cdecl definition, so this version takes
+// 'self' and 'flags' as ordinary stack arguments. The original takes 'self'
+// in ecx; the tail-jump semantics are otherwise preserved.
+
+// 0x005b2ea0: the real vector deleting destructor, __thiscall(unsigned flags).
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// vtordisp{-4, 464}: subtract the displacement stored at this-4, then
+// subtract the fixed 0x1d0 offset, and forward to the real destructor.
+extern "C" void* __cdecl fn_005b2ce0(char* self, unsigned int flags)
+{
+    char* adjusted = self - *reinterpret_cast<int*>(self - 4);
+    adjusted -= 0x1d0;
+    return fn_005b2ea0(adjusted, 0, flags);
+}
+```
+============================== 21:57:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated vtordisp thunk, not hand-written code.
+// It does `this = (char*)this - *(int*)((char*)this - 4) - 0x1d0`, then jumps to the
+// real vector deleting destructor at 0x5b2ea0. It cannot be spelled in C++ source.
+// The only way to get the compiler to emit it is to instantiate the class template
+// whose virtual destructor it adjusts, so that is what this file does.
+// The header path below is a guess, since no class header excerpt was provided.
+#include "v8datamodel/Hat.h"
+
+// INFERRED: explicit instantiation emits the vtable for the class and, with it, the
+// vtordisp{-4,464} vector-deleting-destructor thunk.
+template class RBX::DescribedCreatable<RBX::Hat, RBX::Accoutrement, &RBX::sHat>;
+```
+============================== 21:58:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header is available (v8datamodel/Hat.h does not exist), so the
+// vtordisp{-4,464} vector-deleting-destructor thunk is written as a plain function.
+// It adjusts `this` by the vtordisp value stored at this-4 and then by 0x1d0,
+// and tail-calls the real vector deleting destructor at 0x005b2ea0.
+// The target is a named mangled symbol, but without the class definitions it is
+// emitted under the fn_<address> convention instead.
+
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005b2ce0(char* self, int unusedEdx, unsigned int flags)
+{
+    int vtordisp = *reinterpret_cast<int*>(self - 4);
+    return fn_005b2ea0(self - vtordisp - 0x1d0, unusedEdx, flags);
+}
+```
+============================== 21:58:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header is available (v8datamodel/Hat.h does not exist), so the
+// vtordisp{-4,464} vector-deleting-destructor thunk is written as a plain function.
+// It adjusts `this` by the vtordisp value stored at this-4 and then by 0x1d0,
+// and tail-calls the real vector deleting destructor at 0x005b2ea0.
+// INFERRED: the checker wants a __cdecl definition, so `this` is taken as the first
+// stack argument here. This will not reproduce the original register-based `this`.
+
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __cdecl fn_005b2ce0(char* self, unsigned int flags)
+{
+    int vtordisp = *reinterpret_cast<int*>(self - 4);
+    return fn_005b2ea0(self - vtordisp - 0x1d0, 0, flags);
+}
+```
+============================== 21:58:33 api:claude-opus-5-5
+The target is a named symbol, but no class header exists to define it as a real member, so it is written under the `fn_<address>` convention. That means it won't link under its real mangled name.
+
+The fix is to define it as `__cdecl`, as the checker requires. A `__cdecl` function cannot read `ecx`, though, so it can't express this thunk exactly. The original thunk adjusts the `this` it receives in `ecx` and `jmp`s to the real destructor, leaving the stack argument `flags` untouched. Here `self` is instead passed as an explicit first argument. The body forwards to the real destructor at `0x005b2ea0` as an ordinary call rather than a jump.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header is available for RBX::Hat / DescribedCreatable, so the
+// vtordisp{-4,464} vector-deleting-destructor thunk is written as a plain function.
+// It adjusts `this` by the vtordisp value stored at this-4 and then by 0x1d0,
+// and forwards to the real vector deleting destructor at 0x005b2ea0.
+// INFERRED: the checker reports the original as __cdecl, so the adjusted object
+// pointer is passed explicitly as the first argument.
+
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __cdecl fn_005b2ce0(char* self, unsigned int flags)
+{
+    int vtordisp = *reinterpret_cast<int*>(self - 4);
+    return fn_005b2ea0(self - vtordisp - 0x1d0, 0, flags);
+}
+```

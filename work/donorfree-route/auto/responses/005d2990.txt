@@ -1,0 +1,204 @@
+
+============================== 17:37:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: argument roles and the vtable store are guesses. The 9-dword signature
+// comes from the disassembly (ret 0x24). The bytes are not verified against the target.
+
+extern "C" int* __fastcall fn_005d2280(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" void* fn_005d2760(int a, int b);
+extern "C" void* __fastcall fn_0048b180(void* self, int unusedEdx, void* classDesc);
+extern "C" char g_0083bd70[];
+
+// INFERRED: owning pointer released into a local that is deleted on scope exit
+struct Local_005d2990 {
+    int* p;
+    ~Local_005d2990() { if (p) operator delete(p); }
+};
+
+extern "C" void* __fastcall fn_005d2990(void* self, int unusedEdx,
+    int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+    Local_005d2990 owned;
+    int* r = fn_005d2280(self, 0, a9, a6, a7, a8, a3, a4, a5);
+    int* taken = (int*)*r;
+    *r = 0;
+    owned.p = taken;
+    void* cd = fn_005d2760(a1, a2);
+    fn_0048b180(self, 0, cd);
+    // owned destructs here: delete of the owned pointer if non-null
+    *(void**)self = (void*)g_0083bd70;
+    return self;
+}
+```
+
+============================== 17:39:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: argument roles and the vtable store are guesses. The 9-dword signature
+// comes from the disassembly (ret 0x24). The bytes are not verified against the target.
+
+extern "C" int* __fastcall fn_005d2280(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" void* __stdcall fn_005d2760(int a, int b);
+extern "C" void* __fastcall fn_0048b180(void* self, int unusedEdx, void* classDesc);
+extern "C" char g_0083bd70[];
+
+// INFERRED: owning pointer released into a local that is deleted on scope exit.
+// The destructor must be inlined into the target so that it emits the EH frame
+// (try levels -1/1/0) instead of being a separate function.
+struct Local_005d2990 {
+    int* p;
+    __forceinline ~Local_005d2990() { if (p) operator delete(p); }
+};
+
+extern "C" void* __fastcall fn_005d2990(void* self, int unusedEdx,
+    int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+    {
+        Local_005d2990 owned;
+        int* r = fn_005d2280(self, 0, a9, a6, a7, a8, a3, a4, a5);
+        int* taken = (int*)*r;
+        *r = 0;
+        owned.p = taken;
+        void* cd = fn_005d2760(a1, a2);
+        fn_0048b180(self, 0, cd);
+    }
+    *(void**)self = (void*)g_0083bd70;
+    return self;
+}
+```
+
+============================== 17:39:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: argument roles and the vtable store are guesses. The 9-dword signature
+// comes from the disassembly (ret 0x24). The bytes are not verified against the target.
+
+// INFERRED: auto_ptr-like owner of the accessor object (try levels 0/1 in the EH frame).
+struct Local_005d2990 {
+    int* p;
+    __forceinline Local_005d2990(int* q) : p(q) {}
+    __forceinline Local_005d2990(Local_005d2990& o) : p(o.p) { o.p = 0; }
+    __forceinline ~Local_005d2990() { if (p) operator delete(p); }
+};
+
+extern "C" Local_005d2990* __fastcall fn_005d2280(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" void* __stdcall fn_005d2760(int a, int b, Local_005d2990 owner);
+extern "C" void* __fastcall fn_0048b180(void* self, int unusedEdx, void* classDesc);
+extern "C" char g_0083bd70[];
+
+extern "C" void* __fastcall fn_005d2990(void* self, int unusedEdx,
+    int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+    {
+        Local_005d2990* r = fn_005d2280(self, 0, a9, a6, a7, a8, a3, a4, a5);
+        Local_005d2990 owned(*r);
+        void* cd = fn_005d2760(a1, a2, owned);
+        fn_0048b180(self, 0, cd);
+    }
+    *(void**)self = (void*)g_0083bd70;
+    return self;
+}
+```
+
+============================== 17:45:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: draft only, not compiled. Unknown pieces are modeled as extern helpers.
+// INFERRED: 9 args = name, category, getter(3 dwords), setter(3 dwords), functionality.
+// INFERRED: fn_005d2280 returns a pointer to a slot that is moved out (read, then zeroed).
+// INFERRED: the vtable store 0x83bd70 and the EH frame come from the real class and need the real header.
+struct Local_005d2990 { int vtable; };
+
+extern "C" int* __fastcall fn_005d2280(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int fn_005d2760(int name, int category);
+extern "C" int __fastcall fn_0048b180(void* self, int unusedEdx, int classDesc, int name, int category, int functionality, int* movedGetterSetter);
+
+extern "C" Local_005d2990* __fastcall fn_005d2990(Local_005d2990* self, int unusedEdx,
+    int name, int category,
+    int g0, int g1, int g2,
+    int s0, int s1, int s2,
+    int functionality)
+{
+    int* slot = fn_005d2280(0, 0, g0, g1, g2, s0, s1, s2, 0);
+    int* moved = (int*)*slot;
+    *slot = 0;
+    fn_0048b180(self, 0, fn_005d2760(name, category), name, category, functionality, moved);
+    return self;
+}
+```
+
+This draft is not compiled and is probably not byte-exact. I couldn't model the vtable store at `0x83bd70` or the exception frame without the real class header.
+
+============================== 17:46:30 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: PropDescriptor<FlagStand,BrickColor> ctor. Not compiled or checked against the target.
+// INFERRED: the 3-dword by-value args are member-function-pointer-like structs (getter, setter).
+// INFERRED: fn_005d2280 builds a heap accessor and returns it in an auto_ptr-like temp.
+//   This explains the EH frame and the conditional operator delete.
+// INFERRED: the vtable store 0x83bd70 comes from the real class, which is not in the headers.
+//   Local_005d2990 is virtual so that a vtable store is emitted.
+struct Local_005d2990_Mfp { int a, b, c; };
+
+struct Local_005d2990_Ptr {
+    void* p;
+    ~Local_005d2990_Ptr() { if (p) operator delete(p); }
+    void* release() { void* r = p; p = 0; return r; }
+};
+
+struct Local_005d2990 {
+    virtual ~Local_005d2990() {}
+    char pad[1];
+};
+
+extern "C" Local_005d2990_Ptr fn_005d2280(Local_005d2990_Mfp getter, Local_005d2990_Mfp setter);
+extern "C" int fn_005d2760(const char* name, const char* category);
+extern "C" int __fastcall fn_0048b180(void* self, int unusedEdx, int classDesc, const char* name, const char* category, Local_005d2990_Ptr accessor, int functionality);
+
+extern "C" Local_005d2990* __fastcall fn_005d2990(Local_005d2990* self, int unusedEdx,
+    const char* name, const char* category,
+    Local_005d2990_Mfp getter, Local_005d2990_Mfp setter, int functionality)
+{
+    Local_005d2990_Ptr tmp = fn_005d2280(getter, setter);
+    Local_005d2990_Ptr moved;
+    moved.p = tmp.release();
+    fn_0048b180(self, 0, fn_005d2760(name, category), name, category, moved, functionality);
+    return self;
+}
+```
+
+============================== 17:46:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: PropDescriptor<FlagStand,BrickColor> ctor. Not compiled or checked against the target.
+// INFERRED: the two 3-dword args are member-function-pointer-like (getter, setter).
+// INFERRED: fn_005d2280 builds a heap accessor into an auto_ptr-like slot. This explains the EH frame and the conditional operator delete.
+// INFERRED: the vtable store 0x83bd70 comes from the real class, which is not in the headers. Local_005d2990 is virtual so a vtable store is emitted.
+struct Local_005d2990_Slot {
+    void* p;
+    Local_005d2990_Slot() : p(0) {}
+    ~Local_005d2990_Slot() { if (p) operator delete(p); }
+};
+
+struct Local_005d2990 {
+    virtual ~Local_005d2990() {}
+    char pad[1];
+};
+
+extern "C" int __fastcall fn_005d2280(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int fn_005d2760(const char* name, const char* category);
+extern "C" int __fastcall fn_0048b180(void* self, int unusedEdx, int classDesc, const char* name, const char* category, void* accessor, int functionality);
+
+extern "C" Local_005d2990* __fastcall fn_005d2990(Local_005d2990* self, int unusedEdx,
+    const char* name, const char* category,
+    int g0, int g1, int g2, int s0, int s1, int s2, int functionality)
+{
+    Local_005d2990_Slot out;
+    Local_005d2990_Slot* r = (Local_005d2990_Slot*)fn_005d2280(self, 0, g0, g1, g2, s0, s1, s2, (int)&out);
+    void* acc = r->p;
+    r->p = 0;
+    fn_0048b180(self, 0, fn_005d2760(name, category), name, category, acc, functionality);
+    return self;
+}
+```

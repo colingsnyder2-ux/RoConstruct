@@ -1,0 +1,169 @@
+
+============================== 16:21:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: node layout from the disassembly (+0 parent|color bit, +4 and +8 are links).
+struct RocNode {
+    unsigned int f0;
+    RocNode*     f4;
+    RocNode*     f8;
+};
+
+// INFERRED: the disassembly pushes only one stack arg to fn_004c6710 (the address of b), so it is declared with one arg.
+extern "C" int __fastcall fn_004c6710(void* self, int unusedEdx, RocNode** a1);
+extern "C" int __fastcall fn_004c6870(void* self, int unusedEdx, RocNode* a1, RocNode* a2);
+
+// INFERRED: tree-style link-in helper; (a = new node, b = anchor node, c = header/root)
+extern "C" void fn_004c9930(RocNode* a, RocNode* b, RocNode* c)
+{
+    RocNode* n = a;
+    if (b->f4 != 0 && b->f4 != c) {
+        fn_004c6710(b, 0, &b);
+        b->f8 = n;
+        if (b == c->f8)
+            c->f8 = n;
+    } else {
+        b->f4 = n;
+        if (b == c) {
+            c->f0 = (c->f0 & 1) | (unsigned int)n;
+            c->f8 = n;
+        } else if (b == c->f4) {
+            c->f4 = n;
+        }
+    }
+    n->f0 = (n->f0 & 1) | (unsigned int)b;
+    n->f4 = 0;
+    n->f8 = 0;
+    fn_004c6870(b, 0, n, c);
+}
+```
+============================== 16:22:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: node layout from the disassembly (+0 parent|color bit, +4 and +8 are links).
+struct RocNode {
+    unsigned int f0;
+    RocNode*     f4;
+    RocNode*     f8;
+};
+
+// INFERRED: the original caller pops the stack after both calls ("add esp, 4" and "add esp, 8"),
+// so both callees are treated as plain cdecl, and ecx is not set up for them.
+// This departs from the __fastcall convention given in the task.
+extern "C" int fn_004c6710(RocNode** a1);
+extern "C" int fn_004c6870(RocNode* a1, RocNode* a2);
+
+// INFERRED: tree-style link-in helper; (a = new node, b = anchor node, c = header/root)
+extern "C" void fn_004c9930(RocNode* a, RocNode* b, RocNode* c)
+{
+    if (b->f4 != 0 && b->f4 != c) {
+        fn_004c6710(&b);
+        b->f8 = a;
+        if (b == c->f8)
+            c->f8 = a;
+    } else {
+        b->f4 = a;
+        if (b == c) {
+            c->f0 = (c->f0 & 1) | (unsigned int)a;
+            c->f8 = a;
+        } else if (b == c->f4) {
+            c->f4 = a;
+        }
+    }
+    a->f0 = (a->f0 & 1) | (unsigned int)b;
+    a->f4 = 0;
+    a->f8 = 0;
+    fn_004c6870(a, c);
+}
+```
+============================== 16:23:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: node layout from the disassembly (+0 parent|color bit, +4 and +8 are links).
+// INFERRED: link fields are plain unsigned values so a store to f8 does not alias the
+// pointer parameter b (the original does not reload b after that store).
+struct RocNode {
+    unsigned int f0;
+    unsigned int f4;
+    unsigned int f8;
+};
+
+// INFERRED: both callees are called cdecl-style with the caller popping the stack
+// ("add esp, 4" and "add esp, 8"), and ecx is not set up for them.
+extern "C" int fn_004c6710(RocNode** a1);
+extern "C" int fn_004c6870(RocNode* a1, RocNode* a2);
+
+// INFERRED: tree-style link-in helper; (a = new node, b = anchor node, c = header/root)
+extern "C" void fn_004c9930(RocNode* a, RocNode* b, RocNode* c)
+{
+    const unsigned int nil = 0;
+    unsigned int cu = (unsigned int)c;
+    unsigned int au = (unsigned int)a;
+
+    if (b->f4 != nil && b->f4 != cu) {
+        fn_004c6710(&b);
+        unsigned int bu = (unsigned int)b;
+        b->f8 = au;
+        if (bu == c->f8)
+            c->f8 = au;
+    } else {
+        b->f4 = au;
+        if (b == c) {
+            c->f0 = (c->f0 & 1) | au;
+            c->f8 = au;
+        } else if ((unsigned int)b == c->f4) {
+            c->f4 = au;
+        }
+    }
+    a->f0 = (a->f0 & 1) | (unsigned int)b;
+    a->f4 = nil;
+    a->f8 = nil;
+    fn_004c6870(a, c);
+}
+```
+============================== 16:23:30 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: node layout from the disassembly (+0 parent|color bit, +4 and +8 are links).
+struct RocNode {
+    unsigned int f0;
+    RocNode*     f4;
+    RocNode*     f8;
+};
+
+// INFERRED: the original caller pops the stack after both calls ("add esp, 4" and "add esp, 8")
+// and never sets up ecx, so both callees are treated as plain cdecl here.
+// This departs from the __fastcall convention given in the task.
+extern "C" int fn_004c6710(RocNode** a1);
+extern "C" int fn_004c6870(RocNode* a1, RocNode* a2);
+
+// INFERRED: tree-style link-in helper; (a = new node, b = anchor node, c = header/root)
+extern "C" void fn_004c9930(RocNode* a, RocNode* b, RocNode* c)
+{
+    RocNode* const null_node = 0;
+    if (b->f4 != null_node && b->f4 != c) {
+        RocNode* t = b;
+        fn_004c6710(&t);
+        b = t;
+        b->f8 = a;
+        if (b == c->f8)
+            c->f8 = a;
+    } else {
+        b->f4 = a;
+        if (b == c) {
+            c->f0 = (c->f0 & 1) | (unsigned int)a;
+            c->f8 = a;
+        } else if (b == c->f4) {
+            c->f4 = a;
+        }
+    }
+    a->f0 = (a->f0 & 1) | (unsigned int)b;
+    a->f4 = null_node;
+    a->f8 = null_node;
+    fn_004c6870(a, c);
+}
+```

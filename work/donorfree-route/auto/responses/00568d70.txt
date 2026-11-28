@@ -1,0 +1,129 @@
+
+============================== 17:47:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the target is the constructor of NonFactoryProduct<ServiceProvider, sGlobalSettings>.
+// GlobalSettings.cpp emits it through an explicit instantiation. The vtable stores come from the
+// inlined base-class constructors, with ServiceProvider::ServiceProvider as the only call.
+// INFERRED: the include path is a guess, since no class header excerpt was available.
+namespace RBX {
+template class NonFactoryProduct<ServiceProvider, sGlobalSettings>;
+}
+```
+
+============================== 17:48:08 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the target is the constructor of NonFactoryProduct<ServiceProvider, sGlobalSettings>.
+// GlobalSettings.cpp emits it through an explicit instantiation. The vtable stores come from the
+// inlined base-class constructors, with ServiceProvider::ServiceProvider as the only call.
+// INFERRED: the include path is a guess, since no class header excerpt was available.
+namespace RBX {
+template class NonFactoryProduct<ServiceProvider, sGlobalSettings>;
+}
+```
+
+============================== 17:48:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the target is the constructor of NonFactoryProduct<ServiceProvider, sGlobalSettings>.
+// GlobalSettings.cpp emits it through an explicit instantiation. The vtable stores come from the
+// inlined base-class constructors, with ServiceProvider::ServiceProvider as the only call.
+// INFERRED: the include path is a guess, since no class header excerpt was available.
+namespace RBX {
+template class NonFactoryProduct<ServiceProvider, sGlobalSettings>;
+}
+```
+
+============================== 18:11:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: no class header excerpt was available. This assumes GlobalSettings.h declares
+// NonFactoryProduct<ServiceProvider, &sGlobalSettings> and extern const char* const sGlobalSettings.
+// The constructor body is the compiler-generated one: it calls the ServiceProvider ctor,
+// then sets the vtable pointers for the virtual-base layout.
+namespace RBX {
+    template class NonFactoryProduct<ServiceProvider, &sGlobalSettings>;
+}
+```
+
+============================== 18:11:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+// INFERRED: GlobalSettings.h declares sGlobalSettings as a char array, so &sGlobalSettings
+// gives 'char (*)[]' and cannot bind to the 'const char* const' non-type template parameter
+// (mangled 3QBDB). So GlobalSettings.h is not included. sGlobalSettings is declared here as
+// 'const char* const' to match the mangled name, and the template is assumed to be reachable
+// through ServiceProvider.h.
+namespace RBX {
+    extern const char* const sGlobalSettings;
+
+    // The constructor body is compiler-generated: it calls the ServiceProvider ctor and then
+    // sets the vtable pointers for the virtual-base layout.
+    template class NonFactoryProduct<ServiceProvider, &sGlobalSettings>;
+}
+```
+
+============================== 18:11:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/DataModel.h"
+
+// INFERRED: the previous include path did not exist. DataModel.h is a header the task
+// confirms is present, and it is assumed to pull in ServiceProvider and NonFactoryProduct.
+// sGlobalSettings is declared here as 'const char* const' to match the mangled name (3QBDB).
+// I did not include GlobalSettings.h because I assumed it declares sGlobalSettings as a char array.
+namespace RBX {
+    extern const char* const sGlobalSettings;
+
+    // The constructor body is compiler-generated: it calls the ServiceProvider ctor and then
+    // sets the vtable pointers for the virtual-base layout.
+    template class NonFactoryProduct<ServiceProvider, &sGlobalSettings>;
+}
+```
+
+============================== 18:23:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the NonFactoryProduct template and sGlobalSettings come from the
+// real headers. The explicit instantiation emits the constructor, which calls
+// ServiceProvider::ServiceProvider() and then sets the vtable pointers.
+template class RBX::NonFactoryProduct<RBX::ServiceProvider, &RBX::sGlobalSettings>;
+```
+
+============================== 18:23:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the header declares the template parameter as `const char*` and
+// sGlobalSettings as a char array, so the array name (which decays to a pointer)
+// is passed here instead of its address. The explicit instantiation emits the
+// constructor, which calls ServiceProvider::ServiceProvider() and then sets
+// the vtable pointers.
+template class RBX::NonFactoryProduct<RBX::ServiceProvider, RBX::sGlobalSettings>;
+```
+
+============================== 18:23:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the mangled name ($1?sGlobalSettings@2@3QBDB) means the non-type template
+// argument is the address of `const char* const RBX::sGlobalSettings`, so it is passed
+// as &RBX::sGlobalSettings. Only the constructor is explicitly instantiated, so no
+// other members are emitted.
+template RBX::NonFactoryProduct<RBX::ServiceProvider, &RBX::sGlobalSettings>::NonFactoryProduct();
+```

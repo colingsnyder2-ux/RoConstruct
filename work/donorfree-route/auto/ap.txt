@@ -1,0 +1,176 @@
+armed 48 call breakpoints in ?addProperty@CPropGrid@@UAEXPBVClassDescriptor@Reflection@RB
+C++ throw #1; code addresses on stack:
+    008cc668 __TI2?AVruntime_error@std@@+0
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0076006e func_005467e0+10ae
+    00640069 ?SetCaption@CXTPControlAction@@QAEXPBD@Z+89
+    00610069 ?setIndexValue@?$EnumPropDescriptor@VCRenderSettings@@W4AntialiasingMode@1@@Reflection@RBX+29
+    0064005f ?SetCaption@CXTPControlAction@@QAEXPBD@Z+7f
+    00760065 func_005467e0+10a5
+    0057005c ?_Tidy@?$_Tree@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@+bc
+    004e0049 ?setTime@LightingParameters@G3D@@QAEXN@Z+ae9
+    004f0044 ?replaceG3DSize@GPUShader@VertexAndPixelShader@G3D@@IAEXAAV?$basic_string@DU?$char_traits@+74
+    00530057 _quantize3_ord_dither+b7
+C++ throw #2; code addresses on stack:
+    008cc668 __TI2?AVruntime_error@std@@+0
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc668 __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    008cc668 __TI2?AVruntime_error@std@@+0
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050c6e3 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    008cc668 __TI2?AVruntime_error@std@@+0
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc668 __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    008cc668 __TI2?AVruntime_error@std@@+0
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc668 __TI2?AVruntime_error@std@@+0
+    0050c6e3 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x280ffa']
+POSTCMD to ['0x280ffa']
+POSTCMD to ['0x280ffa']
+C++ throw #6; code addresses on stack:
+    008d55e8 __TI1?AVexception@std@@+0
+    008d55e8 __TI1?AVexception@std@@+0
+    0076c557 func_00551920+f7
+    008d55e8 __TI1?AVexception@std@@+0
+    0086ccb4 ??_C@_0CE@CHGDDIMM@CompositorInstance?3?3getSourceFor@+5c
+    007d8bf6 __ehhandler$?createProxy@@YAPAVProxyBase@@HABV?$basic_string@DU?$char_traits@D@std@@V?$all+0
+    0073b7fe ??0MaterialFactory@ViewNew@RBX@@QAE@PAVTextureManager@G3D@@@Z+5e
+    0086838c ??_C@_0BG@PECGIEGN@textures?2surfaces?4png?$AA@+0
+    007d4c54 __ehhandler$??0MaterialFactory@ViewNew@RBX@@QAE@PAVTextureManager@G3D@@@Z+0
+    0073b9f6 ??0ViewRbxGfx@ViewNew@RBX@@QAE@V?$shared_ptr@VDataModel@RBX@@@boost@@@Z+156
+    007d4cb1 __ehhandler$??0ViewRbxGfx@ViewNew@RBX@@QAE@V?$shared_ptr@VDataModel@RBX@@@boost@@@Z+0
+    0073b71e _fn_0045b3a0+3e
+    0073b56a ?setDataModel@CRobloxWnd@@QAEXPAX@Z+33a
+    007b05a8 __ehhandler$??1call_notification@detail@signals@boost@@QAE@XZ+0
+C++ throw #7; code addresses on stack:
+    008cc668 __TI2?AVruntime_error@std@@+0
+    008cc668 __TI2?AVruntime_error@std@@+0
+    004107e0 ?throwPendingPlayError@@YAXXZ+90
+    008cc668 __TI2?AVruntime_error@std@@+0
+    00802e3c ??_7runtime_error@std@@6B@+0
+    00802e3c ??_7runtime_error@std@@6B@+0
+    007b0da1 __ehhandler$?throwPendingPlayError@@YAXXZ+0
+    0040f9ff ?OnFileNew@CIDEDocManager@@UAEXXZ+5f
+    007b0c70 __ehhandler$?OnFileNew@CIDEDocManager@@UAEXXZ+0
+    0067b090 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+    00601092 ??1?$EnumDesc@W4AntialiasingMode@CRenderSettings@@@Reflection@RBX@@EAE@XZ+162
+call 0x491387 -> 0070f000 ??9ClassDescriptor@Reflection@RBX@@QBE_NABV012@@Z+0
+call 0x4913b1 -> 007ae9f8 ___RTDynamicCast+0
+call 0x49141d -> 007ae9f8 ___RTDynamicCast+0
+call 0x491485 -> 007ae9f8 ___RTDynamicCast+0
+call 0x491498 -> 007813be _fn_006a0920+0
+call 0x4914b4 -> 00490630 ??0?$XItem@HVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@H@Reflection@RBX@@@@QAE@PBV?+
+call 0x4914c8 -> 00490ef0 ??$addItem@VVector3Item@@@CPropGrid@@QAEXPAVVector3Item@@@Z+0
+call 0x4914f1 -> 007ae9f8 ___RTDynamicCast+0
+call 0x49155d -> 007ae9f8 ___RTDynamicCast+0
+call 0x4915c9 -> 007ae9f8 ___RTDynamicCast+0
+call 0x491635 -> 007ae9f8 ___RTDynamicCast+0
+call 0x4916a1 -> 007ae9f8 ___RTDynamicCast+0
+call 0x4916b4 -> 007813be _fn_006a0920+0
+call 0x4916d0 -> 007322e0 ??0RefItem@@QAE@PBVRefPropertyDescriptor@Reflection@RBX@@PAVCPropGrid@@@Z+0
+call 0x4916e4 -> 00490d80 ??$addItem@VScriptItem@@@CPropGrid@@QAEXPAVScriptItem@@@Z+0
+call 0x4913c4 -> 007813be _fn_006a0920+0
+call 0x4913e0 -> 00631820 ??0XBoolItem@@QAE@PBV?$TypedPropertyDescriptor@_N@Reflection@RBX@@PAVCPropGrid@@@Z+0
+call 0x4913f4 -> 00490930 ??$addItem@VXBoolItem@@@CPropGrid@@QAEXPAVXBoolItem@@@Z+0
+call 0x491570 -> 007813be _fn_006a0920+0
+call 0x49158c -> 00732060 ??0XBrickColorItem@@QAE@PBV?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@RBX@@PAV+
+call 0x4915a0 -> 00490aa0 ??$addItem@VXBrickColorItem@@@CPropGrid@@QAEXPAVXBrickColorItem@@@Z+0
+call 0x491430 -> 007813be _fn_006a0920+0
+call 0x491448 -> 004904d0 ??0?$XItem@MVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@M@Reflection@RBX@@@@QAE@PBV?+
+call 0x49145c -> 00490ef0 ??$addItem@VVector3Item@@@CPropGrid@@QAEXPAVVector3Item@@@Z+0
+call 0x491648 -> 007813be _fn_006a0920+0
+call 0x491664 -> 007321a0 ??0EnumItem@@QAE@PBVEnumPropertyDescriptor@Reflection@RBX@@PAVCPropGrid@@@Z+0
+call 0x491678 -> 00490c10 ??$addItem@VEnumItem@@@CPropGrid@@QAEXPAVEnumItem@@@Z+0
+call 0x4915dc -> 007813be _fn_006a0920+0
+call 0x4915f8 -> 007320a0 ??0Vector3Item@@QAE@PBV?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@PAVCPropGr+
+call 0x49160c -> 00490ef0 ??$addItem@VVector3Item@@@CPropGrid@@QAEXPAVVector3Item@@@Z+0
+call 0x491764 -> 007ae9f8 ___RTDynamicCast+0
+call 0x4917d0 -> 007ae9f8 ___RTDynamicCast+0
+call 0x491834 -> eax
+call 0x49183f -> 007813be _fn_006a0920+0
+call 0x49185b -> 00490320 ??0?$XItem@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VCXTPPropertyGrid+
+call 0x49186f -> 00490d80 ??$addItem@VScriptItem@@@CPropGrid@@QAEXPAVScriptItem@@@Z+0
+call 0x491777 -> 007813be _fn_006a0920+0
+call 0x491793 -> 00732840 ??0TextureItem@@QAE@PBV?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX@@PAVCProp+
+call 0x4917a7 -> 00490ef0 ??$addItem@VVector3Item@@@CPropGrid@@QAEXPAVVector3Item@@@Z+0
+call 0x491504 -> 007813be _fn_006a0920+0
+call 0x491520 -> 00490780 ??0?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescriptor@VColor3@G3D+
+call 0x491534 -> 00490aa0 ??$addItem@VXBrickColorItem@@@CPropGrid@@QAEXPAVXBrickColorItem@@@Z+0
+exception c0000096 at 037aedf0 __tls_end+2c68def (tid 10916, main 10916)
+fault rva 000aedf0
+fault module  access 0 addr 00000000
+eax 05da3208 ecx 00000001 edx 0082726c esp 001ae3b8 ebp 00000000
+seh chain (teb32 3ed000):
+   rec 00000001 next 00000000 handler 00000000 __except_list+0
+  stack 007d3ff8 __ehhandler$??0Vector3ComponentItem@@QAE@PBV?$TypedPropertyDescriptor@VVector3@G3D@@@Refle+0
+  stack 004916d5 ?addProperty@CPropGrid@@UAEXPBVClassDescriptor@Reflection@RBX@@PBVPropertyDescriptor@34@@Z+375
+  stack 0048f950 ??_9CPropGrid@@$BBGI@AE+0
+  stack 007b71d8 __ehhandler$?addProperty@CPropGrid@@UAEXPBVClassDescriptor@Reflection@RBX@@PBVPropertyDesc+0
+  stack 0048f9e7 ??$for_each@V?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@P+27
+  stack 0048fb2e ?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z+11e
+  stack 0048f950 ??_9CPropGrid@@$BBGI@AE+0
+  stack 007ae901 __onexit+97
+  stack 0048fa10 ?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z+0
+  stack 007b7008 __ehhandler$?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z+0
+  stack 0048c4b1 ??$for_each@V?$_Vector_const_iterator@PBVItem@EnumDescriptor@Reflection@RBX@@V?$allocator@+21
+  stack 0048fac0 ?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z+b0
+  stack 0048fa10 ?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z+0
+  stack 006a09f7 ?ResetContent@CXTPPropertyGrid@@QAEXXZ+47
+  stack 007b7008 __ehhandler$?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z+0
+  stack 004910c5 ?OnUpdate@CPropGrid@@QAEJIJ@Z+65
+  stack 00491060 ?OnUpdate@CPropGrid@@QAEJIJ@Z+0
+  stack 0084c2d4 ??_7CXTPPropertyGridUpdateContext@@6B@+0
+  stack 00812204 ??_7?$CMap@IIHAAH@@6B@+0
+  stack 007b7147 __ehhandler$?OnUpdate@CPropGrid@@QAEJIJ@Z+0
+  stack 00812198 ??_7Item@CPropGrid@@6B@+3c
+  stack 00812178 ??_7Item@CPropGrid@@6B@+1c
+  stack 006f1cd1 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@PAUtagMSG@@@Z+11
+  stack 006f1e92 ?FilterToolTipMessage@CXTPToolTipContext@@QAEXPAVCWnd@@IIJ@Z+42
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 00451260 ?sync@?$indirect_streambuf@VWiniInetRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3+20
+  stack 0067b1ad ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+11d
+  stack 0067b090 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0067b090 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 004b0000 ?max_size@?$vector@VCluster@Clusterer@RenderBase@RBX@@V?$allocator@VCluster@Clusterer@Rend+10
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 0040fa2a __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+1a
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 008cc95c __CTA2?AVruntime_error@std@@+288
+  stack 008cc93c __CTA2?AVruntime_error@std@@+268
+  stack 0040fa10 __catch$?OnFileNew@CIDEDocManager@@UAEXXZ$0+0
+  stack 008cc95c __CTA2?AVruntime_error@std@@+288
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 008cb4a0 __CT??_R0?AVexception@std@@@8??0exception@std@@QAE@ABV01@@Z12+0
+  stack 008cb4a0 __CT??_R0?AVexception@std@@@8??0exception@std@@QAE@ABV01@@Z12+0
+  stack 008cc93c __CTA2?AVruntime_error@std@@+268
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 008cc970 __CTA2?AVruntime_error@std@@+29c
+  stack 007b0c70 __ehhandler$?OnFileNew@CIDEDocManager@@UAEXXZ+0
+Closed 2 Internet Explorer process(es)

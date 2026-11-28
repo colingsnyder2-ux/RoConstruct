@@ -1,0 +1,1223 @@
+
+============================== 21:11:02 api:claude-sonnet-5-5
+
+============================== 21:11:02 api:claude-sonnet-5-5
+
+============================== 21:11:02 api:claude-sonnet-5-5
+
+============================== 21:11:02 api:claude-sonnet-5-5
+
+============================== 21:11:02 api:claude-opus-5-5
+
+============================== 21:20:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *classDesc,
+                                       void *type, void *name,
+                                       unsigned long attributes,
+                                       unsigned long flags);
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) ::operator delete(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: returns an Owner through a hidden pointer, Triples by value (cdecl)
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    // INFERRED: call_once(initFn, flag) with global addresses from the disassembly
+    fn_00557330(reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+                reinterpret_cast<long *>(0x00976644));
+    return fn_0059c780();
+}
+
+// INFERRED: this is a constructor body (S::S) expressed as a fastcall function
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes, Triple first,
+                                     Triple second, unsigned long flags)
+{
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = reinterpret_cast<void *>(0x008330cc);
+    {
+        Owner tmp = fn_0059a820(first, second);
+        self->property.p = tmp.release();
+    }
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```
+============================== 21:20:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *classDesc,
+                                       void *type, void *name,
+                                       unsigned long attributes,
+                                       unsigned long flags);
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) ::operator delete(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: returns an Owner through a hidden pointer, Triples by value (cdecl)
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    // INFERRED: call_once(initFn, flag) with global addresses from the disassembly
+    fn_00557330(reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+                reinterpret_cast<long *>(0x00976644));
+    return fn_0059c780();
+}
+
+// INFERRED: constructor body (S::S) expressed as a fastcall function; the two
+// Triples are passed as six separate dwords (9 stack dwords in total)
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     unsigned long a0, unsigned long a1,
+                                     unsigned long a2, unsigned long b0,
+                                     unsigned long b1, unsigned long b2,
+                                     unsigned long flags)
+{
+    Triple first = { a0, a1, a2 };
+    Triple second = { b0, b1, b2 };
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = reinterpret_cast<void *>(0x008330cc);
+    {
+        Owner tmp = fn_0059a820(first, second);
+        self->property.p = tmp.release();
+    }
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```
+============================== 21:20:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *classDesc,
+                                       void *type, void *name,
+                                       unsigned long attributes,
+                                       unsigned long flags);
+
+// INFERRED: unknown globals referenced by the original code
+extern "C" void __cdecl fn_0059c7e0();   // call_once init routine
+extern "C" long g_00976644;              // call_once flag
+extern "C" char g_008330cc[];            // vtable for this class
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) ::operator delete(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: returns an Owner through a hidden pointer, Triples by value (cdecl)
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    fn_00557330(fn_0059c7e0, &g_00976644);
+    return fn_0059c780();
+}
+
+// INFERRED: constructor body (S::S) expressed as a fastcall function; the two
+// Triples are passed as six separate dwords (9 stack dwords in total)
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     unsigned long a0, unsigned long a1,
+                                     unsigned long a2, unsigned long b0,
+                                     unsigned long b1, unsigned long b2,
+                                     unsigned long flags)
+{
+    Triple first = { a0, a1, a2 };
+    Triple second = { b0, b1, b2 };
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = g_008330cc;
+    {
+        Owner tmp = fn_0059a820(first, second);
+        self->property.p = tmp.release();
+    }
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```
+============================== 21:21:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void __cdecl fn_006a067a(void *);
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *classDesc,
+                                       void *type, void *name,
+                                       unsigned long attributes,
+                                       unsigned long flags);
+
+// INFERRED: file-local placement new without a throw() spec, so no null check is emitted
+inline void *operator new(unsigned int, void *p) { return p; }
+
+struct Owner {
+    void *p;
+    explicit Owner(void *value);
+    Owner(Owner &other);
+    ~Owner();
+    void *release();
+};
+
+__forceinline Owner::Owner(void *value) : p(value)
+{
+}
+
+__forceinline Owner::Owner(Owner &other) : p(other.release())
+{
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+__forceinline void *Owner::release()
+{
+    void *value = p;
+    p = 0;
+    return value;
+}
+
+// INFERRED: returns an Owner through a hidden pointer, Triples by value (cdecl)
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct Base {
+    void *vtable;
+    char padding[20];
+
+    Base(void *, void *, unsigned long, unsigned long);
+    void initialize(void *, void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline void Base::initialize(void *baseDesc, void *value, void *name,
+                                    unsigned long attributes, unsigned long flags)
+{
+    fn_0056c650(this, 0, baseDesc, value, name, attributes, flags);
+}
+
+__forceinline Base::Base(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+{
+    void *baseDescriptor = fn_0059c7f0();
+    initialize(baseDescriptor, value, name, attributes, flags);
+}
+
+struct DescriptorBase : Base {
+    void *descriptor;
+    DescriptorBase(void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline DescriptorBase::DescriptorBase(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+    : Base(value, name, attributes, flags),
+      descriptor(value)
+{
+}
+
+__forceinline void *registered_descriptor()
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+        reinterpret_cast<void *>(0x00976644));
+    return fn_0059c780();
+}
+
+struct S : DescriptorBase {
+    Owner property;
+    void *classDescriptor;
+
+    S(void *, unsigned long, Triple, Triple, unsigned long);
+};
+
+__forceinline S::S(void *name, unsigned long attributes, Triple first, Triple second,
+                   unsigned long flags)
+    : DescriptorBase(registered_descriptor(), name, attributes, flags),
+      property((vtable = reinterpret_cast<void *>(0x008330cc),
+                fn_0059a820(first, second).release())),
+      classDescriptor(registered_descriptor())
+{
+}
+
+// INFERRED: the original is a constructor; expressed as a fastcall function
+// (Triples occupy the same stack dwords as the six separate arguments).
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     Triple first, Triple second,
+                                     unsigned long flags)
+{
+    new (self) S(name, attributes, first, second, flags);
+    return self;
+}
+```
+============================== 21:21:53 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void __cdecl fn_006a067a(void *);
+extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *classDesc,
+                                       void *type, void *name,
+                                       unsigned long attributes,
+                                       unsigned long flags);
+
+// INFERRED: file-local placement new without a throw() spec, so no null check is emitted
+inline void *operator new(unsigned int, void *p) { return p; }
+
+struct Owner {
+    void *p;
+    explicit Owner(void *value);
+    Owner(Owner &other);
+    ~Owner();
+    void *release();
+};
+
+__forceinline Owner::Owner(void *value) : p(value)
+{
+}
+
+__forceinline Owner::Owner(Owner &other) : p(other.release())
+{
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+__forceinline void *Owner::release()
+{
+    void *value = p;
+    p = 0;
+    return value;
+}
+
+// INFERRED: returns an Owner through a hidden pointer, Triples by value; the
+// caller cleans 0x1c bytes (cdecl), as in the verified analog.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct Base {
+    void *vtable;
+    char padding[20];
+
+    Base(void *, void *, unsigned long, unsigned long);
+    void initialize(void *, void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline void Base::initialize(void *baseDesc, void *value, void *name,
+                                    unsigned long attributes, unsigned long flags)
+{
+    fn_0056c650(this, 0, baseDesc, value, name, attributes, flags);
+}
+
+__forceinline Base::Base(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+{
+    void *baseDescriptor = fn_0059c7f0();
+    initialize(baseDescriptor, value, name, attributes, flags);
+}
+
+struct DescriptorBase : Base {
+    void *descriptor;
+    DescriptorBase(void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline DescriptorBase::DescriptorBase(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+    : Base(value, name, attributes, flags),
+      descriptor(value)
+{
+}
+
+__forceinline void *registered_descriptor()
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+        reinterpret_cast<void *>(0x00976644));
+    return fn_0059c780();
+}
+
+struct S : DescriptorBase {
+    Owner property;
+    void *classDescriptor;
+
+    S(void *, unsigned long, Triple, Triple, unsigned long);
+};
+
+__forceinline S::S(void *name, unsigned long attributes, Triple first, Triple second,
+                   unsigned long flags)
+    : DescriptorBase(registered_descriptor(), name, attributes, flags),
+      property((vtable = reinterpret_cast<void *>(0x008330cc),
+                fn_0059a820(first, second).release())),
+      classDescriptor(registered_descriptor())
+{
+}
+
+// INFERRED: the original is a constructor; expressed as a fastcall function
+// with the nine stack dwords spelled out (two Triples split into fields).
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     unsigned long f0, unsigned long f1,
+                                     unsigned long f2,
+                                     unsigned long s0, unsigned long s1,
+                                     unsigned long s2,
+                                     unsigned long flags)
+{
+    Triple first;
+    first.x = f0;
+    first.y = f1;
+    first.z = f2;
+    Triple second;
+    second.x = s0;
+    second.y = s1;
+    second.z = s2;
+    new (self) S(name, attributes, first, second, flags);
+    return self;
+}
+```
+============================== 21:56:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void __cdecl fn_006a067a(void *);
+
+struct Owner {
+    void *p;
+    explicit Owner(void *);
+    Owner(Owner &);
+    ~Owner();
+    void *release();
+};
+
+__forceinline Owner::Owner(void *value) : p(value)
+{
+}
+
+__forceinline Owner::Owner(Owner &other) : p(other.release())
+{
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+__forceinline void *Owner::release()
+{
+    void *value = p;
+    p = 0;
+    return value;
+}
+
+// INFERRED: the callee takes two Triples by value (cdecl) and returns an Owner via a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+// INFERRED: PropertyDescriptor constructor (thiscall, 5 stack args).
+extern "C" void __fastcall fn_0056c650(void *self, unsigned unusedEdx, void *a, void *b, void *c,
+                                       unsigned long d, unsigned long e);
+
+struct Base {
+    void *vtable;
+    char padding[20];
+
+    Base(void *, void *, unsigned long, unsigned long);
+    void initialize(void *, void *, void *, unsigned long, unsigned long);
+    ~Base();
+};
+
+__forceinline void Base::initialize(void *a, void *b, void *c, unsigned long d, unsigned long e)
+{
+    // INFERRED: edx already holds the attributes value at the call; passed as the dummy edx
+    fn_0056c650(this, d, a, b, c, d, e);
+}
+
+__forceinline Base::Base(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+{
+    void *baseDescriptor = fn_0059c780();
+    initialize(baseDescriptor, value, name, attributes, flags);
+}
+
+struct DescriptorBase : Base {
+    void *descriptor;
+    DescriptorBase(void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline DescriptorBase::DescriptorBase(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+    : Base(value, name, attributes, flags),
+      descriptor(value)
+{
+}
+
+__forceinline void *registered_descriptor()
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+        reinterpret_cast<void *>(0x00976644));
+    return fn_0059c7f0();
+}
+
+struct S : DescriptorBase {
+    Owner property;
+    void *classDescriptor;
+
+    S(void *, unsigned long, Triple, Triple, unsigned long);
+};
+
+__forceinline S::S(void *name, unsigned long attributes, Triple first, Triple second,
+     unsigned long flags)
+    : DescriptorBase(registered_descriptor(), name, attributes, flags),
+      property((vtable = reinterpret_cast<void *>(0x008330cc),
+                fn_0059a820(first, second).release())),
+      classDescriptor(registered_descriptor())
+{
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name, unsigned long attributes,
+                                     Triple first, Triple second, unsigned long flags)
+{
+    return new (self) S(name, attributes, first, second, flags);
+}
+```
+============================== 21:56:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void __cdecl fn_006a067a(void *);
+
+struct Owner {
+    void *p;
+    explicit Owner(void *);
+    Owner(Owner &);
+    ~Owner();
+    void *release();
+};
+
+__forceinline Owner::Owner(void *value) : p(value)
+{
+}
+
+__forceinline Owner::Owner(Owner &other) : p(other.release())
+{
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+__forceinline void *Owner::release()
+{
+    void *value = p;
+    p = 0;
+    return value;
+}
+
+// INFERRED: the callee takes two Triples by value (cdecl) and returns an Owner via a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+// INFERRED: PropertyDescriptor constructor (thiscall, 5 stack args).
+extern "C" void __fastcall fn_0056c650(void *self, unsigned unusedEdx, void *a, void *b, void *c,
+                                       unsigned long d, unsigned long e);
+
+struct Base {
+    void *vtable;
+    char padding[20];
+
+    Base(void *, void *, unsigned long, unsigned long);
+    void initialize(void *, void *, void *, unsigned long, unsigned long);
+    ~Base();
+};
+
+__forceinline void Base::initialize(void *a, void *b, void *c, unsigned long d, unsigned long e)
+{
+    // INFERRED: edx already holds the attributes value at the call; passed as the dummy edx
+    fn_0056c650(this, d, a, b, c, d, e);
+}
+
+__forceinline Base::Base(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+{
+    void *baseDescriptor = fn_0059c780();
+    initialize(baseDescriptor, value, name, attributes, flags);
+}
+
+struct DescriptorBase : Base {
+    void *descriptor;
+    DescriptorBase(void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline DescriptorBase::DescriptorBase(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+    : Base(value, name, attributes, flags),
+      descriptor(value)
+{
+}
+
+__forceinline void *registered_descriptor()
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+        reinterpret_cast<void *>(0x00976644));
+    return fn_0059c7f0();
+}
+
+struct S : DescriptorBase {
+    Owner property;
+    void *classDescriptor;
+
+    S(void *, unsigned long, Triple, Triple, unsigned long);
+};
+
+__forceinline S::S(void *name, unsigned long attributes, Triple first, Triple second,
+     unsigned long flags)
+    : DescriptorBase(registered_descriptor(), name, attributes, flags),
+      property((vtable = reinterpret_cast<void *>(0x008330cc),
+                fn_0059a820(first, second).release())),
+      classDescriptor(registered_descriptor())
+{
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name, unsigned long attributes,
+                                     unsigned long a3, unsigned long a4, unsigned long a5,
+                                     unsigned long a6, unsigned long a7, unsigned long a8,
+                                     unsigned long flags)
+{
+    Triple first = { a3, a4, a5 };
+    Triple second = { a6, a7, a8 };
+    return new (self) S(name, attributes, first, second, flags);
+}
+```
+============================== 21:57:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void __cdecl fn_006a067a(void *);
+extern "C" void __cdecl fn_0059c7e0();
+extern "C" long g_00976644;
+extern "C" char g_008330cc[];
+
+struct Owner {
+    void *p;
+    explicit Owner(void *);
+    Owner(Owner &);
+    ~Owner();
+    void *release();
+};
+
+__forceinline Owner::Owner(void *value) : p(value)
+{
+}
+
+__forceinline Owner::Owner(Owner &other) : p(other.release())
+{
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+__forceinline void *Owner::release()
+{
+    void *value = p;
+    p = 0;
+    return value;
+}
+
+// INFERRED: the callee takes two Triples by value (cdecl) and returns an Owner via a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+// INFERRED: PropertyDescriptor constructor (thiscall, 5 stack args).
+extern "C" void __fastcall fn_0056c650(void *self, unsigned unusedEdx, void *a, void *b, void *c,
+                                       unsigned long d, unsigned long e);
+
+struct Base {
+    void *vtable;
+    char padding[20];
+
+    Base(void *, void *, unsigned long, unsigned long);
+    void initialize(void *, void *, void *, unsigned long, unsigned long);
+    ~Base();
+};
+
+__forceinline void Base::initialize(void *a, void *b, void *c, unsigned long d, unsigned long e)
+{
+    // INFERRED: edx already holds the attributes value at the call; passed as the dummy edx
+    fn_0056c650(this, d, a, b, c, d, e);
+}
+
+__forceinline Base::Base(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+{
+    void *baseDescriptor = fn_0059c780();
+    initialize(baseDescriptor, value, name, attributes, flags);
+}
+
+struct DescriptorBase : Base {
+    void *descriptor;
+    DescriptorBase(void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline DescriptorBase::DescriptorBase(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+    : Base(value, name, attributes, flags),
+      descriptor(value)
+{
+}
+
+__forceinline void *registered_descriptor()
+{
+    fn_00557330(fn_0059c7e0, &g_00976644);
+    return fn_0059c7f0();
+}
+
+struct S : DescriptorBase {
+    Owner property;
+    void *classDescriptor;
+
+    S(void *, unsigned long, Triple, Triple, unsigned long);
+};
+
+__forceinline S::S(void *name, unsigned long attributes, Triple first, Triple second,
+     unsigned long flags)
+    : DescriptorBase(registered_descriptor(), name, attributes, flags),
+      property((vtable = static_cast<void *>(g_008330cc),
+                fn_0059a820(first, second).release())),
+      classDescriptor(registered_descriptor())
+{
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name, unsigned long attributes,
+                                     unsigned long a3, unsigned long a4, unsigned long a5,
+                                     unsigned long a6, unsigned long a7, unsigned long a8,
+                                     unsigned long flags)
+{
+    Triple first = { a3, a4, a5 };
+    Triple second = { a6, a7, a8 };
+    return new (self) S(name, attributes, first, second, flags);
+}
+```
+============================== 21:57:32 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+// boost::call_once(void (*)(), long&)
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);
+// INFERRED: the once-initializer function passed to call_once
+extern "C" void __cdecl fn_0059c7e0();
+// INFERRED: the once_flag used by call_once
+extern "C" long g_00976644;
+// INFERRED: vtable of the property descriptor class
+extern "C" void *g_008330cc[];
+
+extern "C" void *__cdecl fn_0059c7f0();
+extern "C" void *__cdecl fn_0059c780();
+extern "C" void __cdecl fn_006a067a(void *);
+
+struct Owner {
+    void *p;
+    explicit Owner(void *);
+    Owner(Owner &);
+    ~Owner();
+    void *release();
+};
+
+__forceinline Owner::Owner(void *value) : p(value)
+{
+}
+
+__forceinline Owner::Owner(Owner &other) : p(other.release())
+{
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+__forceinline void *Owner::release()
+{
+    void *value = p;
+    p = 0;
+    return value;
+}
+
+// INFERRED: the callee takes two Triples by value and returns an Owner via a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+// INFERRED: PropertyDescriptor constructor (thiscall, 5 stack args).
+extern "C" void __fastcall fn_0056c650(void *self, unsigned unusedEdx, void *a, void *b, void *c,
+                                       unsigned long d, unsigned long e);
+
+struct Base {
+    void *vtable;
+    char padding[20];
+
+    Base(void *, void *, unsigned long, unsigned long);
+    void initialize(void *, void *, void *, unsigned long, unsigned long);
+    ~Base();
+};
+
+__forceinline void Base::initialize(void *a, void *b, void *c, unsigned long d, unsigned long e)
+{
+    // INFERRED: edx already holds the attributes value at the call; passed as the dummy edx
+    fn_0056c650(this, d, a, b, c, d, e);
+}
+
+__forceinline Base::Base(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+{
+    void *baseDescriptor = fn_0059c780();
+    initialize(baseDescriptor, value, name, attributes, flags);
+}
+
+struct DescriptorBase : Base {
+    void *descriptor;
+    DescriptorBase(void *, void *, unsigned long, unsigned long);
+};
+
+__forceinline DescriptorBase::DescriptorBase(
+    void *value, void *name, unsigned long attributes, unsigned long flags)
+    : Base(value, name, attributes, flags),
+      descriptor(value)
+{
+}
+
+__forceinline void *registered_descriptor()
+{
+    fn_00557330(fn_0059c7e0, &g_00976644);
+    return fn_0059c7f0();
+}
+
+struct S : DescriptorBase {
+    Owner property;
+    void *classDescriptor;
+
+    S(void *, unsigned long, Triple, Triple, unsigned long);
+};
+
+__forceinline S::S(void *name, unsigned long attributes, Triple first, Triple second,
+     unsigned long flags)
+    : DescriptorBase(registered_descriptor(), name, attributes, flags),
+      property((vtable = static_cast<void *>(g_008330cc),
+                fn_0059a820(first, second).release())),
+      classDescriptor(registered_descriptor())
+{
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name, unsigned long attributes,
+                                     unsigned long a3, unsigned long a4, unsigned long a5,
+                                     unsigned long a6, unsigned long a7, unsigned long a8,
+                                     unsigned long flags)
+{
+    Triple first = { a3, a4, a5 };
+    Triple second = { a6, a7, a8 };
+    return new (self) S(name, attributes, first, second, flags);
+}
+```
+============================== 22:16:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: every callee is declared as extern "C" fn_<addr> following the analog's roles.
+// INFERRED: the target is a constructor-like function taking 9 dwords: name, attributes,
+//           two 3-dword Triples and flags. Its constructor body is written out inline.
+// INFERRED: fn_0059a820 is declared cdecl, not the suggested fastcall. The disassembly shows
+//           the caller cleaning up 0x1c bytes after the call and no real ecx argument.
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);   // boost::call_once
+extern "C" void *__cdecl fn_0059c780();                            // descriptor getter
+extern "C" void *__cdecl fn_0059c7f0();                            // base descriptor getter
+extern "C" void __cdecl fn_006a067a(void *);                       // operator delete
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) fn_006a067a(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: make_property returns Owner through a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S;
+
+extern "C" void __fastcall fn_0056c650(S *self, int unusedEdx, void *baseDesc, void *value,
+                                       void *name, unsigned long attributes,
+                                       unsigned long flags);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    fn_00557330(reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+                reinterpret_cast<void *>(0x00976644));
+    return fn_0059c780();
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes, Triple first,
+                                     Triple second, unsigned long flags)
+{
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = reinterpret_cast<void *>(0x008330cc);
+    self->property.p = fn_0059a820(first, second).release();
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```
+============================== 22:17:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: every callee is declared as extern "C" fn_<addr> following the analog's roles.
+// INFERRED: the target is a constructor-like function taking 9 dwords: name, attributes,
+//           two 3-dword Triples and flags. Its constructor body is written out inline.
+// INFERRED: fn_0059a820 is declared cdecl with a hidden return pointer, not the suggested
+//           fastcall. The disassembly shows the caller cleaning up 0x1c bytes after the call
+//           and no real ecx argument.
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);   // boost::call_once
+extern "C" void *__cdecl fn_0059c780();                            // descriptor getter
+extern "C" void *__cdecl fn_0059c7f0();                            // base descriptor getter
+extern "C" void __cdecl fn_006a067a(void *);                       // operator delete
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) fn_006a067a(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: make_property returns Owner through a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S;
+
+extern "C" void __fastcall fn_0056c650(S *self, int unusedEdx, void *baseDesc, void *value,
+                                       void *name, unsigned long attributes,
+                                       unsigned long flags);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    fn_00557330(reinterpret_cast<void (__cdecl *)()>(0x0059c7e0),
+                reinterpret_cast<void *>(0x00976644));
+    return fn_0059c780();
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     unsigned long f0, unsigned long f1, unsigned long f2,
+                                     unsigned long s0, unsigned long s1, unsigned long s2,
+                                     unsigned long flags)
+{
+    Triple first;
+    first.x = f0; first.y = f1; first.z = f2;
+    Triple second;
+    second.x = s0; second.y = s1; second.z = s2;
+
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = reinterpret_cast<void *>(0x008330cc);
+    self->property.p = fn_0059a820(first, second).release();
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```
+============================== 22:17:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: every callee is declared as extern "C" fn_<addr> following the analog's roles.
+// INFERRED: the target is a constructor-like function taking 9 dwords: name, attributes,
+//           two 3-dword Triples and flags. Its constructor body is written out inline.
+// INFERRED: fn_0059a820 is declared cdecl with a hidden return pointer, not the suggested
+//           fastcall. The disassembly shows the caller cleaning up 0x1c bytes after the call
+//           and no real ecx argument.
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+// INFERRED: g_00976644 is the boost::once flag; g_008330cc is the vtable of the class.
+extern "C" long g_00976644;
+extern "C" void *g_008330cc[];
+
+extern "C" void __cdecl fn_0059c7e0();                              // once-init routine
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);    // boost::call_once
+extern "C" void *__cdecl fn_0059c780();                             // descriptor getter
+extern "C" void *__cdecl fn_0059c7f0();                             // base descriptor getter
+extern "C" void __cdecl fn_006a067a(void *);                        // operator delete
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) fn_006a067a(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: make_property returns Owner through a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S;
+
+extern "C" void __fastcall fn_0056c650(S *self, int unusedEdx, void *baseDesc, void *value,
+                                       void *name, unsigned long attributes,
+                                       unsigned long flags);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    fn_00557330(fn_0059c7e0, &g_00976644);
+    return fn_0059c780();
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     unsigned long f0, unsigned long f1, unsigned long f2,
+                                     unsigned long s0, unsigned long s1, unsigned long s2,
+                                     unsigned long flags)
+{
+    Triple first;
+    first.x = f0; first.y = f1; first.z = f2;
+    Triple second;
+    second.x = s0; second.y = s1; second.z = s2;
+
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = g_008330cc;
+    self->property.p = fn_0059a820(first, second).release();
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```
+============================== 22:17:37 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: every callee is declared as extern "C" fn_<addr>, following the roles in the analog.
+// INFERRED: the target is a constructor-like function taking 9 dwords: name, attributes,
+//           two 3-dword Triples and flags.
+// INFERRED: fn_0059a820 is declared cdecl with a hidden return pointer. The disassembly
+//           shows the caller cleaning up 0x1c bytes after the call and no real ecx argument.
+
+struct Triple {
+    unsigned long x, y, z;
+};
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);   // boost::call_once
+extern "C" void __cdecl fn_0059c7e0();                             // call_once init function
+extern "C" void *__cdecl fn_0059c780();                            // descriptor getter
+extern "C" void *__cdecl fn_0059c7f0();                            // base descriptor getter
+extern "C" void __cdecl fn_006a067a(void *);                       // operator delete
+
+// INFERRED: once_flag global used by call_once
+extern "C" long g_00976644;
+// INFERRED: vtable of the derived property descriptor class
+extern "C" void *g_008330cc[];
+
+struct Owner {
+    void *p;
+    explicit Owner(void *v) : p(v) {}
+    Owner(Owner &o) : p(o.release()) {}
+    ~Owner() { if (p) fn_006a067a(p); }
+    void *release() { void *v = p; p = 0; return v; }
+};
+
+// INFERRED: make_property returns Owner through a hidden pointer.
+extern "C" Owner __cdecl fn_0059a820(Triple, Triple);
+
+struct S;
+
+extern "C" void __fastcall fn_0056c650(S *self, int unusedEdx, void *baseDesc, void *value,
+                                       void *name, unsigned long attributes,
+                                       unsigned long flags);
+
+struct S {
+    void *vtable;
+    char padding[20];
+    void *descriptor;
+    Owner property;
+    void *classDescriptor;
+};
+
+static __forceinline void *registered_descriptor()
+{
+    fn_00557330(fn_0059c7e0, &g_00976644);
+    return fn_0059c780();
+}
+
+extern "C" S *__fastcall fn_0059d390(S *self, int unusedEdx, void *name,
+                                     unsigned long attributes,
+                                     unsigned long f0, unsigned long f1, unsigned long f2,
+                                     unsigned long s0, unsigned long s1, unsigned long s2,
+                                     unsigned long flags)
+{
+    Triple first;
+    first.x = f0; first.y = f1; first.z = f2;
+    Triple second;
+    second.x = s0; second.y = s1; second.z = s2;
+
+    void *value = registered_descriptor();
+    void *baseDescriptor = fn_0059c7f0();
+    fn_0056c650(self, 0, baseDescriptor, value, name, attributes, flags);
+    self->descriptor = value;
+    self->vtable = reinterpret_cast<void *>(g_008330cc);
+    self->property.p = fn_0059a820(first, second).release();
+    self->classDescriptor = registered_descriptor();
+    return self;
+}
+```

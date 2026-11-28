@@ -1,0 +1,31 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+#include <stdlib.h>
+
+// INFERRED: Placement allocation returns the supplied object address.
+__forceinline void* __cdecl operator new(size_t, void* address)
+{
+    return address;
+}
+
+#pragma optimize("g", off)
+
+struct HuffmanEncodingTreeNode;
+
+namespace DataStructures {
+template<class T>
+struct CircularLinkedList {
+    CircularLinkedList();
+};
+}
+
+extern "C" DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_00973928;
+extern "C" void __cdecl fn_007fc670();
+
+extern "C" void __cdecl fn_007f2700()
+{
+    new (&g_00973928) DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*>;
+    atexit(fn_007fc670);
+}
+```

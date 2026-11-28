@@ -1,0 +1,153 @@
+C++ throw #1; code addresses on stack:
+    00842c58 __TI2?AVruntime_error@std@@+0
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3d4c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c58 __TI2?AVruntime_error@std@@+0
+    0076006e __ehhandler$??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z+7
+    00640069 ?FloatPane@CXTPDockingPaneManager@@QAEPAVCXTPDockingPaneMiniWnd@@PAVCXTPDockingPaneBase@@V+69
+    00610069 ?CreateKeyboardTips@CXTPCommandBar@@UAEXXZ+169
+    0064005f ?FloatPane@CXTPDockingPaneManager@@QAEPAVCXTPDockingPaneMiniWnd@@PAVCXTPDockingPaneBase@@V+5f
+    00760065 __unwindfunclet$??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z$5+6
+    0057005c ??4RenderSystem@Ogre@@QAEAAV01@ABV01@@Z+c
+    004e0049 ?set@?$Table@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VArg@ArgList@Ve+199
+    004f0044 ??0GuiRoot@RBX@@QAE@XZ+54
+    00530057 ?lua_rawequal@@YAHPAUlua_State@@HH@Z+27
+C++ throw #2; code addresses on stack:
+    00842c58 __TI2?AVruntime_error@std@@+0
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3d4c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c58 __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    00842c58 __TI2?AVruntime_error@std@@+0
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3d4c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3003 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    00842c58 __TI2?AVruntime_error@std@@+0
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3d4c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c58 __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    00842c58 __TI2?AVruntime_error@std@@+0
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3d4c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c58 __TI2?AVruntime_error@std@@+0
+    004f3003 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x560c44']
+C++ throw #6; code addresses on stack:
+C++ throw #7; code addresses on stack:
+    00790053 ??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B?$Notifier@VIns+3
+    00740073 ?__AllocStdCallThunk_cmn@@YAPAXXZ+44
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+105
+    0052005c _skip_sep+13c
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+105
+    0074006f ?__AllocStdCallThunk_cmn@@YAPAXXZ+40
+    00540065 ?setarrayvector@@YAXPAUlua_State@@PAUTable@@H@Z+15
+    00780065 ??__F?creator@?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@+35
+    00490074 ??0?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescriptor@VColor3@G3D+4
+    0070006e ?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+23e
+    00740075 ?__AllocStdCallThunk_cmn@@YAPAXXZ+46
+    00740053 ?__AllocStdCallThunk_cmn@@YAPAXXZ+24
+    00740061 ?__AllocStdCallThunk_cmn@@YAPAXXZ+32
+    00520065 _skip_sep+145
+C++ throw #8; code addresses on stack:
+C++ throw #9; code addresses on stack:
+    00790053 ??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B?$Notifier@VIns+3
+    00740073 ?__AllocStdCallThunk_cmn@@YAPAXXZ+44
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+105
+    0052005c _skip_sep+13c
+    006d0065 ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z+105
+DEBUGSTR: 
+C++ throw #10; code addresses on stack:
+C++ throw #11; code addresses on stack:
+C++ throw #12; code addresses on stack:
+exception c000041d at 76c3d444 __tls_end+762ab443 (tid 37648, main 37648)
+fault rva 0016d444
+fault module \Device\HarddiskVolume3\Windows\SysWOW64\KernelBase.dll access 0 addr 00000000
+eax 0019d310 ecx 00000003 edx 00000000 esp 0019d310 ebp 0019d368
+seh chain (teb32 2ad000):
+   rec 0019d3e0 next 0019d450 handler 6d0bdbcd __tls_end+6c72bbcc
+   rec 0019d450 next 0019d574 handler 6d0ccf5e __tls_end+6c73af5d
+   rec 0019d574 next 0019f274 handler 772ea2b0 __tls_end+769582af
+   rec 0019f274 next 0019f318 handler 007637e7 __ehhandler$@fn_0045cbf0@16+0
+   rec 0019f318 next 0019f3bc handler 00763730 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+   rec 0019f3bc next 0019f464 handler 6c90b11a __tls_end+6bf79119
+   rec 0019f464 next 0019f4cc handler 6c90912d __tls_end+6bf7712c
+   rec 0019f4cc next 0019f5f0 handler 6c90b1c1 __tls_end+6bf791c0
+   rec 0019f5f0 next 0019f660 handler 7574cf10 __tls_end+74dbaf0f
+   rec 0019f660 next 0019f6c8 handler 7574cf10 __tls_end+74dbaf0f
+   rec 0019f6c8 next 0019fb98 handler 772aa660 __tls_end+7691865f
+   rec 0019fb98 next 0019fd2c handler 6c9018c2 __tls_end+6bf6f8c1
+   rec 0019fd2c next 0019fdb4 handler 6c90b11a __tls_end+6bf79119
+   rec 0019fdb4 next 0019fe1c handler 6c90912d __tls_end+6bf7712c
+   rec 0019fe1c next 0019ff40 handler 6c90b1c1 __tls_end+6bf791c0
+   rec 0019ff40 next 0019ffb0 handler 7574cf10 __tls_end+74dbaf0f
+   rec 0019ffb0 next 001a0018 handler 7574cf10 __tls_end+74dbaf0f
+   rec 001a0018 next 001a04e8 handler 772aa660 __tls_end+7691865f
+   rec 001a04e8 next 001a06cc handler 6c9018c2 __tls_end+6bf6f8c1
+   rec 001a06cc next 001a0754 handler 6c90b11a __tls_end+6bf79119
+   rec 001a0754 next 001a07bc handler 6c90912d __tls_end+6bf7712c
+   rec 001a07bc next 001a08e0 handler 6c90b1c1 __tls_end+6bf791c0
+   rec 001a08e0 next 001a0950 handler 7574cf10 __tls_end+74dbaf0f
+   rec 001a0950 next 001a09b8 handler 7574cf10 __tls_end+74dbaf0f
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 007125ab __catch$@fn_0045cbf0@16$0+eb
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 007124c0 __catch$@fn_0045cbf0@16$0+0
+  stack 007124c0 __catch$@fn_0045cbf0@16$0+0
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 007124c0 __catch$@fn_0045cbf0@16$0+0
+  stack 008732c0 __CT??_R0PAVCObject@@@84+dc20
+  stack 008732b0 __CT??_R0PAVCObject@@@84+dc10
+  stack 007124c0 __catch$@fn_0045cbf0@16$0+0
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 008419b8 __CT??_R0?AVexception@std@@@8??0exception@std@@QAE@ABV01@@Z12+0
+  stack 008419b8 __CT??_R0?AVexception@std@@@8??0exception@std@@QAE@ABV01@@Z12+0
+  stack 008732b0 __CT??_R0PAVCObject@@@84+dc10
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 008732d4 __CT??_R0PAVCObject@@@84+dc34
+  stack 007637e7 __ehhandler$@fn_0045cbf0@16+0
+  stack 007637e7 __ehhandler$@fn_0045cbf0@16+0
+  stack 00440000 ??0ICameraOwner@RBX@@QAE@XZ+10
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 00592cd6 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 00592cd6 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 00592d43 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 00842c58 __TI2?AVruntime_error@std@@+0
+  stack 00592cd6 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 00592cd6 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 00592cd6 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 0085eba0 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+4018
+  stack 0085eb00 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3f78
+  stack 00592cd6 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+0
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 0085eb00 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3f78
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 0085eb40 __CT??_R0?AVInvalidParametersException@Ogre@@@8??0InvalidParametersException@Ogre@@QAE@ABV+3fb8
+  stack 007535e8 __ehhandler$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_tra+0
+  stack 007535e8 __ehhandler$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_tra+0
+  stack 00690054 ?GetRowHeight@CXTPReportPaintManager@@UAEHPAVCDC@@PAVCXTPReportRow@@H@Z+1c4
+  stack 00440260 ?insertToTree@RootInstance@RBX@@AAEXABV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$al+20
+  stack 00736e00 ?RefreshMetrics@CXTPOffice2007Theme@@MAEXXZ+250
+  stack 006c04ce ?CalcDynamicLayout@CXTPTabToolBar@@MAE?AVCSize@@HK@Z+11e
+  stack 00592376 __catch$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@+40a
+  stack 0078b8fc ??_7runtime_error@std@@6B@+0
+  stack 007535e8 __ehhandler$?initialize@VisualEngine@Ogre@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_tra+0
+  stack 007123e2 @fn_0045cbf0@16+302
+  stack 006c04ce ?CalcDynamicLayout@CXTPTabToolBar@@MAE?AVCSize@@HK@Z+11e
+  stack 00761e08 __ehhandler$?singleton@?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3Q+0
+  stack 0078b8fc ??_7runtime_error@std@@6B@+0
+  stack 006c04ce ?CalcDynamicLayout@CXTPTabToolBar@@MAE?AVCSize@@HK@Z+11e

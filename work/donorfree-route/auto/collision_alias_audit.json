@@ -1,0 +1,380 @@
+{
+ "0049d630.obj": {
+  "?event_Chatted@Player@Network@RBX@@2V?$SignalDesc@VPlayer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A": [
+   "dat_0096fca0"
+  ]
+ },
+ "004ebcc0.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_009761d4"
+  ]
+ },
+ "00479900.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "004dbbe0.obj": {
+  "?event_LightingChanged@Lighting@RBX@@2V?$SignalDesc@VLighting@RBX@@$$A6AX_N@Z@Reflection@2@A": [
+   "dat_0097a88c"
+  ]
+ },
+ "004a1070.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_00970b88"
+  ]
+ },
+ "006726a0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0097dabc"
+  ]
+ },
+ "00672f50.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0097da5c"
+  ]
+ },
+ "005b1d70.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "00629ac0.obj": {
+  "?prop_MaxActivationDistance@ClickDetector@RBX@@2V?$BoundProp@M$00@Reflection@2@A": [
+   "dat_0097bf64"
+  ],
+  "?event_MouseClick@ClickDetector@RBX@@2V?$SignalDesc@VClickDetector@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_0097bf80"
+  ]
+ },
+ "00560590.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_009740f0"
+  ]
+ },
+ "005e2670.obj": {
+  "?event_LightingChanged@Lighting@RBX@@2V?$SignalDesc@VLighting@RBX@@$$A6AX_N@Z@Reflection@2@A": [
+   "dat_0097a88c"
+  ]
+ },
+ "0063aa10.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d45c"
+  ]
+ },
+ "0059d7f0.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "0061a090.obj": {
+  "?event_MouseClick@ClickDetector@RBX@@2V?$SignalDesc@VClickDetector@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_0097bf20"
+  ]
+ },
+ "0063ace0.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d29c"
+  ]
+ },
+ "004d9990.obj": {
+  "?event_LightingChanged@Lighting@RBX@@2V?$SignalDesc@VLighting@RBX@@$$A6AX_N@Z@Reflection@2@A": [
+   "dat_0097a88c"
+  ]
+ },
+ "005d37d0.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "0063afa0.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d24c"
+  ]
+ },
+ "0059e3a0.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_009761d4"
+  ]
+ },
+ "0063b0f0.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d2ec"
+  ]
+ },
+ "0066daf0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "005e2420.obj": {
+  "?event_LightingChanged@Lighting@RBX@@2V?$SignalDesc@VLighting@RBX@@$$A6AX_N@Z@Reflection@2@A": [
+   "dat_0097a88c"
+  ]
+ },
+ "00629d60.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0049ecf0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_00970b88"
+  ]
+ },
+ "0048b910.obj": {
+  "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A": [
+   "dat_0096fee4"
+  ]
+ },
+ "006675d0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "004782a0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00675360.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0097da5c"
+  ]
+ },
+ "004782d0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00614170.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00565360.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_009740f0"
+  ]
+ },
+ "005fec80.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "007b3120.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0062cf40.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "0062a030.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0063ae30.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d4c4"
+  ]
+ },
+ "0063e430.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00619970.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "00665880.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "007bb770.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00510b80.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00582f50.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "005a8720.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_00970b88"
+  ]
+ },
+ "0063d0d0.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "007b9450.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "004a0a70.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_00970b88"
+  ]
+ },
+ "004a4b30.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_00970b88"
+  ]
+ },
+ "00590c10.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0059b4f0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00610930.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0064dc90.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0063a920.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d330",
+   "dat_0097d364"
+  ]
+ },
+ "00494650.obj": {
+  "?event_Chatted@Player@Network@RBX@@2V?$SignalDesc@VPlayer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A": [
+   "dat_0096fc50"
+  ]
+ },
+ "00494830.obj": {
+  "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A": [
+   "dat_0096fc84"
+  ]
+ },
+ "00510a30.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00511510.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "00632fd0.obj": {
+  "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A": [
+   "dat_0097cae8"
+  ]
+ },
+ "0055c4c0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_009740f0"
+  ]
+ },
+ "0059aa40.obj": {
+  "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_00976164"
+  ]
+ },
+ "00638490.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0097d280"
+  ]
+ },
+ "007b4680.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0063ab30.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d218"
+  ]
+ },
+ "00629a70.obj": {
+  "?event_MouseClick@ClickDetector@RBX@@2V?$SignalDesc@VClickDetector@RBX@@$$A6AXXZ@Reflection@2@A": [
+   "dat_0097bf80"
+  ]
+ },
+ "0062e910.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "0063ab70.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d490"
+  ]
+ },
+ "005823f0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_0096effc",
+   "dat_0096f044"
+  ]
+ },
+ "005e2260.obj": {
+  "?event_LightingChanged@Lighting@RBX@@2V?$SignalDesc@VLighting@RBX@@$$A6AX_N@Z@Reflection@2@A": [
+   "dat_0097a88c"
+  ]
+ },
+ "0063aca0.obj": {
+  "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A": [
+   "dat_0097d428"
+  ]
+ },
+ "0055c3e0.obj": {
+  "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+   "dat_009740f0"
+  ]
+ },
+ "00566720.obj": {
+  "?prop_AutoColorCharacters@Team@RBX@@2V?$BoundProp@_N$00@Reflection@2@A": [
+   "dat_009748b0"
+  ]
+ }
+}

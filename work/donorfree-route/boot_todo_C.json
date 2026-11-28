@@ -1,0 +1,310 @@
+[
+{
+"addr": "00402000",
+"name": "func_00402000",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00402060",
+"name": "func_00402060",
+"size": 304,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00403a70",
+"name": "func_00403a70",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004055f0",
+"name": "func_004055f0",
+"size": 256,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044d050",
+"name": "func_0044d050",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044d4b0",
+"name": "func_0044d4b0",
+"size": 144,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044df60",
+"name": "?OffsetRect@CRect@@QAEXHH@Z",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00496170",
+"name": "func_00496170",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004d3f80",
+"name": "??0SimpleMutex@@QAE@XZ",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0055d950",
+"name": "func_0055d950",
+"size": 160,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00560590",
+"name": "func_00560590",
+"size": 400,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056ab90",
+"name": "func_0056ab90",
+"size": 208,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056be10",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00572230",
+"name": "func_00572230",
+"size": 416,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00596a50",
+"name": "func_00596a50",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f2515",
+"name": "func_005f2515",
+"size": 43,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f37d0",
+"name": "func_005f37d0",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f802f",
+"name": "func_005f802f",
+"size": 49,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a130a",
+"name": "?SetRegistryKey@CWinApp@@IAEXPBD@Z",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a170a",
+"name": "func_006a170a",
+"size": 165,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a1dd2",
+"name": "func_006a1dd2",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2001",
+"name": "func_006a2001",
+"size": 20,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a204c",
+"name": "func_006a204c",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a23de",
+"name": "func_006a23de",
+"size": 262,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2546",
+"name": "func_006a2546",
+"size": 10,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a30c0",
+"name": "func_006a30c0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ae000",
+"name": "func_006ae000",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b9a60",
+"name": "func_006b9a60",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b9b50",
+"name": "func_006b9b50",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc110",
+"name": "func_006bc110",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e34b0",
+"name": "func_006e34b0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e50b0",
+"name": "func_006e50b0",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e6010",
+"name": "func_006e6010",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006fd2e0",
+"name": "?PX_Short@@YAHPAVCXTPPropExchange@@PBDAAFF@Z",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006fd900",
+"name": "func_006fd900",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ff650",
+"name": "??4?$_com_ptr_t@V?$_com_IIID@U_Recordset@XTPADODB@@$1?_GUID_00000556_0000_0010_8000_00aa006d2ea4@@3U__s_GUID@@B@@@@QAEAAV0@ABV0@@Z",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0070dee0",
+"name": "func_0070dee0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00718010",
+"name": "func_00718010",
+"size": 123,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071c510",
+"name": "func_0071c510",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071f130",
+"name": "func_0071f130",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00754f10",
+"name": "func_00754f10",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00759030",
+"name": "func_00759030",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0077d6a0",
+"name": "func_0077d6a0",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007a5f56",
+"name": "func_007a5f56",
+"size": 181,
+"kind": "recover",
+"mentions": []
+}
+]

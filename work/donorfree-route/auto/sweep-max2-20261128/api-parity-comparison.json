@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "pass": 122,
+    "original_failed": 34,
+    "fail": 5
+  },
+  "sweep": {
+    "pass": 122,
+    "original_failed": 34,
+    "fail": 5
+  },
+  "max2": {
+    "pass": 122,
+    "original_failed": 34,
+    "fail": 5
+  },
+  "client_hashes": {
+    "baseline": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+    "sweep": "a68c187322bb31068f983acb6ea05695942bf87c4047e62a5a128a9113939abd",
+    "max2": "5cd29fe1632d3e32084876eaafcc4148f3366a8c4e6bd181742ead4a16dbe9cd"
+  }
+}

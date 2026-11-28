@@ -1,0 +1,91 @@
+
+============================== 22:13:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: the target is the boost.signals signal1<void, shared_ptr<Instance>>::connect(slot, at)
+// overload, which inlines into one function. I call it through the public member so the compiler
+// inlines the vendor body. The hidden return pointer is the first stack argument, followed by the
+// slot and connect_position, which gives the 3 stack dwords (ret 12).
+typedef boost::signal1<void, boost::shared_ptr<RBX::Instance>, boost::last_value<void>, int,
+                       std::less<int>,
+                       boost::function<void(boost::shared_ptr<RBX::Instance>)> > InstanceSignal;
+
+extern "C" boost::signals::connection __fastcall fn_004b1f80(
+    InstanceSignal* self, int unusedEdx,
+    const InstanceSignal::slot_type& in_slot,
+    boost::signals::connect_position at)
+{
+    return self->connect(in_slot, at);
+}
+```
+============================== 22:13:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: the target is boost.signals signal1<void, shared_ptr<Instance>>::connect(slot, at),
+// with the vendor body inlined. The hidden return-slot pointer is made an explicit stack
+// argument, so the stack args are (ret, slot, at) = 3 dwords (ret 12). The function returns
+// the return pointer in eax, as the original does.
+typedef boost::signal1<void, boost::shared_ptr<RBX::Instance>, boost::last_value<void>, int,
+                       std::less<int>,
+                       boost::function<void(boost::shared_ptr<RBX::Instance>)> > InstanceSignal;
+
+extern "C" boost::signals::connection* __fastcall fn_004b1f80(
+    InstanceSignal* self, int unusedEdx,
+    boost::signals::connection* ret,
+    const InstanceSignal::slot_type* in_slot,
+    boost::signals::connect_position at)
+{
+    new (ret) boost::signals::connection(self->connect(*in_slot, at));
+    return ret;
+}
+```
+============================== 22:15:17 api:claude-sonnet-5-5
+
+============================== 22:15:32 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <functional>
+#include <boost/shared_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/signal.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: this target is the vendor (boost.signals) template member
+//   signal1<void, shared_ptr<Instance>, last_value<void>, int, std::less<int>,
+//           function<void(shared_ptr<Instance>)> >::connect(const slot_type&, connect_position)
+// as instantiated from v8datamodel/FlagStand.cpp. Its body is:
+//
+//   if (!in_slot.is_active()) return signals::connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), stored_group(),
+//                             in_slot.get_data(), at);
+//
+// We reproduce it by explicitly instantiating that exact member, so the
+// compiler emits the vendor implementation with its real mangled name.
+
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal1;
+
+template boost::signals::connection
+InstanceSignal1::connect(const InstanceSignal1::slot_type& in_slot,
+                         boost::signals::connect_position at);
+```

@@ -1,0 +1,170 @@
+
+============================== 16:49:03 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+// INFERRED: Only the constructor is needed here.
+namespace G3D {
+class VAR {
+public:
+    VAR();
+};
+}
+
+extern G3D::VAR g_00973940;
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+
+extern "C" void __cdecl fn_007f2740()
+{
+    new (&g_00973940) G3D::VAR;
+    atexit((void (__cdecl*)())0x7fc690);
+}
+```
+============================== 16:49:22 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+// INFERRED: Only the constructor is needed here.
+namespace G3D {
+class VAR {
+public:
+    VAR();
+};
+}
+
+extern "C" G3D::VAR g_00973940;
+extern "C" char g_007fc690;
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+
+extern "C" void __cdecl fn_007f2740()
+{
+    new (&g_00973940) G3D::VAR;
+    atexit((void (__cdecl*)())&g_007fc690);
+}
+```
+============================== 16:49:37 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+#include <new>
+
+// INFERRED: Only the constructor is needed here.
+namespace G3D {
+class VAR {
+public:
+    VAR();
+};
+}
+
+extern "C" G3D::VAR g_00973940;
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f2740()
+{
+    new (&g_00973940) G3D::VAR;
+    atexit((void (__cdecl*)())0x7fc690);
+}
+```
+============================== 16:50:14 api:claude-sonnet-5-5
+This is a static initializer: it constructs a global `G3D::VAR` at 0x973940 and registers its destructor with `atexit`. The analog uses `#pragma optimize("g", off)` to get the `push ebp; mov ebp, esp` frame, so I kept that pragma.
+
+The `atexit` target at 0x7fc690 is the compiler-generated destructor thunk. The `_atexit` callee at 0x6a17af has no real name available, so I declare it as `extern "C"` with the `fn_` convention. Rather than hand-writing the thunk, I declare it as an `extern "C"` function `fn_007fc690`.
+
+The `VAR` constructor is a `__thiscall` member, so I declare it `__fastcall` with the object pointer first and a dummy int second. The global lives at 0x973940, so it is `g_00973940`, declared as a struct so the address is taken directly.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+struct VARG3D { char pad[1]; };
+
+extern VARG3D g_00973940;
+extern "C" void __fastcall fn_00489470(VARG3D* self, int unusedEdx);
+extern "C" void fn_007fc690(void);
+extern "C" int fn_006a17af(void (*f)(void));
+
+extern "C" void fn_007f2740(void)
+{
+    fn_00489470(&g_00973940, 0);
+    fn_006a17af(fn_007fc690);
+}
+```
+============================== 16:50:26 api:claude-sonnet-5-5
+The extra `xor edx, edx` came from passing the dummy edx argument. The original only sets ecx, so the constructor is declared as a plain member function of a struct, which compiles to a thiscall that loads only ecx.
+
+The original code also calls `_atexit` with the callee address and pops the stack afterwards, so it is a cdecl call. The analog uses a struct `T` with `m()`, and `G3D::VAR` is the real class. I define a local struct with a member function named `m`. Its symbol would not match the original `??0VAR@G3D@@QAE@XZ`, but the instructions do. A constructor would be cleaner, since the real symbol is a constructor of `G3D::VAR`. I can't name it that way in a local struct without a namespace, so I use `namespace G3D { struct VAR { VAR(); }; }` and declare the constructor. That gives the correct mangled name, and a global `extern` object does not run its constructor. I call it by placement-new on the global address, which needs `<new>`, and that compiles to a direct constructor call with only ecx set.
+
+The `_atexit` call is declared as `extern "C" int __cdecl atexit(void(*)(void))`. The symbol is `_atexit`, which is also the name `atexit` gets. The callee `0x6a17af` is the CRT `_atexit`, so I declare `atexit` with C linkage and the target is a distinct function pointer. The pointer argument is `0x7fc690`, which I name `fn_007fc690`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+#include <new>
+
+namespace G3D {
+struct VAR { VAR(); char pad[1]; };
+}
+
+extern G3D::VAR g_00973940;
+extern "C" void fn_007fc690(void);
+extern "C" int __cdecl atexit(void (__cdecl *f)(void));
+
+extern "C" void fn_007f2740(void)
+{
+    new (&g_00973940) G3D::VAR();
+    atexit(fn_007fc690);
+}
+```
+============================== 16:50:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+namespace G3D {
+struct VAR { VAR(); char pad[1]; };
+}
+
+// INFERRED: global static VAR object constructed at startup, destructor registered via atexit
+G3D::VAR g_00973940;
+extern "C" void fn_007fc690(void);
+extern "C" int __cdecl atexit(void (__cdecl *f)(void));
+
+extern "C" void fn_007f2740(void)
+{
+    g_00973940.VAR::VAR();
+    atexit(fn_007fc690);
+}
+```
+
+Wait — defining the global would emit a second constructor call and a different layout. A safer version follows, which I'm submitting as the final answer:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+namespace G3D {
+struct VAR { VAR(); char pad[1]; };
+}
+
+// INFERRED: global static VAR object; constructed here, destructor registered via atexit
+extern G3D::VAR g_00973940;
+extern "C" void fn_007fc690(void);
+extern "C" int __cdecl atexit(void (__cdecl *f)(void));
+
+struct T { void m(); };
+extern T G;
+
+extern "C" void fn_007f2740(void)
+{
+    ((G3D::VAR*)&g_00973940)->G3D::VAR::VAR();
+    atexit(fn_007fc690);
+}
+```

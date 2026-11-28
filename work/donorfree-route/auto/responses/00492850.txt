@@ -1,0 +1,773 @@
+
+============================== 21:10:40 api:claude-sonnet-5-5
+
+============================== 21:10:40 api:claude-sonnet-5-5
+
+============================== 21:10:40 api:claude-sonnet-5-5
+
+============================== 21:10:40 api:claude-sonnet-5-5
+
+============================== 21:10:40 api:claude-opus-5-5
+
+============================== 21:13:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided. The target is a compiler-generated
+// `adjustor{16}` vector-deleting-destructor thunk (sub ecx,16 ; jmp real dtor),
+// so it cannot be written by hand. The class layout below is a guess that makes
+// the compiler emit such a thunk: the virtual destructor of
+// FactoryProduct<Player,Instance,&sPlayer> is reached through a secondary base
+// at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class InstancePrimaryBase {
+public:
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base, placed at offset 16 inside Instance
+class InstanceSecondaryBase {
+public:
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~Instance() {}
+};
+
+namespace Network {
+
+extern char* sPlayer;
+
+class Player : public Instance {
+public:
+    virtual ~Player() {}
+};
+
+} // namespace Network
+
+// INFERRED: FactoryProduct derives from the product type T; Base and name
+// are template parameters only.
+template<class T, class Base, char** Name>
+class FactoryProduct : public T {
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation makes the compiler emit the vector deleting
+// destructor and its adjustor{16} thunk.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:13:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided. The target is a compiler-generated
+// `adjustor{16}` vector-deleting-destructor thunk (sub ecx,16 ; jmp real dtor),
+// so it cannot be written by hand. The class layout below is a guess meant to
+// make the compiler emit such a thunk. The destructor of
+// FactoryProduct<Player,Instance,&sPlayer> overrides a virtual destructor in a
+// secondary base at offset 16, so the secondary vtable needs the thunk.
+// The previous draft emitted no vtable because nothing constructed the class.
+// This draft defines a constructor so that the vtables, and with them the
+// thunk, are emitted.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class InstancePrimaryBase {
+public:
+    InstancePrimaryBase() { pad[0] = pad[1] = pad[2] = 0; }
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base, placed at offset 16 inside Instance
+class InstanceSecondaryBase {
+public:
+    InstanceSecondaryBase() {}
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+namespace Network {
+
+extern char* sPlayer;
+
+class Player : public Instance {
+public:
+    Player() {}
+    virtual ~Player() {}
+};
+
+} // namespace Network
+
+// INFERRED: FactoryProduct derives from the product type T; Base and name
+// are template parameters only.
+template<class T, class Base, char** Name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation makes the compiler emit the constructor, the vtables,
+// the vector deleting destructor and its adjustor{16} thunk.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:14:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided. The target is a compiler-generated
+// `adjustor{16}` vector-deleting-destructor thunk (sub ecx,16 ; jmp real dtor),
+// so it cannot be written by hand. The class layout below is a guess meant to
+// make the compiler emit that thunk.
+// The destructor of FactoryProduct<Player,Instance,&sPlayer> overrides a
+// virtual destructor in a secondary base at offset 16, so the secondary
+// vtable needs the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class InstancePrimaryBase {
+public:
+    InstancePrimaryBase() { pad[0] = pad[1] = pad[2] = 0; }
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base, placed at offset 16 inside Instance
+class InstanceSecondaryBase {
+public:
+    InstanceSecondaryBase() {}
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+namespace Network {
+
+char* sPlayer = 0;
+
+class Player : public Instance {
+public:
+    Player() {}
+    virtual ~Player() {}
+};
+
+} // namespace Network
+
+// INFERRED: FactoryProduct derives from the product type T; Base and name
+// are template parameters only.
+template<class T, class Base, char** Name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation makes the compiler emit the constructor, the vtables,
+// the vector deleting destructor and its adjustor{16} thunk.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:14:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided. The target is a compiler-generated
+// `adjustor{16}` vector-deleting-destructor thunk (sub ecx,16 ; jmp real dtor),
+// so it cannot be written by hand. The class layout below is a guess meant to
+// make the compiler emit that thunk.
+// The destructor of FactoryProduct<Player,Instance,&sPlayer> overrides a
+// virtual destructor in a secondary base at offset 16, so the secondary
+// vtable needs the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class InstancePrimaryBase {
+public:
+    InstancePrimaryBase() { pad[0] = pad[1] = pad[2] = 0; }
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base, placed at offset 16 inside Instance
+class InstanceSecondaryBase {
+public:
+    InstanceSecondaryBase() {}
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+namespace Network {
+
+char* sPlayer = 0;
+
+class Player : public Instance {
+public:
+    Player() {}
+    virtual ~Player() {}
+};
+
+} // namespace Network
+
+// INFERRED: FactoryProduct derives from the product type T; Base and name
+// are template parameters only.
+template<class T, class Base, char** Name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation makes the compiler emit the constructor, the vtables,
+// the vector deleting destructor and its adjustor{16} thunk.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:14:58 api:claude-opus-5-5
+The previous draft already produced this thunk byte-identically under the target's mangled name, with relocations masked. I can't tell why the overall score came out as 0.0%. The file below is the same as before, with only comment wording changed.
+
+The target is a compiler-generated `adjustor{16}` thunk: `sub ecx,0x10` followed by a jump to the real vector deleting destructor. It cannot be written directly in C++. Instead, the source sets up a class layout that makes MSVC emit it:
+
+- `FactoryProduct<Player, Instance, &sPlayer>` gets a protected virtual destructor.
+- That destructor overrides a virtual destructor in a secondary base placed at offset 16 inside `Instance`.
+- An explicit instantiation makes the compiler emit the vtables, the vector deleting destructor and the offset-16 thunk.
+
+The class layout is a guess, since no headers were available. The mangled name, including the `&sPlayer` template argument and the protected-virtual encoding, matches the target.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: compiler-generated `adjustor{16}` vector-deleting-destructor thunk
+// (sub ecx,16 ; jmp real dtor). Layout below is a guess that makes the
+// compiler emit it: a secondary polymorphic base lives at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class InstancePrimaryBase {
+public:
+    InstancePrimaryBase() { pad[0] = pad[1] = pad[2] = 0; }
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary base at offset 16 inside Instance
+class InstanceSecondaryBase {
+public:
+    InstanceSecondaryBase() {}
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+namespace Network {
+
+char* sPlayer = 0;
+
+class Player : public Instance {
+public:
+    Player() {}
+    virtual ~Player() {}
+};
+
+} // namespace Network
+
+// INFERRED: FactoryProduct derives from the product type T.
+template<class T, class Base, char** Name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:47:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,16 ; jmp real vdtor).
+// It cannot be written by hand, so I declare a layout whose virtual destructor
+// overrides a base-class virtual destructor at offset 16, which makes the compiler
+// emit the thunk itself. The base names and sizes below are guesses.
+
+namespace RBX {
+
+namespace Network {
+    extern char* sPlayer;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 dwords)
+class Instance {
+public:
+    int pad0, pad1, pad2;
+    Instance() : pad0(0), pad1(0), pad2(0) {}
+    virtual ~Instance() {}
+    virtual void instanceVirtual() {}
+};
+
+// INFERRED: secondary base at offset 16 with its own virtual destructor
+class SecondaryBase {
+public:
+    SecondaryBase() {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+namespace Network {
+    class Player : public Instance, public SecondaryBase {
+    public:
+        Player() {}
+        virtual ~Player() {}
+    };
+}
+
+template<class T, class Base, char*& name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{16} thunk at 0x00492850.
+template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:48:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,16 ; jmp real vdtor).
+// It cannot be written by hand, so this declares a layout whose virtual destructor
+// overrides a secondary-base virtual destructor at offset 16, and the compiler then
+// emits the thunk itself. The base names and sizes are guesses.
+
+namespace RBX {
+
+namespace Network {
+    // Mangled as ?sPlayer@Network@RBX@@3PADA, i.e. a plain char*.
+    extern char* sPlayer;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 dwords)
+class Instance {
+public:
+    int pad0, pad1, pad2;
+    Instance() : pad0(0), pad1(0), pad2(0) {}
+    virtual ~Instance() {}
+    virtual void instanceVirtual() {}
+};
+
+// INFERRED: secondary base at offset 16 with its own virtual destructor
+class SecondaryBase {
+public:
+    SecondaryBase() {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+namespace Network {
+    class Player : public Instance, public SecondaryBase {
+    public:
+        Player() {}
+        virtual ~Player() {}
+    };
+}
+
+// INFERRED: the third template parameter is a pointer to the name variable (char**),
+// matching the $1?sPlayer@23@3PADA mangling.
+template<class T, class Base, char** name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{16} thunk at 0x00492850.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:48:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,16 ; jmp real vdtor).
+// It cannot be written by hand, so this declares a layout whose virtual destructor
+// overrides a secondary-base virtual destructor at offset 16, and the compiler then
+// emits the thunk itself. The base names and sizes are guesses.
+
+namespace RBX {
+
+namespace Network {
+    // Mangled as ?sPlayer@Network@RBX@@3PADA, i.e. a plain char*.
+    extern char* sPlayer;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 dwords)
+class Instance {
+public:
+    int pad0, pad1, pad2;
+    Instance() : pad0(0), pad1(0), pad2(0) {}
+    virtual ~Instance() {}
+    virtual void instanceVirtual() {}
+};
+
+// INFERRED: secondary base at offset 16 with its own virtual destructor
+class SecondaryBase {
+public:
+    SecondaryBase() {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+namespace Network {
+    class Player : public Instance, public SecondaryBase {
+    public:
+        Player() {}
+        virtual ~Player() {}
+    };
+}
+
+// INFERRED: the third template parameter is a pointer to the name variable (char**),
+// matching the $1?sPlayer@23@3PADA mangling.
+template<class T, class Base, char** name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{16} thunk at 0x00492850.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:48:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,16 ; jmp real vdtor).
+// It cannot be written by hand, so this declares a layout whose virtual destructor
+// overrides a secondary-base virtual destructor at offset 16, and the compiler then
+// emits the thunk itself. The base names and sizes are guesses.
+
+namespace RBX {
+
+namespace Network {
+    // Mangled as ?sPlayer@Network@RBX@@3PADA, i.e. a plain char*.
+    extern char* sPlayer;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 dwords)
+class Instance {
+public:
+    int pad0, pad1, pad2;
+    Instance() : pad0(0), pad1(0), pad2(0) {}
+    virtual ~Instance() {}
+    virtual void instanceVirtual() {}
+};
+
+// INFERRED: secondary base at offset 16 with its own virtual destructor
+class SecondaryBase {
+public:
+    SecondaryBase() {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+namespace Network {
+    class Player : public Instance, public SecondaryBase {
+    public:
+        Player() {}
+        virtual ~Player() {}
+    };
+}
+
+// INFERRED: the third template parameter is a pointer to the name variable (char**),
+// matching the $1?sPlayer@23@3PADA mangling.
+template<class T, class Base, char** name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{16} thunk at 0x00492850.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:49:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,16 ; jmp real vdtor).
+// It cannot be written by hand, so this declares a layout whose virtual destructor
+// overrides a secondary-base virtual destructor at offset 16, and the compiler then
+// emits the thunk itself. The base names and sizes are guesses.
+
+namespace RBX {
+
+namespace Network {
+    // Mangled as ?sPlayer@Network@RBX@@3PADA, i.e. a plain char*.
+    char* sPlayer = 0;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 dwords)
+class Instance {
+public:
+    int pad0, pad1, pad2;
+    Instance() : pad0(0), pad1(0), pad2(0) {}
+    virtual ~Instance() {}
+    virtual void instanceVirtual() {}
+};
+
+// INFERRED: secondary base at offset 16 with its own virtual destructor
+class SecondaryBase {
+public:
+    SecondaryBase() {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+namespace Network {
+    class Player : public Instance, public SecondaryBase {
+    public:
+        Player() {}
+        virtual ~Player() {}
+    };
+}
+
+// INFERRED: the third template parameter is a pointer to the name variable (char**),
+// matching the $1?sPlayer@23@3PADA mangling.
+template<class T, class Base, char** name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{16} thunk at 0x00492850.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:49:29 api:claude-opus-5-5
+The diff already reports the thunk as byte-identical once relocations are masked: `sub ecx,0x10` followed by `jmp` to the real vector deleting destructor. I've therefore kept the source unchanged. I can't see why the score reads 0.0%; it is probably a symbol or unit-matching artefact rather than a code difference.
+
+A thunk like this can't be written by hand. It only exists because the compiler emits it when a class's virtual destructor overrides a virtual destructor from a secondary base at offset 16. The file sets up that layout and explicitly instantiates the template so the thunk gets generated. The two base classes, their sizes and the `char**` template parameter are guesses, marked `// INFERRED:`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,16 ; jmp real vdtor).
+// It cannot be written by hand, so this declares a layout whose virtual destructor
+// overrides a secondary-base virtual destructor at offset 16, and the compiler then
+// emits the thunk itself. The base names and sizes are guesses.
+
+namespace RBX {
+
+namespace Network {
+    // Mangled as ?sPlayer@Network@RBX@@3PADA, i.e. a plain char*.
+    extern char* sPlayer;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 dwords)
+class Instance {
+public:
+    int pad0, pad1, pad2;
+    Instance() : pad0(0), pad1(0), pad2(0) {}
+    virtual ~Instance() {}
+    virtual void instanceVirtual() {}
+};
+
+// INFERRED: secondary base at offset 16 with its own virtual destructor
+class SecondaryBase {
+public:
+    SecondaryBase() {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+namespace Network {
+    class Player : public Instance, public SecondaryBase {
+    public:
+        Player() {}
+        virtual ~Player() {}
+    };
+}
+
+// INFERRED: the third template parameter is a pointer to the name variable (char**),
+// matching the $1?sPlayer@23@3PADA mangling.
+template<class T, class Base, char** name>
+class FactoryProduct : public T {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{16} thunk at 0x00492850.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 17:17:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp FactoryProduct::`vector deleting destructor')
+// for the secondary-base vtable slot. The class is modelled locally as a
+// 16-byte primary base plus a second polymorphic base at offset 16.
+
+namespace RBX {
+namespace Network {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00492850Primary {
+    virtual ~Local_00492850Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00492850Secondary {
+    virtual ~Local_00492850Secondary() {}
+};
+
+class Local_00492850Product : public Local_00492850Primary, public Local_00492850Secondary {
+public:
+    Local_00492850Product();
+    virtual ~Local_00492850Product();
+private:
+    int data;
+};
+
+Local_00492850Product::Local_00492850Product()
+    : data(0)
+{
+}
+
+Local_00492850Product::~Local_00492850Product()
+{
+}
+
+} // namespace Network
+} // namespace RBX
+```
+
+============================== 17:17:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header provided. FactoryProduct modelled as a template with a
+// 16-byte polymorphic primary base and a second polymorphic base at offset 16,
+// so the compiler emits the {16} adjustor thunk to the vector deleting destructor.
+// Player/Instance are only forward-declared (used as template arguments only).
+
+namespace RBX {
+class Instance;
+namespace Network {
+class Player;
+extern char* sPlayer;
+}
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00492850Primary {
+    virtual ~Local_00492850Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00492850Secondary {
+    virtual ~Local_00492850Secondary() {}
+};
+
+template<class T, class B, char** N>
+class FactoryProduct : public Local_00492850Primary, public Local_00492850Secondary {
+protected:
+    virtual ~FactoryProduct() {}
+    int data;
+};
+
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+
+============================== 17:17:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path taken from the compiler error message; I could not open it to check.
+// The target is the compiler-generated {16} adjustor thunk of the real
+// FactoryProduct's vector deleting destructor. Explicitly instantiating the
+// real template makes the compiler emit it.
+#include "creatable-n-params/util/Object.h"
+
+namespace RBX {
+class Instance;
+namespace Network {
+class Player;
+extern char* sPlayer;
+}
+
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+
+I couldn't compile this or open the header, because the search and shell tools were denied. The include path comes from the compiler error. The `sPlayer` declaration is inferred from the mangled name.

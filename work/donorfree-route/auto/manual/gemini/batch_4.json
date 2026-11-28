@@ -1,0 +1,101 @@
+[
+  {
+    "addr": "005d8170",
+    "status": "exact",
+    "baseline_score": 58.285714,
+    "best_score": 100.0,
+    "attempts": 6,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190856-18532c48\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "005d81d0",
+    "status": "exact",
+    "baseline_score": 25.609756,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190824-876c7519\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "005fdcf0",
+    "status": "exact",
+    "baseline_score": 52.694611,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190904-bdc3b22a\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "006188e0",
+    "status": "exact",
+    "baseline_score": 6.382979,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190913-c8271b38\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "005ee310",
+    "status": "exact",
+    "baseline_score": 0.0,
+    "best_score": 100.0,
+    "attempts": 5,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190005-7ed910e5\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00550f60",
+    "status": "blocked",
+    "baseline_score": 75.789474,
+    "best_score": 93.333333,
+    "attempts": 6,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190341-d25234c3\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": "Original is /Od __thiscall (1 stack arg); MSVC 2008 C3865 forbids __thiscall on free extern \"C\" fn, so __fastcall(self, unusedEdx, other) spills edx under /Od while /Og hoists mov ecx,[ebp-4] above push eax (93.33% vs 75.79% baseline)."
+  },
+  {
+    "addr": "005d5690",
+    "status": "exact",
+    "baseline_score": 36.190476,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185742-bc1c2346\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "007015c0",
+    "status": "exact",
+    "baseline_score": 28.571429,
+    "best_score": 100.0,
+    "attempts": 2,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191007-c31352d3\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00704da0",
+    "status": "exact",
+    "baseline_score": 36.363636,
+    "best_score": 100.0,
+    "attempts": 3,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191017-853d4250\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  }
+]

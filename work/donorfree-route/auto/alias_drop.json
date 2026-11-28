@@ -36,6 +36,8 @@
 "func_0049acd0=?getPlayerFromCharacter@Players@Network@RBX@@SAPAVPlayer@23@PAVInstance@3@@Z",
 "func_0049cb30=?chat@Players@Network@RBX@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
 "func_0049d480=?createLocalPlayer@Players@Network@RBX@@QAE?AV?$shared_ptr@VInstance@RBX@@@boost@@H@Z",
+"func_004a4d10=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
+"func_004a4d20=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
 "func_004a4dc0=?OnReceive@Server@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z",
 "func_004b6890=?serializeValue@Replicator@Network@RBX@@AAEXABVConstProperty@Reflection@3@_NAAVBitStream@RakNet@@@Z",
 "func_004b6ab0=?deserializeValue@Replicator@Network@RBX@@AAEXAAVBitStream@RakNet@@AAVProperty@Reflection@3@@Z",
@@ -63,8 +65,10 @@
 "func_0055d000=??0date@gregorian@boost@@QAE@Vgreg_year@12@Vgreg_month@12@Vgreg_day@12@@Z",
 "func_0055f940=?getLocalCachePath@RBX@@YA?AV?$CPathT@V?$CStringT@DV?$StrTraitATL@DV?$ChTraitsCRT@D@ATL@@@ATL@@@ATL@@@ATL@@_N@Z",
 "func_00565ac0=??0DebugSettings@RBX@@QAE@XZ",
+"func_00569060=??$create@VGlobalSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ",
 "func_00575630=??$doGetClassIndex@VLocalBackpack@RBX@@@ServiceProvider@RBX@@SAIXZ",
 "func_00578ef0=?clearContents@DataModel@RBX@@QAEXXZ",
+"func_00584b10=?getPrimaryPartInternal@ModelInstance@RBX@@QBEPAVPartInstance@2@XZ",
 "func_00584d80=?computeLocalGridExtents@ModelInstance@RBX@@ABE?AVExtents@2@XZ",
 "func_0058cab0=?skipWhitespace@TextXmlParser@@AAEXXZ",
 "func_0058f6c0=?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ",
@@ -162,9 +166,5 @@
 "func_007a9c90=?getVertex@Mesh@RenderBase@RBX@@QBEABVVector3@G3D@@H@Z",
 "func_007a9ce0=?getNormal@Mesh@RenderBase@RBX@@QBEABVVector3@G3D@@H@Z",
 "func_007b7bf0=??_GMaterial@Render@RBX@@UAEPAXI@Z",
-"func_007bb090=?findRayCapsuleIntersectionAux@G3D@@YAHABVVector3@1@0ABVCapsule@1@QAN@Z",
-"func_004a4d10=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
-"func_004a4d20=??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
-"func_00569060=??$create@VGlobalSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ",
-"func_00584b10=?getPrimaryPartInternal@ModelInstance@RBX@@QBEPAVPartInstance@2@XZ"
+"func_007bb090=?findRayCapsuleIntersectionAux@G3D@@YAHABVVector3@1@0ABVCapsule@1@QAN@Z"
 ]

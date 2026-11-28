@@ -1,0 +1,228 @@
+
+============================== 21:29:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage.h"
+
+namespace RBX
+{
+	// INFERRED: unit-local copy of the ClumpStage declaration (as in the sibling JointStage2008.cpp),
+	// because only the constructor 0x0064cfd0 is called here.
+	class ClumpStage : public IWorldStage
+	{
+	private:
+		std::set<Edge*> set10;
+
+	public:
+		ClumpStage(IStage* upstream, World* world); // 0064cfd0
+		~ClumpStage();
+
+		virtual StageType getStageType();
+		virtual void onEdgeAdded(Edge* e);
+		virtual void onEdgeRemoving(Edge* e);
+	};
+
+	// 00668470
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+============================== 21:31:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage.h"
+
+namespace RBX
+{
+	// INFERRED: unit-local copy of the ClumpStage declaration (as in the sibling JointStage2008.cpp),
+	// because only the constructor 0x0064cfd0 is called here. Same members and order as ClumpStage2008.h.
+	class ClumpStage : public IWorldStage
+	{
+	private:
+		std::set<Edge*> set10;
+
+	public:
+		ClumpStage(IStage* upstream, World* world); // 0064cfd0
+		~ClumpStage();
+
+		virtual StageType getStageType();
+		virtual void onEdgeAdded(Edge* e);
+		virtual void onEdgeRemoving(Edge* e);
+	};
+
+	// 00668470: new(0x30) ClumpStage(this, world) is the downstream, built before the IStage fields.
+	// The std::set (+0x10) and std::multimap (+0x30) members are then default-constructed.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+
+I could not make this version differ from the previous one. That draft's diff already reported IDENTICAL (relocs masked) against the original, yet it was scored 0.0%. I could not find the cause. My best guess is a scoring or linking quirk rather than a code difference, so I left the source unchanged apart from comments.
+
+I did not switch to the real `ClumpStage2008.h` or the `JointStage2008.h` header from the sibling file. Both risk header collisions or need a `/I` path that the required first line does not provide, and I could not test either here.
+============================== 21:33:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage.h"
+
+namespace RBX
+{
+	// INFERRED: unit-local copy of the ClumpStage declaration (as in the sibling JointStage2008.cpp),
+	// because only the constructor 0x0064cfd0 is called here. Same members and order as ClumpStage2008.h.
+	class ClumpStage : public IWorldStage
+	{
+	private:
+		std::set<Edge*> set10;
+
+	public:
+		ClumpStage(IStage* upstream, World* world); // 0064cfd0
+		~ClumpStage();
+
+		virtual StageType getStageType();
+		virtual void onEdgeAdded(Edge* e);
+		virtual void onEdgeRemoving(Edge* e);
+	};
+
+	// 00668470: new(0x30) ClumpStage(this, world) is the downstream, built before the IStage fields.
+	// The std::set (+0x10) and std::multimap (+0x30) members are then default-constructed.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+============================== 21:33:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage.h"
+
+// INFERRED: 0x006a0920 is the allocator the original calls (push 0x30; call; add esp,4), so it is
+// declared as a one-argument cdecl allocator instead of the six-argument form in the callee list.
+extern "C" void* fn_006a0920(unsigned int size);
+
+namespace RBX
+{
+	// INFERRED: unit-local copy of the ClumpStage declaration (as in the sibling JointStage2008.cpp),
+	// because only the constructor 0x0064cfd0 is called here. Same members and order as ClumpStage2008.h.
+	class ClumpStage : public IWorldStage
+	{
+	private:
+		std::set<Edge*> set10;
+
+	public:
+		ClumpStage(IStage* upstream, World* world); // 0064cfd0
+		~ClumpStage();
+
+		virtual StageType getStageType();
+		virtual void onEdgeAdded(Edge* e);
+		virtual void onEdgeRemoving(Edge* e);
+
+		// INFERRED: routes allocation through the original's allocator at 0x006a0920.
+		static void* operator new(size_t size)
+		{
+			return fn_006a0920((unsigned int)size);
+		}
+		static void operator delete(void* p)
+		{
+			::operator delete(p);
+		}
+	};
+
+	// 00668470: new(0x30) ClumpStage(this, world) is the downstream, built before the IStage fields.
+	// The std::set (+0x10) and std::multimap (+0x30) members are then default-constructed.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+============================== 21:34:48 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage.h"
+#include "v8world/ClumpStage2008.h"
+
+namespace RBX
+{
+	// 00668470: the downstream is new(0x30) ClumpStage(this, world) (0x0064cfd0), built before the
+	// IStage fields (upstream +0x4, downstream +0x8, world +0xc). The vtable is set to 0x84cf64.
+	// The std::set member (+0x10, _Tree ctor 0x0064b2a0) and the std::multimap member
+	// (+0x30, _Tree ctor 0x00446110) are then default-constructed.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+============================== 17:56:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage.h"
+#include "v8world/ClumpStage2008.h"
+
+namespace RBX
+{
+	// 00668470: new(0x30) ClumpStage(this, world) as downstream, then the
+	// set tree (+0x10) and multimap tree (+0x30) are default constructed.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+
+============================== 17:56:48 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage2008.h"
+
+namespace RBX
+{
+	// Unit-local copy of the ClumpStage declaration. Including ClumpStage2008.h
+	// pulls in Edge.h / TreeStage.h, which redefine IPipelined and caused the
+	// previous C2011 error. Only the constructor is called here.
+	// INFERRED: members and order follow the sibling JointStage2008.cpp.
+	class ClumpStage : public IWorldStage
+	{
+	private:
+		std::set<Edge*> set10; // +0x10
+
+	public:
+		ClumpStage(IStage* upstream, World* world); // 0064cfd0
+		~ClumpStage();                              // 0064cf50
+
+		virtual StageType getStageType();
+		virtual void onEdgeAdded(Edge* e);
+		virtual void onEdgeRemoving(Edge* e);
+	};
+
+	// 00668470: new(0x30) ClumpStage(this, world) as the downstream stage, then
+	// the set tree (+0x10) and multimap tree (+0x30) are default constructed.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```
+
+============================== 17:57:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/JointStage2008.h"
+#include "v8world/ClumpStage2008.h"
+
+namespace RBX
+{
+	// 00668470: new(0x30) ClumpStage(this, world) as the downstream stage, then
+	// the set tree (+0x10) and multimap tree (+0x30) are default constructed.
+	// INFERRED: the real ClumpStage2008.h header is used instead of a local copy.
+	JointStage::JointStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	{
+	}
+}
+```

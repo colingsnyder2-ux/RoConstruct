@@ -1,0 +1,490 @@
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-opus-5-5
+
+============================== 21:21:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. This is a minimal local hierarchy
+// where ControllerService has a primary base of 20 bytes (vptr + 16 bytes)
+// and a secondary polymorphic base at offset 20 with a virtual destructor.
+// The compiler then emits the `vector deleting destructor'`adjustor{20}'
+// thunk (sub ecx,0x14 ; jmp real vector deleting dtor) for the secondary
+// base's vtable slot.
+
+namespace RBX {
+
+class ControllerServicePrimaryBase {
+public:
+    virtual ~ControllerServicePrimaryBase() {}
+    int pad[4];
+};
+
+class ControllerServiceSecondaryBase {
+public:
+    virtual ~ControllerServiceSecondaryBase() {}
+};
+
+class ControllerService : public ControllerServicePrimaryBase,
+                          public ControllerServiceSecondaryBase {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+    int member;
+};
+
+ControllerService::ControllerService()
+    : member(0)
+{
+}
+
+ControllerService::~ControllerService()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:21:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. This is a minimal local hierarchy
+// where ControllerService has a primary base of 20 bytes (vptr + 16 bytes)
+// and a secondary polymorphic base at offset 20 with a virtual destructor.
+// The compiler then emits the `vector deleting destructor'`adjustor{20}'
+// thunk (sub ecx,0x14 ; jmp real vector deleting dtor) for the secondary
+// base's vtable slot.
+
+namespace RBX {
+
+class ControllerServicePrimaryBase {
+public:
+    virtual ~ControllerServicePrimaryBase() {}
+    int pad[4];
+};
+
+class ControllerServiceSecondaryBase {
+public:
+    virtual ~ControllerServiceSecondaryBase() {}
+};
+
+class ControllerService : public ControllerServicePrimaryBase,
+                          public ControllerServiceSecondaryBase {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+    int member;
+};
+
+ControllerService::ControllerService()
+    : member(0)
+{
+}
+
+ControllerService::~ControllerService()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:21:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. This is a minimal local hierarchy
+// where ControllerService has a primary base of 20 bytes (vptr + 16 bytes)
+// and a secondary polymorphic base at offset 20 with a virtual destructor.
+// The compiler then emits the `vector deleting destructor'`adjustor{20}'
+// thunk (sub ecx,0x14 ; jmp real vector deleting dtor) for the secondary
+// base's vtable slot.
+// Only the destructor is defined here (no constructor), so that nothing
+// beyond the target and the destructor it jumps to is emitted.
+
+namespace RBX {
+
+class ControllerServicePrimaryBase {
+public:
+    virtual ~ControllerServicePrimaryBase() {}
+    int pad[4];
+};
+
+class ControllerServiceSecondaryBase {
+public:
+    virtual ~ControllerServiceSecondaryBase() {}
+};
+
+class ControllerService : public ControllerServicePrimaryBase,
+                          public ControllerServiceSecondaryBase {
+public:
+    virtual ~ControllerService();
+};
+
+ControllerService::~ControllerService()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:21:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. This is a minimal local hierarchy
+// where ControllerService has a primary base of 20 bytes (vptr + 16 bytes)
+// and a secondary polymorphic base at offset 20 with a virtual destructor.
+// The compiler then emits the `vector deleting destructor'`adjustor{20}'
+// thunk (sub ecx,0x14 ; jmp real vector deleting dtor) for the secondary
+// base's vtable slot.
+// INFERRED: the previous draft emitted no thunk, probably because the vtable
+// is only generated where a constructor is defined. An out-of-line
+// constructor is added here so the vtable and its adjustor thunks are emitted.
+
+namespace RBX {
+
+class ControllerServicePrimaryBase {
+public:
+    ControllerServicePrimaryBase() {}
+    virtual ~ControllerServicePrimaryBase() {}
+    int pad[4];
+};
+
+class ControllerServiceSecondaryBase {
+public:
+    ControllerServiceSecondaryBase() {}
+    virtual ~ControllerServiceSecondaryBase() {}
+};
+
+class ControllerService : public ControllerServicePrimaryBase,
+                          public ControllerServiceSecondaryBase {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+};
+
+ControllerService::ControllerService()
+{
+}
+
+ControllerService::~ControllerService()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:22:15 api:claude-opus-5-5
+The previous draft defined no constructor, so the class's vtable was probably never emitted. Without the vtable, MSVC has no reason to generate the `vector deleting destructor` adjustor{20} thunk, which would explain the 0% match. This version adds an out-of-line constructor so the vtables, and with them the `sub ecx,0x14 ; jmp` thunk, are emitted in this translation unit. I haven't compiled it to confirm the byte match.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. This is a minimal local hierarchy
+// where ControllerService has a primary base of 20 bytes (vptr + 16 bytes)
+// and a secondary polymorphic base at offset 20 with a virtual destructor.
+// The compiler then emits the `vector deleting destructor'`adjustor{20}'
+// thunk (sub ecx,0x14 ; jmp real vector deleting dtor) for the secondary
+// base's vtable slot. An out-of-line constructor is defined so the vtables
+// (and therefore the deleting destructor and its adjustor thunk) are emitted.
+
+namespace RBX {
+
+class ControllerServicePrimaryBase {
+public:
+    virtual ~ControllerServicePrimaryBase() {}
+    int pad[4];
+};
+
+class ControllerServiceSecondaryBase {
+public:
+    virtual ~ControllerServiceSecondaryBase() {}
+};
+
+class ControllerService : public ControllerServicePrimaryBase,
+                          public ControllerServiceSecondaryBase {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+};
+
+// INFERRED: constructor present only to force vtable emission in this TU.
+ControllerService::ControllerService()
+{
+}
+
+ControllerService::~ControllerService()
+{
+}
+
+} // namespace RBX
+```
+============================== 17:53:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `ControllerService::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to ControllerService's own vector
+// deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), no virtual dtor.
+class Local_005cbba0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_005cbba0_Base1 {
+public:
+    virtual ~Local_005cbba0_Base1() {}
+    int x;
+};
+
+class ControllerService : public Local_005cbba0_Base0, public Local_005cbba0_Base1 {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+ControllerService::ControllerService() : y(0) {}
+ControllerService::~ControllerService() {}
+
+}
+```
+
+============================== 17:53:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// `ControllerService::`vector deleting destructor'`adjustor{20}'`.
+// It does `sub ecx,14h` and jumps to the class's own vector deleting destructor.
+// Defining the destructor out of line in this unit makes the compiler emit it
+// together with its adjustor thunk.
+// INFERRED: the real header declares a virtual destructor for ControllerService.
+ControllerService::~ControllerService()
+{
+}
+
+}
+```
+
+============================== 17:53:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: ControllerService has an implicit (compiler-generated) virtual
+// destructor, so it cannot be defined out of line (C2600). The target is the
+// compiler-emitted `vector deleting destructor' adjustor{20} thunk
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+// Odr-using the implicit constructor and destructor makes the compiler emit
+// the vftable and the destructor thunks in this unit.
+ControllerService* Local_005cbba0_make()
+{
+    return new ControllerService();
+}
+
+void Local_005cbba0_destroy(ControllerService* p)
+{
+    delete p;
+}
+
+}
+```
+
+============================== 18:15:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// ControllerService::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to ControllerService's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no virtual destructor.
+class Local_005cbba0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// ControllerService overrides.
+class Local_005cbba0_Base1 {
+public:
+    virtual ~Local_005cbba0_Base1() {}
+    int x;
+};
+
+class ControllerService : public Local_005cbba0_Base0, public Local_005cbba0_Base1 {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+ControllerService::ControllerService() : y(0) {}
+ControllerService::~ControllerService() {}
+
+}
+```
+
+============================== 18:15:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: the header's ControllerService has a secondary base with a virtual
+// destructor at offset 20. Defining the destructor out of line makes the compiler
+// emit the vector deleting destructor and its `adjustor{20}' thunk
+// (sub ecx,14h; jmp ControllerService's vector deleting destructor).
+ControllerService::~ControllerService()
+{
+}
+
+}
+```
+
+============================== 18:15:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: the header does not declare ControllerService's destructor, so it
+// cannot be defined out of line (C2600). Instead, odr-use the implicit
+// constructor and destructor so the compiler emits the vftable, the vector
+// deleting destructor and its `adjustor{20}' thunk
+// (sub ecx,14h; jmp ControllerService's vector deleting destructor).
+// INFERRED: assumes a default constructor is available.
+ControllerService* Local_005cbba0_make()
+{
+    return new ControllerService();
+}
+
+void Local_005cbba0_destroy(ControllerService* p)
+{
+    delete p;
+}
+
+}
+```
+
+============================== 18:26:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// ControllerService::`vector deleting destructor'`adjustor{20}'.
+// It is emitted when a secondary base with a virtual destructor sits at
+// offset 20 inside ControllerService. The thunk does `sub ecx,14h` and then
+// jumps to ControllerService's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_005cbba0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// ControllerService overrides.
+class Local_005cbba0_Base1 {
+public:
+    virtual ~Local_005cbba0_Base1() {}
+    int x;
+};
+
+class ControllerService : public Local_005cbba0_Base0, public Local_005cbba0_Base1 {
+public:
+    ControllerService();
+    virtual ~ControllerService();
+    int y;
+};
+
+// Defining these out of line emits the vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+ControllerService::ControllerService() : y(0) {}
+ControllerService::~ControllerService() {}
+
+}
+```
+
+============================== 18:27:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// ControllerService::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+// Defining the destructor out of line from the real header makes the
+// compiler emit the vftable and this adjustor thunk.
+ControllerService::~ControllerService()
+{
+}
+
+}
+```
+
+============================== 18:27:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: ControllerService's destructor is implicitly declared in the real
+// header, so it cannot be defined out of line (C2600). The target is the
+// compiler-generated thunk ControllerService::`vector deleting destructor'
+// `adjustor{20}' (sub ecx,14h; jmp to the real vector deleting destructor).
+// Using the implicit constructor and destructor here makes the compiler
+// emit the vftable and the adjustor thunk.
+ControllerService* Local_005cbba0_make()
+{
+    return new ControllerService();
+}
+
+void Local_005cbba0_destroy(ControllerService* p)
+{
+    delete p;
+}
+
+}
+```

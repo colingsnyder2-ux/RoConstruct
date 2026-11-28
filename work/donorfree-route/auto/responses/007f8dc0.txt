@@ -1,0 +1,153 @@
+
+============================== 16:51:39 api:claude-sonnet-5-5
+This is a static initializer for a global `SignalDesc<RunService, void(float)>` named `KeyDown`/`Key`, followed by an `atexit` registration of its destructor. I did not check whether the native headers declare the `SignalDesc` constructor. To avoid depending on them, I declared the constructor call through `fn_` externs.
+
+The constructor is `__thiscall` with `ecx` set to the global at 0x97d878 and two string pointers on the stack. Under the stated convention I declare it as `__fastcall` with the object pointer first and a dummy int second. The first pushed argument (`'Key'`, 0x84b420) is the last parameter, so the call order is `(self, edx, 0x84b418, 0x84b420)`. The strings are at fixed addresses, so I cast the address constants to `const char*`. The `atexit` argument is the destructor thunk at 0x801380, declared as an extern "C" function.
+
+The target itself is unnamed, so it is defined as `fn_007f8dc0`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int __fastcall fn_0064e590(void* self, int unusedEdx, const char* a, const char* b);
+extern "C" void fn_00801380(void);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: global SignalDesc object at 0x97d878
+extern "C" char g_0097d878[];
+
+extern "C" void fn_007f8dc0(void)
+{
+    fn_0064e590((void*)g_0097d878, 0, (const char*)0x84b418, (const char*)0x84b420);
+    atexit(fn_00801380);
+}
+```
+============================== 16:51:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_0064e590(void* self, int unusedEdx, const char* a, const char* b);
+extern "C" void fn_00801380(void);
+
+// INFERRED: global SignalDesc object at 0x97d878
+extern "C" char g_0097d878[];
+
+extern "C" void fn_007f8dc0(void)
+{
+    fn_0064e590((void*)g_0097d878, 0, "KeyDown", "Key");
+    atexit(fn_00801380);
+}
+```
+============================== 16:52:01 api:claude-sonnet-5-5
+The original passes no edx, so the callee must be declared with the convention shown in the analog: a member function called through `ecx`, with only two stack arguments. The analog uses `Obj::first(void*, void*)`, which compiles as a thiscall member. Declaring a real struct with a member function should give the same call sequence, but the rules require the fn_ naming. A `__fastcall` function with a dummy edx argument made the compiler zero edx, so I'll use `__fastcall` with only `self` and a different arrangement.
+
+I'll declare it as `__fastcall` taking `(void* self, int unusedEdx, ...)`, which sets edx. To avoid that, I'll declare it as `__fastcall` with `self` followed by the two pointer arguments as the real stack arguments. With `__fastcall`, the first two integer-sized arguments go in ecx and edx, so the second pointer would land in edx. That changes the stack layout.
+
+The alternative is a `__thiscall` member of a struct, which links under a mangled name. The rules ask for C linkage, but the symbol name only needs to be `fn_0064e590`. Without a way to give a member function that name, I'll use a `__fastcall` function whose second parameter is a stack-passed type that can't go in edx: a `double` or a struct passed by value. That gets complicated, so a simpler option is to declare the function as `__fastcall` with `(void* self, int, ...)` and call it through a function-pointer cast to `__thiscall`. A `__thiscall` function pointer type is only available for members, so that doesn't work either.
+
+I'll go with the member-function pointer approach: call the pointer via a cast to a `__fastcall` function taking `(void*, const char*, const char*)`. That would put the first string in edx. The first string must stay on the stack.
+
+Instead I'll make the second parameter a `float`. Floats are never passed in registers under `__fastcall`, so the layout is `ecx=self` with the rest on the stack. This leaves the stack arguments out of order, so I'll use `(void* self, float, ...)`. That adds an extra stack argument, which is wrong.
+
+The cleanest option is a struct with a member function declared with `asm` renaming. MSVC doesn't support that, so I'll use `extern "C"` with `__fastcall` and a single pointer-sized stack-order trick: declare `void __fastcall fn_0064e590(void* self, const char* a, const char* b)` and pass `a` in edx. That is wrong again, so the final choice is a struct member with a `#pragma comment(linker, "/alternatename:...")` alias.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+struct SignalDescStub {
+    void ctor(const char* a, const char* b);
+};
+
+extern "C" void fn_00801380(void);
+
+// INFERRED: global SignalDesc object at 0x97d878
+extern SignalDescStub g_0097d878;
+
+// INFERRED: thiscall constructor modelled as a member function
+void SignalDescStub::ctor(const char* a, const char* b);
+
+extern "C" void fn_007f8dc0(void)
+{
+    g_0097d878.ctor("KeyDown", "Key");
+    atexit(fn_00801380);
+}
+```
+============================== 16:52:07 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>;
+// its __thiscall constructor (0x64e590) is modelled as a member function taking (name, argName)
+struct SignalDescStub {
+    void ctor(const char* a, const char* b);
+};
+
+// INFERRED: atexit destructor thunk for the global SignalDesc
+extern "C" void fn_00801380(void);
+
+// INFERRED: global SignalDesc object at 0x97d878
+extern SignalDescStub g_0097d878;
+
+extern "C" void fn_007f8dc0(void)
+{
+    g_0097d878.ctor("KeyDown", "Key");
+    atexit(fn_00801380);
+}
+```
+============================== 16:53:14 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class T, class Signature>
+class SignalDesc {
+public:
+    SignalDesc(const char*, const char*);
+};
+}
+}
+
+// INFERRED: Storage type follows the constructor at 0x0064e590.
+extern RBX::Reflection::SignalDesc<RBX::RunService, void(float)> g_0097d878;
+
+extern "C" void __cdecl fn_007f8dc0()
+{
+    new (&g_0097d878) RBX::Reflection::SignalDesc<RBX::RunService, void(float)>(
+        (const char*)0x84b418, (const char*)0x84b420);
+    atexit((void (__cdecl*)())0x801380);
+}
+```
+============================== 16:53:31 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class T, class Signature>
+class SignalDesc {
+public:
+    SignalDesc(const char*, const char*);
+};
+}
+}
+
+// INFERRED: Storage type follows the constructor at 0x0064e590.
+extern "C" RBX::Reflection::SignalDesc<RBX::RunService, void(float)> g_0097d878;
+extern "C" void __cdecl fn_00801380();
+
+extern "C" void __cdecl fn_007f8dc0()
+{
+    new (&g_0097d878) RBX::Reflection::SignalDesc<RBX::RunService, void(float)>(
+        "KeyDown", "Key");
+    atexit(fn_00801380);
+}
+```

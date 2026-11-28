@@ -1,0 +1,163 @@
+
+============================== 10:28:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available, so every type below is a file-local reconstruction.
+// The layouts are guessed from the disassembly offsets. This has not been compiled or byte-checked.
+
+struct sp_counted_base {
+    virtual void dispose();   // slot at +0 (the any holder's deleting dtor uses this vtable slot)
+    virtual void destroy();   // slot at +4
+    virtual void destroy2();  // slot at +8
+    int use_count;            // +4 in the disassembly's counted block
+    int weak_count;           // +8
+};
+
+struct shared_ptr_void {
+    void* px;
+    sp_counted_base* pi;
+    ~shared_ptr_void() {}
+};
+
+struct any_holder {
+    virtual ~any_holder() {}
+};
+
+struct any {
+    any_holder* content;
+    ~any() { if (content) delete content; }
+};
+
+// INFERRED: connection = weak_ptr plus a controlling flag (writes at +4, +8, +0xc)
+struct connection {
+    int pad;
+    void* px;
+    void* pi;
+    bool controlling;
+};
+
+struct slot_watch {
+    int pad[2];
+    int active;               // +8
+};
+
+struct slot_data_t {
+    char pad[0x1c];
+    slot_watch* watch;        // +0x1c
+};
+
+struct slot_obj {
+    slot_data_t* data;        // +0
+    int pad;
+    char function[1];         // +8 : the boost::function
+};
+
+struct stored_group {
+    int a, b;
+    bool has;
+};
+
+struct signal_obj {
+    void* impl;
+};
+
+// Callees (conventions as inferred from the disassembly)
+extern "C" any* __fastcall fn_0048ddf0(any* self, int unusedEdx, const void* func);
+extern "C" shared_ptr_void* __fastcall fn_004915b0(const slot_obj* self, int unusedEdx, shared_ptr_void* ret);
+extern "C" connection* __fastcall fn_0056a900(void* impl, int unusedEdx, connection* ret,
+                                               const any* f, const stored_group* grp,
+                                               shared_ptr_void data, int at);
+
+extern "C" connection* __fastcall fn_0048de50(signal_obj* self, int unusedEdx, connection* ret,
+                                              const slot_obj* in_slot, int at)
+{
+    slot_watch* w = in_slot->data->watch;
+    if (w == 0 || w->active == 0) {
+        // !in_slot.is_active() -> return connection()
+        ret->px = 0;
+        ret->pi = 0;
+        ret->controlling = false;
+        return ret;
+    }
+
+    any f;
+    fn_0048ddf0(&f, 0, in_slot->function);
+
+    shared_ptr_void data;
+    fn_004915b0(in_slot, 0, &data);
+
+    stored_group grp;
+    grp.a = 0;
+    grp.b = 0;
+    grp.has = false;
+
+    fn_0056a900(self->impl, 0, ret, &f, &grp, data, at);
+    return ret;
+}
+```
+============================== 10:29:27 api:claude-sonnet-5-5
+
+============================== 10:29:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: the target is the vendor boost::signal1<void, shared_ptr<Instance>>::connect(slot, at)
+// template instantiation. The hidden connection return pointer is the first stack argument, then the
+// slot and the connect_position. The wrapper reproduces the vendor body, in which an inactive slot
+// returns an empty connection and otherwise impl->connect_slot(...) is called.
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)> > InstanceSignal;
+
+typedef InstanceSignal::slot_type InstanceSlot;
+
+extern "C" boost::signals::connection* __fastcall fn_0048de50(
+    InstanceSignal* self, int unusedEdx,
+    boost::signals::connection* ret,
+    const InstanceSlot& in_slot,
+    boost::signals::connect_position at)
+{
+    // INFERRED: the construction into ret matches the hidden return pointer returned in eax.
+    return new (ret) boost::signals::connection(self->connect(in_slot, at));
+}
+```
+============================== 10:30:32 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+#include <boost/signal.hpp>
+
+namespace RBX { class Instance; }
+
+// This target is the vendor boost::signal1<...>::connect(const slot_type&, connect_position).
+// The vendor template body is:
+//   if (!in_slot.is_active()) return signals::connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), stored_group(),
+//                             in_slot.get_data(), at);
+// The template arguments below are the defaults spelled out in the mangled name:
+// last_value<void>, int, std::less<int>, function<void(shared_ptr<Instance>)>.
+// INFERRED: emitting it through an explicit instantiation of the boost template
+// reproduces the vendor statements and inlining.
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal1;
+
+template boost::signals::connection
+InstanceSignal1::connect(const InstanceSignal1::slot_type& in_slot,
+                         boost::signals::connect_position at);
+```

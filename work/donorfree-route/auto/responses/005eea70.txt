@@ -1,0 +1,208 @@
+
+============================== 17:35:35 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout from the disassembly; PropertyDescriptor header is 0x18 bytes, then type at +0x18 and binding at +0x1c.
+struct Local_005eea70 {
+    unsigned int vtable;
+    unsigned int pad[5];
+    void* type;
+    void* binding;
+};
+
+struct Local_005eea70_Binding {
+    unsigned int vtable;
+    unsigned int getter;
+    unsigned int setter;
+};
+
+extern "C" void fn_00557330(void (*fn)(), void* flag);
+extern "C" void fn_005ed620();
+extern "C" void* fn_005ed5c0();
+extern "C" void* fn_0059c7f0();
+extern "C" void __fastcall fn_0056c650(Local_005eea70* self, int unusedEdx,
+                                       void* owner, void* type,
+                                       unsigned int a, unsigned int b,
+                                       unsigned int flags);
+extern "C" int fn_006a0920(int a1);
+
+extern "C" Local_005eea70* __fastcall fn_005eea70(Local_005eea70* self, int unusedEdx,
+                                                  unsigned int a, unsigned int b,
+                                                  unsigned int getter, unsigned int setter,
+                                                  unsigned int flags)
+{
+    fn_00557330(fn_005ed620, reinterpret_cast<void*>(0x97b11c));
+    void* type = fn_005ed5c0();
+    fn_0056c650(self, 0, fn_0059c7f0(), type, a, b, flags);
+    self->type = type;
+    self->vtable = 0x8402a4;
+    Local_005eea70_Binding* bnd =
+        reinterpret_cast<Local_005eea70_Binding*>(fn_006a0920(0xc));
+    if (bnd) {
+        bnd->vtable = 0x83fe40;
+        bnd->getter = getter;
+        bnd->setter = setter;
+    }
+    self->binding = bnd;
+    return self;
+}
+```
+
+============================== 17:36:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: structure follows the server-verified analog; base has a non-trivial destructor (gives the EH frame).
+typedef unsigned int size_t;
+
+extern "C" void fn_00557330(void (*fn)(), void* flag);
+extern "C" void fn_005ed620();
+extern "C" void* fn_005ed5c0();
+extern "C" void* fn_0059c7f0();
+extern "C" int fn_006a0920(int a1);
+
+struct Local_005eea70_Base;
+extern "C" void __fastcall fn_0056c650(Local_005eea70_Base* self, int unusedEdx,
+                                       void* owner, void* type,
+                                       unsigned int a, unsigned int b,
+                                       unsigned int flags);
+
+inline void* operator new(size_t, void* p) throw() { return p; }
+
+struct Local_005eea70_Base {
+    unsigned int vtable;
+    unsigned int data[5];
+
+    Local_005eea70_Base(void* owner, void* type, unsigned int a,
+                        unsigned int b, unsigned int flags)
+    {
+        fn_0056c650(this, 0, owner, type, a, b, flags);
+    }
+    ~Local_005eea70_Base();
+};
+
+struct Local_005eea70_EnumBase : Local_005eea70_Base {
+    void* descriptor;
+
+    Local_005eea70_EnumBase(void* owner, void* type, unsigned int a,
+                            unsigned int b, unsigned int flags)
+        : Local_005eea70_Base(owner, type, a, b, flags), descriptor(type)
+    {
+    }
+};
+
+struct Local_005eea70_Binding {
+    unsigned int vtable;
+    unsigned int getter;
+    unsigned int setter;
+};
+
+struct Local_005eea70 : Local_005eea70_EnumBase {
+    Local_005eea70_Binding* binding;
+
+    Local_005eea70(unsigned int a, unsigned int b, unsigned int getter,
+                   unsigned int setter, unsigned int flags)
+        : Local_005eea70_EnumBase(fn_0059c7f0(),
+                                  (fn_00557330(fn_005ed620, reinterpret_cast<void*>(0x97b11c)),
+                                   fn_005ed5c0()),
+                                  a, b, flags)
+    {
+        vtable = 0x8402a4;
+        Local_005eea70_Binding* bnd =
+            reinterpret_cast<Local_005eea70_Binding*>(fn_006a0920(0xc));
+        if (bnd) {
+            bnd->vtable = 0x83fe40;
+            bnd->getter = getter;
+            bnd->setter = setter;
+        }
+        binding = bnd;
+    }
+};
+
+extern "C" Local_005eea70* __fastcall fn_005eea70(Local_005eea70* self, int unusedEdx,
+                                                  unsigned int a, unsigned int b,
+                                                  unsigned int getter, unsigned int setter,
+                                                  unsigned int flags)
+{
+    return new (self) Local_005eea70(a, b, getter, setter, flags);
+}
+```
+
+============================== 17:36:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: structure follows the server-verified analog; base has a non-trivial destructor (gives the EH frame).
+#include <new>
+
+extern "C" void fn_00557330(void (*fn)(), void* flag);
+extern "C" void fn_005ed620();
+extern "C" void* fn_005ed5c0();
+extern "C" void* fn_0059c7f0();
+extern "C" int fn_006a0920(int a1);
+
+struct Local_005eea70_Base;
+extern "C" void __fastcall fn_0056c650(Local_005eea70_Base* self, int unusedEdx,
+                                       void* owner, void* type,
+                                       unsigned int a, unsigned int b,
+                                       unsigned int flags);
+
+struct Local_005eea70_Base {
+    unsigned int vtable;
+    unsigned int data[5];
+
+    Local_005eea70_Base(void* owner, void* type, unsigned int a,
+                        unsigned int b, unsigned int flags)
+    {
+        fn_0056c650(this, 0, owner, type, a, b, flags);
+    }
+    ~Local_005eea70_Base();
+};
+
+struct Local_005eea70_EnumBase : Local_005eea70_Base {
+    void* descriptor;
+
+    Local_005eea70_EnumBase(void* owner, void* type, unsigned int a,
+                            unsigned int b, unsigned int flags)
+        : Local_005eea70_Base(owner, type, a, b, flags), descriptor(type)
+    {
+    }
+};
+
+struct Local_005eea70_Binding {
+    unsigned int vtable;
+    unsigned int getter;
+    unsigned int setter;
+};
+
+struct Local_005eea70 : Local_005eea70_EnumBase {
+    Local_005eea70_Binding* binding;
+
+    Local_005eea70(unsigned int a, unsigned int b, unsigned int getter,
+                   unsigned int setter, unsigned int flags)
+        : Local_005eea70_EnumBase(fn_0059c7f0(),
+                                  (fn_00557330(fn_005ed620, reinterpret_cast<void*>(0x97b11c)),
+                                   fn_005ed5c0()),
+                                  a, b, flags)
+    {
+        vtable = 0x8402a4;
+        Local_005eea70_Binding* bnd =
+            reinterpret_cast<Local_005eea70_Binding*>(fn_006a0920(0xc));
+        if (bnd) {
+            bnd->vtable = 0x83fe40;
+            bnd->getter = getter;
+            bnd->setter = setter;
+        }
+        binding = bnd;
+    }
+};
+
+extern "C" Local_005eea70* __fastcall fn_005eea70(Local_005eea70* self, int unusedEdx,
+                                                  unsigned int a, unsigned int b,
+                                                  unsigned int getter, unsigned int setter,
+                                                  unsigned int flags)
+{
+    return new (self) Local_005eea70(a, b, getter, setter, flags);
+}
+```

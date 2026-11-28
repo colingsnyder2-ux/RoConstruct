@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0061f350.cpp", "checks": [{"addr": "00402570", "symbol": "??1shared_count@detail@boost@@QAE@XZ"}, {"addr": "004173b0", "symbol": "??1WaitScriptSlot@@QAE@XZ"}]}]}

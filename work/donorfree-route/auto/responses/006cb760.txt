@@ -1,0 +1,99 @@
+
+============================== 22:56:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// The target is the compiler-generated deleting destructor of a class whose
+// inlined, empty destructor calls the base destructor at 0x6cb700
+// (CArray<CXTPSmartPtrInternalT<CXTPCalendarDayViewDay>, ...>), then calls the
+// global operator delete when bit 0 of the flag argument is set.
+
+class Local_006cb700
+{
+public:
+    Local_006cb700();
+    virtual ~Local_006cb700();
+};
+
+class Local_006cb760 : public Local_006cb700
+{
+public:
+    Local_006cb760();
+    virtual ~Local_006cb760() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+Local_006cb760::Local_006cb760()
+{
+}
+```
+
+============================== 22:57:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <afxwin.h>
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// INFERRED: the base is an MFC-derived class whose destructor lives out of line
+// at 0x6cb700 (the CArray<CXTPSmartPtrInternalT<CXTPCalendarDayViewDay>, ...>
+// destructor). The target is the compiler-generated deleting destructor of a
+// derived class: an inlined, empty derived destructor that calls the base
+// destructor, then the optional global operator delete.
+
+class Local_006cb700 : public CObject
+{
+public:
+    Local_006cb700();
+    virtual ~Local_006cb700();
+};
+
+class Local_006cb760 : public Local_006cb700
+{
+public:
+    Local_006cb760();
+    virtual ~Local_006cb760() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+Local_006cb760::Local_006cb760()
+{
+}
+```
+
+============================== 22:57:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <afxwin.h>
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// INFERRED: the base derives from the MFC CDialog (same shape as the twin at 0x44f5a0).
+// Its destructor (0x6cb700) is declared but not defined here.
+// The target is the compiler-generated deleting destructor of the derived
+// class: an inlined, empty derived destructor that calls the base
+// destructor, then the optional global operator delete.
+
+class Local_006cb700 : public CDialog
+{
+public:
+    Local_006cb700();
+    virtual ~Local_006cb700();
+};
+
+class Local_006cb760 : public Local_006cb700
+{
+public:
+    Local_006cb760();
+    virtual ~Local_006cb760() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+Local_006cb760::Local_006cb760()
+{
+}
+```

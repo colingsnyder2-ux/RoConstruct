@@ -1,0 +1,2148 @@
+{
+ "0096fca0": {
+  "bound": "?event_Chatted@Player@Network@RBX@@2V?$SignalDesc@VPlayer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A",
+  "analog_types": {
+   "?dispatcher@@3UDispatcher@@A": "class:Dispatcher",
+   "?G1_func_007c6a50@@3UT_func_007c6a50@@A": "class:T_func_007c6a50"
+  },
+  "readers": [
+   "0049d630",
+   "007c6a50"
+  ],
+  "bound_size": 28
+ },
+ "00973d54": {
+  "bound": "?desc_Name@Instance@RBX@@2V?$PropDescriptor@VInstance@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@2@B",
+  "analog_types": {
+   "?changedProperty@@3UProperty@@A": "class:Property",
+   "?event_00973d54@@3QBDB": 4,
+   "?identity@@3DA": 1
+  },
+  "readers": [
+   "0055af90",
+   "00465110",
+   "00424dd0",
+   "004659f0"
+  ],
+  "bound_size": 28
+ },
+ "00962dac": {
+  "bound": "?font2d@RBX@@3V?$SharedPtr@VRbxFont@Ogre@@@Ogre@@A",
+  "analog_types": {
+   "?currentFont@@3PAUFont@@A": 4,
+   "?font@RBX@@3PAVGFont@1@A": 4
+  },
+  "readers": [
+   "0066fe30",
+   "0066fda0"
+  ],
+  "bound_size": 12
+ },
+ "00973c38": {
+  "bound": "?event_ancestryChanged@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?managerA@@3UManagerA@@A": "class:ManagerA",
+   "?G1_func_007ce6a0@@3UT_func_007ce6a0@@A": "class:T_func_007ce6a0",
+   "?ancestrySignal@HUMAN@RBX@@3UAncestrySignal@12@A": "class:AncestrySignal@12@A",
+   "?dispatcher@@3UDispatcher@@A": "class:Dispatcher"
+  },
+  "readers": [
+   "004eae10",
+   "004eafd0",
+   "007ce6a0",
+   "0066f070",
+   "0060c400"
+  ],
+  "bound_size": 8
+ },
+ "00973e40": {
+  "bound": "?event_descendentAdded@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?descendantAdded@RBX@@3UInstanceSignalDescriptor@1@A": "class:InstanceSignalDescriptor@1@A",
+   "?G1_func_007ce660@@3UT_func_007ce660@@A": "class:T_func_007ce660",
+   "?manager@@3UManager@@A": "class:Manager"
+  },
+  "readers": [
+   "004dbbe0",
+   "004d9990",
+   "007ce660",
+   "004a4100"
+  ],
+  "bound_size": 8
+ },
+ "009739d4": {
+  "bound": "?flag@@3JA",
+  "analog_types": {
+   "?lockStorage@@3EA": 1
+  },
+  "readers": [
+   "00554180"
+  ],
+  "bound_size": 4
+ },
+ "0097dabc": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?adornCylinderMesh@RBX@@3VMeshPtr@Ogre@@A": "class:MeshPtr@Ogre",
+   "?G1_func_00801460@@3UT_func_00801460@@A": "class:T_func_00801460"
+  },
+  "readers": [
+   "006726a0",
+   "00801460"
+  ],
+  "bound_size": 28
+ },
+ "00976000": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?property@@3EA": 1,
+   "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B": 48
+  },
+  "readers": [
+   "0059dd80",
+   "007f4870"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "0097c0b4": {
+  "bound": "?signal_Hit@RBX@@3V?$SignalDesc@VExplosion@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@M@Z@Reflection@1@A",
+  "analog_types": {
+   "?minimumCapacityInitialized@@3HA": 4
+  },
+  "readers": [
+   "0062d9e0"
+  ],
+  "bound_size": 8
+ },
+ "0097c0b0": {
+  "bound": "?signal_Hit@RBX@@3V?$SignalDesc@VExplosion@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@M@Z@Reflection@1@A",
+  "analog_types": {
+   "?minimumCapacity@@3HA": 4
+  },
+  "readers": [
+   "0062d9e0"
+  ],
+  "bound_size": 8
+ },
+ "00973e90": {
+  "bound": "?event_childAdded@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?addedSignal@Network@RBX@@3UAddedSignal@12@A": "class:AddedSignal@12@A",
+   "?G1_func_007ce6e0@@3UT_func_007ce6e0@@A": "class:T_func_007ce6e0",
+   "?event_childAdded@Instance@RBX@@2UChildSignal@Reflection@2@A": "class:ChildSignal@Reflection@2@A"
+  },
+  "readers": [
+   "004b52b0",
+   "007ce6e0",
+   "0055a8f0"
+  ],
+  "bound_size": 8
+ },
+ "0096dcf4": {
+  "bound": "?pendingPlayError@@3V?$scoped_ptr@Vexception@std@@@boost@@A",
+  "analog_types": {
+   "?activeObject@@3PAUObject@@A": 4,
+   "?globalSource@@3PAUSource@@A": 4
+  },
+  "readers": [
+   "0044abd0",
+   "0044ab30"
+  ],
+  "bound_size": "class:?$scoped_ptr@Vexception@std"
+ },
+ "0097b88c": {
+  "bound": "?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?nativeBlockPlanePassed@RBX@@3IA": 4,
+   "?g_miss@@3HA": 4
+  },
+  "readers": [
+   "00607280",
+   "00606bf0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0097b888": {
+  "bound": "?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?nativeBlockPlaneRejected@RBX@@3IA": 4,
+   "?g_hit@@3HA": 4
+  },
+  "readers": [
+   "00607280",
+   "00606bf0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0097c028": {
+  "bound": "?signal_Hit@RBX@@3V?$SignalDesc@VExplosion@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@M@Z@Reflection@1@A",
+  "analog_types": {
+   "?signal@@3USignal@@A": "class:Signal",
+   "?G1_func_007d9990@@3UT_func_007d9990@@A": "class:T_func_007d9990"
+  },
+  "readers": [
+   "0062b610",
+   "007d9990"
+  ],
+  "bound_size": 8
+ },
+ "0097ac20": {
+  "bound": "?eventRemoved@PhysicsService@RBX@@0V?$SignalDesc@VPhysicsService@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007d6930@@3UT_func_007d6930@@A": "class:T_func_007d6930",
+   "?event_removed@RBX@@3USignalDesc@1@A": "class:SignalDesc@1@A"
+  },
+  "readers": [
+   "007d6930",
+   "005e9040"
+  ],
+  "bound_size": 8
+ },
+ "0097c060": {
+  "bound": "?signal_Hit@RBX@@3V?$SignalDesc@VExplosion@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@M@Z@Reflection@1@A",
+  "analog_types": {
+   "?G1_func_007d9a90@@3UT_func_007d9a90@@A": "class:T_func_007d9a90"
+  },
+  "readers": [
+   "007d9a90"
+  ],
+  "bound_size": 8
+ },
+ "00976128": {
+  "bound": "?prop_Transparency@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B": 48,
+   "?propertyB@@3DA": 1
+  },
+  "readers": [
+   "007f46f0",
+   "004e6a30"
+  ],
+  "bound_size": "class:?$PropDescriptor@VPartInstance@RBX"
+ },
+ "0097cb70": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f8980"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0097dac8": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?G1_func_00801480@@3UT_func_00801480@@A": "class:T_func_00801480"
+  },
+  "readers": [
+   "00801480"
+  ],
+  "bound_size": 28
+ },
+ "0097f2ec": {
+  "bound": "?g_strmgr@ATL@@3VCAtlStringMgr@1@A",
+  "analog_types": {
+   "?G1_func_0080195e@@3PAXA": 4,
+   "?m_strINIFileName@CXTRegistryManager@@1V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A": 4
+  },
+  "readers": [
+   "0080195e",
+   "007f9f34"
+  ],
+  "bound_size": "class:CAtlStringMgr@1@A"
+ },
+ "00816508": {
+  "bound": "?browserAppClass@@3U_GUID@@B",
+  "analog_types": {
+   "?errorContext@@3HB": 4,
+   "?classId@@3QBEB": 4
+  },
+  "readers": [
+   "00407500",
+   "00410fe0"
+  ],
+  "bound_size": "class:_GUID"
+ },
+ "009751b0": {
+  "bound": "?event_itemChanged@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@2@@Z@Reflection@2@A",
+  "analog_types": {
+   "?dispatcher@@3UDispatcher@@A": "class:Dispatcher",
+   "?G1_func_007d0e20@@3UT_func_007d0e20@@A": "class:T_func_007d0e20"
+  },
+  "readers": [
+   "0057b630",
+   "007d0e20"
+  ],
+  "bound_size": 8
+ },
+ "0097bf3c": {
+  "bound": "?event_MouseClick@ClickDetector@RBX@@2V?$SignalDesc@VClickDetector@RBX@@$$A6AXXZ@Reflection@2@A",
+  "analog_types": {
+   "?criticalSection@@3DA": 1
+  },
+  "readers": [
+   "0061a090"
+  ],
+  "bound_size": "class:?$SignalDesc@VClickDetector@RBX"
+ },
+ "0097abec": {
+  "bound": "?eventAdded@PhysicsService@RBX@@0V?$SignalDesc@VPhysicsService@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007d6950@@3UT_func_007d6950@@A": "class:T_func_007d6950",
+   "?descriptor@@3UDescriptor@@A": "class:Descriptor"
+  },
+  "readers": [
+   "007d6950",
+   "005e8f70"
+  ],
+  "bound_size": 8
+ },
+ "0097601c": {
+  "bound": "?prop_Reflectance@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B": 48
+  },
+  "readers": [
+   "007f4750"
+  ],
+  "bound_size": "class:?$PropDescriptor@VPartInstance@RBX"
+ },
+ "0097c8b0": {
+  "bound": "?prop_MaxTorque@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?g_obj_007f8580@@3UO_007f8580@@A": "class:O_007f8580",
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "007f8580",
+   "00800770"
+  ],
+  "bound_size": 12
+ },
+ "0097d3ec": {
+  "bound": "?defaultValue@?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@0VBrickColor@2@B",
+  "analog_types": {
+   "?G2_func_007f8820@@3DA": 1
+  },
+  "readers": [
+   "007f8820"
+  ],
+  "bound_size": "class:BrickColor@2@B"
+ },
+ "0097cb74": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f89d0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0096dcf0": {
+  "bound": "?nativeCrashReportText@@3V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+  "analog_types": {
+   "?G1_func_007fade0@@3UT_func_007fade0@@A": "class:T_func_007fade0",
+   "?globalObject@@3EA": 1,
+   "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": 28
+  },
+  "readers": [
+   "007fade0",
+   "0044c310",
+   "007ef840"
+  ],
+  "bound_size": 4
+ },
+ "00979da8": {
+  "bound": "?desc_Selected@RBX@@3V?$SignalDesc@VHopperBin@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@1@A",
+  "analog_types": {
+   "?G1_func_007ff070@@3UT_func_007ff070@@A": "class:T_func_007ff070"
+  },
+  "readers": [
+   "007ff070"
+  ],
+  "bound_size": 8
+ },
+ "0097dc3c": {
+  "bound": "?FACTORY_TYPE_NAME@RbxSceneManagerFactory@Ogre@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B",
+  "analog_types": {
+   "?G1_func_008015a0@@3UT_func_008015a0@@A": "class:T_func_008015a0",
+   "?G@@3DA": 1,
+   "?managerName@@3UString@@B": "class:String"
+  },
+  "readers": [
+   "008015a0",
+   "0068cef0",
+   "0068cf00"
+  ],
+  "bound_size": 28
+ },
+ "00973d34": {
+  "bound": "?propParent@Instance@RBX@@2V?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@2@B",
+  "analog_types": {
+   "?callbackTag@@3QBDB": 4,
+   "?sentinel@@3DA": 1,
+   "?parentProperty@@3DA": 1
+  },
+  "readers": [
+   "004b8620",
+   "005894c0",
+   "00589650"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VInstance@RBX"
+ },
+ "00975f90": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?descriptor@@3DA": 1
+  },
+  "readers": [
+   "0059e0f0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00976164": {
+  "bound": "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A",
+  "analog_types": {
+   "?event_Touched@PartInstance@RBX@@2V?$SignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@2@A": 8,
+   "?event_Touched@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A": 8
+  },
+  "readers": [
+   "005d37d0",
+   "00619970",
+   "0063d0d0"
+  ],
+  "bound_size": "class:?$SignalDesc@VPartInstance@RBX"
+ },
+ "00973cd8": {
+  "bound": "?event_ancestryChanged@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007ce5e0@@3UT_func_007ce5e0@@A": "class:T_func_007ce5e0"
+  },
+  "readers": [
+   "007ce5e0"
+  ],
+  "bound_size": 8
+ },
+ "009760cc": {
+  "bound": "?prop_Locked@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@_N@Reflection@2@B",
+  "analog_types": {
+   "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B": 48,
+   "?propertyDescriptor@@3DA": 1
+  },
+  "readers": [
+   "007f47b0",
+   "0059de20"
+  ],
+  "bound_size": "class:?$PropDescriptor@VPartInstance@RBX"
+ },
+ "0097c790": {
+  "bound": "?prop_targetOffset@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?g_obj_007f82b0@@3UO_007f82b0@@A": "class:O_007f82b0",
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "007f82b0",
+   "00800610"
+  ],
+  "bound_size": 12
+ },
+ "0097cb78": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f8a20"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0097b880": {
+  "bound": "?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?g_hit@@3HA": 4,
+   "?contactPairMatches@Contact@RBX@@2HA": 4
+  },
+  "readers": [
+   "00606bc0",
+   "00607cc0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0097b884": {
+  "bound": "?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?g_miss@@3HA": 4,
+   "?contactPairMisses@Contact@RBX@@2HA": 4
+  },
+  "readers": [
+   "00606bc0",
+   "00607cc0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0096fc50": {
+  "bound": "?event_Chatted@Player@Network@RBX@@2V?$SignalDesc@VPlayer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A",
+  "analog_types": {
+   "?G1_func_007c6a30@@3UT_func_007c6a30@@A": "class:T_func_007c6a30",
+   "?reporter@@3UReporter@@A": "class:Reporter"
+  },
+  "readers": [
+   "007c6a30",
+   "00494650"
+  ],
+  "bound_size": 28
+ },
+ "00975fe4": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B": 48,
+   "?descriptor@@3DA": 1
+  },
+  "readers": [
+   "007f4810",
+   "0059ddc0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "0097cb7c": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f8a70"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "00970f98": {
+  "bound": "?event_IncommingConnection@Server@Network@RBX@@2V?$SignalDesc@VServer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A",
+  "analog_types": {
+   "?G1_func_007fbcc0@@3UT_func_007fbcc0@@A": "class:T_func_007fbcc0"
+  },
+  "readers": [
+   "007fbcc0"
+  ],
+  "bound_size": 28
+ },
+ "009754b8": {
+  "bound": "?prop_location@BodyThrust@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007fd7d0@@3UT_func_007fd7d0@@A": "class:T_func_007fd7d0"
+  },
+  "readers": [
+   "007fd7d0"
+  ],
+  "bound_size": 12
+ },
+ "00977064": {
+  "bound": "?sound_desc_playOnRemove@SoundChannel@Soundscape@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?notification@@3PADA": 4
+  },
+  "readers": [
+   "005bd360"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0097a04c": {
+  "bound": "?prop_Outfit2@Clothing@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+  "analog_types": {
+   "?service@@3PAUService@@A": 4
+  },
+  "readers": [
+   "005d40c0"
+  ],
+  "bound_size": "class:?$BoundProp@VTextureId@RBX"
+ },
+ "00975508": {
+  "bound": "?prop_location@BodyThrust@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007d12b0@@3UT_func_007d12b0@@A": "class:T_func_007d12b0"
+  },
+  "readers": [
+   "007d12b0"
+  ],
+  "bound_size": 12
+ },
+ "0097cb80": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f8ac0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "009753e0": {
+  "bound": "?prop_location@BodyThrust@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007fd820@@3UT_func_007fd820@@A": "class:T_func_007fd820"
+  },
+  "readers": [
+   "007fd820"
+  ],
+  "bound_size": 12
+ },
+ "00975770": {
+  "bound": "?prop_EmbeddedSourceCode@Script@RBX@@2V?$PropDescriptor@VScript@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@2@B",
+  "analog_types": {
+   "?specialProperty@@3UProperty@@A": "class:Property",
+   "?event_00975770@@3QBDB": 4,
+   "?sourceProperty@@3UDescriptor@@A": "class:Descriptor"
+  },
+  "readers": [
+   "00440e30",
+   "00465110",
+   "00586f30",
+   "004659f0"
+  ],
+  "bound_size": 28
+ },
+ "00975ef8": {
+  "bound": "?prop_Specular@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?property@@3DA": 1,
+   "?key3@@3DA": 1
+  },
+  "readers": [
+   "00598690",
+   "004e6b90"
+  ],
+  "bound_size": "class:?$PropDescriptor@VDecal@RBX"
+ },
+ "00975fc8": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?descriptor@@3DA": 1
+  },
+  "readers": [
+   "0059dd20"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00970ebc": {
+  "bound": "?event_IncommingConnection@Server@Network@RBX@@2V?$SignalDesc@VServer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A",
+  "analog_types": {
+   "?G1_func_007c7ea0@@3UT_func_007c7ea0@@A": "class:T_func_007c7ea0"
+  },
+  "readers": [
+   "007c7ea0"
+  ],
+  "bound_size": 28
+ },
+ "00973c6c": {
+  "bound": "?event_childRemoved@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007ce640@@3UT_func_007ce640@@A": "class:T_func_007ce640",
+   "?event_childRemoved@Instance@RBX@@2UChildSignal@Reflection@2@A": "class:ChildSignal@Reflection@2@A"
+  },
+  "readers": [
+   "007ce640",
+   "0055a8f0"
+  ],
+  "bound_size": 8
+ },
+ "0097b758": {
+  "bound": "?event_Equipped@RBX@@3V?$SignalDesc@VTool@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@1@A",
+  "analog_types": {
+   "?G1_func_007d8140@@3UT_func_007d8140@@A": "class:T_func_007d8140"
+  },
+  "readers": [
+   "007d8140"
+  ],
+  "bound_size": 8
+ },
+ "0097d3d0": {
+  "bound": "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?prop_Value@Vector3Value@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A": 12
+  },
+  "readers": [
+   "007f8780"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VObjectValue@RBX"
+ },
+ "0097cb84": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f8b10"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0097da5c": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?G1_func_008014d0@@3UT_func_008014d0@@A": "class:T_func_008014d0",
+   "?explosionMaterial@@3VMaterialPtr@Ogre@@A": "class:MaterialPtr@Ogre"
+  },
+  "readers": [
+   "008014d0",
+   "00675360"
+  ],
+  "bound_size": 28
+ },
+ "00975f30": {
+  "bound": "?prop_Shiny@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?property@@3DA": 1,
+   "?key4@@3DA": 1
+  },
+  "readers": [
+   "005986d0",
+   "004e6b90"
+  ],
+  "bound_size": "class:?$PropDescriptor@VDecal@RBX"
+ },
+ "00979d68": {
+  "bound": "?desc_Selected@RBX@@3V?$SignalDesc@VHopperBin@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@1@A",
+  "analog_types": {
+   "?G1_func_007d57d0@@3UT_func_007d57d0@@A": "class:T_func_007d57d0"
+  },
+  "readers": [
+   "007d57d0"
+  ],
+  "bound_size": 8
+ },
+ "0097c870": {
+  "bound": "?prop_MaxTorque@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007d9ea0@@3UT_func_007d9ea0@@A": "class:T_func_007d9ea0"
+  },
+  "readers": [
+   "007d9ea0"
+  ],
+  "bound_size": 12
+ },
+ "0097bff0": {
+  "bound": "?propPosition@Explosion@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?g_obj_007f7e30@@3UO_007f7e30@@A": "class:O_007f7e30"
+  },
+  "readers": [
+   "007f7e30"
+  ],
+  "bound_size": 12
+ },
+ "0097cb68": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f88e0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0096effc": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?G1_func_007fb0b0@@3UT_func_007fb0b0@@A": "class:T_func_007fb0b0"
+  },
+  "readers": [
+   "007fb0b0"
+  ],
+  "bound_size": 28
+ },
+ "00970b88": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?G1_func_007fba20@@3UT_func_007fba20@@A": "class:T_func_007fba20"
+  },
+  "readers": [
+   "007fba20"
+  ],
+  "bound_size": 28
+ },
+ "00973ca0": {
+  "bound": "?event_descendentRemoving@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007ce680@@3UT_func_007ce680@@A": "class:T_func_007ce680"
+  },
+  "readers": [
+   "007ce680"
+  ],
+  "bound_size": 8
+ },
+ "00979d18": {
+  "bound": "?desc_Selected@RBX@@3V?$SignalDesc@VHopperBin@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@1@A",
+  "analog_types": {
+   "?G1_func_007d57f0@@3UT_func_007d57f0@@A": "class:T_func_007d57f0",
+   "?desc_Selected@RBX@@3USelectedSignal@1@A": "class:SelectedSignal@1@A"
+  },
+  "readers": [
+   "007d57f0",
+   "005d1240"
+  ],
+  "bound_size": 8
+ },
+ "0097d40c": {
+  "bound": "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?prop_Value@Color3Value@RBX@@2V?$BoundProp@VColor3@G3D@@$00@Reflection@2@A": 12
+  },
+  "readers": [
+   "007f87d0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VObjectValue@RBX"
+ },
+ "0097cb6c": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f8930"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0097d5ec": {
+  "bound": "?blockTemplates@BlockTemplate@RBX@@0VBlockTemplates@12@A",
+  "analog_types": {
+   "?blockTemplates@BlockTemplate@RBX@@0V?$map@VVector3@G3D@@PAVBlockTemplate@RBX@@UmyLess@4@V?$allocator@U?$pair@$$CBVVector3@G3D@@PAVBlockTemplate@RBX@@@std@@@std@@@std@@A": 12
+  },
+  "readers": [
+   "007f8c10",
+   "00648f30"
+  ],
+  "bound_size": "class:BlockTemplates@12@A"
+ },
+ "009740f0": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?G1_func_007fcbf0@@3UT_func_007fcbf0@@A": "class:T_func_007fcbf0",
+   "?source@@3US@@A": "class:S",
+   "?assetFolder@@3UString@@A": "class:String"
+  },
+  "readers": [
+   "007fcbf0",
+   "0055c4c0",
+   "0055c3e0"
+  ],
+  "bound_size": 28
+ },
+ "0097d280": {
+  "bound": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+  "analog_types": {
+   "?G1_func_00800a60@@3UT_func_00800a60@@A": "class:T_func_00800a60"
+  },
+  "readers": [
+   "00800a60"
+  ],
+  "bound_size": 28
+ },
+ "0097edcc": {
+  "bound": "?m_strINIFileName@CXTRegistryManager@@1V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+  "analog_types": {
+   "?G1_func_008018e0@@3UT_func_008018e0@@A": "class:T_func_008018e0"
+  },
+  "readers": [
+   "008018e0"
+  ],
+  "bound_size": 4
+ },
+ "0096fefc": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?dispatcher@@3PAUDispatch@@A": 4
+  },
+  "readers": [
+   "0048b910"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096fcec": {
+  "bound": "?prop_SuperSafeChat@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?dispatcher@@3PAUDispatch@@A": 4,
+   "?net@RBX@@3PAVNet@1@A": 4,
+   "?net@@3PAUNet@@A": 4
+  },
+  "readers": [
+   "0048b940",
+   "00497600",
+   "00497ec0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096cc2c": {
+  "bound": "?flag@?1???$declare@$1?sChangeHistoryService@RBX@@3PADA@Name@RBX@@SAABV12@XZ@4JA",
+  "analog_types": {
+   "?typeStorage@@3EA": 1
+  },
+  "readers": [
+   "00452a00"
+  ],
+  "bound_size": 4
+ },
+ "0080cf58": {
+  "bound": "?classCBrowserView@CBrowserView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?windowClass@@3QBDB": 4,
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0040f050",
+   "0040df60"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097cb28": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?n@?1???$doDeclare@$1?sDecal@RBX@@3PADA@Name@RBX@@CAABV12@XZ@4ABV12@B": 4
+  },
+  "readers": [
+   "006332d0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0097cb38": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?n@?1???$doDeclare@$1?sDecal@RBX@@3PADA@Name@RBX@@CAABV12@XZ@4ABV12@B": 4
+  },
+  "readers": [
+   "006333b0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0097f340": {
+  "bound": "?_AtlComModule@ATL@@3VCAtlComModule@1@A",
+  "analog_types": {
+   "?nativeComModule@@3EA": 1,
+   "?moduleData@@3KA": 4,
+   "?cleanupObject@@3DA": 1
+  },
+  "readers": [
+   "0044d810",
+   "0044bea0",
+   "0044ad60"
+  ],
+  "bound_size": "class:CAtlComModule@1@A"
+ },
+ "00818364": {
+  "bound": "?classCRobloxReportDocView@CRobloxReportDocView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00455d40"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0080e484": {
+  "bound": "?classCRbxChildFrame@CRbxChildFrame@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00412b80"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097626c": {
+  "bound": "?prop_RenderImportance@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?propertyD@@3DA": 1,
+   "?prop_Color@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VColor3@G3D@@@Reflection@2@B": 12
+  },
+  "readers": [
+   "004e6a30",
+   "007f48d0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VPartInstance@RBX"
+ },
+ "0097bee0": {
+  "bound": "?ignoreVector3@MouseCommand@RBX@@0VVector3@G3D@@A",
+  "analog_types": {
+   "?typeTag@@3DB": 1,
+   "?globalData@@3DA": 1,
+   "?lookupData@@3PADA": 4,
+   "?descriptor@@3EA": 1,
+   "?factory@@3DA": 1,
+   "?typeDescriptor@@3QBDB": 4
+  },
+  "readers": [
+   "005b63c0",
+   "0064e020",
+   "00615f10",
+   "0063e180",
+   "0063f710",
+   "0063fae0",
+   "005b64b0"
+  ],
+  "bound_size": 12
+ },
+ "0096df6c": {
+  "bound": "?throttleCriticalSection@@3VCCriticalSection@ATL@@A",
+  "analog_types": {
+   "?criticalSection@@3PAEA": 4
+  },
+  "readers": [
+   "0045ba60"
+  ],
+  "bound_size": "class:CCriticalSection@ATL"
+ },
+ "008107c4": {
+  "bound": "?classMyXTPCommandBars@MyXTPCommandBars@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0042e4b0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00812504": {
+  "bound": "?classCClassTreeView@CClassTreeView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00433390"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00817060": {
+  "bound": "?classCRobloxDHtmlDialog@CRobloxDHtmlDialog@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0044ee90"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081707c": {
+  "bound": "?eventsinkMap@CRobloxDHtmlDialog@@1UAFX_EVENTSINKMAP@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0044eea0"
+  ],
+  "bound_size": "class:AFX_EVENTSINKMAP"
+ },
+ "0080df88": {
+  "bound": "?classCChatPrompt@CChatPrompt@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00411360"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0080f2e0": {
+  "bound": "?classCInsertObjectDialog@CInsertObjectDialog@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0041f9c0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0080fb3c": {
+  "bound": "?classCSelectionTreeCtrl@CSelectionTreeCtrl@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00422640"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0096d17c": {
+  "bound": "?marshalRegistryLock@RBX@@3VCCriticalSection@ATL@@A",
+  "analog_types": {
+   "?criticalSection@@3PAEA": 4
+  },
+  "readers": [
+   "00432ce0"
+  ],
+  "bound_size": "class:CCriticalSection@ATL"
+ },
+ "008124e8": {
+  "bound": "?classCDeclarationView@CDeclarationView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00433380"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "008135a8": {
+  "bound": "?classCDataModelPropGrid@CDataModelPropGrid@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00437840"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081a528": {
+  "bound": "?eventsinkMap@CSaveToRobloxDialog@@1UAFX_EVENTSINKMAP@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0045fe70"
+  ],
+  "bound_size": "class:AFX_EVENTSINKMAP"
+ },
+ "00975f8e": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?_supports_GL_ARB_texture_non_power_of_two@GLCaps@G3D@@0_NA": 1,
+   "?flag8e@@3EA": 1,
+   "?showUnalignedParts@PartInstance@RBX@@2_NA": 1,
+   "?showAnchoredParts@PartInstance@RBX@@2_NA": 1
+  },
+  "readers": [
+   "00563130",
+   "00599fa0",
+   "0059e4d0",
+   "00565c20"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00975f8d": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?showAnchoredParts@PartInstance@RBX@@2_NA": 1,
+   "?flag8d@@3EA": 1,
+   "?_supports_GL_ARB_texture_non_power_of_two@GLCaps@G3D@@0_NA": 1,
+   "?showPartCoord@PartInstance@RBX@@2_NA": 1
+  },
+  "readers": [
+   "00565c50",
+   "00599fa0",
+   "00563140",
+   "0059e4d0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "0097f6d8": {
+  "bound": "?ignore@CollisionDetection@G3D@@0VVector3@2@A",
+  "analog_types": {
+   "?collisionInside@@3_NA": 1
+  },
+  "readers": [
+   "00599890"
+  ],
+  "bound_size": "class:Vector3@2@A"
+ },
+ "0097f6d4": {
+  "bound": "?ignoreBool@CollisionDetection@G3D@@0_NA",
+  "analog_types": {
+   "?collisionTime@@3MA": 4
+  },
+  "readers": [
+   "00599890"
+  ],
+  "bound_size": 1
+ },
+ "009762d0": {
+  "bound": "?prop_BrickColor@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VBrickColor@2@@Reflection@2@B",
+  "analog_types": {
+   "?propertyA@@3EA": 1,
+   "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B": 48
+  },
+  "readers": [
+   "0059e3d0",
+   "0059df40",
+   "007f4690"
+  ],
+  "bound_size": "class:?$PropDescriptor@VPartInstance@RBX"
+ },
+ "0097610c": {
+  "bound": "?prop_Color@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VColor3@G3D@@@Reflection@2@B",
+  "analog_types": {
+   "?propertyB@@3EA": 1,
+   "?prop_TeamColor@FlagStand@RBX@@2VPropertyDescriptor@Reflection@2@A": "class:PropertyDescriptor@Reflection@2@A",
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "0059e3d0",
+   "0062cdc0",
+   "0059df40",
+   "007fde10"
+  ],
+  "bound_size": 12
+ },
+ "0096ff28": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1630"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096dd24": {
+  "bound": "?colors@CRobloxControlColorSelector@@0V?$vector@UCColorInfo@CRobloxControlColorSelector@@V?$allocator@UCColorInfo@CRobloxControlColorSelector@@@std@@@std@@A",
+  "analog_types": {
+   "?G2_func_0096dd24@@3HA": 4
+  },
+  "readers": [
+   "007faeb0"
+  ],
+  "bound_size": "class:?$vector@UCColorInfo@CRobloxControlColor"
+ },
+ "00812520": {
+  "bound": "?classCObjectBrowser@CObjectBrowser@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00433410"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081bd90": {
+  "bound": "?classCSettingsDialog@CSettingsDialog@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00466b60"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "008164f8": {
+  "bound": "?workspaceSiteErrorContext@@3U_GUID@@B",
+  "analog_types": {
+   "?errorContext@@3QBEB": 4,
+   "?errorContext@@3HB": 4
+  },
+  "readers": [
+   "0046c780",
+   "00403b60"
+  ],
+  "bound_size": "class:_GUID"
+ },
+ "00976198": {
+  "bound": "?prop_CFrame@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@2@B",
+  "analog_types": {
+   "?descriptor976198@@3HB": 4
+  },
+  "readers": [
+   "0059d8a0"
+  ],
+  "bound_size": 48
+ },
+ "0096ff00": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1310"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096ff30": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f16d0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0097c850": {
+  "bound": "?prop_MaxTorque@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?g_obj_007f80d0@@3UO_007f80d0@@A": "class:O_007f80d0",
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "007f80d0",
+   "00800590"
+  ],
+  "bound_size": 12
+ },
+ "0080e468": {
+  "bound": "?classCChildFrame@CChildFrame@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00412af0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "008107a8": {
+  "bound": "?classCMainFrame@CMainFrame@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0042e460"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0096c25c": {
+  "bound": "?activeDocDataModel@@3V?$shared_ptr@VDataModel@RBX@@@boost@@A",
+  "analog_types": {
+   "?globalResult@@3UResult@@A": "class:Result",
+   "?globalPointer@@3UPointer@@A": "class:Pointer"
+  },
+  "readers": [
+   "00458a00",
+   "00420bd0"
+  ],
+  "bound_size": 8
+ },
+ "0081b1ec": {
+  "bound": "?classCScriptDoc@CScriptDoc@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "004638a0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081b840": {
+  "bound": "?classCSecureHtmlView@CSecureHtmlView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00465a50"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081bdac": {
+  "bound": "?classCSettingsExplorer@CSettingsExplorer@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00466b80"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0096ff04": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1360"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096ff34": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1720"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "00977460": {
+  "bound": "?foo@?1??classDescriptor@?$Described@VStockSound@@$1?sStockSound@@3PADAV?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_007fe470@@3UT_func_007fe470@@A": "class:T_func_007fe470"
+  },
+  "readers": [
+   "007fe470"
+  ],
+  "bound_size": 4
+ },
+ "0097a288": {
+  "bound": "?prop_location@BodyThrust@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?G1_func_007ff650@@3UT_func_007ff650@@A": "class:T_func_007ff650"
+  },
+  "readers": [
+   "007ff650"
+  ],
+  "bound_size": 12
+ },
+ "0097d038": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@$1?sColor3Value@2@3PADAV?$FactoryProduct@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@VInstance@2@$1?sColor3Value@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800bb0@@3UT_func_00800bb0@@A": "class:T_func_00800bb0"
+  },
+  "readers": [
+   "00800bb0"
+  ],
+  "bound_size": 4
+ },
+ "0080cf74": {
+  "bound": "?classCIDEBrowserView@CIDEBrowserView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0040df70"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "008107e0": {
+  "bound": "?classCWrapperView@CWrapperView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0042ece0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00818348": {
+  "bound": "?classCRobloxReportView@CRobloxReportView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00455d50"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081b208": {
+  "bound": "?classCScriptEditor@CScriptEditor@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "004638c0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097a4cc": {
+  "bound": "?event_FreeFalling@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A",
+  "analog_types": {
+   "?property@@3DA": 1
+  },
+  "readers": [
+   "005dc0c0"
+  ],
+  "bound_size": "class:?$SignalDesc@VHumanoid@RBX"
+ },
+ "0096ff08": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f13b0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096ff38": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1770"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0097cf70": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@$1?sCFrameValue@2@3PADAV?$FactoryProduct@V?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@VInstance@2@$1?sCFrameValue@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800bc0@@3UT_func_00800bc0@@A": "class:T_func_00800bc0"
+  },
+  "readers": [
+   "00800bc0"
+  ],
+  "bound_size": 4
+ },
+ "0080cfac": {
+  "bound": "?classCBrowserDoc@CBrowserDoc@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0040dfa0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0080f638": {
+  "bound": "?classCInstanceExplorer@CInstanceExplorer@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00420780"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00811e90": {
+  "bound": "?classCBrowserFrameWnd@CBrowserFrameWnd@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00432fc0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00818380": {
+  "bound": "?classCRobloxReportPaneView@CRobloxReportPaneView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00455d60"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0096ee60": {
+  "bound": "?currentMap@LDraw2Lua@RBX@@3V?$auto_ptr@VLDraw2RobloxMapRoot@LDraw2Lua@RBX@@@std@@A",
+  "analog_types": {
+   "?luaOutput@LDraw2Lua@RBX@@3PAXA": 4
+  },
+  "readers": [
+   "0046f200"
+  ],
+  "bound_size": "class:?$auto_ptr@VLDraw2RobloxMapRoot@LDraw2Lu"
+ },
+ "00973e8c": {
+  "bound": "?propArchivable@Instance@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?characterArchivableSetter@RBX@@3PAVGetSet@?$TypedPropertyDescriptor@_N@Reflection@1@A": 4
+  },
+  "readers": [
+   "004957a0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0097b57c": {
+  "bound": "?prop_Face@FaceInstance@RBX@@2V?$EnumPropDescriptor@VFaceInstance@RBX@@W4NormalId@2@@Reflection@2@B",
+  "analog_types": {
+   "?key1@@3DA": 1
+  },
+  "readers": [
+   "004e6b90"
+  ],
+  "bound_size": "class:?$EnumPropDescriptor@VFaceInstance@RBX"
+ },
+ "00975f14": {
+  "bound": "?prop_Texture@Decal@RBX@@2V?$PropDescriptor@VDecal@RBX@@VTextureId@2@@Reflection@2@B",
+  "analog_types": {
+   "?key2@@3DA": 1
+  },
+  "readers": [
+   "004e6b90"
+  ],
+  "bound_size": "class:?$PropDescriptor@VDecal@RBX"
+ },
+ "00974d78": {
+  "bound": "?canvasSize@GuiRoot@RBX@@0VVector2@G3D@@A",
+  "analog_types": {
+   "?g_974d78@@3MA": 4,
+   "?scaleX@@3MA": 4
+  },
+  "readers": [
+   "005737e0",
+   "005738e0"
+  ],
+  "bound_size": 8
+ },
+ "0097cb58": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?flag@@3JA": 4
+  },
+  "readers": [
+   "00635c20"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0096ff0c": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1400"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "00973d18": {
+  "bound": "?event_ancestryChanged@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A",
+  "analog_types": {
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "007fc900"
+  ],
+  "bound_size": 8
+ },
+ "0097cea8": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@$1?sVector3Value@2@3PADAV?$FactoryProduct@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@VInstance@2@$1?sVector3Value@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800bd0@@3UT_func_00800bd0@@A": "class:T_func_00800bd0"
+  },
+  "readers": [
+   "00800bd0"
+  ],
+  "bound_size": 4
+ },
+ "0081253c": {
+  "bound": "?classCMemberTreeView@CMemberTreeView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00433660"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097a014": {
+  "bound": "?prop_Outfit1@Clothing@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A",
+  "analog_types": {
+   "?g_setter@@3PAUSetter@@A": 4
+  },
+  "readers": [
+   "005d4120"
+  ],
+  "bound_size": "class:?$BoundProp@VTextureId@RBX"
+ },
+ "0097a5c0": {
+  "bound": "?propStrafe@RBX@@3V?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@1@A",
+  "analog_types": {
+   "?property@@3DA": 1
+  },
+  "readers": [
+   "005dc230"
+  ],
+  "bound_size": "class:?$PropDescriptor@VHumanoid@RBX"
+ },
+ "0096ff10": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1450"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0097cde0": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@$1?sStringValue@2@3PADAV?$FactoryProduct@V?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@VInstance@2@$1?sStringValue@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800be0@@3UT_func_00800be0@@A": "class:T_func_00800be0"
+  },
+  "readers": [
+   "00800be0"
+  ],
+  "bound_size": 4
+ },
+ "00975f89": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?flag89@@3EA": 1,
+   "?showContactPoints@RBX@@3_NA": 1
+  },
+  "readers": [
+   "00599fa0",
+   "0059e4d0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00975f8a": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?flag8a@@3EA": 1,
+   "?highlightSleepParts@PartInstance@RBX@@2_NA": 1
+  },
+  "readers": [
+   "00599fa0",
+   "0059e4d0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00975f8b": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?flag8b@@3EA": 1,
+   "?highlightAwakeParts@PartInstance@RBX@@2_NA": 1
+  },
+  "readers": [
+   "00599fa0",
+   "0059e4d0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00975f8c": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?flag8c@@3EA": 1,
+   "?showAnchoredParts@PartInstance@RBX@@2_NA": 1,
+   "?_supports_GL_ARB_texture_non_power_of_two@GLCaps@G3D@@0_NA": 1
+  },
+  "readers": [
+   "00599fa0",
+   "0059e4d0",
+   "00565bf0",
+   "00563120"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "00975f8f": {
+  "bound": "?prop_StudsPerTileU@Texture@RBX@@2V?$PropDescriptor@VTexture@RBX@@M@Reflection@2@B",
+  "analog_types": {
+   "?flag8f@@3EA": 1,
+   "?showSpanningTree@PartInstance@RBX@@2_NA": 1,
+   "?_supports_GL_ARB_texture_non_power_of_two@GLCaps@G3D@@0_NA": 1
+  },
+  "readers": [
+   "00599fa0",
+   "0059e4d0",
+   "005e27a0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VTexture@RBX"
+ },
+ "0097a3ec": {
+  "bound": "?propSit@RBX@@3V?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@1@A",
+  "analog_types": {
+   "?descriptor@@3DB": 1
+  },
+  "readers": [
+   "005dc2b0"
+  ],
+  "bound_size": "class:?$PropDescriptor@VHumanoid@RBX"
+ },
+ "0097d364": {
+  "bound": "?desc_Value@ObjectValue@RBX@@2V?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?propertyDescriptor@@3DA": 1
+  },
+  "readers": [
+   "0063a920"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VObjectValue@RBX"
+ },
+ "0096ff18": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f14f0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096d530": {
+  "bound": "?foo@?1??classDescriptor@?$Described@VCRenderSettings@@$1?sRenderSettings@@3PADAV?$FactoryProduct@VCRenderSettings@@VItem@GlobalSettings@RBX@@$1?sRenderSettings@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_007fad70@@3UT_func_007fad70@@A": "class:T_func_007fad70"
+  },
+  "readers": [
+   "007fad70"
+  ],
+  "bound_size": 4
+ },
+ "0097cc50": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@$1?sBoolValue@2@3PADAV?$FactoryProduct@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@VInstance@2@$1?sBoolValue@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800c00@@3UT_func_00800c00@@A": "class:T_func_00800c00"
+  },
+  "readers": [
+   "00800c00"
+  ],
+  "bound_size": 4
+ },
+ "0080aa78": {
+  "bound": "?classCAboutRobloxDialog@CAboutRobloxDialog@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00401040"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0080b468": {
+  "bound": "?browserAppInterface@@3U_GUID@@B",
+  "analog_types": {
+   "?interfaceId@@3QBEB": 4
+  },
+  "readers": [
+   "00410fe0"
+  ],
+  "bound_size": "class:_GUID"
+ },
+ "00816548": {
+  "bound": "?browserExternalErrorContext@@3U_GUID@@B",
+  "analog_types": {
+   "?logContext@@3QBDB": 4
+  },
+  "readers": [
+   "00410fe0"
+  ],
+  "bound_size": "class:_GUID"
+ },
+ "0080fb20": {
+  "bound": "?classCRobloxTreeCtrl@CRobloxTreeCtrl@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00422630"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00812410": {
+  "bound": "?classCNullDoc@CNullDoc@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "004332e0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00812f60": {
+  "bound": "?classCOutputView@COutputView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00436070"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00813570": {
+  "bound": "?classCPropGrid@CPropGrid@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00437820"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "008172c0": {
+  "bound": "?classCRobloxDoc@CRobloxDoc@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0044f200"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "00819070": {
+  "bound": "?classCRobloxView@CRobloxView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00458e70"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0081bb00": {
+  "bound": "?classCSelectionCaption@CSelectionCaption@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00465de0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0096fcd4": {
+  "bound": "?prop_SuperSafeChat@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?descriptor@@3DB": 1
+  },
+  "readers": [
+   "00497ec0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0097cae8": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?property@@3DA": 1
+  },
+  "readers": [
+   "00632fd0"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0081c4a8": {
+  "bound": "?classCWebToolbox@CWebToolbox@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0046a580"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097c774": {
+  "bound": "?prop_targetOffset@Rocket@RBX@@2V?$BoundProp@VVector3@G3D@@$00@Reflection@2@A",
+  "analog_types": {
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "008007f0"
+  ],
+  "bound_size": 12
+ },
+ "00973f48": {
+  "bound": "?propArchivable@Instance@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?event_childAdded@Instance@RBX@@2V?$SignalDesc@VInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@2@A": 8
+  },
+  "readers": [
+   "007f2bb0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "00931c34": {
+  "bound": "?classCRobloxControlColorSelector@CRobloxControlColorSelector@@2UCRuntimeClass@@A",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0044ddd0"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097cb60": {
+  "bound": "?prop_Target@Rocket@RBX@@2V?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@2@A",
+  "analog_types": {
+   "?flag@@3JA": 4
+  },
+  "readers": [
+   "00636110"
+  ],
+  "bound_size": "class:?$RefPropDescriptor@VRocket@RBX"
+ },
+ "0096ff14": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f14a0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0092bec0": {
+  "bound": "?creator@?$FactoryProduct@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX@@0VCreator@12@B",
+  "analog_types": {
+   "?g_cb@@3P6AXXZA": 4,
+   "?type_tag@@3PAXA": 4
+  },
+  "readers": [
+   "007fa5d0",
+   "007eec30"
+  ],
+  "bound_size": "class:Creator@12@B"
+ },
+ "0097a26c": {
+  "bound": "?propJump@RBX@@3V?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@1@A",
+  "analog_types": {
+   "?descriptor@@3DA": 1
+  },
+  "readers": [
+   "005dc270"
+  ],
+  "bound_size": "class:?$PropDescriptor@VHumanoid@RBX"
+ },
+ "0097b86c": {
+  "bound": "?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?G_008c6a6c@@3MA": 4
+  },
+  "readers": [
+   "00600500"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0097b870": {
+  "bound": "?prop_Enabled@Tool@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?G_008c6a70@@3MA": 4
+  },
+  "readers": [
+   "00600500"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ },
+ "0097beb8": {
+  "bound": "?ignoreBool@ContactManager@RBX@@0_NA",
+  "analog_types": {
+   "?filter@@3UFilter@@A": "class:Filter"
+  },
+  "readers": [
+   "00615940"
+  ],
+  "bound_size": 1
+ },
+ "0096c23c": {
+  "bound": "?activeDocViews@@3V?$set@PAVActiveDocView@@U?$less@PAVActiveDocView@@@std@@V?$allocator@PAVActiveDocView@@@3@@std@@A",
+  "analog_types": {
+   "?blockTemplates@BlockTemplate@RBX@@0V?$map@VVector3@G3D@@PAVBlockTemplate@RBX@@UmyLess@4@V?$allocator@U?$pair@$$CBVVector3@G3D@@PAVBlockTemplate@RBX@@@std@@@std@@@std@@A": 12
+  },
+  "readers": [
+   "007ee720"
+  ],
+  "bound_size": "class:?$set@PAVActiveDocView"
+ },
+ "0096ff1c": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1540"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "00970f78": {
+  "bound": "?event_IncommingConnection@Server@Network@RBX@@2V?$SignalDesc@VServer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A",
+  "analog_types": {
+   "?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A": "class:?$BoundProp@VTextureId@RBX"
+  },
+  "readers": [
+   "007fbbb0"
+  ],
+  "bound_size": 28
+ },
+ "0097cd18": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@$1?sDoubleValue@2@3PADAV?$FactoryProduct@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@VInstance@2@$1?sDoubleValue@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800bf0@@3UT_func_00800bf0@@A": "class:T_func_00800bf0"
+  },
+  "readers": [
+   "00800bf0"
+  ],
+  "bound_size": 4
+ },
+ "00812f7c": {
+  "bound": "?classCStandardOutputView@CStandardOutputView@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00436080"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0097a4b0": {
+  "bound": "?event_FreeFalling@Humanoid@RBX@@2V?$SignalDesc@VHumanoid@RBX@@$$A6AX_N@Z@Reflection@2@A",
+  "analog_types": {
+   "?propertyDescriptor@@3DA": 1
+  },
+  "readers": [
+   "005dc2f0"
+  ],
+  "bound_size": "class:?$SignalDesc@VHumanoid@RBX"
+ },
+ "0096ff20": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1590"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0096c530": {
+  "bound": "?foo@?1??classDescriptor@?$Described@VAuthoringSettings@@$1?sAuthoringSettings@@3PADAV?$FactoryProduct@VAuthoringSettings@@VItem@GlobalSettings@RBX@@$1?sAuthoringSettings@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_007fa290@@3UT_func_007fa290@@A": "class:T_func_007fa290"
+  },
+  "readers": [
+   "007fa290"
+  ],
+  "bound_size": 4
+ },
+ "0097cb88": {
+  "bound": "?foo@?1??classDescriptor@?$Described@V?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@$1?sIntValue@2@3PADAV?$FactoryProduct@V?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@VInstance@2@$1?sIntValue@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@34@XZ@4V534@A",
+  "analog_types": {
+   "?G1_func_00800c10@@3UT_func_00800c10@@A": "class:T_func_00800c10"
+  },
+  "readers": [
+   "00800c10"
+  ],
+  "bound_size": 4
+ },
+ "0096ff24": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f15e0"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0081358c": {
+  "bound": "?classCSelectionPropGrid@CSelectionPropGrid@@2UCRuntimeClass@@B",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "00437830"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "0096d15c": {
+  "bound": "?marshalWindows@RBX@@3V?$map@KPAVCMarshalWindow@RBX@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCMarshalWindow@RBX@@@std@@@4@@std@@A",
+  "analog_types": {
+   "?blockTemplates@BlockTemplate@RBX@@0V?$map@VVector3@G3D@@PAVBlockTemplate@RBX@@UmyLess@4@V?$allocator@U?$pair@$$CBVVector3@G3D@@PAVBlockTemplate@RBX@@@std@@@std@@@std@@A": 12
+  },
+  "readers": [
+   "007ef220"
+  ],
+  "bound_size": "class:?$map@KPAVCMarshalWindow@RBX"
+ },
+ "0096ff2c": {
+  "bound": "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A",
+  "analog_types": {
+   "?g_value@@3HA": 4
+  },
+  "readers": [
+   "007f1680"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@3@A"
+ },
+ "0092ecc8": {
+  "bound": "?classCPatchedControlComboBox@CPatchedControlComboBox@@2UCRuntimeClass@@A",
+  "analog_types": {
+   "?G@@3DA": 1
+  },
+  "readers": [
+   "0042eb30"
+  ],
+  "bound_size": "class:CRuntimeClass"
+ },
+ "009748b0": {
+  "bound": "?prop_AutoColorCharacters@Team@RBX@@2V?$BoundProp@_N$00@Reflection@2@A",
+  "analog_types": {
+   "?notification@@3EA": 1
+  },
+  "readers": [
+   "00566720"
+  ],
+  "bound_size": "class:?$BoundProp@_N$00@Reflection@2@A"
+ }
+}
