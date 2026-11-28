@@ -1,0 +1,135 @@
+
+============================== 10:31:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <cstddef>
+
+// INFERRED: the callee at 0x6a0920 is the CRT operator new, called with a single size argument.
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int __fastcall fn_0049f5b0(void* self, int unusedEdx, int a1);
+
+// INFERRED: stands in for boost::function<void(shared_ptr<Instance>)>. Its copy
+// constructor is out of line at 0x49f5b0 and the object is 32 bytes, 8-aligned.
+struct __declspec(align(8)) FuncObj
+{
+    char data[32];
+    FuncObj(const FuncObj& o)
+    {
+        fn_0049f5b0(this, 0, (int)&o);
+    }
+};
+
+struct placeholder
+{
+    virtual ~placeholder() {}
+    virtual placeholder* clone() const = 0;
+};
+
+struct FuncHolder : placeholder
+{
+    FuncObj held;
+    FuncHolder(const FuncObj& v) : held(v) {}
+
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((unsigned)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
+    }
+
+    virtual placeholder* clone() const
+    {
+        return new FuncHolder(held);
+    }
+};
+
+extern "C" placeholder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
+{
+    return self->clone();
+}
+```
+============================== 10:31:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <cstddef>
+
+// INFERRED: the callee at 0x6a0920 is the CRT operator new, called with a single size argument.
+extern "C" void* fn_006a0920(unsigned size);
+// INFERRED: throw(...) so the compiler keeps an EH state around the (out-of-line) holder copy-constructor.
+extern "C" int __fastcall fn_0049f5b0(void* self, int unusedEdx, int a1) throw(...);
+
+// INFERRED: holder<boost::function<...>> as a 0x28-byte object. The out-of-line
+// constructor at 0x49f5b0 sets the vtable and copy-constructs 'held' from the source's
+// 'held' at +8, so it is modelled as a call from the constructor body.
+struct FuncHolder
+{
+    char data[0x28];
+
+    FuncHolder(const void* srcHeld)
+    {
+        fn_0049f5b0(this, 0, (int)srcHeld);
+    }
+
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((unsigned)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
+    }
+};
+
+extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
+{
+    // clone(): return new holder(held);  held lives at this+8
+    return new FuncHolder((const char*)self + 8);
+}
+```
+============================== 10:32:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <cstddef>
+
+// INFERRED: the callee at 0x6a0920 is the CRT operator new, called with a single size argument.
+extern "C" void* fn_006a0920(unsigned size);
+
+// INFERRED: holder<boost::function<...>> is a 0x28-byte object. Its out-of-line copy
+// constructor lives at 0x49f5b0 and is called thiscall (ecx only, no edx) and returns this.
+// It is declared as a real constructor and left undefined here, so the call site compiles to
+// a plain thiscall that returns this. The linker alias below binds it to fn_0049f5b0.
+struct FuncHolder
+{
+    char data[0x28];
+
+    FuncHolder(const void* srcHeld);
+
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((unsigned)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
+    }
+};
+
+// INFERRED: alias the undefined constructor symbol to the shared fn_0049f5b0 symbol (fastcall decoration).
+#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0049f5b0@12")
+
+extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
+{
+    // clone(): return new holder(held);  held lives at this+8
+    return new FuncHolder((const char*)self + 8);
+}
+```
+
+I have not compiled this, so the byte match is unchecked. Two parts are fragile:
+
+- **Constructor aliasing:** the constructor `FuncHolder::FuncHolder(const void*)` is declared but not defined, and a linker `/alternatename` pragma binds it to `@fn_0049f5b0@12`. The point is that the call to 0x49f5b0 compiles as a plain thiscall with no `xor edx, edx`. It also lets the compiler return the callee's `this` directly instead of emitting `mov eax, esi`, which my previous draft did.
+- **Fastcall decoration:** the `@12` decoration assumes `fn_0049f5b0` is defined elsewhere as `extern "C" __fastcall` taking `(void*, int, int)`, as the rules specify. If that symbol is decorated differently, the alias will not resolve at link time.

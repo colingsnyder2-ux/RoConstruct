@@ -1,0 +1,5 @@
+dropped 13049 lines that need a complete user type
+stubbed std members 20950, demangled 20950, instantiation lines 7626, forward decls 663
+chunks 31 compiled 30, lines kept 2790
+stubbed std members now really defined: 2516 of 20950
+done

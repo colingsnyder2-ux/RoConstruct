@@ -1,0 +1,29 @@
+--results: 114 objects replaced, 787 added
+  [qt    3.9s] results swap + draft scan
+defined now: 271640 names (47 libraries)
+  [qt   12.8s] draft/gap-fill strip
+class-name pointer copies stripped from 2 objects (array definitions win)
+native objects stripped of vtables vt_orig.obj supplies: 1477
+dropped 23 objects that copy DLL code: vto_s_20261124_015202_c0ad3e45_unit_1718_candidate_obj_85039a50.obj ns_20261124_113150_125ddc1a_unit_098_candidate_obj_ed50bdcb.obj ns_20261124_113150_125ddc1a_unit_107_candidate_obj_6faf4634.obj ns_20261124_113150_125ddc1a_unit_114_candidate_obj_fcfea829.obj ns_20261124_113150_125ddc1a_unit_115_candidate_obj_5a84c8ee.obj
+base-stub import thunks aliased to their import: 23
+base-stub dat_ copies rebuilt by the stub pass: 381
+base-stub functions with changed pop size, rebuilt: 152 ['??$?RV?$shared_ptr@VDHTMLWindow@@@boost@@@?$mf1@XVDHTMLWindow@@VFunctionRef@Lua@RBX@@@_mfi@boost@@QBEXABV?$shared_ptr@VDHTMLWindow@@@2@VFunctionRef@Lua@RBX@@@Z', '??$buildFace@$00VTopBottom@@@LevelBuilder@View@RBX@@IAEXVTopBottom@@VRect2D@G3D@@MVVector2@5@2HVVector2int16@5@@Z', '??$buildFace@$01VSide@@@LevelBuilder@View@RBX@@IAEXVSide@@VRect2D@G3D@@MVVector2@5@2HVVector2int16@5@@Z']
+base stubs rebuilt for pop size / glue: 235
+callfix: 429 converted objects with callee symbols retargeted (plan 560)
+natdata: objects relinked with native statics made external: 71
+  [qt  115.0s] aliases + base stubs + chain prep
+predicted 0 new undefined names (e.g. []): skipping the first link
+  [qt  128.6s] first lld link
+not stubbed (library-defined C names): 4
+C-spelled data names stubbed as data (original data address): 80
+analog-named globals given their original bytes: 4541
+dat_ placeholders aliased to the real definition at their address (vtables...): 352
+import thunks aliased to their import instead of stubbed: 261
+stubs aliased to the linked converted body at their original address: 635
+stubs dropped because their alias reaches real code: 1
+  [qt  140.4s] stub classification (qualname, ret bytes, data relocs)
+stubbed 25621 new names; lld exit 0 in 20s (0 conflict rounds); undefined 21
+stubbed 3 remaining; lld exit 0 in 10s (0 conflict rounds); undefined 15
+xcudedup: 11 repeated initializer(s) zeroed
+  [qt  174.1s] second/third link + copy
+linked (no probe)

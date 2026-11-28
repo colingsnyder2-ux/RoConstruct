@@ -1,0 +1,456 @@
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-opus-5-5
+
+============================== 21:21:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was supplied, so BallBallContact is declared minimally here.
+// The scalar/vector deleting destructor is compiler-generated from a trivial virtual destructor.
+// The disassembly stores the vtable pointer and calls operator delete(this) when bit 0 of the flag is set.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    BallBallContact() {}
+    virtual ~BallBallContact() {}
+};
+
+}
+
+// File-local helper that forces the compiler to emit the vtable and the deleting destructor.
+// It is not part of the target.
+extern "C" RBX::BallBallContact* fn_force_BallBallContact_emit()
+{
+    return new RBX::BallBallContact();
+}
+```
+============================== 21:21:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was supplied, so BallBallContact is declared minimally here.
+// The vector deleting destructor (??_EBallBallContact@RBX@@UAEPAXI@Z) is compiler-generated
+// from the virtual destructor. It stores the vtable pointer and calls operator delete(this)
+// when bit 0 of the flag argument is set.
+// INFERRED: the out-of-line constructor makes the compiler emit the vftable and the
+// deleting-destructor thunk, so no extra helper function is needed.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    BallBallContact();
+    virtual ~BallBallContact();
+};
+
+BallBallContact::BallBallContact()
+{
+}
+
+BallBallContact::~BallBallContact()
+{
+}
+
+}
+```
+============================== 21:21:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was supplied, so BallBallContact is declared minimally here.
+// The vector deleting destructor (??_EBallBallContact@RBX@@UAEPAXI@Z) is compiler-generated
+// from the virtual destructor. It stores the vtable pointer and calls operator delete(this)
+// when bit 0 of the flag argument is set.
+// INFERRED: the destructor is defined inline in the class so the compiler folds it into the
+// deleting-destructor thunk instead of emitting a call to a separate ~BallBallContact.
+// INFERRED: the out-of-line constructor makes the compiler emit the vftable and the
+// deleting-destructor thunk, so no extra helper function is needed.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    BallBallContact();
+    virtual ~BallBallContact() {}
+};
+
+BallBallContact::BallBallContact()
+{
+}
+
+}
+```
+============================== 21:22:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was supplied, so the class hierarchy is declared minimally here.
+// INFERRED: the original has one vtable store followed by an optional operator delete(this),
+// with no call to a base destructor. This implies an inline, trivially empty base destructor
+// whose vtable store folds away, so the base class is modelled as an empty virtual-destructor class.
+// INFERRED: the out-of-line constructor makes the compiler emit the vftable and the
+// compiler-generated deleting destructor (??_E), so no extra helper is needed.
+// UNVERIFIED: the previous single-class draft was 0% identical. I could not confirm that the
+// base/derived layout yields the ??_E symbol rather than ??_G; this is a guess.
+#include <new>
+
+namespace RBX {
+
+class Contact {
+public:
+    Contact() {}
+    virtual ~Contact() {}
+};
+
+class BallBallContact : public Contact {
+public:
+    BallBallContact();
+    virtual ~BallBallContact() {}
+};
+
+BallBallContact::BallBallContact()
+{
+}
+
+}
+```
+============================== 21:22:55 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was supplied, so BallBallContact is declared minimally here.
+// INFERRED: the target body has no vector-delete branch (no `test 2`, no
+// `eh vector destructor iterator` call). It only checks bit 0 of the flag, stores the
+// vtable and calls operator delete. That is the shape of the compiler-generated scalar
+// deleting destructor. The ??_E name in the 2008 binary probably comes from identical-COMDAT
+// folding by the linker.
+// INFERRED: the destructor is trivial and defined inline, so it folds into the thunk and
+// only the vptr store remains.
+// INFERRED: the out-of-line constructor makes this TU emit the vftable and the
+// compiler-generated deleting destructor.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    BallBallContact();
+    virtual ~BallBallContact() {}
+};
+
+BallBallContact::BallBallContact()
+{
+}
+
+}
+```
+============================== 22:00:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided. The target is the compiler-generated
+// deleting destructor, so I declare a minimal polymorphic class with an empty
+// virtual destructor. The emitted code then stores the vptr and conditionally
+// calls operator delete. The original disassembly shows no base-class destructor calls.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    BallBallContact() {}
+    virtual ~BallBallContact() {}
+    virtual void anchor() {}
+private:
+    int pad[4]; // INFERRED: real members unknown
+};
+
+}
+
+// INFERRED: file-local helper that forces the vtable and the deleting destructor to be emitted.
+RBX::BallBallContact* rbx_make_ball_ball_contact()
+{
+    return new RBX::BallBallContact();
+}
+```
+============================== 22:00:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided. The target is the compiler-generated
+// vector deleting destructor of RBX::BallBallContact, so I declare a minimal
+// polymorphic class with an empty virtual destructor. The emitted code stores the
+// vptr and then conditionally calls operator delete. The disassembly shows no
+// base-class destructor calls.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    BallBallContact() {}
+    virtual ~BallBallContact() {}
+private:
+    int pad[4]; // INFERRED: real members unknown
+};
+
+}
+
+// INFERRED: file-local helpers that force the vtable and the deleting destructor to be emitted.
+RBX::BallBallContact* rbx_make_ball_ball_contact()
+{
+    return new RBX::BallBallContact();
+}
+
+void rbx_destroy_ball_ball_contact(RBX::BallBallContact* p)
+{
+    delete p;
+}
+```
+
+I could not confirm this is byte-exact, and I did not compile it. The earlier draft scored 0.0%, and I could not tell why. This version's only changes are dropping the extra `anchor` virtual and adding a second helper that deletes through the virtual destructor.
+
+The original may derive from a base class such as `Contact`. A base with its own inlined destructor could change which vtable address is stored, so I kept a single class with one vptr store.
+============================== 22:01:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided. The target is the compiler-generated
+// vector deleting destructor (??_E) of RBX::BallBallContact. Its body only tests
+// bit 0 of the flags, stores the vptr and calls operator delete. There is no array
+// loop and no base-class destructor call.
+// I guess that the class has no default constructor, which would explain why the
+// compiler left out the array path. The constructor below therefore takes an
+// argument. This is untested against the original bytes.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    explicit BallBallContact(int a) { pad[0] = a; }
+    virtual ~BallBallContact() {}
+private:
+    int pad[4]; // INFERRED: real members unknown
+};
+
+}
+
+// INFERRED: file-local helpers that force the vtable and the deleting destructor to be emitted.
+RBX::BallBallContact* rbx_make_ball_ball_contact(int a)
+{
+    return new RBX::BallBallContact(a);
+}
+
+void rbx_destroy_ball_ball_contact(RBX::BallBallContact* p)
+{
+    delete p;
+}
+```
+============================== 22:01:27 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided. The target is the compiler-generated
+// deleting destructor of RBX::BallBallContact. Its body only stores the vptr and
+// then conditionally calls operator delete (flag bit 1). There is no vector
+// (bit 2) handling, so this is the scalar form; it was most likely folded under
+// the ??_E name. The destructor therefore has to be trivial apart from the vptr
+// store, with no base-class destructor work.
+#include <new>
+
+namespace RBX {
+
+class BallBallContact {
+public:
+    virtual ~BallBallContact();
+private:
+    int pad[4]; // INFERRED: real members unknown (trivially destructible)
+};
+
+// INFERRED: out-of-line empty destructor. This makes the vtable and the deleting
+// destructor get emitted in this unit.
+BallBallContact::~BallBallContact()
+{
+}
+
+}
+
+// INFERRED: file-local helper that forces the vtable and the deleting destructor
+// to be instantiated.
+void rbx_destroy_ball_ball_contact(RBX::BallBallContact* p)
+{
+    delete p;
+}
+```
+============================== 22:17:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so minimal local stand-in classes
+// are declared here. The disassembly shows the destructor body only resets the
+// vtable to the base-class vtable (0x8436bc) and calls operator delete when
+// bit 0 of the flag is set. No bit-1 array loop is present, which matches a
+// compiler-generated destructor for an otherwise trivial derived class.
+
+#include <new>
+
+namespace RBX {
+
+// INFERRED: base class (Contact) with a virtual destructor, whose vtable is at 0x8436bc.
+class Contact {
+public:
+    Contact() {}
+    virtual ~Contact() {}
+};
+
+class BallBallContact : public Contact {
+public:
+    BallBallContact() {}
+    // The compiler emits the `vector deleting destructor' from this definition.
+    virtual ~BallBallContact() {}
+};
+
+} // namespace RBX
+
+// INFERRED: file-local helper that forces the vtable and deleting destructor to be emitted.
+RBX::Contact* rbx_make_ball_ball_contact_helper()
+{
+    return new RBX::BallBallContact();
+}
+```
+============================== 22:18:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so minimal local stand-in classes
+// are declared here. The disassembly stores the base-class vtable (0x8436bc)
+// and calls operator delete when bit 0 of the flag is set. It has no array
+// loop, so I write it by hand with an explicit non-virtual base destructor call.
+// I did not compile this draft. The earlier version let the compiler generate
+// the destructor, and that did not match.
+
+#include <new>
+
+namespace RBX {
+
+// INFERRED: base class with a virtual destructor, whose vtable is at 0x8436bc.
+class Contact {
+public:
+    Contact() {}
+    virtual ~Contact() {}
+};
+
+class BallBallContact : public Contact {
+public:
+    BallBallContact() {}
+    virtual ~BallBallContact() {}
+};
+
+} // namespace RBX
+
+// INFERRED: __thiscall with one stack argument (ret 4), declared as __fastcall
+// with a dummy edx per the naming convention for this target.
+extern "C" void* __fastcall fn_0060cb70(RBX::BallBallContact* self, int unusedEdx, unsigned int flags)
+{
+    // The inlined base destructor stores the base vtable (0x8436bc).
+    self->RBX::Contact::~Contact();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```
+============================== 17:56:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path. The class excerpt was not provided, so this is a guess.
+#include "v8world/BallBallContact.h"
+
+// INFERRED: the original is the compiler-generated vector deleting destructor
+// (??_E). It stores the vptr, calls operator delete(this) when bit 0 of the flag
+// is set, and returns this. That body is emitted from the class's virtual
+// destructor, so defining the destructor here produces the target symbol.
+namespace RBX {
+BallBallContact::~BallBallContact()
+{
+}
+}
+```
+
+============================== 17:56:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the class header is not available, so a file-local empty polymorphic
+// type stands in. The original is the compiler-generated vector deleting
+// destructor: it stores the vptr, calls operator delete(this) when bit 0 of the
+// flag is set, and returns this.
+struct Local_0060cb70 {
+    virtual ~Local_0060cb70() {}
+};
+
+// INFERRED: a compiler-generated ??_E cannot be written directly, so the same
+// body is spelled out by hand, following the byte-exact twin 004e5b40.
+extern "C" void* __fastcall fn_0060cb70(Local_0060cb70* self, int unusedEdx, unsigned int flags)
+{
+    self->Local_0060cb70::~Local_0060cb70();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```
+
+============================== 18:17:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: No class header for RBX::BallBallContact was provided, so I can't
+// define the real member without risking a duplicate class definition. This
+// file uses the fixed fn_<addr> convention with a file-local stand-in type.
+// The stand-in is an empty polymorphic type with an inline virtual destructor.
+// The original deleting destructor stores the vptr (0x8436bc), calls
+// operator delete(this) when bit 0 of the flag is set, and returns this.
+// There is no array loop, so only bit 0 is tested.
+class Local_0060cb70 {
+public:
+    virtual ~Local_0060cb70() {}
+};
+
+// INFERRED: a compiler-generated ??_E cannot be written directly, so the same
+// body is spelled out by hand. The explicit destructor call inlines the vptr
+// store.
+extern "C" void* __fastcall fn_0060cb70(Local_0060cb70* self, int unusedEdx, unsigned int flags)
+{
+    self->Local_0060cb70::~Local_0060cb70();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```
+
+============================== 18:28:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no BallBallContact header excerpt was provided, so the class is not
+// defined here (that would export duplicate symbols). A file-local stand-in with
+// a vptr and an inline virtual destructor models the compiler-generated deleting
+// destructor, which stores the vptr, calls operator delete(this) when bit 0 of
+// the flag is set, and returns this.
+struct Local_0060cb70 {
+    virtual ~Local_0060cb70() {}
+};
+
+// INFERRED: ??_E cannot be written directly, so the body is spelled out by hand.
+// The explicit destructor call inlines the vptr store.
+extern "C" void* __fastcall fn_0060cb70(Local_0060cb70* self, int unusedEdx, unsigned int flags)
+{
+    self->Local_0060cb70::~Local_0060cb70();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```

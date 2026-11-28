@@ -1,0 +1,70 @@
+
+============================== 16:45:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the callee at 0x701580 is CSingleWorkspace::OnLButtonDown, but the disassembly
+// pushes three dwords and sets no ecx, so it is declared as a plain __stdcall helper.
+extern "C" void __stdcall fn_00701580(unsigned int a1, unsigned int a2, unsigned int a3);
+
+// INFERRED: the target forwards its three arguments unchanged to the callee.
+extern "C" void __stdcall fn_007015c0(unsigned int a1, unsigned int a2, unsigned int a3)
+{
+    fn_00701580(a1, a2, a3);
+}
+```
+============================== 16:45:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: CPoint-like POD passed by value (two dwords), as in OnLButtonDown(UINT, CPoint).
+struct FnPoint {
+    int x;
+    int y;
+};
+
+// INFERRED: the callee at 0x701580 is CSingleWorkspace::OnLButtonDown(UINT nFlags, CPoint pt).
+// The disassembly sets no ecx, so it is declared as a plain __stdcall helper.
+extern "C" void __stdcall fn_00701580(unsigned int nFlags, FnPoint pt);
+
+// INFERRED: the target forwards its three arguments, copying the by-value point into a
+// new argument slot. This copy should stop the compiler from emitting a tail-call jmp.
+extern "C" void __stdcall fn_007015c0(unsigned int nFlags, FnPoint pt)
+{
+    fn_00701580(nFlags, pt);
+}
+```
+
+I have not compiled this, so the byte match is unverified. The earlier draft became a bare `jmp` because the compiler tail-called the identical three-dword forwarding. The target's push order (arg3, arg2, arg1) and its register loads look like a two-dword struct copied by value, as with a `CPoint` argument. I changed the signature to `(unsigned int, FnPoint)` to force that copy, which should block the tail call. The `FnPoint` struct is a guess at what `CPoint` looks like in this build.
+============================== 16:46:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the callee at 0x701580 (CSingleWorkspace::OnLButtonDown(UINT, CPoint)) is declared
+// as a plain __stdcall helper taking three dwords: nFlags plus the two dwords of the CPoint.
+// The disassembly sets no ecx before the call.
+extern "C" void __stdcall fn_00701580(unsigned int a0, unsigned int a1, unsigned int a2);
+
+// INFERRED: the target re-pushes its three dword arguments in order a2, a1, a0 and calls
+// the callee. It then returns with ret 12, so it is __stdcall with three dword arguments.
+extern "C" void __stdcall fn_007015c0(unsigned int a0, unsigned int a1, unsigned int a2)
+{
+    fn_00701580(a0, a1, a2);
+}
+```
+============================== 16:46:15 api:claude-opus-5-5
+The previous attempt was rejected because `FnPoint pt` counted as one parameter, giving 2 instead of the 3 dword arguments the original pops (`ret 0xc`). This version takes three separate dword parameters and passes them unchanged to the callee at `0x701580`, which matches the push order in the disassembly. It has not been compiled or byte-checked yet.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee at 0x701580 (named OnLButtonDown(UINT, CPoint) in the comments) takes
+// three stack dwords and sets no ecx, so it is declared as a plain __stdcall helper.
+extern "C" void __stdcall fn_00701580(unsigned int a1, int a2, int a3);
+
+// INFERRED: the target forwards its three dword arguments unchanged.
+extern "C" void __stdcall fn_007015c0(unsigned int a1, int a2, int a3)
+{
+    fn_00701580(a1, a2, a3);
+}
+```

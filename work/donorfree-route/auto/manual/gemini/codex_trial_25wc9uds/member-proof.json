@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "addr": "00540240",
+      "requested_symbol": "?set@Local_00540240_S@@QAEXHE@Z",
+      "status": "exact",
+      "symbol": "?set@Local_00540240_S@@QAEXHE@Z",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 90.47619,
+        "target_bytes": 189,
+        "candidate_bytes": 189,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 157,
+        "unmasked_differences": 0,
+        "masked_bytes": 32,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 2,
+        "candidate_relocations": 8,
+        "missing_relocations": [],
+        "extra_relocations": [
+          56,
+          82,
+          97,
+          119,
+          145,
+          160
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 189,
+      "object_size": 189,
+      "target_sha256": "d14047549d4593a7a1cc54575e6bd5334ce55516d5484bd9ee80f50a4ae5102f",
+      "first_byte_difference": null,
+      "data_matches": [],
+      "data_errors": [],
+      "check_seconds": 0.391
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\best_00540240_codex_member.cpp",
+  "object": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_25wc9uds\\clean_member.obj",
+  "source_sha256": "c8064ce4d5372d99738d9811001c96581661472616522a5c5555fc74315f9a04",
+  "audit": {
+    "DEF": true,
+    "own_class": true,
+    "fake_names": [],
+    "forbidden": []
+  }
+}

@@ -1,0 +1,239 @@
+
+============================== 17:13:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+#include "v8datamodel/RunService.h"
+
+// Callee at 0x0044f3c0 (unnamed): cdecl void(void), reached by tail jmp.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: header path and static member template declaration; the body is a single tail-call to fn_0044f3c0.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}
+```
+
+I couldn't compile or verify this. The header paths and the member template declaration are guesses, because no class header excerpt was provided.
+
+============================== 17:13:41 sonnet
+Tool permissions were denied, so I couldn't search for the real header path. This attempt is a guess and hasn't been compiled. I chose `v8tree/ServiceProvider.h` because `Instance.h` lives under `v8tree`. I forward-declared `RunService` so I don't depend on a second guessed include.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/ServiceProvider.h"
+
+namespace RBX { class RunService; }
+
+// Callee at 0x0044f3c0 (unnamed): cdecl void(void), reached by tail jmp.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: header path v8tree/ServiceProvider.h; static member template specialization whose body is a single tail-call to fn_0044f3c0.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}
+```
+
+============================== 17:13:53 sonnet
+Header path unknown, so I declare a minimal `RBX::ServiceProvider` locally. Only the symbol matters here, and the class has no vtable, constructors, or data.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+class RunService;
+
+// INFERRED: header path unknown (v8tree/ServiceProvider.h missing); minimal declaration only so the mangled name
+// ?callDoGetClassIndex@VRunService@RBX@@@ServiceProvider@RBX@@SAXXZ is produced. No data, no virtuals.
+class ServiceProvider {
+public:
+    template<class T> static void callDoGetClassIndex();
+};
+}
+
+// Callee at 0x0044f3c0 (unnamed): cdecl void(void), reached by tail jmp.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: body is a single tail-call to fn_0044f3c0.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}
+```
+
+============================== 17:43:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+namespace RBX {
+class RunService;
+}
+
+// INFERRED: 0x0044f3c0 is the underlying doGetClassIndex<RunService> worker; the target is a tail-call thunk to it.
+extern "C" void fn_0044f3c0();
+
+namespace RBX {
+
+template<>
+void ServiceProvider::callDoGetClassIndex<RunService>()
+{
+    fn_0044f3c0();
+}
+
+}
+```
+
+============================== 17:43:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/ServiceProvider.h"
+
+namespace RBX {
+class RunService;
+}
+
+// INFERRED: 0x0044f3c0 is the underlying doGetClassIndex<RunService> worker; the target is a tail-call thunk to it.
+// INFERRED: header path v8tree/ServiceProvider.h (the earlier v8datamodel/ path did not exist).
+extern "C" void fn_0044f3c0();
+
+namespace RBX {
+
+template<>
+void ServiceProvider::callDoGetClassIndex<RunService>()
+{
+    fn_0044f3c0();
+}
+
+}
+```
+
+============================== 17:43:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/DataModel.h"
+
+namespace RBX {
+class RunService;
+}
+
+// INFERRED: 0x0044f3c0 is the underlying doGetClassIndex<RunService> worker; the target is a tail-call thunk to it.
+// INFERRED: ServiceProvider.h is reached through DataModel.h, since direct header paths did not resolve.
+extern "C" void fn_0044f3c0();
+
+namespace RBX {
+
+template<>
+void ServiceProvider::callDoGetClassIndex<RunService>()
+{
+    fn_0044f3c0();
+}
+
+}
+```
+
+============================== 18:08:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+#include "v8datamodel/RunService.h"
+
+// INFERRED: the target is a single tail jmp to 0x0044f3c0, a void(void) cdecl function.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: assumes ServiceProvider.h declares this static member template; if it only
+// defines it inline in the header, this explicit specialization still produces the same symbol.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}
+```
+
+============================== 18:08:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/DataModel.h"
+
+namespace RBX { class RunService; }
+
+// INFERRED: the target is a single tail jmp to 0x0044f3c0, a void(void) cdecl function.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: DataModel.h pulls in ServiceProvider.h (v8datamodel/ServiceProvider.h does not exist
+// as a standalone path), which declares this static member template.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}
+```
+
+============================== 18:19:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+#include "v8datamodel/RunService.h"
+
+// INFERRED: 0x44f3c0 is a no-arg cdecl helper (likely the real class-index getter body).
+extern "C" void fn_0044f3c0();
+
+namespace RBX {
+
+// INFERRED: the header declares the static member template; this is the RunService specialization.
+template<>
+void ServiceProvider::callDoGetClassIndex<RunService>()
+{
+    fn_0044f3c0();
+}
+
+}
+```
+
+============================== 18:19:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/ServiceProvider.h"
+#include "v8datamodel/RunService.h"
+
+// INFERRED: 0x44f3c0 is a no-arg cdecl helper (likely the real class-index getter body).
+extern "C" void fn_0044f3c0();
+
+namespace RBX {
+
+// INFERRED: the header declares the static member template; this is the RunService specialization.
+// INFERRED: ServiceProvider.h lives under v8tree/ (the v8datamodel/ path failed to resolve).
+template<>
+void ServiceProvider::callDoGetClassIndex<RunService>()
+{
+    fn_0044f3c0();
+}
+
+}
+```
+
+============================== 18:19:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/RunService.h"
+
+// INFERRED: 0x44f3c0 is a no-arg cdecl helper (likely the real class-index getter body).
+extern "C" void fn_0044f3c0();
+
+namespace RBX {
+
+// INFERRED: ServiceProvider.h is not at v8tree/; RunService.h is assumed to include it transitively.
+// INFERRED: the header declares the static member template; this is the RunService specialization.
+template<>
+void ServiceProvider::callDoGetClassIndex<RunService>()
+{
+    fn_0044f3c0();
+}
+
+}
+```

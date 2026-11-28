@@ -1,0 +1,118 @@
+3540 converted functions, 2000 chosen (519 name-priority)
+== orig ==
+  armed 2000/2000 breakpoints
+  main window up at 1.9s (tid 23804)
+  posted 0xE100 at 6.5s
+  posted 0x807f at 11.2s
+  467 hits, 367 on main thread
+== ours ==
+  armed 2000/2000 breakpoints
+  main window up at 0.1s (tid 28456)
+  posted 0xE100 at 4.7s
+  posted 0x807f at 9.3s
+  AV first chance tid 28456 eip 0046a82a func_00494940+2a [?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2] access 0 addr 00000000
+    stack: ?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_pt+af
+           ?addClasses@CInsertObjectDialog@@QAEXPBVClassDescriptor@Reflection@RBX+109
+           __catch$?populate@InsertDialogRecovery@@QAEXPBVClassDescriptor@Reflect+150
+           __catch$?populate@InsertDialogRecovery@@QAEXPBVClassDescriptor@Reflect+150
+           func_005630e0+15 [?unlock@GuidRegistryMutex@RBX@@QAEXXZ]
+           __catch$?populate@InsertDialogRecovery@@QAEXPBVClassDescriptor@Reflect+150
+           ?DoDataExchange@CInsertObjectDialog@@UAEXPAVCDataExchange@@@Z+193
+           ?OnInitDialog@CInsertObjectDialog@@UAEHXZ+8
+  337 hits, 257 on main thread
+
+first divergence at index 6 (orig len 367, ours len 257)
+-- ORIG around 6
+      2 0045b330 func_0045b330
+      3 0045b4a0 func_0045b4a0
+      4 0045d4c0 func_0045d4c0
+      5 0045cbf0 func_0045cbf0
+  >   6 00428050 func_00428050
+      7 00414490 ??0?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$a
+      8 004145f0 ?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@
+      9 0045beb0 func_0045beb0
+     10 00568a50 ??0?$DescribedCreatable@VScript@RBX@@VInstance@2@$1?sScript@2@3PADA@RB
+     11 00568520 ??0?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2@3PADA@RBX@@I
+-- OURS around 6
+      2 0045b330 func_0045b330
+      3 0045b4a0 func_0045b4a0
+      4 0045d4c0 func_0045d4c0
+      5 0045cbf0 func_0045cbf0
+  >   6 00407be0 func_00407be0
+      7 00428050 func_00428050
+      8 00414490 ??0?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$a
+      9 0066fc80 ??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@
+     10 006940e0 ??$_Chunked_merge@PAPAVLight@Ogre@@PAPAV12@HUlightLess@SceneManager@2@
+     11 004145f0 ?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@
+-- in orig, never in ours (130, first 40 by hit order):
+     17 0064cfd0 func_0064cfd0
+     33 005a8dd0 func_005a8dd0
+     57 005c92e0 ??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr
+     67 004abdf0 ?_Lrotate@?$_Tree@V?$_Tmap_traits@VInstanceHandle@RBX@@HU?$less@VInsta
+     68 0044bee0 func_0044bee0
+     70 005b7c50 ??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr
+     74 00465210 ??$create@VContentProvider@RBX@@@ServiceProvider@RBX@@SAPAVContentProv
+     76 0055cfa0 func_0055cfa0
+     77 00562730 func_00562730
+     84 00415200 func_00415200
+    128 0056cd80 ??$singleton@VContentId@RBX@@@Type@Reflection@RBX@@SAABV012@XZ
+    130 00468b90 func_00468b90
+    131 00467a00 func_00467a00
+    132 00575ba0 func_00575ba0
+    133 00469070 func_00469070
+    134 00468050 func_00468050
+    194 0043c9b0 func_0043c9b0
+    202 00573130 func_00573130
+    204 00599a70 ?resize@?$Array@PBX@G3D@@QAEXH_N@Z
+    205 00492320 func_00492320
+    206 00468a60 func_00468a60
+    207 00467670 func_00467670
+    213 005a38f0 func_005a38f0
+    214 005a3330 func_005a3330
+    234 0069af50 func_0069af50
+    237 00438690 ?_Lrotate@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPart
+    240 00467b50 func_00467b50
+    242 0070bfa0 ?DelTool@CXTPToolTipContextToolTip@@QAEXPAUtagTOOLINFOA@@@Z
+    257 0055a540 ??1Instance@RBX@@UAE@XZ
+    260 00639fd0 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    261 0063a3f0 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    264 00635e00 ??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr
+    267 004949f0 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    268 0063a340 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    269 0041e720 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    270 0041e7d0 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    271 005802b0 ?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2
+    272 00580230 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_p
+    273 00580180 ??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr
+    274 005800f0 func_005800f0
+-- in ours, never in orig (20, first 40):
+      6 00407be0 func_00407be0
+      9 0066fc80 ??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@
+     10 006940e0 ??$_Chunked_merge@PAPAVLight@Ogre@@PAPAV12@HUlightLess@SceneManager@2@
+     18 0056b700 func_0056b700
+     20 0065a220 func_0065a220
+     21 0065aee0 func_0065aee0
+     22 0064be80 func_0064be80
+     31 0042d090 func_0042d090
+     36 00568690 ??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr
+     53 004218a0 ?addListener@?$Notifier@VPlayers@Network@RBX@@VSuperSafeChanged@3@@RBX
+     68 005acd00 func_005acd00
+     70 0048aa90 func_0048aa90
+     92 004ac310 func_004ac310
+    117 0068e200 func_0068e200
+    185 00716b20 ?Serialize@?$CArray@HH@@UAEXAAVCArchive@@@Z
+    188 00565950 ?isEnabled@CameraVerb@RBX@@UBE_NXZ
+    206 0064aff0 func_0064aff0
+    208 006515a0 ?_Tidy@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@V?$basic_strin
+    213 0045b6f0 func_0045b6f0
+    231 00442cd0 ?Size@?$List@URegisteredCommand@@@DataStructures@@QBEIXZ
+
+CRASH ours: AV first chance tid 28456 eip 0046a82a func_00494940+2a [?create@Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2] access 0 addr 00000000
+    stack: ?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_pt+af
+           ?addClasses@CInsertObjectDialog@@QAEXPBVClassDescriptor@Reflection@RBX+109
+           __catch$?populate@InsertDialogRecovery@@QAEXPBVClassDescriptor@Reflect+150
+           __catch$?populate@InsertDialogRecovery@@QAEXPBVClassDescriptor@Reflect+150
+           func_005630e0+15 [?unlock@GuidRegistryMutex@RBX@@QAEXXZ]
+           __catch$?populate@InsertDialogRecovery@@QAEXPBVClassDescriptor@Reflect+150
+           ?DoDataExchange@CInsertObjectDialog@@UAEXPAVCDataExchange@@@Z+193
+           ?OnInitDialog@CInsertObjectDialog@@UAEHXZ+8

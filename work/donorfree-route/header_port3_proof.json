@@ -1,0 +1,133 @@
+{
+ "headers": [
+  "v8kernel/IStage.h",
+  "util/UIEvent.h",
+  "gui/GuiEvent.h"
+ ],
+ "dependents": 574,
+ "preprocess_identical": 4,
+ "identical": 558,
+ "changed": [
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Accoutrement.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit48C_2008Creators.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit57C_2008ModelInstance.cpp",
+   "headers": [
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit588_2008RootInstance.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit598PartInstance.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit5A0_2008Workspace.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit609_2008Dragger.cpp",
+   "headers": [
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit614BoxSelect.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ContactUnit2008PVInstance.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DataModelInitialize.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DragPrimitiveBounds.cpp",
+   "headers": [
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FlagStand.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiItem.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Hopper.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\NotifierRaiseTemplatesB2008.cpp",
+   "headers": [
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PartInstanceCoordinate.cpp",
+   "headers": [
+    "gui/GuiEvent.h",
+    "util/UIEvent.h",
+    "v8kernel/IStage.h"
+   ]
+  }
+ ],
+ "unproven": [],
+ "kept": false,
+ "scope": "object-identity proof of header ports; no link, runtime, gate or server credit"
+}

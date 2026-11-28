@@ -1,0 +1,166 @@
+
+============================== 10:25:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+// INFERRED: header locations for G3D::Texture and G3D::GImage::Error
+#include "G3D/Texture.h"
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void Texture::splitFilenameAtWildCard(
+    const std::string&  filename,
+    std::string&        filenameBeforeWildCard,
+    std::string&        filenameAfterWildCard) {
+
+    const std::string DELIMITER = "*";
+
+    int i = (int)filename.rfind(DELIMITER);
+    if (i != -1) {
+        filenameBeforeWildCard = filename.substr(0, i);
+        filenameAfterWildCard  = filename.substr(i + 1, filename.size() - i - DELIMITER.size());
+    } else {
+        throw GImage::Error("Cube map filenames must contain \"*\" as a placeholder for up/lf/rt/bk/ft/dn", filename);
+    }
+}
+
+} // namespace G3D
+```
+============================== 10:26:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: the G3D header paths are unknown, so the two classes this function
+// needs are declared locally. Only the members used here are declared, and the
+// mangled names match the vendor symbols.
+namespace G3D {
+
+class GImage {
+public:
+    class Error {
+    public:
+        // INFERRED: two data members, matching the 0x4728b0 constructor signature.
+        std::string reason;
+        std::string filename;
+        Error(const std::string& reason, const std::string& filename);
+    };
+};
+
+class Texture {
+public:
+    static void splitFilenameAtWildCard(
+        const std::string&  filename,
+        std::string&        filenameBeforeWildCard,
+        std::string&        filenameAfterWildCard);
+};
+
+void Texture::splitFilenameAtWildCard(
+    const std::string&  filename,
+    std::string&        filenameBeforeWildCard,
+    std::string&        filenameAfterWildCard) {
+
+    const std::string DELIMITER = "*";
+
+    int i = (int)filename.rfind(DELIMITER);
+    if (i != -1) {
+        filenameBeforeWildCard = filename.substr(0, i);
+        filenameAfterWildCard  = filename.substr(i + 1, filename.size() - i - DELIMITER.size());
+    } else {
+        throw GImage::Error("Cube map filenames must contain \"*\" as a placeholder for up/lf/rt/bk/ft/dn", filename);
+    }
+}
+
+} // namespace G3D
+```
+============================== 10:26:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: the G3D header paths are unknown, so the two classes this function
+// needs are declared locally, with only the members used here.
+namespace G3D {
+
+class GImage {
+public:
+    class Error {
+    public:
+        // INFERRED: two string members, matching the 0x4728b0 constructor signature.
+        std::string reason;
+        std::string filename;
+        Error(const std::string& reason, const std::string& filename);
+    };
+};
+
+class Texture {
+public:
+    static void splitFilenameAtWildCard(
+        const std::string&  filename,
+        std::string&        filenameBeforeWildCard,
+        std::string&        filenameAfterWildCard);
+};
+
+void Texture::splitFilenameAtWildCard(
+    const std::string&  filename,
+    std::string&        filenameBeforeWildCard,
+    std::string&        filenameAfterWildCard) {
+
+    const std::string splitter = "*";
+
+    size_t i = filename.rfind(splitter);
+
+    if (i != std::string::npos) {
+        filenameBeforeWildCard = filename.substr(0, i);
+        filenameAfterWildCard  = filename.substr(i + 1, filename.size() - i - splitter.size());
+    } else {
+        throw GImage::Error("Cube map filenames must contain \"*\" as a placeholder for up/lf/rt/bk/ft/dn", filename);
+    }
+}
+
+} // namespace G3D
+```
+============================== 10:26:52 api:claude-opus-5-5
+The previous draft scored 0% because the function was defined under its vendor class-member name, so the checker found no symbol at this address. I haven't compiled or checked this version. Two changes:
+
+- **Function name:** the target is unnamed in the client, so the body is now defined as `extern "C" fn_00473350`, following the naming rule. The statements are the vendor `splitFilenameAtWildCard` body, unchanged.
+- **Size of `GImage::Error`:** the original reserves 0xb4 bytes of stack. The `Error` object sits at `esp+0x5c`, which leaves it 0x58 bytes. Two strings only make 0x38, so I pad the class with 0x20 bytes to keep the frame size the same. That padding is a guess and is marked `// INFERRED:`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace G3D {
+
+class GImage {
+public:
+    class Error {
+    public:
+        std::string reason;
+        std::string filename;
+        // INFERRED: the frame layout puts the Error object at 0x58 bytes, so it is padded.
+        char        pad_[0x20];
+        Error(const std::string& reason, const std::string& filename);
+    };
+};
+
+} // namespace G3D
+
+// INFERRED: vendor G3D::Texture::splitFilenameAtWildCard (static), emitted under the fixed name.
+extern "C" void fn_00473350(
+    const std::string&  filename,
+    std::string&        filenameBeforeWildCard,
+    std::string&        filenameAfterWildCard) {
+
+    const std::string DELIMITER = "*";
+
+    int i = (int)filename.rfind(DELIMITER);
+    if (i != -1) {
+        filenameBeforeWildCard = filename.substr(0, i);
+        filenameAfterWildCard  = filename.substr(i + 1, filename.size() - i - DELIMITER.size());
+    } else {
+        throw G3D::GImage::Error("Cube map filenames must contain \"*\" as a placeholder for up/lf/rt/bk/ft/dn", filename);
+    }
+}
+```

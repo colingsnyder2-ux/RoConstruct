@@ -1,0 +1,283 @@
+
+============================== 16:30:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the types below are minimal
+// stand-ins that reproduce the member offsets seen in the disassembly.
+
+struct ClassDescriptor;
+
+struct AccessorImpl {            // 0x18-byte object allocated by fn_006a0920
+    void*       vtbl;            // +0x00
+    void*       owner;           // +0x04
+    int         a3;              // +0x08
+    int         pad0c;           // +0x0c (never written here)
+    int         a4;              // +0x10
+    int         a5;              // +0x14
+};
+
+struct SoundFloatProp {          // derived from TypedPropertyDescriptor<float>
+    void*         vtbl;          // +0x00
+    char          base[0x14];    // +0x04 .. +0x17 (base-class members)
+    AccessorImpl* accessor;      // +0x18
+};
+
+// INFERRED: temporary auto_ptr passed (null) to the base constructor.
+// It has a destructor, which accounts for the EH unwind states in the original.
+struct NullAutoPtr {
+    void* p;
+    NullAutoPtr() : p(0) {}
+    ~NullAutoPtr() { if (p) ::operator delete(p); }
+};
+
+extern "C" int fn_006a0920(int a1);                      // operator new
+extern "C" ClassDescriptor* fn_005bb7f0();               // Described<SoundService,...>::classDescriptor
+extern "C" void __fastcall fn_00445610(void* self, int unusedEdx,
+                                       ClassDescriptor* desc, const char* name,
+                                       const char* category, void* autoPtr, int arg6);
+
+extern "C" SoundFloatProp* __fastcall fn_005bb940(SoundFloatProp* self, int unusedEdx,
+                                                  const char* arg1, const char* arg2,
+                                                  int arg3, int arg4, int arg5, int arg6)
+{
+    NullAutoPtr tmp;
+    fn_00445610(self, 0, fn_005bb7f0(), arg1, arg2, tmp.p, arg6);
+    self->vtbl = (void*)0x824134;
+
+    AccessorImpl* impl = (AccessorImpl*)fn_006a0920(0x18);
+    if (impl) {
+        impl->vtbl  = (void*)0x83760c;
+        impl->owner = self;
+        impl->a3    = arg3;
+        impl->a4    = arg4;
+        impl->a5    = arg5;
+    }
+
+    AccessorImpl* old = self->accessor;
+    if (impl != old && old)
+        ::operator delete(old);
+    self->accessor = impl;
+    return self;
+}
+```
+============================== 16:31:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the types below are minimal
+// stand-ins that reproduce the member offsets seen in the disassembly.
+
+struct ClassDescriptor;
+
+struct AccessorImpl {            // 0x18-byte object allocated by fn_006a0920
+    void*       vtbl;            // +0x00
+    void*       owner;           // +0x04
+    int         a3;              // +0x08
+    int         pad0c;           // +0x0c (never written here)
+    int         a4;              // +0x10
+    int         a5;              // +0x14
+};
+
+struct SoundFloatProp {          // derived from TypedPropertyDescriptor<float>
+    void*         vtbl;          // +0x00
+    char          base[0x14];    // +0x04 .. +0x17 (base-class members)
+    AccessorImpl* accessor;      // +0x18
+};
+
+// INFERRED: temporary auto_ptr passed (null) to the base constructor.
+// It has a destructor, which accounts for the EH unwind states in the original.
+struct NullAutoPtr {
+    void* p;
+    NullAutoPtr() : p(0) {}
+    ~NullAutoPtr() { if (p) ::operator delete(p); }
+};
+
+// INFERRED: vtables of the derived property descriptor and its accessor impl.
+extern "C" char g_00824134[];
+extern "C" char g_0083760c[];
+
+extern "C" int fn_006a0920(int a1);                      // operator new
+extern "C" ClassDescriptor* fn_005bb7f0();               // Described<SoundService,...>::classDescriptor
+extern "C" void __fastcall fn_00445610(void* self, int unusedEdx,
+                                       ClassDescriptor* desc, const char* name,
+                                       const char* category, void* autoPtr, int arg6);
+
+extern "C" SoundFloatProp* __fastcall fn_005bb940(SoundFloatProp* self, int unusedEdx,
+                                                  const char* arg1, const char* arg2,
+                                                  int arg3, int arg4, int arg5, int arg6)
+{
+    NullAutoPtr tmp;
+    fn_00445610(self, 0, fn_005bb7f0(), arg1, arg2, tmp.p, arg6);
+    self->vtbl = (void*)g_00824134;
+
+    AccessorImpl* impl = (AccessorImpl*)fn_006a0920(0x18);
+    if (impl) {
+        impl->vtbl  = (void*)g_0083760c;
+        impl->owner = self;
+        impl->a3    = arg3;
+        impl->a4    = arg4;
+        impl->a5    = arg5;
+    }
+
+    AccessorImpl* old = self->accessor;
+    if (impl != old && old)
+        ::operator delete(old);
+    self->accessor = impl;
+    return self;
+}
+```
+============================== 16:32:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the types below are minimal
+// stand-ins that reproduce the member offsets seen in the disassembly.
+
+struct ClassDescriptor;
+
+struct AccessorImpl {            // 0x18-byte object allocated by fn_006a0920
+    void*       vtbl;            // +0x00
+    void*       owner;           // +0x04
+    int         a3;              // +0x08
+    int         pad0c;           // +0x0c (never written here)
+    int         a4;              // +0x10
+    int         a5;              // +0x14
+};
+
+struct SoundFloatProp {          // derived from TypedPropertyDescriptor<float>
+    void*         vtbl;          // +0x00
+    char          base[0x14];    // +0x04 .. +0x17 (base-class members)
+    AccessorImpl* accessor;      // +0x18
+};
+
+// INFERRED: null auto_ptr passed by value to the base constructor.
+// Its destructor gives the temporary's EH unwind states in the original.
+struct NullAutoPtr {
+    void* p;
+    NullAutoPtr() : p(0) {}
+    ~NullAutoPtr() { if (p) ::operator delete(p); }
+};
+
+// INFERRED: vtables of the derived property descriptor and its accessor impl.
+extern "C" char g_00824134[];
+extern "C" char g_0083760c[];
+
+extern "C" int fn_006a0920(int a1);                      // operator new
+extern "C" ClassDescriptor* fn_005bb7f0();               // Described<SoundService,...>::classDescriptor
+extern "C" void __fastcall fn_00445610(void* self, int unusedEdx,
+                                       ClassDescriptor* desc, const char* name,
+                                       const char* category, NullAutoPtr getter,
+                                       int arg6);
+
+extern "C" SoundFloatProp* __fastcall fn_005bb940(SoundFloatProp* self, int unusedEdx,
+                                                  const char* arg1, const char* arg2,
+                                                  int arg3, int arg4, int arg5, int arg6)
+{
+    fn_00445610(self, 0, fn_005bb7f0(), arg1, arg2, NullAutoPtr(), arg6);
+    self->vtbl = (void*)g_00824134;
+
+    AccessorImpl* impl = (AccessorImpl*)fn_006a0920(0x18);
+    if (impl) {
+        impl->vtbl  = (void*)g_0083760c;
+        impl->owner = self;
+        impl->a3    = arg3;
+        impl->a4    = arg4;
+        impl->a5    = arg5;
+    }
+
+    AccessorImpl* old = self->accessor;
+    if (impl != old && old)
+        ::operator delete(old);
+    self->accessor = impl;
+    return self;
+}
+```
+
+This version has not been compiled, so I don't know how close it gets to the original bytes. It will still differ from the original in two places:
+
+- **EH frame:** the original is a real constructor, which saves `this` in an EH local and tracks state 3 after the base constructor. A free function cannot reproduce that, so the saved `this` and state 3 will be missing.
+- **Dummy `edx`:** the `__fastcall` declaration of the base constructor makes the compiler emit `xor edx, edx` before the call. The original calls it as a true `__thiscall` and has no such instruction.
+
+The main fix over the previous draft is that `classDescriptor` now takes no arguments. The `name` and `category` strings are arguments to the base constructor. A null `auto_ptr` temporary with a destructor is passed to it by value, which accounts for the temporary on the stack and its EH states.
+============================== 16:34:14 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <memory>
+#include <stddef.h>
+
+// INFERRED: no class headers were provided; these types reproduce the
+// member offsets and EH structure (PropDescriptor<SoundService,float> ctor).
+
+struct ClassDescriptor;
+struct GetSet;
+
+extern "C" char g_00824134[];   // INFERRED: derived property descriptor vtable
+extern "C" char g_0083760c[];   // INFERRED: accessor impl vtable
+
+extern "C" int fn_006a0920(int a1);                       // operator new
+extern "C" ClassDescriptor* fn_005bb7f0();                // Described<SoundService,...>::classDescriptor
+// TypedPropertyDescriptor<float>::TypedPropertyDescriptor(ClassDescriptor&, const char*, const char*, std::auto_ptr<GetSet>, Functionality)
+extern "C" void __fastcall fn_00445610(void* self, int unusedEdx,
+                                       ClassDescriptor* desc, const char* name,
+                                       const char* category, std::auto_ptr<GetSet> getset,
+                                       int functionality);
+
+struct AccessorImpl {            // 0x18 bytes
+    void* vtbl;                  // +0x00
+    void* owner;                 // +0x04
+    int   get;                   // +0x08
+    int   pad0c;                 // +0x0c
+    int   set0;                  // +0x10
+    int   set1;                  // +0x14
+
+    static void* operator new(size_t n) { return (void*)fn_006a0920((int)n); }
+    static void operator delete(void* p) { ::operator delete(p); }
+
+    AccessorImpl(void* o, int g, int s0, int s1)
+    {
+        vtbl  = (void*)g_0083760c;
+        owner = o;
+        get   = g;
+        set0  = s0;
+        set1  = s1;
+    }
+};
+
+struct BaseTag {};
+
+struct PropBase {                // TypedPropertyDescriptor<float> stand-in
+    void*         vtbl;          // +0x00
+    char          base[0x14];    // +0x04
+    AccessorImpl* getset;        // +0x18  (std::auto_ptr<GetSet> in base)
+
+    PropBase(BaseTag) {}
+    // INFERRED: base destructor (only reached from EH unwind here)
+    ~PropBase() { ::operator delete(getset); }
+};
+
+struct SoundFloatProp : PropBase {
+    SoundFloatProp(const char* name, const char* category, int get, int flags, int set1)
+        : PropBase((fn_00445610(this, 0, fn_005bb7f0(), name, category,
+                                std::auto_ptr<GetSet>(), flags), BaseTag()))
+    {
+        vtbl = (void*)g_00824134;
+        AccessorImpl* p = new AccessorImpl(this, get, flags, set1);
+        AccessorImpl* old = getset;
+        if (p != old && old)
+            ::operator delete(old);
+        getset = p;
+    }
+};
+
+struct PlacementTag {};
+inline void* operator new(size_t, void* p, PlacementTag) { return p; }
+inline void operator delete(void*, void*, PlacementTag) {}
+
+extern "C" SoundFloatProp* __fastcall fn_005bb940(SoundFloatProp* self, int unusedEdx,
+                                                  const char* arg1, const char* arg2,
+                                                  int arg3, int arg4, int arg5, int arg6)
+{
+    return new (self, PlacementTag()) SoundFloatProp(arg1, arg2, arg3, arg4, arg5);
+}
+```

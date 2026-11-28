@@ -1,0 +1,35 @@
+  0 stubbed addresses with exact analogs (243 known failures skipped)
+  converted 0 / 0; newly active 0
+    [rl   40.1s] selection policies
+  16409 converted analogs ready; 0 draft objects replaced
+    [rl   50.6s] aliases + objs list
+    [rl   77.4s] vt_strip
+    [qt    3.3s] results swap + draft scan
+    [qt   22.2s] draft/gap-fill strip
+    [qt   32.6s] aliases + base stubs + chain prep
+  predicted 362 new undefined names (e.g. ['??$?0PAUT@@@?$allocator@V_Aux_cont@std@@@std@@QAE@ABV?$allocator@PAUT@@@1@@Z', '??$?0PA_W@?$basic_string@_WU?$char_traits@_W@std
+    [qt   35.0s] first lld link
+    [qt   44.4s] stub classification (qualname, ret bytes, data relocs)
+  stubbed 45289 new names; lld exit 0 in 57s (1 conflict rounds); undefined 111
+  stubbed 111 remaining; lld exit 0 in 62s (1 conflict rounds); undefined 0
+    [qt  166.7s] second/third link + copy
+  0 stubbed addresses with exact analogs (243 known failures skipped)
+  converted 0 / 0; newly active 0
+  A_main_not_defined_by_its_object             47   e.g. ['004039b0', '00409dc0', '0041bdf0']
+  B_native_data_under_other_name              366   e.g. ['00405aa0', '004060d0', '00407500']
+  C_stubbed_but_exact_source                  274   e.g. [('00576f90', 'compile'), ('00401110', 'error'), ('00407d40', 'nomatch')]
+  D_converted_and_native_both_define          144   e.g. [('?logDirectory@@YG?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ', ['00427ba0.obj'], ['candi
+  EXITED (code 3221226356) after 0.5s
+  exception c0000374 at 773317bf $R00017A+740644bf (tid 24160, main 24160)
+    stack 004c9372 func_00563090+12
+    stack 004d27be ??0?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection@RBX@@IAE@PA+8e
+    stack 008ef02c __onexit+9b
+    stack 0090361b __ehhandler$??0?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection+0
+    stack 004d2ba8 ??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z+58
+    stack 008ef043 _atexit+d
+    stack 00943d00 ??__Fc@?3??axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ@YAXXZ+0
+    stack 00408374 ?rootDescriptor@ClassDescriptor@Reflection@RBX@@SAAAV123@XZ+44
+  37 of 1973 shared classes have a different subobject layout
+  8 data symbols defined with different sizes by different native objects
+timing: stub_exact-pre 17s, link 79s, qt-link 169s, stub_exact 18s, classscan 2s, startcheck 1s, probe 2s
+UNKNOWN crash class at 773317bf $R00017A

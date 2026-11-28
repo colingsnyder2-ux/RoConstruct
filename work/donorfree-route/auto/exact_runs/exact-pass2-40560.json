@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_006099c0.cpp", "checks": [{"addr": "006099c0", "symbol": "?setControllerType@PVInstance@RBX@@QAEXW4ControllerType@Controller@2@@Z"}]}]}

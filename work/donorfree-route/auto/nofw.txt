@@ -1,0 +1,118 @@
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _purecall 0x72f419d7
+armed import breakpoint abort 0x72f4256b
+C++ throw #1; code addresses on stack:
+    0051a1bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e ?DrawSingleButton@CAppearanceSetVisio@CXTPTabPaintManager@@UAEXPAVCDC@@PAVCXTPTabManagerIt+ce
+    00640069 ??1RenderScene@RenderNew@RBX@@UAE@XZ+9
+    00610069 _png_do_read_transformations+1a9
+    0064005f ??$_Insertion_sort1@PAVGLight@G3D@@P6A_NABV12@0@ZV12@@std@@YAXPAVGLight@G3D@@0P6A_NABV12@1+1cf
+    00760065 ?DrawSingleButton@CAppearanceSetVisio@CXTPTabPaintManager@@UAEXPAVCDC@@PAVCXTPTabManagerIt+c5
+    0057005c _getF+3c
+    004e0049 ?init@GPUShader@VertexAndPixelShader@G3D@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$+49
+    004f0044 ?endFrame@ToneMap@G3D@@QAEXPAVRenderDevice@2@@Z+24
+    00530057 ??0RootInstance@RBX@@IAE@XZ+17
+C++ throw #2; code addresses on stack:
+    0051a1bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #3; code addresses on stack:
+    0051a1bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00511a03 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    0051a1bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #5; code addresses on stack:
+    0051a1bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00511a03 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+    007bb0c0 ?sub_00562730@ContentProvider@RBX@@QAE?AV?$shared_ptr@$$CBV?$basic_string@DU?$char_traits@+20
+POSTCMD to ['0xe500ec']
+first-chance AV (left to the app) at 0045cf70 ?do_lock@recursive_mutex@boost@@AAEXXZ+0
+exception c0000005 at 0045cf70 ?do_lock@recursive_mutex@boost@@AAEXXZ+0 (tid 14888, main 14888)
+crash after 9.31s
+fault rva 0005cf70
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxQT.exe access 372 addr 00000000
+eax 00000170 ecx 00000170 edx 00000000 esp 001af058 ebp 001af0e8 ebx 00000000 esi 001af134 edi 00000170
+seh chain (teb32 311000):
+   rec 001af0dc next 001af16c handler 0085d7e9 __ehhandler$?loadContent@ContentProvider@RBX@@QAEPAUCachedContent@12@VContentId@2@HPBV?$fu+0
+   rec 001af16c next 001af1a8 handler 008441d8 __ehhandler$?setTexture@Decal@RBX@@QAEXVTextureId@2@@Z+0
+   rec 001af1a8 next 001af250 handler 00838808 __ehhandler$?silentGetTextureProxyBase@RBX@@YA?AV?$ReferenceCountedPointer@VTextureProxyBa+0
+   rec 001af250 next 001af2e4 handler 00838891 __ehhandler$?setImage@GuiDrawImage@RBX@@QAE_NPAVAdorn@2@ABVTextureId@2@@Z+0
+   rec 001af2e4 next 001af308 handler 008388c3 __ehhandler$?f@S@@QAEXIABUString@@@Z+0
+   rec 001af308 next 001af32c handler 0083853d __ehhandler$??0S@@QAE@PBDI@Z+0
+   rec 001af32c next 001af378 handler 00838956 __ehhandler$??0ImageButton@RBX@@QAE@PAVAdorn@1@PAVVerb@1@ABV?$basic_string@DU?$char_traits+0
+   rec 001af378 next 001af3e8 handler 0083858d __ehhandler$?create@@YA?AUResult@@PBDH@Z+0
+   rec 001af3e8 next 001af440 handler 00838626 __ehhandler$?buildRightPaletteItems@GuiBuilder@RBX@@AAEXPAVAdorn@2@V?$shared_ptr@VTopMenuB+0
+   rec 001af440 next 001af478 handler 008413ea __ehhandler$?buildRightPalette@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@+0
+   rec 001af478 next 001af4e0 handler 00841638 __ehhandler$?buildGui@GuiBuilder@RBX@@QAEXPAVAdorn@2@PAVDataModel@2@PAVWorkspace@2@@Z+0
+   rec 001af4e0 next 001af584 handler 0083a567 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+   rec 001af584 next 001af610 handler 6d48b11a $R00017A+6c431e1a
+   rec 001af610 next 001af6a8 handler 6d48912d $R00017A+6c42fe2d
+   rec 001af6a8 next 001af6dc handler 6d48f945 $R00017A+6c436645
+   rec 001af6dc next 001af744 handler 008332b0 __ehhandler$?run@Manager@@QAEXXZ+0
+   rec 001af744 next 001af85c handler 6d48e26b $R00017A+6c434f6b
+   rec 001af85c next 001af8e8 handler 6d48b11a $R00017A+6c431e1a
+   rec 001af8e8 next 001af9bc handler 6d48912d $R00017A+6c42fe2d
+   rec 001af9bc next 001afa6c handler 6d48b11a $R00017A+6c431e1a
+   rec 001afa6c next 001afad4 handler 6d48912d $R00017A+6c42fe2d
+   rec 001afad4 next 001afbf8 handler 6d48b1c1 $R00017A+6c431ec1
+   rec 001afbf8 next 001afcc8 handler 7574cf10 $R00017A+746f3c10
+   rec 001afcc8 next 001afde8 handler 00855558 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 007ba751 ?loadContent@ContentProvider@RBX@@QAEPAUCachedContent@12@VContentId@2@HPBV?$function@$$A6A+51
+  stack 0085d7e9 __ehhandler$?loadContent@ContentProvider@RBX@@QAEPAUCachedContent@12@VContentId@2@HPBV?$fu+0
+  stack 00538ffb ?hasContent@ContentProvider@RBX@@QAE_NVContentId@2@@Z+4b
+  stack 008441d8 __ehhandler$?setTexture@Decal@RBX@@QAEXVTextureId@2@@Z+0
+  stack 00472d58 ?silentGetTextureProxyBase@RBX@@YA?AV?$ReferenceCountedPointer@VTextureProxyBase@RBX@@@G3D+58
+  stack 00838808 __ehhandler$?silentGetTextureProxyBase@RBX@@YA?AV?$ReferenceCountedPointer@VTextureProxyBa+0
+  stack 00472ec8 func_00642750+128
+  stack 00838891 __ehhandler$?setImage@GuiDrawImage@RBX@@QAE_NPAVAdorn@2@ABVTextureId@2@@Z+0
+  stack 0047329c func_00642b90+bc
+  stack 00405369 ?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z+49
+  stack 0050682a ??0GuiItem@RBX@@QAE@XZ+da
+  stack 008388c3 __ehhandler$?f@S@@QAEXIABUString@@@Z+0
+  stack 0046ec64 func_006010e0+64
+  stack 0083853d __ehhandler$??0S@@QAE@PBDI@Z+0
+  stack 0047541f func_0064f340+9f
+  stack 00838956 __ehhandler$??0ImageButton@RBX@@QAE@PAVAdorn@1@PAVVerb@1@ABV?$basic_string@DU?$char_traits+0
+  stack 0046ee57 func_00601f00+77
+  stack 0068a679 ?getVerb@VerbContainer@RBX@@QAEPAVVerb@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocat+49
+  stack 0083858d __ehhandler$?create@@YA?AUResult@@PBDH@Z+0
+  stack 0046f081 func_00602cb0+71
+  stack 00965520 ??_C@_0BF@JCGACAJC@FirstPersonIndicator?$AA@+0
+  stack 00405353 ?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z+33
+  stack 00838626 __ehhandler$?buildRightPaletteItems@GuiBuilder@RBX@@AAEXPAVAdorn@2@V?$shared_ptr@VTopMenuB+0
+  stack 0050449a ?buildRightPalette@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@PAVAdorn@2@+ea
+  stack 008413ea __ehhandler$?buildRightPalette@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@+0
+  stack 00506458 ?buildGui@GuiBuilder@RBX@@QAEXPAVAdorn@2@PAVDataModel@2@PAVWorkspace@2@@Z+388
+  stack 008454ef __ehhandler$?setParent@Instance@RBX@@QAEXPAV12@@Z+0
+  stack 00841638 __ehhandler$?buildGui@GuiBuilder@RBX@@QAEXPAVAdorn@2@PAVDataModel@2@PAVWorkspace@2@@Z+0
+  stack 007bd1c9 ?buildGui@DataModel@RBX@@QAEXPAVAdorn@2@@Z+19
+  stack 00413638 ?finishAttach@CRobloxWnd@@QAEXXZ+48
+  stack 00496fca ?OnInitialUpdate@CRobloxView@@UAEXXZ+73a
+  stack 0083a567 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+  stack 00640f44 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z+344
+  stack 0040e4d0 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 008332b0 __ehhandler$?run@Manager@@QAEXXZ+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006b21a4 ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+104
+  stack 006f0948 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 006f1b7e ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00855558 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f1aa0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0040ee85 ?Run@CRobloxApp@@UAEHXZ+35
+  stack 00833348 __ehhandler$?setValue@PropBinding@Binder@CLuaHtmlView@@QAEXPBV?$basic_string@DU?$char_trai+0
+  stack 00831dd3 ___tmainCRTStartup+140
+  stack 00831f53 _WinMainCRTStartup+0
+  stack 00831f53 _WinMainCRTStartup+0
+  stack 0082b7ff __except_handler4+0
+  stack 00831f53 _WinMainCRTStartup+0
+  stack 0057005c _getF+3c
+  stack 004e0049 ?init@GPUShader@VertexAndPixelShader@G3D@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$+49
+  stack 004f0044 ?endFrame@ToneMap@G3D@@QAEXPAVRenderDevice@2@@Z+24
+  stack 00530057 ??0RootInstance@RBX@@IAE@XZ+17
+  stack 0057005c _getF+3c
+  stack 006e0069 ?DoPropExchange@CXTPDockingPaneLayout@@QAEHPAVCXTPPropExchange@@@Z+19
+Closed 2 Internet Explorer process(es)

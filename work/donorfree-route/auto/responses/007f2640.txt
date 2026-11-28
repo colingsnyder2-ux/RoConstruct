@@ -1,0 +1,131 @@
+
+============================== 16:22:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: g3d's G3D::nan() helper with a function-local static, inlined three times.
+// The three guarded copies share one guard bit and one double, as in the disassembly.
+static inline double g3dNan()
+{
+    static const double n = std::numeric_limits<double>::quiet_NaN();
+    return n;
+}
+
+// INFERRED: Vector3 layout (three floats) for the static Vector3::nan() constant.
+struct NanVec3 {
+    float x, y, z;
+};
+
+static NanVec3 g_nanVec;
+
+// This is the compiler-generated dynamic initializer for the g3d static
+// Vector3 nan constant: Vector3((float)nan(), (float)nan(), (float)nan()).
+extern "C" void fn_007f2640()
+{
+    g_nanVec.x = (float)g3dNan();
+    g_nanVec.y = (float)g3dNan();
+    g_nanVec.z = (float)g3dNan();
+}
+```
+============================== 16:22:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: g3d's G3D::nan() helper with a function-local static, inlined three times.
+// This revision makes the static non-const; the previous draft used a const static.
+// It has not been compiled, so it is unconfirmed whether it removes the byte differences.
+static inline double g3dNan()
+{
+    static double n = std::numeric_limits<double>::quiet_NaN();
+    return n;
+}
+
+// INFERRED: Vector3 layout (three floats) for the static Vector3::nan() constant.
+struct NanVec3 {
+    float x, y, z;
+};
+
+static NanVec3 g_nanVec;
+
+// Compiler-generated dynamic initializer for the g3d static
+// Vector3 nan constant: Vector3((float)nan(), (float)nan(), (float)nan()).
+extern "C" void fn_007f2640()
+{
+    g_nanVec.x = (float)g3dNan();
+    g_nanVec.y = (float)g3dNan();
+    g_nanVec.z = (float)g3dNan();
+}
+```
+============================== 16:23:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: g3d's nan() helper with a function-local static, returned by reference
+// so the three inlined guard checks run before any value is read back.
+static inline const double& g3dNanRef()
+{
+    static double n = std::numeric_limits<double>::quiet_NaN();
+    return n;
+}
+
+// INFERRED: Vector3 layout (three floats) for the static Vector3::nan() constant.
+struct NanVec3 {
+    float x, y, z;
+};
+
+static NanVec3 g_nanVec;
+
+// Compiler-generated dynamic initializer for the g3d static
+// Vector3 nan constant: Vector3(nan(), nan(), nan()).
+extern "C" void fn_007f2640()
+{
+    const double& a = g3dNanRef();
+    const double& b = g3dNanRef();
+    const double& c = g3dNanRef();
+    g_nanVec.x = (float)a;
+    g_nanVec.y = (float)b;
+    g_nanVec.z = (float)c;
+}
+```
+
+I have not compiled this revision, so whether it removes the byte differences is unconfirmed. It changes the helper to return a reference to the static, so the three guard checks run first and the double is read back once for all three float stores.
+
+The `/fp:fast` flag appears in the reference analog's header but not in the required first line, so the single-load pattern depends on the reference return rather than on that flag.
+============================== 16:23:45 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: g3d's G3D::nan() returns a reference to a function-local static.
+// Because every call yields the same address, the compiler can run all three
+// guard checks first and then load the value once.
+static inline const double& g3dNan()
+{
+    static double n = std::numeric_limits<double>::quiet_NaN();
+    return n;
+}
+
+// INFERRED: Vector3 layout (three floats) with a float constructor.
+struct NanVec3 {
+    float x, y, z;
+    NanVec3() {}
+    NanVec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
+};
+
+static NanVec3 g_nanVec;
+
+// Compiler-generated dynamic initializer for the g3d static
+// Vector3 nan constant: Vector3(nan(), nan(), nan()).
+extern "C" void fn_007f2640()
+{
+    const double& a = g3dNan();
+    const double& b = g3dNan();
+    const double& c = g3dNan();
+    g_nanVec.x = (float)a;
+    g_nanVec.y = (float)b;
+    g_nanVec.z = (float)c;
+}
+```

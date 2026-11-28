@@ -1,0 +1,336 @@
+
+============================== 16:29:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type;
+        struct AnyHolder { void* content; };   // INFERRED: boost::any storage, 4 bytes
+        struct Value {
+            const Type* type;
+            AnyHolder   any;
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+using RBX::Reflection::AnyHolder;
+
+struct ObjThis;
+typedef boost::shared_ptr<Instance> (__thiscall *InstFn)(ObjThis*, boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with member fn pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char   pad[0x38];
+    InstFn fn;
+    int    thisAdjust;
+};
+
+// ??$convert@V?$shared_ptr@VInstance@RBX@@@boost@@@Value@Reflection@RBX@@QAEAAV?$shared_ptr@...
+extern "C" boost::shared_ptr<Instance>& __fastcall fn_0056f8c0(Value* self, int unusedEdx);
+// ??$singleton@V?$shared_ptr@VInstance@RBX@@@boost@@@Type@Reflection@RBX@@SAABV012@XZ
+extern "C" const Type* fn_0056cae0();
+// ??$?4V?$shared_ptr@VInstance@RBX@@@boost@@@any@boost@@QAEAAV01@ABV?$shared_ptr@...
+extern "C" AnyHolder& __fastcall fn_0048dd00(AnyHolder* self, int unusedEdx, const boost::shared_ptr<Instance>& v);
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    boost::shared_ptr<Instance> r =
+        self->fn((ObjThis*)(obj + self->thisAdjust), fn_0056f8c0(arg, 0));
+    result->type = fn_0056cae0();
+    fn_0048dd00(&result->any, 0, r);
+}
+```
+============================== 16:30:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
+namespace boost {
+    class any {
+    public:
+        template<class T> any& operator=(const T& rhs);
+        void* content;
+    };
+}
+
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type {
+        public:
+            template<class T> static const Type& singleton();
+        };
+        struct Value {
+            const Type* type;
+            boost::any  value;
+            template<class T> T& convert();
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+
+// INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
+struct ObjThis {
+    boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
+};
+typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char       pad[0x38];
+    InstFn     fn;
+    int        thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    boost::shared_ptr<Instance> r =
+        ((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >());
+    result->type = &Type::singleton< boost::shared_ptr<Instance> >();
+    result->value = r;
+}
+```
+============================== 16:31:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
+namespace boost {
+    class any {
+    public:
+        template<class T> any& operator=(const T& rhs);
+        void* content;
+    };
+}
+
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type {
+        public:
+            template<class T> static const Type& singleton();
+        };
+        struct Value {
+            const Type* type;
+            boost::any  value;
+            template<class T> T& convert();
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+
+// INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
+struct ObjThis {
+    boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
+};
+typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char       pad[0x38];
+    InstFn     fn;
+    int        thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    // INFERRED: result bound as a const reference to the call's temporary (single temp, no extra copy)
+    const boost::shared_ptr<Instance>& r =
+        ((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >());
+    result->type = &Type::singleton< boost::shared_ptr<Instance> >();
+    result->value = r;
+}
+```
+============================== 16:32:14 api:claude-opus-5-5
+The original keeps the method's return value as an unnamed temporary that goes straight into `any::operator=`, with the type store in between. My previous draft copied it into a named local `r`, which added a second shared_ptr and an extra refcount and release sequence.
+
+To fix this:
+- An inline `Value::set<T>(const T&)` stores the type singleton and then assigns the value.
+- The bound call's result is passed directly to `set`.
+
+This should give the original order: method call, `Type::singleton`, store to `result->type`, `any::operator=`, then destruction of the temporary. I haven't compiled this version or checked it against the diff.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
+namespace boost {
+    class any {
+    public:
+        template<class T> any& operator=(const T& rhs);
+        void* content;
+    };
+}
+
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type {
+        public:
+            template<class T> static const Type& singleton();
+        };
+        struct Value {
+            const Type* type;
+            boost::any  value;
+            template<class T> T& convert();
+            // INFERRED: inline setter storing type then value
+            template<class T> void set(const T& v)
+            {
+                type = &Type::singleton<T>();
+                value = v;
+            }
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+
+// INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
+struct ObjThis {
+    boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
+};
+typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char       pad[0x38];
+    InstFn     fn;
+    int        thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    result->set(((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >()));
+}
+```
+============================== 17:18:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: Reflection::Value / Type / any layout from callee names; the real headers may differ.
+struct Local_0049b810_Type;
+struct Local_0049b810_Result {
+    const Local_0049b810_Type* type;
+    boost::any value;
+};
+// INFERRED: invoker object holding a member-function pointer at +0x38 and this-adjust at +0x3c
+struct Local_0049b810_Invoker {
+    char pad[0x38];
+    boost::shared_ptr<RBX::Instance> (__thiscall *fn)(void* self, boost::shared_ptr<RBX::Instance> arg);
+    int thisAdjust;
+};
+struct Local_0049b810_Value;
+
+extern "C" boost::shared_ptr<RBX::Instance>& __fastcall fn_0056f8c0(Local_0049b810_Value* self, int unusedEdx);
+extern "C" const Local_0049b810_Type* fn_0056cae0();
+
+extern "C" void __fastcall fn_0049b810(Local_0049b810_Invoker* self, int unusedEdx,
+                                       int offset, Local_0049b810_Result* result,
+                                       Local_0049b810_Value* value)
+{
+    boost::shared_ptr<RBX::Instance> arg = fn_0056f8c0(value, 0);
+    boost::shared_ptr<RBX::Instance> r =
+        self->fn((char*)self->thisAdjust + offset, arg);
+    result->type = fn_0056cae0();
+    result->value = r;
+}
+```
+
+This is a best guess and I did not compile it.
+
+- **Types:** The `Local_0049b810_*` types are inferred from the callee names. The real headers may declare them differently.
+- **Callee signatures:** `fn_0056f8c0` and `fn_0056cae0` follow the naming convention, but their signatures are guesses.
+- **Argument order:** I did not fully reconcile the stack-slot offsets, so the argument order is unconfirmed.
+
+============================== 17:19:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: Reflection::Value / Type / any layout from callee names; the real headers may differ.
+struct Local_0049b810_Type;
+struct Local_0049b810_Result {
+    const Local_0049b810_Type* type;
+    boost::any value;
+};
+// INFERRED: invoker object holding a member-function pointer at +0x38 and this-adjust at +0x3c
+struct Local_0049b810_Invoker {
+    char pad[0x38];
+    boost::shared_ptr<RBX::Instance> (__thiscall *fn)(void* self, boost::shared_ptr<RBX::Instance> arg);
+    int thisAdjust;
+};
+struct Local_0049b810_Value;
+
+extern "C" boost::shared_ptr<RBX::Instance>& __fastcall fn_0056f8c0(Local_0049b810_Value* self, int unusedEdx);
+extern "C" const Local_0049b810_Type* fn_0056cae0();
+
+extern "C" void __fastcall fn_0049b810(Local_0049b810_Invoker* self, int unusedEdx,
+                                       int offset, Local_0049b810_Result* result,
+                                       Local_0049b810_Value* value)
+{
+    // arg copied straight into the callee's by-value slot; result is a temporary
+    boost::shared_ptr<RBX::Instance> r =
+        self->fn((char*)self->thisAdjust + offset, fn_0056f8c0(value, 0));
+    result->type = fn_0056cae0();
+    result->value = r;
+}
+```
+
+============================== 17:19:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+// INFERRED: Reflection::Value / Type / any layout from callee names; the real headers may differ.
+struct Local_0049b810_Type;
+struct Local_0049b810_Result {
+    const Local_0049b810_Type* type;
+    boost::any value;
+};
+// INFERRED: bound member-function pointer at +0x38, this-adjust at +0x3c
+class __single_inheritance Local_0049b810_Target;
+typedef boost::shared_ptr<RBX::Instance> (Local_0049b810_Target::*Local_0049b810_Fn)(boost::shared_ptr<RBX::Instance>);
+struct Local_0049b810_Invoker {
+    char pad[0x38];
+    Local_0049b810_Fn fn;
+    int thisAdjust;
+};
+struct Local_0049b810_Value;
+
+extern "C" boost::shared_ptr<RBX::Instance>& __fastcall fn_0056f8c0(Local_0049b810_Value* self, int unusedEdx);
+extern "C" const Local_0049b810_Type* fn_0056cae0();
+
+extern "C" void __fastcall fn_0049b810(Local_0049b810_Invoker* self, int unusedEdx,
+                                       int offset, Local_0049b810_Result* result,
+                                       Local_0049b810_Value* value)
+{
+    Local_0049b810_Target* target = (Local_0049b810_Target*)(self->thisAdjust + offset);
+    boost::shared_ptr<RBX::Instance> r = (target->*(self->fn))(fn_0056f8c0(value, 0));
+    result->type = fn_0056cae0();
+    result->value = r;
+}
+```

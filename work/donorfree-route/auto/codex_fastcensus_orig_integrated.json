@@ -1,0 +1,17 @@
+{
+"tested": 233,
+"secs": 51,
+"relaunches": 2,
+"killers": [
+{
+"id": "0x88b9",
+"label": "menu 128: View/Toolbars/Customize...",
+"exit": "0xc000041d"
+},
+{
+"id": "0x80fd",
+"label": "msgmap ON_COMMAND (no menu/toolbar)",
+"exit": "0xc0150010"
+}
+]
+}

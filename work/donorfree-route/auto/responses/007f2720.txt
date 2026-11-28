@@ -1,0 +1,77 @@
+
+============================== 16:49:13 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/VAR.h"
+#include <new>
+
+#pragma optimize("g", off)
+
+extern G3D::VAR g_009738d0;
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f2720()
+{
+    new (&g_009738d0) G3D::VAR();
+    atexit((void (__cdecl*)())0x7fc680);
+}
+```
+============================== 16:49:32 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/VAR.h"
+#include <new>
+
+#pragma optimize("g", off)
+
+extern "C" G3D::VAR g_009738d0;
+extern "C" void __cdecl fn_007fc680();
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f2720()
+{
+    new (&g_009738d0) G3D::VAR();
+    atexit(fn_007fc680);
+}
+```
+============================== 16:50:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+// INFERRED: static initializer for a G3D::VAR global at 0x9738d0, registering its atexit destructor at 0x7fc680
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" void __fastcall fn_00489470(void* self, int unusedEdx);
+extern "C" void __cdecl fn_007fc680(void);
+extern "C" char g_009738d0[];
+
+extern "C" void fn_007f2720(void)
+{
+    fn_00489470((void*)g_009738d0, 0);
+    atexit(fn_007fc680);
+}
+```
+============================== 16:50:09 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+// INFERRED: Member declaration aliases the native VAR constructor.
+namespace G3D {
+struct VARCtor {
+    void construct();
+};
+}
+
+#pragma comment(linker, "/alternatename:?construct@VARCtor@G3D@@QAEXXZ=??0VAR@G3D@@QAE@XZ")
+
+extern "C" G3D::VARCtor g_009738d0;
+extern "C" void __cdecl fn_007fc680();
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f2720()
+{
+    g_009738d0.construct();
+    atexit(fn_007fc680);
+}
+```

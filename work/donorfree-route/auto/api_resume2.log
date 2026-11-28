@@ -1,0 +1,265 @@
+[w-] control
+[w0] skipped 162 targets already defined natively: 00409db0 0041ad40 0044bdc0 0044bee0 0045ebe0 004d7a10 004dab30 004e5b40 004f0920 0054e6b0 0054f3f0 00551d80
+[w0] drafting
+[w1] drafting
+[w2] drafting
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w2] draft 1/2 (api:claude-sonnet-4-5)
+[w4] drafting
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 1
+[w3] compiling draft 1
+[w2] compiling draft 1
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 1
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 1
+[w3] compiling draft 2
+[w1] compiling draft 2
+[w3] AutoRecover_005b0f50.cpp                 exact 0/0 []
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w2] byte score 0.0%: retrying with the diff
+[w2] draft 2/2 (api:claude-sonnet-4-5)
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w0] byte score 0.0%: retrying with the diff
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w1] AutoRecover_005b0f00.cpp                 exact 0/0 []
+[w1] drafting
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 1
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 2
+[w4] AutoRecover_005b0f70.cpp                 exact 0/0 []
+[w4] drafting
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 1
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w2] compiling draft 2
+[w2] AutoRecover_005b0f40.cpp                 exact 0/0 []
+[w2] drafting
+[w2] draft 1/2 (api:claude-sonnet-4-5)
+[w3] AutoRecover_005b0f80.cpp                 exact 0/0 []
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 2
+[w4] compiling draft 1
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 2
+[w0] AutoRecover_005b0ef0.cpp                 exact 0/0 []
+[w0] drafting
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w1] ??_E?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QB
+[w1] drafting
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 2
+[w2] compiling draft 1
+[w3] compiling draft 1
+[w2] draft 2/2 (api:claude-sonnet-4-5)
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w4] AutoRecover_005b1470.cpp                 exact 0/1 [('005b1470', '_fn_005b1470', 19.354839)]
+[w4] drafting
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w2] compiling draft 2
+[w3] AutoRecover_005b2ce0.cpp                 exact 0/1 [('005b2ce0', '_fn_005b2ce0', 51.428571)]
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 1
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w2] ??_E?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QB
+[w2] drafting
+[w2] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 1
+[w1] compiling draft 1
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 2
+[w0] ??_E?$DescribedCreatable@VHat@RBX@@VAccoutrement@2@$1?sHat@2
+[w0] drafting
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 2
+[w1] compiling draft 2
+[w3] compiling draft 1
+[w4] AutoRecover_005b2e60.cpp                 exact 0/0 []
+[w4] drafting
+[w1] ??_E?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QB
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w1] drafting
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 1
+[w3] compiling draft 2
+[w4] compiling draft 1
+[w3] ??_EHat@RBX@@WBA@AEPAXI@Z
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 1
+[w0] compiling draft 1
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w2] byte score 0.0%: retrying with the diff
+[w2] draft 2/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 1
+[w0] compiling draft 2
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w4] byte score 41.7%: retrying with the diff
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w1] byte score 41.7%: retrying with the diff
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w0] AutoRecover_005d9db0.cpp                 exact 0/1 [('005d9db0', '@fn_005d9db0@12', 88.888889)]
+[w0] drafting
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w3] ??_ERotateVJoint@RBX@@UAEPAXI@Z
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 2
+[w2] AutoRecover_005b2e90.cpp                 exact 0/0 []
+[w2] drafting
+[w2] draft 1/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 1
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 2
+[w1] AutoRecover_005e1d20.cpp                 exact 0/1 [('005e1d20', '_fn_005e1d20', 41.666667)]
+[w1] drafting
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 2
+[w4] AutoRecover_005e1450.cpp                 exact 0/1 [('005e1450', '_fn_005e1450', 41.666667)]
+[w4] drafting
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 1
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 1
+[w2] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 2
+[w0] ??_EContactConnector@RBX@@UAEPAXI@Z
+[w0] drafting
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w3] ??_EBallBallContact@RBX@@UAEPAXI@Z
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 1
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 2
+[w2] ??_EBallBlockContact@RBX@@UAEPAXI@Z
+[w2] drafting
+[w2] draft 1/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 2
+[w0] compiling draft 1
+[w1] ??_EPoint@RBX@@UAEPAXI@Z
+[w1] drafting
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 2
+[w3] compiling draft 1
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w0] AutoRecover_0069fbd6.cpp                 exact 0/1 [('0069fbd6', '_fn_0069fbd6', 47.058824)]
+[w0] drafting
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w3] AutoRecover_0069fc5a.cpp                 exact 0/1 [('0069fc5a', '_fn_0069fc5a', 23.809524)]
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 1
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 2
+[w4] func_00674790
+[w4] drafting
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 1
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 1
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 1
+[w2] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 1
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w3] AutoRecover_0069fd20.cpp                 exact 1/1 []
+[w3] drafting
+[w3] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 1
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 2
+[w1] compiling draft 2
+[w1] ?getWorldTransforms@Node@Ogre@@UBEXPAVMatrix4@2@@Z
+[w1] drafting
+[w1] draft 1/2 (api:claude-sonnet-4-5)
+[w2] AutoRecover_0069ffea.cpp                 exact 0/1 [('0069ffea', '?isInScene@MovableObject@Ogre@@UBE_NXZ', 61.538462)]
+[w2] drafting
+[w2] draft 1/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 2
+[w0] AutoRecover_0069fd02.cpp                 exact 0/1 [('0069fd02', '?getWorldOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ', 40.0)]
+[w0] drafting
+[w0] draft 1/2 (api:claude-sonnet-4-5)
+[w4] compiling draft 2
+[w3] compiling draft 1
+[w3] draft 2/2 (api:claude-sonnet-4-5)
+[w4] AutoRecover_0069fd4a.cpp                 exact 1/1 []
+[w4] drafting
+[w4] draft 1/2 (api:claude-sonnet-4-5)
+[w2] compiling draft 1
+[w2] draft 2/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 1
+[w1] draft 2/2 (api:claude-sonnet-4-5)
+[w0] compiling draft 1
+[w0] draft 2/2 (api:claude-sonnet-4-5)
+[w3] compiling draft 2
+[w3] AutoRecover_0069fe70.cpp                 exact 0/0 []
+[w4] compiling draft 1
+[w4] draft 2/2 (api:claude-sonnet-4-5)
+[w1] compiling draft 2
+[w1] ?resetToInitialState@Node@Ogre@@UAEXXZ
+[w2] compiling draft 2
+[w2] AutoRecover_0069fd44.cpp                 exact 0/0 []
+[w4] compiling draft 2
+[w4] ?flipVisibility@SceneNode@Ogre@@UAEX_N@Z
+[w0] compiling draft 2
+[w0] ?setVisible@SceneNode@Ogre@@UAEX_N0@Z
+005b0f50 ??_EAccoutrement@RBX@@WME@AEPAXI@Z compiled AutoRecover_005b0f50.cpp                 exact 0/0 []
+005b0f00 ??_EAccoutrement@RBX@@WCE@AEPAXI@Z compiled AutoRecover_005b0f00.cpp                 exact 0/0 []
+005b0f70 ??_EAccoutrement@RBX@@WBE@AEPAXI@Z FAILED AutoRecover_005b0f70.cpp                 exact 0/0 []
+005b0f40 ??_EAccoutrement@RBX@@WKE@AEPAXI@Z FAILED AutoRecover_005b0f40.cpp                 exact 0/0 []
+005b0f80 ??_EAccoutrement@RBX@@WBDA@AEPAXI@Z compiled AutoRecover_005b0f80.cpp                 exact 0/0 []
+005b0ef0 ??_EAccoutrement@RBX@@$4PPPPPPPM@BNA@AEPAXI@Z FAILED AutoRecover_005b0ef0.cpp                 exact 0/0 []
+005b1300 ??_E?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QB FAILED 
+005b1470 ?onCameraNear@Accoutrement@RBX@@$4PPPPPPPM@A@AEXM@Z compiled AutoRecover_005b1470.cpp                 exact 0/1 [('005b1470', '_fn_005b1470', 19.354839)]
+005b2ce0 ??_E?$DescribedCreatable@VHat@RBX@@VAccoutrement@2@$1?sHat@2 compiled AutoRecover_005b2ce0.cpp                 exact 0/1 [('005b2ce0', '_fn_005b2ce0', 51.428571)]
+005b2cd0 ??_E?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QB FAILED 
+005b2cf0 ??_E?$DescribedCreatable@VHat@RBX@@VAccoutrement@2@$1?sHat@2 FAILED 
+005b2e60 ??_EHat@RBX@@WCE@AEPAXI@Z compiled AutoRecover_005b2e60.cpp                 exact 0/0 []
+005b2d00 ??_E?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QB FAILED 
+005b2e80 ??_EHat@RBX@@WBA@AEPAXI@Z FAILED 
+005d9db0 func_005d9db0 compiled AutoRecover_005d9db0.cpp                 exact 0/1 [('005d9db0', '@fn_005d9db0@12', 88.888889)]
+005e28e0 ??_ERotateVJoint@RBX@@UAEPAXI@Z FAILED 
+005b2e90 ??_E?$DescribedCreatable@VHat@RBX@@VAccoutrement@2@$1?sHat@2 FAILED AutoRecover_005b2e90.cpp                 exact 0/0 []
+005e1d20 func_005e1d20 FAILED AutoRecover_005e1d20.cpp                 exact 0/1 [('005e1d20', '_fn_005e1d20', 41.666667)]
+005e1450 func_005e1450 FAILED AutoRecover_005e1450.cpp                 exact 0/1 [('005e1450', '_fn_005e1450', 41.666667)]
+006062c0 ??_EContactConnector@RBX@@UAEPAXI@Z FAILED 
+0060cb70 ??_EBallBallContact@RBX@@UAEPAXI@Z FAILED 
+0060cbd0 ??_EBallBlockContact@RBX@@UAEPAXI@Z FAILED 
+0064dc50 ??_EPoint@RBX@@UAEPAXI@Z FAILED 
+0069fbd6 func_0069fbd6 compiled AutoRecover_0069fbd6.cpp                 exact 0/1 [('0069fbd6', '_fn_0069fbd6', 47.058824)]
+0069fc5a func_0069fc5a compiled AutoRecover_0069fc5a.cpp                 exact 0/1 [('0069fc5a', '_fn_0069fc5a', 23.809524)]
+00674790 func_00674790 FAILED 
+0069fd20 ?getLights@Node@Ogre@@UBEABV?$vector@PAVLight@Ogre@@V?$alloc compiled AutoRecover_0069fd20.cpp                 exact 1/1 []
+0069fcfc ?getWorldTransforms@Node@Ogre@@UBEXPAVMatrix4@2@@Z FAILED 
+0069ffea ?isInScene@MovableObject@Ogre@@UBE_NXZ compiled AutoRecover_0069ffea.cpp                 exact 0/1 [('0069ffea', '?isInScene@MovableObject@Ogre@@UBE_NXZ', 61.538462)]
+0069fd02 ?getWorldOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ compiled AutoRecover_0069fd02.cpp                 exact 0/1 [('0069fd02', '?getWorldOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ'
+0069fd4a ?_updateFromParent@Node@Ogre@@MBEXXZ compiled AutoRecover_0069fd4a.cpp                 exact 1/1 []
+0069fe70 ?setInitialState@Node@Ogre@@UAEXXZ compiled AutoRecover_0069fe70.cpp                 exact 0/0 []
+0069fe76 ?resetToInitialState@Node@Ogre@@UAEXXZ FAILED 
+0069fd44 ?setParent@SceneNode@Ogre@@MAEXPAVNode@2@@Z compiled AutoRecover_0069fd44.cpp                 exact 0/0 []
+0069ff60 ?flipVisibility@SceneNode@Ogre@@UAEX_N@Z FAILED 
+0069ff5a ?setVisible@SceneNode@Ogre@@UAEX_N0@Z FAILED 
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped
+[w3] slot_stopped
+[w4] slot_stopped

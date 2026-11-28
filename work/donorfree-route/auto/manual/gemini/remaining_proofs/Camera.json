@@ -1,0 +1,160 @@
+{
+  "checks": [
+    {
+      "addr": "005cdbf0",
+      "requested_symbol": "??1Camera@RBX@@UAE@XZ",
+      "status": "exact",
+      "symbol": "??1Camera@RBX@@UAE@XZ",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 81.018519,
+        "target_bytes": 216,
+        "candidate_bytes": 216,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 164,
+        "unmasked_differences": 0,
+        "masked_bytes": 52,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 11,
+        "candidate_relocations": 13,
+        "missing_relocations": [],
+        "extra_relocations": [
+          180,
+          195
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 216,
+      "object_size": 216,
+      "target_sha256": "e49e7d8be78bbdac062484f030da31d434e56b5cb8f6308890b59767906cfbed",
+      "first_byte_difference": null,
+      "data_matches": [
+        [
+          8627796,
+          64
+        ],
+        [
+          8627784,
+          8
+        ],
+        [
+          8627776,
+          4
+        ],
+        [
+          8627768,
+          4
+        ],
+        [
+          8627752,
+          12
+        ],
+        [
+          8627736,
+          12
+        ],
+        [
+          8627720,
+          12
+        ],
+        [
+          8627704,
+          12
+        ],
+        [
+          8627688,
+          12
+        ],
+        [
+          8627672,
+          12
+        ]
+      ],
+      "data_errors": [],
+      "check_seconds": 0.0,
+      "DEF": true
+    },
+    {
+      "addr": "005ce480",
+      "requested_symbol": "?setImageServerViewNoLerp@Camera@RBX@@",
+      "status": "exact",
+      "symbol": "?setImageServerViewNoLerp@Camera@RBX@@QAEXABVCoordinateFrame@G3D@@ABVRect2D@4@@Z",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 81.270903,
+        "target_bytes": 598,
+        "candidate_bytes": 598,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 470,
+        "unmasked_differences": 0,
+        "masked_bytes": 128,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 16,
+        "candidate_relocations": 32,
+        "missing_relocations": [],
+        "extra_relocations": [
+          34,
+          201,
+          215,
+          253,
+          266,
+          292,
+          385,
+          416,
+          423,
+          442,
+          452,
+          484,
+          537,
+          544,
+          579,
+          586
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 598,
+      "object_size": 598,
+      "target_sha256": "01feacb6d0027c170431041b63a2f1d966d715be5994de80d82cbba7f3894f71",
+      "first_byte_difference": null,
+      "data_matches": [
+        [
+          8553376,
+          8
+        ],
+        [
+          8467908,
+          4
+        ],
+        [
+          8627944,
+          4
+        ],
+        [
+          8548784,
+          4
+        ],
+        [
+          8549520,
+          4
+        ]
+      ],
+      "data_errors": [],
+      "check_seconds": 0.0,
+      "DEF": true
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Camera.cpp",
+  "source_sha256": "9bfb2c292175bb88e74c2eb565441e9ef2e07be627f3a4cf761e4f5dc618e759",
+  "object": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\remaining_proofs\\Camera.obj",
+  "object_sha256": "096ac1d48182d8e6d5ebef4e73adbc09e971d9c4c5b5950b3f8b44612a068a92"
+}

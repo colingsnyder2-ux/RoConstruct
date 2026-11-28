@@ -1,0 +1,93 @@
+
+============================== 16:55:33 api:claude-sonnet-5-5
+The disassembly is a dynamic atexit destructor for a static `BoundProp<TextureId,1>`. It does three things:
+
+1. Load a pointer from a global at 0x975788, and if it is non-null, call `operator delete` on it. This is the destructor of a member such as a `std::string` buffer.
+2. Store the constant 0x80b730 into the global at 0x975770. This looks like a vtable pointer being reset by the destructor base chain.
+3. Return.
+
+Since no headers were provided, I reproduce this with file-local declarations. A static member of `Sky` cannot be defined without its class header, so I use an extern "C" function with the given address name. The `??3@YAXPAX@Z` callee is plain `operator delete`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the layout is reconstructed from the disassembly.
+// The static object lives at 0x975770: a vtable pointer at offset 0, and a heap pointer at offset 0x18.
+struct FakeBoundProp {
+    void* vtable;
+    char pad[0x14];
+    void* heapPtr;
+    ~FakeBoundProp()
+    {
+        if (heapPtr)
+            operator delete(heapPtr);
+        vtable = (void*)0x80b730;
+    }
+};
+
+// INFERRED: the object is placed at its fixed native address.
+extern FakeBoundProp g_00975770;
+
+extern "C" void fn_007fd8f0(void)
+{
+    g_00975770.~FakeBoundProp();
+}
+```
+============================== 16:55:39 api:claude-sonnet-5-5
+The disassembly shows a static object with a vtable pointer at 0x975770 and a heap pointer at 0x975788, offset 0x18. The destructor frees the heap pointer if it is non-null, then resets the vtable pointer to a base-class vtable at 0x80b730. That address needs a real symbol, so I declare it as `extern "C" char g_0080b730[]` and store its address instead of the literal. No class headers were available, so I rebuilt a local struct for the object. The target is named, so I define it as the real mangled-name function using `__pragma(comment(linker, "/alternatename"))`. I'm not sure that approach links, so I fall back to a simple `extern "C"` function.
+
+A real definition would be `RBX::Sky::prop_SkyRt`'s atexit destructor, which is compiler-generated, and I cannot reproduce that name directly in source. The function therefore uses the fn_007fd8f0 name from the convention.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the layout is reconstructed from the disassembly.
+// The static object has a vtable pointer at offset 0 and a heap pointer at offset 0x18.
+extern "C" char g_0080b730[]; // INFERRED: base-class vtable (address 0x80b730)
+
+struct FakeBoundProp {
+    void* vtable;
+    char pad[0x14];
+    void* heapPtr;
+};
+
+// INFERRED: the static prop_SkyRt object.
+extern "C" FakeBoundProp g_00975770;
+
+extern "C" void fn_007fd8f0(void)
+{
+    if (g_00975770.heapPtr)
+        operator delete(g_00975770.heapPtr);
+    g_00975770.vtable = (void*)g_0080b730;
+}
+```
+============================== 16:57:55 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: Static descriptor definition generates its dynamic atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:58:24 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: This definition generates the dynamic atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:58:52 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: This definition generates the dynamic atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```

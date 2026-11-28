@@ -1,0 +1,236 @@
+
+============================== 16:24:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+extern "C" void fn_005d7980();
+extern "C" void fn_005dc150();
+extern "C" void fn_007ff2c0();
+
+// INFERRED: global object at 0x0097a328 (a static property/descriptor object)
+extern char g_0097a328[];
+
+// INFERRED: static initializer; the {ptr, -0x14c, 0} triples are by-value member-function-pointer-like structs
+extern "C" void fn_007f63f0(void)
+{
+    fn_005da4e0(g_0097a328, 0,
+                (int)"WalkToPart", (int)"Control",
+                (int)&fn_005d7980, -0x14c, 0,
+                (int)&fn_005dc150, -0x14c, 0,
+                4);
+    atexit(fn_007ff2c0);
+}
+```
+============================== 16:24:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte by-value descriptor argument {fn, adj, 0} with a user-defined
+// copy constructor. This would explain the sub esp,0xc / store-through-eax pattern.
+struct FnDesc
+{
+    void* fn;
+    int adj;
+    int z;
+    FnDesc(void* f, int a, int zz) : fn(f), adj(a), z(zz) {}
+    FnDesc(const FnDesc& o) : fn(o.fn), adj(o.adj), z(o.z) {}
+};
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category, FnDesc getter, FnDesc setter, int flags);
+extern "C" void fn_005d7980();
+extern "C" void fn_005dc150();
+extern "C" void fn_007ff2c0();
+
+// INFERRED: global descriptor object at 0x0097a328
+extern char g_0097a328[];
+
+// INFERRED: static initializer for the "WalkToPart" property, then registers an atexit destructor
+extern "C" void fn_007f63f0(void)
+{
+    fn_005da4e0(g_0097a328, 0,
+                "WalkToPart", "Control",
+                FnDesc((void*)&fn_005d7980, -0x14c, 0),
+                FnDesc((void*)&fn_005dc150, -0x14c, 0),
+                4);
+    atexit(fn_007ff2c0);
+}
+```
+
+I haven't compiled this version, so I don't know whether it reaches 100% byte-exactness. The change from the previous draft is that the two 12-byte arguments are now a struct with a user-defined copy constructor, passed by value.
+
+The target's `sub esp, 0xc` followed by stores through `eax` looks like an inlined copy constructor building each argument on the stack. My previous draft passed plain ints, so the compiler pushed immediates instead.
+
+The argument order follows the pushes in the disassembly:
+- The two names and the final `4` are pushed in that order.
+- `0x5dc150` is pushed first and `0x5d7980` second, so they are the setter and getter structs respectively.
+- Naming them setter and getter is my guess.
+
+A different split between temporaries and named locals could still change register allocation, so the diff against the original is the check.
+============================== 16:25:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the 12-byte by-value arguments look like MSVC member-function pointers
+// {fn, this-adjust, vindex}. They are modelled as a trivially copyable aggregate.
+struct MemberFnPtr
+{
+    void* fn;
+    int adj;
+    int z;
+};
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category, MemberFnPtr getter, MemberFnPtr setter, int flags);
+extern "C" void fn_005d7980();
+extern "C" void fn_005dc150();
+extern "C" void fn_007ff2c0();
+
+// INFERRED: global descriptor object at 0x0097a328
+extern char g_0097a328[];
+
+// INFERRED: static initializer for the "WalkToPart" property, then registers an atexit destructor
+extern "C" void fn_007f63f0(void)
+{
+    MemberFnPtr getter = { (void*)&fn_005d7980, -0x14c, 0 };
+    MemberFnPtr setter = { (void*)&fn_005dc150, -0x14c, 0 };
+    fn_005da4e0(g_0097a328, 0,
+                "WalkToPart", "Control",
+                getter,
+                setter,
+                4);
+    atexit((void (__cdecl *)(void))fn_007ff2c0);
+}
+```
+============================== 16:25:53 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte by-value member-function-pointer-like descriptor {fn, thisAdj, vbIndex}
+struct FnDesc
+{
+    void* fn;
+    int adj;
+    int z;
+};
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category, FnDesc getter, FnDesc setter, int flags);
+extern "C" void fn_005d7980();
+extern "C" void fn_005dc150();
+extern "C" void fn_007ff2c0();
+
+// INFERRED: global descriptor object at 0x0097a328
+extern char g_0097a328[];
+
+// INFERRED: static initializer for the "WalkToPart" property, then registers an atexit destructor
+extern "C" void fn_007f63f0(void)
+{
+    FnDesc getter;
+    getter.fn = (void*)&fn_005d7980;
+    getter.adj = -0x14c;
+    getter.z = 0;
+    FnDesc setter;
+    setter.fn = (void*)&fn_005dc150;
+    setter.adj = -0x14c;
+    setter.z = 0;
+    fn_005da4e0(g_0097a328, 0, "WalkToPart", "Control", getter, setter, 4);
+    atexit(fn_007ff2c0);
+}
+```
+============================== 16:32:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value stack arguments look like member-function-pointer-style
+// descriptors (code address, adjustor, 0), so they are modelled as a plain 3-dword struct.
+struct Desc12 {
+    int a;
+    int b;
+    int c;
+};
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
+                                      Desc12 d1, Desc12 d2, int flags);
+
+// INFERRED: the object at 0x97a328 is a global whose destructor is 0x7ff2c0 (registered via atexit).
+extern "C" char g_0097a328[];
+extern "C" void fn_007ff2c0(void);
+
+extern "C" void fn_007f63f0(void)
+{
+    Desc12 d1 = { 0x5dc150, (int)0xfffffeb4, 0 };
+    Desc12 d2 = { 0x5d7980, (int)0xfffffeb4, 0 };
+    fn_005da4e0(g_0097a328, 0, "WalkToPart", "Control", d2, d1, 4);
+    atexit(fn_007ff2c0);
+}
+```
+============================== 16:32:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value stack arguments look like member-function-pointer-style
+// descriptors (code address, adjustor, 0), so they are modelled as a plain 3-dword struct.
+struct Desc12 {
+    int a;
+    int b;
+    int c;
+};
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
+                                      Desc12 d1, Desc12 d2, int flags);
+
+// INFERRED: the two descriptor code addresses are unknown functions in the original exe.
+extern "C" void fn_005d7980(void);
+extern "C" void fn_005dc150(void);
+
+// INFERRED: the object at 0x97a328 is a global whose destructor is 0x7ff2c0 (registered via atexit).
+extern "C" char g_0097a328[];
+extern "C" void fn_007ff2c0(void);
+
+extern "C" void fn_007f63f0(void)
+{
+    Desc12 d1 = { (int)&fn_005dc150, (int)0xfffffeb4, 0 };
+    Desc12 d2 = { (int)&fn_005d7980, (int)0xfffffeb4, 0 };
+    fn_005da4e0(g_0097a328, 0, "WalkToPart", "Control", d2, d1, 4);
+    atexit(fn_007ff2c0);
+}
+```
+============================== 16:33:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value stack arguments look like member-function-pointer-style
+// descriptors (code address, adjustor, 0), so they are modelled as a plain 3-dword struct.
+struct Desc12 {
+    int a;
+    int b;
+    int c;
+};
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
+                                      Desc12 d1, Desc12 d2, int flags);
+
+// INFERRED: the two descriptor code addresses are unknown functions in the original exe.
+extern "C" void fn_005d7980(void);
+extern "C" void fn_005dc150(void);
+
+// INFERRED: the object at 0x97a328 is a global whose destructor is 0x7ff2c0 (registered via atexit).
+extern "C" char g_0097a328[];
+extern "C" void fn_007ff2c0(void);
+
+extern "C" void fn_007f63f0(void)
+{
+    Desc12 d1 = { (int)&fn_005dc150, (int)0xfffffeb4, 0 };
+    Desc12 d2 = { (int)&fn_005d7980, (int)0xfffffeb4, 0 };
+    // INFERRED: the original was a __thiscall call, so edx is left holding whatever the
+    // compiler had in it (the adjustor constant); pass that value as the dummy edx.
+    fn_005da4e0(g_0097a328, (int)0xfffffeb4, "WalkToPart", "Control", d2, d1, 4);
+    atexit(fn_007ff2c0);
+}
+```

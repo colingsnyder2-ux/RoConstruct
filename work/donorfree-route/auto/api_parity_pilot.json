@@ -1,0 +1,180 @@
+{
+  "original": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+  "client": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+  "cases": {
+    "type_nil": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_boolean": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_number": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_string": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_table": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_function": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "tonumber_decimal": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "tonumber_invalid": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "tostring_number": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "select_count": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "pcall_success": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "pcall_error": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "pairs": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "ipairs": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "rawget": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "rawset": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "metatable_index": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "assert_success": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "unpack": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "next": {
+      "category": "lua_core",
+      "status": "pass"
+    }
+  },
+  "batches": [
+    {
+      "category": "lua_core",
+      "batch": 1,
+      "cases": [
+        "type_nil",
+        "type_boolean",
+        "type_number",
+        "type_string",
+        "type_table",
+        "type_function",
+        "tonumber_decimal",
+        "tonumber_invalid",
+        "tostring_number",
+        "select_count"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "lua_core",
+      "batch": 2,
+      "cases": [
+        "pcall_success",
+        "pcall_error",
+        "pairs",
+        "ipairs",
+        "rawget",
+        "rawset",
+        "metatable_index",
+        "assert_success",
+        "unpack",
+        "next"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    }
+  ],
+  "limits": "Only listed checks; original failures excluded; missing or invalid stages unknown. Survival does not prove behavior.",
+  "counts": {
+    "pass": 20
+  }
+}

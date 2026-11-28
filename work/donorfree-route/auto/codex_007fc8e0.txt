@@ -1,0 +1,17 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+extern "C" void* g_00973d6c;
+extern "C" void* g_00973d54;
+extern "C" char g_0080b730;
+
+// INFERRED: C++ cannot directly name the compiler-generated atexit destructor.
+// INFERRED: The supplied analog contains no implementation to preserve.
+extern "C" void __cdecl fn_007fc8e0()
+{
+    if (g_00973d6c)
+        ::operator delete(g_00973d6c);
+    g_00973d54 = &g_0080b730;
+}
+```

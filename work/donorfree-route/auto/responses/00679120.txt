@@ -1,0 +1,235 @@
+
+============================== 21:08:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <vector>
+
+struct T;
+typedef T* E;
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: this is std::vector<T*>::insert(const_iterator where, const value_type& val)
+// with the inner insert(where, 1, val) call going to the out-of-line fn_004c7a90.
+extern "C" std::vector<E>::iterator __fastcall fn_00679120(std::vector<E>* self, int unusedEdx,
+                                                           std::vector<E>::const_iterator where,
+                                                           const E& val)
+{
+    std::vector<E>::size_type off = (self->size() == 0) ? 0 : (std::vector<E>::size_type)(where - self->begin());
+    const int* w = (const int*)&where;
+    fn_004c7a90(self, 0, w[0], w[1], 1, (int)&val);
+    return self->begin() + off;
+}
+```
+============================== 21:08:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+struct T;
+typedef T* E;
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: layout of the checked std::vector<T*> (secure-SCL iterators hold container ptr + element ptr)
+struct VecLayout {
+    VecLayout* cont;   // +0x00 : container-proxy / self reference used by checked iterators
+    int pad[2];        // +0x04
+    E* first;          // +0x0c
+    E* last;           // +0x10
+};
+
+struct IterLayout {
+    VecLayout* cont;
+    E* ptr;
+};
+
+// INFERRED: this is std::vector<T*>::insert(const_iterator where, const value_type& val)
+// returning an 8-byte checked iterator through a hidden return pointer (first stack arg),
+// with the inner insert(where, 1, val) going to the out-of-line fn_004c7a90.
+extern "C" void* __fastcall fn_00679120(VecLayout* self, int unusedEdx,
+                                        IterLayout* ret,
+                                        VecLayout* whereCont,
+                                        E* wherePtr,
+                                        const E* val)
+{
+    E* first = self->first;
+    E* last = self->last;
+    int off;
+    if ((((char*)last - (char*)first) & 0xfffffffc) == 0) {
+        off = 0;
+    } else {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        if (!whereCont || whereCont != self->cont)
+            _invalid_parameter_noinfo();
+        off = (int)(((char*)wherePtr - (char*)first)) >> 2;
+    }
+
+    fn_004c7a90(self, 0, (int)whereCont, (int)wherePtr, 1, (int)val);
+
+    E* nfirst = self->first;
+    if (nfirst > self->last)
+        _invalid_parameter_noinfo();
+    VecLayout* cont = self->cont;
+    VecLayout* c = cont;
+    E* p = nfirst;
+    E* lastPtr;
+    if (!c) {
+        _invalid_parameter_noinfo();
+        lastPtr = 0;
+        p = nfirst + off;
+        if (p > (E*)0x0)
+            _invalid_parameter_noinfo();
+    }
+    p = nfirst + off;
+    if (p > c->last)
+        _invalid_parameter_noinfo();
+    if (p < c->first)
+        _invalid_parameter_noinfo();
+    (void)lastPtr;
+
+    ret->ptr = p;
+    ret->cont = cont;
+    return ret;
+}
+```
+============================== 21:08:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct T;
+typedef T* E;
+
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: layout of the checked std::vector<T*> (secure-SCL iterators hold container ptr + element ptr)
+struct VecLayout {
+    VecLayout* cont;   // +0x00 : container reference used by checked iterators
+    int pad[2];        // +0x04
+    E* first;          // +0x0c
+    E* last;           // +0x10
+};
+
+struct IterLayout {
+    VecLayout* cont;
+    E* ptr;
+};
+
+// INFERRED: this is std::vector<T*>::insert(const_iterator where, const value_type& val)
+// returning an 8-byte checked iterator through a hidden return pointer (first stack arg),
+// with the inner insert(where, 1, val) going to the out-of-line fn_004c7a90.
+extern "C" IterLayout* __fastcall fn_00679120(VecLayout* self, int unusedEdx,
+                                              IterLayout* ret,
+                                              VecLayout* whereCont,
+                                              E* wherePtr,
+                                              const E* val)
+{
+    E* first = self->first;
+    E* last = self->last;
+    int off;
+    if ((((char*)last - (char*)first) & 0xfffffffc) == 0) {
+        off = 0;
+    } else {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        if (!whereCont || whereCont != self->cont)
+            _invalid_parameter_noinfo();
+        off = (int)((char*)wherePtr - (char*)first) >> 2;
+    }
+
+    fn_004c7a90(self, 0, (int)whereCont, (int)wherePtr, 1, (int)val);
+
+    E* nfirst = self->first;
+    if (nfirst > self->last)
+        _invalid_parameter_noinfo();
+
+    VecLayout* cont = self->cont;
+    VecLayout* c0;
+    if (!cont) {
+        _invalid_parameter_noinfo();
+        c0 = 0;
+    } else {
+        c0 = cont->cont;
+    }
+
+    E* p = nfirst + off;
+    if (p > c0->last)
+        _invalid_parameter_noinfo();
+
+    VecLayout* c1 = cont ? cont->cont : 0;
+    if (p < c1->first)
+        _invalid_parameter_noinfo();
+
+    ret->ptr = p;
+    ret->cont = cont;
+    return ret;
+}
+```
+============================== 21:09:17 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+struct T;
+typedef T* E;
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: layout of the checked std::vector<T*> (secure-SCL iterators hold container ptr + element ptr)
+struct VecLayout {
+    VecLayout* cont;   // +0x00 : container proxy / self reference used by checked iterators
+    int pad[2];        // +0x04
+    E* first;          // +0x0c
+    E* last;           // +0x10
+};
+
+struct IterLayout {
+    VecLayout* cont;
+    E* ptr;
+};
+
+// INFERRED: std::vector<T*>::insert(const_iterator where, const value_type& val)
+// returning an 8-byte checked iterator through a hidden return pointer; the
+// inner insert(where, 1, val) (_Insert_n) is the out-of-line fn_004c7a90.
+extern "C" IterLayout* __fastcall fn_00679120(VecLayout* self, int unusedEdx,
+                                              IterLayout* ret,
+                                              VecLayout* whereCont,
+                                              E* wherePtr,
+                                              const E* val)
+{
+    E* first = self->first;
+    E* last = self->last;
+    int off;
+    if ((((char*)last - (char*)first) & 0xfffffffc) == 0) {
+        off = 0;
+    } else {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        if (!whereCont || whereCont != self->cont)
+            _invalid_parameter_noinfo();
+        off = (int)((char*)wherePtr - (char*)first) >> 2;
+    }
+
+    fn_004c7a90(self, 0, (int)whereCont, (int)wherePtr, 1, (int)val);
+
+    E* nfirst = self->first;
+    if (nfirst > self->last)
+        _invalid_parameter_noinfo();
+    VecLayout* cont = self->cont;
+    VecLayout* c = cont;
+    if (!c)
+        _invalid_parameter_noinfo();
+    E* p = nfirst + off;
+    if (p > c->last || p < (c ? c->first : ((VecLayout*)0)->first))
+        _invalid_parameter_noinfo();
+
+    ret->ptr = p;
+    ret->cont = cont;
+    return ret;
+}
+```

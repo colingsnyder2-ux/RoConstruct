@@ -1,0 +1,7 @@
+{
+  "jobs": [
+    {
+      "source": "native-classes/SizeCheck.cpp"
+    }
+  ]
+}

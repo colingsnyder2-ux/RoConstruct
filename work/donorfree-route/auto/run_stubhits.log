@@ -1,0 +1,30 @@
+[w-] control
+[w0] drafting
+[w0] draft 1/3 (sonnet)
+[w2] drafting
+[w1] drafting
+[w1] draft 1/3 (sonnet)
+[w2] draft 1/3 (sonnet)
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w2] compiling draft 1
+[w2] AutoRecover_0069fbd0.cpp                 exact 0/0 []
+[w3] compiling draft 1
+[w3] AutoRecover_00467550.cpp                 exact 0/0 []
+[w0] compiling draft 1
+[w1] compiling draft 1
+[w0] AutoRecover_005ceaa0.cpp                 exact 0/0 []
+[w1] AutoRecover_006a14a8.cpp                 exact 0/1 [('006a14a8', '?GetTopLevelFrame@CWnd@@QBEPAVCFrameWnd@@XZ', 22.222222)]
+0069fbd0 func_0069fbd0 compiled AutoRecover_0069fbd0.cpp                 exact 0/0 []
+00467550 func_00467550 compiled AutoRecover_00467550.cpp                 exact 0/0 []
+005ceaa0 ??0UserInputBase@RBX@@QAE@XZ compiled AutoRecover_005ceaa0.cpp                 exact 0/0 []
+006a14a8 ?GetTopLevelFrame@CWnd@@QBEPAVCFrameWnd@@XZ compiled AutoRecover_006a14a8.cpp                 exact 0/1 [('006a14a8', '?GetTopLevelFrame@CWnd@@QBEPAVCFrameWnd@@XZ', 22.22222
+[w0] batch done: relinking 4 compiled draft sets and probing File->New
+[w0] linked in 56s (233 objects, 1137 stub symbols)
+[w0] stub hits (non-noise, call order): @fn_0046a940@12
+[w0] exception c0000005 at 006b07a2 ?setDataModel@CRobloxWnd@@QAEXPAX@Z+1c2 (tid 34804, main 34804)
+[w0] eax 00000000 ecx 030e5d28 edx 00000000 esp 001a1518 ebp 030d9a10
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped
+[w3] slot_stopped

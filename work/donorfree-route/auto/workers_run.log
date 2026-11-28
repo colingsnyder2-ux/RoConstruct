@@ -1,0 +1,352 @@
+[w-] control
+[w0] skipped 93 targets already defined natively: 00402220 00409140 00409620 00416e60 0041a6b0 0041bdf0 0042b010 0042cf50 00430010 00434640 00443190 004431f0
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w1] drafting
+[w2] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w4] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] AutoRecover_00407d40.cpp                 exact 1/1 []
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w3] compiling draft 1
+[w1] compiling draft 1
+[w2] AutoRecover_004021d0.cpp                 exact 1/1 []
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w3] byte score 93.5%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 2
+[w4] compiling draft 2
+[w1] compiling draft 2
+[w3] compiling draft 2
+[w0] AutoRecover_00408150.cpp                 exact 1/1 []
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w4] AutoRecover_00408870.cpp                 exact 1/1 []
+[w0] drafting
+[w3] AutoRecover_004028c0.cpp                 exact 1/1 []
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w1] byte score 6.9%: retrying with the diff
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 3
+[w2] compiling draft 2
+[w1] escalating to Opus (best 6.9%)
+[w2] AutoRecover_00417e20.cpp                 exact 1/1 []
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] byte score 63.3%: retrying with the diff
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w1] AutoRecover_00401f50.cpp                 exact 1/1 []
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w0] byte score 0.0%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w4] compiling draft 2
+[w2] byte score 63.3%: retrying with the diff
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w4] AutoRecover_0041a890.cpp                 exact 1/1 []
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 2
+[w0] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 2
+[w2] AutoRecover_0042b080.cpp                 exact 1/1 []
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 2
+[w1] AutoRecover_0042b870.cpp                 exact 1/1 []
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 3
+[w0] escalating to Opus (best 58.9%)
+[w4] compiling draft 1
+[w3] compiling draft 1
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w3] byte score 34.4%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w0] AutoRecover_0041a820.cpp                 exact 1/2 [('0041a820', '@fn_0041a820@12', 58.895706)]
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 2
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w2] byte score 28.9%: retrying with the diff
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 3
+[w1] compiling draft 1
+[w4] AutoRecover_00434470.cpp                 exact 1/1 []
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w1] AutoRecover_0044b6b0.cpp                 exact 1/1 []
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] AutoRecover_0045fef0.cpp                 exact 1/1 []
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w0] byte score 0.0%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 2
+[w0] compiling draft 2
+[w0] AutoRecover_00458150.cpp                 exact 1/1 []
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w3] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 2
+[w2] byte score 17.2%: retrying with the diff
+[w2] draft 3/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 3
+[w3] compiling draft 3
+[w1] escalating to Opus (best 0.0%)
+[w3] escalating to Opus (best 34.4%)
+[w1] AutoRecover_00473350.cpp                 exact 0/1 [('00473350', '_fn_00473350', 96.036585)]
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w3] AutoRecover_0041ac20.cpp                 exact 9/9 []
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w0] byte score 65.8%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 2
+[w0] AutoRecover_0048b690.cpp                 exact 1/1 []
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w2] compiling draft 3
+[w1] byte score 0.0%: retrying with the diff
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w2] escalating to Opus (best 28.9%)
+[w4] compiling draft 2
+[w4] draft 3/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 1
+[w2] AutoRecover_004471e0.cpp                 exact 0/1 [('004471e0', '@fn_004471e0@8', 28.896104)]
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w3] byte score 25.5%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 2
+[w1] byte score 81.3%: retrying with the diff
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w4] compiling draft 3
+[w1] compiling draft 3
+[w0] byte score 58.9%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w4] escalating to Opus (best 54.0%)
+[w1] escalating to Opus (best 81.3%)
+[w0] compiling draft 2
+[w1] AutoRecover_0048dc30.cpp                 exact 1/4 [('00499950', '?clone@?$holder@V?$function@$$A6AXV?$shared_ptr@VInstance@RB', 65.502183), ('0041a8f0', '??1?$holder@V?$function@$$A6AXV?$shared_ptr@V
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w0] byte score 58.9%: retrying with the diff
+[w0] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w3] draft 3/3 (api:claude-sonnet-5-5)
+[w2] AutoRecover_00491690.cpp                 exact 0/1 [('00491690', '_fn_00491690', 99.999999)]
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 2
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 3
+[w4] AutoRecover_00474c60.cpp                 exact 0/1 [('00474c60', '_fn_00474c60', 63.19683)]
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 3
+[w1] escalating to Opus (best 0.0%)
+[w3] escalating to Opus (best 32.1%)
+[w0] compiling draft 3
+[w1] func_00492ea0
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w0] AutoRecover_0048dfb0.cpp                 exact 1/1 []
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w3] AutoRecover_0048de50.cpp                 exact 9/9 []
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 2
+[w4] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w1] compiling draft 2
+[w1] AutoRecover_0049b8e0.cpp                 exact 0/1 [('0049b8e0', '@fn_0049b8e0@16', 98.550725)]
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w2] byte score 23.8%: retrying with the diff
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 3
+[w0] compiling draft 1
+[w4] AutoRecover_0049b160.cpp                 exact 0/1 [('0049b160', '@fn_0049b160@16', 98.550725)]
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 1
+[w0] byte score 58.9%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w3] byte score 7.8%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 2
+[w0] draft 3/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 2
+[w0] compiling draft 3
+[w0] escalating to Opus (best 58.9%)
+[w3] byte score 63.3%: retrying with the diff
+[w3] draft 3/3 (api:claude-sonnet-5-5)
+[w2] draft 3/3 (api:claude-sonnet-5-5)
+[w0] AutoRecover_0049f5b0.cpp                 exact 0/1 [('0049f5b0', '@fn_0049f5b0@12', 58.895706)]
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w3] compiling draft 3
+[w3] AutoRecover_0049f620.cpp                 exact 1/1 []
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w1] byte score 57.4%: retrying with the diff
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] byte score 61.8%: retrying with the diff
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w0] byte score 31.6%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 2
+[w2] compiling draft 3
+[w2] escalating to Opus (best 23.8%)
+[w4] byte score 67.4%: retrying with the diff
+[w4] draft 3/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 3
+[w4] escalating to Opus (best 67.4%)
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w2] AutoRecover_00499aa0.cpp                 exact 0/1 [('00499aa0', '@fn_00499aa0@20', 29.959514)]
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 2
+[w0] byte score 19.0%: retrying with the diff
+[w0] draft 3/3 (api:claude-sonnet-5-5)
+[w4] AutoRecover_004a0780.cpp                 exact 1/3 [('0040a320', '??0Value@Reflection@RBX@@QAE@ABV012@@Z', 89.130435), ('004a0780', '@fn_004a0780@16', 68.372093)]
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 1
+[w3] byte score 31.6%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 3
+[w0] compiling draft 3
+[w2] compiling draft 1
+[w1] escalating to Opus (best 57.4%)
+[w0] escalating to Opus (best 31.6%)
+[w2] byte score 63.3%: retrying with the diff
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 2
+[w1] AutoRecover_0049f800.cpp                 exact 4/4 []
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w2] AutoRecover_004b19b0.cpp                 exact 1/1 []
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w0] AutoRecover_004aa150.cpp                 exact 0/1 [('004aa150', '@fn_004aa150@8', 59.438776)]
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 1
+[w4] byte score 58.9%: retrying with the diff
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 2
+[w1] byte score 63.3%: retrying with the diff
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 2
+[w3] draft 3/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 2
+[w4] byte score 58.9%: retrying with the diff
+[w4] draft 3/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 3
+[w3] compiling draft 3
+[w1] AutoRecover_004b1e30.cpp                 exact 1/1 []
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w3] escalating to Opus (best 31.6%)
+[w4] compiling draft 3
+[w4] escalating to Opus (best 72.9%)
+[w3] AutoRecover_004aa2c0.cpp                 exact 0/1 [('004aa2c0', '@fn_004aa2c0@8', 31.643625)]
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w4] AutoRecover_004b1dc0.cpp                 exact 0/1 [('004b1dc0', '@fn_004b1dc0@12', 72.888889)]
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+00407d40 func_00407d40 compiled AutoRecover_00407d40.cpp                 exact 1/1 []
+004021d0 func_004021d0 compiled AutoRecover_004021d0.cpp                 exact 1/1 []
+00408150 func_00408150 compiled AutoRecover_00408150.cpp                 exact 1/1 []
+00408870 func_00408870 compiled AutoRecover_00408870.cpp                 exact 1/1 []
+004028c0 func_004028c0 compiled AutoRecover_004028c0.cpp                 exact 1/1 []
+00417e20 func_00417e20 compiled AutoRecover_00417e20.cpp                 exact 1/1 []
+00401f50 func_00401f50 compiled AutoRecover_00401f50.cpp                 exact 1/1 []
+0041a890 func_0041a890 compiled AutoRecover_0041a890.cpp                 exact 1/1 []
+0042b080 func_0042b080 compiled AutoRecover_0042b080.cpp                 exact 1/1 []
+0042b870 func_0042b870 compiled AutoRecover_0042b870.cpp                 exact 1/1 []
+0041a820 func_0041a820 compiled AutoRecover_0041a820.cpp                 exact 1/2 [('0041a820', '@fn_0041a820@12', 58.895706)]
+00434470 func_00434470 compiled AutoRecover_00434470.cpp                 exact 1/1 []
+0044b6b0 func_0044b6b0 compiled AutoRecover_0044b6b0.cpp                 exact 1/1 []
+0045fef0 ??_ECSaveToRobloxDialog@@UAEPAXI@Z compiled AutoRecover_0045fef0.cpp                 exact 1/1 []
+00458150 ??_G?$CXTPHeapObjectT@VCXTPReportRows@@VCXTPReportAllocatorD compiled AutoRecover_00458150.cpp                 exact 1/1 []
+00473350 func_00473350 compiled AutoRecover_00473350.cpp                 exact 0/1 [('00473350', '_fn_00473350', 96.036585)]
+0041ac20 func_0041ac20 compiled AutoRecover_0041ac20.cpp                 exact 9/9 []
+0048b690 func_0048b690 compiled AutoRecover_0048b690.cpp                 exact 1/1 []
+004471e0 func_004471e0 compiled AutoRecover_004471e0.cpp                 exact 0/1 [('004471e0', '@fn_004471e0@8', 28.896104)]
+0048dc30 func_0048dc30 compiled AutoRecover_0048dc30.cpp                 exact 1/4 [('00499950', '?clone@?$holder@V?$function@$$A6AXV?$shared_ptr@VInsta
+00491690 func_00491690 compiled AutoRecover_00491690.cpp                 exact 0/1 [('00491690', '_fn_00491690', 99.999999)]
+00474c60 func_00474c60 compiled AutoRecover_00474c60.cpp                 exact 0/1 [('00474c60', '_fn_00474c60', 63.19683)]
+00492ea0 func_00492ea0 FAILED 
+0048dfb0 func_0048dfb0 compiled AutoRecover_0048dfb0.cpp                 exact 1/1 []
+0048de50 func_0048de50 compiled AutoRecover_0048de50.cpp                 exact 9/9 []
+0049b8e0 func_0049b8e0 compiled AutoRecover_0049b8e0.cpp                 exact 0/1 [('0049b8e0', '@fn_0049b8e0@16', 98.550725)]
+0049b160 func_0049b160 compiled AutoRecover_0049b160.cpp                 exact 0/1 [('0049b160', '@fn_0049b160@16', 98.550725)]
+0049f5b0 func_0049f5b0 compiled AutoRecover_0049f5b0.cpp                 exact 0/1 [('0049f5b0', '@fn_0049f5b0@12', 58.895706)]
+0049f620 func_0049f620 compiled AutoRecover_0049f620.cpp                 exact 1/1 []
+00499aa0 func_00499aa0 compiled AutoRecover_00499aa0.cpp                 exact 0/1 [('00499aa0', '@fn_00499aa0@20', 29.959514)]
+004a0780 func_004a0780 compiled AutoRecover_004a0780.cpp                 exact 1/3 [('0040a320', '??0Value@Reflection@RBX@@QAE@ABV012@@Z', 89.130435), (
+0049f800 func_0049f800 compiled AutoRecover_0049f800.cpp                 exact 4/4 []
+004b19b0 func_004b19b0 compiled AutoRecover_004b19b0.cpp                 exact 1/1 []
+004aa150 func_004aa150 compiled AutoRecover_004aa150.cpp                 exact 0/1 [('004aa150', '@fn_004aa150@8', 59.438776)]
+004b1e30 func_004b1e30 compiled AutoRecover_004b1e30.cpp                 exact 1/1 []
+004aa2c0 func_004aa2c0 compiled AutoRecover_004aa2c0.cpp                 exact 0/1 [('004aa2c0', '@fn_004aa2c0@8', 31.643625)]
+004b1dc0 func_004b1dc0 compiled AutoRecover_004b1dc0.cpp                 exact 0/1 [('004b1dc0', '@fn_004b1dc0@12', 72.888889)]
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped
+[w3] slot_stopped
+[w4] slot_stopped

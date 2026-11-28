@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0042b800.cpp", "checks": [{"addr": "0042b800", "symbol": "?attach@EventHandler@@QAEPAU1@UTriple@@I@Z"}]}]}

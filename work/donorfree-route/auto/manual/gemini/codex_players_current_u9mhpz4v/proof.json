@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "addr": "0049d480",
+      "requested_symbol": "?createLocalPlayer@Players@Network@RBX@@",
+      "status": "exact",
+      "symbol": "?createLocalPlayer@Players@Network@RBX@@QAE?AV?$shared_ptr@VInstance@RBX@@@boost@@H@Z",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 84.449761,
+        "target_bytes": 418,
+        "candidate_bytes": 418,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 342,
+        "unmasked_differences": 0,
+        "masked_bytes": 76,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 6,
+        "candidate_relocations": 19,
+        "missing_relocations": [],
+        "extra_relocations": [
+          77,
+          92,
+          105,
+          123,
+          154,
+          224,
+          233,
+          251,
+          263,
+          279,
+          291,
+          303,
+          359
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 418,
+      "object_size": 418,
+      "target_sha256": "379c2a0c5ece4c3dc8ea66c56e153f616c3313dcfda6d27cfd538aed8c3a4c37",
+      "first_byte_difference": null,
+      "data_matches": [
+        [
+          8530676,
+          28
+        ],
+        [
+          9247688,
+          16
+        ]
+      ],
+      "data_errors": [],
+      "check_seconds": 0.515
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\NetworkPlayers.cpp",
+  "source_sha256": "8038b9c83808775b7e8f33d2b38bf5028e778798780bb47a0f53bab62674f13f",
+  "source_unchanged": true,
+  "object": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\codex_players_current_u9mhpz4v\\candidate.obj",
+  "object_sha256": "1e236f44cdf734a726083fc97543ca46094f51fbb858f68dabd895eb63cd9f6c"
+}

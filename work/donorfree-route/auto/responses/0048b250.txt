@@ -1,0 +1,52 @@
+
+============================== 22:08:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace boost {
+class any {
+public:
+    // INFERRED: boost::any::placeholder is an empty polymorphic base with an
+    // inline virtual destructor; the original is the compiler-generated
+    // deleting destructor (set vptr, optional operator delete, return this).
+    class placeholder {
+    public:
+        virtual ~placeholder() {}
+    };
+};
+}
+
+// INFERRED: hand-spelled deleting destructor body, mirroring the twin.
+extern "C" void* __fastcall fn_0048b250(boost::any::placeholder* self, int unusedEdx, unsigned int flags)
+{
+    self->boost::any::placeholder::~placeholder();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```
+
+============================== 22:12:04 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: placeholder has a virtual destructor and no fields accessed here.
+namespace boost {
+class any {
+public:
+    class placeholder {
+    public:
+        virtual ~placeholder() {}
+    };
+};
+}
+
+// INFERRED: The compiler-generated deleting destructor cannot be named directly.
+extern "C" void* __fastcall fn_0048b250(boost::any::placeholder* self, int unusedEdx, unsigned int flags)
+{
+    self->boost::any::placeholder::~placeholder();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}
+```

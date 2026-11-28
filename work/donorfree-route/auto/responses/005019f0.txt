@@ -1,0 +1,98 @@
+
+============================== 16:40:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string>
+#include <boost/lexical_cast.hpp>
+
+namespace RBX {
+namespace Render {
+
+std::string getMaxRes()
+{
+	int width = GetSystemMetrics(SM_CXSCREEN);
+	int height = GetSystemMetrics(SM_CYSCREEN);
+	// INFERRED: the separator literal at 0x80f0cc is "x"
+	return boost::lexical_cast<std::string>(width) + "x" + boost::lexical_cast<std::string>(height);
+}
+
+}
+}
+```
+============================== 16:41:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string>
+#include <boost/lexical_cast.hpp>
+
+namespace RBX {
+namespace Render {
+
+std::string getMaxRes()
+{
+	int width = GetSystemMetrics(SM_CXSCREEN);
+	int height = GetSystemMetrics(SM_CYSCREEN);
+	// Named locals: the disassembly builds both lexical_cast strings first
+	// (width, then height), then does (a + "x") + b.
+	std::string w = boost::lexical_cast<std::string>(width);
+	std::string h = boost::lexical_cast<std::string>(height);
+	// INFERRED: the separator literal at 0x80f0cc is "x"
+	return w + "x" + h;
+}
+
+}
+}
+```
+============================== 16:43:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string>
+#include <boost/lexical_cast.hpp>
+
+namespace RBX {
+namespace Render {
+
+std::string getMaxRes()
+{
+	int width = GetSystemMetrics(SM_CXSCREEN);
+	int height = GetSystemMetrics(SM_CYSCREEN);
+	std::string w = boost::lexical_cast<std::string>(width);
+	std::string h = boost::lexical_cast<std::string>(height);
+	// INFERRED: the separator literal at 0x80f0cc is "x"
+	// INFERRED: a named result (NRVO) keeps the hidden return pointer live in esi from function entry
+	std::string result = w + "x" + h;
+	return result;
+}
+
+}
+}
+```
+
+I have not compiled this revision, so it is untested against the original bytes. The previous draft differed only in register allocation: the original loads the hidden return pointer into `esi` at function entry and keeps `GetSystemMetrics` in `edi`. My guess is that the original used a named result with NRVO, so this draft assigns `w + "x" + h` to a local `result` and returns it. The `"x"` literal at 0x80f0cc is still inferred.
+============================== 16:44:35 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string>
+#include <boost/lexical_cast.hpp>
+
+namespace RBX {
+namespace Render {
+
+std::string getMaxRes()
+{
+	int width = GetSystemMetrics(SM_CXSCREEN);
+	int height = GetSystemMetrics(SM_CYSCREEN);
+	std::string w = boost::lexical_cast<std::string>(width);
+	std::string h = boost::lexical_cast<std::string>(height);
+	// INFERRED: the separator literal at 0x80f0cc is "x"; named result (NRVO)
+	std::string result = w + "x" + h;
+	return result;
+}
+
+}
+}
+```

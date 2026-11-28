@@ -1,0 +1,843 @@
+
+============================== 21:10:42 api:claude-sonnet-5-5
+
+============================== 21:10:42 api:claude-sonnet-5-5
+
+============================== 21:10:42 api:claude-sonnet-5-5
+
+============================== 21:10:42 api:claude-sonnet-5-5
+
+============================== 21:10:42 api:claude-opus-5-5
+
+============================== 21:15:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: String stands in for the 28-byte std::string; its destructor is the
+// MSVCP90 import called through the pointer at 0x802468.
+struct String;
+typedef void (__thiscall *DestroyStringFunction)(String *);
+extern DestroyStringFunction destroyString;
+
+struct String
+{
+    char storage[28];
+    ~String();
+};
+
+inline String::~String()
+{
+    destroyString(this);
+}
+
+namespace RBX {
+namespace LDraw2Lua {
+    // INFERRED: parameter is const char* (the callee is passed a string literal).
+    String resolveMapPath(const char *);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+
+// INFERRED: stands in for G3D::ReferenceCountedPointer<Texture>; operator= calls setPointer (0x598fa0).
+extern "C" void __fastcall fn_00598fa0(void *self, int unusedEdx, void *p);
+
+struct Reference
+{
+    void *value;
+    Reference();
+    ~Reference();
+    void operator=(void *p)
+    {
+        fn_00598fa0(this, 0, p);
+    }
+};
+
+inline Reference::Reference() : value(0)
+{
+}
+
+struct Material
+{
+    Reference strip;
+    Reference surfaces;
+    Reference john;
+    Reference extra;
+
+    Material(void *context);
+};
+
+Material::Material(void *context)
+{
+    surfaces = reinterpret_cast<void *>(fn_00551920(
+        (int)context,
+        (int)&RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1));
+    john = reinterpret_cast<void *>(fn_00551920(
+        (int)context,
+        (int)&RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0));
+    strip = reinterpret_cast<void *>(fn_00551a30(
+        (int)context,
+        (int)&RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png")));
+}
+
+extern "C" Material * __fastcall fn_004f0920(Material *self, int unusedEdx, void *context)
+{
+    return new (self) Material(context);
+}
+```
+============================== 21:15:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+
+// INFERRED: String stands in for the 28-byte std::string; its destructor is the
+// MSVCP90 import called through the pointer at 0x802468.
+struct String;
+typedef void (__thiscall *DestroyStringFunction)(String *);
+extern DestroyStringFunction destroyString;
+
+struct String
+{
+    char storage[28];
+    ~String();
+};
+
+inline String::~String()
+{
+    destroyString(this);
+}
+
+namespace RBX {
+namespace LDraw2Lua {
+    // INFERRED: parameter is const char* (the callee is passed a string literal).
+    String resolveMapPath(const char *);
+}
+}
+
+// INFERRED: argument types chosen from the call sites (context, path string, flag).
+extern "C" void *fn_00551920(void *a1, const String &a2, bool a3);
+extern "C" void *fn_00551a30(void *a1, const String &a2);
+
+// INFERRED: stands in for G3D::ReferenceCountedPointer<Texture>::setPointer (0x598fa0).
+extern "C" void __fastcall fn_00598fa0(void *self, int unusedEdx, void *p);
+
+struct Reference
+{
+    void *value;
+    Reference() : value(0) {}
+    ~Reference();
+    void operator=(void *p)
+    {
+        fn_00598fa0(this, 0, p);
+    }
+};
+
+struct Material
+{
+    Reference strip;
+    Reference surfaces;
+    Reference john;
+    Reference extra;
+
+    // INFERRED: no null check on placement new (original has none).
+    static void *operator new(size_t, void *p) { return p; }
+
+    Material(void *context)
+    {
+        surfaces = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+        john = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+        strip = fn_00551a30(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    }
+};
+
+extern "C" Material * __fastcall fn_004f0920(Material *self, int unusedEdx, void *context)
+{
+    return new (self) Material(context);
+}
+```
+============================== 21:16:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+
+// INFERRED: String stands in for the 28-byte std::string; its destructor is the
+// MSVCP90 import called through the pointer at 0x802468.
+struct String;
+typedef void (__thiscall *DestroyStringFunction)(String *);
+extern DestroyStringFunction destroyString;
+
+struct String
+{
+    char storage[28];
+    ~String();
+};
+
+inline String::~String()
+{
+    destroyString(this);
+}
+
+namespace RBX {
+namespace LDraw2Lua {
+    // INFERRED: parameter is const char* (the callee is passed a string literal).
+    String resolveMapPath(const char *);
+}
+}
+
+// INFERRED: argument types chosen from the call sites (context, path string, flag).
+extern "C" void *fn_00551920(void *a1, const String &a2, bool a3);
+extern "C" void *fn_00551a30(void *a1, const String &a2);
+
+// INFERRED: stands in for G3D::ReferenceCountedPointer<Texture>::setPointer (0x598fa0).
+extern "C" void __fastcall fn_00598fa0(void *self, int unusedEdx, void *p);
+
+struct Reference
+{
+    void *value;
+    Reference() : value(0) {}
+    ~Reference();
+    void operator=(void *p)
+    {
+        fn_00598fa0(this, 0, p);
+    }
+};
+
+struct Material
+{
+    Reference strip;
+    Reference surfaces;
+    Reference john;
+    Reference extra;
+
+    // INFERRED: throw() suppresses the null check on placement new (original has none).
+    static void *operator new(size_t, void *p) throw() { return p; }
+
+    __forceinline Material(void *context)
+    {
+        surfaces = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+        john = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+        strip = fn_00551a30(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    }
+};
+
+extern "C" Material * __fastcall fn_004f0920(Material *self, int unusedEdx, void *context)
+{
+    return new (self) Material(context);
+}
+```
+============================== 21:17:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+
+// INFERRED: String stands in for the 28-byte std::string; its destructor is the
+// MSVCP90 import called through the pointer at 0x802468.
+struct String;
+typedef void (__thiscall *DestroyStringFunction)(String *);
+extern DestroyStringFunction destroyString;
+
+struct String
+{
+    char storage[28];
+    ~String();
+};
+
+inline String::~String()
+{
+    destroyString(this);
+}
+
+namespace RBX {
+namespace LDraw2Lua {
+    // INFERRED: parameter is const char* (the callee is passed a string literal).
+    String resolveMapPath(const char *);
+}
+}
+
+namespace G3D {
+class Texture;
+
+// INFERRED: minimal stand-in for G3D::ReferenceCountedPointer<Texture>;
+// setPointer is the real (private) thiscall member at 0x598fa0.
+template <class T>
+class ReferenceCountedPointer
+{
+    T *m_p;
+    void setPointer(T *p);
+public:
+    ReferenceCountedPointer() : m_p(0) {}
+    ~ReferenceCountedPointer();
+    void operator=(T *p)
+    {
+        setPointer(p);
+    }
+};
+}
+
+// INFERRED: argument types chosen from the call sites (context, path string, flag).
+extern "C" G3D::Texture *fn_00551920(void *a1, const String &a2, bool a3);
+extern "C" G3D::Texture *fn_00551a30(void *a1, const String &a2);
+
+struct Material
+{
+    G3D::ReferenceCountedPointer<G3D::Texture> strip;
+    G3D::ReferenceCountedPointer<G3D::Texture> surfaces;
+    G3D::ReferenceCountedPointer<G3D::Texture> john;
+    G3D::ReferenceCountedPointer<G3D::Texture> extra;
+
+    // INFERRED: no exception spec so no null check is emitted on placement new.
+    static void *operator new(size_t, void *p) { return p; }
+
+    __forceinline Material(void *context)
+    {
+        surfaces = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+        john = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+        strip = fn_00551a30(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    }
+};
+
+extern "C" Material * __fastcall fn_004f0920(Material *self, int unusedEdx, void *context)
+{
+    return new (self) Material(context);
+}
+```
+============================== 21:17:38 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+
+// INFERRED: String stands in for the 28-byte std::string; its destructor is the
+// MSVCP90 import called through the pointer at 0x802468.
+struct String;
+typedef void (__thiscall *DestroyStringFunction)(String *);
+extern DestroyStringFunction destroyString;
+
+struct String
+{
+    char storage[28];
+    ~String();
+};
+
+inline String::~String()
+{
+    destroyString(this);
+}
+
+namespace RBX {
+namespace LDraw2Lua {
+    // INFERRED: parameter is const char* (the callee is passed a string literal).
+    String resolveMapPath(const char *);
+}
+}
+
+// INFERRED: argument types chosen from the call sites (context, path string, flag).
+extern "C" void *fn_00551920(void *a1, const String &a2, bool a3);
+extern "C" void *fn_00551a30(void *a1, const String &a2);
+
+struct Reference;
+
+namespace G3D {
+    class Texture;
+    template <class T>
+    class ReferenceCountedPointer
+    {
+    private:
+        T *m_pointer;
+        void setPointer(T *x);
+        friend struct ::Reference;
+    };
+}
+
+struct Reference
+{
+    G3D::ReferenceCountedPointer<G3D::Texture> ptr;
+    Reference() { ptr.m_pointer = 0; }
+    ~Reference();
+    void operator=(void *p)
+    {
+        ptr.setPointer(static_cast<G3D::Texture *>(p));
+    }
+};
+
+struct Material
+{
+    Reference strip;
+    Reference surfaces;
+    Reference john;
+    Reference extra;
+
+    __forceinline Material(void *context)
+    {
+        surfaces = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+        john = fn_00551920(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+        strip = fn_00551a30(
+            context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    }
+};
+
+extern "C" Material * __fastcall fn_004f0920(Material *self, int unusedEdx, void *context)
+{
+    // INFERRED: explicit constructor call (MSVC extension) reproduces the in-place ctor body.
+    self->Material::Material(context);
+    return self;
+}
+```
+============================== 17:44:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+extern "C" int fn_00551920(int a1, const std::string& a2, int a3);
+extern "C" int fn_00551a30(int a1, const std::string& a2);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+namespace RBX {
+namespace LDraw2Lua {
+// INFERRED: argument is a const char* path
+std::string resolveMapPath(const char* path);
+}
+}
+
+// INFERRED: file-local stand-in for G3D::ReferenceCountedPointer<Texture>
+struct Local_004f0920_Ref {
+    void* value;
+    Local_004f0920_Ref() : value(0) {}
+    void operator=(int tex) { fn_00598fa0(this, 0, tex); }
+};
+
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int context)
+{
+    self->strip.value = 0;
+    self->surfaces.value = 0;
+    self->john.value = 0;
+    self->extra.value = 0;
+
+    self->surfaces = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1);
+    self->john = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0);
+    self->strip = fn_00551a30(context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    return self;
+}
+```
+
+============================== 17:45:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+extern "C" int fn_00551920(int a1, const std::string& a2, int a3);
+extern "C" int fn_00551a30(int a1, const std::string& a2);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+namespace RBX {
+namespace LDraw2Lua {
+// INFERRED: argument is a const char* path
+std::string resolveMapPath(const char* path);
+}
+}
+
+// INFERRED: file-local stand-in for G3D::ReferenceCountedPointer<Texture>
+struct Local_004f0920_Ref {
+    void* value;
+    Local_004f0920_Ref() : value(0) {}
+    // INFERRED: destructor releases the pointer; makes the EH unwind states match
+    ~Local_004f0920_Ref() { fn_00598fa0(this, 0, 0); }
+    void operator=(int tex) { fn_00598fa0(this, 0, tex); }
+};
+
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int context)
+{
+    new (self) Local_004f0920();
+
+    self->surfaces = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1);
+    self->john = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0);
+    self->strip = fn_00551a30(context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    return self;
+}
+```
+
+============================== 17:45:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+
+extern "C" int fn_00551920(int a1, const std::string& a2, int a3);
+extern "C" int fn_00551a30(int a1, const std::string& a2);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+namespace RBX {
+namespace LDraw2Lua {
+// INFERRED: argument is a const char* path
+std::string resolveMapPath(const char* path);
+}
+}
+
+// INFERRED: file-local stand-in for G3D::ReferenceCountedPointer<Texture>
+struct Local_004f0920_Ref {
+    void* value;
+    Local_004f0920_Ref() : value(0) {}
+    // INFERRED: destructor releases the pointer; makes the EH unwind states match
+    ~Local_004f0920_Ref() { fn_00598fa0(this, 0, 0); }
+    void operator=(int tex) { fn_00598fa0(this, 0, tex); }
+};
+
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+
+    Local_004f0920(int context)
+    {
+        surfaces = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1);
+        john = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0);
+        strip = fn_00551a30(context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    }
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int context)
+{
+    return new (self) Local_004f0920(context);
+}
+```
+
+============================== 18:09:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+struct Local_004f0920 {
+    void* strip;
+    void* surfaces;
+    void* john;
+    void* extra;
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int ctx)
+{
+    self->strip = 0;
+    self->surfaces = 0;
+    self->john = 0;
+    self->extra = 0;
+
+    {
+        std::string s = RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png");
+        fn_00598fa0(&self->surfaces, 0, fn_00551920(ctx, (int)&s, 1));
+    }
+    {
+        std::string s = RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png");
+        fn_00598fa0(&self->john, 0, fn_00551920(ctx, (int)&s, 0));
+    }
+    {
+        std::string s = RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png");
+        fn_00598fa0(&self->strip, 0, fn_00551a30(ctx, (int)&s));
+    }
+    return self;
+}
+```
+
+============================== 18:09:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+// INFERRED: setPointer takes only ecx (this) and one stack arg; edx unused.
+extern "C" void __fastcall fn_00598fa0(void* self, int tex);
+
+struct Local_004f0920_Ref {
+    void* value;
+    Local_004f0920_Ref() : value(0) {}
+    // INFERRED: destructor releases the pointer via setPointer(0)
+    ~Local_004f0920_Ref() { fn_00598fa0(&value, 0); }
+    void operator=(int p) { fn_00598fa0(&value, p); }
+};
+
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+};
+
+static inline int Local_004f0920_tex(int ctx, const std::string& s, int b)
+{
+    return fn_00551920(ctx, (int)&s, b);
+}
+
+static inline int Local_004f0920_strip(int ctx, const std::string& s)
+{
+    return fn_00551a30(ctx, (int)&s);
+}
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int ctx)
+{
+    new (self) Local_004f0920();
+    self->surfaces = Local_004f0920_tex(
+        ctx, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1);
+    self->john = Local_004f0920_tex(
+        ctx, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0);
+    self->strip = Local_004f0920_strip(
+        ctx, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    return self;
+}
+```
+
+============================== 18:10:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+// __thiscall setPointer(this=ecx, one stack arg)
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+struct Local_004f0920_Ref {
+    void* value;
+    Local_004f0920_Ref() : value(0) {}
+    // INFERRED: destructor releases the pointer via setPointer(0)
+    ~Local_004f0920_Ref() { fn_00598fa0(this, 0, 0); }
+    void operator=(int p) { fn_00598fa0(this, 0, p); }
+};
+
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+};
+
+static inline int Local_004f0920_tex(int ctx, const std::string& s, int b)
+{
+    return fn_00551920(ctx, (int)&s, b);
+}
+
+static inline int Local_004f0920_strip(int ctx, const std::string& s)
+{
+    return fn_00551a30(ctx, (int)&s);
+}
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int ctx)
+{
+    new (self) Local_004f0920();
+    self->surfaces = Local_004f0920_tex(
+        ctx, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1);
+    self->john = Local_004f0920_tex(
+        ctx, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0);
+    self->strip = Local_004f0920_strip(
+        ctx, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
+    return self;
+}
+```
+
+============================== 18:20:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+// INFERRED: ReferenceCountedPointer<Texture>::setPointer, __thiscall with one pointer arg
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+// INFERRED: file-local layout of four reference-counted texture pointers
+struct Local_004f0920 {
+    void* strip;
+    void* surfaces;
+    void* john;
+    void* extra;
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int context)
+{
+    self->strip = 0;
+    self->surfaces = 0;
+    self->john = 0;
+    self->extra = 0;
+
+    fn_00598fa0(&self->surfaces, 0,
+        fn_00551920(context,
+            (int)&RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), 1));
+
+    fn_00598fa0(&self->john, 0,
+        fn_00551920(context,
+            (int)&RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), 0));
+
+    fn_00598fa0(&self->strip, 0,
+        fn_00551a30(context,
+            (int)&RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png")));
+
+    return self;
+}
+```
+
+============================== 18:21:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+// INFERRED: ReferenceCountedPointer<Texture>::setPointer, __thiscall with one pointer arg
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+// INFERRED: reference-counted pointer member with a destructor (gives the EH unwind states)
+struct Local_004f0920_Ref {
+    void* value;
+    Local_004f0920_Ref() : value(0) {}
+    ~Local_004f0920_Ref() { fn_00598fa0(this, 0, 0); }
+    void operator=(int p) { fn_00598fa0(this, 0, p); }
+};
+
+static inline int Local_004f0920_addr(const std::string& s) { return (int)&s; }
+
+// INFERRED: file-local layout of four reference-counted texture pointers
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+
+    static void* operator new(size_t, void* p) { return p; }
+    static void operator delete(void*, void*) {}
+
+    Local_004f0920(int context)
+    {
+        surfaces = fn_00551920(context,
+            Local_004f0920_addr(RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png")), 1);
+        john = fn_00551920(context,
+            Local_004f0920_addr(RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png")), 0);
+        strip = fn_00551a30(context,
+            Local_004f0920_addr(RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png")));
+    }
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int context)
+{
+    new (self) Local_004f0920(context);
+    return self;
+}
+```
+
+============================== 18:22:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+}
+
+extern "C" int fn_00551920(int a1, int a2, int a3);
+extern "C" int fn_00551a30(int a1, int a2);
+// INFERRED: ReferenceCountedPointer<Texture>::setPointer, __thiscall with one pointer arg
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int tex);
+
+// INFERRED: reference-counted pointer member with a destructor (gives the EH unwind states)
+// No constructor: members are zeroed explicitly so no out-of-line ctor is emitted.
+struct Local_004f0920_Ref {
+    void* value;
+    ~Local_004f0920_Ref() { fn_00598fa0(this, 0, 0); }
+    void operator=(int p) { fn_00598fa0(this, 0, p); }
+};
+
+static inline int Local_004f0920_addr(const std::string& s) { return (int)&s; }
+
+// INFERRED: file-local layout of four reference-counted texture pointers
+struct Local_004f0920 {
+    Local_004f0920_Ref strip;
+    Local_004f0920_Ref surfaces;
+    Local_004f0920_Ref john;
+    Local_004f0920_Ref extra;
+
+    static void* operator new(size_t, void* p) { return p; }
+    static void operator delete(void*, void*) {}
+
+    Local_004f0920(int context)
+    {
+        strip.value = 0;
+        surfaces.value = 0;
+        john.value = 0;
+        extra.value = 0;
+        surfaces = fn_00551920(context,
+            Local_004f0920_addr(RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png")), 1);
+        john = fn_00551920(context,
+            Local_004f0920_addr(RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png")), 0);
+        strip = fn_00551a30(context,
+            Local_004f0920_addr(RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png")));
+    }
+};
+
+extern "C" Local_004f0920* __fastcall fn_004f0920(Local_004f0920* self, int unusedEdx, int context)
+{
+    new (self) Local_004f0920(context);
+    return self;
+}
+```

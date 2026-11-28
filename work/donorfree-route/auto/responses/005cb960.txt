@@ -1,0 +1,355 @@
+
+============================== 21:11:26 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-opus-5-5
+
+============================== 21:19:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this function is a compiler-generated adjustor thunk (this -= 16, then jump to
+// the real vector deleting destructor). It cannot be written by hand, so the source forces
+// the compiler to emit it by explicitly instantiating the template. The header paths are
+// guesses, since no class header was provided.
+#include "v8tree/Instance.h"
+#include "v8datamodel/ControllerService.h"
+
+namespace RBX {
+    // INFERRED: explicit instantiation emits the virtual destructor, including its
+    // `vector deleting destructor' and the `adjustor{16}' thunk for the secondary base.
+    template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+}
+```
+============================== 21:19:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this function is a compiler-generated adjustor thunk (this -= 16, then jump to
+// the real vector deleting destructor). It cannot be written by hand, so the source forces
+// the compiler to emit it by explicitly instantiating the template.
+// INFERRED: the ControllerService header path is unknown (v8datamodel/ControllerService.h does
+// not exist), so only Instance.h is included and ControllerService is declared locally.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+    // INFERRED: name string used as the non-type template argument (mangled as PAD, i.e. char*).
+    extern char* sControllerService;
+
+    // INFERRED: minimal local stand-in for the real ControllerService class.
+    class ControllerService : public Instance {
+    };
+
+    // INFERRED: explicit instantiation emits the virtual destructor, including its
+    // `vector deleting destructor' and the `adjustor{16}' thunk for the secondary base.
+    template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+}
+```
+============================== 21:20:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this function is a compiler-generated adjustor thunk (this -= 16, then jump to
+// the real vector deleting destructor). It cannot be written by hand, so the source forces
+// the compiler to emit it by explicitly instantiating the template.
+// INFERRED: the ControllerService header path is unknown (v8datamodel/ControllerService.h does
+// not exist), so only Instance.h is included and ControllerService is declared locally.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+    // INFERRED: the template's non-type parameter is a const char* (per the compiler error),
+    // and the mangling "3PADA" for the variable is how MSVC 2008 mangles a char array,
+    // so the name is a non-const char array whose address is the template argument.
+    extern char sControllerService[];
+
+    // INFERRED: minimal local stand-in for the real ControllerService class.
+    class ControllerService : public Instance {
+    };
+
+    // INFERRED: explicit instantiation emits the virtual destructor, including its
+    // `vector deleting destructor' and the `adjustor{16}' thunk for the secondary base.
+    template class FactoryProduct<ControllerService, Instance, sControllerService>;
+}
+```
+============================== 17:52:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp FactoryProduct::`vector deleting destructor')
+// for the secondary-base vtable slot. The class is modelled locally with a
+// 16-byte polymorphic primary base and a second polymorphic base at offset 16.
+// Instance and ControllerService are only forward-declared to avoid redefining
+// the real classes.
+
+namespace RBX {
+
+class Instance;
+class ControllerService;
+
+extern char* sControllerService;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005cb960_Primary {
+    virtual ~Local_005cb960_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005cb960_Secondary {
+    virtual ~Local_005cb960_Secondary() {}
+};
+
+template<class T, class Base, char** Name>
+class FactoryProduct : public Local_005cb960_Primary, public Local_005cb960_Secondary {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+char* sControllerService = 0;
+
+template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 17:53:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp FactoryProduct<...>::`vector deleting destructor').
+// Explicitly instantiating the real FactoryProduct template makes the
+// compiler emit it. No class is redefined here.
+// INFERRED: header path and the forward declarations below are guesses.
+#include "creatable-n-params/util/Object.h"
+
+namespace RBX {
+
+class Instance;
+class ControllerService;
+
+extern char* sControllerService;
+
+char* sControllerService = 0;
+
+template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 17:53:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no usable header path for FactoryProduct was available (the previous
+// include failed), so this file models the layout locally. The target is the
+// compiler-generated adjustor{16} thunk (this -= 16; jmp vector deleting dtor)
+// for a secondary-base vtable slot. Here FactoryProduct has a 16-byte primary
+// base and a second polymorphic base at offset 16. Explicit instantiation makes
+// the compiler emit the thunk.
+
+namespace RBX {
+
+// INFERRED: stand-in types
+class Instance {
+public:
+    virtual ~Instance() {}
+    int a, b, c;
+};
+
+class ControllerService;
+
+// INFERRED: secondary polymorphic base placed at offset 16
+struct Local_005cb960Base {
+    virtual ~Local_005cb960Base() {}
+};
+
+char* sControllerService = 0;
+
+// INFERRED: template parameter shape taken from the mangled name
+// ($1 = reference to a char* object)
+template<class T, class B, char*& name>
+class FactoryProduct : public B, public Local_005cb960Base {
+public:
+    FactoryProduct() : data(0) {}
+    virtual ~FactoryProduct() {}
+private:
+    int data;
+};
+
+template class FactoryProduct<ControllerService, Instance, sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 18:14:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp FactoryProduct<...>::`vector deleting destructor')
+// for the secondary-base vtable slot. As in the same-shape twin, the types are
+// modelled locally: a 16-byte polymorphic primary base and a second polymorphic
+// base at offset 16.
+
+namespace RBX {
+
+// INFERRED: placeholder for the real Instance; 16 bytes (vptr + 3 ints)
+class Instance {
+public:
+    virtual ~Instance() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005cb960Secondary {
+    virtual ~Local_005cb960Secondary() {}
+};
+
+class ControllerService;
+
+extern char* sControllerService;
+
+template<class T, class B, char*& N>
+class FactoryProduct : public B, public Local_005cb960Secondary {
+protected:
+    virtual ~FactoryProduct() {}
+    int data;
+};
+
+class ControllerService : public FactoryProduct<ControllerService, Instance, sControllerService> {
+public:
+    ControllerService() {}
+};
+
+char* sControllerService = 0;
+
+template class FactoryProduct<ControllerService, Instance, sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 18:15:08 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: explicit instantiation makes the compiler emit the
+// `vector deleting destructor'`adjustor{16}' thunk (this -= 16; jmp ...)
+// for the secondary-base vtable slot of FactoryProduct<ControllerService,...>.
+template class FactoryProduct<ControllerService, Instance, sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 18:15:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8tree/Instance.h"
+#include "v8datamodel/UserController.h"
+
+namespace RBX {
+
+// INFERRED: explicit instantiation makes the compiler emit the
+// `vector deleting destructor'`adjustor{16}' thunk (this -= 16; jmp ...)
+// for the secondary-base vtable slot of FactoryProduct<ControllerService,...>.
+// The previous failure came from including util/Object.h through two different
+// include paths, so only the standard header paths are used now.
+template class FactoryProduct<ControllerService, Instance, sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 18:26:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp FactoryProduct::`vector deleting destructor')
+// for the secondary-base vtable slot. FactoryProduct is modelled locally with a
+// 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+class Instance;
+class ControllerService;
+
+extern char* sControllerService;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005cb960_Primary {
+    virtual ~Local_005cb960_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005cb960_Secondary {
+    virtual ~Local_005cb960_Secondary() {}
+};
+
+template<class T, class B, char** Name>
+class FactoryProduct : public Local_005cb960_Primary, public Local_005cb960_Secondary {
+public:
+    FactoryProduct() : data(0) {}
+protected:
+    virtual ~FactoryProduct() {}
+private:
+    int data;
+};
+
+template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 18:27:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/ControllerService.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk for the
+// vector deleting destructor of the secondary-base vtable slot. An explicit
+// instantiation of the real FactoryProduct makes the compiler emit it.
+extern char* sControllerService;
+
+template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+
+} // namespace RBX
+```
+
+============================== 18:27:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/ControllerService.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk for the
+// vector deleting destructor of the secondary-base vtable slot. An explicit
+// instantiation of the real FactoryProduct makes the compiler emit it.
+// INFERRED: the previous attempt included util/Object.h twice under two
+// different paths, causing the redefinition errors. Only the ControllerService
+// header is included now, and it pulls in Object.h, Instance and
+// sControllerService.
+
+template class FactoryProduct<ControllerService, Instance, &sControllerService>;
+
+} // namespace RBX
+```

@@ -1,0 +1,168 @@
+
+============================== 21:25:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <OgreSceneNode.h>
+
+namespace Ogre
+{
+	// 0069ff54: the original is only a linker import thunk (jmp [__imp_...]) into the Ogre DLL.
+	// INFERRED: a source file cannot emit that thunk, so this defines the stock Ogre 1.4 body
+	// (return the stored auto-track local direction), assuming the header declares the method non-const.
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
+	{
+		return mAutoTrackLocalDirection;
+	}
+}
+```
+============================== 21:26:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the Ogre headers are not on the include path of this build (OgreSceneNode.h was not
+// found), so the minimal declarations needed for this member are provided locally.
+// The mangled name only depends on the class names, the virtual-ness and the signature.
+namespace Ogre
+{
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackLocalDirection(void);
+
+	protected:
+		// INFERRED: stand-in for the real member layout.
+		Vector3 mAutoTrackLocalDirection;
+	};
+
+	// 0069ff54: the original is only a linker import thunk (jmp [__imp_...]) into the Ogre DLL.
+	// INFERRED: a source file cannot emit that thunk, so this defines the stock Ogre 1.4 body
+	// (return the stored auto-track local direction).
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
+	{
+		return mAutoTrackLocalDirection;
+	}
+}
+```
+============================== 21:27:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original at 0069ff54 is only a linker-generated import thunk
+// (jmp dword ptr [__imp_?getAutoTrackLocalDirection@SceneNode@Ogre@@UAEABVVector3@2@XZ])
+// into the Ogre DLL. A dllimport function cannot be defined in the same translation unit,
+// so a dllimport helper is aliased to the real import slot and tail-called.
+// The compiler then emits "jmp dword ptr [__imp_...]" with ecx (this) untouched.
+namespace Ogre
+{
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode;
+}
+
+// INFERRED: __fastcall with one pointer argument keeps "this" in ecx and passes nothing else.
+extern "C" __declspec(dllimport) const Ogre::Vector3& __fastcall fn_0069ff54_import(Ogre::SceneNode* self);
+
+// INFERRED: alias the helper's import slot to the DLL's real export of the member function.
+#pragma comment(linker, "/alternatename:__imp_@fn_0069ff54_import@4=__imp_?getAutoTrackLocalDirection@SceneNode@Ogre@@UAEABVVector3@2@XZ")
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackLocalDirection(void);
+	};
+
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
+	{
+		return fn_0069ff54_import(this);
+	}
+}
+```
+============================== 21:28:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0069ff54 is only a linker-generated import thunk
+// (jmp dword ptr [__imp_?getAutoTrackLocalDirection@SceneNode@Ogre@@UAEABVVector3@2@XZ])
+// into the Ogre DLL. No native source exists for the thunk, so this file defines the
+// function under its real member name and returns the Ogre 1.4 field
+// mAutoTrackLocalDirection, which is what the exported function does.
+// INFERRED: the SceneNode layout below is a minimal local stand-in. The real class has many
+// more members before mAutoTrackLocalDirection.
+namespace Ogre
+{
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackLocalDirection(void);
+
+	protected:
+		Vector3 mAutoTrackLocalDirection;
+	};
+
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
+	{
+		return mAutoTrackLocalDirection;
+	}
+}
+```
+============================== 21:29:58 api:claude-opus-5-5
+The code at 0x0069ff54 is an import thunk: one `jmp` through the import slot at 0x8042e8. That slot is the only unknown symbol, so it is declared as a function pointer named `fn_008042e8`. This drops the invented `fn_0069ff54_import` name that broke the previous build.
+
+Using `__fastcall` with only the object pointer keeps `this` in `ecx` and pushes nothing. With no stack arguments, `/O2` should be able to emit the call as `jmp dword ptr [_fn_008042e8]`. I have not compiled this, so that tail call is still unconfirmed.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
+//   jmp dword ptr [0x8042e8]
+// 0x8042e8 is the import-address slot holding the Ogre DLL's
+// SceneNode::getAutoTrackLocalDirection. It is modelled as an external function
+// pointer named after its slot address. The member forwards "this" (ecx)
+// unchanged; with no stack arguments /O2 can turn the call into a tail jump
+// through the slot.
+namespace Ogre
+{
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode;
+}
+
+// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
+extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackLocalDirection(void);
+	};
+
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
+	{
+		return fn_008042e8(this);
+	}
+}
+```

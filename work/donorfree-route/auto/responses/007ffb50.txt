@@ -1,0 +1,114 @@
+
+============================== 16:59:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: standalone stand-in types. The static's atexit destructor deletes the
+// pointer at +0x18 (0x97ad8c - 0x97ad74) and then resets the vptr to the base vtable.
+namespace RBX {
+namespace Reflection {
+
+class PropBase {
+public:
+    int fields[5]; // INFERRED: pads the layout so the owned pointer lands at +0x18
+    PropBase() {}
+    virtual ~PropBase() {}
+    virtual void anchor();
+};
+
+template <class T, int B>
+class BoundProp : public PropBase {
+public:
+    T* owned; // INFERRED: heap-owned member freed in the destructor (operator delete)
+    BoundProp() : owned(new T) {}
+    virtual ~BoundProp() { delete owned; }
+};
+
+} // namespace Reflection
+
+class Sky {
+public:
+    static Reflection::BoundProp<int, 1> prop_StarCount;
+};
+
+Reflection::BoundProp<int, 1> Sky::prop_StarCount;
+
+} // namespace RBX
+```
+
+============================== 16:59:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: standalone stand-in types. The static's atexit destructor deletes the
+// pointer at +0x18 (0x97ad8c - 0x97ad74) and then resets the vptr to the base vtable.
+// INFERRED: operator delete is throw() as in the MSVC 2008 <new> header, so no EH frame is emitted.
+void __cdecl operator delete(void*) throw();
+
+namespace RBX {
+namespace Reflection {
+
+class PropBase {
+public:
+    int fields[5]; // INFERRED: pads the layout so the owned pointer lands at +0x18
+    PropBase() {}
+    virtual ~PropBase() {}
+    virtual void anchor();
+};
+
+template <class T, int B>
+class BoundProp : public PropBase {
+public:
+    T* owned; // INFERRED: heap-owned member freed in the destructor (operator delete)
+    BoundProp() : owned(new T) {}
+    virtual ~BoundProp() { delete owned; }
+};
+
+} // namespace Reflection
+
+class Sky {
+public:
+    static Reflection::BoundProp<int, 1> prop_StarCount;
+};
+
+Reflection::BoundProp<int, 1> Sky::prop_StarCount;
+
+} // namespace RBX
+```
+
+============================== 17:00:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: standalone stand-in types. The static's atexit destructor frees the
+// pointer at +0x18 (0x97ad8c - 0x97ad74) and then resets the vptr to the base vtable.
+// INFERRED: operator delete is throw() as in the MSVC 2008 <new> header, so no EH frame is emitted.
+void __cdecl operator delete(void*) throw();
+
+namespace RBX {
+namespace Reflection {
+
+class PropBase {
+public:
+    int fields[5]; // INFERRED: pads the layout so the owned pointer lands at +0x18
+    PropBase() {}
+    virtual ~PropBase() {}
+    virtual void anchor();
+};
+
+template <class T, int B>
+class BoundProp : public PropBase {
+public:
+    void* owned; // INFERRED: heap-owned member; null-checked free, pointer not cleared (target has no store)
+    BoundProp() : owned(0) {}
+    virtual ~BoundProp() { if (owned) ::operator delete(owned); }
+};
+
+} // namespace Reflection
+
+class Sky {
+public:
+    static Reflection::BoundProp<int, 1> prop_StarCount;
+};
+
+Reflection::BoundProp<int, 1> Sky::prop_StarCount;
+
+} // namespace RBX
+```

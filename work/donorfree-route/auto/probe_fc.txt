@@ -1,0 +1,91 @@
+C++ throw #1; code addresses on stack:
+    00580aac ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e $LN76+6
+    00640069 ?Startup@RakPeer@@UAE_NGHPAUSocketDescriptor@@I@Z+229
+    00610069 ?renderModulativeTextureShadowedQueueGroupObjects@RbxSceneManager@Ogre@@UAEXPAVRenderQueue+479
+    0064005f ?Startup@RakPeer@@UAE_NGHPAUSocketDescriptor@@I@Z+21f
+    00760065 ?DrawWorkspacePart@CAppearanceSet@CXTPTabPaintManager@@UAEXPAVCDC@@PAUtagRECT@@W4XTPTabWor+225
+    0057005c ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+1c
+    004e0049 ?LockServer@CComClassFactory@ATL@@UAGJH@Z+19
+    004f0044 ??$?RV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$basic_stri+3b4
+    00530057 ?getStringValue@?$EnumPropDescriptor@VDebugSettings@RBX@@W4EThrottle@World@2@@Reflection@R+7
+exception c0000005 at 007eb411 ?CreateGradientCircle@CXTPOffice2003Theme@XTPPaintThemes@@IAEXXZ+9c1 (tid 32676, main 32676)
+fault rva 003eb411
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\dbg\RobloxDbg.exe access 0 addr 00000000
+eax 05c02d00 ecx 6d2c91eb edx 00000000 esp 001af24c ebp 00000100
+seh chain (teb32 2a2000):
+   rec 001af3c4 next 001af438 handler 00836651 __ehhandler$?CreateGradientCircle@CXTPOffice2003Theme@XTPPaintThemes@@IAEXXZ+0
+   rec 001af438 next 001af4dc handler 0080e11b __ehhandler$?setParent@Body@@QAEXPAU1@@Z+0
+   rec 001af4dc next 001af58c handler 6d48b11a $R00017A+6c73de1a
+   rec 001af58c next 001af5f4 handler 6d48912d $R00017A+6c73be2d
+   rec 001af5f4 next 001af718 handler 6d48b1c1 $R00017A+6c73dec1
+   rec 001af718 next 001af788 handler 7574cf10 $R00017A+749ffc10
+   rec 001af788 next 001af7f0 handler 7574cf10 $R00017A+749ffc10
+   rec 001af7f0 next 001afcbc handler 772aa660 $R00017A+7655d360
+   rec 001afcbc next 001afdc0 handler 6d4818c2 $R00017A+6c7345c2
+   rec 001afdc0 next 001afe24 handler 6d48fde4 $R00017A+6c742ae4
+   rec 001afe24 next 001afec4 handler 0081143a __ehhandler$?initializeFramework@CRobloxApp@@QAEH_N@Z+0
+   rec 001afec4 next 001aff64 handler 0080a914 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+   rec 001aff64 next 001affcc handler 0080759f __except_handler4+0
+   rec 001affcc next 001affe4 handler 772b0d40 $R00017A+76563a40
+   rec 001affe4 next ffffffff handler 772ea3fb $R00017A+7659d0fb
+  stack 0088cfbc ??_7CBitmap@@6B@+0
+  stack 00836651 __ehhandler$?CreateGradientCircle@CXTPOffice2003Theme@XTPPaintThemes@@IAEXXZ+0
+  stack 007ecc6d ?RefreshMetrics@CXTPWhidbeyTheme@XTPPaintThemes@@UAEXXZ+d
+  stack 008366c6 __ehhandler$??0CXTPOffice2003Theme@XTPPaintThemes@@QAE@XZ+0
+  stack 007ecc18 ??0CXTPWhidbeyTheme@XTPPaintThemes@@QAE@XZ+8
+  stack 0070980d ?CreateTheme@CXTPPaintManager@@SAPAV1@W4XTPPaintTheme@@@Z+dd
+  stack 0082e356 __ehhandler$?CreateTheme@CXTPPaintManager@@SAPAV1@W4XTPPaintTheme@@@Z+0
+  stack 0070f641 ?SetTheme@CXTPPaintManager@@SAXW4XTPPaintTheme@@@Z+11
+  stack 004fe158 ?OnCreate@CMainFrame@@QAEHPAUtagCREATESTRUCTA@@@Z+98
+  stack 004fe0c0 ?OnCreate@CMainFrame@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+  stack 0080e11b __ehhandler$?setParent@Body@@QAEXPAU1@@Z+0
+  stack 0088e928 ?_messageEntries@?1??GetThisMessageMap@CMainFrame@@KGPBUAFX_MSGMAP@@XZ@4QBUAFX_MSGMAP_ENTR+48
+  stack 0088e8d8 ?messageMap@?1??GetThisMessageMap@CMainFrame@@KGPBUAFX_MSGMAP@@XZ@4U3@B+0
+  stack 004fdcf8 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 00540052 ?readUInt32@BinaryInput@G3D@@QAEIXZ+12
+  stack 0088e634 ??_7CMainFrame@@6BCXTPMDIFrameWnd@@@+0
+  stack 0088e634 ??_7CMainFrame@@6BCXTPMDIFrameWnd@@@+0
+  stack 0088e634 ??_7CMainFrame@@6BCXTPMDIFrameWnd@@@+0
+  stack 0088e634 ??_7CMainFrame@@6BCXTPMDIFrameWnd@@@+0
+  stack 004fdd4e ?LoadFrame@?$CXTPFrameWndBase@VCMDIFrameWnd@@@@UAEHIKPAVCWnd@@PAUCCreateContext@@@Z+1e
+  stack 0047bcc8 ?initializeFramework@CRobloxApp@@QAEH_N@Z+a8
+  stack 0081143a __ehhandler$?initializeFramework@CRobloxApp@@QAEH_N@Z+0
+  stack 00409287 ?InitInstance@CRobloxApp@@UAEHXZ+427
+  stack 00890ba4 ??_7CRobloxCommandLineInfo@@6B@+0
+  stack 0080a914 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+  stack 008098eb ___tmainCRTStartup+140
+  stack 00809a6b _WinMainCRTStartup+0
+  stack 00809a6b _WinMainCRTStartup+0
+  stack 0080759f __except_handler4+0
+  stack 00809a6b _WinMainCRTStartup+0
+  stack 0057005c ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+1c
+  stack 004e0049 ?LockServer@CComClassFactory@ATL@@UAGJH@Z+19
+  stack 004f0044 ??$?RV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$basic_stri+3b4
+  stack 00530057 ?getStringValue@?$EnumPropDescriptor@VDebugSettings@RBX@@W4EThrottle@World@2@@Reflection@R+7
+  stack 0057005c ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z+1c
+  stack 006e0069 ?Move@CXTPDockingPaneContext@@MAEXVCPoint@@@Z+259
+  stack 00780053 _crc32_little+83
+  stack 005c0073 ?assignLuaValue@@YAXVProperty@Reflection@RBX@@PAUlua_State@@H@Z+263
+  stack 0069004d ?suppressSkybox@ViewG3D@ViewNew@RBX@@UAEXXZ+fd
+  stack 00720063 ?HasVisibleChilds@CXTPPropertyGridItem@@QBEHXZ+13
+  stack 0073006f ?DrawTriangle@CXTPReportPaintManager@@QAEXPAVCDC@@VCRect@@H@Z+12f
+  stack 0066006f ?AutoCShow@CScintillaCtrl@Scintilla@@QAEXHPBDH@Z+f
+  stack 00690057 ?suppressSkybox@ViewG3D@ViewNew@RBX@@UAEXXZ+107
+  stack 0064006e ?Startup@RakPeer@@UAE_NGHPAUSocketDescriptor@@I@Z+22e
+  stack 0077006f ?OnPushPinButton@CXTCaption@@IAEXXZ+6f
+  stack 00790053 ?computeEdgeEdge@GeoPair@RBX@@AAEXAAVPairParams@2@@Z+63
+  stack 00740073 ?DrawCommandBar@CXTPRibbonBar@@UAEXPAVCDC@@VCRect@@@Z+373
+  stack 006d0065 ?DrawControlPopupParent@CXTPDefaultTheme@XTPPaintThemes@@MAE?AVCSize@@PAVCDC@@PAVCXTPContr+45
+  stack 006f0043 ?_AdjustPanesLength@CXTPDockingPaneSplitterContainer@@CAXPAVCXTPDockingPaneManager@@AAV?$C+213
+  stack 0070006d ?SetIcons@CXTPImageManager@@QAEHIIW4XTPImageState@@@Z+6d
+  stack 00740061 ?DrawCommandBar@CXTPRibbonBar@@UAEXPAVCDC@@VCRect@@@Z+361
+  stack 00620069 ?readValue@?$EnumPropDescriptor@VPartInstance@RBX@@W4PartType@Part@2@@Reflection@RBX@@UBEX+89
+  stack 0065006c ?insert@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@+25c
+  stack 0069004d ?suppressSkybox@ViewG3D@ViewNew@RBX@@UAEXXZ+fd
+  stack 00720063 ?HasVisibleChilds@CXTPPropertyGridItem@@QBEHXZ+13
+  stack 0073006f ?DrawTriangle@CXTPReportPaintManager@@QAEXPAVCDC@@VCRect@@H@Z+12f
+  stack 0066006f ?AutoCShow@CScintillaCtrl@Scintilla@@QAEXHPBDH@Z+f
+  stack 00690057 ?suppressSkybox@ViewG3D@ViewNew@RBX@@UAEXXZ+107
+  stack 0064006e ?Startup@RakPeer@@UAE_NGHPAUSocketDescriptor@@I@Z+22e
+  stack 0077006f ?OnPushPinButton@CXTCaption@@IAEXXZ+6f

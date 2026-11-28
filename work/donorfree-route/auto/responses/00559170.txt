@@ -1,0 +1,358 @@
+
+============================== 21:27:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// INFERRED: global Name used as the "name" attribute key, at 0x975338 (tag_name).
+extern const Name& tag_name;
+
+// INFERRED: the exact container/iterator spellings come from the mangled callee names.
+// The class descriptor is the pointer at this+0x1c, and its member container sits at +8.
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* name = 0;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(tag_name);
+
+    if (nameAttribute && nameAttribute->getValue(name)) {
+        // INFERRED: iterator lookup by name in the class's property descriptor container.
+        Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator it =
+            getDescriptor().findDescriptor(*name);
+
+        if (it != getDescriptor().end()) {
+            // INFERRED: operator* yields (descriptor, described object); virtual slot 9 reads the XML.
+            (*it).descriptor->readXml((*it).instance, propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 21:29:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// INFERRED: global Name used as the "name" attribute key, at 0x975338 (tag_name).
+extern const Name& tag_name;
+
+// INFERRED: the class descriptor is the pointer at this+0x1c (Described subobject at +0x14).
+// Its property container (MemberDescriptorContainer<PropertyDescriptor>) sits at +8.
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* name = 0;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(tag_name);
+
+    if (nameAttribute && nameAttribute->getValue(name)) {
+        typedef Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor> PropContainer;
+
+        // INFERRED: explicit base cast avoids the ambiguous findDescriptor between container bases.
+        PropContainer& container =
+            const_cast<PropContainer&>(static_cast<const PropContainer&>(getDescriptor()));
+
+        PropContainer::Iterator it = container.findDescriptor(*name);
+
+        if (it != container.end()) {
+            // INFERRED: operator* yields a Property (descriptor, instance); the inlined
+            // call is the descriptor's vtable slot 9 (read from XML).
+            Reflection::Property prop = *it;
+            prop.readXml(propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 21:31:19 api:claude-sonnet-5-5
+
+============================== 21:32:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// 0x00975338: global Name reference (the code loads the pointer from the global and passes it as const Name&)
+extern const Name& g_00975338;
+
+// 00559170
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(g_00975338);
+    const Name* name = NULL;
+
+    if (nameAttribute && nameAttribute->getValue(name)) {
+        // INFERRED: the Described<> descriptor container hangs off this+0x1c (+8 = member container);
+        // the iterator checks (_invalid_parameter_noinfo) come from MSVC checked-iterator expansion.
+        Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter =
+            descriptors->findDescriptor(*name);
+
+        // INFERRED: end() of the property container is compared with the found iterator
+        if (iter != descriptors->end()) {
+            // INFERRED: *iter yields {descriptor, target}; slot 0x24 of the descriptor reads the XML property
+            (*iter).readXml(propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 21:34:38 api:claude-opus-5-5
+This is a best guess and has not been compiled against the native headers. The Reflection API names I used are recalled from the Roblox source of that era, not confirmed from the headers:
+
+- `findProperty`
+- `properties_end`
+- `Property::readValue`
+
+The disassembly does pin down the structure. It finds the property by name in the class descriptor's property container. If the result is not `end()`, it dereferences to a `{descriptor, instance}` pair. It then calls descriptor vtable slot `0x24` with `(instance, element, binder)`.
+
+If any of those three names is missing from the headers, the build will fail at that call. The fix is to substitute the header's equivalent member at the same position.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// 0x00975338: global Name reference (the code loads the pointer from the global and passes it as const Name&)
+extern const Name& g_00975338;
+
+// 00559170
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* propertyName = NULL;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(g_00975338);
+
+    if (nameAttribute && nameAttribute->getValue(propertyName)) {
+        // INFERRED: DescribedBase::findProperty -> MemberDescriptorContainer<PropertyDescriptor>::findDescriptor
+        // wrapped into an Iterator {DescribedBase*, vector::const_iterator}; compared with properties_end().
+        PropertyIterator iter = findProperty(*propertyName);
+        if (iter != properties_end()) {
+            // INFERRED: Property::readValue -> descriptor->readValue(instance, element, binder) (vtable slot 0x24)
+            Reflection::Property property = *iter;
+            property.readValue(propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 22:02:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// INFERRED: global at 0x00975338 holds a reference to the "name" Name (the code loads its pointer value)
+extern "C" const Name& g_00975338;
+
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* name = NULL;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(g_00975338);
+    if (nameAttribute && nameAttribute->getValue(name)) {
+        // INFERRED: descriptor container is reached through the Described base's descriptor pointer ([this+0x1c])
+        Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>& container = descriptor();
+        Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator it = container.findDescriptor(*name);
+        if (it != container.end()) {
+            // INFERRED: iterator dereference yields {descriptor, instance}; descriptor vslot 9 reads the XML value
+            (*it).descriptor->readXml((*it).instance, propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 22:04:31 api:claude-sonnet-5-5
+
+============================== 22:05:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// 00559170
+// INFERRED: this body was written from the disassembly alone. I could not check it against the
+// native headers, so the Reflection container and iterator spellings below are guesses.
+// INFERRED: the global at 0x975338 is the "name" attribute tag.
+extern const Name tag_name;
+
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* name = 0;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(tag_name);
+    if (nameAttribute && nameAttribute->getValue(name))
+    {
+        // INFERRED: the descriptor container sits at +8 of the Described descriptor stored at this+0x1c.
+        typedef Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor> Container;
+        Container& container = getDescriptor().properties;
+        Container::Iterator found = container.findDescriptor(*name);
+        if (found != container.end())
+        {
+            // INFERRED: the dereference yields the descriptor; its virtual at slot 9 (+0x24) reads the value.
+            (*found).readValue(this, propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 22:06:12 api:claude-opus-5-5
+This is a best guess and has not been compiled. Several of its names come from memory of later Roblox source, not from the 2008 headers.
+
+**Unverified names:**
+- `findProperty`, `properties_end` and `Property::read` are recalled from later sources and may be spelled differently in the 2008 headers.
+- `tag_name` (the global at `0x975338`) is still only a guess at the real symbol.
+
+**Changes from the failed attempt and why:**
+- **Lookup:** the previous attempt reached into a `properties` member of the class descriptor, which doesn't exist. This version goes through the `Instance`'s own reflection base (`findProperty` / `properties_end`). That matches the disassembly: the iterator stores the base-class pointer (`this+0x14`) alongside the vector iterator. Only the vector part is compared against end, and the end is computed inline from that base's descriptor.
+- **Reading the value:** `operator*` (`0x4174b0`) returns a two-dword property value (descriptor, instance). The value is then read through the descriptor's virtual at slot 9 (`+0x24`) with the instance, element and binder as arguments. The compiler said `Property` has no `readValue`, so this calls `Property::read` instead, assuming it forwards to that virtual.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// INFERRED: the global at 0x975338 is the "name" attribute tag.
+extern const Name tag_name;
+
+// 00559170
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* propertyName = 0;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(tag_name);
+    if (nameAttribute && nameAttribute->getValue(propertyName))
+    {
+        // INFERRED: DescribedBase::findProperty builds Iterator{DescribedBase*, vector const_iterator}
+        // from MemberDescriptorContainer::findDescriptor; properties_end() is inlined (descriptor->container.end()).
+        Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter = findProperty(*propertyName);
+        if (iter != properties_end())
+        {
+            // INFERRED: Iterator::operator* (004174b0) yields a Property {descriptor, instance};
+            // Property::read inlines descriptor->readValue(instance, element, binder) (vtable slot 9).
+            (*iter).read(propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 22:19:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+// INFERRED: global at 0x975338 holds the "name" attribute Name pointer (loaded, then passed by reference).
+extern const RBX::Name* g_00975338;
+
+namespace RBX {
+
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* propertyName = 0;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(*g_00975338);
+    if (nameAttribute && nameAttribute->getValue(propertyName)) {
+        // INFERRED: this+0x1c is the class descriptor; its member container lives at +8.
+        // The checked-iterator comparisons against end() come from the inlined std::vector iterator checks.
+        typedef Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor> Container;
+        Container& container = getDescriptor();
+        Container::Iterator found = container.findDescriptor(*propertyName);
+        Container::Iterator last = container.end();
+        if (found != last) {
+            // INFERRED: operator* yields a two-dword value {descriptor, context}; virtual slot 9 (+0x24)
+            // reads the XML value: descriptor->readXml(context, element, binder).
+            (*found).descriptor->readXml((*found).context, propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 22:21:12 api:claude-sonnet-5-5
+
+============================== 22:21:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// INFERRED: global at 0x00975338 holds a pointer to the "name" attribute Name
+// (the code loads the pointer and passes it as a const Name&).
+extern const Name* g_00975338;
+
+// INFERRED: this body is reconstructed from the disassembly and the 2007 analog.
+// The descriptor container is reached through the pointer at this+0x1c, and the
+// checked-iterator end test is an inlined iterator comparison.
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* name = 0;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(*g_00975338);
+
+    if (nameAttribute && nameAttribute->getValue(name))
+    {
+        // INFERRED: lookup in this class's property descriptor container
+        Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator it =
+            Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::findDescriptor(
+                getDescriptorContainer(), *name);
+
+        if (it != Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::end(
+                getDescriptorContainer()))
+        {
+            // virtual slot 9 (+0x24) of the descriptor: read the value from the XML
+            (*it).readXml(propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```
+============================== 22:22:08 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+
+namespace RBX {
+
+// INFERRED: global at 0x00975338 is a reference to the "name" attribute Name
+// (the code loads the stored pointer and passes it straight through as const Name&).
+extern const Name& g_00975338;
+
+// INFERRED: follows the later Roblox source of Instance::readProperty:
+// DescribedBase::findProperty (inlined: ClassDescriptor's property container
+// findDescriptor + Iterator ctor) compared against properties_end(), then
+// the descriptor's virtual readValue (vtable +0x24) on the dereferenced Property.
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* name = NULL;
+    const XmlAttribute* nameAttribute = propertyElement->findAttribute(g_00975338);
+    if (nameAttribute && nameAttribute->getValue(name))
+    {
+        Reflection::PropertyIterator iter = findProperty(*name);
+        if (iter != properties_end())
+        {
+            Reflection::Property property = *iter;
+            property.getDescriptor().readValue(property.getInstance(), propertyElement, binder);
+        }
+    }
+}
+
+} // namespace RBX
+```

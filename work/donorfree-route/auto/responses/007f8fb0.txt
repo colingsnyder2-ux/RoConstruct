@@ -1,0 +1,158 @@
+
+============================== 16:51:54 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <cstdlib>
+#include <new>
+#include <string>
+
+extern std::string g_0097dad4;
+extern "C" void __cdecl fn_00801450();
+
+extern "C" void __cdecl fn_007f8fb0()
+{
+    new (&g_0097dad4) std::string("c01adorn");
+    std::atexit(fn_00801450);
+}
+```
+============================== 16:52:22 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <cstdlib>
+#include <new>
+
+namespace std {
+    template<class T> struct char_traits;
+    template<class T> class allocator;
+    template<class T, class Traits, class Allocator>
+    class basic_string {
+    public:
+        __declspec(dllimport) basic_string(const T*);
+    };
+}
+
+extern char g_0097dad4;
+extern "C" void __cdecl fn_00801450();
+
+extern "C" void __cdecl fn_007f8fb0()
+{
+    new (&g_0097dad4) std::basic_string<char, std::char_traits<char>, std::allocator<char> >("c01adorn");
+    std::atexit(fn_00801450);
+}
+```
+============================== 16:52:51 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <cstdlib>
+
+extern char g_0097dad4;
+extern "C" void __cdecl fn_00801450();
+
+// INFERRED: 0x802458 is the imported std::string constructor pointer.
+typedef void (__thiscall *StringCtor)(void*, const char*);
+
+extern "C" void __cdecl fn_007f8fb0()
+{
+    (*(StringCtor*)0x802458)(&g_0097dad4, "c01adorn");
+    std::atexit(fn_00801450);
+}
+```
+============================== 16:52:58 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` initialized with "c01adorn", followed by an `atexit` registration of its destructor. I wrote it as a global `std::string` definition. The address 0x97dad4 is the string object and 0x801450 is the destructor stub. I did not compile it to confirm the byte match.
+
+The target is a compiler-generated initializer, and the rules require `fn_<addr>` naming with C linkage. I defined `fn_007f8fb0` as a `void` function that constructs the string in place with placement new, then calls `atexit` with a cleanup function. I could not pin the global to the fixed address 0x97dad4, so it is a file-local object. This may not match the original absolute address, and I have marked it as a guess.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global string at 0x97dad4, initialized from "c01adorn"
+extern std::string g_0097dad4;
+
+// INFERRED: destructor stub at 0x801450
+extern "C" void fn_00801450(void);
+
+extern "C" void fn_007f8fb0(void)
+{
+    new (&g_0097dad4) std::string("c01adorn");
+    atexit(fn_00801450);
+}
+```
+============================== 16:53:09 api:claude-sonnet-5-5
+The extra EH frame came from `new (&g_0097dad4) std::string(...)` with `/EHsc`, since the compiler has to unwind a possibly throwing constructor. The analog sidesteps this by calling the constructor through a function pointer. I replicate that with a `__thiscall` function pointer typed to the imported `basic_string` constructor, which is called via `call dword ptr [0x802458]`.
+
+The original does `mov ecx, 0x97dad4` and then `call [imp]`, and the analog's `ctor` global is an indirect call through memory. I declare `extern Ctor ctor;` and call `ctor((void*)0x97dad4, "c01adorn")`. The `__thiscall` pointer call puts the object pointer in ecx and the string argument on the stack.
+
+For `atexit`, the target calls 0x6a17af, the CRT's `_atexit`, then `pop ecx`. I declare `extern "C" int __cdecl atexit(void (__cdecl*)(void))` myself rather than include a header. The analog's `final` takes a pointer argument, but here `atexit` takes the function address and I pass `fn_00801450`.
+
+Since the target is a bare function with no EH frame, its definition should be `extern "C" void fn_007f8fb0(void)`. I use extern globals for the string location and the constructor pointer, which is `extern Ctor g_00802458`. The call in the original is `call dword ptr [0x802458]`, so the pointer variable lives at that address. The string address is cast from the integer constant, so the global itself is not needed.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+typedef void (__thiscall *StrCtor)(void*, const char*);
+
+// INFERRED: import slot for std::basic_string<char>::basic_string(const char*) at 0x802458
+extern StrCtor g_00802458;
+
+// INFERRED: destructor stub at 0x801450
+extern "C" void fn_00801450(void);
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" void fn_007f8fb0(void)
+{
+    // INFERRED: global std::string at 0x97dad4
+    g_00802458((void*)0x97dad4, "c01adorn");
+    atexit(fn_00801450);
+}
+```
+============================== 16:53:14 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` initialized from `"c01adorn"`, followed by an `atexit` registration of its destructor stub. I define the string as a real global, `std::string g_0097dad4("c01adorn")`, and let the compiler emit the constructor call and the `atexit` registration.
+
+The real `atexit` stub is a compiler-generated `__cdecl` function at 0x801450, which the compiler would normally synthesize. In my version it is generated automatically, so no extern is needed for it.
+
+The target is not a named function, so it should be `extern "C" void fn_007f8fb0()`. A static-init function can't be written with that exact name when the global is defined by ordinary static initialization. To keep the original function boundary, I take the global as an extern and construct it manually with placement new, so the compiler emits the constructor call. Then `atexit` is called with a local helper that runs the destructor. That helper is the compiler-generated stub at 0x801450, so I give it a file-local name.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97dad4 (initialized with "c01adorn")
+extern std::string g_0097dad4;
+
+// INFERRED: destructor stub (originally at 0x801450)
+static void __cdecl dtor_g_0097dad4(void)
+{
+    g_0097dad4.~basic_string();
+}
+
+extern "C" void fn_007f8fb0(void)
+{
+    new (&g_0097dad4) std::string("c01adorn");
+    atexit(dtor_g_0097dad4);
+}
+```
+============================== 16:53:24 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97dad4 (dynamically initialized to "c01adorn")
+extern "C" std::string g_0097dad4;
+
+// INFERRED: atexit destructor stub at 0x801450 (destroys g_0097dad4)
+extern "C" void __cdecl fn_00801450(void);
+
+extern "C" void __cdecl fn_007f8fb0(void)
+{
+    new (&g_0097dad4) std::string("c01adorn");
+    atexit(fn_00801450);
+}
+```

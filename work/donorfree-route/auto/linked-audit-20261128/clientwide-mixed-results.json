@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "R1": {
+      "pass": 50,
+      "fail": [
+        "children"
+      ]
+    },
+    "R2": {
+      "pass": 55,
+      "fail": [
+        "children"
+      ]
+    },
+    "_workspace": 6,
+    "_roots": [
+      "Workspace",
+      "Players",
+      "Lighting",
+      "StarterPack",
+      "Soundscape"
+    ]
+  },
+  "mixed": {
+    "R1": {
+      "pass": 50,
+      "fail": [
+        "children"
+      ]
+    },
+    "R2": {
+      "pass": 55,
+      "fail": [
+        "children"
+      ]
+    },
+    "_workspace": 6,
+    "_roots": [
+      "Workspace",
+      "Players",
+      "Lighting",
+      "StarterPack",
+      "Soundscape"
+    ]
+  }
+}

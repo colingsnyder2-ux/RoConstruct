@@ -1,0 +1,102 @@
+
+============================== 21:07:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<pod8>::_Ufill(E* dest, size_t count, const E& val),
+// which returns dest + count. The class name is not known, so self is a void*.
+// INFERRED: the disassembly pushes only 6 args (add esp,0x18), so this
+// declaration has 6 params rather than the 9 listed in the prompt. The
+// convention and name are unchanged.
+extern "C" int fn_0067ca20(int a1, int a2, int a3, int a4, int a5, int a6);
+
+struct E { int v[2]; };
+
+extern "C" E* __fastcall fn_0065ac20(void* self, int unusedEdx, E* dest, unsigned int count, const E* val)
+{
+    // INFERRED: the byte local is zeroed, but the whole dword is passed (upper bytes uninitialized).
+    union { char b; int d; } u;
+    u.b = 0;
+    fn_0067ca20((int)dest, (int)count, (int)val, (int)((char*)self + 8), (int)val, u.d);
+    return dest + count;
+}
+```
+============================== 21:07:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<pod8>::_Ufill(E* dest, size_t count, const E& val),
+// which returns dest + count. The class name is not known, so self is a void*.
+// INFERRED: the disassembly pushes only 6 args (add esp,0x18), so this
+// declaration has 6 params rather than the 9 listed in the prompt. The
+// convention and name are unchanged.
+// INFERRED: the 6th argument is an empty tag struct passed by value (like
+// std::_Scalar_ptr_iterator_tag), which explains the byte store followed by a dword push.
+
+struct E { int v[2]; };
+struct Tag { };
+
+extern "C" int fn_0067ca20(E* dest, unsigned int count, const E* val, void* alloc, const E* val2, Tag tag);
+
+extern "C" E* __fastcall fn_0065ac20(void* self, int unusedEdx, E* dest, unsigned int count, const E& val)
+{
+    fn_0067ca20(dest, count, &val, (char*)self + 8, &val, Tag());
+    return dest + count;
+}
+```
+============================== 21:08:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<pod8>::_Ufill(E* dest, size_t count, const E& val),
+// which returns dest + count. The class name is not known, so self is a void*.
+// INFERRED: the disassembly pushes only 6 args (add esp,0x18), so this
+// declaration has 6 params rather than the 9 listed in the prompt. The
+// convention and name are unchanged.
+// INFERRED: the 6th argument is a 1-byte tag struct passed by value (like
+// std::_Scalar_ptr_iterator_tag), which explains the byte store followed by a dword push.
+// INFERRED: the 5th argument is a separate pointer parameter from the 3rd argument.
+// The original loads it into edx early and reloads the 3rd argument from the stack.
+// This is a guess at source that produces that register use; it has not been compiled.
+
+struct E { int v[2]; };
+struct Tag { char c; };
+
+extern "C" int fn_0067ca20(E* dest, unsigned int count, const E* val, void* alloc, const E* val2, Tag tag);
+
+extern "C" E* __fastcall fn_0065ac20(void* self, int unusedEdx, E* dest, unsigned int count, const E& val)
+{
+    const E* v2 = &val;
+    Tag t;
+    t.c = 0;
+    fn_0067ca20(dest, count, &val, (char*)self + 8, v2, t);
+    return dest + count;
+}
+```
+============================== 21:08:35 api:claude-opus-5-5
+The original loads the third argument twice: once into `edx` early on, and again into `eax` just before its push. My previous draft let the compiler merge those into one load. This version passes the fifth argument as a 4-byte struct holding the pointer, which may make the compiler copy it separately. I haven't compiled it, so it's untested whether this gives the double load.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<pod8>::_Ufill(E* dest, size_t count, const E& val),
+// which returns dest + count. The class name is not known, so self is a void*.
+// INFERRED: the disassembly pushes only 6 args (add esp,0x18), so this
+// declaration has 6 params. The convention and name are unchanged.
+// INFERRED: the 5th argument is a pointer-sized struct passed by value, and the
+// 6th is an empty tag struct passed by value.
+
+struct E { int v[2]; };
+struct Tag { };
+struct PtrWrap { const E* p; };
+
+extern "C" int fn_0067ca20(E* dest, unsigned int count, const E* val, void* alloc, PtrWrap val2, Tag tag);
+
+extern "C" E* __fastcall fn_0065ac20(void* self, int unusedEdx, E* dest, unsigned int count, const E& val)
+{
+    PtrWrap w;
+    w.p = &val;
+    fn_0067ca20(dest, count, &val, (char*)self + 8, w, Tag());
+    return dest + count;
+}
+```

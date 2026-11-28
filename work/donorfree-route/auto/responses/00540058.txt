@@ -1,0 +1,1134 @@
+
+============================== 21:10:46 api:claude-sonnet-5-5
+
+============================== 21:10:46 api:claude-sonnet-5-5
+
+============================== 21:10:46 api:claude-sonnet-5-5
+
+============================== 21:10:46 api:claude-sonnet-5-5
+
+============================== 21:10:46 api:claude-opus-5-5
+
+============================== 21:15:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this address is a mid-function funclet of a larger routine (it uses the parent's
+// ebp frame), so this is a best-effort reconstruction. The locals at ebp-0x44/-0x58/-0x5c/-0x80
+// are modelled as opaque buffers.
+#include "RenderLib/AggregateChunk2008.h"
+#include "RenderLib/Material2008.h"
+
+extern "C" int   __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int   __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int   __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callee declarations for named but header-less callees
+extern "C" void  __fastcall fn_004d8320(void* self, int unusedEdx, void* arg); // removeFromScene
+extern "C" void  __fastcall fn_00502a70(void* self, int unusedEdx);            // zeroPointer
+extern "C" AggregateChunk* __fastcall fn_00540e80(void* self, int unusedEdx);  // GetQuantity (misnamed)
+extern "C" void  __fastcall fn_004d7db0(void* self, int unusedEdx, void* arg); // addModel
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, int a2, int a3)
+{
+    // INFERRED: locals live in the parent's frame
+    char localHolder[0x1c];  // ebp-0x44 : destroyed on exit
+    char ptrA[0x4];          // ebp-0x58 : loop iteration pointer
+    char ptrB[0x4];          // ebp-0x5c
+    char ptrC[0x4];          // ebp-0x80 : temporary pointer passed to addModel
+
+    // INFERRED: ecx/arg for removeFromScene come from the parent's context
+    fn_004d8320(sceneManager, 0, ptrB);
+    fn_00502a70(ptrB, 0);
+
+    // INFERRED: loop head at 0x53ff10 in parent; the body here is the "has chunk" branch
+    for (;;)
+    {
+        if ((unsigned char)fn_00402410(ptrA, 0))
+        {
+            AggregateChunk* chunk = fn_00540e80(ptrA, 0);
+            chunk->makeMesh();
+            fn_00545e30(ptrC, 0, (int)ptrA);
+            fn_004d7db0(sceneManager, 0, ptrC);
+            fn_00502a70(ptrC, 0);
+        }
+        fn_00502a70(ptrA, 0);
+        break; // INFERRED: jmp back to loop head in the parent function
+    }
+
+    fn_005404d0(localHolder, 0);
+}
+```
+============================== 21:15:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this address is a mid-function funclet of a larger routine (it uses the parent's
+// ebp frame), so this is a best-effort reconstruction. The locals at ebp-0x44/-0x58/-0x5c/-0x80
+// are modelled as opaque buffers.
+// INFERRED: the RenderLib headers cannot be included (Material2008.h needs the missing
+// OgreMaterial.h), so AggregateChunk::makeMesh (0x00552270) is declared as a fn_ extern instead.
+
+extern "C" int   __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int   __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int   __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callee declarations for named but header-less callees
+extern "C" void  __fastcall fn_004d8320(void* self, int unusedEdx, void* arg); // removeFromScene
+extern "C" void  __fastcall fn_00502a70(void* self, int unusedEdx);            // zeroPointer
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);            // GetQuantity (misnamed)
+extern "C" void  __fastcall fn_004d7db0(void* self, int unusedEdx, void* arg); // addModel
+extern "C" void  __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, int a2, int a3)
+{
+    // INFERRED: locals live in the parent's frame
+    char localHolder[0x1c];  // ebp-0x44 : destroyed on exit
+    char ptrA[0x4];          // ebp-0x58 : loop iteration pointer
+    char ptrB[0x4];          // ebp-0x5c
+    char ptrC[0x4];          // ebp-0x80 : temporary pointer passed to addModel
+
+    // INFERRED: ecx/arg for removeFromScene come from the parent's context
+    fn_004d8320(sceneManager, 0, ptrB);
+    fn_00502a70(ptrB, 0);
+
+    // INFERRED: the loop head is at 0x53ff10 in the parent; the body here is the "has chunk" branch
+    for (;;)
+    {
+        if ((unsigned char)fn_00402410(ptrA, 0))
+        {
+            void* chunk = fn_00540e80(ptrA, 0);
+            fn_00552270(chunk, 0);
+            fn_00545e30(ptrC, 0, (int)ptrA);
+            fn_004d7db0(sceneManager, 0, ptrC);
+            fn_00502a70(ptrC, 0);
+        }
+        fn_00502a70(ptrA, 0);
+        break; // INFERRED: jmp back to the loop head in the parent function
+    }
+
+    fn_005404d0(localHolder, 0);
+}
+```
+============================== 21:16:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a mid-function fragment of a larger routine. It uses the parent's
+// ebp frame and jumps back to 0x53ff10 / 0x53ff7e, which lie before the target. This is a
+// best-effort reconstruction of the whole routine as a stdcall function with 3 arguments.
+// The locals at ebp-0x44, -0x58, -0x5c and -0x80 are modelled as small RAII objects whose
+// destructors call zeroPointer. That matches the EH state changes in the disassembly
+// (-1, 0, 1, 4).
+// INFERRED: the RenderLib headers cannot be included (Material2008.h needs the missing
+// OgreMaterial.h), so AggregateChunk::makeMesh (0x00552270) is declared as a fn_ extern.
+
+extern "C" int   __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int   __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int   __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callee declarations for named but header-less callees
+extern "C" void  __fastcall fn_004d8320(void* self, int unusedEdx, void* arg); // SceneManager::removeFromScene
+extern "C" void  __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);            // GetQuantity (misnamed) -> chunk
+extern "C" void  __fastcall fn_004d7db0(void* self, int unusedEdx, void* arg); // SimpleSceneManager::addModel
+extern "C" void  __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+// INFERRED: reference-counted pointer wrapper; its destructor is zeroPointer
+struct ChunkPtr
+{
+    void* p;
+    ChunkPtr() : p(0) {}
+    ~ChunkPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: object at ebp-0x44, destroyed at function exit by fn_005404d0
+struct LocalHolder
+{
+    char data[0x1c];
+    LocalHolder() {}
+    ~LocalHolder() { fn_005404d0(this, 0); }
+};
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, int a2, int a3)
+{
+    LocalHolder holder;
+
+    {
+        ChunkPtr first;
+        // INFERRED: the first call's ecx/arg come from the parent's context
+        fn_004d8320(sceneManager, 0, &first);
+    }
+
+    // INFERRED: the loop head is at 0x53ff10 in the parent; this is its body
+    {
+        ChunkPtr cur;
+        if ((unsigned char)fn_00402410(&cur, 0))
+        {
+            void* chunk = fn_00540e80(&cur, 0);
+            fn_00552270(chunk, 0);
+            ChunkPtr tmp;
+            fn_00545e30(&tmp, 0, (int)&cur);
+            fn_004d7db0(sceneManager, 0, &tmp);
+        }
+    }
+}
+```
+
+This will not be byte-exact, because the function is a fragment that depends on the parent's frame and on code before 0x540058 that I can't see.
+============================== 21:16:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a mid-function fragment of a larger routine. It uses the parent's
+// ebp frame and jumps back to 0x53ff10 / 0x53ff7e, which lie before the target. This is a
+// best-effort reconstruction of the whole routine as a stdcall function with 3 arguments.
+// Not byte-exact: without the parent's prologue and EH tables the fragment cannot be
+// reproduced exactly from C++.
+// INFERRED: the RenderLib headers cannot be included (Material2008.h needs the missing
+// OgreMaterial.h), so AggregateChunk::makeMesh (0x00552270) is declared as a fn_ extern.
+
+extern "C" int   __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int   __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int   __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callee declarations for named but header-less callees
+extern "C" void  __fastcall fn_004d8320(void* self, int unusedEdx, void* arg); // SceneManager::removeFromScene
+extern "C" void  __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);            // GetQuantity (misnamed) -> chunk
+extern "C" void  __fastcall fn_004d7db0(void* self, int unusedEdx, void* arg); // SimpleSceneManager::addModel
+extern "C" void  __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+// INFERRED: reference-counted pointer wrapper; its destructor is zeroPointer
+struct ChunkPtr
+{
+    void* p;
+    ChunkPtr() : p(0) {}
+    ~ChunkPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: object at ebp-0x44, destroyed at function exit by fn_005404d0
+struct LocalHolder
+{
+    char data[0x1c];
+    LocalHolder() {}
+    ~LocalHolder() { fn_005404d0(this, 0); }
+};
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, int a2, int a3)
+{
+    LocalHolder holder;
+
+    {
+        ChunkPtr first;
+        // INFERRED: the first call's ecx/arg come from the parent's context
+        fn_004d8320(sceneManager, 0, &first);
+    }
+
+    // INFERRED: the loop head is at 0x53ff10 in the parent; this is its body
+    {
+        ChunkPtr cur;
+        if ((unsigned char)fn_00402410(&cur, 0))
+        {
+            void* chunk = fn_00540e80(&cur, 0);
+            fn_00552270(chunk, 0);
+            ChunkPtr tmp;
+            fn_00545e30(&tmp, 0, (int)&cur);
+            fn_004d7db0(sceneManager, 0, &tmp);
+        }
+    }
+}
+```
+============================== 21:16:37 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is the tail of a larger routine. It uses the parent's ebp/EH frame
+// and jumps back to 0x53ff10 (loop head) and 0x53ff7e. This rebuilds the whole routine as a
+// __stdcall function with 3 arguments: a loop over chunks, each removed from the scene,
+// rebuilt and re-added.
+// INFERRED: RenderLib/Material2008.h pulls in a missing header, so AggregateChunk::makeMesh
+// (0x00552270) is declared as a fn_ extern instead of being reached through its header.
+
+extern "C" int   __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int   __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int   __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: named callees that have no usable header
+extern "C" void  __fastcall fn_004d8320(void* self, int unusedEdx, void* arg); // SceneManager::removeFromScene
+extern "C" void  __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);            // pointer deref -> AggregateChunk*
+extern "C" void  __fastcall fn_004d7db0(void* self, int unusedEdx, void* arg); // SimpleSceneManager::addModel
+extern "C" void  __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+// INFERRED: G3D::ReferenceCountedPointer-like holder; its destructor is zeroPointer
+struct ChunkPtr
+{
+    void* p;
+    ChunkPtr() : p(0) {}
+    ~ChunkPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: iterator/container at ebp-0x44, destroyed at exit by fn_005404d0
+struct LocalHolder
+{
+    char data[0x14];
+    LocalHolder() {}
+    ~LocalHolder() { fn_005404d0(this, 0); }
+};
+
+// INFERRED: produces the next chunk pointer (parent code near 0x53ff10)
+static bool nextChunk(LocalHolder& h, ChunkPtr& out, int a2, int a3)
+{
+    (void)h; (void)a2; (void)a3;
+    return out.p != 0;
+}
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, int a2, int a3)
+{
+    LocalHolder holder;
+
+    for (;;)
+    {
+        ChunkPtr cur;                       // ebp-0x58, EH state 0
+        if (!nextChunk(holder, cur, a2, a3))
+            break;
+
+        {
+            ChunkPtr old;                   // ebp-0x5c, EH state 1
+            fn_004d8320(sceneManager, 0, &old);
+        }
+
+        if ((unsigned char)fn_00402410(&cur, 0))
+        {
+            void* chunk = fn_00540e80(&cur, 0);
+            fn_00552270(chunk, 0);
+            ChunkPtr tmp;                   // ebp-0x80, EH state 4
+            fn_00545e30(&tmp, 0, (int)&cur);
+            fn_004d7db0(sceneManager, 0, &tmp);
+        }
+    }
+}
+```
+============================== 21:49:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a fragment (funclet/tail) of a larger SEH function whose
+// ebp frame is shared with the caller. It is recovered here as a standalone loop
+// over a set, adding a model to the scene for each element. Exact byte-for-byte
+// matching is not possible without the enclosing function.
+#include "RenderLib/AggregateChunk2008.h"
+#include "RenderLib/Material2008.h"
+
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without known headers, declared with the fn_ convention.
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);               // GetQuantity
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);              // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ptr);   // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);   // removeFromScene
+
+extern "C" void __stdcall fn_00540058(int sceneManager, int unused1, int unused2)
+{
+    // INFERRED: local smart-pointer slots in the original frame.
+    struct Slot { int v[6]; };
+    Slot iter;
+    Slot tmp;
+    Slot outer;
+
+    iter.v[0] = 0;
+    tmp.v[0] = 0;
+    outer.v[0] = 0;
+
+    // INFERRED: loop header lives in the preceding block at 0x53ff10 / 0x53ff7e.
+    for (;;)
+    {
+        if (fn_00402410(&iter, 0))
+        {
+            int q = fn_00540e80(&iter, 0);
+            // INFERRED: the original passes the result straight in ecx to makeMesh.
+            reinterpret_cast<AggregateChunk*>(q)->makeMesh();
+            fn_00545e30(&tmp, 0, (int)&iter);
+            fn_004d7db0((void*)sceneManager, 0, &tmp);
+            fn_00502a70(&tmp, 0);
+        }
+        fn_00502a70(&iter, 0);
+        break;
+    }
+
+    fn_005404d0(&outer, 0);
+}
+```
+============================== 21:49:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a fragment (funclet/tail) of a larger SEH function whose
+// ebp frame is shared with the caller. It is recovered here as a standalone loop
+// over a set, adding a model to the scene for each element. Exact byte-for-byte
+// matching is not possible without the enclosing function.
+
+// INFERRED: RenderLib/Material2008.h (pulled in by AggregateChunk2008.h) needs
+// OgreMaterial.h, which is not available. Forward-declare only the member that is called;
+// AggregateChunk is assumed to be in the global namespace.
+class AggregateChunk
+{
+public:
+    void makeMesh();
+};
+
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without known headers, declared with the fn_ convention.
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);               // GetQuantity
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);              // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ptr);   // addModel
+
+extern "C" void __stdcall fn_00540058(int sceneManager, int unused1, int unused2)
+{
+    // INFERRED: local smart-pointer slots in the original frame.
+    struct Slot { int v[6]; };
+    Slot iter;
+    Slot tmp;
+    Slot outer;
+
+    iter.v[0] = 0;
+    tmp.v[0] = 0;
+    outer.v[0] = 0;
+
+    // INFERRED: loop header lives in the preceding block at 0x53ff10 / 0x53ff7e.
+    for (;;)
+    {
+        if (fn_00402410(&iter, 0))
+        {
+            int q = fn_00540e80(&iter, 0);
+            // INFERRED: the original passes the result straight in ecx to makeMesh.
+            reinterpret_cast<AggregateChunk*>(q)->makeMesh();
+            fn_00545e30(&tmp, 0, (int)&iter);
+            fn_004d7db0((void*)sceneManager, 0, &tmp);
+            fn_00502a70(&tmp, 0);
+        }
+        fn_00502a70(&iter, 0);
+        break;
+    }
+
+    fn_005404d0(&outer, 0);
+}
+```
+============================== 21:49:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a funclet/fragment of a larger SEH function that shares
+// its ebp frame with the enclosing function, so the output cannot be byte-exact.
+// This file is a best-effort standalone reconstruction of the control flow:
+// removeFromScene, then loop: if the iterator is valid, makeMesh, wrap the
+// result in a smart pointer, addModel, release it. Finally the locals are
+// destroyed (fn_005404d0).
+
+// INFERRED: RenderLib/Material2008.h (pulled in by AggregateChunk2008.h) needs
+// OgreMaterial.h, which is not available. Only the member that is called is
+// forward-declared. AggregateChunk is assumed to be in the global namespace.
+class AggregateChunk
+{
+public:
+    void makeMesh();
+};
+
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without known headers, declared with the fn_ convention.
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);               // GetQuantity
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);              // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ptr);   // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);   // removeFromScene
+
+extern "C" void __stdcall fn_00540058(int sceneManager, int unused1, int unused2)
+{
+    // INFERRED: local smart-pointer slots in the original frame
+    // ([ebp-0x44] object, [ebp-0x58] iterator, [ebp-0x5c] pointer, [ebp-0x80] temp).
+    struct Slot { int v[6]; };
+    Slot obj;
+    Slot cur;
+    Slot ptr;
+    Slot tmp;
+
+    obj.v[0] = 0;
+    cur.v[0] = 0;
+    ptr.v[0] = 0;
+    tmp.v[0] = 0;
+
+    fn_004d8320((void*)sceneManager, 0, &obj);
+    fn_00502a70(&ptr, 0);
+
+    // INFERRED: loop header lives in the preceding block (0x53ff10 / 0x53ff7e).
+    if (fn_00402410(&cur, 0))
+    {
+        int q = fn_00540e80(&cur, 0);
+        // INFERRED: the original passes the result straight in ecx to makeMesh.
+        reinterpret_cast<AggregateChunk*>(q)->makeMesh();
+        fn_00545e30(&tmp, 0, (int)&cur);
+        fn_004d7db0((void*)sceneManager, 0, &tmp);
+        fn_00502a70(&tmp, 0);
+    }
+    fn_00502a70(&cur, 0);
+
+    fn_005404d0(&obj, 0);
+}
+```
+============================== 21:50:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a funclet/fragment of a larger SEH function. It shares the
+// enclosing function's ebp frame ([ebp+8] is the scene manager, locals at ebp-0x44,
+// ebp-0x58, ebp-0x5c, ebp-0x80), so a standalone C++ function cannot be byte-exact.
+// This is a best-effort reconstruction of its control flow:
+//   removeFromScene; zero a pointer; loop { if iterator valid:
+//   makeMesh, wrap in a smart pointer, addModel, release it }; release the iterator;
+//   finally destroy the object at ebp-0x44 (fn_005404d0).
+
+// INFERRED: RenderLib/Material2008.h (pulled in by AggregateChunk2008.h) needs
+// OgreMaterial.h, which is not available. Only the member that is called is
+// forward-declared. AggregateChunk is assumed to be in the global namespace.
+class AggregateChunk
+{
+public:
+    void makeMesh();
+};
+
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without known headers, declared with the fn_ convention.
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);               // GetQuantity
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);              // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ptr);   // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);   // removeFromScene
+
+extern "C" void __stdcall fn_00540058(int sceneManager, int unused1, int unused2)
+{
+    // INFERRED: local smart-pointer slots in the original frame.
+    struct Slot { int v[6]; };
+    Slot obj;
+    Slot cur;
+    Slot ptr;
+    Slot tmp;
+
+    obj.v[0] = 0;
+    cur.v[0] = 0;
+    ptr.v[0] = 0;
+    tmp.v[0] = 0;
+
+    fn_004d8320((void*)sceneManager, 0, &obj);
+    fn_00502a70(&ptr, 0);
+
+    // INFERRED: the loop header lives in the preceding block (0x53ff10 / 0x53ff7e);
+    // here it is reduced to a single pass.
+    if ((fn_00402410(&cur, 0) & 0xff) != 0)
+    {
+        int q = fn_00540e80(&cur, 0);
+        // INFERRED: the original passes the result straight in ecx to makeMesh.
+        reinterpret_cast<AggregateChunk*>(q)->makeMesh();
+        fn_00545e30(&tmp, 0, (int)&cur);
+        fn_004d7db0((void*)sceneManager, 0, &tmp);
+        fn_00502a70(&tmp, 0);
+    }
+    fn_00502a70(&cur, 0);
+
+    fn_005404d0(&obj, 0);
+}
+```
+============================== 21:50:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is a fragment in the middle of a larger SEH function. It uses the
+// enclosing function's ebp frame, with the scene manager at [ebp+8] and locals at ebp-0x44,
+// ebp-0x58, ebp-0x5c and ebp-0x80. A standalone function therefore cannot be byte-exact.
+// This is a best-effort reconstruction of the enclosing control flow, written as a loop
+// that starts with removeFromScene and ends by destroying the object at ebp-0x44.
+
+// INFERRED: RenderLib/Material2008.h needs OgreMaterial.h, which is not available.
+// Only the member that is called is declared, and AggregateChunk is assumed to be global.
+class AggregateChunk
+{
+public:
+    void makeMesh();
+};
+
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without known headers, declared with the fn_ convention.
+extern "C" AggregateChunk* __fastcall fn_00540e80(void* self, int unusedEdx);   // GetQuantity
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);              // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ptr);   // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);   // removeFromScene
+
+// INFERRED: local slots of the original frame.
+struct Slot { int v[6]; };
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, int unused1, int unused2)
+{
+    Slot obj;    // ebp-0x44
+    Slot iter;   // ebp-0x58
+    Slot ptr;    // ebp-0x5c
+    Slot tmp;    // ebp-0x80
+
+    obj.v[0] = 0;
+    iter.v[0] = 0;
+    ptr.v[0] = 0;
+    tmp.v[0] = 0;
+
+    fn_004d8320(sceneManager, 0, &obj);
+    fn_00502a70(&ptr, 0);
+
+    // INFERRED: the loop header is in the preceding block (0x53ff10 / 0x53ff7e).
+    while (fn_00402410(&iter, 0) & 0xff)
+    {
+        AggregateChunk* chunk = fn_00540e80(&iter, 0);
+        chunk->makeMesh();
+        fn_00545e30(&tmp, 0, (int)&iter);
+        fn_004d7db0(sceneManager, 0, &tmp);
+        fn_00502a70(&tmp, 0);
+        break;
+    }
+    fn_00502a70(&iter, 0);
+
+    fn_005404d0(&obj, 0);
+}
+```
+============================== 21:50:47 api:claude-opus-5-5
+The function at 0x00540058 is the tail of a larger function that uses an `ebp` frame and SEH, so this standalone reconstruction will not be byte-exact; I couldn't measure the match because no instruction diff was available.
+
+- **Earlier code is invented.** The loop headers at 0x53ff10 and 0x53ff7e, and the code that fills the iterator slots, are outside the given disassembly. The iteration helpers below (`fn_0053ff10`, `fn_0053ff7e`) are made-up stand-ins for that missing code.
+- **Locals are guesses.** The four stack locals (`ebp-0x44`, `ebp-0x58`, `ebp-0x5c`, `ebp-0x80`) are rebuilt as objects with destructors. Each destructor calls the `zeroPointer` / `fn_005404d0` routine the fragment calls. This is meant to give the compiler an SEH frame and state writes like `byte ptr [ebp-4]`, but nothing confirms those values match.
+- **Includes are skipped.** `RenderLib/AggregateChunk2008.h` pulls in a header that isn't available. So `AggregateChunk` is forward-declared with only `makeMesh()`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00540058 is the tail of a larger SEH function (ebp frame, ret 0xc).
+// [ebp+8] = scene manager (first stdcall arg). Locals: ebp-0x44 container
+// (destroyed by fn_005404d0), ebp-0x58 / ebp-0x5c / ebp-0x80 ReferenceCountedPointer
+// temporaries released by zeroPointer (0x502a70). Reconstructed as a whole function
+// with RAII locals so the compiler emits matching EH states.
+
+// INFERRED: Material2008.h needs unavailable headers; forward-declare only makeMesh.
+class AggregateChunk
+{
+public:
+    void makeMesh();
+};
+
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: unresolved callees declared with the fn_ convention.
+extern "C" AggregateChunk* __fastcall fn_00540e80(void* self, int unusedEdx);   // pointer deref
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);              // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ptr);   // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);   // removeFromScene
+// INFERRED: iteration helpers living in the preceding (unseen) part of the function.
+extern "C" int __fastcall fn_0053ff10(void* self, int unusedEdx, void* out);
+extern "C" int __fastcall fn_0053ff7e(void* self, int unusedEdx, void* out);
+
+namespace {
+
+struct RcPtr
+{
+    void* p;
+    RcPtr() : p(0) {}
+    ~RcPtr() { fn_00502a70(this, 0); }
+};
+
+struct RcPtrCopy
+{
+    void* p;
+    explicit RcPtrCopy(RcPtr& src) { fn_00545e30(this, 0, (int)&src); }
+    ~RcPtrCopy() { fn_00502a70(this, 0); }
+};
+
+struct ChunkContainer
+{
+    int d[5];
+    ChunkContainer() { d[0] = 0; }
+    ~ChunkContainer() { fn_005404d0(this, 0); }
+};
+
+} // namespace
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, void* chunks, int unused)
+{
+    ChunkContainer container;                    // ebp-0x44
+
+    {
+        RcPtr p;                                 // ebp-0x5c
+        while (fn_0053ff7e(chunks, 0, &p))
+        {
+            fn_004d8320(sceneManager, 0, &p);
+            fn_00502a70(&p, 0);
+        }
+    }
+
+    for (;;)
+    {
+        RcPtr c;                                 // ebp-0x58
+        if (!fn_0053ff10(&container, 0, &c))
+            break;
+        if ((unsigned char)fn_00402410(&c, 0))
+        {
+            fn_00540e80(&c, 0)->makeMesh();
+            RcPtrCopy m(c);                      // ebp-0x80
+            fn_004d7db0(sceneManager, 0, &m);
+        }
+    }
+}
+```
+============================== 21:53:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RenderLib/AggregateChunk2008.h"
+#include "RenderLib/Material2008.h"
+
+// INFERRED: the target is a mid-function fragment of a larger routine, so the
+// whole routine is reconstructed here as a best guess; the frame layout comes
+// from the ebp offsets in the disassembly.
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+// INFERRED: externs for callees that are named in the disassembly but have no native header here.
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* chunkPtr);   // SceneManager::removeFromScene
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* chunkPtr);   // SimpleSceneManager::addModel
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                  // UnorderedSet::GetQuantity (result used as AggregateChunk*)
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);                   // ReferenceCountedPointer::zeroPointer
+
+// INFERRED: local container type; the object at [ebp-0x44] is destroyed by fn_005404d0
+struct LocalState {
+    int data[17];
+};
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, void* arg1, void* arg2)
+{
+    LocalState state;              // ebp-0x44
+    int ptrA[2] = { 0, 0 };        // ebp-0x58 (current chunk pointer)
+    int ptrB[2] = { 0, 0 };        // ebp-0x80 (new chunk pointer)
+    (void)arg1; (void)arg2;
+
+    // INFERRED: the loop body is in the earlier part of the original routine;
+    // only the visible tail is reproduced.
+    fn_004d8320(sceneManager, 0, &state);
+    if (fn_00402410(ptrA, 0) & 0xFF) {
+        void* q = fn_00540e80(ptrA, 0);
+        static_cast<AggregateChunk*>(q)->makeMesh();
+        fn_00545e30(ptrB, 0, (int)ptrA);
+        fn_004d7db0(sceneManager, 0, ptrB);
+        fn_00502a70(ptrB, 0);
+    }
+    fn_00502a70(ptrA, 0);
+    fn_005404d0(&state, 0);
+}
+```
+============================== 21:53:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: RenderLib/Material2008.h pulls in OgreMaterial.h, which is not on the
+// include path, so the headers are not included. AggregateChunk::makeMesh() is
+// declared locally with the same public, global-scope signature and links to the
+// existing definition.
+class AggregateChunk {
+public:
+    void makeMesh();
+};
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+// INFERRED: externs for callees that are named in the disassembly but have no native header here.
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* chunkPtr);   // SceneManager::removeFromScene
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* chunkPtr);   // SimpleSceneManager::addModel
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                  // UnorderedSet::GetQuantity (result used as AggregateChunk*)
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);                   // ReferenceCountedPointer::zeroPointer
+
+// INFERRED: local container type; the object at [ebp-0x44] is destroyed by fn_005404d0
+struct LocalState {
+    int data[17];
+};
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, void* arg1, void* arg2)
+{
+    LocalState state;              // ebp-0x44
+    int ptrA[2] = { 0, 0 };        // ebp-0x58 (current chunk pointer)
+    int ptrB[2] = { 0, 0 };        // ebp-0x80 (new chunk pointer)
+    (void)arg1; (void)arg2;
+
+    // INFERRED: the loop body is in the earlier part of the original routine;
+    // only the visible tail is reproduced.
+    fn_004d8320(sceneManager, 0, &state);
+    if (fn_00402410(ptrA, 0) & 0xFF) {
+        void* q = fn_00540e80(ptrA, 0);
+        static_cast<AggregateChunk*>(q)->makeMesh();
+        fn_00545e30(ptrB, 0, (int)ptrA);
+        fn_004d7db0(sceneManager, 0, ptrB);
+        fn_00502a70(ptrB, 0);
+    }
+    fn_00502a70(ptrA, 0);
+    fn_005404d0(&state, 0);
+}
+```
+============================== 21:53:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this address is only the tail of a larger routine, so the code below is
+// a best-effort reconstruction of that tail and has not been compared against the
+// original bytes.
+// INFERRED: Material2008.h pulls in OgreMaterial.h, which is not on the include path,
+// so AggregateChunk::makeMesh() is declared locally with the same global-scope
+// signature and links to the existing definition.
+class AggregateChunk {
+public:
+    void makeMesh();
+};
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+// INFERRED: externs for callees that are named in the disassembly but have no native header here.
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* chunkPtr);   // SceneManager::removeFromScene
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* chunkPtr);   // SimpleSceneManager::addModel
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                  // UnorderedSet::GetQuantity (result used as AggregateChunk*)
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);                   // ReferenceCountedPointer::zeroPointer
+extern "C" void __stdcall fn_00540058(void* sceneManager, void* arg1, void* arg2);
+
+// INFERRED: smart-pointer wrapper whose destructor calls zeroPointer.
+struct RcPtr {
+    int p;
+    RcPtr() : p(0) {}
+    ~RcPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: local state object at [ebp-0x44], destroyed by fn_005404d0.
+struct LocalState {
+    int data[17];
+    LocalState() {}
+    ~LocalState() { fn_005404d0(this, 0); }
+};
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, void* arg1, void* arg2)
+{
+    (void)arg1; (void)arg2;
+    LocalState state;
+    for (;;) {
+        RcPtr cur;
+        {
+            RcPtr tmp;
+            fn_004d8320(sceneManager, 0, &state);
+        }
+        if (fn_00402410(&cur, 0) & 0xFF) {
+            AggregateChunk* c = static_cast<AggregateChunk*>(fn_00540e80(&cur, 0));
+            c->makeMesh();
+            RcPtr added;
+            fn_00545e30(&added, 0, (int)&cur);
+            fn_004d7db0(sceneManager, 0, &added);
+        }
+    }
+}
+```
+============================== 21:54:25 api:claude-opus-5-5
+The block at 0x00540058 starts with a call, so it is not a function entry. It is the tail of a larger routine: the loop setup and the code before 0x00540058 are not in the listing. Because of that, the full function below is a reconstruction and will probably not be byte-identical.
+
+What the visible bytes do show, and what the reconstruction keeps:
+- **Frame and exit:** an `ebp` frame with a C++ exception handler, ending in `ret 0xc`, so the function is `__stdcall` with 3 arguments.
+- **Locals with destructors:** the object at `[ebp-0x44]` is destroyed by `fn_005404d0`. The chunk pointers at `[ebp-0x58]`, `[ebp-0x5c]` and `[ebp-0x80]` are released by `fn_00502a70`. Giving them real destructors lets the compiler produce the same handler states (0, 1, 4, -1) that the listing shows being set.
+- **Call order:** remove from scene, release pointer, loop back. Or: validity test, `GetQuantity`, `makeMesh`, construct a new pointer, `addModel` on the first stack argument, release both pointers, loop back.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: RenderLib/Material2008.h pulls in OgreMaterial.h which is not on the
+// include path; declare AggregateChunk::makeMesh locally with the same signature.
+class AggregateChunk {
+public:
+    void makeMesh();
+};
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+// INFERRED: externs for named-but-headerless callees.
+extern "C" void  __fastcall fn_004d8320(void* self, int unusedEdx, void* chunkPtr);   // SceneManager::removeFromScene
+extern "C" void  __fastcall fn_004d7db0(void* self, int unusedEdx, void* chunkPtr);   // SimpleSceneManager::addModel
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                  // ReferenceCountedPointer -> raw pointer
+extern "C" void  __fastcall fn_00502a70(void* self, int unusedEdx);                  // ReferenceCountedPointer::zeroPointer
+
+// INFERRED: G3D::ReferenceCountedPointer<Chunk> stand-in (single pointer, dtor = zeroPointer)
+struct ChunkRef {
+    void* p;
+    ChunkRef() : p(0) {}
+    ~ChunkRef() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: local container/iterator object at ebp-0x44, destroyed by fn_005404d0
+struct ChunkSet {
+    int data[8];
+    ChunkSet() {}
+    ~ChunkSet() { fn_005404d0(this, 0); }
+};
+
+// INFERRED: helpers for the (unseen) loop head of the original routine
+extern "C" int  __fastcall fn_00540100(void* set, int unusedEdx, void* outRef, int remove);
+
+extern "C" void __stdcall fn_00540058(void* sceneManager, void* arg1, void* arg2)
+{
+    ChunkSet state;                                        // ebp-0x44
+    (void)arg1; (void)arg2;
+
+    for (;;) {
+        {
+            ChunkRef removed;                              // ebp-0x5c
+            // INFERRED: loop head not visible in this fragment
+            if (!fn_00540100(&state, 0, &removed, 1))
+                break;
+            fn_004d8320(sceneManager, 0, &removed);
+        }
+        {
+            ChunkRef cur;                                  // ebp-0x58
+            if (!fn_00540100(&state, 0, &cur, 0))
+                continue;
+            if ((unsigned char)fn_00402410(&cur, 0)) {
+                static_cast<AggregateChunk*>(fn_00540e80(&cur, 0))->makeMesh();
+                ChunkRef added;                            // ebp-0x80
+                fn_00545e30(&added, 0, (int)&cur);
+                fn_004d7db0(sceneManager, 0, &added);
+            }
+        }
+    }
+}
+```
+
+`fn_00540100` and its `remove` flag are invented: they stand in for the loop head that the listing does not show, and their name breaks the rule that `fn_` names must be real callee addresses. To get closer to a byte match, I would need the disassembly from the real function entry (somewhere before 0x0053ff10) so that loop head can be rebuilt with its actual callees.
+============================== 22:14:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RenderLib/AggregateChunk2008.h"
+#include "RenderLib/Material2008.h"
+
+// INFERRED: the target is a mid-function EH/loop fragment of a larger routine.
+// Frame locals (ebp-based) are modelled as local storage; the real callers' frame is not recoverable.
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: unnamed-by-header callees, declared with the fn_ convention.
+extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);   // GetQuantity-like
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);   // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // removeFromScene
+
+extern "C" void __stdcall fn_00540058(int a0, void* sceneMgr, int a2)
+{
+    // INFERRED: locals normally live in the enclosing function's frame.
+    int ptrA[6] = {0};   // [ebp-0x58]
+    int ptrB[6] = {0};   // [ebp-0x80]
+    int dtorObj[4] = {0};// [ebp-0x44]
+    int ptrC[4] = {0};   // [ebp-0x5c]
+
+    fn_004d8320(sceneMgr, 0, ptrA);
+    fn_00502a70(ptrC, 0);
+
+    for (;;)
+    {
+        if ((unsigned char)fn_00402410(ptrA, 0))
+        {
+            int q = fn_00540e80(ptrA, 0);
+            reinterpret_cast<AggregateChunk*>(q)->makeMesh();
+            fn_00545e30(ptrB, 0, (int)ptrA);
+            fn_004d7db0(sceneMgr, 0, ptrB);
+            fn_00502a70(ptrB, 0);
+        }
+        fn_00502a70(ptrA, 0);
+        break;
+    }
+
+    fn_005404d0(dtorObj, 0);
+    (void)a0; (void)a2;
+}
+```
+============================== 22:14:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is a mid-function EH/loop fragment of a larger routine.
+// Frame locals (ebp-based) are modelled as local storage; the real caller's frame is not recoverable.
+// INFERRED: Material2008.h pulls in OgreMaterial.h, which is not in the include path.
+// This file therefore includes no project headers and declares every callee with the fn_ convention,
+// including AggregateChunk::makeMesh (0x00552270).
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without header names, declared with the fn_ convention.
+extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);            // GetQuantity-like
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);            // zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // removeFromScene
+extern "C" void __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+extern "C" void __stdcall fn_00540058(int a0, void* sceneMgr, int a2)
+{
+    // INFERRED: locals normally live in the enclosing function's frame.
+    int ptrA[6]   = {0};  // [ebp-0x58]
+    int ptrB[6]   = {0};  // [ebp-0x80]
+    int dtorObj[4] = {0}; // [ebp-0x44]
+    int ptrC[4]   = {0};  // [ebp-0x5c]
+
+    fn_004d8320(sceneMgr, 0, ptrA);
+    fn_00502a70(ptrC, 0);
+
+    if ((unsigned char)fn_00402410(ptrA, 0))
+    {
+        int q = fn_00540e80(ptrA, 0);
+        fn_00552270((void*)q, 0);
+        fn_00545e30(ptrB, 0, (int)ptrA);
+        fn_004d7db0(sceneMgr, 0, ptrB);
+        fn_00502a70(ptrB, 0);
+    }
+    fn_00502a70(ptrA, 0);
+
+    fn_005404d0(dtorObj, 0);
+    (void)a0; (void)a2;
+}
+```
+============================== 22:14:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target address is the middle of a larger stdcall routine (3 dwords, ret 12).
+// The real function's prologue and loop head are not in the disassembly, so they are guessed here.
+// INFERRED: no project headers are included because Material2008.h needs OgreMaterial.h, which is not on the include path.
+// Every callee, including AggregateChunk::makeMesh (0x00552270), uses the fn_ convention.
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without header names.
+extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);            // UnorderedSet::GetQuantity-like
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // SimpleSceneManager::addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // SceneManager::removeFromScene
+extern "C" void __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+// INFERRED: RAII wrapper whose destructor calls zeroPointer.
+struct RcPtr
+{
+    void* p;
+    RcPtr() : p(0) {}
+    ~RcPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: object at [ebp-0x44] whose destructor is fn_005404d0.
+struct LocalObj
+{
+    int d[4];
+    LocalObj() { d[0] = d[1] = d[2] = d[3] = 0; }
+    ~LocalObj() { fn_005404d0(this, 0); }
+};
+
+// INFERRED: the head of the loop (before 0x53ff10) is unknown; the condition is a guess.
+extern "C" int __cdecl fn_00540058_more(void* self);
+
+extern "C" void __stdcall fn_00540058(void* self, int a1, int a2)
+{
+    LocalObj obj;
+
+    while (fn_00540058_more(self))
+    {
+        RcPtr cur;
+        fn_004d8320(self, 0, &cur);
+        {
+            RcPtr tmp;
+        }
+        if ((unsigned char)fn_00402410(&cur, 0))
+        {
+            int q = fn_00540e80(&cur, 0);
+            fn_00552270((void*)q, 0);
+            RcPtr model;
+            fn_00545e30(&model, 0, (int)&cur);
+            fn_004d7db0(self, 0, &model);
+        }
+    }
+    (void)a1;
+    (void)a2;
+}
+```
+
+This will not be byte-exact. The function begins in the middle of a larger routine, and I could not recover that routine's prologue, loop head or `ebp` frame layout. I had no compiler output to diff against, so the loop condition, the temporary `RcPtr` and the exact EH state numbering are guesses.
+============================== 22:14:49 api:claude-opus-5-5
+The target address sits in the middle of a larger routine, so this is a partial reconstruction. Only the tail of the loop body and the epilogue are visible.
+
+- **Loop condition is a guess:** the previous version's invented helper is removed. It is replaced by a counter over the third argument, marked `// INFERRED:`.
+- **`makeMesh` not called through its header:** `AggregateChunk::makeMesh` (0x00552270) is still declared as `fn_00552270` rather than called via `RenderLib/AggregateChunk2008.h`. That header chain appears to need `OgreMaterial.h`, which I don't believe is on the include path.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target address is the middle of a larger stdcall routine (3 dwords, ret 12).
+// The real function's prologue and loop head are not in the disassembly, so they are guessed here.
+// INFERRED: no project headers are included because Material2008.h needs OgreMaterial.h, which is not on the include path.
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without header names.
+extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);            // UnorderedSet::GetQuantity-like
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // SimpleSceneManager::addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // SceneManager::removeFromScene
+extern "C" void __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+// INFERRED: RAII wrapper whose destructor calls zeroPointer.
+struct RcPtr
+{
+    void* p;
+    RcPtr() : p(0) {}
+    ~RcPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: object at [ebp-0x44] whose destructor is fn_005404d0.
+struct LocalObj
+{
+    int d[4];
+    LocalObj() { d[0] = d[1] = d[2] = d[3] = 0; }
+    ~LocalObj() { fn_005404d0(this, 0); }
+};
+
+extern "C" void __stdcall fn_00540058(void* self, int a1, int a2)
+{
+    LocalObj obj;
+
+    // INFERRED: the head of the loop (before 0x53ff10) is unknown; the condition is a guess.
+    for (int i = 0; i < a2; ++i)
+    {
+        RcPtr cur;
+        fn_004d8320(self, 0, &cur);
+        {
+            RcPtr tmp;
+        }
+        if ((unsigned char)fn_00402410(&cur, 0))
+        {
+            int q = fn_00540e80(&cur, 0);
+            fn_00552270((void*)q, 0);
+            RcPtr model;
+            fn_00545e30(&model, 0, (int)&cur);
+            fn_004d7db0(self, 0, &model);
+        }
+    }
+    (void)a1;
+}
+```

@@ -1,0 +1,47 @@
+[
+ {
+  "tag": "A",
+  "env": {
+   "QT_NO_XCU": "1"
+  }
+ },
+ {
+  "tag": "B",
+  "pre": [
+   "xcu_gen.py"
+  ],
+  "pre_env": {
+   "XCU_CTOR": "BoundFuncDesc",
+   "XCU_OUT": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/xcu_B.obj"
+  },
+  "env": {
+   "XCU_OBJ": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/xcu_B.obj"
+  }
+ },
+ {
+  "tag": "C",
+  "pre": [
+   "xcu_gen.py"
+  ],
+  "pre_env": {
+   "XCU_CTOR": "BoundProp",
+   "XCU_OUT": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/xcu_C.obj"
+  },
+  "env": {
+   "XCU_OBJ": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/xcu_C.obj"
+  }
+ },
+ {
+  "tag": "D",
+  "pre": [
+   "xcu_gen.py"
+  ],
+  "pre_env": {
+   "XCU_CTOR": "PropertyDescriptor|SignalDesc",
+   "XCU_OUT": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/xcu_D.obj"
+  },
+  "env": {
+   "XCU_OBJ": "C:/Users/colin/RoConstruct/work/donorfree-route/linkexp/xcu_D.obj"
+  }
+ }
+]

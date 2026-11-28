@@ -1,0 +1,3 @@
+link              214s  ok
+file_new         | CRASH 0xC0000005                   | alive "Roblox - [Place1]"          | DIFF
+score: 1/9

@@ -1,0 +1,30 @@
+
+============================== 22:09:11 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Selection.h"
+
+template boost::shared_ptr<RBX::Selection>
+RBX::Creatable<RBX::Instance>::create<RBX::Selection>();
+```
+============================== 22:12:05 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Selection.h"
+
+template<>
+boost::shared_ptr<RBX::Selection> RBX::Creatable<RBX::Instance>::create<RBX::Selection>()
+{
+    // INFERRED: Mirrors the native Creatable template implementation.
+    return boost::shared_ptr<RBX::Selection>(new RBX::Selection(), Deleter());
+}
+```
+============================== 22:12:49 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Selection.h"
+
+// INFERRED: Instantiate the vendor implementation already defined in Object.h.
+template boost::shared_ptr<RBX::Selection>
+RBX::Creatable<RBX::Instance>::create<RBX::Selection>();
+```

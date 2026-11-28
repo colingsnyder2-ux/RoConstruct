@@ -1,0 +1,18 @@
+{
+ "sites": {
+  "?getValue@XmlNameValuePair@@QBE_NAAH@Z": [
+   "004e37f3 ?getValue@XmlNameValuePair@@QBE_NAAH@Z+3  [mov eax, dword ptr [esi + 4]]  <- 004d8643 ?readValue@?$TypedPropertyDescriptor@VVector2int16@G3D@@@Reflection@RBX <- 004c7c91 func_00559170+51 <- 0"
+  ]
+ },
+ "stubs": {
+  "??_Eplaceholder@any@boost@@UAEPAXI@Z": "004f830a ?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVValu",
+  "?getCPUSpeed@Render@RBX@@YAHXZ": "004adecd ??0SpecData@Render@RBX@@QAE@XZ+4d",
+  "?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "004adf80 ??0SpecData@Render@RBX@@QAE@XZ+100",
+  "?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "004adfaf ??0SpecData@Render@RBX@@QAE@XZ+12f",
+  "func_0077da70": "0077bece ?SetAppearanceSet@CXTPTabPaintManager@@QAEPAVCAppearanceSet@1@PAV21@@Z+1e",
+  "func_0072d5f0": "0077b05e ?SetColorSet@CXTPTabPaintManager@@QAEPAVCColorSet@1@PAV21@@Z+1e",
+  "func_006c0bb0": "6cc59931 $R00017A+6a56b631"
+ },
+ "throws": [],
+ "end": "no crash within time; terminating"
+}

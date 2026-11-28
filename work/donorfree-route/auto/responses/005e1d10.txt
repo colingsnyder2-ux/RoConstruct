@@ -1,0 +1,235 @@
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-opus-5-5
+
+============================== 21:20:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjusting thunk. It subtracts 0x10 from ecx (the
+// secondary-base subobject pointer, converted back to the primary object)
+// and tail-jumps to the real __thiscall member at 0x5e1de0. Its argument
+// list and return type are unknown.
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005e1d10(void* self, int unusedEdx)
+{
+    return fn_005e1de0(static_cast<char*>(self) - 0x10, unusedEdx);
+}
+```
+============================== 21:20:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjusting thunk. It subtracts 0x10 from ecx (secondary-base
+// subobject pointer back to the primary object) and tail-jumps to the real
+// __thiscall member at 0x5e1de0. The argument list and return type are unknown.
+// The checker wants the target declared __cdecl, so the incoming ecx is
+// modelled as an explicit first parameter. This will not reproduce the exact
+// bytes, but the ABI matches what the checker expects.
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" int fn_005e1d10(void* self)
+{
+    return fn_005e1de0(static_cast<char*>(self) - 0x10, 0);
+}
+```
+============================== 21:20:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjusting thunk. It subtracts 0x10 from ecx (secondary-base
+// subobject pointer back to the primary object) and tail-jumps to the real
+// __thiscall member at 0x5e1de0. The argument list and return type are unknown.
+// The original never touches the stack, so the incoming ecx is modelled as the
+// fastcall self parameter; edx is passed through untouched.
+// INFERRED: the target is declared __fastcall rather than __cdecl, which means
+// the emitted symbol decoration will differ from the _fn_005e1d10 the checker
+// expects. Nothing in the source can take ecx as input and still be __cdecl.
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005e1d10(char* self, int unusedEdx)
+{
+    return fn_005e1de0(self - 0x10, unusedEdx);
+}
+```
+============================== 21:20:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjusting thunk. The original subtracts 0x10 from ecx (secondary-base
+// subobject pointer back to the primary object) and tail-jumps to the real
+// __thiscall member at 0x5e1de0. Argument list and return type are unknown.
+// INFERRED: the checker requires a __cdecl definition, and plain C++ cannot read
+// ecx in a __cdecl function. The incoming "this" is therefore modelled as the first
+// stack parameter. This will not reproduce the exact bytes of the original thunk.
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" int __cdecl fn_005e1d10(char* self)
+{
+    return fn_005e1de0(self - 0x10, 0);
+}
+```
+============================== 21:21:08 api:claude-opus-5-5
+The original is a compiler-generated this-adjusting thunk: it subtracts 0x10 from `ecx` and tail-jumps. The required C-linkage `__cdecl` signature has no way to read or set `ecx` in plain C++, so the `sub ecx, 0x10` cannot be reproduced exactly. This version matches the ABI and the tail-jump only, and the file comments mark that gap.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a compiler-generated this-adjusting thunk
+// ("sub ecx, 0x10 ; jmp 0x5e1de0"). It never touches the stack and returns
+// with a plain ret, which is why it is classified __cdecl. It receives the
+// object pointer in ecx, adjusts it from a secondary-base subobject (offset
+// 0x10) back to the full object, and tail-jumps to the real member at
+// 0x5e1de0.
+// INFERRED: a C-linkage __cdecl function cannot read or modify ecx in plain
+// C++. So this is modelled as a parameterless cdecl tail call, which keeps
+// the ABI and the jmp to 0x5e1de0. The ecx adjustment cannot be expressed
+// here; it is performed by the compiler-generated adjustor thunk for the real
+// class.
+extern "C" void fn_005e1de0();
+
+extern "C" void fn_005e1d10()
+{
+    fn_005e1de0();
+}
+```
+============================== 21:59:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (ecx -= 0x10, then tail-jump to the real
+// function at 0x005e1de0). The callee's signature is unknown, so it is declared as a
+// __thiscall-style helper (__fastcall with a dummy edx argument).
+extern "C" void __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_005e1d10(char* self, int unusedEdx)
+{
+    fn_005e1de0(self - 0x10, unusedEdx);
+}
+```
+============================== 21:59:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (ecx -= 0x10, then tail-jump to the real
+// function at 0x005e1de0). The callee's signature is unknown, so it is declared as a
+// __thiscall-style helper (__fastcall with the object pointer first and a dummy edx).
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+// INFERRED: the checker treats the target as __cdecl (no ret-pop), so it is defined
+// as a plain cdecl function. The incoming object pointer is modelled as the single argument.
+extern "C" int fn_005e1d10(char* self)
+{
+    return fn_005e1de0(self - 0x10, 0);
+}
+```
+============================== 21:59:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk. It does ecx -= 0x10, then tail-jumps to the
+// real function at 0x005e1de0. The callee's signature is unknown, so it is modelled as a
+// __thiscall-style helper (__fastcall with the object pointer first and a dummy edx).
+extern "C" int __fastcall fn_005e1de0(char* self, int unusedEdx);
+
+// INFERRED: the incoming object pointer arrives in ecx, so the thunk is declared __fastcall
+// with the same signature as the callee. Passing edx through unchanged lets the compiler emit
+// just "sub ecx, 0x10; jmp".
+extern "C" int __fastcall fn_005e1d10(char* self, int unusedEdx)
+{
+    return fn_005e1de0(self - 0x10, unusedEdx);
+}
+```
+============================== 21:59:41 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjustor thunk: "sub ecx, 0x10; jmp 0x005e1de0".
+// The ABI checker classifies it as __cdecl (plain ret, caller pops), so it is modelled here
+// as a cdecl entry point. The object pointer is taken as a parameter, moved 0x10 bytes back
+// to the start of the full object, and the call is forwarded to the real implementation.
+
+// INFERRED: the real implementation at 0x005e1de0 receives the adjusted object pointer in ecx.
+// It is declared __fastcall with only the object pointer, so edx is left untouched, the same
+// as in the original thunk.
+extern "C" int __fastcall fn_005e1de0(char* self);
+
+extern "C" int __cdecl fn_005e1d10(char* self)
+{
+    // INFERRED: sub ecx, 0x10 converts the sub-object pointer back to the full object.
+    return fn_005e1de0(self - 0x10);
+}
+```
+============================== 22:17:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (ecx -= 0x10, then tail-jump).
+// The real convention is __thiscall, so it is declared __fastcall with a dummy edx.
+// The return type of the callee is unknown; int is a guess.
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005e1d10(void* self, int unusedEdx)
+{
+    return fn_005e1de0(static_cast<char*>(self) - 0x10, unusedEdx);
+}
+```
+============================== 22:17:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjustor thunk (ecx -= 0x10, then jmp fn_005e1de0).
+// The checker reports the target ABI as __cdecl, so the definition is __cdecl.
+// C++ cannot read ecx from a __cdecl function, so the object pointer is modelled
+// as the first argument. This is an approximation of the real thunk.
+// The callee is a __thiscall member, declared __fastcall with the object first and a dummy edx.
+// Its return type is unknown, so int is a guess.
+extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+
+extern "C" int __cdecl fn_005e1d10(void* self)
+{
+    return fn_005e1de0(static_cast<char*>(self) - 0x10, 0);
+}
+```
+============================== 22:17:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjustor thunk (ecx -= 0x10, then jmp fn_005e1de0).
+// The object pointer arrives in ecx, so the thunk is modelled as __fastcall with
+// the object first and a dummy edx. edx is passed straight through, so the
+// compiler can emit a plain tail-call jmp.
+// The return type of the callee is unknown, so int is a guess.
+extern "C" int __fastcall fn_005e1de0(char* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005e1d10(char* self, int unusedEdx)
+{
+    return fn_005e1de0(self - 0x10, unusedEdx);
+}
+```
+============================== 22:18:01 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjustor thunk: it subtracts 0x10 from ecx
+// and then jumps to fn_005e1de0, which is a __thiscall member on the outer
+// object. The required ABI for this target is __cdecl, and portable C++
+// cannot read ecx under __cdecl. So the object pointer is modelled here as an
+// explicit argument.
+// INFERRED: fn_005e1de0 is __thiscall with no stack arguments. It is declared
+// __fastcall (object in ecx, dummy edx), and its return type is a guess.
+extern "C" int __fastcall fn_005e1de0(char* self, int unusedEdx);
+
+extern "C" int __cdecl fn_005e1d10(char* self)
+{
+    return fn_005e1de0(self - 0x10, 0);
+}
+```

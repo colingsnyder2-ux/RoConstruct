@@ -1,0 +1,284 @@
+
+============================== 17:22:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog; names are local (Local_004db310_*).
+
+struct Local_004db310_Mutex {
+    unsigned char storage[12];
+};
+
+struct Local_004db310_Node {
+    Local_004db310_Node* left;
+    Local_004db310_Node* parent;
+    Local_004db310_Node* right;
+};
+
+struct Local_004db310_TreeA {
+    unsigned char storage[24];
+    Local_004db310_Node* head;
+    unsigned int size;
+};
+
+struct Local_004db310_TreeB {
+    unsigned char storage[24];
+    Local_004db310_Node* head;
+    unsigned int size;
+};
+
+struct Local_004db310_State {
+    unsigned int field0;
+    unsigned int count;
+    void* data;
+    unsigned int capacity;
+    Local_004db310_Mutex mutex;
+    Local_004db310_TreeA first;
+    Local_004db310_TreeB second;
+};
+
+extern "C" {
+void __cdecl fn_004d98d0();
+void __cdecl fn_00557330(void (__cdecl*)(), int*);
+int __fastcall fn_00563090(Local_004db310_Mutex* self, int unusedEdx);
+int __fastcall fn_005630e0(Local_004db310_Mutex* self, int unusedEdx);
+int __fastcall fn_004d8f80(void* self, int unusedEdx);
+void* __cdecl fn_00508580(unsigned int, unsigned int);
+void* __cdecl fn_00508a30(void*, int, unsigned int);
+int __fastcall fn_004d83e0(Local_004db310_TreeA* self, int unusedEdx, Local_004db310_Node* n);
+int __fastcall fn_004d8470(Local_004db310_TreeB* self, int unusedEdx, Local_004db310_Node* n);
+extern Local_004db310_State* g_00972734;
+extern int g_0097274c;
+}
+
+struct Local_004db310_Guard {
+    Local_004db310_Mutex* mutex;
+    bool locked;
+
+    Local_004db310_Guard(Local_004db310_Mutex* p) : mutex(p) {
+        fn_00563090(mutex, 0);
+        locked = true;
+    }
+
+    ~Local_004db310_Guard() {
+        if (locked)
+            fn_005630e0(mutex, 0);
+    }
+};
+
+extern "C" void fn_004db310()
+{
+    fn_00557330(fn_004d98d0, &g_0097274c);
+    Local_004db310_State* p = g_00972734;
+    Local_004db310_Guard guard(&p->mutex);
+
+    fn_004d8f80(p, 0);
+    p->capacity = 20;
+    p->count = 0;
+    p->data = fn_00508580(80, 16);
+    fn_00508a30(p->data, 0, p->capacity * 4);
+
+    Local_004db310_TreeA* a = &p->first;
+    fn_004d83e0(a, 0, a->head->parent);
+    a->head->parent = a->head;
+    a->size = 0;
+    a->head->left = a->head;
+    a->head->right = a->head;
+
+    Local_004db310_TreeB* b = &p->second;
+    fn_004d8470(b, 0, b->head->parent);
+    b->head->parent = b->head;
+    b->size = 0;
+    b->head->left = b->head;
+    b->head->right = b->head;
+}
+```
+
+============================== 17:23:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog; names are local (Local_004db310_*).
+
+struct Local_004db310_Mutex {
+    unsigned char storage[12];
+};
+
+struct Local_004db310_Node {
+    Local_004db310_Node* left;
+    Local_004db310_Node* parent;
+    Local_004db310_Node* right;
+};
+
+struct Local_004db310_TreeA {
+    unsigned char storage[24];
+    Local_004db310_Node* head;
+    unsigned int size;
+};
+
+struct Local_004db310_TreeB {
+    unsigned char storage[24];
+    Local_004db310_Node* head;
+    unsigned int size;
+};
+
+struct Local_004db310_State {
+    unsigned int field0;
+    unsigned int count;
+    void* data;
+    unsigned int capacity;
+    Local_004db310_Mutex mutex;
+    Local_004db310_TreeA first;
+    Local_004db310_TreeB second;
+};
+
+extern "C" {
+void __cdecl fn_004d98d0();
+void __cdecl fn_00557330(void (__cdecl*)(), int*);
+int __fastcall fn_00563090(Local_004db310_Mutex* self, int unusedEdx);
+int __fastcall fn_005630e0(Local_004db310_Mutex* self, int unusedEdx);
+int __fastcall fn_004d8f80(void* self, int unusedEdx);
+void* __cdecl fn_00508580(unsigned int, unsigned int);
+void* __cdecl fn_00508a30(void*, int, unsigned int);
+int __fastcall fn_004d83e0(Local_004db310_TreeA* self, int unusedEdx, Local_004db310_Node* n);
+int __fastcall fn_004d8470(Local_004db310_TreeB* self, int unusedEdx, Local_004db310_Node* n);
+extern Local_004db310_State* g_00972734;
+extern int g_0097274c;
+}
+
+struct Local_004db310_Guard {
+    Local_004db310_Mutex* mutex;
+    bool locked;
+
+    __forceinline Local_004db310_Guard(Local_004db310_Mutex* p) : mutex(p) {
+        fn_00563090(mutex, 0);
+        locked = true;
+    }
+
+    __forceinline ~Local_004db310_Guard() {
+        if (locked)
+            fn_005630e0(mutex, 0);
+    }
+};
+
+extern "C" void fn_004db310()
+{
+    fn_00557330(fn_004d98d0, &g_0097274c);
+    Local_004db310_State* p = g_00972734;
+    Local_004db310_Guard guard(&p->mutex);
+
+    fn_004d8f80(p, 0);
+    p->capacity = 20;
+    p->count = 0;
+    p->data = fn_00508580(80, 16);
+    fn_00508a30(p->data, 0, p->capacity * 4);
+
+    Local_004db310_TreeA* a = &p->first;
+    fn_004d83e0(a, 0, a->head->parent);
+    a->head->parent = a->head;
+    a->size = 0;
+    a->head->left = a->head;
+    a->head->right = a->head;
+
+    Local_004db310_TreeB* b = &p->second;
+    fn_004d8470(b, 0, b->head->parent);
+    b->head->parent = b->head;
+    b->size = 0;
+    b->head->left = b->head;
+    b->head->right = b->head;
+}
+```
+
+============================== 17:23:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout from server-verified analog; names are local (Local_004db310_*).
+
+struct Local_004db310_Mutex {
+    unsigned char storage[12];
+};
+
+struct Local_004db310_Node {
+    Local_004db310_Node* left;
+    Local_004db310_Node* parent;
+    Local_004db310_Node* right;
+};
+
+struct Local_004db310_TreeA {
+    unsigned char storage[24];
+    Local_004db310_Node* head;
+    unsigned int size;
+};
+
+struct Local_004db310_TreeB {
+    unsigned char storage[24];
+    Local_004db310_Node* head;
+    unsigned int size;
+};
+
+struct Local_004db310_State {
+    unsigned int field0;
+    unsigned int count;
+    void* data;
+    unsigned int capacity;
+    Local_004db310_Mutex mutex;
+    Local_004db310_TreeA first;
+    Local_004db310_TreeB second;
+};
+
+extern "C" {
+void __cdecl fn_004d98d0();
+void __cdecl fn_00557330(void (__cdecl*)(), int*);
+int __fastcall fn_00563090(Local_004db310_Mutex* self, int unusedEdx);
+int __fastcall fn_005630e0(Local_004db310_Mutex* self, int unusedEdx);
+int __fastcall fn_004d8f80(void* self, int unusedEdx);
+void* __cdecl fn_00508580(unsigned int, unsigned int);
+void* __cdecl fn_00508a30(void*, int, unsigned int);
+int __fastcall fn_004d83e0(Local_004db310_TreeA* self, int unusedEdx, Local_004db310_Node* n);
+int __fastcall fn_004d8470(Local_004db310_TreeB* self, int unusedEdx, Local_004db310_Node* n);
+extern Local_004db310_State* g_00972734;
+extern int g_0097274c;
+}
+
+extern "C" void fn_004db310()
+{
+    // Local class: its members are emitted only if not inlined, so the
+    // object's first symbol is this function.
+    struct Guard {
+        Local_004db310_Mutex* mutex;
+        bool locked;
+
+        __forceinline Guard(Local_004db310_Mutex* p) : mutex(p) {
+            fn_00563090(mutex, 0);
+            locked = true;
+        }
+
+        __forceinline ~Guard() {
+            if (locked)
+                fn_005630e0(mutex, 0);
+        }
+    };
+
+    fn_00557330(fn_004d98d0, &g_0097274c);
+    Local_004db310_State* p = g_00972734;
+    Guard guard(&p->mutex);
+
+    fn_004d8f80(p, 0);
+    p->capacity = 20;
+    p->count = 0;
+    p->data = fn_00508580(80, 16);
+    fn_00508a30(p->data, 0, p->capacity * 4);
+
+    Local_004db310_TreeA* a = &p->first;
+    fn_004d83e0(a, 0, a->head->parent);
+    a->head->parent = a->head;
+    a->size = 0;
+    a->head->left = a->head;
+    a->head->right = a->head;
+
+    Local_004db310_TreeB* b = &p->second;
+    fn_004d8470(b, 0, b->head->parent);
+    b->head->parent = b->head;
+    b->size = 0;
+    b->head->left = b->head;
+    b->head->right = b->head;
+}
+```

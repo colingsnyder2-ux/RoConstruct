@@ -1,0 +1,78 @@
+image base 00400000 (delta +0)
+LIVE_STUBFIX: 14 stubs redirected to real DLL exports (auto/live_stubfix.txt)
+POSTCMD to ['0x2e0cd0']
+exception c0000005 at ffffffff $R00017A+fd97acff (tid 14332, main 14332)
+crash after 9.86s
+fault rva 8000ffff
+fault module  access 4294967295 addr 00000000
+eax 00000000 ecx 081a0138 edx 0097b1bc esp 001af360 ebp 001af3cc ebx 00000000 esi 081a0214 edi 0578d8b0
+  [ecx] 0099a6d4 0099a6d4 ??_7AdornRbxGfx@RBX@@6B@+0 05716d08 05716d08 $R00017A+3091a08 baadf00d baadf00d $R00017A+b8459d0d baadf000 baadf000 $R00017A+b8459d00
+  [edx] 00687c20 00687c20 ??_ESceneNode@Ogre@@UAEPAXI@Z+0 00928354 00928354 ?getMaterial@Node@Ogre@@UBEABVMaterialPtr@2@XZ+0 0068af40 0068af40 __imp_@fn_0069fcf0@4+0 00928810 00928810 ?getRenderOperation@Node@Ogre@@UAEXAAVRenderOperation@2@@Z+0
+  [esi] 0819ff60 0819ff60 $R00017A+5b1ac60 baadf00d baadf00d $R00017A+b8459d0d baadf00d baadf00d $R00017A+b8459d0d 00000000 00000000 __except_list+0
+  [edi] 10292bfc 10292bfc $R00017A+dc0d8fc 0578daf0 0578daf0 $R00017A+31087f0 baadf00d baadf00d $R00017A+b8459d0d baadf00d baadf00d $R00017A+b8459d0d
+seh chain (teb32 356000):
+   rec 081a0138 next 0099a6d4 handler 05716d08 $R00017A+3091a08
+   rec 0099a6d4 next 005c7f40 handler 00584060 ?createTextureProxy@AdornRbxGfx@RBX@@UAE?AV?$ReferenceCountedPointer@VTextureProxyBase@RBX+0
+   rec 005c7f40 next e8f18b56 handler fffbf498 $R00017A+fd93a198
+   rec e8f18b56 next 00000000 handler 00000000 __except_list+0
+  stack 008e53cb __ehhandler$??0AdornRbxGfx@RBX@@QAE@PAVAdornContextView@1@@Z+0
+  stack 00444da6 func_0045b3a0+b6
+  stack 008d4386 __ehhandler$?sub_45b3a0@CRobloxWnd@@QAEXXZ+0
+  stack 00448dd9 ?setDataModel@CRobloxWnd@@QAEXPAX@Z+2d9
+  stack 008cfcd8 __ehhandler$?f@S@@QAEXKPAP6AXUFunction@@PAXUShared@@@ZPBQAU2@K@Z+0
+  stack 008d47fc __ehhandler$?setDocument@CRobloxWnd@@QAEXPAVNativeDocument@RBX@@@Z+0
+  stack 005c71a6 ?OnInitialUpdate@CRobloxView@@UAEXXZ+66
+  stack 008e88f7 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+  stack 004382f0 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 008d2d50 __ehhandler$?run@Manager@@QAEXXZ+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00490cd4 func_004e5300+24
+  stack 00714b84 ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+104
+  stack 00753008 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 00490cd4 func_004e5300+24
+  stack 00490cd4 func_004e5300+24
+  stack 0075422e ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 008f7cb8 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00439c95 ?Run@CRobloxApp@@UAEHXZ+35
+  stack 008d1618 __ehhandler$?process@ClientProxy@@QAEXAAUReader@@@Z+0
+  stack 008c7d37 ___tmainCRTStartup+140
+  stack 008c7eb7 _WinMainCRTStartup+0
+  stack 008c7eb7 _WinMainCRTStartup+0
+  stack 008c880f __except_handler4+0
+  stack 008c7eb7 _WinMainCRTStartup+0
+  stack 0057005c ??0zlib_error@iostreams@boost@@QAE@H@Z+1c
+  stack 004e0049 ?doIt@DeleteBase@RBX@@UAEXPAVIDataState@2@@Z+109
+  stack 004f0044 ??0scoped_connection@signals@boost@@QAE@ABVconnection@12@@Z+14
+  stack 00530057 ?render2d@LocalBackpackItem@RBX@@EAEXPAVAdorn@2@@Z+87
+  stack 0057005c ??0zlib_error@iostreams@boost@@QAE@H@Z+1c
+  stack 006e0069 ??$find@VGeometryService@RBX@@@ServiceProvider@RBX@@QBEPAVGeometryService@1@XZ+79
+  stack 00780053 ?OnConstraintsChanged@CXTPPropertyGridItemEnum@@MAEXXZ+53
+  stack 005c0073 ?presetLighting@RenderScene@RenderNew@RBX@@UAEXV?$ReferenceCountedPointer@VSky@G3D@@@G3D@@+103
+  stack 0069004d ?erase@?$_Tree@V?$_Tmap_traits@W4TextureEffectType@TextureUnitState@Ogre@@UTextureEffect@2+1dd
+  stack 00720063 ?GetEditHint@CXTPControlEdit@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@+73
+  stack 0073006f ?DrawCommandBarSeparator@CXTPDefaultTheme@XTPPaintThemes@@UAE?AVCSize@@PAVCDC@@PAVCXTPComm+f
+  stack 0066006f ?atomic@@YAXPAUlua_State@@@Z+df
+  stack 00690057 ?erase@?$_Tree@V?$_Tmap_traits@W4TextureEffectType@TextureUnitState@Ogre@@UTextureEffect@2+1e7
+  stack 0064006e _jpeg_idct_4x4+2be
+  stack 0077006f ?AdjustScrolling@CXTPPopupBar@@AAEXPAUtagSIZE@@HH@Z+cf
+  stack 00790053 ?DrawColumnFooter@CXTPReportPaintManager@@UAEXPAVCDC@@PAVCXTPReportColumn@@PAVCXTPReportHe+1f3
+  stack 00740073 ?Reposition@CXTPDockingPaneWindowSelect@@UAEHXZ+283
+  stack 006d0065 ?computeAABounds@Mesh@RenderBase@RBX@@CAXABV?$vector@V?$ReferenceCountedPointer@VChunk@Ren+115
+  stack 006f0043 ?OnBeginEdit@CXTPReportRecordItem@@MAEXPAUXTP_REPORTRECORDITEM_ARGS@@@Z+e3
+  stack 0070006d ?clone@?$holder@V?$function@$$A6AXN@ZV?$allocator@X@std@@@boost@@@any@boost@@UBEPAVplaceho+3d
+  stack 00740061 ?Reposition@CXTPDockingPaneWindowSelect@@UAEHXZ+271
+  stack 00620069 ??$?0PBD@?$FactoryProduct@VChangeHistoryService@RBX@@VInstance@2@$1?sChangeHistoryService@+19
+  stack 0065006c _body+4c
+  stack 0069004d ?erase@?$_Tree@V?$_Tmap_traits@W4TextureEffectType@TextureUnitState@Ogre@@UTextureEffect@2+1dd
+  stack 00720063 ?GetEditHint@CXTPControlEdit@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@+73
+  stack 0073006f ?DrawCommandBarSeparator@CXTPDefaultTheme@XTPPaintThemes@@UAE?AVCSize@@PAVCDC@@PAVCXTPComm+f
+  stack 0066006f ?atomic@@YAXPAUlua_State@@@Z+df
+  stack 00690057 ?erase@?$_Tree@V?$_Tmap_traits@W4TextureEffectType@TextureUnitState@Ogre@@UTextureEffect@2+1e7
+Closed 2 Internet Explorer process(es)

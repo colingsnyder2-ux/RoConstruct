@@ -1,0 +1,508 @@
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-opus-5-5
+
+============================== 21:23:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// vtable adjustor thunk (this -= 16; jmp to the real vector deleting destructor). It cannot
+// be written directly in C++, so I rebuild a minimal hierarchy where a secondary base at
+// offset 16 has a virtual destructor. Explicitly instantiating the template makes the
+// compiler emit the thunk.
+
+namespace RBX {
+
+extern const char* const sTool;
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class Instance {
+public:
+    int instPad[3];
+    virtual ~Instance() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+class ISecondary {
+public:
+    int secPad;
+    virtual ~ISecondary() {}
+};
+
+class BackpackItem : public Instance, public ISecondary {
+public:
+    virtual ~BackpackItem() {}
+};
+
+class Tool;
+
+template<class Class, class Base, const char* const& Name>
+class DescribedCreatable : public Base {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+// INFERRED: Tool derives from its DescribedCreatable instantiation
+class Tool : public DescribedCreatable<Tool, BackpackItem, sTool> {
+public:
+    virtual ~Tool() {}
+};
+
+const char* const sTool = "Tool";
+
+template class DescribedCreatable<Tool, BackpackItem, sTool>;
+
+} // namespace RBX
+```
+============================== 21:24:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// vtable adjustor thunk (this -= 16; jmp to the real vector deleting destructor). It cannot
+// be written directly in C++, so I rebuild a minimal hierarchy where a secondary base at
+// offset 16 has a virtual destructor. Instantiating the template emits the thunk.
+
+namespace RBX {
+
+extern const char* const sTool;
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class Instance {
+public:
+    int instPad[3];
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+class ISecondary {
+public:
+    int secPad;
+    ISecondary() {}
+    virtual ~ISecondary() {}
+};
+
+class BackpackItem : public Instance, public ISecondary {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem() {}
+};
+
+class Tool;
+
+// INFERRED: the non-type template argument is a pointer to the variable sTool
+// (mangled $1?sTool@2@3QBDB).
+template<class Class, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// INFERRED: Tool derives from its DescribedCreatable instantiation
+class Tool : public DescribedCreatable<Tool, BackpackItem, &sTool> {
+public:
+    Tool() {}
+    virtual ~Tool() {}
+};
+
+const char* const sTool = "Tool";
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+============================== 21:24:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// vtable adjustor thunk (this -= 16; jmp to the real vector deleting destructor). It cannot
+// be written directly in C++, so I rebuild a minimal hierarchy where a secondary base at
+// offset 16 has a virtual destructor. Instantiating the template emits the thunk.
+
+namespace RBX {
+
+extern const char* const sTool;
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class Instance {
+public:
+    int instPad[3];
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+class ISecondary {
+public:
+    int secPad;
+    ISecondary() {}
+    virtual ~ISecondary() {}
+};
+
+class BackpackItem : public Instance, public ISecondary {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem() {}
+};
+
+class Tool;
+
+// INFERRED: the non-type template argument is a pointer to the variable sTool
+// (mangled $1?sTool@2@3QBDB).
+template<class Class, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+const char* const sTool = "Tool";
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+============================== 21:25:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is a compiler-generated
+// vtable adjustor thunk (this -= 16; jmp to the real vector deleting destructor). It cannot
+// be written directly in C++, so I rebuild a minimal hierarchy where a secondary base at
+// offset 16 has a virtual destructor. Instantiating the template emits the thunk.
+
+namespace RBX {
+
+extern const char* const sTool;
+
+// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
+class Instance {
+public:
+    int instPad[3];
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+class ISecondary {
+public:
+    int secPad;
+    ISecondary() {}
+    virtual ~ISecondary() {}
+};
+
+class BackpackItem : public Instance, public ISecondary {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem() {}
+};
+
+class Tool;
+
+// INFERRED: the non-type template argument is a pointer to the variable sTool
+// (mangled $1?sTool@2@3QBDB).
+template<class Class, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+const char* const sTool = "Tool";
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+
+I could not make this any different from the previous draft, so I don't expect it to score higher. The diff already reported the 8-byte thunk (`sub ecx, 0x10; jmp`) as identical with relocations masked, which doesn't explain the 0.0% figure, and I couldn't identify a cause from what was provided.
+
+My guesses, none verified:
+- **Extra emitted functions:** the explicit instantiation also emits the real destructor, constructors and other members, not just the thunk. The rules ask for only this function.
+- **Invented hierarchy:** no real headers were available, so `Instance`, `ISecondary` and `BackpackItem` are stand-ins I made up. They exist only to put a second polymorphic base at offset 16.
+============================== 21:25:41 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available. The target is a compiler-generated
+// vtable adjustor thunk (this -= 16; jmp to the real vector deleting destructor).
+// C++ cannot spell such a thunk directly. Instead this file rebuilds a minimal
+// hierarchy in which a polymorphic secondary base sits at offset 16. Explicitly
+// instantiating the template then makes the compiler emit the thunk.
+
+namespace RBX {
+
+// INFERRED: defined elsewhere (mangled as 3QBDB: const char* const).
+extern const char* const sTool;
+
+// INFERRED: primary base of 16 bytes (vptr + 12 bytes of data).
+class Instance {
+public:
+    int instPad[3];
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16.
+class ISecondary {
+public:
+    int secPad;
+    ISecondary() {}
+    virtual ~ISecondary() {}
+};
+
+class BackpackItem : public Instance, public ISecondary {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem() {}
+};
+
+class Tool;
+
+// INFERRED: the non-type template argument is the address of the variable sTool
+// (mangled $1?sTool@2@3QBDB).
+template<class Class, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+============================== 17:56:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of DescribedCreatable<Tool,BackpackItem,&sTool>.
+// The classes are modelled locally: a 16-byte polymorphic primary base and a
+// second polymorphic base at offset 16.
+
+namespace RBX {
+
+extern const char* const sTool;
+const char* const sTool = "Tool";
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00600180_Primary {
+    virtual ~Local_00600180_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00600180_Secondary {
+    virtual ~Local_00600180_Secondary() {}
+};
+
+class BackpackItem : public Local_00600180_Primary, public Local_00600180_Secondary {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem() {}
+};
+
+class Tool : public BackpackItem {
+public:
+    Tool() {}
+    virtual ~Tool() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public T {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+
+============================== 17:56:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Tool.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk for the
+// vector deleting destructor of the secondary-base vtable slot. Explicitly
+// instantiating the real template makes the compiler emit it, so no local
+// class definitions are needed.
+template class RBX::DescribedCreatable<RBX::Tool, RBX::BackpackItem, &RBX::sTool>;
+```
+
+============================== 17:56:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Tool.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk for the
+// vector deleting destructor of the secondary-base vtable slot. Explicitly
+// instantiating the real template makes the compiler emit it, so no local
+// class definitions are needed. The redundant "boundfunc-call3/reflection"
+// include is dropped because it pulled reflection.h in twice (no include guard).
+template class RBX::DescribedCreatable<RBX::Tool, RBX::BackpackItem, &RBX::sTool>;
+```
+
+============================== 18:16:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is the compiler-generated
+// adjustor{16} thunk (this -= 16; jmp vector deleting destructor) for the secondary-base
+// vtable slot of DescribedCreatable<Tool,BackpackItem,&sTool>.
+// The classes are modelled locally: a 16-byte primary base (BackpackItem) plus a
+// second polymorphic base at offset 16.
+
+namespace RBX {
+
+extern const char* const sTool;
+const char* const sTool = "Tool";
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+class BackpackItem {
+public:
+    BackpackItem() : a(0), b(0), c(0) {}
+    virtual ~BackpackItem() {}
+private:
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+class Local_00600180 {
+public:
+    virtual ~Local_00600180() {}
+};
+
+class Tool;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public Local_00600180 {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Tool : public DescribedCreatable<Tool, BackpackItem, &sTool> {
+};
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+
+============================== 18:17:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Tool.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp vector deleting destructor) for the secondary-base vtable slot.
+// Explicitly instantiating the real template makes the compiler emit it.
+namespace RBX {
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+
+============================== 18:28:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is the compiler-generated
+// adjustor{16} thunk (this -= 16; jmp vector deleting destructor) for a secondary-base
+// vtable slot. DescribedCreatable<Tool,BackpackItem,&sTool> is modelled locally with a
+// 16-byte primary base and a second polymorphic base at offset 16, so the compiler emits it.
+
+namespace RBX {
+
+class Tool;
+
+// INFERRED: BackpackItem as a 16-byte polymorphic primary base (vptr + 3 ints)
+class BackpackItem {
+public:
+    virtual ~BackpackItem() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+struct Local_00600180 {
+    virtual ~Local_00600180() {}
+};
+
+extern const char* const sTool;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public Local_00600180 {
+public:
+    DescribedCreatable() : data(0) {}
+    virtual ~DescribedCreatable() {}
+private:
+    int data;
+};
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+
+============================== 18:28:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp vector deleting destructor) in the secondary-base vtable of
+// DescribedCreatable<Tool,BackpackItem,&sTool>. It is emitted when the real
+// template is explicitly instantiated, so the real headers are used and
+// no class is redefined here.
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Tool.h" // INFERRED: header that declares RBX::Tool and RBX::sTool
+
+namespace RBX {
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+
+============================== 18:28:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp vector deleting destructor) in the secondary-base vtable of
+// DescribedCreatable<Tool,BackpackItem,&sTool>. It is emitted when the real
+// template is explicitly instantiated. reflection.h has no include guard and is
+// pulled in by the datamodel headers, so it must not be included directly
+// (that caused the redefinition errors).
+#include "v8datamodel/Tool.h" // INFERRED: declares RBX::Tool, RBX::BackpackItem and RBX::sTool
+
+namespace RBX {
+
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```

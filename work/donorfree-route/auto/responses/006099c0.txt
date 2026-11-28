@@ -1,0 +1,43 @@
+
+============================== 21:25:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/PVInstance.h"
+
+namespace RBX
+{
+	void PVInstance::setControllerType(Controller::ControllerType _control)
+	{
+		if (controllerType != _control) {
+			controllerType = _control;
+
+			onChildControllerChanged();
+			onParentControllerChanged();
+
+			raisePropertyChanged(prop_ControllerType);
+		}
+	}
+}
+```
+============================== 21:28:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/PVInstance.h"
+
+namespace RBX
+{
+	void PVInstance::setControllerType(Controller::ControllerType _control)
+	{
+		if (controllerType != _control) {
+			controllerType = _control;
+
+			onChildControllerChanged();
+			onParentControllerChanged();
+
+			raisePropertyChanged(prop_ControllerType);
+		}
+	}
+}
+```
+
+I did not change the source. The instruction diff you supplied reports the previous draft as identical to the original (53 bytes, relocations masked), which conflicts with the 0.0% figure. I could not find a code-level cause for that mismatch, so I assume the 0.0% comes from how the result was scored rather than from the generated instructions. I have not compiled or compared this resubmission myself.

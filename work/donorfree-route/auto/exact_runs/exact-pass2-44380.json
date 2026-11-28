@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/FlagStandServiceCtor.cpp", "checks": [{"addr": "00402390", "symbol": "??0bad_alloc@std@@QAE@PBD@Z"}, {"addr": "00401670", "symbol": "??2@YAPAXIPAX@Z"}, {"addr": "00420b50", "symbol": "??$_Allocate@V_Aux_cont@std@@@std@@YAPAV_Aux_cont@0@IPAV10@@Z"}]}]}

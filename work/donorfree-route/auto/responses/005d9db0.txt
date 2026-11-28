@@ -1,0 +1,491 @@
+
+============================== 21:11:35 api:claude-sonnet-5-5
+
+============================== 21:11:38 api:claude-sonnet-5-5
+
+============================== 21:11:41 api:claude-sonnet-5-5
+
+============================== 21:11:44 api:claude-sonnet-5-5
+
+============================== 21:11:45 api:claude-opus-5-5
+
+============================== 21:21:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque polymorphic types; real class names unknown.
+struct SrcBase {
+    virtual ~SrcBase() {}
+};
+
+struct DstDerived : SrcBase {
+};
+
+// INFERRED: owner object holds a polymorphic pointer at offset 0x104.
+struct OwnerObj {
+    char pad[0x104];
+    SrcBase* child;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: callback at 0x5d9d10 passed by address.
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(OwnerObj* self, int unusedEdx, int arg1)
+{
+    if (self) {
+        DstDerived* d = dynamic_cast<DstDerived*>(self->child);
+        if (d) {
+            fn_005d8540(d, 0, (int)&fn_005d9d10, arg1);
+        }
+    }
+}
+```
+============================== 21:21:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque polymorphic types; real class names unknown.
+struct SrcBase {
+    virtual ~SrcBase() {}
+};
+
+struct DstDerived : SrcBase {
+};
+
+// INFERRED: owner object holds a polymorphic pointer at offset 0x104.
+struct OwnerObj {
+    char pad[0x104];
+    SrcBase* child;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: callback at 0x5d9d10 passed by address.
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(OwnerObj* self, int unusedEdx, int arg1)
+{
+    if (self) {
+        DstDerived* d = dynamic_cast<DstDerived*>(self->child);
+        if (d) {
+            // INFERRED: the original callee is a true __thiscall (edx not set);
+            // passing arg1 as the dummy edx avoids an extra xor edx,edx.
+            fn_005d8540(d, arg1, (int)&fn_005d9d10, arg1);
+        }
+    }
+}
+```
+============================== 21:21:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque polymorphic types; real class names unknown.
+struct SrcBase {
+    virtual ~SrcBase() {}
+};
+
+struct DstDerived : SrcBase {
+};
+
+// INFERRED: owner object holds a polymorphic pointer at offset 0x104.
+struct OwnerObj {
+    char pad[0x104];
+    SrcBase* child;
+};
+
+// INFERRED: first stack arg is a callback pointer, second is the forwarded arg.
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, void (*cb)(), int a2);
+// INFERRED: callback at 0x5d9d10 passed by address.
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(OwnerObj* self, int unusedEdx, int arg1)
+{
+    if (self) {
+        DstDerived* d = dynamic_cast<DstDerived*>(self->child);
+        if (d) {
+            void (*cb)() = &fn_005d9d10;
+            fn_005d8540(d, arg1, cb, arg1);
+        }
+    }
+}
+```
+============================== 21:22:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque polymorphic types; real class names unknown.
+struct SrcBase {
+    virtual ~SrcBase() {}
+};
+
+struct DstDerived : SrcBase {
+};
+
+// INFERRED: owner object holds a polymorphic pointer at offset 0x104.
+struct OwnerObj {
+    char pad[0x104];
+    SrcBase* child;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: callback at 0x5d9d10 passed by address (as an int-sized value).
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(OwnerObj* self, int unusedEdx, int arg1)
+{
+    if (self) {
+        DstDerived* d = dynamic_cast<DstDerived*>(self->child);
+        if (d) {
+            fn_005d8540(d, 0, (int)&fn_005d9d10, arg1);
+        }
+    }
+}
+```
+============================== 21:22:44 api:claude-opus-5-5
+The original loads the callback address into `ecx` and pushes it, instead of pushing an immediate. That pattern usually comes from passing a small 4-byte struct by value rather than a raw function pointer, so I wrap `fn_005d9d10` in a one-member struct. This is a guess and has not been compiled or checked against the original bytes.
+
+The previous draft also had a separate bug: it put `arg1` into the dummy `edx` slot of the call. That slot is now `0`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: opaque polymorphic types; real class names unknown.
+struct SrcBase {
+    virtual ~SrcBase() {}
+};
+
+struct DstDerived : SrcBase {
+};
+
+// INFERRED: owner object holds a polymorphic pointer at offset 0x104.
+struct OwnerObj {
+    char pad[0x104];
+    SrcBase* child;
+};
+
+// INFERRED: callback at 0x5d9d10 passed by address.
+extern "C" void fn_005d9d10();
+
+// INFERRED: callback is passed as a small by-value functor object (4 bytes).
+struct CbHolder {
+    void (*f)();
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, CbHolder cb, int a2);
+
+extern "C" void __fastcall fn_005d9db0(OwnerObj* self, int unusedEdx, int arg1)
+{
+    if (self) {
+        DstDerived* d = dynamic_cast<DstDerived*>(self->child);
+        if (d) {
+            CbHolder cb;
+            cb.f = &fn_005d9d10;
+            fn_005d8540(d, 0, cb, arg1);
+        }
+    }
+}
+```
+============================== 21:58:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the real class names are unknown. These are polymorphic stand-ins
+// for the RTTI source type (0x92907c) and target type (0x932a40).
+struct Fn5d9db0_Src {
+    virtual ~Fn5d9db0_Src() {}
+};
+
+struct Fn5d9db0_Dst : public Fn5d9db0_Src {
+};
+
+// INFERRED: the owner object holds the pointer to cast at +0x104.
+struct Fn5d9db0_Self {
+    char pad[0x104];
+    Fn5d9db0_Src* member104;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: 0x5d9d10 is a callback function whose address is passed as a1.
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(Fn5d9db0_Self* self, int unusedEdx, int arg)
+{
+    if (self) {
+        Fn5d9db0_Dst* d = dynamic_cast<Fn5d9db0_Dst*>(self->member104);
+        if (d) {
+            fn_005d8540(d, 0, (int)&fn_005d9d10, arg);
+        }
+    }
+}
+```
+============================== 21:59:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the real class names are unknown. These are polymorphic stand-ins
+// for the RTTI source type (0x92907c) and target type (0x932a40).
+struct Fn5d9db0_Src {
+    virtual ~Fn5d9db0_Src() {}
+};
+
+struct Fn5d9db0_Dst : public Fn5d9db0_Src {
+};
+
+// INFERRED: the owner object holds the pointer to cast at +0x104.
+struct Fn5d9db0_Self {
+    char pad[0x104];
+    Fn5d9db0_Src* member104;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: 0x5d9d10 is a callback function whose address is passed as a1.
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(Fn5d9db0_Self* self, int unusedEdx, int arg)
+{
+    if (self) {
+        Fn5d9db0_Dst* d = dynamic_cast<Fn5d9db0_Dst*>(self->member104);
+        if (d) {
+            // INFERRED: the original never sets edx for the callee, so edx just carries a copy of arg.
+            fn_005d8540(d, arg, (int)&fn_005d9d10, arg);
+        }
+    }
+}
+```
+============================== 21:59:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the real class names are unknown. These are polymorphic stand-ins
+// for the RTTI source type (0x92907c) and target type (0x932a40).
+struct Fn5d9db0_Src {
+    virtual ~Fn5d9db0_Src() {}
+};
+
+struct Fn5d9db0_Dst : public Fn5d9db0_Src {
+};
+
+// INFERRED: the owner object holds the pointer to cast at +0x104.
+struct Fn5d9db0_Self {
+    char pad[0x104];
+    Fn5d9db0_Src* member104;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: 0x5d9d10 is a callback function whose address is passed as a1.
+extern "C" void fn_005d9d10();
+
+// INFERRED: a connect-style wrapper that takes the callback and the argument by value.
+// Its shape is a guess aimed at making the compiler load the callback into ecx
+// before pushing it; this has not been verified against the original bytes.
+template <typename F>
+static __forceinline void connectLike(Fn5d9db0_Dst* d, F f, int arg)
+{
+    fn_005d8540(d, 0, (int)f, arg);
+}
+
+extern "C" void __fastcall fn_005d9db0(Fn5d9db0_Self* self, int unusedEdx, int arg)
+{
+    if (self) {
+        Fn5d9db0_Dst* d = dynamic_cast<Fn5d9db0_Dst*>(self->member104);
+        if (d) {
+            connectLike(d, &fn_005d9d10, arg);
+        }
+    }
+}
+```
+============================== 22:00:07 api:claude-opus-5-5
+The diff shows two problems. The original materialises the callback address in a register (`mov ecx, 0x5d9d10` / `push ecx`), while my draft pushed it as an immediate. It is also one byte longer for that reason. This version is a guess at the cause and has not been compiled or verified.
+
+The likely cause is that the original passes the callback inside a 4-byte struct by value rather than as a bare function pointer. So the callee's second-to-last argument now takes a small struct wrapping the function pointer.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the real class names are unknown. These are polymorphic stand-ins
+// for the RTTI source type (0x92907c) and target type (0x932a40).
+struct Fn5d9db0_Src {
+    virtual ~Fn5d9db0_Src() {}
+};
+
+struct Fn5d9db0_Dst : public Fn5d9db0_Src {
+};
+
+// INFERRED: the owner object holds the pointer to cast at +0x104.
+struct Fn5d9db0_Self {
+    char pad[0x104];
+    Fn5d9db0_Src* member104;
+};
+
+// INFERRED: the callback is passed by value as a small 4-byte functor/struct.
+struct Fn5d9db0_Func {
+    void (*f)();
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, Fn5d9db0_Func a1, int a2);
+// INFERRED: 0x5d9d10 is a callback function whose address is passed as a1.
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(Fn5d9db0_Self* self, int unusedEdx, int arg)
+{
+    if (self) {
+        Fn5d9db0_Dst* d = dynamic_cast<Fn5d9db0_Dst*>(self->member104);
+        if (d) {
+            Fn5d9db0_Func fn;
+            fn.f = &fn_005d9d10;
+            // INFERRED: the original never sets edx for the callee, so edx just carries a copy of arg.
+            fn_005d8540(d, arg, fn, arg);
+        }
+    }
+}
+```
+============================== 22:16:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used
+// so the compiler emits a ___RTDynamicCast(obj, 0, src, dst, 0) call.
+struct FnBase005d9db0 {
+    virtual ~FnBase005d9db0();
+};
+
+struct FnDerived005d9db0 : public FnBase005d9db0 {
+};
+
+// INFERRED: owner object with a polymorphic pointer at +0x104
+struct FnSelf005d9db0 {
+    char pad[0x104];
+    FnBase005d9db0* obj;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int arg)
+{
+    if (self) {
+        FnDerived005d9db0* d = dynamic_cast<FnDerived005d9db0*>(self->obj);
+        if (d) {
+            fn_005d8540(d, 0, (int)(void*)&fn_005d9d10, arg);
+        }
+    }
+}
+```
+============================== 22:16:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used
+// so the compiler emits a ___RTDynamicCast(obj, 0, src, dst, 0) call.
+struct FnBase005d9db0 {
+    virtual ~FnBase005d9db0();
+};
+
+struct FnDerived005d9db0 : public FnBase005d9db0 {
+};
+
+// INFERRED: owner object with a polymorphic pointer at +0x104
+struct FnSelf005d9db0 {
+    char pad[0x104];
+    FnBase005d9db0* obj;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int arg)
+{
+    if (self) {
+        FnDerived005d9db0* d = dynamic_cast<FnDerived005d9db0*>(self->obj);
+        if (d) {
+            // INFERRED: the original call is a plain __thiscall (edx is never set),
+            // so the dummy edx argument is left uninitialized to avoid a register load.
+            int junk;
+            fn_005d8540(d, junk, (int)(void*)&fn_005d9d10, arg);
+        }
+    }
+}
+```
+============================== 22:17:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used
+// so the compiler emits a ___RTDynamicCast(obj, 0, src, dst, 0) call.
+struct FnBase005d9db0 {
+    virtual ~FnBase005d9db0();
+};
+
+struct FnDerived005d9db0 : public FnBase005d9db0 {
+};
+
+// INFERRED: owner object with a polymorphic pointer at +0x104
+struct FnSelf005d9db0 {
+    char pad[0x104];
+    FnBase005d9db0* obj;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, void (*a1)(), int a2);
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int arg)
+{
+    if (self) {
+        FnDerived005d9db0* d = dynamic_cast<FnDerived005d9db0*>(self->obj);
+        if (d) {
+            // INFERRED: the callee is a plain __thiscall; edx is not meaningful.
+            fn_005d8540(d, unusedEdx, &fn_005d9d10, arg);
+        }
+    }
+}
+```
+
+I have not compiled this revision, so it may still not be byte-exact. The target loads the argument into `edx` and the function address 0x5d9d10 into `ecx` before pushing them. I could not work out what source construct makes MSVC schedule the pushes that way.
+
+This version changes two things from the previous draft:
+- It drops the uninitialized `junk` dummy, which produced the extra `mov ecx, [esp+4]` load.
+- It passes `unusedEdx` through as the dummy `edx` argument.
+- It declares the first stack argument of `fn_005d8540` as a function pointer rather than an `int` cast.
+
+The `push 0` instead of a register load for the function address may remain a mismatch.
+============================== 22:17:48 api:claude-opus-5-5
+Two changes target the call sequence in the diff:
+
+- **Dummy edx argument:** the original loads `edx` with the stack argument and pushes it, and `edx` still holds that value at the call. So the dummy argument is now passed as `arg` rather than an uninitialized local. That should remove the extra `mov ecx, [esp+4]` my previous draft emitted.
+- **Callback address:** it is now held in a local pointer, in the hope the compiler loads it into `ecx` and pushes the register (`mov ecx, imm; push ecx`) instead of pushing the immediate directly.
+
+I haven't compiled this. The pointer-local change is the less certain of the two: MSVC may still emit `push imm`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used
+// so the compiler emits a ___RTDynamicCast(obj, 0, src, dst, 0) call.
+struct FnBase005d9db0 {
+    virtual ~FnBase005d9db0();
+};
+
+struct FnDerived005d9db0 : public FnBase005d9db0 {
+};
+
+// INFERRED: owner object with a polymorphic pointer at +0x104
+struct FnSelf005d9db0 {
+    char pad[0x104];
+    FnBase005d9db0* obj;
+};
+
+extern "C" int __fastcall fn_005d8540(void* self, int unusedEdx, int a1, int a2);
+extern "C" void fn_005d9d10();
+
+extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int arg)
+{
+    if (self) {
+        FnDerived005d9db0* d = dynamic_cast<FnDerived005d9db0*>(self->obj);
+        if (d) {
+            // INFERRED: edx holds arg at the call in the original; pass it as the dummy.
+            int fp = (int)(void*)&fn_005d9d10;
+            fn_005d8540(d, arg, fp, arg);
+        }
+    }
+}
+```

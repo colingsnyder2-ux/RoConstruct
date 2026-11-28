@@ -1,0 +1,52 @@
+armed 939 stub breakpoints
+STUB ?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z <- 004ffe23 ?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@
+STUB ?hasStringValue@?$EnumPropDescriptor@VNetworkSettings@RBX@@W4PhysicsReceiveMethod@12@ <- 00700183 ?logProperty@?A0x6423d968@@YAXVConstProperty@Reflection@RBX@@@Z+23
+STUB ?hasStringValue@?$EnumPropDescriptor@VNetworkSettings@RBX@@W4PhysicsSendMethod@12@@Re <- 00700183 ?logProperty@?A0x6423d968@@YAXVConstProperty@Reflection@RBX@@@Z+23
+STUB ?convertToString@?$StringConverter@VVector2int16@G3D@@@RBX@@SA?AV?$basic_string@DU?$c <- 005e942d ?getStringValue@?$TypedPropertyDescriptor@VVector2int16@G3D@@@Reflection@RBX@@UBE
+STUB ?hasStringValue@?$EnumPropDescriptor@VDebugSettings@RBX@@W4AssertAction@Debugable@2@@ <- 00700183 ?logProperty@?A0x6423d968@@YAXVConstProperty@Reflection@RBX@@@Z+23
+STUB ?hasStringValue@?$EnumPropDescriptor@VDebugSettings@RBX@@W4EThrottle@World@2@@Reflect <- 00700183 ?logProperty@?A0x6423d968@@YAXVConstProperty@Reflection@RBX@@@Z+23
+STUB ?hasStringValue@?$EnumPropDescriptor@VDebugSettings@RBX@@W4ErrorReporting@12@@Reflect <- 00700183 ?logProperty@?A0x6423d968@@YAXVConstProperty@Reflection@RBX@@@Z+23
+C++ throw #1; code addresses on stack:
+    00842b7c __TI2?AVruntime_error@std@@+0
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f416c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842b7c __TI2?AVruntime_error@std@@+0
+    0076006e __unwindfunclet$?FindItem@CXTTreeBase@@UAEPAU_TREEITEM@@PBDHHHPAU2@@Z$3+3
+    00640069 ?FloatPane@CXTPDockingPaneManager@@QAEPAVCXTPDockingPaneMiniWnd@@PAVCXTPDockingPaneBase@@V+19
+    00610069 ?AddCustomBar@CXTPCommandBars@@MAEPAVCXTPToolBar@@PBDIH@Z+99
+    0064005f ?FloatPane@CXTPDockingPaneManager@@QAEPAVCXTPDockingPaneMiniWnd@@PAVCXTPDockingPaneBase@@V+f
+    00760065 __unwindfunclet$?FindItem@CXTTreeBase@@UAEPAU_TREEITEM@@PBDHHHPAU2@@Z$2+3
+    0057005c ??4InstancedGeometry@Ogre@@QAEAAV01@ABV01@@Z+3c
+    004e0049 ?bindArgList@VertexAndPixelShader@G3D@@QBEXPAVRenderDevice@2@ABVArgList@12@@Z+409
+    004f0044 ??0GuiItem@RBX@@QAE@XZ+24
+    00530057 ?lua_getfield@@YAXPAUlua_State@@HPBD@Z+47
+STUB ?InitializeAllIcons@@YAXPAVCXTPImageManager@@@Z <- 00489d96 ?OnCreate@CMainFrame@@QAEHPAUtagCREATESTRUCTA@@@Z+176
+C++ throw #2; code addresses on stack:
+    00842b7c __TI2?AVruntime_error@std@@+0
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f416c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842b7c __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    00842b7c __TI2?AVruntime_error@std@@+0
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f416c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f3423 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+STUB ?loadBrowserIcons@@YAXPAVCXTPImageManager@@@Z <- 004843d4 ??0CBrowserView@@QAE@XZ+84
+C++ throw #4; code addresses on stack:
+    00842b7c __TI2?AVruntime_error@std@@+0
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f416c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842b7c __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    00842b7c __TI2?AVruntime_error@std@@+0
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f416c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842b7c __TI2?AVruntime_error@std@@+0
+    004f3423 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x360c40']
+STUB ?runProc@RunService@RBX@@AAEXV?$shared_ptr@VDataModel@RBX@@@boost@@@Z <- 004a1a2a ??$?RV?$shared_ptr@VRunService@RBX@@@boost@@@?$mf1@XVRunService@RBX@@V?$shared_pt
+STUB ?makeAssetPath@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD <- 0071040c ??0MaterialFactory@ViewNew@RBX@@QAE@PAVTextureManager@G3D@@@Z+4c
+STUB ?createPartTexture@@YAPAVTextureProxyBase@RBX@@PAVTextureManager@G3D@@ABV?$basic_stri <- 0071041e ??0MaterialFactory@ViewNew@RBX@@QAE@PAVTextureManager@G3D@@@Z+5e
+STUB ?createStripTexture@@YAPAVTextureProxyBase@RBX@@PAVTextureManager@G3D@@ABV?$basic_str <- 0071048a ??0MaterialFactory@ViewNew@RBX@@QAE@PAVTextureManager@G3D@@@Z+ca
+process exited 3221226519

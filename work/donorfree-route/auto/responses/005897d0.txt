@@ -1,0 +1,47 @@
+
+============================== 22:55:30 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a __thiscall adjustor thunk. It adds 4 to `this` and tail-jumps to fn_00589720.
+// INFERRED: the callee's return type and arguments are unknown, so both are declared void.
+extern "C" void __fastcall fn_00589720(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_005897d0(char* self, int unusedEdx)
+{
+    fn_00589720(self + 4, unusedEdx);
+}
+```
+
+============================== 22:55:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is an adjustor thunk (add ecx,4; jmp fn_00589720), so `this` arrives in ecx.
+// The harness requires a __cdecl definition, and plain C++ cannot read ecx from a cdecl function
+// without inline asm. So `self` is declared as an ordinary cdecl parameter. This is an approximation.
+// INFERRED: the callee's return type and arguments are unknown, so it is declared void.
+extern "C" void __fastcall fn_00589720(void* self, int unusedEdx);
+
+extern "C" void __cdecl fn_005897d0(char* self)
+{
+    fn_00589720(self + 4, 0);
+}
+```
+
+============================== 22:56:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is an adjustor thunk (add ecx,4; jmp fn_00589720) with `this` in ecx.
+// It is declared __fastcall so that ecx carries the object pointer and edx passes through unchanged,
+// which lets the compiler emit the bare add + tail jmp. The target's stated ABI is __cdecl, so this
+// departs from it deliberately.
+// INFERRED: the callee's return type and arguments are unknown, so it is declared void.
+extern "C" void __fastcall fn_00589720(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_005897d0(char* self, int unusedEdx)
+{
+    fn_00589720(self + 4, unusedEdx);
+}
+```

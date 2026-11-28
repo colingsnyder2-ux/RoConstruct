@@ -1,0 +1,9 @@
+00920b4c CDocTemplate::CreateNewFrame
+007d0070 CChildFrame::CreateObject
+007d00e0 CRbxChildFrame::CreateObject
+00921464 CMDIChildWnd::LoadFrame
+0092145e CFrameWnd::LoadFrame
+007cff80 CChildFrame::OnCreate
+007d2af0 CRobloxView::CreateObject
+00433cb0 CRobloxView::OnCreate
+0040c970 CChildFrame::PreCreateWindow

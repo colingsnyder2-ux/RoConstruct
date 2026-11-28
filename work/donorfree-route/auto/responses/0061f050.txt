@@ -1,0 +1,22 @@
+
+============================== 17:07:51 codex
+
+============================== 17:08:51 codex
+
+============================== 17:25:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int fn_00612280(int a1, int a2, int a3);
+extern "C" int fn_005a9a90(int a1, int a2);
+extern "C" int fn_00612680(int a1, int a2);
+
+extern "C" void fn_0061f050(int state)
+{
+    // INFERRED: 0x844590 is the 'Enum' string address, passed as a 2nd arg with state as the 1st
+    fn_00612280(state, 0x844590, 0);
+    fn_005a9a90(state, 0x97bf5c);
+    fn_00612680(state, -0x2712);
+}
+```
+
+Note: the disassembly shows only two args pushed before the first call (`push 0x844590; push esi`), but the callee is declared with 3 args. I kept the declared signature and passed a 0 third arg, which adds an extra push. That will probably not match byte for byte. The `add esp, 0x18` cleanup does imply 6 pushed dwords, so the third arg may be real, but it isn't visible in the disassembly. I haven't compiled this.

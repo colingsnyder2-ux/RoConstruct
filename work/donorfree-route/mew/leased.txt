@@ -1,0 +1,11 @@
+rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp
+rebuild/2008-06/native-classes/AppUnit480_2008PlayerTemplates.cpp
+rebuild/2008-06/native-classes/AppUnit49C_2008Streaming.cpp
+rebuild/2008-06/native-classes/AppUnit54C_2008RunService.cpp
+rebuild/2008-06/native-classes/AppUnit5A0_2008Workspace.cpp
+rebuild/2008-06/native-classes/AppUnit5ACScriptContext.cpp
+rebuild/2008-06/native-classes/FlagStand.cpp
+rebuild/2008-06/native-classes/Lighting2008.cpp
+rebuild/2008-06/native-classes/LuaBridge2008Enum.cpp
+rebuild/2008-06/native-classes/NetworkPlayers.cpp
+rebuild/2008-06/native-classes/NotifierRaiseTemplatesB2008.cpp

@@ -1,0 +1,244 @@
+15:57:44 round 1: forecast found 3 convertible stub targets on the File->New path: converting, no probe yet
+15:59:36 round 1: +0 analogs to convert | sweep 1s convert 11s link 59s probe 1s | exception c0000005 at 6c7a5d3d __tls_end+6bbfcd3c (tid 37660, main 37660)
+16:00:45 round 2: +0 analogs to convert | sweep 1s convert 0s link 65s probe 1s | exception c0000005 at 6ca05d3d __tls_end+6be5cd3c (tid 18088, main 18088)
+16:01:54 round 3: +0 analogs to convert | sweep 1s convert 0s link 66s probe 1s | exception c0000005 at 6c7a5d3d __tls_end+6bbfcd3c (tid 11320, main 11320)
+16:17:33 round 1: forecast found 2 convertible stub targets: converting, no probe yet | sweep 2s convert 3s link 77s forecast 0.6s
+16:19:00 round 2: forecast found 2 convertible stub targets: converting, no probe yet | sweep 1s convert 9s link 76s forecast 0.6s
+16:20:34 round 3: +0 analogs to convert | sweep 2s convert 3s link 77s probe 12s | exception c0000005 at 037bf003 __tls_end+2c35002 (tid 27328, main 27328)
+16:22:06 round 4: +0 analogs to convert | sweep 2s convert 0s link 78s probe 12s | exception c0000005 at 005ccd5a ?log@CodeProfiler@Profiling@RBX@@AAEX_NN@Z+a (tid 32840, main 35232)
+16:23:39 round 5: +0 analogs to convert | sweep 2s convert 0s link 80s probe 10s | exception c0000005 at 005cdfda ?log@CodeProfiler@Profiling@RBX@@AAEX_NN@Z+a (tid 36004, main 21600)
+16:23:39 nothing new to convert and the same crash: needs a fix (see auto/probe_last.txt)
+16:27:42 round 1: +66 analogs to convert | sweep 1s convert 33s link 92s probe 47s | NO CRASH
+16:27:42 File->New survived the probe
+16:54:38 round 1: +0 analogs to convert | sweep 2s convert 220s link 146s probe 11s | exception c0000005 at 00000000 __except_list+0 (tid 37192, main 37192)
+16:54:38 round 1: crash stack had 7 drafts/unconverted functions with exact analogs: converting
+17:21:50 round 1: +0 analogs to convert | sweep 2s convert 0s link 109s probe 11s | exception c0000005 at 00000000 __except_list+0 (tid 41172, main 41172)
+17:23:47 round 2: +0 analogs to convert | sweep 2s convert 0s link 104s probe 11s | exception c0000005 at 00000000 __except_list+0 (tid 13732, main 13732)
+17:23:47 nothing new to convert and the same crash: needs a fix (see auto/probe_last.txt)
+19:27:03 round 1 static (43s): identical 14673, different 307 (File->New-reachable 50; drafts 3), stubbed 185 | slots identical 38001, differ 9023 (stub 375) in 552 classes | fixable 121 | no automatic fix: 294 (File->New-reachable 78)
+19:27:03 round 1: forecast found 377 convertible stub targets: converting, no probe yet | sweep 2s convert 0s link 218s forecast 0.7s
+19:52:08 round 1 static (64s): identical 14552, different 188 (File->New-reachable 49; drafts 3), stubbed 172 | slots identical 44621, differ 1267 (stub 364) in 440 classes | fixable 95 | no automatic fix: 237 (File->New-reachable 58)
+19:52:09 round 1: forecast found 324 convertible stub targets: converting, no probe yet | sweep 2s convert 169s link 150s forecast 0.7s
+19:56:53 round 2 static (71s): identical 14487, different 201 (File->New-reachable 53; drafts 3), stubbed 171 | slots identical 44326, differ 1286 (stub 405) in 438 classes | fixable 8 | no automatic fix: 250 (File->New-reachable 61)
+19:56:53 round 2: forecast found 85 convertible stub targets: converting, no probe yet | sweep 2s convert 63s link 148s forecast 0.7s
+20:01:09 round 3 static (59s): identical 14998, different 218 (File->New-reachable 55; drafts 3), stubbed 170 | slots identical 46680, differ 1326 (stub 413) in 469 classes | fixable 14 | no automatic fix: 248 (File->New-reachable 56)
+20:01:09 round 3: forecast found 81 convertible stub targets: converting, no probe yet | sweep 2s convert 50s link 145s forecast 0.7s
+20:04:39 round 4 static (57s): identical 15006, different 217 (File->New-reachable 56; drafts 3), stubbed 170 | slots identical 46678, differ 1323 (stub 413) in 468 classes | fixable 2 | no automatic fix: 246 (File->New-reachable 56)
+20:04:39 round 4: forecast found 51 convertible stub targets: converting, no probe yet | sweep 2s convert 33s link 117s forecast 0.7s
+20:08:39 round 5 static (67s): identical 15004, different 219 (File->New-reachable 56; drafts 3), stubbed 170 | slots identical 46680, differ 1326 (stub 413) in 469 classes | fixable 1 | no automatic fix: 246 (File->New-reachable 55)
+20:08:39 round 5: forecast found 44 convertible stub targets: converting, no probe yet | sweep 2s convert 22s link 148s forecast 0.7s
+20:13:33 round 1 static (81s): identical 15004, different 219 (File->New-reachable 56; drafts 3), stubbed 170 | slots identical 46680, differ 1326 (stub 413) in 469 classes | fixable 0 | no automatic fix: 246 (File->New-reachable 55)
+20:13:38 round 1: +0 analogs to convert | sweep 1s convert 18s link 164s probe 87s | exception c00000fd at 00423619 ??2@YAPAXI@Z+9 (tid 32600, main 32600)
+20:18:51 round 1 static (70s): identical 15004, different 219 (File->New-reachable 56; drafts 3), stubbed 170 | slots identical 46680, differ 1326 (stub 413) in 469 classes | fixable 1 | no automatic fix: 246 (File->New-reachable 55)
+20:18:55 round 1: forecast found 1 convertible stub targets: converting, no probe yet | sweep 2s convert 25s link 179s forecast 0.7s
+20:23:04 round 2 static (67s): identical 15009, different 225 (File->New-reachable 57; drafts 3), stubbed 170 | slots identical 46680, differ 1326 (stub 413) in 469 classes | fixable 0 | no automatic fix: 229 (File->New-reachable 54)
+20:23:07 round 2: +0 analogs to convert | sweep 2s convert 18s link 161s probe 70s | exception c00000fd at 00423609 ??2@YAPAXI@Z+9 (tid 13556, main 13556)
+20:23:40 round 2 difftrace (33s): first-call trace: original 790 functions, ours 0; identical prefix 0 | 0 !! func_0044a320                                                  | - | 1 !! func_0044a3d0                                                  | - | 2 !! ??$doDeclare@$1?sRunService@RBX@@3PADA@Name@RBX@@CAABV01@XZ    | - | 3 !! ?declare@Name@RBX@@SAABV12@PBDH@Z                              | - | 4 !! ?moo2@@YAAAVmutex@boost@@XZ                                    | - | 5 !! ??0mutex@boost@@QAE@XZ                                
+20:23:40 round 2: LLM workers started in background on 20 no-analog functions (auto/llm_round.log)
+20:30:51 round 3 static (56s): identical 15118, different 222 (File->New-reachable 65; drafts 6), stubbed 161 | slots identical 46695, differ 1314 (stub 420) in 481 classes | fixable 6 | no automatic fix: 203 (File->New-reachable 54)
+20:30:51 round 3: forecast found 23 convertible stub targets: converting, no probe yet | sweep 2s convert 18s link 355s forecast 0.6s
+20:40:39 round 4 static (192s): identical 15126, different 219 (File->New-reachable 63; drafts 3), stubbed 164 | slots identical 46696, differ 1313 (stub 420) in 481 classes | fixable 1 | no automatic fix: 197 (File->New-reachable 49)
+20:40:41 round 4: forecast found 22 convertible stub targets: converting, no probe yet | sweep 1s convert 57s link 336s forecast 0.9s
+20:45:30 round 5 static (35s): identical 15124, different 222 (File->New-reachable 63; drafts 3), stubbed 161 | slots identical 46631, differ 1313 (stub 420) in 481 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+20:45:32 round 5: forecast found 27 convertible stub targets: converting, no probe yet | sweep 3s convert 24s link 226s forecast 0.7s
+20:49:20 round 6 static (62s): identical 15128, different 219 (File->New-reachable 63; drafts 3), stubbed 164 | slots identical 46637, differ 1311 (stub 420) in 481 classes | fixable 1 | no automatic fix: 197 (File->New-reachable 49)
+20:49:21 round 6: forecast found 28 convertible stub targets: converting, no probe yet | sweep 1s convert 13s link 152s forecast 0.8s
+20:52:12 round 7 static (49s): identical 15127, different 222 (File->New-reachable 63; drafts 3), stubbed 161 | slots identical 46696, differ 1313 (stub 420) in 481 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+20:52:14 round 7: forecast found 26 convertible stub targets: converting, no probe yet | sweep 1s convert 10s link 110s forecast 0.6s
+20:56:33 round 8 static (75s): identical 15131, different 219 (File->New-reachable 63; drafts 3), stubbed 164 | slots identical 46694, differ 1314 (stub 420) in 482 classes | fixable 1 | no automatic fix: 198 (File->New-reachable 49)
+20:56:35 round 8: forecast found 27 convertible stub targets: converting, no probe yet | sweep 2s convert 18s link 164s forecast 0.7s
+21:00:13 round 9 static (56s): identical 15128, different 221 (File->New-reachable 63; drafts 3), stubbed 161 | slots identical 46693, differ 1314 (stub 420) in 482 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+21:00:15 round 9: forecast found 25 convertible stub targets: converting, no probe yet | sweep 2s convert 18s link 142s forecast 0.6s
+21:04:01 round 10 static (66s): identical 15132, different 218 (File->New-reachable 63; drafts 3), stubbed 164 | slots identical 46694, differ 1314 (stub 420) in 482 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+21:04:03 round 10: forecast found 25 convertible stub targets: converting, no probe yet | sweep 1s convert 15s link 143s forecast 0.7s
+21:07:59 round 11 static (61s): identical 15128, different 221 (File->New-reachable 63; drafts 3), stubbed 161 | slots identical 46693, differ 1314 (stub 420) in 482 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+21:08:01 round 11: forecast found 25 convertible stub targets: converting, no probe yet | sweep 2s convert 16s link 156s forecast 0.7s
+21:12:55 round 12 static (65s): identical 15132, different 218 (File->New-reachable 63; drafts 3), stubbed 164 | slots identical 46694, differ 1314 (stub 420) in 482 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+21:12:56 round 12: forecast found 25 convertible stub targets: converting, no probe yet | sweep 2s convert 18s link 207s forecast 0.7s
+21:18:22 round 13 static (95s): identical 15128, different 221 (File->New-reachable 63; drafts 3), stubbed 161 | slots identical 46693, differ 1314 (stub 420) in 482 classes | fixable 0 | no automatic fix: 198 (File->New-reachable 49)
+21:18:25 round 13: forecast found 25 convertible stub targets: converting, no probe yet | sweep 1s convert 31s link 197s forecast 1.0s
+21:51:39 round 1 static (6s):  |  | fixable 19 | no automatic fix: 200 (File->New-reachable 50)
+21:51:42 round 1: forecast found 50 convertible stub targets: converting, no probe yet | sweep 22s convert 105s link 369s forecast 0.2s
+22:09:59 round 1 static (78s): identical 16082, different 241 (File->New-reachable 76; drafts 4), stubbed 132 | slots identical 47716, differ 1323 (stub 332) in 503 classes | fixable 93 | no automatic fix: 180 (File->New-reachable 66)
+22:10:03 round 1: forecast found 212 convertible stub targets: converting, no probe yet | sweep 23s convert 153s link 289s forecast 0.8s
+22:19:01 round 1 static (86s): identical 16378, different 272 (File->New-reachable 85; drafts 6), stubbed 136 | slots identical 47606, differ 1352 (stub 373) in 505 classes | fixable 22 | no automatic fix: 198 (File->New-reachable 64)
+22:19:06 round 1: forecast found 130 convertible stub targets: converting, no probe yet | sweep 2s convert 284s link 691s forecast 1.0s
+22:24:56 round 1 static (69s): identical 16779, different 272 (File->New-reachable 83; drafts 6), stubbed 138 | slots identical 48179, differ 1374 (stub 379) in 515 classes | fixable 2 | no automatic fix: 214 (File->New-reachable 63)
+22:25:00 round 1: crash frame ?InitInstance@CRobloxApp@@UAEHXZ has an exact analog: converting it (overrides native)
+22:25:00 round 1: crash frame ?render2d@TextDisplay@RBX@@UAEXPAVAdorn@2@@Z has an exact analog: converting it (overrides native)
+22:25:00 round 1: crash frame ?setLight@RenderDevice@G3D@@AAEXHPBVGLight@2@_N@Z has an exact analog: converting it (overrides native)
+22:25:00 round 1: crash frame ?OnClick@CXTPControlGallery@@MAEXHVCPoint@@@Z has an exact analog: converting it (overrides native)
+22:25:00 round 1: crash frame ?DoModal@CXTPDockingPaneWindowSelect@@AAEHXZ has an exact analog: converting it (overrides native)
+22:25:00 round 1: crash frame ?OnHookMessage@CXTPMenuBar@@MAEHPAUHWND__@@IAAIAAJ2@Z has an exact analog: converting it (overrides native)
+22:25:00 round 1: crash frame ??1ArchiveBinder@@QAE@XZ has an exact analog: converting it (overrides native)
+22:25:00 round 1: forecast found 138 convertible stub targets: converting, no probe yet | sweep 2s convert 24s link 176s forecast 0.8s
+22:30:33 round 2 static (68s): identical 16750, different 274 (File->New-reachable 83; drafts 6), stubbed 138 | slots identical 48136, differ 1371 (stub 379) in 514 classes | fixable 1 | no automatic fix: 207 (File->New-reachable 63)
+22:30:37 round 2: crash frame ?DrawArrowGlyph@@YAXPAVCDC@@VCRect@@HHH@Z has an exact analog: converting it (overrides native)
+22:30:37 round 2: crash frame ?NewNode@?$CList@UXTP_DOCKINGPANE_INFO@@AAU1@@@IAEPAUCNode@1@PAU21@0@Z has an exact analog: converting it (overrides native)
+22:30:37 round 2: crash frame ?showSettingsDialog@@YAXPAVCWnd@@@Z has an exact analog: converting it (overrides native)
+22:30:37 round 2: forecast found 110 convertible stub targets: converting, no probe yet | sweep 2s convert 79s link 184s forecast 0.7s
+22:34:46 round 3 static (62s): identical 15547, different 1286 (File->New-reachable 126; drafts 8), stubbed 138 | slots identical 47014, differ 2991 (stub 379) in 682 classes | fixable 0 | no automatic fix: 211 (File->New-reachable 63)
+22:35:28 round 3: crash frame ??0Marshaller@@QAE@K@Z has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?nativeRegisterNames3@@YAXXZ has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?realloc@?$Array@UJoystickInfo@_DirectInput@_internal@G3D@@@G3D@@AAEXH has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?EscapeSingleQuote@CAtlModule@ATL@@SAXPA_WIPB_W@Z has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?Move@CXTPDockingPaneContext@@MAEXVCPoint@@@Z has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?suppressSkybox@ViewG3D@ViewNew@RBX@@UAEXXZ has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?StyleSetBold@CScintillaCtrl@Scintilla@@QAEXHHH@Z has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?Startup@RakPeer@@UAE_NGHPAUSocketDescriptor@@I@Z has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?OnCaptButton@CXTCaption@@IAEXXZ has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?computeEdgeEdgePlane@GeoPair@RBX@@AAEXAAVPairParams@2@@Z has an exact analog: converting it (overrides native)
+22:35:28 round 3: crash frame ?GetIcon@CXTPImageManagerIcon@@QAEAAVCXTPImageManagerIconHandle@@W4XTP has an exact analog: converting it (overrides native)
+22:35:28 round 3: forecast found 747 convertible stub targets: converting, no probe yet | sweep 2s convert 26s link 158s forecast 0.7s
+22:41:58 round 1 static (59s): identical 15526, different 1286 (File->New-reachable 126; drafts 8), stubbed 137 | slots identical 46968, differ 2990 (stub 379) in 681 classes | fixable 0 | no automatic fix: 206 (File->New-reachable 63)
+22:42:40 round 1: crash frame ??$simpleModExp@$$BY03I@big@@YAXAAY03I000@Z has an exact analog: converting it (overrides native)
+22:42:40 round 1: crash frame ?getIntendedMovementVector@Humanoid@RBX@@AAE?AVVector3@G3D@@_N@Z has an exact analog: converting it (overrides native)
+22:42:40 round 1: crash frame ?Draw@CXTPImageManagerIcon@@QAEXPAVCDC@@VCPoint@@AAVCXTPImageManagerIc has an exact analog: converting it (overrides native)
+22:42:40 round 1: crash frame ?doDeclare@?$NativeToolName@VDropperTool@RBX@@@RBX@@SAABVName@2@XZ has an exact analog: converting it (overrides native)
+22:42:40 round 1: crash frame ?Draw@CXTPImageManagerIconHandle@@QAEXPAVCDC@@VCPoint@@VCSize@@H@Z has an exact analog: converting it (overrides native)
+22:42:40 round 1: forecast found 63 convertible stub targets: converting, no probe yet | sweep 2s convert 47s link 119s forecast 0.7s
+22:46:32 round 2 static (66s): identical 15546, different 1286 (File->New-reachable 126; drafts 8), stubbed 138 | slots identical 47014, differ 2991 (stub 379) in 682 classes | fixable 0 | no automatic fix: 211 (File->New-reachable 63)
+22:47:13 round 2: crash frame ?CreateGradientCircle@CXTPOffice2003Theme@XTPPaintThemes@@IAEXXZ has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?RefreshMetrics@CXTPWhidbeyTheme@XTPPaintThemes@@UAEXXZ has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ??0CXTPWhidbeyTheme@XTPPaintThemes@@QAE@XZ has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?SetTheme@CXTPPaintManager@@SAXW4XTPPaintTheme@@@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?OnCreate@CMainFrame@@QAEHPAUtagCREATESTRUCTA@@@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?readUInt32@BinaryInput@G3D@@QAEIXZ has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?LoadFrame@?$CXTPFrameWndBase@VCMDIFrameWnd@@@@UAEHIKPAVCWnd@@PAUCCrea has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?initializeFramework@CRobloxApp@@QAEH_N@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@_N@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?LockServer@CComClassFactory@ATL@@UAGJH@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?HasVisibleChilds@CXTPPropertyGridItem@@QBEHXZ has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?AutoCShow@CScintillaCtrl@Scintilla@@QAEXHPBDH@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?OnPushPinButton@CXTCaption@@IAEXXZ has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?computeEdgeEdge@GeoPair@RBX@@AAEXAAVPairParams@2@@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: crash frame ?SetIcons@CXTPImageManager@@QAEHIIW4XTPImageState@@@Z has an exact analog: converting it (overrides native)
+22:47:13 round 2: forecast found 99 convertible stub targets: converting, no probe yet | sweep 1s convert 44s link 119s forecast 0.7s
+22:50:34 round 3 static (62s): identical 15530, different 1285 (File->New-reachable 126; drafts 8), stubbed 137 | slots identical 47130, differ 2828 (stub 379) in 679 classes | fixable 0 | no automatic fix: 206 (File->New-reachable 63)
+22:51:16 round 3: crash frame ?resize@?$Array@UJoystickInfo@_DirectInput@_internal@G3D@@@G3D@@QAEXH_ has an exact analog: converting it (overrides native)
+22:51:16 round 3: crash frame ?OnLButtonDown@CXTPPropertyGridItemBool@@MAEHIVCPoint@@@Z has an exact analog: converting it (overrides native)
+22:51:16 round 3: crash frame ??$computeModularInverse@$$BY03I@big@@YAXAAY03I00@Z has an exact analog: converting it (overrides native)
+22:51:16 round 3: forecast found 59 convertible stub targets: converting, no probe yet | sweep 1s convert 48s link 87s forecast 0.7s
+22:59:19 round 4 static (63s): identical 15923, different 1284 (File->New-reachable 125; drafts 8), stubbed 142 | slots identical 47083, differ 2842 (stub 380) in 688 classes | fixable 1 | no automatic fix: 228 (File->New-reachable 61)
+23:00:05 round 4: crash frame ?createDataModel@DataModel@RBX@@SA?AV?$shared_ptr@VDataModel@RBX@@@boo has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?FinalConstruct@CWorkspace@@QAEJXZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?CreateInstance@?$CComObject@VCWorkspace@@@ATL@@SGJPAPAV12@@Z has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?initializeCommands@CRobloxDoc@@QAEXXZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?DeleteContents@CRobloxDoc@@UAEXXZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?OnNewDocument@CRobloxDoc@@UAEHXZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?realloc@System@G3D@@SAPAXPAXI@Z has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?Move@CXTPDockContext@@IAEXVCPoint@@@Z has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?RefreshMetrics@CColorSetOffice2003@CXTPTabPaintManager@@UAEXXZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ??1Level@Material@Render@RBX@@UAE@XZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?GetItemsRect@CXTPControlGallery@@QBE?AVCRect@@XZ has an exact analog: converting it (overrides native)
+23:00:05 round 4: crash frame ?RecalcFrameLayout@CXTPDockingPaneManager@@QAEXPAVCXTPDockingPaneBase@ has an exact analog: converting it (overrides native)
+23:00:05 round 4: forecast found 101 convertible stub targets: converting, no probe yet | sweep 1s convert 294s link 124s forecast 0.7s
+23:10:40 round 1 static (67s): identical 15941, different 1267 (File->New-reachable 119; drafts 8), stubbed 139 | slots identical 47132, differ 2794 (stub 339) in 684 classes | fixable 85 | no automatic fix: 205 (File->New-reachable 62)
+23:19:05 round 1 static (65s): identical 15925, different 1283 (File->New-reachable 124; drafts 8), stubbed 139 | slots identical 47058, differ 2842 (stub 381) in 688 classes | fixable 6 | no automatic fix: 227 (File->New-reachable 61)
+23:19:52 round 1: crash frame ?SetMultiStringValue@CRegKey@ATL@@QAEJPBD0@Z has an exact analog: converting it (overrides native)
+23:19:52 round 1: crash frame ?isSticky@CloneTool@RBX@@UBEPAVMouseCommand@2@XZ has an exact analog: converting it (overrides native)
+23:19:52 round 1: crash frame ?DrawLargeSelectCell@CXTColorHex@@IAEXPAVCDC@@@Z has an exact analog: converting it (overrides native)
+23:19:52 round 1: crash frame ?Popup@CXTPPopupBar@@UAEHPAVCXTPControlPopup@@H@Z has an exact analog: converting it (overrides native)
+23:19:52 round 1: crash frame ?OnClick@CXTPControlLabel@@UAEXHVCPoint@@@Z has an exact analog: converting it (overrides native)
+23:19:52 round 1: crash frame ?generateKeys@?$RSACrypt@$$BY07I@big@@QAEXXZ has an exact analog: converting it (overrides native)
+23:19:52 round 1: crash frame ?doDeclare@?$NativeToolName@VOscillateMotorTool@RBX@@@RBX@@SAABVName@2 has an exact analog: converting it (overrides native)
+23:19:52 round 1: forecast found 94 convertible stub targets: converting, no probe yet | sweep 2s convert 40s link 139s forecast 0.8s
+23:24:16 round 2 static (74s): identical 15903, different 1284 (File->New-reachable 127; drafts 8), stubbed 137 | slots identical 47012, differ 2841 (stub 381) in 687 classes | fixable 3 | no automatic fix: 217 (File->New-reachable 61)
+23:25:07 round 2: crash frame ?OnCreate@CRobloxView@@QAEHPAUtagCREATESTRUCTA@@@Z has an exact analog: converting it (overrides native)
+23:25:07 round 2: crash frame ?OnSizeParent@CXTPDockingPaneLayout@@AAEXPAVCWnd@@VCRect@@PAX@Z has an exact analog: converting it (overrides native)
+23:25:07 round 2: forecast found 71 convertible stub targets: converting, no probe yet | sweep 2s convert 57s link 131s forecast 0.8s
+23:29:38 round 3 static (69s): identical 15934, different 1282 (File->New-reachable 128; drafts 8), stubbed 141 | slots identical 47058, differ 2842 (stub 381) in 688 classes | fixable 0 | no automatic fix: 226 (File->New-reachable 61)
+23:30:26 round 3: crash frame ?resolveIDREF@ArchiveBinder@@QAE_NUIDREFBinding@1@@Z has an exact analog: converting it (overrides native)
+23:30:26 round 3: crash frame ?GetPrev@CXTPReportRows@@UAEPAVCXTPReportRow@@PAV2@H@Z has an exact analog: converting it (overrides native)
+23:30:26 round 3: crash frame ?OnMouseMove@CXTPPopupBar@@IAEXIVCPoint@@@Z has an exact analog: converting it (overrides native)
+23:30:26 round 3: crash frame ??$computeRinverse@$$BY03I@big@@YAXAAY03I0@Z has an exact analog: converting it (overrides native)
+23:30:26 round 3: crash frame ?getTextureId@SpecialShape@RBX@@QBE?BVTextureId@2@XZ has an exact analog: converting it (overrides native)
+23:30:26 round 3: crash frame ?onMouseHover@PartTool@RBX@@MAEXABVUIEvent@2@@Z has an exact analog: converting it (overrides native)
+23:30:26 round 3: forecast found 83 convertible stub targets: converting, no probe yet | sweep 2s convert 66s link 134s forecast 0.8s
+23:34:58 round 4 static (67s): identical 15904, different 1285 (File->New-reachable 128; drafts 8), stubbed 138 | slots identical 47012, differ 2841 (stub 381) in 687 classes | fixable 0 | no automatic fix: 217 (File->New-reachable 61)
+23:35:47 round 4: crash frame ??0JointStage@RBX@@QAE@PAVIStage@1@PAVWorld@1@@Z has an exact analog: converting it (overrides native)
+23:35:47 round 4: forecast found 63 convertible stub targets: converting, no probe yet | sweep 2s convert 71s link 131s forecast 0.8s
+23:39:40 round 5 static (68s): identical 15942, different 1282 (File->New-reachable 128; drafts 8), stubbed 137 | slots identical 47058, differ 2842 (stub 381) in 688 classes | fixable 0 | no automatic fix: 225 (File->New-reachable 61)
+23:40:33 round 5: crash frame ?renderBox@Sky@G3D@@ABEXPAVRenderDevice@2@@Z has an exact analog: converting it (overrides native)
+23:40:33 round 5: crash frame ?SetLuminance@CXTColorLum@@QAEXN@Z has an exact analog: converting it (overrides native)
+23:40:33 round 5: crash frame ?TrackResize@CXTPPopupBar@@AAEXXZ has an exact analog: converting it (overrides native)
+23:40:33 round 5: crash frame ?TrackSpinButton@CXTPControlEdit@@IAEXVCPoint@@@Z has an exact analog: converting it (overrides native)
+23:40:33 round 5: crash frame ?NormalizeDockingSize@CXTPDockingPaneTabbedContainer@@IAEXXZ has an exact analog: converting it (overrides native)
+23:40:34 round 5: crash frame ??0SpawnerService@RBX@@QAE@XZ has an exact analog: converting it (overrides native)
+23:40:34 round 5: forecast found 82 convertible stub targets: converting, no probe yet | sweep 2s convert 27s link 135s forecast 0.8s
+23:44:53 round 6 static (68s): identical 15909, different 1285 (File->New-reachable 128; drafts 8), stubbed 136 | slots identical 47012, differ 2841 (stub 381) in 687 classes | fixable 5 | no automatic fix: 216 (File->New-reachable 61)
+23:45:43 round 6: crash frame ?OnInitDialog@CXTColorPageCustom@@MAEHXZ has an exact analog: converting it (overrides native)
+23:45:43 round 6: crash frame ?OnTimer@CXTPPopupBar@@IAEXI@Z has an exact analog: converting it (overrides native)
+23:45:43 round 6: forecast found 73 convertible stub targets: converting, no probe yet | sweep 2s convert 57s link 131s forecast 0.7s
+23:49:50 round 7 static (69s): identical 16011, different 1278 (File->New-reachable 126; drafts 8), stubbed 137 | slots identical 47101, differ 2841 (stub 381) in 688 classes | fixable 2 | no automatic fix: 225 (File->New-reachable 61)
+23:50:41 round 7: crash frame ?PickTarget@CXTPCustomizeDropSource@@AAEXVCPoint@@@Z has an exact analog: converting it (overrides native)
+23:50:41 round 7: crash frame ?OnInplaceButtonDown@CXTPPropertyGridItem@@MAEXPAVCXTPPropertyGridInpl has an exact analog: converting it (overrides native)
+23:50:41 round 7: crash frame ?destroyShadowTextures@RbxSceneManager@Ogre@@MAEXXZ has an exact analog: converting it (overrides native)
+23:50:41 round 7: forecast found 78 convertible stub targets: converting, no probe yet | sweep 2s convert 38s link 137s forecast 0.8s
+23:55:16 round 8 static (67s): identical 15876, different 1266 (File->New-reachable 120; drafts 9), stubbed 136 | slots identical 47117, differ 2877 (stub 419) in 687 classes | fixable 88 | no automatic fix: 215 (File->New-reachable 62)
+23:56:03 round 8: crash frame ?HookWindow@CXTWndHook@@UAEHPAUHWND__@@@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?SetFlags@CXTPPropertyGridItem@@QAEXI@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?doDeclare@?$NativeToolName@VRocketTool@RBX@@@RBX@@SAABVName@2@XZ has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?GetStatistics@RakPeer@@UAEQAURakNetStatistics@@USystemAddress@@@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?OnSize@CXTCaption@@IAEXIHH@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?onServiceProvider@FlagStand@RBX@@UAEXPBVServiceProvider@2@0@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?OnLButtonDown@CXTPRibbonBar@@IAEXIVCPoint@@@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?SplitPacket@ReliabilityLayer@@AAEXPAUInternalPacket@@H@Z has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ?Cancel@CXTPReportInplaceList@@QAEXXZ has an exact analog: converting it (overrides native)
+23:56:03 round 8: crash frame ??1ThreadPrioritySetter@RBX@@QAE@XZ has an exact analog: converting it (overrides native)
+23:56:03 round 8: forecast found 203 convertible stub targets: converting, no probe yet | sweep 2s convert 35s link 170s forecast 0.7s
+23:56:03 cycle.py changed: reloading for the remaining 12 rounds
+00:01:10 round 1 static (67s): identical 15910, different 1261 (File->New-reachable 117; drafts 8), stubbed 137 | slots identical 47149, differ 2796 (stub 338) in 684 classes |  | no automatic fix: 218 (File->New-reachable 62)
+00:01:52 round 1: crash frame ?vertexPointer@VAR@G3D@@ABEXXZ has an exact analog: converting it (overrides native)
+00:01:52 round 1: crash frame ??0JointsService@RBX@@QAE@XZ has an exact analog: converting it (overrides native)
+00:01:52 round 1: crash frame ?OnDraw@CXTPDockingPaneContextStickerWnd@@QAEXPAVCDC@@@Z has an exact analog: converting it (overrides native)
+00:01:52 round 1: crash frame ?OnKeyDown@?$CXTMaskEditT@VCEdit@@@@IAEXIII@Z has an exact analog: converting it (overrides native)
+00:01:52 round 1: crash frame ?Create@CXTPReportInplaceButton@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@AAV has an exact analog: converting it (overrides native)
+00:01:52 round 1: crash frame ??YRakNetStatistics@@QAE?AU0@ABU0@@Z has an exact analog: converting it (overrides native)
+00:01:52 round 1: forecast found 82 convertible stub targets: converting, no probe yet | sweep 2s convert 106s link 131s forecast 0.7s
+00:07:05 round 2 static (101s): identical 15877, different 1266 (File->New-reachable 117; drafts 8), stubbed 136 | slots identical 47087, differ 2797 (stub 338) in 683 classes |  | no automatic fix: 209 (File->New-reachable 62)
+00:08:12 round 2: crash frame ?create@VARArea@G3D@@SA?AV?$ReferenceCountedPointer@VVARArea@G3D@@@2@I has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ??$doDeclare@$1?sDebrisService@RBX@@3PADA@Name@RBX@@CAABV01@XZ has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?isValueEqual@XmlNameValuePair@@QBE_NPBVName@RBX@@@Z has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?HasParent@CXTPPropertyGridItem@@QAEHPAV1@@Z has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?launch@RocketTool@RBX@@EAE?AVPV@2@ABVUIEvent@2@ABVCoordinateFrame@G3D has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?Create@CXTCaption@@UAEHPAVCWnd@@PBDKKABVCRect@@I@Z has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?computeBallPlane@GeoPair@RBX@@AAEXAAVPairParams@2@@Z has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?OnToolHitTest@CXTPRibbonBar@@MBEHVCPoint@@PAUtagTOOLINFOA@@@Z has an exact analog: converting it (overrides native)
+00:08:12 round 2: crash frame ?UserIDTOString@PacketLogger@@MAEPADE@Z has an exact analog: converting it (overrides native)
+00:08:12 round 2: forecast found 80 convertible stub targets: converting, no probe yet | sweep 1s convert 66s link 144s forecast 0.8s
+00:16:08 round 3 static (95s): identical 15565, different 1135 (File->New-reachable 85; drafts 10), stubbed 171 | slots identical 46611, differ 2801 (stub 381) in 654 classes |  | no automatic fix: 226 (File->New-reachable 62)
+00:16:17 round 3: crash frame ??0BrickMap@BrickColor@RBX@@AAE@XZ has an exact analog: converting it (overrides native)
+00:16:17 round 3: crash frame ?OnChar@CXTPReportInplaceList@@IAEXIII@Z has an exact analog: converting it (overrides native)
+00:16:17 round 3: crash frame ??$singleton@PBVPropertyDescriptor@Reflection@RBX@@@Type@Reflection@RB has an exact analog: converting it (overrides native)
+00:16:17 round 3: crash frame ??1Replicator@Network@RBX@@UAE@XZ has an exact analog: converting it (overrides native)
+00:16:17 round 3: forecast found 260 convertible stub targets: converting, no probe yet | sweep 1s convert 177s link 201s forecast 0.7s
+00:21:08 round 4 static (84s): identical 15546, different 1169 (File->New-reachable 87; drafts 10), stubbed 171 | slots identical 46563, differ 2806 (stub 381) in 657 classes |  | no automatic fix: 213 (File->New-reachable 63)
+00:21:17 round 4: crash frame ?OnRButtonDown@CXTPRibbonBar@@IAEXIVCPoint@@@Z has an exact analog: converting it (overrides native)
+00:21:17 round 4: crash frame ?Push@?$Queue@_J@DataStructures@@QAEXAB_J@Z has an exact analog: converting it (overrides native)
+00:21:17 round 4: crash frame ?CalcTrackDragRect@CXTPScrollBase@@IBEXPAUSCROLLBARTRACKINFO@1@@Z has an exact analog: converting it (overrides native)
+00:21:17 round 4: crash frame ?UpdateStickyFrame@CXTPDockingPaneContext@@IAEXAAVCRect@@PAVCWnd@@@Z has an exact analog: converting it (overrides native)
+00:21:17 round 4: forecast found 99 convertible stub targets: converting, no probe yet | sweep 2s convert 50s link 154s forecast 0.7s
+00:26:48 round 5 static (85s): identical 15615, different 1135 (File->New-reachable 85; drafts 10), stubbed 170 | slots identical 46597, differ 2803 (stub 381) in 656 classes |  | no automatic fix: 223 (File->New-reachable 62)
+00:26:59 round 5: crash frame ??0?$NonFactoryProduct@VInstance@RBX@@$0A@@RBX@@QAE@XZ has an exact analog: converting it (overrides native)
+00:26:59 round 5: crash frame ?Collapse@CXTPDockingPaneMiniWnd@@QAEXH@Z has an exact analog: converting it (overrides native)
+00:26:59 round 5: crash frame ?SetHotTrackingColumn@CXTPReportHeader@@IAEXPAVCXTPReportColumn@@@Z has an exact analog: converting it (overrides native)
+00:26:59 round 5: crash frame ?RunUpdateCycle@RakPeer@@MAE_NXZ has an exact analog: converting it (overrides native)
+00:26:59 round 5: crash frame ?FillMorePopupToolBarEntry@CXTPRibbonTheme@@UAEXPAVCDC@@PAVCXTPCommand has an exact analog: converting it (overrides native)
+00:26:59 round 5: crash frame ?OnInitDialog@CXTPImageEditorDlg@@MAEHXZ has an exact analog: converting it (overrides native)
+00:26:59 round 5: crash frame ?DrawPopupResizeGripper@CXTPOfficeTheme@XTPPaintThemes@@UAEXPAVCDC@@VC has an exact analog: converting it (overrides native)
+00:26:59 round 5: forecast found 323 convertible stub targets: converting, no probe yet | sweep 2s convert 49s link 195s forecast 0.7s
+00:37:21 round 6 static (71s): identical 15719, different 1263 (File->New-reachable 106; drafts 13), stubbed 170 | slots identical 46953, differ 2841 (stub 341) in 690 classes |  | no automatic fix: 219 (File->New-reachable 61)
+00:37:30 round 6: forecast found 66 convertible stub targets: converting, no probe yet | sweep 2s convert 384s link 163s forecast 0.8s
+00:40:55 round 7 static (64s): identical 15990, different 1224 (File->New-reachable 100; drafts 14), stubbed 168 | slots identical 47139, differ 2835 (stub 344) in 690 classes |  | no automatic fix: 227 (File->New-reachable 63)
+00:41:05 round 7: forecast found 78 convertible stub targets: converting, no probe yet | sweep 21s convert 23s link 97s forecast 0.8s
+00:44:17 round 8 static (68s): identical 15826, different 1261 (File->New-reachable 106; drafts 13), stubbed 169 | slots identical 46972, differ 2844 (stub 344) in 692 classes |  | no automatic fix: 224 (File->New-reachable 62)
+00:44:27 round 8: forecast found 59 convertible stub targets: converting, no probe yet | sweep 2s convert 28s link 93s forecast 0.7s
+00:47:26 round 9 static (64s): identical 15994, different 1224 (File->New-reachable 99; drafts 14), stubbed 167 | slots identical 47139, differ 2835 (stub 344) in 690 classes |  | no automatic fix: 227 (File->New-reachable 63)
+00:47:35 round 9: forecast found 72 convertible stub targets: converting, no probe yet | sweep 1s convert 22s link 91s forecast 0.7s
+00:51:21 round 10 static (77s): identical 15823, different 1255 (File->New-reachable 100; drafts 11), stubbed 169 | slots identical 46972, differ 2844 (stub 344) in 692 classes |  | no automatic fix: 221 (File->New-reachable 59)
+00:51:32 round 10: forecast found 59 convertible stub targets: converting, no probe yet | sweep 1s convert 21s link 125s forecast 1.1s
+00:54:47 round 11 static (67s): identical 15991, different 1218 (File->New-reachable 93; drafts 12), stubbed 167 | slots identical 47139, differ 2835 (stub 344) in 690 classes |  | no automatic fix: 219 (File->New-reachable 58)
+00:54:57 round 11: forecast found 82 convertible stub targets: converting, no probe yet | sweep 2s convert 23s link 103s forecast 0.7s
+00:58:23 round 12 static (62s): identical 15851, different 1239 (File->New-reachable 93; drafts 10), stubbed 169 | slots identical 46988, differ 2843 (stub 344) in 692 classes |  | no automatic fix: 216 (File->New-reachable 57)
+00:58:32 round 12: forecast found 75 convertible stub targets: converting, no probe yet | sweep 2s convert 49s link 93s forecast 0.7s

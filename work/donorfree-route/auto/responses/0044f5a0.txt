@@ -1,0 +1,108 @@
+
+============================== 21:10:32 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:40 api:claude-sonnet-5-5
+
+============================== 21:10:41 api:claude-opus-5-5
+
+============================== 21:13:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The classes are declared locally,
+// and the base destructor (??1CSaveToRobloxDialog@@UAE@XZ at 0x45fe20) is
+// declared but not defined here.
+// The target is the compiler-generated vector deleting destructor of
+// CPublishAsPlaceDialog. Its body is the inlined, empty ~CPublishAsPlaceDialog,
+// which calls the base destructor, followed by the optional operator delete.
+
+class CSaveToRobloxDialog
+{
+public:
+    CSaveToRobloxDialog();
+    virtual ~CSaveToRobloxDialog();
+};
+
+class CPublishAsPlaceDialog : public CSaveToRobloxDialog
+{
+public:
+    CPublishAsPlaceDialog() {}
+    virtual ~CPublishAsPlaceDialog() {}
+};
+
+// INFERRED: referencing the constructor forces the vtable, and with it the
+// deleting destructor, to be emitted in this translation unit.
+CPublishAsPlaceDialog* fn_force_emit_CPublishAsPlaceDialog()
+{
+    return new CPublishAsPlaceDialog();
+}
+```
+============================== 21:13:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// The base destructor (??1CSaveToRobloxDialog@@UAE@XZ at 0x45fe20) is declared
+// but not defined here.
+// The target is the compiler-generated vector deleting destructor of
+// CPublishAsPlaceDialog. Its body is the inlined, empty ~CPublishAsPlaceDialog,
+// which calls the base destructor, followed by the optional operator delete.
+
+class CSaveToRobloxDialog
+{
+public:
+    CSaveToRobloxDialog();
+    virtual ~CSaveToRobloxDialog();
+};
+
+class CPublishAsPlaceDialog : public CSaveToRobloxDialog
+{
+public:
+    CPublishAsPlaceDialog();
+    virtual ~CPublishAsPlaceDialog() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+CPublishAsPlaceDialog::CPublishAsPlaceDialog()
+{
+}
+```
+============================== 21:14:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <afxwin.h>
+
+// INFERRED: no class header was provided, so the classes are declared locally.
+// INFERRED: CSaveToRobloxDialog derives from the MFC CDialog (names and /D_AFXDLL suggest it).
+// Its constructor and destructor (??1CSaveToRobloxDialog@@UAE@XZ at 0x45fe20)
+// are declared but not defined here.
+// The target is the compiler-generated vector deleting destructor of
+// CPublishAsPlaceDialog: an inlined, empty ~CPublishAsPlaceDialog that calls
+// the base destructor, then the optional global operator delete.
+
+class CSaveToRobloxDialog : public CDialog
+{
+public:
+    CSaveToRobloxDialog();
+    virtual ~CSaveToRobloxDialog();
+};
+
+class CPublishAsPlaceDialog : public CSaveToRobloxDialog
+{
+public:
+    CPublishAsPlaceDialog();
+    virtual ~CPublishAsPlaceDialog() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+CPublishAsPlaceDialog::CPublishAsPlaceDialog()
+{
+}
+```

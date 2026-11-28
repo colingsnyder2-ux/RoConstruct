@@ -1,0 +1,345 @@
+
+============================== 21:10:33 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-opus-5-5
+
+============================== 21:13:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available for RBX::Stats::TypedMemItem. This target is a compiler-generated
+// adjustor thunk (sub ecx,16 ; jmp TypedMemItem's vector deleting destructor), so it cannot be written
+// directly in C++. Instead I model the class layout locally: a 16-byte primary base, then a second
+// polymorphic base at offset 16. Emitting the vtable makes the compiler generate
+// the `vector deleting destructor'{16}` thunk for the second base.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data)
+struct Item {
+    int a, b, c;
+    virtual ~Item() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16
+struct SecondaryBase {
+    virtual ~SecondaryBase() {}
+};
+
+struct TypedMemItem : public Item, public SecondaryBase {
+    int value;
+    TypedMemItem() : value(0) {}
+    virtual ~TypedMemItem() {}
+};
+
+} // namespace Stats
+} // namespace RBX
+
+// INFERRED: forces the vtable and its thunks to be emitted
+RBX::Stats::SecondaryBase* fn_make_typed_mem_item()
+{
+    return new RBX::Stats::TypedMemItem();
+}
+
+void fn_destroy_typed_mem_item(RBX::Stats::SecondaryBase* p)
+{
+    delete p;
+}
+```
+============================== 21:13:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available for RBX::Stats::TypedMemItem. This target is a compiler-generated
+// adjustor thunk (sub ecx,16 ; jmp TypedMemItem's vector deleting destructor), so it cannot be written
+// directly in C++. Instead the class layout is modelled locally: a 16-byte primary base, then a second
+// polymorphic base at offset 16. Defining the constructor out of line emits the vtable, and the
+// compiler then generates the `vector deleting destructor'{16}` thunk for the second base.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data)
+struct Item {
+    int a, b, c;
+    virtual ~Item() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16
+struct SecondaryBase {
+    virtual ~SecondaryBase() {}
+};
+
+struct TypedMemItem : public Item, public SecondaryBase {
+    int value;
+    TypedMemItem();
+    virtual ~TypedMemItem() {}
+};
+
+// INFERRED: out-of-line constructor forces the vtable (and its thunks) to be emitted
+TypedMemItem::TypedMemItem() : value(0) {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 21:13:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available for RBX::Stats::TypedMemItem. This target is a compiler-generated
+// adjustor thunk (sub ecx,16 ; jmp TypedMemItem's vector deleting destructor), so it cannot be written
+// directly in C++. Instead the class layout is modelled locally: a 16-byte primary base, then a second
+// polymorphic base at offset 16. Defining the constructor out of line emits the vtable, and the
+// compiler then generates the `vector deleting destructor'{16}` thunk for the second base.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data)
+struct Item {
+    int a, b, c;
+    virtual ~Item() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16
+struct SecondaryBase {
+    virtual ~SecondaryBase() {}
+};
+
+struct TypedMemItem : public Item, public SecondaryBase {
+    int value;
+    TypedMemItem();
+    virtual ~TypedMemItem() {}
+};
+
+// INFERRED: out-of-line constructor forces the vtable (and its thunks) to be emitted
+TypedMemItem::TypedMemItem() : value(0) {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 21:14:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available for RBX::Stats::TypedMemItem. This target is a compiler-generated
+// adjustor thunk (sub ecx,16 ; jmp TypedMemItem's vector deleting destructor), so it cannot be written
+// directly in C++. Instead the class layout is modelled locally: a 16-byte primary base, then a second
+// polymorphic base at offset 16. Defining the constructor out of line emits the vtable, and the
+// compiler then generates the `vector deleting destructor'{16}` thunk for the second base.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data)
+struct Item {
+    int a, b, c;
+    virtual ~Item() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16
+struct SecondaryBase {
+    virtual ~SecondaryBase() {}
+};
+
+struct TypedMemItem : public Item, public SecondaryBase {
+    int value;
+    TypedMemItem();
+    virtual ~TypedMemItem() {}
+};
+
+// INFERRED: out-of-line constructor forces the vtable (and its thunks) to be emitted
+TypedMemItem::TypedMemItem() : value(0) {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 21:14:18 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were available for RBX::Stats::TypedMemItem. The target is a compiler-generated
+// adjustor thunk (sub ecx,16 ; jmp TypedMemItem's vector deleting destructor), so it cannot be written
+// directly in C++. The class layout is modelled locally instead: a 16-byte primary base followed by a
+// second polymorphic base at offset 16. Defining the constructor out of line emits the vtable, and the
+// compiler then generates the `vector deleting destructor'{16}` thunk for the second base.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data)
+struct Item {
+    int a, b, c;
+    virtual ~Item() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16
+struct SecondaryBase {
+    virtual ~SecondaryBase() {}
+};
+
+struct TypedMemItem : public Item, public SecondaryBase {
+    int value;
+    TypedMemItem();
+    virtual ~TypedMemItem() {}
+};
+
+// INFERRED: out-of-line constructor forces the vtable (and its thunks) to be emitted
+TypedMemItem::TypedMemItem() : value(0) {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 21:47:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, and the target is a compiler-generated
+// adjustor thunk (this -= 16, then jump to the vector deleting destructor).
+// It cannot be written by hand, so this models the layout that makes MSVC emit it:
+// TypedMemItem has a primary base and a secondary polymorphic base at offset 16,
+// and overrides the secondary base's virtual destructor.
+// The class and base names are guesses.
+
+namespace RBX {
+namespace Stats {
+
+struct ItemBase {            // INFERRED: primary base, 16 bytes (vptr + 12 bytes)
+    virtual ~ItemBase() {}
+    int pad[3];
+};
+
+struct SecondaryBase {       // INFERRED: secondary polymorphic base at offset 16
+    virtual ~SecondaryBase() {}
+};
+
+class TypedMemItem : public ItemBase, public SecondaryBase {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+    int value;
+};
+
+// The constructor forces emission of the vftable, which in turn emits the
+// destructor thunks for the secondary base.
+TypedMemItem::TypedMemItem() : value(0) {}
+
+TypedMemItem::~TypedMemItem() {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 17:15:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. Target is the compiler-generated
+// adjustor thunk (this -= 16; jmp TypedMemItem::`vector deleting destructor')
+// for the secondary-base vtable slot. TypedMemItem is modelled locally with a
+// 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct TypedMemItemPrimaryBase {
+    virtual ~TypedMemItemPrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TypedMemItemSecondaryBase {
+    virtual ~TypedMemItemSecondaryBase() {}
+};
+
+class TypedMemItem : public TypedMemItemPrimaryBase, public TypedMemItemSecondaryBase {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+private:
+    int data;
+};
+
+TypedMemItem::TypedMemItem()
+    : data(0)
+{
+}
+
+TypedMemItem::~TypedMemItem()
+{
+}
+
+} // namespace Stats
+} // namespace RBX
+```
+
+============================== 17:15:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "stats/Stats.h"
+
+// INFERRED: I couldn't read stats/Stats.h or compile this. The target is the
+// compiler-generated adjustor{16} thunk (this -= 16; jmp TypedMemItem's
+// vector deleting destructor) for the secondary-base vtable slot. The real
+// TypedMemItem should emit it from its vtable once its destructor is defined
+// in this translation unit. This assumes the header declares
+// ~TypedMemItem() without an inline body.
+
+namespace RBX {
+namespace Stats {
+
+TypedMemItem::~TypedMemItem()
+{
+}
+
+} // namespace Stats
+} // namespace RBX
+```
+
+I haven't checked this draft. The search and shell tools were denied, so I couldn't open the header or compile. If `~TypedMemItem()` is already defined inline in the header, this will fail with a redefinition error. Drop the out-of-line definition in that case.
+
+============================== 17:16:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp TypedMemItem::`vector deleting destructor')
+// for the secondary-base vtable slot. TypedMemItem is modelled locally with a
+// 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct TypedMemItemPrimaryBase {
+    virtual ~TypedMemItemPrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TypedMemItemSecondaryBase {
+    virtual ~TypedMemItemSecondaryBase() {}
+};
+
+class TypedMemItem : public TypedMemItemPrimaryBase, public TypedMemItemSecondaryBase {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+private:
+    int data;
+};
+
+TypedMemItem::TypedMemItem()
+    : data(0)
+{
+}
+
+TypedMemItem::~TypedMemItem()
+{
+}
+
+} // namespace Stats
+} // namespace RBX
+```

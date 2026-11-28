@@ -1,0 +1,11 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The object pointer arrives in ECX; EDX passes through unchanged.
+extern "C" int __fastcall fn_0040e990(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_0040ee70(void* self, int unusedEdx)
+{
+    return fn_0040e990(static_cast<char*>(self) + 8, unusedEdx);
+}
+```

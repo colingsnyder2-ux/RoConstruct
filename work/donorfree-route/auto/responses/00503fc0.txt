@@ -1,0 +1,86 @@
+
+============================== 17:45:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so RenderScene is declared locally.
+// Its destructor (??1RenderScene@Render@RBX@@UAE@XZ at 0x503a60) is declared
+// but not defined here. The target is the compiler-generated vector deleting
+// destructor, which calls that destructor and then the optional global
+// operator delete.
+
+namespace RBX {
+namespace Render {
+
+class RenderScene
+{
+public:
+    RenderScene();
+    virtual ~RenderScene();
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+RenderScene::RenderScene()
+{
+}
+
+}
+}
+```
+
+============================== 17:45:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "RenderLib/RenderSceneNew2008.h"
+
+// INFERRED: the real RenderScene class comes from the header. The target is the
+// compiler-generated vector deleting destructor, which calls the (inlined or
+// external) ~RenderScene and then the optional global operator delete.
+// INFERRED: the header is assumed to declare a virtual destructor and a
+// constructor; defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+
+namespace RBX {
+namespace Render {
+
+RenderScene::RenderScene()
+{
+}
+
+}
+}
+```
+
+============================== 17:45:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: RenderSceneNew2008.h cannot be included because it pulls in
+// OgreMaterial.h, which is not available. RenderScene is therefore declared
+// minimally here, following the twin 0044f5a0.
+// INFERRED: ~RenderScene is the external function at 0x503a60. It is declared
+// but not defined here.
+// The target is the compiler-generated vector deleting destructor. It calls
+// ~RenderScene, then the global operator delete if bit 0 of the flags is set.
+
+namespace RBX {
+namespace Render {
+
+class RenderScene
+{
+public:
+    RenderScene();
+    virtual ~RenderScene();
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+RenderScene::RenderScene()
+{
+}
+
+}
+}
+```

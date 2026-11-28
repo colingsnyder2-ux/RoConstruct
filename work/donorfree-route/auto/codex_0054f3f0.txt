@@ -1,0 +1,10 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Byte-exact recovery remains blocked.
+// The supplied analog body is empty. The target uses an EH/security-cookie
+// frame, while the required flags disable /GS. Its calls to fn_0054c630,
+// fn_00541da0, fn_0054c640 and fn_00543630 use caller stack cleanup, contrary
+// to the required __fastcall declarations. fn_00543650 receives no stack
+// arguments at this call site, contrary to its required six-argument declaration.
+// A matching, ABI-correct definition cannot be established from this packet.
+```

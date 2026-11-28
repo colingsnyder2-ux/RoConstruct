@@ -1,0 +1,8 @@
+{
+  "source_sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+  "output_sha256": "dab78a26783376dd30d6c83a7437562a4233f2d33d97251c389d14f20587f0b7",
+  "site": "0x66d85a",
+  "trampoline": "0x455c10",
+  "basis": "original 0066d14a loads World+0x84; native dragger used +0x40",
+  "scope": "experimental; full World ABI and actual drag behavior unverified"
+}

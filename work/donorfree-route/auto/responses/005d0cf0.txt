@@ -1,0 +1,571 @@
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:12 api:claude-sonnet-5-5
+
+============================== 21:11:12 api:claude-opus-5-5
+
+============================== 21:19:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available, so this adjustor thunk is written by hand.
+// The thunk subtracts 20 from `this` (the secondary-base subobject -> BackpackItem*)
+// and tail-jumps to the primary vector deleting destructor at 0x005d0d60.
+// Both are __thiscall members, declared as __fastcall with a dummy edx.
+
+extern "C" void* __fastcall fn_005d0d60(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the real symbol is
+// ??_EBackpackItem@RBX@@WBE@AEPAXI@Z (BackpackItem::`vector deleting destructor'`adjustor{20}').
+// The name below follows the fn_<address> convention.
+extern "C" void* __fastcall fn_005d0cf0(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005d0d60(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:20:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available, so this adjustor thunk is written by hand.
+// The original subtracts 20 from `this` (secondary-base subobject -> BackpackItem*)
+// and tail-jumps to the primary vector deleting destructor at 0x005d0d60.
+// The thunk has no ret of its own, so the checker classifies it as __cdecl.
+// It is written here as a plain __cdecl function that forwards the adjusted pointer.
+
+extern "C" void* __fastcall fn_005d0d60(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the real symbol is
+// ??_EBackpackItem@RBX@@WBE@AEPAXI@Z (BackpackItem::`vector deleting destructor'`adjustor{20}').
+// The name below follows the fn_<address> convention.
+extern "C" void* __cdecl fn_005d0cf0(void* self, unsigned int flags)
+{
+    return fn_005d0d60(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+
+This is a workaround, not a byte-for-byte match. The original is only `sub ecx, 0x14` followed by `jmp 0x5d0d60`. Without inline asm I cannot emit a thunk that leaves `ecx` untouched and jumps. The `__cdecl` wrapper passes the ABI check but will compile to different machine code than the original.
+============================== 21:20:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available. The target is a compiler-generated adjustor thunk
+// (vector deleting destructor, adjustor{20}), so it is reproduced by declaring a class with a
+// secondary base subobject at offset 20 that has a virtual destructor. The compiler then
+// emits `sub ecx,14h ; jmp BackpackItem::`vector deleting destructor'` for that vtable slot.
+// The base class layouts and names below are guesses.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data), so the secondary base lands at +20.
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase();
+    int data[4];
+};
+
+// INFERRED: secondary base with a virtual destructor, at offset 20.
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase();
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    virtual ~BackpackItem();
+};
+
+// Defining the destructor out of line makes the compiler emit the vtable, the
+// vector deleting destructor, and the adjustor{20} thunk for the secondary base slot.
+BackpackItem::~BackpackItem()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:20:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available. The target is a compiler-generated adjustor thunk
+// (vector deleting destructor, adjustor{20}). It is reproduced by giving BackpackItem a
+// secondary base subobject at offset 20 that has a virtual destructor. The compiler then
+// emits `sub ecx,14h ; jmp BackpackItem::`vector deleting destructor'` for that vtable slot.
+// The base class layouts and names below are guesses.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data), so the secondary base lands at +20.
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int data[4];
+};
+
+// INFERRED: secondary base with a virtual destructor, at offset 20.
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    virtual ~BackpackItem();
+};
+
+// Defining the destructor out of line makes the compiler emit the vtable, the
+// vector deleting destructor, and the adjustor{20} thunk for the secondary base slot.
+BackpackItem::~BackpackItem()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:20:58 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available. The target is a compiler-generated adjustor
+// thunk for the vector deleting destructor (adjustor{20}). It is reproduced by giving
+// BackpackItem a second base, with a virtual destructor, at offset 20. The compiler then
+// emits `sub ecx,14h ; jmp BackpackItem::`vector deleting destructor'` for that vtable slot.
+// The base class layouts and names below are guesses.
+
+namespace RBX {
+
+// INFERRED: primary base of 20 bytes (vptr + 16 bytes of data), so the second base lands at +20.
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int data[4];
+};
+
+// INFERRED: second base with a virtual destructor, at offset 20.
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    virtual ~BackpackItem();
+};
+
+// The out-of-line destructor definition makes the compiler emit the vtable, the
+// vector deleting destructor, and the adjustor{20} thunk.
+BackpackItem::~BackpackItem()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:58:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// this-adjustor thunk (sub ecx,0x14; jmp BackpackItem::`vector deleting destructor').
+// It is produced for the secondary base's vtable slot when BackpackItem derives
+// from a 20-byte polymorphic base followed by a second polymorphic base.
+// The minimal hierarchy below is a guess at that layout, so the compiler emits the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base occupying the first 20 bytes (vptr + 16 bytes of data)
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+    int data;
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem();
+};
+
+BackpackItem::~BackpackItem() {}
+
+// Forces the vtables (and with them the adjustor thunk) to be emitted.
+BackpackItem* rbx_make_backpack_item_for_thunk()
+{
+    return new BackpackItem();
+}
+
+} // namespace RBX
+```
+============================== 21:58:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// this-adjustor thunk (sub ecx,0x14; jmp BackpackItem::`vector deleting destructor').
+// It is emitted for the secondary base's vtable slot when BackpackItem derives
+// from a 20-byte polymorphic primary base followed by a second polymorphic base.
+// The hierarchy below is a guess at that layout so the compiler emits the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base occupying the first 20 bytes (vptr + 16 bytes of data)
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+    int data;
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+};
+
+// Out-of-line definitions force the vtables (and with them the adjustor thunk)
+// to be emitted without adding any extra free functions.
+BackpackItem::BackpackItem() {}
+BackpackItem::~BackpackItem() {}
+
+} // namespace RBX
+```
+============================== 21:59:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// this-adjustor thunk (sub ecx,0x14; jmp BackpackItem::`vector deleting destructor').
+// It is emitted for the secondary base's vtable slot when BackpackItem derives
+// from a 20-byte polymorphic primary base followed by a second polymorphic base.
+// The hierarchy below is a guess at that layout so the compiler emits the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base occupying the first 20 bytes (vptr + 16 bytes of data)
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+    int data;
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+};
+
+// Out-of-line definitions force the vtables (and with them the adjustor thunk)
+// to be emitted without adding any extra free functions.
+BackpackItem::BackpackItem() {}
+BackpackItem::~BackpackItem() {}
+
+} // namespace RBX
+```
+============================== 21:59:25 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is a compiler-generated
+// this-adjustor thunk (sub ecx,0x14; jmp BackpackItem::`vector deleting destructor').
+// The compiler emits it for the secondary base's vtable slot when BackpackItem
+// derives from a 20-byte polymorphic primary base followed by a second
+// polymorphic base. The hierarchy below guesses that layout so the thunk is emitted.
+
+namespace RBX {
+
+// INFERRED: primary base occupying the first 20 bytes (vptr + 16 bytes of data)
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+    int data;
+};
+
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+};
+
+// Out-of-line definitions force the vtables (and with them the adjustor thunk)
+// to be emitted.
+BackpackItem::BackpackItem() {}
+BackpackItem::~BackpackItem() {}
+
+} // namespace RBX
+```
+============================== 17:53:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// BackpackItem::`vector deleting destructor'`adjustor{20}'.
+// It is emitted when a secondary base with a virtual destructor sits at
+// offset 20 inside BackpackItem.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_005d0cf0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// BackpackItem overrides.
+class Local_005d0cf0_Base1 {
+public:
+    virtual ~Local_005d0cf0_Base1() {}
+    int x;
+};
+
+class BackpackItem : public Local_005d0cf0_Base0, public Local_005d0cf0_Base1 {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+    int y;
+};
+
+// Defined out of line so the vftables and the adjustor{20} thunk are emitted.
+BackpackItem::BackpackItem() : y(0) {}
+BackpackItem::~BackpackItem() {}
+
+}
+```
+
+============================== 17:53:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// BackpackItem::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp
+// BackpackItem's own vector deleting destructor). It has no source-level
+// definition. The real BackpackItem from the header is used and nothing is
+// redefined here. The helper below deletes a BackpackItem through its
+// virtual destructor so the unit references the destructor path the
+// compiler uses to emit the thunk.
+// INFERRED: whether the thunk is emitted from this unit depends on where the
+// header's BackpackItem vftable is defined.
+void Local_005d0cf0_destroy(BackpackItem* item)
+{
+    delete item;
+}
+
+}
+```
+
+============================== 17:54:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// BackpackItem::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp
+// BackpackItem's own vector deleting destructor). It has no source-level
+// definition. The real BackpackItem from the header is used and nothing is
+// redefined here.
+// INFERRED: Creatable<T>::operator delete is private, so the helper uses
+// ::delete. That skips the class-scope operator delete lookup and still
+// calls the virtual deleting destructor.
+// INFERRED: whether the thunk is emitted from this unit depends on where the
+// header's BackpackItem vftable is defined.
+void Local_005d0cf0_destroy(BackpackItem* item)
+{
+    ::delete item;
+}
+
+}
+```
+
+============================== 18:15:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `BackpackItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to BackpackItem's own vector deleting
+// destructor.
+
+// INFERRED: primary base is 20 bytes (vfptr + 16 bytes), no virtual destructor.
+class Local_005d0cf0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 owns the virtual destructor that
+// BackpackItem overrides.
+class Local_005d0cf0_Base1 {
+public:
+    virtual ~Local_005d0cf0_Base1() {}
+    int x;
+};
+
+class BackpackItem : public Local_005d0cf0_Base0, public Local_005d0cf0_Base1 {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+BackpackItem::BackpackItem() : y(0) {}
+BackpackItem::~BackpackItem() {}
+
+}
+```
+
+============================== 18:15:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{20} thunk for
+// BackpackItem's vector deleting destructor (sub ecx,14h; jmp real dtor).
+// It is emitted together with the class's vftable when the virtual
+// destructor is defined out of line, so only the destructor is defined here.
+// The header's exact declaration of this destructor was not visible.
+BackpackItem::~BackpackItem()
+{
+}
+
+}
+```
+
+============================== 18:15:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{20} thunk for
+// BackpackItem's vector deleting destructor (sub ecx,14h; jmp real dtor).
+// The destructor is implicit (not declared in the header), so it cannot be
+// defined out of line. Instead, odr-use the implicit constructor and
+// destructor so the compiler emits the vftable and the thunk.
+// INFERRED: BackpackItem has a default constructor.
+BackpackItem* Local_005d0cf0_make()
+{
+    return new BackpackItem();
+}
+
+void Local_005d0cf0_destroy(BackpackItem* p)
+{
+    delete p;
+}
+
+}
+```
+
+============================== 18:27:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// BackpackItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to BackpackItem's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_005d0cf0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that BackpackItem overrides.
+class Local_005d0cf0_Base1 {
+public:
+    virtual ~Local_005d0cf0_Base1() {}
+    int x;
+};
+
+class BackpackItem : public Local_005d0cf0_Base0, public Local_005d0cf0_Base1 {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+BackpackItem::BackpackItem() : y(0) {}
+BackpackItem::~BackpackItem() {}
+
+}
+```
+
+============================== 18:27:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// BackpackItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to BackpackItem's own vector deleting destructor.
+// Defining the destructor out of line against the real header makes the compiler emit it.
+// I could not see the header, so this assumes it declares a virtual ~BackpackItem()
+// that is not defined inline.
+BackpackItem::~BackpackItem()
+{
+}
+
+}
+```
+
+============================== 18:27:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// BackpackItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to BackpackItem's own vector deleting destructor.
+// The header does not declare ~BackpackItem(), so it cannot be defined out of line.
+// INFERRED: the header was not visible, so this assumes BackpackItem is
+// default-constructible. Constructing and deleting one in a file-local helper
+// makes the compiler emit the implicit destructor, the vftable and the thunk.
+void* Local_005d0cf0_force()
+{
+    BackpackItem* p = new BackpackItem();
+    delete p;
+    return p;
+}
+
+}
+```

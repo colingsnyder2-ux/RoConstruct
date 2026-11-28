@@ -1,0 +1,544 @@
+
+============================== 17:52:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <intrin.h>
+
+// INFERRED: all types below are file-local stand-ins; the real RBX::Instance header is not used.
+struct Local_005ca240_RefCount
+{
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_005ca240_Shared
+{
+    T* object;
+    Local_005ca240_RefCount* count;
+
+    template<class U>
+    Local_005ca240_Shared(const Local_005ca240_Shared<U>& other)
+        : object(other.object), count(other.count)
+    {
+        if (count)
+            _InterlockedIncrement(&count->strong);
+    }
+
+    ~Local_005ca240_Shared()
+    {
+        if (count)
+            count->release();
+    }
+};
+
+struct Local_005ca240_Input
+{
+    char padding[0xc024];
+    union
+    {
+        char buffer[16];
+        char* pointer;
+    } name;
+    unsigned int length;
+    unsigned int capacity;
+
+    const char* c_str() const
+    {
+        if (capacity >= 16)
+            return name.pointer;
+        return name.buffer;
+    }
+};
+
+struct Local_005ca240_Item;
+
+struct Local_005ca240_Node
+{
+    virtual void unused();
+    virtual void setName(const std::string&);
+};
+
+struct Local_005ca240_Typed : Local_005ca240_Node {};
+
+extern "C" Local_005ca240_Shared<Local_005ca240_Typed> __cdecl fn_005ca1c0(Local_005ca240_Input* input);
+extern "C" void __fastcall fn_0055a8f0(Local_005ca240_Node* self, int unusedEdx, Local_005ca240_Item* parent);
+
+extern "C" Local_005ca240_Item* __fastcall fn_005ca240(Local_005ca240_Item* self, int unusedEdx, Local_005ca240_Input* input)
+{
+    Local_005ca240_Shared<Local_005ca240_Node> result(fn_005ca1c0(input));
+    {
+        std::string name(input->c_str());
+        result.object->setName(name);
+    }
+    fn_0055a8f0(result.object, 0, self);
+    return reinterpret_cast<Local_005ca240_Item*>(result.object);
+}
+```
+
+============================== 17:52:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <intrin.h>
+
+// INFERRED: all types below are file-local stand-ins; the real RBX::Instance header is not used.
+struct Local_005ca240_RefCount
+{
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_005ca240_Shared
+{
+    T* object;
+    Local_005ca240_RefCount* count;
+
+    Local_005ca240_Shared() {}
+
+    template<class U>
+    Local_005ca240_Shared(const Local_005ca240_Shared<U>& other)
+        : object(other.object), count(other.count)
+    {
+        if (count)
+            _InterlockedIncrement(&count->strong);
+    }
+
+    ~Local_005ca240_Shared()
+    {
+        if (count)
+            count->release();
+    }
+};
+
+struct Local_005ca240_Input
+{
+    char padding[0xc024];
+    union
+    {
+        char buffer[16];
+        char* pointer;
+    } name;
+    unsigned int length;
+    unsigned int capacity;
+
+    const char* c_str() const
+    {
+        if (capacity >= 16)
+            return name.pointer;
+        return name.buffer;
+    }
+};
+
+struct Local_005ca240_Item;
+
+struct Local_005ca240_Node
+{
+    virtual void unused();
+    virtual void setName(const std::string&);
+};
+
+struct Local_005ca240_Typed : Local_005ca240_Node {};
+
+// INFERRED: cdecl, (out shared ptr, input), returns the out pointer.
+extern "C" Local_005ca240_Shared<Local_005ca240_Typed>* __cdecl fn_005ca1c0(Local_005ca240_Shared<Local_005ca240_Typed>* out, Local_005ca240_Input* input);
+extern "C" void __fastcall fn_0055a8f0(Local_005ca240_Node* self, int unusedEdx, Local_005ca240_Item* parent);
+
+static inline Local_005ca240_Shared<Local_005ca240_Typed> Local_005ca240_create(Local_005ca240_Input* input)
+{
+    Local_005ca240_Shared<Local_005ca240_Typed> r;
+    fn_005ca1c0(&r, input);
+    return r;
+}
+
+extern "C" Local_005ca240_Item* __fastcall fn_005ca240(Local_005ca240_Item* self, int unusedEdx, Local_005ca240_Input* input)
+{
+    Local_005ca240_Shared<Local_005ca240_Node> result(Local_005ca240_create(input));
+    {
+        std::string name(input->c_str());
+        result.object->setName(name);
+    }
+    fn_0055a8f0(result.object, 0, self);
+    return reinterpret_cast<Local_005ca240_Item*>(result.object);
+}
+```
+
+============================== 18:14:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
+#pragma intrinsic(_InterlockedExchangeAdd)
+extern "C" long __cdecl _InterlockedIncrement(volatile long*);
+#pragma intrinsic(_InterlockedIncrement)
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: string ctor/dtor are imported MSVCP90 functions
+extern void (__thiscall *stringConstruct)(void*, const char*);
+extern void (__thiscall *stringDestroy)(void*);
+
+namespace Local_005ca240
+{
+    class LString
+    {
+        char allocatorStorage;
+        union
+        {
+            char buffer[16];
+            char* pointer;
+        } storage;
+        unsigned int length;
+        unsigned int capacity;
+
+    public:
+        LString(const char* text) { stringConstruct(this, text); }
+        ~LString() { stringDestroy(this); }
+    };
+
+    struct RefCount
+    {
+        virtual void unused();
+        virtual void dispose();
+        virtual void destroy();
+
+        volatile long strong;
+        volatile long weak;
+
+        void release()
+        {
+            if (_InterlockedDecrement(&strong) == 0)
+            {
+                dispose();
+                if (_InterlockedDecrement(&weak) == 0)
+                    destroy();
+            }
+        }
+    };
+
+    template<class T>
+    struct Shared
+    {
+        T* object;
+        RefCount* count;
+
+        Shared(const Shared<T>& other)
+            : object(other.object), count(other.count)
+        {
+            if (count)
+                _InterlockedIncrement(&count->strong);
+        }
+        ~Shared()
+        {
+            if (count)
+                count->release();
+        }
+    };
+
+    struct Input
+    {
+        char padding[0xc024];
+        union
+        {
+            char buffer[16];
+            char* pointer;
+        } name;
+        unsigned int length;
+        unsigned int capacity;
+
+        const char* c_str() const
+        {
+            if (capacity >= 16)
+                return name.pointer;
+            return name.buffer;
+        }
+    };
+
+    struct Item;
+
+    struct Node
+    {
+        virtual void unused();
+        virtual void setName(const LString&);
+    };
+
+    struct Item {};
+}
+
+extern "C" int fn_005ca1c0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+extern "C" void __fastcall fn_0055a8f0(Local_005ca240::Node* self, int unusedEdx, Local_005ca240::Item* parent);
+
+extern "C" Local_005ca240::Node* __fastcall fn_005ca240(Local_005ca240::Item* self, int unusedEdx, Local_005ca240::Input* input)
+{
+    using namespace Local_005ca240;
+    typedef Shared<Node> NodeRef;
+    NodeRef* tmp;
+    NodeRef result(*reinterpret_cast<NodeRef*>(fn_005ca1c0(0, (int)input, 0, 0, 0, 0, 0, 0)));
+    (void)tmp;
+    {
+        LString name(input->c_str());
+        result.object->setName(name);
+    }
+    fn_0055a8f0(result.object, 0, self);
+    return result.object;
+}
+```
+
+============================== 18:15:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
+#pragma intrinsic(_InterlockedExchangeAdd)
+extern "C" long __cdecl _InterlockedIncrement(volatile long*);
+#pragma intrinsic(_InterlockedIncrement)
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: string ctor/dtor are imported MSVCP90 functions
+extern void (__thiscall *stringConstruct)(void*, const char*);
+extern void (__thiscall *stringDestroy)(void*);
+
+struct Local_005ca240_String
+{
+    char allocatorStorage;
+    union
+    {
+        char buffer[16];
+        char* pointer;
+    } storage;
+    unsigned int length;
+    unsigned int capacity;
+
+    Local_005ca240_String(const char* text) { stringConstruct(this, text); }
+    ~Local_005ca240_String() { stringDestroy(this); }
+};
+
+struct Local_005ca240_RefCount
+{
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_005ca240_Shared
+{
+    T* object;
+    Local_005ca240_RefCount* count;
+
+    Local_005ca240_Shared(const Local_005ca240_Shared<T>& other)
+        : object(other.object), count(other.count)
+    {
+        if (count)
+            _InterlockedIncrement(&count->strong);
+    }
+    ~Local_005ca240_Shared()
+    {
+        if (count)
+            count->release();
+    }
+};
+
+struct Local_005ca240_Input
+{
+    char padding[0xc024];
+    union
+    {
+        char buffer[16];
+        char* pointer;
+    } name;
+    unsigned int length;
+    unsigned int capacity;
+
+    const char* c_str() const
+    {
+        if (capacity >= 16)
+            return name.pointer;
+        return name.buffer;
+    }
+};
+
+struct Local_005ca240_Owner {};
+
+struct Local_005ca240_Obj
+{
+    virtual void unused();
+    virtual void setName(const Local_005ca240_String&);
+};
+
+// INFERRED: callee returns a shared pointer through a hidden return slot (cdecl)
+extern "C" Local_005ca240_Shared<Local_005ca240_Obj> __cdecl fn_005ca1c0(Local_005ca240_Input* input);
+extern "C" void __fastcall fn_0055a8f0(Local_005ca240_Obj* self, int unusedEdx, Local_005ca240_Owner* parent);
+
+extern "C" Local_005ca240_Obj* __fastcall fn_005ca240(Local_005ca240_Owner* self, int unusedEdx, Local_005ca240_Input* input)
+{
+    Local_005ca240_Shared<Local_005ca240_Obj> result(fn_005ca1c0(input));
+    {
+        Local_005ca240_String name(input->c_str());
+        result.object->setName(name);
+    }
+    fn_0055a8f0(result.object, 0, self);
+    return result.object;
+}
+```
+
+============================== 18:15:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
+#pragma intrinsic(_InterlockedExchangeAdd)
+extern "C" long __cdecl _InterlockedIncrement(volatile long*);
+#pragma intrinsic(_InterlockedIncrement)
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: string ctor/dtor are imported MSVCP90 functions
+extern void (__thiscall *stringConstruct)(void*, const char*);
+extern void (__thiscall *stringDestroy)(void*);
+
+struct Local_005ca240_String
+{
+    char allocatorStorage;
+    union
+    {
+        char buffer[16];
+        char* pointer;
+    } storage;
+    unsigned int length;
+    unsigned int capacity;
+
+    Local_005ca240_String(const char* text) { stringConstruct(this, text); }
+    ~Local_005ca240_String() { stringDestroy(this); }
+};
+
+struct Local_005ca240_RefCount
+{
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+struct Local_005ca240_Obj
+{
+    virtual void unused();
+    virtual void setName(const Local_005ca240_String&);
+};
+
+// INFERRED: raw shared-pointer slot filled by callee through hidden return pointer
+struct Local_005ca240_Raw
+{
+    Local_005ca240_Obj* object;
+    Local_005ca240_RefCount* count;
+};
+
+struct Local_005ca240_Shared
+{
+    Local_005ca240_Obj* object;
+    Local_005ca240_RefCount* count;
+
+    Local_005ca240_Shared(const Local_005ca240_Raw& other)
+        : object(other.object), count(other.count)
+    {
+        if (count)
+            _InterlockedIncrement(&count->strong);
+    }
+    ~Local_005ca240_Shared()
+    {
+        if (count)
+            count->release();
+    }
+};
+
+struct Local_005ca240_Input
+{
+    char padding[0xc024];
+    union
+    {
+        char buffer[16];
+        char* pointer;
+    } name;
+    unsigned int length;
+    unsigned int capacity;
+
+    const char* c_str() const
+    {
+        if (capacity >= 16)
+            return name.pointer;
+        return name.buffer;
+    }
+};
+
+struct Local_005ca240_Owner {};
+
+extern "C" Local_005ca240_Raw* __cdecl fn_005ca1c0(Local_005ca240_Raw* out, Local_005ca240_Input* input);
+extern "C" void __fastcall fn_0055a8f0(Local_005ca240_Obj* self, int unusedEdx, Local_005ca240_Owner* parent);
+
+extern "C" Local_005ca240_Obj* __fastcall fn_005ca240(Local_005ca240_Owner* self, int unusedEdx, Local_005ca240_Input* input)
+{
+    Local_005ca240_Raw tmp;
+    Local_005ca240_Shared result(*fn_005ca1c0(&tmp, input));
+    if (tmp.count)
+        tmp.count->release();
+    {
+        Local_005ca240_String name(input->c_str());
+        result.object->setName(name);
+    }
+    fn_0055a8f0(result.object, 0, self);
+    return result.object;
+}
+```

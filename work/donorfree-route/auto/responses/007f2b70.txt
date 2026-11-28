@@ -1,0 +1,172 @@
+
+============================== 16:49:33 api:claude-sonnet-5-5
+This is a static initializer for a global `SignalDesc<RunService, void(float)>` named "DescendantRemoving" with the argument name "descendant". I'm assuming the registered `_atexit` callee at 0x7fcac0 is the destructor stub, so I declare it as an `extern "C"` function and pass its address to `atexit`. The constructor call has the global in ecx and pushes the two string arguments, so it's a `__thiscall` member taking `(const char*, const char*)`. I haven't compiled this against the headers.
+
+The headers weren't shown, so I declare a local struct that mimics the `SignalDesc` layout instead of including them. I assume the constructor is out-of-line, and I declare the mangled class name by naming the struct inside nested namespaces. To keep the call order and the constructor reference, I use a plain `extern "C"` `__fastcall` helper for the constructor, per the convention in the task.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" {
+    struct SignalDescStorage;
+    void __fastcall fn_00559b10(SignalDescStorage* self, int unusedEdx, const char* name, const char* arg);
+    void fn_007fcac0(void);
+}
+
+struct SignalDescStorage { char data[64]; };
+extern SignalDescStorage g_00973ca0;
+
+extern "C" void fn_007f2b70(void)
+{
+    fn_00559b10(&g_00973ca0, 0, "DescendantRemoving", "descendant");
+    atexit(fn_007fcac0);
+}
+```
+
+Since `atexit` needs a declaration, here is the version with it included:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+struct SignalDescStorage { char data[64]; };
+// INFERRED: global object at 0x973ca0, size unknown
+extern SignalDescStorage g_00973ca0;
+
+extern "C" {
+    void __fastcall fn_00559b10(SignalDescStorage* self, int unusedEdx, const char* name, const char* arg);
+    void fn_007fcac0(void);
+}
+
+extern "C" void fn_007f2b70(void)
+{
+    fn_00559b10(&g_00973ca0, 0, "DescendantRemoving", "descendant");
+    atexit(fn_007fcac0);
+}
+```
+============================== 16:49:47 api:claude-sonnet-5-5
+The original has no `xor edx, edx`, so edx is not set. Passing a literal 0 as the dummy int makes the compiler emit that xor. The fix is to call a real thiscall member function, so no dummy edx argument exists at all.
+
+The analog uses a struct with a member function `first(void*, void*)`. I'll use a class with a thiscall member and map it to the symbol name via a C-linkage `__fastcall` declaration. The constraint is to use fn_ naming for unknown callees, but the callee is named: `??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z`. I can define it as a member constructor of a template in a namespace, but the headers aren't shown. A local struct with a member function declared via `__asm` name is not allowed. The simplest approach that avoids the xor is a `__fastcall` call without a second argument, which leaves edx as garbage and so emits no xor. A declaration like `void __fastcall fn(SignalDescStorage*)` with extern "C" would then be called with ecx only. The caller still pushes two stack args, and the callee pops them (ret 8), so the extra args must be declared as parameters. With `__fastcall`, the third and later parameters go on the stack, and a second register parameter would be needed otherwise. Declaring `(self, const char* a, const char* b)` would put `a` in edx, which is wrong. Instead I'll declare `(self, int edx, ...)` and pass an uninitialized value, which avoids the xor.
+
+I'll use an uninitialized local for edx. That might emit nothing or odd code, but at /O2 an undefined read typically generates no instruction.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <stdlib.h>
+
+struct SignalDescStorage { char data[64]; };
+
+extern "C" {
+    void __fastcall fn_00559b10(SignalDescStorage* self, int unusedEdx, const char* name, const char* arg);
+    void fn_007fcac0(void);
+}
+
+extern SignalDescStorage g_00973ca0;
+
+extern "C" void fn_007f2b70(void)
+{
+    int unusedEdx;
+    // INFERRED: edx is left undefined by the original (no xor emitted)
+    fn_00559b10(&g_00973ca0, unusedEdx, "DescendantRemoving", "descendant");
+    atexit(fn_007fcac0);
+}
+```
+============================== 16:50:00 api:claude-sonnet-5-5
+The analog uses a member function called on an object, so the call is thiscall with ecx = object and the two string arguments pushed. I'll follow it: a struct with a member `first(const char*, const char*)` that takes the name first, then the descendant string. The target passes `atexit` a function pointer (0x7fcac0) and then pops it with `pop ecx`. The analog calls `tail` directly instead of `atexit`.
+
+The `pop ecx` in the original after `call atexit` suggests a single-argument cdecl call. My previous draft instead declared the callee as `__fastcall` with an extra int argument, which produced the stray `push ecx`, so the thiscall form has to come from a member function. The `add esp, 8` in my draft came from the `atexit` declaration in stdlib.h, which pulled in extra argument handling. Declaring `atexit` as `extern "C" int atexit(void (__cdecl*)(void))` myself with a function pointer should give `push; call; pop ecx`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct SignalDescStorage {
+    char data[64];
+    void first(const char* name, const char* arg);
+};
+
+extern "C" {
+    int __cdecl atexit(void (__cdecl *)(void));
+    void __cdecl fn_007fcac0(void);
+}
+
+extern SignalDescStorage g_00973ca0;
+
+// INFERRED: SignalDesc constructor is a __thiscall member taking (name, descriptor)
+extern "C" void fn_007f2b70(void)
+{
+    g_00973ca0.first("DescendantRemoving", "descendant");
+    atexit(fn_007fcac0);
+}
+```
+============================== 16:50:52 api:claude-sonnet-5-5
+This is a static initializer for a `SignalDesc` global in `RunService`. The disassembly pushes the strings `'descendant'` and then `'DescendantRemoving'`, so the constructor is called with name first and arg-name second. Then `_atexit` registers a destructor stub at 0x7fcac0. I take the object to be a global at 0x973ca0 and the constructor to be a `__thiscall` taking `(const char*, const char*)`.
+
+I can't verify the headers, so I declare everything locally and avoid including them. The constructor is the named callee, `Reflection::SignalDesc<RunService, void(float)>::SignalDesc(const char*, const char*)`. I define a local template that matches the mangled name `?0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z`. The template parameter is a function type, `void(float)` (`$$A6AXM@Z`). I write the template with a constructor declared but not defined, so it links to the external symbol. The instance is a global defined with the real address 0x973ca0, which I can't force from source. Following the "extern g_" convention, I declare the global with the C-linkage name `g_00973ca0` and the static-init function with the `fn_007f2b70` name.
+
+The destructor stub at 0x7fcac0 is passed to `atexit`. I declare it as `extern "C" void fn_007fcac0()` and call `atexit(fn_007fcac0)`. The `atexit` push order is the stub address pushed after the constructor call, which matches.
+
+For the object, I use `extern` with the template type, and the constructor is invoked on it explicitly. A real placement call would need a header with `new`, so I use a local placement-new declaration instead: `inline void* operator new(size_t, void* p)`. That adds complexity, so instead I make the constructor call directly by declaring the template's constructor as a normal member and calling it through a `__fastcall` shim. The simplest approach is a `__fastcall` extern with the mangled-like C name. That breaks the real name, but the instructions allow `fn_` externs for unknown callees; this one is named, so I keep the real class form and use placement new on the extern object.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <new>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+// INFERRED: minimal local declaration matching the mangled constructor name
+template<class C, class Sig>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* argName);
+    char storage[1];
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantRemovingDesc;
+
+// INFERRED: global object at 0x973ca0
+extern DescendantRemovingDesc g_00973ca0;
+
+extern "C" void fn_007fcac0();
+
+extern "C" void fn_007f2b70()
+{
+    new (&g_00973ca0) DescendantRemovingDesc("DescendantRemoving", "descendant");
+    atexit(fn_007fcac0);
+}
+```
+============================== 16:51:08 api:claude-sonnet-5-5
+The previous draft's placement `new` produced an EH frame because the constructor is not `nothrow`. The target needs no EH frame, so the code should call the constructor on a global object directly, which is the static-initializer pattern. The analog does this with a member call on an extern object and no EH.
+
+I used a plain static global definition, which would emit its own initializer and atexit. Instead I keep the member call form from the analog. I declare a struct with a constructor and call it explicitly through a function, but a constructor cannot be called directly. So I declare the constructor as an ordinary member function named `init` with the `__thiscall` convention. The mangled name is then wrong, but I can't link by mangled name anyway. I use `extern "C" __fastcall` on the constructor symbol instead, since the rules say to declare helpers that way.
+
+The target pushes `'DescendantRemoving'` (0x82da14) first, then `'descendant'` (0x82d9c0), which is the reverse of the declared order. Pushes happen right to left, so the first-pushed argument is the last parameter. The call is therefore `ctor(self, "descendant", "DescendantRemoving")`, and the string at 0x82da14 is the second parameter. The analog declares `first(void*, void*)` with args `(0x82da14, 0x82d9c0)` and gets the same push order, so I match that: the first argument is 0x82da14 and the second is 0x82d9c0.
+
+The diff shows the original pushes 0, 0 (masked addresses) and sets `ecx` to 0 (the global's address, masked). Using `extern` pointers for the strings yields relocations, which is fine. I use `__fastcall` with `self` in `ecx` and a dummy `edx`. That would not push the two arguments, though, so I use a real member function on a struct instead, as the analog does. A struct member function is `__thiscall` by default under MSVC, and its callee pops the stack arguments. That matches the original, which has no cleanup after the call.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
+struct DescDummy {
+    void ctor(const char* name, const char* argName);
+};
+
+// INFERRED: global object at 0x973ca0
+extern DescDummy g_00973ca0;
+
+extern "C" void fn_007fcac0();
+
+extern "C" void fn_007f2b70()
+{
+    g_00973ca0.ctor("DescendantRemoving", "descendant");
+    atexit((int (__cdecl*)(void))0 == 0 ? (void(__cdecl*)(void))fn_007fcac0 : 0);
+}
+```

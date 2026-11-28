@@ -1,0 +1,243 @@
+{
+ "inputs": {
+  "rebuilt": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\rebuilt.exe",
+   "sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+   "bytes": 15268352
+  },
+  "original": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\original.exe",
+   "sha256": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+   "bytes": 6785536
+  },
+  "map": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\qt.map",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\map.map",
+   "sha256": "69aca4693a6a7f05039db909c68986f6df49e6cbc1e36c988cbf3c5710420cd1",
+   "bytes": 36618325
+  },
+  "registry": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\identity-registry.json",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\registry.json",
+   "sha256": "6b6db1362e9d7105425476c8e0714bbb24c2599acc4ba156e78856ff38c0f0a4",
+   "bytes": 25783870
+  },
+  "rename": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\renamed\\rename.json",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\rename.json",
+   "sha256": "108367fdfeefc26116827d2353828d8d173b1391c7c7590d7a3ffa39487c505a",
+   "bytes": 30056919
+  },
+  "functions": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\native-client\\layout\\function-files.json",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\functions.json",
+   "sha256": "344df15a93e64de70a78951aadf616ab9f5bf68474b931815d931276aee9f9f9",
+   "bytes": 16713144
+  },
+  "analysis": {
+   "source": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\functions.jsonl",
+   "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\analysis.jsonl",
+   "sha256": "4624039658d03ec46bd93ac88eacb67fa0e8cd670cb147cff7377b0068c62bba",
+   "bytes": 50879342
+  }
+ },
+ "counts": {
+  "code": {
+   "functions": 16,
+   "bytes": 577,
+   "paired": 14,
+   "paired_bytes": 558,
+   "masked_equal": 14,
+   "masked_equal_bytes": 558,
+   "unmapped": 1,
+   "unmapped_bytes": 5,
+   "raw_equal": 1,
+   "raw_equal_bytes": 15,
+   "stub_or_import": 1,
+   "stub_or_import_bytes": 14
+  },
+  "gen": {
+   "functions": 1,
+   "bytes": 11,
+   "paired": 1,
+   "paired_bytes": 11,
+   "masked_equal": 1,
+   "masked_equal_bytes": 11
+  }
+ },
+ "rows": [
+  {
+   "orig": "00401000",
+   "linked": "00401000",
+   "owner": "00401000.obj",
+   "kind": "code",
+   "size": 22,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 9,
+   "disassembled_bytes": 22
+  },
+  {
+   "orig": "00401020",
+   "linked": "005efbb0",
+   "owner": "candidate.obj",
+   "kind": "code",
+   "size": 10,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 4,
+   "disassembled_bytes": 10
+  },
+  {
+   "orig": "00401040",
+   "linked": "00408000",
+   "owner": "00401040.obj",
+   "kind": "code",
+   "size": 6,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 4,
+   "disassembled_bytes": 6
+  },
+  {
+   "orig": "00401050",
+   "linked": "00408010",
+   "owner": "00401050.obj",
+   "kind": "code",
+   "size": 80,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 12,
+   "disassembled_bytes": 80
+  },
+  {
+   "orig": "004010a0",
+   "linked": "00408060",
+   "owner": "004010a0.obj",
+   "kind": "code",
+   "size": 18,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 12,
+   "disassembled_bytes": 18
+  },
+  {
+   "orig": "004010c0",
+   "linked": "00408080",
+   "owner": "004010c0.obj",
+   "kind": "code",
+   "size": 33,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 8,
+   "disassembled_bytes": 33
+  },
+  {
+   "orig": "004010f0",
+   "linked": "007a2500",
+   "owner": "candidate.obj",
+   "kind": "gen",
+   "size": 11,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 4,
+   "disassembled_bytes": 11
+  },
+  {
+   "orig": "00401100",
+   "linked": "004080b0",
+   "owner": "00401100.obj",
+   "kind": "code",
+   "size": 15,
+   "raw_equal": true,
+   "masked_equal": true,
+   "masked_bytes": 0,
+   "disassembled_bytes": 15
+  },
+  {
+   "orig": "00401120",
+   "linked": "005fa140",
+   "owner": "vto_ns_20261125_120040_ceb870ec_unit_001_candidate_obj_e31ff1ce.obj",
+   "kind": "code",
+   "size": 13,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 4,
+   "disassembled_bytes": 13
+  },
+  {
+   "orig": "00401130",
+   "linked": "005fa150",
+   "owner": "vto_ns_20261125_120040_ceb870ec_unit_001_candidate_obj_e31ff1ce.obj",
+   "kind": "code",
+   "size": 13,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 4,
+   "disassembled_bytes": 13
+  },
+  {
+   "orig": "00401140",
+   "linked": "006aab70",
+   "owner": "vto_ns_20261125_135638_96b13132_unit_206_candidate_obj_58cbbc20.obj",
+   "kind": "code",
+   "size": 14,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 4,
+   "disassembled_bytes": 14
+  },
+  {
+   "orig": "00401150",
+   "linked": "004080c0",
+   "owner": "00401150.obj",
+   "kind": "code",
+   "size": 36,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 6,
+   "disassembled_bytes": 36
+  },
+  {
+   "orig": "00401180",
+   "linked": "00635260",
+   "owner": "vto_s_20261124_015202_c0ad3e45_unit_1109_candidate_obj_c869ec40.obj",
+   "kind": "code",
+   "size": 151,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 29,
+   "disassembled_bytes": 151
+  },
+  {
+   "orig": "00401220",
+   "linked": "004080f0",
+   "owner": "00401220.obj",
+   "kind": "code",
+   "size": 104,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 20,
+   "disassembled_bytes": 104
+  },
+  {
+   "orig": "00401290",
+   "linked": "007a2510",
+   "owner": "candidate.obj",
+   "kind": "code",
+   "size": 43,
+   "raw_equal": false,
+   "masked_equal": true,
+   "masked_bytes": 17,
+   "disassembled_bytes": 43
+  }
+ ],
+ "limitations": [
+  "Candidate identity from symbol names and registry; not independently proven.",
+  "Raw equality compares original-size byte spans; relocated operands often differ.",
+  "Masked equality ignores PE relocation fields and relative branch operands without verifying targets.",
+  "Data, vtables, omitted symbols, runtime behavior and unresolved calls are not verified."
+ ]
+}

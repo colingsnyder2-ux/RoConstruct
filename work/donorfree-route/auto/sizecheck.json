@@ -1,0 +1,832 @@
+[
+{
+"class": "RunService",
+"orig": 728,
+"orig_all": {
+"728": 1
+},
+"native": 728,
+"header": "util/RunStateOwner.h",
+"err": null
+},
+{
+"class": "DebugSettings",
+"orig": 312,
+"orig_all": {
+"312": 1
+},
+"native": null,
+"header": "GLG3D/RenderDevice.h",
+"err": "error C2039: 'DebugSettings' : is not a member of 'RBX'"
+},
+{
+"class": "Team",
+"orig": 316,
+"orig_all": {
+"316": 1
+},
+"native": 316,
+"header": "v8datamodel/Team.h",
+"err": null
+},
+{
+"class": "Selection",
+"orig": 372,
+"orig_all": {
+"372": 1
+},
+"native": 372,
+"header": "v8datamodel/Selection.h",
+"err": null
+},
+{
+"class": "ModelInstance",
+"orig": 676,
+"orig_all": {
+"676": 1
+},
+"native": 676,
+"header": "v8datamodel/ModelInstance.h",
+"err": null
+},
+{
+"class": "Script",
+"orig": 352,
+"orig_all": {
+"352": 1
+},
+"native": 352,
+"header": "script/Script.h",
+"err": null
+},
+{
+"class": "LocalScript",
+"orig": 352,
+"orig_all": {
+"352": 1
+},
+"native": 352,
+"header": "script/Script.h",
+"err": null
+},
+{
+"class": "ChangeHistoryService",
+"orig": 420,
+"orig_all": {
+"420": 1
+},
+"native": 420,
+"header": "v8datamodel/ChangeHistoryService.h",
+"err": null
+},
+{
+"class": "Decal",
+"orig": 364,
+"orig_all": {
+"364": 1
+},
+"native": 364,
+"header": "v8datamodel/Decal.h",
+"err": null
+},
+{
+"class": "Texture",
+"orig": 372,
+"orig_all": {
+"372": 1
+},
+"native": 372,
+"header": "v8datamodel/Decal.h",
+"err": null
+},
+{
+"class": "ContentProvider",
+"orig": 412,
+"orig_all": {
+"412": 1
+},
+"native": 412,
+"header": "util/ContentProvider.h",
+"err": null
+},
+{
+"class": "PartInstance",
+"orig": 1028,
+"orig_all": {
+"1028": 1
+},
+"native": 1028,
+"header": "v8datamodel/PartInstance.h",
+"err": null
+},
+{
+"class": "SpecialShape",
+"orig": 396,
+"orig_all": {
+"396": 1
+},
+"native": 396,
+"header": "v8datamodel/custommesh.h",
+"err": null
+},
+{
+"class": "Accoutrement",
+"orig": 472,
+"orig_all": {
+"472": 1
+},
+"native": 472,
+"header": "v8datamodel/Accoutrement.h",
+"err": null
+},
+{
+"class": "Hat",
+"orig": 472,
+"orig_all": {
+"472": 1
+},
+"native": 472,
+"header": "v8datamodel/Accoutrement.h",
+"err": null
+},
+{
+"class": "GameSettings",
+"orig": 316,
+"orig_all": {
+"316": 1
+},
+"native": 316,
+"header": "v8datamodel/GameSettings.h",
+"err": null
+},
+{
+"class": "Visit",
+"orig": 336,
+"orig_all": {
+"336": 1
+},
+"native": 332,
+"header": "v8datamodel/Visit.h",
+"err": null
+},
+{
+"class": "Instance",
+"orig": 273,
+"orig_all": {
+"273": 1
+},
+"native": 304,
+"header": "v8tree/Instance.h",
+"err": null
+},
+{
+"class": "ControllerService",
+"orig": 324,
+"orig_all": {
+"324": 1
+},
+"native": 324,
+"header": "v8datamodel/UserController.h",
+"err": null
+},
+{
+"class": "Camera",
+"orig": 488,
+"orig_all": {
+"488": 1
+},
+"native": 488,
+"header": "v8datamodel/Camera.h",
+"err": null
+},
+{
+"class": "Backpack",
+"orig": 364,
+"orig_all": {
+"364": 1
+},
+"native": 364,
+"header": "v8datamodel/Backpack.h",
+"err": null
+},
+{
+"class": "TimerService",
+"orig": 344,
+"orig_all": {
+"344": 1
+},
+"native": 344,
+"header": "v8datamodel/TimerService.h",
+"err": null
+},
+{
+"class": "HopperBin",
+"orig": 424,
+"orig_all": {
+"424": 1
+},
+"native": 424,
+"header": "v8datamodel/Hopper.h",
+"err": null
+},
+{
+"class": "StarterPackService",
+"orig": 360,
+"orig_all": {
+"360": 1
+},
+"native": 360,
+"header": "v8datamodel/Hopper.h",
+"err": null
+},
+{
+"class": "LegacyHopperService",
+"orig": 360,
+"orig_all": {
+"360": 1
+},
+"native": 360,
+"header": "v8datamodel/Hopper.h",
+"err": null
+},
+{
+"class": "SpawnLocation",
+"orig": 1060,
+"orig_all": {
+"1060": 1
+},
+"native": 1060,
+"header": "v8datamodel/SpawnLocation.h",
+"err": null
+},
+{
+"class": "SpawnerService",
+"orig": 332,
+"orig_all": {
+"332": 1
+},
+"native": 332,
+"header": "v8datamodel/SpawnerService.h",
+"err": null
+},
+{
+"class": "ShirtGraphic",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 340,
+"header": "v8datamodel/Clothing.h",
+"err": null
+},
+{
+"class": "Clothing",
+"orig": 372,
+"orig_all": {
+"372": 1
+},
+"native": 372,
+"header": "v8datamodel/Clothing.h",
+"err": null
+},
+{
+"class": "BodyColors",
+"orig": 332,
+"orig_all": {
+"332": 1
+},
+"native": 332,
+"header": "v8datamodel/BodyColors.h",
+"err": null
+},
+{
+"class": "Skin",
+"orig": 312,
+"orig_all": {
+"312": 1
+},
+"native": 312,
+"header": "v8datamodel/Clothing.h",
+"err": null
+},
+{
+"class": "Teams",
+"orig": 312,
+"orig_all": {
+"312": 1
+},
+"native": 312,
+"header": "v8datamodel/Teams.h",
+"err": null
+},
+{
+"class": "Humanoid",
+"orig": 556,
+"orig_all": {
+"556": 1
+},
+"native": 556,
+"header": "humanoid/Humanoid.h",
+"err": null
+},
+{
+"class": "Pants",
+"orig": 372,
+"orig_all": {
+"372": 1
+},
+"native": 372,
+"header": "v8datamodel/Clothing.h",
+"err": null
+},
+{
+"class": "Shirt",
+"orig": 372,
+"orig_all": {
+"372": 1
+},
+"native": 372,
+"header": "v8datamodel/Clothing.h",
+"err": null
+},
+{
+"class": "NetworkSettings",
+"orig": 352,
+"orig_all": {
+"352": 1
+},
+"native": 352,
+"header": "Network/NetworkSettings.h",
+"err": null
+},
+{
+"class": "Message",
+"orig": 348,
+"orig_all": {
+"348": 1
+},
+"native": 348,
+"header": "v8datamodel/Message.h",
+"err": null
+},
+{
+"class": "Hint",
+"orig": 348,
+"orig_all": {
+"348": 1
+},
+"native": 348,
+"header": "v8datamodel/Message.h",
+"err": null
+},
+{
+"class": "Lighting",
+"orig": 736,
+"orig_all": {
+"736": 1
+},
+"native": 736,
+"header": "v8datamodel/Lighting2008.h",
+"err": null
+},
+{
+"class": "JointsService",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 340,
+"header": "v8datamodel/JointsService.h",
+"err": null
+},
+{
+"class": "Snap",
+"orig": 340,
+"orig_all": {
+"340": 2
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "Weld",
+"orig": 340,
+"orig_all": {
+"340": 2
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "Glue",
+"orig": 340,
+"orig_all": {
+"340": 2
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "Rotate",
+"orig": 340,
+"orig_all": {
+"340": 2
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "RotatePJoint",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 200,
+"header": "v8world/Joints2008.h",
+"err": null
+},
+{
+"class": "RotateVJoint",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 200,
+"header": "v8world/Joints2008.h",
+"err": null
+},
+{
+"class": "Motor",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "PhysicsService",
+"orig": 344,
+"orig_all": {
+"344": 1
+},
+"native": 344,
+"header": "v8datamodel/PhysicsService.h",
+"err": null
+},
+{
+"class": "Sky",
+"orig": 504,
+"orig_all": {
+"504": 1
+},
+"native": 504,
+"header": "v8datamodel/Sky.h",
+"err": null
+},
+{
+"class": "GlobalSettings",
+"orig": 456,
+"orig_all": {
+"456": 1
+},
+"native": 456,
+"header": "v8datamodel/GlobalSettings.h",
+"err": null
+},
+{
+"class": "GuiRoot",
+"orig": 324,
+"orig_all": {
+"324": 1
+},
+"native": 324,
+"header": "gui/Gui.h",
+"err": null
+},
+{
+"class": "LocalBackpack",
+"orig": 428,
+"orig_all": {
+"428": 1
+},
+"native": 428,
+"header": "LocalBackpack2008/LocalBackpack2008.h",
+"err": null
+},
+{
+"class": "LocalBackpackItem",
+"orig": 392,
+"orig_all": {
+"392": 1
+},
+"native": 392,
+"header": "LocalBackpack2008/LocalBackpack2008.h",
+"err": null
+},
+{
+"class": "Tool",
+"orig": 624,
+"orig_all": {
+"624": 1
+},
+"native": 624,
+"header": "v8datamodel/Tool.h",
+"err": null
+},
+{
+"class": "DataModel",
+"orig": 612,
+"orig_all": {
+"612": 1
+},
+"native": 612,
+"header": "v8datamodel/DataModel.h",
+"err": null
+},
+{
+"class": "MotorFeature",
+"orig": 336,
+"orig_all": {
+"336": 1
+},
+"native": 336,
+"header": "v8datamodel/Feature.h",
+"err": null
+},
+{
+"class": "Hole",
+"orig": 336,
+"orig_all": {
+"336": 1
+},
+"native": 336,
+"header": "v8datamodel/Feature.h",
+"err": null
+},
+{
+"class": "VelocityMotor",
+"orig": 368,
+"orig_all": {
+"368": 1
+},
+"native": 368,
+"header": "v8datamodel/Feature.h",
+"err": null
+},
+{
+"class": "Flag",
+"orig": 664,
+"orig_all": {
+"664": 1
+},
+"native": 664,
+"header": "v8datamodel/Flag.h",
+"err": null
+},
+{
+"class": "WorkspaceStatsItem",
+"orig": 344,
+"orig_all": {
+"344": 1
+},
+"native": 344,
+"header": "stats/WorkspaceStatsItem.h",
+"err": null
+},
+{
+"class": "Log",
+"orig": 10,
+"orig_all": {
+"10": 1
+},
+"native": 200,
+"header": "leaves2008/Log2008.h",
+"err": null
+},
+{
+"class": "ClickDetector",
+"orig": 332,
+"orig_all": {
+"332": 1
+},
+"native": 332,
+"header": "v8datamodel/ClickDetector.h",
+"err": null
+},
+{
+"class": "Explosion",
+"orig": 348,
+"orig_all": {
+"348": 1
+},
+"native": 348,
+"header": "v8datamodel/Explosion.h",
+"err": null
+},
+{
+"class": "FlagStand",
+"orig": 1052,
+"orig_all": {
+"1052": 1
+},
+"native": 1052,
+"header": "v8datamodel/FlagStand.h",
+"err": null
+},
+{
+"class": "FlagStandService",
+"orig": 332,
+"orig_all": {
+"332": 1
+},
+"native": 332,
+"header": "v8datamodel/FlagStandService.h",
+"err": null
+},
+{
+"class": "ForceField",
+"orig": 328,
+"orig_all": {
+"328": 1
+},
+"native": 328,
+"header": "v8datamodel/ForceField.h",
+"err": null
+},
+{
+"class": "GeometryService",
+"orig": 320,
+"orig_all": {
+"320": 1
+},
+"native": 320,
+"header": "v8datamodel/GeometryService.h",
+"err": null
+},
+{
+"class": "BodyGyro",
+"orig": 396,
+"orig_all": {
+"396": 1
+},
+"native": 396,
+"header": "v8datamodel/BodyMovers.h",
+"err": null
+},
+{
+"class": "BodyForce",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 340,
+"header": "v8datamodel/BodyMovers.h",
+"err": null
+},
+{
+"class": "BodyThrust",
+"orig": 352,
+"orig_all": {
+"352": 1
+},
+"native": 352,
+"header": "v8datamodel/BodyMovers.h",
+"err": null
+},
+{
+"class": "BodyPosition",
+"orig": 372,
+"orig_all": {
+"372": 1
+},
+"native": 372,
+"header": "v8datamodel/BodyMovers.h",
+"err": null
+},
+{
+"class": "BodyVelocity",
+"orig": 368,
+"orig_all": {
+"368": 1
+},
+"native": 368,
+"header": "v8datamodel/BodyMovers.h",
+"err": null
+},
+{
+"class": "BodyAngularVelocity",
+"orig": 368,
+"orig_all": {
+"368": 1
+},
+"native": 368,
+"header": "v8datamodel/BodyMovers.h",
+"err": null
+},
+{
+"class": "Rocket",
+"orig": 400,
+"orig_all": {
+"400": 1
+},
+"native": 400,
+"header": "v8datamodel/Rocket.h",
+"err": null
+},
+{
+"class": "DebrisService",
+"orig": 344,
+"orig_all": {
+"344": 1
+},
+"native": 344,
+"header": "v8datamodel/DebrisService.h",
+"err": null
+},
+{
+"class": "Seat",
+"orig": 1084,
+"orig_all": {
+"1084": 1
+},
+"native": 1084,
+"header": "v8datamodel/Seat.h",
+"err": null
+},
+{
+"class": "Sparkles",
+"orig": 328,
+"orig_all": {
+"328": 1
+},
+"native": 328,
+"header": "v8datamodel/Sparkles.h",
+"err": null
+},
+{
+"class": "ObjectValue",
+"orig": 312,
+"orig_all": {
+"312": 1
+},
+"native": 312,
+"header": "v8datamodel/Value.h",
+"err": null
+},
+{
+"class": "RotateP",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "RotateV",
+"orig": 340,
+"orig_all": {
+"340": 1
+},
+"native": 340,
+"header": "v8datamodel/JointInstance.h",
+"err": null
+},
+{
+"class": "Mouse",
+"orig": 360,
+"orig_all": {
+"360": 1
+},
+"native": 360,
+"header": "v8datamodel/Mouse.h",
+"err": null
+},
+{
+"class": "ChatOutput",
+"orig": 408,
+"orig_all": {
+"408": 1
+},
+"native": 408,
+"header": "gui/ChatOutput.h",
+"err": null
+},
+{
+"class": "HealthHud",
+"orig": 332,
+"orig_all": {
+"332": 1
+},
+"native": 332,
+"header": "gui/HealthHud.h",
+"err": null
+}
+]

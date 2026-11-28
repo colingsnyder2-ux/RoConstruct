@@ -1,0 +1,75 @@
+armed entry breakpoint
+first-chance AV (left to the app) at 72ef4f27 $R00017A+71e88c27
+exception c0000005 at 72ef4f27 $R00017A+71e88c27 (tid 14148, main 14148)
+crash after 0.03s
+fault rva 00024f27
+fault module \Device\HarddiskVolume3\Windows\WinSxS\x86_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_508ff82ebcbafee0\msvcr90.dll access 0 addr 00000000
+eax 00000008 ecx 03541f58 edx 00000020 esp 001afd78 ebp 001afd84 ebx 00fd9bcc esi 00000000 edi 00000008
+seh chain (teb32 300000):
+   rec 001afe2c next 001afe4c handler 0084b028 __ehhandler$?onEvent@CPropGrid@@UAEXPBVInstance@RBX@@VPropertyChanged@3@@Z+0
+   rec 001afe4c next 001afe74 handler 00849f48 __ehhandler$??_G?$TSignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescri+0
+   rec 001afe74 next 001afea0 handler 0084b4c8 __ehhandler$??0?$TypedPropertyDescriptor@_N@Reflection@RBX@@IAE@AAVClassDescriptor@12@PBD1+0
+   rec 001afea0 next 001aff64 handler 008517a0 __ehhandler$??$?0P8Tool@RBX@@BEHXZP801@AEXH@Z@?$PropDescriptor@VTool@RBX@@H@Reflection@RBX+0
+   rec 001aff64 next 001affcc handler 0083879f __except_handler4+0
+   rec 001affcc next 001affe4 handler 772b0d40 $R00017A+76244a40
+   rec 001affe4 next ffffffff handler 772ea401 $R00017A+7627e101
+  stack 004639a0 ?compare@?$MemberDescriptorContainer@VSignalDescriptor@Reflection@RBX@@@Reflection@RBX@@SA+0
+  stack 004639c0 ?compare@?$MemberDescriptorContainer@VSignalDescriptor@Reflection@RBX@@@Reflection@RBX@@SA+20
+  stack 00514fc6 ??$_Lower_bound@PAPAVSignalDescriptor@Reflection@RBX@@PAV123@HP6A_NPBV123@0@Z@std@@YAPAPAV+36
+  stack 00518a70 ?declare@?$MemberDescriptorContainer@VPropertyDescriptor@Reflection@RBX@@@Reflection@RBX@@+70
+  stack 004639a0 ?compare@?$MemberDescriptorContainer@VSignalDescriptor@Reflection@RBX@@@Reflection@RBX@@SA+0
+  stack 0084b028 __ehhandler$?onEvent@CPropGrid@@UAEXPBVInstance@RBX@@VPropertyChanged@3@@Z+0
+  stack 0062f6ca ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W4Functiona+6a
+  stack 00803770 ?getTranslationUi@PartInstance@RBX@@QBEABVVector3@G3D@@XZ+0
+  stack 00849f48 __ehhandler$??_G?$TSignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescri+0
+  stack 00520111 ??0?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@IAE@AAVClassDescriptor@12@PBD1+41
+  stack 009747c8 ??_C@_08GCJNLIKG@Position?$AA@+0
+  stack 0097c178 ??_C@_04DICKPMGH@Data?$AA@+0
+  stack 0084b4c8 __ehhandler$??0?$TypedPropertyDescriptor@_N@Reflection@RBX@@IAE@AAVClassDescriptor@12@PBD1+0
+  stack 006140b6 ??$?0P8PartInstance@RBX@@BEABVVector3@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VPartInstan+96
+  stack 009747c8 ??_C@_08GCJNLIKG@Position?$AA@+0
+  stack 0097c178 ??_C@_04DICKPMGH@Data?$AA@+0
+  stack 008517a0 __ehhandler$??$?0P8Tool@RBX@@BEHXZP801@AEXH@Z@?$PropDescriptor@VTool@RBX@@H@Reflection@RBX+0
+  stack 008748f6 ??__Eprop_PositionUi@RBX@@YAXXZ+46
+  stack 009747c8 ??_C@_08GCJNLIKG@Position?$AA@+0
+  stack 0097c178 ??_C@_04DICKPMGH@Data?$AA@+0
+  stack 00803770 ?getTranslationUi@PartInstance@RBX@@QBEABVVector3@G3D@@XZ+0
+  stack 00613eb0 ?setTranslationUi@PartInstance@RBX@@QAEXABVVector3@G3D@@@Z+0
+  stack 0083ecf0 ___tmainCRTStartup+bd
+  stack 0083eef3 _WinMainCRTStartup+0
+  stack 0083eef3 _WinMainCRTStartup+0
+  stack 0083879f __except_handler4+0
+  stack 0083eef3 _WinMainCRTStartup+0
+  stack 0057005c _h2v2_merged_upsample+8c
+  stack 004e0049 ?dequeueSleepingChunk@Bucket@AggregatingSceneManager@RenderBase@RBX@@QAE_NABV?$ReferenceCo+79
+  stack 004f0044 ?setPolygonOffset@RenderDevice@G3D@@QAEXN@Z+64
+  stack 00530057 ?underflow@?$indirect_streambuf@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@bo+c7
+  stack 0057005c _h2v2_merged_upsample+8c
+  stack 006e0069 ?GenerateCommandBarList@CXTPCommandBars@@MAEXPAVCXTPCommandBarList@@PAUXTP_COMMANDBARS_PRO+59
+  stack 00780053 ?DrawLargeCell@CXTColorHex@@IAEXPAVCDC@@VCPoint@@KHHHH@Z+33
+  stack 005c0073 ?push_back@?$vector@UIDREFItem@MergeBinder@RBX@@V?$allocator@UIDREFItem@MergeBinder@RBX@@@+43
+  stack 0069004d ??1?$EnumDesc@W4AssertAction@Debugable@RBX@@@Reflection@RBX@@EAE@XZ+10d
+  stack 00720063 ?GetArchive@CXTPPropExchange@@UAEPAVCArchive@@PBD@Z+63
+  stack 0073006f ?FillPropertyGrid@CXTPPropertyGridPaintManager@@UAEXPAVCDC@@@Z+25f
+  stack 0066006f ??0?$EnumDesc@W4SoundType@RBX@@@Reflection@RBX@@AAE@XZ+4f
+  stack 00690057 ??1?$EnumDesc@W4AssertAction@Debugable@RBX@@@Reflection@RBX@@EAE@XZ+117
+  stack 0064006e ?GetInterfaceSafetyOptions@?$IObjectSafetyRobloxImpl@VCApp@@$00@@UAGJABU_GUID@@PAK1@Z+3e
+  stack 0077006f ?OnSetCursor@CXTPToolBar@@IAEHPAVCWnd@@II@Z+5f
+  stack 00790053 _send_tree+113
+  stack 00740073 ?DrawSingleLineText@CXTPReportPaintManager@@MAEXPAUXTP_REPORTRECORDITEM_DRAWARGS@@ABV?$CSt+263
+  stack 006d0065 ?DrawScrollBar@CXTPControlGalleryPaintManager@@UAEXPAVCDC@@PAVCXTPScrollBase@@@Z+2b5
+  stack 006f0043 ?SetLayout@CXTPDockingPaneManager@@QAEXPBVCXTPDockingPaneLayout@@@Z+3
+  stack 0070006d ?Init@CXTPImageEditorPicture@@QAEXIPAVCXTPImageEditorDlg@@@Z+5d
+  stack 00740061 ?DrawSingleLineText@CXTPReportPaintManager@@MAEXPAUXTP_REPORTRECORDITEM_DRAWARGS@@ABV?$CSt+251
+  stack 00620069 _png_do_background+a69
+  stack 0065006c ?sortByDepth@Render@RBX@@YAXAAV?$Array@PAVRenderSurface@Render@RBX@@@G3D@@@Z+c
+  stack 0069004d ??1?$EnumDesc@W4AssertAction@Debugable@RBX@@@Reflection@RBX@@EAE@XZ+10d
+  stack 00720063 ?GetArchive@CXTPPropExchange@@UAEPAVCArchive@@PBD@Z+63
+  stack 0073006f ?FillPropertyGrid@CXTPPropertyGridPaintManager@@UAEXPAVCDC@@@Z+25f
+  stack 0066006f ??0?$EnumDesc@W4SoundType@RBX@@@Reflection@RBX@@AAE@XZ+4f
+  stack 00690057 ??1?$EnumDesc@W4AssertAction@Debugable@RBX@@@Reflection@RBX@@EAE@XZ+117
+  stack 0064006e ?GetInterfaceSafetyOptions@?$IObjectSafetyRobloxImpl@VCApp@@$00@@UAGJABU_GUID@@PAK1@Z+3e
+  stack 0077006f ?OnSetCursor@CXTPToolBar@@IAEHPAVCWnd@@II@Z+5f
+  stack 00790053 _send_tree+113
+  stack 00740073 ?DrawSingleLineText@CXTPReportPaintManager@@MAEXPAUXTP_REPORTRECORDITEM_DRAWARGS@@ABV?$CSt+263
+  stack 006d0065 ?DrawScrollBar@CXTPControlGalleryPaintManager@@UAEXPAVCDC@@PAVCXTPScrollBase@@@Z+2b5

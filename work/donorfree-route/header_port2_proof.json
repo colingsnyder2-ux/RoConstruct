@@ -1,0 +1,1192 @@
+{
+ "headers": [
+  "RbxGraphics/TextureProxyBase.h",
+  "v8kernel/IStage.h",
+  "util/UIEvent.h",
+  "gui/GuiEvent.h"
+ ],
+ "dependents": 644,
+ "identical": 448,
+ "changed": [
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SimJobStage2008Ctor.cpp",
+   "headers": [
+    "v8kernel/IStage.h"
+   ]
+  }
+ ],
+ "unproven": [
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Accoutrement.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AnchorTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit40C_2008Creators.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit410ChatPrompt.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit480_2008Player.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit480_2008PlayerTemplates.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit48C_2008Creators.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit48C_2008Services.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit574Creators.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit574Notifiers.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit574TextDisplay.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit578_2008Creators.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit588_2008RootInstance.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit598PartInstance.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit5A0_2008Workspace.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit5A4WorkspaceReflection.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit5B0_2008Accoutrement.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit610_2008NullTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit614BoxSelect.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit628Explosion.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit650ChatOutput.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit650LeaderboardTemplates.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit658SafeChat.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit660_2008GroupDragTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit660_2008PartDragTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\AppUnit66CRunDragger.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ArrowPanel.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ArrowToolBase.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Backpack.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BackpackItemRender.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BodyMovers.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BoolPropertyVerb.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BoostFunctionBindCtors2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BoostFunctionBindTemplates2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BoundFuncDescCallTemplates2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\BoundFuncDescTemplates2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CChatPrompt.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Camera.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CameraCenterCommand.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CameraControl.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CameraZoomExtentsAction.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ChatEnter.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ChatEnterProcess.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ChatOutput.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ChatOutputCommands.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ClickDetector.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_004b1690.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_004b3750.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_004c0750.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_006ecf60.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_007052e0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_00732a10.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_00754270.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_0075b040.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_00767690.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneProp_0076baf0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CloneTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ContactUnit2008PVInstance.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ControllerActions.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CreatableGuiTemplates2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CreatableRecovery.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\CreatableSharedCount2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DebugSettingsCoordinateGetters.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DebugSettingsProfiler.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DecalTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DragUtilitiesJoin.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DuplicateSelectionVerb.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\EquationDisplay.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FactoryProductCreators2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FactoryProductCreators2008Backpack.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Feature.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Flag.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FlagClone.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FlagStand.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\FlagStandServiceClosest.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ForceField.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GeometryService.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GrabTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GroupSelectionVerb.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiDrawImage.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiDrawImageSize.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiHudBuilder2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiItem.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiPanels.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiRoot.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiWidgets2008Arrow.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiWidgets2008Chat.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\GuiWidgets2008MenuItem.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\HammerTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\HealthHud.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Hopper.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\HopperBinSelect.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Humanoid2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Humanoid2008Parts.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\HumanoidCamera.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ICharacterSubject.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_0048e810.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_0048ea00.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_0048ea80.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_0048ecf0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_005735c0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_005a2330.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_005a36d0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_005fdbc0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_005fed60.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_005feed0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_00600f10.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_006195b0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_0064dee0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_0064df30.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Inferred_00767690.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\JointInstanceAdorn.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\JointsService.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\LaserTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\LocalBackpack2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ModelTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ModelToolActions.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Mouse.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\MouseCommand.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\MouseCommandDistance.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\MouseUnlocked.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\MoveDownSelectionVerb.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\MoveUpSelectionVerb.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\NetworkPhysics.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\NetworkPlayer.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\NewNullTool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreAuto_RBX_ChatButton.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreAuto_RBX_ChatOutput.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreAuto_RBX_GuiRoot.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreAuto_RBX_MenuSpacer.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreAuto_RBX_Tool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OgreAuto_RBX_UnifiedWidget.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\OwnerlessRecovery_004b1690.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PartInstanceCoordinate.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PartInstanceProperties.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PartTools.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PhysicsServiceProvider.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PlayerCharacter.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\PlayerServiceFinds.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\RefPropDescriptorTemplates2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\RelativePanelLayoutCtor.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Rocket.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\RotateAxisAction.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\RunStateCommands.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ScoreHud.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ScoreHudLeaderboard2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ScriptContextRecovery_005aefa0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SeatTouched.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SelectionVerbStates.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SoundChannel.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SoundServiceEvent.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SoundServiceProvider.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SoundServiceStock.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SpawnLocation.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\SurfaceToolInteractions.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TextDisplay.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Thunk_005fd800.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TiltSelectionAxis.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_0048e810.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_0048ea00.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_0048ea80.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_0048ec70.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_0048ecf0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_0048eda0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_00578160.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_00578210.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_00578480.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TmplInst_005a3230.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Tool.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ToolEvents.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ToolMouseCommand.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ToolRecovery_005fd3d0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TopMenuBar.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\TopMenuBarLifetime.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\UngroupSelectionVerb.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\UnifiedWidgetConstructor.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\UnifiedWidgetLayout.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ViewNewPartChunkRecovery2008.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\ViewRenderLeftovers.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WeldSnapActions.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\Widget.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WidgetButtons.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WidgetChat.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WidgetMenuItem.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceClassName.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceEvents.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceFindTopInstance.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceGroup.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceJoin.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceLifetime.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceRecovery_005a05c0.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceServiceFind.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceSharedFrom.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorkspaceUpdate.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  },
+  {
+   "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\WorldLifetime.cpp",
+   "before": "complete",
+   "after": "failed",
+   "error": "compiler failed; see compile.log"
+  }
+ ],
+ "kept": false,
+ "scope": "object-identity proof of header ports; no link, runtime, gate or server credit"
+}

@@ -1,0 +1,387 @@
+
+============================== 21:11:26 api:claude-sonnet-5-5
+
+============================== 21:11:26 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-sonnet-5-5
+
+============================== 21:11:27 api:claude-opus-5-5
+
+============================== 21:19:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a stand-in.
+// The thunk is compiler-generated: the vtable slot of the secondary base
+// (at offset 68) points at `sub ecx,0x44; jmp <vector deleting destructor>`.
+// To get that thunk, DescribedCreatable<Hat,Accoutrement,&sHat> must be
+// instantiated with a secondary polymorphic base at offset 68 and a virtual
+// destructor.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: primary base, 4-byte vptr + 64 bytes of data = 68 bytes
+class Accoutrement {
+public:
+    char data[64];
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 68
+class DescribedSecondary {
+public:
+    int d;
+    DescribedSecondary() : d(0) {}
+    virtual ~DescribedSecondary() {}
+};
+
+template<class T, class Base, const char* const& name>
+class DescribedCreatable : public Base, public DescribedSecondary {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Hat : public DescribedCreatable<Hat, Accoutrement, sHat> {
+public:
+    Hat() {}
+    virtual ~Hat() {}
+};
+
+// Explicit instantiation emits the vector deleting destructor and its adjustor{68} thunk.
+template class DescribedCreatable<Hat, Accoutrement, sHat>;
+
+} // namespace RBX
+```
+============================== 21:19:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x44; jmp <vector deleting dtor>).
+// It is emitted for the secondary-base vtable slot at offset 68 of
+// DescribedCreatable<Hat, Accoutrement, &sHat>.
+// The mangled name uses "$1?sHat@2@3QBDB", so the template argument is a
+// pointer to the object sHat (const char* const), not a reference.
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: first polymorphic base, vptr + 64 bytes = 68 bytes
+class AccPrimary {
+public:
+    char data[64];
+    AccPrimary() {}
+    virtual ~AccPrimary() {}
+};
+
+// INFERRED: second polymorphic base, placed at offset 68
+class AccSecondary {
+public:
+    int d;
+    AccSecondary() : d(0) {}
+    virtual ~AccSecondary() {}
+};
+
+class Accoutrement : public AccPrimary, public AccSecondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+template<class T, class Base, const char* const* name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Hat : public DescribedCreatable<Hat, Accoutrement, &sHat> {
+public:
+    Hat() {}
+};
+
+// Explicit instantiation emits the vector deleting destructor and its adjustor{68} thunk.
+template class DescribedCreatable<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:19:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x44; jmp <vector deleting dtor>).
+// It is emitted for the secondary-base vtable slot at offset 68 of
+// DescribedCreatable<Hat, Accoutrement, &sHat>.
+// The mangled name "$1?sHat@2@3QBDB" is the address of RBX::sHat (const char* const).
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: first polymorphic base, vptr + 64 bytes = 68 bytes
+class AccPrimary {
+public:
+    char data[64];
+    AccPrimary() {}
+    virtual ~AccPrimary() {}
+};
+
+// INFERRED: second polymorphic base, placed at offset 68
+class AccSecondary {
+public:
+    int d;
+    AccSecondary() : d(0) {}
+    virtual ~AccSecondary() {}
+};
+
+class Accoutrement : public AccPrimary, public AccSecondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+template<class T, class Base, const char* const* name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Hat : public DescribedCreatable<Hat, Accoutrement, &sHat> {
+public:
+    Hat() {}
+};
+
+// Explicit instantiation emits the vector deleting destructor and its adjustor{68} thunk.
+template class DescribedCreatable<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:20:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk (sub ecx,0x44; jmp <vector deleting dtor>).
+// It is emitted for the secondary-base vtable slot at offset 68 of
+// DescribedCreatable<Hat, Accoutrement, &sHat>.
+// The mangled name "$1?sHat@2@3QBDB" is the address of RBX::sHat (const char* const).
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: first polymorphic base, vptr + 64 bytes = 68 bytes
+class AccPrimary {
+public:
+    char data[64];
+    AccPrimary() {}
+    virtual ~AccPrimary() {}
+};
+
+// INFERRED: second polymorphic base, placed at offset 68
+class AccSecondary {
+public:
+    int d;
+    AccSecondary() : d(0) {}
+    virtual ~AccSecondary() {}
+};
+
+class Accoutrement : public AccPrimary, public AccSecondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+template<class T, class Base, const char* const* name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Hat : public DescribedCreatable<Hat, Accoutrement, &sHat> {
+public:
+    Hat() {}
+};
+
+// Explicit instantiation emits the vector deleting destructor and its adjustor{68} thunk.
+template class DescribedCreatable<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 21:20:21 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a stand-in.
+// The target is a compiler-generated adjustor thunk: sub ecx,0x44 then jmp to the vector deleting dtor.
+// It is emitted for the secondary-base vtable slot at offset 68 of
+// DescribedCreatable<Hat, Accoutrement, &sHat>.
+// The mangled name "$1?sHat@2@3QBDB" is the address of RBX::sHat (const char* const).
+
+namespace RBX {
+
+extern const char* const sHat;
+
+// INFERRED: first polymorphic base, vptr + 64 bytes = 68 bytes
+class AccPrimary {
+public:
+    char data[64];
+    AccPrimary() {}
+    virtual ~AccPrimary() {}
+};
+
+// INFERRED: second polymorphic base, placed at offset 68
+class AccSecondary {
+public:
+    int d;
+    AccSecondary() : d(0) {}
+    virtual ~AccSecondary() {}
+};
+
+class Accoutrement : public AccPrimary, public AccSecondary {
+public:
+    Accoutrement() {}
+    virtual ~Accoutrement() {}
+};
+
+class Hat;
+
+template<class T, class Base, const char* const* name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Hat : public DescribedCreatable<Hat, Accoutrement, &sHat> {
+public:
+    Hat() {}
+};
+
+// Explicit instantiation emits the vector deleting destructor and its adjustor{68} thunk.
+template class DescribedCreatable<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+============================== 17:51:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for the secondary-base vtable slot of DescribedCreatable<Hat,Accoutrement,&sHat>.
+// Explicitly instantiating the template makes the compiler emit its virtual destructor,
+// the vector deleting destructor and this thunk.
+// INFERRED: the header path v8datamodel/Hat.h and its use of DescribedCreatable are assumed.
+#include "v8datamodel/Hat.h"
+
+namespace RBX {
+
+template class DescribedCreatable<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+
+============================== 17:51:48 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for the secondary-base vtable slot of DescribedCreatable<Hat,Accoutrement,&sHat>.
+// Explicitly instantiating the template makes the compiler emit its virtual destructor,
+// the vector deleting destructor and this thunk.
+// INFERRED: v8datamodel/Hat.h does not exist; Hat and DescribedCreatable are assumed to be
+// reachable through v8datamodel/Accoutrement.h (the header the same-shape twin used).
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+template class DescribedCreatable<Hat, Accoutrement, &sHat>;
+
+} // namespace RBX
+```
+
+============================== 17:52:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for a secondary-base vtable slot of DescribedCreatable<Hat,Accoutrement,&sHat>.
+// INFERRED: the header declares sHat as a char array, so &sHat cannot be used as a template
+// argument (C2440). The explicit instantiation is therefore dropped, and the thunk is produced
+// by defining the virtual destructor of the base class out of line, as in the same-shape twin.
+// INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+Accoutrement::~Accoutrement()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:14:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for a secondary-base vtable slot of DescribedCreatable<Hat,Accoutrement,&sHat>.
+// INFERRED: as in the same-shape twin, the thunk is produced by defining the virtual
+// destructor of the most-derived class out of line (here Hat).
+// INFERRED: assumes the real header declares a virtual ~Hat() that can be defined here.
+#include "v8datamodel/Hat.h"
+
+namespace RBX {
+
+Hat::~Hat()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:14:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for a secondary-base vtable slot.
+// INFERRED: Hat.h does not exist, so, as in the same-shape twin, the thunk is produced by
+// defining the virtual destructor of Accoutrement out of line.
+// INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+Accoutrement::~Accoutrement()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:25:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for a secondary-base vtable slot.
+// INFERRED: as in the same-shape twin, the thunk is produced by defining the
+// virtual destructor of Accoutrement out of line.
+// INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX {
+
+Accoutrement::~Accoutrement()
+{
+}
+
+} // namespace RBX
+```

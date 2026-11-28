@@ -1,0 +1,956 @@
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-opus-5-5
+
+============================== 21:16:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It starts with the trailing
+// `ret` of the preceding function, and the code after it is the tail of an
+// EnumDescriptor-derived destructor (the BrickColor enum descriptor). ebx, esi,
+// edi and the SEH frame come from the enclosing function. This is a best-effort
+// reconstruction of that tail, with the object pointer passed in as `self`.
+
+extern "C" void __fastcall fn_004077d0(void* vecOfString, int unusedEdx);
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);
+
+struct BrickColorEnumDescLike {
+    char pad[0x1];
+};
+
+static inline void*& slot(void* base, unsigned off)
+{
+    return *reinterpret_cast<void**>(reinterpret_cast<char*>(base) + off);
+}
+
+extern "C" void fn_00564944(BrickColorEnumDescLike* self)
+{
+    char* p = reinterpret_cast<char*>(self);
+
+    // INFERRED: the pointer tested before the first delete lives just before 0xa0.
+    void* prev = slot(p, 0x9c);
+    if (prev)
+        ::operator delete(prev);
+
+    void* a0 = slot(p, 0xa0);
+    slot(p, 0xac) = 0;
+    slot(p, 0xb0) = 0;
+    slot(p, 0xb4) = 0;
+    ::operator delete(a0);
+
+    // vector<std::string> at 0x88
+    fn_004077d0(p + 0x88, 0);
+    ::operator delete(slot(p, 0x88));
+
+    void* v7c = slot(p, 0x7c);
+    if (v7c)
+        ::operator delete(v7c);
+
+    void* v70 = slot(p, 0x70);
+    slot(p, 0x7c) = 0;
+    slot(p, 0x80) = 0;
+    slot(p, 0x84) = 0;
+    ::operator delete(v70);
+
+    // two std::map<BrickColor::Number, Color4uint8> members
+    fn_00553d80(p + 0x50, 0);
+    fn_00553d80(p + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:17:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It begins with the trailing
+// `ret` of the preceding function. The code after it is the tail of a destructor
+// for an EnumDescriptor-derived class (apparently the BrickColor enum descriptor).
+// ebx, esi, edi and the SEH frame belong to the enclosing function.
+// This is a best-effort reconstruction of that tail, with the object pointer
+// passed in as `self`. It will not be byte-exact.
+
+extern "C" void __fastcall fn_004077d0(void* vecOfString, int unusedEdx);
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);
+
+struct BrickColorEnumDescLike {
+    char pad[0x1];
+};
+
+static inline void*& slot(void* base, unsigned off)
+{
+    return *reinterpret_cast<void**>(reinterpret_cast<char*>(base) + off);
+}
+
+extern "C" void fn_00564944(BrickColorEnumDescLike* self)
+{
+    char* p = reinterpret_cast<char*>(self);
+
+    // INFERRED: the second hash_map-like member (list head at 0xa0, bucket vector at 0xac..0xb4).
+    // The pointer tested before the first delete comes from the preceding code.
+    void* a0 = slot(p, 0xa0);
+    ::operator delete(a0);
+    slot(p, 0xac) = 0;
+    slot(p, 0xb0) = 0;
+    slot(p, 0xb4) = 0;
+
+    // vector<std::string> at 0x88
+    fn_004077d0(p + 0x88, 0);
+    ::operator delete(slot(p, 0x88));
+
+    // first hash_map-like member (bucket vector at 0x7c..0x84, list head at 0x70)
+    void* v7c = slot(p, 0x7c);
+    if (v7c)
+        ::operator delete(v7c);
+
+    void* v70 = slot(p, 0x70);
+    slot(p, 0x7c) = 0;
+    slot(p, 0x80) = 0;
+    slot(p, 0x84) = 0;
+    ::operator delete(v70);
+
+    // two std::map<BrickColor::Number, Color4uint8> members
+    fn_00553d80(p + 0x50, 0);
+    fn_00553d80(p + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:17:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It starts with the trailing
+// `ret` of the preceding function. The code after it is the tail of a destructor
+// for an EnumDescriptor-derived class, apparently the BrickColor enum descriptor.
+// ebx, esi, edi and the SEH frame belong to the enclosing function.
+// This is a best-effort reconstruction with the object passed in as `self`.
+// It will not be byte-exact.
+
+extern "C" void __fastcall fn_004077d0(void* vecOfString, int unusedEdx);
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);
+
+struct BrickColorEnumDescLike {
+    char pad[0x1];
+};
+
+static inline void*& slot(void* base, unsigned off)
+{
+    return *reinterpret_cast<void**>(reinterpret_cast<char*>(base) + off);
+}
+
+extern "C" void fn_00564944(BrickColorEnumDescLike* self)
+{
+    char* p = reinterpret_cast<char*>(self);
+
+    // INFERRED: second hash_map-like member: vector at 0xac..0xb4, list head at 0xa0.
+    void* v = slot(p, 0xac);
+    if (v)
+        ::operator delete(v);
+    void* h = slot(p, 0xa0);
+    slot(p, 0xac) = 0;
+    slot(p, 0xb0) = 0;
+    slot(p, 0xb4) = 0;
+    ::operator delete(h);
+
+    // vector<std::string> at 0x88
+    fn_004077d0(p + 0x88, 0);
+    ::operator delete(slot(p, 0x88));
+
+    // first hash_map-like member: vector at 0x7c..0x84, list head at 0x70
+    void* v7c = slot(p, 0x7c);
+    if (v7c)
+        ::operator delete(v7c);
+
+    void* v70 = slot(p, 0x70);
+    slot(p, 0x7c) = 0;
+    slot(p, 0x80) = 0;
+    slot(p, 0x84) = 0;
+    ::operator delete(v70);
+
+    // two std::map<BrickColor::Number, Color4uint8> members
+    fn_00553d80(p + 0x50, 0);
+    fn_00553d80(p + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:17:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It begins with the trailing
+// `ret` of the preceding function. The rest is the tail of a destructor for an
+// EnumDescriptor-derived class. Its registers (ebx = 0, esi = this) and its SEH
+// frame belong to that enclosing function.
+// This is a best-effort reconstruction with the object passed in as `self`.
+// It cannot be byte-exact: without inline asm, the leading `ret`, the
+// register-carried state and the SEH epilogue cannot be reproduced.
+
+extern "C" void __fastcall fn_004077d0(void* vecOfString, int unusedEdx);
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);
+
+struct BrickColorEnumDescLike {
+    char pad[0x1];
+};
+
+static inline void*& slot(void* base, unsigned off)
+{
+    return *reinterpret_cast<void**>(reinterpret_cast<char*>(base) + off);
+}
+
+extern "C" void fn_00564944(BrickColorEnumDescLike* self)
+{
+    char* p = reinterpret_cast<char*>(self);
+
+    // INFERRED: second hash_map-like member: vector at 0xac..0xb4, list head at 0xa0.
+    void* v = slot(p, 0xac);
+    if (v)
+        ::operator delete(v);
+    void* h = slot(p, 0xa0);
+    slot(p, 0xac) = 0;
+    slot(p, 0xb0) = 0;
+    slot(p, 0xb4) = 0;
+    ::operator delete(h);
+
+    // vector<std::string> at 0x88
+    fn_004077d0(p + 0x88, 0);
+    ::operator delete(slot(p, 0x88));
+
+    // first hash_map-like member: vector at 0x7c..0x84, list head at 0x70
+    void* v7c = slot(p, 0x7c);
+    if (v7c)
+        ::operator delete(v7c);
+
+    void* v70 = slot(p, 0x70);
+    slot(p, 0x7c) = 0;
+    slot(p, 0x80) = 0;
+    slot(p, 0x84) = 0;
+    ::operator delete(v70);
+
+    // two std::map<BrickColor::Number, Color4uint8> members
+    fn_00553d80(p + 0x50, 0);
+    fn_00553d80(p + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:17:59 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x00564944 is not a real function entry point. The byte there is the
+// trailing `ret` of the preceding function. The bytes after it are the tail of an
+// inlined destructor for an EnumDescriptor-derived class, apparently the
+// BrickColor enum descriptor. That tail uses ebx, esi, edi, the stack frame and
+// the SEH frame of an enclosing function, so it cannot be expressed as a
+// standalone C++ function.
+// The only instruction actually reachable at this address is the `ret`. An empty
+// __cdecl function emits exactly that, which is the closest byte-exact match.
+// The remaining bytes belong to the enclosing destructor and should be recovered
+// as part of that function instead.
+
+extern "C" void fn_00564944(void)
+{
+}
+```
+============================== 21:49:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: func_00564944 is the tail of a larger destructor, a shared EH
+// cleanup funclet. It starts mid-function with a stray `ret` and uses
+// registers (esi/ebx/eax) set up by its caller. Recovered here as the
+// destructor body of an EnumDescriptor-derived object with `self` in esi.
+// The prologue and SEH frame cannot be reproduced exactly.
+
+#include <new>
+
+extern "C" void __fastcall fn_004077d0(void* vec, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);  // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);  // Reflection::EnumDescriptor::~EnumDescriptor
+
+extern "C" void fn_00564944(char* self)
+{
+    // INFERRED: the leading `ret` / `je` / `delete eax` is the end of a
+    // previous block; its pointer is not recoverable.
+    void* prev = 0;
+    if (prev)
+        operator delete(prev);
+
+    operator delete(*(void**)(self + 0xa0));
+    *(void**)(self + 0xac) = 0;
+    *(void**)(self + 0xb0) = 0;
+    *(void**)(self + 0xb4) = 0;
+
+    // vector<std::string> at +0x88
+    fn_004077d0(self + 0x88, 0);
+    operator delete(*(void**)(self + 0x88));
+
+    void* p = *(void**)(self + 0x7c);
+    if (p)
+        operator delete(p);
+    operator delete(*(void**)(self + 0x70));
+    *(void**)(self + 0x7c) = 0;
+    *(void**)(self + 0x80) = 0;
+    *(void**)(self + 0x84) = 0;
+
+    fn_00553d80(self + 0x50, 0);
+    fn_00553d80(self + 0x30, 0);
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:49:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: func_00564944 is not a real function entry. It is the tail of a
+// larger destructor of an EnumDescriptor-derived class, starting mid-body: a
+// stray `ret`, then the `je` that skips deleting the vector at +0xac.
+// It relies on registers set up by its caller (esi = this, ebx = 0) and on an
+// SEH frame built in the caller's prologue.
+// A normal C++ function cannot reproduce that exactly; this is a best-effort
+// recovery of the member-cleanup sequence.
+
+#include <new>
+
+extern "C" void __fastcall fn_004077d0(void* vec, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);  // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);  // Reflection::EnumDescriptor::~EnumDescriptor
+
+// INFERRED: member layout deduced from the offsets used in the disassembly.
+struct DescriptorTail
+{
+    char  base[0x30];       // EnumDescriptor base
+    char  mapA[0x20];       // +0x30 map tree
+    char  mapB[0x20];       // +0x50 map tree
+    void* head70;           // +0x70 head node, freed unconditionally
+    char  pad74[8];
+    void* vec7c_first;      // +0x7c vector
+    void* vec7c_last;
+    void* vec7c_end;
+    void* strVecFirst;      // +0x88 vector<std::string>
+    char  pad8c[0x14];
+    void* head_a0;          // +0xa0 head node
+    char  padA4[8];
+    void* vecAc_first;      // +0xac vector
+    void* vecAc_last;
+    void* vecAc_end;
+};
+
+extern "C" void fn_00564944(DescriptorTail* self)
+{
+    // INFERRED: vector at +0xac: delete first pointer if non-null, then reset.
+    if (self->vecAc_first)
+        operator delete(self->vecAc_first);
+
+    operator delete(self->head_a0);
+    self->vecAc_first = 0;
+    self->vecAc_last  = 0;
+    self->vecAc_end   = 0;
+
+    // vector<std::string> at +0x88
+    fn_004077d0(&self->strVecFirst, 0);
+    operator delete(self->strVecFirst);
+
+    // vector at +0x7c
+    if (self->vec7c_first)
+        operator delete(self->vec7c_first);
+
+    operator delete(self->head70);
+    self->vec7c_first = 0;
+    self->vec7c_last  = 0;
+    self->vec7c_end   = 0;
+
+    fn_00553d80(self->mapB, 0);
+    fn_00553d80(self->mapA, 0);
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:50:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: func_00564944 is not a real function entry. It is the tail of a
+// larger destructor of an EnumDescriptor-derived class. It starts mid-body
+// with a stray `ret`, then the `je` that skips deleting the vector at +0xac.
+// It relies on registers set up by its caller (esi = this, ebx = 0) and on an
+// SEH frame built in the caller's prologue.
+// A normal C++ function cannot reproduce that exactly. This is a best-effort
+// recovery of the member-cleanup sequence, so byte-exact output is not
+// expected.
+
+#include <new>
+
+extern "C" void __fastcall fn_004077d0(void* vec, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);  // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);  // Reflection::EnumDescriptor::~EnumDescriptor
+
+// INFERRED: member layout deduced from the offsets used in the disassembly.
+struct DescriptorTail
+{
+    char  base[0x30];       // EnumDescriptor base
+    char  mapA[0x20];       // +0x30 map tree
+    char  mapB[0x20];       // +0x50 map tree
+    void* head70;           // +0x70 head node, freed unconditionally
+    char  pad74[8];
+    void* vec7c_first;      // +0x7c vector
+    void* vec7c_last;
+    void* vec7c_end;
+    void* strVecFirst;      // +0x88 vector<std::string>
+    char  pad8c[0x14];
+    void* head_a0;          // +0xa0 head node
+    char  padA4[8];
+    void* vecAc_first;      // +0xac vector
+    void* vecAc_last;
+    void* vecAc_end;
+};
+
+extern "C" void fn_00564944(DescriptorTail* self)
+{
+    // INFERRED: vector at +0xac: delete first pointer if non-null, then reset.
+    if (self->vecAc_first)
+        operator delete(self->vecAc_first);
+
+    operator delete(self->head_a0);
+    self->vecAc_first = 0;
+    self->vecAc_last  = 0;
+    self->vecAc_end   = 0;
+
+    // vector<std::string> at +0x88
+    fn_004077d0(&self->strVecFirst, 0);
+    operator delete(self->strVecFirst);
+
+    // vector at +0x7c
+    if (self->vec7c_first)
+        operator delete(self->vec7c_first);
+
+    operator delete(self->head70);
+    self->vec7c_first = 0;
+    self->vec7c_last  = 0;
+    self->vec7c_end   = 0;
+
+    fn_00553d80(self->mapB, 0);
+    fn_00553d80(self->mapA, 0);
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:50:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+#include <string>
+#include <vector>
+#include <map>
+
+// INFERRED: 0x564944 is not a function entry. It is the middle of a destructor
+// of a class derived from RBX::Reflection::EnumDescriptor, entered after a stray
+// `ret`. The EH state values 8, 1, 0, -1 match the member destruction order below.
+// Byte-exact output is not expected. This is a best-effort reconstruction as a
+// real destructor, with the member layout deduced from the offsets.
+
+namespace RBX { namespace Reflection {
+class EnumDescriptor
+{
+public:
+    char base[0x30];
+protected:
+    virtual ~EnumDescriptor();
+};
+}}
+
+// INFERRED: element types of the two maps are only known from the mangled name
+// of the tree destructor (BrickColor::Number -> Color4uint8).
+struct Color4u8 { unsigned char r, g, b, a; };
+
+// INFERRED: head-node holder; its destructor only frees the head node.
+struct HeadHolder
+{
+    void* head;
+    int   size;
+    int   pad;
+    ~HeadHolder() { operator delete(head); }
+};
+
+// INFERRED: simple pointer-triple vector whose destructor frees and resets.
+struct RawVec
+{
+    void* first;
+    void* last;
+    void* end;
+    ~RawVec()
+    {
+        if (first)
+            operator delete(first);
+        first = 0;
+        last  = 0;
+        end   = 0;
+    }
+};
+
+class DerivedDescriptor : public RBX::Reflection::EnumDescriptor
+{
+public:
+    std::map<int, Color4u8> mapA;          // +0x30
+    std::map<int, Color4u8> mapB;          // +0x50
+    HeadHolder              h70;           // +0x70
+    RawVec                  v7c;           // +0x7c
+    std::vector<std::string> names;        // +0x88
+    char                    pad[0x0c];
+    HeadHolder              ha0;           // +0xa0
+    RawVec                  vac;           // +0xac
+    ~DerivedDescriptor() {}
+};
+
+extern "C" void fn_00564944(DerivedDescriptor* self)
+{
+    self->~DerivedDescriptor();
+}
+```
+============================== 21:51:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+#include <string>
+#include <vector>
+#include <map>
+
+// INFERRED: 0x564944 is not a function entry. It is the tail of a destructor of a
+// class derived from RBX::Reflection::EnumDescriptor. The listing starts with the
+// `ret` of the preceding function. The EH state values 8, 1, 0, -1 match the
+// member destruction order below. This is a best-effort reconstruction of the
+// whole destructor. I could not check byte-exactness: no diff was available.
+
+namespace RBX { namespace Reflection {
+class EnumDescriptor
+{
+public:
+    char base[0x30];
+    virtual ~EnumDescriptor();
+};
+}}
+
+// INFERRED: map element types come from the mangled tree destructor
+// (BrickColor::Number -> Color4uint8).
+struct Color4u8 { unsigned char r, g, b, a; };
+
+// INFERRED: holder whose destructor frees one head node.
+struct HeadHolder
+{
+    void* head;
+    int   size;
+    int   pad;
+    ~HeadHolder() { operator delete(head); }
+};
+
+// INFERRED: pointer-triple buffer. Its destructor frees the buffer if non-null
+// and zeroes the three pointers.
+struct RawVec
+{
+    void* first;
+    void* last;
+    void* end;
+    ~RawVec()
+    {
+        if (first)
+            operator delete(first);
+        first = 0;
+        last  = 0;
+        end   = 0;
+    }
+};
+
+class DerivedDescriptor : public RBX::Reflection::EnumDescriptor
+{
+public:
+    std::map<int, Color4u8>  mapA;     // +0x30
+    std::map<int, Color4u8>  mapB;     // +0x50
+    HeadHolder               h70;      // +0x70
+    RawVec                   v7c;      // +0x7c
+    std::vector<std::string> names;    // +0x88
+    char                     pad[0x0c];
+    HeadHolder               ha0;      // +0xa0
+    RawVec                   vac;      // +0xac
+    virtual ~DerivedDescriptor() {}
+};
+
+// The member order above gives the destruction order seen in the disassembly:
+// vac, ha0, names, v7c, h70, mapB, mapA, base.
+extern "C" void fn_00564944(DerivedDescriptor* self)
+{
+    self->~DerivedDescriptor();
+}
+```
+============================== 21:51:18 api:claude-opus-5-5
+The bytes at 0x00564944 hold only a single `ret`, so the function is empty. The code after it (from 0x00564945) does not belong to this function. It is the tail of a derived `EnumDescriptor` destructor whose prologue lives elsewhere. An empty `__cdecl` function compiles to exactly one `ret` under /O2.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the function at 0x00564944 consists solely of a `ret` instruction.
+// The bytes following it belong to the tail of a different destructor, not
+// to this function. An empty cdecl function compiles to a single `ret`.
+extern "C" void fn_00564944()
+{
+}
+```
+============================== 21:54:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Only the first instruction (a bare `ret`) is a real function entry at
+// 0x564944. The bytes after it (je 0x564950 ... mov fs:[0], ecx; ret) read the
+// caller's registers (esi, ebx, edi, flags). They are the tail of an
+// unrelated, larger destructor/EH-unwind path of an EnumDescriptor-derived
+// class, not a separate cdecl function, so they cannot be expressed as a
+// standalone function. The entry itself is an empty cdecl function.
+extern "C" void fn_00564944()
+{
+}
+```
+============================== 21:55:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+// INFERRED: the bytes at 0x564944 are a bare `ret` followed by the tail of a
+// larger destructor body of an EnumDescriptor-derived class. esi is `this` and
+// ebx is a null register carried over from the unseen prologue. This is a
+// best-effort reconstruction of that tail as a standalone function. It will
+// not be byte-identical, because the leading `ret` and the register carry-over
+// cannot be expressed in C++.
+
+extern "C" void __fastcall fn_004077d0(void* vec, int unusedEdx);   // vector<string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);  // _Tree<BrickColor map> dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);  // EnumDescriptor::~EnumDescriptor
+
+// INFERRED: field layout taken from the displacements used in the disassembly.
+struct BrickColorEnumDesc
+{
+    char  base[0x30];
+    char  mapA[0x20];     // +0x30
+    char  mapB[0x20];     // +0x50
+    void* vecA_pad[4];    // +0x70 .. +0x7c
+    void* vecB_first;     // +0x7c
+    void* vecB_last;      // +0x80
+    void* vecB_end;       // +0x84
+    char  strVec[0x18];   // +0x88 (vector<string>, first pointer at +0x88)
+    void* vecC_first;     // +0xa0
+    char  pad2[0x0c];
+    void* vecC_last;      // +0xac
+    void* vecC_end;       // +0xb0
+    void* vecC_cap;       // +0xb4
+};
+
+extern "C" void fn_00564944(BrickColorEnumDesc* self)
+{
+    void* p = *(void**)((char*)self + 0x70);
+    void* q = self->vecB_first;
+    if (q)
+        ::operator delete(q);
+    ::operator delete(p);
+    self->vecB_first = 0;
+    self->vecB_last = 0;
+    self->vecB_end = 0;
+    fn_004077d0(self->strVec, 0);
+    ::operator delete(*(void**)self->strVec);
+    ::operator delete(self->vecC_first);
+    self->vecC_last = 0;
+    self->vecC_end = 0;
+    self->vecC_cap = 0;
+    fn_00553d80(self->mapB, 0);
+    fn_00553d80(self->mapA, 0);
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:55:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+// INFERRED: 0x564944 is a bare `ret` (end of the previous function) followed by
+// the tail of a destructor of an EnumDescriptor-derived class (BrickColor enum
+// descriptor). esi is `this`, and ebx is a null register carried over from the
+// unseen prologue (the EH frame setup). This is a standalone reconstruction of
+// that tail. It is not byte-exact because the leading `ret`, the carried
+// registers and the EH frame cannot be expressed in plain C++.
+
+extern "C" void __fastcall fn_004077d0(void* vec, int unusedEdx);   // vector<string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);  // _Tree<BrickColor map> dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);  // EnumDescriptor::~EnumDescriptor
+
+// INFERRED: field layout taken from the displacements used in the disassembly.
+struct BrickColorEnumDesc
+{
+    char  base[0x30];
+    char  mapA[0x20];      // +0x30  std::map<BrickColor::Number, Color4uint8>
+    char  mapB[0x20];      // +0x50  std::map<BrickColor::Number, Color4uint8>
+    void* treeHeadB;       // +0x70  head node of a tree-like container
+    char  pad74[0x08];     // +0x74
+    void* vecB_first;      // +0x7c
+    void* vecB_last;       // +0x80
+    void* vecB_end;        // +0x84
+    char  strVec[0x18];    // +0x88  vector<string>
+    void* treeHeadC;       // +0xa0
+    char  padA4[0x08];     // +0xa4
+    void* vecC_first;      // +0xac
+    void* vecC_last;       // +0xb0
+    void* vecC_end;        // +0xb4
+};
+
+extern "C" void fn_00564944(BrickColorEnumDesc* self)
+{
+    // tail of vector at +0xac
+    if (self->vecC_first)
+        ::operator delete(self->vecC_first);
+    self->vecC_first = 0;
+    self->vecC_last = 0;
+    self->vecC_end = 0;
+    // tree head at +0xa0
+    ::operator delete(self->treeHeadC);
+
+    // vector<string> at +0x88
+    fn_004077d0(self->strVec, 0);
+    ::operator delete(*(void**)self->strVec);
+
+    // vector at +0x7c
+    if (self->vecB_first)
+        ::operator delete(self->vecB_first);
+    self->vecB_first = 0;
+    self->vecB_last = 0;
+    self->vecB_end = 0;
+    // tree head at +0x70
+    ::operator delete(self->treeHeadB);
+
+    fn_00553d80(self->mapB, 0);
+    fn_00553d80(self->mapA, 0);
+    fn_0056c080(self, 0);
+}
+```
+============================== 21:56:06 api:claude-opus-5-5
+The listing points to `func_00564944` being only the `ret` at 0x564944, which is what an empty `__cdecl` function compiles to under /O2. This is an inference, not something the listing proves.
+
+The code from 0x564945 onward uses `esi` (the object pointer) and `ebx` (a zero register) without ever loading them. It also restores `fs:[0]` from an exception-handling frame that is never set up inside this range. So it is most likely the tail of a different, larger destructor that the listing ran into, not part of this function. My previous draft rebuilt that tail and matched 0% of the bytes, so I have dropped it.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the function at 0x00564944 consists of a single `ret` instruction.
+// The bytes that follow (0x00564945..) use esi/ebx and an EH frame that are
+// never set up inside this range, so they belong to a different function's
+// tail (an EnumDescriptor-derived destructor) and are not part of this target.
+extern "C" void fn_00564944()
+{
+}
+```
+============================== 22:15:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It is the tail of a destructor
+// (a "ret" followed by the second half of an unwind/dtor sequence) that runs with
+// esi = this, ebx = 0 and a pre-built SEH frame. The registers it expects cannot be
+// expressed in C++, so this is a best-effort recreation: the object is passed as
+// `self`, the 0 in ebx becomes a literal, and the SEH state writes are left to the
+// compiler's own EH handling.
+
+#include <new>
+
+extern "C" void __fastcall fn_004077d0(void* vecStrings, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);         // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Reflection::EnumDescriptor::~EnumDescriptor
+
+extern "C" void fn_00564944(char* self)
+{
+    // buffer at +0xa0, with the three vector pointers at +0xac/+0xb0/+0xb4 cleared
+    void* p0 = *(void**)(self + 0xa0);
+    *(void**)(self + 0xac) = 0;
+    *(void**)(self + 0xb0) = 0;
+    *(void**)(self + 0xb4) = 0;
+    ::operator delete(p0);
+
+    // vector<std::string> at +0x88
+    fn_004077d0(self + 0x88, 0);
+    ::operator delete(*(void**)(self + 0x88));
+
+    // vector at +0x70 with its begin/end/cap at +0x7c/+0x80/+0x84
+    void* p1 = *(void**)(self + 0x7c);
+    if (p1)
+        ::operator delete(p1);
+    void* p2 = *(void**)(self + 0x70);
+    *(void**)(self + 0x7c) = 0;
+    *(void**)(self + 0x80) = 0;
+    *(void**)(self + 0x84) = 0;
+    ::operator delete(p2);
+
+    // two map trees
+    fn_00553d80(self + 0x50, 0);
+    fn_00553d80(self + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 22:15:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It starts with a stray "ret" and
+// then continues in the middle of a destructor body, so it is the tail of a
+// destructor of a class derived from Reflection::EnumDescriptor. It runs with
+// esi = this, ebx = 0 and an already-built SEH frame. That register state cannot be
+// expressed in C++, so this is a best-effort reconstruction of the tail only.
+// The byte-exact result is NOT verified, because no diff was available.
+// The EH state writes (8, 1, 0, -1) and the fs:[0] restore are left to the compiler.
+
+#include <new>
+
+extern "C" void __fastcall fn_004077d0(void* vecStrings, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);         // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Reflection::EnumDescriptor::~EnumDescriptor
+
+extern "C" void fn_00564944(char* self)
+{
+    // buffer at +0xa0, with the three vector pointers at +0xac/+0xb0/+0xb4 cleared
+    void* p0 = *(void**)(self + 0xa0);
+    *(void**)(self + 0xac) = 0;
+    *(void**)(self + 0xb0) = 0;
+    *(void**)(self + 0xb4) = 0;
+    ::operator delete(p0);
+
+    // vector<std::string> at +0x88
+    fn_004077d0(self + 0x88, 0);
+    ::operator delete(*(void**)(self + 0x88));
+
+    // buffer at +0x7c (freed only if non-null), then buffer at +0x70
+    void* p1 = *(void**)(self + 0x7c);
+    if (p1)
+        ::operator delete(p1);
+    void* p2 = *(void**)(self + 0x70);
+    *(void**)(self + 0x7c) = 0;
+    *(void**)(self + 0x80) = 0;
+    *(void**)(self + 0x84) = 0;
+    ::operator delete(p2);
+
+    // two map trees
+    fn_00553d80(self + 0x50, 0);
+    fn_00553d80(self + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 22:15:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It begins with a stray "ret" and
+// then runs into the middle of a destructor body, so this is the tail of a destructor
+// of a class derived from Reflection::EnumDescriptor.
+// The original relies on esi = this, ebx = 0 and an SEH frame built by the prologue
+// that is not part of this range. C++ cannot express that, so this is a best-effort
+// reconstruction of the tail only; byte-exactness is unverified.
+// The EH state writes (8, 1, 0, -1) and the fs:[0] restore are left to the compiler.
+
+extern "C" void __cdecl fn_006a067a_unused();
+
+extern "C" void __fastcall fn_004077d0(void* vecStrings, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);         // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Reflection::EnumDescriptor::~EnumDescriptor
+
+extern "C" void fn_00564944(char* self)
+{
+    // INFERRED: the first "je" tests the end pointer at +0xac of the buffer at +0xa0.
+    void* e0 = *(void**)(self + 0xac);
+    if (e0)
+        ::operator delete(e0);
+    void* p0 = *(void**)(self + 0xa0);
+    *(void**)(self + 0xac) = 0;
+    *(void**)(self + 0xb0) = 0;
+    *(void**)(self + 0xb4) = 0;
+    ::operator delete(p0);
+
+    // vector<std::string> at +0x88
+    fn_004077d0(self + 0x88, 0);
+    ::operator delete(*(void**)(self + 0x88));
+
+    // buffer at +0x7c (freed only if non-null), then buffer at +0x70
+    void* p1 = *(void**)(self + 0x7c);
+    if (p1)
+        ::operator delete(p1);
+    void* p2 = *(void**)(self + 0x70);
+    *(void**)(self + 0x7c) = 0;
+    *(void**)(self + 0x80) = 0;
+    *(void**)(self + 0x84) = 0;
+    ::operator delete(p2);
+
+    // two map trees
+    fn_00553d80(self + 0x50, 0);
+    fn_00553d80(self + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```
+============================== 22:16:06 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: 0x564944 is not a real function entry. It starts with a stray "ret" and
+// then falls into the middle of a destructor body. This range is the tail of the
+// destructor of a class derived from Reflection::EnumDescriptor.
+// The original code depends on state set up by a prologue outside this range:
+// esi = this, ebx = 0, and an SEH frame. C++ cannot express that, so this is a
+// best-effort reconstruction of the tail only.
+// The EH state writes (8, 1, 0, -1) and the fs:[0] restore are left to the compiler.
+// operator delete (??3@YAXPAX@Z at 0x6a067a) is called directly through ::operator delete.
+
+extern "C" void __fastcall fn_004077d0(void* vecStrings, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);         // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Reflection::EnumDescriptor::~EnumDescriptor
+
+extern "C" void fn_00564944(char* self)
+{
+    // INFERRED: the first "je" tests the pointer at +0xac before freeing it.
+    void* e0 = *(void**)(self + 0xac);
+    if (e0)
+        ::operator delete(e0);
+    void* p0 = *(void**)(self + 0xa0);
+    *(void**)(self + 0xac) = 0;
+    *(void**)(self + 0xb0) = 0;
+    *(void**)(self + 0xb4) = 0;
+    ::operator delete(p0);
+
+    // vector<std::string> at +0x88
+    fn_004077d0(self + 0x88, 0);
+    ::operator delete(*(void**)(self + 0x88));
+
+    // buffer at +0x7c (freed only if non-null), then buffer at +0x70
+    void* p1 = *(void**)(self + 0x7c);
+    if (p1)
+        ::operator delete(p1);
+    void* p2 = *(void**)(self + 0x70);
+    *(void**)(self + 0x7c) = 0;
+    *(void**)(self + 0x80) = 0;
+    *(void**)(self + 0x84) = 0;
+    ::operator delete(p2);
+
+    // two map trees
+    fn_00553d80(self + 0x50, 0);
+    fn_00553d80(self + 0x30, 0);
+
+    // base class destructor
+    fn_0056c080(self, 0);
+}
+```

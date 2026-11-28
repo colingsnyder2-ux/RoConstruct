@@ -1,0 +1,2 @@
+??_7BorderPanelOverlayElement@Ogre@@6BStringInterface@1@@ slot 55 -> 00a58a1c ??_C@_08MOCFFNLD@Instance?$AA@  [004a1a40.obj]
+vtables 6204, data-pointing slots 1

@@ -1,0 +1,373 @@
+
+============================== 16:43:11 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "humanoid/Humanoid2008.h"
+
+// INFERRED: The supplied analog body is empty. This wrapper preserves destructor
+// behavior but does not reproduce the target's machine code.
+extern "C" void __fastcall fn_005d7d20(RBX::Humanoid* self, int unusedEdx)
+{
+    self->RBX::Humanoid::~Humanoid();
+}
+```
+============================== 16:43:53 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "humanoid/Humanoid2008.h"
+
+// INFERRED: The supplied verified analog is empty. This destructor body follows
+// the native class layout, but its byte-exact code generation is unverified.
+__forceinline RBX::Humanoid::~Humanoid()
+{
+}
+
+extern "C" void __fastcall fn_005d7d20(RBX::Humanoid* self, int unusedEdx)
+{
+    self->RBX::Humanoid::~Humanoid();
+}
+```
+============================== 18:01:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so this works on raw offsets.
+// The class is a Script-derived type with an IRenderable subobject at +0x13c.
+#include <intrin.h>
+
+extern "C" void __fastcall fn_0047d410(void* self, int unusedEdx);  // RBX::IRenderable::~IRenderable
+extern "C" void __fastcall fn_005d77d0(void* self, int unusedEdx);  // FactoryProduct<Script,...>::~FactoryProduct
+
+// INFERRED: shared_ptr-style control block (vtbl, use count at +4, weak count at +8)
+struct Local_005d7d20_Ctrl {
+    virtual void dispose_slot0();
+    virtual void dispose();
+    virtual void destroy();
+    long use;
+    long weak;
+};
+
+struct Local_005d7d20_Obj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void release(int flag);
+};
+
+static inline void Local_005d7d20_Release(Local_005d7d20_Ctrl* p)
+{
+    if (p) {
+        if (_InterlockedDecrement(&p->use) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+}
+
+#define F(T, off) (*(T*)((char*)self + (off)))
+
+extern "C" void __fastcall fn_005d7d20(void* self, int unusedEdx)
+{
+    char* base = (char*)self;
+    int* vbt = F(int*, 0x150);
+
+    F(int, 0x00) = 0x83d47c;
+    F(int, 0x10) = 0x83d46c;
+    F(int, 0x14) = 0x83d464;
+    F(int, 0x20) = 0x83d45c;
+    F(int, 0x24) = 0x83d44c;
+    F(int, 0x44) = 0x83d43c;
+    F(int, 0x64) = 0x83d42c;
+    F(int, 0x84) = 0x83d41c;
+    F(int, 0xa4) = 0x83d40c;
+    F(int, 0xc4) = 0x83d3fc;
+    F(int, 0x130) = 0x83d3e0;
+    F(int, 0x138) = 0x83d3d4;
+    F(int, 0x13c) = 0x83d3bc;
+    F(int, 0x14c) = 0x83d388;
+    F(int, 0x1a0) = 0x83d380;
+    F(int, 0x1a4) = 0x83d374;
+    *(int*)(base + vbt[1] + 0x150) = 0x83d36c;
+    int* vbt2 = F(int*, 0x150);
+    *(int*)(base + vbt2[1] + 0x14c) = vbt2[1] - 0xd8;
+
+    Local_005d7d20_Obj* o = F(Local_005d7d20_Obj*, 0x220);
+    if (o)
+        o->release(1);
+
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x218));
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x210));
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x208));
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x200));
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x1f8));
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x1f0));
+    Local_005d7d20_Release(F(Local_005d7d20_Ctrl*, 0x1c0));
+
+    fn_0047d410(base + 0x13c, 0);
+    F(int, 0x130) = 0x83d1f4;
+    fn_005d77d0(self, 0);
+}
+```
+
+============================== 18:02:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+extern "C" char g_0083d1f4[];
+extern "C" char g_0083d36c[];
+extern "C" char g_0083d374[];
+extern "C" char g_0083d380[];
+extern "C" char g_0083d388[];
+extern "C" char g_0083d3bc[];
+extern "C" char g_0083d3d4[];
+extern "C" char g_0083d3e0[];
+extern "C" char g_0083d3fc[];
+extern "C" char g_0083d40c[];
+extern "C" char g_0083d41c[];
+extern "C" char g_0083d42c[];
+extern "C" char g_0083d43c[];
+extern "C" char g_0083d44c[];
+extern "C" char g_0083d45c[];
+extern "C" char g_0083d464[];
+extern "C" char g_0083d46c[];
+extern "C" char g_0083d47c[];
+
+extern "C" void __fastcall fn_0047d410(void* self, int unusedEdx);  // RBX::IRenderable::~IRenderable
+extern "C" void __fastcall fn_005d77d0(void* self, int unusedEdx);  // FactoryProduct<Script,...>::~FactoryProduct
+
+// INFERRED: shared_ptr-style control block
+struct Local_005d7d20_Ctrl {
+    virtual void dispose_slot0();
+    virtual void dispose();
+    virtual void destroy();
+    long use;
+    long weak;
+};
+
+struct Local_005d7d20_Obj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void release(int flag);
+};
+
+struct Local_005d7d20_Rel {
+    Local_005d7d20_Ctrl* p;
+    int x;
+    ~Local_005d7d20_Rel()
+    {
+        if (p) {
+            if (_InterlockedDecrement(&p->use) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak) == 0)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+struct Local_005d7d20_Own {
+    Local_005d7d20_Obj* p;
+    ~Local_005d7d20_Own()
+    {
+        if (p)
+            p->release(1);
+    }
+};
+
+struct Local_005d7d20_Rend {
+    char b[0x84];
+    ~Local_005d7d20_Rend() { fn_0047d410(this, 0); }
+};
+
+struct Local_005d7d20_Base {
+    char b[0x130];
+    ~Local_005d7d20_Base()
+    {
+        *(int*)((char*)this + 0x130) = (int)&g_0083d1f4;
+        fn_005d77d0(this, 0);
+    }
+};
+
+struct Local_005d7d20 : Local_005d7d20_Base {
+    char pad0[0xc];
+    Local_005d7d20_Rend rend;       // 0x13c
+    Local_005d7d20_Rel r1c0;        // 0x1c0
+    char pad1[0x28];
+    Local_005d7d20_Rel r1f0;
+    Local_005d7d20_Rel r1f8;
+    Local_005d7d20_Rel r200;
+    Local_005d7d20_Rel r208;
+    Local_005d7d20_Rel r210;
+    Local_005d7d20_Rel r218;
+    Local_005d7d20_Own o220;
+
+    ~Local_005d7d20()
+    {
+        char* base = (char*)this;
+        int* vbt = *(int**)(base + 0x150);
+
+        *(int*)(base + 0x00) = (int)&g_0083d47c;
+        *(int*)(base + 0x10) = (int)&g_0083d46c;
+        *(int*)(base + 0x14) = (int)&g_0083d464;
+        *(int*)(base + 0x20) = (int)&g_0083d45c;
+        *(int*)(base + 0x24) = (int)&g_0083d44c;
+        *(int*)(base + 0x44) = (int)&g_0083d43c;
+        *(int*)(base + 0x64) = (int)&g_0083d42c;
+        *(int*)(base + 0x84) = (int)&g_0083d41c;
+        *(int*)(base + 0xa4) = (int)&g_0083d40c;
+        *(int*)(base + 0xc4) = (int)&g_0083d3fc;
+        *(int*)(base + 0x130) = (int)&g_0083d3e0;
+        *(int*)(base + 0x138) = (int)&g_0083d3d4;
+        *(int*)(base + 0x13c) = (int)&g_0083d3bc;
+        *(int*)(base + 0x14c) = (int)&g_0083d388;
+        *(int*)(base + 0x1a0) = (int)&g_0083d380;
+        *(int*)(base + 0x1a4) = (int)&g_0083d374;
+        *(int*)(base + vbt[1] + 0x150) = (int)&g_0083d36c;
+        int* vbt2 = *(int**)(base + 0x150);
+        *(int*)(base + vbt2[1] + 0x14c) = vbt2[1] - 0xd8;
+    }
+};
+
+extern "C" void __fastcall fn_005d7d20(Local_005d7d20* self, int unusedEdx)
+{
+    self->~Local_005d7d20();
+}
+```
+
+============================== 18:03:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+extern "C" char g_0083d1f4[];
+extern "C" char g_0083d36c[];
+extern "C" char g_0083d374[];
+extern "C" char g_0083d380[];
+extern "C" char g_0083d388[];
+extern "C" char g_0083d3bc[];
+extern "C" char g_0083d3d4[];
+extern "C" char g_0083d3e0[];
+extern "C" char g_0083d3fc[];
+extern "C" char g_0083d40c[];
+extern "C" char g_0083d41c[];
+extern "C" char g_0083d42c[];
+extern "C" char g_0083d43c[];
+extern "C" char g_0083d44c[];
+extern "C" char g_0083d45c[];
+extern "C" char g_0083d464[];
+extern "C" char g_0083d46c[];
+extern "C" char g_0083d47c[];
+
+extern "C" void __fastcall fn_0047d410(void* self, int unusedEdx);  // RBX::IRenderable::~IRenderable
+extern "C" void __fastcall fn_005d77d0(void* self, int unusedEdx);  // FactoryProduct<Script,...>::~FactoryProduct
+
+// INFERRED: shared_ptr-style control block
+struct Local_005d7d20_Ctrl {
+    virtual void slot0();
+    virtual void dispose();
+    virtual void destroy();
+    long use;
+    long weak;
+};
+
+struct Local_005d7d20_Obj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void release(int flag);
+};
+
+struct Local_005d7d20_Rel {
+    Local_005d7d20_Ctrl* p;
+    int x;
+    __forceinline ~Local_005d7d20_Rel()
+    {
+        if (p) {
+            if (_InterlockedDecrement(&p->use) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak) == 0)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+struct Local_005d7d20_Own {
+    Local_005d7d20_Obj* p;
+    __forceinline ~Local_005d7d20_Own()
+    {
+        if (p)
+            p->release(1);
+    }
+};
+
+struct Local_005d7d20_Rend {
+    char b[0x84];
+    __forceinline ~Local_005d7d20_Rend() { fn_0047d410(this, 0); }
+};
+
+struct Local_005d7d20_Base {
+    char b[0x130];
+    __forceinline ~Local_005d7d20_Base()
+    {
+        *(int*)((char*)this + 0x130) = (int)&g_0083d1f4;
+        fn_005d77d0(this, 0);
+    }
+};
+
+struct Local_005d7d20 : Local_005d7d20_Base {
+    char pad0[0xc];
+    Local_005d7d20_Rend rend;       // 0x13c
+    Local_005d7d20_Rel r1c0;        // 0x1c0
+    char pad1[0x28];
+    Local_005d7d20_Rel r1f0;
+    Local_005d7d20_Rel r1f8;
+    Local_005d7d20_Rel r200;
+    Local_005d7d20_Rel r208;
+    Local_005d7d20_Rel r210;
+    Local_005d7d20_Rel r218;
+    Local_005d7d20_Own o220;
+
+    __forceinline ~Local_005d7d20()
+    {
+        char* base = (char*)this;
+        int* vbt = *(int**)(base + 0x150);
+
+        *(int*)(base + 0x00) = (int)&g_0083d47c;
+        *(int*)(base + 0x10) = (int)&g_0083d46c;
+        *(int*)(base + 0x14) = (int)&g_0083d464;
+        *(int*)(base + 0x20) = (int)&g_0083d45c;
+        *(int*)(base + 0x24) = (int)&g_0083d44c;
+        *(int*)(base + 0x44) = (int)&g_0083d43c;
+        *(int*)(base + 0x64) = (int)&g_0083d42c;
+        *(int*)(base + 0x84) = (int)&g_0083d41c;
+        *(int*)(base + 0xa4) = (int)&g_0083d40c;
+        *(int*)(base + 0xc4) = (int)&g_0083d3fc;
+        *(int*)(base + 0x130) = (int)&g_0083d3e0;
+        *(int*)(base + 0x138) = (int)&g_0083d3d4;
+        *(int*)(base + 0x13c) = (int)&g_0083d3bc;
+        *(int*)(base + 0x14c) = (int)&g_0083d388;
+        *(int*)(base + 0x1a0) = (int)&g_0083d380;
+        *(int*)(base + 0x1a4) = (int)&g_0083d374;
+        *(int*)(base + vbt[1] + 0x150) = (int)&g_0083d36c;
+        int* vbt2 = *(int**)(base + 0x150);
+        *(int*)(base + vbt2[1] + 0x14c) = vbt2[1] - 0xd8;
+    }
+};
+
+extern "C" void __fastcall fn_005d7d20(Local_005d7d20* self, int unusedEdx)
+{
+    self->~Local_005d7d20();
+}
+```

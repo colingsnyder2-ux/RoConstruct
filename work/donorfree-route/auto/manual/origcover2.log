@@ -1,0 +1,217 @@
+[w-] control
+[w2] drafting
+[w3] drafting
+[w1] drafting
+[w0] drafting
+[w4] drafting
+[w2] draft 1/3 (codex)
+[w3] draft 1/3 (sonnet)
+[w1] draft 1/3 (codex)
+[w0] draft 1/3 (codex)
+[w4] draft 1/3 (sonnet)
+[w4] compiling draft 1
+[w4] byte score 59.1%: retrying with the diff
+[w4] draft 2/3 (sonnet)
+[w3] compiling draft 1
+[w1] compiling draft 1
+[w0] compiling draft 1
+[w4] compiling draft 2
+[w1] AutoRecover_0048b250.cpp                 exact 1/1 []
+[w0] exact draft 0048b250 held for review (own-class), not auto-accepted
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w0] draft 2/3 (codex)
+[w4] byte score 59.1%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 2/3 (sonnet)
+[w4] compiling draft 3
+[w2] compiling draft 1
+[w3] compiling draft 2
+[w4] AutoRecover_006a17af.cpp                 exact 0/1 [('006a17af', '_atexit', 59.090909)]
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w1] compiling draft 1
+[w2] byte score 50.0%: retrying with the diff
+[w2] draft 2/3 (codex)
+[w1] AutoRecover_006bdea0.cpp                 exact 1/1 []
+[w0] exact draft 006bdea0 held for review (own-class), not auto-accepted
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w4] compiling draft 1
+[w0] compiling draft 2
+[w4] byte score 83.9%: retrying with the diff
+[w4] draft 2/3 (sonnet)
+[w2] compiling draft 2
+[w0] AutoRecover_00409620.cpp                 exact 7/7 []
+[w0] exact draft 00409620 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w0] twin: queued 0041e550 (same shape as exact 00409620)
+[w0] twin: queued 0048f700 (same shape as exact 00409620)
+[w0] twin: queued 004941d0 (same shape as exact 00409620)
+[w0] twin: queued 00494250 (same shape as exact 00409620)
+[w0] twin: queued 005c2150 (same shape as exact 00409620)
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w1] compiling draft 1
+[w2] byte score 50.0%: retrying with the diff
+[w2] draft 3/3 (codex)
+[w1] AutoRecover_006c0bb0.cpp                 exact 1/1 []
+[w0] exact draft 006c0bb0 held for review (own-class), not auto-accepted
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w3] compiling draft 3
+[w4] compiling draft 2
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w0] compiling draft 1
+[w3] AutoRecover_00682cc0.cpp                 exact 2/3 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w1] compiling draft 1
+[w2] compiling draft 3
+[w0] AutoRecover_00707950.cpp                 exact 1/1 []
+[w0] exact draft 00707950 held for review (own-class), not auto-accepted
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w1] AutoRecover_007457e0.cpp                 exact 1/1 []
+[w0] exact draft 007457e0 held for review (own-class), not auto-accepted
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w4] compiling draft 3
+[w2] AutoRecover_00557630.cpp                 exact 0/1 [('00557630', '@fn_00557630@8', 50.0)]
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w3] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w4] AutoRecover_006bdec0.cpp                 exact 1/1 []
+[w0] exact draft 006bdec0 held for review (own-class), not auto-accepted
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] compiling draft 2
+[w1] compiling draft 1
+[w2] compiling draft 1
+[w4] compiling draft 1
+[w3] byte score 36.4%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w4] AutoRecover_00761800.cpp                 exact 1/1 []
+[w0] exact draft 00761800 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] compiling draft 3
+[w3] AutoRecover_0075d4f0.cpp                 exact 0/1 [('0075d4f0', '_fn_0075d4f0', 36.363636)]
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w1] AutoRecover_0075df20.cpp                 exact 1/1 []
+[w0] exact draft 0075df20 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w2] byte score 78.1%: retrying with the diff
+[w2] draft 2/3 (codex)
+[w3] compiling draft 1
+[w0] compiling draft 1
+[w0] draft 2/3 (codex)
+[w4] compiling draft 1
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 2/3 (sonnet)
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 2/3 (sonnet)
+[w1] compiling draft 1
+[w2] compiling draft 2
+[w0] compiling draft 2
+[w3] compiling draft 2
+[w1] AutoRecover_0077a3c0.cpp                 exact 1/1 []
+[w0] exact draft 0077a3c0 held for review (own-class), not auto-accepted
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w2] AutoRecover_00760990.cpp                 exact 1/1 []
+[w0] exact draft 00760990 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w2] drafting
+[w2] draft 1/3 (codex)
+[w4] compiling draft 2
+[w3] byte score 0.0%: retrying with the diff
+[w3] draft 3/3 (sonnet)
+[w4] byte score 0.0%: retrying with the diff
+[w4] draft 3/3 (sonnet)
+[w0] byte score 40.0%: retrying with the diff
+[w0] draft 3/3 (codex)
+[w4] compiling draft 3
+[w1] compiling draft 1
+[w3] compiling draft 3
+[w1] AutoRecover_00798f70.cpp                 exact 1/1 []
+[w0] exact draft 00798f70 held for review (own-class), not auto-accepted
+[w1] drafting
+[w1] draft 1/3 (codex)
+[w4] AutoRecover_00768650.cpp                 exact 0/0 []
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] AutoRecover_00778840.cpp                 exact 0/0 []
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w0] compiling draft 3
+[w0] AutoRecover_0075d8c0.cpp                 exact 9/10 [('0075d8c0', '_fn_0075d8c0', 40.0)]
+[w0] drafting
+[w0] draft 1/3 (codex)
+[w4] compiling draft 1
+[w4] draft 2/3 (sonnet)
+[w3] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w4] compiling draft 2
+[w3] compiling draft 2
+[w1] compiling draft 1
+[w4] AutoRecover_0041e550.cpp                 exact 7/7 []
+[w3] AutoRecover_0048f700.cpp                 exact 7/7 []
+[w0] exact draft 0041e550 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w0] exact draft 0048f700 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w4] drafting
+[w4] draft 1/3 (sonnet)
+[w3] drafting
+[w3] draft 1/3 (sonnet)
+[w2] compiling draft 1
+[w0] compiling draft 1
+[w1] AutoRecover_006159f0.cpp                 exact 7/7 []
+[w0] exact draft 006159f0 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w3] compiling draft 1
+[w4] compiling draft 1
+[w3] draft 2/3 (sonnet)
+[w2] AutoRecover_005fceb0.cpp                 exact 7/7 []
+[w0] exact draft 005fceb0 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w4] AutoRecover_00494250.cpp                 exact 7/7 []
+[w0] exact draft 00494250 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w3] compiling draft 2
+[w0] AutoRecover_004941d0.cpp                 exact 7/7 []
+[w0] exact draft 004941d0 -> auto/llm_candidates.txt (startup-gated by the main loop)
+[w3] AutoRecover_005c2150.cpp                 exact 7/7 []
+[w0] exact draft 005c2150 -> auto/llm_candidates.txt (startup-gated by the main loop)
+0048b250 ??_Eplaceholder@any@boost@@UAEPAXI@Z compiled AutoRecover_0048b250.cpp                 exact 1/1 []
+006a17af _atexit compiled AutoRecover_006a17af.cpp                 exact 0/1 [('006a17af', '_atexit', 59.090909)]
+006bdea0 func_006bdea0 compiled AutoRecover_006bdea0.cpp                 exact 1/1 []
+00409620 ??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@ compiled AutoRecover_00409620.cpp                 exact 7/7 []
+006c0bb0 func_006c0bb0 compiled AutoRecover_006c0bb0.cpp                 exact 1/1 []
+00682cc0 ?_Incsize@?$list@UItem@SignatureDescriptor@Reflection@RBX@@V compiled AutoRecover_00682cc0.cpp                 exact 2/3 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]
+00707950 func_00707950 compiled AutoRecover_00707950.cpp                 exact 1/1 []
+007457e0 func_007457e0 compiled AutoRecover_007457e0.cpp                 exact 1/1 []
+00557630 func_00557630 compiled AutoRecover_00557630.cpp                 exact 0/1 [('00557630', '@fn_00557630@8', 50.0)]
+006bdec0 func_006bdec0 compiled AutoRecover_006bdec0.cpp                 exact 1/1 []
+00761800 func_00761800 compiled AutoRecover_00761800.cpp                 exact 1/1 []
+0075d4f0 func_0075d4f0 FAILED AutoRecover_0075d4f0.cpp                 exact 0/1 [('0075d4f0', '_fn_0075d4f0', 36.363636)]
+0075df20 func_0075df20 compiled AutoRecover_0075df20.cpp                 exact 1/1 []
+0077a3c0 func_0077a3c0 compiled AutoRecover_0077a3c0.cpp                 exact 1/1 []
+00760990 func_00760990 compiled AutoRecover_00760990.cpp                 exact 1/1 []
+00798f70 func_00798f70 compiled AutoRecover_00798f70.cpp                 exact 1/1 []
+00768650 func_00768650 compiled AutoRecover_00768650.cpp                 exact 0/0 []
+00778840 func_00778840 compiled AutoRecover_00778840.cpp                 exact 0/0 []
+0075d8c0 func_0075d8c0 FAILED AutoRecover_0075d8c0.cpp                 exact 9/10 [('0075d8c0', '_fn_0075d8c0', 40.0)]
+0041e550 ??$create@VTexture@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA compiled AutoRecover_0041e550.cpp                 exact 7/7 []
+0048f700 ??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@ compiled AutoRecover_0048f700.cpp                 exact 7/7 []
+006159f0 ??0MouseCommand@RBX@@IAE@PAVWorkspace@1@@Z compiled AutoRecover_006159f0.cpp                 exact 7/7 []
+005fceb0 ??0LocalBackpack@RBX@@QAE@XZ compiled AutoRecover_005fceb0.cpp                 exact 7/7 []
+00494250 ??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@ compiled AutoRecover_00494250.cpp                 exact 7/7 []
+004941d0 ??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@ compiled AutoRecover_004941d0.cpp                 exact 7/7 []
+005c2150 ??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@ compiled AutoRecover_005c2150.cpp                 exact 7/7 []
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped
+[w3] slot_stopped
+[w4] slot_stopped

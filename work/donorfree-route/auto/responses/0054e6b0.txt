@@ -1,0 +1,2028 @@
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-opus-5-5
+
+============================== 21:15:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+struct TreeSelf {
+    int pad0[6];
+    int _Myhead;   // +0x18
+    int _Mysize;   // +0x1c
+};
+
+extern "C" int __fastcall fn_0054f980(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
+extern "C" int __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, int node);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, int node);
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, int node, void* tree);
+
+// INFERRED: these node accessors are static cdecl (call sites pop 4 bytes, no ecx)
+extern "C" int* __cdecl fn_0054c630(int node);   // _Left
+extern "C" int* __cdecl fn_0054c640(int node);   // _Parent
+extern "C" char* __cdecl fn_0054c5f0(int node);  // _Color
+extern "C" int* __cdecl fn_00541da0(int node);   // _Right
+
+extern "C" void* __fastcall fn_0054e6b0(TreeSelf* self, int unusedEdx, void* result,
+                                        bool _Addleft, int _Where, const int* _Val)
+{
+    if (fn_0054f980(self, 0, 0, 0, 0, 0, 0, 0) - 1 <= (unsigned)self->_Mysize) {
+        // INFERRED: _Xlen
+        throw std::length_error(std::string("map/set<T> too long"));
+    }
+
+    int _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Where, self->_Myhead, (int)_Val, 0);
+    ++self->_Mysize;
+
+    if (_Where == self->_Myhead) {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft) {
+        *fn_0054c630(_Where) = _Newnode;
+        if (_Where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else {
+        *fn_00541da0(_Where) = _Newnode;
+        if (_Where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    int _Pnode = _Newnode;
+    while (*fn_0054c5f0(*fn_0054c640(_Pnode)) == 0) {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)))) {
+            _Where = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode))) {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else {
+            _Where = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode))) {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+============================== 21:16:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// The original was built without optimisation (all locals live in the stack frame,
+// no inlining, helpers reloaded from memory), so turn optimisation off here.
+#pragma optimize("", off)
+
+struct TreeSelf {
+    int pad0[6];
+    int _Myhead;   // +0x18
+    int _Mysize;   // +0x1c
+};
+
+// INFERRED: this is max_size(); the call site pushes no arguments.
+extern "C" int __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" int __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, int node);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, int node);
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, int node, void* tree);
+
+// INFERRED: these node accessors are static cdecl (call sites pop 4 bytes, no ecx)
+extern "C" int* __cdecl fn_0054c630(int node);   // _Left
+extern "C" int* __cdecl fn_0054c640(int node);   // _Parent
+extern "C" char* __cdecl fn_0054c5f0(int node);  // _Color
+extern "C" int* __cdecl fn_00541da0(int node);   // _Right
+
+extern "C" void* __fastcall fn_0054e6b0(TreeSelf* self, int unusedEdx, void* result,
+                                        bool _Addleft, int _Where, const int* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= (unsigned)self->_Mysize) {
+        // INFERRED: _Xlen
+        throw std::length_error(std::string("map/set<T> too long"));
+    }
+
+    int _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Where, self->_Myhead, (int)_Val, 0);
+    ++self->_Mysize;
+
+    if (_Where == self->_Myhead) {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft) {
+        *fn_0054c630(_Where) = _Newnode;
+        if (_Where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else {
+        *fn_00541da0(_Where) = _Newnode;
+        if (_Where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    int _Pnode = _Newnode;
+    while (*fn_0054c5f0(*fn_0054c640(_Pnode)) == 0) {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)))) {
+            _Where = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode))) {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else {
+            _Where = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode))) {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+============================== 21:17:54 api:claude-sonnet-5-5
+
+============================== 21:18:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: this is std::_Tree<_Tset_traits<int,less<int>,allocator<int>,false>>::_Insert (VC9)
+struct TreeNode;
+typedef TreeNode* Nodeptr;
+
+struct TreeSetInt {
+    char pad[0x18];
+    Nodeptr _Myhead;       // +0x18
+    unsigned int _Mysize;  // +0x1c
+};
+
+// INFERRED: max_size() takes no stack arguments in the disassembly
+extern "C" unsigned int __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" Nodeptr __fastcall fn_0054fb80(void* self, int unusedEdx, Nodeptr a1, Nodeptr a2, Nodeptr a3, const int* a4, int a5);
+extern "C" Nodeptr* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" Nodeptr* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" Nodeptr* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, Nodeptr p); // _Lrotate
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, Nodeptr p); // _Rrotate
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, Nodeptr node, void* tree); // iterator ctor
+
+extern "C" Nodeptr& __cdecl fn_0054c630(Nodeptr p); // _Left
+extern "C" Nodeptr& __cdecl fn_0054c640(Nodeptr p); // _Parent
+extern "C" Nodeptr& __cdecl fn_00541da0(Nodeptr p); // _Right
+extern "C" char&    __cdecl fn_0054c5f0(Nodeptr p); // _Color
+
+extern "C" void* __fastcall fn_0054e6b0(TreeSetInt* self, int unusedEdx, void* ret, bool addleft, Nodeptr where, const int* val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+        throw std::length_error(std::string("map/set<T> too long"));
+
+    Nodeptr newnode = fn_0054fb80(self, 0, self->_Myhead, where, self->_Myhead, val, 0);
+    ++self->_Mysize;
+
+    if (where == self->_Myhead) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    }
+    else if (addleft) {
+        fn_0054c630(where) = newnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    }
+    else {
+        fn_00541da0(where) = newnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    for (Nodeptr pnode = newnode; fn_0054c5f0(fn_0054c640(pnode)) == 0; ) {
+        if (fn_0054c640(pnode) == fn_0054c630(fn_0054c640(fn_0054c640(pnode)))) {
+            where = fn_00541da0(fn_0054c640(fn_0054c640(pnode)));
+            if (fn_0054c5f0(where) == 0) {
+                fn_0054c5f0(fn_0054c640(pnode)) = 1;
+                fn_0054c5f0(where) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(pnode))) = 0;
+                pnode = fn_0054c640(fn_0054c640(pnode));
+            }
+            else {
+                if (pnode == fn_00541da0(fn_0054c640(pnode))) {
+                    pnode = fn_0054c640(pnode);
+                    fn_0054cd10(self, 0, pnode);
+                }
+                fn_0054c5f0(fn_0054c640(pnode)) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(pnode))) = 0;
+                fn_0054cee0(self, 0, fn_0054c640(fn_0054c640(pnode)));
+            }
+        }
+        else {
+            where = fn_0054c630(fn_0054c640(fn_0054c640(pnode)));
+            if (fn_0054c5f0(where) == 0) {
+                fn_0054c5f0(fn_0054c640(pnode)) = 1;
+                fn_0054c5f0(where) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(pnode))) = 0;
+                pnode = fn_0054c640(fn_0054c640(pnode));
+            }
+            else {
+                if (pnode == fn_0054c630(fn_0054c640(pnode))) {
+                    pnode = fn_0054c640(pnode);
+                    fn_0054cee0(self, 0, pnode);
+                }
+                fn_0054c5f0(fn_0054c640(pnode)) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(pnode))) = 0;
+                fn_0054cd10(self, 0, fn_0054c640(fn_0054c640(pnode)));
+            }
+        }
+    }
+
+    fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, newnode, self);
+    return ret;
+}
+```
+============================== 21:19:13 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// Vendor code: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+// returning an iterator through a hidden return pointer.
+
+typedef void* _Nodeptr;
+
+// INFERRED: max_size()
+extern "C" unsigned int __fastcall fn_0054f980(void* self, int unusedEdx);
+// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
+extern "C" _Nodeptr __fastcall fn_0054fb80(void* self, int unusedEdx, _Nodeptr larg, _Nodeptr parg, _Nodeptr rarg, const void* val, char carg);
+// INFERRED: _Root()
+extern "C" _Nodeptr& __fastcall fn_005423f0(void* self, int unusedEdx);
+// INFERRED: _Lmost()
+extern "C" _Nodeptr& __fastcall fn_005508e0(void* self, int unusedEdx);
+// INFERRED: _Rmost()
+extern "C" _Nodeptr& __fastcall fn_0054cec0(void* self, int unusedEdx);
+// INFERRED: static _Left(_Nodeptr) (cdecl, caller cleans stack)
+extern "C" _Nodeptr& __cdecl fn_0054c630(_Nodeptr p);
+// INFERRED: static _Right(_Nodeptr)
+extern "C" _Nodeptr& __cdecl fn_00541da0(_Nodeptr p);
+// INFERRED: static _Parent(_Nodeptr)
+extern "C" _Nodeptr& __cdecl fn_0054c640(_Nodeptr p);
+// INFERRED: static _Color(_Nodeptr)
+extern "C" char& __cdecl fn_0054c5f0(_Nodeptr p);
+// INFERRED: _Rrotate(_Nodeptr)
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, _Nodeptr p);
+// INFERRED: _Lrotate(_Nodeptr)
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, _Nodeptr p);
+// INFERRED: iterator(_Nodeptr, const _Mytree*)
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, _Nodeptr p, const void* tree);
+
+struct TreeLayout
+{
+    char pad[0x18];
+    _Nodeptr _Myhead;       // +0x18
+    unsigned int _Mysize;   // +0x1c
+};
+
+extern "C" void* __fastcall fn_0054e6b0(TreeLayout* self, int unusedEdx, void* result,
+                                        bool _Addleft, _Nodeptr _Wherenode, const void* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+        throw std::length_error(std::string("map/set<T> too long"));
+
+    _Nodeptr _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Wherenode, self->_Myhead, _Val, 0);
+
+    ++self->_Mysize;
+    if (_Wherenode == self->_Myhead)
+    {
+        fn_005423f0(self, 0) = _Newnode;
+        fn_005508e0(self, 0) = _Newnode;
+        fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == fn_005508e0(self, 0))
+            fn_005508e0(self, 0) = _Newnode;
+    }
+    else
+    {
+        fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == fn_0054cec0(self, 0))
+            fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    for (_Nodeptr _Pnode = _Newnode; fn_0054c5f0(fn_0054c640(_Pnode)) == 0; )
+    {
+        if (fn_0054c640(_Pnode) == fn_0054c630(fn_0054c640(fn_0054c640(_Pnode))))
+        {
+            _Wherenode = fn_00541da0(fn_0054c640(fn_0054c640(_Pnode)));
+            if (fn_0054c5f0(_Wherenode) == 0)
+            {
+                fn_0054c5f0(fn_0054c640(_Pnode)) = 1;
+                fn_0054c5f0(_Wherenode) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(_Pnode))) = 0;
+                _Pnode = fn_0054c640(fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == fn_00541da0(fn_0054c640(_Pnode)))
+                {
+                    _Pnode = fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                fn_0054c5f0(fn_0054c640(_Pnode)) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, fn_0054c640(fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = fn_0054c630(fn_0054c640(fn_0054c640(_Pnode)));
+            if (fn_0054c5f0(_Wherenode) == 0)
+            {
+                fn_0054c5f0(fn_0054c640(_Pnode)) = 1;
+                fn_0054c5f0(_Wherenode) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(_Pnode))) = 0;
+                _Pnode = fn_0054c640(fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == fn_0054c630(fn_0054c640(_Pnode)))
+                {
+                    _Pnode = fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                fn_0054c5f0(fn_0054c640(_Pnode)) = 1;
+                fn_0054c5f0(fn_0054c640(fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, fn_0054c640(fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    fn_0054c5f0(fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+============================== 21:49:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: layout of the std::set<int> tree: head node at +0x18, size at +0x1c.
+struct RbTreeSet {
+    char pad[0x18];
+    int head;
+    unsigned size;
+};
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" int __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" int* __cdecl fn_0054c630(int node);                       // _Left
+extern "C" int* __cdecl fn_0054c640(int node);                       // _Parent
+extern "C" int* __cdecl fn_00541da0(int node);                       // _Right
+extern "C" char* __cdecl fn_0054c5f0(int node);                      // _Color
+extern "C" int __fastcall fn_0054cd10(void* self, int unusedEdx, int node);
+extern "C" int __fastcall fn_0054cee0(void* self, int unusedEdx, int node);
+extern "C" void* __fastcall fn_0054e320(void* ret, int unusedEdx, int node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_0054e6b0(RbTreeSet* self, int unusedEdx, void* ret,
+                                        bool addLeft, int where, int val)
+{
+    // _Red = 0, _Black = 1
+    if (fn_0054f980(self, 0) - 1 < self->size) {
+        std::string msg("map/set<T> too long");
+        throw std::length_error(msg);
+    }
+
+    int newnode = fn_0054fb80(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    } else if (addLeft) {
+        *fn_0054c630(where) = newnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    } else {
+        *fn_00541da0(where) = newnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    int pnode = newnode;
+    while (*fn_0054c5f0(*fn_0054c640(pnode)) == 0) {
+        if (*fn_0054c640(pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(pnode)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(pnode)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                pnode = *fn_0054c640(*fn_0054c640(pnode));
+            } else {
+                if (pnode == *fn_00541da0(*fn_0054c640(pnode))) {
+                    pnode = *fn_0054c640(pnode);
+                    fn_0054cd10(self, 0, pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(pnode)));
+            }
+        } else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(pnode)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                pnode = *fn_0054c640(*fn_0054c640(pnode));
+            } else {
+                if (pnode == *fn_0054c630(*fn_0054c640(pnode))) {
+                    pnode = *fn_0054c640(pnode);
+                    fn_0054cee0(self, 0, pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, newnode, self);
+    return ret;
+}
+```
+============================== 21:50:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// The original body is plainly unoptimized (the this pointer is reloaded from
+// the stack before every call), so optimization is turned off for this function.
+#pragma optimize("", off)
+
+// INFERRED: layout of the std::set<int> tree: head node at +0x18, size at +0x1c.
+struct RbTreeSet {
+    char pad[0x18];
+    int head;
+    unsigned size;
+};
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" int __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" int* __cdecl fn_0054c630(int node);                       // _Left
+extern "C" int* __cdecl fn_0054c640(int node);                       // _Parent
+extern "C" int* __cdecl fn_00541da0(int node);                       // _Right
+extern "C" char* __cdecl fn_0054c5f0(int node);                      // _Color
+extern "C" int __fastcall fn_0054cd10(void* self, int unusedEdx, int node);
+extern "C" int __fastcall fn_0054cee0(void* self, int unusedEdx, int node);
+extern "C" void* __fastcall fn_0054e320(void* ret, int unusedEdx, int node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_0054e6b0(RbTreeSet* self, int unusedEdx, void* ret,
+                                        bool addLeft, int where, int val)
+{
+    // _Red = 0, _Black = 1
+    if (fn_0054f980(self, 0) - 1 <= self->size) {
+        std::string msg("map/set<T> too long");
+        throw std::length_error(msg);
+    }
+
+    int newnode = fn_0054fb80(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    } else if (addLeft) {
+        *fn_0054c630(where) = newnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    } else {
+        *fn_00541da0(where) = newnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    int pnode = newnode;
+    while (*fn_0054c5f0(*fn_0054c640(pnode)) == 0) {
+        if (*fn_0054c640(pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(pnode)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(pnode)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                pnode = *fn_0054c640(*fn_0054c640(pnode));
+            } else {
+                if (pnode == *fn_00541da0(*fn_0054c640(pnode))) {
+                    pnode = *fn_0054c640(pnode);
+                    fn_0054cd10(self, 0, pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(pnode)));
+            }
+        } else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(pnode)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                pnode = *fn_0054c640(*fn_0054c640(pnode));
+            } else {
+                if (pnode == *fn_0054c630(*fn_0054c640(pnode))) {
+                    pnode = *fn_0054c640(pnode);
+                    fn_0054cee0(self, 0, pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, newnode, self);
+    return ret;
+}
+```
+============================== 21:50:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// std::_Tree<_Tset_traits<int, less<int>, allocator<int>, false>>::_Insert
+// (Dinkumware, VC9). Nodes are 32-bit pointers, modelled as int.
+
+struct IntTree {
+    char pad[0x18];
+    int  _Myhead;           // +0x18
+    unsigned _Mysize;       // +0x1c
+};
+
+// INFERRED: the static node accessors are plain cdecl (no ecx, caller pops),
+// so they are declared cdecl instead of the thiscall guess in the task header.
+extern "C" int* __cdecl fn_0054c630(int node); // _Left
+extern "C" int* __cdecl fn_0054c640(int node); // _Parent
+extern "C" int* __cdecl fn_00541da0(int node); // _Right
+extern "C" char* __cdecl fn_0054c5f0(int node); // _Color
+
+// INFERRED: max_size() takes no stack arguments.
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" int __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, const int* a4, int a5); // _Buynode
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);  // _Root
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);  // _Lmost
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);  // _Rmost
+extern "C" int  __fastcall fn_0054cd10(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_0054cee0(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, int node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_0054e6b0(IntTree* self, int unusedEdx, void* result, bool _Addleft, int _Where, const int* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+    {
+        std::string msg("map/set<T> too long");
+        throw std::length_error(msg);
+    }
+
+    int _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Where, self->_Myhead, _Val, 0);
+    ++self->_Mysize;
+
+    if (_Where == self->_Myhead)
+    {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Where) = _Newnode;
+        if (_Where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Where) = _Newnode;
+        if (_Where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    for (int _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Where = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Where = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+============================== 21:51:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// std::_Tree<_Tset_traits<int, less<int>, allocator<int>, false>>::_Insert
+// (Dinkumware, VC9). Nodes are 32-bit pointers, modelled as int.
+
+struct IntTree {
+    char pad[0x18];
+    int  _Myhead;           // +0x18
+    unsigned _Mysize;       // +0x1c
+};
+
+// INFERRED: the original was built unoptimized (ebp frame, no inlining, locals on stack),
+// so optimization is turned off for this function.
+#pragma optimize("", off)
+#pragma auto_inline(off)
+
+// INFERRED: the static node accessors are plain cdecl (no ecx, caller pops).
+extern "C" int* __cdecl fn_0054c630(int node); // _Left
+extern "C" int* __cdecl fn_0054c640(int node); // _Parent
+extern "C" int* __cdecl fn_00541da0(int node); // _Right
+extern "C" char* __cdecl fn_0054c5f0(int node); // _Color
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" int __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, const int* a4, int a5); // _Buynode
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);  // _Root
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);  // _Lmost
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);  // _Rmost
+extern "C" int  __fastcall fn_0054cd10(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_0054cee0(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, int node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_0054e6b0(IntTree* self, int unusedEdx, void* result, bool _Addleft, int _Where, const int* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+    {
+        std::string msg("map/set<T> too long");
+        throw std::length_error(msg);
+    }
+
+    int _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Where, self->_Myhead, _Val, 0);
+    ++self->_Mysize;
+
+    if (_Where == self->_Myhead)
+    {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Where) = _Newnode;
+        if (_Where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Where) = _Newnode;
+        if (_Where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    for (int _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Where = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Where = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Where) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+============================== 21:51:39 api:claude-sonnet-5-5
+
+============================== 21:52:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// std::_Tree<_Tset_traits<int,less<int>,allocator<int>,false>>::_Insert
+// INFERRED: node layout and helper roles reconstructed from the disassembly.
+
+struct TNode {
+    TNode* _Left;
+    TNode* _Parent;
+    TNode* _Right;
+    char   _Color;
+    char   _Isnil;
+};
+
+struct TTree {
+    char   pad[0x18];
+    TNode* _Myhead;
+    unsigned _Mysize;
+};
+
+// INFERRED: the call sites push one arg and do "add esp,4" with no ecx setup, so these are cdecl.
+extern "C" TNode** fn_0054c630(TNode* p);   // _Left
+extern "C" TNode** fn_0054c640(TNode* p);   // _Parent
+extern "C" TNode** fn_00541da0(TNode* p);   // _Right
+extern "C" char*   fn_0054c5f0(TNode* p);   // _Color
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);   // max_size
+extern "C" int __fastcall fn_00402480(void* self, int unusedEdx, int a1);
+extern "C" TNode* __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" TNode** __fastcall fn_005423f0(void* self, int unusedEdx);     // _Root
+extern "C" TNode** __fastcall fn_0054cec0(void* self, int unusedEdx);     // _Rmost
+extern "C" TNode** __fastcall fn_005508e0(void* self, int unusedEdx);     // _Lmost
+extern "C" int __fastcall fn_0054cd10(void* self, int unusedEdx, int a1); // _Lrotate
+extern "C" int __fastcall fn_0054cee0(void* self, int unusedEdx, int a1); // _Rrotate
+extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, int node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_0054e6b0(TTree* self, int unusedEdx, void* retIter,
+                                        int addLeft, TNode* where, const int* val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+        throw std::length_error(std::string("map/set<T> too long"));
+
+    TNode* newnode = fn_0054fb80(self, 0, (int)self->_Myhead, (int)where,
+                                 (int)self->_Myhead, (int)val, 0);
+    ++self->_Mysize;
+
+    if (where == self->_Myhead) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    }
+    else if ((bool)(unsigned char)addLeft) {
+        *fn_0054c630(where) = newnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    }
+    else {
+        *fn_00541da0(where) = newnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    for (TNode* pnode = newnode; *fn_0054c5f0(*fn_0054c640(pnode)) == 0; ) {
+        if (*fn_0054c640(pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(pnode)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(pnode)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                pnode = *fn_0054c640(*fn_0054c640(pnode));
+            }
+            else {
+                if (pnode == *fn_00541da0(*fn_0054c640(pnode))) {
+                    pnode = *fn_0054c640(pnode);
+                    fn_0054cd10(self, 0, (int)pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                fn_0054cee0(self, 0, (int)*fn_0054c640(*fn_0054c640(pnode)));
+            }
+        }
+        else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(pnode)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                pnode = *fn_0054c640(*fn_0054c640(pnode));
+            }
+            else {
+                if (pnode == *fn_0054c630(*fn_0054c640(pnode))) {
+                    pnode = *fn_0054c640(pnode);
+                    fn_0054cee0(self, 0, (int)pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(pnode))) = 0;
+                fn_0054cd10(self, 0, (int)*fn_0054c640(*fn_0054c640(pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(retIter, 0, (int)newnode, self);
+    return retIter;
+}
+```
+============================== 21:53:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+
+// std::_Tree<set<int>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val)
+// Node accessors are static cdecl helpers returning references (pointers) to fields.
+extern "C" {
+int  __fastcall fn_0054f980(void* self, int unusedEdx);                 // max_size()
+int  __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5); // _Buynode
+int* __fastcall fn_005423f0(void* self, int unusedEdx);                 // _Root()
+int* __fastcall fn_005508e0(void* self, int unusedEdx);                 // _Lmost()
+int* __fastcall fn_0054cec0(void* self, int unusedEdx);                 // _Rmost()
+int* __cdecl    fn_0054c630(int node);                                  // _Left
+int* __cdecl    fn_00541da0(int node);                                  // _Right
+int* __cdecl    fn_0054c640(int node);                                  // _Parent
+char* __cdecl   fn_0054c5f0(int node);                                  // _Color
+int  __fastcall fn_0054cd10(void* self, int unusedEdx, int node);       // _Lrotate (by address)
+int  __fastcall fn_0054cee0(void* self, int unusedEdx, int node);       // _Rrotate (by address)
+void __fastcall fn_0054e320(void* iter, int unusedEdx, int node, void* tree); // iterator ctor
+}
+
+struct TreeLayout {
+    int pad[6];
+    int myhead;   // 0x18
+    int mysize;   // 0x1c
+};
+
+extern "C" void* __fastcall fn_0054e6b0(TreeLayout* self, int unusedEdx, void* ret, int addleft, int wherenode, int val)
+{
+    // INFERRED: _Insert of std::set<int> tree
+    if ((unsigned)(fn_0054f980(self, 0) - 1) <= (unsigned)self->mysize)
+        throw std::length_error("map/set<T> too long");
+
+    int newnode = fn_0054fb80(self, 0, self->myhead, wherenode, self->myhead, val, 0);
+    ++self->mysize;
+
+    if (wherenode == self->myhead) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    } else if ((unsigned char)addleft) {
+        *fn_0054c630(wherenode) = newnode;
+        if (wherenode == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    } else {
+        *fn_00541da0(wherenode) = newnode;
+        if (wherenode == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    int p = newnode;
+    while (*fn_0054c5f0(*fn_0054c640(p)) == 0) {
+        if (*fn_0054c640(p) == *fn_0054c630(*fn_0054c640(*fn_0054c640(p)))) {
+            wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(p)));
+            if (*fn_0054c5f0(wherenode) == 0) {
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                p = *fn_0054c640(*fn_0054c640(p));
+            } else {
+                if (p == *fn_00541da0(*fn_0054c640(p))) {
+                    p = *fn_0054c640(p);
+                    fn_0054cd10(self, 0, p);
+                }
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(p)));
+            }
+        } else {
+            wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(p)));
+            if (*fn_0054c5f0(wherenode) == 0) {
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                p = *fn_0054c640(*fn_0054c640(p));
+            } else {
+                if (p == *fn_0054c630(*fn_0054c640(p))) {
+                    p = *fn_0054c640(p);
+                    fn_0054cee0(self, 0, p);
+                }
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(p)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, newnode, self);
+    return ret;
+}
+```
+============================== 21:54:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+
+// The original code is unoptimised: every local lives on the stack and no
+// helper is inlined. INFERRED: it was built with /Od /Ob0, so turn
+// optimisation and inlining off for this function.
+#pragma optimize("", off)
+#pragma auto_inline(off)
+
+// std::_Tree<set<int>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val)
+extern "C" {
+int  __fastcall fn_0054f980(void* self, int unusedEdx);                 // max_size()
+int  __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5); // _Buynode
+int* __fastcall fn_005423f0(void* self, int unusedEdx);                 // _Root()
+int* __fastcall fn_005508e0(void* self, int unusedEdx);                 // _Lmost()
+int* __fastcall fn_0054cec0(void* self, int unusedEdx);                 // _Rmost()
+int* __cdecl    fn_0054c630(int node);                                  // _Left
+int* __cdecl    fn_00541da0(int node);                                  // _Right
+int* __cdecl    fn_0054c640(int node);                                  // _Parent
+char* __cdecl   fn_0054c5f0(int node);                                  // _Color
+int  __fastcall fn_0054cd10(void* self, int unusedEdx, int node);       // _Lrotate
+int  __fastcall fn_0054cee0(void* self, int unusedEdx, int node);       // _Rrotate
+void __fastcall fn_0054e320(void* iter, int unusedEdx, int node, void* tree); // iterator ctor
+}
+
+struct TreeLayout {
+    int pad[6];
+    int myhead;   // 0x18
+    int mysize;   // 0x1c
+};
+
+extern "C" void* __fastcall fn_0054e6b0(TreeLayout* self, int unusedEdx, void* ret, bool addleft, int wherenode, int val)
+{
+    // INFERRED: _Insert of std::set<int> tree
+    if ((unsigned)(fn_0054f980(self, 0) - 1) <= (unsigned)self->mysize)
+        throw std::length_error("map/set<T> too long");
+
+    int newnode = fn_0054fb80(self, 0, self->myhead, wherenode, self->myhead, val, 0);
+    ++self->mysize;
+
+    if (wherenode == self->myhead) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    } else if (addleft) {
+        *fn_0054c630(wherenode) = newnode;
+        if (wherenode == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    } else {
+        *fn_00541da0(wherenode) = newnode;
+        if (wherenode == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    int p = newnode;
+    while (*fn_0054c5f0(*fn_0054c640(p)) == 0) {
+        if (*fn_0054c640(p) == *fn_0054c630(*fn_0054c640(*fn_0054c640(p)))) {
+            wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(p)));
+            if (*fn_0054c5f0(wherenode) == 0) {
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                p = *fn_0054c640(*fn_0054c640(p));
+            } else {
+                if (p == *fn_00541da0(*fn_0054c640(p))) {
+                    p = *fn_0054c640(p);
+                    fn_0054cd10(self, 0, p);
+                }
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(p)));
+            }
+        } else {
+            wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(p)));
+            if (*fn_0054c5f0(wherenode) == 0) {
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                p = *fn_0054c640(*fn_0054c640(p));
+            } else {
+                if (p == *fn_0054c630(*fn_0054c640(p))) {
+                    p = *fn_0054c640(p);
+                    fn_0054cee0(self, 0, p);
+                }
+                *fn_0054c5f0(*fn_0054c640(p)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(p))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(p)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, newnode, self);
+    return ret;
+}
+```
+============================== 21:56:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+
+// INFERRED: the original was built unoptimised (/Od /Ob0 /GS), so every local
+// lives on the stack and no helper is inlined.
+#pragma optimize("", off)
+#pragma auto_inline(off)
+
+// INFERRED: std::_Tree<_Tset_traits<int,...>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val)
+extern "C" {
+int   __fastcall fn_0054f980(void* self, int unusedEdx);                                   // max_size()
+int   __fastcall fn_0054fb80(void* self, int unusedEdx, int a1, int a2, int a3, const int& a4, int a5); // _Buynode
+int*  __fastcall fn_005423f0(void* self, int unusedEdx);                                   // _Root()
+int*  __fastcall fn_005508e0(void* self, int unusedEdx);                                   // _Lmost()
+int*  __fastcall fn_0054cec0(void* self, int unusedEdx);                                   // _Rmost()
+int*  __cdecl    fn_0054c630(int node);                                                    // _Left
+int*  __cdecl    fn_00541da0(int node);                                                    // _Right
+int*  __cdecl    fn_0054c640(int node);                                                    // _Parent
+char* __cdecl    fn_0054c5f0(int node);                                                    // _Color
+int   __fastcall fn_0054cd10(void* self, int unusedEdx, int node);                         // _Lrotate
+int   __fastcall fn_0054cee0(void* self, int unusedEdx, int node);                         // _Rrotate
+void  __fastcall fn_0054e320(void* iter, int unusedEdx, int node, void* tree);             // iterator ctor
+}
+
+struct TreeLayout {
+    int pad[6];
+    int myhead;   // 0x18
+    int mysize;   // 0x1c
+};
+
+extern "C" void* __fastcall fn_0054e6b0(TreeLayout* self, int, void* ret, bool addleft, int wherenode, const int& val)
+{
+    // INFERRED: declared first so it gets the lower frame slot
+    int p;
+
+    if ((unsigned)(fn_0054f980(self, 0) - 1) <= (unsigned)self->mysize)
+        throw std::length_error("map/set<T> too long");
+
+    int newnode = fn_0054fb80(self, 0, self->myh
+============================== 21:56:43 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: std::_Tree<...>::_Insert(iterator result, bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+typedef void* NodePtr;
+
+struct TreeObj
+{
+    char pad[0x18];
+    NodePtr _Myhead; // 0x18
+    unsigned int _Mysize; // 0x1c
+};
+
+struct TreeIter
+{
+    int a;
+    int b;
+};
+
+extern "C" unsigned int __fastcall fn_0054f980(TreeObj* self, int unusedEdx);                      // max_size
+extern "C" NodePtr __fastcall fn_0054fb80(TreeObj* self, int unusedEdx, NodePtr a1, NodePtr a2, NodePtr a3, const void* a4, char a5); // _Buynode
+extern "C" NodePtr* __fastcall fn_005423f0(TreeObj* self, int unusedEdx);                          // _Root
+extern "C" NodePtr* __fastcall fn_005508e0(TreeObj* self, int unusedEdx);                          // _Lmost
+extern "C" NodePtr* __fastcall fn_0054cec0(TreeObj* self, int unusedEdx);                          // _Rmost
+extern "C" NodePtr* __cdecl fn_0054c630(NodePtr n);                                                // _Left
+extern "C" NodePtr* __cdecl fn_00541da0(NodePtr n);                                                // _Right
+extern "C" NodePtr* __cdecl fn_0054c640(NodePtr n);                                                // _Parent
+extern "C" char* __cdecl fn_0054c5f0(NodePtr n);                                                   // _Color
+extern "C" void __fastcall fn_0054cd10(TreeObj* self, int unusedEdx, NodePtr n);                   // _Rrotate
+extern "C" void __fastcall fn_0054cee0(TreeObj* self, int unusedEdx, NodePtr n);                   // _Lrotate
+extern "C" TreeIter* __fastcall fn_0054e320(TreeIter* self, int unusedEdx, NodePtr n, TreeObj* t); // iterator ctor
+
+extern "C" TreeIter* __fastcall fn_0054e6b0(TreeObj* self, int unusedEdx, TreeIter* result, bool _Addleft, NodePtr _Wherenode, const void* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+        throw std::length_error(std::string("map/set<T> too long"));
+
+    NodePtr _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Wherenode, self->_Myhead, _Val, 0);
+
+    ++self->_Mysize;
+    if (_Wherenode == self->_Myhead)
+    {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    for (NodePtr _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+============================== 22:13:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: this is std::_Tree<set<int>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val),
+// returning an iterator through a hidden return pointer.
+
+struct TreeNode;
+typedef TreeNode* Nptr;
+
+struct IntSetTree {
+    char pad[0x18];
+    Nptr head;        // +0x18 _Myhead
+    unsigned size;    // +0x1c _Mysize
+};
+
+// INFERRED: the callee convention list marks these as __thiscall, but the disassembly shows
+// plain cdecl calls (push arg / add esp,4) for the node accessors, so they are declared cdecl here.
+extern "C" Nptr* __cdecl fn_0054c630(Nptr n);   // _Left
+extern "C" Nptr* __cdecl fn_00541da0(Nptr n);   // _Right
+extern "C" Nptr* __cdecl fn_0054c640(Nptr n);   // _Parent
+extern "C" char* __cdecl fn_0054c5f0(Nptr n);   // _Color
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);                  // max_size
+extern "C" void __fastcall fn_00402480(void* self, int unusedEdx, const std::string* s); // length_error ctor
+extern "C" Nptr __fastcall fn_0054fb80(void* self, int unusedEdx, Nptr a, Nptr b, Nptr c, const int* val, int color); // _Buynode
+extern "C" Nptr* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" Nptr* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" Nptr* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, Nptr n);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, Nptr n);
+extern "C" void __fastcall fn_0054e320(void* ret, int unusedEdx, Nptr node, void* tree); // iterator ctor
+
+extern "C" void __stdcall _CxxThrowException(void* obj, const void* info);
+extern "C" char g_008d0cc0[];
+
+extern "C" void* __fastcall fn_0054e6b0(IntSetTree* self, int unusedEdx, void* ret, bool addleft, Nptr where, const int* val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->size - 0 && (fn_0054f980(self, 0) - 1) < self->size) {
+        std::string msg("map/set<T> too long");
+        char exc[0x20];
+        fn_00402480(exc, 0, &msg);
+        _CxxThrowException(exc, g_008d0cc0);
+    }
+
+    Nptr pnode = fn_0054fb80(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = pnode;
+        *fn_005508e0(self, 0) = pnode;
+        *fn_0054cec0(self, 0) = pnode;
+    } else if (addleft) {
+        *fn_0054c630(where) = pnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = pnode;
+    } else {
+        *fn_00541da0(where) = pnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = pnode;
+    }
+
+    Nptr x = pnode;
+    while (*fn_0054c5f0(*fn_0054c640(x)) == 0) {
+        if (*fn_0054c640(x) == *fn_0054c630(*fn_0054c640(*fn_0054c640(x)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_00541da0(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cd10(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        } else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_0054c630(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cee0(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, pnode, self);
+    return ret;
+}
+```
+============================== 22:14:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: this is std::_Tree<set<int>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val),
+// returning an iterator through a hidden return pointer.
+
+struct TreeNode;
+typedef TreeNode* Nptr;
+
+struct IntSetTree {
+    char pad[0x18];
+    Nptr head;        // +0x18 _Myhead
+    unsigned size;    // +0x1c _Mysize
+};
+
+// INFERRED: the callee convention list marks these as __thiscall, but the disassembly shows
+// plain cdecl calls (push arg / add esp,4) for the node accessors, so they are declared cdecl here.
+extern "C" Nptr* __cdecl fn_0054c630(Nptr n);   // _Left
+extern "C" Nptr* __cdecl fn_00541da0(Nptr n);   // _Right
+extern "C" Nptr* __cdecl fn_0054c640(Nptr n);   // _Parent
+extern "C" char* __cdecl fn_0054c5f0(Nptr n);   // _Color
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);                  // max_size
+extern "C" Nptr __fastcall fn_0054fb80(void* self, int unusedEdx, Nptr a, Nptr b, Nptr c, const int* val, int color); // _Buynode
+extern "C" Nptr* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" Nptr* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" Nptr* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, Nptr n);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, Nptr n);
+extern "C" void __fastcall fn_0054e320(void* ret, int unusedEdx, Nptr node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_0054e6b0(IntSetTree* self, int unusedEdx, void* ret, bool addleft, Nptr where, const int* val)
+{
+    if (!(fn_0054f980(self, 0) - 1 > self->size)) {
+        // INFERRED: length_error construction (fn_00402480) and throw are expressed via a normal C++ throw
+        std::string msg("map/set<T> too long");
+        throw std::length_error(msg);
+    }
+
+    Nptr pnode = fn_0054fb80(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = pnode;
+        *fn_005508e0(self, 0) = pnode;
+        *fn_0054cec0(self, 0) = pnode;
+    } else if (addleft) {
+        *fn_0054c630(where) = pnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = pnode;
+    } else {
+        *fn_00541da0(where) = pnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = pnode;
+    }
+
+    Nptr x = pnode;
+    while (*fn_0054c5f0(*fn_0054c640(x)) == 0) {
+        if (*fn_0054c640(x) == *fn_0054c630(*fn_0054c640(*fn_0054c640(x)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_00541da0(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cd10(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        } else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_0054c630(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cee0(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, pnode, self);
+    return ret;
+}
+```
+============================== 22:14:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: this is std::_Tree<set<int>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val),
+// returning an iterator through a hidden return pointer.
+// INFERRED: the original was built unoptimized (frame pointer, no inlining), so optimization is turned off here.
+#pragma optimize("", off)
+
+struct TreeNode;
+typedef TreeNode* Nptr;
+
+struct IntSetTree {
+    char pad[0x18];
+    Nptr head;        // +0x18 _Myhead
+    unsigned size;    // +0x1c _Mysize
+};
+
+// INFERRED: the node accessors are plain cdecl calls (push arg / add esp,4) in the disassembly.
+extern "C" Nptr* __cdecl fn_0054c630(Nptr n);   // _Left
+extern "C" Nptr* __cdecl fn_00541da0(Nptr n);   // _Right
+extern "C" Nptr* __cdecl fn_0054c640(Nptr n);   // _Parent
+extern "C" char* __cdecl fn_0054c5f0(Nptr n);   // _Color
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" Nptr __fastcall fn_0054fb80(void* self, int unusedEdx, Nptr a, Nptr b, Nptr c, const int* val, int color);
+extern "C" Nptr* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" Nptr* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" Nptr* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, Nptr n);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, Nptr n);
+extern "C" void* __fastcall fn_0054e320(void* ret, int unusedEdx, Nptr node, void* tree); // iterator ctor
+extern "C" int __fastcall fn_00402480(void* self, int unusedEdx, int a1);   // length_error ctor
+extern "C" void __stdcall _CxxThrowException(void* obj, void* throwInfo);
+extern "C" char g_008d0cc0[];   // INFERRED: throw info for length_error
+
+struct LenErrObj { int a, b, c; };
+
+extern "C" void* __fastcall fn_0054e6b0(IntSetTree* self, int unusedEdx, void* ret, bool addleft, Nptr where, const int* val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->size) {
+        std::string msg("map/set<T> too long");
+        LenErrObj ex;
+        fn_00402480(&ex, 0, (int)&msg);
+        _CxxThrowException(&ex, g_008d0cc0);
+    }
+
+    Nptr pnode = fn_0054fb80(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = pnode;
+        *fn_005508e0(self, 0) = pnode;
+        *fn_0054cec0(self, 0) = pnode;
+    } else if (addleft) {
+        *fn_0054c630(where) = pnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = pnode;
+    } else {
+        *fn_00541da0(where) = pnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = pnode;
+    }
+
+    Nptr x = pnode;
+    while (*fn_0054c5f0(*fn_0054c640(x)) == 0) {
+        if (*fn_0054c640(x) == *fn_0054c630(*fn_0054c640(*fn_0054c640(x)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_00541da0(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cd10(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        } else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_0054c630(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cee0(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, pnode, self);
+    return ret;
+}
+```
+============================== 22:15:24 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// Recovers the parameter type of the compiler's existing _CxxThrowException
+// declaration, so this file does not redeclare it.
+template <class T>
+static __forceinline T* ThrowInfoCast(void (__stdcall *)(void*, T*), void* p)
+{
+    return (T*)p;
+}
+
+// INFERRED: this is std::_Tree<set<int>>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const int& _Val),
+// returning an iterator through a hidden return pointer.
+// INFERRED: the original was built unoptimized (frame pointer, no inlining), so optimization is turned off here.
+#pragma optimize("", off)
+
+struct TreeNode;
+typedef TreeNode* Nptr;
+
+struct IntSetTree {
+    char pad[0x18];
+    Nptr head;        // +0x18 _Myhead
+    unsigned size;    // +0x1c _Mysize
+};
+
+// INFERRED: the node accessors are plain cdecl calls (push arg / add esp,4) in the disassembly.
+extern "C" Nptr* __cdecl fn_0054c630(Nptr n);   // _Left
+extern "C" Nptr* __cdecl fn_00541da0(Nptr n);   // _Right
+extern "C" Nptr* __cdecl fn_0054c640(Nptr n);   // _Parent
+extern "C" char* __cdecl fn_0054c5f0(Nptr n);   // _Color
+
+extern "C" unsigned __fastcall fn_0054f980(void* self, int unusedEdx);
+extern "C" Nptr __fastcall fn_0054fb80(void* self, int unusedEdx, Nptr a, Nptr b, Nptr c, const int* val, int color);
+extern "C" Nptr* __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" Nptr* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" Nptr* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, Nptr n);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, Nptr n);
+extern "C" void* __fastcall fn_0054e320(void* ret, int unusedEdx, Nptr node, void* tree); // iterator ctor
+extern "C" int __fastcall fn_00402480(void* self, int unusedEdx, int a1);   // length_error ctor
+extern "C" char g_008d0cc0[];   // INFERRED: throw info for length_error
+
+struct LenErrObj { int a, b, c; };
+
+extern "C" void* __fastcall fn_0054e6b0(IntSetTree* self, int unusedEdx, void* ret, bool addleft, Nptr where, const int* val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->size) {
+        std::string msg("map/set<T> too long");
+        LenErrObj ex;
+        fn_00402480(&ex, 0, (int)&msg);
+        _CxxThrowException(&ex, ThrowInfoCast(_CxxThrowException, g_008d0cc0));
+    }
+
+    Nptr pnode = fn_0054fb80(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = pnode;
+        *fn_005508e0(self, 0) = pnode;
+        *fn_0054cec0(self, 0) = pnode;
+    } else if (addleft) {
+        *fn_0054c630(where) = pnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = pnode;
+    } else {
+        *fn_00541da0(where) = pnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = pnode;
+    }
+
+    Nptr x = pnode;
+    while (*fn_0054c5f0(*fn_0054c640(x)) == 0) {
+        if (*fn_0054c640(x) == *fn_0054c630(*fn_0054c640(*fn_0054c640(x)))) {
+            where = *fn_00541da0(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_00541da0(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cd10(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        } else {
+            where = *fn_0054c630(*fn_0054c640(*fn_0054c640(x)));
+            if (*fn_0054c5f0(where) == 0) {
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(where) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                x = *fn_0054c640(*fn_0054c640(x));
+            } else {
+                if (x == *fn_0054c630(*fn_0054c640(x))) {
+                    x = *fn_0054c640(x);
+                    fn_0054cee0(self, 0, x);
+                }
+                *fn_0054c5f0(*fn_0054c640(x)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(x))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(x)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, pnode, self);
+    return ret;
+}
+
+#pragma optimize("", on)
+```
+============================== 18:07:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
+struct Local_0054e6b0
+{
+    char pad[0x18];
+    void* _Myhead;
+    unsigned int _Mysize;
+};
+
+// INFERRED: max_size()
+extern "C" unsigned int __fastcall fn_0054f980(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
+extern "C" void* __fastcall fn_0054fb80(Local_0054e6b0* self, int unusedEdx, void* larg, void* parg, void* rarg, const void* val, char carg);
+// INFERRED: _Root()
+extern "C" void** __fastcall fn_005423f0(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
+extern "C" void** __fastcall fn_005508e0(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: _Rmost()
+extern "C" void** __fastcall fn_0054cec0(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
+extern "C" void** __cdecl fn_0054c630(void* node);
+extern "C" void** __cdecl fn_00541da0(void* node);
+extern "C" void** __cdecl fn_0054c640(void* node);
+extern "C" char* __cdecl fn_0054c5f0(void* node);
+// INFERRED: _Lrotate / _Rrotate
+extern "C" void __fastcall fn_0054cd10(Local_0054e6b0* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_0054cee0(Local_0054e6b0* self, int unusedEdx, void* node);
+// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
+extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054e6b0* tree);
+
+// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+extern "C" void* __fastcall fn_0054e6b0(Local_0054e6b0* self, int unusedEdx, void* result,
+                                       bool _Addleft, void* _Wherenode, const void* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+        throw std::length_error("map/set<T> too long");
+
+    void* _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Wherenode, self->_Myhead, _Val, 0);
+
+    ++self->_Mysize;
+    if (_Wherenode == self->_Myhead)
+    {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    for (void* _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+```
+
+============================== 18:08:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+
+// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
+struct Local_0054e6b0
+{
+    char pad[0x18];
+    void* _Myhead;
+    unsigned int _Mysize;
+};
+
+// INFERRED: max_size()
+extern "C" unsigned int __fastcall fn_0054f980(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
+extern "C" void* __fastcall fn_0054fb80(Local_0054e6b0* self, int unusedEdx, void* larg, void* parg, void* rarg, const void* val, char carg);
+// INFERRED: _Root()
+extern "C" void** __fastcall fn_005423f0(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
+extern "C" void** __fastcall fn_005508e0(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: _Rmost()
+extern "C" void** __fastcall fn_0054cec0(Local_0054e6b0* self, int unusedEdx);
+// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
+extern "C" void** __cdecl fn_0054c630(void* node);
+extern "C" void** __cdecl fn_00541da0(void* node);
+extern "C" void** __cdecl fn_0054c640(void* node);
+extern "C" char* __cdecl fn_0054c5f0(void* node);
+// INFERRED: _Lrotate / _Rrotate
+extern "C" void __fastcall fn_0054cd10(Local_0054e6b0* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_0054cee0(Local_0054e6b0* self, int unusedEdx, void* node);
+// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
+extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054e6b0* tree);
+
+// INFERRED: original vendor TU was built /Od; keep this function unoptimized
+#pragma optimize("", off)
+
+// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+extern "C" void* __fastcall fn_0054e6b0(Local_0054e6b0* self, int unusedEdx, void* result,
+                                       bool _Addleft, void* _Wherenode, const void* _Val)
+{
+    if (fn_0054f980(self, 0) - 1 <= self->_Mysize)
+        throw std::length_error("map/set<T> too long");
+
+    void* _Newnode = fn_0054fb80(self, 0, self->_Myhead, _Wherenode, self->_Myhead, _Val, 0);
+
+    ++self->_Mysize;
+    if (_Wherenode == self->_Myhead)
+    {
+        *fn_005423f0(self, 0) = _Newnode;
+        *fn_005508e0(self, 0) = _Newnode;
+        *fn_0054cec0(self, 0) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = _Newnode;
+    }
+
+    for (void* _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cd10(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cee0(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    fn_0054cee0(self, 0, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                fn_0054cd10(self, 0, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(result, 0, _Newnode, self);
+    return result;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 22:09:08 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: This function inserts a node into an integer red-black tree,
+// updates its root and extrema, then rebalances and returns an iterator.
+//
+// Recovery incomplete: the supplied "byte-exact analog" contains no source.
+// The supplied helper conventions also conflict with the disassembly:
+// fn_0054c630, fn_00541da0, fn_0054c640, and fn_0054c5f0 receive their
+// argument on the stack and have caller stack cleanup. Their supplied
+// declarations instead specify __fastcall. A faithful implementation
+// cannot be established from these declarations.
+```
+============================== 22:09:50 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Recovery blocked. The supplied byte-exact analog is empty.
+// The supplied helper declarations conflict with the disassembly:
+// fn_0054f980 receives no stack arguments here, while its declaration requires
+// six; fn_0054c630, fn_00541da0, fn_0054c640 and fn_0054c5f0 use caller
+// stack cleanup here, but their supplied declarations require __fastcall.
+// A byte-exact, ABI-correct function cannot be established from this evidence.
+```
+============================== 22:10:24 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Byte-exact recovery blocked: supplied analog body is empty.
+// Helper declarations conflict with observed stack cleanup and argument counts.
+// Exact implementation and ABI cannot be established from supplied evidence.
+```

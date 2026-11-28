@@ -1,0 +1,459 @@
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:33 api:claude-sonnet-5-5
+
+============================== 21:11:33 api:claude-opus-5-5
+
+============================== 21:22:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Mouse header was provided, so the class layout is reconstructed here.
+// The target is a compiler-generated adjustor thunk: `this -= 16`, then a jump to
+// Mouse's vector deleting destructor. It is produced by having a secondary
+// polymorphic base at offset 16 whose virtual destructor Mouse overrides.
+namespace RBX {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data).
+struct MousePrimaryBase {
+    int pad[3];
+    virtual ~MousePrimaryBase() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16 (an interface-like base).
+struct MouseSecondaryBase {
+    virtual ~MouseSecondaryBase() {}
+};
+
+class Mouse : public MousePrimaryBase, public MouseSecondaryBase {
+public:
+    Mouse();
+    virtual ~Mouse();
+    int state;
+};
+
+Mouse::Mouse() : state(0) {}
+
+Mouse::~Mouse() {}
+
+} // namespace RBX
+```
+============================== 21:22:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Mouse header was provided, so the class layout is reconstructed here.
+// The target is a compiler-generated adjustor thunk: `this -= 16`, then a jump to
+// Mouse's vector deleting destructor. It is produced by having a secondary
+// polymorphic base at offset 16 whose virtual destructor Mouse overrides.
+namespace RBX {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data).
+struct MousePrimaryBase {
+    int pad[3];
+    virtual ~MousePrimaryBase() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16 (an interface-like base).
+struct MouseSecondaryBase {
+    virtual ~MouseSecondaryBase() {}
+};
+
+class Mouse : public MousePrimaryBase, public MouseSecondaryBase {
+public:
+    Mouse();
+    virtual ~Mouse();
+    int state;
+};
+
+Mouse::Mouse() : state(0) {}
+
+Mouse::~Mouse() {}
+
+} // namespace RBX
+```
+============================== 21:23:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Mouse header was provided, so the class layout is reconstructed here.
+// The target is a compiler-generated adjustor thunk: `this -= 16`, then a jump to
+// Mouse's vector deleting destructor. It is produced by having a secondary
+// polymorphic base at offset 16 whose virtual destructor Mouse overrides.
+namespace RBX {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data).
+struct MousePrimaryBase {
+    int pad[3];
+    virtual ~MousePrimaryBase() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16 (an interface-like base).
+struct MouseSecondaryBase {
+    virtual ~MouseSecondaryBase() {}
+};
+
+class Mouse : public MousePrimaryBase, public MouseSecondaryBase {
+public:
+    Mouse();
+    virtual ~Mouse();
+    int state;
+};
+
+Mouse::Mouse() : state(0) {}
+
+Mouse::~Mouse() {}
+
+} // namespace RBX
+```
+============================== 21:23:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Mouse header was provided, so the class layout is reconstructed here.
+// The target is a compiler-generated adjustor thunk: `this -= 16`, then a jump to
+// Mouse's vector deleting destructor. It is produced by having a secondary
+// polymorphic base at offset 16 whose virtual destructor Mouse overrides.
+namespace RBX {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data).
+struct MousePrimaryBase {
+    int pad[3];
+    virtual ~MousePrimaryBase() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16 (an interface-like base).
+struct MouseSecondaryBase {
+    virtual ~MouseSecondaryBase() {}
+};
+
+class Mouse : public MousePrimaryBase, public MouseSecondaryBase {
+public:
+    Mouse();
+    virtual ~Mouse();
+    int state;
+};
+
+Mouse::Mouse() : state(0) {}
+
+Mouse::~Mouse() {}
+
+} // namespace RBX
+```
+============================== 21:23:49 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Mouse header was provided, so the class layout is reconstructed here.
+// The target is a compiler-generated adjustor thunk: `this -= 16`, then a jump to
+// Mouse's vector deleting destructor. The compiler emits it when Mouse has a
+// secondary polymorphic base at offset 16 whose virtual destructor Mouse overrides.
+namespace RBX {
+
+// INFERRED: primary base occupying the first 16 bytes (vptr + 12 bytes of data).
+struct MousePrimaryBase {
+    int pad[3];
+    virtual ~MousePrimaryBase() {}
+};
+
+// INFERRED: secondary polymorphic base at offset 16 (an interface-like base).
+struct MouseSecondaryBase {
+    virtual ~MouseSecondaryBase() {}
+};
+
+class Mouse : public MousePrimaryBase, public MouseSecondaryBase {
+public:
+    Mouse();
+    virtual ~Mouse();
+    int state;
+};
+
+Mouse::Mouse() : state(0) {}
+
+Mouse::~Mouse() {}
+
+} // namespace RBX
+```
+============================== 17:55:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Mouse::`vector deleting destructor')
+// for the secondary-base vtable slot of Mouse. Mouse is modelled locally
+// with a 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct MousePrimaryBase_005ff4c0 {
+    virtual ~MousePrimaryBase_005ff4c0() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct MouseSecondaryBase_005ff4c0 {
+    virtual ~MouseSecondaryBase_005ff4c0() {}
+};
+
+class Mouse : public MousePrimaryBase_005ff4c0, public MouseSecondaryBase_005ff4c0 {
+public:
+    Mouse();
+    virtual ~Mouse();
+private:
+    int data;
+};
+
+Mouse::Mouse()
+    : data(0)
+{
+}
+
+Mouse::~Mouse()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:55:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Mouse.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Mouse::`vector deleting destructor') for the secondary-base
+// vtable slot of Mouse. Defining the real destructor out of line makes the
+// compiler emit the vector deleting destructor and its adjustor thunk.
+// INFERRED: I could not see Mouse.h, so I assume the destructor is declared there and not defined inline.
+
+namespace RBX {
+
+Mouse::~Mouse()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:56:10 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Mouse.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Mouse::`vector deleting destructor') for the secondary-base
+// vtable slot of Mouse.
+// INFERRED: Mouse's destructor is implicit (the compiler rejected an
+// out-of-line definition), so it cannot be defined here. Instead a file-local
+// helper constructs and deletes a Mouse. That forces the compiler to emit the
+// vtable, the vector deleting destructor and its adjustor thunk.
+// INFERRED: I assume Mouse is default-constructible.
+
+namespace {
+
+void Local_005ff4c0_Use()
+{
+    RBX::Mouse* m = new RBX::Mouse();
+    delete m;
+}
+
+} // anonymous namespace
+
+void (*g_Local_005ff4c0_Keep)() = &Local_005ff4c0_Use;
+```
+
+============================== 18:16:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Mouse::`vector deleting destructor')
+// for the secondary-base vtable slot of Mouse. Mouse is modelled locally as
+// a class with a 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct MousePrimaryBase_005ff4c0 {
+    virtual ~MousePrimaryBase_005ff4c0() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct MouseSecondaryBase_005ff4c0 {
+    virtual ~MouseSecondaryBase_005ff4c0() {}
+};
+
+class Mouse : public MousePrimaryBase_005ff4c0, public MouseSecondaryBase_005ff4c0 {
+public:
+    Mouse();
+    virtual ~Mouse();
+private:
+    int data;
+};
+
+Mouse::Mouse()
+    : data(0)
+{
+}
+
+Mouse::~Mouse()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:16:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Mouse.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Mouse::`vector deleting destructor') for the secondary-base
+// vtable slot. Defining the real Mouse destructor out of line makes the
+// compiler emit the vector deleting destructor and its adjustor thunk.
+// INFERRED: the header declares a virtual destructor, which this assumes.
+
+namespace RBX {
+
+Mouse::~Mouse()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:17:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Mouse.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Mouse::`vector deleting destructor') for the secondary-base
+// vtable slot. The previous attempt failed because Mouse::~Mouse is implicit
+// (not declared in the header), so it can't be defined out of line.
+// INFERRED: instead, odr-use the implicit virtual destructor so the compiler
+// generates it, its vector deleting destructor and the adjustor thunk.
+
+extern "C" void Local_005ff4c0_force_dtor(RBX::Mouse* m)
+{
+    delete m;
+}
+```
+
+============================== 18:28:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Mouse::`vector deleting destructor')
+// for the secondary-base vtable slot of Mouse. Mouse is modelled locally as a
+// class with a 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct MousePrimaryBase_005ff4c0 {
+    virtual ~MousePrimaryBase_005ff4c0() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct MouseSecondaryBase_005ff4c0 {
+    virtual ~MouseSecondaryBase_005ff4c0() {}
+};
+
+class Mouse : public MousePrimaryBase_005ff4c0, public MouseSecondaryBase_005ff4c0 {
+public:
+    Mouse();
+    virtual ~Mouse();
+private:
+    int data;
+};
+
+Mouse::Mouse()
+    : data(0)
+{
+}
+
+Mouse::~Mouse()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:28:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Mouse.h"
+
+// INFERRED: the real RBX::Mouse layout for the secondary base at offset 16 is
+// not known from the headers. The target is the compiler-generated adjustor
+// thunk (this -= 16; jmp Mouse::`vector deleting destructor'), so it is
+// written as an explicit tail call. The callee at 0x005ff570 is the primary
+// vector deleting destructor.
+extern "C" void* __fastcall fn_005ff570(char* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: C-linkage stand-in for RBX::Mouse::`vector deleting destructor'`adjustor{16}'
+extern "C" void* __fastcall fn_005ff4c0(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005ff570(self - 16, unusedEdx, flags);
+}
+```
+
+============================== 18:28:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Mouse::`vector deleting destructor') for the
+// secondary-base vtable slot of Mouse. To make the compiler emit it, Mouse is
+// modelled locally as a class with a 16-byte primary base and a second
+// polymorphic base placed at offset 16. The compiler generates the thunk, so
+// the ABI matches the original.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005ff4c0_Primary {
+    virtual ~Local_005ff4c0_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005ff4c0_Secondary {
+    virtual ~Local_005ff4c0_Secondary() {}
+};
+
+class Mouse : public Local_005ff4c0_Primary, public Local_005ff4c0_Secondary {
+public:
+    Mouse();
+    virtual ~Mouse();
+private:
+    int data;
+};
+
+Mouse::Mouse()
+    : data(0)
+{
+}
+
+Mouse::~Mouse()
+{
+}
+
+} // namespace RBX
+```

@@ -1,0 +1,535 @@
+
+============================== 10:32:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no native headers were provided, so the layout below is local and
+// follows the disassembly offsets. The unwind states from the original
+// exception handling are not reproduced exactly.
+
+struct type_info_stub;
+
+struct ListHead {          // intrusive list header, 0x18 bytes
+    ListHead** node;       // +0x00
+    int pad[2];            // +0x04, +0x08
+    int a;                 // +0x0c
+    int b;                 // +0x10
+    int c;                 // +0x14
+};
+
+struct PhysicsSendMethodDesc {
+    void* vtbl;            // +0x00
+    char base[0x2c];       // +0x04 .. 0x2f, base EnumDescriptor data
+    char map1[0x20];       // +0x30
+    char map2[0x20];       // +0x50
+    ListHead l0;           // +0x70
+    ListHead l1;           // +0x88
+    ListHead l2;           // +0xa0
+    ListHead l3;           // +0xb8
+    ListHead l4;           // +0xd0
+};
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info_stub* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" const type_info_stub g_0093a8e0;
+extern "C" char g_008240b8[];   // vtable
+
+static inline void initList(ListHead* h)
+{
+    ListHead** p = (ListHead**)fn_006a0920(4);
+    if (p) {
+        *p = h;
+    } else {
+        p = 0;
+    }
+    h->node = p;
+    h->a = 0;
+    h->b = 0;
+    h->c = 0;
+}
+
+extern "C" PhysicsSendMethodDesc* __fastcall fn_004aa150(PhysicsSendMethodDesc* self, int unusedEdx)
+{
+    char t1, t2;
+    fn_0056c590(self, 0, "PhysicsSendMethod", &g_0093a8e0);
+    self->vtbl = (void*)g_008240b8;
+    fn_00446110(self->map1, 0, &t1, &t2);
+    fn_00446110(self->map2, 0, &t1, &t2);
+    initList(&self->l0);
+    initList(&self->l1);
+    initList(&self->l2);
+    initList(&self->l3);
+    initList(&self->l4);
+    fn_0064d530(self, 0, 0, "ErrorComputation");
+    fn_0064d530(self, 0, 1, "RoundRobin");
+    return self;
+}
+```
+============================== 10:33:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <typeinfo>
+
+// INFERRED: no native headers were provided, so every type here is a local
+// stand-in that follows the disassembly offsets. The members have non-trivial
+// destructors so that the compiler emits the same EH state numbers
+// (0, 1, 2, 4, 6, 8, 0xa, 0xc) as the original constructor.
+
+namespace RBX {
+namespace Reflection {
+class EnumDescriptor {
+protected:
+    EnumDescriptor(const char* name, const type_info& ti);   // 0x56c590
+    virtual ~EnumDescriptor();
+    char base[0x2c];
+};
+}
+}
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" const type_info g_0093a8e0;   // INFERRED: type_info of the enum type
+
+struct MapMember {                       // 0x20 bytes
+    char data[0x20];
+    MapMember()
+    {
+        char a, b;
+        fn_00446110(this, 0, &a, &b);
+    }
+    ~MapMember() { *(volatile int*)this = 0; }
+};
+
+struct ListBase {
+    ~ListBase() { *(volatile int*)this = 0; }
+};
+
+struct ListMember : ListBase {           // 0x18 bytes
+    ListMember** node;                   // +0x00
+    int pad[2];
+    int a;                               // +0x0c
+    int b;                               // +0x10
+    int c;                               // +0x14
+    ListMember()
+    {
+        ListMember** p = (ListMember**)fn_006a0920(4);
+        if (p) {
+            *p = this;
+        } else {
+            p = 0;
+        }
+        node = p;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~ListMember() { *(volatile int*)this = 0; }
+};
+
+struct PhysicsSendMethodDesc : RBX::Reflection::EnumDescriptor {
+    MapMember map1;     // +0x30
+    MapMember map2;     // +0x50
+    ListMember l0;      // +0x70
+    ListMember l1;      // +0x88
+    ListMember l2;      // +0xa0
+    ListMember l3;      // +0xb8
+    ListMember l4;      // +0xd0
+
+    PhysicsSendMethodDesc()
+        : EnumDescriptor("PhysicsSendMethod", g_0093a8e0)
+    {
+        fn_0064d530(this, 0, 0, "ErrorComputation");
+        fn_0064d530(this, 0, 1, "RoundRobin");
+    }
+    ~PhysicsSendMethodDesc() {}
+};
+
+extern "C" PhysicsSendMethodDesc* __fastcall fn_004aa150(PhysicsSendMethodDesc* self, int unusedEdx)
+{
+    return new (self) PhysicsSendMethodDesc();
+}
+```
+============================== 10:34:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: no native headers were provided, so every type here is a local
+// stand-in that follows the disassembly offsets. The members have non-trivial
+// destructors so that the compiler emits the same EH state numbers
+// (0, 1, 2, 4, 6, 8, 0xa, 0xc) as the original constructor.
+
+namespace RBX {
+namespace Reflection {
+class EnumDescriptor {
+protected:
+    EnumDescriptor(const char* name, const type_info& ti);   // 0x56c590
+    virtual ~EnumDescriptor();
+    char base[0x2c];
+};
+}
+}
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" const type_info g_0093a8e0;   // INFERRED: type_info of the enum type
+
+struct MapMember {                       // 0x20 bytes
+    char data[0x20];
+    MapMember()
+    {
+        char a, b;
+        fn_00446110(this, 0, &a, &b);
+    }
+    ~MapMember() { *(volatile int*)this = 0; }
+};
+
+struct ListBase {
+    ~ListBase() { *(volatile int*)this = 0; }
+};
+
+struct ListMember : ListBase {           // 0x18 bytes
+    ListMember** node;                   // +0x00
+    int pad[2];
+    int a;                               // +0x0c
+    int b;                               // +0x10
+    int c;                               // +0x14
+    ListMember()
+    {
+        ListMember** p = (ListMember**)fn_006a0920(4);
+        if (p) {
+            *p = this;
+        } else {
+            p = 0;
+        }
+        node = p;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~ListMember() { *(volatile int*)this = 0; }
+};
+
+struct PhysicsSendMethodDesc : RBX::Reflection::EnumDescriptor {
+    MapMember map1;     // +0x30
+    MapMember map2;     // +0x50
+    ListMember l0;      // +0x70
+    ListMember l1;      // +0x88
+    ListMember l2;      // +0xa0
+    ListMember l3;      // +0xb8
+    ListMember l4;      // +0xd0
+
+    // INFERRED: class-level placement new without throw() so no null check is emitted.
+    static void* operator new(unsigned int, void* p) { return p; }
+
+    __forceinline PhysicsSendMethodDesc()
+        : EnumDescriptor("PhysicsSendMethod", g_0093a8e0)
+    {
+        fn_0064d530(this, 0, 0, "ErrorComputation");
+        fn_0064d530(this, 0, 1, "RoundRobin");
+    }
+    ~PhysicsSendMethodDesc() {}
+};
+
+extern "C" PhysicsSendMethodDesc* __fastcall fn_004aa150(PhysicsSendMethodDesc* self, int unusedEdx)
+{
+    return new (self) PhysicsSendMethodDesc();
+}
+```
+============================== 10:34:30 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <typeinfo>
+
+// INFERRED: no native headers were provided, so every type here is a local
+// stand-in that follows the disassembly offsets. The members have non-trivial
+// destructors so that the compiler emits the same EH state numbers
+// (0, 1, 2, 4, 6, 8, 0xa, 0xc) as the original constructor.
+
+namespace RBX {
+namespace Reflection {
+class EnumDescriptor {
+protected:
+    EnumDescriptor(const char* name, const type_info& ti);   // 0x56c590
+    virtual ~EnumDescriptor();
+    char base[0x2c];
+};
+}
+}
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" const type_info g_0093a8e0;   // INFERRED: type_info of the enum type
+
+struct MapMember {                       // 0x20 bytes
+    char data[0x20];
+    __forceinline MapMember()
+    {
+        char a, b;
+        fn_00446110(this, 0, &a, &b);
+    }
+    ~MapMember() { *(volatile int*)this = 0; }
+};
+
+struct ListBase {
+    ~ListBase() { *(volatile int*)this = 0; }
+};
+
+struct ListMember : ListBase {           // 0x18 bytes
+    ListMember** node;                   // +0x00
+    int pad[2];
+    int a;                               // +0x0c
+    int b;                               // +0x10
+    int c;                               // +0x14
+    __forceinline ListMember()
+    {
+        ListMember** p = (ListMember**)fn_006a0920(4);
+        if (p) {
+            *p = this;
+        } else {
+            p = 0;
+        }
+        node = p;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~ListMember() { *(volatile int*)this = 0; }
+};
+
+#pragma warning(disable: 4291)
+struct PhysicsSendMethodDesc : RBX::Reflection::EnumDescriptor {
+    MapMember map1;     // +0x30
+    MapMember map2;     // +0x50
+    ListMember l0;      // +0x70
+    ListMember l1;      // +0x88
+    ListMember l2;      // +0xa0
+    ListMember l3;      // +0xb8
+    ListMember l4;      // +0xd0
+
+    // INFERRED: non-throw placement new so no null check is emitted
+    static __forceinline void* operator new(unsigned int, void* p) { return p; }
+
+    __forceinline PhysicsSendMethodDesc()
+        : EnumDescriptor("PhysicsSendMethod", g_0093a8e0)
+    {
+        fn_0064d530(this, 0, 0, "ErrorComputation");
+        fn_0064d530(this, 0, 1, "RoundRobin");
+    }
+    ~PhysicsSendMethodDesc() {}
+};
+
+extern "C" PhysicsSendMethodDesc* __fastcall fn_004aa150(PhysicsSendMethodDesc* self, int unusedEdx)
+{
+    return new (self) PhysicsSendMethodDesc();
+}
+```
+============================== 17:20:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header exists; layout is taken from the disassembly offsets.
+// The fn_ externs follow the fixed naming convention.
+// The unwind (EH) state table is not reproduced.
+
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+extern "C" int fn_006a0920(int a1);
+extern "C" char g_0093a8e0[];
+
+struct Local_004aa150 {
+    int vtbl;
+    int pad[0x2f];
+    int tail[1];
+};
+
+static inline void initList(char* base, int off)
+{
+    int* head = (int*)(base + off);
+    int* node = (int*)fn_006a0920(4);
+    if (node)
+        *node = (int)head;
+    else
+        node = 0;
+    *head = (int)node;
+    head[3] = 0;
+    head[4] = 0;
+    head[5] = 0;
+}
+
+extern "C" Local_004aa150* __fastcall fn_004aa150(Local_004aa150* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    char t1, t2;
+    fn_0056c590(self, 0, "PhysicsSendMethod", g_0093a8e0);
+    *(int*)p = 0x8240b8; // INFERRED: vtable of the enum descriptor subclass
+    fn_00446110(p + 0x30, 0, &t1, &t2);
+    fn_00446110(p + 0x50, 0, &t1, &t2);
+    initList(p, 0x70);
+    initList(p, 0x88);
+    initList(p, 0xa0);
+    initList(p, 0xb8);
+    initList(p, 0xd0);
+    fn_0064d530(self, 0, 0, "ErrorComputation");
+    fn_0064d530(self, 0, 1, "RoundRobin");
+    return self;
+}
+```
+
+============================== 17:20:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header exists; layout is taken from the disassembly offsets.
+// INFERRED: the original unwind states (0..0xc) mean each member and the base
+// have destructors, so the members are small local types with out-of-line dtors.
+#include <typeinfo>
+
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_dtorBase_004aa150(void* self);
+extern "C" void __fastcall fn_dtorMap_004aa150(void* self);
+extern "C" void __fastcall fn_dtorList_004aa150(void* self);
+
+struct Local_004aa150_Base {
+    char pad[0x30];
+    Local_004aa150_Base(const char* name, const type_info& ti)
+    {
+        fn_0056c590(this, 0, name, &ti);
+    }
+    virtual ~Local_004aa150_Base() { fn_dtorBase_004aa150(this); }
+};
+
+struct Local_004aa150_Map {
+    char pad[0x20];
+    Local_004aa150_Map(char* a, char* b) { fn_00446110(this, 0, a, b); }
+    ~Local_004aa150_Map() { fn_dtorMap_004aa150(this); }
+};
+
+struct Local_004aa150_List {
+    int* head;
+    int pad[2];
+    int a, b, c;
+    Local_004aa150_List()
+    {
+        int* node = (int*)fn_006a0920(4);
+        if (node)
+            *node = (int)this;
+        else
+            node = 0;
+        head = node;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~Local_004aa150_List() { fn_dtorList_004aa150(this); }
+};
+
+struct Local_004aa150 : Local_004aa150_Base {
+    Local_004aa150_Map m0;   // 0x30
+    Local_004aa150_Map m1;   // 0x50
+    Local_004aa150_List l0;  // 0x70
+    Local_004aa150_List l1;  // 0x88
+    Local_004aa150_List l2;  // 0xa0
+    Local_004aa150_List l3;  // 0xb8
+    Local_004aa150_List l4;  // 0xd0
+
+    Local_004aa150(char* t1, char* t2)
+        : Local_004aa150_Base("PhysicsSendMethod", typeid(int)),
+          m0(t1, t2), m1(t1, t2)
+    {
+        fn_0064d530(this, 0, 0, "ErrorComputation");
+        fn_0064d530(this, 0, 1, "RoundRobin");
+    }
+};
+
+extern "C" Local_004aa150* __fastcall fn_004aa150(Local_004aa150* self, int unusedEdx)
+{
+    char t1, t2;
+    return new (self) Local_004aa150(&t1, &t2);
+}
+```
+
+============================== 17:21:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header exists; layout is taken from the disassembly offsets.
+// INFERRED: the original unwind states (0..0xc) mean the base and each member
+// have destructors. They are empty here because their addresses are unknown.
+#include <typeinfo>
+#include <new>
+
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+extern "C" int fn_006a0920(int a1);
+
+struct Local_004aa150_Base {
+    char pad[0x30];
+    Local_004aa150_Base(const char* name, const type_info& ti)
+    {
+        fn_0056c590(this, 0, name, &ti);
+    }
+    virtual ~Local_004aa150_Base() {}
+};
+
+struct Local_004aa150_Map {
+    char pad[0x20];
+    Local_004aa150_Map(char* a, char* b) { fn_00446110(this, 0, a, b); }
+    ~Local_004aa150_Map() {}
+};
+
+struct Local_004aa150_List {
+    int* head;
+    int pad[2];
+    int a, b, c;
+    Local_004aa150_List()
+    {
+        int* node = (int*)fn_006a0920(4);
+        if (node)
+            *node = (int)this;
+        else
+            node = 0;
+        head = node;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~Local_004aa150_List() {}
+};
+
+struct Local_004aa150 : Local_004aa150_Base {
+    Local_004aa150_Map m0;   // 0x30
+    Local_004aa150_Map m1;   // 0x50
+    Local_004aa150_List l0;  // 0x70
+    Local_004aa150_List l1;  // 0x88
+    Local_004aa150_List l2;  // 0xa0
+    Local_004aa150_List l3;  // 0xb8
+    Local_004aa150_List l4;  // 0xd0
+
+    Local_004aa150(char* t1, char* t2)
+        : Local_004aa150_Base("PhysicsSendMethod", typeid(int)),
+          m0(t1, t2), m1(t1, t2)
+    {
+        fn_0064d530(this, 0, 0, "ErrorComputation");
+        fn_0064d530(this, 0, 1, "RoundRobin");
+    }
+};
+
+extern "C" Local_004aa150* __fastcall fn_004aa150(Local_004aa150* self, int unusedEdx)
+{
+    char t1, t2;
+    return new (self) Local_004aa150(&t1, &t2);
+}
+```

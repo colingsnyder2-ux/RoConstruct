@@ -1,0 +1,13 @@
+{
+  "name": "late-clone-sweep-20261128",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR.exe",
+  "source_sha256": "8ddb079a43682d5bf70cd027b26d23fb9b74f46dc07f26ed708e933a97e473ef",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR2.exe",
+  "output_sha256": "aed58ee1596a5e2790a0025e34f388b35e10813aaceac04dec53272d83400e2f",
+  "site": "0x722814",
+  "file_offset": 3283988,
+  "old_target": "0x7225f0",
+  "new_target": "0x7f8040",
+  "original_target": "006aebd0",
+  "criteria": "byte-identical clone, caller masked-equal, internal relative transfer only"
+}

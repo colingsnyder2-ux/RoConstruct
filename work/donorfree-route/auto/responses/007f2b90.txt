@@ -1,0 +1,84 @@
+
+============================== 16:50:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were available, so the types are declared locally.
+// The SignalDesc ctor symbol in the disassembly comment is a RunService
+// instantiation, but it is called with the Instance event object. Both are
+// treated as the same constructor via an extern "C" helper at 0x559b10.
+// The static-destructor helper is at 0x7fcb00.
+
+namespace boost { template<class T> class shared_ptr; }
+
+namespace RBX {
+class Instance;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+};
+}
+}
+
+extern "C" void fn_007fcb00(void);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: layout/definition of the static member is not available
+// beyond its address 0x973c38.
+namespace RBX {
+class Instance {
+public:
+    static Reflection::SignalDesc<Instance, void (boost::shared_ptr<Instance>)> event_ancestryChanged;
+};
+}
+
+// The real constructor is __thiscall at 0x559b10; its definition is provided elsewhere.
+// Dynamic initializer for RBX::Instance::event_ancestryChanged.
+static void __cdecl dynamic_initializer_event_ancestryChanged()
+{
+    // Placeholder constructor call expansion: SignalDesc(name, "child")
+    new (&RBX::Instance::event_ancestryChanged)
+        RBX::Reflection::SignalDesc<RBX::Instance, void (boost::shared_ptr<RBX::Instance>)>("AncestryChanged", "child");
+    atexit(fn_007fcb00);
+}
+```
+============================== 16:51:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: headers unavailable, so the types are declared locally.
+// The constructor at 0x559b10 is declared as an extern "C" __fastcall helper.
+// The atexit destructor stub is at 0x7fcb00.
+
+namespace boost { template<class T> class shared_ptr; }
+
+namespace RBX {
+class Instance;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc {
+public:
+    char data[64]; // INFERRED: size unknown
+};
+}
+}
+
+extern "C" void fn_007fcb00(void);
+extern "C" void __fastcall fn_00559b10(void* self, int unusedEdx, const char* name, const char* arg);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+namespace RBX {
+class Instance {
+public:
+    static Reflection::SignalDesc<Instance, void (boost::shared_ptr<Instance>)> event_ancestryChanged;
+};
+}
+
+// Not a named function in source; this is the dynamic initializer.
+// INFERRED: the target symbol is compiler-generated; the original name is used by linker only.
+void __cdecl dynamic_initializer_event_ancestryChanged()
+{
+    fn_00559b10(&RBX::Instance::event_ancestryChanged, 0, "AncestryChanged", "child");
+    atexit(fn_007fcb00);
+}
+```

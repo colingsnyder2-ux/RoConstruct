@@ -1,0 +1,20 @@
+{
+"??_E?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@UAEPAXI@Z": "005579e0",
+"??_E?$SharedPtr@VRbxSky@Ogre@@@Ogre@@UAEPAXI@Z": "0068dec0",
+"??_E?$VerbBinder@VCRobloxDoc@@VCDocument@@@@UAEPAXI@Z": "004518e0",
+"??_ECChatPrompt@@UAEPAXI@Z": "00412aa0",
+"??_ECClassTreeView@@UAEPAXI@Z": "00425ba0",
+"??_ECRobloxCommandLineInfo@@UAEPAXI@Z": "0044d130",
+"??_ECRobloxTreeCtrl@@UAEPAXI@Z": "00425ba0",
+"??_ECScriptDoc@@UAEPAXI@Z": "004646f0",
+"??_ECSettingsDialog@@UAEPAXI@Z": "00466d10",
+"??_ECSettingsExplorer@@UAEPAXI@Z": "00711260",
+"??_EClassDescriptor@Reflection@RBX@@UAEPAXI@Z": "005708d0",
+"??_ELevel@Material@Render@RBX@@UAEPAXI@Z": "007b7dc0",
+"??_ERbxSceneManagerFactory@Ogre@@UAEPAXI@Z": "00678440",
+"??_ERbxSky@Ogre@@UAEPAXI@Z": "0067fd40",
+"??_ERenderScene@Render@RBX@@UAEPAXI@Z": "00503fc0",
+"??_ERenderScene@RenderNew@RBX@@UAEPAXI@Z": "007aae20",
+"??_EResizeTool@RBX@@UAEPAXI@Z": "005f2310",
+"??_ESphere@G3D@@UAEPAXI@Z": "00501d60"
+}

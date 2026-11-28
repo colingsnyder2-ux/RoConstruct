@@ -1,0 +1,228 @@
+23:34:43 baseline: process exited 3765269347 (0.0s)
+23:34:43 no flip candidates on this crash stack: stop (needs a human/LLM fix)
+23:34:43 done: 0 flips kept; last: process exited 3765269347
+23:37:25 baseline: exception c00000fd at 772833dc $R00017A+765010dc (tid 24860, main 24860) (9.5s)
+23:37:39   exact 0070e190 (?OnWndMsg@CXTPStatusBar@@MAEHIIJPAJ@Z): link failed pace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ=??$find@VWorkspace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ 
+23:37:39   exclude 0064a310 (??0JointStage@RBX@@QAE@PAVIStage@1@PAVWorld@1@@Z): link failed pace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ=??$find@VWorkspace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ 
+23:37:39 batch of 2 in 3s
+23:37:39 no flip in this batch helped: stop
+23:37:39 done: 0 flips kept; last: exception c00000fd at 772833dc $R00017A+765010dc (tid 24860, main 24860)
+23:39:12 baseline: exception c00000fd at 772833dc $R00017A+7650c0dc (tid 23852, main 23852) (8.8s)
+23:39:28   exclude 0064a310 (??0JointStage@RBX@@QAE@PAVIStage@1@PAVWorld@1): exception c0000005 at 0423aed9 $R00017A+34bebd9 (tid 3560, main 3560) (10.3s)  <- better
+23:39:28 batch of 1 in 15s
+23:39:28 KEEP exclude 0064a310 -> exception c0000005 at 0423aed9 $R00017A+34bebd9 (tid 3560, main 3560)
+23:39:30 baseline: exception c00000fd at 772833dc $R00017A+765020dc (tid 26908, main 26908) (8.8s)
+23:42:32 baseline: exception c00000fd at 772833dc $R00017A+765050dc (tid 38604, main 38604) (9.4s)
+23:43:06   exact 0070e900 (?OnWindowPosChanged@CXTPStatusBar@@IAEXPAUtag): exception c00000fd at 772833dc $R00017A+765050dc (tid 38784, main 38784) (9.1s)
+23:43:06   exclude 0064a310 (??0JointStage@RBX@@QAE@PAVIStage@1@PAVWorld@1): exception c0000005 at f0fcfdf6 $R00017A+f024caf6 (tid 37564, main 37564) (9.6s)
+23:43:06 batch of 2 in 16s
+23:43:06 no flip in this batch helped: stop
+23:43:06 done: 0 flips kept; last: exception c00000fd at 772833dc $R00017A+765050dc (tid 38604, main 38604)
+23:45:19 baseline: exception c00000fd at 77282a8a $R00017A+7650378a (tid 15880, main 15880) (8.8s)
+23:45:47   exact 007b3ab0 (?drawSun@Sky@G3D@@AAEXPAVRenderDevice@2@ABVLi): exception c00000fd at 772833dc $R00017A+765040dc (tid 2812, main 2812) (9.2s)
+23:45:47   exclude 0064a310 (??0JointStage@RBX@@QAE@PAVIStage@1@PAVWorld@1): exception c0000005 at 092b07c5 $R00017A+852c4c5 (tid 12796, main 12796) (9.3s)
+23:45:47 batch of 2 in 16s
+23:45:47 no flip in this batch helped: stop
+23:45:47 done: 0 flips kept; last: exception c00000fd at 77282a8a $R00017A+7650378a (tid 15880, main 15880)
+23:58:40 baseline: exception c0000096 at 0df30a8c $R00017A+d1ae78c (tid 40400, main 40400) (9.3s)
+23:59:19   exact 005a07b0 (??0?$NonFactoryProduct@VRootInstance@RBX@@$1?sWorkspace@2@3P): conversion failed
+23:59:36   exclude 005ea920 (??0World@RBX@@QAE@XZ): NO CRASH (999.0s)  <- better
+23:59:36   exact 00591580 (??0RootInstance@RBX@@IAE@XZ): exception c0000005 at 091408b9 $R00017A+83be5b9 (tid 9932, main 9932) (9.3s)
+23:59:36 batch of 2 in 17s
+23:59:36 KEEP exclude 005ea920 -> NO CRASH
+00:01:16 NO CRASH within 40s
+00:01:16 done: 1 flips kept; last: NO CRASH
+00:05:06 baseline: ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ __ehhandler$?updateMo (9.6s)
+00:06:31   exact 00578930 (??$create@VLocalBackpack@RBX@@@ServiceProvide): exception c0000005 at 0049d284 ??1?$_Tree@V?$_Tmap_traits@W4SoundType@RBX@@V?$sh (12.8s)  <- better
+00:06:31   exact 0057a9f0 (?initializeContents@DataModel@RBX@@QAEX_N@Z): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.9s)  <- better
+00:06:31   exclude 0057c100 (?createDataModel@DataModel@RBX@@SA?AV?$shared): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (13.8s)  <- better
+00:06:31   exclude 0046b5c0 (?FinalConstruct@CWorkspace@@QAEJXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (14.1s)  <- better
+00:06:31   exclude 00450370 (?CreateInstance@?$CComObject@VCWorkspace@@@AT): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (13.8s)  <- better
+00:06:31   exclude 00451b60 (?initializeCommands@CRobloxDoc@@QAEXXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (14.3s)  <- better
+00:06:31 batch of 6 in 32s
+00:06:31 KEEP exclude 00451b60 -> ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ __ehhandler
+00:09:47 baseline: ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ __ehhandler$?updateMo (11.9s)
+00:11:44   exact 00578930 (??$create@VLocalBackpack@RBX@@@ServiceProvide): exception c0000005 at 0049d3a4 ??1?$_Tree@V?$_Tmap_traits@W4SoundType@RBX@@V?$sh (11.2s)  <- better
+00:11:44   exact 0057a9f0 (?initializeContents@DataModel@RBX@@QAEX_N@Z): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.9s)
+00:11:44   exclude 0057c100 (?createDataModel@DataModel@RBX@@SA?AV?$shared): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (11.0s)
+00:11:44   exclude 0046b5c0 (?FinalConstruct@CWorkspace@@QAEJXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (11.0s)
+00:11:44   exclude 00450370 (?CreateInstance@?$CComObject@VCWorkspace@@@AT): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (11.2s)
+00:11:44   exclude 00451b60 (?initializeCommands@CRobloxDoc@@QAEXXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (8.8s)
+00:11:44 batch of 6 in 32s
+00:11:45 KEEP exact 00578930 -> exception c0000005 at 0049d3a4 ??1?$_Tree@V?$_Tmap_traits@W4SoundType@RBX@@V?$shared_ptr@VSoundChannel@Soundsc
+00:14:22   exact 0056c170 (func_0056c170): conversion failed
+00:14:47   exact 005708f0 (??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z): conversion failed
+00:14:54   exclude 0040b8a0 (??_C@_0O@CEEKMKLO@StudsPerTileU?$AA@): exception c0000005 at 004eb003 @fn_00563090@8+3 (tid 40012, main 40012) (0.1s)
+00:14:54   exclude 0040b8a0 (??_C@_0L@FLMELPGD@Appearance?$AA@): exception c0000005 at 004eb003 @fn_00563090@8+3 (tid 2872, main 2872) (0.1s)
+00:14:54 batch of 2 in 7s
+00:14:54 no flip in this batch helped: stop
+00:14:54 done: 1 flips kept; last: exception c0000005 at 004eca03 @fn_00563090@8+3 (tid 7760, main 7760)
+00:20:58 baseline: exception c0000005 at 0042caf3 func_00563090+3 (tid 34976, main 34976) (0.1s)
+00:21:21   exact 0056c170 (func_0056c170): conversion failed
+00:22:05   exact 005708f0 (??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z): conversion failed
+00:22:12   exclude 0040b8a0 (??_C@_0O@CEEKMKLO@StudsPerTileU?$AA@): exception c0000005 at 0042c863 func_00563090+3 (tid 13872, main 13872) (0.1s)
+00:22:12   exclude 0040b8a0 (??_C@_0L@FLMELPGD@Appearance?$AA@): exception c0000005 at 0042c863 func_00563090+3 (tid 40664, main 40664) (0.1s)
+00:22:12 batch of 2 in 7s
+00:22:12 no flip in this batch helped: stop
+00:22:12 done: 0 flips kept; last: exception c0000005 at 0042caf3 func_00563090+3 (tid 34976, main 34976)
+00:34:02 baseline: ENTRY hit (CRT abort) func_0056fff0 ?mergeMembers@?$MemberDescriptorContainer@VFunctionDescriptor@Reflection@RBX@@@Refle (0.1s)
+00:34:21   exact 0056fff0 (func_0056fff0): conversion failed
+00:34:33   exact 005708f0 (??0ClassDescriptor@Reflection@RBX@@QAE@AAV012@PBD@Z): conversion failed
+00:34:38   exclude 005a1910 (??_C@_0O@PJLIHKKL@InsertContent?$AA@): ENTRY hit (CRT abort) func_0056fff0 ?mergeMembers@?$MemberDescriptorContainer@VF (0.1s)
+00:34:38   exclude 00402d20 (??_C@_03BMGHOINI@url?$AA@): ENTRY hit (CRT abort) func_0056fff0 ?mergeMembers@?$MemberDescriptorContainer@VF (0.1s)
+00:34:38 batch of 2 in 5s
+00:34:38 no flip in this batch helped: stop
+00:34:38 done: 0 flips kept; last: ENTRY hit (CRT abort) func_0056fff0 ?mergeMembers@?$MemberDescriptorContainer@VFunctionDescriptor@Reflection@RBX@@@Refle
+00:54:15 baseline: process exited 3765269347 (0.0s)
+00:54:15 no flip candidates on this crash stack: stop (needs a human/LLM fix)
+00:54:15 done: 0 flips kept; last: process exited 3765269347
+01:14:25 baseline: exception c0000005 at 72e4633a $R00017A+7209c03a (tid 3376, main 28528) (2.3s)
+01:14:30   exclude 005a76b0 (?set@tss@detail@boost@@QAEXPAX@Z): process exited 3765269347 (0.0s)  <- better
+01:14:30 batch of 1 in 4s
+01:14:30 KEEP exclude 005a76b0 -> process exited 3765269347
+01:18:30 baseline: exception c0000005 at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7 (tid 24720, main 24720) (9.3s)
+01:18:59   exact 005a28c0 (??1Workspace@RBX@@UAE@XZ): exception c0000005 at 004010d7 ??1Workspace@RBX@@UAE@XZ+d7 (tid 22448, main 2244 (9.7s)
+01:18:59   exclude 0057c100 (?createDataModel@DataModel@RBX@@SA?AV?$shared): exception c0000005 at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7 (tid 18896, main 1889 (9.8s)
+01:18:59   exclude 0046b5c0 (?FinalConstruct@CWorkspace@@QAEJXZ): exception c0000005 at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7 (tid 2344, main 2344) (9.7s)
+01:18:59   exclude 00450370 (?CreateInstance@?$CComObject@VCWorkspace@@@AT): exception c0000005 at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7 (tid 1376, main 1376) (9.7s)
+01:18:59 batch of 4 in 17s
+01:18:59 no flip in this batch helped: stop
+01:18:59 done: 0 flips kept; last: exception c0000005 at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7 (tid 24720, main 24720)
+01:26:52 baseline: ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ __ehhandler$?set@S@@Q (9.3s)
+01:27:09   exclude 00578930 (??$create@VLocalBackpack@RBX@@@ServiceProvide): exception c0000005 at 00825eda ??0Object@@QAE@XZ+2a (tid 8888, main 8888) (9.8s)  <- better
+01:27:09   exclude 0057c100 (?createDataModel@DataModel@RBX@@SA?AV?$shared): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (9.8s)
+01:27:09   exclude 0046b5c0 (?FinalConstruct@CWorkspace@@QAEJXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (9.8s)
+01:27:09   exclude 00450370 (?CreateInstance@?$CComObject@VCWorkspace@@@AT): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.1s)
+01:27:09   exclude 004513c0 (?DeleteContents@CRobloxDoc@@UAEXXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (9.8s)
+01:27:09 batch of 5 in 17s
+01:27:09 KEEP exclude 00578930 -> exception c0000005 at 00825eda ??0Object@@QAE@XZ+2a (tid 8888, main 8888)
+01:27:54 no flip candidates on this crash stack: stop (needs a human/LLM fix)
+01:27:54 done: 1 flips kept; last: exception c0000005 at 00825eda ??0Object@@QAE@XZ+2a (tid 31828, main 31828)
+01:34:40 baseline: exception c0000005 at 72f0b9f0 $R00017A+720f66f0 (tid 27524, main 27524) (9.3s)
+01:34:57   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+01:35:13   exclude 0044abd0 (?OnFileNew@CIDEDocManager@@UAEXXZ): exception c0000005 at 72f0b9f0 $R00017A+720f66f0 (tid 36132, main 36132) (9.5s)
+01:35:13   exclude 0044d790 (?Run@CRobloxApp@@UAEHXZ): exception c0000005 at 72f0b9f0 $R00017A+720f66f0 (tid 37644, main 37644) (9.5s)
+01:35:13 batch of 2 in 15s
+01:35:13 no flip in this batch helped: stop
+01:35:13 done: 0 flips kept; last: exception c0000005 at 72f0b9f0 $R00017A+720f66f0 (tid 27524, main 27524)
+01:45:21 baseline: exception c0000005 at 72e4633a $R00017A+7204d03a (tid 33392, main 33392) (9.5s)
+01:45:31   exact 004f0920 (func_004f0920): conversion failed
+01:45:47   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+01:46:02   exclude 004e6c00 (??_C@_0BG@PECGIEGN@textures?2surfaces?4png?$A): exception c0000005 at 72e4633a $R00017A+7204d03a (tid 40608, main 40608) (9.3s)
+01:46:02 batch of 1 in 14s
+01:46:02 no flip in this batch helped: stop
+01:46:02 done: 0 flips kept; last: exception c0000005 at 72e4633a $R00017A+7204d03a (tid 33392, main 33392)
+01:49:12 baseline: exception c0000005 at 004d3788 ?getSignalInstance@SignalDescriptor@Reflection@RBX@@QBE?AV?$shared_ptr@VSignalInstance@Re (9.3s)
+01:49:28   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+01:49:28 no flip candidates on this crash stack: stop (needs a human/LLM fix)
+01:49:28 done: 0 flips kept; last: exception c0000005 at 004d3788 ?getSignalInstance@SignalDescriptor@Reflection@RBX@@QBE?AV?$shared_ptr@VSignalInstance@Re
+02:27:39 baseline: exception c0000005 at 004023de func_00407450+6e (tid 31120, main 31120) (0.5s)
+02:28:06   exact 0044c760 (?initializeSettings@CRobloxApp@@QAEXXZ): exception c0000005 at 0040282e func_00407450+6e (tid 35888, main 35888) (0.5s)
+02:28:06   exclude 0044d810 (?InitInstance@CRobloxApp@@UAEHXZ): exception c0000005 at 004023de func_00407450+6e (tid 16900, main 16900) (0.5s)
+02:28:06 batch of 2 in 5s
+02:28:06 no flip in this batch helped: stop
+02:28:06 done: 0 flips kept; last: exception c0000005 at 004023de func_00407450+6e (tid 31120, main 31120)
+02:35:11 baseline: exception c0000005 at 3ee4f8b5 $R00017A+3e07e5b5 (tid 20660, main 20660) (9.8s)
+02:35:38   exact 00570c50 (??0connection_slot_pair@detail@signals@boost@): exception c0000005 at 3ee4f8b5 $R00017A+3e07e5b5 (tid 3360, main 3360) (9.7s)
+02:35:38 batch of 1 in 15s
+02:35:38 no flip in this batch helped: stop
+02:35:38 done: 0 flips kept; last: exception c0000005 at 3ee4f8b5 $R00017A+3e07e5b5 (tid 20660, main 20660)
+02:54:27 baseline: exception c0000005 at 00000001 __except_list+1 (tid 28216, main 28216) (9.6s)
+02:54:46   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+02:55:01   exclude 0044abd0 (?OnFileNew@CIDEDocManager@@UAEXXZ): exception c0000005 at 00000001 __except_list+1 (tid 26392, main 26392) (9.5s)
+02:55:01 batch of 1 in 15s
+02:55:01 no flip in this batch helped: stop
+02:55:01 done: 0 flips kept; last: exception c0000005 at 00000001 __except_list+1 (tid 28216, main 28216)
+02:59:19 baseline: exception c0000005 at 00480f42 func_00670670+42 (tid 37640, main 37640) (9.3s)
+02:59:37   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+02:59:51   exclude 0044abd0 (?OnFileNew@CIDEDocManager@@UAEXXZ): exception c0000005 at 00480e92 func_00670670+42 (tid 24232, main 24232) (9.5s)
+02:59:51 batch of 1 in 14s
+02:59:51 no flip in this batch helped: stop
+02:59:51 done: 0 flips kept; last: exception c0000005 at 00480f42 func_00670670+42 (tid 37640, main 37640)
+03:05:12 baseline: exception c0000005 at 000000b8 __except_list+b8 (tid 4304, main 4304) (9.4s)
+03:05:29   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+03:05:43   exclude 0044abd0 (?OnFileNew@CIDEDocManager@@UAEXXZ): exception c0000005 at 000000b8 __except_list+b8 (tid 15132, main 15132) (9.4s)
+03:05:43 batch of 1 in 14s
+03:05:43 no flip in this batch helped: stop
+03:05:43 done: 0 flips kept; last: exception c0000005 at 000000b8 __except_list+b8 (tid 4304, main 4304)
+03:09:05 baseline: exception c0000005 at 77298f56 $R00017A+764b8c56 (tid 38784, main 38784) (9.4s)
+03:09:22   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+03:09:38   exclude 0045ba60 (?AdjustThrottle@CRobloxWnd@@UAEXN@Z): exception c0000005 at 77298f56 $R00017A+764b8c56 (tid 2556, main 2556) (9.5s)
+03:09:38   exclude 0044abd0 (?OnFileNew@CIDEDocManager@@UAEXXZ): exception c0000005 at 77298f56 $R00017A+764b8c56 (tid 32252, main 32252) (9.5s)
+03:09:38   exclude 0044d790 (?Run@CRobloxApp@@UAEHXZ): exception c0000005 at 77298f56 $R00017A+764b8c56 (tid 1352, main 1352) (9.5s)
+03:09:38 batch of 3 in 16s
+03:09:38 no flip in this batch helped: stop
+03:09:38 done: 0 flips kept; last: exception c0000005 at 77298f56 $R00017A+764b8c56 (tid 38784, main 38784)
+03:19:07 baseline: exception c0000005 at 77282700 $R00017A+76492400 (tid 40864, main 4556) (0.1s)
+03:19:13   exclude 00594ce0 (?do_lock@recursive_mutex@boost@@AAEXXZ): exception c0000005 at 77282700 $R00017A+76492400 (tid 25128, main 35680) (0.1s)
+03:19:13   exclude 005a76b0 (?set@tss@detail@boost@@QAEXPAX@Z): process exited 3765269347 (0.0s)  <- better
+03:19:13 batch of 2 in 5s
+03:19:13 KEEP exclude 005a76b0 -> process exited 3765269347
+03:20:14   exclude 0044d810 (?InitInstance@CRobloxApp@@UAEHXZ): process exited 3765269347 (0.0s)
+03:20:14 batch of 1 in 5s
+03:20:14 no flip in this batch helped: stop
+03:20:14 done: 1 flips kept; last: process exited 3765269347
+03:29:57 baseline: ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ __ehhandler$?write@Ma (9.2s)
+03:30:16   exclude 0057c100 (?createDataModel@DataModel@RBX@@SA?AV?$shared): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.4s)
+03:30:16   exclude 0046b5c0 (?FinalConstruct@CWorkspace@@QAEJXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.3s)
+03:30:16   exclude 00450370 (?CreateInstance@?$CComObject@VCWorkspace@@@AT): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.4s)
+03:30:16   exclude 00451b60 (?initializeCommands@CRobloxDoc@@QAEXXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.3s)
+03:30:16   exclude 004513c0 (?DeleteContents@CRobloxDoc@@UAEXXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (9.8s)
+03:30:16   exclude 00452f60 (?OnNewDocument@CRobloxDoc@@UAEHXZ): ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAV (10.4s)
+03:30:16 batch of 6 in 19s
+03:30:16 no flip in this batch helped: stop
+03:30:16 done: 0 flips kept; last: ENTRY hit (CRT abort) ??$create@VLocalBackpack@RBX@@@ServiceProvider@RBX@@QBEPAVLocalBackpack@1@XZ __ehhandler$?write@Ma
+03:41:52 baseline: exception c0000374 at 773317bf $R00017A+7653d4bf (tid 37268, main 37268) (9.2s)
+03:42:55   exact 00507c00 (?free@BufferPool@G3D@@QAEXPAX@Z): exception c0000374 at 773317bf $R00017A+7653c4bf (tid 18200, main 18200) (9.2s)
+03:42:55   exact 00557330 (?call_once@boost@@YAXP6AXXZAAJ@Z): exception c0000374 at 773317bf $R00017A+7653d4bf (tid 2776, main 2776) (9.7s)
+03:42:55   exact 005dd2c0 (??1IRenderableBucket@RBX@@QAE@XZ): exception c0000374 at 773317bf $R00017A+7653d4bf (tid 4632, main 4632) (9.7s)
+03:42:55   exact 004afc00 (??1JointsService@RBX@@UAE@XZ): exception c0000374 at 773317bf $R00017A+7653d4bf (tid 18612, main 18612) (9.7s)
+03:42:55   exclude 0055a8f0 (@fn_0055a8f0@12): exception c0000374 at 773317bf $R00017A+7653d4bf (tid 9308, main 9308) (9.5s)
+03:42:55 batch of 5 in 17s
+03:42:55 no flip in this batch helped: stop
+03:42:55 done: 0 flips kept; last: exception c0000374 at 773317bf $R00017A+7653d4bf (tid 37268, main 37268)
+04:38:10 baseline: exception c0000005 at 004e182e ??A?$map@PAVIRunView@RBX@@_NU?$less@PAVIRunView@RBX@@@std@@V?$allocator@U?$pair@QAVIRunVi (9.4s)
+04:38:28   exact 0045a4a0 (?OnInitialUpdate@CRobloxView@@UAEXXZ): conversion failed
+04:38:43   exclude 00595de0 (__ehhandler$?wake@worker_thread@RBX@@QAEXXZ): exception c0000005 at 004e17ce ??A?$map@PAVIRunView@RBX@@_NU?$less@PAVIRunView@R (9.6s)
+04:38:43   exclude 0044abd0 (?OnFileNew@CIDEDocManager@@UAEXXZ): exception c0000005 at 004e182e ??A?$map@PAVIRunView@RBX@@_NU?$less@PAVIRunView@R (9.2s)
+04:38:43   exclude 0044d790 (?Run@CRobloxApp@@UAEHXZ): exception c0000005 at 004e17ae ??A?$map@PAVIRunView@RBX@@_NU?$less@PAVIRunView@R (9.6s)
+04:38:43 batch of 3 in 16s
+04:38:43 no flip in this batch helped: stop
+04:38:43 done: 0 flips kept; last: exception c0000005 at 004e182e ??A?$map@PAVIRunView@RBX@@_NU?$less@PAVIRunView@RBX@@@std@@V?$allocator@U?$pair@QAVIRunVi
+04:41:58 baseline: exception c0000005 at 0045c2f3 ?do_lock@mutex@boost@@AAEXXZ+3 (tid 30692, main 30692) (9.3s)
+04:42:57   exclude 00563090 (?do_lock@mutex@boost@@AAEXXZ): NO CRASH (999.0s)  <- better
+04:42:57   exclude 00642750 (__ehhandler$?setImage@GuiDrawImage@RBX@@QAE_N): exception c0000005 at 0045c2f3 ?do_lock@mutex@boost@@AAEXXZ+3 (tid 40020, main 4 (9.4s)
+04:42:57   exact 005739d0 (??0GuiItem@RBX@@QAE@XZ): exception c0000005 at 0045c3e3 ?do_lock@mutex@boost@@AAEXXZ+3 (tid 37088, main 3 (9.5s)
+04:42:57 batch of 3 in 46s
+04:42:57 KEEP exclude 00563090 -> NO CRASH
+04:44:42 NO CRASH within 40s
+04:44:42 done: 1 flips kept; last: NO CRASH
+05:01:01 baseline: exception c0000005 at 004e6853 ??A?$map@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V (9.3s)
+05:01:15   exclude 00642750 (__ehhandler$?setImage@GuiDrawImage@RBX@@QAE_N): exception c0000005 at 004e6373 ??A?$map@VContentId@RBX@@UCachedContent@ContentPr (9.5s)
+05:01:15 batch of 1 in 15s
+05:01:15 no flip in this batch helped: stop
+05:01:15 done: 0 flips kept; last: exception c0000005 at 004e6853 ??A?$map@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V
+05:26:19 baseline: exception c0000005 at 3d088889 $R00017A+3c071589 (tid 37840, main 20160) (9.2s)
+05:26:19 no flip candidates on this crash stack: stop (needs a human/LLM fix)
+05:26:19 done: 0 flips kept; last: exception c0000005 at 3d088889 $R00017A+3c071589 (tid 37840, main 20160)
+06:24:56 baseline: exception c0000005 at 004cf250 ??$for_each@V?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@ (9.9s)
+06:25:56   exact 004391d0 (?rebuild@CPropGrid@@QAEXPBVClassDescriptor@Re): exception c0000005 at 0045f153 func_00563090+3 (tid 35712, main 35712) (9.5s)  <- better
+06:25:56   exact 006fc4d0 (?ResetContent@CXTPPropertyGrid@@QAEXXZ): exception c0000005 at 004cf2b0 ??$for_each@V?$_Vector_const_iterator@PAVProperty (9.8s)
+06:25:56 batch of 2 in 15s
+06:25:56 KEEP exact 004391d0 -> exception c0000005 at 0045f153 func_00563090+3 (tid 35712, main 35712)
+06:28:52   exact 004d1380 (?GetStatistics@ReliabilityLayer@@QAEQAURakNet): process exited 3221226505 (0.0s)
+06:28:52   exact 005fa770 (?resize@?$Array@PAVBody@RBX@@@G3D@@QAEXH_N@Z): process exited 3221226505 (0.0s)
+06:28:52   exact 00667ba0 (??$doDeclare@$1?sJumping@HUMAN@RBX@@3QBDB@Nam): process exited 3221226505 (0.0s)
+06:28:52 batch of 3 in 8s
+06:28:52 no flip in this batch helped: stop
+06:28:52 done: 1 flips kept; last: process exited 3221226505
+06:39:25 baseline: process exited 3221226505 (0.0s)
+06:40:25   exact 004d1380 (?GetStatistics@ReliabilityLayer@@QAEQAURakNet): process exited 3221226505 (0.0s)
+06:40:25   exact 005fa770 (?resize@?$Array@PAVBody@RBX@@@G3D@@QAEXH_N@Z): process exited 3221226505 (0.0s)
+06:40:25   exact 00667ba0 (??$doDeclare@$1?sJumping@HUMAN@RBX@@3QBDB@Nam): process exited 3221226505 (0.0s)
+06:40:25 batch of 3 in 8s
+06:40:25 no flip in this batch helped: stop
+06:40:25 done: 0 flips kept; last: process exited 3221226505
+06:54:37 baseline: exception c0000005 at 004b32f0 ??$for_each@V?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@ (9.5s)
+06:54:38 no flip candidates on this crash stack: stop (needs a human/LLM fix)
+06:54:38 done: 0 flips kept; last: exception c0000005 at 004b32f0 ??$for_each@V?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@

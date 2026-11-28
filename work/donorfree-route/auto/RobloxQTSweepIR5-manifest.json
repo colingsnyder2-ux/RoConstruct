@@ -1,0 +1,101 @@
+{
+  "name": "RobloxQTSweepIR5",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR4.exe",
+  "source_sha256": "93d5e2f57fdae0d0984bfd3ec09786c9e49fdf669c71393347a92e050d2c3c50",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR5.exe",
+  "output_sha256": "503133b3bec2ae0699829d19a72debc7abbe18a444fcbd9001951339dc23e19a",
+  "sites_patched": 9,
+  "criteria": "unmapped target bytes masked-identical to original at current and expected addresses; masked-identical callers; identical resolved relative transfers and absolute memory operands",
+  "patches": [
+    {
+      "site": "00714470",
+      "file_offset": 3225712,
+      "old_target": "00713ae0",
+      "new_target": "005df470",
+      "original_target": "0076e0c0",
+      "original_function_size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "007144a0",
+      "file_offset": 3225760,
+      "old_target": "00713ae0",
+      "new_target": "005df470",
+      "original_target": "0076e0c0",
+      "original_function_size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "007a2e9c",
+      "file_offset": 3809948,
+      "old_target": "007a2fa0",
+      "new_target": "004124a0",
+      "original_target": "0040df80",
+      "original_function_size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "0061d198",
+      "file_offset": 2213272,
+      "old_target": "0061c0a0",
+      "new_target": "0048cad0",
+      "original_target": "00516a10",
+      "original_function_size": 112,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "0062f35d",
+      "file_offset": 2287453,
+      "old_target": "00640480",
+      "new_target": "004de200",
+      "original_target": "005624b0",
+      "original_function_size": 120,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "007037d5",
+      "file_offset": 3156949,
+      "old_target": "006fdae0",
+      "new_target": "005df380",
+      "original_target": "00759030",
+      "original_function_size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "0074509d",
+      "file_offset": 3425437,
+      "old_target": "00738560",
+      "new_target": "005df690",
+      "original_target": "00773700",
+      "original_function_size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "00759dba",
+      "file_offset": 3510714,
+      "old_target": "00759a10",
+      "new_target": "005deb30",
+      "original_target": "00721f40",
+      "original_function_size": 104,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    },
+    {
+      "site": "0070fa48",
+      "file_offset": 3206728,
+      "old_target": "006f7000",
+      "new_target": "005df310",
+      "original_target": "007567d0",
+      "original_function_size": 6,
+      "relative_targets_equal": true,
+      "absolute_targets_equal": true
+    }
+  ]
+}

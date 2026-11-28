@@ -1,0 +1,2987 @@
+[
+ {
+  "id": 101,
+  "label": "menu 9977: HF/d   Short date format",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 102,
+  "label": "menu 9977: HF/D   Long date format",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 103,
+  "label": "menu 9977: HF/t   Time",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 104,
+  "label": "menu 9977: HF/T   Time (24 hour)",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 105,
+  "label": "menu 9977: HF/p   Page Number",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 106,
+  "label": "menu 9977: HF/P   Number of Pages",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 108,
+  "label": "menu 9977: HF/b   Left Alignment b Center Alignment b Right Alignment",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 109,
+  "label": "menu 9977: HF/w   Window Title",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 110,
+  "label": "menu 9977: HF/  Ampersand ()",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 111,
+  "label": "menu 9977: HF/\\n   New Line",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9123,
+  "label": "menu 9121: Customize/Reset",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9124,
+  "label": "menu 9121: Customize/Delete",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9125,
+  "label": "menu 9121: Customize/Name:",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9126,
+  "label": "menu 9121: Customize/Copy Button Image",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9127,
+  "label": "menu 9121: Customize/Paste Button Image",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9128,
+  "label": "menu 9121: Customize/Reset Button Image",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9129,
+  "label": "menu 9121: Customize/Edit Button Image...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9130,
+  "label": "menu 9121: Customize/Change Button Image",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9131,
+  "label": "menu 9121: Customize/Default Style",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9132,
+  "label": "menu 9121: Customize/Image and Text",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9133,
+  "label": "menu 9121: Customize/Text Only",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9134,
+  "label": "menu 9121: Customize/Begin a Group",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9325,
+  "label": "menu 9316: RClickHeader/Sort Ascending",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9326,
+  "label": "menu 9316: RClickHeader/Sort Descending",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9327,
+  "label": "menu 9316: RClickHeader/Alignment/Align Left",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9328,
+  "label": "menu 9316: RClickHeader/Alignment/Align Center",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9329,
+  "label": "menu 9316: RClickHeader/Alignment/Align Right",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9330,
+  "label": "menu 9316: RClickOutlookBar/Large Icons",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9331,
+  "label": "menu 9316: RClickOutlookBar/Small Icons",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9501,
+  "label": "toolbar 9500",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9502,
+  "label": "toolbar 9500",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "verdict": "DIALOG-DIFF"
+ },
+ {
+  "id": 9605,
+  "label": "menu 9602: Quick Access/Remove from Quick Access Toolbar",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "verdict": "DIALOG-DIFF"
+ },
+ {
+  "id": 9606,
+  "label": "menu 9602: Quick Access/Add to Quick Access Toolbar",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "verdict": "DIALOG-DIFF"
+ },
+ {
+  "id": 9607,
+  "label": "menu 9602: Quick Access/Customize Quick Access Toolbar...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9608,
+  "label": "menu 9602: Quick Access/Show Quick Access Toolbar Below the Ribbon",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9610,
+  "label": "menu 9602: Quick Access/Show Quick Access Toolbar Above the Ribbon",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Server Busy"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9612,
+  "label": "menu 9601: Quick Access/Minimize the Ribbon",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9613,
+  "label": "menu 9601: Quick Access/[Commands]",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9614,
+  "label": "menu 9601: Quick Access/Customize Quick Access Toolbar",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9616,
+  "label": "menu 9601: Quick Access/More Commands...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9617,
+  "label": "menu 9601: Quick Access/Show Below the Ribbon",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 9618,
+  "label": "menu 9601: Quick Access/Show Above the Ribbon",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32773,
+  "label": "menu 128: Edit/Duplicate",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32780,
+  "label": "menu 128: Insert/Tool",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32781,
+  "label": "menu 128: Insert/Clear Tools in Starterpack",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32782,
+  "label": "menu 128: Insert/Clear Tools in My Backpack",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32783,
+  "label": "menu 128: View/Properties",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32784,
+  "label": "menu 128: Edit/Lock",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32785,
+  "label": "menu 128: Edit/Unlock All",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32792,
+  "label": "menu 128: View/Explorer",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32800,
+  "label": "menu 128: Insert/Model...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32801,
+  "label": "menu 103: Selection/Insert Into from File...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32805,
+  "label": "menu 103: Selection/Save to File...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32807,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32808,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32809,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32810,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32811,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32812,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32813,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32815,
+  "label": "menu 128: Format/Camera Positioning/Fixed",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32816,
+  "label": "menu 128: Format/Camera Positioning/Attached",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32818,
+  "label": "menu 128: Format/Camera Positioning/Following",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32825,
+  "label": "menu 103: Selection/Group",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32826,
+  "label": "menu 103: Selection/Ungroup",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32832,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32833,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32835,
+  "label": "menu 128: Format/Rotate",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32836,
+  "label": "menu 128: Format/Tilt",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32855,
+  "label": "toolbar 128",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32856,
+  "label": "toolbar 128",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32860,
+  "label": "str: Reset",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32865,
+  "label": "menu 128: Format/Replace Glue with Welds",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32866,
+  "label": "menu 128: Insert/Decal...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32867,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32869,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32871,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32872,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32883,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32884,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32887,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32888,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32889,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32891,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32892,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32895,
+  "label": "menu 128: Insert/Object...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Insert Object"
+   ]
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32912,
+  "label": "menu 140: Redo/Redo1",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32913,
+  "label": "menu 140: Redo/Redo2",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32914,
+  "label": "menu 140: Redo/Redo3",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32915,
+  "label": "menu 140: Redo/Redo4",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32916,
+  "label": "menu 140: Redo/Redo5",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32917,
+  "label": "menu 139: Undo/Undo1",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32918,
+  "label": "menu 139: Undo/Undo2",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32919,
+  "label": "menu 139: Undo/Undo3",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32920,
+  "label": "menu 139: Undo/Undo4",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32921,
+  "label": "menu 139: Undo/Undo5",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32927,
+  "label": "menu 128: View/Output",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32930,
+  "label": "menu 128: Format/Camera Positioning/Watching",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32931,
+  "label": "menu 128: Format/Camera Positioning/Tracking",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32933,
+  "label": "menu 128: Format/Replace Weld with Snaps",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32934,
+  "label": "toolbar 145",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32935,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32936,
+  "label": "toolbar 135",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32938,
+  "label": "menu 128: Format/Set Model Front",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32939,
+  "label": "menu 128: Format/Set Model Primary Part",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32950,
+  "label": "menu 128: File/Publish to ROBLOX...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    ""
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    ""
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32951,
+  "label": "menu 103: Selection/Save to Roblox...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32953,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32954,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32955,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32956,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32957,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32959,
+  "label": "menu 128: View/Start Page",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32963,
+  "label": "toolbar 150",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32966,
+  "label": "toolbar 137",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32967,
+  "label": "toolbar 137",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32968,
+  "label": "toolbar 137",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32969,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32970,
+  "label": "toolbar 147",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32980,
+  "label": "menu 128: Tools/Force Assertion",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32981,
+  "label": "menu 128: Tools/Engine Stats",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32982,
+  "label": "menu 128: Tools/Insert Model Raw...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32983,
+  "label": "menu 128: Tools/Image Server Model View",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32984,
+  "label": "menu 128: Tools/Join Selected Bricks",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32986,
+  "label": "menu 128: Tools/GC",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32987,
+  "label": "toolbar 150",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32989,
+  "label": "menu 128: Tools/Settings...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32990,
+  "label": "menu 128: Help/Object Browser",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 32994,
+  "label": "menu 128: Edit/Script/Display Line Numbers",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32995,
+  "label": "menu 128: Edit/Script/Display Selection/Bookmark Margin",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32996,
+  "label": "menu 128: Edit/Script/Display folding Margin",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32997,
+  "label": "menu 128: Edit/Script/Add a Marker",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32998,
+  "label": "menu 128: Edit/Script/Delete Marker",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 32999,
+  "label": "menu 128: Edit/Script/Find Next Marker",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33000,
+  "label": "menu 128: Edit/Script/Find Previous Marker",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33006,
+  "label": "menu 128: Insert/Texture...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33009,
+  "label": "menu 128: Tools/Execute Script...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33011,
+  "label": "menu 128: View/Report",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33012,
+  "label": "menu 128: View/Full Screen",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33013,
+  "label": "menu 128: View/Game Layout",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33014,
+  "label": "toolbar 150",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33015,
+  "label": "menu 103: Selection/Paste Into",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33016,
+  "label": "menu 128: Insert/LDraw file...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33022,
+  "label": "menu 128: View/Toolbox",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33024,
+  "label": "menu 128: Tools/Report Abuse...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33025,
+  "label": "menu 128: Tools/Report Crashes...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33028,
+  "label": "menu 128: Tools/Test/Play Solo",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33031,
+  "label": "menu 128: Insert/Service...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Insert Service"
+   ]
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 33032,
+  "label": "menu 128: Tools/Test/Start Server",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 33033,
+  "label": "menu 128: Tools/Test/Start Player",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 35000,
+  "label": "menu 128: Window/Window List",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 35001,
+  "label": "menu 128: View/Toolbars/Customize...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Customize"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Customize"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57344,
+  "label": "str: Roblox",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57345,
+  "label": "str: Ready",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57600,
+  "label": "menu 128: File/New",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57601,
+  "label": "menu 128: File/Open...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Open"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57602,
+  "label": "menu 128: File/Close",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57603,
+  "label": "menu 128: File/Save",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Save As"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Save As"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57604,
+  "label": "menu 128: File/Save As...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Save As"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Save As"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57605,
+  "label": "str: Change the printing options",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57606,
+  "label": "menu 128: File/Print Setup...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Print Setup"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Print Setup"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57607,
+  "label": "menu 128: File/Print...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Print"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Print"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57609,
+  "label": "menu 128: File/Print Preview",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57616,
+  "label": "menu 128: File/Recent File",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "DEAD",
+   "exit": "0xc0000005"
+  },
+  "verdict": "CRASH"
+ },
+ {
+  "id": 57617,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57618,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57619,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57620,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57621,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57622,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57623,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57624,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57625,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57626,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57627,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57628,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57629,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57630,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57631,
+  "label": "str: Open this document",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57632,
+  "label": "menu 128: Edit/Clear",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57633,
+  "label": "str: Erase everything",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57634,
+  "label": "menu 103: Selection/Copy",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57635,
+  "label": "menu 103: Selection/Cut",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57636,
+  "label": "menu 128: Edit/Find and Replace/Find...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57637,
+  "label": "menu 128: Edit/Paste",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57640,
+  "label": "menu 128: Edit/Find and Replace/Find Next",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57641,
+  "label": "menu 128: Edit/Find and Replace/Replace...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57642,
+  "label": "menu 128: Edit/Select All",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57643,
+  "label": "menu 128: Edit/Undo",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57644,
+  "label": "menu 128: Edit/Redo",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57648,
+  "label": "str: Open another window for the active document",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57649,
+  "label": "str: Arrange icons at the bottom of the window",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57650,
+  "label": "str: Arrange windows so they overlap",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57651,
+  "label": "str: Arrange windows as non-overlapping tiles",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57652,
+  "label": "str: Arrange windows as non-overlapping tiles",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57653,
+  "label": "str: Split the active window into panes",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57664,
+  "label": "menu 128: Help/About Roblox...",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Welcome to ROBLOX!"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Welcome to ROBLOX!"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57665,
+  "label": "menu 128: File/Exit",
+  "orig": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": [
+    "Roblox"
+   ]
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57670,
+  "label": "menu 128: Help/Online Help...",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57680,
+  "label": "str: Switch to the next window pane",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 57681,
+  "label": "str: Switch back to the previous window pane",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59136,
+  "label": "str: EXT",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59137,
+  "label": "str: CAP",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59138,
+  "label": "str: NUM",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59139,
+  "label": "str: SCRL",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59140,
+  "label": "str: OVR",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59141,
+  "label": "str: REC",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59392,
+  "label": "menu 128: View/Toolbars/Toolbar",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 59393,
+  "label": "str: Show or hide the status bar",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61184,
+  "label": "str: Change the window size",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61185,
+  "label": "str: Change the window position",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61186,
+  "label": "str: Reduce the window to an icon",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61187,
+  "label": "str: Enlarge the window to full size",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61188,
+  "label": "str: Switch to the next document window",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61189,
+  "label": "str: Switch to the previous document window",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61190,
+  "label": "str: Close the active window and prompts to save the documents",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61202,
+  "label": "str: Restore the window to normal size",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61203,
+  "label": "str: Activate Task List",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ },
+ {
+  "id": 61215,
+  "label": "str: Activate this window",
+  "orig": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "ours": {
+   "r": "alive",
+   "dialogs": []
+  },
+  "verdict": "ok"
+ }
+]

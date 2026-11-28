@@ -1,0 +1,533 @@
+{
+ "defined": {
+  "004b6ab0": [
+   "NetworkReplicator2008Items.cpp",
+   "idx"
+  ],
+  "0046ab60": [
+   "CWorkspace.cpp",
+   "idx"
+  ],
+  "005e4dd0": [
+   "GlueRotateCtors.cpp",
+   "idx"
+  ],
+  "005d4240": [
+   "Clothing.cpp",
+   "idx"
+  ],
+  "005a8dd0": [
+   "AppUnit5ACStatsItem.cpp",
+   "idx"
+  ],
+  "005e4810": [
+   "TwinInst_005e4810.cpp",
+   "idx"
+  ],
+  "005e2e10": [
+   "JointInstanceAdorn.cpp",
+   "idx"
+  ],
+  "00408870": [
+   "Inferred_00408870.cpp",
+   "idx"
+  ],
+  "0062fae0": [
+   "RocketControl.cpp",
+   "idx"
+  ],
+  "0060a0f0": [
+   "Feature.cpp",
+   "idx"
+  ],
+  "00445c10": [
+   "CRenderSettings.cpp",
+   "idx"
+  ],
+  "004dba40": [
+   "FunctorInst_004dba40.cpp",
+   "idx"
+  ],
+  "005656b0": [
+   "TwinInst_005656b0.cpp",
+   "idx"
+  ],
+  "0057f180": [
+   "TwinInst_0057f180.cpp",
+   "idx"
+  ],
+  "0060a020": [
+   "Feature.cpp",
+   "idx"
+  ],
+  "00449060": [
+   "CRenderSettings.cpp",
+   "idx"
+  ],
+  "0064f6f0": [
+   "ColorNamed.cpp",
+   "idx"
+  ],
+  "004471e0": [
+   "EnumDescCtors2008.cpp",
+   "idx"
+  ],
+  "005e2420": [
+   "Lighting2008.cpp",
+   "idx"
+  ],
+  "007f7d20": [
+   "ClickDetector.cpp",
+   "idx"
+  ],
+  "00416880": [
+   "AppUnit414ContentAtl.cpp",
+   "idx"
+  ],
+  "006147f0": [
+   "AppUnit5F8KernelArrays.cpp",
+   "idx"
+  ],
+  "004db9e0": [
+   "FunctorInst_004db9e0.cpp",
+   "idx"
+  ],
+  "00448c60": [
+   "CRenderSettings.cpp",
+   "idx"
+  ],
+  "0045a4a0": [
+   "CRobloxViewInit.cpp",
+   "idx"
+  ],
+  "0049ecf0": [
+   "CRobloxApp.cpp",
+   "idx"
+  ],
+  "005e4c60": [
+   "GlueRotateCtors.cpp",
+   "idx"
+  ],
+  "006604a0": [
+   "Filters.cpp",
+   "idx"
+  ],
+  "005b87a0": [
+   "SoundServiceFmod.cpp",
+   "idx"
+  ],
+  "004ac830": [
+   "NetworkClientServer2008Peer.cpp",
+   "idx"
+  ],
+  "00416e60": [
+   "AppLeaves2008DHTMLWindow.cpp",
+   "idx"
+  ],
+  "0061c2c0": [
+   "LuaBridge2008Instance.cpp",
+   "idx"
+  ],
+  "0059eca0": [
+   "SpecialShape.cpp",
+   "idx"
+  ],
+  "00614e00": [
+   "PartTypeEnums.cpp",
+   "idx"
+  ],
+  "0059a040": [
+   "AppUnit598PartInstance.cpp",
+   "idx"
+  ],
+  "0066a630": [
+   "AppUnit660_2008GroupDragTool.cpp",
+   "idx"
+  ],
+  "004ea260": [
+   "FunctorInst_004ea260.cpp",
+   "idx"
+  ],
+  "005e51e0": [
+   "SimJob2008.cpp",
+   "idx"
+  ],
+  "005640a0": [
+   "DebugSettings.cpp",
+   "idx"
+  ],
+  "004b6890": [
+   "NetworkReplicator2008StatsItem.cpp",
+   "idx"
+  ],
+  "00609690": [
+   "ContactUnit2008PVInstance.cpp",
+   "idx"
+  ],
+  "00618ec0": [
+   "BoostFunctionBindCtors2008.cpp",
+   "idx"
+  ],
+  "00609da0": [
+   "Feature.cpp",
+   "idx"
+  ],
+  "00409140": [
+   "TmplInst_00409140.cpp",
+   "idx"
+  ],
+  "00583860": [
+   "AppUnit57C_2008ModelInstance.cpp",
+   "idx"
+  ],
+  "004ea320": [
+   "FunctorInst_004ea320.cpp",
+   "idx"
+  ],
+  "0062ccd0": [
+   "FlagStandServiceCtor.cpp",
+   "idx"
+  ],
+  "005d0140": [
+   "Hopper.cpp",
+   "idx"
+  ],
+  "00666da0": [
+   "Inferred_00666da0.cpp",
+   "idx"
+  ],
+  "00630570": [
+   "RocketControl.cpp",
+   "idx"
+  ],
+  "00630860": [
+   "BodyMovers.cpp",
+   "idx"
+  ],
+  "00501400": [
+   "AppUnit500Profiler.cpp",
+   "idx"
+  ],
+  "004d8700": [
+   "FunctorInst_004d8700.cpp",
+   "idx"
+  ],
+  "004e9ee0": [
+   "FunctorInst_004e9ee0.cpp",
+   "idx"
+  ],
+  "00607f90": [
+   "BlockBlockContactRecovery_00607f90.cpp",
+   "idx"
+  ],
+  "0044bee0": [
+   "GameSettings.cpp",
+   "idx"
+  ],
+  "0060c180": [
+   "TwinInst_0060c180.cpp",
+   "idx"
+  ],
+  "0042a5f0": [
+   "HopperBinSelect.cpp",
+   "idx"
+  ],
+  "004d8760": [
+   "FunctorInst_004d8760.cpp",
+   "idx"
+  ],
+  "0056ced0": [
+   "AppUnit564_2008Type.cpp",
+   "idx"
+  ],
+  "005682e0": [
+   "SelectionAncestorListener.cpp",
+   "idx"
+  ],
+  "005c5220": [
+   "AppUnit448_2008Services.cpp",
+   "idx"
+  ],
+  "005e22c0": [
+   "LightingRecovery_005e22c0.cpp",
+   "idx"
+  ],
+  "005d9bb0": [
+   "Humanoid2008.cpp",
+   "idx"
+  ],
+  "005d8740": [
+   "HumanoidCamera.cpp",
+   "idx"
+  ],
+  "005e2570": [
+   "Lighting2008.cpp",
+   "idx"
+  ],
+  "004e9e80": [
+   "FunctorInst_004e9e80.cpp",
+   "idx"
+  ],
+  "00674790": [
+   "AdornRbxGfxBounds_0066fe30.cpp",
+   "idx"
+  ],
+  "0064f730": [
+   "ColorNamed.cpp",
+   "idx"
+  ],
+  "0061abe0": [
+   "LuaBridge2008Instance.cpp",
+   "idx"
+  ],
+  "0049acd0": [
+   "NetworkPlayers.cpp",
+   "idx"
+  ],
+  "005e3870": [
+   "JointInstanceAdorn.cpp",
+   "idx"
+  ],
+  "00618cd0": [
+   "Inferred_00618cd0.cpp",
+   "idx"
+  ],
+  "005b6ed0": [
+   "SoundServiceFmod.cpp",
+   "idx"
+  ],
+  "005d8690": [
+   "Humanoid2008.cpp",
+   "idx"
+  ],
+  "0064ebf0": [
+   "GuiWidgets2008MenuItem.cpp",
+   "idx"
+  ],
+  "0064f7b0": [
+   "ColorNamed.cpp",
+   "idx"
+  ],
+  "005c9f70": [
+   "ProfilingItemRecovery_005c9f70.cpp",
+   "idx"
+  ],
+  "0064f770": [
+   "ColorNamed.cpp",
+   "idx"
+  ],
+  "0061b190": [
+   "LuaBridge2008Instance.cpp",
+   "idx"
+  ],
+  "00430bf0": [
+   "CMainFrameDisplay.cpp",
+   "idx"
+  ],
+  "0064f6b0": [
+   "ColorNamed.cpp",
+   "idx"
+  ],
+  "005e2370": [
+   "LightingRecovery_005e22c0.cpp",
+   "idx"
+  ],
+  "004491b0": [
+   "CRenderSettings.cpp",
+   "idx"
+  ],
+  "005e4710": [
+   "TwinInst_005e4710.cpp",
+   "idx"
+  ],
+  "005946e0": [
+   "AnyHolderFunctionRef.cpp",
+   "idx"
+  ],
+  "00566f00": [
+   "SelectionLifetime.cpp",
+   "idx"
+  ],
+  "004a18c0": [
+   "NetworkClientServer2008Server.cpp",
+   "idx"
+  ],
+  "00600540": [
+   "UnifiedWidgetConstructor.cpp",
+   "idx"
+  ],
+  "007ab0a0": [
+   "RenderSceneNew2008.cpp",
+   "idx"
+  ],
+  "0059d130": [
+   "TwinInst_0059d130.cpp",
+   "idx"
+  ],
+  "0062b900": [
+   "FlagStand.cpp",
+   "idx"
+  ],
+  "004a9d00": [
+   "NetworkSettings.cpp",
+   "idx"
+  ],
+  "0045ebe0": [
+   "NetworkReplicator2008StatsItem.cpp",
+   "idx"
+  ],
+  "005dc7f0": [
+   "HumanoidCamera.cpp",
+   "idx"
+  ],
+  "004aa8a0": [
+   "NetworkSettings.cpp",
+   "idx"
+  ],
+  "005a19e0": [
+   "AppUnit5A0_2008Workspace.cpp",
+   "idx"
+  ],
+  "00586fc0": [
+   "AppUnit57C_2008Script.cpp",
+   "idx"
+  ],
+  "005e2490": [
+   "LightingRecovery_005e22c0.cpp",
+   "idx"
+  ],
+  "00658c50": [
+   "SimBodyStep.cpp",
+   "idx"
+  ],
+  "005a9e00": [
+   "AppUnit5A8_2008ScriptContext.cpp",
+   "idx"
+  ],
+  "004aa9a0": [
+   "TwinInst_004aa9a0.cpp",
+   "idx"
+  ],
+  "00467550": [
+   "DxUserInput.cpp",
+   "idx"
+  ],
+  "0059d390": [
+   "TwinInst_0059d390.cpp",
+   "idx"
+  ],
+  "005aefa0": [
+   "ScriptContextRecovery_005aefa0.cpp",
+   "idx"
+  ],
+  "0062d570": [
+   "ForceField.cpp",
+   "idx"
+  ],
+  "0062dee0": [
+   "GeometryService.cpp",
+   "idx"
+  ],
+  "0059c4a0": [
+   "PartInstanceProperties.cpp",
+   "idx"
+  ],
+  "00449210": [
+   "CRenderSettings.cpp",
+   "idx"
+  ],
+  "00598a60": [
+   "PVFrameOps.cpp",
+   "idx"
+  ],
+  "0040d140": [
+   "AuthoringSettings.cpp",
+   "idx"
+  ],
+  "007a5d12": [
+   "WF_ATL_CWin32Heap_007a5d12.cpp",
+   "idx"
+  ],
+  "006159f0": [
+   "ScriptMouseCommandCtor.cpp",
+   "idx"
+  ],
+  "004ea380": [
+   "FunctorInst_004ea380.cpp",
+   "idx"
+  ],
+  "007f1cf0": [
+   "AppUnit4A0ServerDescriptors.cpp",
+   "idx"
+  ],
+  "0064f7f0": [
+   "ColorNamed.cpp",
+   "idx"
+  ],
+  "0059aa40": [
+   "AppUnit598PartInstance.cpp",
+   "idx"
+  ],
+  "0059c640": [
+   "PartInstanceProperties.cpp",
+   "idx"
+  ],
+  "005d7a90": [
+   "Humanoid2008.cpp",
+   "idx"
+  ],
+  "004675e0": [
+   "DxUserInput.cpp",
+   "idx"
+  ],
+  "00557150": [
+   "AppUnit54C_2008RunService.cpp",
+   "idx"
+  ],
+  "005d30c0": [
+   "SpawnLocation.cpp",
+   "idx"
+  ],
+  "0040a6c0": [
+   "AuthoringSettings.cpp",
+   "idx"
+  ],
+  "0049f2e0": [
+   "NetworkClientServer2008Client.cpp",
+   "idx"
+  ],
+  "005e2030": [
+   "Lighting2008.cpp",
+   "idx"
+  ],
+  "0061f050": [
+   "LuaBridge2008Enum.cpp",
+   "idx"
+  ],
+  "005dbf80": [
+   "UserController.cpp",
+   "idx"
+  ],
+  "005bf1f0": [
+   "GameSettings.cpp",
+   "idx"
+  ],
+  "004ea2c0": [
+   "FunctorInst_004ea2c0.cpp",
+   "idx"
+  ],
+  "00490a60": [
+   "FunctorInst_00490a60.cpp",
+   "idx"
+  ],
+  "004e9f40": [
+   "FunctorInst_004e9f40.cpp",
+   "idx"
+  ],
+  "00585b30": [
+   "AppUnit57C_2008ModelInstance.cpp",
+   "idx"
+  ]
+ },
+ "mention_only": []
+}

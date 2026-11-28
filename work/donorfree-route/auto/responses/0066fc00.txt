@@ -1,0 +1,94 @@
+
+============================== 17:56:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RbxGraphics/AdornRbxGfx2008.h"
+#include "util/Utilities.h"
+
+namespace RBX
+{
+    // 0097da58: defined in AdornRbxGfx.cpp, reset to 0 by finishRenderPass.
+    extern int nameCounter;
+
+    std::string AdornRbxGfx::uniqueName()
+    {
+        // INFERRED: StringConverter<int>::convertToString takes the value by const reference
+        // (the disassembly passes the address of a stack local).
+        int n = 0;
+        n = nameCounter++;
+        return StringConverter<int>::convertToString(n);
+    }
+}
+```
+
+============================== 17:57:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+#include "RbxGraphics/AdornRbxGfx2008.h"
+#include <OgreMaterial.h>
+#include "util/Utilities.h"
+
+namespace RBX
+{
+    // 0097da58: defined in AdornRbxGfx.cpp, reset to 0 by finishRenderPass.
+    extern int nameCounter;
+
+    std::string AdornRbxGfx::uniqueName()
+    {
+        // INFERRED: StringConverter<int>::convertToString takes the value by const reference
+        // (the disassembly passes the address of a stack local).
+        int n = 0;
+        n = nameCounter++;
+        return StringConverter<int>::convertToString(n);
+    }
+}
+```
+
+============================== 18:28:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RbxGraphics/AdornRbxGfx2008.h"
+#include "util/Utilities.h"
+
+namespace RBX
+{
+    // 0097da58: counter shared with finishRenderPass (defined in AdornRbxGfx.cpp)
+    extern int nameCounter;
+
+    std::string AdornRbxGfx::uniqueName()
+    {
+        int local = 0;
+        local = nameCounter;
+        nameCounter = local + 1;
+        // INFERRED: StringConverter<int> is declared via util/Utilities.h
+        return StringConverter<int>::convertToString(local);
+    }
+}
+```
+
+============================== 18:28:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+#include "RbxGraphics/AdornRbxGfx2008.h"
+#include <OgreSceneNode.h>
+#include <OgreMatrix3.h>
+#include <OgreMatrix4.h>
+#include <OgreQuaternion.h>
+#include <OgreVector3.h>
+#include "util/Utilities.h"
+
+namespace RBX
+{
+    // 0097da58: counter shared with finishRenderPass (defined in AdornRbxGfx.cpp)
+    extern int nameCounter;
+
+    std::string AdornRbxGfx::uniqueName()
+    {
+        int local = 0;
+        local = nameCounter;
+        nameCounter = local + 1;
+        // INFERRED: StringConverter<int> is declared via util/Utilities.h
+        return StringConverter<int>::convertToString(local);
+    }
+}
+```

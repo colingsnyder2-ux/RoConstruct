@@ -1,0 +1,354 @@
+
+============================== 15:05:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so all types below are file-local stand-ins whose layouts follow the disassembly.
+#include <stdlib.h>
+#include <intrin.h>
+
+struct sp_counted_base {
+    virtual void dispose() = 0;   // vtable +0
+    virtual void destroy() = 0;   // vtable +4 (called first when use count hits 0)
+    long use_count_;              // +4
+    long weak_count_;             // +8
+};
+
+// INFERRED: the disassembly calls vtable slots +4 then +8; the layout is adapted to match.
+struct sp_base_layout {
+    virtual void slot0();
+    virtual void dispose();       // +4
+    virtual void destroy();       // +8
+    long use_count_;              // +4
+    long weak_count_;             // +8
+};
+
+struct shared_count {
+    sp_base_layout* pi_;
+};
+
+extern "C" shared_count* __fastcall fn_004025b0(shared_count* self, int unusedEdx, const shared_count* other);
+
+struct InstanceStub;
+
+struct SharedInstance {
+    InstanceStub* px;
+    shared_count pn;
+    ~SharedInstance()
+    {
+        sp_base_layout* p = pn.pi_;
+        if (p) {
+            if (_InterlockedDecrement(&p->use_count_) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak_count_) == 0)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+struct Entry {
+    InstanceStub* px;
+    shared_count pn;
+};
+
+struct ServiceProviderStub {
+    char pad[0x19c];
+    Entry* begin_;   // +0x19c
+    Entry* end_;     // +0x1a0
+};
+
+// callees
+extern "C" int __fastcall fn_006447b0(ServiceProviderStub* self, int unusedEdx);
+extern "C" int fn_006434f0(void);
+extern "C" void fn_005c1790(SharedInstance* out);                 // Creatable<Instance>::create<GeometryService>
+extern "C" void fn_00557330(void (*f)(), long* flag);            // boost::call_once
+extern "C" void fn_00643d00(void);
+extern long g_0097d5e8;
+extern "C" void __fastcall fn_0055a8f0(InstanceStub* self, int unusedEdx, ServiceProviderStub* parent); // Instance::setParent
+
+extern "C" InstanceStub* __fastcall fn_006448f0(ServiceProviderStub* self, int unusedEdx)
+{
+    InstanceStub* result = (InstanceStub*)fn_006447b0(self, 0);
+    if (!result) {
+        SharedInstance sp;
+        fn_005c1790(&sp);
+        result = sp.px;
+        fn_00557330(fn_00643d00, &g_0097d5e8);
+        unsigned idx = (unsigned)fn_006434f0();
+        if (idx >= (unsigned)(self->end_ - self->begin_))
+            _invalid_parameter_noinfo();
+        Entry* e = &self->begin_[idx];
+        e->px = sp.px;
+        fn_004025b0(&e->pn, 0, &sp.pn);
+        fn_0055a8f0(result, 0, self);
+    }
+    return result;
+}
+```
+============================== 15:05:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so all types below are file-local stand-ins whose layouts follow the disassembly.
+#include <intrin.h>
+
+// MSVCR90 import used by the checked-iterator range check (call dword ptr [0x802890]).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: the disassembly calls vtable slots +4 then +8; the layout is adapted to match.
+struct sp_base_layout {
+    virtual void slot0();
+    virtual void dispose();       // +4
+    virtual void destroy();       // +8
+    long use_count_;              // +4
+    long weak_count_;             // +8
+};
+
+struct shared_count {
+    sp_base_layout* pi_;
+};
+
+extern "C" shared_count* __fastcall fn_004025b0(shared_count* self, int unusedEdx, const shared_count* other);
+
+struct InstanceStub;
+
+struct SharedInstance {
+    InstanceStub* px;
+    shared_count pn;
+    ~SharedInstance()
+    {
+        sp_base_layout* p = pn.pi_;
+        if (p) {
+            if (_InterlockedDecrement(&p->use_count_) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak_count_) == 0)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+struct Entry {
+    InstanceStub* px;
+    shared_count pn;
+};
+
+struct ServiceProviderStub {
+    char pad[0x19c];
+    Entry* begin_;   // +0x19c
+    Entry* end_;     // +0x1a0
+};
+
+// callees
+extern "C" int __fastcall fn_006447b0(ServiceProviderStub* self, int unusedEdx);
+extern "C" int fn_006434f0(void);
+extern "C" void fn_005c1790(SharedInstance* out);                 // Creatable<Instance>::create<GeometryService>
+extern "C" void fn_00557330(void (*f)(), long* flag);            // boost::call_once
+extern "C" void fn_00643d00(void);
+extern long g_0097d5e8;
+extern "C" void __fastcall fn_0055a8f0(InstanceStub* self, int unusedEdx, ServiceProviderStub* parent); // Instance::setParent
+
+extern "C" InstanceStub* __fastcall fn_006448f0(ServiceProviderStub* self, int unusedEdx)
+{
+    InstanceStub* result = (InstanceStub*)fn_006447b0(self, 0);
+    if (!result) {
+        SharedInstance sp;
+        fn_005c1790(&sp);
+        result = sp.px;
+        fn_00557330(fn_00643d00, &g_0097d5e8);
+        unsigned idx = (unsigned)fn_006434f0();
+        if (idx >= (unsigned)(self->end_ - self->begin_))
+            _invalid_parameter_noinfo();
+        Entry* e = &self->begin_[idx];
+        e->px = sp.px;
+        fn_004025b0(&e->pn, 0, &sp.pn);
+        fn_0055a8f0(result, 0, self);
+    }
+    return result;
+}
+```
+============================== 15:06:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so all types below are file-local stand-ins whose layouts follow the disassembly.
+#include <intrin.h>
+
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: boost sp_counted_base layout (vtable slot +4 dispose, +8 destroy)
+struct sp_counted_base {
+    virtual void slot0();
+    virtual void dispose();
+    virtual void destroy();
+    long use_count_;   // +4
+    long weak_count_;  // +8
+
+    void weak_release()
+    {
+        if (_InterlockedDecrement(&weak_count_) == 0)
+            destroy();
+    }
+    void release()
+    {
+        if (_InterlockedDecrement(&use_count_) == 0) {
+            dispose();
+            weak_release();
+        }
+    }
+};
+
+struct shared_count {
+    sp_counted_base* pi_;
+    ~shared_count()
+    {
+        if (pi_ != 0)
+            pi_->release();
+    }
+};
+
+struct InstanceStub;
+
+struct SharedInstance {
+    InstanceStub* px;
+    shared_count pn;
+};
+
+struct Entry {
+    InstanceStub* px;
+    shared_count pn;
+};
+
+struct ServiceProviderStub {
+    char pad[0x19c];
+    Entry* begin_;   // +0x19c
+    Entry* end_;     // +0x1a0
+};
+
+// INFERRED: the original callees are __thiscall; fastcall stand-ins with the edx slot filled
+// by a value that is already in edx (or unused) so no extra edx setup is emitted.
+extern "C" int __fastcall fn_006447b0(ServiceProviderStub* self);
+extern "C" int fn_006434f0(void);
+extern "C" void fn_005c1790(SharedInstance* out);                 // Creatable<Instance>::create<GeometryService>
+extern "C" void fn_00557330(void (*f)(), long* flag);            // boost::call_once
+extern "C" void fn_00643d00(void);
+extern long g_0097d5e8;
+extern "C" shared_count* __fastcall fn_004025b0(shared_count* self, const shared_count* edxDummy, const shared_count* other);
+extern "C" void __fastcall fn_0055a8f0(InstanceStub* self, const shared_count* edxDummy, ServiceProviderStub* parent); // Instance::setParent
+
+extern "C" InstanceStub* __fastcall fn_006448f0(ServiceProviderStub* self, int unusedEdx)
+{
+    InstanceStub* result = (InstanceStub*)fn_006447b0(self);
+    if (!result) {
+        SharedInstance sp;
+        fn_005c1790(&sp);
+        result = sp.px;
+        fn_00557330(fn_00643d00, &g_0097d5e8);
+        unsigned idx = (unsigned)fn_006434f0();
+        if (idx >= (unsigned)(self->end_ - self->begin_))
+            _invalid_parameter_noinfo();
+        Entry* e = &self->begin_[idx];
+        e->px = sp.px;
+        fn_004025b0(&e->pn, &sp.pn, &sp.pn);
+        fn_0055a8f0(result, &sp.pn, self);
+    }
+    return result;
+}
+```
+============================== 15:06:44 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so all types below are file-local stand-ins whose layouts follow the disassembly.
+#include <intrin.h>
+
+// MSVCR90 import used by the checked-iterator range check (call dword ptr [0x802890]).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+namespace boost {
+namespace detail {
+
+// INFERRED: the disassembly calls vtable slots +4 then +8; the layout is adapted to match.
+class sp_counted_base {
+public:
+    virtual void slot0();
+    virtual void dispose();       // +4
+    virtual void destroy();       // +8
+    long use_count_;              // +4
+    long weak_count_;             // +8
+
+    void weak_release()
+    {
+        if (_InterlockedDecrement(&weak_count_) == 0)
+            destroy();
+    }
+    void release()
+    {
+        if (_InterlockedDecrement(&use_count_) == 0) {
+            dispose();
+            weak_release();
+        }
+    }
+};
+
+class shared_count {
+public:
+    sp_counted_base* pi_;
+    ~shared_count()
+    {
+        if (pi_ != 0)
+            pi_->release();
+    }
+    shared_count& operator=(const shared_count& r); // ??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z
+};
+
+} // namespace detail
+} // namespace boost
+
+namespace RBX {
+class Instance {
+public:
+    void setParent(Instance* parent); // ?setParent@Instance@RBX@@QAEXPAV12@@Z
+};
+} // namespace RBX
+
+struct SharedInstance {
+    RBX::Instance* px;
+    boost::detail::shared_count pn;
+};
+
+struct Entry {
+    RBX::Instance* px;
+    boost::detail::shared_count pn;
+};
+
+struct ServiceProviderStub {
+    char pad[0x19c];
+    Entry* begin_;   // +0x19c
+    Entry* end_;     // +0x1a0
+};
+
+// callees
+extern "C" int __fastcall fn_006447b0(ServiceProviderStub* self, int unusedEdx);
+extern "C" int fn_006434f0(void);
+extern "C" void fn_005c1790(SharedInstance* out);                 // Creatable<Instance>::create<GeometryService>
+extern "C" void fn_00557330(void (*f)(), long* flag);            // boost::call_once
+extern "C" void fn_00643d00(void);
+extern long g_0097d5e8;
+
+extern "C" RBX::Instance* __fastcall fn_006448f0(ServiceProviderStub* self, int unusedEdx)
+{
+    RBX::Instance* result = (RBX::Instance*)fn_006447b0(self, unusedEdx);
+    if (!result) {
+        SharedInstance sp;
+        fn_005c1790(&sp);
+        result = sp.px;
+        fn_00557330(fn_00643d00, &g_0097d5e8);
+        unsigned idx = (unsigned)fn_006434f0();
+        if (idx >= (unsigned)(self->end_ - self->begin_))
+            _invalid_parameter_noinfo();
+        Entry* e = &self->begin_[idx];
+        e->px = sp.px;
+        e->pn = sp.pn;
+        result->setParent((RBX::Instance*)self);
+    }
+    return result;
+}
+```

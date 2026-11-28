@@ -1,0 +1,68 @@
+armed 9 trace breakpoints
+STUB HIT CDocTemplate::CreateNewFrame <- 0042a940 ?CreateNewFrame@CRbxDocTemplate@@UAEPAVCFrameWnd@@PAVCDocument@@PAV2@@Z+20
+STUB HIT CChildFrame::CreateObject <- 6d480c8a $R00017A+6aa7498a
+RET CChildFrame::CreateObject 0568a520
+STUB HIT CMDIChildWnd::LoadFrame <- 6d2fb336 $R00017A+6a8ef036
+STUB HIT CChildFrame::PreCreateWindow <- 6d2d1239 $R00017A+6a8c4f39
+RET CChildFrame::PreCreateWindow 00000001
+RET CMDIChildWnd::LoadFrame 00000000
+RET CDocTemplate::CreateNewFrame 00000000
+thread 9016 (main) eip 7639123c win32u.dll esp 001af89c
+     main stack mod 7579fa39 user32.dll
+     main stack mod 772aa716 ntdll.dll
+     main stack mod 733770c0 uxtheme.dll
+     main stack mod 7579fe84 user32.dll
+     main stack mod 757c0a27 user32.dll
+     main stack mod 75710000 user32.dll
+     main stack mod 757c0a83 user32.dll
+     main stack mod 757bee20 user32.dll
+     main stack mod 77281819 ntdll.dll
+     main stack mod 7574cf10 user32.dll
+     main stack mod 7639212c win32u.dll
+     main stack mod 757bf812 user32.dll
+     main stack mod 75719514 user32.dll
+     main stack mod 6d2c855d mfc90.dll
+     main stack mod 6d2ca691 mfc90.dll
+     main stack mod 6d2ca8c9 mfc90.dll
+     main stack mod 7656ce10 kernel32.dll
+     main stack mod 6d2c87a3 mfc90.dll
+     main stack mod 772693ec ntdll.dll
+     main stack mod 7574a33f user32.dll
+     main stack mod 6d2c855d mfc90.dll
+     main stack mod 7573931d user32.dll
+     main stack mod 75739427 user32.dll
+     main stack mod 75739009 user32.dll
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 004b0000 ?writeProperties@Instance@RBX@@ABEXPAVXmlElement@@@Z+c0
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+     main stack 00890e5c func_005e2420+10
+thread 32684 eip 772aa1cc ntdll.dll esp 02fffdb4
+thread 28432 eip 772aa1cc ntdll.dll esp 030ffdb4
+thread 41784 eip 772aa1cc ntdll.dll esp 031ffdb4
+thread 48680 eip 772aa1cc ntdll.dll esp 04dbfdb4
+thread 13580 eip 772a890c ntdll.dll esp 063ff964
+thread 39380 eip 772a837c ntdll.dll esp 0706fd28
+thread 46772 eip 772a890c ntdll.dll esp 077afdc0
+thread 46740 eip 772aa1cc ntdll.dll esp 07b5fdb4
+thread 48528 eip 772a890c ntdll.dll esp 0e3efc2c
+thread 43024 eip 772aa1cc ntdll.dll esp 0e4efdb4
+thread 40428 eip 772aa1cc ntdll.dll esp 0e5efdb4
+windows:
+  14b0d3a vis=0 class=OleDdeWndClass title='DDE Server Window'
+  b90afc vis=0 class=ATL:00CFE4E8 title=''
+  1b00cbc vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  1410d5e vis=1 class=#32770 title='Roblox'
+  890e5c vis=1 class=Afx:00400000:0:00000000:00000000:2F8611F3 title='Roblox'
+  8a0cd2 vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  bf0c8c vis=0 class=IME title='Default IME'
+no crash within time; terminating

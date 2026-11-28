@@ -1,0 +1,1089 @@
+{
+ "005b1720": {
+  "symbol": "func_005b1720",
+  "status": "renamed",
+  "analog": "?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z",
+  "renamed": {
+   "??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "func_005b0cd0",
+   "??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z": "func_005b1720"
+  },
+  "refs": {
+   "collide:??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "005b0cd0",
+   "??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "005b0cd0"
+  }
+ },
+ "00618cd0": {
+  "symbol": "func_00618cd0",
+  "status": "renamed",
+  "analog": "?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z",
+  "renamed": {
+   "??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "func_005fda30",
+   "??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z": "func_00618cd0"
+  },
+  "refs": {
+   "collide:??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "005fda30",
+   "??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "005fda30"
+  }
+ },
+ "0062bee0": {
+  "symbol": "func_0062bee0",
+  "status": "renamed",
+  "analog": "?manage@?$functor_manager@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@V?$allocator@X@std@@@function@detail@boost@@SAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@@Z",
+  "renamed": {
+   "?manager@?$functor_manager@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@V?$allocator@X@std@@@function@detail@boost@@CAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@U?$bool_@$00@mpl@4@@Z": "func_0062bb30",
+   "?manage@?$functor_manager@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@V?$allocator@X@std@@@function@detail@boost@@SAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@@Z": "func_0062bee0"
+  },
+  "refs": {
+   "collide:?manager@?$functor_manager@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@V?$allocator@X@std@@@function@detail@boost@@CAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@U?$bool_@$00@mpl@4@@Z": "0062bb30",
+   "?manager@?$functor_manager@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@V?$allocator@X@std@@@function@detail@boost@@CAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@U?$bool_@$00@mpl@4@@Z": "0062bb30"
+  }
+ },
+ "0063cc30": {
+  "symbol": "func_0063cc30",
+  "status": "renamed",
+  "analog": "?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z",
+  "renamed": {
+   "??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "func_005d2180",
+   "??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVFlagStand@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z": "func_0063cc30"
+  },
+  "refs": {
+   "collide:??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "005d2180",
+   "??R?$mf1@XVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@QBEXPAVFlagStand@RBX@@V?$shared_ptr@VInstance@RBX@@@2@@Z": "005d2180"
+  }
+ },
+ "007f7ef0": {
+  "symbol": "func_007f7ef0",
+  "status": "renamed",
+  "analog": "??__Eevent_FlagCaptured@RBX@@YAXXZ",
+  "renamed": {
+   "??0?$SignalDesc@VFlagStand@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "func_0062c8f0",
+   "??__Eevent_FlagCaptured@RBX@@YAXXZ": "func_007f7ef0"
+  },
+  "refs": {
+   "collide:??0?$SignalDesc@VFlagStand@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "0062c8f0",
+   "??0?$SignalDesc@VFlagStand@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "0062c8f0"
+  }
+ },
+ "006f5200": {
+  "symbol": "func_006f5200",
+  "status": "renamed",
+  "analog": "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ",
+  "renamed": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "??_7CXTPControlWindowList@@6BCCmdTarget@@@",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "??_7CXTPControlWindowList@@6BCXTPAccessible@@@",
+   "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ": "func_006f5200"
+  },
+  "refs": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "008594ec",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "0085948c"
+  }
+ },
+ "006f5970": {
+  "symbol": "func_006f5970",
+  "status": "renamed",
+  "analog": "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ",
+  "renamed": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "??_7CXTPControlOleItems@@6BCCmdTarget@@@",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "??_7CXTPControlOleItems@@6BCXTPAccessible@@@",
+   "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ": "func_006f5970"
+  },
+  "refs": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "00859a14",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "008599b4"
+  }
+ },
+ "006f5c80": {
+  "symbol": "func_006f5c80",
+  "status": "renamed",
+  "analog": "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ",
+  "renamed": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "??_7CXTPControlRecentFileList@@6BCCmdTarget@@@",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "??_7CXTPControlRecentFileList@@6BCXTPAccessible@@@",
+   "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ": "func_006f5c80"
+  },
+  "refs": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "00859bc4",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "00859b64"
+  }
+ },
+ "006f63c0": {
+  "symbol": "func_006f63c0",
+  "status": "renamed",
+  "analog": "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ",
+  "renamed": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "??_7CXTPControlWorkspaceActions@@6BCCmdTarget@@@",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "??_7CXTPControlWorkspaceActions@@6BCXTPAccessible@@@",
+   "?CreateObject@CXTPRibbonControlSystemPopupBarButton@@SGPAVCObject@@XZ": "func_006f63c0"
+  },
+  "refs": {
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCCmdTarget@@@": "00859d7c",
+   "??_7CXTPRibbonControlSystemPopupBarButton@@6BCXTPAccessible@@@": "00859d1c"
+  }
+ },
+ "00719d70": {
+  "symbol": "?SetSuggestedName@CXTPNewToolbarDlg@@AAEXXZ",
+  "status": "renamed",
+  "analog": "?SetSuggestedName@CXTPNewToolbarDlg@@AAEXXZ",
+  "renamed": {
+   "?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "func_0071fa40",
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_006a26b0",
+   "?SetSuggestedName@CXTPNewToolbarDlg@@AAEXXZ": "?SetSuggestedName@CXTPNewToolbarDlg@@AAEXXZ"
+  },
+  "refs": {
+   "collide:?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "0071fa40",
+   "?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "0071fa40",
+   "collide:?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0",
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0"
+  }
+ },
+ "00719ee0": {
+  "symbol": "?OnOK@CXTPNewToolbarDlg@@MAEXXZ",
+  "status": "renamed",
+  "analog": "?OnOK@CXTPNewToolbarDlg@@MAEXXZ",
+  "renamed": {
+   "?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "func_0071fa40",
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_006a26b0",
+   "?OnOK@CXTPNewToolbarDlg@@MAEXXZ": "?OnOK@CXTPNewToolbarDlg@@MAEXXZ"
+  },
+  "refs": {
+   "collide:?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "0071fa40",
+   "?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "0071fa40",
+   "collide:?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0",
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0"
+  }
+ },
+ "0071a5a0": {
+  "symbol": "?OnInitDialog@CXTPNewToolbarDlg@@MAEHXZ",
+  "status": "renamed",
+  "analog": "?OnInitDialog@CXTPNewToolbarDlg@@MAEHXZ",
+  "renamed": {
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_006a26b0",
+   "?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "func_0071fa40",
+   "?OnInitDialog@CXTPNewToolbarDlg@@MAEHXZ": "?OnInitDialog@CXTPNewToolbarDlg@@MAEHXZ"
+  },
+  "refs": {
+   "collide:?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0",
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0",
+   "collide:?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "0071fa40",
+   "?XTPResourceManager@@YAPAVCXTPResourceManager@@XZ": "0071fa40"
+  }
+ },
+ "0057b9f0": {
+  "symbol": "??0DataModel@RBX@@QAE@XZ",
+  "status": "renamed",
+  "analog": "??0DataModel@RBX@@QAE@XZ",
+  "renamed": {
+   "??0?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX@@IAE@XZ": "func_0057abf0",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentAdded@2@@1@@": "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentRemoving@2@@1@@": "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@",
+   "??$create@VWorkspace@RBX@@PAVDataModel@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VWorkspace@RBX@@@boost@@PAVDataModel@1@@Z": "func_00576ff0",
+   "??$create@VGuiRoot@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGuiRoot@RBX@@@boost@@XZ": "func_00577090",
+   "??0recursive_mutex@boost@@QAE@XZ": "func_00563070",
+   "??$?0Vrecursive_mutex@boost@@@shared_count@detail@boost@@QAE@PAVrecursive_mutex@2@@Z": "func_00576c80",
+   "?sp_enable_shared_from_this@detail@boost@@YAXABVshared_count@12@ZZ": "func_0047d410",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_0055af90",
+   "??1?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX@@UAE@XZ": "func_00568d60",
+   "??1?$shared_ptr@VLocalBackpack@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VWorkspace@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VRunService@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VStarterPackService@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VGuiRoot@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@Vrecursive_mutex@boost@@@boost@@QAE@XZ": "func_00600660",
+   "??0DataModel@RBX@@QAE@XZ": "??0DataModel@RBX@@QAE@XZ"
+  },
+  "refs": {
+   "??0?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX@@IAE@XZ": "0057abf0",
+   "??_7DataModel@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@": "008303cc",
+   "??_7DataModel@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@": "008303c0",
+   "??_7DataModel@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@": "008303b8",
+   "??_7DataModel@RBX@@6BDebugable@1@@": "008303b0",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@": "008303a0",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@": "00830390",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentAdded@2@@1@@": "00830380",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentRemoving@2@@1@@": "00830370",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@": "00830360",
+   "??_7DataModel@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@": "00830350",
+   "??_7DataModel@RBX@@6B?$Notifier@VServiceProvider@RBX@@VClosing@2@@1@@": "00830340",
+   "??_7DataModel@RBX@@6B?$Notifier@VServiceProvider@RBX@@UServiceAdded@2@@1@@": "00830330",
+   "??_7DataModel@RBX@@6B?$Notifier@VServiceProvider@RBX@@UServiceRemoving@2@@1@@": "00830320",
+   "??_7DataModel@RBX@@6BVerbContainer@1@@": "00830318",
+   "??_7DataModel@RBX@@6BIDataState@1@@": "0083030c",
+   "??_7DataModel@RBX@@6BEvaluator@1@@": "00830304",
+   "??_7DataModel@RBX@@6B?$Listener@VRunService@RBX@@VRunTransition@2@@1@@": "008302f8",
+   "collide:??$create@VWorkspace@RBX@@PAVDataModel@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VWorkspace@RBX@@@boost@@PAVDataModel@1@@Z": "00576ff0",
+   "??$create@VWorkspace@RBX@@PAVDataModel@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VWorkspace@RBX@@@boost@@PAVDataModel@1@@Z": "00576ff0",
+   "collide:??$create@VGuiRoot@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGuiRoot@RBX@@@boost@@XZ": "00577090",
+   "??$create@VGuiRoot@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGuiRoot@RBX@@@boost@@XZ": "00577090",
+   "collide:??0recursive_mutex@boost@@QAE@XZ": "00563070",
+   "??0recursive_mutex@boost@@QAE@XZ": "00563070",
+   "collide:??$?0Vrecursive_mutex@boost@@@shared_count@detail@boost@@QAE@PAVrecursive_mutex@2@@Z": "00576c80",
+   "??$?0Vrecursive_mutex@boost@@@shared_count@detail@boost@@QAE@PAVrecursive_mutex@2@@Z": "00576c80",
+   "collide:?sp_enable_shared_from_this@detail@boost@@YAXABVshared_count@12@ZZ": "0047d410",
+   "?sp_enable_shared_from_this@detail@boost@@YAXABVshared_count@12@ZZ": "0047d410",
+   "collide:?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90"
+  }
+ },
+ "006dbac0": {
+  "symbol": "??1CXTTreeCtrl@@UAE@XZ",
+  "status": "renamed",
+  "analog": "??1CXTPControlScrollBarCtrl@@UAE@XZ",
+  "renamed": {
+   "??_7CXTPControlScrollBarCtrl@@6BCScrollBar@@@": "??_7CXTTreeCtrl@@6BCTreeCtrl@@@",
+   "??_7CXTPControlScrollBarCtrl@@6BCXTPScrollBase@@@": "??_7CXTTreeCtrl@@6BCXTTreeBase@@@",
+   "??1CXTPScrollBar@@UAE@XZ": "func_006dba30",
+   "??1CXTPControlScrollBarCtrl@@UAE@XZ": "??1CXTTreeCtrl@@UAE@XZ",
+   "?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A": "?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A_roc006dbac0",
+   "?GetRuntimeClass@CXTPControlScrollBar@@UBEPAUCRuntimeClass@@XZ": "?GetRuntimeClass@CXTPControlScrollBar@@UBEPAUCRuntimeClass@@XZ_roc006dbac0",
+   "??_7CXTPControlScrollBar@@6BCXTPAccessible@@@": "??_7CXTPControlScrollBar@@6BCXTPAccessible@@@_roc006dbac0",
+   "??_7CXTPControlScrollBar@@6BCCmdTarget@@@": "??_7CXTPControlScrollBar@@6BCCmdTarget@@@_roc006dbac0",
+   "??_R1A@?0A@EA@CXTPControlScrollBar@@8": "??_R1A@?0A@EA@CXTPControlScrollBar@@8_roc006dbac0",
+   "?IsCustomizeResizeAllow@CXTPControlScrollBar@@MBEHXZ": "?IsCustomizeResizeAllow@CXTPControlScrollBar@@MBEHXZ_roc006dbac0",
+   "?GetCustomizeMinWidth@CXTPControlScrollBar@@MBEHXZ": "?GetCustomizeMinWidth@CXTPControlScrollBar@@MBEHXZ_roc006dbac0",
+   "?GetSize@CXTPControlScrollBar@@MAE?AVCSize@@PAVCDC@@@Z": "?GetSize@CXTPControlScrollBar@@MAE?AVCSize@@PAVCDC@@@Z_roc006dbac0",
+   "?Draw@CXTPControlScrollBar@@MAEXPAVCDC@@@Z": "?Draw@CXTPControlScrollBar@@MAEXPAVCDC@@@Z_roc006dbac0",
+   "?SetRect@CXTPControlScrollBar@@MAEXVCRect@@@Z": "?SetRect@CXTPControlScrollBar@@MAEXVCRect@@@Z_roc006dbac0",
+   "?SetPos@CXTPControlScrollBar@@QAEXH@Z": "?SetPos@CXTPControlScrollBar@@QAEXH@Z_roc006dbac0",
+   "?GetPos@CXTPControlScrollBar@@QAEHXZ": "?GetPos@CXTPControlScrollBar@@QAEHXZ_roc006dbac0",
+   "?SetRange@CXTPControlScrollBar@@QAEXHH@Z": "?SetRange@CXTPControlScrollBar@@QAEXHH@Z_roc006dbac0",
+   "?HasFocus@CXTPControlScrollBar@@IBEHXZ": "?HasFocus@CXTPControlScrollBar@@IBEHXZ_roc006dbac0",
+   "?SetEnabled@CXTPControlScrollBar@@UAEXH@Z": "?SetEnabled@CXTPControlScrollBar@@UAEXH@Z_roc006dbac0",
+   "?SetParent@CXTPControlScrollBar@@MAEXPAVCXTPCommandBar@@@Z": "?SetParent@CXTPControlScrollBar@@MAEXPAVCXTPCommandBar@@@Z_roc006dbac0",
+   "?SetHideFlags@CXTPControlScrollBar@@MAEXK@Z": "?SetHideFlags@CXTPControlScrollBar@@MAEXK@Z_roc006dbac0",
+   "?OnCalcDynamicSize@CXTPControlScrollBar@@MAEXK@Z": "?OnCalcDynamicSize@CXTPControlScrollBar@@MAEXK@Z_roc006dbac0",
+   "?OnClick@CXTPControlScrollBar@@MAEXHVCPoint@@@Z": "?OnClick@CXTPControlScrollBar@@MAEXHVCPoint@@@Z_roc006dbac0",
+   "?OnScroll@CXTPControlScrollBar@@MAEXII@Z": "?OnScroll@CXTPControlScrollBar@@MAEXII@Z_roc006dbac0",
+   "??_R1A@?0A@EA@CXTPControlScrollBarCtrl@@8": "??_R1A@?0A@EA@CXTPControlScrollBarCtrl@@8_roc006dbac0",
+   "?OnLButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z": "?OnLButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z_roc006dbac0",
+   "?OnRButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z": "?OnRButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z_roc006dbac0",
+   "?OnMouseMove@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z": "?OnMouseMove@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z_roc006dbac0",
+   "?OnScroll@CXTPControlScrollBarCtrl@@IAEXII@Z": "?OnScroll@CXTPControlScrollBarCtrl@@IAEXII@Z_roc006dbac0",
+   "??_ECXTPControlScrollBar@@WCA@AEPAXI@Z": "??_ECXTPControlScrollBar@@WCA@AEPAXI@Z_roc006dbac0",
+   "??_ECXTPControlScrollBarCtrl@@WFE@AEPAXI@Z": "??_ECXTPControlScrollBarCtrl@@WFE@AEPAXI@Z_roc006dbac0",
+   "??_GCXTPControlScrollBar@@UAEPAXI@Z": "??_GCXTPControlScrollBar@@UAEPAXI@Z_roc006dbac0",
+   "?Copy@CXTPControlScrollBar@@MAEXPAVCXTPControl@@H@Z": "?Copy@CXTPControlScrollBar@@MAEXPAVCXTPControl@@H@Z_roc006dbac0",
+   "?DoPropExchange@CXTPControlScrollBar@@MAEXPAVCXTPPropExchange@@@Z": "?DoPropExchange@CXTPControlScrollBar@@MAEXPAVCXTPPropExchange@@@Z_roc006dbac0",
+   "??_GCXTPControlScrollBarCtrl@@UAEPAXI@Z": "??_GCXTPControlScrollBarCtrl@@UAEPAXI@Z_roc006dbac0",
+   "?HScroll@CXTPControlScrollBarCtrl@@IAEXII@Z": "?HScroll@CXTPControlScrollBarCtrl@@IAEXII@Z_roc006dbac0",
+   "?VScroll@CXTPControlScrollBarCtrl@@IAEXII@Z": "?VScroll@CXTPControlScrollBarCtrl@@IAEXII@Z_roc006dbac0",
+   "?CreateObject@CXTPControlScrollBar@@SGPAVCObject@@XZ": "?CreateObject@CXTPControlScrollBar@@SGPAVCObject@@XZ_roc006dbac0",
+   "?Clone@CXTPControlScrollBar@@UAEPAVCXTPControl@@H@Z": "?Clone@CXTPControlScrollBar@@UAEPAVCXTPControl@@H@Z_roc006dbac0",
+   "?GetThisMessageMap@CXTPControlScrollBarCtrl@@KGPBUAFX_MSGMAP@@XZ": "?GetThisMessageMap@CXTPControlScrollBarCtrl@@KGPBUAFX_MSGMAP@@XZ_roc006dbac0",
+   "?GetMessageMap@CXTPControlScrollBarCtrl@@MBEPBUAFX_MSGMAP@@XZ": "?GetMessageMap@CXTPControlScrollBarCtrl@@MBEPBUAFX_MSGMAP@@XZ_roc006dbac0"
+  },
+  "refs": {
+   "??_7CXTPControlScrollBarCtrl@@6BCScrollBar@@@": "0085511c",
+   "??_7CXTPControlScrollBarCtrl@@6BCXTPScrollBase@@@": "00855094",
+   "collide:??1CXTPScrollBar@@UAE@XZ": "006dba30",
+   "??1CXTPScrollBar@@UAE@XZ": "006dba30"
+  }
+ },
+ "00716fd0": {
+  "symbol": "??1CXTPControlScrollBarCtrl@@UAE@XZ",
+  "status": "renamed",
+  "analog": "??1CXTPControlScrollBarCtrl@@UAE@XZ",
+  "renamed": {
+   "??_7CXTPControlScrollBarCtrl@@6BCScrollBar@@@": "??_7CXTColorPopup@@6BCWnd@@@",
+   "??_7CXTPControlScrollBarCtrl@@6BCXTPScrollBase@@@": "??_7CXTColorPopup@@6BCXTThemeManagerStyleHost@@@",
+   "??1CXTPScrollBar@@UAE@XZ": "??1CXTColorSelectorCtrl@@UAE@XZ",
+   "??1CXTPControlScrollBarCtrl@@UAE@XZ": "??1CXTPControlScrollBarCtrl@@UAE@XZ",
+   "?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A": "?classCXTPControlScrollBar@CXTPControlScrollBar@@2UCRuntimeClass@@A_roc00716fd0",
+   "?GetRuntimeClass@CXTPControlScrollBar@@UBEPAUCRuntimeClass@@XZ": "?GetRuntimeClass@CXTPControlScrollBar@@UBEPAUCRuntimeClass@@XZ_roc00716fd0",
+   "??_7CXTPControlScrollBar@@6BCXTPAccessible@@@": "??_7CXTPControlScrollBar@@6BCXTPAccessible@@@_roc00716fd0",
+   "??_7CXTPControlScrollBar@@6BCCmdTarget@@@": "??_7CXTPControlScrollBar@@6BCCmdTarget@@@_roc00716fd0",
+   "??_R1A@?0A@EA@CXTPControlScrollBar@@8": "??_R1A@?0A@EA@CXTPControlScrollBar@@8_roc00716fd0",
+   "?IsCustomizeResizeAllow@CXTPControlScrollBar@@MBEHXZ": "?IsCustomizeResizeAllow@CXTPControlScrollBar@@MBEHXZ_roc00716fd0",
+   "?GetCustomizeMinWidth@CXTPControlScrollBar@@MBEHXZ": "?GetCustomizeMinWidth@CXTPControlScrollBar@@MBEHXZ_roc00716fd0",
+   "?GetSize@CXTPControlScrollBar@@MAE?AVCSize@@PAVCDC@@@Z": "?GetSize@CXTPControlScrollBar@@MAE?AVCSize@@PAVCDC@@@Z_roc00716fd0",
+   "?Draw@CXTPControlScrollBar@@MAEXPAVCDC@@@Z": "?Draw@CXTPControlScrollBar@@MAEXPAVCDC@@@Z_roc00716fd0",
+   "?SetRect@CXTPControlScrollBar@@MAEXVCRect@@@Z": "?SetRect@CXTPControlScrollBar@@MAEXVCRect@@@Z_roc00716fd0",
+   "?SetPos@CXTPControlScrollBar@@QAEXH@Z": "?SetPos@CXTPControlScrollBar@@QAEXH@Z_roc00716fd0",
+   "?GetPos@CXTPControlScrollBar@@QAEHXZ": "?GetPos@CXTPControlScrollBar@@QAEHXZ_roc00716fd0",
+   "?SetRange@CXTPControlScrollBar@@QAEXHH@Z": "?SetRange@CXTPControlScrollBar@@QAEXHH@Z_roc00716fd0",
+   "?HasFocus@CXTPControlScrollBar@@IBEHXZ": "?HasFocus@CXTPControlScrollBar@@IBEHXZ_roc00716fd0",
+   "?SetEnabled@CXTPControlScrollBar@@UAEXH@Z": "?SetEnabled@CXTPControlScrollBar@@UAEXH@Z_roc00716fd0",
+   "?SetParent@CXTPControlScrollBar@@MAEXPAVCXTPCommandBar@@@Z": "?SetParent@CXTPControlScrollBar@@MAEXPAVCXTPCommandBar@@@Z_roc00716fd0",
+   "?SetHideFlags@CXTPControlScrollBar@@MAEXK@Z": "?SetHideFlags@CXTPControlScrollBar@@MAEXK@Z_roc00716fd0",
+   "?OnCalcDynamicSize@CXTPControlScrollBar@@MAEXK@Z": "?OnCalcDynamicSize@CXTPControlScrollBar@@MAEXK@Z_roc00716fd0",
+   "?OnClick@CXTPControlScrollBar@@MAEXHVCPoint@@@Z": "?OnClick@CXTPControlScrollBar@@MAEXHVCPoint@@@Z_roc00716fd0",
+   "?OnScroll@CXTPControlScrollBar@@MAEXII@Z": "?OnScroll@CXTPControlScrollBar@@MAEXII@Z_roc00716fd0",
+   "??_R1A@?0A@EA@CXTPControlScrollBarCtrl@@8": "??_R1A@?0A@EA@CXTPControlScrollBarCtrl@@8_roc00716fd0",
+   "?OnLButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z": "?OnLButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z_roc00716fd0",
+   "?OnRButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z": "?OnRButtonDown@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z_roc00716fd0",
+   "?OnMouseMove@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z": "?OnMouseMove@CXTPControlScrollBarCtrl@@IAEXIVCPoint@@@Z_roc00716fd0",
+   "?OnScroll@CXTPControlScrollBarCtrl@@IAEXII@Z": "?OnScroll@CXTPControlScrollBarCtrl@@IAEXII@Z_roc00716fd0",
+   "??_ECXTPControlScrollBar@@WCA@AEPAXI@Z": "??_ECXTPControlScrollBar@@WCA@AEPAXI@Z_roc00716fd0",
+   "??_ECXTPControlScrollBarCtrl@@WFE@AEPAXI@Z": "??_ECXTPControlScrollBarCtrl@@WFE@AEPAXI@Z_roc00716fd0",
+   "??_GCXTPControlScrollBar@@UAEPAXI@Z": "??_GCXTPControlScrollBar@@UAEPAXI@Z_roc00716fd0",
+   "?Copy@CXTPControlScrollBar@@MAEXPAVCXTPControl@@H@Z": "?Copy@CXTPControlScrollBar@@MAEXPAVCXTPControl@@H@Z_roc00716fd0",
+   "?DoPropExchange@CXTPControlScrollBar@@MAEXPAVCXTPPropExchange@@@Z": "?DoPropExchange@CXTPControlScrollBar@@MAEXPAVCXTPPropExchange@@@Z_roc00716fd0",
+   "??_GCXTPControlScrollBarCtrl@@UAEPAXI@Z": "??_GCXTPControlScrollBarCtrl@@UAEPAXI@Z_roc00716fd0",
+   "?HScroll@CXTPControlScrollBarCtrl@@IAEXII@Z": "?HScroll@CXTPControlScrollBarCtrl@@IAEXII@Z_roc00716fd0",
+   "?VScroll@CXTPControlScrollBarCtrl@@IAEXII@Z": "?VScroll@CXTPControlScrollBarCtrl@@IAEXII@Z_roc00716fd0",
+   "?CreateObject@CXTPControlScrollBar@@SGPAVCObject@@XZ": "?CreateObject@CXTPControlScrollBar@@SGPAVCObject@@XZ_roc00716fd0",
+   "?Clone@CXTPControlScrollBar@@UAEPAVCXTPControl@@H@Z": "?Clone@CXTPControlScrollBar@@UAEPAVCXTPControl@@H@Z_roc00716fd0",
+   "?GetThisMessageMap@CXTPControlScrollBarCtrl@@KGPBUAFX_MSGMAP@@XZ": "?GetThisMessageMap@CXTPControlScrollBarCtrl@@KGPBUAFX_MSGMAP@@XZ_roc00716fd0",
+   "?GetMessageMap@CXTPControlScrollBarCtrl@@MBEPBUAFX_MSGMAP@@XZ": "?GetMessageMap@CXTPControlScrollBarCtrl@@MBEPBUAFX_MSGMAP@@XZ_roc00716fd0"
+  },
+  "refs": {
+   "??_7CXTPControlScrollBarCtrl@@6BCScrollBar@@@": "0085e09c",
+   "??_7CXTPControlScrollBarCtrl@@6BCXTPScrollBase@@@": "0085e08c",
+   "collide:??1CXTPScrollBar@@UAE@XZ": "0078f070",
+   "??1CXTPScrollBar@@UAE@XZ": "0078f070"
+  }
+ },
+ "007f1a10": {
+  "symbol": "??__Eevent_PlayerAdded@@YAXXZ",
+  "status": "renamed",
+  "analog": "??__Eevent_PlayerAdded@@YAXXZ",
+  "renamed": {
+   "??0?$SignalDesc@VPlayers@Network@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "func_0049b9b0",
+   "??__Eevent_PlayerAdded@@YAXXZ": "??__Eevent_PlayerAdded@@YAXXZ"
+  },
+  "refs": {
+   "collide:??0?$SignalDesc@VPlayers@Network@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "0049b9b0",
+   "??0?$SignalDesc@VPlayers@Network@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "0049b9b0"
+  }
+ },
+ "007f1a30": {
+  "symbol": "??__Eevent_PlayerRemoving@@YAXXZ",
+  "status": "renamed",
+  "analog": "??__Eevent_PlayerAdded@@YAXXZ",
+  "renamed": {
+   "??0?$SignalDesc@VPlayers@Network@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "func_0049b9b0",
+   "??__Eevent_PlayerAdded@@YAXXZ": "??__Eevent_PlayerRemoving@@YAXXZ",
+   "??__Eevent_PlayerRemoving@@YAXXZ": "roc_dup17266_007f1a30"
+  },
+  "refs": {
+   "collide:??0?$SignalDesc@VPlayers@Network@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "0049b9b0",
+   "??0?$SignalDesc@VPlayers@Network@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE@PBD0@Z": "0049b9b0"
+  }
+ },
+ "004321f0": {
+  "symbol": "??0CMainFrame@@QAE@XZ",
+  "status": "renamed",
+  "analog": "??0CMainFrame@@QAE@XZ",
+  "renamed": {
+   "??0FrameBase@@QAE@XZ": "??0CXTPMDIFrameWnd@@QAE@XZ",
+   "??_7CMainFrame@@6BFrameBase@@@": "??_7CMainFrame@@6BCXTPMDIFrameWnd@@@",
+   "??_7CMainFrame@@6B?$Listener@VRunService@RBX@@VHeartbeat@2@@RBX@@@": "??_7CMainFrame@@6B?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@@",
+   "__imp_??0MfcString@@QAE@XZ": "__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ",
+   "??0WindowPos@@QAE@XZ": "??0CXTWindowPos@@QAE@XZ",
+   "??0DockingPaneManager@@QAE@XZ": "??0CXTPDockingPaneManager@@QAE@XZ",
+   "??0TabClientWnd@@QAE@XZ": "??0CXTPTabClientWnd@@QAE@XZ",
+   "??0ThemeManager@@QAE@XZ": "??0CXTThemeManager@@QAE@XZ",
+   "??0StatusBar@@QAE@XZ": "??0CXTPStatusBar@@QAE@XZ",
+   "?g_lockC@@3_NA": "?nativeLockC@@3_NA",
+   "?g_lockB@@3_NA": "?nativeLockB@@3_NA",
+   "?g_lockA@@3_NA": "?showAllowed@DHTMLWindow@@2_NA",
+   "?getAppPath@@YA?AUStdString@@_N0@Z": "?getUserAppDataDirectory@FileSystem@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_NPBD@Z",
+   "__imp_?size@StdString@@QBEIXZ": "__imp_?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ",
+   "__imp_?c_str@StdString@@QBEPBDXZ": "__imp_?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+   "__imp_?Format@MfcString@@QAAXPBDZZ": "__imp_?Format@?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAAXPBDZZ",
+   "?heartbeatNotifier@@3V?$Notifier@VRunService@RBX@@VHeartbeat@2@@RBX@@A": "?color@FillTool@RBX@@2VFillToolColor@2@A",
+   "?addListener@?$Notifier@VRunService@RBX@@VHeartbeat@2@@RBX@@QBEXPAV?$Listener@VRunService@RBX@@VHeartbeat@2@@2@@Z": "func_004218a0",
+   "?XTPImageManager@@YAPAVCCmdTargetLike@@XZ": "?XTPImageManager@@YAPAVCXTPImageManager@@XZ",
+   "?SetImageManager@DockingPaneManager@@QAEXPAVCCmdTargetLike@@@Z": "?SetImageManager@CXTPDockingPaneManager@@QAEXPAVCXTPImageManager@@@Z",
+   "__imp_??1StdString@@QAE@XZ": "__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "??1FrameBase@@UAE@XZ": "??1CXTPMDIFrameWnd@@UAE@XZ",
+   "??1DockingPaneManager@@QAE@XZ": "??1CXTPDockingPaneManager@@UAE@XZ",
+   "??1TabClientWnd@@QAE@XZ": "??1CXTPTabClientWnd@@UAE@XZ",
+   "??1ThemeManager@@QAE@XZ": "??1CXTThemeManager@@UAE@XZ",
+   "??1StatusBar@@QAE@XZ": "??1CXTPStatusBar@@UAE@XZ",
+   "??1?$auto_ptr@VThing@@@std@@QAE@XZ": "func_00430ea0",
+   "??1?$auto_ptr@VPoly@@@std@@QAE@XZ": "??1?$scoped_ptr@VVerb@RBX@@@boost@@QAE@XZ",
+   "??0CMainFrame@@QAE@XZ": "??0CMainFrame@@QAE@XZ"
+  },
+  "refs": {
+   "??0FrameBase@@QAE@XZ": "006e1980",
+   "??_7CMainFrame@@6BFrameBase@@@": "00811a1c",
+   "??_7CMainFrame@@6B?$Listener@VRunService@RBX@@VHeartbeat@2@@RBX@@@": "00811a0c",
+   "__imp_??0MfcString@@QAE@XZ": "00803f04",
+   "??0WindowPos@@QAE@XZ": "006e4a80",
+   "??0DockingPaneManager@@QAE@XZ": "006e6b80",
+   "??0TabClientWnd@@QAE@XZ": "00703600",
+   "??0ThemeManager@@QAE@XZ": "0070dbb0",
+   "??0StatusBar@@QAE@XZ": "0070ea60",
+   "?g_lockC@@3_NA": "0096d139",
+   "?g_lockB@@3_NA": "00976cad",
+   "?g_lockA@@3_NA": "0096cc49",
+   "?getAppPath@@YA?AUStdString@@_N0@Z": "005a7ac0",
+   "__imp_?size@StdString@@QBEIXZ": "008023f4",
+   "__imp_?c_str@StdString@@QBEPBDXZ": "00802464",
+   "__imp_?Format@MfcString@@QAAXPBDZZ": "00803edc",
+   "?heartbeatNotifier@@3V?$Notifier@VRunService@RBX@@VHeartbeat@2@@RBX@@A": "00976fa0",
+   "collide:?addListener@?$Notifier@VRunService@RBX@@VHeartbeat@2@@RBX@@QBEXPAV?$Listener@VRunService@RBX@@VHeartbeat@2@@2@@Z": "004218a0",
+   "?addListener@?$Notifier@VRunService@RBX@@VHeartbeat@2@@RBX@@QBEXPAV?$Listener@VRunService@RBX@@VHeartbeat@2@@2@@Z": "004218a0",
+   "?XTPImageManager@@YAPAVCCmdTargetLike@@XZ": "006c0e80",
+   "?SetImageManager@DockingPaneManager@@QAEXPAVCCmdTargetLike@@@Z": "006e4f50",
+   "__imp_??1StdString@@QAE@XZ": "00802468"
+  }
+ },
+ "0045f7b0": {
+  "symbol": "?setDataModel@CRobloxWnd@@QAEXPAX@Z",
+  "status": "renamed",
+  "analog": "?setDocument@CRobloxWnd@@QAEXPAVNativeDocument@RBX@@@Z",
+  "renamed": {
+   "??0Lock@DataModel@RBX@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z": "func_00411b40",
+   "?reset@?$shared_ptr@VItem@Stats@RBX@@@boost@@QAEXXZ": "?reset@?$shared_ptr@VInstance@RBX@@@boost@@QAEXXZ",
+   "??$find@VControllerService@RBX@@@DataModel@RBX@@QBEPAVControllerService@1@XZ": "func_0045dce0",
+   "?reset@?$shared_ptr@VRunService@RBX@@@boost@@QAEXXZ": "?reset@?$shared_ptr@VInstance@RBX@@@boost@@QAEXXZ",
+   "??1Lock@DataModel@RBX@@QAE@XZ": "func_005773c0",
+   "?getDataModel@NativeDocument@RBX@@QAE?AV?$shared_ptr@VDataModel@RBX@@@boost@@XZ": "?getDataModel@CWorkspace@@QAE?AV?$shared_ptr@VDataModel@RBX@@@boost@@XZ",
+   "?reset@?$shared_ptr@VDataModel@RBX@@@boost@@QAEXXZ": "?reset@?$shared_ptr@VInstance@RBX@@@boost@@QAEXXZ",
+   "??0DxUserInput@@QAE@PAVCWnd@@PAVDataModel@RBX@@@Z": "func_004690f0",
+   "??$create@VRunService@RBX@@@DataModel@RBX@@QBEPAVRunService@1@XZ": "func_004530f0",
+   "??$shared_from@VRunService@RBX@@@RBX@@YA?AV?$shared_ptr@VRunService@RBX@@@boost@@PAVRunService@0@@Z": "func_00618a40",
+   "?singleton@GameSettings@RBX@@SAAAV12@XZ": "func_00412d50",
+   "?apply@GameSettings@RBX@@QAEX_N@Z": "func_004492d0",
+   "?setupOgre@CRobloxWnd@@QAEXXZ": "func_0045d850",
+   "?setupLegacy@CRobloxWnd@@QAEXXZ": "func_0045b3a0",
+   "?setupStatsGui@CRobloxWnd@@QAEXXZ": "func_0045c890",
+   "??$create@VControllerService@RBX@@@DataModel@RBX@@QBEPAVControllerService@1@XZ": "func_0045de20",
+   "??$create@VStatsService@Stats@RBX@@@DataModel@RBX@@QBEPAVStatsService@Stats@1@XZ": "func_00458610",
+   "?createRenderStatsItem@@YA?AV?$shared_ptr@VRenderStatsItem@CRobloxWnd@@@boost@@AAVRenderStats@@@Z": "func_0045f730",
+   "?createBoundChildItem@Item@Stats@RBX@@QAEPAV123@PAVProfiler@Profiling@3@@Z": "func_005ca240",
+   "?setDocument@CRobloxWnd@@QAEXPAVNativeDocument@RBX@@@Z": "?setDataModel@CRobloxWnd@@QAEXPAX@Z"
+  },
+  "refs": {
+   "collide:??0Lock@DataModel@RBX@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z": "00411b40",
+   "??0Lock@DataModel@RBX@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z": "00411b40",
+   "collide:?reset@?$shared_ptr@VItem@Stats@RBX@@@boost@@QAEXXZ": "00456e80",
+   "?reset@?$shared_ptr@VItem@Stats@RBX@@@boost@@QAEXXZ": "00456e80",
+   "??$find@VControllerService@RBX@@@DataModel@RBX@@QBEPAVControllerService@1@XZ": "0045dce0",
+   "collide:?reset@?$shared_ptr@VRunService@RBX@@@boost@@QAEXXZ": "00456e80",
+   "?reset@?$shared_ptr@VRunService@RBX@@@boost@@QAEXXZ": "00456e80",
+   "collide:??1Lock@DataModel@RBX@@QAE@XZ": "005773c0",
+   "??1Lock@DataModel@RBX@@QAE@XZ": "005773c0",
+   "?getDataModel@NativeDocument@RBX@@QAE?AV?$shared_ptr@VDataModel@RBX@@@boost@@XZ": "0046a940",
+   "collide:?reset@?$shared_ptr@VDataModel@RBX@@@boost@@QAEXXZ": "00456e80",
+   "?reset@?$shared_ptr@VDataModel@RBX@@@boost@@QAEXXZ": "00456e80",
+   "??0DxUserInput@@QAE@PAVCWnd@@PAVDataModel@RBX@@@Z": "004690f0",
+   "??$create@VRunService@RBX@@@DataModel@RBX@@QBEPAVRunService@1@XZ": "004530f0",
+   "collide:??$shared_from@VRunService@RBX@@@RBX@@YA?AV?$shared_ptr@VRunService@RBX@@@boost@@PAVRunService@0@@Z": "00618a40",
+   "??$shared_from@VRunService@RBX@@@RBX@@YA?AV?$shared_ptr@VRunService@RBX@@@boost@@PAVRunService@0@@Z": "00618a40",
+   "?singleton@GameSettings@RBX@@SAAAV12@XZ": "00412d50",
+   "?apply@GameSettings@RBX@@QAEX_N@Z": "004492d0",
+   "?setupOgre@CRobloxWnd@@QAEXXZ": "0045d850",
+   "?setupLegacy@CRobloxWnd@@QAEXXZ": "0045b3a0",
+   "?setupStatsGui@CRobloxWnd@@QAEXXZ": "0045c890",
+   "??$create@VControllerService@RBX@@@DataModel@RBX@@QBEPAVControllerService@1@XZ": "0045de20",
+   "??$create@VStatsService@Stats@RBX@@@DataModel@RBX@@QBEPAVStatsService@Stats@1@XZ": "00458610",
+   "?createRenderStatsItem@@YA?AV?$shared_ptr@VRenderStatsItem@CRobloxWnd@@@boost@@AAVRenderStats@@@Z": "0045f730",
+   "?createBoundChildItem@Item@Stats@RBX@@QAEPAV123@PAVProfiler@Profiling@3@@Z": "005ca240"
+  }
+ },
+ "0048d630": {
+  "symbol": "func_0048d630",
+  "status": "renamed",
+  "analog": "?applyAppearance@RBX@@YAXV?$shared_ptr@VModelInstance@RBX@@@boost@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@3@@Z",
+  "renamed": {
+   "?setAppearanceParent@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@0@Z": "?setAppearanceParent@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@0@Z",
+   "??$bind@XV?$shared_ptr@VInstance@RBX@@@boost@@V12@V?$shared_ptr@VModelInstance@RBX@@@2@V?$arg@$00@2@@boost@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@0@P6AXV?$shared_ptr@VInstance@RBX@@@0@0@ZV?$shared_ptr@VModelInstance@RBX@@@0@V?$arg@$00@0@@Z": "func_0048cc00",
+   "??$for_each@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@boost@@@std@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@boost@@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@0@0V123@@Z": "func_0048d0f0",
+   "??1?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VModelInstance@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?applyAppearance@RBX@@YAXV?$shared_ptr@VModelInstance@RBX@@@boost@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@3@@Z": "func_0048d630"
+  },
+  "refs": {
+   "?setAppearanceParent@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@0@Z": "0048a690",
+   "??$bind@XV?$shared_ptr@VInstance@RBX@@@boost@@V12@V?$shared_ptr@VModelInstance@RBX@@@2@V?$arg@$00@2@@boost@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@0@P6AXV?$shared_ptr@VInstance@RBX@@@0@0@ZV?$shared_ptr@VModelInstance@RBX@@@0@V?$arg@$00@0@@Z": "0048cc00",
+   "collide:??$for_each@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@boost@@@std@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@boost@@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@0@0V123@@Z": "0048d0f0",
+   "??$for_each@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@boost@@@std@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$arg@$00@3@@_bi@2@@_bi@boost@@V?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@0@0V123@@Z": "0048d0f0"
+  }
+ },
+ "0049d770": {
+  "symbol": "?OnReceive@Players@Network@RBX@@QAE_NPAVRakPeerInterface@@PAUPacket@@@Z",
+  "status": "renamed",
+  "analog": "?OnReceive@Players@Network@RBX@@QAE_NPAVRakPeerInterface@@PAUPacket@@@Z",
+  "renamed": {
+   "??0BitStream@RakNet@@QAE@PAEI_N@Z": "func_004a5120",
+   "??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_004a6610",
+   "?add@AbuseReporter@Network@RBX@@QAEXAAUAbuseReport@23@ABV?$list@UChatMessage@Network@RBX@@V?$allocator@UChatMessage@Network@RBX@@@std@@@std@@@Z": "func_0049c710",
+   "??1?$shared_ptr@VStandardOut@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?lookup@Name@RBX@@SAABV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_00554180",
+   "?lookupByGuid@?$GuidItem@UInstance@RBX@@@RBX@@SA_NABUData@Guid@2@AAPAUInstance@2@@Z": "func_0049ba80",
+   "??$shared_from_dynamic_cast@VPlayer@Network@RBX@@UInstance@3@@RBX@@YA?AV?$shared_ptr@VPlayer@Network@RBX@@@boost@@PAV?$enable_shared_from_this@UInstance@RBX@@@2@@Z": "func_004c7530",
+   "??0ChatMessage@Network@RBX@@QAE@PBDV?$shared_ptr@VPlayer@Network@RBX@@@boost@@@Z": "func_00496c20",
+   "?addChatMessage@Players@Network@RBX@@AAEXABUChatMessage@23@@Z": "func_0049d630",
+   "??1ChatMessage@Network@RBX@@QAE@XZ": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$SharedPtr@VResource@Ogre@@@Ogre@@@std@@QAE@XZ",
+   "?OnReceive@Players@Network@RBX@@QAE_NPAVRakPeerInterface@@PAUPacket@@@Z": "?OnReceive@Players@Network@RBX@@QAE_NPAVRakPeerInterface@@PAUPacket@@@Z"
+  },
+  "refs": {
+   "collide:??0BitStream@RakNet@@QAE@PAEI_N@Z": "004a5120",
+   "??0BitStream@RakNet@@QAE@PAEI_N@Z": "004a5120",
+   "collide:??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "004a6610",
+   "??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "004a6610",
+   "?add@AbuseReporter@Network@RBX@@QAEXAAUAbuseReport@23@ABV?$list@UChatMessage@Network@RBX@@V?$allocator@UChatMessage@Network@RBX@@@std@@@std@@@Z": "0049c710",
+   "collide:??1?$shared_ptr@VStandardOut@RBX@@@boost@@QAE@XZ": "00600660",
+   "??1?$shared_ptr@VStandardOut@RBX@@@boost@@QAE@XZ": "00600660",
+   "collide:?lookup@Name@RBX@@SAABV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "00554180",
+   "?lookup@Name@RBX@@SAABV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "00554180",
+   "?lookupByGuid@?$GuidItem@UInstance@RBX@@@RBX@@SA_NABUData@Guid@2@AAPAUInstance@2@@Z": "0049ba80",
+   "??$shared_from_dynamic_cast@VPlayer@Network@RBX@@UInstance@3@@RBX@@YA?AV?$shared_ptr@VPlayer@Network@RBX@@@boost@@PAV?$enable_shared_from_this@UInstance@RBX@@@2@@Z": "004c7530",
+   "collide:??0ChatMessage@Network@RBX@@QAE@PBDV?$shared_ptr@VPlayer@Network@RBX@@@boost@@@Z": "00496c20",
+   "??0ChatMessage@Network@RBX@@QAE@PBDV?$shared_ptr@VPlayer@Network@RBX@@@boost@@@Z": "00496c20",
+   "?addChatMessage@Players@Network@RBX@@AAEXABUChatMessage@23@@Z": "0049d630",
+   "collide:??1ChatMessage@Network@RBX@@QAE@XZ": "004963c0",
+   "??1ChatMessage@Network@RBX@@QAE@XZ": "004963c0"
+  }
+ },
+ "004b9bd0": {
+  "symbol": "??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z",
+  "status": "renamed",
+  "analog": "??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z",
+  "renamed": {
+   "??0?$DescribedNonCreatable@UReplicator@Network@RBX@@UIdSerializer@23@@Network@RBX@@QAE@XZ": "func_004b9ad0",
+   "??_7Replicator@Network@RBX@@6B?$GuidItem@UInstance@RBX@@@2@@": "??_7Replicator@Network@RBX@@6B?$GuidItem@VInstance@RBX@@@2@@",
+   "??_7Replicator@Network@RBX@@6B?$AbstractFactoryProduct@UInstance@RBX@@@2@@": "??_7Replicator@Network@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@2@@",
+   "??_7Replicator@Network@RBX@@6BDescribedBase@Reflection@2@@": "??_7Replicator@Network@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@2@@",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UChildAdded@2@@2@@": "??_7Replicator@Network@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@2@@",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UChildRemoved@2@@2@@": "??_7Replicator@Network@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@2@@",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UDescendentAdded@2@@2@@": "??_7Replicator@Network@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@2@@",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UDescendentRemoving@2@@2@@": "??_7Replicator@Network@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@2@@",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UAncestorChanged@2@@2@@": "??_7Replicator@Network@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@2@@",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UPropertyChanged@2@@2@@": "??_7Replicator@Network@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@2@@",
+   "??0?$_Tree@V?$_Tmap_traits@PBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@U?$less@PBUPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@QAE@ABU?$less@PBUPropertyDescriptor@Reflection@RBX@@@1@ABV?$allocator@U?$pair@QBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@@std@@@1@@Z": "??0?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@VValue@23@U?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@VValue@23@@std@@@6@$0A@@std@@@std@@QAE@ABU?$less@PBVPropertyDescriptor@Reflection@RBX@@@1@ABV?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@VValue@23@@std@@@1@@Z",
+   "??0SharedStringDictionary@Network@RBX@@QAE@XZ": "func_004b1620",
+   "??0?$_Tree@V?$_Tset_traits@PAUInstance@RBX@@U?$less@PAUInstance@RBX@@@std@@V?$allocator@PAUInstance@RBX@@@4@$0A@@std@@@std@@QAE@ABU?$less@PAUInstance@RBX@@@1@ABV?$allocator@PAUInstance@RBX@@@1@@Z": "??0?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V?$allocator@U?$pair@$$CBVContentId@RBX@@UCachedContent@ContentProvider@2@@std@@@6@$0A@@std@@@std@@QAE@ABU?$less@VContentId@RBX@@@1@ABV?$allocator@U?$pair@$$CBVContentId@RBX@@UCachedContent@ContentProvider@2@@std@@@1@@Z",
+   "??0?$list@V?$shared_ptr@UItem@Replicator@Network@RBX@@@boost@@V?$allocator@V?$shared_ptr@UItem@Replicator@Network@RBX@@@boost@@@std@@@std@@QAE@XZ": "func_004aefe0",
+   "??0?$_Tree@V?$_Tset_traits@PBUInstance@RBX@@U?$less@PBUInstance@RBX@@@std@@V?$allocator@PBUInstance@RBX@@@4@$0A@@std@@@std@@QAE@ABU?$less@PBUInstance@RBX@@@1@ABV?$allocator@PBUInstance@RBX@@@1@@Z": "func_0064b2a0",
+   "??0?$_Tree@V?$_Tmap_traits@PBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@U?$less@PBUName@RBX@@@std@@V?$allocator@U?$pair@QBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@@std@@@6@$0A@@std@@@std@@QAE@ABU?$less@PBUName@RBX@@@1@ABV?$allocator@U?$pair@QBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@@std@@@1@@Z": "??0?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@VValue@23@U?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@VValue@23@@std@@@6@$0A@@std@@@std@@QAE@ABU?$less@PBVPropertyDescriptor@Reflection@RBX@@@1@ABV?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@VValue@23@@std@@@1@@Z",
+   "??0ThreadProfiler@Profiling@RBX@@QAE@PBD@Z": "func_005c43d0",
+   "?singleton@NetworkSettings@Network@RBX@@SAAAU123@XZ": "func_0049e890",
+   "??0PhysicsSender@Network@RBX@@QAE@PAUReplicator@12@@Z": "??0RoundRobinPhysicsSender@Network@RBX@@QAE@PAVReplicator@12@@Z",
+   "??0RoundRobinPhysicsSender@Network@RBX@@QAE@PAUReplicator@12@@Z": "func_004ccb10",
+   "??0InterpolatingPhysicsReceiver@Network@RBX@@QAE@PAUReplicator@12@@Z": "func_004b5e80",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_0055af90",
+   "??1?$_Tree@V?$_Tmap_traits@PBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@U?$less@PBUPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@QAE@XZ": "??1?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@HU?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@H@std@@@5@$0A@@std@@@std@@QAE@XZ",
+   "??1?$_Tree@V?$_Tset_traits@PAUInstance@RBX@@U?$less@PAUInstance@RBX@@@std@@V?$allocator@PAUInstance@RBX@@@4@$0A@@std@@@std@@QAE@XZ": "??1?$_Tree@V?$_Tmap_traits@VContentId@RBX@@UCachedContent@ContentProvider@2@U?$less@VContentId@RBX@@@std@@V?$allocator@U?$pair@$$CBVContentId@RBX@@UCachedContent@ContentProvider@2@@std@@@6@$0A@@std@@@std@@QAE@XZ",
+   "??1?$_Tree@V?$_Tmap_traits@PBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@U?$less@PBUName@RBX@@@std@@V?$allocator@U?$pair@QBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@@std@@@6@$0A@@std@@@std@@QAE@XZ": "??1?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@HU?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@H@std@@@5@$0A@@std@@@std@@QAE@XZ",
+   "??1?$DescribedNonCreatable@UReplicator@Network@RBX@@UIdSerializer@23@@Network@RBX@@UAE@XZ": "func_004b96a0",
+   "??1?$scoped_ptr@UPhysicsSender@Network@RBX@@@boost@@QAE@XZ": "??1any@boost@@QAE@XZ",
+   "??1?$scoped_ptr@UPhysicsReceiver@Network@RBX@@@boost@@QAE@XZ": "??1any@boost@@QAE@XZ",
+   "??1?$shared_ptr@UReplicatorStatsItem@Replicator@Network@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$map@PBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@U?$less@PBUPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@@std@@@7@@std@@QAE@XZ": "func_004b3750",
+   "??1SharedStringDictionary@Network@RBX@@QAE@XZ": "func_004b15e0",
+   "??1?$set@PAUInstance@RBX@@U?$less@PAUInstance@RBX@@@std@@V?$allocator@PAUInstance@RBX@@@4@@std@@QAE@XZ": "func_004b1690",
+   "??1?$vector@Uconnection@signals@boost@@V?$allocator@Uconnection@signals@boost@@@std@@@std@@QAE@XZ": "??1zlib_base@detail@iostreams@boost@@IAE@XZ",
+   "??1?$list@V?$shared_ptr@UItem@Replicator@Network@RBX@@@boost@@V?$allocator@V?$shared_ptr@UItem@Replicator@Network@RBX@@@boost@@@std@@@std@@QAE@XZ": "??1?$vector@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@PAVPropertyDescriptor@Reflection@RBX@@@std@@@std@@QAE@XZ",
+   "??1?$set@PBUInstance@RBX@@U?$less@PBUInstance@RBX@@@std@@V?$allocator@PBUInstance@RBX@@@4@@std@@QAE@XZ": "func_004b0a80",
+   "??1?$queue@V?$shared_ptr@UMarker@Network@RBX@@@boost@@V?$deque@V?$shared_ptr@UMarker@Network@RBX@@@boost@@V?$allocator@V?$shared_ptr@UMarker@Network@RBX@@@boost@@@std@@@std@@@std@@QAE@XZ": "func_0064b320",
+   "??1?$map@PBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@U?$less@PBUName@RBX@@@std@@V?$allocator@U?$pair@QBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@@std@@@6@@std@@QAE@XZ": "func_004b0f20",
+   "??3@YAXPAX@Z": "func_004b3750",
+   "??1?$scoped_ptr@UCodeProfiler@Profiling@RBX@@@boost@@QAE@XZ": "??3@YAXPAX@Z",
+   "??1?$scoped_ptr@UThreadProfiler@Profiling@RBX@@@boost@@QAE@XZ": "??3@YAXPAX@Z",
+   "??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z": "??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z"
+  },
+  "refs": {
+   "??0?$DescribedNonCreatable@UReplicator@Network@RBX@@UIdSerializer@23@@Network@RBX@@QAE@XZ": "004b9ad0",
+   "??_7Replicator@Network@RBX@@6B?$GuidItem@UInstance@RBX@@@2@@": "008254fc",
+   "??_7Replicator@Network@RBX@@6B?$AbstractFactoryProduct@UInstance@RBX@@@2@@": "008254f0",
+   "??_7Replicator@Network@RBX@@6BDescribedBase@Reflection@2@@": "008254e8",
+   "??_7Replicator@Network@RBX@@6BDebugable@2@@": "008254e0",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UChildAdded@2@@2@@": "008254d0",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UChildRemoved@2@@2@@": "008254c0",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UDescendentAdded@2@@2@@": "008254b0",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UDescendentRemoving@2@@2@@": "008254a0",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UAncestorChanged@2@@2@@": "00825490",
+   "??_7Replicator@Network@RBX@@6B?$Notifier@UInstance@RBX@@UPropertyChanged@2@@2@@": "00825480",
+   "??_7Replicator@Network@RBX@@6B@": "00825450",
+   "??0?$_Tree@V?$_Tmap_traits@PBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@U?$less@PBUPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@QAE@ABU?$less@PBUPropertyDescriptor@Reflection@RBX@@@1@ABV?$allocator@U?$pair@QBUPropertyDescriptor@Reflection@RBX@@V?$shared_ptr@USharedStringDictionary@Network@RBX@@@boost@@@std@@@1@@Z": "00589190",
+   "collide:??0SharedStringDictionary@Network@RBX@@QAE@XZ": "004b1620",
+   "??0SharedStringDictionary@Network@RBX@@QAE@XZ": "004b1620",
+   "??0?$_Tree@V?$_Tset_traits@PAUInstance@RBX@@U?$less@PAUInstance@RBX@@@std@@V?$allocator@PAUInstance@RBX@@@4@$0A@@std@@@std@@QAE@ABU?$less@PAUInstance@RBX@@@1@ABV?$allocator@PAUInstance@RBX@@@1@@Z": "004b0b90",
+   "??0?$list@V?$shared_ptr@UItem@Replicator@Network@RBX@@@boost@@V?$allocator@V?$shared_ptr@UItem@Replicator@Network@RBX@@@boost@@@std@@@std@@QAE@XZ": "004aefe0",
+   "??0?$_Tree@V?$_Tset_traits@PBUInstance@RBX@@U?$less@PBUInstance@RBX@@@std@@V?$allocator@PBUInstance@RBX@@@4@$0A@@std@@@std@@QAE@ABU?$less@PBUInstance@RBX@@@1@ABV?$allocator@PBUInstance@RBX@@@1@@Z": "0064b2a0",
+   "??0?$_Tree@V?$_Tmap_traits@PBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@U?$less@PBUName@RBX@@@std@@V?$allocator@U?$pair@QBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@@std@@@6@$0A@@std@@@std@@QAE@ABU?$less@PBUName@RBX@@@1@ABV?$allocator@U?$pair@QBUName@RBX@@V?$shared_ptr@UInstance@RBX@@@boost@@@std@@@1@@Z": "00589190",
+   "??0ThreadProfiler@Profiling@RBX@@QAE@PBD@Z": "005c43d0",
+   "?singleton@NetworkSettings@Network@RBX@@SAAAU123@XZ": "0049e890",
+   "??0PhysicsSender@Network@RBX@@QAE@PAUReplicator@12@@Z": "004c99c0",
+   "??0RoundRobinPhysicsSender@Network@RBX@@QAE@PAUReplicator@12@@Z": "004ccb10",
+   "??0InterpolatingPhysicsReceiver@Network@RBX@@QAE@PAUReplicator@12@@Z": "004b5e80",
+   "??_7DirectPhysicsReceiver@Network@RBX@@6B@": "008247d0",
+   "collide:?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90",
+   "split:func_004b1620@12ed3": "004b1570"
+  }
+ },
+ "00509db0": {
+  "symbol": "?common@Log@G3D@@SAPAV12@XZ",
+  "status": "renamed",
+  "analog": "?common@Log@G3D@@SAPAV12@XZ",
+  "renamed": {
+   "??0Log@G3D@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "func_00509cc0",
+   "?common@Log@G3D@@SAPAV12@XZ": "?common@Log@G3D@@SAPAV12@XZ"
+  },
+  "refs": {
+   "collide:??0Log@G3D@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "00509cc0",
+   "??0Log@G3D@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "00509cc0"
+  }
+ },
+ "00558370": {
+  "symbol": "?signalDescendentRemoving@Instance@RBX@@SAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV12@1@Z",
+  "status": "renamed",
+  "analog": "?signalDescendentRemoving@Instance@RBX@@CAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV12@1@Z",
+  "renamed": {
+   "?read@?$CopyOnWrite@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@RBX@@QBE?AV?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@boost@@XZ": "?get_data@slot_base@detail@signals@boost@@QBE?AV?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@4@XZ",
+   "?signalDescendentRemoving@Instance@RBX@@CAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV12@1@Z": "?signalDescendentRemoving@Instance@RBX@@SAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV12@1@Z"
+  },
+  "refs": {
+   "collide:?read@?$CopyOnWrite@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@RBX@@QBE?AV?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@boost@@XZ": "004915b0",
+   "?read@?$CopyOnWrite@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@RBX@@QBE?AV?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@boost@@XZ": "004915b0",
+   "?signalDescendentRemoving@Instance@RBX@@CAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV12@1@Z": "00558370"
+  }
+ },
+ "0055c3c0": {
+  "symbol": "func_0055c3c0",
+  "status": "renamed",
+  "analog": "??0invalid_argument@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z",
+  "renamed": {
+   "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z": "func_00404f30",
+   "??_7invalid_argument@std@@6B@": "??_7bad_day_of_month@gregorian@boost@@6B@",
+   "??0invalid_argument@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z": "func_0055c3c0"
+  },
+  "refs": {
+   "collide:??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z": "00404f30",
+   "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z": "00404f30",
+   "??_7invalid_argument@std@@6B@": "0082da78"
+  }
+ },
+ "00568f80": {
+  "symbol": "func_00568f80",
+  "status": "renamed",
+  "analog": "??0GlobalSettings@RBX@@QAE@XZ",
+  "renamed": {
+   "??0?$DescribedNonCreatable@VGlobalSettings@RBX@@VServiceProvider@2@$1?sGlobalSettings@2@3QBDB@RBX@@IAE@XZ": "func_00568ed0",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentAdded@2@@1@@": "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentRemoving@2@@1@@": "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_0055af90",
+   "??1?$DescribedNonCreatable@VGlobalSettings@RBX@@VServiceProvider@2@$1?sGlobalSettings@2@3QBDB@RBX@@UAE@XZ": "func_00568d60",
+   "??0GlobalSettings@RBX@@QAE@XZ": "func_00568f80"
+  },
+  "refs": {
+   "??0?$DescribedNonCreatable@VGlobalSettings@RBX@@VServiceProvider@2@$1?sGlobalSettings@2@3QBDB@RBX@@IAE@XZ": "00568ed0",
+   "??_7GlobalSettings@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@": "0082f49c",
+   "??_7GlobalSettings@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@": "0082f490",
+   "??_7GlobalSettings@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@": "0082f488",
+   "??_7GlobalSettings@RBX@@6BDebugable@1@@": "0082f480",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@": "0082f470",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@": "0082f460",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentAdded@2@@1@@": "0082f450",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentRemoving@2@@1@@": "0082f440",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@": "0082f430",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@": "0082f420",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VServiceProvider@RBX@@VClosing@2@@1@@": "0082f410",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VServiceProvider@RBX@@UServiceAdded@2@@1@@": "0082f400",
+   "??_7GlobalSettings@RBX@@6B?$Notifier@VServiceProvider@RBX@@UServiceRemoving@2@@1@@": "0082f3f0",
+   "collide:?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90"
+  }
+ },
+ "00572e40": {
+  "symbol": "func_00572e40",
+  "status": "renamed",
+  "analog": "?createChild@ServiceProvider@RBX@@MAE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z",
+  "renamed": {
+   "?findServiceByClassName@ServiceProvider@RBX@@ABE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z",
+   "?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "func_00420190",
+   "??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?createChild@ServiceProvider@RBX@@MAE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "func_00572e40"
+  },
+  "refs": {
+   "?findServiceByClassName@ServiceProvider@RBX@@ABE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "00572a90",
+   "collide:?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "00420190",
+   "?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "00420190"
+  }
+ },
+ "00582a70": {
+  "symbol": "?doIt@SnapSelectionVerb@RBX@@UAEXPAVIDataState@2@@Z",
+  "status": "renamed",
+  "analog": "?doIt@WeldRecovery@RBX@@UAEXPAVIDataState@2@@Z",
+  "renamed": {
+   "?ensureSelection@DuplicateOwner@RBX@@QAEPAVDuplicateSelectionView@2@XZ": "??$create@VSelection@RBX@@@ServiceProvider@RBX@@QBEPAVSelection@1@XZ",
+   "?get@DuplicateSelectionClient@RBX@@QAEPAVDuplicateSelectionView@2@_N@Z": "?createService@?$ServiceClient@VSelection@RBX@@@RBX@@ABEPAVSelection@2@_N@Z",
+   "?weldInstance@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@@Z": "?snapInstance@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@@Z",
+   "?recorder@DuplicateOwner@RBX@@QAEPAVDuplicateRecorder@2@XZ": "??$create@VSoundService@Soundscape@RBX@@@ServiceProvider@RBX@@QBEPAVSoundService@Soundscape@1@XZ",
+   "?mark@DuplicateRecorder@RBX@@QAEXH@Z": "?playSound@SoundService@Soundscape@RBX@@QAEXW4SoundType@3@@Z",
+   "?markInsertAction@RBX@@YAXPBDPAVDuplicateOwner@1@@Z": "?recordCameraHistory@RBX@@YAXPBDPBVInstance@1@@Z",
+   "?doIt@WeldRecovery@RBX@@UAEXPAVIDataState@2@@Z": "?doIt@SnapSelectionVerb@RBX@@UAEXPAVIDataState@2@@Z"
+  },
+  "refs": {
+   "?ensureSelection@DuplicateOwner@RBX@@QAEPAVDuplicateSelectionView@2@XZ": "004153b0",
+   "?get@DuplicateSelectionClient@RBX@@QAEPAVDuplicateSelectionView@2@_N@Z": "00581cc0",
+   "collide:?weldInstance@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@@Z": "0057e530",
+   "?weldInstance@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@@Z": "0057e530",
+   "?recorder@DuplicateOwner@RBX@@QAEPAVDuplicateRecorder@2@XZ": "004531e0",
+   "?mark@DuplicateRecorder@RBX@@QAEXH@Z": "005bd820",
+   "?markInsertAction@RBX@@YAXPBDPAVDuplicateOwner@1@@Z": "0058c5c0"
+  }
+ },
+ "00593250": {
+  "symbol": "?loadInstances@SerializerV2@@QAEXPAVXmlElement@@AAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Z",
+  "status": "renamed",
+  "analog": "?loadInstances@SerializerV2@@QAEXPAVXmlElement@@AAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Z",
+  "renamed": {
+   "?findAttribute@XmlElement@@QBEPBVXmlAttribute@@ABVName@RBX@@@Z": "?findAttribute@XmlElement@@QAEPAVXmlAttribute@@ABVName@RBX@@@Z",
+   "?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "func_00420190",
+   "??1?$shared_ptr@VStandardOut@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?loadInstances@SerializerV2@@QAEXPAVXmlElement@@AAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Z": "?loadInstances@SerializerV2@@QAEXPAVXmlElement@@AAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Z"
+  },
+  "refs": {
+   "?tag_roblox@@3ABVName@RBX@@B": "00975374",
+   "?tag_version@@3ABVName@RBX@@B": "00975360",
+   "?tag_Item@@3ABVName@RBX@@B": "0097535c",
+   "?tag_class@@3ABVName@RBX@@B": "00975378",
+   "collide:?findAttribute@XmlElement@@QBEPBVXmlAttribute@@ABVName@RBX@@@Z": "0057c2b0",
+   "?findAttribute@XmlElement@@QBEPBVXmlAttribute@@ABVName@RBX@@@Z": "0057c2b0",
+   "collide:?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "00420190",
+   "?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z": "00420190",
+   "collide:??1?$shared_ptr@VStandardOut@RBX@@@boost@@QAE@XZ": "00600660",
+   "??1?$shared_ptr@VStandardOut@RBX@@@boost@@QAE@XZ": "00600660"
+  }
+ },
+ "005a36e0": {
+  "symbol": "func_005a36e0",
+  "status": "renamed",
+  "analog": "?start@Workspace@RBX@@QAEXXZ",
+  "renamed": {
+   "?alwaysMode@Camera@RBX@@QAEXXZ": "func_005cc000",
+   "??0?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "func_004293d0",
+   "??$shared_from@VScript@RBX@@@RBX@@YA?AV?$shared_ptr@VScript@RBX@@@boost@@PAVScript@0@@Z": "func_00618a40",
+   "?push_back@?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAEXABV?$shared_ptr@VScript@RBX@@@boost@@@Z": "?push_back@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXABV?$shared_ptr@VInstance@RBX@@@boost@@@Z",
+   "?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@QAEXXZ": "?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPartInstance@RBX@@@std@@V?$allocator@PAVPartInstance@RBX@@@4@$0A@@std@@@std@@QAEXXZ",
+   "?_Erase@?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@2@@Z": "func_00669050",
+   "?get@?$shared_ptr@VScript@RBX@@@boost@@QBEPAVScript@RBX@@XZ": "func_0071f210",
+   "??$for_each@V?$_Vector_iterator@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@V?$bind_t@XV?$mf1@XVScriptContext@RBX@@PAVScript@2@@_mfi@boost@@V?$list2@V?$value@PAVScriptContext@RBX@@@_bi@boost@@V?$bind_t@PAVScript@RBX@@V?$cmf0@PAVScript@RBX@@V?$shared_ptr@VScript@RBX@@@boost@@@_mfi@boost@@V?$list1@V?$arg@$00@boost@@@_bi@5@@23@@_bi@3@@_bi@boost@@@std@@YA?AV?$bind_t@XV?$mf1@XVScriptContext@RBX@@PAVScript@2@@_mfi@boost@@V?$list2@V?$value@PAVScriptContext@RBX@@@_bi@boost@@V?$bind_t@PAVScript@RBX@@V?$cmf0@PAVScript@RBX@@V?$shared_ptr@VScript@RBX@@@boost@@@_mfi@boost@@V?$list1@V?$arg@$00@boost@@@_bi@5@@23@@_bi@3@@_bi@boost@@V?$_Vector_iterator@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@0@0V123@@Z": "func_005a2800",
+   "??1?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "??1?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAE@XZ",
+   "?start@Workspace@RBX@@QAEXXZ": "func_005a36e0"
+  },
+  "refs": {
+   "collide:?alwaysMode@Camera@RBX@@QAEXXZ": "005cc000",
+   "?alwaysMode@Camera@RBX@@QAEXXZ": "005cc000",
+   "collide:??0?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "004293d0",
+   "??0?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "004293d0",
+   "collide:??$shared_from@VScript@RBX@@@RBX@@YA?AV?$shared_ptr@VScript@RBX@@@boost@@PAVScript@0@@Z": "00618a40",
+   "??$shared_from@VScript@RBX@@@RBX@@YA?AV?$shared_ptr@VScript@RBX@@@boost@@PAVScript@0@@Z": "00618a40",
+   "collide:?push_back@?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAEXABV?$shared_ptr@VScript@RBX@@@boost@@@Z": "00420110",
+   "?push_back@?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAEXABV?$shared_ptr@VScript@RBX@@@boost@@@Z": "00420110",
+   "collide:?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@QAEXXZ": "005e9340",
+   "?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@QAEXXZ": "005e9340",
+   "?_Erase@?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@2@@Z": "00669050",
+   "collide:?get@?$shared_ptr@VScript@RBX@@@boost@@QBEPAVScript@RBX@@XZ": "0071f210",
+   "?get@?$shared_ptr@VScript@RBX@@@boost@@QBEPAVScript@RBX@@XZ": "0071f210",
+   "collide:??$for_each@V?$_Vector_iterator@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@V?$bind_t@XV?$mf1@XVScriptContext@RBX@@PAVScript@2@@_mfi@boost@@V?$list2@V?$value@PAVScriptContext@RBX@@@_bi@boost@@V?$bind_t@PAVScript@RBX@@V?$cmf0@PAVScript@RBX@@V?$shared_ptr@VScript@RBX@@@boost@@@_mfi@boost@@V?$list1@V?$arg@$00@boost@@@_bi@5@@23@@_bi@3@@_bi@boost@@@std@@YA?AV?$bind_t@XV?$mf1@XVScriptContext@RBX@@PAVScript@2@@_mfi@boost@@V?$list2@V?$value@PAVScriptContext@RBX@@@_bi@boost@@V?$bind_t@PAVScript@RBX@@V?$cmf0@PAVScript@RBX@@V?$shared_ptr@VScript@RBX@@@boost@@@_mfi@boost@@V?$list1@V?$arg@$00@boost@@@_bi@5@@23@@_bi@3@@_bi@boost@@V?$_Vector_iterator@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@0@0V123@@Z": "005a2800",
+   "??$for_each@V?$_Vector_iterator@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@V?$bind_t@XV?$mf1@XVScriptContext@RBX@@PAVScript@2@@_mfi@boost@@V?$list2@V?$value@PAVScriptContext@RBX@@@_bi@boost@@V?$bind_t@PAVScript@RBX@@V?$cmf0@PAVScript@RBX@@V?$shared_ptr@VScript@RBX@@@boost@@@_mfi@boost@@V?$list1@V?$arg@$00@boost@@@_bi@5@@23@@_bi@3@@_bi@boost@@@std@@YA?AV?$bind_t@XV?$mf1@XVScriptContext@RBX@@PAVScript@2@@_mfi@boost@@V?$list2@V?$value@PAVScriptContext@RBX@@@_bi@boost@@V?$bind_t@PAVScript@RBX@@V?$cmf0@PAVScript@RBX@@V?$shared_ptr@VScript@RBX@@@boost@@@_mfi@boost@@V?$list1@V?$arg@$00@boost@@@_bi@5@@23@@_bi@3@@_bi@boost@@V?$_Vector_iterator@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@0@0V123@@Z": "005a2800",
+   "collide:??1?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "005a2fe0",
+   "??1?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "005a2fe0"
+  }
+ },
+ "005ae490": {
+  "symbol": "func_005ae490",
+  "status": "renamed",
+  "analog": "??0ScriptContext@RBX@@QAE@XZ",
+  "renamed": {
+   "??0?$DescribedCreatable@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@3PBDB@RBX@@IAE@XZ": "func_005ad930",
+   "??_7ScriptContext@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3PBDBVDescribedBase@Reflection@2@@Reflection@1@@": "??_7ScriptContext@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentAdded@2@@1@@": "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentRemoving@2@@1@@": "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@",
+   "??0?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@QAE@ABU?$less@PAVScript@RBX@@@1@ABV?$allocator@PAVScript@RBX@@@1@@Z": "func_0064b2a0",
+   "??0condition_impl@detail@boost@@QAE@XZ": "??0condition@boost@@QAE@XZ",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_0055af90",
+   "??1condition_impl@detail@boost@@QAE@XZ": "??1condition@boost@@QAE@XZ",
+   "??1?$DescribedCreatable@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@3PBDB@RBX@@UAE@XZ": "func_005aa650",
+   "??1ThreadRef@Lua@RBX@@QAE@XZ": "func_00594380",
+   "??1?$set@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@@std@@QAE@XZ": "func_0064b320",
+   "??1?$vector@V?$shared_ptr@VScript@RBX@@@boost@@V?$allocator@V?$shared_ptr@VScript@RBX@@@boost@@@std@@@std@@QAE@XZ": "??1zlib_base@detail@iostreams@boost@@IAE@XZ",
+   "??1?$shared_ptr@VRunService@RBX@@@boost@@QAE@XZ": "??1?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAE@XZ",
+   "??1?$scoped_ptr@VYieldingThreads@Lua@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VItem@Stats@RBX@@@boost@@QAE@XZ": "??1?$scoped_ptr@VYieldingThreads@Lua@RBX@@@boost@@QAE@XZ",
+   "??1?$scoped_ptr@Vthread@boost@@@boost@@QAE@XZ": "func_00600660",
+   "??1mutex@boost@@QAE@XZ": "func_00554b70",
+   "??1condition@boost@@QAE@XZ": "func_00594cb0",
+   "??1?$scoped_ptr@VLuaAllocator@@@boost@@QAE@XZ": "func_00554320",
+   "??0ScriptContext@RBX@@QAE@XZ": "func_005ae490"
+  },
+  "refs": {
+   "??0?$DescribedCreatable@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@3PBDB@RBX@@IAE@XZ": "005ad930",
+   "??_7ScriptContext@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@": "008347fc",
+   "??_7ScriptContext@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@": "008347f0",
+   "??_7ScriptContext@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3PBDBVDescribedBase@Reflection@2@@Reflection@1@@": "008347e8",
+   "??_7ScriptContext@RBX@@6BDebugable@1@@": "008347e0",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@": "008347d0",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@": "008347c0",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentAdded@2@@1@@": "008347b0",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UDescendentRemoving@2@@1@@": "008347a0",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@": "00834790",
+   "??_7ScriptContext@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@": "00834780",
+   "??_7ScriptContext@RBX@@6B?$Listener@VRunService@RBX@@VRunTransition@2@@1@@": "00834774",
+   "??_7ScriptContext@RBX@@6B?$Listener@VRunService@RBX@@VHeartbeat@2@@1@@": "00834768",
+   "??_7ThreadRef@Lua@RBX@@6B@": "0080ebc8",
+   "??0?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@QAE@ABU?$less@PAVScript@RBX@@@1@ABV?$allocator@PAVScript@RBX@@@1@@Z": "0064b2a0",
+   "collide:??0condition_impl@detail@boost@@QAE@XZ": "005f1bd0",
+   "??0condition_impl@detail@boost@@QAE@XZ": "005f1bd0",
+   "collide:?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90"
+  }
+ },
+ "005d37d0": {
+  "symbol": "func_005d37d0",
+  "status": "renamed",
+  "analog": "?onServiceProvider@SpawnLocation@RBX@@QAEXPBVServiceProvider@2@0@Z",
+  "renamed": {
+   "?onEvent_spawnerTouched@SpawnLocation@RBX@@QAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z": "func_005d1ec0",
+   "??$?0V?$bind_t@XV?$mf1@XVSpawnLocation@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVSpawnLocation@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@@?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@boost@@QAE@ABV?$bind_t@XV?$mf1@XVSpawnLocation@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVSpawnLocation@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@1@@Z": "func_005d2a60",
+   "?event_Touched@PartInstance@RBX@@2V?$SignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@2@A": "?event_OutfitChanged@PartInstance@RBX@@2V?$SignalDesc@VPartInstance@RBX@@$$A6AXXZ@Reflection@2@A",
+   "?connect@?$SignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@RBX@@QAE?AVconnection@signals@boost@@PAVSignalSource@2@ABV?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@5@H@Z": "?connect@?$TSignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@QAE?AVconnection@signals@boost@@PAVSignalSource@23@ABV?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@6@H@Z",
+   "??1connection@signals@boost@@QAE@XZ": "func_00595370",
+   "??$create@VSpawnerService@RBX@@@ServiceProvider@RBX@@QBEPAVSpawnerService@1@XZ": "func_005d33a0",
+   "?_Buynode@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@2@PAU342@0ABQAVSpawnLocation@RBX@@@Z": "?_Buynode@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@std@@@2@PAU342@0ABQAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@Z",
+   "?_Incsize@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@IAEXI@Z": "?_Incsize@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@std@@@std@@IAEXI@Z",
+   "?disconnect@connection@signals@boost@@QBEXXZ": "func_00595230",
+   "??$find@VSpawnerService@RBX@@@ServiceProvider@RBX@@QBEPAVSpawnerService@1@XZ": "func_00490c30",
+   "?remove@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@QAEXABQAVSpawnLocation@RBX@@@Z": "?remove@?$list@PAVFlagStand@RBX@@V?$allocator@PAVFlagStand@RBX@@@std@@@std@@QAEXABQAVFlagStand@RBX@@@Z",
+   "?onServiceProvider@SpawnLocation@RBX@@QAEXPBVServiceProvider@2@0@Z": "func_005d37d0"
+  },
+  "refs": {
+   "?onEvent_spawnerTouched@SpawnLocation@RBX@@QAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z": "005d1ec0",
+   "collide:??$?0V?$bind_t@XV?$mf1@XVSpawnLocation@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVSpawnLocation@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@@?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@boost@@QAE@ABV?$bind_t@XV?$mf1@XVSpawnLocation@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVSpawnLocation@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@1@@Z": "005d2a60",
+   "??$?0V?$bind_t@XV?$mf1@XVSpawnLocation@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVSpawnLocation@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@@?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@boost@@QAE@ABV?$bind_t@XV?$mf1@XVSpawnLocation@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVSpawnLocation@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@1@@Z": "005d2a60",
+   "?event_Touched@PartInstance@RBX@@2V?$SignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@2@A": "00976164",
+   "?connect@?$SignalDesc@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@RBX@@QAE?AVconnection@signals@boost@@PAVSignalSource@2@ABV?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@5@H@Z": "004a3340",
+   "collide:??1connection@signals@boost@@QAE@XZ": "00595370",
+   "??1connection@signals@boost@@QAE@XZ": "00595370",
+   "collide:??$create@VSpawnerService@RBX@@@ServiceProvider@RBX@@QBEPAVSpawnerService@1@XZ": "005d33a0",
+   "??$create@VSpawnerService@RBX@@@ServiceProvider@RBX@@QBEPAVSpawnerService@1@XZ": "005d33a0",
+   "collide:?_Buynode@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@2@PAU342@0ABQAVSpawnLocation@RBX@@@Z": "0064d0b0",
+   "?_Buynode@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@2@PAU342@0ABQAVSpawnLocation@RBX@@@Z": "0064d0b0",
+   "collide:?_Incsize@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@IAEXI@Z": "005f26c0",
+   "?_Incsize@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@IAEXI@Z": "005f26c0",
+   "collide:?disconnect@connection@signals@boost@@QBEXXZ": "00595230",
+   "?disconnect@connection@signals@boost@@QBEXXZ": "00595230",
+   "collide:??$find@VSpawnerService@RBX@@@ServiceProvider@RBX@@QBEPAVSpawnerService@1@XZ": "00490c30",
+   "??$find@VSpawnerService@RBX@@@ServiceProvider@RBX@@QBEPAVSpawnerService@1@XZ": "00490c30",
+   "collide:?remove@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@QAEXABQAVSpawnLocation@RBX@@@Z": "0062c0c0",
+   "?remove@?$list@PAVSpawnLocation@RBX@@V?$allocator@PAVSpawnLocation@RBX@@@std@@@std@@QAEXABQAVSpawnLocation@RBX@@@Z": "0062c0c0"
+  }
+ },
+ "005fc730": {
+  "symbol": "?onLocalCharacterAdded@LocalBackpack@RBX@@AAEXPAVInstance@2@@Z",
+  "status": "renamed",
+  "analog": "?onLocalBackpackAdded@LocalBackpack@RBX@@QAEXPAVBackpack@2@@Z",
+  "renamed": {
+   "??$shared_from@VBackpack@RBX@@@RBX@@YA?AV?$shared_ptr@VBackpack@RBX@@@boost@@PAVBackpack@0@@Z": "func_00618a40",
+   "?addListener@?$Notifier@VInstance@RBX@@VChildAdded@2@@RBX@@QAEXPAV?$Listener@VInstance@RBX@@VChildAdded@2@@2@@Z": "func_004218a0",
+   "?addListener@?$Notifier@VInstance@RBX@@VChildRemoved@2@@RBX@@QAEXPAV?$Listener@VInstance@RBX@@VChildRemoved@2@@2@@Z": "func_004218a0",
+   "??1?$shared_ptr@VBackpack@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?onLocalBackpackAdded@LocalBackpack@RBX@@QAEXPAVBackpack@2@@Z": "?onLocalCharacterAdded@LocalBackpack@RBX@@AAEXPAVInstance@2@@Z"
+  },
+  "refs": {
+   "collide:??$shared_from@VBackpack@RBX@@@RBX@@YA?AV?$shared_ptr@VBackpack@RBX@@@boost@@PAVBackpack@0@@Z": "00618a40",
+   "??$shared_from@VBackpack@RBX@@@RBX@@YA?AV?$shared_ptr@VBackpack@RBX@@@boost@@PAVBackpack@0@@Z": "00618a40",
+   "?addListener@?$Notifier@VInstance@RBX@@VChildAdded@2@@RBX@@QAEXPAV?$Listener@VInstance@RBX@@VChildAdded@2@@2@@Z": "004218a0",
+   "?addListener@?$Notifier@VInstance@RBX@@VChildRemoved@2@@RBX@@QAEXPAV?$Listener@VInstance@RBX@@VChildRemoved@2@@2@@Z": "004218a0"
+  }
+ },
+ "00603ac0": {
+  "symbol": "func_00603ac0",
+  "status": "renamed",
+  "analog": "?buildHealthHud@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@XZ",
+  "renamed": {
+   "?clear@Color4@G3D@@SAABV12@XZ": "?zero@Color4@G3D@@SAABV12@XZ",
+   "??$create@VRelativePanel@RBX@@VLayout@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRelativePanel@RBX@@@boost@@VLayout@1@@Z": "func_00601db0",
+   "??$create@VHealthHud@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHealthHud@RBX@@@boost@@XZ": "func_006023d0",
+   "?addGuiItem@GuiItem@RBX@@QAEXV?$shared_ptr@VGuiItem@RBX@@@boost@@@Z": "func_00600f10",
+   "??1?$shared_ptr@VRelativePanel@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "??1?$shared_ptr@VTopMenuBar@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?buildHealthHud@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@XZ": "func_00603ac0"
+  },
+  "refs": {
+   "collide:?clear@Color4@G3D@@SAABV12@XZ": "007baf10",
+   "?clear@Color4@G3D@@SAABV12@XZ": "007baf10",
+   "collide:??$create@VRelativePanel@RBX@@VLayout@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRelativePanel@RBX@@@boost@@VLayout@1@@Z": "00601db0",
+   "??$create@VRelativePanel@RBX@@VLayout@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRelativePanel@RBX@@@boost@@VLayout@1@@Z": "00601db0",
+   "collide:??$create@VHealthHud@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHealthHud@RBX@@@boost@@XZ": "006023d0",
+   "??$create@VHealthHud@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHealthHud@RBX@@@boost@@XZ": "006023d0",
+   "collide:?addGuiItem@GuiItem@RBX@@QAEXV?$shared_ptr@VGuiItem@RBX@@@boost@@@Z": "00600f10",
+   "?addGuiItem@GuiItem@RBX@@QAEXV?$shared_ptr@VGuiItem@RBX@@@boost@@@Z": "00600f10"
+  }
+ },
+ "00618f70": {
+  "symbol": "?doUglyPeriodicCloneHack@Flag@RBX@@AAEXXZ",
+  "status": "renamed",
+  "analog": "?doUglyPeriodicCloneHack@Flag@RBX@@AAEXXZ",
+  "renamed": {
+   "??$shared_from@VFlag@RBX@@@RBX@@YA?AV?$shared_ptr@VFlag@RBX@@@boost@@PAVFlag@0@@Z": "func_00618a40",
+   "??$bind@XVFlag@RBX@@V?$shared_ptr@VFlag@RBX@@@boost@@@boost@@YA?AV?$bind_t@XV?$mf0@XVFlag@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VFlag@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@0@P8Flag@RBX@@AEXXZV?$shared_ptr@VFlag@RBX@@@0@@Z": "func_00618bb0",
+   "??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?doUglyPeriodicCloneHack@Flag@RBX@@AAEXXZ": "?doUglyPeriodicCloneHack@Flag@RBX@@AAEXXZ"
+  },
+  "refs": {
+   "collide:??$shared_from@VFlag@RBX@@@RBX@@YA?AV?$shared_ptr@VFlag@RBX@@@boost@@PAVFlag@0@@Z": "00618a40",
+   "??$shared_from@VFlag@RBX@@@RBX@@YA?AV?$shared_ptr@VFlag@RBX@@@boost@@PAVFlag@0@@Z": "00618a40",
+   "collide:??$bind@XVFlag@RBX@@V?$shared_ptr@VFlag@RBX@@@boost@@@boost@@YA?AV?$bind_t@XV?$mf0@XVFlag@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VFlag@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@0@P8Flag@RBX@@AEXXZV?$shared_ptr@VFlag@RBX@@@0@@Z": "00618bb0",
+   "??$bind@XVFlag@RBX@@V?$shared_ptr@VFlag@RBX@@@boost@@@boost@@YA?AV?$bind_t@XV?$mf0@XVFlag@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VFlag@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@0@P8Flag@RBX@@AEXXZV?$shared_ptr@VFlag@RBX@@@0@@Z": "00618bb0"
+  }
+ },
+ "0064f340": {
+  "symbol": "func_0064f340",
+  "status": "renamed",
+  "analog": "??0ImageButton@RBX@@QAE@PAVAdorn@1@PAVVerb@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "renamed": {
+   "??0VerbWidget@RBX@@QAE@PAVVerb@1@@Z": "func_00642370",
+   "??_7ImageButton@RBX@@6BObject@1@@": "??_7ImageButton@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@",
+   "??_7ImageButton@RBX@@6BDescribedBase@1@@": "??_7ImageButton@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@",
+   "??_7ImageButton@RBX@@6B?$Notifier@$0A@@1@@": "??_7ImageButton@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@",
+   "??_7ImageButton@RBX@@6B?$Notifier@$00@1@@": "??_7ImageButton@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@",
+   "??_7ImageButton@RBX@@6B?$Notifier@$01@1@@": "??_7ImageButton@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@",
+   "??_7ImageButton@RBX@@6B?$Notifier@$02@1@@": "??_7ImageButton@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@",
+   "??_7ImageButton@RBX@@6B?$Notifier@$03@1@@": "??_7ImageButton@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@",
+   "??_7ImageButton@RBX@@6B?$Notifier@$04@1@@": "??_7ImageButton@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@",
+   "??0GuiDrawImage@RBX@@QAE@PAVAdorn@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_006010e0",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_0055af90",
+   "??0ImageButton@RBX@@QAE@PAVAdorn@1@PAVVerb@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_0064f340"
+  },
+  "refs": {
+   "collide:??0VerbWidget@RBX@@QAE@PAVVerb@1@@Z": "00642370",
+   "??0VerbWidget@RBX@@QAE@PAVVerb@1@@Z": "00642370",
+   "??_7ImageButton@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@": "0084b91c",
+   "??_7ImageButton@RBX@@6BObject@1@@": "0084b90c",
+   "??_7ImageButton@RBX@@6BDescribedBase@1@@": "0084b904",
+   "??_7ImageButton@RBX@@6BDebugable@1@@": "0084b8fc",
+   "??_7ImageButton@RBX@@6B?$Notifier@$0A@@1@@": "0084b8ec",
+   "??_7ImageButton@RBX@@6B?$Notifier@$00@1@@": "0084b8dc",
+   "??_7ImageButton@RBX@@6B?$Notifier@$01@1@@": "0084b8cc",
+   "??_7ImageButton@RBX@@6B?$Notifier@$02@1@@": "0084b8bc",
+   "??_7ImageButton@RBX@@6B?$Notifier@$03@1@@": "0084b8ac",
+   "??_7ImageButton@RBX@@6B?$Notifier@$04@1@@": "0084b89c",
+   "??_7ImageButton@RBX@@6B@": "0084b894",
+   "collide:??0GuiDrawImage@RBX@@QAE@PAVAdorn@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "006010e0",
+   "??0GuiDrawImage@RBX@@QAE@PAVAdorn@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "006010e0",
+   "collide:?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90",
+   "?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0055af90"
+  }
+ },
+ "006b4310": {
+  "symbol": "?DrawCommandBarGripper@CXTPPaintManager@@UAE?AVCSize@@PAVCDC@@PAVCXTPCommandBar@@H@Z",
+  "status": "renamed",
+  "analog": "?DrawCommandBarGripper@CXTPPaintManager@@UAE?AVCSize@@PAVCDC@@PAVCXTPCommandBar@@H@Z",
+  "renamed": {
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_006a26b0",
+   "??1CXTPFontDC@@UAE@XZ": "??1CScintillaCtrl@@UAE@XZ",
+   "?DrawCommandBarGripper@CXTPPaintManager@@UAE?AVCSize@@PAVCDC@@PAVCXTPCommandBar@@H@Z": "?DrawCommandBarGripper@CXTPPaintManager@@UAE?AVCSize@@PAVCDC@@PAVCXTPCommandBar@@H@Z"
+  },
+  "refs": {
+   "collide:?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0",
+   "?GetTitle@CXTPCommandBar@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006a26b0",
+   "collide:??1CXTPFontDC@@UAE@XZ": "006f7f40",
+   "??1CXTPFontDC@@UAE@XZ": "006f7f40"
+  }
+ },
+ "006f5840": {
+  "symbol": "?OnCalcDynamicSize@CXTPControlToolbars@@MAEXK@Z",
+  "status": "renamed",
+  "analog": "?OnCalcDynamicSize@CXTPControlToolbars@@MAEXK@Z",
+  "renamed": {
+   "?GetParameter@CXTPControl@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_006f4e20",
+   "?IsCustomizeMode@CXTPCommandBar@@QBEHXZ": "func_006b4e40",
+   "?OnCalcDynamicSize@CXTPControlToolbars@@MAEXK@Z": "?OnCalcDynamicSize@CXTPControlToolbars@@MAEXK@Z"
+  },
+  "refs": {
+   "collide:?GetParameter@CXTPControl@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006f4e20",
+   "?GetParameter@CXTPControl@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "006f4e20",
+   "collide:?IsCustomizeMode@CXTPCommandBar@@QBEHXZ": "006b4e40",
+   "?IsCustomizeMode@CXTPCommandBar@@QBEHXZ": "006b4e40"
+  }
+ },
+ "00722010": {
+  "symbol": "func_00722010",
+  "status": "renamed",
+  "analog": "??0CXTPRibbonBarControlQuickAccessPopup@@QAE@XZ",
+  "renamed": {
+   "??_7CXTPRibbonBarControlQuickAccessPopup@@6BCCmdTarget@@@": "??_7CControlQuickAccessMorePopup@CXTPRibbonBar@@6BCCmdTarget@@@",
+   "??_7CXTPRibbonBarControlQuickAccessPopup@@6BCXTPAccessible@@@": "??_7CControlQuickAccessMorePopup@CXTPRibbonBar@@6BCXTPAccessible@@@",
+   "??0CXTPRibbonBarControlQuickAccessPopup@@QAE@XZ": "func_00722010"
+  },
+  "refs": {
+   "??_7CXTPRibbonBarControlQuickAccessPopup@@6BCCmdTarget@@@": "008610b4",
+   "??_7CXTPRibbonBarControlQuickAccessPopup@@6BCXTPAccessible@@@": "00861054"
+  }
+ },
+ "0074e6c0": {
+  "symbol": "?Create@CXTPReportInplaceEdit@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@@Z",
+  "status": "renamed",
+  "analog": "?Create@CXTPReportInplaceEdit@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@@Z",
+  "renamed": {
+   "?GetThisClass@CXTPReportRecordItemText@@SGPAUCRuntimeClass@@XZ": "func_006d85f0",
+   "?GetValue@CXTPReportRecordItemText@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_0074d190",
+   "?Create@CXTPReportInplaceEdit@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@@Z": "?Create@CXTPReportInplaceEdit@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@@Z",
+   "?GetItem@CXTPReportInplaceButton@@QBEPAVCXTPReportRecordItem@@XZ": "?GetItem@CXTPReportInplaceButton@@QBEPAVCXTPReportRecordItem@@XZ_roc0074e6c0",
+   "?Create@CXTPReportInplaceButton@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@AAVCRect@@@Z": "?Create@CXTPReportInplaceButton@@QAEXPAUXTP_REPORTRECORDITEM_ARGS@@AAVCRect@@@Z_roc0074e6c0",
+   "?OnPaint@CXTPReportInplaceButton@@IAEXXZ": "?OnPaint@CXTPReportInplaceButton@@IAEXXZ_roc0074e6c0",
+   "?OnFinalRelease@CXTPReportInplaceButton@@MAEXXZ": "?OnFinalRelease@CXTPReportInplaceButton@@MAEXXZ_roc0074e6c0",
+   "?OnLButtonDown@CXTPReportInplaceButton@@IAEXIVCPoint@@@Z": "?OnLButtonDown@CXTPReportInplaceButton@@IAEXIVCPoint@@@Z_roc0074e6c0",
+   "?OnLButtonUp@CXTPReportInplaceButton@@IAEXIVCPoint@@@Z": "?OnLButtonUp@CXTPReportInplaceButton@@IAEXIVCPoint@@@Z_roc0074e6c0",
+   "?OnMouseMove@CXTPReportInplaceButton@@IAEXIVCPoint@@@Z": "?OnMouseMove@CXTPReportInplaceButton@@IAEXIVCPoint@@@Z_roc0074e6c0",
+   "?OnCaptureChanged@CXTPReportInplaceButton@@IAEXPAVCWnd@@@Z": "?OnCaptureChanged@CXTPReportInplaceButton@@IAEXPAVCWnd@@@Z_roc0074e6c0",
+   "??_7CXTPReportInplaceButton@@6BCXTPReportInplaceControl@@@": "??_7CXTPReportInplaceButton@@6BCXTPReportInplaceControl@@@_roc0074e6c0",
+   "??_7CXTPReportInplaceButton@@6BCStatic@@@": "??_7CXTPReportInplaceButton@@6BCStatic@@@_roc0074e6c0",
+   "??_R1A@?0A@EA@CXTPReportInplaceButton@@8": "??_R1A@?0A@EA@CXTPReportInplaceButton@@8_roc0074e6c0",
+   "?Create@CXTPReportInplaceButton@@EAEHPBD0KABUtagRECT@@PAVCWnd@@IPAUCCreateContext@@@Z": "?Create@CXTPReportInplaceButton@@EAEHPBD0KABUtagRECT@@PAVCWnd@@IPAUCCreateContext@@@Z_roc0074e6c0",
+   "?Create@CXTPReportInplaceButton@@EAEHPBDKABUtagRECT@@PAVCWnd@@I@Z": "?Create@CXTPReportInplaceButton@@EAEHPBDKABUtagRECT@@PAVCWnd@@I@Z_roc0074e6c0",
+   "??_ECXTPReportInplaceButton@@WFE@AEPAXI@Z": "??_ECXTPReportInplaceButton@@WFE@AEPAXI@Z_roc0074e6c0",
+   "?GetThisMessageMap@CXTPReportInplaceButton@@KGPBUAFX_MSGMAP@@XZ": "?GetThisMessageMap@CXTPReportInplaceButton@@KGPBUAFX_MSGMAP@@XZ_roc0074e6c0",
+   "??_GCXTPReportInplaceButton@@UAEPAXI@Z": "??_GCXTPReportInplaceButton@@UAEPAXI@Z_roc0074e6c0",
+   "?GetMessageMap@CXTPReportInplaceButton@@MBEPBUAFX_MSGMAP@@XZ": "?GetMessageMap@CXTPReportInplaceButton@@MBEPBUAFX_MSGMAP@@XZ_roc0074e6c0"
+  },
+  "refs": {
+   "??_7XTP_REPORTRECORDITEM_METRICS@@6B@": "00853434",
+   "collide:?GetThisClass@CXTPReportRecordItemText@@SGPAUCRuntimeClass@@XZ": "006d85f0",
+   "?GetThisClass@CXTPReportRecordItemText@@SGPAUCRuntimeClass@@XZ": "006d85f0",
+   "collide:?GetValue@CXTPReportRecordItemText@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "0074d190",
+   "?GetValue@CXTPReportRecordItemText@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "0074d190"
+  }
+ },
+ "00793cb0": {
+  "symbol": "??0CXTPRibbonTabContextHeader@@QAE@PAVCXTPRibbonTab@@@Z",
+  "status": "renamed",
+  "analog": "??0CXTPRibbonTabContextHeader@@QAE@PAVCXTPRibbonTab@@@Z",
+  "renamed": {
+   "?GetContextCaption@CXTPRibbonTab@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "func_00721d90",
+   "??0CXTPRibbonTabContextHeader@@QAE@PAVCXTPRibbonTab@@@Z": "??0CXTPRibbonTabContextHeader@@QAE@PAVCXTPRibbonTab@@@Z"
+  },
+  "refs": {
+   "collide:?GetContextCaption@CXTPRibbonTab@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "00721d90",
+   "?GetContextCaption@CXTPRibbonTab@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ": "00721d90"
+  }
+ },
+ "007ef840": {
+  "symbol": "func_007ef840",
+  "status": "renamed",
+  "analog": "??__E?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A@@YAXXZ",
+  "renamed": {
+   "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": "?nativeCrashReportText@@3V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A",
+   "??__E?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A@@YAXXZ": "func_007ef840"
+  },
+  "refs": {
+   "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": "0096dcf0"
+  }
+ },
+ "007f6970": {
+  "symbol": "??__Edesc_Text@RBX@@YAXXZ",
+  "status": "renamed",
+  "analog": "??__Edesc_Text@RBX@@YAXXZ",
+  "renamed": {
+   "?getText@Message@RBX@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "func_005dcad0",
+   "??$?0P8Message@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP801@AEXABV23@@Z@?$PropDescriptor@VMessage@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@RBX@@QAE@PBD0P8Message@2@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z": "func_005dcf40",
+   "??__Edesc_Text@RBX@@YAXXZ": "??__Edesc_Text@RBX@@YAXXZ"
+  },
+  "refs": {
+   "collide:?getText@Message@RBX@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "005dcad0",
+   "?getText@Message@RBX@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "005dcad0",
+   "collide:??$?0P8Message@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP801@AEXABV23@@Z@?$PropDescriptor@VMessage@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@RBX@@QAE@PBD0P8Message@2@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z": "005dcf40",
+   "??$?0P8Message@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP801@AEXABV23@@Z@?$PropDescriptor@VMessage@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@RBX@@QAE@PBD0P8Message@2@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z": "005dcf40"
+  }
+ }
+}

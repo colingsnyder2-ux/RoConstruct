@@ -1,0 +1,153 @@
+
+============================== 17:40:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: unnamed class with virtual-base layout; modeled as raw word array
+struct Local_0062b970 {
+    int words[116];
+};
+
+extern "C" void fn_0059b970(Local_0062b970* self);
+
+extern "C" void __fastcall fn_0062b970(Local_0062b970* self, int unusedEdx)
+{
+    int* table = *(int**)&self->words[77];
+
+    self->words[0]   = 0x84601c;
+    self->words[4]   = 0x846010;
+    self->words[5]   = 0x846008;
+    self->words[8]   = 0x846000;
+    self->words[9]   = 0x845ff0;
+    self->words[17]  = 0x845fe0;
+    self->words[25]  = 0x845fd0;
+    self->words[33]  = 0x845fc0;
+    self->words[41]  = 0x845fb0;
+    self->words[49]  = 0x845fa0;
+    self->words[76]  = 0x845f94;
+    self->words[104] = 0x845f84;
+    self->words[112] = 0x845f78;
+    self->words[115] = 0x845f60;
+
+    *(int*)((char*)self + 0x134 + table[1]) = 0x845f54;
+    table = *(int**)&self->words[77];
+    *(int*)((char*)self + 0x134 + table[2]) = 0x845f4c;
+    table = *(int**)&self->words[77];
+    *(int*)((char*)self + 0x134 + table[3]) = 0x845f30;
+
+    table = *(int**)&self->words[77];
+    int offset = table[1];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
+
+    table = *(int**)&self->words[77];
+    offset = table[2];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
+
+    table = *(int**)&self->words[77];
+    offset = table[3];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
+
+    fn_0059b970(self);
+}
+```
+
+============================== 18:06:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout is a raw word array; the target is a destructor-like body that resets vtables then tail-jumps to fn_0059b970.
+struct Local_0062b970 {
+    int words[116];
+};
+
+extern "C" void __fastcall fn_0059b970(Local_0062b970* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0062b970(Local_0062b970* self, int unusedEdx)
+{
+    int* table = *(int**)&self->words[77];
+
+    self->words[0]   = 0x84601c;
+    self->words[4]   = 0x846010;
+    self->words[5]   = 0x846008;
+    self->words[8]   = 0x846000;
+    self->words[9]   = 0x845ff0;
+    self->words[17]  = 0x845fe0;
+    self->words[25]  = 0x845fd0;
+    self->words[33]  = 0x845fc0;
+    self->words[41]  = 0x845fb0;
+    self->words[49]  = 0x845fa0;
+    self->words[76]  = 0x845f94;
+    self->words[104] = 0x845f84;
+    self->words[112] = 0x845f78;
+    self->words[115] = 0x845f60;
+
+    *(int*)((char*)self + 0x134 + table[1]) = 0x845f54;
+    table = *(int**)&self->words[77];
+    *(int*)((char*)self + 0x134 + table[2]) = 0x845f4c;
+    table = *(int**)&self->words[77];
+    *(int*)((char*)self + 0x134 + table[3]) = 0x845f30;
+
+    table = *(int**)&self->words[77];
+    int offset = table[1];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
+
+    table = *(int**)&self->words[77];
+    offset = table[2];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
+
+    table = *(int**)&self->words[77];
+    offset = table[3];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
+
+    fn_0059b970(self, 0);
+}
+```
+
+============================== 18:18:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: unnamed class with virtual-base layout; modeled as a word array.
+struct Local_0062b970 {
+    int words[116];
+};
+
+extern "C" void __fastcall fn_0059b970(Local_0062b970* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0062b970(Local_0062b970* self, int unusedEdx)
+{
+    int* table = *(int**)&self->words[77];
+
+    self->words[0]   = 0x84601c;
+    self->words[4]   = 0x846010;
+    self->words[5]   = 0x846008;
+    self->words[8]   = 0x846000;
+    self->words[9]   = 0x845ff0;
+    self->words[17]  = 0x845fe0;
+    self->words[25]  = 0x845fd0;
+    self->words[33]  = 0x845fc0;
+    self->words[41]  = 0x845fb0;
+    self->words[49]  = 0x845fa0;
+    self->words[76]  = 0x845f94;
+    self->words[104] = 0x845f84;
+    self->words[112] = 0x845f78;
+    self->words[115] = 0x845f60;
+
+    *(int*)((char*)self + 0x134 + table[1]) = 0x845f54;
+    table = *(int**)&self->words[77];
+    *(int*)((char*)self + 0x134 + table[2]) = 0x845f4c;
+    table = *(int**)&self->words[77];
+    *(int*)((char*)self + 0x134 + table[3]) = 0x845f30;
+
+    table = *(int**)&self->words[77];
+    int offset = table[1];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
+
+    table = *(int**)&self->words[77];
+    offset = table[2];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
+
+    table = *(int**)&self->words[77];
+    offset = table[3];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
+
+    fn_0059b970(self, 0);
+}
+```

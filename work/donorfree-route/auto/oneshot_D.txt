@@ -1,0 +1,182 @@
+image base 00400000 (delta +0)
+
+SKIPAV: invalid CRT parameters return EINVAL instead of ending the process ['0x7396ccc9', '0x7396cc9e']
+
+armed 30319 stub breakpoints
+
+LIVE_STUBFIX: 9 stubs redirected to real DLL exports (auto/live_stubfix.txt)
+
+STUB ??__E?event_Stepped@RunService@RBX@@2V?$SignalDesc@VRunService@RBX@@$$A6AXMM@Z@Reflection@2@A@@YAXXZ <- 73922201 $R00017A+718c9f01
+
+STUB ??__Eevent_Heartbeat@RBX@@YAXXZ <- 73922201 $R00017A+718c9f01
+
+STUB ??__Eevent_Closing@RBX@@YAXXZ <- 73922201 $R00017A+718c9f01
+
+STUB ??__Edesc_Deselected@RBX@@YAXXZ <- 73922201 $R00017A+718c9f01
+
+STUB func_007f7ef0 <- 73922201 $R00017A+718c9f01
+
+SKIPAV #1 7393b9f0 [msvcr90.dll]  -> fake return 0 to 00423610 ??$?6U?$char_traits@D@std@@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@+
+
+FASTFWD #1 null call (eip 00000000) from 004d2fd4 ??0worker_thread@RBX@@QAE@ABV?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfu+a4; faking return 0
+
+FASTFWD #2 null call (eip 00000000) from 004d2394 ??$bind@XV?$shared_ptr@Udata@worker_thread@RBX@@@boost@@ABV?$function0@W4work_result@worke+54; faking return 0
+
+FASTFWD #3 null call (eip 00000000) from 004d1f99 ??0?$list2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?+49; faking return 0
+
+FASTFWD #4 null call (eip 00000000) from 004d1e0a ??0?$storage2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value+7a; faking return 0
+
+FASTFWD #5 null call (eip 00000000) from 004d1d6b ??0?$storage2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value+5b; faking return 0
+
+FASTFWD #6 null call (eip 00000000) from 004d1bfe func_00595e40+3e; faking return 0
+
+SKIPAV #2 7393b9f0 [msvcr90.dll]  -> fake return 0 to 00423610 ??$?6U?$char_traits@D@std@@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@+
+
+SKIPAV #3 7393af6c [msvcr90.dll]  -> fake return 0 to 0081feb4 ?g_00970b88@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A+0
+
+STUB ?g_00970b88@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A <- 001afdb8 __ldused+1a6542
+
+exception c0000005 at 001afdba __ldused+1a6544 (tid 33844, main 33844)
+
+crash after 1.69s
+
+fault rva 000ffdba
+
+fault module  access 0 addr 00000000
+
+eax 00000000 ecx 00000003 edx 00000000 esp 001afda4 ebp 001afd84 ebx 01fcf338 esi 01fcf42c edi ccccc300
+
+  [ebx] 00960864 00960864 ??_7CRobloxApp@@6B@+0 00000001 00000001 __except_list+1 00000000 00000000 __except_list+0 00000000 00000000 __except_list+0
+
+  [esi] 33202c30 33202c30 $R00017A+311aa930 3038202c 3038202c $R00017A+2e329d2c 30202c39 30202c39 $R00017A+2e1aa939 00000000 00000000 __except_list+0
+
+seh chain (teb32 373000):
+
+   rec 001afec4 next 001aff64 handler 00860414 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+
+   rec 001aff64 next 001affcc handler 0085715f __except_handler4+0
+
+   rec 001affcc next 001affe4 handler 76f40d40 $R00017A+74ee8a40
+
+   rec 001affe4 next ffffffff handler 76f7a3e2 $R00017A+74f220e2
+
+  stack 0081feb4 ?g_00970b88@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A+0
+
+  stack 008045d0 ?nativeSetVersion@@YAXPBD@Z+10
+
+  stack 00425e9f ?InitInstance@CRobloxApp@@UAEHXZ+32f
+
+  stack 00860414 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+
+  stack 0085668c ___tmainCRTStartup+140
+
+  stack 0085680c _WinMainCRTStartup+0
+
+  stack 0085680c _WinMainCRTStartup+0
+
+  stack 0085715f __except_handler4+0
+
+  stack 0085680c _WinMainCRTStartup+0
+
+  stack 0057005c ?getFont@Fonts@RBX@@SA?AV?$ReferenceCountedPointer@VGFont@G3D@@@G3D@@XZ+2c
+
+  stack 004e0049 ??0ScriptImpersonator@ScriptContext@RBX@@QAE@PAUlua_State@@@Z+59
+
+  stack 004f0044 func_005c32f0+54
+
+  stack 00530057 _f_setvbuf+17
+
+  stack 0057005c ?getFont@Fonts@RBX@@SA?AV?$ReferenceCountedPointer@VGFont@G3D@@@G3D@@XZ+2c
+
+  stack 006e0069 ?CreateObject@CXTPControlCheckBox@@SGPAVCObject@@XZ+19
+
+  stack 00780053 ?DrawColorSelector@CXTColorHex@@IAEXPAVCDC@@@Z+193
+
+  stack 005c0073 ?weld@Welder@_internal@G3D@@QAEXXZ+3
+
+  stack 0069004d ?aggregate@Mesh@RenderBase@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@+14d
+
+  stack 00720063 ?UpdateFonts@CXTPPaintManager@@UAEXXZ+3
+
+  stack 0073006f ?OnKillFocus@CXTPPropertyGridInplaceList@@IAEXPAVCWnd@@@Z+1f
+
+  stack 0066006f ?_Copy@?$_Tree@V?$_Tmap_traits@IUGpuLogicalIndexUse@Ogre@@U?$less@I@std@@V?$allocator@U?$p+1f
+
+  stack 00690057 ?aggregate@Mesh@RenderBase@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@+157
+
+  stack 0064006e ??$assign_to@VGenericSlotAdapter@?$SignalDescImpl@$00$$A6AXVCoordinateFrame@G3D@@@Z@Reflec+de
+
+  stack 0077006f ?DrawSingleButton@CAppearanceSetPropertyPageFlat@CXTPTabPaintManager@@UAEXPAVCDC@@PAVCXTPT+48f
+
+  stack 00790053 ?preventBodySleep@BodyForce@RBX@@MBE_NXZ+33
+
+  stack 00740073 $LN9+17
+
+  stack 006d0065 ??0CXTPCommandBarsOptions@@QAE@XZ+a5
+
+  stack 006f0043 ?GenerateCommandBarList@CXTPMenuBar@@MAEXAAKPAVCXTPCommandBarList@@PAUXTP_COMMANDBARS_PROP+23
+
+  stack 0070006d ??0CXTPDockingPaneMiniWnd@@IAE@PAVCXTPDockingPaneLayout@@@Z+ed
+
+  stack 00740061 $LN9+5
+
+  stack 00620069 _save+29
+
+  stack 0065006c ?_Insert@?$_Tree@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std+c
+
+  stack 0069004d ?aggregate@Mesh@RenderBase@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@+14d
+
+  stack 00720063 ?UpdateFonts@CXTPPaintManager@@UAEXXZ+3
+
+  stack 0073006f ?OnKillFocus@CXTPPropertyGridInplaceList@@IAEXPAVCWnd@@@Z+1f
+
+  stack 0066006f ?_Copy@?$_Tree@V?$_Tmap_traits@IUGpuLogicalIndexUse@Ogre@@U?$less@I@std@@V?$allocator@U?$p+1f
+
+  stack 00690057 ?aggregate@Mesh@RenderBase@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@+157
+
+  stack 0064006e ??$assign_to@VGenericSlotAdapter@?$SignalDescImpl@$00$$A6AXVCoordinateFrame@G3D@@@Z@Reflec+de
+
+  stack 0077006f ?DrawSingleButton@CAppearanceSetPropertyPageFlat@CXTPTabPaintManager@@UAEXPAVCDC@@PAVCXTPT+48f
+
+  stack 00790053 ?preventBodySleep@BodyForce@RBX@@MBE_NXZ+33
+
+  stack 00740073 $LN9+17
+
+  stack 006d0065 ??0CXTPCommandBarsOptions@@QAE@XZ+a5
+
+  stack 006f0043 ?GenerateCommandBarList@CXTPMenuBar@@MAEXAAKPAVCXTPCommandBarList@@PAUXTP_COMMANDBARS_PROP+23
+
+  stack 0070006d ??0CXTPDockingPaneMiniWnd@@IAE@PAVCXTPDockingPaneLayout@@@Z+ed
+
+  stack 00740061 $LN9+5
+
+  stack 00620069 _save+29
+
+  stack 0065006c ?_Insert@?$_Tree@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std+c
+
+  stack 0070002c ??0CXTPDockingPaneMiniWnd@@IAE@PAVCXTPDockingPaneLayout@@@Z+ac
+
+  stack 006f0072 ?GenerateCommandBarList@CXTPMenuBar@@MAEXAAKPAVCXTPCommandBarList@@PAUXTP_COMMANDBARS_PROP+52
+
+  stack 00650063 ?_Insert@?$_Tree@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std+3
+
+  stack 00730073 ?OnKillFocus@CXTPPropertyGridInplaceList@@IAEXPAVCWnd@@@Z+23
+
+  stack 0072006f ?UpdateFonts@CXTPPaintManager@@UAEXXZ+f
+
+  stack 00720041 ?SetCommandBarsFontIndirect@CXTPPaintManager@@QAEXPAUtagLOGFONTA@@H@Z+1f1
+
+  stack 00680063 _png_read_row+63
+
+  stack 00740069 $LN9+d
+
+  stack 00630065 ?luaK_infix@@YAXPAUFuncState@@W4BinOpr@@PAUexpdesc@@@Z+35
+
+  stack 00750074 ?DrawIcon@CXTPRibbonControlTab@@MBEHPAVCDC@@VCPoint@@PAVCXTPTabManagerItem@@HAAVCSize@@@Z+54
+
+  stack 00650072 ?_Insert@?$_Tree@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std+12
+
+  stack 0070002c ??0CXTPDockingPaneMiniWnd@@IAE@PAVCXTPDockingPaneLayout@@@Z+ac
+
+  stack 00620075 _save+35
+

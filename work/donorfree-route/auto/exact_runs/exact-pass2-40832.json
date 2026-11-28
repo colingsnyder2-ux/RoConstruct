@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0045b160.cpp", "checks": [{"addr": "0045b160", "symbol": "??$doDeclare@$1?sControllerService@RBX@@3PADA@Name@RBX@@CAABV01@XZ"}, {"addr": "007c2a9e", "symbol": "__ehhandler$??$doDeclare@$1?sControllerService@RBX@@3PADA@Name@RBX@@CAABV01@XZ"}]}]}

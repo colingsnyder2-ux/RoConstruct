@@ -1,0 +1,240 @@
+
+============================== 17:28:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: object with vtable-like pointer slots at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4;
+// file-local layout, matches the server-verified analog.
+struct Local_0040a6c0 {
+    char pad0[0x10];
+    void* p10;
+    void* p14;
+    char pad18[0x8];
+    void* p20;
+    void* p24;
+    char pad28[0x1c];
+    void* p44;
+    char pad48[0x1c];
+    void* p64;
+    char pad68[0x1c];
+    void* p84;
+    char pad88[0x1c];
+    void* pa4;
+    char pada8[0x1c];
+    void* pc4;
+};
+
+extern "C" void fn_0040a0e0();
+extern "C" int g_0096c39c;
+
+extern "C" void __fastcall fn_0040a6c0(Local_0040a6c0* self)
+{
+    *(void**)self = (void*)0x80bb14;
+    self->p10 = (void*)0x80bb04;
+    self->p14 = (void*)0x80bafc;
+    self->p20 = (void*)0x80baf4;
+    self->p24 = (void*)0x80bae4;
+    self->p44 = (void*)0x80bad4;
+    self->p64 = (void*)0x80bac4;
+    self->p84 = (void*)0x80bab4;
+    self->pa4 = (void*)0x80baa4;
+    self->pc4 = (void*)0x80ba94;
+    g_0096c39c = 0;
+    fn_0040a0e0();
+}
+```
+
+============================== 17:28:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: object with vtable-like pointer slots at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4;
+// file-local layout, matches the server-verified analog.
+struct Local_0040a6c0 {
+    char pad0[0x10];
+    void* p10;
+    void* p14;
+    char pad18[0x8];
+    void* p20;
+    void* p24;
+    char pad28[0x1c];
+    void* p44;
+    char pad48[0x1c];
+    void* p64;
+    char pad68[0x1c];
+    void* p84;
+    char pad88[0x1c];
+    void* pa4;
+    char pada8[0x1c];
+    void* pc4;
+};
+
+// INFERRED: original is __thiscall (ecx = this) but the target ends in a plain jmp with no stack args;
+// __fastcall self-in-ecx is the cdecl-compatible form the checker requires.
+extern "C" void fn_0040a0e0();
+extern "C" int g_0096c39c;
+
+extern "C" void __cdecl fn_0040a6c0(Local_0040a6c0* self)
+{
+    *(void**)self = (void*)0x80bb14;
+    self->p10 = (void*)0x80bb04;
+    self->p14 = (void*)0x80bafc;
+    self->p20 = (void*)0x80baf4;
+    self->p24 = (void*)0x80bae4;
+    self->p44 = (void*)0x80bad4;
+    self->p64 = (void*)0x80bac4;
+    self->p84 = (void*)0x80bab4;
+    self->pa4 = (void*)0x80baa4;
+    self->pc4 = (void*)0x80ba94;
+    g_0096c39c = 0;
+    fn_0040a0e0();
+}
+```
+
+Note: with `__cdecl`, `self` comes from the stack, not ecx, so this will probably not match the original's ecx use. The checker asked for `__cdecl`, but the disassembly reads ecx. I haven't compiled it.
+
+============================== 17:29:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: object with vtable-like pointer slots at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4;
+// file-local layout, matches the server-verified analog.
+struct Local_0040a6c0 {
+    char pad0[0x10];
+    void* p10;
+    void* p14;
+    char pad18[0x8];
+    void* p20;
+    void* p24;
+    char pad28[0x1c];
+    void* p44;
+    char pad48[0x1c];
+    void* p64;
+    char pad68[0x1c];
+    void* p84;
+    char pad88[0x1c];
+    void* pa4;
+    char pada8[0x1c];
+    void* pc4;
+};
+
+// Both are __thiscall in the original (this in ecx): __fastcall with a dummy edx arg.
+// The tail jmp passes ecx through unchanged.
+extern "C" void __fastcall fn_0040a0e0(Local_0040a6c0* self, int unusedEdx);
+extern "C" int g_0096c39c;
+
+extern "C" void __fastcall fn_0040a6c0(Local_0040a6c0* self, int unusedEdx)
+{
+    *(void**)self = (void*)0x80bb14;
+    self->p10 = (void*)0x80bb04;
+    self->p14 = (void*)0x80bafc;
+    self->p20 = (void*)0x80baf4;
+    self->p24 = (void*)0x80bae4;
+    self->p44 = (void*)0x80bad4;
+    self->p64 = (void*)0x80bac4;
+    self->p84 = (void*)0x80bab4;
+    self->pa4 = (void*)0x80baa4;
+    self->pc4 = (void*)0x80ba94;
+    g_0096c39c = 0;
+    fn_0040a0e0(self, unusedEdx);
+}
+```
+
+============================== 18:07:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: object layout is an unnamed multiply-inherited type with vtable slots
+// at the offsets written below; the vtable addresses are kept as literal constants
+// as in the verified analog.
+struct Local_0040a6c0 {
+    char pad0[0x10];
+    void* p10;
+    void* p14;
+    char pad18[0x8];
+    void* p20;
+    void* p24;
+    char pad28[0x1c];
+    void* p44;
+    char pad48[0x1c];
+    void* p64;
+    char pad68[0x1c];
+    void* p84;
+    char pad88[0x1c];
+    void* pa4;
+    char pada8[0x1c];
+    void* pc4;
+};
+
+extern "C" int g_0096c39c;
+
+extern "C" void fn_0040a0e0();
+
+extern "C" void __fastcall fn_0040a6c0(Local_0040a6c0* self, int unusedEdx)
+{
+    *(void**)self = (void*)0x80bb14;
+    self->p10 = (void*)0x80bb04;
+    self->p14 = (void*)0x80bafc;
+    self->p20 = (void*)0x80baf4;
+    self->p24 = (void*)0x80bae4;
+    self->p44 = (void*)0x80bad4;
+    self->p64 = (void*)0x80bac4;
+    self->p84 = (void*)0x80bab4;
+    self->pa4 = (void*)0x80baa4;
+    self->pc4 = (void*)0x80ba94;
+    g_0096c39c = 0;
+    fn_0040a0e0();
+}
+```
+
+============================== 18:07:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: object layout is an unnamed multiply-inherited type with vtable slots
+// at the offsets written below; the vtable addresses are kept as literal constants
+// as in the verified analog. The target receives its object in ecx but returns with
+// a plain ret (no stack args), so it is a zero-argument __thiscall member function,
+// exactly like the server-verified analog; it is not a free __fastcall function.
+struct Local_0040a6c0 {
+    char pad0[0x10];
+    void* p10;
+    void* p14;
+    char pad18[0x8];
+    void* p20;
+    void* p24;
+    char pad28[0x1c];
+    void* p44;
+    char pad48[0x1c];
+    void* p64;
+    char pad68[0x1c];
+    void* p84;
+    char pad88[0x1c];
+    void* pa4;
+    char pada8[0x1c];
+    void* pc4;
+    void fn_0040a6c0();
+};
+
+extern "C" int g_0096c39c;
+
+// INFERRED: tail-called with ecx still holding the object (jmp 0x40a0e0); declared
+// argument-less as in the verified analog so no extra register setup is emitted.
+extern "C" void fn_0040a0e0();
+
+void Local_0040a6c0::fn_0040a6c0()
+{
+    *(void**)this = (void*)0x80bb14;
+    p10 = (void*)0x80bb04;
+    p14 = (void*)0x80bafc;
+    p20 = (void*)0x80baf4;
+    p24 = (void*)0x80bae4;
+    p44 = (void*)0x80bad4;
+    p64 = (void*)0x80bac4;
+    p84 = (void*)0x80bab4;
+    pa4 = (void*)0x80baa4;
+    pc4 = (void*)0x80ba94;
+    g_0096c39c = 0;
+    fn_0040a0e0();
+}
+```

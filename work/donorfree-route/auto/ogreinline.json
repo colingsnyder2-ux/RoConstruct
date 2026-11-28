@@ -1,0 +1,10 @@
+{
+ "ok_members": 0,
+ "failed": {
+  "Ogre::RbxSceneManagerBase": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\7b499d304049bc4d.cpp(20) : error C3083: 'RbxSceneManagerBase': the symbol to the left of a '::' must be a type\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\7b499d304049bc4d.cpp(20) : error C2653: 'Ogre' : is not a class or namespace name\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\7b499d",
+  "HeaderRecovery": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\2de0c709c99f31cb.cpp(20) : error C2653: 'HeaderRecovery' : is not a class or namespace name\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\2de0c709c99f31cb.cpp(20) : error C2645: no qualified name for pointer to member (found ':: *')\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\2de0c709c99f",
+  "Ogre::SceneManager": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\f3c34ca2065c330c.cpp(21) : error C2039: 'setShadowUseLightClipPlanes' : is not a member of 'Ogre::SceneManager'\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\f3c34ca2065c330c.cpp(21) : error C2065: 'setShadowUseLightClipPlanes' : undeclared identifier",
+  "Ogre::RenderSystemCapabilities": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\b6df06289520a010.cpp(20) : error C2039: 'GPUVendor' : is not a member of 'Ogre'\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\b6df06289520a010.cpp(20) : error C2365: 'Ogre' : redefinition; previous definition was 'namespace'\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\b6df06289520a010.cpp",
+  "Ogre::Technique": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\ba0a2ac61fd2247d.cpp(21) : error C2039: 'setShadowReceiverMaterial' : is not a member of 'Ogre::Technique'\nC:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\ogreinline\\ba0a2ac61fd2247d.cpp(21) : error C2065: 'setShadowReceiverMaterial' : undeclared identifier"
+ }
+}

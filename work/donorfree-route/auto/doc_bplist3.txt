@@ -1,0 +1,8 @@
+0092146a CMDIFrameWnd::LoadFrame
+00740d20 CXTPFrameWndBase<CMDIFrameWnd>::LoadFrame
+00740c30 CXTPFrameWndBase<CFrameWnd>::LoadFrame
+0092145e CFrameWnd::LoadFrame
+007d3150 CRobloxWnd::OnCreate
+0092160e CMDIFrameWnd::OnCreateClient
+00920aec CMDIFrameWnd::CreateClient
+00920b34 CWnd::CreateEx

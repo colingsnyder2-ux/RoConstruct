@@ -1,0 +1,198 @@
+{
+ "005165a0": {
+  "symbol": "func_005165a0",
+  "status": "renamed",
+  "analog": "?isWhiteSpace@G3D@@YA_ND@Z",
+  "renamed": {
+   "?isWhiteSpace@G3D@@YA_ND@Z": "func_005165a0",
+   "__imp__isspace": "MSVCR90.dll!isdigit"
+  },
+  "refs": {
+   "rebound:__imp__isspace": "00802768"
+  }
+ },
+ "005165c0": {
+  "symbol": "func_005165c0",
+  "status": "renamed",
+  "analog": "?isWhiteSpace@G3D@@YA_ND@Z",
+  "renamed": {
+   "?isWhiteSpace@G3D@@YA_ND@Z": "func_005165c0",
+   "__imp__isspace": "MSVCR90.dll!isalpha"
+  },
+  "refs": {
+   "rebound:__imp__isspace": "00802764"
+  }
+ },
+ "00424c00": {
+  "symbol": "?insertItem@CRobloxTreeCtrlNode@@UAEPAU_TREEITEM@@XZ",
+  "status": "renamed",
+  "analog": "?insertItem@CRobloxTreeCtrlNode@@UAEPAU_TREEITEM@@XZ",
+  "renamed": {
+   "?nativeTreeImage@@YAHPBVClassDescriptor@Reflection@RBX@@@Z": "?classImage@@YAHPBVClassDescriptor@Reflection@RBX@@@Z",
+   "??0NativeTreeWriteGuard@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z": "func_00411b40",
+   "??1NativeTreeWriteGuard@@QAE@XZ": "func_005773c0",
+   "??1?$shared_ptr@VDataModel@RBX@@@boost@@QAE@XZ": "func_00600660",
+   "?insertItem@CRobloxTreeCtrlNode@@UAEPAU_TREEITEM@@XZ": "?insertItem@CRobloxTreeCtrlNode@@UAEPAU_TREEITEM@@XZ",
+   "__imp_??$?MDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": "MSVCP90.dll!??$?PDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z"
+  },
+  "refs": {
+   "?nativeTreeImage@@YAHPBVClassDescriptor@Reflection@RBX@@@Z": "00424b60",
+   "??0NativeTreeWriteGuard@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z": "00411b40",
+   "??1NativeTreeWriteGuard@@QAE@XZ": "005773c0",
+   "rebound:__imp_??$?MDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": "008023fc"
+  }
+ },
+ "0047eac0": {
+  "symbol": "func_0047eac0",
+  "status": "renamed",
+  "analog": "??4Settings@GWindow@G3D@@QAEAAV012@ABV012@@Z",
+  "renamed": {
+   "??4Settings@GWindow@G3D@@QAEAAV012@ABV012@@Z": "func_0047eac0",
+   "__imp_??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "MSVCP90.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+  },
+  "refs": {
+   "rebound:__imp_??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "0080245c"
+  }
+ },
+ "004d92a0": {
+  "symbol": "func_004d92a0",
+  "status": "renamed",
+  "analog": "??0SurfaceTable@@QAE@XZ",
+  "renamed": {
+   "??_7Storage@@6B@": "??_7?$Table@VRenderSurfaceTypes@ViewNew@RBX@@V?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D@@@G3D@@6B@",
+   "_allocate": "?alignedMalloc@System@G3D@@SAPAXII@Z",
+   "_fill": "?memset@System@G3D@@SAXPAXEI@Z",
+   "??0Lock@@QAE@XZ": "func_00563070",
+   "??0?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHH@std@@@1@@Z": "func_004d8680",
+   "??1Storage@@UAE@XZ": "func_004d9080",
+   "??1Lock@@QAE@XZ": "func_00594cb0",
+   "??1?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAE@XZ": "func_004d9060",
+   "??0SurfaceTable@@QAE@XZ": "func_004d92a0",
+   "??_R1A@?0A@EA@Storage@@8": "??_R1A@?0A@EA@Storage@@8_roc004d92a0",
+   "??_GStorage@@UAEPAXI@Z": "??_GStorage@@UAEPAXI@Z_roc004d92a0"
+  },
+  "refs": {
+   "??_7Storage@@6B@": "00826b8c",
+   "_allocate": "00508580",
+   "_fill": "00508a30",
+   "??0Lock@@QAE@XZ": "00563070",
+   "??0?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE@ABU?$less@H@1@ABV?$allocator@U?$pair@$$CBHH@std@@@1@@Z": "004d8680",
+   "split:func_004d8680@490c": "004f0fc0",
+   "split:func_004d8680@4923": "004d8680"
+  }
+ },
+ "005630e0": {
+  "symbol": "func_005630e0",
+  "status": "renamed",
+  "analog": "?f@ContentProvider@@QAEXXZ",
+  "renamed": {
+   "?f@ContentProvider@@QAEXXZ": "func_005630e0",
+   "__imp__ReleaseMutex@4": "KERNEL32.dll!LeaveCriticalSection",
+   "__imp__LeaveCriticalSection@4": "KERNEL32.dll!ReleaseMutex"
+  },
+  "refs": {
+   "rebound:__imp__ReleaseMutex@4": "008021f4",
+   "rebound:__imp__LeaveCriticalSection@4": "00802280"
+  }
+ },
+ "005be240": {
+  "symbol": "func_005be240",
+  "status": "renamed",
+  "analog": "??$lexical_cast@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@YAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "renamed": {
+   "?throw_exception@boost@@YAXABVexception@std@@@Z": "??$throw_exception@Vbad_lexical_cast@boost@@@boost@@YAXABVbad_lexical_cast@0@@Z",
+   "??1?$lexical_stream@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@detail@boost@@QAE@XZ": "func_005be110",
+   "??1bad_lexical_cast@boost@@UAE@XZ": "func_00501190",
+   "??$lexical_cast@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@YAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "func_005be240",
+   "__imp_??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAH@Z": "MSVCP90.dll!??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAI@Z"
+  },
+  "refs": {
+   "??_7bad_lexical_cast@boost@@6B@": "00827224",
+   "?throw_exception@boost@@YAXABVexception@std@@@Z": "00501890",
+   "rebound:__imp_??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAH@Z": "00802514"
+  }
+ },
+ "00614170": {
+  "symbol": "func_00614170",
+  "status": "renamed",
+  "analog": "??0Velocity@RBX@@QAE@XZ",
+  "renamed": {
+   "?v@?1??zero@Vector3@G3D@@SAABV23@XZ@4V23@A": "?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+   "??0Velocity@RBX@@QAE@XZ": "func_00614170"
+  },
+  "refs": {
+   "?v@?1??zero@Vector3@G3D@@SAABV23@XZ@4V23@A": "0096f04c",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@47e0": "0096f044",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@47e6": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@47ec": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@47f2": "0096f044",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@47fa": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@4803": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@481a": "0096f044",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@4820": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@4826": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@4830": "0096f044",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@4839": "0096effc",
+   "split:?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_tra@4842": "0096effc"
+  }
+ },
+ "0063f630": {
+  "symbol": "?onMouseHover@ResizeTool@RBX@@EAEXABVUIEvent@2@@Z",
+  "status": "renamed",
+  "analog": "?onMouseDown@ResizeTool@@QAEXH@Z",
+  "renamed": {
+   "?findTargetPV@ResizeTool@@QAEXH@Z": "?onMouseHover@ArrowToolBase@RBX@@MAEXABVUIEvent@2@@Z",
+   "?onMouseDown@ResizeTool@@QAEXH@Z": "?onMouseHover@ResizeTool@RBX@@EAEXABVUIEvent@2@@Z"
+  },
+  "refs": {
+   "?findTargetPV@ResizeTool@@QAEXH@Z": "006404b0",
+   "split:?onMouseHover@ArrowToolBase@RBX@@MAEXABVUIEvent@2@@Z@195": "0063f040"
+  }
+ },
+ "0066fce0": {
+  "symbol": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@QAE@ABU01@@Z",
+  "status": "compile",
+  "why": [
+   "C:\\Users\\colin\\RoConstruct\\tools\\vc2008rtm\\Program Files\\Microsoft Visual Studio 9.0\\VC\\include\\xlocale(1370) : fatal error C1088: Cannot flush compiler intermediate file: 'C:\\Users\\colin\\AppData\\Local\\Temp\\_CL_a2913604sy': No space left on device",
+   "        This diagnostic occurred in the compiler generated function 'std::logic_error::logic_error(const std::logic_error &)'"
+  ],
+  "first": [
+   "C:\\Users\\colin\\RoConstruct\\tools\\vc2008rtm\\Program Files\\Microsoft Visual Studio 9.0\\VC\\include\\xlocale(1370) : fatal error C1088: Cannot flush compiler intermediate file: 'C:\\Users\\colin\\AppData\\Local\\Temp\\_CL_a2913604sy': No space left on device",
+   "        This diagnostic occurred in the compiler generated function 'std::logic_error::logic_error(const std::logic_error &)'"
+  ]
+ },
+ "006f7b30": {
+  "symbol": "func_006f7b30",
+  "status": "renamed",
+  "analog": "??0CXTPWindowRect@@QAE@PBVCWnd@@@Z",
+  "renamed": {
+   "??0CXTPWindowRect@@QAE@PBVCWnd@@@Z": "func_006f7b30",
+   "?classCXTPPrinterInfo@CXTPPrinterInfo@@2UCRuntimeClass@@B": "?classCXTPPrinterInfo@CXTPPrinterInfo@@2UCRuntimeClass@@B_roc006f7b30",
+   "??_7CXTPBufferDCEx@@6B@": "??_7CXTPBufferDCEx@@6B@_roc006f7b30",
+   "??_R1A@?0A@EA@CXTPBufferDCEx@@8": "??_R1A@?0A@EA@CXTPBufferDCEx@@8_roc006f7b30",
+   "?_GetBaseClass@CXTPPrinterInfo@@KGPAUCRuntimeClass@@XZ": "?_GetBaseClass@CXTPPrinterInfo@@KGPAUCRuntimeClass@@XZ_roc006f7b30",
+   "?GetThisClass@CXTPPrinterInfo@@SGPAUCRuntimeClass@@XZ": "?GetThisClass@CXTPPrinterInfo@@SGPAUCRuntimeClass@@XZ_roc006f7b30",
+   "?GetRuntimeClass@CXTPPrinterInfo@@UBEPAUCRuntimeClass@@XZ": "?GetRuntimeClass@CXTPPrinterInfo@@UBEPAUCRuntimeClass@@XZ_roc006f7b30",
+   "??_7CXTPPrinterInfo@@6B@": "??_7CXTPPrinterInfo@@6B@_roc006f7b30",
+   "??_R1A@?0A@EA@CXTPPrinterInfo@@8": "??_R1A@?0A@EA@CXTPPrinterInfo@@8_roc006f7b30",
+   "?_GetNameOffset@CXTPPrinterInfo@@IAEGPAUtagDEVNAMES@@W4XTPEnumDeviceName@1@@Z": "?_GetNameOffset@CXTPPrinterInfo@@IAEGPAUtagDEVNAMES@@W4XTPEnumDeviceName@1@@Z_roc006f7b30",
+   "??_GCXTPBufferDCEx@@UAEPAXI@Z": "??_GCXTPBufferDCEx@@UAEPAXI@Z_roc006f7b30",
+   "??_GCXTPPrinterInfo@@UAEPAXI@Z": "??_GCXTPPrinterInfo@@UAEPAXI@Z_roc006f7b30",
+   "?GetName@CXTPPrinterInfo@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@W4XTPEnumDeviceName@1@@Z": "?GetName@CXTPPrinterInfo@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@W4XTPEnumDeviceName@1@@Z_roc006f7b30",
+   "__imp__GetWindowRect@8": "USER32.dll!GetClientRect"
+  },
+  "refs": {
+   "rebound:__imp__GetWindowRect@8": "00802d84"
+  }
+ },
+ "007ab0a0": {
+  "symbol": "?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z",
+  "status": "compile",
+  "why": [
+   "C:\\Users\\colin\\RoConstruct\\tools\\vc2008rtm\\Program Files\\Microsoft Visual Studio 9.0\\VC\\include\\xlocale(797) : fatal error C1088: Cannot flush compiler intermediate file: 'C:\\Users\\colin\\AppData\\Local\\Temp\\_CL_8d2c0000gl': No space left on device"
+  ],
+  "first": [
+   "C:\\Users\\colin\\RoConstruct\\tools\\vc2008rtm\\Program Files\\Microsoft Visual Studio 9.0\\VC\\include\\xlocale(797) : fatal error C1088: Cannot flush compiler intermediate file: 'C:\\Users\\colin\\AppData\\Local\\Temp\\_CL_8d2c0000gl': No space left on device"
+  ]
+ }
+}

@@ -1,0 +1,355 @@
+
+============================== 10:30:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: boost headers are not available here, so the signals types are local layout-only stand-ins.
+// This is a best-effort recovery and has not been checked against the original bytes.
+#include <intrin.h>
+
+namespace {
+
+struct sp_counted_base {
+    virtual void dispose() = 0;   // vtbl+4 (slot 1 after the dtor slot is stripped by layout)
+    virtual void destroy() = 0;   // vtbl+8
+    int use_count;                // +4
+    int weak_count;               // +8
+};
+
+struct any_placeholder {
+    virtual ~any_placeholder() {}
+};
+
+// INFERRED: boost::any holding a heap-allocated holder
+struct any_t {
+    any_placeholder* content;
+    ~any_t() { if (content) delete content; }
+};
+
+// INFERRED: shared_ptr<slot_base::data_t> passed by value to connect_slot
+struct shared_data {
+    void* px;
+    sp_counted_base* pn;
+};
+
+struct data_guard {
+    shared_data d;
+    ~data_guard() {
+        sp_counted_base* p = d.pn;
+        if (p) {
+            if (_InterlockedExchangeAdd((volatile long*)&p->use_count, -1) == 1) {
+                p->dispose();
+                if (_InterlockedExchangeAdd((volatile long*)&p->weak_count, -1) == 1)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+// INFERRED: group key = {enum, optional<any>}, three zeroed dwords
+struct group_key {
+    int kind;
+    int a;
+    int b;
+};
+
+struct connection {
+    int base;         // +0
+    void* con_px;     // +4
+    void* con_pn;     // +8
+    bool controlling; // +0xc
+};
+
+struct slot_data {
+    char pad[8];
+    int watch;        // +8
+};
+struct slot_ctrl {
+    char pad[0x1c];
+    slot_data* data;  // +0x1c
+};
+struct slot_t {
+    slot_ctrl* ctrl;  // +0
+    int pn;           // +4
+    char fn[16];      // +8  slot function (boost::function)
+};
+
+struct signal_t {
+    void* impl;
+};
+
+} // namespace
+
+extern "C" any_t* __fastcall fn_00499a40(any_t* self, int unusedEdx, const void* fn);
+extern "C" shared_data* __fastcall fn_004915b0(const slot_t* self, int unusedEdx, shared_data* ret);
+extern "C" connection* __fastcall fn_0056a900(void* impl, int unusedEdx, connection* ret,
+                                              const any_t* slotFn, const group_key* group,
+                                              shared_data data, int at);
+
+extern "C" connection* __fastcall fn_00499aa0(signal_t* self, int unusedEdx,
+                                              connection* ret, const slot_t* in_slot, int at)
+{
+    slot_data* d = in_slot->ctrl->data;
+    if (d == 0 || d->watch == 0) {
+        // !in_slot.is_active()
+        ret->con_px = 0;
+        ret->con_pn = 0;
+        ret->controlling = false;
+        return ret;
+    }
+
+    any_t slotFn;
+    fn_00499a40(&slotFn, 0, in_slot->fn);
+
+    group_key group;
+    group.kind = 0;
+    group.a = 0;
+    group.b = 0;
+
+    shared_data data;
+    fn_004915b0(in_slot, 0, &data);
+
+    fn_0056a900(self->impl, 0, ret, &slotFn, &group, data, at);
+
+    data_guard g;
+    g.d = data;
+    return ret;
+}
+```
+============================== 10:32:10 api:claude-sonnet-5-5
+
+============================== 10:33:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native headers were shown, so every type below is a local stand-in.
+// The layouts follow the offsets used in the disassembly.
+// INFERRED: this is boost::signals signal1<void, shared_ptr<Instance>>::connect(slot, at).
+// The slot is the first stack argument and the returned connection is the hidden second one.
+
+struct placeholder {
+    virtual ~placeholder() {}
+};
+
+struct any_t {
+    placeholder* content;
+};
+
+// INFERRED: shared_ptr control block; the vtable slots used are +4 (dispose) and +8 (destroy).
+struct sp_counted_base {
+    virtual void unused0();
+    virtual void dispose();
+    virtual void destroy();
+    int use_count;
+    int weak_count;
+};
+
+struct shared_data {
+    void* px;
+    sp_counted_base* pn;
+};
+
+struct SlotCtl {
+    char pad[8];
+    int  active;
+};
+
+struct SlotHdr {
+    char    pad[0x1c];
+    SlotCtl* ctl;
+};
+
+struct Slot {
+    SlotHdr* hdr;       // +0
+    int      pad4;
+    int      function;  // +8: the boost::function stored in the slot
+};
+
+struct Connection {
+    int  pad0;
+    int  a;     // +4
+    int  b;     // +8
+    char c;     // +0xc
+};
+
+struct stored_group {
+    int kind;
+    int g1;
+    int g2;
+};
+
+struct SignalImpl;
+
+struct Signal {
+    SignalImpl* impl;
+};
+
+extern "C" void* __fastcall fn_00499a40(any_t* self, int unusedEdx, void* srcFunction);
+extern "C" void  __fastcall fn_004915b0(Slot* self, int unusedEdx, shared_data* outData);
+extern "C" Connection* __fastcall fn_0056a900(SignalImpl* self, int unusedEdx,
+                                              Connection* ret,
+                                              const any_t* fn,
+                                              const stored_group* group,
+                                              shared_data data, int at);
+
+extern "C" Connection* __fastcall fn_00499aa0(Signal* self, int unusedEdx,
+                                              Slot* slot, Connection* ret, int at)
+{
+    SlotCtl* ctl = slot->hdr->ctl;
+    if (ctl == 0 || ctl->active == 0) {
+        ret->a = 0;
+        ret->b = 0;
+        ret->c = 0;
+        return ret;
+    }
+
+    any_t fn;
+    fn_00499a40(&fn, 0, &slot->function);
+
+    shared_data data;
+    fn_004915b0(slot, 0, &data);
+
+    stored_group group;
+    group.kind = 0;
+    group.g1 = 0;
+    group.g2 = 0;
+
+    fn_0056a900(self->impl, 0, ret, &fn, &group, data, at);
+
+    // release the shared_ptr<data_t> temporary
+    if (data.pn) {
+        if (_InterlockedDecrement((long*)&data.pn->use_count) == 0) {
+            data.pn->dispose();
+            if (_InterlockedDecrement((long*)&data.pn->weak_count) == 0)
+                data.pn->destroy();
+        }
+    }
+
+    // destroy the temporary function holder
+    if (fn.content)
+        delete fn.content;
+
+    return ret;
+}
+```
+
+Three things in this file are guesses:
+- **Callee signatures:** the arguments of `fn_0056a900` (the by-value `data` and `at`) are only approximated from the push order.
+- **Inactive-slot path:** the original returns without setting `eax` there. I return `ret` on both paths, so that branch will not match byte-for-byte.
+- **`_InterlockedDecrement`:** I used it without an include, which may not compile as-is.
+============================== 10:33:37 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native headers were shown, so every type below is a local stand-in.
+// The layouts follow the offsets used in the disassembly.
+// INFERRED: this is boost::signals signal1<void, shared_ptr<Instance>>::connect(slot, at).
+// The hidden return connection pointer is the first stack argument, then the slot, then 'at'.
+
+extern "C" long __cdecl _InterlockedDecrement(long volatile* addend);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct placeholder {
+    virtual ~placeholder() {}
+};
+
+struct any_t {
+    placeholder* content;
+};
+
+// INFERRED: shared_ptr control block; the vtable slots used are +4 (dispose) and +8 (destroy).
+struct sp_counted_base {
+    virtual void unused0();
+    virtual void dispose();
+    virtual void destroy();
+    long use_count;
+    long weak_count;
+};
+
+struct shared_data {
+    void* px;
+    sp_counted_base* pn;
+};
+
+struct SlotCtl {
+    char pad[8];
+    int  active;
+};
+
+struct SlotHdr {
+    char     pad[0x1c];
+    SlotCtl* ctl;
+};
+
+struct Slot {
+    SlotHdr* hdr;       // +0
+    int      pad4;
+    int      function;  // +8: the boost::function stored in the slot
+};
+
+struct Connection {
+    int  pad0;
+    int  a;     // +4
+    int  b;     // +8
+    char c;     // +0xc
+};
+
+// INFERRED: boost::signals::detail::stored_group { kind; shared_ptr<void> group; }
+struct stored_group {
+    int              kind;
+    void*            px;
+    sp_counted_base* pn;
+};
+
+struct SignalImpl;
+
+struct Signal {
+    SignalImpl* impl;
+};
+
+extern "C" void* __fastcall fn_00499a40(any_t* self, int unusedEdx, void* srcFunction);
+extern "C" void  __fastcall fn_004915b0(Slot* self, int unusedEdx, shared_data* outData);
+extern "C" Connection* __fastcall fn_0056a900(SignalImpl* self, int unusedEdx,
+                                              Connection* ret,
+                                              const any_t* fn,
+                                              const stored_group* group,
+                                              shared_data data, int at);
+
+extern "C" Connection* __fastcall fn_00499aa0(Signal* self, int unusedEdx,
+                                              Connection* ret, Slot* slot, int at)
+{
+    SlotCtl* ctl = slot->hdr->ctl;
+    if (ctl == 0 || ctl->active == 0) {
+        ret->a = 0;
+        ret->b = 0;
+        ret->c = 0;
+        return ret;
+    }
+
+    any_t fn;
+    fn_00499a40(&fn, 0, &slot->function);
+
+    shared_data data;
+    fn_004915b0(slot, 0, &data);
+
+    stored_group group;
+    group.kind = 0;
+    group.px = 0;
+    group.pn = 0;
+
+    fn_0056a900(self->impl, 0, ret, &fn, &group, data, at);
+
+    // ~stored_group: release shared_ptr<void>
+    sp_counted_base* pn = group.pn;
+    if (pn) {
+        if (_InterlockedDecrement(&pn->use_count) == 0) {
+            pn->dispose();
+            if (_InterlockedDecrement(&pn->weak_count) == 0)
+                pn->destroy();
+        }
+    }
+
+    // ~any
+    if (fn.content)
+        delete fn.content;
+
+    return ret;
+}
+```

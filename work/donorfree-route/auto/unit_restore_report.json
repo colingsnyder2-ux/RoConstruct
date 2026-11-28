@@ -1,0 +1,442 @@
+{
+ "units": {
+  "roc_large_tree_c038c7cd2fa8574a.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "00541f70",
+    "00543100",
+    "00543670",
+    "00544780",
+    "0054b520",
+    "0054e6b0",
+    "0054f3f0",
+    "005500a0"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "mined: std::set<int> explicit instantiation + insert/insert(hint)/erase(it)/erase(range)/erase(key) calls, _DLL; 6/6 analogs 100%"
+  },
+  "roc_boost_resume_c61d1bd756da77ae.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "00595840"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "mined: boost 1.34.1 libs/signals/src/slot.cpp alone with NDEBUG (00595840 = slot_base::create_connection); combined with other signals .cpp it drops to 46%"
+  },
+  "roc_inherited_members_8012541ea306ed9d.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "00550f60"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "RakPeer.cpp": {
+   "recipes": [
+    "rbx2016-raknet"
+   ],
+   "ok": [
+    "004c1b10"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "not a generated unit: file existed in work/donors/ROBLOX2016; copied into tools/roblox2016 tree"
+  },
+  "roc_profiled_ordered_index_f1cfe071f3a26b00.cpp": {
+   "recipes": [
+    "openrbx-raknet"
+   ],
+   "ok": [
+    "004c6770",
+    "004c67f0",
+    "004c66c0"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "stored text byte-exact (hash name matches); needed tree + boost junction"
+  },
+  "roc_profiled_ordered_index_8a30f7d3ed242e0d.cpp": {
+   "recipes": [
+    "openrbx-raknet"
+   ],
+   "ok": [
+    "004c9930",
+    "004c6870",
+    "004c6980",
+    "004c69e0",
+    "004c6710"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "stored text byte-exact (hash name matches); needed tree + boost junction"
+  },
+  "roc_espclaude_74a6e31c3da6b639.cpp": {
+   "recipes": [
+    "openrbx-raknet"
+   ],
+   "ok": [
+    "004bff40",
+    "004c42c0"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "stored text byte-exact (hash name matches); needed tree + boost junction"
+  },
+  "roc_espclaude_e207e3bcd8582389.cpp": {
+   "recipes": [
+    "openrbx-raknet"
+   ],
+   "ok": [
+    "004c0420"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "stored text byte-exact (hash name matches); needed tree + boost junction"
+  },
+  "roc_boost_finish_239abb6d60853838.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "00540440"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_finish_0c14e773d5c0ba02.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "0061f730"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "mined: any_cast<shared_ptr<RBX::Instance>>(&a) with noinline raise(bad_any_cast) helper (original throw_exception<bad_any_cast> is out-of-line at 0040a3f0)"
+  },
+  "roc_manual_mainframe_0fe43c76eb69f1fe.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "00430bf0"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "mined: findDisplayMode body with explicit DEVMODEA* volatile result param copied to a const pointer at entry (pins the early ebx return-slot load); 2008-06 00430bf0 and 2009-06 00429d90 both 100%. Compiled symbol is ?findDisplayMode@@YAPAU_devicemodeA@@RAU1@PBDH@Z (same ABI as by-value)."
+  },
+  "roc_boost_resume_a182d654d1ce7cc0.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "00595230"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "mined: #include of boost 1.34.1 libs/signals/src/*.cpp (signal_base, named_slot_map, connection, slot, trackable) with NDEBUG; 00595230 = connection::disconnect"
+  },
+  "client-rtti-0806de51659b7c42a80f.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "0042cf50"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_resume_df54928aa29a52f6.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "0056a900"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_renderdevice_reset_93df1a627de49e6a.cpp": {
+   "recipes": [
+    "rbxgs-g3d"
+   ],
+   "ok": [
+    "0047b5f0"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "mined: copy of rbxgs GLG3Dcpp/RenderDevice.cpp with glGetError(); inserted after glDrawBuffer(GL_BACK) (stored in local store, g3d key)"
+  },
+  "roc_boost_resume_389d0bd197ae56e1.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "005f3580",
+    "005f2ab0"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_resume_ca18cb6bd8223514.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "005f4620",
+    "005f4840",
+    "005f4990",
+    "005f9ae0"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_resume_e8ec57138b7c1e28.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "005f6080",
+    "005f8770",
+    "005f5cc0",
+    "005f4af0",
+    "005f4f80",
+    "005f32f0",
+    "005f5eb0",
+    "005f65e0",
+    "005f5ff0",
+    "005f3110",
+    "005f6110",
+    "005f7e10",
+    "005f3630"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_resume_1a066d61bcfa73c0.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "005f68d0",
+    "005f6930",
+    "005f4470",
+    "005f4500"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "client-rtti-bf08f30a8aa6090dc7b7.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "005f31c0",
+    "005f5710",
+    "005f6370",
+    "005f3250",
+    "005f3b80",
+    "005f9aa0",
+    "005f50b0",
+    "005f2630",
+    "005f3280"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_string_sink_401c42386b16c308.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll",
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "005f9690",
+    "005f33a0",
+    "005f9750",
+    "005f2a50",
+    "005f2a00"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_resume_916365a4f87a380b.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "005f5750",
+    "005f8400",
+    "005f7d80",
+    "005f53d0",
+    "005f55c0",
+    "005f80c0"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "client-rtti-33c7763faad992b0d673.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "005f2340"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_boost_resume_c59fdf18c9553c65.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1-dll"
+   ],
+   "ok": [
+    "005f9770"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "client-rtti-74d0c103b044c09bef17.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "005f2390"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "roc_unit_9ef8423e6ab5aac9.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "005f38e0"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  },
+  "util/PV.cpp": {
+   "recipes": [
+    "rbxgs",
+    "rbxgs-dll"
+   ],
+   "ok": [
+    "00598a60",
+    "00613e30",
+    "00658c50"
+   ],
+   "not_ok": [],
+   "status": "restored",
+   "how": "donor file deleted upstream (RBXGSdecomp 6fcc4b0, PV members inlined into PV.h); wrote tools/rbxgs/Client/App/util/PV.cpp that anchors the inline bodies; 3/3 analogs 100%"
+  },
+  "client-rtti-20d7263f39baa3c2210d.cpp": {
+   "recipes": [
+    "templates-boost-1_34_1"
+   ],
+   "ok": [
+    "005f25d0"
+   ],
+   "not_ok": [],
+   "status": "restored"
+  }
+ },
+ "convert_now": [
+  "0042cf50",
+  "00430bf0",
+  "0047b5f0",
+  "004bff40",
+  "004c0420",
+  "004c1b10",
+  "004c42c0",
+  "004c66c0",
+  "004c6710",
+  "004c6770",
+  "004c67f0",
+  "004c6870",
+  "004c6980",
+  "004c69e0",
+  "004c9930",
+  "00540440",
+  "00541f70",
+  "00543100",
+  "00543670",
+  "00544780",
+  "0054b520",
+  "0054e6b0",
+  "0054f3f0",
+  "005500a0",
+  "00550f60",
+  "0056a900",
+  "00595230",
+  "00595840",
+  "00598a60",
+  "005f2340",
+  "005f2390",
+  "005f25d0",
+  "005f2630",
+  "005f2a00",
+  "005f2a50",
+  "005f2ab0",
+  "005f3110",
+  "005f31c0",
+  "005f3250",
+  "005f3280",
+  "005f32f0",
+  "005f33a0",
+  "005f3580",
+  "005f3630",
+  "005f38e0",
+  "005f3b80",
+  "005f4470",
+  "005f4500",
+  "005f4620",
+  "005f4840",
+  "005f4990",
+  "005f4af0",
+  "005f4f80",
+  "005f50b0",
+  "005f53d0",
+  "005f55c0",
+  "005f5710",
+  "005f5750",
+  "005f5cc0",
+  "005f5eb0",
+  "005f5ff0",
+  "005f6080",
+  "005f6110",
+  "005f6370",
+  "005f65e0",
+  "005f68d0",
+  "005f6930",
+  "005f7d80",
+  "005f7e10",
+  "005f80c0",
+  "005f8400",
+  "005f8770",
+  "005f9690",
+  "005f9750",
+  "005f9770",
+  "005f9aa0",
+  "005f9ae0",
+  "00613e30",
+  "0061f730",
+  "00658c50"
+ ],
+ "note": "Restored units are regenerated, NOT hash-identical: file keeps the original name but content hash differs (original text unrecoverable). Each was verified by 'roc check 2008-06 ADDR' = 100% MATCH vs the exe for every analog listed. Written to tools/libs/templates-boost-1_34_1/ and recorded in local/units/generated-units.json (store key templates-boost-1_34_1). Boost recipes use `generate`, so the dll recipe reads the same tree.",
+ "next_steps": [
+  "Reconvert addresses in convert_now (78).",
+  "tools/rbxgs/Client/App/util/PV.cpp was recreated locally (upstream deleted it); tools/openrbx RakNet30 tree + boost junction added; tools/roblox2016 raknet tree filled."
+ ],
+ "tree_setup": [
+  "tools/openrbx/3rdparty/RakNet30/Source extracted from OpenRBX origin/main Client/Network/raknet30/Source (git fetch origin main in tools/openrbx updated origin/main ref only; worktree untouched)",
+  "junction tools/openrbx/3rdparty/boost_1_34_1 -> tools/libs/boost_1_34_1 (recipe include path needs it; remove with rmdir)",
+  "tools/roblox2016/src/ROBLOX2016-main/Network/raknet/Source filled from work/donors/ROBLOX2016 (cp -rn, nothing overwritten)"
+ ]
+}

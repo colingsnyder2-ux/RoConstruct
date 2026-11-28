@@ -1,0 +1,45 @@
+
+============================== 16:48:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: static initializer: constructs a global at 0x9738f0, then registers its destructor via atexit.
+extern "C" int __fastcall fn_0054feb0(void* self, int unusedEdx, int a1);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" char g_009738f0[];
+
+extern "C" void __cdecl fn_007fc650(void);
+
+extern "C" void fn_007f26c0(void)
+{
+    // INFERRED: the call to fn_0054feb0 pushes no argument in the disassembly
+    fn_0054feb0(g_009738f0, 0, 0);
+    atexit(fn_007fc650);
+}
+```
+============================== 16:48:55 api:claude-sonnet-5-5
+The original has no pushed argument and no edx setup, and it uses a frame pointer with `push ebp` / `mov ebp, esp`. That matches a call to a one-argument-less `__thiscall` member function, and the analog's `#pragma optimize("g", off)` explains the frame.
+
+The analog is `G.m(); tail(...)`, which is a member call followed by a plain call. I'm following it with a struct whose member `m()` is declared but not defined, so the compiler emits `mov ecx, G` and a call.
+
+For the symbol names, the member function would need the real mangled name to link. The rules require `fn_0054feb0` with C linkage, so I redirect the member through `__asm`, which is not allowed here. I'll use a `__fastcall` extern with an unused edx parameter instead. The original pushes nothing and never sets edx, so the callee must take no stack argument. I declare `fn_0054feb0(void* self)` as `__fastcall` and pass only ecx. This is not exactly the "verbatim" convention, but it gives a call with no push and no edx setup.
+
+With optimization off globally for the function (`#pragma optimize("g", off)`), the frame pointer is kept, and `atexit` is called with an argument and then `add esp, 4`. The callee that `atexit` registers is `fn_007fc650`, declared as an `extern "C"` function and passed by address, as in the analog.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: static initializer: constructs a global at 0x9738f0, then registers its destructor via atexit.
+#pragma optimize("g", off)
+extern "C" int __fastcall fn_0054feb0(void* self);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" char g_009738f0[];
+
+extern "C" void __cdecl fn_007fc650(void);
+
+extern "C" void fn_007f26c0(void)
+{
+    fn_0054feb0(g_009738f0);
+    atexit(fn_007fc650);
+}
+```

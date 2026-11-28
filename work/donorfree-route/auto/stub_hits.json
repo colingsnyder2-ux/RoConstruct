@@ -1,0 +1,42 @@
+[
+ {
+  "name": "?getLogFileName@MainLogManager@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "addr": null,
+  "caller": "00646d1d ?getLog@LogManager@@QAEPAVLog@RBX@@XZ+6d"
+ },
+ {
+  "name": "?getCPUSpeed@Render@RBX@@YAHXZ",
+  "addr": "005016f0",
+  "caller": "004aa2ad ??0SpecData@Render@RBX@@QAE@XZ+4d"
+ },
+ {
+  "name": "?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "addr": "00501590",
+  "caller": "004aa360 ??0SpecData@Render@RBX@@QAE@XZ+100"
+ },
+ {
+  "name": "?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "addr": "005019f0",
+  "caller": "004aa38f ??0SpecData@Render@RBX@@QAE@XZ+12f"
+ },
+ {
+  "name": "?Create@CImage@ATL@@QAEHHHHK@Z",
+  "addr": null,
+  "caller": "004247b4 ?loadIcon@@YA_NPAVCXTPImageManager@@IPBDW4XTPImageState@@@Z+104"
+ },
+ {
+  "name": "func_006dba00",
+  "addr": "006dba00",
+  "caller": "6d02beb3 $R00017A+6a9a6bb3"
+ },
+ {
+  "name": "?OnWindowPosChanging@CRobloxWnd@@QAEXPAUtagWINDOWPOS@@@Z",
+  "addr": "0045bf60",
+  "caller": "6d02be77 $R00017A+6a9a6b77"
+ },
+ {
+  "name": "?getRenderSystemData@Renderable@Ogre@@UBEPAVRenderSystemData@12@XZ",
+  "addr": null,
+  "caller": "100dcae5 $R00017A+da577e5"
+ }
+]

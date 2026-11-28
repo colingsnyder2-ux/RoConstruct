@@ -1,0 +1,223 @@
+
+============================== 15:01:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_005e41d0(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00645a70(void* self, int unusedEdx);
+
+void* __cdecl operator new(unsigned int);
+
+// INFERRED: RotateJoint-derived object of size 0xc8 (derived vtable 0x83e13c, float at 0xc4)
+struct RotateJointBase {
+    unsigned int words[49];
+    RotateJointBase();
+};
+
+struct RotateJointDerived : RotateJointBase {
+    float value;
+    RotateJointDerived() : RotateJointBase(), value(0.0f) {
+        words[0] = 0x0083e13c;
+    }
+};
+
+// INFERRED: factory-like object with multiple vtables
+struct FactoryBase {
+    unsigned int words[77];
+    FactoryBase(RotateJointBase*);
+};
+
+struct Factory : FactoryBase {
+    Factory();
+};
+
+Factory::Factory() : FactoryBase(new RotateJointDerived) {
+    words[0]  = 0x0083f4dc;
+    words[4]  = 0x0083f4d0;
+    words[5]  = 0x0083f4c8;
+    words[8]  = 0x0083f4c0;
+    words[9]  = 0x0083f4b0;
+    words[17] = 0x0083f4a0;
+    words[25] = 0x0083f490;
+    words[33] = 0x0083f480;
+    words[41] = 0x0083f470;
+    words[49] = 0x0083f460;
+    words[76] = 0x0083f448;
+}
+```
+============================== 15:01:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_005e41d0(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00645a70(void* self, int unusedEdx);
+
+void* __cdecl operator new(unsigned int);
+
+// Vtable symbols of unknown names.
+extern "C" char g_0083e13c[];
+extern "C" char g_0083f4dc[];
+extern "C" char g_0083f4d0[];
+extern "C" char g_0083f4c8[];
+extern "C" char g_0083f4c0[];
+extern "C" char g_0083f4b0[];
+extern "C" char g_0083f4a0[];
+extern "C" char g_0083f490[];
+extern "C" char g_0083f480[];
+extern "C" char g_0083f470[];
+extern "C" char g_0083f460[];
+extern "C" char g_0083f448[];
+
+// INFERRED: RotateJoint-derived object of size 0xc8 (derived vtable, float at 0xc4)
+struct RotateJointDerived {
+    void* words[49];
+    float value;
+    RotateJointDerived() {
+        fn_00645a70(this, 0);
+        value = 0.0f;
+        words[0] = g_0083e13c;
+    }
+};
+
+// INFERRED: factory-like object with multiple vtables, size 0x134
+struct Factory {
+    void* words[77];
+};
+
+extern "C" Factory* __fastcall fn_005e4c60(Factory* self, int unusedEdx)
+{
+    fn_005e41d0(self, 0, (int)new RotateJointDerived);
+    self->words[0]  = g_0083f4dc;
+    self->words[4]  = g_0083f4d0;
+    self->words[5]  = g_0083f4c8;
+    self->words[8]  = g_0083f4c0;
+    self->words[9]  = g_0083f4b0;
+    self->words[17] = g_0083f4a0;
+    self->words[25] = g_0083f490;
+    self->words[33] = g_0083f480;
+    self->words[41] = g_0083f470;
+    self->words[49] = g_0083f460;
+    self->words[76] = g_0083f448;
+    return self;
+}
+```
+============================== 15:01:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_005e41d0(void* self, int unusedEdx, int a1);
+
+void* __cdecl operator new(unsigned int);
+
+// INFERRED: the base-class constructor of the factory is fn_005e41d0 (real thiscall member).
+// Alias the member symbol to the fn_ symbol so no "xor edx, edx" is emitted at the call.
+#pragma comment(linker, "/alternatename:??0FactoryBase@@QAE@PAVRotateJoint@RBX@@@Z=@fn_005e41d0@12")
+
+namespace RBX {
+struct RotateJoint {
+    unsigned int words[49];
+    RotateJoint();
+};
+}
+
+// INFERRED: RotateJoint-derived object of size 0xc8 (derived vtable, float at 0xc4)
+struct RotateJointDerived : RBX::RotateJoint {
+    float value;
+    RotateJointDerived() : RBX::RotateJoint(), value(0.0f) {
+        words[0] = 0x0083e13c;
+    }
+};
+
+// INFERRED: factory-like object with multiple vtables, size 0x134
+struct FactoryBase {
+    unsigned int words[77];
+    FactoryBase(RBX::RotateJoint*);
+};
+
+struct Factory : FactoryBase {
+    Factory();
+};
+
+Factory::Factory() : FactoryBase(new RotateJointDerived)
+{
+    words[0]  = 0x0083f4dc;
+    words[4]  = 0x0083f4d0;
+    words[5]  = 0x0083f4c8;
+    words[8]  = 0x0083f4c0;
+    words[9]  = 0x0083f4b0;
+    words[17] = 0x0083f4a0;
+    words[25] = 0x0083f490;
+    words[33] = 0x0083f480;
+    words[41] = 0x0083f470;
+    words[49] = 0x0083f460;
+    words[76] = 0x0083f448;
+}
+```
+============================== 15:02:02 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_005e41d0(void* self, int unusedEdx, int a1);
+
+void* __cdecl operator new(unsigned int);
+
+// Unknown globals (vtables) referenced by address
+extern "C" char g_0083e13c[];
+extern "C" char g_0083f4dc[];
+extern "C" char g_0083f4d0[];
+extern "C" char g_0083f4c8[];
+extern "C" char g_0083f4c0[];
+extern "C" char g_0083f4b0[];
+extern "C" char g_0083f4a0[];
+extern "C" char g_0083f490[];
+extern "C" char g_0083f480[];
+extern "C" char g_0083f470[];
+extern "C" char g_0083f460[];
+extern "C" char g_0083f448[];
+
+// INFERRED: the base-class constructor of the factory is fn_005e41d0 (real thiscall member).
+// Alias the member symbol to the fn_ symbol so no "xor edx, edx" is emitted at the call.
+#pragma comment(linker, "/alternatename:??0FactoryBase@@QAE@PAVRotateJoint@RBX@@@Z=@fn_005e41d0@12")
+// INFERRED: the target itself (unnamed) is this constructor; let fn_005e4c60 references resolve to it.
+#pragma comment(linker, "/alternatename:@fn_005e4c60@8=??0Factory@@QAE@XZ")
+
+namespace RBX {
+struct RotateJoint {
+    unsigned int words[49];
+    RotateJoint();
+};
+}
+
+// INFERRED: RotateJoint-derived object of size 0xc8 (derived vtable, float at 0xc4)
+struct RotateJointDerived : RBX::RotateJoint {
+    float value;
+    RotateJointDerived() : RBX::RotateJoint(), value(0.0f) {
+        words[0] = (unsigned int)g_0083e13c;
+    }
+};
+
+// INFERRED: factory-like object with multiple vtables, size 0x134
+struct FactoryBase {
+    unsigned int words[77];
+    FactoryBase(RBX::RotateJoint*);
+};
+
+struct Factory : FactoryBase {
+    Factory();
+};
+
+Factory::Factory() : FactoryBase(new RotateJointDerived)
+{
+    words[0]  = (unsigned int)g_0083f4dc;
+    words[4]  = (unsigned int)g_0083f4d0;
+    words[5]  = (unsigned int)g_0083f4c8;
+    words[8]  = (unsigned int)g_0083f4c0;
+    words[9]  = (unsigned int)g_0083f4b0;
+    words[17] = (unsigned int)g_0083f4a0;
+    words[25] = (unsigned int)g_0083f490;
+    words[33] = (unsigned int)g_0083f480;
+    words[41] = (unsigned int)g_0083f470;
+    words[49] = (unsigned int)g_0083f460;
+    words[76] = (unsigned int)g_0083f448;
+}
+```

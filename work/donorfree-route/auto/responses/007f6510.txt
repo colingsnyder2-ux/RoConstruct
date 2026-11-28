@@ -1,0 +1,111 @@
+
+============================== 16:25:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: each 12-byte by-value argument is a {function pointer, this-adjust offset, extra} triple (accessor slot).
+struct AccessorSlot {
+    void* fn;
+    int   adj;
+    int   extra;
+};
+
+extern "C" int __fastcall fn_005da7e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      AccessorSlot a3, AccessorSlot a4, int a5);
+
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
+
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
+
+extern "C" void fn_007f6510()
+{
+    AccessorSlot first;
+    first.fn = (void*)&fn_005dc090;
+    first.adj = -332;
+    first.extra = 0;
+
+    AccessorSlot second;
+    second.fn = (void*)&fn_005d7500;
+    second.adj = -332;
+    second.extra = 0;
+
+    fn_005da7e0(g_0097a2d8, 0, "WalkRotationalVelocity", "Control", second, first, 4);
+    atexit(fn_007ff3e0);
+}
+```
+============================== 16:26:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da7e0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
+
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
+
+extern "C" void fn_007f6510()
+{
+    // INFERRED: two accessor triples {fn, this-adjust, extra} passed by value.
+    int adj = -332;
+    int zero1 = 0;
+    int zero2 = 0;
+    int fnA = (int)&fn_005dc090;
+    int fnB = (int)&fn_005d7500;
+
+    fn_005da7e0(g_0097a2d8, adj,
+                (int)"WalkRotationalVelocity", (int)"Control",
+                fnB, adj, zero2,
+                fnA, adj, zero1,
+                4);
+    atexit(fn_007ff3e0);
+}
+```
+============================== 16:26:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte by-value accessor, shaped like an MSVC member-function pointer
+// for a class with virtual inheritance: {address, this-adjust, vbtable offset}.
+struct MemberPtr12 {
+    void* fn;
+    int adj;
+    int vb;
+};
+
+extern "C" int __fastcall fn_005da7e0(void* self, int unusedEdx, const char* name, const char* category, MemberPtr12 a, MemberPtr12 b, int flags);
+
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
+
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
+
+extern "C" void fn_007f6510()
+{
+    MemberPtr12 a;
+    a.fn = (void*)&fn_005dc090;
+    a.adj = -332;
+    a.vb = 0;
+
+    MemberPtr12 b;
+    b.fn = (void*)&fn_005d7500;
+    b.adj = -332;
+    b.vb = 0;
+
+    fn_005da7e0(g_0097a2d8, -332, "WalkRotationalVelocity", "Control", b, a, 4);
+    atexit((void (__cdecl*)())fn_007ff3e0);
+}
+```
+
+I haven't compiled this or compared it against the target bytes, so it may still differ from the original. The earlier draft passed plain ints, so the compiler pushed them one by one instead of building two 12-byte temporaries. This version passes the two accessors as 12-byte structs by value, which should reproduce the `sub esp, 0xc` pattern. The struct layout and the `-332` value passed for the unused `edx` argument are guesses.

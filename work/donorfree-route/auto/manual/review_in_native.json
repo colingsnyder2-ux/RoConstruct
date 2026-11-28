@@ -1,0 +1,233 @@
+{
+ "0061f050": [
+  "LuaBridge2008Enum.cpp"
+ ],
+ "0063c870": [
+  "SeatTouched.cpp"
+ ],
+ "00598710": [
+  "AppUnit594_2008Decal.cpp"
+ ],
+ "00598750": [
+  "AppUnit594_2008Decal.cpp"
+ ],
+ "0059eca0": [
+  "SpecialShape.cpp",
+  "ViewNewPartMaterial.cpp"
+ ],
+ "005d9db0": [
+  "HumanoidState.cpp",
+  "HumanoidStateFloor.cpp"
+ ],
+ "004c66c0": [
+  "AppUnit4CCPhysicsSenderIndex.cpp"
+ ],
+ "0062b5c0": [
+  "AppUnit628Explosion.cpp"
+ ],
+ "0040a6c0": [
+  "AuthoringSettings.cpp"
+ ],
+ "0048dca0": [
+  "AppUnit48C_2008Signals.cpp"
+ ],
+ "004a9d00": [
+  "NetworkSettings.cpp"
+ ],
+ "005640a0": [
+  "DebugSettings.cpp"
+ ],
+ "006662f0": [
+  "HumanoidStates1Leaves.cpp",
+  "HumanoidStates3.cpp"
+ ],
+ "0049edb0": [
+  "NetworkClientServer2008Client.cpp"
+ ],
+ "004a1580": [
+  "NetworkClientServer2008Server.cpp"
+ ],
+ "00540440": [
+  "SceneManagerAggregating2008.cpp"
+ ],
+ "005e2420": [
+  "Lighting2008.cpp",
+  "LightingRecovery_005e22c0.cpp"
+ ],
+ "0049acd0": [
+  "FlagStand.cpp",
+  "NetworkPlayers.cpp",
+  "SpawnLocationTouched.cpp"
+ ],
+ "00467550": [
+  "DxUserInput.cpp"
+ ],
+ "004675e0": [
+  "DxUserInput.cpp",
+  "Inferred_0046a100.cpp"
+ ],
+ "00490a60": [
+  "FunctorInst_00490a60.cpp"
+ ],
+ "005b2670": [
+  "AppUnit5B0_2008Accoutrement.cpp"
+ ],
+ "005d7a90": [
+  "Humanoid2008.cpp",
+  "ToolEvents.cpp"
+ ],
+ "0045ebe0": [
+  "NetworkReplicator2008StatsItem.cpp"
+ ],
+ "00618cd0": [
+  "Inferred_00618cd0.cpp"
+ ],
+ "004a42c0": [
+  "NetworkClientServer2008Server.cpp"
+ ],
+ "00501400": [
+  "AppUnit500Profiler.cpp",
+  "RenderSpecData.cpp"
+ ],
+ "005e22c0": [
+  "LightingRecovery_005e22c0.cpp"
+ ],
+ "005e2370": [
+  "LightingRecovery_005e22c0.cpp"
+ ],
+ "005edde0": [
+  "SurfacePropDescriptor.cpp"
+ ],
+ "005ee120": [
+  "SurfacePropDescriptor.cpp"
+ ],
+ "005ee4a0": [
+  "SurfacePropDescriptor.cpp"
+ ],
+ "005eea70": [
+  "SurfacePropDescriptor.cpp"
+ ],
+ "006147f0": [
+  "AppUnit5F8KernelArrays.cpp",
+  "BodyPrimitive2008Body.cpp"
+ ],
+ "005bb940": [
+  "AppUnit5B4SoundReflection.cpp"
+ ],
+ "005e2030": [
+  "Lighting2008.cpp",
+  "LightingRecovery_005e22c0.cpp"
+ ],
+ "004a0780": [
+  "AppUnit4A0ClientDescriptors.cpp"
+ ],
+ "004a18c0": [
+  "NetworkClientServer2008Server.cpp"
+ ],
+ "004aa9a0": [
+  "TwinInst_004aa9a0.cpp"
+ ],
+ "005656b0": [
+  "TwinInst_005656b0.cpp"
+ ],
+ "005b87a0": [
+  "SoundChannel.cpp",
+  "SoundServiceFmod.cpp",
+  "SoundServiceOpen.cpp"
+ ],
+ "0060c180": [
+  "Feature.cpp",
+  "TwinInst_0060c180.cpp"
+ ],
+ "004db400": [
+  "ViewG3D2008.cpp",
+  "ViewNewPartMesh2008.cpp"
+ ],
+ "005d2670": [
+  "ServiceProviderDebrisFind.cpp",
+  "ServiceProviderSpawnCreate.cpp"
+ ],
+ "0062ccd0": [
+  "FlagStandServiceCtor.cpp"
+ ],
+ "0059d130": [
+  "PartInstanceProperties.cpp",
+  "TwinInst_0059d130.cpp"
+ ],
+ "0059d390": [
+  "TwinInst_0059d390.cpp"
+ ],
+ "005e2570": [
+  "Lighting2008.cpp"
+ ],
+ "0063c430": [
+  "Seat.cpp",
+  "SeatTouched.cpp"
+ ],
+ "005d8740": [
+  "HumanoidCamera.cpp",
+  "TwinInst_005d8740.cpp"
+ ],
+ "005d8540": [
+  "HumanoidCamera.cpp"
+ ],
+ "004aa150": [
+  "NetworkSettings.cpp"
+ ],
+ "004aa2c0": [
+  "NetworkSettings.cpp"
+ ],
+ "00564d70": [
+  "DebugSettings.cpp"
+ ],
+ "00564a60": [
+  "DebugSettings.cpp"
+ ],
+ "00614e00": [
+  "PartTypeEnums.cpp"
+ ],
+ "00564be0": [
+  "DebugSettings.cpp"
+ ],
+ "004471e0": [
+  "EnumDescCtors2008.cpp"
+ ],
+ "0059c4a0": [
+  "PartInstanceProperties.cpp"
+ ],
+ "005d0140": [
+  "Hopper.cpp"
+ ],
+ "00474a50": [
+  "TextureProxyRender.cpp"
+ ],
+ "005e3870": [
+  "JointInstanceAdorn.cpp"
+ ],
+ "00430bf0": [
+  "CMainFrameDisplay.cpp"
+ ],
+ "004c69e0": [
+  "InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
+ ],
+ "0061bda0": [
+  "LuaBridge2008Instance.cpp"
+ ],
+ "0061c2c0": [
+  "LuaBridge2008Instance.cpp",
+  "LuaObjectBridgeToString.cpp"
+ ],
+ "005e0c20": [
+  "Lighting2008.cpp"
+ ],
+ "0061abe0": [
+  "LuaBridge2008Instance.cpp"
+ ],
+ "0061b190": [
+  "LuaBridge2008Atomic.cpp",
+  "LuaBridge2008Instance.cpp"
+ ],
+ "00674790": [
+  "AdornRbxGfxBounds_0066fe30.cpp"
+ ]
+}

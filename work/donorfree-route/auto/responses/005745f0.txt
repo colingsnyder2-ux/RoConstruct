@@ -1,0 +1,331 @@
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-opus-5-5
+
+============================== 21:18:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is a compiler-generated
+// vtable thunk, `sub ecx,0x14 ; jmp TextDisplay::`vector deleting destructor'`.
+// It is emitted when a class with a virtual destructor has a secondary base at
+// offset 20. I reconstruct that layout so the compiler generates the thunk.
+namespace RBX {
+
+// INFERRED: primary base: vptr + 16 bytes of data, so the next base sits at offset 20
+struct TextDisplayPrimaryBase {
+    int data[4];
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base with a virtual destructor, at offset 20 in TextDisplay
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    int member;
+    TextDisplay();
+    virtual ~TextDisplay();
+};
+
+// Defining the destructor out-of-line makes the compiler emit the scalar and
+// vector deleting destructors and the adjustor{20} thunk for the secondary base.
+TextDisplay::~TextDisplay() {}
+
+TextDisplay::TextDisplay() : member(0) {}
+
+} // namespace RBX
+```
+============================== 21:19:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is a compiler-generated
+// vtable thunk, `sub ecx,0x14 ; jmp TextDisplay::`vector deleting destructor'`.
+// It exists because TextDisplay has a secondary base with a virtual destructor
+// at offset 20. I reconstruct that layout so the compiler generates the thunk.
+namespace RBX {
+
+// INFERRED: primary base: vptr + 16 bytes of data, so the next base sits at offset 20
+struct TextDisplayPrimaryBase {
+    int data[4];
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base with a virtual destructor, at offset 20 in TextDisplay
+struct TextDisplaySecondaryBase {
+    virtual ~TextDisplaySecondaryBase() {}
+};
+
+class TextDisplay : public TextDisplayPrimaryBase, public TextDisplaySecondaryBase {
+public:
+    int member;
+    TextDisplay();
+    virtual ~TextDisplay();   // INFERRED: defined elsewhere in the original unit
+};
+
+// Defining the constructor makes the compiler emit the vtable, the vector
+// deleting destructor, and the adjustor{20} thunk for the secondary base.
+TextDisplay::TextDisplay() : member(0) {}
+
+} // namespace RBX
+```
+============================== 17:48:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TextDisplay's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no virtual destructor.
+class Local_005745f0_Primary {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that TextDisplay overrides.
+class Local_005745f0_Secondary {
+public:
+    virtual ~Local_005745f0_Secondary() {}
+    int x;
+};
+
+class TextDisplay : public Local_005745f0_Primary, public Local_005745f0_Secondary {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+TextDisplay::TextDisplay() : y(0) {}
+TextDisplay::~TextDisplay() {}
+
+}
+```
+
+============================== 17:48:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TextDisplay's own vector deleting destructor.
+// Defining the destructor out of line in the real class makes the compiler emit
+// the vector deleting destructor and its adjustor thunk.
+// INFERRED: assumes the real header declares a virtual ~TextDisplay() that is
+// not already defined inline.
+TextDisplay::~TextDisplay()
+{
+}
+
+}
+```
+
+============================== 17:48:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TextDisplay's own vector deleting destructor.
+// The destructor is implicit in the real header, so it cannot be defined out
+// of line (C2600). Deleting through a TextDisplay pointer instead makes the
+// compiler generate the implicit virtual destructor and its deleting-destructor
+// thunks.
+// INFERRED: the header gives TextDisplay a virtual base with a virtual
+// destructor at offset 20.
+void Local_005745f0(TextDisplay* p)
+{
+    delete p;
+}
+
+}
+```
+
+============================== 18:11:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TextDisplay's own vector deleting
+// destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), no virtual dtor.
+class TextDisplayBase0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 owning the virtual destructor.
+class TextDisplayBase1 {
+public:
+    virtual ~TextDisplayBase1() {}
+    int x;
+};
+
+class TextDisplay : public TextDisplayBase0, public TextDisplayBase1 {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+TextDisplay::TextDisplay() : y(0) {}
+TextDisplay::~TextDisplay() {}
+
+}
+```
+
+============================== 18:11:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TextDisplay's own vector deleting destructor.
+// Defining the destructor out of line makes the compiler emit the vftable and that thunk.
+// INFERRED: the real header declares ~TextDisplay() but does not define it inline.
+TextDisplay::~TextDisplay()
+{
+}
+
+}
+```
+
+============================== 18:11:56 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: ~TextDisplay() is compiler-generated in the real header, so it
+// cannot be defined out of line. The target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp).
+// Deleting a TextDisplay through a pointer forces the implicit destructor
+// and its deleting-destructor thunk to be emitted.
+void Local_005745f0_destroy(TextDisplay* p)
+{
+    delete p;
+}
+
+}
+```
+
+============================== 18:23:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TextDisplay's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), no virtual destructor.
+class Local_005745f0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// TextDisplay overrides.
+class Local_005745f0_Base1 {
+public:
+    virtual ~Local_005745f0_Base1() {}
+    int x;
+};
+
+class TextDisplay : public Local_005745f0_Base0, public Local_005745f0_Base1 {
+public:
+    TextDisplay();
+    virtual ~TextDisplay();
+    int y;
+};
+
+// Out-of-line definitions emit TextDisplay's vftables and the adjustor{20} thunk.
+TextDisplay::TextDisplay() : y(0) {}
+TextDisplay::~TextDisplay() {}
+
+}
+```
+
+============================== 18:23:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// Defining the destructor out of line emits TextDisplay's vector deleting
+// destructor and its adjustor thunk (sub ecx,14h; jmp ...). The real class
+// comes from the native header, so TextDisplay is not redefined here.
+TextDisplay::~TextDisplay()
+{
+}
+
+}
+```
+
+============================== 18:23:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// TextDisplay::`vector deleting destructor'`adjustor{20}'.
+// TextDisplay's destructor is implicit, so it cannot be defined out of line
+// (C2600). The thunk (sub ecx,14h; jmp ...) is instead emitted by the
+// compiler once TextDisplay's vftable is generated, which happens when the
+// class is constructed and deleted through a pointer.
+// INFERRED: a default constructor is assumed to exist.
+extern "C" TextDisplay* Local_005745f0_make()
+{
+    return new TextDisplay();
+}
+
+extern "C" void Local_005745f0_destroy(TextDisplay* p)
+{
+    delete p;
+}
+
+}
+```

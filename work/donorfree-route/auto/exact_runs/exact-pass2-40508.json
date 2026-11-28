@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_00609020.cpp", "checks": [{"addr": "0045ad80", "symbol": "?decrement@AtomicInt32@G3D@@QAEIXZ"}, {"addr": "0045ad90", "symbol": "?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ"}, {"addr": "00609020", "symbol": "??1PVInstance@RBX@@UAE@XZ"}]}]}

@@ -1,0 +1,703 @@
+{
+  "sha256": "779dec811de6e693eafe2a5cec048f1cca29932d59d0b945e3ea9b0b2a266980",
+  "paired": {
+    "addr": "00801ab0",
+    "size": 32,
+    "relocs": [
+      1,
+      17,
+      22,
+      27
+    ],
+    "calls": 1,
+    "kind": "code",
+    "start_evidence": [
+      "callback"
+    ],
+    "call_targets": [
+      "00507d20"
+    ],
+    "shape": "mov eax, dword ptr [N] ; push eax ; call N ; xor eax, eax ; add esp, N ; mov dword ptr [N], eax ; mov dword ptr [N], eax ; mov dword ptr [N], eax ; ret",
+    "callers": [],
+    "imports": [],
+    "external_calls": [],
+    "strings": [],
+    "entry_ecx_constructors": [],
+    "data_refs": [
+      "0x507d20",
+      "0x97f6e4",
+      "0x97f6e8",
+      "0x97f6ec"
+    ],
+    "global_reads": [
+      "0x507d20",
+      "0x97f6e4"
+    ],
+    "global_writes": [
+      "0x97f6e8",
+      "0x97f6ec"
+    ],
+    "virtual_slots": [],
+    "stack_args": [],
+    "this_reads": [],
+    "this_writes": [],
+    "calling_convention": "caller",
+    "return_stack_bytes": [
+      0
+    ],
+    "branches": 0,
+    "constants": [
+      4
+    ],
+    "unit": "seg_00800000",
+    "siblings": [
+      "00801a80",
+      "00801a90"
+    ]
+  },
+  "orig_rectvisible": [
+    {
+      "dll": "gdi32.dll",
+      "name": "RectVisible",
+      "iat": 8396936,
+      "hint": 581,
+      "name_rva": 5399550,
+      "thunk_rva": 5306420,
+      "ordinal": false
+    }
+  ],
+  "candidate_getmenuitemid": [
+    {
+      "dll": "user32.dll",
+      "name": "GetMenuItemID",
+      "iat": 11153816,
+      "hint": 338,
+      "name_rva": 7329518,
+      "thunk_rva": 6928760,
+      "ordinal": false
+    }
+  ],
+  "free_gdi32_slots": [
+    {
+      "dll": "gdi32.dll",
+      "name": "BitBlt",
+      "iat": 11154324,
+      "hint": 19,
+      "name_rva": 7331576,
+      "thunk_rva": 6929268,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "ChoosePixelFormat",
+      "iat": 11154328,
+      "hint": 25,
+      "name_rva": 7331586,
+      "thunk_rva": 6929272,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CombineRgn",
+      "iat": 11154332,
+      "hint": 34,
+      "name_rva": 7331606,
+      "thunk_rva": 6929276,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateBitmap",
+      "iat": 11154336,
+      "hint": 41,
+      "name_rva": 7331620,
+      "thunk_rva": 6929280,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateCompatibleBitmap",
+      "iat": 11154340,
+      "hint": 47,
+      "name_rva": 7331636,
+      "thunk_rva": 6929284,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateCompatibleDC",
+      "iat": 11154344,
+      "hint": 48,
+      "name_rva": 7331662,
+      "thunk_rva": 6929288,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateDIBSection",
+      "iat": 11154348,
+      "hint": 53,
+      "name_rva": 7331684,
+      "thunk_rva": 6929292,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateEllipticRgn",
+      "iat": 11154352,
+      "hint": 56,
+      "name_rva": 7331704,
+      "thunk_rva": 6929296,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateFontA",
+      "iat": 11154356,
+      "hint": 60,
+      "name_rva": 7331724,
+      "thunk_rva": 6929300,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateFontIndirectA",
+      "iat": 11154360,
+      "hint": 61,
+      "name_rva": 7331738,
+      "thunk_rva": 6929304,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateHatchBrush",
+      "iat": 11154364,
+      "hint": 67,
+      "name_rva": 7331760,
+      "thunk_rva": 6929308,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreatePalette",
+      "iat": 11154368,
+      "hint": 73,
+      "name_rva": 7331780,
+      "thunk_rva": 6929312,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreatePatternBrush",
+      "iat": 11154372,
+      "hint": 74,
+      "name_rva": 7331796,
+      "thunk_rva": 6929316,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreatePen",
+      "iat": 11154376,
+      "hint": 75,
+      "name_rva": 7331818,
+      "thunk_rva": 6929320,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreatePolygonRgn",
+      "iat": 11154380,
+      "hint": 78,
+      "name_rva": 7331830,
+      "thunk_rva": 6929324,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateRectRgn",
+      "iat": 11154384,
+      "hint": 79,
+      "name_rva": 7331850,
+      "thunk_rva": 6929328,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateRectRgnIndirect",
+      "iat": 11154388,
+      "hint": 80,
+      "name_rva": 7331866,
+      "thunk_rva": 6929332,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "CreateSolidBrush",
+      "iat": 11154392,
+      "hint": 84,
+      "name_rva": 7331890,
+      "thunk_rva": 6929336,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "DPtoLP",
+      "iat": 11154396,
+      "hint": 164,
+      "name_rva": 7331910,
+      "thunk_rva": 6929340,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "DeleteDC",
+      "iat": 11154400,
+      "hint": 227,
+      "name_rva": 7331920,
+      "thunk_rva": 6929344,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "DeleteObject",
+      "iat": 11154404,
+      "hint": 230,
+      "name_rva": 7331932,
+      "thunk_rva": 6929348,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "DescribePixelFormat",
+      "iat": 11154408,
+      "hint": 231,
+      "name_rva": 7331948,
+      "thunk_rva": 6929352,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "Ellipse",
+      "iat": 11154412,
+      "hint": 237,
+      "name_rva": 7331970,
+      "thunk_rva": 6929356,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "EnumFontFamiliesA",
+      "iat": 11154416,
+      "hint": 291,
+      "name_rva": 7331980,
+      "thunk_rva": 6929360,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "EnumFontFamiliesExA",
+      "iat": 11154420,
+      "hint": 292,
+      "name_rva": 7332000,
+      "thunk_rva": 6929364,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "Escape",
+      "iat": 11154424,
+      "hint": 302,
+      "name_rva": 7332022,
+      "thunk_rva": 6929368,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "ExtCreateRegion",
+      "iat": 11154428,
+      "hint": 307,
+      "name_rva": 7332032,
+      "thunk_rva": 6929372,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "ExtFloodFill",
+      "iat": 11154432,
+      "hint": 309,
+      "name_rva": 7332050,
+      "thunk_rva": 6929376,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "ExtTextOutA",
+      "iat": 11154436,
+      "hint": 311,
+      "name_rva": 7332066,
+      "thunk_rva": 6929380,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetBitmapBits",
+      "iat": 11154440,
+      "hint": 423,
+      "name_rva": 7332080,
+      "thunk_rva": 6929384,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetBitmapDimensionEx",
+      "iat": 11154444,
+      "hint": 424,
+      "name_rva": 7332096,
+      "thunk_rva": 6929388,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetBkColor",
+      "iat": 11154448,
+      "hint": 425,
+      "name_rva": 7332120,
+      "thunk_rva": 6929392,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetBoundsRect",
+      "iat": 11154452,
+      "hint": 427,
+      "name_rva": 7332134,
+      "thunk_rva": 6929396,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetCurrentObject",
+      "iat": 11154456,
+      "hint": 452,
+      "name_rva": 7332150,
+      "thunk_rva": 6929400,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetDIBits",
+      "iat": 11154460,
+      "hint": 458,
+      "name_rva": 7332170,
+      "thunk_rva": 6929404,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetDeviceCaps",
+      "iat": 11154464,
+      "hint": 459,
+      "name_rva": 7332182,
+      "thunk_rva": 6929408,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetMapMode",
+      "iat": 11154468,
+      "hint": 496,
+      "name_rva": 7332198,
+      "thunk_rva": 6929412,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetObjectA",
+      "iat": 11154472,
+      "hint": 507,
+      "name_rva": 7332212,
+      "thunk_rva": 6929416,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetPaletteEntries",
+      "iat": 11154476,
+      "hint": 512,
+      "name_rva": 7332226,
+      "thunk_rva": 6929420,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetPixel",
+      "iat": 11154480,
+      "hint": 516,
+      "name_rva": 7332246,
+      "thunk_rva": 6929424,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetRgnBox",
+      "iat": 11154484,
+      "hint": 524,
+      "name_rva": 7332258,
+      "thunk_rva": 6929428,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetStockObject",
+      "iat": 11154488,
+      "hint": 525,
+      "name_rva": 7332270,
+      "thunk_rva": 6929432,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetTextAlign",
+      "iat": 11154492,
+      "hint": 532,
+      "name_rva": 7332288,
+      "thunk_rva": 6929436,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetTextColor",
+      "iat": 11154496,
+      "hint": 536,
+      "name_rva": 7332304,
+      "thunk_rva": 6929440,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetTextExtentPoint32A",
+      "iat": 11154500,
+      "hint": 541,
+      "name_rva": 7332320,
+      "thunk_rva": 6929444,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetTextMetricsA",
+      "iat": 11154504,
+      "hint": 549,
+      "name_rva": 7332344,
+      "thunk_rva": 6929448,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetViewportOrgEx",
+      "iat": 11154508,
+      "hint": 553,
+      "name_rva": 7332362,
+      "thunk_rva": 6929452,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "GetWindowOrgEx",
+      "iat": 11154512,
+      "hint": 556,
+      "name_rva": 7332382,
+      "thunk_rva": 6929456,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "PatBlt",
+      "iat": 11154516,
+      "hint": 582,
+      "name_rva": 7332400,
+      "thunk_rva": 6929460,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "Polygon",
+      "iat": 11154520,
+      "hint": 598,
+      "name_rva": 7332410,
+      "thunk_rva": 6929464,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "Polyline",
+      "iat": 11154524,
+      "hint": 599,
+      "name_rva": 7332420,
+      "thunk_rva": 6929468,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "PtInRegion",
+      "iat": 11154528,
+      "hint": 601,
+      "name_rva": 7332432,
+      "thunk_rva": 6929472,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "PtVisible",
+      "iat": 11154532,
+      "hint": 602,
+      "name_rva": 7332446,
+      "thunk_rva": 6929476,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "RealizePalette",
+      "iat": 11154536,
+      "hint": 604,
+      "name_rva": 7332458,
+      "thunk_rva": 6929480,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "Rectangle",
+      "iat": 11154540,
+      "hint": 607,
+      "name_rva": 7332476,
+      "thunk_rva": 6929484,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "RoundRect",
+      "iat": 11154544,
+      "hint": 618,
+      "name_rva": 7332488,
+      "thunk_rva": 6929488,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SelectObject",
+      "iat": 11154548,
+      "hint": 631,
+      "name_rva": 7332500,
+      "thunk_rva": 6929492,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetBkColor",
+      "iat": 11154552,
+      "hint": 638,
+      "name_rva": 7332516,
+      "thunk_rva": 6929496,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetDIBColorTable",
+      "iat": 11154556,
+      "hint": 647,
+      "name_rva": 7332530,
+      "thunk_rva": 6929500,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetDeviceGammaRamp",
+      "iat": 11154560,
+      "hint": 650,
+      "name_rva": 7332550,
+      "thunk_rva": 6929504,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetPixel",
+      "iat": 11154564,
+      "hint": 667,
+      "name_rva": 7332572,
+      "thunk_rva": 6929508,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetPixelFormat",
+      "iat": 11154568,
+      "hint": 668,
+      "name_rva": 7332584,
+      "thunk_rva": 6929512,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetPixelV",
+      "iat": 11154572,
+      "hint": 669,
+      "name_rva": 7332602,
+      "thunk_rva": 6929516,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetRectRgn",
+      "iat": 11154576,
+      "hint": 672,
+      "name_rva": 7332614,
+      "thunk_rva": 6929520,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetStretchBltMode",
+      "iat": 11154580,
+      "hint": 674,
+      "name_rva": 7332628,
+      "thunk_rva": 6929524,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SetTextColor",
+      "iat": 11154584,
+      "hint": 678,
+      "name_rva": 7332648,
+      "thunk_rva": 6929528,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "StretchBlt",
+      "iat": 11154588,
+      "hint": 691,
+      "name_rva": 7332664,
+      "thunk_rva": 6929532,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "SwapBuffers",
+      "iat": 11154592,
+      "hint": 695,
+      "name_rva": 7332678,
+      "thunk_rva": 6929536,
+      "ordinal": false
+    },
+    {
+      "dll": "gdi32.dll",
+      "name": "TextOutA",
+      "iat": 11154596,
+      "hint": 696,
+      "name_rva": 7332692,
+      "thunk_rva": 6929540,
+      "ordinal": false
+    }
+  ]
+}

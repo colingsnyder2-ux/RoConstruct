@@ -1,0 +1,198 @@
+
+============================== 16:55:32 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for the static `prop_SkyRt`. The disassembly loads a pointer from global 0x976268 and, if it is non-null, calls `operator delete` on it. It then stores 0x80b730 into the global at 0x976250, which is a vtable pointer reset. The pointer at 0x976268 is the object's `std::string` heap buffer, at offset 0x18 from the object start, and 0x976250 is the object base. The vtable store is the base-class destructor resetting the vtable. I could not see the real headers, so I model the object with a file-local struct that has the same layout.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout mirrors the BoundProp<TextureId,1> static; only the
+// vtable pointer at +0 and a heap pointer at +0x18 are touched here.
+struct FakeBoundProp {
+    void* vtable;          // 0x976250
+    char pad[0x14];
+    void* heapPtr;         // 0x976268
+};
+
+extern "C" FakeBoundProp g_00976250;
+extern void* const g_vtbl_0080b730[];
+
+// INFERRED: the name is not expressible as a plain C++ identifier, so the
+// function is defined with a file-local name implementing the same body.
+extern "C" void __cdecl fn_007fdc90(void)
+{
+    void* p = g_00976250.heapPtr;
+    if (p)
+        ::operator delete(p);
+    g_00976250.vtable = (void*)g_vtbl_0080b730;
+}
+```
+============================== 16:57:34 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for `Sky::prop_SkyRt`. It deletes a pointer held in a global (0x976268), then writes a vtable pointer (0x80b730) into the object at 0x976250. The object's address is 0x976250, so the pointer member sits at offset 0x18, and the vtable pointer is at offset 0.
+
+That means the destructor of the `BoundProp` base is inlined: it deletes the owned pointer, then resets the vtable to the base class. I can't reconstruct the real class layout, so the file below is a minimal stand-in and the details are guesses, marked as such.
+
+The target needs the exact mangled name `??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ`. A C++ source can't spell that directly, so I use a `__pragma(comment(linker, "/alternatename"))`-free approach: define the static member with a real destructor and let the compiler generate the atexit function.
+
+I can't see the header, so I declare minimal stand-in classes in the `RBX` namespace. I make the `BoundProp` destructor do the work: delete the member pointer, with a base class whose vtable is set last.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+class TextureId {};
+
+namespace Reflection {
+// INFERRED: minimal layout; real header unavailable.
+class PropDescriptorBase {
+public:
+    virtual ~PropDescriptorBase() {}
+    char pad[0x18 - sizeof(void*)];
+};
+
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    void* owned; // INFERRED: pointer at offset 0x18 deleted in dtor
+    BoundProp() : owned(0) {}
+    ~BoundProp() {
+        if (owned)
+            operator delete(owned);
+    }
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:57:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+class TextureId {};
+
+namespace Reflection {
+// INFERRED: minimal layout; real header unavailable.
+class PropDescriptorBase {
+public:
+    virtual ~PropDescriptorBase() {}
+    char pad[0x18 - sizeof(void*)];
+};
+
+// INFERRED: member at offset 0x18 owns a heap pointer, freed in its destructor without nulling.
+struct OwnedPtr {
+    void* p;
+    OwnedPtr() : p(0) {}
+    ~OwnedPtr() {
+        if (p)
+            operator delete(p);
+    }
+};
+
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    OwnedPtr owned;
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+
+I could not confirm this version is byte-exact. The earlier draft emitted an extra `mov dword ptr [0], 0` after the load. That is a store of zero into the pointer slot at offset 0x18 (0x976268 − 0x976250), and the original does not have it. I could not tell where that store came from, so the change is a guess: the owned pointer is now a small `OwnedPtr` member whose destructor deletes without nulling. The base-class vtable store at the end should then remain the only store, matching the original's final `mov dword ptr [0x976250], 0x80b730`.
+============================== 16:58:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+class TextureId {};
+
+namespace Reflection {
+// INFERRED: minimal layout; real header unavailable.
+class PropDescriptorBase {
+public:
+    virtual ~PropDescriptorBase() {}
+    char pad[0x18 - sizeof(void*)];
+};
+
+// INFERRED: member at offset 0x18 owns a heap pointer, freed in its destructor without nulling.
+struct OwnedPtr {
+    void* p;
+    OwnedPtr() : p(0) {}
+    ~OwnedPtr() {
+        if (p)
+            operator delete(p);
+    }
+};
+
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    OwnedPtr owned;
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:58:13 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+class TextureId {};
+
+namespace Reflection {
+// INFERRED: minimal layout; real header unavailable.
+class PropDescriptorBase {
+public:
+    virtual ~PropDescriptorBase() {}
+    char pad[0x18 - sizeof(void*)];
+};
+
+// INFERRED: member at offset 0x18 owns a heap pointer, freed in its destructor without nulling.
+struct OwnedPtr {
+    void* p;
+    OwnedPtr() : p(0) {}
+    ~OwnedPtr() {
+        if (p)
+            operator delete(p);
+    }
+};
+
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    OwnedPtr owned;
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```

@@ -1,0 +1,37 @@
+
+============================== 22:55:01 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: ECX carries the object; a plain return does not establish __cdecl.
+extern "C" void __fastcall fn_00443cf0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00444540(void* self, int unusedEdx)
+{
+    fn_00443cf0(static_cast<char*>(self) + 4, unusedEdx);
+}
+```
+============================== 22:55:22 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target forwards an adjusted object pointer.
+extern "C" void __fastcall fn_00443cf0(void* self, int unusedEdx);
+
+extern "C" void __cdecl fn_00444540(void* self)
+{
+    fn_00443cf0(static_cast<char*>(self) + 4, 0);
+}
+```
+============================== 22:55:56 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: ECX carries the object pointer; EDX passes through unchanged.
+extern "C" void __fastcall fn_00443cf0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00444540(void* self, int unusedEdx)
+{
+    fn_00443cf0(static_cast<char*>(self) + 4, unusedEdx);
+}
+```

@@ -1,0 +1,16 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <cstdlib>
+
+extern char g_0097dad4;
+extern "C" void __cdecl fn_00801450();
+
+// INFERRED: 0x802458 is the imported std::string constructor pointer.
+typedef void (__thiscall *StringCtor)(void*, const char*);
+
+extern "C" void __cdecl fn_007f8fb0()
+{
+    (*(StringCtor*)0x802458)(&g_0097dad4, "c01adorn");
+    std::atexit(fn_00801450);
+}
+```

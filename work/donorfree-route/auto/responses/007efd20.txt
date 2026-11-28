@@ -1,0 +1,55 @@
+
+============================== 16:48:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Name header was shown, so Name is forward-declared here with only the one static it needs.
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: the global is a reference to the interned Name. The compiler emits
+// the dynamic initializer ??__Etag_size_vect3@@YAXXZ for it.
+const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
+```
+============================== 16:49:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: global holding the declared Name reference at 0x96ee54
+const RBX::Name* tag_size_vect3;
+
+static void __cdecl dynamic_init_tag_size_vect3()
+{
+    tag_size_vect3 = &RBX::Name::declare("size_vect3", -1);
+}
+```
+============================== 16:50:04 api:claude-sonnet-5-5
+The target is a dynamic initializer, so the file has to define a global whose initializer is the `declare` call. The mangled name `??__Etag_size_vect3@@YAXXZ` is exactly what MSVC emits for the initializer of a global named `tag_size_vect3`.
+
+The global stores `eax` directly, so it is a reference-sized pointer. The original is `static const Name& tag_size_vect3 = Name::declare(...)`, which gives a reference global. A reference global at namespace scope with a dynamic initializer is stored as a pointer, and the mangled initializer name stays `??__Etag_size_vect3@@YAXXZ`.
+
+The previous draft failed because it defined a manually named static function, so the initializer symbol was never generated. It also used `&` on the return value.
+
+I made the global non-static so it keeps external linkage. A static reference would be eliminated if unused, while a non-static one is kept. The mangled name `??__E` is the same either way.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: global reference to the declared Name at 0x96ee54
+const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
+```

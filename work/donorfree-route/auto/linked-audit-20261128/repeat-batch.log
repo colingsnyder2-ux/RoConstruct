@@ -1,0 +1,171 @@
+Closed 2 Internet Explorer process(es)
+image base 00400000 (delta +0)
+armed import breakpoint _invalid_parameter_noinfo 0x7396ccc9
+armed import breakpoint _purecall 0x739719d7
+armed import breakpoint abort 0x7397256b
+armed import breakpoint _invoke_watson 0x7396cb33
+armed import breakpoint _crt_debugger_hook 0x73971661
+armed import breakpoint _amsg_exit 0x73922157
+armed entry breakpoint
+C++ throw #1 (type .?AVruntime_error@std@@ text: singleton NetworkSettings already exists, thread 38772 main); code addresses on stack:
+    0047d557 ??0?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@IAE@XZ+e7
+    0073676e ?OnSysColorChange@CXTPPropertyGrid@@IAEXXZ+1e
+    0088d148 __ehhandler$??0S@@QAE@XZ+0
+    0047d5f5 ??0NetworkSettings@RBX@@QAE@XZ+25
+    0088d170 __ehhandler$??0S@@QAE@XZ+0
+    004745b9 func_0049e810+49
+    008847bb __ehhandler$?makeResult@@YA?AUResult@@XZ+0
+    0047479a func_0049ea80+2a
+    008847e9 __ehhandler$?get@InsertTexture@@QAE?AUResult@@XZ+0
+    00420b1f func_00420190+af
+    00886341 __ehhandler$?floorPartFromRay@HumanoidState@HUMAN@RBX@@QAE?AV?$shared_ptr@VPartInstance@RB+0
+    004d6ff9 func_0055a470+19
+    004d8175 ?readChild@Instance@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z+65
+    00884098 __ehhandler$?update@Timer@@QAEXPBUProvider@@PAU2@@Z+0
+C++ throw #2 (type .PAVCOleException@@, thread 38772 main); code addresses on stack:
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+C++ throw #3 (type .PAVCOleException@@, thread 38772 main); code addresses on stack:
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+C++ throw #4 (type .PAVCOleException@@, thread 38772 main); code addresses on stack:
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    0055005c ??$push_impl@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@@?$chain_base@+ec
+    004c0110 ??0DepthBlur@Render@RBX@@QAE@XZ+20
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+C++ throw #5 (type .PAVCOleException@@, thread 38772 main); code addresses on stack:
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    0055005c ??$push_impl@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@@?$chain_base@+ec
+    004c0110 ??0DepthBlur@Render@RBX@@QAE@XZ+20
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+    00500e72 ?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$all+82
+POSTCMD to ['0xbd1480']
+thread 38772 (main) eip 74b711dc win32u.dll esp 001afe34
+     main stack mod 7694efc2 user32.dll
+     main stack mod 6ce36f70 mfc90.dll
+     main stack mod 6cc29166 mfc90.dll
+     main stack mod 6cc6a841 mfc90.dll
+     main stack mod 6cc6aeee mfc90.dll
+     main stack mod 6cc371e8 mfc90.dll
+     main stack mod 74965d49 kernel32.dll
+     main stack mod 74965d30 kernel32.dll
+     main stack mod 76f2c88b ntdll.dll
+     main stack mod 76f40d40 ntdll.dll
+     main stack mod 76f2c811 ntdll.dll
+     main stack mod 76f7a3fa ntdll.dll
+     main stack mod 64487353 nvd3dum.dll
+     main stack mod 01da8405 rgmain.dll
+     main stack 004433a5 ?Run@CRobloxApp@@UAEHXZ+35
+     main stack 00887268 __ehhandler$?process@ClientProxy@@QAEXAAUReader@@@Z+0
+     main stack 0087d76a ___tmainCRTStartup+140
+     main stack 0087d8ea _WinMainCRTStartup+0
+     main stack 0087d8ea _WinMainCRTStartup+0
+     main stack 0087e17f __except_handler4+0
+     main stack 0087d8ea _WinMainCRTStartup+0
+     main stack 0057005c _io_read+3c
+     main stack 004e0049 ?replicates@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z+9
+     main stack 004f0044 func_00578ca0+c4
+     main stack 00530057 func_005cc560+107
+     main stack 0057005c _io_read+3c
+     main stack 006e0069 ?SetRect@CXTPControlEdit@@MAEXVCRect@@@Z+2c9
+     main stack 00780053 ?GetHeaderHeight@CAppearanceSet@CXTPTabPaintManager@@QAEHPAVCXTPTabManager@@@Z+53
+thread 31188 eip 76f3a1cc ntdll.dll esp 0186fdb4
+thread 30196 eip 76f3a1cc ntdll.dll esp 019afdb4
+thread 48084 eip 76f3a1cc ntdll.dll esp 01aefdb4
+thread 15952 eip 76f3a1cc ntdll.dll esp 039efdb4
+thread 46324 eip 76f3890c ntdll.dll esp 0587f964
+thread 44232 eip 76f3837c ntdll.dll esp 05cbfd28
+thread 45256 eip 76f3890c ntdll.dll esp 067cfdc0
+thread 12188 eip 76f3a1cc ntdll.dll esp 069cfdb4
+thread 47340 eip 76f3890c ntdll.dll esp 0d25fc2c
+thread 19856 eip 76f3a1cc ntdll.dll esp 0d35fdb4
+thread 1648 eip 76f3a1cc ntdll.dll esp 0d45fdb4
+thread 38532 eip 76f3869c ntdll.dll esp 0d75fc34
+thread 44060 eip 76f3837c ntdll.dll esp 0633fe48
+thread 43296 eip 76f3837c ntdll.dll esp 066bfe48
+thread 17032 eip 76f3890c ntdll.dll esp 0d9bfd20
+thread 46956 eip 74b75fdc win32u.dll esp 0dc3fdb4
+thread 18640 eip 76f3a1cc ntdll.dll esp 0e44fdb4
+thread 42732 eip 76f3a1cc ntdll.dll esp 0e58fdb4
+thread 40092 eip 76f3837c ntdll.dll esp 03c8fea0
+thread 8360 eip 74b738bc win32u.dll esp 03ddfdc4
+thread 31512 eip 74b711dc win32u.dll esp 03f8fefc
+thread 1760 eip 76f3a1cc ntdll.dll esp 0410fdb4
+thread 47120 eip 76f3837c ntdll.dll esp 061cf700
+thread 2032 eip 76f3890c ntdll.dll esp 07bcfeac
+thread 41468 eip 76f3869c ntdll.dll esp 07d0fec4
+thread 32692 eip 76f3837c ntdll.dll esp 07e4fd28
+thread 42780 eip 76f3837c ntdll.dll esp 07f8fcd4
+thread 33620 eip 74b75fdc win32u.dll esp 0867ff10
+thread 3544 eip 76f3890c ntdll.dll esp 06ccfcb0
+thread 35372 eip 76f3837c ntdll.dll esp 06d6fe8c
+thread 21872 eip 76f3837c ntdll.dll esp 06dbfe8c
+thread 32652 eip 76f3837c ntdll.dll esp 06e0fe8c
+thread 26064 eip 76f3837c ntdll.dll esp 06e5fe8c
+thread 10812 eip 76f3837c ntdll.dll esp 06eafe8c
+thread 28308 eip 76f3837c ntdll.dll esp 06effe8c
+thread 30840 eip 76f3837c ntdll.dll esp 06f4fe8c
+thread 26532 eip 76f3837c ntdll.dll esp 06f9fe8c
+thread 35996 eip 76f3837c ntdll.dll esp 06fefe8c
+thread 40024 eip 76f3837c ntdll.dll esp 0703fe8c
+windows:
+  18518a2 vis=0 class=ATL:00CEBAD0 title=''
+  160158e vis=0 class=ListBox title=''
+  1df0d70 vis=0 class=OleDdeWndClass title='DDE Server Window'
+  16d1052 vis=0 class=ListBox title=''
+  1610394 vis=0 class=ATL:00CD9050 title=''
+  1bd0a1e vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  e51a2e vis=0 class=VSyncHelper-0DA48450-492aa61bcd title=''
+  86144e vis=0 class=DIEmWin title='DIEmWin'
+  490620 vis=0 class=tooltips_class32 title=''
+  ca148c vis=0 class=ListBox title=''
+  3930d4a vis=0 class=ListBox title=''
+  bd1480 vis=1 class=Afx:00400000:0:00000000:00000000:22630883 title='Roblox - [Place1]'
+  11b13e2 vis=1 class=Internet Explorer_Hidden title=''
+  2391446 vis=0 class=IME title='Default IME'
+  1de0dbe vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  6f0802 vis=0 class=IME title='Default IME'
+no crash within time; terminating

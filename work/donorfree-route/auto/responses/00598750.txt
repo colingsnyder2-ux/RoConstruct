@@ -1,0 +1,71 @@
+
+============================== 17:26:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct Local_00598750 {
+    char padding[0x170]; // INFERRED: class header not available, only the 0x170 offset is known
+    float value;
+};
+
+extern "C" void __fastcall fn_0040db00(Local_00598750* self, int unusedEdx, const void* arg);
+
+extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, float v)
+{
+    if (self->value != v && v > 0.0f) {
+        self->value = v;
+        fn_0040db00(self, 0, reinterpret_cast<const void*>(0x975f4c));
+    }
+}
+```
+
+============================== 17:27:21 sonnet
+I couldn't compile this draft because the `compile_and_diff` permission was denied, so it hasn't been checked against the original bytes.
+
+I made two changes from the 73.2% draft:
+- **Compare order:** `v != self->value`, so `v` is loaded first and the compare can use the `fcom [ecx+0x170]` form.
+- **Tail call:** `changed` is now a member function, as in the server analog, so the call to `0x40db00` is a plain `__thiscall` tail jump. That should remove the `xor edx, edx`.
+
+Because `changed` is a member, its symbol will be mangled rather than `fn_0040db00`. That will not link against the `fn_<address>` convention until it is resolved.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct Local_00598750 {
+    char padding[0x170]; // INFERRED: class header not available, only the 0x170 offset is known
+    float value;
+    void changed(const void*); // INFERRED: 0x40db00 is a __thiscall member (tail call, no edx setup)
+};
+
+extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, float v)
+{
+    if (v != self->value && v > 0.0f) {
+        self->value = v;
+        self->changed(reinterpret_cast<const void*>(0x975f4c));
+    }
+}
+```
+
+============================== 17:27:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct Local_00598750 {
+    char padding[0x170]; // INFERRED: class header not available, only the 0x170 offset is known
+    float value;
+    void changed(const void*); // INFERRED: 0x40db00 is a __thiscall member (tail call, no edx setup)
+};
+
+extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, float v)
+{
+    // INFERRED: operand order value != v taken from the server-verified analog
+    if (self->value != v && v > 0.0f) {
+        self->value = v;
+        self->changed(reinterpret_cast<const void*>(0x975f4c));
+    }
+}
+```
+
+I haven't compiled this, so it may still miss the byte match. The only change from the previous draft is the comparison order, `self->value != v` instead of `v != self->value`. This follows the server-verified analog and might make the compiler emit `fcom [ecx+0x170]` rather than `fld st(0)` / `fld` / `fucompp`.
+
+The analog was matched with `/fp:fast`, which the required flags line doesn't include. If the `fucompp` form persists, the float flags are the likely cause.

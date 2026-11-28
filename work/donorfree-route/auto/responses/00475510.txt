@@ -1,0 +1,391 @@
+
+============================== 13:30:54 api:claude-sonnet-5-5
+
+============================== 13:31:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <windows.h>
+
+// INFERRED: minimal local stand-ins for G3D's reference-counted pointer machinery,
+// since no native header for G3D::Texture is available.
+namespace G3D {
+
+struct WeakPtrBase {
+    virtual void unusedSlot0();
+    virtual void objectDestroyed();
+};
+
+struct WeakLink {
+    WeakPtrBase* ptr;
+    WeakLink* next;
+};
+
+class ReferenceCountedObject {
+public:
+    volatile LONG refCount;   // +4
+    WeakLink* weakList;       // +8
+    virtual ~ReferenceCountedObject() {}
+};
+
+class Texture : public ReferenceCountedObject {
+};
+
+template <class T>
+class RcPtr {
+public:
+    T* p;
+    RcPtr() : p(0) {}
+    static void release(T* obj) {
+        if (obj) {
+            if (InterlockedDecrement(&obj->refCount) == 0) {
+                WeakLink* l = obj->weakList;
+                while (l) {
+                    l->ptr->objectDestroyed();
+                    WeakLink* n = l->next;
+                    delete l;
+                    l = n;
+                }
+                delete obj;
+            }
+        }
+    }
+    void assign(T* np) {
+        if (np != p) {
+            if (p) {
+                release(p);
+                p = 0;
+            }
+            if (np) {
+                p = np;
+                InterlockedIncrement(&np->refCount);
+            }
+        }
+    }
+    ~RcPtr() { release(p); }
+};
+
+} // namespace G3D
+
+// INFERRED: raw layout of the 0x14-byte image object (GImage-like).
+struct RawImage {
+    int unk0;
+    unsigned char* data;
+    int w;
+    int h;
+    int channels;
+};
+
+extern "C" void __fastcall fn_0045aca0(RawImage* self, int unusedEdx);
+extern "C" void __fastcall fn_0050e230(RawImage* self, int unusedEdx);
+
+struct Img : RawImage {
+    Img() { fn_0045aca0(this, 0); }
+    ~Img() { fn_0050e230(this, 0); }
+};
+
+extern "C" void fn_00473350(const std::string* name, std::string* base, std::string* ext);
+extern "C" int __fastcall fn_00510490(void* self, int unusedEdx, const std::string* name, int fmt);
+// G3D::Texture::fromMemory (static, hidden return pointer first, cdecl)
+extern "C" G3D::RcPtr<G3D::Texture>* fn_00474690(
+    G3D::RcPtr<G3D::Texture>* ret, const std::string* name, unsigned char** bytes,
+    int bytesFormat, int w, int h, int depth, int a54, int a58, int a5c, int a60, int a64,
+    float a68, float one);
+
+// INFERRED: face suffix table at 0x9337ac and bytes-format global at 0x96faa8.
+extern const char* g_cubeFaceSuffix[6];
+extern int g_bytesFormat;
+
+extern "C" G3D::RcPtr<G3D::Texture>* fn_00475510(
+    G3D::RcPtr<G3D::Texture>* out, const std::string* name, const std::string* alphaName,
+    int a54, int a58, int a5c, int dimension, int a64, float a68)
+{
+    unsigned char* ptrs[6] = { 0, 0, 0, 0, 0, 0 };
+    int n;
+    if (dimension == 5)
+        n = 6;
+    else
+        n = (dimension == 7) ? 6 : 1;
+
+    std::string base(*name);
+    std::
+============================== 13:32:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <windows.h>
+
+// INFERRED: the real G3D/Roblox headers are not available, so the types used
+// here are minimal local stand-ins.
+
+extern "C" void fn_00473350(const std::string& in, std::string* prefix, std::string* ext); // INFERRED: cdecl, as the call site shows
+extern "C" int  __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2);         // image load (name, flags)
+extern "C" void __fastcall fn_0045aca0(void* self, int unusedEdx);                         // image ctor
+extern "C" void __fastcall fn_0050e230(void* self, int unusedEdx);                         // image dtor
+
+// INFERRED: Texture::fromMemory(...) returns the ref through a hidden first arg
+extern "C" void* fn_00474690(void* ret, const std::string& name, const unsigned char** bytes,
+                             const void* bytesFormat, int width, int height, int depth,
+                             int a4, int a5, int a6, int a7, int a8, float f9, float one);
+
+// INFERRED: 20-byte image object (vtbl/pad, data, width, height, channels)
+struct Img {
+    int pad;
+    unsigned char* data;
+    int width;
+    int height;
+    int channels;
+    Img()  { fn_0045aca0(this, 0); }
+    ~Img() { fn_0050e230(this, 0); }
+};
+
+// INFERRED: intrusive ref counted object: vtable +0, refcount +4, weak list +8
+struct WeakNode {
+    struct Dtor { virtual void d0() = 0; virtual void d1() = 0; } *target;
+    WeakNode* next;
+};
+struct RCObject {
+    virtual ~RCObject() {}
+    volatile LONG refCount;
+    WeakNode* weakList;
+};
+
+static void rcRelease(RCObject* p)
+{
+    if (p && InterlockedDecrement(&p->refCount) == 0) {
+        WeakNode* n = p->weakList;
+        while (n) {
+            n->target->d1();
+            WeakNode* nx = n->next;
+            ::operator delete(n);
+            n = nx;
+        }
+        delete p;
+    }
+}
+
+extern "C" RCObject** fn_00475510(RCObject** out,
+                                  const std::string& fileName,
+                                  const std::string& alphaName,
+                                  int a4, int a5, int a6, int dimension, int a8, float a9)
+{
+    const unsigned char* bytes[6] = {0, 0, 0, 0, 0, 0};
+
+    int count;
+    if (dimension == 5)
+        count = 6;
+    else
+        count = (dimension == 7) ? 6 : 1;
+
+    std::string prefix(fileName);
+    std::string ext;
+    std::string alphaPrefix(alphaName);
+    std::string alphaExt;
+
+    if (count == 6)
+        fn_00473350(fileName, &prefix, &ext);
+
+    Img colorImg[6];
+    Img alphaImg[6];
+
+    *out = 0;
+
+    for (int i = 0; i < count; ++i) {
+        std::string fileA(fileName);
+        std::string fileB(alphaName);
+
+        if (count == 6) {
+            const char* suffix = ((const char**)0x9337ac)[i];
+            fileA = (prefix + suffix) + ext;
+            fileB = (alphaPrefix + suffix) + alphaExt;
+        }
+
+        fn_00510490(&colorImg[i], 0, (int)&fileA, 8);
+        fn_00510490(&alphaImg[i], 0, (int)&fileB, 8);
+
+        unsigned char* result;
+        if (colorImg[i].channels == 4) {
+            result = colorImg[i].data;
+            int n = colorImg[i].width * colorImg[i].height;
+            for (int k = 0; k < n; ++k)
+                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
+        } else {
+            int n = colorImg[i].width * colorImg[i].height;
+            result = (unsigned char*)::operator new[](n * 4);
+            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k) {
+                result[k * 4]     = colorImg[i].data[k * 3];
+                result[k * 4 + 1] = colorImg[i].data[k * 3 + 1];
+                result[k * 4 + 2] = colorImg[i].data[k * 3 + 2];
+                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
+            }
+        }
+        bytes[i] = result;
+    }
+
+    RCObject* tmp = 0;
+    fn_00474690(&tmp, fileName, bytes, *(void**)0x96faa8,
+                colorImg[0].width, colorImg[0].height, 1,
+                a4, a5, a6, dimension, a8, a9, 1.0f);
+
+    RCObject* np = tmp;
+    if (np != *out) {
+        if (*out)
+            rcRelease(*out);
+        if (np) {
+            *out = np;
+            InterlockedIncrement(&np->refCount);
+        } else {
+            *out = 0;
+        }
+    }
+    rcRelease(tmp);
+
+    if (colorImg[0].channels == 3) {
+        for (int i = 0; i < count; ++i)
+            ::operator delete[]((void*)bytes[i]);
+    }
+
+    return out;
+}
+```
+============================== 13:33:01 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <windows.h>
+
+// INFERRED: the real G3D/Roblox headers are not available, so the types used
+// here are minimal local stand-ins.
+
+// INFERRED: table of six cube-face filename suffixes
+extern "C" const char* g_009337ac[6];
+// INFERRED: pointer to a G3D::TextureFormat (e.g. TextureFormat::RGBA8)
+extern "C" const void* g_0096faa8;
+
+extern "C" void fn_00473350(const std::string& in, std::string* prefix, std::string* ext); // INFERRED: cdecl, as the call site shows (add esp,0xc)
+extern "C" int  __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2);         // image load (name, flags)
+extern "C" void __fastcall fn_0045aca0(void* self, int unusedEdx);                         // image ctor
+extern "C" void __fastcall fn_0050e230(void* self, int unusedEdx);                         // image dtor
+
+// INFERRED: Texture::fromMemory(...) returns the ref through a hidden first arg
+extern "C" void* fn_00474690(void* ret, const std::string& name, const unsigned char** bytes,
+                             const void* bytesFormat, int width, int height, int depth,
+                             int a4, int a5, int a6, int a7, int a8, float f9, float one);
+
+// INFERRED: 20-byte image object (vtbl/pad, data, width, height, channels)
+struct Img {
+    int pad;
+    unsigned char* data;
+    int width;
+    int height;
+    int channels;
+    Img()  { fn_0045aca0(this, 0); }
+    ~Img() { fn_0050e230(this, 0); }
+};
+
+// INFERRED: intrusive ref counted object: vtable +0, refcount +4, weak list +8
+struct WeakNode {
+    struct Dtor { virtual void d0() = 0; virtual void d1() = 0; } *target;
+    WeakNode* next;
+};
+struct RCObject {
+    virtual ~RCObject() {}
+    volatile LONG refCount;
+    WeakNode* weakList;
+};
+
+static void rcRelease(RCObject* p)
+{
+    if (p && InterlockedDecrement(&p->refCount) == 0) {
+        WeakNode* n = p->weakList;
+        while (n) {
+            n->target->d1();
+            WeakNode* nx = n->next;
+            ::operator delete(n);
+            n = nx;
+        }
+        delete p;
+    }
+}
+
+extern "C" RCObject** fn_00475510(RCObject** out,
+                                  const std::string& fileName,
+                                  const std::string& alphaName,
+                                  int a4, int a5, int a6, int dimension, int a8, float a9)
+{
+    const unsigned char* bytes[6] = {0, 0, 0, 0, 0, 0};
+
+    int count;
+    if (dimension == 5)
+        count = 6;
+    else
+        count = (dimension == 7) ? 6 : 1;
+
+    std::string prefix(fileName);
+    std::string ext;
+    std::string alphaPrefix(alphaName);
+    std::string alphaExt;
+
+    if (count == 6)
+        fn_00473350(fileName, &prefix, &ext);
+
+    Img colorImg[6];
+    Img alphaImg[6];
+
+    *out = 0;
+
+    for (int i = 0; i < count; ++i) {
+        std::string fileA(fileName);
+        std::string fileB(alphaName);
+
+        if (count == 6) {
+            fileA = (prefix + g_009337ac[i]) + ext;
+            fileB = (alphaPrefix + g_009337ac[i]) + alphaExt;
+        }
+
+        fn_00510490(&colorImg[i], 0, (int)&fileA, 8);
+        fn_00510490(&alphaImg[i], 0, (int)&fileB, 8);
+
+        unsigned char* result;
+        if (colorImg[i].channels == 4) {
+            result = colorImg[i].data;
+            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k)
+                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
+        } else {
+            result = (unsigned char*)::operator new[](colorImg[i].width * colorImg[i].height * 4);
+            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k) {
+                result[k * 4]     = colorImg[i].data[k * 3];
+                result[k * 4 + 1] = colorImg[i].data[k * 3 + 1];
+                result[k * 4 + 2] = colorImg[i].data[k * 3 + 2];
+                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
+            }
+        }
+        bytes[i] = result;
+    }
+
+    RCObject* tmp = 0;
+    fn_00474690(&tmp, fileName, bytes, g_0096faa8,
+                colorImg[0].width, colorImg[0].height, 1,
+                a4, a5, a6, dimension, a8, a9, 1.0f);
+
+    RCObject* np = tmp;
+    if (np != *out) {
+        if (*out) {
+            rcRelease(*out);
+            *out = 0;
+        }
+        if (np) {
+            *out = np;
+            InterlockedIncrement(&np->refCount);
+        }
+    }
+    rcRelease(tmp);
+
+    if (colorImg[0].channels == 3) {
+        for (int i = 0; i < count; ++i)
+            ::operator delete[]((void*)bytes[i]);
+    }
+
+    return out;
+}
+```

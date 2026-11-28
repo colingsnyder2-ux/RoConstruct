@@ -1,0 +1,714 @@
+
+============================== 21:25:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace boost { namespace signals { namespace detail {
+
+// INFERRED: 4-byte heap object holding a back-pointer to its owner.
+// The `new` expression (null check + EH frame) matches the 0x6a0920 call, which is operator new(4).
+struct slot_back_ref {
+    void* owner;
+    explicit slot_back_ref(void* o) : owner(o) {}
+};
+
+class slot_base {
+public:
+    struct data_t {
+        slot_back_ref* back_ref;   // 0x00
+        int            pad4;       // 0x04 (not initialized here)
+        int            pad8;       // 0x08 (not initialized here)
+        void*          vec_first;  // 0x0c
+        void*          vec_last;   // 0x10
+        void*          vec_end;    // 0x14
+        int            pad18;      // 0x18 (not initialized here)
+        void*          conn_px;    // 0x1c
+        void*          conn_pn;    // 0x20
+        bool           flag;       // 0x24
+
+        data_t();
+    };
+};
+
+slot_base::data_t::data_t()
+{
+    back_ref  = new slot_back_ref(this);
+    vec_first = 0;
+    vec_last  = 0;
+    vec_end   = 0;
+    conn_px   = 0;
+    conn_pn   = 0;
+    flag      = false;
+}
+
+}}}
+```
+============================== 21:26:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace boost { namespace signals { namespace detail {
+
+// INFERRED: 4-byte heap object holding a back-pointer to its owner.
+struct slot_back_ref {
+    void* owner;
+    explicit slot_back_ref(void* o) : owner(o) {}
+};
+
+// INFERRED: owning pointer with a non-trivial destructor, which forces the
+// EH frame (FS:[0] registration) in the constructor.
+struct back_ref_holder {
+    slot_back_ref* p;
+    explicit back_ref_holder(slot_back_ref* q) : p(q) {}
+    ~back_ref_holder() { delete p; }
+};
+
+// INFERRED: vector-like member (first/last/end) with a destructor.
+struct ptr_vec {
+    void* first;
+    void* last;
+    void* end;
+    ptr_vec() : first(0), last(0), end(0) {}
+    ~ptr_vec() { if (first) ::operator delete(first); }
+};
+
+// INFERRED: connection-like shared_ptr member (px/pn) with a destructor.
+struct conn_t {
+    void* px;
+    void* pn;
+    conn_t() : px(0), pn(0) {}
+    ~conn_t() { if (pn) ::operator delete(pn); }
+};
+
+class slot_base {
+public:
+    struct data_t {
+        back_ref_holder back_ref;   // 0x00
+        int             pad4;       // 0x04
+        int             pad8;       // 0x08
+        ptr_vec         vec;        // 0x0c..0x14
+        int             pad18;      // 0x18
+        conn_t          conn;       // 0x1c, 0x20
+        bool            flag;       // 0x24
+
+        data_t();
+    };
+};
+
+slot_base::data_t::data_t()
+    : back_ref(new slot_back_ref(this)), vec(), conn(), flag(false)
+{
+}
+
+}}}
+```
+============================== 21:27:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// operator-new-like allocator at 0x006a0920 (called with a single size argument)
+extern "C" void* fn_006a0920(unsigned int size);
+
+namespace boost { namespace signals { namespace detail {
+
+// INFERRED: empty base with an out-of-line destructor. It is constructed before
+// the allocation call, so a throwing call needs an EH frame (FS:[0] registration)
+// without adding any stores to the layout.
+struct eh_guard {
+    ~eh_guard();
+};
+
+// INFERRED: 4-byte heap object holding a back-pointer to its owner.
+struct slot_back_ref {
+    void* owner;
+};
+
+class slot_base {
+public:
+    struct data_t : eh_guard {
+        slot_back_ref* back_ref;    // 0x00
+        int  pad4;                  // 0x04
+        int  pad8;                  // 0x08
+        int  v0;                    // 0x0c
+        int  v1;                    // 0x10
+        int  v2;                    // 0x14
+        int  pad18;                 // 0x18
+        int  c0;                    // 0x1c
+        int  c1;                    // 0x20
+        bool flag;                  // 0x24
+
+        data_t();
+    };
+};
+
+static inline slot_back_ref* make_back_ref(void* owner)
+{
+    slot_back_ref* r = (slot_back_ref*)fn_006a0920(4);
+    if (r)
+        r->owner = owner;
+    return r;
+}
+
+slot_base::data_t::data_t()
+    : back_ref(make_back_ref(this)), v0(0), v1(0), v2(0), c0(0), c1(0), flag(false)
+{
+}
+
+}}}
+```
+============================== 21:28:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+// allocator at 0x006a0920 (called with a single size argument)
+extern "C" void* fn_006a0920(unsigned int size);
+
+namespace boost { namespace signals { namespace detail {
+
+// INFERRED: 4-byte heap object holding a back-pointer to its owner.
+// A class-level operator new routes to the 0x006a0920 allocator. The
+// new-expression with a constructor produces the null-check branch and the EH frame.
+struct slot_back_ref {
+    void* owner;
+    explicit slot_back_ref(void* o) : owner(o) {}
+    static void* operator new(unsigned int size) { return fn_006a0920(size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+};
+
+class slot_base {
+public:
+    struct data_t {
+        slot_back_ref* back_ref;    // 0x00
+        int  pad4;                  // 0x04
+        int  pad8;                  // 0x08
+        int  v0;                    // 0x0c
+        int  v1;                    // 0x10
+        int  v2;                    // 0x14
+        int  pad18;                 // 0x18
+        int  c0;                    // 0x1c
+        int  c1;                    // 0x20
+        bool flag;                  // 0x24
+
+        data_t();
+    };
+};
+
+slot_base::data_t::data_t()
+    : back_ref(new slot_back_ref(this)), v0(0), v1(0), v2(0), c0(0), c1(0), flag(false)
+{
+}
+
+}}}
+```
+============================== 21:29:13 api:claude-opus-5-5
+The target's frame pushes -1 and registers a handler, but never writes an EH state. That pattern comes from a `new` expression whose constructor is inlined and cannot throw. The compiler keeps the frame for the delete-on-exception cleanup but drops the state stores.
+
+- **What I changed:** I replaced the old `eh_guard` base with that kind of `new` expression. The `eh_guard` destructor was what forced the extra `ebx` register and the state stores in the previous draft.
+- **Allocator mapping:** To route the allocation to `fn_006a0920`, the helper class gets its own `operator new`. Its matching `operator delete` is only there for the cleanup path.
+- **Null check:** MSVC null-checks the result of a `new` expression. That should produce the `je` / `xor eax, eax` sequence in the target.
+- **Layout:** The layout appears to be VC9's container proxy plus a vector and a connection, but that is inferred and marked as such.
+
+I have not compiled this or run `roc check`, so byte-exactness is not confirmed.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// operator-new-like allocator at 0x006a0920 (called with a single size argument)
+extern "C" void* fn_006a0920(unsigned int size);
+
+namespace boost { namespace signals { namespace detail {
+
+// INFERRED: VC9 _Aux_cont-like 4-byte heap object holding a back-pointer to its owner,
+// allocated via a new-expression (EH frame for delete-on-throw, no state stores).
+struct slot_back_ref {
+    void* owner;
+    explicit slot_back_ref(void* o) : owner(o) {}
+    static void* operator new(unsigned int size) { return fn_006a0920(size); }
+    static void operator delete(void* p);
+};
+
+class slot_base {
+public:
+    struct data_t {
+        slot_back_ref* back_ref;    // 0x00
+        int  pad4;                  // 0x04
+        int  pad8;                  // 0x08
+        int  v0;                    // 0x0c
+        int  v1;                    // 0x10
+        int  v2;                    // 0x14
+        int  pad18;                 // 0x18
+        int  c0;                    // 0x1c
+        int  c1;                    // 0x20
+        bool flag;                  // 0x24
+
+        data_t();
+    };
+};
+
+slot_base::data_t::data_t()
+    : back_ref(new slot_back_ref(this)), v0(0), v1(0), v2(0), c0(0), c1(0), flag(false)
+{
+}
+
+}}}
+```
+============================== 22:01:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee at 0x006a0920 is an allocator taking one size argument (push 4)
+// and returning a pointer that may be null.
+extern "C" void* fn_006a0920(int size);
+
+namespace boost {
+namespace signals {
+namespace detail {
+
+class slot_base {
+public:
+    struct data_t {
+        data_t();
+
+        void* owner;            // 0x00: pointer to a 4-byte heap block holding 'this'
+        int   pad4;             // 0x04: not touched by the ctor
+        int   pad8;             // 0x08: not touched by the ctor
+        void* bound_begin;      // 0x0c: vector<const trackable*> first
+        void* bound_end;        // 0x10: last
+        void* bound_cap;        // 0x14: end of capacity
+        int   pad18;            // 0x18: not touched by the ctor
+        void* slot_conn_a;      // 0x1c
+        void* slot_conn_b;      // 0x20
+        bool  flag;             // 0x24
+    };
+};
+
+// INFERRED: member layout and 4-byte holder block recovered from the disassembly.
+slot_base::data_t::data_t()
+{
+    void* mem = fn_006a0920(4);
+    void* p;
+    if (mem) {
+        *(void**)mem = this;
+        p = mem;
+    } else {
+        p = 0;
+    }
+    owner = p;
+    bound_begin = 0;
+    bound_end = 0;
+    bound_cap = 0;
+    slot_conn_a = 0;
+    slot_conn_b = 0;
+    flag = false;
+}
+
+} // namespace detail
+} // namespace signals
+} // namespace boost
+```
+============================== 22:02:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee at 0x006a0920 is an allocator; the caller pushes only the size (4).
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6);
+
+namespace boost {
+namespace signals {
+namespace detail {
+
+class slot_base {
+public:
+    struct data_t {
+        // INFERRED: member types have non-trivial destructors; the original ctor has an
+        // EH frame, which a class with unwindable members and a throwing call produces.
+        struct holder_t {
+            void* p;
+            holder_t(void* owner)
+            {
+                void* mem = (void*)fn_006a0920(4, 0, 0, 0, 0, 0);
+                if (mem) {
+                    *(void**)mem = owner;
+                    p = mem;
+                } else {
+                    p = 0;
+                }
+            }
+            ~holder_t();
+        };
+
+        struct vec_t {
+            void* b;
+            void* e;
+            void* c;
+            vec_t() : b(0), e(0), c(0) {}
+            ~vec_t();
+        };
+
+        data_t();
+
+        holder_t owner;     // 0x00
+        int   pad4;         // 0x04
+        int   pad8;         // 0x08
+        vec_t bound;        // 0x0c..0x14
+        int   pad18;        // 0x18
+        void* slot_conn_a;  // 0x1c
+        void* slot_conn_b;  // 0x20
+        bool  flag;         // 0x24
+    };
+};
+
+slot_base::data_t::data_t()
+    : owner(this)
+{
+    slot_conn_a = 0;
+    slot_conn_b = 0;
+    flag = false;
+}
+
+} // namespace detail
+} // namespace signals
+} // namespace boost
+```
+
+I have not compiled this, so the exception frame may still not match the original bytes. The original has an unwind frame (the `push -1`, handler and `fs:[0]` setup) but never changes the unwind state, and the previous draft lacked that frame entirely. To get a frame I gave the members at 0x00 and 0x0c types with out-of-line destructors, and I guessed that the compiler drops the state stores because nothing after the allocator call can throw.
+
+The destructors are declared but not defined, so the file compiles but would not link on its own. The member names and the holder/vector split are inferred from the disassembly offsets.
+============================== 22:03:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee at 0x006a0920 is an allocator (operator new style); the caller pushes only the size (4).
+extern "C" void* fn_006a0920(unsigned int size);
+
+namespace boost {
+namespace signals {
+namespace detail {
+
+class slot_base {
+public:
+    struct data_t {
+        // INFERRED: 4-byte heap node whose only member points back at the owner.
+        struct node_t {
+            void* owner;
+            node_t(void* o) : owner(o) {}
+            static void* operator new(unsigned int n) { return fn_006a0920(n); }
+            static void operator delete(void*) {}
+        };
+
+        // INFERRED: first member owns the node and has a non-trivial destructor,
+        // which is what gives the original constructor its EH frame.
+        struct holder_t {
+            node_t* p;
+            holder_t(void* o) : p(new node_t(o)) {}
+            ~holder_t();
+        };
+
+        struct vec_t {
+            void* b;
+            void* e;
+            void* c;
+            vec_t() : b(0), e(0), c(0) {}
+            ~vec_t();
+        };
+
+        data_t();
+
+        holder_t owner;     // 0x00
+        int   pad4;         // 0x04
+        int   pad8;         // 0x08
+        vec_t bound;        // 0x0c..0x14
+        int   pad18;        // 0x18
+        void* slot_conn_a;  // 0x1c
+        void* slot_conn_b;  // 0x20
+        bool  flag;         // 0x24
+    };
+};
+
+slot_base::data_t::data_t()
+    : owner(this)
+{
+    slot_conn_a = 0;
+    slot_conn_b = 0;
+    flag = false;
+}
+
+} // namespace detail
+} // namespace signals
+} // namespace boost
+```
+============================== 22:04:06 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+#include <new>
+
+// INFERRED: callee at 0x006a0920 is operator new (caller pushes only the size, pops 4).
+extern "C" void* fn_006a0920(size_t n);
+
+namespace boost {
+namespace signals {
+namespace detail {
+
+class slot_base {
+public:
+    struct data_t;
+
+    // INFERRED: heap-allocated helper holding a back pointer; its user ctor makes the
+    // new-expression need an EH frame (delete on throw).
+    struct owner_t {
+        data_t* d;
+        owner_t(data_t* x) : d(x) {}
+        static void* operator new(size_t n) { return fn_006a0920(n); }
+        static void operator delete(void* p) { ::operator delete(p); }
+    };
+
+    struct data_t {
+        data_t();
+
+        owner_t* owner;      // 0x00
+        int   pad4;          // 0x04
+        int   pad8;          // 0x08
+        void* bound_b;       // 0x0c
+        void* bound_e;       // 0x10
+        void* bound_c;       // 0x14
+        int   pad18;         // 0x18
+        void* slot_conn_a;   // 0x1c
+        void* slot_conn_b;   // 0x20
+        bool  flag;          // 0x24
+    };
+};
+
+slot_base::data_t::data_t()
+    : owner(new owner_t(this)),
+      bound_b(0), bound_e(0), bound_c(0),
+      slot_conn_a(0), slot_conn_b(0), flag(false)
+{
+}
+
+} // namespace detail
+} // namespace signals
+} // namespace boost
+```
+============================== 22:20:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is boost::signals::detail::slot_base::data_t from FlagStand.cpp.
+// Member layout is reconstructed from the disassembly offsets.
+// func_006a0920 is called with one argument (push 4 / add esp,4) and behaves like operator new.
+extern "C" void* fn_006a0920(unsigned size);
+
+namespace boost { namespace signals { namespace detail {
+
+struct slot_base {
+    struct data_t {
+        // INFERRED: the object at offset 0 is a heap block of 4 bytes holding a back-pointer to this.
+        struct Holder {
+            void* owner;
+        };
+
+        // INFERRED: stand-in for std::vector<const trackable*> bound_objects (0xc..0x14).
+        // The non-trivial destructor is what forces the SEH/EH frame.
+        struct Vec {
+            void* first;
+            void* last;
+            void* end;
+            Vec() : first(0), last(0), end(0) {}
+            ~Vec() {}
+        };
+
+        Holder* holder;      // 0x00
+        int     pad4;        // 0x04 (left untouched by the constructor)
+        int     pad8;        // 0x08 (left untouched by the constructor)
+        Vec     bound;       // 0x0c
+        int     pad18;       // 0x18
+        int     f1c;         // 0x1c
+        int     f20;         // 0x20
+        bool    f24;         // 0x24
+
+        data_t();
+    };
+};
+
+slot_base::data_t::data_t()
+    : holder(0), bound(), f1c(0), f20(0), f24(false)
+{
+    Holder* h = (Holder*)fn_006a0920(4);
+    if (h) {
+        h->owner = this;
+        holder = h;
+    } else {
+        holder = 0;
+    }
+}
+
+}}} // namespace boost::signals::detail
+```
+============================== 22:20:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is boost::signals::detail::slot_base::data_t from FlagStand.cpp.
+// Member layout is reconstructed from the disassembly offsets.
+// INFERRED: func_006a0920 is called with one argument (push 4 / add esp,4) and behaves like operator new.
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6);
+
+namespace boost { namespace signals { namespace detail {
+
+struct slot_base {
+    struct data_t {
+        // INFERRED: heap block of 4 bytes holding a back-pointer to the owning data_t.
+        struct Holder {
+            void* owner;
+            Holder(void* o) : owner(o) {}
+            static void* operator new(unsigned) {
+                return (void*)fn_006a0920(4, 0, 0, 0, 0, 0);
+            }
+            static void operator delete(void*) {}
+        };
+
+        // INFERRED: stand-in for std::vector<const trackable*> bound_objects (0xc..0x14).
+        struct Vec {
+            void* first;
+            void* last;
+            void* end;
+            Vec() : first(0), last(0), end(0) {}
+        };
+
+        Holder* holder;      // 0x00
+        int     pad4;        // 0x04
+        int     pad8;        // 0x08
+        Vec     bound;       // 0x0c
+        int     pad18;       // 0x18
+        int     f1c;         // 0x1c
+        int     f20;         // 0x20
+        bool    f24;         // 0x24
+
+        data_t();
+    };
+};
+
+// INFERRED: the new-expression is evaluated first (member 0), then the remaining members are cleared.
+slot_base::data_t::data_t()
+    : holder(new Holder(this)), bound(), f1c(0), f20(0), f24(false)
+{
+}
+
+}}} // namespace boost::signals::detail
+```
+============================== 22:21:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: func_006a0920 takes one argument (push 4 / add esp,4) and behaves like operator new.
+extern "C" void* fn_006a0920(unsigned size);
+
+namespace boost { namespace signals { namespace detail {
+
+struct slot_base {
+    struct data_t {
+        // INFERRED: heap block of 4 bytes holding a back-pointer to the owning data_t.
+        struct Holder {
+            void* owner;
+            Holder(void* o) : owner(o) {}
+            static void* operator new(unsigned n) {
+                return fn_006a0920(n);
+            }
+        };
+
+        // INFERRED: owning smart pointer with a non-trivial destructor; this forces
+        // the SEH/EH frame in the constructor even though no state stores survive.
+        struct Ptr {
+            Holder* p;
+            Ptr(Holder* q) : p(q) {}
+            ~Ptr() { ::operator delete((void*)p); }
+        };
+
+        // INFERRED: stand-in for std::vector<const trackable*> bound_objects (0xc..0x14).
+        struct Vec {
+            void* first;
+            void* last;
+            void* end;
+            Vec() : first(0), last(0), end(0) {}
+        };
+
+        Ptr     holder;      // 0x00
+        int     pad4;        // 0x04
+        int     pad8;        // 0x08
+        Vec     bound;       // 0x0c
+        int     pad18;       // 0x18
+        int     f1c;         // 0x1c
+        int     f20;         // 0x20
+        bool    f24;         // 0x24
+
+        data_t();
+    };
+};
+
+slot_base::data_t::data_t()
+    : holder(new Holder(this)), bound(), f1c(0), f20(0), f24(false)
+{
+}
+
+}}} // namespace boost::signals::detail
+```
+============================== 22:21:53 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+// INFERRED: func_006a0920 is called with one argument (push 4 / add esp,4) and behaves like operator new.
+extern "C" void* fn_006a0920(unsigned int size);
+
+namespace boost { namespace signals { namespace detail {
+
+struct slot_base {
+    struct data_t {
+        // INFERRED: heap block of 4 bytes holding a back-pointer to the owning data_t.
+        struct Holder {
+            void* owner;
+            Holder(void* o) : owner(o) {}
+            static void* operator new(unsigned int sz) {
+                return fn_006a0920(sz);
+            }
+            static void operator delete(void* p) {
+                ::operator delete(p);
+            }
+        };
+
+        // INFERRED: stand-in for std::vector<const trackable*> bound_objects (0xc..0x14).
+        struct Vec {
+            void* first;
+            void* last;
+            void* end;
+            Vec() : first(0), last(0), end(0) {}
+        };
+
+        Holder* holder;      // 0x00
+        int     pad4;        // 0x04
+        int     pad8;        // 0x08
+        Vec     bound;       // 0x0c
+        int     pad18;       // 0x18
+        int     f1c;         // 0x1c
+        int     f20;         // 0x20
+        bool    f24;         // 0x24
+
+        data_t();
+    };
+};
+
+// INFERRED: the new-expression is evaluated first (member 0), then the remaining members are cleared.
+slot_base::data_t::data_t()
+    : holder(new Holder(this)), bound(), f1c(0), f20(0), f24(false)
+{
+}
+
+}}} // namespace boost::signals::detail
+```

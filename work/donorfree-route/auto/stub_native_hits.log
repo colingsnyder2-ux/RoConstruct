@@ -1,0 +1,8 @@
+no 00449460 2008-06\native-classes\AppUnit448_2008Services.cpp ork\2008-06\native-check-runs\20261124-181749-fe1758f3\unit-000\candidate.obj; similar: []
+no 005b6ed0 ebuild/2008-06\native-classes\SoundServiceFmod.cpp ork\2008-06\native-check-runs\20261125-110945-d6ed5dd6\unit-004\candidate.obj; similar: []
+no 005e2490 08-06\native-classes\LightingRecovery_005e22c0.cpp ork\2008-06\native-check-runs\20261124-182004-7139aca8\unit-000\candidate.obj; similar: []
+no 00657c00 rebuild/2008-06\native-classes\ArrowPanel.cpp ork\2008-06\native-check-runs\20261124-015202-c0ad3e45\unit-176\candidate.obj; similar: []
+no 00657c00 ild/2008-06\native-classes\GuiWidgets2008Arrow.cpp ork\2008-06\native-check-runs\20261124-084717-522c6d8e\unit-041\candidate.obj; similar: []
+IDENT 0063b5c0 ?cleanup@@YAXV?$weak_ptr@VInstance@RBX@@@boost@@@Z rebuild/2008-06\native-classes\DebrisService.cpp C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\20261125-120403-33529394\results.json
+no 005f7000 ld/2008-06\native-classes\AutoRecover_005f7340.cpp 2008-06: no function starts at 005f7000 (pick one on the site or from `roc next 2008-06`)
+no 008042e8 ld/2008-06\native-classes\AutoRecover_0069ff54.cpp 2008-06: no function starts at 008042e8 (pick one on the site or from `roc next 2008-06`)

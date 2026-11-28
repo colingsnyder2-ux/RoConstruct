@@ -1,0 +1,173 @@
+
+============================== 16:26:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
+// descriptors (code pointer, adjustor, 0). Their real types are unknown.
+struct FnDesc {
+    void* fn;
+    int   adj;
+    int   zero;
+};
+
+extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flags);
+
+// INFERRED: the global property object at 0x97a3d0 (RBX::`dynamic initializer for 'propMaxHealth'')
+extern char g_0097a3d0[];
+
+// INFERRED: the atexit destructor stub for the propMaxHealth static
+extern "C" void fn_007ff360(void);
+
+namespace RBX {
+
+void __cdecl dynamic_initializer_for_propMaxHealth()
+{
+    FnDesc getter = { (void*)0x005dbf10, (int)0xfffffeb4, 0 };
+    FnDesc setter = { (void*)0x005d74c0, (int)0xfffffeb4, 0 };
+    fn_005da980(g_0097a3d0, 0, "MaxHealth", "Game", setter, getter, 5);
+    atexit(fn_007ff360);
+}
+
+}
+```
+============================== 16:27:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
+// descriptors (code pointer, adjustor, 0). Their real types are unknown.
+struct FnDesc {
+    void* fn;
+    int   adj;
+    int   zero;
+};
+
+extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flags);
+
+// INFERRED: the code addresses stored in the descriptors (unknown accessor thunks)
+extern "C" void fn_005dbf10(void);
+extern "C" void fn_005d74c0(void);
+
+// INFERRED: destructor body of the property object, which is what the atexit stub (0x7ff360) calls
+extern "C" void __fastcall fn_007ff360_dtor(void* self);
+
+namespace RBX {
+
+// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
+// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
+struct PropMaxHealthT {
+    char storage[64];
+    PropMaxHealthT()
+    {
+        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
+        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
+        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
+    }
+    ~PropMaxHealthT()
+    {
+        fn_007ff360_dtor(this);
+    }
+};
+
+PropMaxHealthT propMaxHealth;
+
+}
+```
+============================== 16:27:18 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
+// descriptors (code pointer, adjustor, 0). Their real types are unknown.
+struct FnDesc {
+    void* fn;
+    int   adj;
+    int   zero;
+};
+
+extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flags);
+
+// INFERRED: the code addresses stored in the descriptors (unknown accessor thunks)
+extern "C" void fn_005dbf10(void);
+extern "C" void fn_005d74c0(void);
+
+// INFERRED: the atexit callee at 0x7ff360 tears down the property object;
+// declared here as the object's destructor helper under the address-based name.
+extern "C" void __fastcall fn_007ff360(void* self);
+
+namespace RBX {
+
+// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
+// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
+struct PropMaxHealthT {
+    char storage[64];
+    PropMaxHealthT()
+    {
+        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
+        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
+        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
+    }
+    ~PropMaxHealthT()
+    {
+        fn_007ff360(this);
+    }
+};
+
+PropMaxHealthT propMaxHealth;
+
+}
+```
+============================== 16:27:39 api:claude-opus-5-5
+The previous file failed because the destructor called an invented helper name. I fixed it by declaring the destructor without defining it in this file.
+
+- **Destructor:** it is now only declared (`~PropMaxHealthT();`), so the compiler-generated atexit stub (0x7ff360) still gets registered. The disassembly never shows what that stub calls, so the destructor uses its real C++ name. That means it will be an unresolved symbol at link time until another file defines it.
+- **Call order:** the arguments go in the order the disassembly pushes them. That is `"MaxHealth"`, `"Game"`, the 0x5d74c0 descriptor, the 0x5dbf10 descriptor, then `5`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
+// descriptors (code pointer, adjustor, 0). Their real types are unknown.
+struct FnDesc {
+    void* fn;
+    int   adj;
+    int   zero;
+};
+
+extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flags);
+
+// INFERRED: the code addresses stored in the descriptors (unknown accessor thunks)
+extern "C" void fn_005dbf10(void);
+extern "C" void fn_005d74c0(void);
+
+namespace RBX {
+
+// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
+// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
+struct PropMaxHealthT {
+    char storage[64];
+    PropMaxHealthT()
+    {
+        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
+        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
+        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
+    }
+    // INFERRED: non-trivial destructor defined elsewhere; the compiler-generated
+    // atexit stub (0x7ff360) calls it.
+    ~PropMaxHealthT();
+};
+
+PropMaxHealthT propMaxHealth;
+
+}
+```

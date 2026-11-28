@@ -1,0 +1,44 @@
+{
+  "rebuilt": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR5.exe",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\sweep-ir5-20261128\\rebuilt.exe",
+    "sha256": "503133b3bec2ae0699829d19a72debc7abbe18a444fcbd9001951339dc23e19a",
+    "bytes": 15268352
+  },
+  "original": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\sweep-vt-20261128\\original.exe",
+    "sha256": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+    "bytes": 6785536
+  },
+  "map": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\qt.map",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\map.map",
+    "sha256": "69aca4693a6a7f05039db909c68986f6df49e6cbc1e36c988cbf3c5710420cd1",
+    "bytes": 36618325
+  },
+  "registry": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\identity-registry.json",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\registry.json",
+    "sha256": "6b6db1362e9d7105425476c8e0714bbb24c2599acc4ba156e78856ff38c0f0a4",
+    "bytes": 25783870
+  },
+  "rename": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\renamed\\rename.json",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\rename.json",
+    "sha256": "108367fdfeefc26116827d2353828d8d173b1391c7c7590d7a3ffa39487c505a",
+    "bytes": 30056919
+  },
+  "functions": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\native-client\\layout\\function-files.json",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\functions.json",
+    "sha256": "344df15a93e64de70a78951aadf616ab9f5bf68474b931815d931276aee9f9f9",
+    "bytes": 16713144
+  },
+  "analysis": {
+    "source": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\functions.jsonl",
+    "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\sweep-vt-20261128\\analysis.jsonl",
+    "sha256": "4624039658d03ec46bd93ac88eacb67fa0e8cd670cb147cff7377b0068c62bba",
+    "bytes": 50879342
+  }
+}

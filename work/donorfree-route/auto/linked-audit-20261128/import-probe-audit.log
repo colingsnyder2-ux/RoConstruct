@@ -1,0 +1,168 @@
+image base 00400000 (delta +0)
+armed import breakpoint _invalid_parameter_noinfo 0x7396ccc9
+armed import breakpoint _purecall 0x739719d7
+armed import breakpoint abort 0x7397256b
+armed import breakpoint _invoke_watson 0x7396cb33
+armed import breakpoint _crt_debugger_hook 0x73971661
+armed import breakpoint _amsg_exit 0x73922157
+armed entry breakpoint
+C++ throw #1 (type .?AVruntime_error@std@@ text: singleton NetworkSettings already exists, thread 40172 main); code addresses on stack:
+    0047d557 ??0?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@IAE@XZ+e7
+    0073676e ?OnSysColorChange@CXTPPropertyGrid@@IAEXXZ+1e
+    0088d148 __ehhandler$??0S@@QAE@XZ+0
+    0047d5f5 ??0NetworkSettings@RBX@@QAE@XZ+25
+    0088d170 __ehhandler$??0S@@QAE@XZ+0
+    004745b9 func_0049e810+49
+    008847bb __ehhandler$?makeResult@@YA?AUResult@@XZ+0
+    0047479a func_0049ea80+2a
+    008847e9 __ehhandler$?get@InsertTexture@@QAE?AUResult@@XZ+0
+    00420b1f func_00420190+af
+    00886341 __ehhandler$?floorPartFromRay@HumanoidState@HUMAN@RBX@@QAE?AV?$shared_ptr@VPartInstance@RB+0
+    004d6ff9 func_0055a470+19
+    004d8175 ?readChild@Instance@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z+65
+    00884098 __ehhandler$?update@Timer@@QAEXPBUProvider@@PAU2@@Z+0
+C++ throw #2 (type .PAVCOleException@@, thread 40172 main); code addresses on stack:
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+C++ throw #3 (type .PAVCOleException@@, thread 40172 main); code addresses on stack:
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+C++ throw #4 (type .PAVCOleException@@, thread 40172 main); code addresses on stack:
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    0059170e func_00643280+3e
+    0059170e func_00643280+3e
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    0055005c ??$push_impl@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@@?$chain_base@+ec
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    004c0110 ??0DepthBlur@Render@RBX@@QAE@XZ+20
+    0059170e func_00643280+3e
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+C++ throw #5 (type .PAVCOleException@@, thread 40172 main); code addresses on stack:
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    0059170e func_00643280+3e
+    0059170e func_00643280+3e
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    0055005c ??$push_impl@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@@?$chain_base@+ec
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    004c0110 ??0DepthBlur@Render@RBX@@QAE@XZ+20
+    0059170e func_00643280+3e
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+    007e17ca ?size@?$_Tree@V?$_Tmap_traits@PAVLight@Ogre@@ULightClippingInfo@SceneManager@2@U?$less@PAV+2
+POSTCMD to ['0x7d105e']
+thread 40172 (main) eip 74b711dc win32u.dll esp 001af4c4
+     main stack mod 7694efc2 user32.dll
+     main stack mod 6ce36f70 mfc90.dll
+     main stack mod 768c8fe0 user32.dll
+     main stack mod 6cc29166 mfc90.dll
+     main stack mod 768c8fe0 user32.dll
+     main stack mod 6cc6a841 mfc90.dll
+     main stack mod 6cc2eb6c mfc90.dll
+     main stack mod 6cc47a76 mfc90.dll
+     main stack mod 6cdf2a55 mfc90.dll
+     main stack mod 6ce2af60 mfc90.dll
+     main stack mod 6cbd8f2c mfc90.dll
+     main stack mod 6cbd8fa0 mfc90.dll
+     main stack mod 76f79780 ntdll.dll
+     main stack mod 01c81348 rgmain.dll
+     main stack mod 6ce2af60 mfc90.dll
+     main stack mod 6cbd8de4 mfc90.dll
+     main stack mod 6cbd8f2c mfc90.dll
+     main stack mod 6cbd8fa0 mfc90.dll
+     main stack mod 6ce32288 mfc90.dll
+     main stack mod 6ce3226c mfc90.dll
+     main stack mod 6ce32288 mfc90.dll
+     main stack mod 6cc59693 mfc90.dll
+     main stack mod 6cc59875 mfc90.dll
+     main stack mod 6cc316b7 mfc90.dll
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 00442ba5 ?handleError@@YAXXZ+115
+     main stack 00888b8b __ehhandler$?handleError@@YAXXZ+0
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 00712940 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 006d33e4 ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+104
+     main stack 007118d8 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+     main stack 007d105e ??H?$_Vector_iterator@V?$shared_ptr@UBase@@@boost@@V?$allocator@V?$shared_ptr@UBase@@@boos+e
+thread 31444 eip 76f3a1cc ntdll.dll esp 0186fdb4
+thread 42256 eip 76f3a1cc ntdll.dll esp 019afdb4
+thread 37108 eip 76f3a1cc ntdll.dll esp 01aefdb4
+thread 21628 eip 76f3a1cc ntdll.dll esp 0429fdb4
+thread 38640 eip 76f3890c ntdll.dll esp 0587f964
+thread 31356 eip 76f3837c ntdll.dll esp 05cbfd28
+thread 30196 eip 76f3890c ntdll.dll esp 064dfdc0
+thread 24976 eip 76f3a1cc ntdll.dll esp 067bfdb4
+thread 13472 eip 76f3890c ntdll.dll esp 0d04fc2c
+thread 33976 eip 76f3a1cc ntdll.dll esp 0d14fdb4
+thread 18064 eip 76f3a1cc ntdll.dll esp 0d24fdb4
+thread 27412 eip 76f3869c ntdll.dll esp 0d54fc34
+thread 30024 eip 76f3837c ntdll.dll esp 0d87fe48
+thread 26656 eip 76f3837c ntdll.dll esp 0da4fe48
+thread 46104 eip 76f3890c ntdll.dll esp 0dadfd20
+thread 42136 eip 74b75fdc win32u.dll esp 0dc1fdb4
+thread 37040 eip 76f3a1cc ntdll.dll esp 0e42fdb4
+thread 24536 eip 76f3837c ntdll.dll esp 03b8fea0
+thread 27628 eip 76f3890c ntdll.dll esp 03cdfc70
+thread 31236 eip 76f3a1cc ntdll.dll esp 03ebfdb4
+thread 44384 eip 74b711dc win32u.dll esp 0fd2fefc
+thread 46604 eip 76f3837c ntdll.dll esp 072ef700
+thread 3328 eip 76f3890c ntdll.dll esp 079efeac
+thread 32496 eip 76f3869c ntdll.dll esp 07b2fec4
+thread 28264 eip 76f3837c ntdll.dll esp 07c6fd28
+thread 14804 eip 76f3837c ntdll.dll esp 07dafcd4
+thread 31724 eip 76f3890c ntdll.dll esp 06abfcb0
+windows:
+  1b014d6 vis=0 class=ATL:00CEBAD0 title=''
+  11c0816 vis=0 class=ListBox title=''
+  1b181e vis=0 class=OleDdeWndClass title='DDE Server Window'
+  7e182c vis=0 class=ListBox title=''
+  4180a34 vis=0 class=ATL:00CD9050 title=''
+  18802b6 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  2410bf6 vis=0 class=VSyncHelper-0D8C8690-49113ad850 title=''
+  17b11e6 vis=0 class=VSyncHelper-0D8C8AB0-49113b80ef title=''
+  e41526 vis=0 class=tooltips_class32 title=''
+  1990fc4 vis=0 class=ListBox title=''
+  2b1826 vis=0 class=ListBox title=''
+  1c13b0 vis=1 class=#32770 title=''
+  7d105e vis=1 class=Afx:00400000:0:00000000:00000000:47A51575 title='Roblox - [Place1]'
+  1290f94 vis=1 class=Internet Explorer_Hidden title=''
+  2a134e vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  2e8071a vis=0 class=IME title='Default IME'
+no crash within time; terminating

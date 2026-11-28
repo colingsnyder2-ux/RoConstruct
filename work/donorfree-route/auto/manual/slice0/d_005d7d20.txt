@@ -1,0 +1,46 @@
+results C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261124-182054-28f43396\results.json
+AutoRecover_005d7d20.cpp                 exact 17/18 [('005d7d20', '@fn_005d7d20@8', 96.488764)]
+== 005d7d20 698 bytes unit=RBX::P8Humanoid::?$GetSetImpl
+candidate @fn_005d7d20@8 726 bytes: first divergence at insn 6 (005d7d36)
+--- target
++++ candidate
+@@ -5,5 +5,5 @@
+ mov dword ptr fs:[0], esp
+ push ecx
+-push ebx
++push ebp
+ push esi
+ push edi
+@@ -28,5 +28,5 @@
+ mov dword ptr [esi + 0x1a4], 0
+ mov ecx, dword ptr [eax + 4]
+-lea ebx, [esi + 0x13c]
++lea ebp, [esi + 0x13c]
+ mov dword ptr [ecx + esi + 0x150], 0
+ mov edx, dword ptr [esi + 0x150]
+@@ -182,9 +182,15 @@
+ mov ecx, edi
+ call eax
+-mov ecx, ebx
++mov ecx, ebp
+ mov byte ptr [esp + 0x18], 1
+ call <out>
++mov dword ptr [esi + 0x130], 0
++cmp dword ptr [0], 0
++mov byte ptr [esp + 0x18], 0
++jne 0x5d7fd5
++cmp dword ptr [esi + 0x134], -1
++je 0x5d7fd5
++call <out>
+ mov ecx, esi
+-mov dword ptr [esi + 0x130], 0
+ mov dword ptr [esp + 0x18], 0xffffffff
+ call <out>
+@@ -192,5 +198,5 @@
+ pop edi
+ pop esi
+-pop ebx
++pop ebp
+ mov dword ptr fs:[0], ecx
+ add esp, 0x10
+

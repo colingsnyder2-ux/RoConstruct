@@ -1,0 +1,158 @@
+{'type': 'send', 'payload': {'server_event_init': True}}
+{'type': 'send', 'payload': {'registered_class': '0x1260620'}}
+Creating resource group General
+Creating resource group Internal
+Creating resource group Autodetect
+SceneManagerFactory for type 'DefaultSceneManager' registered.
+Registering ResourceManager for type Material
+Registering ResourceManager for type Mesh
+Registering ResourceManager for type Skeleton
+MovableObjectFactory for type 'ParticleSystem' registered.
+OverlayElementFactory for type Panel registered.
+OverlayElementFactory for type BorderPanel registered.
+OverlayElementFactory for type TextArea registered.
+Registering ResourceManager for type Font
+ArchiveFactory for archive type FileSystem registered.
+ArchiveFactory for archive type Zip registered.
+FreeImage version: 3.10.0
+This program uses FreeImage, a free, open source image library supporting all common bitmap formats. See http://freeimage.sourceforge.net for details
+Supported formats: bmp,ico,jpg,jif,jpeg,jpe,jng,koa,iff,lbm,mng,pbm,pbm,pcd,pcx,pgm,pgm,png,ppm,ppm,ras,tga,targa,tif,tiff,wap,wbmp,wbm,psd,cut,xbm,xpm,gif,hdr,g3,sgi,exr,j2k,j2c,jp2
+DDS codec registering
+Registering ResourceManager for type HighLevelGpuProgram
+Registering ResourceManager for type Compositor
+MovableObjectFactory for type 'Entity' registered.
+MovableObjectFactory for type 'Light' registered.
+MovableObjectFactory for type 'BillboardSet' registered.
+MovableObjectFactory for type 'ManualObject' registered.
+MovableObjectFactory for type 'BillboardChain' registered.
+MovableObjectFactory for type 'RibbonTrail' registered.
+*-*-* OGRE Initialising
+*-*-* Version 1.4.4 (Eihort)
+SceneManagerFactory for type 'RbxSceneManager' registered.
+Initialising resource group General
+Parsing scripts for resource group General
+Finished parsing scripts for resource group General
+Added resource location '.' of type 'FileSystem' to resource group 'General'
+Loading library rgdx.dll
+Installing plugin: D3D9 RenderSystem
+D3D9 : Direct3D9 Rendering Subsystem created.
+D3D9: Driver Detection Starts
+D3D9: Driver Detection Ends
+Plugin successfully installed
+Loading library rgpar.dll
+Installing plugin: ParticleFX
+Particle Emitter Type 'Point' registered
+Particle Emitter Type 'Box' registered
+Particle Emitter Type 'Ellipsoid' registered
+Particle Emitter Type 'Cylinder' registered
+Particle Emitter Type 'Ring' registered
+Particle Emitter Type 'HollowEllipsoid' registered
+Particle Affector Type 'LinearForce' registered
+Particle Affector Type 'ColourFader' registered
+Particle Affector Type 'ColourFader2' registered
+Particle Affector Type 'ColourImage' registered
+Particle Affector Type 'ColourInterpolator' registered
+Particle Affector Type 'Scaler' registered
+Particle Affector Type 'Rotator' registered
+Particle Affector Type 'DirectionRandomiser' registered
+Particle Affector Type 'DeflectorPlane' registered
+Plugin successfully installed
+NOTE forcing Floating-point mode to be Consistent
+CPU Identifier & Features
+-------------------------
+ *   CPU ID: GenuineIntel: 12th Gen Intel(R) Core(TM) i7-12700K
+ *      SSE: yes
+ *     SSE2: yes
+ *     SSE3: yes
+ *      MMX: yes
+ *   MMXEXT: yes
+ *    3DNOW: no
+ * 3DNOWEXT: no
+ *     CMOV: yes
+ *      TSC: yes
+ *      FPU: yes
+ *      PRO: yes
+ *       HT: no
+-------------------------
+D3D9 : Subsystem Initialising
+***************************************
+*** D3D9 : Subsystem Initialised OK ***
+***************************************
+D3D9RenderSystem::createRenderWindow "win0", 100x100 windowed  miscParams: externalWindowHandle=1508248 
+D3D9 : Created D3D9 Rendering Window 'win0' : 100x100, 32bpp
+D3D9 : WARNING - disabling VSync in windowed mode can cause timing issues at lower frame rates, turn VSync on if you observe this problem.
+Registering ResourceManager for type Texture
+Registering ResourceManager for type GpuProgram
+Multiple render targets with independent bit depths supported
+D3D9: Vertex texture format supported - PF_A8R8G8B8
+D3D9: Vertex texture format supported - PF_B8G8R8A8
+D3D9: Vertex texture format supported - PF_FLOAT16_RGB
+D3D9: Vertex texture format supported - PF_FLOAT16_RGBA
+D3D9: Vertex texture format supported - PF_FLOAT32_RGB
+D3D9: Vertex texture format supported - PF_FLOAT32_RGBA
+D3D9: Vertex texture format supported - PF_R8G8B8A8
+D3D9: Vertex texture format supported - PF_DEPTH
+D3D9: Vertex texture format supported - PF_FLOAT16_R
+D3D9: Vertex texture format supported - PF_FLOAT32_R
+D3D9: Vertex texture format supported - PF_FLOAT16_GR
+D3D9: Vertex texture format supported - PF_FLOAT32_GR
+RenderSystem capabilities
+-------------------------
+ * Hardware generation of mipmaps: yes
+ * Texture blending: yes
+ * Anisotropic texture filtering: yes
+ * Dot product texture operation: yes
+ * Cube mapping: yes
+ * Hardware stencil buffer: yes
+   - Stencil depth: 8
+   - Two sided stencil support: yes
+   - Wrap stencil values: yes
+ * Hardware vertex / index buffers: yes
+ * Vertex programs: yes
+   - Max vertex program version: vs_3_0
+ * Fragment programs: yes
+   - Max fragment program version: ps_3_0
+ * Texture Compression: yes
+   - DXT: yes
+   - VTC: no
+ * Scissor Rectangle: yes
+ * Hardware Occlusion Query: yes
+ * User clip planes: yes
+ * VET_UBYTE4 vertex element type: yes
+ * Infinite far plane projection: yes
+ * Hardware render-to-texture: yes
+ * Floating point textures: yes
+ * Non-power-of-two textures: yes
+ * Volume textures: yes
+ * Multiple Render Targets: 4
+ * Point Sprites: yes
+ * Extended point parameters: yes
+ * Max Point Size: 8192
+ * Vertex texture fetch: yes
+   - Max vertex textures: 4
+   - Vertex textures shared: no
+ResourceBackgroundQueue - threading disabled
+Particle Renderer Type 'billboard' registered
+RBX zbuffer bits 24
+RBX maxVertexIndex=16777215
+RBX softwareVertexProcessing=false
+RBX textureSquareOnly=false
+RBX supportDepthBias=true
+RBX device=NVIDIA GeForce RTX 3070 Ti
+RBX vidMemSize=3221225472
+RBX useLargeVertexBuffer=true
+Creating viewport on target 'win0', rendering from camera 'Camera', relative dimensions L: 0.00 T: 0.00 W: 1.00 H: 1.00 ZOrder: 0
+Parsing scripts for resource group Autodetect
+Finished parsing scripts for resource group Autodetect
+Parsing scripts for resource group Internal
+Finished parsing scripts for resource group Internal
+!!! Direct3D Device Lost!
+!!! Direct3D Device Lost!
+{'type': 'send', 'payload': {'permission': 1, 'identity': 1, 'message': 'ChangeHistoryService.enabled', 'caller': '0x500146'}}
+Texture: ft0: Loading 1 faces(PF_A8,1024x512x1) with 10 generated mipmaps from Image. Internal format is PF_A8,1024x512x1.
+!!! Direct3D Device Lost!
+{'type': 'send', 'payload': {'lookup_class': '0x1125f6c'}}
+{'type': 'send', 'payload': {'lua_error': 'IncommingConnection is not a valid member of NetworkServer'}}
+!!! Direct3D Device Lost!
+{'type': 'send', 'payload': {'permission': 1, 'identity': 0, 'message': 'ChangeHistoryService.enabled', 'caller': '0x500146'}}
+{'type': 'send', 'payload': {'recent': [{'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1ad628', 'eax': '0x1ad628', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x0', 'esp': '0x1ad628', 'ebp': '0x1ad680', 'esi': '0x1ad6f0', 'edi': '0x0', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x76efdc49', '0x76f3838c', '0x7395df60', '0x6cc974c2', '0x6cc8d8ff', '0x6cdfdc04', '0x768c1b6a', '0x768c1b88', '0x6cdea93e', '0x6ccab9d0', '0x6ccaba61', '0x6ccaba80', '0x6ccabb87', '0x6cde4133']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1af770', 'eax': '0x1af770', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x10', 'esp': '0x1af770', 'ebp': '0x1af7cc', 'esi': '0x119724a0', 'edi': '0x118ed1f8', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x6c9159d5', '0x6c9163aa', '0x6c9163b5', '0x7395df60', '0x662528', '0x76efd1fa', '0x823a18', '0x561594', '0x561114', '0x8a5068', '0x6412c8', '0x81a72d', '0x81a79c', '0x82393a']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1aef10', 'eax': '0x1aef10', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x819d60', 'esp': '0x1aef10', 'ebp': '0x1aef68', 'esi': '0xe24ccac', 'edi': '0x1afa54', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x8241d0', '0x7395df60', '0x81a518', '0x8198f2', '0x819921', '0x819d7b', '0x7395dfb7', '0x7395df04', '0x7395cfa6', '0x7395c98c', '0x7395d486', '0x7395d7e7', '0x76f0e2fe', '0x7395d9dd']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1afa70', 'eax': '0x1afa70', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x1', 'esp': '0x1afa70', 'ebp': '0x1afacc', 'esi': '0xe24ccac', 'edi': '0xe207188', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x6c9159d5', '0x6c9163aa', '0x6c9163b5', '0x7395df60', '0x518613', '0x8162a7', '0x8957c9', '0x518c05', '0x518bb2', '0x89589f', '0x5194c7', '0x519435', '0x5fae15', '0x895829']}, {'type': 'system', 'address': '0x75add444', 'context': {'pc': '0x75add444', 'sp': '0x1af658', 'eax': '0x1af658', 'ecx': '0x3', 'edx': '0x0', 'ebx': '0x0', 'esp': '0x1af658', 'ebp': '0x1af6b4', 'esi': '0x1175a3a0', 'edi': '0x3b26198', 'eip': '0x75add444'}, 'stack': ['0xe06d7363', '0x75add444', '0x6c9159d5', '0x6c9163aa', '0x6c9163b5', '0x7395df60', '0x463801', '0x514483', '0x73963db8', '0x88b862', '0x500146', '0x4f19de', '0x45c1b6', '0x446a80', '0x6cc5acd3', '0x6cc5ad46']}], 'fault': {'type': 'access-violation', 'address': '0x4741f6', 'memory': {'operation': 'read', 'address': '0x0'}, 'context': {'pc': '0x4741f6', 'sp': '0x1aef54', 'eax': '0x302c8', 'ecx': '0x0', 'edx': '0x302c8', 'ebx': '0x1', 'esp': '0x1aef54', 'ebp': '0x1aefec', 'esi': '0x0', 'edi': '0x0', 'eip': '0x4741f6'}, 'stack': ['0x75bce6f2', '0x5e51608e', '0x7497364b', '0x739238b3', '0x76fe0fe0', '0x76f0e2fe', '0x76f555fb', '0x76f0e1b0', '0x739238b3', '0x76f2de7b', '0x76f2e030', '0x768ccf47', '0x76f3a686', '0x76f7a292', '0x76f7a264', '0x76f2dd83']}}}

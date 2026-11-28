@@ -1,0 +1,147 @@
+
+============================== 16:28:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+namespace RBX { namespace Render {
+
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg);
+
+// INFERRED: The original used rdtsc with the 64-bit values split into lo/hi
+// halves and combined by multiplying the high half by 2^32 (the __allmul call).
+// An SEH __try/__except(1) wrapper returns 0 if func faults.
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
+{
+    unsigned int startLo, startHi, endLo, endHi;
+    __try
+    {
+        unsigned __int64 t0 = __rdtsc();
+        startLo = (unsigned int)t0;
+        startHi = (unsigned int)(t0 >> 32);
+        func(arg);
+        unsigned __int64 t1 = __rdtsc();
+        endLo = (unsigned int)t1;
+        endHi = (unsigned int)(t1 >> 32);
+    }
+    __except (1)
+    {
+        return 0;
+    }
+    return (__int64)((unsigned __int64)endHi * 4294967296ULL)
+         - (__int64)((unsigned __int64)startHi * 4294967296ULL)
+         - (__int64)startLo
+         + (__int64)endLo;
+}
+
+} }
+```
+============================== 16:29:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+namespace RBX { namespace Render {
+
+// INFERRED: the original most likely read rdtsc into separate lo/hi 32-bit locals.
+// The helper below keeps the 64-bit temporary out of the function's own frame.
+static __forceinline void readTsc(unsigned int& lo, unsigned int& hi)
+{
+    unsigned __int64 t = __rdtsc();
+    lo = (unsigned int)t;
+    hi = (unsigned int)(t >> 32);
+}
+
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
+{
+    unsigned int startLo, startHi, endLo, endHi;
+    __try
+    {
+        readTsc(startLo, startHi);
+        func(arg);
+        readTsc(endLo, endHi);
+    }
+    __except (1)
+    {
+        // INFERRED: fault in func yields 0.
+        return 0;
+    }
+    // INFERRED: the end-high term is a real multiply (__allmul); the start-high term is a shift.
+    return (__int64)endHi * 4294967296LL
+         - ((__int64)startHi << 32)
+         - (__int64)startLo
+         + (__int64)endLo;
+}
+
+} }
+```
+============================== 16:31:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+namespace RBX { namespace Render {
+
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
+{
+    unsigned int endLo, startLo, endHi, startHi;
+    __try
+    {
+        unsigned __int64 t0 = __rdtsc();
+        startLo = (unsigned int)t0;
+        startHi = (unsigned int)(t0 >> 32);
+        func(arg);
+        unsigned __int64 t1 = __rdtsc();
+        endLo = (unsigned int)t1;
+        endHi = (unsigned int)(t1 >> 32);
+    }
+    __except (1)
+    {
+        // INFERRED: fault in func yields 0.
+        return 0;
+    }
+    // INFERRED: end-high term is a real multiply (__allmul); start-high term is a shift.
+    return (__int64)endHi * 4294967296LL
+         - ((__int64)startHi << 32)
+         - (__int64)startLo
+         + (__int64)endLo;
+}
+
+} }
+```
+============================== 16:33:13 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+namespace RBX { namespace Render {
+
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
+{
+    unsigned int startLo, startHi, endLo, endHi;
+    __try
+    {
+        // INFERRED: timestamps kept in try-local 64-bit temporaries and split
+        // into 32-bit halves only after the second rdtsc.
+        unsigned __int64 s = __rdtsc();
+        func(arg);
+        unsigned __int64 e = __rdtsc();
+        endHi = (unsigned int)(e >> 32);
+        endLo = (unsigned int)e;
+        startHi = (unsigned int)(s >> 32);
+        startLo = (unsigned int)s;
+    }
+    __except (1)
+    {
+        // INFERRED: fault in func yields 0.
+        return 0;
+    }
+    // INFERRED: the end-high term is a real multiply (__allmul); the start-high term is a shift.
+    return (__int64)endHi * 4294967296LL
+         - ((__int64)startHi << 32)
+         - (__int64)startLo
+         + (__int64)endLo;
+}
+
+} }
+```

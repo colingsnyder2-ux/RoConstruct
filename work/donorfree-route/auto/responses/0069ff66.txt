@@ -1,0 +1,103 @@
+
+============================== 22:19:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were shown, so the minimal declarations below stand in for them.
+// The target is an import thunk: it does `jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ]`
+// (rgmain). The member is __thiscall, so the extern "C" wrapper is declared __fastcall
+// (self in ecx, dummy edx) and tail-calls the imported member non-virtually.
+namespace Ogre {
+    struct SceneManagerMetaData;
+
+    class __declspec(dllimport) SceneManagerFactory {
+    public:
+        virtual const SceneManagerMetaData& getMetaData() const;
+    };
+}
+
+extern "C" const Ogre::SceneManagerMetaData& __fastcall fn_0069ff66(Ogre::SceneManagerFactory* self, int unusedEdx)
+{
+    // Qualified call bypasses the vtable and goes straight through the import.
+    return self->Ogre::SceneManagerFactory::getMetaData();
+}
+```
+============================== 22:19:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were shown, so the minimal declarations below stand in for them.
+// The target is an import thunk: it does `jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ]`
+// (rgmain). The disassembly shows a plain __cdecl ret, so the wrapper is declared __cdecl
+// with the object pointer as its single parameter. It then calls the imported
+// __thiscall member non-virtually.
+namespace Ogre {
+    struct SceneManagerMetaData;
+
+    class __declspec(dllimport) SceneManagerFactory {
+    public:
+        virtual const SceneManagerMetaData& getMetaData() const;
+    };
+}
+
+extern "C" const Ogre::SceneManagerMetaData& __cdecl fn_0069ff66(Ogre::SceneManagerFactory* self)
+{
+    // Qualified call bypasses the vtable and goes straight through the import.
+    return self->Ogre::SceneManagerFactory::getMetaData();
+}
+```
+============================== 22:19:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were shown, so the minimal declarations below stand in for them.
+// The target is an import thunk: `jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ]`.
+// The original thunk leaves ecx (the this pointer) untouched. To reproduce that, the wrapper is
+// declared __fastcall with the object pointer first and a dummy int second (ecx, edx), as the
+// task convention for thiscall helpers specifies. The qualified call is then a non-virtual
+// tail call through the import, which compiles to a single jmp.
+namespace Ogre {
+    struct SceneManagerMetaData;
+
+    class __declspec(dllimport) SceneManagerFactory {
+    public:
+        virtual const SceneManagerMetaData& getMetaData() const;
+    };
+}
+
+extern "C" const Ogre::SceneManagerMetaData& __fastcall fn_0069ff66(Ogre::SceneManagerFactory* self, int unusedEdx)
+{
+    return self->Ogre::SceneManagerFactory::getMetaData();
+}
+```
+============================== 22:19:50 api:claude-opus-5-5
+The original instruction cannot be reproduced exactly, so this rebuild will differ by one `mov ecx` instruction.
+
+- **What the original is:** a one-instruction import thunk, `jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ]`. It leaves `ecx`, the `this` pointer, untouched.
+- **Why a plain cdecl body can't copy it:** cdecl C++ code has no way to forward a live `ecx`. The mangled symbol is a virtual member, so taking its address would give a vcall thunk, not the import slot.
+- **What I did instead:** the object pointer is passed as a normal stack argument. The qualified (non-virtual) call through the dllimport then compiles to `mov ecx,[esp+4]` followed by `jmp [__imp_...]`.
+
+The Ogre declarations are minimal stand-ins because no Ogre headers were shown.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were shown, so minimal declarations stand in for them.
+// The original is an import thunk: jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ].
+// INFERRED: the target ABI is reported as __cdecl, so the object pointer is taken as a
+// normal stack argument and forwarded via a qualified (non-virtual) call through the
+// dllimport, which compiles to mov ecx,[esp+4]; jmp [__imp_...].
+namespace Ogre {
+    struct SceneManagerMetaData;
+
+    class __declspec(dllimport) SceneManagerFactory {
+    public:
+        virtual const SceneManagerMetaData& getMetaData() const;
+    };
+}
+
+extern "C" const Ogre::SceneManagerMetaData& __cdecl fn_0069ff66(const Ogre::SceneManagerFactory* self)
+{
+    return self->Ogre::SceneManagerFactory::getMetaData();
+}
+```

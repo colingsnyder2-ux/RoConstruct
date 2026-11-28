@@ -1,0 +1,274 @@
+{
+"found": {
+"?name_Ref@@3ABVName@RBX@@B": [
+"Ref",
+12
+],
+"?name_name@@3ABVName@RBX@@B": [
+"name",
+14
+],
+"?name_referent@@3ABVName@RBX@@B": [
+"referent",
+7
+],
+"?name_root@@3ABVName@RBX@@B": [
+"root",
+6
+],
+"?name_token@@3ABVName@RBX@@B": [
+"token",
+13
+],
+"?name_xsinil@@3ABVName@RBX@@B": [
+"xsi:nil",
+3
+],
+"?name_xsitype@@3ABVName@RBX@@B": [
+"xsi:type",
+4
+],
+"?tag_B@@3ABVName@RBX@@B": [
+"B",
+37
+],
+"?tag_External@@3ABVName@RBX@@B": [
+"External",
+11
+],
+"?tag_Feature@@3ABVName@RBX@@B": [
+"Feature",
+41
+],
+"?tag_G@@3ABVName@RBX@@B": [
+"G",
+36
+],
+"?tag_Item@@3ABVName@RBX@@B": [
+"Item",
+39
+],
+"?tag_Properties@@3ABVName@RBX@@B": [
+"Properties",
+40
+],
+"?tag_R00@@3ABVName@RBX@@B": [
+"R00",
+26
+],
+"?tag_R01@@3ABVName@RBX@@B": [
+"R01",
+27
+],
+"?tag_R02@@3ABVName@RBX@@B": [
+"R02",
+28
+],
+"?tag_R10@@3ABVName@RBX@@B": [
+"R10",
+29
+],
+"?tag_R11@@3ABVName@RBX@@B": [
+"R11",
+30
+],
+"?tag_R12@@3ABVName@RBX@@B": [
+"R12",
+31
+],
+"?tag_R20@@3ABVName@RBX@@B": [
+"R20",
+32
+],
+"?tag_R21@@3ABVName@RBX@@B": [
+"R21",
+33
+],
+"?tag_R22@@3ABVName@RBX@@B": [
+"R22",
+34
+],
+"?tag_R@@3ABVName@RBX@@B": [
+"R",
+35
+],
+"?tag_Refs@@3ABVName@RBX@@B": [
+"Refs",
+21
+],
+"?tag_X@@3ABVName@RBX@@B": [
+"X",
+23
+],
+"?tag_Y@@3ABVName@RBX@@B": [
+"Y",
+24
+],
+"?tag_Z@@3ABVName@RBX@@B": [
+"Z",
+25
+],
+"?tag_class@@3ABVName@RBX@@B": [
+"class",
+38
+],
+"?tag_hash@@3ABVName@RBX@@B": [
+"hash",
+45
+],
+"?tag_mimeType@@3ABVName@RBX@@B": [
+"mimeType",
+48
+],
+"?tag_null@@3ABVName@RBX@@B": [
+"null",
+-1
+],
+"?tag_roblox@@3ABVName@RBX@@B": [
+"roblox",
+9
+],
+"?tag_version@@3ABVName@RBX@@B": [
+"version",
+10
+],
+"?tag_xmlnsxsi@@3ABVName@RBX@@B": [
+"xmlns:xsi",
+5
+],
+"?tag_xsinoNamespaceSchemaLocation@@3ABVName@RBX@@B": [
+"xsi:noNamespaceSchemaLocation",
+49
+],
+"?value_IDREF_nil@@3ABVName@RBX@@B": [
+"nil",
+2
+],
+"?value_IDREF_null@@3ABVName@RBX@@B": [
+"null",
+1
+],
+"?g_00973cd4@@3PBVName@RBX@@B": [
+"Parent",
+3001
+],
+"?g_00973ec4@@3PBVName@RBX@@B": [
+"Name",
+3000
+],
+"?g_00976038@@3PBVName@RBX@@B": [
+"Part",
+1000
+],
+"?g_00976144@@3PBVName@RBX@@B": [
+"CFrame",
+1001
+]
+},
+"dfound": {
+"dat_00975370": [
+"xsi:nil",
+3
+],
+"dat_0097532c": [
+"xsi:type",
+4
+],
+"dat_00975300": [
+"root",
+6
+],
+"dat_00975314": [
+"Ref",
+12
+],
+"dat_0097534c": [
+"token",
+13
+],
+"dat_00975364": [
+"Refs",
+21
+],
+"dat_00975334": [
+"X",
+23
+],
+"dat_00975380": [
+"Y",
+24
+],
+"dat_00975318": [
+"Z",
+25
+],
+"dat_00975350": [
+"R00",
+26
+],
+"dat_00975368": [
+"R01",
+27
+],
+"dat_00975304": [
+"R02",
+28
+],
+"dat_00975328": [
+"R10",
+29
+],
+"dat_00975354": [
+"R11",
+30
+],
+"dat_00975348": [
+"R12",
+31
+],
+"dat_00975324": [
+"R20",
+32
+],
+"dat_00975320": [
+"R21",
+33
+],
+"dat_00975308": [
+"R22",
+34
+],
+"dat_0097536c": [
+"R",
+35
+],
+"dat_0097533c": [
+"G",
+36
+],
+"dat_00975340": [
+"B",
+37
+],
+"dat_00975344": [
+"Feature",
+41
+],
+"dat_0097538c": [
+"hash",
+45
+],
+"dat_0097537c": [
+"mimeType",
+48
+],
+"dat_009761b4": [
+"Position",
+1002
+],
+"dat_0097d948": [
+"utterance",
+-1
+]
+}
+}

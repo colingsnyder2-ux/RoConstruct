@@ -1,0 +1,120 @@
+
+============================== 22:13:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <afx.h>
+
+// INFERRED: the original 0x00427880 is only an import thunk (jmp [mfc90 ordinal 601]),
+// i.e. the CString destructor exported by mfc90.dll. C++ source cannot express a bare
+// import thunk, so this is the real ATL::CStringT<char, StrTraitMFC_DLL<...>> destructor
+// as an explicit specialization. It releases the shared string data, the same work the
+// MFC DLL export performs.
+template<>
+ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char> > >::~CStringT()
+{
+    ATL::CStringData* pData = ATL::CSimpleStringT<char, 0>::GetData();
+    pData->Release();
+}
+```
+============================== 22:13:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <intrin.h>
+
+// INFERRED: the original 0x00427880 is only an import thunk (jmp [mfc90 ordinal 601]) that
+// forwards to the CString destructor exported by mfc90.dll. A bare import thunk cannot be
+// written in C++. Re-including <afx.h> and specializing the destructor failed because the
+// destructor was already instantiated and GetData is private. Instead this file declares
+// minimal local stand-ins for the ATL types, so that the symbol
+// ??1?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ is emitted with
+// the real destructor logic: release the shared CStringData.
+
+template <typename BaseType, class StringTraits>
+class StrTraitMFC_DLL;
+
+namespace ATL {
+
+template <typename BaseType>
+class ChTraitsCRT;
+
+struct CStringData;
+
+// Slot order matches ATL::IAtlStringMgr.
+struct IAtlStringMgr
+{
+    virtual CStringData* Allocate(int nAllocLength, int nCharSize) throw() = 0;
+    virtual void Free(CStringData* pData) throw() = 0;
+    virtual CStringData* Reallocate(CStringData* pData, int nAllocLength, int nCharSize) throw() = 0;
+    virtual CStringData* GetNilString() throw() = 0;
+    virtual IAtlStringMgr* Clone() throw() = 0;
+};
+
+struct CStringData
+{
+    IAtlStringMgr* pStringMgr;
+    int nDataLength;
+    int nAllocLength;
+    long nRefs;
+};
+
+template <typename BaseType, class StringTraits>
+class CStringT
+{
+public:
+    ~CStringT() throw();
+private:
+    BaseType* m_pszData;
+};
+
+} // namespace ATL
+
+template <>
+ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char> > >::~CStringT() throw()
+{
+    ATL::CStringData* pData = reinterpret_cast<ATL::CStringData*>(m_pszData) - 1;
+    if (_InterlockedDecrement(&pData->nRefs) <= 0)
+    {
+        pData->pStringMgr->Free(pData);
+    }
+}
+```
+============================== 22:13:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original 0x00427880 is only the linker-generated import thunk
+// (jmp dword ptr [mfc90 ordinal 601]) for the CString destructor exported by
+// mfc90.dll. To get the same `jmp [imp]` from C++, the destructor makes a
+// single tail call to a dllimport function with the same register signature
+// (this in ecx). The compiler then emits only the indirect jmp.
+
+template <typename BaseType, class StringTraits>
+class StrTraitMFC_DLL;
+
+namespace ATL {
+
+template <typename BaseType>
+class ChTraitsCRT;
+
+template <typename BaseType, class StringTraits>
+class CStringT
+{
+public:
+    ~CStringT() throw();
+private:
+    BaseType* m_pszData;
+};
+
+} // namespace ATL
+
+// INFERRED: stand-in for mfc90 export #601 (CStringT<char>::~CStringT).
+extern "C" __declspec(dllimport) void __fastcall mfc90_ord601(void* self);
+
+template <>
+ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char> > >::~CStringT() throw()
+{
+    mfc90_ord601(this);
+}
+```
+
+I haven't compiled this. It relies on the compiler turning the single same-signature tail call to a dllimport function into `jmp dword ptr [__imp_...]`. The linker will also need an import for `mfc90_ord601` that resolves to ordinal 601 of mfc90.

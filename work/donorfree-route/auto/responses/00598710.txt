@@ -1,0 +1,68 @@
+
+============================== 17:26:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
+struct Local_00598710 {
+    char padding[0x16c];
+    float value;
+};
+
+extern "C" void __fastcall fn_0040db00(Local_00598710* self, int unusedEdx, const void* property);
+
+extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, float v)
+{
+    if (self->value != v && v > 0.0f) {
+        self->value = v;
+        fn_0040db00(self, 0, (const void*)0x975f68);
+    }
+}
+```
+
+============================== 17:26:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
+struct Local_00598710 {
+    char padding[0x16c];
+    float value;
+};
+
+extern "C" void __fastcall fn_0040db00(Local_00598710* self, int unusedEdx, const void* property);
+
+extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, float v)
+{
+    if (v != self->value && v > 0.0f) {
+        self->value = v;
+        fn_0040db00(self, unusedEdx, (const void*)0x975f68);
+    }
+}
+```
+
+I haven't compiled this draft. It makes two changes to fix the diff:
+- **Extra `xor edx, edx`:** the call now passes `unusedEdx` through instead of `0`, so the compiler shouldn't emit it.
+- **Load order and `fucomp`:** the comparison is now `v != self->value`, which should put `v` on the FPU stack first and use `fcom` against the member.
+
+If the diff still shows `fld [ecx+0x16c]` first, `fp:fast`-style codegen is needed. The server-verified analog used that flag, and it isn't in the required flags line.
+
+============================== 17:27:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
+struct Local_00598710 {
+    char padding[0x16c];
+    float value;
+};
+
+extern "C" void __fastcall fn_0040db00(Local_00598710* self, int unusedEdx, const void* property);
+
+extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, float v)
+{
+    if (self->value != v && v > 0.0f) {
+        self->value = v;
+        fn_0040db00(self, unusedEdx, (const void*)0x975f68);
+    }
+}
+```
+
+I haven't compiled this. The only change is the comparison order, `self->value != v` instead of `v != self->value`. I'm hoping that gets the compiler to emit `fcom` with a memory operand instead of `fld st(0)` / `fld` / `fucompp`. If it doesn't, the next thing to try is a member-function form like the server analog's. The server analog was built with `/fp:fast`, which the fixed flags line doesn't allow.

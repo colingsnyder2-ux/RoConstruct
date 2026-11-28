@@ -1,0 +1,666 @@
+
+============================== 10:27:10 api:claude-sonnet-5-5
+
+============================== 10:28:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Reconstruction of G3D 6.09 Texture::fromFile (cube-map capable overload).
+// Best-effort draft: the original was not byte-matched, and all types below are local stand-ins.
+#include <string>
+#include <math.h>
+#include <windows.h>
+
+// INFERRED: local stand-ins for the G3D types, since only fn_ externs are allowed for unknown callees.
+struct TextureFormat;
+
+struct TexRefCounted {
+    virtual ~TexRefCounted() {}
+    long refCount;
+    void* weakList;
+};
+
+// INFERRED: minimal ReferenceCountedPointer<Texture>
+struct TextureRef {
+    TexRefCounted* p;
+    TextureRef() : p(0) {}
+    TextureRef(const TextureRef& r) : p(r.p) {
+        if (p) InterlockedIncrement(&p->refCount);
+    }
+    ~TextureRef() {
+        if (p) {
+            if (InterlockedDecrement(&p->refCount) == 0) {
+                delete p;
+            }
+            p = 0;
+        }
+    }
+};
+
+// INFERRED: DDSTexture layout (bytes, format, width, height, mipmaps, ...)
+struct DDSTexture {
+    const unsigned char* bytes;
+    const TextureFormat* format;
+    int width;
+    int height;
+    int numMipMaps;
+    int numFaces;
+    const TextureFormat* bytesFormat;
+    DDSTexture(const std::string& filename);
+    ~DDSTexture();
+};
+
+// INFERRED: G3D::Array<const void*>
+struct VoidPtrArray {
+    const void** data;
+    int num;
+    int numAlloc;
+};
+
+// INFERRED: G3D::Array< Array<const void*> >
+struct MipArray {
+    VoidPtrArray* data;
+    int num;
+    int numAlloc;
+};
+
+// INFERRED: decoded image (GImage-like): 5 dwords
+struct ImageData {
+    int pad0;
+    unsigned char* data;
+    int width;
+    int height;
+    int channels;
+};
+
+extern "C" int __fastcall fn_0071f200(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00473350(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2);
+
+extern "C" void fn_00474520(void);   // Array<Array<const void*>>::resize (thiscall, see below)
+extern "C" void fn_00473cd0(void);   // Array<const void*>::resize
+extern "C" void fn_00474320(void);   // Array<Array<const void*>>::~Array
+extern "C" void fn_004731c0(unsigned char* image, int n, double brighten, int ch); // brightenImage
+extern "C" std::string* fn_00512210(std::string* ret, const std::string& s);       // G3D::toUpper
+extern "C" void* fn_00473fc0(void* ret, const std::string& name, MipArray* mips,
+                             const TextureFormat* bytesFormat, int w, int h, int d,
+                             const TextureFormat* desired, int a, int b, int c,
+                             int dimension, float f0, float f1);
+extern "C" void* fn_00474690(void* ret, const std::string& name, const void** bytes,
+                             const TextureFormat* bytesFormat, int w, int h, int d,
+                             const TextureFormat* desired, int a, int b, int c,
+                             int dimension, float f0, float f1);
+// (bodies live elsewhere; declared __thiscall helpers are reached through fastcall shims)
+extern "C" int __fastcall fn_00484ea0(void* self, int unusedEdx, const std::string* name);
+extern "C" int __fastcall fn_00474520_t(void* self, int unusedEdx, int n, int zero);
+extern "C" int __fastcall fn_00473cd0_t(void* self, int unusedEdx, int n, int zero);
+extern "C" int __fastcall fn_00474320_t(void* self, int unusedEdx);
+
+extern const TextureFormat* g_0096fab0;     // INFERRED: TextureFormat::AUTO
+extern const TextureFormat* g_0096faa8;     // INFERRED: TextureFormat::RGBA8 / default format
+extern const char* g_009337ac[6];           // INFERRED: cube face suffixes
+extern const char* g_0080b716;              // INFERRED: ""
+extern const char* g_0081e3c0;              // "DDS"
+
+extern "C" void* fn_00474c60(
+    TextureRef*        result,
+    const std::string  filename[6],
+    const TextureFormat* desiredFormat,
+    int                wrap,
+    int                interpolate,
+    int                dimension,
+    double             brighten,
+    int                extraA,
+    int                extraB,
+    float              f0,
+    float              f1)
+{
+    const TextureFormat* bytesFormat = g_0096fab0;
+
+    std::string name[6];
+    ImageData   image[6];
+    const void* array[6];
+    for (int i = 0; i < 6; ++i) array[i] = 0;
+
+    int numFaces;
+    if (dimension == 5) {
+        numFaces = 6;
+    } else {
+        numFaces = (dimension == 7) ? 6 : 1;
+    }
+
+    std::string ext;
+    std::string::size_type dot = filename[0].rfind('.');
+    std::string::size_type bs  = filename[0].rfind('\\');
+    std::string::size_type fs  = filename[0].rfind('/');
+    std::string::size_type slash = ((int)fs < (int)bs) ? bs : fs;
+    if (dot != std::string::npos && dot > slash) {
+        ext = filename[0].substr(dot + 1, filename[0].size() - dot - 1);
+    }
+
+    std::string up;
+    fn_00512210(&up, ext);
+    bool isDDS = (up == g_0081e3c0);
+    up.~basic_string();
+
+    if (isDDS) {
+        DDSTexture dds(filename[0]);
+        MipArray mips = { 0, 0, 0 };
+
+        const unsigned char* ptr = dds.bytes;
+        int mipCount = dds.numMipMaps;
+        int w = dds.width;
+        int h = dds.height;
+        int nfaces = dds.numFaces;
+
+        fn_00474520_t(&mips, 0, mipCount, 1);
+
+        int ws = w, hs = h;
+        for (int m = 0; m < mipCount; ++m) {
+            fn_00473cd0_t(&mips.data[m], 0, nfaces, 1);
+            for (int f = 0; f < nfaces; ++f) {
+                mips.data[m].data[f] = ptr;
+                // INFERRED: 4x4 block-compressed size computation
+                int bw = (ws + 3) / 4;
+                int bh = (hs + 3) / 4;
+                ptr += ((((const int*)dds.format)[0x38 / 4] + 7) / 8) * bw * bh;
+            }
+            hs = hs / 2;
+            hs = (int)floor((double)hs);
+            if (hs < 1) hs = 1;
+            ws = ws / 2;
+            ws = (int)floor((double)ws);
+            if (ws < 1) ws = 1;
+        }
+
+        fn_00473fc0(result, filename[0], &mips, dds.bytesFormat, dds.width, dds.height,
+                    1, desiredFormat, wrap, interpolate, dimension, extraA,
+                    f1, f0);
+        fn_00474320_t(&mips, 0);
+        fn_0071f200(&dds, 0);
+        return result;
+    }
+
+    if (numFaces == 6) {
+        if (filename[1] == g_0080b716) {
+            // single file holding all faces: derive the six names
+            std::string base, extn;
+            fn_00473350(&base, 0, (int)&filename[0], (int)&extn, 0);
+            for (int i = 0; i < 6; ++i) {
+                name[i] = (base + g_009337ac[i]) + extn;
+            }
+        } else {
+            for (int i = 0; i < 6; ++i) name[i] = filename[i];
+        }
+    } else {
+        name[0] = filename[0];
+    }
+
+    for (int i = 0; i < numFaces; ++i) {
+        fn_00510490(&image[i], 0, (int)&name[i], 8);
+        if (image[i].channels == 4) {
+            bytesFormat = g_0096faa8;
+        }
+        if (desiredFormat == 0) {
+            desiredFormat = bytesFormat;
+        }
+        array[i] = image[i].data;
+    }
+
+    if (brighten != 1.0) {
+        for (int i = 0; i < numFaces; ++i) {
+            int n = image[i].width * image[i].height * image[i].channels;
+            fn_004731c0(image[i].data, n, brighten, image[i].channels - 3);
+        }
+    }
+
+    TextureRef tmp;
+    fn_00474690(&tmp, filename[0], array, bytesFormat, image[0].width, image[0].height,
+                1, desiredFormat, wrap, interpolate, dimension, extraA, f1, f0);
+    *result = tmp;
+    return result;
+}
+```
+============================== 10:28:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Reconstruction of G3D 6.09 Texture::fromFile (cube-map capable overload).
+// Best-effort draft: not byte-matched, and all types below are local stand-ins.
+#include <string>
+#include <math.h>
+#include <windows.h>
+
+// INFERRED: local stand-ins for the G3D types; no native headers are shown.
+struct TextureFormat;
+
+// INFERRED: minimal ReferenceCountedPointer<Texture>
+struct TexRefCounted {
+    virtual ~TexRefCounted() {}
+    long refCount;
+    void* weakList;
+};
+
+struct TextureRef {
+    TexRefCounted* p;
+    TextureRef() : p(0) {}
+};
+
+// INFERRED: DDSTexture layout
+struct DDSTexture {
+    const unsigned char* bytes;
+    const TextureFormat* format;
+    int width;
+    int height;
+    int numMipMaps;
+    int numFaces;
+    const TextureFormat* bytesFormat;
+};
+
+// INFERRED: G3D::Array<const void*>
+struct VoidPtrArray {
+    const void** data;
+    int num;
+    int numAlloc;
+};
+
+// INFERRED: G3D::Array< Array<const void*> >
+struct MipArray {
+    VoidPtrArray* data;
+    int num;
+    int numAlloc;
+};
+
+// INFERRED: decoded image (GImage-like): 5 dwords
+struct ImageData {
+    int pad0;
+    unsigned char* data;
+    int width;
+    int height;
+    int channels;
+};
+
+extern "C" int __fastcall fn_0071f200(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00473350(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2);
+
+// INFERRED: thiscall helpers declared with the fastcall convention
+extern "C" int __fastcall fn_00474520(void* self, int unusedEdx, int n, int zero);  // Array<Array<const void*>>::resize
+extern "C" int __fastcall fn_00473cd0(void* self, int unusedEdx, int n, int zero);  // Array<const void*>::resize
+extern "C" int __fastcall fn_00474320(void* self, int unusedEdx);                   // Array<Array<const void*>>::~Array
+extern "C" int __fastcall fn_00484ea0(void* self, int unusedEdx, const std::string* name); // DDSTexture ctor
+
+extern "C" void fn_004731c0(unsigned char* image, int n, double brighten, int ch);  // brightenImage
+extern "C" std::string* fn_00512210(std::string* ret, const std::string* s);        // G3D::toUpper
+extern "C" void* fn_00473fc0(void* ret, const std::string* name, MipArray* mips,
+                             const TextureFormat* bytesFormat, int w, int h, int d,
+                             const TextureFormat* desired, int a, int b, int c,
+                             int dimension, float f0, float f1);
+extern "C" void* fn_00474690(void* ret, const std::string* name, const void** bytes,
+                             const TextureFormat* bytesFormat, int w, int h, int d,
+                             const TextureFormat* desired, int a, int b, int c,
+                             int dimension, float f0, float f1);
+
+extern const TextureFormat* g_0096fab0;   // INFERRED: TextureFormat::AUTO
+extern const TextureFormat* g_0096faa8;   // INFERRED: RGBA8 format
+extern const char* g_009337ac[6];         // INFERRED: cube face suffixes
+extern const char g_0080b716[];           // INFERRED: ""
+extern const char g_0081e3c0[];           // "DDS"
+
+extern "C" TextureRef* fn_00474c60(
+    TextureRef*          result,
+    const std::string*   filename,
+    const TextureFormat* desiredFormat,
+    int                  wrap,
+    int                  interpolate,
+    int                  dimension,
+    double               brighten,
+    int                  extraA,
+    int                  extraB,
+    float                f0,
+    float                f1)
+{
+    const TextureFormat* bytesFormat = g_0096fab0;
+
+    ImageData   image[6];
+    std::string name[6];
+    const void* array[6];
+    for (int i = 0; i < 6; ++i) array[i] = 0;
+
+    int numFaces;
+    if (dimension == 5) {
+        numFaces = 6;
+    } else {
+        numFaces = (dimension == 7) ? 6 : 1;
+    }
+
+    std::string ext;
+    std::string::size_type dot = filename[0].rfind('.');
+    std::string::size_type bs  = filename[0].rfind('\\');
+    std::string::size_type fs  = filename[0].rfind('/');
+    std::string::size_type slash = ((int)fs < (int)bs) ? bs : fs;
+    if (dot != std::string::npos && dot > slash) {
+        ext = filename[0].substr(dot + 1, filename[0].size() - dot - 1);
+    }
+
+    bool isDDS;
+    {
+        std::string up;
+        fn_00512210(&up, &ext);
+        isDDS = (up == g_0081e3c0);
+    }
+
+    if (isDDS) {
+        DDSTexture dds;
+        fn_00484ea0(&dds, 0, &filename[0]);
+        MipArray mips;
+        mips.data = 0;
+        mips.num = 0;
+        mips.numAlloc = 0;
+
+        const unsigned char* ptr = dds.bytes;
+        int mipCount = dds.numMipMaps;
+        int w = dds.width;
+        int h = dds.height;
+        int nfaces = dds.numFaces;
+
+        fn_00474520(&mips, 0, mipCount, 1);
+
+        int ws = w, hs = h;
+        for (int m = 0; m < mipCount; ++m) {
+            fn_00473cd0(&mips.data[m], 0, nfaces, 1);
+            for (int f = 0; f < nfaces; ++f) {
+                mips.data[m].data[f] = ptr;
+                // INFERRED: 4x4 block-compressed size computation
+                int bw = (ws + 3) / 4;
+                int bh = (hs + 3) / 4;
+                ptr += ((((const int*)dds.format)[0x38 / 4] + 7) / 8) * bw * bh;
+            }
+            hs = hs / 2;
+            hs = (int)floor((double)hs);
+            if (hs < 1) hs = 1;
+            ws = ws / 2;
+            ws = (int)floor((double)ws);
+            if (ws < 1) ws = 1;
+        }
+
+        fn_00473fc0(result, &filename[0], &mips, dds.bytesFormat, w, h, 1,
+                    desiredFormat, wrap, interpolate, dimension,
+                    dimension, f0, f1);
+
+        fn_00474320(&mips, 0);
+        fn_0071f200(&dds, 0);
+        return result;
+    }
+
+    if (numFaces == 6) {
+        if (filename[1] == g_0080b716) {
+            // INFERRED: build the six face names from base name + suffix + extension
+            std::string base;
+            std::string ext2;
+            fn_00473350(&base, 0, (int)&filename[0], (int)&ext2, (int)&base);
+            for (int i = 0; i < 6; ++i) {
+                name[i] = (base + g_009337ac[i]) + ext2;
+            }
+        } else {
+            for (int i = 0; i < 6; ++i) {
+                name[i] = filename[i];
+            }
+        }
+    } else {
+        name[0] = filename[0];
+    }
+
+    for (int i = 0; i < numFaces; ++i) {
+        fn_00510490(&image[i], 0, (int)&name[i], 8);
+        if (image[i].channels == 4) {
+            bytesFormat = g_0096faa8;
+        }
+        if (desiredFormat == 0) {
+            desiredFormat = bytesFormat;
+        }
+        array[i] = image[i].data;
+    }
+
+    if (brighten != 1.0) {
+        for (int i = 0; i < numFaces; ++i) {
+            fn_004731c0(image[i].data,
+                        image[i].width * image[i].height * image[i].channels,
+                        brighten, image[i].channels - 3);
+        }
+    }
+
+    fn_00474690(result, &filename[0], array, bytesFormat,
+                image[0].width, image[0].height, 1,
+                desiredFormat, wrap, interpolate, dimension,
+                dimension, f0, f1);
+
+    return result;
+}
+```
+============================== 10:29:56 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Reconstruction of G3D 6.09 Texture::fromFile(const std::string filename[6], ...)
+#include <string>
+#include <math.h>
+#include <windows.h>
+
+struct TextureFormat;
+
+// INFERRED: weak-pointer list node used by ReferenceCountedObject
+struct WeakTarget {
+    virtual void slot0();
+    virtual void objectCollected();
+};
+struct WeakNode {
+    WeakTarget* target;
+    WeakNode*   next;
+};
+
+// INFERRED: G3D::ReferenceCountedObject layout (vtable, refcount, weak list)
+struct TexRefCounted {
+    virtual ~TexRefCounted() {}
+    long      refCount;
+    WeakNode* weakList;
+};
+
+// INFERRED: minimal ReferenceCountedPointer<Texture>
+struct TextureRef {
+    TexRefCounted* p;
+    TextureRef() : p(0) {}
+    TextureRef(const TextureRef& r) : p(0) {
+        if (r.p) {
+            p = r.p;
+            InterlockedIncrement(&p->refCount);
+        }
+    }
+    ~TextureRef() {
+        if (p) {
+            if (InterlockedDecrement(&p->refCount) == 0) {
+                WeakNode* n = p->weakList;
+                while (n) {
+                    n->target->objectCollected();
+                    WeakNode* d = n;
+                    n = n->next;
+                    operator delete(d);
+                }
+                delete p;
+            }
+            p = 0;
+        }
+    }
+};
+
+extern "C" int __fastcall fn_0071f200(void* self, int unusedEdx);                 // DDSTexture::~DDSTexture
+extern "C" int __fastcall fn_00484ea0(void* self, int unusedEdx, const std::string* name); // DDSTexture ctor
+extern "C" int __fastcall fn_00474520(void* self, int unusedEdx, int n, bool shrink);      // Array<Array<const void*>>::resize
+extern "C" int __fastcall fn_00473cd0(void* self, int unusedEdx, int n, bool shrink);      // Array<const void*>::resize
+extern "C" int __fastcall fn_00474320(void* self, int unusedEdx);                 // Array<Array<const void*>>::~Array
+extern "C" int __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2); // GImage::load
+extern "C" int __fastcall fn_0045aca0(void* self, int unusedEdx);                 // GImage::GImage
+extern "C" int __fastcall fn_0050e230(void* self, int unusedEdx);                 // GImage::~GImage
+// INFERRED: caller pops 3 args (add esp,0xc) -> cdecl splitFilenameAtWildCard
+extern "C" void fn_00473350(const std::string& filename, std::string& base, std::string& ext);
+extern "C" void fn_004731c0(unsigned char* image, int n, double brighten, int ch); // brightenImage
+extern "C" std::string fn_00512210(const std::string& s);                          // G3D::toUpper
+
+// INFERRED: DDSTexture layout
+struct DDSTexture {
+    const unsigned char* bytes;
+    const TextureFormat* bytesFormat;
+    int width;
+    int height;
+    int numMipMaps;
+    int pad;
+    DDSTexture(const std::string& f) { fn_00484ea0(this, 0, &f); }
+    ~DDSTexture() { fn_0071f200(this, 0); }
+};
+
+struct VoidPtrArray {
+    const void** data;
+    int num;
+    int numAlloc;
+};
+
+struct MipArray {
+    VoidPtrArray* data;
+    int num;
+    int numAlloc;
+    MipArray() : data(0), num(0), numAlloc(0) {}
+    ~MipArray() { fn_00474320(this, 0); }
+};
+
+// INFERRED: GImage layout (0x14 bytes)
+struct GImage {
+    int            pad0;
+    unsigned char* byte;
+    int            width;
+    int            height;
+    int            channels;
+    GImage() { fn_0045aca0(this, 0); }
+    ~GImage() { fn_0050e230(this, 0); }
+};
+
+extern "C" TextureRef fn_00473fc0(const std::string& name, MipArray* mips,
+                                  const TextureFormat* bytesFormat, int w, int h, int d,
+                                  const TextureFormat* desired, int wrap, int interpolate,
+                                  int dimension, int depthRead, float f0, float f1);
+extern "C" TextureRef fn_00474690(const std::string& name, const void** bytes,
+                                  const TextureFormat* bytesFormat, int w, int h, int d,
+                                  const TextureFormat* desired, int wrap, int interpolate,
+                                  int dimension, int depthRead, float f0, float f1);
+
+extern const TextureFormat* g_0096fab0;     // INFERRED: TextureFormat::RGB8
+extern const TextureFormat* g_0096faa8;     // INFERRED: TextureFormat::RGBA8
+extern const char* g_009337ac[6];           // INFERRED: cubeMapString
+
+extern "C" TextureRef fn_00474c60(
+    const std::string    filename[6],
+    const TextureFormat* desiredFormat,
+    int                  wrap,
+    int                  interpolate,
+    int                  dimension,
+    double               brighten,
+    int                  depthRead,
+    int                  unused,          // INFERRED: unreferenced argument slot
+    float                f1,
+    float                f0)
+{
+    std::string realFilename[6];
+    const TextureFormat* format = g_0096fab0;
+    GImage image[6];
+    const void* array[6] = { 0, 0, 0, 0, 0, 0 };
+
+    int numFaces;
+    if (dimension == 5) {
+        numFaces = 6;
+    } else {
+        numFaces = (dimension == 7) ? 6 : 1;
+    }
+
+    std::string ext;
+    {
+        int dot   = (int)filename[0].rfind('.');
+        int bs    = (int)filename[0].rfind('\\');
+        int slash = (int)filename[0].rfind('/');
+        if (slash < bs) slash = bs;
+        if ((std::string::size_type)dot != std::string::npos &&
+            (std::string::size_type)dot > (std::string::size_type)slash) {
+            ext = filename[0].substr(dot + 1, filename[0].size() - dot - 1);
+        }
+    }
+
+    bool isDDS = (fn_00512210(ext) == "DDS");
+
+    if (isDDS) {
+        DDSTexture ddsTexture(filename[0]);
+        MipArray byteMipMapFaces;
+
+        const unsigned char* ptr = ddsTexture.bytes;
+        const TextureFormat* bytesFormat = ddsTexture.bytesFormat;
+        int w = ddsTexture.width;
+        int h = ddsTexture.height;
+        int numMipMaps = ddsTexture.numMipMaps;
+
+        fn_00474520(&byteMipMapFaces, 0, numMipMaps, true);
+        for (int i = 0; i < numMipMaps; ++i) {
+            fn_00473cd0(&byteMipMapFaces.data[i], 0, numFaces, true);
+            for (int f = 0; f < numFaces; ++f) {
+                byteMipMapFaces.data[i].data[f] = ptr;
+                ptr += ((((const int*)bytesFormat)[0x38 / 4]) / 8) * ((w + 3) / 4) * ((h + 3) / 4);
+            }
+            w = (int)floor((double)(w / 2));
+            if (w < 1) w = 1;
+            h = (int)floor((double)(h / 2));
+            if (h < 1) h = 1;
+        }
+
+        return fn_00473fc0(filename[0], &byteMipMapFaces, bytesFormat,
+                           ddsTexture.width, ddsTexture.height, 1,
+                           desiredFormat, wrap, interpolate, dimension,
+                           depthRead, f1, f0);
+    }
+
+    if (numFaces == 6) {
+        if (filename[1] == "") {
+            std::string filenameBase;
+            std::string filenameExt;
+            fn_00473350(filename[0], filenameBase, filenameExt);
+            for (int f = 0; f < 6; ++f) {
+                realFilename[f] = filenameBase + g_009337ac[f] + filenameExt;
+            }
+        } else {
+            realFilename[0] = filename[0];
+            for (int f = 1; f < 6; ++f) {
+                realFilename[f] = filename[f];
+            }
+        }
+    } else {
+        realFilename[0] = filename[0];
+    }
+
+    for (int f = 0; f < numFaces; ++f) {
+        fn_00510490(&image[f], 0, (int)&realFilename[f], 8);
+        if (image[f].channels == 4) {
+            format = g_0096faa8;
+        }
+        if (desiredFormat == 0) {
+            desiredFormat = format;
+        }
+        array[f] = image[f].byte;
+    }
+
+    if (brighten != 1.0) {
+        for (int f = 0; f < numFaces; ++f) {
+            fn_004731c0(image[f].byte,
+                        image[f].width * image[f].height * image[f].channels,
+                        brighten, image[f].channels);
+        }
+    }
+
+    TextureRef t = fn_00474690(filename[0], array, format,
+                               image[0].width, image[0].height, 1,
+                               desiredFormat, wrap, interpolate, dimension,
+                               depthRead, f1, f0);
+    return t;
+}
+```

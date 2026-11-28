@@ -1,0 +1,190 @@
+
+============================== 16:54:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the static BoundProp destructor is compiled inline; it frees a heap pointer
+// (operator delete) and then resets a vtable pointer to the base-class vftable.
+struct BoundPropStorage {
+    void* vtable;
+};
+
+extern void* g_00976308;
+extern void* g_009762ec;
+extern char g_0080b730;
+
+extern "C" void __cdecl fn_006a067a(void* p);
+
+void __cdecl dynamic_atexit_destructor_prop_SkyRt(void)
+{
+    if (g_00976308)
+        fn_006a067a(g_00976308);
+    g_009762ec = &g_0080b730;
+}
+```
+============================== 16:55:07 api:claude-sonnet-5-5
+The target is the atexit destructor for `Sky::prop_SkyRt`, a static `BoundProp<TextureId,1>`. I could not compile this, so it is unverified against the original bytes.
+
+The disassembly loads a pointer from 0x976308, calls `operator delete` (`??3@YAXPAX@Z`) on it if non-null, then stores the address 0x80b730 into 0x9762ec. That store is the base-class vftable pointer.
+
+My previous draft did the same thing but defined the function under a made-up name, so it never matched the target symbol. It also used `extern void*` for the stored value instead of the real types.
+
+The fix is to define the function under its real mangled name through a type declaration. In MSVC, a static-initializer atexit stub is generated automatically for a global with a non-trivial destructor, so I reproduce the real structure instead:
+
+- Declare `RBX::Reflection::BoundProp<TextureId,1>` and `RBX::Sky` with a static member `prop_SkyRt`. The destructor then generates the `??__F` function.
+- The destructor body is the vendor `~BoundProp`, which frees a string member and resets the vtable to the base (`PropDescriptor`-like) vftable.
+- That destructor chain is the `delete` call followed by the vtable store, and the member at 0x976308 would be a `descriptor` pointer.
+
+I model the layout with a minimal class whose members sit at the right addresses. The object starts at 0x9762ec (vtable), and the pointer at 0x976308 is offset 0x1c within it. The base class has a virtual destructor and the derived class has a member `void* p` at offset 0x1c; its destructor deletes `p`. The base destructor sets the vtable to the base vftable, and with inlining the derived destructor ends up writing it directly.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: minimal reconstruction of RBX::Reflection::BoundProp<TextureId,1> static destructor
+namespace RBX {
+namespace Reflection {
+struct Base {
+    char pad[0x1c - 4];
+    virtual ~Base() {}
+};
+template<class T, int N>
+struct BoundProp : public Base {
+    void* p;
+    ~BoundProp() { if (p) ::operator delete(p); }
+};
+}
+struct TextureId {};
+struct Sky {
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:57:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the atexit destructor of a static BoundProp<TextureId,1>.
+// It deletes a heap-allocated pointer held in a global and then resets
+// another global (probably the vtable pointer) to the base class vtable.
+// Names and layout below are guesses.
+
+extern void* g_00976308;
+extern void* g_009762ec;
+extern char g_0080b730[];
+
+void __cdecl dynamic_atexit_destructor_for_prop_SkyRt()
+{
+    if (g_00976308)
+        operator delete(g_00976308);
+    g_009762ec = (void*)g_0080b730;
+}
+```
+============================== 16:57:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: BoundProp<TextureId,1>::~BoundProp inlined into the atexit destructor.
+// The object is at 0x9762ec: its first member is the vtable pointer, and a
+// heap-allocated pointer at +0x1c (0x976308) is deleted in the destructor.
+
+struct PropBase {
+    virtual ~PropBase() {}
+};
+
+struct HeapHolder {
+    const void* vtable;      // 0x9762ec
+    char pad[0x18];
+    void* owned;             // 0x976308
+};
+
+struct BoundPropLike : PropBase {
+    char pad[0x18];
+    void* owned;
+    ~BoundPropLike() { delete (char*)owned; }
+};
+
+extern BoundPropLike g_prop_SkyRt;
+
+namespace RBX { namespace Reflection {
+}}
+
+void __cdecl prop_SkyRt_atexit()
+{
+    g_prop_SkyRt.~BoundPropLike();
+}
+```
+============================== 16:57:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Rebuilt as a plain struct with a vtable pointer at 0x9762ec and an
+// owned pointer at 0x976308 (+0x1c). The atexit destructor deletes the owned
+// pointer and then resets the vtable pointer to the base vtable (0x80b730).
+// The mangled target name is not reproduced, so the symbol may not match.
+
+struct BaseVtbl {};
+
+struct BoundPropObj {
+    const void* vtable;
+    char pad[0x18];
+    void* owned;
+};
+
+extern BoundPropObj g_prop_SkyRt; // at 0x9762ec
+extern const char g_baseVtbl[];   // at 0x80b730
+
+void __cdecl prop_SkyRt_atexit()
+{
+    if (g_prop_SkyRt.owned)
+        ::operator delete(g_prop_SkyRt.owned);
+    g_prop_SkyRt.vtable = g_baseVtbl;
+}
+```
+============================== 16:58:09 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+namespace RBX {
+
+// INFERRED: minimal stand-in for RBX::TextureId (only used as template argument here)
+class TextureId {};
+
+namespace Reflection {
+
+// INFERRED: base descriptor class; its vtable (0x80b730) is restored at the end
+// of the inlined destructor chain. Layout: vptr at +0, 0x18 bytes of state.
+class PropertyDescriptor
+{
+public:
+    PropertyDescriptor();                 // INFERRED: defined elsewhere
+    virtual ~PropertyDescriptor() {}
+    char pad[0x18];
+};
+
+// INFERRED: BoundProp owns a heap buffer at +0x1c which is freed on destruction.
+template<class V, int replicate>
+class BoundProp : public PropertyDescriptor
+{
+public:
+    BoundProp();                          // INFERRED: defined elsewhere
+    ~BoundProp()
+    {
+        if (owned)
+            operator delete(owned);
+    }
+    void* owned;
+};
+
+} // namespace Reflection
+
+class Sky
+{
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+
+} // namespace RBX
+```

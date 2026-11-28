@@ -1,0 +1,17 @@
+{
+"tested": 233,
+"secs": 45,
+"relaunches": 2,
+"killers": [
+{
+"id": "0xe103",
+"label": "menu 128: File/Save",
+"exit": "0xc000041d"
+},
+{
+"id": "0x80fd",
+"label": "msgmap ON_COMMAND (no menu/toolbar)",
+"exit": "0xc0150010"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "addr": "0054aed0",
+      "requested_symbol": "?append@?$Array@VVector3@G3D@@@G3D@@QAEXABVVector3@2@0@Z",
+      "status": "exact",
+      "symbol": "?append@?$Array@VVector3@G3D@@@G3D@@QAEXABVVector3@2@0@Z",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 86.829268,
+        "target_bytes": 410,
+        "candidate_bytes": 410,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 354,
+        "unmasked_differences": 0,
+        "masked_bytes": 56,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 2,
+        "candidate_relocations": 14,
+        "missing_relocations": [],
+        "extra_relocations": [
+          48,
+          67,
+          86,
+          98,
+          114,
+          162,
+          193,
+          244,
+          275,
+          337,
+          363,
+          389
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 410,
+      "object_size": 410,
+      "target_sha256": "8988bf3a90ba79318d0bff93ee77f4b0a6c30cfb7767719692e65d720fafc29f",
+      "first_byte_difference": null,
+      "data_matches": [],
+      "data_errors": [],
+      "check_seconds": 0.0,
+      "DEF": true
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\remaining_proofs\\render_array_append.cpp",
+  "source_sha256": "a6bb3e896b1a05a0628e526e601c0718e4160bbc637bf94b4d8b093e82d43aa9",
+  "object": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\manual\\gemini\\remaining_proofs\\render_array_append.obj",
+  "object_sha256": "cc60461e2e90f01223486915a1c6b93b630b58f3f5f4c4a27a141ea5aa0dacdf"
+}

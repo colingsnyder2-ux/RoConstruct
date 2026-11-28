@@ -1,0 +1,37 @@
+
+============================== 22:52:39 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The thunk receives its object pointer in ECX.
+extern "C" int __fastcall fn_0040e990(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_0040ee70(void* self, int unusedEdx)
+{
+    return fn_0040e990(static_cast<char*>(self) + 8, unusedEdx);
+}
+```
+============================== 22:53:03 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The object pointer is passed as a cdecl argument.
+extern "C" int __fastcall fn_0040e990(void* self, int unusedEdx);
+
+extern "C" int __cdecl fn_0040ee70(void* self)
+{
+    return fn_0040e990(static_cast<char*>(self) + 8, 0);
+}
+```
+============================== 22:53:46 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The object pointer arrives in ECX; EDX passes through unchanged.
+extern "C" int __fastcall fn_0040e990(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_0040ee70(void* self, int unusedEdx)
+{
+    return fn_0040e990(static_cast<char*>(self) + 8, unusedEdx);
+}
+```

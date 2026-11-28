@@ -1,0 +1,273 @@
+
+============================== 16:39:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Red-black tree insert fixup. Parent pointers carry the colour in bit 0:
+// bit set = black, bit clear = red.
+struct RbNode {
+    unsigned parentColor;
+    RbNode*  left;
+    RbNode*  right;
+};
+
+struct RbHeader {
+    unsigned rootColor;
+};
+
+// INFERRED: the callees are the left and right rotations. The disassembly shows a
+// caller-pops cleanup with two stack arguments, but the supplied fastcall
+// declarations are used as given.
+extern "C" int __fastcall fn_004c6770(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004c67f0(void* self, int unusedEdx, int a1, int a2);
+
+#define RB_PTR(w) ((RbNode*)((w) & 0xfffffffeu))
+
+extern "C" void fn_004c6870(RbNode* x, RbHeader* header)
+{
+    x->parentColor &= 0xfffffffeu;
+    while (x != RB_PTR(header->rootColor)) {
+        RbNode* p = RB_PTR(x->parentColor);
+        unsigned gw = p->parentColor;
+        if (gw & 1)
+            break;
+        RbNode* gp = RB_PTR(gw);
+        RbNode* uncle;
+        if (RB_PTR(x->parentColor) == gp->left) {
+            uncle = gp->right;
+            if (!(uncle && (uncle->parentColor & 1))) {
+                // red uncle: recolour and move up
+                goto recolor;
+            }
+            if (x == p->right) {
+                x = p;
+                fn_004c6770(x, 0, (int)x, (int)header);
+            }
+            RB_PTR(x->parentColor)->parentColor |= 1;
+            RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+            fn_004c67f0(RB_PTR(RB_PTR(x->parentColor)->parentColor), 0,
+                        (int)RB_PTR(RB_PTR(x->parentColor)->parentColor), (int)header);
+            continue;
+        } else {
+            uncle = gp->left;
+            if (uncle && !(uncle->parentColor & 1))
+                goto recolor;
+            if (x == p->left) {
+                x = p;
+                fn_004c67f0(x, 0, (int)x, (int)header);
+            }
+            RB_PTR(x->parentColor)->parentColor |= 1;
+            RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+            fn_004c6770(RB_PTR(RB_PTR(x->parentColor)->parentColor), 0,
+                        (int)RB_PTR(RB_PTR(x->parentColor)->parentColor), (int)header);
+            continue;
+        }
+    recolor:
+        p->parentColor |= 1;
+        uncle->parentColor |= 1;
+        RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+        x = RB_PTR(RB_PTR(x->parentColor)->parentColor);
+    }
+    RB_PTR(header->rootColor)->parentColor |= 1;
+}
+```
+============================== 16:39:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Red-black tree insert fixup. Parent pointers carry the colour in bit 0:
+// bit set = black, bit clear = red.
+struct RbNode {
+    unsigned parentColor;
+    RbNode*  left;
+    RbNode*  right;
+};
+
+struct RbHeader {
+    unsigned rootColor;
+};
+
+// INFERRED: the callees are the left and right rotations. The disassembly shows plain
+// cdecl calls with two stack arguments (push header, push node, add esp, 8), so they
+// are declared as cdecl here rather than as the suggested __fastcall form.
+extern "C" void fn_004c6770(RbNode* node, RbHeader* header);
+extern "C" void fn_004c67f0(RbNode* node, RbHeader* header);
+
+#define RB_PTR(w) ((RbNode*)((w) & 0xfffffffeu))
+
+extern "C" void fn_004c6870(RbNode* x, RbHeader* header)
+{
+    x->parentColor &= 0xfffffffeu;
+    while (x != RB_PTR(header->rootColor)) {
+        RbNode* p = RB_PTR(x->parentColor);
+        unsigned gw = p->parentColor;
+        if (gw & 1)
+            break;
+        RbNode* gp = RB_PTR(gw);
+        RbNode* uncle;
+        if (RB_PTR(x->parentColor) == gp->left) {
+            uncle = gp->right;
+            if (uncle && !(uncle->parentColor & 1))
+                goto recolor;
+            if (x == p->right) {
+                x = p;
+                fn_004c6770(x, header);
+            }
+            RB_PTR(x->parentColor)->parentColor |= 1;
+            RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+            fn_004c67f0(RB_PTR(RB_PTR(x->parentColor)->parentColor), header);
+            continue;
+        } else {
+            uncle = gp->left;
+            if (uncle && !(uncle->parentColor & 1))
+                goto recolor;
+            if (x == p->left) {
+                x = p;
+                fn_004c67f0(x, header);
+            }
+            RB_PTR(x->parentColor)->parentColor |= 1;
+            RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+            fn_004c6770(RB_PTR(RB_PTR(x->parentColor)->parentColor), header);
+            continue;
+        }
+    recolor:
+        p->parentColor |= 1;
+        uncle->parentColor |= 1;
+        RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+        x = RB_PTR(RB_PTR(x->parentColor)->parentColor);
+    }
+    RB_PTR(header->rootColor)->parentColor |= 1;
+}
+```
+============================== 16:40:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Red-black tree insert fixup, in the style of Boost.Intrusive's
+// rbtree_algorithms::rebalance_after_insertion with compact node traits.
+// The parent pointer carries the colour in bit 0: bit set = black, bit clear = red.
+struct RbNode {
+    unsigned parent_;
+    RbNode*  left_;
+    RbNode*  right_;
+};
+
+// INFERRED: the callees are the left and right rotations. The disassembly shows plain
+// cdecl calls with two stack arguments (push header, push node, add esp, 8), so they
+// are declared as cdecl here rather than as the suggested __fastcall form.
+extern "C" void fn_004c6770(RbNode* node, RbNode* header); // rotate_left
+extern "C" void fn_004c67f0(RbNode* node, RbNode* header); // rotate_right
+
+static inline RbNode* rb_get_parent(RbNode* n)
+{
+    return (RbNode*)(n->parent_ & 0xfffffffeu);
+}
+static inline RbNode* rb_get_left(RbNode* n)  { return n->left_; }
+static inline RbNode* rb_get_right(RbNode* n) { return n->right_; }
+static inline bool rb_is_red(RbNode* n)       { return (n->parent_ & 1u) == 0; }
+static inline void rb_set_red(RbNode* n)      { n->parent_ &= 0xfffffffeu; }
+static inline void rb_set_black(RbNode* n)    { n->parent_ |= 1u; }
+
+extern "C" void fn_004c6870(RbNode* p, RbNode* header)
+{
+    rb_set_red(p);
+    while (p != rb_get_parent(header) && rb_is_red(rb_get_parent(p))) {
+        RbNode* p_parent = rb_get_parent(p);
+        RbNode* p_parent_parent = rb_get_parent(p_parent);
+        if (rb_get_parent(p) == rb_get_left(p_parent_parent)) {
+            RbNode* uncle = rb_get_right(p_parent_parent);
+            if (uncle && rb_is_red(uncle)) {
+                rb_set_black(rb_get_parent(p));
+                rb_set_black(uncle);
+                rb_set_red(rb_get_parent(rb_get_parent(p)));
+                p = rb_get_parent(rb_get_parent(p));
+            } else {
+                if (p == rb_get_right(rb_get_parent(p))) {
+                    p = rb_get_parent(p);
+                    fn_004c6770(p, header);
+                }
+                rb_set_black(rb_get_parent(p));
+                rb_set_red(rb_get_parent(rb_get_parent(p)));
+                fn_004c67f0(rb_get_parent(rb_get_parent(p)), header);
+            }
+        } else {
+            RbNode* uncle = rb_get_left(p_parent_parent);
+            if (uncle && rb_is_red(uncle)) {
+                rb_set_black(rb_get_parent(p));
+                rb_set_black(uncle);
+                rb_set_red(rb_get_parent(rb_get_parent(p)));
+                p = rb_get_parent(rb_get_parent(p));
+            } else {
+                if (p == rb_get_left(rb_get_parent(p))) {
+                    p = rb_get_parent(p);
+                    fn_004c67f0(p, header);
+                }
+                rb_set_black(rb_get_parent(p));
+                rb_set_red(rb_get_parent(rb_get_parent(p)));
+                fn_004c6770(rb_get_parent(rb_get_parent(p)), header);
+            }
+        }
+    }
+    rb_set_black(rb_get_parent(header));
+}
+```
+============================== 16:41:33 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// Red-black tree insert fixup. Parent pointers carry the colour in bit 0:
+// bit set = black, bit clear = red.
+struct RbNode {
+    unsigned parentColor;
+    RbNode*  left;
+    RbNode*  right;
+};
+
+// INFERRED: the callees are the rotations. The disassembly shows plain cdecl calls
+// (push header, push node, add esp, 8), so they are declared cdecl here.
+extern "C" void fn_004c6770(RbNode* node, RbNode* header);
+extern "C" void fn_004c67f0(RbNode* node, RbNode* header);
+
+#define RB_PTR(w) ((RbNode*)((w) & 0xfffffffeu))
+
+extern "C" void fn_004c6870(RbNode* x, RbNode* header)
+{
+    x->parentColor &= 0xfffffffeu;
+    while (x != RB_PTR(header->parentColor)) {
+        if (RB_PTR(x->parentColor)->parentColor & 1)
+            break;
+        RbNode* uncle;
+        if (RB_PTR(x->parentColor) == RB_PTR(RB_PTR(x->parentColor)->parentColor)->left) {
+            uncle = RB_PTR(RB_PTR(x->parentColor)->parentColor)->right;
+            if (uncle && !(uncle->parentColor & 1))
+                goto recolor;
+            if (x == RB_PTR(x->parentColor)->right) {
+                x = RB_PTR(x->parentColor);
+                fn_004c6770(x, header);
+            }
+            RB_PTR(x->parentColor)->parentColor |= 1;
+            RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+            fn_004c67f0(RB_PTR(RB_PTR(x->parentColor)->parentColor), header);
+            continue;
+        } else {
+            uncle = RB_PTR(RB_PTR(x->parentColor)->parentColor)->left;
+            if (uncle && !(uncle->parentColor & 1))
+                goto recolor;
+            if (x == RB_PTR(x->parentColor)->left) {
+                x = RB_PTR(x->parentColor);
+                fn_004c67f0(x, header);
+            }
+            RB_PTR(x->parentColor)->parentColor |= 1;
+            RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+            fn_004c6770(RB_PTR(RB_PTR(x->parentColor)->parentColor), header);
+            continue;
+        }
+    recolor:
+        RB_PTR(x->parentColor)->parentColor |= 1;
+        uncle->parentColor |= 1;
+        RB_PTR(RB_PTR(x->parentColor)->parentColor)->parentColor &= 0xfffffffeu;
+        x = RB_PTR(RB_PTR(x->parentColor)->parentColor);
+    }
+    RB_PTR(header->parentColor)->parentColor |= 1;
+}
+```

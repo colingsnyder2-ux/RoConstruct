@@ -1,0 +1,483 @@
+
+============================== 15:01:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_005e42b0(void* self, int unusedEdx, void* a1);
+void __cdecl operator delete(void*);
+
+namespace RBX {
+struct RotateJoint {
+    unsigned int words[49];
+    RotateJoint();
+};
+}
+
+struct Connector : RBX::RotateJoint {
+    float value;
+    // INFERRED: class-level allocation routes to the original allocator func_006a0920
+    static void* operator new(unsigned int n) { return fn_006a0920(n); }
+    Connector() : RBX::RotateJoint(), value(0.0f) {
+        words[0] = 0x0083e17c;
+    }
+};
+
+struct Factory {
+    unsigned int words[77];
+};
+
+extern "C" Factory* __fastcall fn_005e4dd0(Factory* self, int unusedEdx)
+{
+    Connector* c = new Connector;
+    fn_005e42b0(self, 0, c);
+    self->words[0]  = 0x0083f5b4;
+    self->words[4]  = 0x0083f5a8;
+    self->words[5]  = 0x0083f5a0;
+    self->words[8]  = 0x0083f598;
+    self->words[9]  = 0x0083f588;
+    self->words[17] = 0x0083f578;
+    self->words[25] = 0x0083f568;
+    self->words[33] = 0x0083f558;
+    self->words[41] = 0x0083f548;
+    self->words[49] = 0x0083f538;
+    self->words[76] = 0x0083f520;
+    return self;
+}
+```
+============================== 15:01:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_005e42b0(void* self, int unusedEdx, void* a1);
+void __cdecl operator delete(void*);
+
+// INFERRED: unknown globals are vtable addresses; declared as opaque externs
+extern "C" char g_0083e17c[];
+extern "C" char g_0083f5b4[];
+extern "C" char g_0083f5a8[];
+extern "C" char g_0083f5a0[];
+extern "C" char g_0083f598[];
+extern "C" char g_0083f588[];
+extern "C" char g_0083f578[];
+extern "C" char g_0083f568[];
+extern "C" char g_0083f558[];
+extern "C" char g_0083f548[];
+extern "C" char g_0083f538[];
+extern "C" char g_0083f520[];
+
+namespace RBX {
+struct RotateJoint {
+    unsigned int words[49];
+    RotateJoint();
+};
+}
+
+struct Connector : RBX::RotateJoint {
+    float value;
+    // INFERRED: class-level allocation routes to the original allocator func_006a0920
+    static void* operator new(unsigned int n) { return fn_006a0920(n); }
+    Connector() : RBX::RotateJoint(), value(0.0f) {
+        words[0] = (unsigned int)g_0083e17c;
+    }
+};
+
+struct Factory {
+    unsigned int words[77];
+};
+
+extern "C" Factory* __fastcall fn_005e4dd0(Factory* self, int unusedEdx)
+{
+    Connector* c = new Connector;
+    fn_005e42b0(self, 0, c);
+    self->words[0]  = (unsigned int)g_0083f5b4;
+    self->words[4]  = (unsigned int)g_0083f5a8;
+    self->words[5]  = (unsigned int)g_0083f5a0;
+    self->words[8]  = (unsigned int)g_0083f598;
+    self->words[9]  = (unsigned int)g_0083f588;
+    self->words[17] = (unsigned int)g_0083f578;
+    self->words[25] = (unsigned int)g_0083f568;
+    self->words[33] = (unsigned int)g_0083f558;
+    self->words[41] = (unsigned int)g_0083f548;
+    self->words[49] = (unsigned int)g_0083f538;
+    self->words[76] = (unsigned int)g_0083f520;
+    return self;
+}
+```
+============================== 15:01:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_005e42b0(void* self, int unusedEdx, void* a1);
+void __cdecl operator delete(void*);
+
+// INFERRED: unknown globals are vtable addresses; declared as opaque externs
+extern "C" char g_0083e17c[];
+extern "C" char g_0083f5b4[];
+extern "C" char g_0083f5a8[];
+extern "C" char g_0083f5a0[];
+extern "C" char g_0083f598[];
+extern "C" char g_0083f588[];
+extern "C" char g_0083f578[];
+extern "C" char g_0083f568[];
+extern "C" char g_0083f558[];
+extern "C" char g_0083f548[];
+extern "C" char g_0083f538[];
+extern "C" char g_0083f520[];
+
+namespace RBX {
+struct RotateJoint {
+    unsigned int words[49];
+    RotateJoint();
+};
+}
+
+struct Connector : RBX::RotateJoint {
+    float value;
+    // INFERRED: class-level allocation routes to the original allocator func_006a0920
+    static void* operator new(unsigned int n) { return fn_006a0920(n); }
+    Connector() : RBX::RotateJoint(), value(0.0f) {
+        words[0] = (unsigned int)g_0083e17c;
+    }
+};
+
+struct Factory {
+    unsigned int words[77];
+};
+
+extern "C" Factory* __fastcall fn_005e4dd0(Factory* self, int unusedEdx)
+{
+    Connector* c = new Connector;
+    // INFERRED: the callee is really __thiscall; edx is not set up by the original,
+    // so pass an uninitialized value to avoid emitting an edx load.
+    int junkEdx;
+    fn_005e42b0(self, junkEdx, c);
+    self->words[0]  = (unsigned int)g_0083f5b4;
+    self->words[4]  = (unsigned int)g_0083f5a8;
+    self->words[5]  = (unsigned int)g_0083f5a0;
+    self->words[8]  = (unsigned int)g_0083f598;
+    self->words[9]  = (unsigned int)g_0083f588;
+    self->words[17] = (unsigned int)g_0083f578;
+    self->words[25] = (unsigned int)g_0083f568;
+    self->words[33] = (unsigned int)g_0083f558;
+    self->words[41] = (unsigned int)g_0083f548;
+    self->words[49] = (unsigned int)g_0083f538;
+    self->words[76] = (unsigned int)g_0083f520;
+    return self;
+}
+```
+============================== 15:02:20 api:claude-opus-5-5
+The extra `xor edx, edx` came from passing a literal 0 as the dummy edx argument of the `__fastcall` declaration. The fix calls `fn_005e42b0` as a genuine `__thiscall` member function, so the compiler never touches edx before the call. It is declared as a member of `Factory` and bound at link time to the agreed C-linkage symbol `@fn_005e42b0@12` with a `/alternatename` linker directive. That directive is the part to check first: this is unverified, and if your build rejects it the link will fail. Everything else is unchanged from the previous draft.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" int __fastcall fn_005e42b0(void* self, int unusedEdx, void* a1);
+void __cdecl operator delete(void*);
+
+// INFERRED: unknown globals are vtable addresses; declared as opaque externs
+extern "C" char g_0083e17c[];
+extern "C" char g_0083f5b4[];
+extern "C" char g_0083f5a8[];
+extern "C" char g_0083f5a0[];
+extern "C" char g_0083f598[];
+extern "C" char g_0083f588[];
+extern "C" char g_0083f578[];
+extern "C" char g_0083f568[];
+extern "C" char g_0083f558[];
+extern "C" char g_0083f548[];
+extern "C" char g_0083f538[];
+extern "C" char g_0083f520[];
+
+namespace RBX {
+struct RotateJoint {
+    unsigned int words[49];
+    RotateJoint();
+};
+}
+
+struct Connector : RBX::RotateJoint {
+    float value;
+    // INFERRED: class-level allocation routes to the original allocator func_006a0920
+    static void* operator new(unsigned int n) { return fn_006a0920(n); }
+    Connector() : RBX::RotateJoint(), value(0.0f) {
+        words[0] = (unsigned int)g_0083e17c;
+    }
+};
+
+struct Factory {
+    unsigned int words[77];
+    // INFERRED: base-constructor helper func_005e42b0 called as a true __thiscall
+    // (no edx setup); bound at link time to the fastcall C-linkage symbol.
+    int fn_005e42b0(void* a1);
+};
+
+// INFERRED: thiscall(ecx, 1 stack arg) is ABI-compatible with fastcall(ecx, dummy edx, 1 stack arg)
+#pragma comment(linker, "/alternatename:?fn_005e42b0@Factory@@QAEHPAX@Z=@fn_005e42b0@12")
+
+extern "C" Factory* __fastcall fn_005e4dd0(Factory* self, int unusedEdx)
+{
+    Connector* c = new Connector;
+    self->fn_005e42b0(c);
+    self->words[0]  = (unsigned int)g_0083f5b4;
+    self->words[4]  = (unsigned int)g_0083f5a8;
+    self->words[5]  = (unsigned int)g_0083f5a0;
+    self->words[8]  = (unsigned int)g_0083f598;
+    self->words[9]  = (unsigned int)g_0083f588;
+    self->words[17] = (unsigned int)g_0083f578;
+    self->words[25] = (unsigned int)g_0083f568;
+    self->words[33] = (unsigned int)g_0083f558;
+    self->words[41] = (unsigned int)g_0083f548;
+    self->words[49] = (unsigned int)g_0083f538;
+    self->words[76] = (unsigned int)g_0083f520;
+    return self;
+}
+```
+============================== 17:54:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout taken from the server-verified analog; the real class names are unknown.
+struct Local_005e4dd0_node {
+    unsigned int words[49];
+    float value;
+};
+
+struct Local_005e4dd0 {
+    unsigned int words[77];
+};
+
+// RBX::RotateJoint::RotateJoint() (0x645a70), __thiscall
+extern "C" void __fastcall fn_00645a70(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005e42b0(void* self, int unusedEdx, int a1);
+
+extern "C" Local_005e4dd0* __fastcall fn_005e4dd0(Local_005e4dd0* self, int unusedEdx)
+{
+    Local_005e4dd0_node* node = new Local_005e4dd0_node;
+    if (node) {
+        fn_00645a70(node, 0);
+        node->value = 0.0f;
+        node->words[0] = 0x0083e17c;
+    }
+    fn_005e42b0(self, 0, (int)node);
+
+    self->words[0]  = 0x0083f5b4;
+    self->words[4]  = 0x0083f5a8;
+    self->words[5]  = 0x0083f5a0;
+    self->words[8]  = 0x0083f598;
+    self->words[9]  = 0x0083f588;
+    self->words[17] = 0x0083f578;
+    self->words[25] = 0x0083f568;
+    self->words[33] = 0x0083f558;
+    self->words[41] = 0x0083f548;
+    self->words[49] = 0x0083f538;
+    self->words[76] = 0x0083f520;
+    return self;
+}
+```
+
+============================== 17:54:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layouts and member-constructor shapes follow the server-verified analog.
+// The member constructors stand in for fn_00645a70 (RotateJoint ctor) and fn_005e42b0
+// (base ctor). A __thiscall member call keeps the original's lack of "xor edx,edx", and
+// the C++-linkage constructor lets the new-expression get its EH frame.
+void* __cdecl operator new(unsigned int);
+void __cdecl operator delete(void*);
+
+struct Local_005e4dd0_ConnBase {
+    unsigned int words[49];
+    Local_005e4dd0_ConnBase();   // 0x00645a70
+};
+
+struct Local_005e4dd0_Conn : Local_005e4dd0_ConnBase {
+    float value;
+    Local_005e4dd0_Conn() : Local_005e4dd0_ConnBase(), value(0.0f) {
+        words[0] = 0x0083e17c;
+    }
+};
+
+struct Local_005e4dd0_FactoryBase {
+    unsigned int words[77];
+    Local_005e4dd0_FactoryBase(Local_005e4dd0_ConnBase*);   // 0x005e42b0
+};
+
+struct Local_005e4dd0 : Local_005e4dd0_FactoryBase {
+    Local_005e4dd0();
+};
+
+Local_005e4dd0::Local_005e4dd0() : Local_005e4dd0_FactoryBase(new Local_005e4dd0_Conn) {
+    words[0]  = 0x0083f5b4;
+    words[4]  = 0x0083f5a8;
+    words[5]  = 0x0083f5a0;
+    words[8]  = 0x0083f598;
+    words[9]  = 0x0083f588;
+    words[17] = 0x0083f578;
+    words[25] = 0x0083f568;
+    words[33] = 0x0083f558;
+    words[41] = 0x0083f548;
+    words[49] = 0x0083f538;
+    words[76] = 0x0083f520;
+}
+```
+
+============================== 17:55:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0083e17c[];   // INFERRED: unnamed global at 0x0083e17c in the original
+extern "C" char g_0083f520[];   // INFERRED: unnamed global at 0x0083f520 in the original
+extern "C" char g_0083f538[];   // INFERRED: unnamed global at 0x0083f538 in the original
+extern "C" char g_0083f548[];   // INFERRED: unnamed global at 0x0083f548 in the original
+extern "C" char g_0083f558[];   // INFERRED: unnamed global at 0x0083f558 in the original
+extern "C" char g_0083f568[];   // INFERRED: unnamed global at 0x0083f568 in the original
+extern "C" char g_0083f578[];   // INFERRED: unnamed global at 0x0083f578 in the original
+extern "C" char g_0083f588[];   // INFERRED: unnamed global at 0x0083f588 in the original
+extern "C" char g_0083f598[];   // INFERRED: unnamed global at 0x0083f598 in the original
+extern "C" char g_0083f5a0[];   // INFERRED: unnamed global at 0x0083f5a0 in the original
+extern "C" char g_0083f5a8[];   // INFERRED: unnamed global at 0x0083f5a8 in the original
+extern "C" char g_0083f5b4[];   // INFERRED: unnamed global at 0x0083f5b4 in the original
+
+// INFERRED: allocator is func_006a0920 (cdecl, one stack arg in the disassembly).
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" void fn_006a0920_free(void*);   // INFERRED: matching deallocator on ctor throw
+
+struct Local_005e4dd0_ConnBase {
+    unsigned int words[49];
+    Local_005e4dd0_ConnBase();   // 0x00645a70 (RotateJoint ctor)
+    static void* operator new(unsigned int size) { return fn_006a0920(size); }
+    static void operator delete(void* p) { fn_006a0920_free(p); }
+};
+
+struct Local_005e4dd0_Conn : Local_005e4dd0_ConnBase {
+    float value;
+    Local_005e4dd0_Conn() : Local_005e4dd0_ConnBase(), value(0.0f) {
+        words[0] = (unsigned int)(void*)&g_0083e17c;
+    }
+};
+
+struct Local_005e4dd0_FactoryBase {
+    unsigned int words[77];
+    Local_005e4dd0_FactoryBase(Local_005e4dd0_ConnBase*);   // 0x005e42b0
+};
+
+struct Local_005e4dd0 : Local_005e4dd0_FactoryBase {
+    Local_005e4dd0();
+};
+
+Local_005e4dd0::Local_005e4dd0() : Local_005e4dd0_FactoryBase(new Local_005e4dd0_Conn) {
+    words[0]  = (unsigned int)(void*)&g_0083f5b4;
+    words[4]  = (unsigned int)(void*)&g_0083f5a8;
+    words[5]  = (unsigned int)(void*)&g_0083f5a0;
+    words[8]  = (unsigned int)(void*)&g_0083f598;
+    words[9]  = (unsigned int)(void*)&g_0083f588;
+    words[17] = (unsigned int)(void*)&g_0083f578;
+    words[25] = (unsigned int)(void*)&g_0083f568;
+    words[33] = (unsigned int)(void*)&g_0083f558;
+    words[41] = (unsigned int)(void*)&g_0083f548;
+    words[49] = (unsigned int)(void*)&g_0083f538;
+    words[76] = (unsigned int)(void*)&g_0083f520;
+}
+```
+
+============================== 18:15:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the constructor allocates a RotateJoint-like object (0xc8 bytes) via
+// fn_006a0920, passes it to the base constructor fn_005e42b0, then sets vtables.
+
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_005e42b0(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_00645a70(void* self, int unusedEdx);
+
+// INFERRED: file-local layout for the allocated joint (RotateJoint base + float at 0xc4)
+struct Local_005e4dd0Joint {
+    unsigned int words[49];
+    float value;
+};
+
+struct Local_005e4dd0Obj {
+    unsigned int words[77];
+};
+
+extern "C" Local_005e4dd0Obj* __fastcall fn_005e4dd0(Local_005e4dd0Obj* self, int unusedEdx)
+{
+    Local_005e4dd0Joint* j = (Local_005e4dd0Joint*)fn_006a0920(0xc8, 0, 0, 0, 0, 0, 0);
+    if (j) {
+        fn_00645a70(j, 0);
+        j->value = 0.0f;
+        j->words[0] = 0x0083e17c;
+    }
+    fn_005e42b0(self, 0, (int)j);
+    self->words[0]  = 0x0083f5b4;
+    self->words[4]  = 0x0083f5a8;
+    self->words[5]  = 0x0083f5a0;
+    self->words[8]  = 0x0083f598;
+    self->words[9]  = 0x0083f588;
+    self->words[17] = 0x0083f578;
+    self->words[25] = 0x0083f568;
+    self->words[33] = 0x0083f558;
+    self->words[41] = 0x0083f548;
+    self->words[49] = 0x0083f538;
+    self->words[76] = 0x0083f520;
+    return self;
+}
+```
+
+============================== 18:16:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0083e17c[];   // INFERRED: unnamed global at 0x0083e17c in the original
+extern "C" char g_0083f520[];   // INFERRED: unnamed global at 0x0083f520 in the original
+extern "C" char g_0083f538[];   // INFERRED: unnamed global at 0x0083f538 in the original
+extern "C" char g_0083f548[];   // INFERRED: unnamed global at 0x0083f548 in the original
+extern "C" char g_0083f558[];   // INFERRED: unnamed global at 0x0083f558 in the original
+extern "C" char g_0083f568[];   // INFERRED: unnamed global at 0x0083f568 in the original
+extern "C" char g_0083f578[];   // INFERRED: unnamed global at 0x0083f578 in the original
+extern "C" char g_0083f588[];   // INFERRED: unnamed global at 0x0083f588 in the original
+extern "C" char g_0083f598[];   // INFERRED: unnamed global at 0x0083f598 in the original
+extern "C" char g_0083f5a0[];   // INFERRED: unnamed global at 0x0083f5a0 in the original
+extern "C" char g_0083f5a8[];   // INFERRED: unnamed global at 0x0083f5a8 in the original
+extern "C" char g_0083f5b4[];   // INFERRED: unnamed global at 0x0083f5b4 in the original
+
+extern "C" void* fn_006a0920(unsigned int size);   // INFERRED: allocator (operator new analog)
+extern "C" void fn_006a0900(void* p);              // INFERRED: matching delete (unwind path)
+
+// INFERRED: file-local layout for the allocated joint (RotateJoint base + float at 0xc4)
+struct Local_005e4dd0JointBase {
+    unsigned int words[49];
+    Local_005e4dd0JointBase();   // stands for RBX::RotateJoint::RotateJoint (0x645a70)
+};
+
+struct Local_005e4dd0Joint : Local_005e4dd0JointBase {
+    float value;
+    Local_005e4dd0Joint() : Local_005e4dd0JointBase(), value(0.0f)
+    {
+        words[0] = (unsigned int)&g_0083e17c;
+    }
+    static void* operator new(unsigned int n) { return fn_006a0920(n); }
+    static void operator delete(void* p) { fn_006a0900(p); }
+};
+
+struct Local_005e4dd0Obj {
+    unsigned int words[77];
+    void Base(Local_005e4dd0JointBase* j);   // stands for fn_005e42b0 (thiscall, 1 arg)
+};
+
+extern "C" Local_005e4dd0Obj* __fastcall fn_005e4dd0(Local_005e4dd0Obj* self, int unusedEdx)
+{
+    self->Base(new Local_005e4dd0Joint);
+    self->words[0]  = (unsigned int)&g_0083f5b4;
+    self->words[4]  = (unsigned int)&g_0083f5a8;
+    self->words[5]  = (unsigned int)&g_0083f5a0;
+    self->words[8]  = (unsigned int)&g_0083f598;
+    self->words[9]  = (unsigned int)&g_0083f588;
+    self->words[17] = (unsigned int)&g_0083f578;
+    self->words[25] = (unsigned int)&g_0083f568;
+    self->words[33] = (unsigned int)&g_0083f558;
+    self->words[41] = (unsigned int)&g_0083f548;
+    self->words[49] = (unsigned int)&g_0083f538;
+    self->words[76] = (unsigned int)&g_0083f520;
+    return self;
+}
+```

@@ -1,0 +1,27 @@
+{
+ "A": {
+  "verdict": "crash after 2.50s",
+  "after": "crash after 2.50s",
+  "throws": [],
+  "env": {
+   "QT_NO_GLUE": "1"
+  }
+ },
+ "B": {
+  "verdict": "crash after 9.57s",
+  "after": "crash after 9.57s",
+  "throws": [],
+  "env": {
+   "QT_NO_SRO": "1"
+  }
+ },
+ "C": {
+  "verdict": "crash after 8.78s",
+  "after": "crash after 8.78s",
+  "throws": [],
+  "env": {
+   "QT_NO_GLUE": "1",
+   "QT_NO_SRO": "1"
+  }
+ }
+}

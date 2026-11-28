@@ -1,0 +1,109 @@
+
+============================== 16:51:51 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+#include <string>
+
+extern std::string g_0097db0c;
+extern const char g_0084d688[];
+extern "C" void __cdecl fn_00801490();
+
+extern "C" void __cdecl fn_007f9030()
+{
+    new (&g_0097db0c) std::string(g_0084d688);
+    atexit(fn_00801490);
+}
+```
+============================== 16:52:30 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+
+namespace std {
+    template<class T> struct char_traits;
+    template<class T> class allocator;
+
+    // INFERRED: Declaration matches the imported string constructor.
+    template<class T, class Traits, class Allocator>
+    class basic_string {
+    public:
+        __declspec(dllimport) basic_string(const T*);
+    };
+}
+
+extern std::basic_string<char, std::char_traits<char>, std::allocator<char> > g_0097db0c;
+extern const char g_0084d688[];
+extern "C" void __cdecl fn_00801490();
+
+extern "C" void __cdecl fn_007f9030()
+{
+    new (&g_0097db0c) std::basic_string<char, std::char_traits<char>, std::allocator<char> >(g_0084d688);
+    atexit(fn_00801490);
+}
+```
+============================== 16:52:56 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: Import slot contains the string constructor.
+typedef void (__thiscall *StringCtor)(void*, const char*);
+extern StringCtor g_00802458;
+extern char g_0097db0c;
+extern const char g_0084d688[];
+extern "C" void __cdecl fn_00801490();
+
+extern "C" void __cdecl fn_007f9030()
+{
+    g_00802458(&g_0097db0c, g_0084d688);
+    atexit(fn_00801490);
+}
+```
+============================== 16:53:21 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <cstdlib>
+#include <new>
+#include <string>
+
+extern char g_0084d688[];
+extern std::string g_0097db0c;
+extern "C" void __cdecl fn_00801490();
+
+extern "C" void __cdecl fn_007f9030()
+{
+    new (&g_0097db0c) std::string(g_0084d688);
+    atexit(fn_00801490);
+}
+```
+============================== 16:53:52 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stddef.h>
+
+namespace std {
+template<class T> struct char_traits;
+template<class T> class allocator;
+template<class T, class Traits, class Allocator>
+class __declspec(dllimport) basic_string {
+public:
+    basic_string(const T*);
+};
+}
+
+inline void* operator new(size_t, void* p) { return p; }
+
+extern char g_0084d688[];
+extern char g_0097db0c[];
+extern "C" void __cdecl fn_00801490();
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f9030()
+{
+    new (g_0097db0c) std::basic_string<char, std::char_traits<char>, std::allocator<char> >(g_0084d688);
+    atexit(fn_00801490);
+}
+```

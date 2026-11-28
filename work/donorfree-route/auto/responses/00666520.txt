@@ -1,0 +1,86 @@
+
+============================== 17:07:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: RunningBase derives from HumanoidState (calls base dtor 0x6435c0, resets two vtable ptrs at +0/+4); layout declared locally.
+extern "C" void __fastcall fn_006435c0(void* self, int unusedEdx);
+
+namespace RBX { namespace HUMAN {
+
+struct RunningBase
+{
+    virtual ~RunningBase();
+};
+
+RunningBase::~RunningBase()
+{
+    // INFERRED: second vtable pointer at +4 (multiple inheritance) is set by compiler.
+}
+
+}}
+```
+
+============================== 17:08:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: RunningBase has two vptrs (+0, +4) and calls HumanoidState::~HumanoidState (0x6435c0) directly.
+// INFERRED: second base at +4 is an unknown interface; modeled as an abstract class with no destructor.
+namespace RBX { namespace HUMAN {
+
+struct HumanoidState
+{
+    virtual ~HumanoidState();
+};
+
+struct RunningBaseIface
+{
+    virtual void iface() = 0;
+};
+
+struct RunningBase : HumanoidState, RunningBaseIface
+{
+    virtual ~RunningBase();
+};
+
+RunningBase::~RunningBase()
+{
+}
+
+}}
+```
+
+I haven't compiled this, so I don't know if it's byte-exact. The fixed `0x84cc38` and `0x84cc30` vtable addresses depend on the real link, and the second base's layout is a guess.
+
+============================== 17:08:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: HumanoidState has two polymorphic bases (vptrs at +0 and +4); evidence: dtor stores both vptrs.
+// INFERRED: ~HumanoidState is out-of-line (0x6435c0), called directly from RunningBase's dtor.
+namespace RBX { namespace HUMAN {
+
+struct StateBase0
+{
+    virtual void f0() {}
+};
+
+struct StateBase1
+{
+    virtual void f1() {}
+};
+
+struct HumanoidState : StateBase0, StateBase1
+{
+    virtual ~HumanoidState();
+};
+
+struct RunningBase : HumanoidState
+{
+    virtual ~RunningBase();
+};
+
+RunningBase::~RunningBase()
+{
+}
+
+}}
+```

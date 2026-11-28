@@ -1,0 +1,5 @@
+exact objects that call stubs/drafts replaced by their native definitions: 58
+converted objects replaced by authentic vendor-library definitions: 1096
+4011 converted analogs ready; 0 draft objects replaced
+data symbols also defined natively dropped from converted objects; 380 of them were SMALLER than native (overflow bugs)
+vtables: native 7490 | both copies 3336 -> converted copy kept (matches original better) 1, native kept 3335 | 4079 objects stripped (683397 copies)

@@ -1,0 +1,44 @@
+
+============================== 17:32:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone();
+// operator new = fn_006a0920 (6-arg cdecl seen in disasm, only first arg used); copy ctor = fn_00633ba0.
+extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6);
+extern "C" int __fastcall fn_00633ba0(void* self, int unusedEdx, int a1);
+
+extern "C" void* __fastcall fn_00633c10(char* self, int unusedEdx)
+{
+    void* p = (void*)fn_006a0920(0x28, 0, 0, 0, 0, 0);
+    if (!p)
+        return 0;
+    fn_00633ba0(p, 0, (int)(self + 8));
+    return p;
+}
+```
+
+============================== 17:32:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone();
+// operator new = fn_006a0920 (cdecl, only the size is passed); copy ctor body = fn_00633ba0.
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00633ba0(void* self, int unusedEdx, int a1);
+
+struct Local_00633c10
+{
+    int vtbl;
+    int held[9];
+
+    // INFERRED: the original new-expression has an EH frame, so operator new/delete are class-scope.
+    static void* operator new(unsigned int size) { return (void*)fn_006a0920((int)size); }
+    static void operator delete(void*) {}
+
+    Local_00633c10(char* src) { fn_00633ba0(this, 0, (int)src); }
+};
+
+extern "C" Local_00633c10* __fastcall fn_00633c10(char* self, int unusedEdx)
+{
+    return new Local_00633c10(self + 8);
+}
+```

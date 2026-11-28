@@ -1,0 +1,338 @@
+{
+ "AggregateChunk2008": [
+  "client/rendering/renderlib/Chunk.cpp",
+  "2007 rbxgs donor defines AggregateChunk in Rendering/RenderLib/Chunk.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "AggregateChunkBuild2008": [
+  "client/rendering/renderlib/Chunk.cpp",
+  "2007 rbxgs donor defines AggregateChunk in Rendering/RenderLib/Chunk.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "AggregatingSceneManagerPrerender2008": [
+  "client/rendering/renderlib/aggregatingscenemanager.cpp",
+  "2007 rbxgs donor defines AggregatingSceneManager in Rendering/RenderLib/AggregatingSceneManager.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "AppUnit4A0ServerDescriptors": [
+  "client/network/server.cpp",
+  "2007 rbxgs donor defines Server in Network/Server.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "AppUnit588_2008RootInstance": [
+  "client/app/v8datamodel/RootInstance.cpp",
+  "2007 rbxgs donor defines RootInstance in App/v8datamodel/RootInstance.cpp (80% of this file's class-member definitions); inferred"
+ ],
+ "AppUnit5A4WorkspaceReflection": [
+  "client/App/v8datamodel/Workspace.cpp",
+  "2007 rbxgs donor defines Workspace in App/v8datamodel/Workspace.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "AppUnit5F8WinInet": [
+  "client/app/util/Http.cpp",
+  "2007 rbxgs donor defines Http in App/util/Http.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "Clusterer2008": [
+  "client/rendering/renderlib/clusterer.cpp",
+  "2007 rbxgs donor defines Clusterer in Rendering/RenderLib/Clusterer.cpp (83% of this file's class-member definitions); inferred"
+ ],
+ "ConstantsJointK": [
+  "client/app/v8kernel/Constants.cpp",
+  "2007 rbxgs donor defines Constants in App/v8kernel/Constants.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ContactManagerHit2008": [
+  "client/app/v8world/ContactManager.cpp",
+  "2007 rbxgs donor defines ContactManager in App/v8world/ContactManager.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ContentProviderSub00562670": [
+  "client/app/util/ContentProvider.cpp",
+  "2007 rbxgs donor defines ContentProvider in App/util/ContentProvider.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "DataModelClose": [
+  "client/app/v8datamodel/DataModel.cpp",
+  "2007 rbxgs donor defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "DataModelInitialize": [
+  "client/app/v8datamodel/DataModel.cpp",
+  "2007 rbxgs donor defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "DataModelLock": [
+  "client/app/v8datamodel/DataModel.cpp",
+  "2007 rbxgs donor defines Lock in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "DataModelRecovery_00578ef0": [
+  "client/app/v8datamodel/DataModel.cpp",
+  "2007 rbxgs donor defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "DragUtilitiesAlive": [
+  "client/app/tool/dragutilities.cpp",
+  "2007 rbxgs donor defines DragUtilities in App/tool/DragUtilities.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "DragUtilitiesMoveAndClean": [
+  "client/app/tool/dragutilities.cpp",
+  "2007 rbxgs donor defines DragUtilities in App/tool/DragUtilities.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "FeatureRecovery": [
+  "client/app/v8datamodel/Feature.cpp",
+  "2007 rbxgs donor defines Feature in App/v8datamodel/Feature.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "FontsGetFont": [
+  "client/rendering/appdraw/fonts.cpp",
+  "2007 rbxgs donor defines Fonts in Rendering/AppDraw/Fonts.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DAABox": [
+  "client/rendering/g3d/g3dcpp/aabox.cpp",
+  "2007 rbxgs donor defines AABox in Rendering/g3d/G3Dcpp/AABox.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DBinaryOutputLength2008": [
+  "client/rendering/g3d/g3dcpp/BinaryOutput.cpp",
+  "2007 rbxgs donor defines BinaryOutput in Rendering/g3d/G3Dcpp/BinaryOutput.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DColor4uint8": [
+  "client/rendering/g3d/g3dcpp/color4uint8.cpp",
+  "2007 rbxgs donor defines Color4uint8 in Rendering/g3d/G3Dcpp/Color4uint8.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DGImage_bayer": [
+  "client/rendering/g3d/g3dcpp/GImage.cpp",
+  "2007 rbxgs donor defines GImage in Rendering/g3d/G3Dcpp/GImage.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DManualCameraController": [
+  "client/rendering/g3d/glg3dcpp/manualcameracontroller.cpp",
+  "2007 rbxgs donor defines FirstPersonManipulator in Rendering/g3d/GLG3Dcpp/ManualCameraController.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DNetAddress": [
+  "client/rendering/g3d/g3dcpp/netaddress.cpp",
+  "2007 rbxgs donor defines NetAddress in Rendering/g3d/G3Dcpp/NetAddress.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DPixelProgram": [
+  "client/rendering/g3d/glg3dcpp/pixelprogram.cpp",
+  "2007 rbxgs donor defines PixelProgram in Rendering/g3d/GLG3Dcpp/PixelProgram.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DSDLWindow": [
+  "client/rendering/g3d/glg3dcpp/sdlwindow.cpp",
+  "2007 rbxgs donor defines SDLWindow in Rendering/g3d/GLG3Dcpp/SDLWindow.cpp (83% of this file's class-member definitions); inferred"
+ ],
+ "G3DTriangle": [
+  "client/rendering/g3d/g3dcpp/triangle.cpp",
+  "2007 rbxgs donor defines Triangle in Rendering/g3d/G3Dcpp/Triangle.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DUserInput": [
+  "client/rendering/g3d/glg3dcpp/userinput.cpp",
+  "2007 rbxgs donor defines UserInput in Rendering/g3d/GLG3Dcpp/UserInput.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "G3DVertexProgram": [
+  "client/rendering/g3d/glg3dcpp/vertexprogram.cpp",
+  "2007 rbxgs donor defines VertexProgram in Rendering/g3d/GLG3Dcpp/VertexProgram.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "GuiRoot": [
+  "client/app/gui/GUI.cpp",
+  "2007 rbxgs donor defines GuiRoot in App/gui/GUI.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "HandleRadius": [
+  "client/rendering/appdraw/HitTest.cpp",
+  "2007 rbxgs donor defines HitTest in Rendering/AppDraw/HitTest.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "HumanoidLocalHead": [
+  "client/app/humanoid/Humanoid.cpp",
+  "2007 rbxgs donor defines Humanoid in App/humanoid/Humanoid.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "HumanoidRecovery_005db680": [
+  "client/app/humanoid/Humanoid.cpp",
+  "2007 rbxgs donor defines Humanoid in App/humanoid/Humanoid.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "IMovingManagerLifetime": [
+  "client/app/v8world/IMoving.cpp",
+  "2007 rbxgs donor defines IMovingManager in App/v8world/IMoving.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InitStatics_PartInstance": [
+  "client/app/v8datamodel/PartInstance.cpp",
+  "2007 rbxgs donor defines PartInstance in App/v8datamodel/PartInstance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InitStatics_ScriptContext": [
+  "client/app/script/ScriptContext.cpp",
+  "2007 rbxgs donor defines ScriptContext in App/script/ScriptContext.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceAncestorChanged": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceAncestorChangedNative": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceChildListener": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceDescendantEvents": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceDescendantPropagation": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceHandleLinkTo": [
+  "client/app/util/handle.cpp",
+  "2007 rbxgs donor defines InstanceHandle in App/util/Handle.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceParent": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceReadChildren": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceReadProperty": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "InstanceRecovery_00559350": [
+  "client/app/v8tree/Instance.cpp",
+  "2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "JointStage2008": [
+  "client/app/v8world/JointStage.cpp",
+  "2007 rbxgs donor defines JointStage in App/v8world/JointStage.cpp (88% of this file's class-member definitions); inferred"
+ ],
+ "KernelRecovery": [
+  "client/app/v8kernel/Kernel.cpp",
+  "2007 rbxgs donor defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "KernelRecovery_005fb650": [
+  "client/app/v8kernel/Kernel.cpp",
+  "2007 rbxgs donor defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "MathRadWrap": [
+  "client/app/util/Math.cpp",
+  "2007 rbxgs donor defines Math in App/util/Math.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "MathTiltQuadrant": [
+  "client/app/util/Math.cpp",
+  "2007 rbxgs donor defines Math in App/util/Math.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "NetworkClientServer2008Client": [
+  "client/network/Client.cpp",
+  "2007 rbxgs donor defines Client in Network/Client.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "NetworkIDObject2008": [
+  "client/network/raknet30/source/networkidobject.cpp",
+  "2007 rbxgs donor defines NetworkIDObject in Network/raknet30/Source/NetworkIDObject.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "NetworkPlayerRecovery_00492320": [
+  "client/network/Player.cpp",
+  "2007 rbxgs donor defines Player in Network/Player.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "PartInstanceLifetime": [
+  "client/app/v8datamodel/PartInstance.cpp",
+  "2007 rbxgs donor defines PartInstance in App/v8datamodel/PartInstance.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "PlayersAbusePredicate": [
+  "client/Network/Players.cpp",
+  "2007 rbxgs donor defines Players in Network/Players.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "PlayersLifetime": [
+  "client/Network/Players.cpp",
+  "2007 rbxgs donor defines Players in Network/Players.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "PrimitiveSurfaceData": [
+  "client/app/v8world/Primitive.cpp",
+  "2007 rbxgs donor defines Primitive in App/v8world/Primitive.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "Quaternion_maxComponent_006689b0": [
+  "client/app/util/quaternion.cpp",
+  "2007 rbxgs donor defines Quaternion in App/util/Quaternion.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RakDataCompressor2008": [
+  "client/network/raknet30/source/datacompressor.cpp",
+  "2007 rbxgs donor defines DataCompressor in Network/raknet30/Source/DataCompressor.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RakFileList2008": [
+  "client/network/raknet30/source/filelist.cpp",
+  "2007 rbxgs donor defines FileList in Network/raknet30/Source/FileList.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RakPeerBan2008": [
+  "client/network/raknet30/source/RakPeer.cpp",
+  "2007 rbxgs donor defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RakPeerBandwidth": [
+  "client/network/raknet30/source/RakPeer.cpp",
+  "2007 rbxgs donor defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RakPeerRPCReceive2008": [
+  "client/network/raknet30/source/RakPeer.cpp",
+  "2007 rbxgs donor defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RectPositioning": [
+  "client/app/util/Rect.cpp",
+  "2007 rbxgs donor defines Rect in App/util/Rect.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ReliabilityLayerAux2008": [
+  "client/network/raknet30/source/ReliabilityLayer.cpp",
+  "2007 rbxgs donor defines ReliabilityLayer in Network/raknet30/Source/ReliabilityLayer.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RenderSceneClearProxy_00504b00": [
+  "client/rendering/renderlib/RenderScene.cpp",
+  "2007 rbxgs donor defines RenderScene in Rendering/RenderLib/RenderScene.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "RenderSceneLights2008": [
+  "client/rendering/renderlib/RenderScene.cpp",
+  "2007 rbxgs donor defines RenderScene in Rendering/RenderLib/RenderScene.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ReplicatorRecovery_004aafc0": [
+  "client/network/Replicator.cpp",
+  "2007 rbxgs donor defines Replicator in Network/Replicator.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ScriptContextAddScript": [
+  "client/app/script/ScriptContext.cpp",
+  "2007 rbxgs donor defines ScriptContext in App/script/ScriptContext.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "SelectionAncestorListener": [
+  "client/app/v8datamodel/Selection.cpp",
+  "2007 rbxgs donor defines Selection in App/v8datamodel/Selection.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "SerializerV2Isolation": [
+  "client/app/v8xml/SerializerV2.cpp",
+  "2007 rbxgs donor defines SerializerV2 in App/v8xml/SerializerV2.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "Sky": [
+  "client/rendering/g3d/glg3dcpp/Sky.cpp",
+  "2007 rbxgs donor defines Sky in Rendering/g3d/GLG3Dcpp/Sky.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "SleepStageRecovery_0064a740": [
+  "client/app/v8world/sleepstage.cpp",
+  "2007 rbxgs donor defines SleepStage in App/v8world/SleepStage.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "SurfaceReadValue": [
+  "client/app/v8datamodel/Surface.cpp",
+  "2007 rbxgs donor defines Surface in App/v8datamodel/Surface.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "SystemAddressList2008": [
+  "client/network/raknet30/source/systemaddresslist.cpp",
+  "2007 rbxgs donor defines SystemAddressList in Network/raknet30/Source/SystemAddressList.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "VerbContainerLookup": [
+  "client/app/v8tree/Verb.cpp",
+  "2007 rbxgs donor defines VerbContainer in App/v8tree/Verb.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ViewNewBrickCacheRecovery2008": [
+  "client/rbxview/BrickMesh.cpp",
+  "2007 rbxgs donor defines BrickMesh in RbxView/BrickMesh.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "ViewNewBrickMeshCtor": [
+  "client/rbxview/BrickMesh.cpp",
+  "2007 rbxgs donor defines BrickMesh in RbxView/BrickMesh.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "WorkspaceFindTopInstance": [
+  "client/App/v8datamodel/Workspace.cpp",
+  "2007 rbxgs donor defines Workspace in App/v8datamodel/Workspace.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "WorkspaceRecovery_005a05c0": [
+  "client/App/v8datamodel/Workspace.cpp",
+  "2007 rbxgs donor defines Workspace in App/v8datamodel/Workspace.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "WorkspaceSiteTrust": [
+  "client/app/util/Http.cpp",
+  "2007 rbxgs donor defines Http in App/util/Http.cpp (100% of this file's class-member definitions); inferred"
+ ],
+ "WorldLifetime": [
+  "client/app/v8world/world.cpp",
+  "2007 rbxgs donor defines World in App/v8world/World.cpp (100% of this file's class-member definitions); inferred"
+ ]
+}

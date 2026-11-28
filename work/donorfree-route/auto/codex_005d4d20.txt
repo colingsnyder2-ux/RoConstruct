@@ -1,0 +1,40 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include "v8datamodel/Clothing.h"
+
+// INFERRED: Argument types and member-pointer representation follow the
+// observed stack and object layouts. Byte-exact codegen is unverified.
+extern "C" RBX::Reflection::BoundProp<RBX::TextureId, 1>* __fastcall
+fn_005d4d20(
+    RBX::Reflection::BoundProp<RBX::TextureId, 1>* self,
+    int unusedEdx,
+    const char* name,
+    const char* category,
+    int member,
+    int changedFunction,
+    int changedAdjustment,
+    int flags)
+{
+    union {
+        int value;
+        RBX::TextureId RBX::ShirtGraphic::*pointer;
+    } memberPointer;
+    union {
+        struct {
+            int function;
+            int adjustment;
+        } value;
+        void (RBX::ShirtGraphic::*pointer)(
+            const RBX::Reflection::PropertyDescriptor&);
+    } changedPointer;
+
+    memberPointer.value = member;
+    changedPointer.value.function = changedFunction;
+    changedPointer.value.adjustment = changedAdjustment;
+
+    return new (self) RBX::Reflection::BoundProp<RBX::TextureId, 1>(
+        name, category, memberPointer.pointer, changedPointer.pointer,
+        static_cast<RBX::Reflection::PropertyDescriptor::Functionality>(flags));
+}
+```

@@ -1,0 +1,42 @@
+[
+  {
+    "exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+    "target": "explorer",
+    "input_mode": "message",
+    "delivered": 12,
+    "faults": [],
+    "wheel_messages": [],
+    "limitation": "Simulated WM_MOUSEWHEEL; DirectInput and camera motion are not verified.",
+    "status": "ok"
+  },
+  {
+    "exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+    "target": "explorer",
+    "input_mode": "message",
+    "delivered": 12,
+    "faults": [],
+    "wheel_messages": [],
+    "limitation": "Simulated WM_MOUSEWHEEL; DirectInput and camera motion are not verified.",
+    "status": "ok"
+  },
+  {
+    "exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+    "target": "viewport",
+    "input_mode": "message",
+    "delivered": 12,
+    "faults": [],
+    "wheel_messages": [],
+    "limitation": "Simulated WM_MOUSEWHEEL; DirectInput and camera motion are not verified.",
+    "status": "ok"
+  },
+  {
+    "exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+    "target": "viewport",
+    "input_mode": "message",
+    "delivered": 12,
+    "faults": [],
+    "wheel_messages": [],
+    "limitation": "Simulated WM_MOUSEWHEEL; DirectInput and camera motion are not verified.",
+    "status": "ok"
+  }
+]

@@ -1,0 +1,1049 @@
+
+============================== 21:11:39 api:claude-sonnet-5-5
+
+============================== 21:11:42 api:claude-sonnet-5-5
+
+============================== 21:11:45 api:claude-sonnet-5-5
+
+============================== 21:25:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths and member names below are guesses; no headers were shown.
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "G3D/format.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/Instance.h"
+#include "util/StandardOut.h"
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: the global at 0x00973d34 is the "Parent" property descriptor of Instance.
+extern Reflection::PropertyDescriptor g_00973d34;
+
+// INFERRED: the disassembly pushes (sret, L, 3) and pops 0xc, so this is a plain cdecl
+// function returning shared_ptr<Instance> by value, not a __thiscall helper.
+extern "C" boost::shared_ptr<RBX::Instance> fn_0061aac0(lua_State* L, int index);
+
+// INFERRED: Instance::setParent(shared_ptr<Instance>), the shared_ptr copy is passed by value on the stack.
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+
+namespace RBX {
+namespace Lua {
+
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, false>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    checkWriteAccess(instance);
+
+    const Name& sname = Name::lookup(name);
+
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter =
+        object->getDescriptor().findPropertyDescriptor(sname);
+
+    if (iter == object->getDescriptor().propertyEnd())
+    {
+        throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                             object->getDescriptor().name.c_str()));
+    }
+
+    if ((*iter).getDescriptor() == &g_00973d34)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                                 object->getDescriptor().name.c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent = fn_0061aac0(L, 3);
+
+        if (inst->getParent() != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                StandardOut::singleton()->print(MESSAGE_WARNING,
+                                                "%s should not be a child of %s",
+                                                inst->getFullName().c_str(),
+                                                newParent->getFullName().c_str());
+            }
+            fn_004ab530(inst, 0, newParent);
+        }
+    }
+    else
+    {
+        assignLuaValue(*iter, L, 3);
+    }
+}
+
+}
+}
+```
+============================== 21:26:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths and member names below are guesses; the previous attempt showed
+// that "v8datamodel/Instance.h" does not exist, so the RBX source-tree path v8tree/ is used.
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "G3D/format.h"
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: the global at 0x00973d34 is the "Parent" property descriptor of Instance.
+extern RBX::Reflection::PropertyDescriptor g_00973d34;
+
+// INFERRED: the disassembly pushes (sret, L, 3) and pops 0xc, so this is a plain cdecl
+// function returning shared_ptr<Instance> by value, not a __thiscall helper.
+extern "C" boost::shared_ptr<RBX::Instance> fn_0061aac0(lua_State* L, int index);
+
+// INFERRED: Instance::setParent(shared_ptr<Instance>), the shared_ptr copy is passed by value on the stack.
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+
+namespace RBX {
+namespace Lua {
+
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    checkWriteAccess(instance);
+
+    const Name& sname = Name::lookup(name);
+
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter =
+        object->getDescriptor().findPropertyDescriptor(sname);
+
+    if (iter == object->getDescriptor().propertyEnd())
+    {
+        throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                             object->getDescriptor().name.c_str()));
+    }
+
+    if ((*iter).getDescriptor() == &g_00973d34)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                                 object->getDescriptor().name.c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent = fn_0061aac0(L, 3);
+
+        if (inst->getParent() != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                StandardOut::singleton()->print(MESSAGE_WARNING,
+                                                "%s should not be a child of %s",
+                                                newParent->getFullName().c_str(),
+                                                inst->getFullName().c_str());
+            }
+            fn_004ab530(inst, 0, newParent);
+        }
+    }
+    else
+    {
+        assignLuaValue(*iter, L, 3);
+    }
+}
+
+}
+}
+```
+============================== 21:27:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths and member names below are guesses; the previous attempt showed
+// that "v8datamodel/Instance.h" does not exist, so the RBX source-tree path v8tree/ is used.
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "G3D/format.h"
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: the address 0x00973d34 is compared against the descriptor of the iterated property
+// (the "Parent" property descriptor of Instance). Declared as an opaque byte so only its address is used.
+extern "C" const char g_00973d34;
+
+// INFERRED: the file-local helpers are not visible through the headers, so they are declared here
+// with the fn_<address> naming convention.
+extern "C" void fn_0061bcd0(RBX::Instance* instance);                                   // checkWriteAccess
+extern "C" void fn_0061b190(RBX::Reflection::Property p, lua_State* L, int index);      // assignLuaValue
+
+// INFERRED: the disassembly pushes (sret, L, 3) and pops 0xc, so this is a plain cdecl
+// function returning shared_ptr<Instance> by value, not a __thiscall helper.
+extern "C" boost::shared_ptr<RBX::Instance> fn_0061aac0(lua_State* L, int index);
+
+// INFERRED: Instance::setParent(shared_ptr<Instance>), the shared_ptr copy is passed by value on the stack.
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+
+namespace RBX {
+namespace Lua {
+
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    fn_0061bcd0(instance);
+
+    const Name& sname = Name::lookup(name);
+
+    // INFERRED: ClassDescriptor derives from MemberDescriptorContainer<PropertyDescriptor> (container at +8)
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>& container =
+        object->getDescriptor();
+
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter =
+        container.findDescriptor(sname);
+
+    if (iter == container.end())
+    {
+        throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                             object->getDescriptor().name.c_str()));
+    }
+
+    Reflection::Property prop = *iter;
+
+    if ((const void*)&prop.getDescriptor() == (const void*)&g_00973d34)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                                 object->getDescriptor().name.c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent = fn_0061aac0(L, 3);
+
+        if (inst->getParent() != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                StandardOut::singleton()->print(MESSAGE_WARNING,
+                                                "%s should not be a child of %s",
+                                                newParent->getFullName().c_str(),
+                                                inst->getFullName().c_str());
+            }
+            fn_004ab530(inst, 0, newParent);
+        }
+    }
+    else
+    {
+        fn_0061b190(*iter, L, 3);
+    }
+}
+
+}
+}
+```
+============================== 21:29:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths and member names below are guesses; none of them could be checked against the headers.
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "G3D/format.h"
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: 0x00973d34 is the descriptor of the Instance "Parent" property. Only its address is used.
+extern "C" const char g_00973d34;
+
+// INFERRED: plain cdecl helper returning shared_ptr<Instance> through a hidden pointer
+// (the disassembly pushes the sret pointer, L and 3, then pops 0xc).
+extern "C" boost::shared_ptr<RBX::Instance> fn_0061aac0(lua_State* L, int index);
+
+// INFERRED: Instance::setParent(shared_ptr<Instance>), the shared_ptr is passed by value on the stack.
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+
+namespace RBX {
+namespace Lua {
+
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    checkWriteAccess(instance);
+
+    const Name& sname = Name::lookup(name);
+
+    // INFERRED: ClassDescriptor derives from MemberDescriptorContainer<PropertyDescriptor> (base subobject at +8).
+    const Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>& container =
+        object->getDescriptor();
+
+    // INFERRED: findDescriptor returns the underlying vector const_iterator;
+    // the container's end is reached through descriptors_end().
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter(
+        object.get(), container.findDescriptor(sname));
+
+    if (iter.iter == container.descriptors_end())
+    {
+        throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                             object->getDescriptor().name.c_str()));
+    }
+
+    if (*(const void* const*)&*iter == (const void*)&g_00973d34)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(G3D::format("%s is not a valid member of %s", name,
+                                                 object->getDescriptor().name.c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent = fn_0061aac0(L, 3);
+
+        if (inst->getParent() != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                StandardOut::singleton()->print(MESSAGE_WARNING,
+                                                "%s should not be a child of %s",
+                                                newParent->getFullName().c_str(),
+                                                inst->getFullName().c_str());
+            }
+            fn_004ab530(inst, 0, newPar
+============================== 21:30:04 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "util/Name.h"
+#include "reflection/reflection.h"
+#include "G3D/format.h"
+#include <stdexcept>
+#include <string>
+
+using namespace RBX;
+using namespace RBX::Reflection;
+
+// INFERRED: reads an Instance (or nil) from the Lua stack. The code pops its own
+// three arguments (add esp,0xc), so it is a plain cdecl helper returning
+// shared_ptr<Instance> through a hidden result pointer.
+extern "C" boost::shared_ptr<Instance> fn_0061aac0(lua_State* L, int index);
+
+// INFERRED: Instance::setParent(shared_ptr<Instance>) — thiscall, shared_ptr passed by value (8 bytes).
+extern "C" int __fastcall fn_004ab530(Instance* self, int unusedEdx, boost::shared_ptr<Instance> newParent);
+
+// checkWriteAccess (0x0061bcd0) and assignLuaValue (0x0061b190) come from the LuaBridge2008 headers.
+
+namespace RBX { namespace Lua {
+
+template<>
+void Bridge<boost::shared_ptr<DescribedBase>, 0>::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
+{
+	if (!object)
+		throw std::runtime_error("The object has been deleted");
+
+	checkWriteAccess(dynamic_cast<Instance*>(object.get()));
+
+	const Name& propName = Name::lookup(name);
+
+	// INFERRED: descriptor at object+8, property container at descriptor+8
+	MemberDescriptorContainer<PropertyDescriptor>::Iterator iter =
+		object->getDescriptor().properties.findDescriptor(propName);
+
+	if (iter == object->getDescriptor().properties.end())
+		throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, object->getDescriptor().name.c_str()));
+
+	// INFERRED: 0x973d34 is Instance::propParent
+	if ((*iter).getDescriptor() == &Instance::propParent)
+	{
+		Instance* instance = dynamic_cast<Instance*>(object.get());
+		if (!instance)
+			throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, object->getDescriptor().name.c_str()));
+
+		boost::shared_ptr<Instance> newParent = fn_0061aac0(L, 3);
+
+		if (instance->getParent() != newParent.get())
+		{
+			if (!instance->canSetParent(newParent.get()))
+			{
+				StandardOut::singleton()->print(MESSAGE_ERROR, "%s should not be a child of %s",
+					instance->getFullName().c_str(),
+					newParent->getFullName().c_str());
+			}
+			fn_004ab530(instance, 0, newParent);
+		}
+	}
+	else
+	{
+		assignLuaValue(*iter, L, 3);
+	}
+}
+
+} }
+```
+============================== 22:00:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "util/Name.h"
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include <G3D/format.h>
+
+// INFERRED: 0x61aac0 is really a cdecl helper (3 stack args, caller pops 0xc) that
+// converts the Lua value at an index into a shared_ptr<Instance>.
+extern "C" void fn_0061aac0(boost::shared_ptr<RBX::Instance>* out, lua_State* L, int index);
+// INFERRED: Instance::setParent(shared_ptr<Instance>) taking the shared_ptr by value (2 stack words).
+extern "C" int __fastcall fn_004ab530(RBX::Instance* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+
+namespace RBX {
+namespace Lua {
+
+// INFERRED: member/field names (getDescriptor, properties, findDescriptor, propParent, Property)
+// are guesses; offsets and call order follow the disassembly.
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    checkWriteAccess(instance);
+
+    const Name& propName = Name::lookup(name);
+
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>& props =
+        object->getDescriptor().properties;
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator it =
+        props.findDescriptor(propName);
+
+    if (it == object->getDescriptor().properties.end())
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name.c_str()));
+    }
+
+    if ((*it).getDescriptor() != &Instance::propParent)
+    {
+        assignLuaValue(*it, L, 3);
+        return;
+    }
+
+    Instance* self = dynamic_cast<Instance*>(object.get());
+    if (!self)
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name.c_str()));
+    }
+
+    boost::shared_ptr<Instance> newParent;
+    fn_0061aac0(&newParent, L, 3);
+
+    if (self->getParent() != newParent.get())
+    {
+        if (!self->canSetParent(newParent.get()))
+        {
+            std::string parentName = newParent->getFullName();
+            std::string selfName = self->getFullName();
+            boost::shared_ptr<StandardOut> out = StandardOut::singleton();
+            out->print(MESSAGE_ERROR, "%s should not be a child of %s",
+                       selfName.c_str(), parentName.c_str());
+        }
+        fn_004ab530(self, 0, newParent);
+    }
+}
+
+} // namespace Lua
+} // namespace RBX
+```
+============================== 22:01:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "util/Name.h"
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include <G3D/format.h>
+
+// INFERRED: 0x61aac0 is really a cdecl helper (3 stack args, caller pops 0xc) that
+// converts the Lua value at an index into a shared_ptr<Instance>.
+extern "C" void fn_0061aac0(boost::shared_ptr<RBX::Instance>* out, lua_State* L, int index);
+// INFERRED: Instance::setParent(shared_ptr<Instance>) taking the shared_ptr by value (2 stack words).
+extern "C" int __fastcall fn_004ab530(RBX::Instance* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+// INFERRED: the two static helpers in LuaBridge2008Instance.cpp are not visible through the headers,
+// so they are reached through the fixed fn_ naming convention.
+extern "C" void fn_0061bcd0(RBX::Instance* instance);
+extern "C" void fn_0061b190(RBX::Reflection::Property p, lua_State* L, int index);
+
+namespace RBX {
+namespace Lua {
+
+// INFERRED: member/field names are guesses; offsets and call order follow the disassembly.
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    fn_0061bcd0(instance);
+
+    const Name& propName = Name::lookup(name);
+
+    // INFERRED: ClassDescriptor derives from the property container (container sits at descriptor+8).
+    typedef Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor> Container;
+    Container& props = static_cast<Container&>(
+        const_cast<Reflection::ClassDescriptor&>(object->getDescriptor()));
+
+    Container::Iterator it(&props, props.findDescriptor(propName));
+
+    if (it == props.end())
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name.c_str()));
+    }
+
+    Reflection::Property prop = *it;
+    // INFERRED: first word of Property is the descriptor pointer; compare to Instance::propParent.
+    if (*reinterpret_cast<const void* const*>(&prop) != (const void*)&Instance::propParent)
+    {
+        fn_0061b190(*it, L, 3);
+        return;
+    }
+
+    Instance* self = dynamic_cast<Instance*>(object.get());
+    if (!self)
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name.c_str()));
+    }
+
+    boost::shared_ptr<Instance> newParent;
+    fn_0061aac0(&newParent, L, 3);
+
+    if (self->getParent() != newParent.get())
+    {
+        if (!self->canSetParent(newParent.get()))
+        {
+            std::string parentName = newParent->getFullName();
+            std::string selfName = self->getFullName();
+            boost::shared_ptr<StandardOut> out = StandardOut::singleton();
+            out->print(MESSAGE_ERROR, "%s should not be a child of %s",
+                       selfName.c_str(), parentName.c_str());
+        }
+        fn_004ab530(self, 0, newParent);
+    }
+}
+
+} // namespace Lua
+} // namespace RBX
+```
+============================== 22:02:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "v8tree/Instance.h"
+#include "util/StandardOut.h"
+#include "util/Name.h"
+#include <stdexcept>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include <G3D/format.h>
+
+// INFERRED: 0x61aac0 is really a cdecl helper (3 stack args, caller pops 0xc) that
+// converts the Lua value at an index into a shared_ptr<Instance>.
+extern "C" void fn_0061aac0(boost::shared_ptr<RBX::Instance>* out, lua_State* L, int index);
+// INFERRED: Instance::setParent(shared_ptr<Instance>) taking the shared_ptr by value (2 stack words).
+extern "C" int __fastcall fn_004ab530(RBX::Instance* self, int unusedEdx, boost::shared_ptr<RBX::Instance> newParent);
+// INFERRED: the two static helpers in LuaBridge2008Instance.cpp are not visible through the headers,
+// so they are reached through the fixed fn_ naming convention.
+extern "C" void fn_0061bcd0(RBX::Instance* instance);
+extern "C" void f
+============================== 22:03:28 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header set; the reflection, Instance and StandardOut types are expected to come from these.
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "v8tree/Instance.h"
+#include "reflection/reflection.h"
+#include "util/StandardOut.h"
+#include "G3D/format.h"
+#include <stdexcept>
+#include <string>
+
+namespace RBX { namespace Lua {
+	// defined in LuaBridge2008Instance.cpp
+	void checkWriteAccess(RBX::Instance* instance);
+	void assignLuaValue(RBX::Reflection::Property p, lua_State* L, int index);
+} }
+
+// INFERRED: returns shared_ptr<Instance> by value (hidden result pointer); caller pops 3 args (cdecl).
+extern "C" void fn_0061aac0(boost::shared_ptr<RBX::Instance>* result, lua_State* L, int index);
+// INFERRED: Instance::setParent(shared_ptr<Instance>) (thiscall, shared_ptr passed by value).
+extern "C" int __fastcall fn_004ab530(RBX::Instance* self, int unusedEdx, boost::shared_ptr<RBX::Instance> parent);
+
+namespace RBX { namespace Lua {
+
+template<>
+void Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, 0>::on_newindex(
+	boost::shared_ptr<RBX::Reflection::DescribedBase>& object, const char* name, lua_State* L)
+{
+	if (!object)
+		throw std::runtime_error("The object has been deleted");
+
+	checkWriteAccess(dynamic_cast<RBX::Instance*>(object.get()));
+
+	const RBX::Name& propName = RBX::Name::lookup(name);
+
+	// INFERRED: descriptor at +8 of DescribedBase, property container at +8 of the descriptor
+	RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator iter =
+		object->getDescriptor()->properties.findDescriptor(propName);
+
+	if (iter == object->getDescriptor()->properties.end())
+		throw std::runtime_error(G3D::format("%s is not a valid member of %s",
+			name, object->getDescriptor()->name.c_str()));
+
+	if ((*iter).getDescriptor() == &RBX::Instance::propParent)
+	{
+		RBX::Instance* instance = dynamic_cast<RBX::Instance*>(object.get());
+		if (!instance)
+			throw std::runtime_error(G3D::format("%s is not a valid member of %s",
+				name, object->getDescriptor()->name.c_str()));
+
+		boost::shared_ptr<RBX::Instance> parent;
+		fn_0061aac0(&parent, L, 3);
+
+		if (instance->getParent() != parent.get())
+		{
+			if (!instance->canSetParent(parent.get()))
+			{
+				RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING,
+					"%s should not be a child of %s",
+					instance->getFullName().c_str(),
+					parent->getFullName().c_str());
+			}
+			fn_004ab530(instance, 0, parent);
+		}
+	}
+	else
+	{
+		assignLuaValue(*iter, L, 3);
+	}
+}
+
+} }
+```
+============================== 22:18:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+#include <stdexcept>
+#include <boost/shared_ptr.hpp>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "v8datamodel/Instance.h"
+
+// INFERRED: unknown callees, fixed naming convention
+extern "C" int __fastcall fn_0061aac0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, int a1, int a2);
+
+namespace RBX {
+namespace Lua {
+
+// INFERRED: the Bridge template/specialisation is declared in the bridge headers.
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object,
+    const char* name,
+    lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    checkWriteAccess(instance);
+
+    const Name& propName = Name::lookup(name);
+
+    // INFERRED: iterator over the property descriptors of the object's class
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter =
+        object->getDescriptor().findDescriptor(propName);
+
+    if (iter == object->getDescriptor().end())
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name->c_str()));
+    }
+
+    // INFERRED: 0x973d34 is the Instance "Parent" property descriptor
+    if ((*iter).descriptor == &Instance::propParent)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(
+                G3D::format("%s is not a valid member of %s", name,
+                            object->getDescriptor().name->c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent;
+        fn_0061aac0(0, 0, (int)&newParent, (int)L, 3);
+
+        if (inst->parent != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                boost::shared_ptr<StandardOut> out = StandardOut::singleton();
+                out->print(MESSAGE_ERROR, "%s should not be a child of %s",
+                           inst->getFullName().c_str(),
+                           newParent->getFullName().c_str());
+            }
+            // INFERRED: Instance::setParent(shared_ptr<Instance>) takes the pointer by value
+            char buf[sizeof(boost::shared_ptr<Instance>)];
+            new (buf) boost::shared_ptr<Instance>(newParent);
+            int* w = (int*)buf;
+            fn_004ab530(inst, 0, w[0], w[1]);
+        }
+    }
+    else
+    {
+        assignLuaValue(*iter, L, 3);
+    }
+}
+
+}
+}
+```
+============================== 22:19:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+#include <stdexcept>
+#include <boost/shared_ptr.hpp>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: unknown callees, fixed naming convention
+extern "C" int __fastcall fn_0061aac0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, int a1, int a2);
+
+namespace RBX {
+namespace Lua {
+
+// INFERRED: the Bridge template/specialisation is declared in the bridge headers.
+// INFERRED: Instance is made available through the bridge headers (v8datamodel/Instance.h does not exist).
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object,
+    const char* name,
+    lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    checkWriteAccess(instance);
+
+    const Name& propName = Name::lookup(name);
+
+    // INFERRED: iterator over the property descriptors of the object's class
+    Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator iter =
+        object->getDescriptor().findDescriptor(propName);
+
+    if (iter == object->getDescriptor().end())
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name->c_str()));
+    }
+
+    // INFERRED: 0x973d34 is the Instance "Parent" property descriptor
+    if ((*iter).descriptor == &Instance::propParent)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(
+                G3D::format("%s is not a valid member of %s", name,
+                            object->getDescriptor().name->c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent;
+        fn_0061aac0(0, 0, (int)&newParent, (int)L, 3);
+
+        if (inst->parent != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                boost::shared_ptr<StandardOut> out = StandardOut::singleton();
+                out->print(MESSAGE_ERROR, "%s should not be a child of %s",
+                           inst->getFullName().c_str(),
+                           newParent->getFullName().c_str());
+            }
+            // INFERRED: Instance::setParent(shared_ptr<Instance>) takes the pointer by value
+            char buf[sizeof(boost::shared_ptr<Instance>)];
+            new (buf) boost::shared_ptr<Instance>(newParent);
+            int* w = (int*)buf;
+            fn_004ab530(inst, 0, w[0], w[1]);
+        }
+    }
+    else
+    {
+        assignLuaValue(*iter, L, 3);
+    }
+}
+
+}
+}
+```
+============================== 22:19:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+#include <stdexcept>
+#include <boost/shared_ptr.hpp>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: unknown callees, fixed naming convention
+extern "C" int __fastcall fn_0061aac0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, int a1, int a2);
+
+// INFERRED: the static helpers of LuaBridge2008Instance.cpp are not visible through the headers, so they are declared by address.
+namespace RBX { class Instance; }
+extern "C" void fn_0061bcd0(RBX::Instance* instance);
+extern "C" void fn_0061b190(RBX::Reflection::Property p, lua_State* L, int index);
+
+namespace RBX {
+namespace Lua {
+
+// INFERRED: reads the protected ConstProperty::descriptor member
+struct PropAccess : public Reflection::ConstProperty
+{
+    static const void* get(const Reflection::ConstProperty& p)
+    {
+        return p.*(&PropAccess::descriptor);
+    }
+};
+
+// INFERRED: the Bridge template/specialisation is declared in the bridge headers.
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object,
+    const char* name,
+    lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    fn_0061bcd0(instance);
+
+    const Name& propName = Name::lookup(name);
+
+    // INFERRED: iterator over the property descriptors of the object's class
+    typedef Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor> PropContainer;
+    PropContainer& props = static_cast<PropContainer&>(
+        const_cast<Reflection::ClassDescriptor&>(object->getDescriptor()));
+
+    PropContainer::Iterator iter = props.PropContainer::findDescriptor(propName);
+
+    if (iter == props.PropContainer::end())
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name.c_str()));
+    }
+
+    // INFERRED: 0x973d34 is the Instance "Parent" property descriptor
+    if (PropAccess::get(*iter) == (const void*)&Instance::propParent)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(
+                G3D::format("%s is not a valid member of %s", name,
+                            object->getDescriptor().name.c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent;
+        fn_0061aac0(0, 0, (int)&newParent, (int)L, 3);
+
+        if (inst->parent != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                boost::shared_ptr<StandardOut> out = StandardOut::singleton();
+                out->print(MESSAGE_ERROR, "%s should not be a child of %s",
+                           inst->getFullName().c_str(),
+                           newParent->getFullName().c_str());
+            }
+            // INFERRED: Instance::setParent(shared_ptr<Instance>) takes the pointer by value
+            char buf[sizeof(boost::shared_ptr<Instance>)];
+            new (buf) boost::shared_ptr<Instance>(newParent);
+            int* w = (int*)buf;
+            fn_004ab530(inst, 0, w[0], w[1]);
+        }
+    }
+    else
+    {
+        fn_0061b190(*iter, L, 3);
+    }
+}
+
+}
+}
+```
+============================== 22:20:37 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+#include <stdexcept>
+#include <boost/shared_ptr.hpp>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+
+// INFERRED: unknown callees, fixed naming convention
+extern "C" int __fastcall fn_0061aac0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ab530(void* self, int unusedEdx, int a1, int a2);
+
+// INFERRED: the static helpers of LuaBridge2008Instance.cpp are not visible through the headers, so they are declared by address.
+namespace RBX { class Instance; }
+extern "C" void fn_0061bcd0(RBX::Instance* instance);
+extern "C" void fn_0061b190(RBX::Reflection::Property p, lua_State* L, int index);
+
+namespace RBX {
+namespace Lua {
+
+// INFERRED: reads the protected ConstProperty::descriptor member
+struct PropAccess : public Reflection::ConstProperty
+{
+    static const void* get(const Reflection::ConstProperty& p)
+    {
+        return p.*(&PropAccess::descriptor);
+    }
+};
+
+// INFERRED: the Bridge template/specialisation is declared in the bridge headers.
+template<>
+void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
+    boost::shared_ptr<Reflection::DescribedBase>& object,
+    const char* name,
+    lua_State* L)
+{
+    if (!object)
+        throw std::runtime_error("The object has been deleted");
+
+    Instance* instance = dynamic_cast<Instance*>(object.get());
+    fn_0061bcd0(instance);
+
+    // INFERRED: DescribedBase::findProperty / properties_end inline into
+    // findDescriptor + Iterator(this, it) and a vector end() comparison
+    Reflection::DescribedBase::PropertyIterator iter = object->findProperty(Name::lookup(name));
+
+    if (iter == object->properties_end())
+    {
+        throw std::runtime_error(
+            G3D::format("%s is not a valid member of %s", name,
+                        object->getDescriptor().name.c_str()));
+    }
+
+    // INFERRED: 0x973d34 is the Instance "Parent" property descriptor
+    if (PropAccess::get(*iter) == (const void*)&Instance::propParent)
+    {
+        Instance* inst = dynamic_cast<Instance*>(object.get());
+        if (!inst)
+        {
+            throw std::runtime_error(
+                G3D::format("%s is not a valid member of %s", name,
+                            object->getDescriptor().name.c_str()));
+        }
+
+        boost::shared_ptr<Instance> newParent;
+        fn_0061aac0(0, 0, (int)&newParent, (int)L, 3);
+
+        if (inst->parent != newParent.get())
+        {
+            if (!inst->canSetParent(newParent.get()))
+            {
+                boost::shared_ptr<StandardOut> out = StandardOut::singleton();
+                out->print(MESSAGE_ERROR, "%s should not be a child of %s",
+                           inst->getFullName().c_str(),
+                           newParent->getFullName().c_str());
+            }
+            // INFERRED: Instance::setParent(shared_ptr<Instance>) takes the pointer by value
+            char buf[sizeof(boost::shared_ptr<Instance>)];
+            new (buf) boost::shared_ptr<Instance>(newParent);
+            int* w = (int*)buf;
+            fn_004ab530(inst, 0, w[0], w[1]);
+        }
+    }
+    else
+    {
+        fn_0061b190(*iter, L, 3);
+    }
+}
+
+}
+}
+```

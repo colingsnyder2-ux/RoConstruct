@@ -1,0 +1,14 @@
+#define NOMINMAX
+#include <winsock2.h>
+#include <map>
+#include <vector>
+#include <list>
+#include <set>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "v8tree/Instance.h"
+namespace RBX { namespace Reflection {} using namespace Reflection; }
+namespace RBX {
+
+}
+template class boost::_bi::list3<boost::_bi::value<ValueItem<GridItemBase,float> *>,boost::_bi::bind_t<RBX::Instance *,boost::_mfi::cmf0<RBX::Instance *,boost::shared_ptr<RBX::Instance> >,boost::_bi::list1<boost::arg<1> > >,boost::_bi::value<float> >;

@@ -1,0 +1,88 @@
+image base 00400000 (delta +0)
+SKIPAV: invalid CRT parameters return EINVAL instead of ending the process ['0x72f3ccc9', '0x72f3cc9e']
+armed 39058 stub breakpoints
+STUB ?getLogFileName@MainLogManager@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 00646d1d ?getLog@LogManager@@QAEPAVLog@RBX@@XZ+6d
+STUB ?getCPUSpeed@Render@RBX@@YAHXZ <- 004aa2ad ??0SpecData@Render@RBX@@QAE@XZ+4d
+STUB ?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004aa360 ??0SpecData@Render@RBX@@QAE@XZ+100
+STUB ?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004aa38f ??0SpecData@Render@RBX@@QAE@XZ+12f
+STUB ?Create@CImage@ATL@@QAEHHHHK@Z <- 004247b4 ?loadIcon@@YA_NPAVCXTPImageManager@@IPBDW4XTPImageState@@@Z+104
+STUB func_006dba00 <- 6d02beb3 $R00017A+6a9a6bb3
+POSTCMD to ['0x550d1e']
+STUB ?OnWindowPosChanging@CRobloxWnd@@QAEXPAUtagWINDOWPOS@@@Z <- 6d02be77 $R00017A+6a9a6b77
+STUB ?getRenderSystemData@Renderable@Ogre@@UBEPAVRenderSystemData@12@XZ <- 100dcae5 $R00017A+da577e5
+first-chance AV (left to the app) at ffffffff $R00017A+fd97acff
+exception c0000005 at ffffffff $R00017A+fd97acff (tid 37408, main 37408)
+crash after 9.62s
+fault rva 8000ffff
+fault module  access 4294967295 addr 00000000
+eax 00000000 ecx 0a840e60 edx 0097b1bc esp 001af360 ebp 001af3cc ebx 00000000 esi 0a840f3c edi 0574e5d8
+  [ecx] 0099a6d4 0099a6d4 ??_7AdornRbxGfx@RBX@@6B@+0 056d70e0 056d70e0 $R00017A+3051de0 baadf00d baadf00d $R00017A+b8459d0d baadf000 baadf000 $R00017A+b8459d00
+  [edx] 00687c20 00687c20 ??_ESceneNode@Ogre@@UAEPAXI@Z+0 00928354 00928354 ?getMaterial@Node@Ogre@@UBEABVMaterialPtr@2@XZ+0 0068af40 0068af40 __imp_@fn_0069fcf0@4+0 00928810 00928810 ?getRenderOperation@Node@Ogre@@UAEXAAVRenderOperation@2@@Z+0
+  [esi] 0a840c68 0a840c68 $R00017A+81bb968 baadf00d baadf00d $R00017A+b8459d0d baadf00d baadf00d $R00017A+b8459d0d 00000000 00000000 __except_list+0
+  [edi] 10292bfc 10292bfc $R00017A+dc0d8fc 0574e818 0574e818 $R00017A+30c9518 baadf00d baadf00d $R00017A+b8459d0d baadf00d baadf00d $R00017A+b8459d0d
+seh chain (teb32 2cc000):
+   rec 0a840e60 next 0099a6d4 handler 056d70e0 $R00017A+3051de0
+   rec 0099a6d4 next 005c7f40 handler 00584060 ?createTextureProxy@AdornRbxGfx@RBX@@UAE?AV?$ReferenceCountedPointer@VTextureProxyBase@RBX+0
+   rec 005c7f40 next e8f18b56 handler fffbf498 $R00017A+fd93a198
+   rec e8f18b56 next 00000000 handler 00000000 __except_list+0
+  stack 008e53cb __ehhandler$??0AdornRbxGfx@RBX@@QAE@PAVAdornContextView@1@@Z+0
+  stack 00444da6 func_0045b3a0+b6
+  stack 008d4386 __ehhandler$?sub_45b3a0@CRobloxWnd@@QAEXXZ+0
+  stack 00448dd9 ?setDataModel@CRobloxWnd@@QAEXPAX@Z+2d9
+  stack 008cfcd8 __ehhandler$?f@S@@QAEXKPAP6AXUFunction@@PAXUShared@@@ZPBQAU2@K@Z+0
+  stack 008d47fc __ehhandler$?setDocument@CRobloxWnd@@QAEXPAVNativeDocument@RBX@@@Z+0
+  stack 005c71a6 ?OnInitialUpdate@CRobloxView@@UAEXXZ+66
+  stack 008e88f7 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+  stack 00700ea2 func_004dcaa0+82
+  stack 004382f0 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 008d2d50 __ehhandler$?run@Manager@@QAEXXZ+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00800e0e ?toObjectSpace@CoordinateFrame@G3D@@QBE?AVRay@2@ABV32@@Z+be
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00714b9b ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+11b
+  stack 00753008 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00800e0e ?toObjectSpace@CoordinateFrame@G3D@@QBE?AVRay@2@ABV32@@Z+be
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00800e0e ?toObjectSpace@CoordinateFrame@G3D@@QBE?AVRay@2@ABV32@@Z+be
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 0075422e ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 008f7cb8 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00754150 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00550d1e ?str_find_aux@@YAHPAUlua_State@@H@Z+14e
+  stack 00439c95 ?Run@CRobloxApp@@UAEHXZ+35
+  stack 008d1618 __ehhandler$?process@ClientProxy@@QAEXAAUReader@@@Z+0
+  stack 008c7d37 ___tmainCRTStartup+140
+  stack 008c7eb7 _WinMainCRTStartup+0
+  stack 008c7eb7 _WinMainCRTStartup+0
+  stack 008c880f __except_handler4+0
+  stack 008c7eb7 _WinMainCRTStartup+0
+  stack 0057005c ??0zlib_error@iostreams@boost@@QAE@H@Z+1c
+  stack 004e0049 ?doIt@DeleteBase@RBX@@UAEXPAVIDataState@2@@Z+109
+  stack 004f0044 ??0scoped_connection@signals@boost@@QAE@ABVconnection@12@@Z+14
+  stack 00530057 ?render2d@LocalBackpackItem@RBX@@EAEXPAVAdorn@2@@Z+87
+  stack 0057005c ??0zlib_error@iostreams@boost@@QAE@H@Z+1c
+  stack 006e0069 ??$find@VGeometryService@RBX@@@ServiceProvider@RBX@@QBEPAVGeometryService@1@XZ+79
+  stack 00780053 ?OnConstraintsChanged@CXTPPropertyGridItemEnum@@MAEXXZ+53
+  stack 005c0073 ?presetLighting@RenderScene@RenderNew@RBX@@UAEXV?$ReferenceCountedPointer@VSky@G3D@@@G3D@@+103
+Closed 2 Internet Explorer process(es)

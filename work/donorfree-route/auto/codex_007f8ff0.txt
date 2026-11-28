@@ -1,0 +1,17 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: Imported constructor pointer at 0x00802458.
+typedef void (__thiscall *StringCtor)(void*, const char*);
+extern StringCtor g_00802458;
+extern char g_0097da68[];
+extern const char g_0084d67c[];
+extern "C" void __cdecl fn_00801470();
+
+extern "C" void __cdecl fn_007f8ff0()
+{
+    g_00802458(g_0097da68, g_0084d67c);
+    atexit(fn_00801470);
+}
+```

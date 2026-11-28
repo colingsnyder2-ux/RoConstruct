@@ -1,0 +1,53 @@
+
+============================== 17:47:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+namespace RBX {
+
+// INFERRED: no class header excerpt was provided, so this assumes the constructor is defined
+// inline in the header and that GlobalSettings.h declares sGlobalSettings. The explicit member
+// instantiation emits the constructor body shown in the disassembly: the NonFactoryProduct base
+// constructor, the classDescriptor() call, then the vtable stores.
+template DescribedNonCreatable<GlobalSettings, ServiceProvider, sGlobalSettings>::DescribedNonCreatable();
+
+}
+```
+
+============================== 17:48:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+namespace RBX {
+
+// INFERRED: no class header excerpt was provided, so this assumes the constructor is defined
+// inline in the header and that GlobalSettings.h declares sGlobalSettings. The explicit member
+// instantiation emits the constructor body shown in the disassembly: the NonFactoryProduct base
+// constructor, the classDescriptor() call, then the vtable stores.
+template DescribedNonCreatable<GlobalSettings, ServiceProvider, &sGlobalSettings>::DescribedNonCreatable();
+
+}
+```
+
+============================== 17:48:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+namespace RBX {
+
+// INFERRED: GlobalSettings.h appears to declare sGlobalSettings as a char array, which gives the
+// wrong template argument type. The mangled name needs `const char* const`, so this file avoids
+// that header, forward-declares GlobalSettings, and declares the pointer itself.
+// INFERRED: the DescribedNonCreatable template is assumed to come in through ServiceProvider.h.
+class GlobalSettings;
+extern const char* const sGlobalSettings;
+
+// Explicit instantiation of the constructor: NonFactoryProduct base constructor,
+// classDescriptor() call, then the vtable stores.
+template DescribedNonCreatable<GlobalSettings, ServiceProvider, &sGlobalSettings>::DescribedNonCreatable();
+
+}
+```

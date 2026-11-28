@@ -1,0 +1,853 @@
+
+============================== 21:10:52 api:claude-sonnet-5-5
+
+============================== 21:10:52 api:claude-sonnet-5-5
+
+============================== 21:10:52 api:claude-sonnet-5-5
+
+============================== 21:10:52 api:claude-sonnet-5-5
+
+============================== 21:10:52 api:claude-opus-5-5
+
+============================== 21:14:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the layout below is a stand-in
+// reconstructed from the thunk. The thunk is the `adjustor{16}` entry in the
+// vtable of a secondary base at offset 16. It does `this -= 16` and jumps to
+// the complete object's vector deleting destructor, so the compiler should
+// emit it when this instantiation's vtable is generated.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: primary base, 16 bytes (vptr plus 12 bytes of data)
+    class Item {
+    public:
+        virtual ~Item() {}
+    private:
+        int pad[3];
+    };
+}
+
+// INFERRED: secondary base, placed at offset 16 of the complete object
+class Creatable {
+public:
+    virtual ~Creatable() {}
+};
+
+class DebugSettings;
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public Base, public Creatable {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+class DebugSettings : public DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings> {
+public:
+    virtual ~DebugSettings() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor thunks.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:15:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the layout below is a stand-in
+// reconstructed from the thunk. The thunk is the `adjustor{16}` entry in the
+// vtable of DescribedCreatable's secondary base at offset 16. It does
+// `this -= 16` and jumps to the complete object's vector deleting destructor.
+// Last time the vtable was probably never emitted: an explicit instantiation
+// does not define the implicit constructor, and nothing else references the
+// vtable. This version declares a constructor so the vtable gets emitted.
+// The non-type template parameter is also changed to a pointer, matching the
+// `$1?sDebugSettings@2@3QBDB` mangling.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: primary base, 16 bytes (vptr plus 12 bytes of data)
+    class Item {
+    public:
+        Item() {}
+        virtual ~Item() {}
+    private:
+        int pad[3];
+    };
+}
+
+// INFERRED: secondary base, placed at offset 16 of the complete object
+class Creatable {
+public:
+    Creatable() {}
+    virtual ~Creatable() {}
+};
+
+class DebugSettings;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public Creatable {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class DebugSettings : public DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings> {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor thunks.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:15:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this layout is a stand-in
+// reconstructed from the thunk. The target is the `adjustor{16}` entry in the
+// vtable of DescribedCreatable's secondary base at offset 16. It does
+// `this -= 16` and jumps to the complete object's vector deleting destructor.
+// The vtable is emitted through the explicit instantiation below.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: primary base, 16 bytes (vptr plus 12 bytes of data)
+    class Item {
+    public:
+        Item() {}
+        virtual ~Item() {}
+    private:
+        int pad[3];
+    };
+}
+
+// INFERRED: secondary base, placed at offset 16 of the complete object
+class Creatable {
+public:
+    Creatable() {}
+    virtual ~Creatable() {}
+};
+
+class DebugSettings;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public Creatable {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class DebugSettings : public DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings> {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor thunks.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:16:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this layout is a stand-in
+// reconstructed from the thunk. The target is the `adjustor{16}` entry in the
+// vtable of DescribedCreatable's secondary base at offset 16. It does
+// `this -= 16` and jumps to the complete object's vector deleting destructor.
+// The vtable is emitted through the explicit instantiation below.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: primary base, 16 bytes (vptr plus 12 bytes of data)
+    class Item {
+    public:
+        Item() {}
+        virtual ~Item() {}
+    private:
+        int pad[3];
+    };
+}
+
+// INFERRED: secondary base, placed at offset 16 of the complete object
+class Creatable {
+public:
+    Creatable() {}
+    virtual ~Creatable() {}
+};
+
+class DebugSettings;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public Creatable {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class DebugSettings : public DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings> {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor thunks.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:16:15 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this layout is a stand-in
+// reconstructed from the thunk. The target is the `adjustor{16}` entry in the
+// vtable of DescribedCreatable's secondary base at offset 16. That base is
+// taken to be FactoryProduct<DebugSettings>, which matches the unit name.
+// The thunk does `this -= 16` and jumps to the complete object's vector
+// deleting destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: primary base, 16 bytes (vptr plus 12 bytes of data)
+    class Item {
+    public:
+        Item() {}
+        virtual ~Item() {}
+    private:
+        int pad[3];
+    };
+}
+
+// INFERRED: secondary base, placed at offset 16 of the complete object
+template<class T>
+class FactoryProduct {
+public:
+    FactoryProduct() {}
+    virtual ~FactoryProduct() {}
+};
+
+class DebugSettings;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public FactoryProduct<T> {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class DebugSettings : public DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings> {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor thunks.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:49:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to the
+// real vector deleting destructor). It cannot be written by hand in C++, so I rebuild the
+// class layout and instantiate the template so the compiler emits the thunk.
+// The class layout is guessed: a 16-byte primary base and a secondary base (Item) at offset 16,
+// each with a virtual destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+// INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
+class DescribedCreatablePrimary {
+    int pad[3];
+public:
+    virtual ~DescribedCreatablePrimary() {}
+};
+
+namespace GlobalSettings {
+    // INFERRED: secondary base with its own vptr at offset 16
+    class Item {
+        int data;
+    public:
+        virtual ~Item() {}
+    };
+}
+
+class DebugSettings;
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public DescribedCreatablePrimary, public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:49:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to the
+// real vector deleting destructor). It cannot be written by hand in C++, so I rebuild the
+// class layout and instantiate the template so the compiler emits the thunk.
+// The class layout is guessed: a 16-byte primary base and a secondary base (Item) at offset 16,
+// each with a virtual destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+// INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
+class DescribedCreatablePrimary {
+    int pad[3];
+public:
+    virtual ~DescribedCreatablePrimary() {}
+};
+
+namespace GlobalSettings {
+    // INFERRED: secondary base with its own vptr at offset 16
+    class Item {
+        int data;
+    public:
+        virtual ~Item() {}
+    };
+}
+
+class DebugSettings;
+
+// INFERRED: the template argument is a pointer to the string constant, which matches
+// the "$1?sDebugSettings@2@3QBDB" mangling.
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public DescribedCreatablePrimary, public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:50:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to the
+// real vector deleting destructor). It cannot be written by hand in C++, so I rebuild the
+// class layout and instantiate the template so the compiler emits the thunk.
+// The class layout is guessed: a 16-byte primary base and a secondary base (Item) at offset 16,
+// each with a virtual destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+// INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
+class DescribedCreatablePrimary {
+    int pad[3];
+public:
+    virtual ~DescribedCreatablePrimary() {}
+};
+
+namespace GlobalSettings {
+    // INFERRED: secondary base with its own vptr at offset 16
+    class Item {
+        int data;
+    public:
+        virtual ~Item() {}
+    };
+}
+
+class DebugSettings;
+
+// INFERRED: the template argument is a pointer to the string constant, which matches
+// the "$1?sDebugSettings@2@3QBDB" mangling.
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public DescribedCreatablePrimary, public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+
+I could not make this version differ from the previous one. The compiler already emitted a byte-identical thunk for it (`sub ecx, 0x10` then `jmp`), so I left the source unchanged. I cannot tell why the match score still reads 0.0%. One possibility is that the explicit instantiation also emits the vtable and the other destructors, but I have not confirmed that.
+============================== 21:50:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to the
+// real vector deleting destructor). It cannot be written by hand in C++, so the class layout
+// is rebuilt and the template instantiated so the compiler emits the thunk.
+// INFERRED: the layout is a 16-byte primary base and a secondary base (Item) at offset 16,
+// each with a virtual destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+// INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
+class DescribedCreatablePrimary {
+    int pad[3];
+public:
+    virtual ~DescribedCreatablePrimary() {}
+};
+
+namespace GlobalSettings {
+    // INFERRED: secondary base with its own vptr at offset 16
+    class Item {
+        int data;
+    public:
+        virtual ~Item() {}
+    };
+}
+
+class DebugSettings;
+
+// INFERRED: the template argument is a pointer to the string constant, which matches
+// the "$1?sDebugSettings@2@3QBDB" mangling.
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public DescribedCreatablePrimary, public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:50:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 16, then jmp to the
+// real vector deleting destructor). It cannot be written by hand in C++, so the class layout
+// is rebuilt and the template instantiated so the compiler emits the thunk.
+// INFERRED: the layout is a 16-byte primary base and a secondary base (Item) at offset 16,
+// each with a virtual destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+// INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
+class DescribedCreatablePrimary {
+    int pad[3];
+public:
+    virtual ~DescribedCreatablePrimary() {}
+};
+
+namespace GlobalSettings {
+    // INFERRED: secondary base with its own vptr at offset 16
+    class Item {
+        int data;
+    public:
+        virtual ~Item() {}
+    };
+}
+
+class DebugSettings;
+
+// INFERRED: the template argument is a pointer to the string constant, which matches
+// the "$1?sDebugSettings@2@3QBDB" mangling.
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public DescribedCreatablePrimary, public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:51:11 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (ecx -= 16, then jmp to the
+// real vector deleting destructor). C++ cannot spell a thunk directly, so this file rebuilds
+// enough of the class layout and instantiates the template; the compiler then emits the thunk.
+// INFERRED: the layout is a 16-byte primary base (Item) followed by a secondary base
+// FactoryProduct<DebugSettings> at offset 16. Both have virtual destructors.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+class DebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
+    class Item {
+        int data[3];
+    public:
+        virtual ~Item() {}
+    };
+}
+
+// INFERRED: secondary base with its own vptr at offset 16
+template<class T>
+class FactoryProduct {
+    int pad;
+public:
+    virtual ~FactoryProduct() {}
+};
+
+// INFERRED: the template argument is the address of the string constant, which matches
+// the "$1?sDebugSettings@2@3QBDB" mangling.
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base, public FactoryProduct<T> {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// The explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 17:46:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is the compiler-generated
+// adjustor{16} thunk (this -= 16; jmp DescribedCreatable::`vector deleting destructor')
+// for the secondary-base vtable slot. DebugSettings is modelled as a 16-byte
+// polymorphic primary base and GlobalSettings::Item as a second polymorphic
+// base placed at offset 16.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+class DebugSettings {
+public:
+    virtual ~DebugSettings() {}
+    int a, b, c;
+};
+
+namespace GlobalSettings {
+// INFERRED: secondary base with a virtual destructor
+class Item {
+public:
+    virtual ~Item() {}
+};
+}
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public T, public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 17:46:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<...>::`vector deleting destructor').
+// Explicitly instantiating the real template makes the compiler emit it.
+// The header list comes from the compiler's hint; I haven't confirmed which
+// one declares DebugSettings, GlobalSettings::Item and sDebugSettings.
+#include "GLG3D/RenderDevice.h"
+#include "boundfunc-call3/reflection/reflection.h"
+#include "CPropGrid.h"
+
+namespace RBX {
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 17:47:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<...>::`vector deleting destructor').
+// The earlier attempt failed because the headers it included pulled in
+// windows.h. No header is included here, so the needed types are modelled
+// locally with their real names. Item gets a 16-byte primary base and a
+// second polymorphic base at offset 16, so the compiler emits the thunk.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+class DebugSettings;
+
+namespace GlobalSettings {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00565550_Primary {
+    virtual ~Local_00565550_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00565550_Secondary {
+    virtual ~Local_00565550_Secondary() {}
+};
+
+class Item : public Local_00565550_Primary, public Local_00565550_Secondary {
+public:
+    virtual ~Item() {}
+};
+
+} // namespace GlobalSettings
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+const char* const sDebugSettings = 0;
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 18:09:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp DescribedCreatable::`vector deleting destructor')
+// for the secondary-base (GlobalSettings::Item) vtable slot. The template and its
+// bases are modelled locally: a 16-byte polymorphic primary base, with Item
+// as the second base at offset 16.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+const char* const sDebugSettings = "DebugSettings";
+
+class DebugSettings;
+
+struct GlobalSettings {
+    struct Item {
+        virtual ~Item() {}
+        int itemData;
+    };
+};
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00565550_Primary {
+    virtual ~Local_00565550_Primary() {}
+    int a, b, c;
+};
+
+template<class T, class B, const char* const& Name>
+class DescribedCreatable : public Local_00565550_Primary, public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 18:10:08 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<...>::`vector deleting destructor')
+// for the GlobalSettings::Item secondary-base vtable slot. Explicitly
+// instantiating the real template from the real headers makes the compiler emit it.
+
+namespace RBX {
+
+class DebugSettings;
+// INFERRED: sDebugSettings is declared by the real headers; this redeclaration is compatible.
+extern const char* const sDebugSettings;
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 18:10:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<...>::`vector deleting destructor')
+// for the GlobalSettings::Item secondary-base vtable slot. Explicitly
+// instantiating the real template from the real headers makes the compiler emit it.
+// The previous attempt included reflection.h twice (directly and through
+// GlobalSettings.h), so only GlobalSettings.h is included now.
+
+namespace RBX {
+
+class DebugSettings;
+// INFERRED: sDebugSettings is declared by the real headers; this redeclaration is compatible.
+extern const char* const sDebugSettings;
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 18:21:55 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is the compiler-generated
+// adjustor{16} thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of DescribedCreatable<DebugSettings, Item, sDebugSettings>.
+// It is modelled locally with a 16-byte primary base and a polymorphic second base at offset 16.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+const char* const sDebugSettings = "DebugSettings";
+
+class DebugSettings;
+
+namespace GlobalSettings {
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+class Item {
+public:
+    virtual ~Item() {}
+    int a, b, c;
+};
+}
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00565550 {
+    virtual ~Local_00565550() {}
+};
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public Base, public Local_00565550 {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 18:22:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "CPropGrid.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp vector deleting destructor) for the secondary-base vtable
+// slot of DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>.
+// It is emitted by explicitly instantiating the real template from the native headers.
+
+namespace RBX {
+
+class DebugSettings;
+extern const char* const sDebugSettings;
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+
+============================== 18:22:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is included, because the earlier attempt failed
+// on the MFC/windows.h conflict. The target is the compiler-generated
+// adjustor{16} thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of
+// DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>.
+// To make the compiler emit it, the types are modelled locally: a 16-byte
+// primary base plus a second polymorphic base at offset 16.
+
+namespace RBX {
+
+class DebugSettings;
+
+namespace GlobalSettings {
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+class Item {
+public:
+    virtual ~Item() {}
+    int a, b, c;
+};
+} // namespace GlobalSettings
+
+// INFERRED: secondary polymorphic base with a virtual destructor
+class Local_00565550 {
+public:
+    virtual ~Local_00565550() {}
+};
+
+extern const char* const sDebugSettings;
+const char* const sDebugSettings = "DebugSettings";
+
+template<class T, class B, const char* const* P>
+class DescribedCreatable : public B, public Local_00565550 {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+
+} // namespace RBX
+```

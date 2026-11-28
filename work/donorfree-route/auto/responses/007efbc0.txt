@@ -1,0 +1,32 @@
+
+============================== 16:47:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native header was shown for RBX::Name, so a minimal local declaration is used.
+// The symbol is ?declare@Name@RBX@@SAABV12@PBDH@Z.
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: tag_ldraw_code is a global reference to the declared Name (stored as a pointer).
+const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);
+```
+============================== 16:47:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Name header was shown, so RBX::Name is declared locally with only the static declare() the initializer calls.
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: tag_ldraw_code is a global const RBX::Name& (the mangled name has no namespace).
+// The compiler generates its dynamic initializer, which calls declare("ldraw_code", -1)
+// and stores the returned reference.
+const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);
+```

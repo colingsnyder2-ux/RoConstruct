@@ -1,0 +1,341 @@
+[
+  {
+    "checks": [
+      {
+        "addr": "00540240",
+        "requested_symbol": "?set@Local_00540240_S@@QAEXHE@Z",
+        "status": "exact",
+        "symbol": "?set@Local_00540240_S@@QAEXHE@Z",
+        "score": 100.0,
+        "legacy_score": 100,
+        "metrics": {
+          "fuzzy_percent": 100.0,
+          "positional_percent": 100.0,
+          "raw_positional_percent": 90.47619,
+          "target_bytes": 189,
+          "candidate_bytes": 189,
+          "length_delta": 0,
+          "compared_unmasked_bytes": 157,
+          "unmasked_differences": 0,
+          "masked_bytes": 32,
+          "mismatch_offsets": [],
+          "mismatch_offsets_truncated": false,
+          "target_relocations": 2,
+          "candidate_relocations": 8,
+          "missing_relocations": [],
+          "extra_relocations": [
+            56,
+            82,
+            97,
+            119,
+            145,
+            160
+          ],
+          "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+        },
+        "target_size": 189,
+        "object_size": 189,
+        "target_sha256": "d14047549d4593a7a1cc54575e6bd5334ce55516d5484bd9ee80f50a4ae5102f",
+        "first_byte_difference": null,
+        "data_matches": [],
+        "data_errors": [],
+        "check_seconds": 1.235
+      }
+    ],
+    "coverage": [],
+    "layouts": [],
+    "source": "work\\donorfree-route\\auto\\manual\\gemini\\best_00540240_codex_member.cpp",
+    "object": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_25wc9uds\\clean_member.obj",
+    "source_sha256": "c8064ce4d5372d99738d9811001c96581661472616522a5c5555fc74315f9a04",
+    "audit": {
+      "DEF": true,
+      "own_class": true,
+      "fake_names": [],
+      "forbidden": []
+    }
+  },
+  {
+    "checks": [
+      {
+        "addr": "005c3ab0",
+        "requested_symbol": "??0ObjectValue@RBX@@QAE@XZ",
+        "status": "exact",
+        "symbol": "??0ObjectValue@RBX@@QAE@XZ",
+        "score": 100.0,
+        "legacy_score": 100,
+        "metrics": {
+          "fuzzy_percent": 100.0,
+          "positional_percent": 100.0,
+          "raw_positional_percent": 75.247525,
+          "target_bytes": 202,
+          "candidate_bytes": 202,
+          "length_delta": 0,
+          "compared_unmasked_bytes": 138,
+          "unmasked_differences": 0,
+          "masked_bytes": 64,
+          "mismatch_offsets": [],
+          "mismatch_offsets_truncated": false,
+          "target_relocations": 14,
+          "candidate_relocations": 16,
+          "missing_relocations": [],
+          "extra_relocations": [
+            32,
+            165
+          ],
+          "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+        },
+        "target_size": 202,
+        "object_size": 202,
+        "target_sha256": "23765870c24c80eadc1d1500f89c407439d8788d45cbbf2bfd2da3de5f184079",
+        "first_byte_difference": null,
+        "data_matches": [
+          [
+            8621060,
+            64
+          ],
+          [
+            8621048,
+            8
+          ],
+          [
+            8621040,
+            4
+          ],
+          [
+            8621032,
+            4
+          ],
+          [
+            8621016,
+            12
+          ],
+          [
+            8621000,
+            12
+          ],
+          [
+            8620984,
+            12
+          ],
+          [
+            8620968,
+            12
+          ],
+          [
+            8620952,
+            12
+          ],
+          [
+            8620936,
+            12
+          ],
+          [
+            8488056,
+            6
+          ]
+        ],
+        "data_errors": [],
+        "check_seconds": 0.0
+      }
+    ],
+    "coverage": [],
+    "layouts": [],
+    "source": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_005c3ab0_7cgilg9g\\ObjectValue_EHsc.cpp",
+    "object": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_005c3ab0_7cgilg9g\\ObjectValue_EHsc.obj",
+    "source_sha256": "84be3188bf6b3760aeac2d956b1608e70acb575c3beff4dc88b4857edadcdaa0",
+    "audit": {
+      "DEF": true,
+      "own_class": false,
+      "fake_names": [],
+      "forbidden": []
+    }
+  },
+  {
+    "checks": [
+      {
+        "addr": "0061f730",
+        "requested_symbol": "??$any_cast@V?$shared_ptr@VInstance@RBX@@@boost@@@boost@@YA?AV?$shared_ptr@VInstance@RBX@@@0@ABVany@0@@Z",
+        "status": "exact",
+        "symbol": "??$any_cast@V?$shared_ptr@VInstance@RBX@@@boost@@@boost@@YA?AV?$shared_ptr@VInstance@RBX@@@0@ABVany@0@@Z",
+        "score": 100.0,
+        "legacy_score": 100,
+        "metrics": {
+          "fuzzy_percent": 100.0,
+          "positional_percent": 100.0,
+          "raw_positional_percent": 85.465116,
+          "target_bytes": 172,
+          "candidate_bytes": 172,
+          "length_delta": 0,
+          "compared_unmasked_bytes": 140,
+          "unmasked_differences": 0,
+          "masked_bytes": 32,
+          "mismatch_offsets": [],
+          "mismatch_offsets_truncated": false,
+          "target_relocations": 7,
+          "candidate_relocations": 8,
+          "missing_relocations": [],
+          "extra_relocations": [
+            122
+          ],
+          "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+        },
+        "target_size": 172,
+        "object_size": 172,
+        "target_sha256": "08b53d894e6055f1e53bba40df0e95b363225c77cf9566b4ffe782756e6a7b93",
+        "first_byte_difference": null,
+        "data_matches": [
+          [
+            9606676,
+            11
+          ],
+          [
+            9656704,
+            49
+          ],
+          [
+            8436276,
+            9
+          ],
+          [
+            8436268,
+            8
+          ]
+        ],
+        "data_errors": [],
+        "check_seconds": 0.0
+      }
+    ],
+    "coverage": [],
+    "layouts": [],
+    "source": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_0061f730_ct5mf74u\\native_symbol.cpp",
+    "object": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_0061f730_ct5mf74u\\native_symbol.obj",
+    "source_sha256": "3be99275317f7a8d6d766a8d76fad9c72b04266dae09c0be5c1ef9cb24f83172",
+    "audit": {
+      "DEF": true,
+      "own_class": false,
+      "fake_names": [],
+      "forbidden": []
+    }
+  },
+  {
+    "checks": [
+      {
+        "addr": "005e0c20",
+        "requested_symbol": "??$str_from_delimited_time_duration",
+        "status": "exact",
+        "symbol": "??$str_from_delimited_time_duration@Vtime_duration@posix_time@boost@@D@date_time@boost@@YA?AVtime_duration@posix_time@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "score": 100.0,
+        "legacy_score": 100,
+        "metrics": {
+          "fuzzy_percent": 100.0,
+          "positional_percent": 100.0,
+          "raw_positional_percent": 89.469453,
+          "target_bytes": 1244,
+          "candidate_bytes": 1244,
+          "length_delta": 0,
+          "compared_unmasked_bytes": 1084,
+          "unmasked_differences": 0,
+          "masked_bytes": 160,
+          "mismatch_offsets": [],
+          "mismatch_offsets_truncated": false,
+          "target_relocations": 28,
+          "candidate_relocations": 40,
+          "missing_relocations": [],
+          "extra_relocations": [
+            245,
+            270,
+            304,
+            523,
+            548,
+            576,
+            642,
+            685,
+            736,
+            786,
+            881,
+            966
+          ],
+          "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+        },
+        "target_size": 1244,
+        "object_size": 1244,
+        "target_sha256": "af94ac3e6969df6018d584e5cf80baa8936f8ca2f8f44647c881525c6caa1dbc",
+        "first_byte_difference": null,
+        "data_matches": [],
+        "data_errors": [],
+        "check_seconds": 0.0
+      }
+    ],
+    "coverage": [],
+    "layouts": [],
+    "source": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_005e0c20_5s2vodwb\\native_symbol.cpp",
+    "object": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_005e0c20_5s2vodwb\\native_symbol.obj",
+    "source_sha256": "e7a686925313707e4233290bce3d6bc025fbf63bc4c6998ec96febf410d02f12",
+    "audit": {
+      "DEF": true,
+      "own_class": false,
+      "fake_names": [],
+      "forbidden": []
+    }
+  },
+  {
+    "checks": [
+      {
+        "addr": "00595840",
+        "requested_symbol": "?create_connection@slot_base@detail@signals@boost@@IAEXXZ",
+        "status": "exact",
+        "symbol": "?create_connection@slot_base@detail@signals@boost@@IAEXXZ",
+        "score": 100.0,
+        "legacy_score": 100,
+        "metrics": {
+          "fuzzy_percent": 100.0,
+          "positional_percent": 100.0,
+          "raw_positional_percent": 86.099585,
+          "target_bytes": 482,
+          "candidate_bytes": 482,
+          "length_delta": 0,
+          "compared_unmasked_bytes": 406,
+          "unmasked_differences": 0,
+          "masked_bytes": 76,
+          "mismatch_offsets": [],
+          "mismatch_offsets_truncated": false,
+          "target_relocations": 8,
+          "candidate_relocations": 19,
+          "missing_relocations": [],
+          "extra_relocations": [
+            37,
+            64,
+            103,
+            118,
+            237,
+            271,
+            328,
+            339,
+            427,
+            436,
+            459
+          ],
+          "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+        },
+        "target_size": 482,
+        "object_size": 482,
+        "target_sha256": "c97a4d6205220ccd840fc1e2b386409a036abe710e37258e716b6718adfce0da",
+        "first_byte_difference": null,
+        "data_matches": [],
+        "data_errors": [],
+        "check_seconds": 0.0
+      }
+    ],
+    "coverage": [],
+    "layouts": [],
+    "source": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_00595840_6ei2iyaz\\native_symbol.cpp",
+    "object": "work\\donorfree-route\\auto\\manual\\gemini\\codex_trial_00595840_6ei2iyaz\\native_symbol.obj",
+    "source_sha256": "1b308afc7034feebec0ea689978de1b7fa0805f40656ff7cb3023dd5f4dd9ed1",
+    "audit": {
+      "DEF": true,
+      "own_class": false,
+      "fake_names": [],
+      "forbidden": []
+    }
+  }
+]

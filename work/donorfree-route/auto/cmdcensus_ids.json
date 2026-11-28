@@ -1,0 +1,950 @@
+[
+{
+"id": 101,
+"label": "menu 9977: HF/d   Short date format"
+},
+{
+"id": 102,
+"label": "menu 9977: HF/D   Long date format"
+},
+{
+"id": 103,
+"label": "menu 9977: HF/t   Time"
+},
+{
+"id": 104,
+"label": "menu 9977: HF/T   Time (24 hour)"
+},
+{
+"id": 105,
+"label": "menu 9977: HF/p   Page Number"
+},
+{
+"id": 106,
+"label": "menu 9977: HF/P   Number of Pages"
+},
+{
+"id": 108,
+"label": "menu 9977: HF/b   Left Alignment b Center Alignment b Right Alignment"
+},
+{
+"id": 109,
+"label": "menu 9977: HF/w   Window Title"
+},
+{
+"id": 110,
+"label": "menu 9977: HF/  Ampersand ()"
+},
+{
+"id": 111,
+"label": "menu 9977: HF/\\n   New Line"
+},
+{
+"id": 9123,
+"label": "menu 9121: Customize/Reset"
+},
+{
+"id": 9124,
+"label": "menu 9121: Customize/Delete"
+},
+{
+"id": 9125,
+"label": "menu 9121: Customize/Name:"
+},
+{
+"id": 9126,
+"label": "menu 9121: Customize/Copy Button Image"
+},
+{
+"id": 9127,
+"label": "menu 9121: Customize/Paste Button Image"
+},
+{
+"id": 9128,
+"label": "menu 9121: Customize/Reset Button Image"
+},
+{
+"id": 9129,
+"label": "menu 9121: Customize/Edit Button Image..."
+},
+{
+"id": 9130,
+"label": "menu 9121: Customize/Change Button Image"
+},
+{
+"id": 9131,
+"label": "menu 9121: Customize/Default Style"
+},
+{
+"id": 9132,
+"label": "menu 9121: Customize/Image and Text"
+},
+{
+"id": 9133,
+"label": "menu 9121: Customize/Text Only"
+},
+{
+"id": 9134,
+"label": "menu 9121: Customize/Begin a Group"
+},
+{
+"id": 9325,
+"label": "menu 9316: RClickHeader/Sort Ascending"
+},
+{
+"id": 9326,
+"label": "menu 9316: RClickHeader/Sort Descending"
+},
+{
+"id": 9327,
+"label": "menu 9316: RClickHeader/Alignment/Align Left"
+},
+{
+"id": 9328,
+"label": "menu 9316: RClickHeader/Alignment/Align Center"
+},
+{
+"id": 9329,
+"label": "menu 9316: RClickHeader/Alignment/Align Right"
+},
+{
+"id": 9330,
+"label": "menu 9316: RClickOutlookBar/Large Icons"
+},
+{
+"id": 9331,
+"label": "menu 9316: RClickOutlookBar/Small Icons"
+},
+{
+"id": 9501,
+"label": "toolbar 9500"
+},
+{
+"id": 9502,
+"label": "toolbar 9500"
+},
+{
+"id": 9605,
+"label": "menu 9602: Quick Access/Remove from Quick Access Toolbar"
+},
+{
+"id": 9606,
+"label": "menu 9602: Quick Access/Add to Quick Access Toolbar"
+},
+{
+"id": 9607,
+"label": "menu 9602: Quick Access/Customize Quick Access Toolbar..."
+},
+{
+"id": 9608,
+"label": "menu 9602: Quick Access/Show Quick Access Toolbar Below the Ribbon"
+},
+{
+"id": 9610,
+"label": "menu 9602: Quick Access/Show Quick Access Toolbar Above the Ribbon"
+},
+{
+"id": 9612,
+"label": "menu 9601: Quick Access/Minimize the Ribbon"
+},
+{
+"id": 9613,
+"label": "menu 9601: Quick Access/[Commands]"
+},
+{
+"id": 9614,
+"label": "menu 9601: Quick Access/Customize Quick Access Toolbar"
+},
+{
+"id": 9616,
+"label": "menu 9601: Quick Access/More Commands..."
+},
+{
+"id": 9617,
+"label": "menu 9601: Quick Access/Show Below the Ribbon"
+},
+{
+"id": 9618,
+"label": "menu 9601: Quick Access/Show Above the Ribbon"
+},
+{
+"id": 32773,
+"label": "menu 128: Edit/Duplicate"
+},
+{
+"id": 32780,
+"label": "menu 128: Insert/Tool"
+},
+{
+"id": 32781,
+"label": "menu 128: Insert/Clear Tools in Starterpack"
+},
+{
+"id": 32782,
+"label": "menu 128: Insert/Clear Tools in My Backpack"
+},
+{
+"id": 32783,
+"label": "menu 128: View/Properties"
+},
+{
+"id": 32784,
+"label": "menu 128: Edit/Lock"
+},
+{
+"id": 32785,
+"label": "menu 128: Edit/Unlock All"
+},
+{
+"id": 32792,
+"label": "menu 128: View/Explorer"
+},
+{
+"id": 32800,
+"label": "menu 128: Insert/Model..."
+},
+{
+"id": 32801,
+"label": "menu 103: Selection/Insert Into from File..."
+},
+{
+"id": 32805,
+"label": "menu 103: Selection/Save to File..."
+},
+{
+"id": 32807,
+"label": "toolbar 145"
+},
+{
+"id": 32808,
+"label": "toolbar 145"
+},
+{
+"id": 32809,
+"label": "toolbar 145"
+},
+{
+"id": 32810,
+"label": "toolbar 145"
+},
+{
+"id": 32811,
+"label": "toolbar 145"
+},
+{
+"id": 32812,
+"label": "toolbar 145"
+},
+{
+"id": 32813,
+"label": "toolbar 145"
+},
+{
+"id": 32815,
+"label": "menu 128: Format/Camera Positioning/Fixed"
+},
+{
+"id": 32816,
+"label": "menu 128: Format/Camera Positioning/Attached"
+},
+{
+"id": 32818,
+"label": "menu 128: Format/Camera Positioning/Following"
+},
+{
+"id": 32825,
+"label": "menu 103: Selection/Group"
+},
+{
+"id": 32826,
+"label": "menu 103: Selection/Ungroup"
+},
+{
+"id": 32832,
+"label": "toolbar 135"
+},
+{
+"id": 32833,
+"label": "toolbar 135"
+},
+{
+"id": 32835,
+"label": "menu 128: Format/Rotate"
+},
+{
+"id": 32836,
+"label": "menu 128: Format/Tilt"
+},
+{
+"id": 32855,
+"label": "toolbar 128"
+},
+{
+"id": 32856,
+"label": "toolbar 128"
+},
+{
+"id": 32860,
+"label": "str: Reset"
+},
+{
+"id": 32865,
+"label": "menu 128: Format/Replace Glue with Welds"
+},
+{
+"id": 32866,
+"label": "menu 128: Insert/Decal..."
+},
+{
+"id": 32867,
+"label": "toolbar 135"
+},
+{
+"id": 32869,
+"label": "toolbar 135"
+},
+{
+"id": 32871,
+"label": "toolbar 135"
+},
+{
+"id": 32872,
+"label": "toolbar 135"
+},
+{
+"id": 32883,
+"label": "toolbar 135"
+},
+{
+"id": 32884,
+"label": "toolbar 135"
+},
+{
+"id": 32887,
+"label": "toolbar 135"
+},
+{
+"id": 32888,
+"label": "toolbar 135"
+},
+{
+"id": 32889,
+"label": "toolbar 135"
+},
+{
+"id": 32891,
+"label": "toolbar 135"
+},
+{
+"id": 32892,
+"label": "toolbar 135"
+},
+{
+"id": 32895,
+"label": "menu 128: Insert/Object..."
+},
+{
+"id": 32912,
+"label": "menu 140: Redo/Redo1"
+},
+{
+"id": 32913,
+"label": "menu 140: Redo/Redo2"
+},
+{
+"id": 32914,
+"label": "menu 140: Redo/Redo3"
+},
+{
+"id": 32915,
+"label": "menu 140: Redo/Redo4"
+},
+{
+"id": 32916,
+"label": "menu 140: Redo/Redo5"
+},
+{
+"id": 32917,
+"label": "menu 139: Undo/Undo1"
+},
+{
+"id": 32918,
+"label": "menu 139: Undo/Undo2"
+},
+{
+"id": 32919,
+"label": "menu 139: Undo/Undo3"
+},
+{
+"id": 32920,
+"label": "menu 139: Undo/Undo4"
+},
+{
+"id": 32921,
+"label": "menu 139: Undo/Undo5"
+},
+{
+"id": 32927,
+"label": "menu 128: View/Output"
+},
+{
+"id": 32930,
+"label": "menu 128: Format/Camera Positioning/Watching"
+},
+{
+"id": 32931,
+"label": "menu 128: Format/Camera Positioning/Tracking"
+},
+{
+"id": 32933,
+"label": "menu 128: Format/Replace Weld with Snaps"
+},
+{
+"id": 32934,
+"label": "toolbar 145"
+},
+{
+"id": 32935,
+"label": "toolbar 135"
+},
+{
+"id": 32936,
+"label": "toolbar 135"
+},
+{
+"id": 32938,
+"label": "menu 128: Format/Set Model Front"
+},
+{
+"id": 32939,
+"label": "menu 128: Format/Set Model Primary Part"
+},
+{
+"id": 32950,
+"label": "menu 128: File/Publish to ROBLOX..."
+},
+{
+"id": 32951,
+"label": "menu 103: Selection/Save to Roblox..."
+},
+{
+"id": 32953,
+"label": "toolbar 147"
+},
+{
+"id": 32954,
+"label": "toolbar 147"
+},
+{
+"id": 32955,
+"label": "toolbar 147"
+},
+{
+"id": 32956,
+"label": "toolbar 147"
+},
+{
+"id": 32957,
+"label": "toolbar 147"
+},
+{
+"id": 32959,
+"label": "menu 128: View/Start Page"
+},
+{
+"id": 32963,
+"label": "toolbar 150"
+},
+{
+"id": 32966,
+"label": "toolbar 137"
+},
+{
+"id": 32967,
+"label": "toolbar 137"
+},
+{
+"id": 32968,
+"label": "toolbar 137"
+},
+{
+"id": 32969,
+"label": "toolbar 147"
+},
+{
+"id": 32970,
+"label": "toolbar 147"
+},
+{
+"id": 32980,
+"label": "menu 128: Tools/Force Assertion"
+},
+{
+"id": 32981,
+"label": "menu 128: Tools/Engine Stats"
+},
+{
+"id": 32982,
+"label": "menu 128: Tools/Insert Model Raw..."
+},
+{
+"id": 32983,
+"label": "menu 128: Tools/Image Server Model View"
+},
+{
+"id": 32984,
+"label": "menu 128: Tools/Join Selected Bricks"
+},
+{
+"id": 32986,
+"label": "menu 128: Tools/GC"
+},
+{
+"id": 32987,
+"label": "toolbar 150"
+},
+{
+"id": 32989,
+"label": "menu 128: Tools/Settings..."
+},
+{
+"id": 32990,
+"label": "menu 128: Help/Object Browser"
+},
+{
+"id": 32994,
+"label": "menu 128: Edit/Script/Display Line Numbers"
+},
+{
+"id": 32995,
+"label": "menu 128: Edit/Script/Display Selection/Bookmark Margin"
+},
+{
+"id": 32996,
+"label": "menu 128: Edit/Script/Display folding Margin"
+},
+{
+"id": 32997,
+"label": "menu 128: Edit/Script/Add a Marker"
+},
+{
+"id": 32998,
+"label": "menu 128: Edit/Script/Delete Marker"
+},
+{
+"id": 32999,
+"label": "menu 128: Edit/Script/Find Next Marker"
+},
+{
+"id": 33000,
+"label": "menu 128: Edit/Script/Find Previous Marker"
+},
+{
+"id": 33006,
+"label": "menu 128: Insert/Texture..."
+},
+{
+"id": 33009,
+"label": "menu 128: Tools/Execute Script..."
+},
+{
+"id": 33011,
+"label": "menu 128: View/Report"
+},
+{
+"id": 33012,
+"label": "menu 128: View/Full Screen"
+},
+{
+"id": 33013,
+"label": "menu 128: View/Game Layout"
+},
+{
+"id": 33014,
+"label": "toolbar 150"
+},
+{
+"id": 33015,
+"label": "menu 103: Selection/Paste Into"
+},
+{
+"id": 33016,
+"label": "menu 128: Insert/LDraw file..."
+},
+{
+"id": 33022,
+"label": "menu 128: View/Toolbox"
+},
+{
+"id": 33024,
+"label": "menu 128: Tools/Report Abuse..."
+},
+{
+"id": 33025,
+"label": "menu 128: Tools/Report Crashes..."
+},
+{
+"id": 33028,
+"label": "menu 128: Tools/Test/Play Solo"
+},
+{
+"id": 33031,
+"label": "menu 128: Insert/Service..."
+},
+{
+"id": 33032,
+"label": "menu 128: Tools/Test/Start Server"
+},
+{
+"id": 33033,
+"label": "menu 128: Tools/Test/Start Player"
+},
+{
+"id": 35000,
+"label": "menu 128: Window/Window List"
+},
+{
+"id": 35001,
+"label": "menu 128: View/Toolbars/Customize..."
+},
+{
+"id": 57344,
+"label": "str: Roblox"
+},
+{
+"id": 57345,
+"label": "str: Ready"
+},
+{
+"id": 57600,
+"label": "menu 128: File/New"
+},
+{
+"id": 57601,
+"label": "menu 128: File/Open..."
+},
+{
+"id": 57602,
+"label": "menu 128: File/Close"
+},
+{
+"id": 57603,
+"label": "menu 128: File/Save"
+},
+{
+"id": 57604,
+"label": "menu 128: File/Save As..."
+},
+{
+"id": 57605,
+"label": "str: Change the printing options"
+},
+{
+"id": 57606,
+"label": "menu 128: File/Print Setup..."
+},
+{
+"id": 57607,
+"label": "menu 128: File/Print..."
+},
+{
+"id": 57609,
+"label": "menu 128: File/Print Preview"
+},
+{
+"id": 57616,
+"label": "menu 128: File/Recent File"
+},
+{
+"id": 57617,
+"label": "str: Open this document"
+},
+{
+"id": 57618,
+"label": "str: Open this document"
+},
+{
+"id": 57619,
+"label": "str: Open this document"
+},
+{
+"id": 57620,
+"label": "str: Open this document"
+},
+{
+"id": 57621,
+"label": "str: Open this document"
+},
+{
+"id": 57622,
+"label": "str: Open this document"
+},
+{
+"id": 57623,
+"label": "str: Open this document"
+},
+{
+"id": 57624,
+"label": "str: Open this document"
+},
+{
+"id": 57625,
+"label": "str: Open this document"
+},
+{
+"id": 57626,
+"label": "str: Open this document"
+},
+{
+"id": 57627,
+"label": "str: Open this document"
+},
+{
+"id": 57628,
+"label": "str: Open this document"
+},
+{
+"id": 57629,
+"label": "str: Open this document"
+},
+{
+"id": 57630,
+"label": "str: Open this document"
+},
+{
+"id": 57631,
+"label": "str: Open this document"
+},
+{
+"id": 57632,
+"label": "menu 128: Edit/Clear"
+},
+{
+"id": 57633,
+"label": "str: Erase everything"
+},
+{
+"id": 57634,
+"label": "menu 103: Selection/Copy"
+},
+{
+"id": 57635,
+"label": "menu 103: Selection/Cut"
+},
+{
+"id": 57636,
+"label": "menu 128: Edit/Find and Replace/Find..."
+},
+{
+"id": 57637,
+"label": "menu 128: Edit/Paste"
+},
+{
+"id": 57640,
+"label": "menu 128: Edit/Find and Replace/Find Next"
+},
+{
+"id": 57641,
+"label": "menu 128: Edit/Find and Replace/Replace..."
+},
+{
+"id": 57642,
+"label": "menu 128: Edit/Select All"
+},
+{
+"id": 57643,
+"label": "menu 128: Edit/Undo"
+},
+{
+"id": 57644,
+"label": "menu 128: Edit/Redo"
+},
+{
+"id": 57648,
+"label": "str: Open another window for the active document"
+},
+{
+"id": 57649,
+"label": "str: Arrange icons at the bottom of the window"
+},
+{
+"id": 57650,
+"label": "str: Arrange windows so they overlap"
+},
+{
+"id": 57651,
+"label": "str: Arrange windows as non-overlapping tiles"
+},
+{
+"id": 57652,
+"label": "str: Arrange windows as non-overlapping tiles"
+},
+{
+"id": 57653,
+"label": "str: Split the active window into panes"
+},
+{
+"id": 57664,
+"label": "menu 128: Help/About Roblox..."
+},
+{
+"id": 57665,
+"label": "menu 128: File/Exit"
+},
+{
+"id": 57670,
+"label": "menu 128: Help/Online Help..."
+},
+{
+"id": 57680,
+"label": "str: Switch to the next window pane"
+},
+{
+"id": 57681,
+"label": "str: Switch back to the previous window pane"
+},
+{
+"id": 59136,
+"label": "str: EXT"
+},
+{
+"id": 59137,
+"label": "str: CAP"
+},
+{
+"id": 59138,
+"label": "str: NUM"
+},
+{
+"id": 59139,
+"label": "str: SCRL"
+},
+{
+"id": 59140,
+"label": "str: OVR"
+},
+{
+"id": 59141,
+"label": "str: REC"
+},
+{
+"id": 59392,
+"label": "menu 128: View/Toolbars/Toolbar"
+},
+{
+"id": 59393,
+"label": "str: Show or hide the status bar"
+},
+{
+"id": 61184,
+"label": "str: Change the window size"
+},
+{
+"id": 61185,
+"label": "str: Change the window position"
+},
+{
+"id": 61186,
+"label": "str: Reduce the window to an icon"
+},
+{
+"id": 61187,
+"label": "str: Enlarge the window to full size"
+},
+{
+"id": 61188,
+"label": "str: Switch to the next document window"
+},
+{
+"id": 61189,
+"label": "str: Switch to the previous document window"
+},
+{
+"id": 61190,
+"label": "str: Close the active window and prompts to save the documents"
+},
+{
+"id": 61202,
+"label": "str: Restore the window to normal size"
+},
+{
+"id": 61203,
+"label": "str: Activate Task List"
+},
+{
+"id": 61215,
+"label": "str: Activate this window"
+},
+{
+"id": 100,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 107,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 1002,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 1042,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9141,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9142,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9143,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9146,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9155,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9156,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9157,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9158,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 9609,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 32834,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 33020,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 33021,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 33023,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+},
+{
+"id": 57608,
+"label": "msgmap ON_COMMAND (no menu/toolbar)"
+}
+]

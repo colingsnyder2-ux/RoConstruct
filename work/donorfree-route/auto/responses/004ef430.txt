@@ -1,0 +1,322 @@
+
+============================== 17:44:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no analog body or header excerpt was provided, so this is reconstructed from the disassembly alone.
+// Shape: lock a global registry, look up `key` in a hash table (creating the entry if absent),
+// look up `arg` in the inner container, and create the Texture on first use.
+// All callees use fn_<addr> externs because no native headers declare them.
+
+extern "C" int __fastcall fn_004e9890(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00500180(void* self, int unusedEdx, int a1, int a2);
+extern "C" int fn_004ed6f0(void);
+
+// INFERRED: boost::call_once, GuidRegistryMutex lock/unlock and the G3D helpers are declared as fn_ externs.
+extern "C" void fn_00557330(void (*f)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" void* fn_00508580(unsigned size, unsigned align);
+extern "C" void fn_00508a30(void* p, unsigned char v, unsigned n);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx);
+extern "C" void fn_004d98d0();
+extern "C" long g_0097274c;
+extern "C" char* g_00972734;
+
+struct Local_004ef430Node {
+    unsigned a;
+    unsigned b;
+    int pad[4];
+    Local_004ef430Node* next;
+};
+
+extern "C" void* fn_004ef430(int arg, unsigned key)
+{
+    void* result;
+    fn_00557330(fn_004d98d0, &g_0097274c);
+    char* reg = g_00972734;
+    void* mutex = reg + 0x10;
+    fn_00563090(mutex, 0);
+
+    Local_004ef430Node* n =
+        ((Local_004ef430Node**)*(void**)(reg + 8))[key % *(unsigned*)(reg + 0xc)];
+    while (n) {
+        if (n->a == key && n->b == key) break;
+        n = n->next;
+    }
+    if (!n) {
+        void* tmp = fn_00508580(0x28, 0x10);
+        fn_00508a30(tmp, 0, 0x28);
+        fn_004e9890(reg, 0, (int)&key, (int)&tmp);
+        fn_004d7e30(&tmp, 0);
+    }
+
+    n = ((Local_004ef430Node**)*(void**)(reg + 8))[key % *(unsigned*)(reg + 0xc)];
+    while (n) {
+        if (n->a == key && n->b == key) break;
+        n = n->next;
+    }
+    void* inner = (char*)n + 8;
+    if (!(char)fn_004e5cd0(inner, 0, arg)) {
+        fn_004e7630(inner, 0, arg, 0);
+    }
+    int* slot = (int*)fn_004e5d30(inner, 0, arg);
+    result = (void*)*slot;
+    if (!result) {
+        void* mem = (void*)fn_006a0920(0x8c);
+        void* t = 0;
+        if (mem)
+            t = (void*)fn_00500180(mem, 0, arg, (int)key);
+        result = t;
+        fn_00598fa0(slot, 0, t);
+        int* cnt = (int*)(reg + 0x5c);
+        ++*cnt;
+        if (*cnt % 100 == 0) {
+            fn_004ed6f0();
+        }
+    }
+    fn_005630e0(mutex, 0);
+    return result;
+}
+```
+
+============================== 17:45:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstructed from the disassembly and the previous draft. This version adds the
+// EH-visible locals (scoped lock, table temp, array temp, refcounted pointer temp).
+#include <windows.h>
+
+extern "C" int __fastcall fn_004e9890(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00500180(void* self, int unusedEdx, int a1, int a2);
+extern "C" int fn_004ed6f0(void);
+
+extern "C" void fn_00557330(void (*f)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" void* fn_00508580(unsigned size, unsigned align);
+extern "C" void fn_00508a30(void* p, unsigned char v, unsigned n);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx);
+extern "C" void fn_004d98d0();
+extern "C" long g_0097274c;
+extern "C" char* g_00972734;
+
+struct Local_004ef430Node {
+    unsigned a;
+    unsigned b;
+    int pad[4];
+    Local_004ef430Node* next;
+};
+
+struct Local_004ef430Lock {
+    void* m;
+    Local_004ef430Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~Local_004ef430Lock() { fn_005630e0(m, 0); }
+};
+
+struct Local_004ef430Tbl {
+    int z;
+    int u;
+    int n;
+    void* p;
+    virtual ~Local_004ef430Tbl() { fn_004d7e30(this, 0); }
+};
+
+struct Local_004ef430Elem {
+    int v;
+    Local_004ef430Elem() : v(0) {}
+    ~Local_004ef430Elem() {}
+};
+
+struct Local_004ef430Rc {
+    int* p;
+    Local_004ef430Rc(int* q) : p(q) { if (p) InterlockedIncrement((volatile LONG*)(p + 1)); }
+    ~Local_004ef430Rc() {
+        if (p && InterlockedDecrement((volatile LONG*)(p + 1)) == 0) {
+            fn_0045ad90(p, 0);
+            (**(void (__fastcall***)(void*, int, int))p)(p, 0, 1);
+        }
+    }
+};
+
+extern "C" void* fn_004ef430(int arg, unsigned key)
+{
+    void* result;
+    fn_00557330(fn_004d98d0, &g_0097274c);
+    char* reg = g_00972734;
+    Local_004ef430Lock lock(reg + 0x10);
+
+    Local_004ef430Node* n =
+        ((Local_004ef430Node**)*(void**)(reg + 8))[key % *(unsigned*)(reg + 0xc)];
+    while (n) {
+        if (n->a == key && n->b == key) break;
+        n = n->next;
+    }
+    if (!n) {
+        Local_004ef430Tbl tmp;
+        tmp.z = 0;
+        tmp.n = 10;
+        tmp.p = fn_00508580(0x28, 0x10);
+        fn_00508a30(tmp.p, 0, 0x28);
+        fn_004e9890(reg, 0, (int)&key, (int)&tmp);
+    }
+
+    n = ((Local_004ef430Node**)*(void**)(reg + 8))[key % *(unsigned*)(reg + 0xc)];
+    while (n) {
+        if (n->a == key && n->b == key) break;
+        n = n->next;
+    }
+    void* inner = (char*)n + 8;
+    if (!(char)fn_004e5cd0(inner, 0, arg)) {
+        Local_004ef430Elem def[1];
+        fn_004e7630(inner, 0, arg, (int)def);
+    }
+    int* slot = (int*)fn_004e5d30(inner, 0, arg);
+    result = (void*)*slot;
+    if (!result) {
+        void* mem = (void*)fn_006a0920(0x8c);
+        void* t = 0;
+        if (mem)
+            t = (void*)fn_00500180(mem, 0, arg, (int)key);
+        result = t;
+        fn_00598fa0(slot, 0, t);
+        int* cnt = (int*)(reg + 0x5c);
+        ++*cnt;
+        if (*cnt % 100 == 0) {
+            Local_004ef430Rc keep((int*)*slot);
+            fn_004ed6f0();
+        }
+    }
+    return result;
+}
+```
+
+============================== 17:46:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: reconstructed from the disassembly and the previous draft. This version adds the
+// EH-visible locals (scoped lock, table temp, array temp, refcounted pointer temp).
+// Changes from the previous draft: the flags line is now /EHsc, and the helper
+// constructors and destructors are forced inline so only fn_004ef430 is emitted.
+#include <windows.h>
+
+extern "C" int __fastcall fn_004e9890(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00500180(void* self, int unusedEdx, int a1, int a2);
+extern "C" int fn_004ed6f0(void);
+
+extern "C" void fn_00557330(void (*f)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" void* fn_00508580(unsigned size, unsigned align);
+extern "C" void fn_00508a30(void* p, unsigned char v, unsigned n);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx);
+extern "C" void fn_004d98d0();
+extern "C" long g_0097274c;
+extern "C" char* g_00972734;
+
+struct Local_004ef430Node {
+    unsigned a;
+    unsigned b;
+    int pad[4];
+    Local_004ef430Node* next;
+};
+
+struct Local_004ef430Lock {
+    void* m;
+    __forceinline Local_004ef430Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    __forceinline ~Local_004ef430Lock() { fn_005630e0(m, 0); }
+};
+
+struct Local_004ef430Tbl {
+    int z;
+    int u;
+    int n;
+    void* p;
+    virtual ~Local_004ef430Tbl() { fn_004d7e30(this, 0); }
+};
+
+struct Local_004ef430Elem {
+    int v;
+    __forceinline Local_004ef430Elem() : v(0) {}
+    __forceinline ~Local_004ef430Elem() {}
+};
+
+struct Local_004ef430Rc {
+    int* p;
+    __forceinline Local_004ef430Rc(int* q) : p(q) { if (p) InterlockedIncrement((volatile LONG*)(p + 1)); }
+    __forceinline ~Local_004ef430Rc() {
+        if (p && InterlockedDecrement((volatile LONG*)(p + 1)) == 0) {
+            fn_0045ad90(p, 0);
+            (**(void (__fastcall***)(void*, int, int))p)(p, 0, 1);
+        }
+    }
+};
+
+extern "C" void* fn_004ef430(int arg, unsigned key)
+{
+    void* result;
+    fn_00557330(fn_004d98d0, &g_0097274c);
+    char* reg = g_00972734;
+    Local_004ef430Lock lock(reg + 0x10);
+
+    Local_004ef430Node* n =
+        ((Local_004ef430Node**)*(void**)(reg + 8))[key % *(unsigned*)(reg + 0xc)];
+    while (n) {
+        if (n->a == key && n->b == key) break;
+        n = n->next;
+    }
+    if (!n) {
+        Local_004ef430Tbl tmp;
+        tmp.z = 0;
+        tmp.n = 10;
+        tmp.p = fn_00508580(0x28, 0x10);
+        fn_00508a30(tmp.p, 0, 0x28);
+        fn_004e9890(reg, 0, (int)&key, (int)&tmp);
+    }
+
+    n = ((Local_004ef430Node**)*(void**)(reg + 8))[key % *(unsigned*)(reg + 0xc)];
+    while (n) {
+        if (n->a == key && n->b == key) break;
+        n = n->next;
+    }
+    void* inner = (char*)n + 8;
+    if (!(char)fn_004e5cd0(inner, 0, arg)) {
+        Local_004ef430Elem def[1];
+        fn_004e7630(inner, 0, arg, (int)def);
+    }
+    int* slot = (int*)fn_004e5d30(inner, 0, arg);
+    result = (void*)*slot;
+    if (!result) {
+        void* mem = (void*)fn_006a0920(0x8c);
+        void* t = 0;
+        if (mem)
+            t = (void*)fn_00500180(mem, 0, arg, (int)key);
+        result = t;
+        fn_00598fa0(slot, 0, t);
+        int* cnt = (int*)(reg + 0x5c);
+        ++*cnt;
+        if (*cnt % 100 == 0) {
+            Local_004ef430Rc keep((int*)*slot);
+            fn_004ed6f0();
+        }
+    }
+    return result;
+}
+```

@@ -1,0 +1,64 @@
+
+============================== 21:23:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// The target at 0x0069ff4e is only an import thunk (jmp dword ptr [0x8042e4]) into
+// the Ogre DLL, so there is no native body to recover. The code below is a
+// forwarding stand-in.
+// INFERRED: the real export is Ogre 1.4's SceneNode::getAutoTrackOffset. The
+// original returns the node's mAutoTrackOffset member, so this reproduces that
+// through the DLL export.
+
+namespace Ogre
+{
+	class Vector3;
+
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackOffset(void);
+	};
+}
+
+// INFERRED: IAT slot at 0x8042e4 resolves to the OgreMain export; model it as a
+// dllimport forwarder taking the object pointer in ecx.
+extern "C" __declspec(dllimport) const Ogre::Vector3& __fastcall
+	OgreMain_SceneNode_getAutoTrackOffset(Ogre::SceneNode* self, int unusedEdx);
+
+const Ogre::Vector3& Ogre::SceneNode::getAutoTrackOffset(void)
+{
+	return OgreMain_SceneNode_getAutoTrackOffset(this, 0);
+}
+```
+============================== 21:24:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// The original at 0x0069ff4e is a bare import thunk: jmp dword ptr [IAT slot].
+// INFERRED: forward to a __thiscall dllimport member with the same `this`
+// (ecx untouched), so /O2 emits a tail-call jmp through the IAT with no extra
+// setup.
+
+namespace Ogre
+{
+	class Vector3;
+
+	// INFERRED: stand-in for the OgreMain export; only used to produce the
+	// indirect jump through the import slot.
+	class SceneNodeImport
+	{
+	public:
+		__declspec(dllimport) const Vector3& getAutoTrackOffsetImpl(void);
+	};
+
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackOffset(void);
+	};
+}
+
+const Ogre::Vector3& Ogre::SceneNode::getAutoTrackOffset(void)
+{
+	return reinterpret_cast<SceneNodeImport*>(this)->getAutoTrackOffsetImpl();
+}
+```

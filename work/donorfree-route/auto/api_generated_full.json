@@ -1,0 +1,6805 @@
+{
+  "original": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+  "client": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+  "cases": {
+    "g00001": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "create"
+    },
+    "g00002": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "create"
+    },
+    "g00003": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "create"
+    },
+    "g00004": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "create"
+    },
+    "g00005": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "create"
+    },
+    "g00006": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "create"
+    },
+    "g00007": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "create"
+    },
+    "g00008": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "create"
+    },
+    "g00009": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "create"
+    },
+    "g00010": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "create"
+    },
+    "g00011": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "create"
+    },
+    "g00012": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "create"
+    },
+    "g00013": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "create"
+    },
+    "g00014": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "create"
+    },
+    "g00015": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "create"
+    },
+    "g00016": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "create"
+    },
+    "g00017": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "create"
+    },
+    "g00018": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "create"
+    },
+    "g00019": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "create"
+    },
+    "g00020": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "create"
+    },
+    "g00021": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "create"
+    },
+    "g00022": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "create"
+    },
+    "g00023": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "create"
+    },
+    "g00024": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "create"
+    },
+    "g00025": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "create"
+    },
+    "g00026": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "create"
+    },
+    "g00027": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "create"
+    },
+    "g00028": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "create"
+    },
+    "g00029": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "create"
+    },
+    "g00030": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "create"
+    },
+    "g00031": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "create"
+    },
+    "g00032": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "create"
+    },
+    "g00033": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "create"
+    },
+    "g00034": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "create"
+    },
+    "g00035": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "create"
+    },
+    "g00036": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "create"
+    },
+    "g00037": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "create"
+    },
+    "g00038": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "create"
+    },
+    "g00039": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "create"
+    },
+    "g00040": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "create"
+    },
+    "g00041": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "create"
+    },
+    "g00042": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "create"
+    },
+    "g00043": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Message",
+      "operation": "create"
+    },
+    "g00044": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Model",
+      "operation": "create"
+    },
+    "g00045": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "create"
+    },
+    "g00046": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "create"
+    },
+    "g00047": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "create"
+    },
+    "g00048": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "create"
+    },
+    "g00049": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "create"
+    },
+    "g00050": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "create"
+    },
+    "g00051": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "create"
+    },
+    "g00052": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "create"
+    },
+    "g00053": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "create"
+    },
+    "g00054": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "create"
+    },
+    "g00055": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Part",
+      "operation": "create"
+    },
+    "g00056": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "create"
+    },
+    "g00057": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "create"
+    },
+    "g00058": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "create"
+    },
+    "g00059": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "create"
+    },
+    "g00060": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "create"
+    },
+    "g00061": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Script",
+      "operation": "create"
+    },
+    "g00062": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "create"
+    },
+    "g00063": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "create"
+    },
+    "g00064": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "create"
+    },
+    "g00065": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "create"
+    },
+    "g00066": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "create"
+    },
+    "g00067": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "create"
+    },
+    "g00068": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "create"
+    },
+    "g00069": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "create"
+    },
+    "g00070": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "create"
+    },
+    "g00071": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "create"
+    },
+    "g00072": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "create"
+    },
+    "g00073": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "create"
+    },
+    "g00074": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "create"
+    },
+    "g00075": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "create"
+    },
+    "g00076": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Team",
+      "operation": "create"
+    },
+    "g00077": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "create"
+    },
+    "g00078": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "create"
+    },
+    "g00079": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "create"
+    },
+    "g00080": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "create"
+    },
+    "g00081": {
+      "category": "generated_create",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "create"
+    },
+    "g00082": {
+      "category": "generated_create",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "create"
+    },
+    "g00083": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "class_name"
+    },
+    "g00084": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "class_name"
+    },
+    "g00085": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "class_name"
+    },
+    "g00086": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "class_name"
+    },
+    "g00087": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "class_name"
+    },
+    "g00088": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "class_name"
+    },
+    "g00089": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "class_name"
+    },
+    "g00090": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "class_name"
+    },
+    "g00091": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "class_name"
+    },
+    "g00092": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "class_name"
+    },
+    "g00093": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "class_name"
+    },
+    "g00094": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "class_name"
+    },
+    "g00095": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "class_name"
+    },
+    "g00096": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "class_name"
+    },
+    "g00097": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "class_name"
+    },
+    "g00098": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "class_name"
+    },
+    "g00099": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "class_name"
+    },
+    "g00100": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "class_name"
+    },
+    "g00101": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "class_name"
+    },
+    "g00102": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "class_name"
+    },
+    "g00103": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "class_name"
+    },
+    "g00104": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "class_name"
+    },
+    "g00105": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "class_name"
+    },
+    "g00106": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "class_name"
+    },
+    "g00107": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "class_name"
+    },
+    "g00108": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "class_name"
+    },
+    "g00109": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "class_name"
+    },
+    "g00110": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "class_name"
+    },
+    "g00111": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "class_name"
+    },
+    "g00112": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "class_name"
+    },
+    "g00113": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "class_name"
+    },
+    "g00114": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "class_name"
+    },
+    "g00115": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "class_name"
+    },
+    "g00116": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "class_name"
+    },
+    "g00117": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "class_name"
+    },
+    "g00118": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "class_name"
+    },
+    "g00119": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "class_name"
+    },
+    "g00120": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "class_name"
+    },
+    "g00121": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "class_name"
+    },
+    "g00122": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "class_name"
+    },
+    "g00123": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "class_name"
+    },
+    "g00124": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "class_name"
+    },
+    "g00125": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Message",
+      "operation": "class_name"
+    },
+    "g00126": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Model",
+      "operation": "class_name"
+    },
+    "g00127": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "class_name"
+    },
+    "g00128": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "class_name"
+    },
+    "g00129": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "class_name"
+    },
+    "g00130": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "class_name"
+    },
+    "g00131": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "class_name"
+    },
+    "g00132": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "class_name"
+    },
+    "g00133": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "class_name"
+    },
+    "g00134": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "class_name"
+    },
+    "g00135": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "class_name"
+    },
+    "g00136": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "class_name"
+    },
+    "g00137": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Part",
+      "operation": "class_name"
+    },
+    "g00138": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "class_name"
+    },
+    "g00139": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "class_name"
+    },
+    "g00140": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "class_name"
+    },
+    "g00141": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "class_name"
+    },
+    "g00142": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "class_name"
+    },
+    "g00143": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Script",
+      "operation": "class_name"
+    },
+    "g00144": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "class_name"
+    },
+    "g00145": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "class_name"
+    },
+    "g00146": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "class_name"
+    },
+    "g00147": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "class_name"
+    },
+    "g00148": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "class_name"
+    },
+    "g00149": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "class_name"
+    },
+    "g00150": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "class_name"
+    },
+    "g00151": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "class_name"
+    },
+    "g00152": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "class_name"
+    },
+    "g00153": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "class_name"
+    },
+    "g00154": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "class_name"
+    },
+    "g00155": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "class_name"
+    },
+    "g00156": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "class_name"
+    },
+    "g00157": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "class_name"
+    },
+    "g00158": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Team",
+      "operation": "class_name"
+    },
+    "g00159": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "class_name"
+    },
+    "g00160": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "class_name"
+    },
+    "g00161": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "class_name"
+    },
+    "g00162": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "class_name"
+    },
+    "g00163": {
+      "category": "generated_class_name",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "class_name"
+    },
+    "g00164": {
+      "category": "generated_class_name",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "class_name"
+    },
+    "g00165": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "name_roundtrip"
+    },
+    "g00166": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "name_roundtrip"
+    },
+    "g00167": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "name_roundtrip"
+    },
+    "g00168": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "name_roundtrip"
+    },
+    "g00169": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "name_roundtrip"
+    },
+    "g00170": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "name_roundtrip"
+    },
+    "g00171": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "name_roundtrip"
+    },
+    "g00172": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "name_roundtrip"
+    },
+    "g00173": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "name_roundtrip"
+    },
+    "g00174": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "name_roundtrip"
+    },
+    "g00175": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "name_roundtrip"
+    },
+    "g00176": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "name_roundtrip"
+    },
+    "g00177": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "name_roundtrip"
+    },
+    "g00178": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "name_roundtrip"
+    },
+    "g00179": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "name_roundtrip"
+    },
+    "g00180": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "name_roundtrip"
+    },
+    "g00181": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "name_roundtrip"
+    },
+    "g00182": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "name_roundtrip"
+    },
+    "g00183": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "name_roundtrip"
+    },
+    "g00184": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "name_roundtrip"
+    },
+    "g00185": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "name_roundtrip"
+    },
+    "g00186": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "name_roundtrip"
+    },
+    "g00187": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "name_roundtrip"
+    },
+    "g00188": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "name_roundtrip"
+    },
+    "g00189": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "name_roundtrip"
+    },
+    "g00190": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "name_roundtrip"
+    },
+    "g00191": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "name_roundtrip"
+    },
+    "g00192": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "name_roundtrip"
+    },
+    "g00193": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "name_roundtrip"
+    },
+    "g00194": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "name_roundtrip"
+    },
+    "g00195": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "name_roundtrip"
+    },
+    "g00196": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "name_roundtrip"
+    },
+    "g00197": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "name_roundtrip"
+    },
+    "g00198": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "name_roundtrip"
+    },
+    "g00199": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "name_roundtrip"
+    },
+    "g00200": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "name_roundtrip"
+    },
+    "g00201": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "name_roundtrip"
+    },
+    "g00202": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "name_roundtrip"
+    },
+    "g00203": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "name_roundtrip"
+    },
+    "g00204": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "name_roundtrip"
+    },
+    "g00205": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "name_roundtrip"
+    },
+    "g00206": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "name_roundtrip"
+    },
+    "g00207": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Message",
+      "operation": "name_roundtrip"
+    },
+    "g00208": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Model",
+      "operation": "name_roundtrip"
+    },
+    "g00209": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "name_roundtrip"
+    },
+    "g00210": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "name_roundtrip"
+    },
+    "g00211": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "name_roundtrip"
+    },
+    "g00212": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "name_roundtrip"
+    },
+    "g00213": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "name_roundtrip"
+    },
+    "g00214": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "name_roundtrip"
+    },
+    "g00215": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "name_roundtrip"
+    },
+    "g00216": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "name_roundtrip"
+    },
+    "g00217": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "name_roundtrip"
+    },
+    "g00218": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "name_roundtrip"
+    },
+    "g00219": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Part",
+      "operation": "name_roundtrip"
+    },
+    "g00220": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "name_roundtrip"
+    },
+    "g00221": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "name_roundtrip"
+    },
+    "g00222": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "name_roundtrip"
+    },
+    "g00223": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "name_roundtrip"
+    },
+    "g00224": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "name_roundtrip"
+    },
+    "g00225": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Script",
+      "operation": "name_roundtrip"
+    },
+    "g00226": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "name_roundtrip"
+    },
+    "g00227": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "name_roundtrip"
+    },
+    "g00228": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "name_roundtrip"
+    },
+    "g00229": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "name_roundtrip"
+    },
+    "g00230": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "name_roundtrip"
+    },
+    "g00231": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "name_roundtrip"
+    },
+    "g00232": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "name_roundtrip"
+    },
+    "g00233": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "name_roundtrip"
+    },
+    "g00234": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "name_roundtrip"
+    },
+    "g00235": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "name_roundtrip"
+    },
+    "g00236": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "name_roundtrip"
+    },
+    "g00237": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "name_roundtrip"
+    },
+    "g00238": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "name_roundtrip"
+    },
+    "g00239": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "name_roundtrip"
+    },
+    "g00240": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Team",
+      "operation": "name_roundtrip"
+    },
+    "g00241": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "name_roundtrip"
+    },
+    "g00242": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "name_roundtrip"
+    },
+    "g00243": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "name_roundtrip"
+    },
+    "g00244": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "name_roundtrip"
+    },
+    "g00245": {
+      "category": "generated_name_roundtrip",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "name_roundtrip"
+    },
+    "g00246": {
+      "category": "generated_name_roundtrip",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "name_roundtrip"
+    },
+    "g00247": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "parent_set"
+    },
+    "g00248": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "parent_set"
+    },
+    "g00249": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "parent_set"
+    },
+    "g00250": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "parent_set"
+    },
+    "g00251": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "parent_set"
+    },
+    "g00252": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "parent_set"
+    },
+    "g00253": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "parent_set"
+    },
+    "g00254": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "parent_set"
+    },
+    "g00255": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "parent_set"
+    },
+    "g00256": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "parent_set"
+    },
+    "g00257": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "parent_set"
+    },
+    "g00258": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "parent_set"
+    },
+    "g00259": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "parent_set"
+    },
+    "g00260": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "parent_set"
+    },
+    "g00261": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "parent_set"
+    },
+    "g00262": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "parent_set"
+    },
+    "g00263": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "parent_set"
+    },
+    "g00264": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "parent_set"
+    },
+    "g00265": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "parent_set"
+    },
+    "g00266": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "parent_set"
+    },
+    "g00267": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "parent_set"
+    },
+    "g00268": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "parent_set"
+    },
+    "g00269": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "parent_set"
+    },
+    "g00270": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "parent_set"
+    },
+    "g00271": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "parent_set"
+    },
+    "g00272": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "parent_set"
+    },
+    "g00273": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "parent_set"
+    },
+    "g00274": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "parent_set"
+    },
+    "g00275": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "parent_set"
+    },
+    "g00276": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "parent_set"
+    },
+    "g00277": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "parent_set"
+    },
+    "g00278": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "parent_set"
+    },
+    "g00279": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "parent_set"
+    },
+    "g00280": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "parent_set"
+    },
+    "g00281": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "parent_set"
+    },
+    "g00282": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "parent_set"
+    },
+    "g00283": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "parent_set"
+    },
+    "g00284": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "parent_set"
+    },
+    "g00285": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "parent_set"
+    },
+    "g00286": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "parent_set"
+    },
+    "g00287": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "parent_set"
+    },
+    "g00288": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "parent_set"
+    },
+    "g00289": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Message",
+      "operation": "parent_set"
+    },
+    "g00290": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Model",
+      "operation": "parent_set"
+    },
+    "g00291": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "parent_set"
+    },
+    "g00292": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "parent_set"
+    },
+    "g00293": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "parent_set"
+    },
+    "g00294": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "parent_set"
+    },
+    "g00295": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "parent_set"
+    },
+    "g00296": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "parent_set"
+    },
+    "g00297": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "parent_set"
+    },
+    "g00298": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "parent_set"
+    },
+    "g00299": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "parent_set"
+    },
+    "g00300": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "parent_set"
+    },
+    "g00301": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Part",
+      "operation": "parent_set"
+    },
+    "g00302": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "parent_set"
+    },
+    "g00303": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "parent_set"
+    },
+    "g00304": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "parent_set"
+    },
+    "g00305": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "parent_set"
+    },
+    "g00306": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "parent_set"
+    },
+    "g00307": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Script",
+      "operation": "parent_set"
+    },
+    "g00308": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "parent_set"
+    },
+    "g00309": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "parent_set"
+    },
+    "g00310": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "parent_set"
+    },
+    "g00311": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "parent_set"
+    },
+    "g00312": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "parent_set"
+    },
+    "g00313": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "parent_set"
+    },
+    "g00314": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "parent_set"
+    },
+    "g00315": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "parent_set"
+    },
+    "g00316": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "parent_set"
+    },
+    "g00317": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "parent_set"
+    },
+    "g00318": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "parent_set"
+    },
+    "g00319": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "parent_set"
+    },
+    "g00320": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "parent_set"
+    },
+    "g00321": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "parent_set"
+    },
+    "g00322": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Team",
+      "operation": "parent_set"
+    },
+    "g00323": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "parent_set"
+    },
+    "g00324": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "parent_set"
+    },
+    "g00325": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "parent_set"
+    },
+    "g00326": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "parent_set"
+    },
+    "g00327": {
+      "category": "generated_parent_set",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "parent_set"
+    },
+    "g00328": {
+      "category": "generated_parent_set",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "parent_set"
+    },
+    "g00329": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "parent_clear"
+    },
+    "g00330": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "parent_clear"
+    },
+    "g00331": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "parent_clear"
+    },
+    "g00332": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "parent_clear"
+    },
+    "g00333": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "parent_clear"
+    },
+    "g00334": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "parent_clear"
+    },
+    "g00335": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "parent_clear"
+    },
+    "g00336": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "parent_clear"
+    },
+    "g00337": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "parent_clear"
+    },
+    "g00338": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "parent_clear"
+    },
+    "g00339": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "parent_clear"
+    },
+    "g00340": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "parent_clear"
+    },
+    "g00341": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "parent_clear"
+    },
+    "g00342": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "parent_clear"
+    },
+    "g00343": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "parent_clear"
+    },
+    "g00344": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "parent_clear"
+    },
+    "g00345": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "parent_clear"
+    },
+    "g00346": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "parent_clear"
+    },
+    "g00347": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "parent_clear"
+    },
+    "g00348": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "parent_clear"
+    },
+    "g00349": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "parent_clear"
+    },
+    "g00350": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "parent_clear"
+    },
+    "g00351": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "parent_clear"
+    },
+    "g00352": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "parent_clear"
+    },
+    "g00353": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "parent_clear"
+    },
+    "g00354": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "parent_clear"
+    },
+    "g00355": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "parent_clear"
+    },
+    "g00356": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "parent_clear"
+    },
+    "g00357": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "parent_clear"
+    },
+    "g00358": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "parent_clear"
+    },
+    "g00359": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "parent_clear"
+    },
+    "g00360": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "parent_clear"
+    },
+    "g00361": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "parent_clear"
+    },
+    "g00362": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "parent_clear"
+    },
+    "g00363": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "parent_clear"
+    },
+    "g00364": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "parent_clear"
+    },
+    "g00365": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "parent_clear"
+    },
+    "g00366": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "parent_clear"
+    },
+    "g00367": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "parent_clear"
+    },
+    "g00368": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "parent_clear"
+    },
+    "g00369": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "parent_clear"
+    },
+    "g00370": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "parent_clear"
+    },
+    "g00371": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Message",
+      "operation": "parent_clear"
+    },
+    "g00372": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Model",
+      "operation": "parent_clear"
+    },
+    "g00373": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "parent_clear"
+    },
+    "g00374": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "parent_clear"
+    },
+    "g00375": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "parent_clear"
+    },
+    "g00376": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "parent_clear"
+    },
+    "g00377": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "parent_clear"
+    },
+    "g00378": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "parent_clear"
+    },
+    "g00379": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "parent_clear"
+    },
+    "g00380": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "parent_clear"
+    },
+    "g00381": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "parent_clear"
+    },
+    "g00382": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "parent_clear"
+    },
+    "g00383": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Part",
+      "operation": "parent_clear"
+    },
+    "g00384": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "parent_clear"
+    },
+    "g00385": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "parent_clear"
+    },
+    "g00386": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "parent_clear"
+    },
+    "g00387": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "parent_clear"
+    },
+    "g00388": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "parent_clear"
+    },
+    "g00389": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Script",
+      "operation": "parent_clear"
+    },
+    "g00390": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "parent_clear"
+    },
+    "g00391": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "parent_clear"
+    },
+    "g00392": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "parent_clear"
+    },
+    "g00393": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "parent_clear"
+    },
+    "g00394": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "parent_clear"
+    },
+    "g00395": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "parent_clear"
+    },
+    "g00396": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "parent_clear"
+    },
+    "g00397": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "parent_clear"
+    },
+    "g00398": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "parent_clear"
+    },
+    "g00399": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "parent_clear"
+    },
+    "g00400": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "parent_clear"
+    },
+    "g00401": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "parent_clear"
+    },
+    "g00402": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "parent_clear"
+    },
+    "g00403": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "parent_clear"
+    },
+    "g00404": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Team",
+      "operation": "parent_clear"
+    },
+    "g00405": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "parent_clear"
+    },
+    "g00406": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "parent_clear"
+    },
+    "g00407": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "parent_clear"
+    },
+    "g00408": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "parent_clear"
+    },
+    "g00409": {
+      "category": "generated_parent_clear",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "parent_clear"
+    },
+    "g00410": {
+      "category": "generated_parent_clear",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "parent_clear"
+    },
+    "g00411": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Accoutrement",
+      "operation": "clone_name"
+    },
+    "g00412": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "clone_name"
+    },
+    "g00413": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "clone_name"
+    },
+    "g00414": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "clone_name"
+    },
+    "g00415": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "clone_name"
+    },
+    "g00416": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "clone_name"
+    },
+    "g00417": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "clone_name"
+    },
+    "g00418": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "clone_name"
+    },
+    "g00419": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "clone_name"
+    },
+    "g00420": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "clone_name"
+    },
+    "g00421": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "clone_name"
+    },
+    "g00422": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "clone_name"
+    },
+    "g00423": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "clone_name"
+    },
+    "g00424": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "clone_name"
+    },
+    "g00425": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "clone_name"
+    },
+    "g00426": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "clone_name"
+    },
+    "g00427": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "clone_name"
+    },
+    "g00428": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "clone_name"
+    },
+    "g00429": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "clone_name"
+    },
+    "g00430": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "clone_name"
+    },
+    "g00431": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "clone_name"
+    },
+    "g00432": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "clone_name"
+    },
+    "g00433": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "clone_name"
+    },
+    "g00434": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "clone_name"
+    },
+    "g00435": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "clone_name"
+    },
+    "g00436": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "clone_name"
+    },
+    "g00437": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "clone_name"
+    },
+    "g00438": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "clone_name"
+    },
+    "g00439": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "clone_name"
+    },
+    "g00440": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "clone_name"
+    },
+    "g00441": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "clone_name"
+    },
+    "g00442": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "clone_name"
+    },
+    "g00443": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "clone_name"
+    },
+    "g00444": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "clone_name"
+    },
+    "g00445": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "clone_name"
+    },
+    "g00446": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "clone_name"
+    },
+    "g00447": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "clone_name"
+    },
+    "g00448": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "clone_name"
+    },
+    "g00449": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "clone_name"
+    },
+    "g00450": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "clone_name"
+    },
+    "g00451": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "clone_name"
+    },
+    "g00452": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "clone_name"
+    },
+    "g00453": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Message",
+      "operation": "clone_name"
+    },
+    "g00454": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Model",
+      "operation": "clone_name"
+    },
+    "g00455": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "clone_name"
+    },
+    "g00456": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "NetworkClient",
+      "operation": "clone_name"
+    },
+    "g00457": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "clone_name"
+    },
+    "g00458": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "clone_name"
+    },
+    "g00459": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "NetworkServer",
+      "operation": "clone_name"
+    },
+    "g00460": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "clone_name"
+    },
+    "g00461": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "clone_name"
+    },
+    "g00462": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "clone_name"
+    },
+    "g00463": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "clone_name"
+    },
+    "g00464": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "clone_name"
+    },
+    "g00465": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Part",
+      "operation": "clone_name"
+    },
+    "g00466": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "clone_name"
+    },
+    "g00467": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "clone_name"
+    },
+    "g00468": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "clone_name"
+    },
+    "g00469": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "clone_name"
+    },
+    "g00470": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "clone_name"
+    },
+    "g00471": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Script",
+      "operation": "clone_name"
+    },
+    "g00472": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "clone_name"
+    },
+    "g00473": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "clone_name"
+    },
+    "g00474": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "clone_name"
+    },
+    "g00475": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "clone_name"
+    },
+    "g00476": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "clone_name"
+    },
+    "g00477": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "clone_name"
+    },
+    "g00478": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "clone_name"
+    },
+    "g00479": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "clone_name"
+    },
+    "g00480": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "clone_name"
+    },
+    "g00481": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "clone_name"
+    },
+    "g00482": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "clone_name"
+    },
+    "g00483": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "clone_name"
+    },
+    "g00484": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "StockSound",
+      "operation": "clone_name"
+    },
+    "g00485": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "clone_name"
+    },
+    "g00486": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Team",
+      "operation": "clone_name"
+    },
+    "g00487": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "clone_name"
+    },
+    "g00488": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "clone_name"
+    },
+    "g00489": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "clone_name"
+    },
+    "g00490": {
+      "category": "generated_clone_name",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "clone_name"
+    },
+    "g00491": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Visit",
+      "operation": "clone_name"
+    },
+    "g00492": {
+      "category": "generated_clone_name",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "clone_name"
+    },
+    "g00493": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "children_empty"
+    },
+    "g00494": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "children_empty"
+    },
+    "g00495": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "children_empty"
+    },
+    "g00496": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "children_empty"
+    },
+    "g00497": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "children_empty"
+    },
+    "g00498": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "children_empty"
+    },
+    "g00499": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "children_empty"
+    },
+    "g00500": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "children_empty"
+    },
+    "g00501": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "children_empty"
+    },
+    "g00502": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "children_empty"
+    },
+    "g00503": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "children_empty"
+    },
+    "g00504": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "children_empty"
+    },
+    "g00505": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "children_empty"
+    },
+    "g00506": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "children_empty"
+    },
+    "g00507": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "children_empty"
+    },
+    "g00508": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "children_empty"
+    },
+    "g00509": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "children_empty"
+    },
+    "g00510": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "children_empty"
+    },
+    "g00511": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "children_empty"
+    },
+    "g00512": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "children_empty"
+    },
+    "g00513": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "children_empty"
+    },
+    "g00514": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "children_empty"
+    },
+    "g00515": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "children_empty"
+    },
+    "g00516": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "children_empty"
+    },
+    "g00517": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "children_empty"
+    },
+    "g00518": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "children_empty"
+    },
+    "g00519": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "children_empty"
+    },
+    "g00520": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "children_empty"
+    },
+    "g00521": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "children_empty"
+    },
+    "g00522": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "children_empty"
+    },
+    "g00523": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "children_empty"
+    },
+    "g00524": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "children_empty"
+    },
+    "g00525": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "children_empty"
+    },
+    "g00526": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "children_empty"
+    },
+    "g00527": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "children_empty"
+    },
+    "g00528": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "children_empty"
+    },
+    "g00529": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "children_empty"
+    },
+    "g00530": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "children_empty"
+    },
+    "g00531": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "children_empty"
+    },
+    "g00532": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "children_empty"
+    },
+    "g00533": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "children_empty"
+    },
+    "g00534": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "children_empty"
+    },
+    "g00535": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Message",
+      "operation": "children_empty"
+    },
+    "g00536": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Model",
+      "operation": "children_empty"
+    },
+    "g00537": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "children_empty"
+    },
+    "g00538": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "children_empty"
+    },
+    "g00539": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "children_empty"
+    },
+    "g00540": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "children_empty"
+    },
+    "g00541": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "children_empty"
+    },
+    "g00542": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "children_empty"
+    },
+    "g00543": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "children_empty"
+    },
+    "g00544": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "children_empty"
+    },
+    "g00545": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "children_empty"
+    },
+    "g00546": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "children_empty"
+    },
+    "g00547": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Part",
+      "operation": "children_empty"
+    },
+    "g00548": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "children_empty"
+    },
+    "g00549": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "children_empty"
+    },
+    "g00550": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "children_empty"
+    },
+    "g00551": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "children_empty"
+    },
+    "g00552": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "children_empty"
+    },
+    "g00553": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Script",
+      "operation": "children_empty"
+    },
+    "g00554": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "children_empty"
+    },
+    "g00555": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "children_empty"
+    },
+    "g00556": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "children_empty"
+    },
+    "g00557": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "children_empty"
+    },
+    "g00558": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "children_empty"
+    },
+    "g00559": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "children_empty"
+    },
+    "g00560": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "children_empty"
+    },
+    "g00561": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "children_empty"
+    },
+    "g00562": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "children_empty"
+    },
+    "g00563": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "children_empty"
+    },
+    "g00564": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "children_empty"
+    },
+    "g00565": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "children_empty"
+    },
+    "g00566": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "children_empty"
+    },
+    "g00567": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "children_empty"
+    },
+    "g00568": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Team",
+      "operation": "children_empty"
+    },
+    "g00569": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "children_empty"
+    },
+    "g00570": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "children_empty"
+    },
+    "g00571": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "children_empty"
+    },
+    "g00572": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "children_empty"
+    },
+    "g00573": {
+      "category": "generated_children_empty",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "children_empty"
+    },
+    "g00574": {
+      "category": "generated_children_empty",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "children_empty"
+    },
+    "g00575": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "children_single"
+    },
+    "g00576": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "children_single"
+    },
+    "g00577": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "children_single"
+    },
+    "g00578": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "children_single"
+    },
+    "g00579": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "children_single"
+    },
+    "g00580": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "children_single"
+    },
+    "g00581": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "children_single"
+    },
+    "g00582": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "children_single"
+    },
+    "g00583": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "children_single"
+    },
+    "g00584": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "children_single"
+    },
+    "g00585": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "children_single"
+    },
+    "g00586": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "children_single"
+    },
+    "g00587": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "children_single"
+    },
+    "g00588": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "children_single"
+    },
+    "g00589": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "children_single"
+    },
+    "g00590": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "children_single"
+    },
+    "g00591": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "children_single"
+    },
+    "g00592": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "children_single"
+    },
+    "g00593": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "children_single"
+    },
+    "g00594": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "children_single"
+    },
+    "g00595": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "children_single"
+    },
+    "g00596": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "children_single"
+    },
+    "g00597": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "children_single"
+    },
+    "g00598": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "children_single"
+    },
+    "g00599": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "children_single"
+    },
+    "g00600": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "children_single"
+    },
+    "g00601": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "children_single"
+    },
+    "g00602": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "children_single"
+    },
+    "g00603": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "children_single"
+    },
+    "g00604": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "children_single"
+    },
+    "g00605": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "children_single"
+    },
+    "g00606": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "children_single"
+    },
+    "g00607": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "children_single"
+    },
+    "g00608": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "children_single"
+    },
+    "g00609": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "children_single"
+    },
+    "g00610": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "children_single"
+    },
+    "g00611": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "children_single"
+    },
+    "g00612": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "children_single"
+    },
+    "g00613": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "children_single"
+    },
+    "g00614": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "children_single"
+    },
+    "g00615": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "children_single"
+    },
+    "g00616": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "children_single"
+    },
+    "g00617": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Message",
+      "operation": "children_single"
+    },
+    "g00618": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Model",
+      "operation": "children_single"
+    },
+    "g00619": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "children_single"
+    },
+    "g00620": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "children_single"
+    },
+    "g00621": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "children_single"
+    },
+    "g00622": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "children_single"
+    },
+    "g00623": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "children_single"
+    },
+    "g00624": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "children_single"
+    },
+    "g00625": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "children_single"
+    },
+    "g00626": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "children_single"
+    },
+    "g00627": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "children_single"
+    },
+    "g00628": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "children_single"
+    },
+    "g00629": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Part",
+      "operation": "children_single"
+    },
+    "g00630": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "children_single"
+    },
+    "g00631": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "children_single"
+    },
+    "g00632": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "children_single"
+    },
+    "g00633": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "children_single"
+    },
+    "g00634": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "children_single"
+    },
+    "g00635": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Script",
+      "operation": "children_single"
+    },
+    "g00636": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "children_single"
+    },
+    "g00637": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "children_single"
+    },
+    "g00638": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "children_single"
+    },
+    "g00639": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "children_single"
+    },
+    "g00640": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "children_single"
+    },
+    "g00641": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "children_single"
+    },
+    "g00642": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "children_single"
+    },
+    "g00643": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "children_single"
+    },
+    "g00644": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "children_single"
+    },
+    "g00645": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "children_single"
+    },
+    "g00646": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "children_single"
+    },
+    "g00647": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "children_single"
+    },
+    "g00648": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "children_single"
+    },
+    "g00649": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "children_single"
+    },
+    "g00650": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Team",
+      "operation": "children_single"
+    },
+    "g00651": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "children_single"
+    },
+    "g00652": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "children_single"
+    },
+    "g00653": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "children_single"
+    },
+    "g00654": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "children_single"
+    },
+    "g00655": {
+      "category": "generated_children_single",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "children_single"
+    },
+    "g00656": {
+      "category": "generated_children_single",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "children_single"
+    },
+    "g00657": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "find_child"
+    },
+    "g00658": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "find_child"
+    },
+    "g00659": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "find_child"
+    },
+    "g00660": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "find_child"
+    },
+    "g00661": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "find_child"
+    },
+    "g00662": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "find_child"
+    },
+    "g00663": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "find_child"
+    },
+    "g00664": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "find_child"
+    },
+    "g00665": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "find_child"
+    },
+    "g00666": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "find_child"
+    },
+    "g00667": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "find_child"
+    },
+    "g00668": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "find_child"
+    },
+    "g00669": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "find_child"
+    },
+    "g00670": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "find_child"
+    },
+    "g00671": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "find_child"
+    },
+    "g00672": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "find_child"
+    },
+    "g00673": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "find_child"
+    },
+    "g00674": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "find_child"
+    },
+    "g00675": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "find_child"
+    },
+    "g00676": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "find_child"
+    },
+    "g00677": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "find_child"
+    },
+    "g00678": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "find_child"
+    },
+    "g00679": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "find_child"
+    },
+    "g00680": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "find_child"
+    },
+    "g00681": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "find_child"
+    },
+    "g00682": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "find_child"
+    },
+    "g00683": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "find_child"
+    },
+    "g00684": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "find_child"
+    },
+    "g00685": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "find_child"
+    },
+    "g00686": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "find_child"
+    },
+    "g00687": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Hole",
+      "operation": "find_child"
+    },
+    "g00688": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Hopper",
+      "operation": "find_child"
+    },
+    "g00689": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "HopperBin",
+      "operation": "find_child"
+    },
+    "g00690": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "HtmlService",
+      "operation": "find_child"
+    },
+    "g00691": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "HtmlWindow",
+      "operation": "find_child"
+    },
+    "g00692": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Humanoid",
+      "operation": "find_child"
+    },
+    "g00693": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "Instance",
+      "operation": "find_child"
+    },
+    "g00694": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "IntValue",
+      "operation": "find_child"
+    },
+    "g00695": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "Item",
+      "operation": "find_child"
+    },
+    "g00696": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "JointInstance",
+      "operation": "find_child"
+    },
+    "g00697": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Lighting",
+      "operation": "find_child"
+    },
+    "g00698": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "LocalScript",
+      "operation": "find_child"
+    },
+    "g00699": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Message",
+      "operation": "find_child"
+    },
+    "g00700": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Model",
+      "operation": "find_child"
+    },
+    "g00701": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Motor",
+      "operation": "find_child"
+    },
+    "g00702": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "NetworkClient",
+      "operation": "find_child"
+    },
+    "g00703": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "NetworkPeer",
+      "operation": "find_child"
+    },
+    "g00704": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "NetworkReplicator",
+      "operation": "find_child"
+    },
+    "g00705": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "NetworkServer",
+      "operation": "find_child"
+    },
+    "g00706": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "NetworkSettings",
+      "operation": "find_child"
+    },
+    "g00707": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "NumberValue",
+      "operation": "find_child"
+    },
+    "g00708": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "ObjectValue",
+      "operation": "find_child"
+    },
+    "g00709": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "PVInstance",
+      "operation": "find_child"
+    },
+    "g00710": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Pants",
+      "operation": "find_child"
+    },
+    "g00711": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Part",
+      "operation": "find_child"
+    },
+    "g00712": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "Player",
+      "operation": "find_child"
+    },
+    "g00713": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "Players",
+      "operation": "find_child"
+    },
+    "g00714": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "RenderSettings",
+      "operation": "find_child"
+    },
+    "g00715": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "RocketPropulsion",
+      "operation": "find_child"
+    },
+    "g00716": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "RootInstance",
+      "operation": "find_child"
+    },
+    "g00717": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Script",
+      "operation": "find_child"
+    },
+    "g00718": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Seat",
+      "operation": "find_child"
+    },
+    "g00719": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "ServiceProvider",
+      "operation": "find_child"
+    },
+    "g00720": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Shirt",
+      "operation": "find_child"
+    },
+    "g00721": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "ShirtGraphic",
+      "operation": "find_child"
+    },
+    "g00722": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Skin",
+      "operation": "find_child"
+    },
+    "g00723": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Sky",
+      "operation": "find_child"
+    },
+    "g00724": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Sound",
+      "operation": "find_child"
+    },
+    "g00725": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "SoundService",
+      "operation": "find_child"
+    },
+    "g00726": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Sparkles",
+      "operation": "find_child"
+    },
+    "g00727": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "SpawnLocation",
+      "operation": "find_child"
+    },
+    "g00728": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "SpecialMesh",
+      "operation": "find_child"
+    },
+    "g00729": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "StarterPack",
+      "operation": "find_child"
+    },
+    "g00730": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "StockSound",
+      "operation": "find_child"
+    },
+    "g00731": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "StringValue",
+      "operation": "find_child"
+    },
+    "g00732": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Team",
+      "operation": "find_child"
+    },
+    "g00733": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Teams",
+      "operation": "find_child"
+    },
+    "g00734": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Texture",
+      "operation": "find_child"
+    },
+    "g00735": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Tool",
+      "operation": "find_child"
+    },
+    "g00736": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Vector3Value",
+      "operation": "find_child"
+    },
+    "g00737": {
+      "category": "generated_find_child",
+      "status": "pass",
+      "class": "Visit",
+      "operation": "find_child"
+    },
+    "g00738": {
+      "category": "generated_find_child",
+      "status": "original_failed",
+      "class": "Workspace",
+      "operation": "find_child"
+    },
+    "g00739": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Accoutrement",
+      "operation": "find_missing"
+    },
+    "g00740": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Backpack",
+      "operation": "find_missing"
+    },
+    "g00741": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "BackpackItem",
+      "operation": "find_missing"
+    },
+    "g00742": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyAngularVelocity",
+      "operation": "find_missing"
+    },
+    "g00743": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyColors",
+      "operation": "find_missing"
+    },
+    "g00744": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyForce",
+      "operation": "find_missing"
+    },
+    "g00745": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyGyro",
+      "operation": "find_missing"
+    },
+    "g00746": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyPosition",
+      "operation": "find_missing"
+    },
+    "g00747": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyThrust",
+      "operation": "find_missing"
+    },
+    "g00748": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BodyVelocity",
+      "operation": "find_missing"
+    },
+    "g00749": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BoolValue",
+      "operation": "find_missing"
+    },
+    "g00750": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "BrickColorValue",
+      "operation": "find_missing"
+    },
+    "g00751": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "CFrameValue",
+      "operation": "find_missing"
+    },
+    "g00752": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Camera",
+      "operation": "find_missing"
+    },
+    "g00753": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "ClickDetector",
+      "operation": "find_missing"
+    },
+    "g00754": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Clothing",
+      "operation": "find_missing"
+    },
+    "g00755": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Color3Value",
+      "operation": "find_missing"
+    },
+    "g00756": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "DataModel",
+      "operation": "find_missing"
+    },
+    "g00757": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Debris",
+      "operation": "find_missing"
+    },
+    "g00758": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "DebugSettings",
+      "operation": "find_missing"
+    },
+    "g00759": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Decal",
+      "operation": "find_missing"
+    },
+    "g00760": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Explosion",
+      "operation": "find_missing"
+    },
+    "g00761": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "FaceInstance",
+      "operation": "find_missing"
+    },
+    "g00762": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "Feature",
+      "operation": "find_missing"
+    },
+    "g00763": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Flag",
+      "operation": "find_missing"
+    },
+    "g00764": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "FlagStand",
+      "operation": "find_missing"
+    },
+    "g00765": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "ForceField",
+      "operation": "find_missing"
+    },
+    "g00766": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "GameSettings",
+      "operation": "find_missing"
+    },
+    "g00767": {
+      "category": "generated_find_missing",
+      "status": "original_failed",
+      "class": "GlobalSettings",
+      "operation": "find_missing"
+    },
+    "g00768": {
+      "category": "generated_find_missing",
+      "status": "pass",
+      "class": "Hint",
+      "operation": "find_missing"
+    }
+  },
+  "batches": [
+    {
+      "category": "generated_create",
+      "batch": 1,
+      "cases": [
+        "g00001",
+        "g00002",
+        "g00003",
+        "g00004",
+        "g00005",
+        "g00006",
+        "g00007",
+        "g00008",
+        "g00009",
+        "g00010",
+        "g00011",
+        "g00012",
+        "g00013",
+        "g00014",
+        "g00015",
+        "g00016",
+        "g00017",
+        "g00018",
+        "g00019",
+        "g00020",
+        "g00021",
+        "g00022",
+        "g00023",
+        "g00024",
+        "g00025",
+        "g00026",
+        "g00027",
+        "g00028",
+        "g00029",
+        "g00030"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00003",
+            "g00018",
+            "g00020",
+            "g00023",
+            "g00024",
+            "g00028",
+            "g00029"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00003",
+            "g00018",
+            "g00020",
+            "g00023",
+            "g00024",
+            "g00028",
+            "g00029"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_create",
+      "batch": 2,
+      "cases": [
+        "g00031",
+        "g00032",
+        "g00033",
+        "g00034",
+        "g00035",
+        "g00036",
+        "g00037",
+        "g00038",
+        "g00039",
+        "g00040",
+        "g00041",
+        "g00042",
+        "g00043",
+        "g00044",
+        "g00045",
+        "g00046",
+        "g00047",
+        "g00048",
+        "g00049",
+        "g00050",
+        "g00051",
+        "g00052",
+        "g00053",
+        "g00054",
+        "g00055",
+        "g00056",
+        "g00057",
+        "g00058",
+        "g00059",
+        "g00060"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00035",
+            "g00037",
+            "g00039",
+            "g00040",
+            "g00047",
+            "g00048",
+            "g00050",
+            "g00053",
+            "g00056",
+            "g00057",
+            "g00058",
+            "g00060"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00035",
+            "g00037",
+            "g00039",
+            "g00040",
+            "g00047",
+            "g00048",
+            "g00050",
+            "g00053",
+            "g00056",
+            "g00057",
+            "g00058",
+            "g00060"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_create",
+      "batch": 3,
+      "cases": [
+        "g00061",
+        "g00062",
+        "g00063",
+        "g00064",
+        "g00065",
+        "g00066",
+        "g00067",
+        "g00068",
+        "g00069",
+        "g00070",
+        "g00071",
+        "g00072",
+        "g00073",
+        "g00074",
+        "g00075",
+        "g00076",
+        "g00077",
+        "g00078",
+        "g00079",
+        "g00080",
+        "g00081",
+        "g00082"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00063",
+            "g00082"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00063",
+            "g00082"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_class_name",
+      "batch": 1,
+      "cases": [
+        "g00083",
+        "g00084",
+        "g00085",
+        "g00086",
+        "g00087",
+        "g00088",
+        "g00089",
+        "g00090",
+        "g00091",
+        "g00092",
+        "g00093",
+        "g00094",
+        "g00095",
+        "g00096",
+        "g00097",
+        "g00098",
+        "g00099",
+        "g00100",
+        "g00101",
+        "g00102",
+        "g00103",
+        "g00104",
+        "g00105",
+        "g00106",
+        "g00107",
+        "g00108",
+        "g00109",
+        "g00110",
+        "g00111",
+        "g00112"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00085",
+            "g00100",
+            "g00102",
+            "g00105",
+            "g00106",
+            "g00110",
+            "g00111"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00085",
+            "g00100",
+            "g00102",
+            "g00105",
+            "g00106",
+            "g00110",
+            "g00111"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_class_name",
+      "batch": 2,
+      "cases": [
+        "g00113",
+        "g00114",
+        "g00115",
+        "g00116",
+        "g00117",
+        "g00118",
+        "g00119",
+        "g00120",
+        "g00121",
+        "g00122",
+        "g00123",
+        "g00124",
+        "g00125",
+        "g00126",
+        "g00127",
+        "g00128",
+        "g00129",
+        "g00130",
+        "g00131",
+        "g00132",
+        "g00133",
+        "g00134",
+        "g00135",
+        "g00136",
+        "g00137",
+        "g00138",
+        "g00139",
+        "g00140",
+        "g00141",
+        "g00142"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00117",
+            "g00119",
+            "g00121",
+            "g00122",
+            "g00129",
+            "g00130",
+            "g00132",
+            "g00135",
+            "g00138",
+            "g00139",
+            "g00140",
+            "g00142"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00117",
+            "g00119",
+            "g00121",
+            "g00122",
+            "g00129",
+            "g00130",
+            "g00132",
+            "g00135",
+            "g00138",
+            "g00139",
+            "g00140",
+            "g00142"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_class_name",
+      "batch": 3,
+      "cases": [
+        "g00143",
+        "g00144",
+        "g00145",
+        "g00146",
+        "g00147",
+        "g00148",
+        "g00149",
+        "g00150",
+        "g00151",
+        "g00152",
+        "g00153",
+        "g00154",
+        "g00155",
+        "g00156",
+        "g00157",
+        "g00158",
+        "g00159",
+        "g00160",
+        "g00161",
+        "g00162",
+        "g00163",
+        "g00164"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00145",
+            "g00164"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00145",
+            "g00164"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_name_roundtrip",
+      "batch": 1,
+      "cases": [
+        "g00165",
+        "g00166",
+        "g00167",
+        "g00168",
+        "g00169",
+        "g00170",
+        "g00171",
+        "g00172",
+        "g00173",
+        "g00174",
+        "g00175",
+        "g00176",
+        "g00177",
+        "g00178",
+        "g00179",
+        "g00180",
+        "g00181",
+        "g00182",
+        "g00183",
+        "g00184",
+        "g00185",
+        "g00186",
+        "g00187",
+        "g00188",
+        "g00189",
+        "g00190",
+        "g00191",
+        "g00192",
+        "g00193",
+        "g00194"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00167",
+            "g00182",
+            "g00184",
+            "g00187",
+            "g00188",
+            "g00192",
+            "g00193"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00167",
+            "g00182",
+            "g00184",
+            "g00187",
+            "g00188",
+            "g00192",
+            "g00193"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_name_roundtrip",
+      "batch": 2,
+      "cases": [
+        "g00195",
+        "g00196",
+        "g00197",
+        "g00198",
+        "g00199",
+        "g00200",
+        "g00201",
+        "g00202",
+        "g00203",
+        "g00204",
+        "g00205",
+        "g00206",
+        "g00207",
+        "g00208",
+        "g00209",
+        "g00210",
+        "g00211",
+        "g00212",
+        "g00213",
+        "g00214",
+        "g00215",
+        "g00216",
+        "g00217",
+        "g00218",
+        "g00219",
+        "g00220",
+        "g00221",
+        "g00222",
+        "g00223",
+        "g00224"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00199",
+            "g00201",
+            "g00203",
+            "g00204",
+            "g00211",
+            "g00212",
+            "g00214",
+            "g00217",
+            "g00220",
+            "g00221",
+            "g00222",
+            "g00224"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00199",
+            "g00201",
+            "g00203",
+            "g00204",
+            "g00211",
+            "g00212",
+            "g00214",
+            "g00217",
+            "g00220",
+            "g00221",
+            "g00222",
+            "g00224"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_name_roundtrip",
+      "batch": 3,
+      "cases": [
+        "g00225",
+        "g00226",
+        "g00227",
+        "g00228",
+        "g00229",
+        "g00230",
+        "g00231",
+        "g00232",
+        "g00233",
+        "g00234",
+        "g00235",
+        "g00236",
+        "g00237",
+        "g00238",
+        "g00239",
+        "g00240",
+        "g00241",
+        "g00242",
+        "g00243",
+        "g00244",
+        "g00245",
+        "g00246"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00227",
+            "g00246"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00227",
+            "g00246"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_parent_set",
+      "batch": 1,
+      "cases": [
+        "g00247",
+        "g00248",
+        "g00249",
+        "g00250",
+        "g00251",
+        "g00252",
+        "g00253",
+        "g00254",
+        "g00255",
+        "g00256",
+        "g00257",
+        "g00258",
+        "g00259",
+        "g00260",
+        "g00261",
+        "g00262",
+        "g00263",
+        "g00264",
+        "g00265",
+        "g00266",
+        "g00267",
+        "g00268",
+        "g00269",
+        "g00270",
+        "g00271",
+        "g00272",
+        "g00273",
+        "g00274",
+        "g00275",
+        "g00276"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00249",
+            "g00264",
+            "g00266",
+            "g00269",
+            "g00270",
+            "g00274",
+            "g00275"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00249",
+            "g00264",
+            "g00266",
+            "g00269",
+            "g00270",
+            "g00274",
+            "g00275"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_parent_set",
+      "batch": 2,
+      "cases": [
+        "g00277",
+        "g00278",
+        "g00279",
+        "g00280",
+        "g00281",
+        "g00282",
+        "g00283",
+        "g00284",
+        "g00285",
+        "g00286",
+        "g00287",
+        "g00288",
+        "g00289",
+        "g00290",
+        "g00291",
+        "g00292",
+        "g00293",
+        "g00294",
+        "g00295",
+        "g00296",
+        "g00297",
+        "g00298",
+        "g00299",
+        "g00300",
+        "g00301",
+        "g00302",
+        "g00303",
+        "g00304",
+        "g00305",
+        "g00306"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00281",
+            "g00283",
+            "g00285",
+            "g00286",
+            "g00293",
+            "g00294",
+            "g00296",
+            "g00299",
+            "g00302",
+            "g00303",
+            "g00304",
+            "g00306"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00281",
+            "g00283",
+            "g00285",
+            "g00286",
+            "g00293",
+            "g00294",
+            "g00296",
+            "g00299",
+            "g00302",
+            "g00303",
+            "g00304",
+            "g00306"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_parent_set",
+      "batch": 3,
+      "cases": [
+        "g00307",
+        "g00308",
+        "g00309",
+        "g00310",
+        "g00311",
+        "g00312",
+        "g00313",
+        "g00314",
+        "g00315",
+        "g00316",
+        "g00317",
+        "g00318",
+        "g00319",
+        "g00320",
+        "g00321",
+        "g00322",
+        "g00323",
+        "g00324",
+        "g00325",
+        "g00326",
+        "g00327",
+        "g00328"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00309",
+            "g00328"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00309",
+            "g00328"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_parent_clear",
+      "batch": 1,
+      "cases": [
+        "g00329",
+        "g00330",
+        "g00331",
+        "g00332",
+        "g00333",
+        "g00334",
+        "g00335",
+        "g00336",
+        "g00337",
+        "g00338",
+        "g00339",
+        "g00340",
+        "g00341",
+        "g00342",
+        "g00343",
+        "g00344",
+        "g00345",
+        "g00346",
+        "g00347",
+        "g00348",
+        "g00349",
+        "g00350",
+        "g00351",
+        "g00352",
+        "g00353",
+        "g00354",
+        "g00355",
+        "g00356",
+        "g00357",
+        "g00358"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00331",
+            "g00346",
+            "g00348",
+            "g00351",
+            "g00352",
+            "g00356",
+            "g00357"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00331",
+            "g00346",
+            "g00348",
+            "g00351",
+            "g00352",
+            "g00356",
+            "g00357"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_parent_clear",
+      "batch": 2,
+      "cases": [
+        "g00359",
+        "g00360",
+        "g00361",
+        "g00362",
+        "g00363",
+        "g00364",
+        "g00365",
+        "g00366",
+        "g00367",
+        "g00368",
+        "g00369",
+        "g00370",
+        "g00371",
+        "g00372",
+        "g00373",
+        "g00374",
+        "g00375",
+        "g00376",
+        "g00377",
+        "g00378",
+        "g00379",
+        "g00380",
+        "g00381",
+        "g00382",
+        "g00383",
+        "g00384",
+        "g00385",
+        "g00386",
+        "g00387",
+        "g00388"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00363",
+            "g00365",
+            "g00367",
+            "g00368",
+            "g00375",
+            "g00376",
+            "g00378",
+            "g00381",
+            "g00384",
+            "g00385",
+            "g00386",
+            "g00388"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00363",
+            "g00365",
+            "g00367",
+            "g00368",
+            "g00375",
+            "g00376",
+            "g00378",
+            "g00381",
+            "g00384",
+            "g00385",
+            "g00386",
+            "g00388"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_parent_clear",
+      "batch": 3,
+      "cases": [
+        "g00389",
+        "g00390",
+        "g00391",
+        "g00392",
+        "g00393",
+        "g00394",
+        "g00395",
+        "g00396",
+        "g00397",
+        "g00398",
+        "g00399",
+        "g00400",
+        "g00401",
+        "g00402",
+        "g00403",
+        "g00404",
+        "g00405",
+        "g00406",
+        "g00407",
+        "g00408",
+        "g00409",
+        "g00410"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00391",
+            "g00410"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00391",
+            "g00410"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_clone_name",
+      "batch": 1,
+      "cases": [
+        "g00411",
+        "g00412",
+        "g00413",
+        "g00414",
+        "g00415",
+        "g00416",
+        "g00417",
+        "g00418",
+        "g00419",
+        "g00420",
+        "g00421",
+        "g00422",
+        "g00423",
+        "g00424",
+        "g00425",
+        "g00426",
+        "g00427",
+        "g00428",
+        "g00429",
+        "g00430",
+        "g00431",
+        "g00432",
+        "g00433",
+        "g00434",
+        "g00435",
+        "g00436",
+        "g00437",
+        "g00438",
+        "g00439",
+        "g00440"
+      ],
+      "original": {
+        "R1": {
+          "pass": 22,
+          "fail": [
+            "g00411",
+            "g00413",
+            "g00428",
+            "g00430",
+            "g00433",
+            "g00434",
+            "g00438",
+            "g00439"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 22,
+          "fail": [
+            "g00411",
+            "g00413",
+            "g00428",
+            "g00430",
+            "g00433",
+            "g00434",
+            "g00438",
+            "g00439"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_clone_name",
+      "batch": 2,
+      "cases": [
+        "g00441",
+        "g00442",
+        "g00443",
+        "g00444",
+        "g00445",
+        "g00446",
+        "g00447",
+        "g00448",
+        "g00449",
+        "g00450",
+        "g00451",
+        "g00452",
+        "g00453",
+        "g00454",
+        "g00455",
+        "g00456",
+        "g00457",
+        "g00458",
+        "g00459",
+        "g00460",
+        "g00461",
+        "g00462",
+        "g00463",
+        "g00464",
+        "g00465",
+        "g00466",
+        "g00467",
+        "g00468",
+        "g00469",
+        "g00470"
+      ],
+      "original": {
+        "R1": {
+          "pass": 16,
+          "fail": [
+            "g00445",
+            "g00447",
+            "g00449",
+            "g00450",
+            "g00456",
+            "g00457",
+            "g00458",
+            "g00459",
+            "g00460",
+            "g00463",
+            "g00466",
+            "g00467",
+            "g00468",
+            "g00470"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 16,
+          "fail": [
+            "g00445",
+            "g00447",
+            "g00449",
+            "g00450",
+            "g00456",
+            "g00457",
+            "g00458",
+            "g00459",
+            "g00460",
+            "g00463",
+            "g00466",
+            "g00467",
+            "g00468",
+            "g00470"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_clone_name",
+      "batch": 3,
+      "cases": [
+        "g00471",
+        "g00472",
+        "g00473",
+        "g00474",
+        "g00475",
+        "g00476",
+        "g00477",
+        "g00478",
+        "g00479",
+        "g00480",
+        "g00481",
+        "g00482",
+        "g00483",
+        "g00484",
+        "g00485",
+        "g00486",
+        "g00487",
+        "g00488",
+        "g00489",
+        "g00490",
+        "g00491",
+        "g00492"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00473",
+            "g00484",
+            "g00491",
+            "g00492"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00473",
+            "g00484",
+            "g00491",
+            "g00492"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_children_empty",
+      "batch": 1,
+      "cases": [
+        "g00493",
+        "g00494",
+        "g00495",
+        "g00496",
+        "g00497",
+        "g00498",
+        "g00499",
+        "g00500",
+        "g00501",
+        "g00502",
+        "g00503",
+        "g00504",
+        "g00505",
+        "g00506",
+        "g00507",
+        "g00508",
+        "g00509",
+        "g00510",
+        "g00511",
+        "g00512",
+        "g00513",
+        "g00514",
+        "g00515",
+        "g00516",
+        "g00517",
+        "g00518",
+        "g00519",
+        "g00520",
+        "g00521",
+        "g00522"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00495",
+            "g00510",
+            "g00512",
+            "g00515",
+            "g00516",
+            "g00520",
+            "g00521"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00495",
+            "g00510",
+            "g00512",
+            "g00515",
+            "g00516",
+            "g00520",
+            "g00521"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_children_empty",
+      "batch": 2,
+      "cases": [
+        "g00523",
+        "g00524",
+        "g00525",
+        "g00526",
+        "g00527",
+        "g00528",
+        "g00529",
+        "g00530",
+        "g00531",
+        "g00532",
+        "g00533",
+        "g00534",
+        "g00535",
+        "g00536",
+        "g00537",
+        "g00538",
+        "g00539",
+        "g00540",
+        "g00541",
+        "g00542",
+        "g00543",
+        "g00544",
+        "g00545",
+        "g00546",
+        "g00547",
+        "g00548",
+        "g00549",
+        "g00550",
+        "g00551",
+        "g00552"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00527",
+            "g00529",
+            "g00531",
+            "g00532",
+            "g00539",
+            "g00540",
+            "g00542",
+            "g00545",
+            "g00548",
+            "g00549",
+            "g00550",
+            "g00552"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00527",
+            "g00529",
+            "g00531",
+            "g00532",
+            "g00539",
+            "g00540",
+            "g00542",
+            "g00545",
+            "g00548",
+            "g00549",
+            "g00550",
+            "g00552"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_children_empty",
+      "batch": 3,
+      "cases": [
+        "g00553",
+        "g00554",
+        "g00555",
+        "g00556",
+        "g00557",
+        "g00558",
+        "g00559",
+        "g00560",
+        "g00561",
+        "g00562",
+        "g00563",
+        "g00564",
+        "g00565",
+        "g00566",
+        "g00567",
+        "g00568",
+        "g00569",
+        "g00570",
+        "g00571",
+        "g00572",
+        "g00573",
+        "g00574"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00555",
+            "g00574"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00555",
+            "g00574"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_children_single",
+      "batch": 1,
+      "cases": [
+        "g00575",
+        "g00576",
+        "g00577",
+        "g00578",
+        "g00579",
+        "g00580",
+        "g00581",
+        "g00582",
+        "g00583",
+        "g00584",
+        "g00585",
+        "g00586",
+        "g00587",
+        "g00588",
+        "g00589",
+        "g00590",
+        "g00591",
+        "g00592",
+        "g00593",
+        "g00594",
+        "g00595",
+        "g00596",
+        "g00597",
+        "g00598",
+        "g00599",
+        "g00600",
+        "g00601",
+        "g00602",
+        "g00603",
+        "g00604"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00577",
+            "g00592",
+            "g00594",
+            "g00597",
+            "g00598",
+            "g00602",
+            "g00603"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00577",
+            "g00592",
+            "g00594",
+            "g00597",
+            "g00598",
+            "g00602",
+            "g00603"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_children_single",
+      "batch": 2,
+      "cases": [
+        "g00605",
+        "g00606",
+        "g00607",
+        "g00608",
+        "g00609",
+        "g00610",
+        "g00611",
+        "g00612",
+        "g00613",
+        "g00614",
+        "g00615",
+        "g00616",
+        "g00617",
+        "g00618",
+        "g00619",
+        "g00620",
+        "g00621",
+        "g00622",
+        "g00623",
+        "g00624",
+        "g00625",
+        "g00626",
+        "g00627",
+        "g00628",
+        "g00629",
+        "g00630",
+        "g00631",
+        "g00632",
+        "g00633",
+        "g00634"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00609",
+            "g00611",
+            "g00613",
+            "g00614",
+            "g00621",
+            "g00622",
+            "g00624",
+            "g00627",
+            "g00630",
+            "g00631",
+            "g00632",
+            "g00634"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00609",
+            "g00611",
+            "g00613",
+            "g00614",
+            "g00621",
+            "g00622",
+            "g00624",
+            "g00627",
+            "g00630",
+            "g00631",
+            "g00632",
+            "g00634"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_children_single",
+      "batch": 3,
+      "cases": [
+        "g00635",
+        "g00636",
+        "g00637",
+        "g00638",
+        "g00639",
+        "g00640",
+        "g00641",
+        "g00642",
+        "g00643",
+        "g00644",
+        "g00645",
+        "g00646",
+        "g00647",
+        "g00648",
+        "g00649",
+        "g00650",
+        "g00651",
+        "g00652",
+        "g00653",
+        "g00654",
+        "g00655",
+        "g00656"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00637",
+            "g00656"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00637",
+            "g00656"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_find_child",
+      "batch": 1,
+      "cases": [
+        "g00657",
+        "g00658",
+        "g00659",
+        "g00660",
+        "g00661",
+        "g00662",
+        "g00663",
+        "g00664",
+        "g00665",
+        "g00666",
+        "g00667",
+        "g00668",
+        "g00669",
+        "g00670",
+        "g00671",
+        "g00672",
+        "g00673",
+        "g00674",
+        "g00675",
+        "g00676",
+        "g00677",
+        "g00678",
+        "g00679",
+        "g00680",
+        "g00681",
+        "g00682",
+        "g00683",
+        "g00684",
+        "g00685",
+        "g00686"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00659",
+            "g00674",
+            "g00676",
+            "g00679",
+            "g00680",
+            "g00684",
+            "g00685"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00659",
+            "g00674",
+            "g00676",
+            "g00679",
+            "g00680",
+            "g00684",
+            "g00685"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_find_child",
+      "batch": 2,
+      "cases": [
+        "g00687",
+        "g00688",
+        "g00689",
+        "g00690",
+        "g00691",
+        "g00692",
+        "g00693",
+        "g00694",
+        "g00695",
+        "g00696",
+        "g00697",
+        "g00698",
+        "g00699",
+        "g00700",
+        "g00701",
+        "g00702",
+        "g00703",
+        "g00704",
+        "g00705",
+        "g00706",
+        "g00707",
+        "g00708",
+        "g00709",
+        "g00710",
+        "g00711",
+        "g00712",
+        "g00713",
+        "g00714",
+        "g00715",
+        "g00716"
+      ],
+      "original": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00691",
+            "g00693",
+            "g00695",
+            "g00696",
+            "g00703",
+            "g00704",
+            "g00706",
+            "g00709",
+            "g00712",
+            "g00713",
+            "g00714",
+            "g00716"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 18,
+          "fail": [
+            "g00691",
+            "g00693",
+            "g00695",
+            "g00696",
+            "g00703",
+            "g00704",
+            "g00706",
+            "g00709",
+            "g00712",
+            "g00713",
+            "g00714",
+            "g00716"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_find_child",
+      "batch": 3,
+      "cases": [
+        "g00717",
+        "g00718",
+        "g00719",
+        "g00720",
+        "g00721",
+        "g00722",
+        "g00723",
+        "g00724",
+        "g00725",
+        "g00726",
+        "g00727",
+        "g00728",
+        "g00729",
+        "g00730",
+        "g00731",
+        "g00732",
+        "g00733",
+        "g00734",
+        "g00735",
+        "g00736",
+        "g00737",
+        "g00738"
+      ],
+      "original": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00719",
+            "g00738"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 20,
+          "fail": [
+            "g00719",
+            "g00738"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "generated_find_missing",
+      "batch": 1,
+      "cases": [
+        "g00739",
+        "g00740",
+        "g00741",
+        "g00742",
+        "g00743",
+        "g00744",
+        "g00745",
+        "g00746",
+        "g00747",
+        "g00748",
+        "g00749",
+        "g00750",
+        "g00751",
+        "g00752",
+        "g00753",
+        "g00754",
+        "g00755",
+        "g00756",
+        "g00757",
+        "g00758",
+        "g00759",
+        "g00760",
+        "g00761",
+        "g00762",
+        "g00763",
+        "g00764",
+        "g00765",
+        "g00766",
+        "g00767",
+        "g00768"
+      ],
+      "original": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00741",
+            "g00756",
+            "g00758",
+            "g00761",
+            "g00762",
+            "g00766",
+            "g00767"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 23,
+          "fail": [
+            "g00741",
+            "g00756",
+            "g00758",
+            "g00761",
+            "g00762",
+            "g00766",
+            "g00767"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    }
+  ],
+  "sha256": {
+    "original": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+    "client": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4"
+  },
+  "catalog_total": 1148,
+  "complete": false,
+  "limits": "Only listed checks; original failures excluded; missing or invalid stages unknown. Survival does not prove behavior.",
+  "counts": {
+    "pass": 567,
+    "original_failed": 201
+  }
+}

@@ -1,0 +1,22 @@
+
+============================== 16:47:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: minimal local declaration of RBX::Name, because no header was shown.
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: the global is a reference (stored as a pointer) to an interned Name.
+static const RBX::Name& tag_part_map = RBX::Name::declare("part_map", -1);
+```
+============================== 16:47:50 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+const RBX::Name& tag_part_map = RBX::Name::declare((const char*)0x81c954, -1);
+```

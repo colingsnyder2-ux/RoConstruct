@@ -1,0 +1,103 @@
+
+============================== 17:52:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header path and the explicit instantiation are guesses. The constructor is
+// emitted by instantiating the DescribedCreatable template from the real headers.
+#include "script/Script.h"
+
+template class RBX::DescribedCreatable<RBX::Script, RBX::Instance, &RBX::sScript>;
+```
+
+============================== 17:52:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header path and the explicit instantiation are guesses. The constructor is
+// emitted by instantiating the DescribedCreatable template from the real headers.
+// INFERRED: the previous error shows the template parameter is a const char* that rejects
+// &sScript, so the argument is passed without the address-of operator.
+#include "script/Script.h"
+
+template class RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>;
+```
+
+============================== 17:53:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header path and the explicit instantiation are guesses. The constructor is
+// emitted by instantiating the DescribedCreatable template from the real headers.
+// INFERRED: the template parameter is a reference to the char* variable sScript
+// (mangled as $1?sScript@2@3PADA), so it is passed without the address-of operator.
+// INFERRED: the previous draft used /EHs; the required flag is /EHsc, which changes the EH frame.
+#include "script/Script.h"
+
+template class RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>;
+```
+
+============================== 18:14:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "script/Script.h"
+
+// INFERRED: the header path and the sScript declaration are guesses, since no class header excerpt was provided.
+// INFERRED: the body is empty. The vtable stores, the Described<Instance> classDescriptor call and the
+// FactoryProduct base constructor all come from the implicit constructor expansion.
+template<>
+RBX::DescribedCreatable<RBX::Script, RBX::Instance, &RBX::sScript>::DescribedCreatable()
+{
+}
+```
+
+============================== 18:14:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "script/Script.h"
+
+// INFERRED: the header path is a guess, since no class header excerpt was provided.
+// INFERRED: the compiler error shows sScript is declared as an array in the header,
+// so the template argument is passed as the decayed pointer (sScript), not &sScript.
+// INFERRED: the body is empty. The vtable stores, the Described<Instance> classDescriptor call and the
+// FactoryProduct base constructor all come from the implicit constructor expansion.
+template<>
+RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCreatable()
+{
+}
+```
+
+============================== 18:26:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths; the real template constructor body comes from the native headers.
+#include "v8tree/Instance.h"
+#include "script/Script.h"
+
+// Force instantiation of the vendor template constructor:
+// DescribedCreatable<Script, Instance, &sScript>::DescribedCreatable()
+template class RBX::DescribedCreatable<RBX::Script, RBX::Instance, &RBX::sScript>;
+```
+
+============================== 18:26:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths; the real template constructor body comes from the native headers.
+#include "v8tree/Instance.h"
+#include "script/Script.h"
+
+// Force instantiation of the vendor template constructor:
+// DescribedCreatable<Script, Instance, sScript>::DescribedCreatable()
+// INFERRED: sScript is declared as an array, so it is passed without & (decays to a pointer).
+template class RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>;
+```
+
+============================== 18:27:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header paths; the real template constructor body comes from the native headers.
+#include "v8tree/Instance.h"
+#include "script/Script.h"
+
+// Force instantiation of the vendor template constructor:
+// DescribedCreatable<Script, Instance, sScript>::DescribedCreatable()
+// INFERRED: the mangled name ($1?sScript@2@3PADA) shows sScript is a char* variable, so its address is the template argument.
+template class RBX::DescribedCreatable<RBX::Script, RBX::Instance, &RBX::sScript>;
+```

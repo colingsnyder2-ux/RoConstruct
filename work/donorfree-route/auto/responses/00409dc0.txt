@@ -1,0 +1,66 @@
+
+============================== 17:10:32 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+namespace RBX {
+namespace RenderNew {
+
+// INFERRED: no native header exists. Layout from the disassembly: std::exception base (0xc bytes), then a std::string at +0xc.
+class BadConversion : public std::exception {
+public:
+    std::string message;
+    virtual ~BadConversion();
+};
+
+BadConversion::~BadConversion() {}
+
+}
+}
+```
+
+============================== 17:10:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RenderLib/TextureProxy2008.h"
+
+namespace RBX {
+namespace RenderNew {
+
+// INFERRED: header declares BadConversion with a virtual destructor but no body, so the destructor is defined here.
+// Layout from the disassembly: std::exception base (0xc bytes), then a std::string at +0xc.
+BadConversion::~BadConversion() {}
+
+}
+}
+```
+
+I couldn't read `RenderLib/TextureProxy2008.h`, because the search tool was denied. This file hasn't been compiled. It assumes the header declares `~BadConversion()` without an inline body. If the header already defines it inline, the compiler will report a redefinition, and you should delete the definition here.
+
+============================== 17:11:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+namespace RBX {
+namespace RenderNew {
+
+// INFERRED: RenderLib/TextureProxy2008.h can't be included (it pulls in OgreTexture.h, which is missing).
+// The class is redeclared here with the layout from the disassembly: std::exception base (0xc bytes), then a std::string at +0xc.
+// If a header that doesn't need Ogre declares BadConversion, include it and delete this copy.
+class BadConversion : public std::exception {
+public:
+    virtual ~BadConversion();
+    std::string message;
+};
+
+BadConversion::~BadConversion() {}
+
+}
+}
+```
+
+I couldn't compile this. The redeclared class may conflict with the real `BadConversion` header if one is linked in.

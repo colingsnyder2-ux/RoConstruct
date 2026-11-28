@@ -1,0 +1,662 @@
+{
+ "004b6ab0": {
+  "file": "NetworkReplicator2008Items.cpp",
+  "exact": true,
+  "line": "NetworkReplicator2008Items.cpp           exact 26/27 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0046ab60": {
+  "file": "CWorkspace.cpp",
+  "exact": true,
+  "line": "CWorkspace.cpp                           exact 40/41 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005e4dd0": {
+  "file": "GlueRotateCtors.cpp",
+  "exact": true,
+  "line": "GlueRotateCtors.cpp                      exact 20/21 [('00445b10', '?equalValues@?$TypedPropertyDescriptor@M@Reflection@RBX@@UBE', 93.548387)]"
+ },
+ "005d4240": {
+  "file": "Clothing.cpp",
+  "exact": true,
+  "line": "Clothing.cpp                             exact 132/135 [('005978a0', '??0?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX', 73.469388), ('005861f0', '?equalValues@?$TypedPropertyDescriptor@VTextureId@RBX@@@Refl', 98.62069), ('0048bb40', '?equalValues@?$TypedPropertyDescriptor@VBrickColor@RB"
+ },
+ "005a8dd0": {
+  "file": "AppUnit5ACStatsItem.cpp",
+  "exact": true,
+  "line": "AppUnit5ACStatsItem.cpp                  exact 21/21 []"
+ },
+ "005e4810": {
+  "file": "TwinInst_005e4810.cpp",
+  "exact": true,
+  "line": "TwinInst_005e4810.cpp                    exact 10/10 []"
+ },
+ "005e2e10": {
+  "file": "JointInstanceAdorn.cpp",
+  "exact": true,
+  "line": "JointInstanceAdorn.cpp                   exact 30/30 []"
+ },
+ "00408870": {
+  "file": "Inferred_00408870.cpp",
+  "exact": true,
+  "line": "Inferred_00408870.cpp                    exact 31/36 [('00401000', '?AtlThrowImpl@ATL@@YGXJ@Z', 53.333333), ('004035a0', '??1CRegObject@ATL@@UAE@XZ', 34.170854), ('00403610', '?StrFromMap@CRegObject@ATL@@QAEPB_WPAD@Z', 55.345912), ('00403dd0', '?Add@CExpansionVector@ATL@@QAEHPBDPB_W@Z', 80.711354)]"
+ },
+ "0062fae0": {
+  "file": "RocketControl.cpp",
+  "exact": true,
+  "line": "RocketControl.cpp                        exact 48/53 [('0062e530', '?turn@Rocket@RBX@@AAE?AVVector3@G3D@@PAVBody@2@ABV34@@Z', 98.084677), ('0062fc00', '?computeForce@Rocket@RBX@@UAEXM_N@Z', 93.055556), ('00630140', '?computeForce@BodyPosition@RBX@@UAEXM_N@Z', 99.246231), ('00630570', '?computeForce@"
+ },
+ "0060a0f0": {
+  "file": "Feature.cpp",
+  "exact": true,
+  "line": "Feature.cpp                              exact 166/171 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('00609da0', '?computeLocalCoordinateFrame@Feature@RBX@@QBE?AVCoordinateFr', 96.964856), ('0060"
+ },
+ "00445c10": {
+  "file": "CRenderSettings.cpp",
+  "exact": true,
+  "line": "CRenderSettings.cpp                      exact 136/140 [('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU"
+ },
+ "004dba40": {
+  "file": "FunctorInst_004dba40.cpp",
+  "exact": true,
+  "line": "FunctorInst_004dba40.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005656b0": {
+  "file": "TwinInst_005656b0.cpp",
+  "exact": true,
+  "line": "TwinInst_005656b0.cpp                    exact 21/22 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0057f180": {
+  "file": "TwinInst_0057f180.cpp",
+  "exact": true,
+  "line": "TwinInst_0057f180.cpp                    exact 27/28 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0060a020": {
+  "file": "Feature.cpp",
+  "exact": true,
+  "line": "Feature.cpp                              exact 166/171 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('00609da0', '?computeLocalCoordinateFrame@Feature@RBX@@QBE?AVCoordinateFr', 96.964856), ('0060"
+ },
+ "00449060": {
+  "file": "CRenderSettings.cpp",
+  "exact": true,
+  "line": "CRenderSettings.cpp                      exact 136/140 [('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU"
+ },
+ "0064f6f0": {
+  "file": "ColorNamed.cpp",
+  "exact": true,
+  "line": "ColorNamed.cpp                           exact 7/7 []"
+ },
+ "004471e0": {
+  "file": "EnumDescCtors2008.cpp",
+  "exact": true,
+  "line": "EnumDescCtors2008.cpp                    exact 44/46 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968)]"
+ },
+ "005e2420": {
+  "file": "Lighting2008.cpp",
+  "exact": true,
+  "line": "Lighting2008.cpp                         exact 101/105 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0046cf40', '??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$alloca', 40.462428), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$c', 98.630137), ('0044"
+ },
+ "007f7d20": {
+  "file": "ClickDetector.cpp",
+  "exact": true,
+  "line": "ClickDetector.cpp                        exact 87/89 [('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00445b10', '?equalValues@?$TypedPropertyDescriptor@M@Reflection@RBX@@UBE', 93.548387)]"
+ },
+ "00416880": {
+  "file": "AppUnit414ContentAtl.cpp",
+  "exact": true,
+  "line": "AppUnit414ContentAtl.cpp                 exact 41/41 []"
+ },
+ "006147f0": {
+  "file": "AppUnit5F8KernelArrays.cpp",
+  "exact": true,
+  "line": "AppUnit5F8KernelArrays.cpp               exact 3/3 []"
+ },
+ "004db9e0": {
+  "file": "FunctorInst_004db9e0.cpp",
+  "exact": true,
+  "line": "FunctorInst_004db9e0.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00448c60": {
+  "file": "CRenderSettings.cpp",
+  "exact": true,
+  "line": "CRenderSettings.cpp                      exact 136/140 [('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU"
+ },
+ "0045a4a0": {
+  "file": "CRobloxViewInit.cpp",
+  "exact": true,
+  "line": "CRobloxViewInit.cpp                      exact 21/22 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0049ecf0": {
+  "file": "CRobloxApp.cpp",
+  "exact": true,
+  "line": "CRobloxApp.cpp                           exact 77/79 [('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302), ('0044d810', '?InitInstance@CRobloxApp@@UAEHXZ', 95.497954)]"
+ },
+ "005e4c60": {
+  "file": "GlueRotateCtors.cpp",
+  "exact": true,
+  "line": "GlueRotateCtors.cpp                      exact 20/21 [('00445b10', '?equalValues@?$TypedPropertyDescriptor@M@Reflection@RBX@@UBE', 93.548387)]"
+ },
+ "006604a0": {
+  "file": "Filters.cpp",
+  "exact": true,
+  "line": "Filters.cpp                              exact 18/20 [('00660260', '?filterResult@PartByLocalCharacter@RBX@@UBE?AW4Result@HitTes', 63.829787), ('006602b0', '?filterResult@UnlockedPartByLocalCharacter@RBX@@UBE?AW4Resul', 50.34965)]"
+ },
+ "005b87a0": {
+  "file": "SoundServiceFmod.cpp",
+  "exact": true,
+  "line": "SoundServiceFmod.cpp                     exact 53/55 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005b65b0', '?FMOD_ErrorString@@YAPADW4FMOD_RESULT@@@Z', 97.972973)]"
+ },
+ "004ac830": {
+  "file": "NetworkClientServer2008Peer.cpp",
+  "exact": true,
+  "line": "NetworkClientServer2008Peer.cpp          exact 22/22 []"
+ },
+ "00416e60": {
+  "file": "AppLeaves2008DHTMLWindow.cpp",
+  "exact": true,
+  "line": "AppLeaves2008DHTMLWindow.cpp             exact 75/77 [('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('0061ba10', '?findDescriptor@?$MemberDescriptorContainer@VPropertyDescrip', 73.732719)]"
+ },
+ "0061c2c0": {
+  "file": "LuaBridge2008Instance.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Instance.cpp                exact 73/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614), ('005978"
+ },
+ "0059eca0": {
+  "file": "SpecialShape.cpp",
+  "exact": true,
+  "line": "SpecialShape.cpp                         exact 93/98 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('005978a0', '??0?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX', 73.469388), ('0059b2"
+ },
+ "00614e00": {
+  "file": "PartTypeEnums.cpp",
+  "exact": true,
+  "line": "PartTypeEnums.cpp                        exact 30/32 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968)]"
+ },
+ "0059a040": {
+  "file": "AppUnit598PartInstance.cpp",
+  "exact": true,
+  "line": "AppUnit598PartInstance.cpp               exact 89/91 [('0059b220', '?raise@?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@', 85.384615), ('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0066a630": {
+  "file": "AppUnit660_2008GroupDragTool.cpp",
+  "exact": true,
+  "line": "AppUnit660_2008GroupDragTool.cpp         exact 28/28 []"
+ },
+ "004ea260": {
+  "file": "FunctorInst_004ea260.cpp",
+  "exact": true,
+  "line": "FunctorInst_004ea260.cpp                 exact 16/17 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005e51e0": {
+  "file": "SimJob2008.cpp",
+  "exact": true,
+  "line": "SimJob2008.cpp                           exact 10/11 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005640a0": {
+  "file": "DebugSettings.cpp",
+  "exact": true,
+  "line": "DebugSettings.cpp                        exact 112/118 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490'"
+ },
+ "004b6890": {
+  "file": "NetworkReplicator2008StatsItem.cpp",
+  "exact": true,
+  "line": "NetworkReplicator2008StatsItem.cpp       exact 72/74 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302)]"
+ },
+ "00609690": {
+  "file": "ContactUnit2008PVInstance.cpp",
+  "exact": true,
+  "line": "ContactUnit2008PVInstance.cpp            exact 96/102 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005836d0', '??$getTypedRoot@VPVInstance@RBX@@@Instance@RBX@@QBEPBVPVInst', 68.181818), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a"
+ },
+ "00618ec0": {
+  "file": "BoostFunctionBindCtors2008.cpp",
+  "exact": true,
+  "line": "BoostFunctionBindCtors2008.cpp           exact 4/4 []"
+ },
+ "00609da0": {
+  "file": "Feature.cpp",
+  "exact": false,
+  "line": "Feature.cpp                              exact 166/171 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('00609da0', '?computeLocalCoordinateFrame@Feature@RBX@@QBE?AVCoordinateFr', 96.964856), ('0060"
+ },
+ "00409140": {
+  "file": "TmplInst_00409140.cpp",
+  "exact": true,
+  "line": "TmplInst_00409140.cpp                    exact 4/4 []"
+ },
+ "00583860": {
+  "file": "AppUnit57C_2008ModelInstance.cpp",
+  "exact": true,
+  "line": "AppUnit57C_2008ModelInstance.cpp         exact 145/147 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614)]"
+ },
+ "004ea320": {
+  "file": "FunctorInst_004ea320.cpp",
+  "exact": true,
+  "line": "FunctorInst_004ea320.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0062ccd0": {
+  "file": "FlagStandServiceCtor.cpp",
+  "exact": true,
+  "line": "FlagStandServiceCtor.cpp                 exact 3/3 []"
+ },
+ "005d0140": {
+  "file": "Hopper.cpp",
+  "exact": true,
+  "line": "Hopper.cpp                               exact 173/178 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('005978a0', '??0?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX', 73.469388), ('0044"
+ },
+ "00666da0": {
+  "file": "Inferred_00666da0.cpp",
+  "exact": false,
+  "line": "Inferred_00666da0.cpp                    exact 0/0 []"
+ },
+ "00630570": {
+  "file": "RocketControl.cpp",
+  "exact": false,
+  "line": "RocketControl.cpp                        exact 48/53 [('0062e530', '?turn@Rocket@RBX@@AAE?AVVector3@G3D@@PAVBody@2@ABV34@@Z', 98.084677), ('0062fc00', '?computeForce@Rocket@RBX@@UAEXM_N@Z', 93.055556), ('00630140', '?computeForce@BodyPosition@RBX@@UAEXM_N@Z', 99.246231), ('00630570', '?computeForce@"
+ },
+ "00630860": {
+  "file": "BodyMovers.cpp",
+  "exact": true,
+  "line": "BodyMovers.cpp                           exact 161/168 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0062e460', '??1BodyMover@RBX@@UAE@XZ', 90.410959), ('00445b10', '?equalValues@?$TypedPropertyDescriptor@M@Reflection@RBX@@UBE', 93.548387), ('0059b2a0', '?equalValues@?$TypedProperty"
+ },
+ "00501400": {
+  "file": "AppUnit500Profiler.cpp",
+  "exact": true,
+  "line": "AppUnit500Profiler.cpp                   exact 18/18 []"
+ },
+ "004d8700": {
+  "file": "FunctorInst_004d8700.cpp",
+  "exact": true,
+  "line": "FunctorInst_004d8700.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "004e9ee0": {
+  "file": "FunctorInst_004e9ee0.cpp",
+  "exact": true,
+  "line": "FunctorInst_004e9ee0.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00607f90": {
+  "file": "BlockBlockContactRecovery_00607f90.cpp",
+  "exact": true,
+  "line": "BlockBlockContactRecovery_00607f90.cpp   exact 1/3 [('00607ea0', '?loadGeoPairEdgeEdge@BlockBlockContact@RBX@@AAEXHHHH@Z', 88.235294), ('00608030', '?loadGeoPairEdgeEdgePlane@BlockBlockContact@RBX@@AAEXHHHH@Z', 92.22973)]"
+ },
+ "0044bee0": {
+  "file": "GameSettings.cpp",
+  "exact": true,
+  "line": "GameSettings.cpp                         exact 58/60 [('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443530', '?equalValues@?$TypedPropertyDescriptor@H@Reflection@RBX@@UBE', 96.0)]"
+ },
+ "0060c180": {
+  "file": "TwinInst_0060c180.cpp",
+  "exact": true,
+  "line": "TwinInst_0060c180.cpp                    exact 18/19 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0042a5f0": {
+  "file": "HopperBinSelect.cpp",
+  "exact": true,
+  "line": "HopperBinSelect.cpp                      exact 48/50 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005cfcd0', '?render2d@StarterPackService@RBX@@UAEXPAVAdorn@2@@Z', 97.2)]"
+ },
+ "004d8760": {
+  "file": "FunctorInst_004d8760.cpp",
+  "exact": true,
+  "line": "FunctorInst_004d8760.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0056ced0": {
+  "file": "AppUnit564_2008Type.cpp",
+  "exact": true,
+  "line": "AppUnit564_2008Type.cpp                  exact 39/39 []"
+ },
+ "005682e0": {
+  "file": "SelectionAncestorListener.cpp",
+  "exact": false,
+  "line": "SelectionAncestorListener.cpp            exact 0/0 []"
+ },
+ "005c5220": {
+  "file": "AppUnit448_2008Services.cpp",
+  "exact": true,
+  "line": "AppUnit448_2008Services.cpp              exact 61/65 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00452a00', '??$find@VChangeHistoryService@RBX@@@ServiceProvider@RBX@@QBE', 80.662983), ('00452b40', '??$find@VVisit@RBX@@@ServiceProvider@RBX@@QBEPAVVisit@1@XZ', 80.38674), ('00452dc0'"
+ },
+ "005e22c0": {
+  "file": "LightingRecovery_005e22c0.cpp",
+  "exact": true,
+  "line": "LightingRecovery_005e22c0.cpp            exact 30/30 []"
+ },
+ "005d9bb0": {
+  "file": "Humanoid2008.cpp",
+  "exact": true,
+  "line": "Humanoid2008.cpp                         exact 184/189 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005d9a50', '?getIntendedMovementVector@Humanoid@RBX@@AAE?AVVector3@G3D@@', 95.845697), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00445b10'"
+ },
+ "005d8740": {
+  "file": "HumanoidCamera.cpp",
+  "exact": true,
+  "line": "HumanoidCamera.cpp                       exact 66/68 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005187f0', '?lookVector@CoordinateFrame@G3D@@QBE?AVVector3@2@XZ', 64.957265)]"
+ },
+ "005e2570": {
+  "file": "Lighting2008.cpp",
+  "exact": true,
+  "line": "Lighting2008.cpp                         exact 101/105 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0046cf40', '??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$alloca', 40.462428), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$c', 98.630137), ('0044"
+ },
+ "004e9e80": {
+  "file": "FunctorInst_004e9e80.cpp",
+  "exact": true,
+  "line": "FunctorInst_004e9e80.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00674790": {
+  "file": "AdornRbxGfxBounds_0066fe30.cpp",
+  "exact": true,
+  "line": "AdornRbxGfxBounds_0066fe30.cpp           exact 9/11 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00675360', '?explosion@AdornRbxGfx@RBX@@UAEXABVSphere@G3D@@ABVColor4@4@1', 71.340629)]"
+ },
+ "0064f730": {
+  "file": "ColorNamed.cpp",
+  "exact": true,
+  "line": "ColorNamed.cpp                           exact 7/7 []"
+ },
+ "0061abe0": {
+  "file": "LuaBridge2008Instance.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Instance.cpp                exact 73/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614), ('005978"
+ },
+ "0049acd0": {
+  "file": "NetworkPlayers.cpp",
+  "exact": true,
+  "line": "NetworkPlayers.cpp                       exact 185/188 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00443530', '?equalValues@?$TypedPropertyDescriptor@H@Reflection@RBX@@UBE', 96.0), ('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302)]"
+ },
+ "005e3870": {
+  "file": "JointInstanceAdorn.cpp",
+  "exact": true,
+  "line": "JointInstanceAdorn.cpp                   exact 30/30 []"
+ },
+ "00618cd0": {
+  "file": "Inferred_00618cd0.cpp",
+  "exact": true,
+  "line": "Inferred_00618cd0.cpp                    exact 1/1 []"
+ },
+ "005b6ed0": {
+  "file": "SoundServiceFmod.cpp",
+  "exact": true,
+  "line": "SoundServiceFmod.cpp                     exact 53/55 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005b65b0', '?FMOD_ErrorString@@YAPADW4FMOD_RESULT@@@Z', 97.972973)]"
+ },
+ "005d8690": {
+  "file": "Humanoid2008.cpp",
+  "exact": true,
+  "line": "Humanoid2008.cpp                         exact 184/189 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005d9a50', '?getIntendedMovementVector@Humanoid@RBX@@AAE?AVVector3@G3D@@', 95.845697), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00445b10'"
+ },
+ "0064ebf0": {
+  "file": "GuiWidgets2008MenuItem.cpp",
+  "exact": true,
+  "line": "GuiWidgets2008MenuItem.cpp               exact 3/6 [('004452f0', '??$min@M@std@@YAABMABM0@Z', 64.0), ('004f35d0', '?xyxy@Rect2D@G3D@@SA?AV12@ABVVector2@2@0@Z', 69.852941), ('00573960', '?getMyRect2D@GuiItem@RBX@@IBE?AVRect2D@G3D@@XZ', 34.246575)]"
+ },
+ "0064f7b0": {
+  "file": "ColorNamed.cpp",
+  "exact": true,
+  "line": "ColorNamed.cpp                           exact 7/7 []"
+ },
+ "005c9f70": {
+  "file": "ProfilingItemRecovery_005c9f70.cpp",
+  "exact": false,
+  "line": "ProfilingItemRecovery_005c9f70.cpp       exact 0/0 []"
+ },
+ "0064f770": {
+  "file": "ColorNamed.cpp",
+  "exact": true,
+  "line": "ColorNamed.cpp                           exact 7/7 []"
+ },
+ "0061b190": {
+  "file": "LuaBridge2008Instance.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Instance.cpp                exact 73/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004174b0', '??DIterator@?$MemberDescriptorContainer@VPropertyDescriptor@', 71.052632), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614), ('005978"
+ },
+ "00430bf0": {
+  "file": "CMainFrameDisplay.cpp",
+  "exact": false,
+  "line": "CMainFrameDisplay.cpp                    exact 14/15 [('00430bf0', '?findDisplayMode@@YA?AU_devicemodeA@@PBDH@Z', 96.603774)]"
+ },
+ "0064f6b0": {
+  "file": "ColorNamed.cpp",
+  "exact": true,
+  "line": "ColorNamed.cpp                           exact 7/7 []"
+ },
+ "005e2370": {
+  "file": "LightingRecovery_005e22c0.cpp",
+  "exact": true,
+  "line": "LightingRecovery_005e22c0.cpp            exact 30/30 []"
+ },
+ "004491b0": {
+  "file": "CRenderSettings.cpp",
+  "exact": true,
+  "line": "CRenderSettings.cpp                      exact 136/140 [('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU"
+ },
+ "005e4710": {
+  "file": "TwinInst_005e4710.cpp",
+  "exact": true,
+  "line": "TwinInst_005e4710.cpp                    exact 10/10 []"
+ },
+ "005946e0": {
+  "file": "AnyHolderFunctionRef.cpp",
+  "exact": true,
+  "line": "AnyHolderFunctionRef.cpp                 exact 2/2 []"
+ },
+ "00566f00": {
+  "file": "SelectionLifetime.cpp",
+  "exact": true,
+  "line": "SelectionLifetime.cpp                    exact 36/37 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "004a18c0": {
+  "file": "NetworkClientServer2008Server.cpp",
+  "exact": true,
+  "line": "NetworkClientServer2008Server.cpp        exact 80/82 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('00495e70', '?serverIsPresent@Server@Network@RBX@@SA_NPBVInstance@3@_N@Z', 7.843137)]"
+ },
+ "00600540": {
+  "file": "UnifiedWidgetConstructor.cpp",
+  "exact": true,
+  "line": "UnifiedWidgetConstructor.cpp             exact 8/8 []"
+ },
+ "007ab0a0": {
+  "file": "RenderSceneNew2008.cpp",
+  "exact": false,
+  "line": "RenderSceneNew2008.cpp                   exact 71/74 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005035e0', '?resize@?$Array@VRenderSurface@Render@RBX@@@G3D@@QAEXH_N@Z', 95.690413), ('007ab0a0', '?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@', 69.964227)]"
+ },
+ "0059d130": {
+  "file": "TwinInst_0059d130.cpp",
+  "exact": true,
+  "line": "TwinInst_0059d130.cpp                    exact 22/23 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0062b900": {
+  "file": "FlagStand.cpp",
+  "exact": true,
+  "line": "FlagStand.cpp                            exact 120/123 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0048bb40', '?equalValues@?$TypedPropertyDescriptor@VBrickColor@RBX@@@Ref', 93.548387), ('007f3280', '??__Eprop_Color@RBX@@YAXXZ', 30.555556)]"
+ },
+ "004a9d00": {
+  "file": "NetworkSettings.cpp",
+  "exact": true,
+  "line": "NetworkSettings.cpp                      exact 139/144 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443530'"
+ },
+ "0045ebe0": {
+  "file": "NetworkReplicator2008StatsItem.cpp",
+  "exact": true,
+  "line": "NetworkReplicator2008StatsItem.cpp       exact 72/74 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302)]"
+ },
+ "005dc7f0": {
+  "file": "HumanoidCamera.cpp",
+  "exact": true,
+  "line": "HumanoidCamera.cpp                       exact 66/68 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005187f0', '?lookVector@CoordinateFrame@G3D@@QBE?AVVector3@2@XZ', 64.957265)]"
+ },
+ "004aa8a0": {
+  "file": "NetworkSettings.cpp",
+  "exact": true,
+  "line": "NetworkSettings.cpp                      exact 139/144 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443530'"
+ },
+ "005a19e0": {
+  "file": "AppUnit5A0_2008Workspace.cpp",
+  "exact": true,
+  "line": "AppUnit5A0_2008Workspace.cpp             exact 174/177 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005a0660', '?render2d@Workspace@RBX@@UAEXPAVAdorn@2@@Z', 54.205607), ('004abe40', '?resize@?$Array@PAVIRenderable@RBX@@@G3D@@QAEXH_N@Z', 81.538462)]"
+ },
+ "00586fc0": {
+  "file": "AppUnit57C_2008Script.cpp",
+  "exact": true,
+  "line": "AppUnit57C_2008Script.cpp                exact 74/77 [('00586b10', '?requestCode@Script@RBX@@QAE?AV?$shared_ptr@$$CBV?$basic_str', 39.839034), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$"
+ },
+ "005e2490": {
+  "file": "LightingRecovery_005e22c0.cpp",
+  "exact": true,
+  "line": "LightingRecovery_005e22c0.cpp            exact 30/30 []"
+ },
+ "00658c50": {
+  "file": "SimBodyStep.cpp",
+  "exact": true,
+  "line": "SimBodyStep.cpp                          exact 10/11 [('00658fb0', '?step@SimBody@RBX@@QAEXXZ', 98.835517)]"
+ },
+ "005a9e00": {
+  "file": "AppUnit5A8_2008ScriptContext.cpp",
+  "exact": true,
+  "line": "AppUnit5A8_2008ScriptContext.cpp         exact 113/116 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0043afb0', '??8Vector3@G3D@@QBE_NABV01@@Z', 77.192982), ('0042baf0', '??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@', 42.95302)]"
+ },
+ "004aa9a0": {
+  "file": "TwinInst_004aa9a0.cpp",
+  "exact": true,
+  "line": "TwinInst_004aa9a0.cpp                    exact 22/23 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00467550": {
+  "file": "DxUserInput.cpp",
+  "exact": true,
+  "line": "DxUserInput.cpp                          exact 17/18 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0059d390": {
+  "file": "TwinInst_0059d390.cpp",
+  "exact": true,
+  "line": "TwinInst_0059d390.cpp                    exact 21/22 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005aefa0": {
+  "file": "ScriptContextRecovery_005aefa0.cpp",
+  "exact": true,
+  "line": "ScriptContextRecovery_005aefa0.cpp       exact 38/40 [('0043afb0', '??8Vector3@G3D@@QBE_NABV01@@Z', 77.192982), ('005aca00', '??$_Destroy_range@V?$allocator@UWaitingThread@YieldingThread', 98.684211)]"
+ },
+ "0062d570": {
+  "file": "ForceField.cpp",
+  "exact": true,
+  "line": "ForceField.cpp                           exact 50/50 []"
+ },
+ "0062dee0": {
+  "file": "GeometryService.cpp",
+  "exact": true,
+  "line": "GeometryService.cpp                      exact 52/54 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005e6110', '?getContactManager@World@RBX@@QAEAAVContactManager@2@XZ', 36.363636)]"
+ },
+ "0059c4a0": {
+  "file": "PartInstanceProperties.cpp",
+  "exact": true,
+  "line": "PartInstanceProperties.cpp               exact 108/115 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005e6110', '?getContactManager@World@RBX@@QAEAAVContactManager@2@XZ', 36.363636), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0'"
+ },
+ "00449210": {
+  "file": "CRenderSettings.cpp",
+  "exact": true,
+  "line": "CRenderSettings.cpp                      exact 136/140 [('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU"
+ },
+ "00598a60": {
+  "file": "PVFrameOps.cpp",
+  "exact": true,
+  "line": "PVFrameOps.cpp                           exact 6/6 []"
+ },
+ "0040d140": {
+  "file": "AuthoringSettings.cpp",
+  "exact": true,
+  "line": "AuthoringSettings.cpp                    exact 61/61 []"
+ },
+ "007a5d12": {
+  "file": "WF_ATL_CWin32Heap_007a5d12.cpp",
+  "exact": true,
+  "line": "WF_ATL_CWin32Heap_007a5d12.cpp           exact 1/2 [('00401000', '?AtlThrowImpl@ATL@@YGXJ@Z', 42.857143)]"
+ },
+ "006159f0": {
+  "file": "ScriptMouseCommandCtor.cpp",
+  "exact": true,
+  "line": "ScriptMouseCommandCtor.cpp               exact 32/32 []"
+ },
+ "004ea380": {
+  "file": "FunctorInst_004ea380.cpp",
+  "exact": true,
+  "line": "FunctorInst_004ea380.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "007f1cf0": {
+  "file": "AppUnit4A0ServerDescriptors.cpp",
+  "exact": true,
+  "line": "AppUnit4A0ServerDescriptors.cpp          exact 12/13 [('00443530', '?equalValues@?$TypedPropertyDescriptor@H@Reflection@RBX@@UBE', 96.0)]"
+ },
+ "0064f7f0": {
+  "file": "ColorNamed.cpp",
+  "exact": true,
+  "line": "ColorNamed.cpp                           exact 7/7 []"
+ },
+ "0059aa40": {
+  "file": "AppUnit598PartInstance.cpp",
+  "exact": true,
+  "line": "AppUnit598PartInstance.cpp               exact 89/91 [('0059b220', '?raise@?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@', 85.384615), ('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "0059c640": {
+  "file": "PartInstanceProperties.cpp",
+  "exact": true,
+  "line": "PartInstanceProperties.cpp               exact 108/115 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005e6110', '?getContactManager@World@RBX@@QAEAAVContactManager@2@XZ', 36.363636), ('0055a460', '??$swap@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAXAAV', 83.870968), ('0040a5c0'"
+ },
+ "005d7a90": {
+  "file": "Humanoid2008.cpp",
+  "exact": true,
+  "line": "Humanoid2008.cpp                         exact 184/189 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005d9a50', '?getIntendedMovementVector@Humanoid@RBX@@AAE?AVVector3@G3D@@', 95.845697), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00445b10'"
+ },
+ "004675e0": {
+  "file": "DxUserInput.cpp",
+  "exact": true,
+  "line": "DxUserInput.cpp                          exact 17/18 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00557150": {
+  "file": "AppUnit54C_2008RunService.cpp",
+  "exact": true,
+  "line": "AppUnit54C_2008RunService.cpp            exact 79/80 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "005d30c0": {
+  "file": "SpawnLocation.cpp",
+  "exact": true,
+  "line": "SpawnLocation.cpp                        exact 48/53 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('0048bb40', '?equalValues@?$TypedPropertyDescriptor@VBrickColor@RBX@@@Ref', 93.548387), ('00443530', "
+ },
+ "0040a6c0": {
+  "file": "AuthoringSettings.cpp",
+  "exact": true,
+  "line": "AuthoringSettings.cpp                    exact 61/61 []"
+ },
+ "0049f2e0": {
+  "file": "NetworkClientServer2008Client.cpp",
+  "exact": true,
+  "line": "NetworkClientServer2008Client.cpp        exact 47/54 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('004cb300', '?destroy@?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@s', 28.571429), ('005a1990', '??$_Destroy_range@V?$allocator@V?$shared_ptr@VInstance@RBX@@', 34.862385), ('005a27"
+ },
+ "005e2030": {
+  "file": "Lighting2008.cpp",
+  "exact": true,
+  "line": "Lighting2008.cpp                         exact 101/105 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('0046cf40', '??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$alloca', 40.462428), ('00443490', '?equalValues@?$TypedPropertyDescriptor@V?$basic_string@DU?$c', 98.630137), ('0044"
+ },
+ "0061f050": {
+  "file": "LuaBridge2008Enum.cpp",
+  "exact": true,
+  "line": "LuaBridge2008Enum.cpp                    exact 4/4 []"
+ },
+ "005dbf80": {
+  "file": "UserController.cpp",
+  "exact": true,
+  "line": "UserController.cpp                       exact 99/101 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005836d0', '??$getTypedRoot@VPVInstance@RBX@@@Instance@RBX@@QBEPBVPVInst', 68.181818)]"
+ },
+ "005bf1f0": {
+  "file": "GameSettings.cpp",
+  "exact": true,
+  "line": "GameSettings.cpp                         exact 58/60 [('0040a5c0', '?equalValues@?$TypedPropertyDescriptor@_N@Reflection@RBX@@UB', 96.0), ('00443530', '?equalValues@?$TypedPropertyDescriptor@H@Reflection@RBX@@UBE', 96.0)]"
+ },
+ "004ea2c0": {
+  "file": "FunctorInst_004ea2c0.cpp",
+  "exact": true,
+  "line": "FunctorInst_004ea2c0.cpp                 exact 15/16 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00490a60": {
+  "file": "FunctorInst_00490a60.cpp",
+  "exact": true,
+  "line": "FunctorInst_00490a60.cpp                 exact 2/2 []"
+ },
+ "004e9f40": {
+  "file": "FunctorInst_004e9f40.cpp",
+  "exact": true,
+  "line": "FunctorInst_004e9f40.cpp                 exact 14/15 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261)]"
+ },
+ "00585b30": {
+  "file": "AppUnit57C_2008ModelInstance.cpp",
+  "exact": true,
+  "line": "AppUnit57C_2008ModelInstance.cpp         exact 145/147 [('00409db0', '?what@logic_error@std@@UBEPBDXZ', 43.478261), ('005846d0', '?equalValues@?$TypedPropertyDescriptor@VCoordinateFrame@G3D@', 98.245614)]"
+ }
+}

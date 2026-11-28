@@ -1,0 +1,1547 @@
+
+============================== 22:15:53 api:claude-sonnet-5-5
+
+============================== 22:17:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <algorithm>
+
+// INFERRED: this is std::_Tree<set<int>>::erase(const_iterator), with checked-iterator error handling.
+// The callees below are the _Tree node accessors and rotation helpers, declared in the order of use.
+
+struct Iter8 { int a; int b; };
+
+extern "C" int  __fastcall fn_0054bf70(void* self, int unusedEdx);          // iterator -> node
+extern "C" int  __fastcall fn_0054db80(void* self, int unusedEdx);          // iterator ++
+extern "C" int  __fastcall fn_004024a0(void* self, int unusedEdx, int a1);  // exception ctor
+extern "C" char* fn_0054c600(int a1);                                        // _Isnil
+extern "C" int* fn_0054c630(int a1);                                         // _Left
+extern "C" int* fn_00541da0(int a1);                                         // _Right
+extern "C" int* fn_0054c640(int a1);                                         // _Parent
+extern "C" char* fn_0054c5f0(int a1);                                        // _Color
+extern "C" int  fn_0054ce80(int a1);                                         // _Min
+extern "C" int  fn_0054ce40(int a1);                                         // _Max
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);          // _Root
+extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);          // _Lmost
+extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);          //
+============================== 22:18:13 api:claude-sonnet-5-5
+
+============================== 22:19:18 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+#include <utility>
+
+// INFERRED: this is std::_Tree<...>::erase(const_iterator) from the VC9 <xtree>.
+struct TreeNode;
+
+// INFERRED: const_iterator layout under _SECURE_SCL is { container ptr, node ptr }.
+struct TreeIter
+{
+    void*     _Mycont;
+    TreeNode* _Ptr;
+};
+
+// Node accessors. The disassembly pushes one argument and the caller pops it
+// (add esp,4), so they are declared cdecl.
+extern "C" char*      fn_0054c600(TreeNode* p);   // INFERRED: _Isnil
+extern "C" TreeNode** fn_0054c630(TreeNode* p);   // INFERRED: _Left
+extern "C" TreeNode** fn_00541da0(TreeNode* p);   // INFERRED: _Right
+extern "C" TreeNode** fn_0054c640(TreeNode* p);   // INFERRED: _Parent
+extern "C" char*      fn_0054c5f0(TreeNode* p);   // INFERRED: _Color
+extern "C" TreeNode*  fn_0054ce80(TreeNode* p);   // INFERRED: _Min
+extern "C" TreeNode*  fn_0054ce40(TreeNode* p);   // INFERRED: _Max
+
+// Tree members (thiscall).
+extern "C" TreeNode** __fastcall fn_005423f0(void* self, int unusedEdx);                 // INFERRED: _Root
+extern "C" TreeNode** __fastcall fn_005508e0(void* self, int unusedEdx);                 // INFERRED: _Lmost
+extern "C" TreeNode** __fastcall fn_0054cec0(void* self, int unusedEdx);                 // INFERRED: _Rmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, TreeNode* p);           // INFERRED: rotate
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, TreeNode* p);           // INFERRED: rotate
+extern "C" void __fastcall fn_0054d100(void* self, int unusedEdx, TreeNode* p);           // INFERRED: _Alnod.destroy
+extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, TreeNode* p, unsigned int n); // INFERRED: _Alnod.deallocate
+extern "C" TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, TreeIter where); // INFERRED: _Make_iter
+
+// Iterator members (thiscall).
+extern "C" TreeNode* __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);   // INFERRED: _Mynode
+extern "C" TreeIter* __fastcall fn_0054db80(TreeIter* self, int unusedEdx);   // INFERRED: operator++
+
+extern "C" TreeIter* __fastcall fn_0054b520(void* self, int unusedEdx, TreeIter* ret, TreeIter _Where)
+{
+    if (*fn_0054c600(fn_0054bf70(&_Where, 0)))
+        throw std::out_of_range("invalid map/set<T> iterator");
+
+    TreeNode* _Fixnode;
+    TreeNode* _Fixnodeparent;
+    TreeNode* _Erasednode = fn_0054bf70(&_Where, 0);
+    fn_0054db80(&_Where, 0);
+    TreeNode* _Pnode = _Erasednode;
+
+    if (*fn_0054c600(*fn_0054c630(_Pnode)))
+        _Fixnode = *fn_00541da0(_Pnode);
+    else if (*fn_0054c600(*fn_00541da0(_Pnode)))
+        _Fixnode = *fn_0054c630(_Pnode);
+    else
+    {
+        _Pnode = fn_0054bf70(&_Where, 0);
+        _Fixnode = *fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode)
+    {
+        _Fixnodeparent = *fn_0054c640(_Erasednode);
+        if (!*fn_0054c600(_Fixnode))
+            *fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Fixnode;
+        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            *fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (*fn_005508e0(self, 0) == _Erasednode)
+            *fn_005508e0(self, 0) = *fn_0054c600(_Fixnode) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (*fn_0054cec0(self, 0) == _Erasednode)
+            *fn_0054cec0(self, 0) = *fn_0054c600(_Fixnode) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    }
+    else
+    {
+        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
+        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
+
+        if (_Pnode == *fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else
+        {
+            _Fixnodeparent = *fn_0054c640(_Pnode);
+            if (!*fn_0054c600(_Fixnode))
+                *fn_0054c640(_Fixnode) = _Fixnodeparent;
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
+            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Pnode;
+        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
+            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
+
+        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
+        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
+    }
+
+    if (*fn_0054c5f0(_Erasednode) == 1)
+    {
+        for (; _Fixnode != *fn_005423f0(self, 0) && *fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = *fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == *fn_0054c630(_Fixnodeparent))
+            {
+                _Pnode = *fn_00541da0(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0)
+                {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_00541da0(_Fixnodeparent);
+                }
+
+                if (*fn_0054c600(_Pnode))
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
+                         && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1)
+                {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                }
+                else
+                {
+                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1)
+                    {
+                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = *fn_00541da0(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+            else
+            {
+                _Pnode = *fn_0054c630(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0)
+                {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_0054c630(_Fixnodeparent
+============================== 14:53:02 api:claude-sonnet-5-5
+
+============================== 14:53:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+
+// INFERRED: this is std::set<int>::erase(iterator) (Dinkumware _Tree::erase) with checked iterators.
+// Node pointers are carried as ints. Color: _Red = 0, _Black = 1.
+
+struct SetIter {
+    int proxy;
+    int ptr;
+};
+
+struct IntSetTree {
+    char pad[0x1c];
+    unsigned int _Mysize;
+};
+
+// INFERRED: the node accessors are called with a pushed argument and the caller pops, so they are cdecl.
+extern "C" int fn_0054c600(int a1);                                   // _Isnil
+extern "C" int fn_0054c630(int a1);                                   // _Left
+extern "C" int fn_00541da0(int a1);                                   // _Right
+extern "C" int fn_0054c640(int a1);                                   // _Parent
+extern "C" int fn_0054c5f0(int a1);                                   // _Color
+extern "C" int fn_0054ce80(int a1);                                   // _Min
+extern "C" int fn_0054ce40(int a1);                                   // _Max
+extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx);     // _Root
+extern "C" int __fastcall fn_005508e0(void* self, int unusedEdx);     // _Lmost
+extern "C" int __fastcall fn_0054cec0(void* self, int unusedEdx);     // _Rmost
+extern "C" int __fastcall fn_0054cd10(void* self, int unusedEdx, int a1); // _Lrotate
+extern "C" int __fastcall fn_0054cee0(void* self, int unusedEdx, int a1); // _Rrotate
+extern "C" int __fastcall fn_0054d100(void* self, int unusedEdx, int a1); // destroy node
+extern "C" int __fastcall fn_00543610(void* self, int unusedEdx, int node, int count); // deallocate
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);     // iterator::_Mynode
+extern "C" int __fastcall fn_0054db80(void* self, int unusedEdx);     // iterator::operator++
+extern "C" int __fastcall fn_00544730(void* self, int unusedEdx, SetIter* ret, int proxy, int ptr); // _Make_iter
+extern "C" void fn_004019e0(char* a, char* b);                        // std::swap<char>
+
+static inline bool Isnil(int n) { return *(char*)fn_0054c600(n) != 0; }
+static inline int& Left(int n) { return *(int*)fn_0054c630(n); }
+static inline int& Right(int n) { return *(int*)fn_00541da0(n); }
+static inline int& Parent(int n) { return *(int*)fn_0054c640(n); }
+static inline char& Color(int n) { return *(char*)fn_0054c5f0(n); }
+
+extern "C" SetIter* __fastcall fn_0054b520(IntSetTree* self, int unusedEdx, SetIter* ret, SetIter _Where)
+{
+    if (Isnil(fn_0054bf70(&_Where, 0)))
+        throw std::out_of_range("invalid map/set<T> iterator");
+
+    int _Erasednode = fn_0054bf70(&_Where, 0);
+    fn_0054db80(&_Where, 0);
+
+    int _Fixnode, _Fixnodeparent;
+    int _Pnode = _Erasednode;
+
+    if (Isnil(Left(_Pnode)))
+        _Fixnode = Right(_Pnode);
+    else if (Isnil(Right(_Pnode)))
+        _Fixnode = Left(_Pnode);
+    else
+        _Pnode = fn_0054bf70(&_Where, 0), _Fixnode = Right(_Pnode);
+
+    if (_Pnode == _Erasednode)
+    {
+        _Fixnodeparent = Parent(_Erasednode);
+        if (!Isnil(_Fixnode))
+            Parent(_Fixnode) = _Fixnodeparent;
+
+        if (*(int*)fn_005423f0(self, 0) == _Erasednode)
+            *(int*)fn_005423f0(self, 0) = _Fixnode;
+        else if (Left(_Fixnodeparent) == _Erasednode)
+            Left(_Fixnodeparent) = _Fixnode;
+        else
+            Right(_Fixnodeparent) = _Fixnode;
+
+        if (*(int*)fn_005508e0(self, 0) == _Erasednode)
+            *(int*)fn_005508e0(self, 0) =
+                Isnil(_Fixnode) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (*(int*)fn_0054cec0(self, 0) == _Erasednode)
+            *(int*)fn_0054cec0(self, 0) =
+                Isnil(_Fixnode) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    }
+    else
+    {
+        Parent(Left(_Erasednode)) = _Pnode;
+        Left(_Pnode) = Left(_Erasednode);
+
+        if (_Pnode == Right(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else
+        {
+            _Fixnodeparent = Parent(_Pnode);
+            if (!Isnil(_Fixnode))
+                Parent(_Fixnode) = _Fixnodeparent;
+            Left(_Fixnodeparent) = _Fixnode;
+            Right(_Pnode) = Right(_Erasednode);
+            Parent(Right(_Erasednode)) = _Pnode;
+        }
+
+        if (*(int*)fn_005423f0(self, 0) == _Erasednode)
+            *(int*)fn_005423f0(self, 0) = _Pnode;
+        else if (Left(Parent(_Erasednode)) == _Erasednode)
+            Left(Parent(_Erasednode)) = _Pnode;
+        else
+            Right(Parent(_Erasednode)) = _Pnode;
+
+        Parent(_Pnode) = Parent(_Erasednode);
+        fn_004019e0(&Color(_Pnode), &Color(_Erasednode));
+    }
+
+    if (Color(_Erasednode) == 1)
+    {
+        for (; _Fixnode != *(int*)fn_005423f0(self, 0) && Color(_Fixnode) == 1;
+             _Fixnodeparent = Parent(_Fixnode))
+        {
+            if (_Fixnode == Left(_Fixnodeparent))
+            {
+                _Pnode = Right(_Fixnodeparent
+============================== 14:54:53 api:claude-sonnet-5-5
+
+============================== 14:55:57 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdexcept>
+#include <string>
+#include <utility>
+
+// INFERRED: std::_Tree<_Tset_traits<int,...>>::erase(iterator) (VC9 xtree), instantiated in the 2008 client
+struct TreeNode;
+typedef TreeNode* NodePtr;
+
+// INFERRED: VC9 secure-SCL iterator layout: container proxy + node pointer (8 bytes)
+struct TreeIter
+{
+    void*   _Mycont;
+    NodePtr _Ptr;
+};
+
+// iterator helpers (__thiscall on the iterator)
+extern "C" NodePtr __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);   // _Mynode
+extern "C" void    __fastcall fn_0054db80(TreeIter* self, int unusedEdx);   // _Inc (operator++)
+
+// static node accessors (cdecl, caller pops)
+extern "C" char&    fn_0054c600(NodePtr a1);  // _Isnil
+extern "C" NodePtr& fn_0054c630(NodePtr a1);  // _Left
+extern "C" NodePtr& fn_00541da0(NodePtr a1);  // _Right
+extern "C" NodePtr& fn_0054c640(NodePtr a1);  // _Parent
+extern "C" char&    fn_0054c5f0(NodePtr a1);  // _Color
+extern "C" NodePtr  fn_0054ce80(NodePtr a1);  // _Min
+extern "C" NodePtr  fn_0054ce40(NodePtr a1);  // _Max
+
+// tree member helpers (__thiscall on the tree)
+extern "C" NodePtr& __fastcall fn_005423f0(void* self, int unusedEdx);              // _Root
+extern "C" NodePtr& __fastcall fn_005508e0(void* self, int unusedEdx);              // _Lmost
+extern "C" NodePtr& __fastcall fn_0054cec0(void* self, int unusedEdx);              // _Rmost
+extern "C" void     __fastcall fn_0054cd10(void* self, int unusedEdx, NodePtr a1);  // INFERRED: _Lrotate
+extern "C" void     __fastcall fn_0054cee0(void* self, int unusedEdx, NodePtr a1);  // INFERRED: _Rrotate
+extern "C" void     __fastcall fn_0054d100(void* self, int unusedEdx, NodePtr a1);  // allocator destroy
+extern "C" void     __fastcall fn_00543610(void* self, int unusedEdx, NodePtr a1, unsigned int n); // deallocate
+extern "C" TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, TreeIter where); // _Make_iter
+
+extern "C" TreeIter* __fastcall fn_0054b520(char* self, int unusedEdx, TreeIter* ret, TreeIter _Where)
+{
+    if (fn_0054c600(fn_0054bf70(&_Where, 0)))
+        throw std::out_of_range(std::string("invalid map/set<T> iterator"));
+
+    NodePtr _Fixnode;
+    NodePtr _Fixnodeparent;
+    NodePtr _Erasednode = fn_0054bf70(&_Where, 0);
+    fn_0054db80(&_Where, 0);
+
+    NodePtr _Pnode = _Erasednode;
+    if (fn_0054c600(fn_0054c630(_Pnode)))
+        _Fixnode = fn_00541da0(_Pnode);
+    else if (fn_0054c600(fn_00541da0(_Pnode)))
+        _Fixnode = fn_0054c630(_Pnode);
+    else
+    {
+        _Pnode = fn_0054bf70(&_Where, 0);
+        _Fixnode = fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode)
+    {
+        _Fixnodeparent = fn_0054c640(_Erasednode);
+        if (!fn_0054c600(_Fixnode))
+            fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (fn_005423f0(self, 0) == _Erasednode)
+            fn_005423f0(self, 0) = _Fixnode;
+        else if (fn_0054c630(_Fixnodeparent) == _Erasednode)
+            fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (fn_005508e0(self, 0) == _Erasednode)
+            fn_005508e0(self, 0) = fn_0054c600(_Fixnode) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (fn_0054cec0(self, 0) == _Erasednode)
+            fn_0054cec0(self, 0) = fn_0054c600(_Fixnode) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    }
+    else
+    {
+        fn_0054c640(fn_0054c630(_Erasednode)) = _Pnode;
+        fn_0054c630(_Pnode) = fn_0054c630(_Erasednode);
+
+        if (_Pnode == fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else
+        {
+            _Fixnodeparent = fn_0054c640(_Pnode);
+            if (!fn_0054c600(_Fixnode))
+                fn_0054c640(_Fixnode) = _Fixnodeparent;
+            fn_0054c630(_Fixnodeparent) = _Fixnode;
+            fn_00541da0(_Pnode) = fn_00541da0(_Erasednode);
+            fn_0054c640(fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (fn_005423f0(self, 0) == _Erasednode)
+            fn_005423f0(self, 0) = _Pnode;
+        else if (fn_0054c630(fn_0054c640(_Erasednode)) == _Erasednode)
+            fn_0054c630(fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            fn_00541da0(fn_0054c640(_Erasednode)) = _Pnode;
+
+        fn_0054c640(_Pnode) = fn_0054c640(_Erasednode);
+        std::swap(fn_0054c5f0(_Pnode), fn_0054c5f0(_Erasednode));
+    }
+
+    if (fn_0054c5f0(_Erasednode) == 1)
+    {
+        for (; _Fixnode != fn_005423f0(self, 0) && fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == fn_0054c630(_Fixnodeparent))
+            {
+                _Pnode = fn_00541da0(_Fixnodeparent);
+                if (fn_0054c5f0(_Pnode) == 0)
+                {
+                    fn_0054c5f0(_Pnode) = 1;
+                    fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = fn_00541da0(_Fixnodeparent);
+                }
+                if (fn_0054c600(_Pnode))
+                    _Fixnode = _Fixnodeparent;
+                else if (fn_0054c5f0(fn_0054c630(_Pnode)) == 1
+                      && fn_0054c5f0(fn_00541da0(_Pnode)) == 1)
+                {
+                    fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                }
+                else
+                {
+                    if (fn_0054c5f0(fn_00541da0(_Pnode)) == 1)
+                    {
+                        fn_0054c5f0(fn_0054c630(_Pnode)) = 1;
+                        fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = fn_00541da0(_Fixnodeparent);
+                    }
+                    fn_0054c5f0(_Pnode) = fn_0054c5f0(_Fixnodeparent);
+                    fn_0054c5f0(_Fixnodeparent) = 1;
+                    fn_0054c5f0(fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+            else
+            {
+                _Pnode = fn_0054c630(_Fixnodeparent);
+                if (fn_0054c5f0(_Pnode) == 0)
+                {
+                    fn_0054c5f0(_Pnode) = 1;
+                    fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = fn_0054c630(_Fixnodeparent);
+                }
+                if (fn_0054c600(_Pnode))
+                    _Fixnode = _Fixnodeparent;
+                else if (fn_0054c5f0(fn_00541da0(_Pnode)) == 1
+                      && fn_0054c5f0(fn_0054c630(_Pnode)) == 1)
+                {
+                    fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                }
+                else
+                {
+                    if (fn_0054c5f0(fn_0054c630(_Pnode)) == 1)
+                    {
+                        fn_0054c5f0(fn_00541da0(_Pnode)) = 1;
+                        fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cd10(self, 0, _Pnode);
+                        _Pnode = fn_0054c630(_Fixnodeparent);
+                    }
+                    fn_0054c5f0(_Pnode) = fn_0054c5f0(_Fixnodeparent);
+                    fn_0054c5f0(_Fixnodeparent) = 1;
+                    fn_0054c5f0(fn_0054c630(_Pnode)) = 
+============================== 16:04:23 api:claude-sonnet-5-5
+
+============================== 16:05:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <algorithm>
+
+// INFERRED: this is std::set<int>::erase(const_iterator) from the VC9 <xtree> (debug-checked iterator).
+// Nodes are handled as pointer-sized ints, and the accessor helpers are plain cdecl as the disassembly shows.
+typedef int N;
+
+struct SetIter {
+    int proxy;
+    int node;
+};
+
+extern "C" char* fn_0054c600(N p);                                   // _Isnil
+extern "C" N*    fn_0054c630(N p);                                   // _Left
+extern "C" N*    fn_00541da0(N p);                                   // _Right
+extern "C" N*    fn_0054c640(N p);                                   // _Parent
+extern "C" char* fn_0054c5f0(N p);                                   // _Color
+extern "C" N     fn_0054ce80(N p);                                   // _Min
+extern "C" N     fn_0054ce40(N p);                                   // _Max
+extern "C" N* __fastcall fn_005423f0(void* self, int unusedEdx);     // _Root
+extern "C" N* __fastcall fn_005508e0(void* self, int unusedEdx);     // _Lmost
+extern "C" N* __fastcall fn_0054cec0(void* self, int unusedEdx);     // _Rmost
+extern "C" void __fastcall fn_0054cd10(void* self, int unusedEdx, N p);
+extern "C" void __fastcall fn_0054cee0(void* self, int unusedEdx, N p);
+extern "C" void __fastcall fn_0054d100(void* self, int unusedEdx, N p);   // destroy
+extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, N p, int count); // deallocate
+extern "C" N    __fastcall fn_0054bf70(void* self, int unusedEdx);   // iterator::_Mynode
+extern "C" void __fastcall fn_0054db80(void* self, int unusedEdx);   // iterator::operator++
+extern "C" void* __fastcall fn_00544730(void* self, int unusedEdx, void* ret, int a, int b); // _Make_iter
+
+#define ISNIL(p)   (*fn_0054c600(p))
+#define LEFT(p)    (*fn_0054c630(p))
+#define RIGHT(p)   (*fn_00541da0(p))
+#define PARENT(p)  (*fn_0054c640(p))
+#define COLOR(p)   (*fn_0054c5f0(p))
+
+extern "C" void* __fastcall fn_0054b520(void* self, int unusedEdx, void* ret, SetIter where)
+{
+    if (ISNIL(fn_0054bf70(&where, 0)))
+        throw std::out_of_range(std::string("invalid map/set<T> iterator"));
+
+    N erasednode = fn_0054bf70(&where, 0);
+    fn_0054db80(&where, 0);
+
+    N fixnode = erasednode;
+    N fixnodeparent;
+    N pnode = fixnode;
+
+    if (ISNIL(LEFT(pnode)))
+        fixnode = RIGHT(pnode);
+    else if (ISNIL(RIGHT(pnode)))
+        fixnode = LEFT(pnode);
+    else {
+        pnode = fn_0054bf70(&where, 0);
+        fixnode = RIGHT(pnode);
+    }
+
+    if (pnode == erasednode) {
+        fixnodeparent = PARENT(erasednode);
+
+============================== 16:06:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: this is std::set<int>::erase(const_iterator) (MSVC 2008 _Tree) with a
+// two-dword checked iterator { proxy, node } passed by value and returned through a hidden pointer.
+struct SetIter {
+    int proxy;
+    int node;
+};
+
+// INFERRED: exception object built by fn_004024a0 from a std::string (0x1c bytes).
+struct MapSetException {
+    char buf[0x1c];
+};
+
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);   // iterator _Mynode()
+extern "C" void __fastcall fn_0054db80(void* self, int unusedEdx);  // iterator operator++
+extern "C" int fn_0054c600(int a1);                                  // _Isnil
+extern "C" int __fastcall fn_004024a0(void* self, int unusedEdx, int a1);
+extern "C" int fn_0054c630(int a1);                                  // _Left   (cdecl at call sites)
+extern "C" int fn_00541da0(int a1);                                  // _Right
+extern "C" int fn_0054c640(int a1);                                  // _Parent
+extern "C" int fn_0054c5f0(int a1);                                  // _Color
+extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx);   // _Root
+extern "C" int __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
+extern "C" int __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
+extern "C" int fn_0054ce80(int a1);                                  // _Min
+extern "C" int fn_0054ce40(int a1);                                  // _Max
+extern "C" int __fastcall fn_0054cd10(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_0054cee0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_0054d100(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00543610(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_00544730(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" void fn_004019e0(char* a, char* b);                       // std::swap<char>
+
+static inline char& ISNIL(int x) { return *(char*)fn_0054c600(x); }
+static inline int& LEFT(int x) { return *(int*)fn_0054c630(x); }
+static inline int& RIGHT(int x) { return *(int*)fn_00541da0(x); }
+static inline int& PARENT(int x) { return *(int*)fn_0054c640(x); }
+static inline char& COLOR(int x) { return *(char*)fn_0054c5f0(x); }
+
+extern "C" SetIter* __fastcall fn_0054b520(void* self, int unusedEdx, SetIter* ret, SetIter where)
+{
+    if (ISNIL(fn_0054bf70(&where, 0))) {
+        std::string msg("invalid map/set<T> iterator");
+        MapSetException exc;
+        fn_004024a0(&exc, 0, (int)&msg);
+        throw exc;
+    }
+
+    int erased = fn_0054bf70(&where, 0);
+    fn_0054db80(&where, 0);
+
+    int pnode = erased;
+    int fixnode;
+    int fixparent;
+
+    if (ISNIL(LEFT(pnode))) {
+        fixnode = RIGHT(pnode);
+    } else if (ISNIL(RIGHT(pnode))) {
+        fixnode = LEFT(pnode);
+    } else {
+        pnode = fn_0054bf70(&where, 0);
+        fixnode = RIGHT(pnode);
+    }
+
+    if (pnode == erased) {
+        fixparent = PARENT(erased);
+        if (!ISNIL(fixnode))
+            
+============================== 16:07:18 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <utility>
+
+// INFERRED: std::_Tree<...>::erase(const_iterator) from MSVC 2008 <xtree>,
+// with all node accessors left as out-of-line calls.
+
+struct TreeIter          // INFERRED: _Iterator_base (_Mycont) + _Ptr, 8 bytes
+{
+    void* cont;
+    int   ptr;
+};
+
+// iterator helpers (thiscall on the iterator object)
+extern "C" int  __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);          // _Mynode()
+extern "C" void __fastcall fn_0054db80(TreeIter* self, int unusedEdx);          // _Inc() / operator++
+
+// static node accessors (cdecl, caller pops)
+extern "C" char* fn_0054c600(int node);   // _Isnil
+extern "C" int*  fn_0054c630(int node);   // _Left
+extern "C" int*  fn_00541da0(int node);   // _Right
+extern "C" int*  fn_0054c640(int node);   // _Parent
+extern "C" char* fn_0054c5f0(int node);   // _Color
+extern "C" int   fn_0054ce80(int node);   // _Min
+extern "C" int   fn_0054ce40(int node);   // _Max
+
+// tree members (thiscall)
+extern "C" int*  __fastcall fn_005423f0(void* self, int unusedEdx);             // _Root
+extern "C" int*  __fastcall fn_005508e0(void* self, int unusedEdx);             // _Lmost
+extern "C" int*  __fastcall fn_0054cec0(void* self, int unusedEdx);             // _Rmost
+extern "C" void  __fastcall fn_0054cd10(void* self, int unusedEdx, int node);   // _Lrotate
+extern "C" void  __fastcall fn_0054cee0(void* self, int unusedEdx, int node);   // _Rrotate
+extern "C" void  __fastcall fn_0054d100(void* self, int unusedEdx, int node);   // _Alnod.destroy
+extern "C" void  __fastcall fn_00543610(void* self, int unusedEdx, int node, int count); // _Alnod.deallocate
+extern "C" TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* result, TreeIter where); // _Make_iter
+
+extern "C" TreeIter* __fastcall fn_0054b520(char* self, int unusedEdx, TreeIter* result, TreeIter _Where)
+{
+    if (*fn_0054c600(fn_0054bf70(&_Where, 0)))
+        throw std::out_of_range(std::string("invalid map/set<T> iterator"));
+
+    int _Fixnode;
+    int _Fixnodeparent;
+    int _Erasednode = fn_0054bf70(&_Where, 0);
+    fn_0054db80(&_Where, 0);
+
+    int _Pnode = _Erasednode;
+    if (*fn_0054c600(*fn_0054c630(_Pnode)))
+        _Fixnode = *fn_00541da0(_Pnode);
+    else if (*fn_0054c600(*fn_00541da0(_Pnode)))
+        _Fixnode = *fn_0054c630(_Pnode);
+    else
+    {
+        _Pnode = fn_0054bf70(&_Where, 0);
+        _Fixnode = *fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode)
+    {
+        _Fixnodeparent = *fn_0054c640(_Erasednode);
+        if (!*fn_0054c600(_Fixnode))
+            *fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Fixnode;
+        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            *fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (*fn_005508e0(self, 0) == _Erasednode)
+            *fn_005508e0(self, 0) = *fn_0054c600(_Fixnode)
+                ? _Fixnodeparent
+                : fn_0054ce80(_Fixnode);
+
+        if (*fn_0054cec0(self, 0) == _Erasednode)
+            *fn_0054cec0(self, 0) = *fn_0054c600(_Fixnode)
+                ? _Fixnodeparent
+                : fn_0054ce40(_Fixnode);
+    }
+    else
+    {
+        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
+        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
+
+        if (_Pnode == *fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else
+        {
+            _Fixnodeparent = *fn_0054c640(_Pnode);
+            if (!*fn_0054c600(_Fixnode))
+                *fn_0054c640(_Fixnode) = _Fixnodeparent;
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
+            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Pnode;
+        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
+            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
+
+        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
+        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
+    }
+
+    if (*fn_0054c5f0(_Erasednode) == 1)
+    {
+        for (; _Fixnode != *fn_005423f0(self, 0) && *fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = *fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == *fn_0054c630(_Fixnodeparent))
+            {
+                _Pnode = *fn_00541da0(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0)
+                {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_00541da0(_Fixnodeparent);
+                }
+
+                if (*fn_0054c600(_Pnode))
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1)
+                {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                }
+                else
+                {
+                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1)
+                    {
+                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = *fn_00541da0(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+            else
+            {
+                _Pnode = *fn_0054c630(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0)
+                {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_0054c630(_Fixnodeparent);
+                }
+
+                if (*fn_0054c600(_Pnode))
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_0054c630(_Pnode)) == 1)
+                {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                }
+                else
+                {
+                    if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1)
+                    {
+                        *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cd10(self, 0, _Pnode);
+                        _Pnode = *fn_0054c630(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_
+============================== 16:22:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <algorithm>
+
+// INFERRED: this is std::_Tree<set<int>>::erase(iterator) from MSVC 9 (set<int>).
+// The tree helper "member" functions are cdecl in the actual code (push arg / add esp,4).
+
+typedef void* NodePtr;
+
+struct TreeIter {
+    int   cont;   // INFERRED: checked-iterator container pointer
+    void* ptr;    // INFERRED: node pointer
+};
+
+struct TreeObj;
+
+extern "C" {
+    // node accessors (cdecl)
+    char*     fn_0054c600(NodePtr n);   // _Isnil
+    NodePtr*  fn_0054c630(NodePtr n);   // _Left
+    NodePtr*  fn_00541da0(NodePtr n);   // _Right
+    NodePtr*  fn_0054c640(NodePtr n);   // _Parent
+    char*     fn_0054c5f0(NodePtr n);   // _Color
+    NodePtr   fn_0054ce80(NodePtr n);   // _Min
+    NodePtr   fn_0054ce40(NodePtr n);   // _Max
+
+    // tree members (thiscall)
+    NodePtr* __fastcall fn_005423f0(void* self, int unusedEdx);          // _Root
+    NodePtr* __fastcall fn_005508e0(void* self, int unusedEdx);          // _Lmost
+    NodePtr* __fastcall fn_0054cec0(void* self, int unusedEdx);          // _Rmost
+    int      __fastcall fn_0054cd10(void* self, int unusedEdx, NodePtr n); // _Lrotate
+    int      __fastcall fn_0054cee0(void* self, int unusedEdx, NodePtr n); // _Rrotate
+    int      __fastcall fn_0054d100(void* self, int unusedEdx, NodePtr n); // destroy
+    int      __fastcall fn_00543610(void* self, int unusedEdx, NodePtr n, int count); // deallocate
+    TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, TreeIter where); // _Make_iter
+
+    // iterator members
+    NodePtr  __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);  // _Mynode
+    int      __fastcall fn_0054db80(TreeIter* self, int unusedEdx);  // operator++
+}
+
+extern "C" TreeIter* __fastcall fn_0054b520(TreeObj* self, int unusedEdx, TreeIter* ret, TreeIter _Where)
+{
+    char* base = (char*)self;
+
+    if (*fn_0054c600(fn_0054bf70(&_Where, 0)) != 0)
+        throw std::out_of_range("invalid map/set<T> iterator");
+
+    NodePtr _Erasednode = fn_0054bf70(&_Where, 0);
+    fn_0054db80(&_Where, 0);
+
+    NodePtr _Pnode = _Erasednode;
+    NodePtr _Fixnode;
+    NodePtr _Fixnodeparent;
+
+    if (*fn_0054c600(*fn_0054c630(_Pnode)) != 0)
+        _Fixnode = *fn_00541da0(_Pnode);
+    else if (*fn_0054c600(*fn_00541da0(_Pnode)) != 0)
+        _Fixnode = *fn_0054c630(_Pnode);
+    else {
+        _Pnode = fn_0054bf70(&_Where, 0);
+        _Fixnode = *fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode) {
+        _Fixnodeparent = *fn_0054c640(_Erasednode);
+        if (*fn_0054c600(_Fixnode) == 0)
+            *fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Fixnode;
+        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            *fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (*fn_005508e0(self, 0) == _Erasednode)
+            *fn_005508e0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (*fn_0054cec0(self, 0) == _Erasednode)
+            *fn_0054cec0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    } else {
+        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
+        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
+
+        if (_Pnode == *fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else {
+            _Fixnodeparent = *fn_0054c640(_Pnode);
+            if (*fn_0054c600(_Fixnode) == 0)
+                *fn_0054c640(_Fixnode) = _Fixnodeparent;
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
+            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Pnode;
+        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
+            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
+
+        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
+        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
+    }
+
+    if (*fn_0054c5f0(_Erasednode) == 1) {
+        for (; _Fixnode != *fn_005423f0(self, 0) && *fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = *fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == *fn_0054c630(_Fixnodeparent)) {
+                _Pnode = *fn_00541da0(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_00541da0(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = *fn_00541da0(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            } else {
+                _Pnode = *fn_0054c630(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_0054c630(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cd10(self, 0, _Pnode);
+                        _Pnode = *fn_0054c630(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+        }
+        *fn_0054c5f0(_Fixnode) = 1;
+    }
+
+    fn_0054d100(base + 0xc, 0, _Erasednode);
+    fn_00543610(base + 0xc, 0, _Erasednode, 1);
+
+    unsigned int* psize = (unsigned int*)(base + 0x1c);
+    if (0 < *psize)
+        --*psize;
+
+    fn_00544730(self, 0, ret, _Where);
+    return ret;
+}
+```
+============================== 16:23:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <algorithm>
+
+// INFERRED: this is std::_Tree<set<int>>::erase(iterator) from MSVC 9 (set<int>).
+// INFERRED: node accessors are cdecl (push arg / add esp,4 in the disassembly), so
+// they are declared cdecl here even though the hint listed them as thiscall.
+
+typedef void* NodePtr;
+
+struct TreeIter {
+    int   cont;   // INFERRED: checked-iterator container pointer
+    void* ptr;    // INFERRED: node pointer
+};
+
+struct TreeObj;
+
+extern "C" {
+    char*     fn_0054c600(NodePtr n);   // _Isnil
+    NodePtr*  fn_0054c630(NodePtr n);   // _Left
+    NodePtr*  fn_00541da0(NodePtr n);   // _Right
+    NodePtr*  fn_0054c640(NodePtr n);   // _Parent
+    char*     fn_0054c5f0(NodePtr n);   // _Color
+    NodePtr   fn_0054ce80(NodePtr n);   // _Min
+    NodePtr   fn_0054ce40(NodePtr n);   // _Max
+
+    NodePtr*  __fastcall fn_005423f0(void* self, int unusedEdx);            // _Root
+    NodePtr*  __fastcall fn_005508e0(void* self, int unusedEdx);            // _Lmost
+    NodePtr*  __fastcall fn_0054cec0(void* self, int unusedEdx);            // _Rmost
+    int       __fastcall fn_0054cd10(void* self, int unusedEdx, NodePtr n); // _Lrotate
+    int       __fastcall fn_0054cee0(void* self, int unusedEdx, NodePtr n); // _Rrotate
+    int       __fastcall fn_0054d100(void* self, int unusedEdx, NodePtr n); // destroy
+    int       __fastcall fn_00543610(void* self, int unusedEdx, NodePtr n, int count); // deallocate
+    TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, int a2, int a3); // _Make_iter
+
+    NodePtr   __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);  // _Mynode
+    int       __fastcall fn_0054db80(TreeIter* self, int unusedEdx);  // operator++
+}
+
+extern "C" TreeIter* __fastcall fn_0054b520(TreeObj* self, int unusedEdx, TreeIter* ret, int a2, int a3)
+{
+    char* base = (char*)self;
+    // INFERRED: the iterator argument occupies the two stack dwords following the return pointer.
+    TreeIter* where = (TreeIter*)&a2;
+
+    if (*fn_0054c600(fn_0054bf70(where, 0)) != 0)
+        throw std::out_of_range("invalid map/set<T> iterator");
+
+    NodePtr _Erasednode = fn_0054bf70(where, 0);
+    fn_0054db80(where, 0);
+
+    NodePtr _Pnode = _Erasednode;
+    NodePtr _Fixnode;
+    NodePtr _Fixnodeparent;
+
+    if (*fn_0054c600(*fn_0054c630(_Pnode)) != 0)
+        _Fixnode = *fn_00541da0(_Pnode);
+    else if (*fn_0054c600(*fn_00541da0(_Pnode)) != 0)
+        _Fixnode = *fn_0054c630(_Pnode);
+    else {
+        _Pnode = fn_0054bf70(where, 0);
+        _Fixnode = *fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode) {
+        _Fixnodeparent = *fn_0054c640(_Erasednode);
+        if (*fn_0054c600(_Fixnode) == 0)
+            *fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Fixnode;
+        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            *fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (*fn_005508e0(self, 0) == _Erasednode)
+            *fn_005508e0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (*fn_0054cec0(self, 0) == _Erasednode)
+            *fn_0054cec0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    } else {
+        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
+        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
+
+        if (_Pnode == *fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else {
+            _Fixnodeparent = *fn_0054c640(_Pnode);
+            if (*fn_0054c600(_Fixnode) == 0)
+                *fn_0054c640(_Fixnode) = _Fixnodeparent;
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
+            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Pnode;
+        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
+            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
+
+        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
+        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
+    }
+
+    if (*fn_0054c5f0(_Erasednode) == 1) {
+        for (; _Fixnode != *fn_005423f0(self, 0) && *fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = *fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == *fn_0054c630(_Fixnodeparent)) {
+                _Pnode = *fn_00541da0(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_00541da0(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = *fn_00541da0(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            } else {
+                _Pnode = *fn_0054c630(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_0054c630(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cd10(self, 0, _Pnode);
+                        _Pnode = *fn_0054c630(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+        }
+        *fn_0054c5f0(_Fixnode) = 1;
+    }
+
+    fn_0054d100(base + 0xc, 0, _Erasednode);
+    fn_00543610(base + 0xc, 0, _Erasednode, 1);
+    if (*(unsigned int*)(base + 0x1c) > 0)
+        --*(unsigned int*)(base + 0x1c);
+
+    fn_00544730(self, 0, ret, a2, a3);
+    return ret;
+}
+```
+============================== 16:25:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <algorithm>
+
+// INFERRED: this is std::_Tree<set<int>>::erase(const_iterator) from MSVC 9 (set<int>).
+// INFERRED: the original was built without optimisation (frame pointer, every helper
+// called out of line), so optimisation is switched off for this function.
+// INFERRED: node accessors are cdecl (push arg / add esp,4 in the disassembly).
+
+typedef void* NodePtr;
+
+struct TreeIter {
+    int   cont;   // INFERRED: checked-iterator container proxy
+    void* ptr;    // INFERRED: node pointer
+};
+
+struct TreeObj;
+
+extern "C" {
+    char*     fn_0054c600(NodePtr n);   // _Isnil
+    NodePtr*  fn_0054c630(NodePtr n);   // _Left
+    NodePtr*  fn_00541da0(NodePtr n);   // _Right
+    NodePtr*  fn_0054c640(NodePtr n);   // _Parent
+    char*     fn_0054c5f0(NodePtr n);   // _Color
+    NodePtr   fn_0054ce80(NodePtr n);   // _Min
+    NodePtr   fn_0054ce40(NodePtr n);   // _Max
+
+    NodePtr*  __fastcall fn_005423f0(void* self, int unusedEdx);            // _Root
+    NodePtr*  __fastcall fn_005508e0(void* self, int unusedEdx);            // _Lmost
+    NodePtr*  __fastcall fn_0054cec0(void* self, int unusedEdx);            // _Rmost
+    int       __fastcall fn_0054cd10(void* self, int unusedEdx, NodePtr n); // _Lrotate
+    int       __fastcall fn_0054cee0(void* self, int unusedEdx, NodePtr n); // _Rrotate
+    int       __fastcall fn_0054d100(void* self, int unusedEdx, NodePtr n); // destroy
+    int       __fastcall fn_00543610(void* self, int unusedEdx, NodePtr n, int count); // deallocate
+    TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, TreeIter where); // _Make_iter
+
+    NodePtr   __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);  // _Mynode
+    int       __fastcall fn_0054db80(TreeIter* self, int unusedEdx);  // operator++
+}
+
+#pragma optimize("", off)
+
+extern "C" TreeIter* __fastcall fn_0054b520(TreeObj* self, int unusedEdx, TreeIter* ret, TreeIter where)
+{
+    char* base = (char*)self;
+
+    if (*fn_0054c600(fn_0054bf70(&where, 0)) != 0)
+        throw std::out_of_range("invalid map/set<T> iterator");
+
+    NodePtr _Erasednode = fn_0054bf70(&where, 0);
+    fn_0054db80(&where, 0);
+
+    NodePtr _Fixnode;
+    NodePtr _Pnode = _Erasednode;
+    NodePtr _Fixnodeparent;
+
+    if (*fn_0054c600(*fn_0054c630(_Pnode)) != 0)
+        _Fixnode = *fn_00541da0(_Pnode);
+    else if (*fn_0054c600(*fn_00541da0(_Pnode)) != 0)
+        _Fixnode = *fn_0054c630(_Pnode);
+    else {
+        _Pnode = fn_0054bf70(&where, 0);
+        _Fixnode = *fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode) {
+        _Fixnodeparent = *fn_0054c640(_Erasednode);
+        if (*fn_0054c600(_Fixnode) == 0)
+            *fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Fixnode;
+        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            *fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (*fn_005508e0(self, 0) == _Erasednode)
+            *fn_005508e0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (*fn_0054cec0(self, 0) == _Erasednode)
+            *fn_0054cec0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    } else {
+        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
+        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
+
+        if (_Pnode == *fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else {
+            _Fixnodeparent = *fn_0054c640(_Pnode);
+            if (*fn_0054c600(_Fixnode) == 0)
+                *fn_0054c640(_Fixnode) = _Fixnodeparent;
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
+            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Pnode;
+        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
+            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
+
+        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
+        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
+    }
+
+    if (*fn_0054c5f0(_Erasednode) == 1) {
+        for (; _Fixnode != *fn_005423f0(self, 0) && *fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = *fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == *fn_0054c630(_Fixnodeparent)) {
+                _Pnode = *fn_00541da0(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_00541da0(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = *fn_00541da0(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            } else {
+                _Pnode = *fn_0054c630(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_0054c630(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cd10(self, 0, _Pnode);
+                        _Pnode = *fn_0054c630(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+        }
+        *fn_0054c5f0(_Fixnode) = 1;
+    }
+
+    fn_0054d100(base + 0xc, 0, _Erasednode);
+    fn_00543610(base + 0xc, 0, _Erasednode, 1);
+
+    if (0 < *(unsigned int*)(base + 0x1c))
+        --*(unsigned int*)(base + 0x1c);
+
+    fn_00544730(self, 0, ret, where);
+    return ret;
+}
+
+#pragma optimize("", on)
+```
+============================== 16:26:11 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdexcept>
+#include <algorithm>
+
+// INFERRED: this is std::_Tree<set<int>>::erase(const_iterator) from MSVC 9 (set<int>).
+// INFERRED: the original was built without optimisation (frame pointer, every helper
+// called out of line), so optimisation is switched off for this function.
+// INFERRED: node accessors are cdecl (push arg / add esp,4 in the disassembly).
+
+typedef void* NodePtr;
+
+struct TreeIter {
+    int   cont;   // INFERRED: checked-iterator container proxy
+    void* ptr;    // INFERRED: node pointer
+};
+
+struct TreeObj;
+
+extern "C" {
+    char*     fn_0054c600(NodePtr n);   // _Isnil
+    NodePtr*  fn_0054c630(NodePtr n);   // _Left
+    NodePtr*  fn_00541da0(NodePtr n);   // _Right
+    NodePtr*  fn_0054c640(NodePtr n);   // _Parent
+    char*     fn_0054c5f0(NodePtr n);   // _Color
+    NodePtr   fn_0054ce80(NodePtr n);   // _Min
+    NodePtr   fn_0054ce40(NodePtr n);   // _Max
+
+    NodePtr*  __fastcall fn_005423f0(void* self, int unusedEdx);            // _Root
+    NodePtr*  __fastcall fn_005508e0(void* self, int unusedEdx);            // _Lmost
+    NodePtr*  __fastcall fn_0054cec0(void* self, int unusedEdx);            // _Rmost
+    int       __fastcall fn_0054cd10(void* self, int unusedEdx, NodePtr n); // _Lrotate
+    int       __fastcall fn_0054cee0(void* self, int unusedEdx, NodePtr n); // _Rrotate
+    int       __fastcall fn_0054d100(void* self, int unusedEdx, NodePtr n); // destroy
+    int       __fastcall fn_00543610(void* self, int unusedEdx, NodePtr n, int count); // deallocate
+    TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, int cont, void* ptr); // _Make_iter
+
+    NodePtr   __fastcall fn_0054bf70(TreeIter* self, int unusedEdx);  // _Mynode
+    int       __fastcall fn_0054db80(TreeIter* self, int unusedEdx);  // operator++
+}
+
+#pragma optimize("", off)
+
+// INFERRED: 'where' iterator passed by value occupies [ebp+0xc]/[ebp+0x10]
+#define WHERE ((TreeIter*)&whereCont)
+
+extern "C" TreeIter* __fastcall fn_0054b520(TreeObj* self, int unusedEdx, TreeIter* ret, int whereCont, void* wherePtr)
+{
+    if (*fn_0054c600(fn_0054bf70(WHERE, 0)) != 0)
+        throw std::out_of_range("invalid map/set<T> iterator");
+
+    NodePtr _Erasednode = fn_0054bf70(WHERE, 0);
+    fn_0054db80(WHERE, 0);
+
+    NodePtr _Fixnode;
+    NodePtr _Pnode = _Erasednode;
+    NodePtr _Fixnodeparent;
+
+    if (*fn_0054c600(*fn_0054c630(_Pnode)) != 0)
+        _Fixnode = *fn_00541da0(_Pnode);
+    else if (*fn_0054c600(*fn_00541da0(_Pnode)) != 0)
+        _Fixnode = *fn_0054c630(_Pnode);
+    else {
+        _Pnode = fn_0054bf70(WHERE, 0);
+        _Fixnode = *fn_00541da0(_Pnode);
+    }
+
+    if (_Pnode == _Erasednode) {
+        _Fixnodeparent = *fn_0054c640(_Erasednode);
+        if (*fn_0054c600(_Fixnode) == 0)
+            *fn_0054c640(_Fixnode) = _Fixnodeparent;
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Fixnode;
+        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+        else
+            *fn_00541da0(_Fixnodeparent) = _Fixnode;
+
+        if (*fn_005508e0(self, 0) == _Erasednode)
+            *fn_005508e0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
+
+        if (*fn_0054cec0(self, 0) == _Erasednode)
+            *fn_0054cec0(self, 0) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
+    } else {
+        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
+        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
+
+        if (_Pnode == *fn_00541da0(_Erasednode))
+            _Fixnodeparent = _Pnode;
+        else {
+            _Fixnodeparent = *fn_0054c640(_Pnode);
+            if (*fn_0054c600(_Fixnode) == 0)
+                *fn_0054c640(_Fixnode) = _Fixnodeparent;
+            *fn_0054c630(_Fixnodeparent) = _Fixnode;
+            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
+            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
+        }
+
+        if (*fn_005423f0(self, 0) == _Erasednode)
+            *fn_005423f0(self, 0) = _Pnode;
+        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
+            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
+        else
+            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
+
+        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
+        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
+    }
+
+    if (*fn_0054c5f0(_Erasednode) == 1) {
+        for (; _Fixnode != *fn_005423f0(self, 0) && *fn_0054c5f0(_Fixnode) == 1;
+             _Fixnodeparent = *fn_0054c640(_Fixnode))
+        {
+            if (_Fixnode == *fn_0054c630(_Fixnodeparent)) {
+                _Pnode = *fn_00541da0(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_00541da0(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cee0(self, 0, _Pnode);
+                        _Pnode = *fn_00541da0(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                    fn_0054cd10(self, 0, _Fixnodeparent);
+                    break;
+                }
+            } else {
+                _Pnode = *fn_0054c630(_Fixnodeparent);
+                if (*fn_0054c5f0(_Pnode) == 0) {
+                    *fn_0054c5f0(_Pnode) = 1;
+                    *fn_0054c5f0(_Fixnodeparent) = 0;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    _Pnode = *fn_0054c630(_Fixnodeparent);
+                }
+                if (*fn_0054c600(_Pnode) != 0)
+                    _Fixnode = _Fixnodeparent;
+                else if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1
+                      && *fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                    *fn_0054c5f0(_Pnode) = 0;
+                    _Fixnode = _Fixnodeparent;
+                } else {
+                    if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
+                        *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
+                        *fn_0054c5f0(_Pnode) = 0;
+                        fn_0054cd10(self, 0, _Pnode);
+                        _Pnode = *fn_0054c630(_Fixnodeparent);
+                    }
+                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
+                    *fn_0054c5f0(_Fixnodeparent) = 1;
+                    *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
+                    fn_0054cee0(self, 0, _Fixnodeparent);
+                    break;
+                }
+            }
+        }
+        *fn_0054c5f0(_Fixnode) = 1;
+    }
+
+    fn_0054d100((char*)self + 0xc, 0, _Erasednode);
+    fn_00543610((char*)self + 0xc, 0, _Erasednode, 1);
+
+    if (*(unsigned int*)((char*)self + 0x1c) > 0)
+        *(unsigned int*)((char*)self + 0x1c) = *(unsigned int*)((char*)self + 0x1c) - 1;
+
+    fn_00544730(self, 0, ret, whereCont, wherePtr);
+    return ret;
+}
+
+#undef WHERE
+
+#pragma optimize("", on)
+```

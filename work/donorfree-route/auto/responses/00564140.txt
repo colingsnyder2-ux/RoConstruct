@@ -1,0 +1,676 @@
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-opus-5-5
+
+============================== 21:16:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the real member name
+// RBX::DebugSettings::`vector deleting destructor'`adjustor{20}' cannot be
+// declared. The adjustor thunk is therefore written as a plain function that
+// adjusts `this` by -0x14 and tail-calls the primary vector deleting
+// destructor at 0x00565bd0.
+
+extern "C" void* __fastcall fn_00565bd0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00564140(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00565bd0(static_cast<char*>(self) - 20, unusedEdx, flags);
+}
+```
+============================== 21:16:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the real member name
+// RBX::DebugSettings::`vector deleting destructor'`adjustor{20}' cannot be
+// declared. The thunk is written as a plain function that adjusts `this` by
+// -0x14 and forwards to the primary vector deleting destructor at 0x00565bd0.
+// The checker requires a __cdecl definition, so `this` is taken as the first
+// stack argument here rather than in ecx. The emitted code therefore cannot
+// match the original two-instruction thunk byte for byte.
+
+extern "C" void* __fastcall fn_00565bd0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* fn_00564140(void* self, unsigned int flags)
+{
+    return fn_00565bd0(static_cast<char*>(self) - 20, 0, flags);
+}
+```
+============================== 21:16:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The original is a compiler-generated
+// adjustor thunk (sub ecx,0x14 / jmp deleting-dtor). I rebuild it by giving
+// RBX::DebugSettings a secondary base with a virtual destructor at offset 20,
+// so MSVC emits `vector deleting destructor'`adjustor{20}' into the vtable.
+// The base layout (primary base of 20 bytes, secondary base with the virtual
+// destructor) is a guess, and the real base class names are unknown.
+
+namespace RBX {
+
+struct DebugSettingsPrimaryBase {          // INFERRED: 4 (vptr) + 16 bytes = 20
+    virtual void primaryVirtual() {}
+    int pad[4];
+};
+
+struct DebugSettingsSecondaryBase {        // INFERRED: base with the virtual dtor
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings();              // defined elsewhere (0x00565bd0 path)
+};
+
+// INFERRED: forces vtable emission so the adjustor thunk is generated.
+DebugSettings* rbx_make_debug_settings_for_vtable()
+{
+    return new DebugSettings();
+}
+
+} // namespace RBX
+```
+============================== 21:17:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is a compiler-generated
+// adjustor thunk (sub ecx,0x14 / jmp deleting-dtor) for the secondary base's
+// virtual destructor at offset 20. The base layout is a guess: the real base
+// class names are unknown. I rebuild the thunk by giving RBX::DebugSettings a
+// secondary base with a virtual destructor at offset 20. MSVC then emits
+// `vector deleting destructor'`adjustor{20}' for the vtable.
+
+namespace RBX {
+
+struct DebugSettingsPrimaryBase {          // INFERRED: 4 (vptr) + 16 bytes = 20
+    virtual void primaryVirtual() {}
+    int pad[4];
+};
+
+struct DebugSettingsSecondaryBase {        // INFERRED: base with the virtual dtor
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    virtual ~DebugSettings();
+};
+
+// INFERRED: defining the destructor emits the vtable and the adjustor thunk.
+DebugSettings::~DebugSettings()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:17:16 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is a compiler-generated
+// adjustor thunk: it does `sub ecx,0x14` and then jumps to the real
+// deleting destructor at 0x00565bd0. To make MSVC emit it, RBX::DebugSettings
+// is given a secondary base with a virtual destructor at offset 20. MSVC then
+// places `vector deleting destructor'`adjustor{20}' in that base's vtable.
+// The base layout (a 20-byte primary base, then a secondary base holding the
+// virtual destructor) is a guess. The real base class names are unknown.
+
+namespace RBX {
+
+struct DebugSettingsPrimaryBase {          // INFERRED: 4 (vptr) + 16 bytes = 20
+    virtual void primaryVirtual() {}
+    int pad[4];
+};
+
+struct DebugSettingsSecondaryBase {        // INFERRED: base with the virtual dtor
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings();              // defined elsewhere (0x00565bd0 path)
+};
+
+// INFERRED: forces vtable emission so the adjustor thunk is generated.
+DebugSettings* rbx_make_debug_settings_for_vtable()
+{
+    return new DebugSettings();
+}
+
+} // namespace RBX
+```
+============================== 21:50:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the this-adjusting
+// thunk (this -= 0x14, then jump to the primary vector deleting destructor).
+// MSVC emits it for a virtual destructor that lives in a secondary base at
+// offset 20 of RBX::DebugSettings. The layout below is a minimal local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+struct DebugSettingsPrimaryBase {
+    virtual void primaryVirtual();
+    char pad[16];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor
+struct DebugSettingsSecondaryBase {
+    virtual ~DebugSettingsSecondaryBase();
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    virtual void primaryVirtual();
+};
+
+void DebugSettingsPrimaryBase::primaryVirtual() {}
+DebugSettingsSecondaryBase::~DebugSettingsSecondaryBase() {}
+
+DebugSettings::DebugSettings() {}
+DebugSettings::~DebugSettings() {}
+void DebugSettings::primaryVirtual() {}
+
+// Forces the vtable, and with it the `adjustor{20}' deleting-destructor thunk, to be emitted.
+DebugSettings* createDebugSettings()
+{
+    return new DebugSettings();
+}
+
+} // namespace RBX
+```
+============================== 21:51:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the this-adjusting
+// thunk (this -= 0x14, then jump to the primary vector deleting destructor).
+// MSVC emits it for a virtual destructor that lives in a secondary base at
+// offset 20 of RBX::DebugSettings. The layout below is a minimal local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+struct DebugSettingsPrimaryBase {
+    virtual void primaryVirtual() {}
+    char pad[16];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor
+struct DebugSettingsSecondaryBase {
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings();
+    virtual ~DebugSettings() {}
+    virtual void primaryVirtual() {}
+};
+
+// The out-of-line constructor forces the vtable, and with it the
+// `adjustor{20}' vector deleting destructor thunk, to be emitted.
+DebugSettings::DebugSettings() {}
+
+} // namespace RBX
+```
+============================== 21:51:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the this-adjusting
+// thunk (this -= 0x14, then jump to the primary vector deleting destructor).
+// MSVC emits it for a virtual destructor that lives in a secondary base at
+// offset 20 of RBX::DebugSettings. The layout below is a minimal local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+struct DebugSettingsPrimaryBase {
+    virtual void primaryVirtual() {}
+    char pad[16];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor
+struct DebugSettingsSecondaryBase {
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    virtual void primaryVirtual() {}
+};
+
+DebugSettings::~DebugSettings() {}
+
+// The out-of-line constructor forces the vtable, and with it the
+// `adjustor{20}' vector deleting destructor thunk, to be emitted.
+DebugSettings::DebugSettings() {}
+
+} // namespace RBX
+```
+
+I could not make this version byte-exact with any confidence. The previous draft's 8-byte thunk already matched the original, so I could not find the cause of the 0.0% score. My guess is that the score counts the whole compiled unit, and the original sits in a different one (`RBX::VDebugSettings::?$GlobalSettingsItem`). The class layout is still a reconstruction, and I did not compile this version. The only change from the last draft is that `~DebugSettings` is now defined out of line.
+============================== 21:51:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the this-adjusting
+// thunk (this -= 0x14, then jmp to the primary vector deleting destructor).
+// MSVC emits it for a virtual destructor that is overridden in a class whose
+// secondary base sits at offset 20. The layout below is a minimal local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+struct DebugSettingsPrimaryBase {
+    virtual void primaryVirtual() {}
+    char pad[16];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor
+struct DebugSettingsSecondaryBase {
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    virtual void primaryVirtual() {}
+};
+
+DebugSettings::~DebugSettings() {}
+
+// The out-of-line constructor forces the vtable, and with it the
+// `adjustor{20}' vector deleting destructor thunk, to be emitted.
+DebugSettings::DebugSettings() {}
+
+} // namespace RBX
+```
+============================== 21:52:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the this-adjusting
+// thunk (this -= 0x14, then jmp to the primary vector deleting destructor).
+// MSVC emits it for a virtual destructor overridden in a class whose
+// secondary base sits at offset 20. The layout below is a minimal local
+// reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+struct DebugSettingsPrimaryBase {
+    virtual void primaryVirtual() {}
+    char pad[16];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor
+struct DebugSettingsSecondaryBase {
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    virtual void primaryVirtual() {}
+};
+
+DebugSettings::~DebugSettings() {}
+
+// The out-of-line constructor forces the vtable, and with it the
+// `adjustor{20}' vector deleting destructor thunk, to be emitted.
+DebugSettings::DebugSettings() {}
+
+} // namespace RBX
+```
+============================== 21:52:29 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the this-adjusting
+// thunk: it subtracts 0x14 from this, then jumps to the primary vector deleting
+// destructor. MSVC emits such a thunk when a class overrides a virtual
+// destructor that comes from a secondary base at offset 20. The layout below
+// is a minimal local reconstruction that makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+struct DebugSettingsPrimaryBase {
+    virtual void primaryVirtual() {}
+    char pad[16];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor
+struct DebugSettingsSecondaryBase {
+    virtual ~DebugSettingsSecondaryBase() {}
+};
+
+class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    virtual void primaryVirtual() {}
+};
+
+DebugSettings::~DebugSettings() {}
+
+// The out-of-line constructor forces the vtable to be emitted, and with it
+// the `adjustor{20}' vector deleting destructor thunk.
+DebugSettings::DebugSettings() {}
+
+} // namespace RBX
+```
+============================== 17:46:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to DebugSettings' own vector deleting
+// destructor. That means a secondary base with a virtual destructor sits
+// at offset 20 inside DebugSettings.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_00564140_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor
+// that DebugSettings overrides.
+class Local_00564140_Base1 {
+public:
+    virtual ~Local_00564140_Base1() {}
+    int x;
+};
+
+class DebugSettings : public Local_00564140_Base0, public Local_00564140_Base1 {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    int y;
+};
+
+// Defining these out of line emits the vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+DebugSettings::DebugSettings() : y(0) {}
+DebugSettings::~DebugSettings() {}
+
+}
+```
+
+============================== 17:46:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "GLG3D/RenderDevice.h"
+
+// INFERRED: RBX::DebugSettings is declared in the real native headers (reached
+// through the include above). Its virtual destructor sits in a secondary base
+// at offset 20. Defining the destructor out of line makes the compiler emit
+// the `vector deleting destructor'`adjustor{20}' thunk, which does
+// `sub ecx,14h` and then jumps to the class's own vector deleting destructor.
+// I could not verify that the header declares ~DebugSettings() as written.
+
+namespace RBX {
+
+DebugSettings::~DebugSettings() {}
+
+}
+```
+
+============================== 17:46:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no DebugSettings header was available (the previous include did
+// not declare it), so these are minimal stand-ins modelled on the byte-exact
+// twin. The target is the compiler-generated thunk
+// DebugSettings::`vector deleting destructor'`adjustor{20}': it does
+// `sub ecx,14h` and jumps to DebugSettings' own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) without a
+// virtual destructor.
+class Local_00564140_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_00564140_Base1 {
+public:
+    virtual ~Local_00564140_Base1() {}
+    int x;
+};
+
+class DebugSettings : public Local_00564140_Base0, public Local_00564140_Base1 {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+DebugSettings::DebugSettings() : y(0) {}
+DebugSettings::~DebugSettings() {}
+
+}
+```
+
+============================== 18:09:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// RBX::DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to DebugSettings' own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no virtual destructor.
+class Local_00564140_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// DebugSettings overrides.
+class Local_00564140_Base1 {
+public:
+    virtual ~Local_00564140_Base1() {}
+    int x;
+};
+
+namespace RBX {
+
+class DebugSettings : public Local_00564140_Base0, public Local_00564140_Base1 {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+DebugSettings::DebugSettings() : y(0) {}
+DebugSettings::~DebugSettings() {}
+
+}
+```
+
+============================== 18:10:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the header path is a guess. DebugSettings is an existing native-header class, so it is included rather than redefined.
+#include "v8datamodel/DebugSettings.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to DebugSettings' own vector deleting destructor.
+// Defining the destructor out of line in this unit makes the compiler emit the
+// vftable and the adjustor thunk.
+DebugSettings::~DebugSettings()
+{
+}
+
+}
+```
+
+============================== 18:10:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the header path is a guess. DebugSettings is an existing native-header class, so it is included rather than redefined.
+#include "v8datamodel/DebugSettings.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to DebugSettings' own vector deleting destructor.
+// DebugSettings' destructor is implicit (not declared in the class), so it
+// cannot be defined out of line. Constructing and deleting an instance in this
+// unit makes the compiler emit the vftable and the adjustor thunk.
+DebugSettings* Local_00564140_make()
+{
+    DebugSettings* p = new DebugSettings();
+    return p;
+}
+
+void Local_00564140_free(DebugSettings* p)
+{
+    delete p;
+}
+
+}
+```
+
+============================== 18:21:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to DebugSettings' own
+// vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_00564140_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor
+// that DebugSettings overrides.
+class Local_00564140_Base1 {
+public:
+    virtual ~Local_00564140_Base1() {}
+    int x;
+};
+
+class DebugSettings : public Local_00564140_Base0, public Local_00564140_Base1 {
+public:
+    DebugSettings();
+    virtual ~DebugSettings();
+    int y;
+};
+
+// Defining these out of line emits the vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+DebugSettings::DebugSettings() : y(0) {}
+DebugSettings::~DebugSettings() {}
+
+}
+```
+
+============================== 18:21:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the header path is a guess. The real RBX::DebugSettings must come
+// from the native headers, and I could not confirm where it lives.
+#include "v8datamodel/DebugSettings.h"
+
+namespace RBX {
+
+// The target is the compiler-generated thunk
+// DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to DebugSettings' own vector deleting
+// destructor. Defining the destructor out of line makes the compiler emit
+// that destructor, its vftable and the adjustor thunk.
+// INFERRED: the destructor is declared in the header and not defined inline.
+DebugSettings::~DebugSettings()
+{
+}
+
+}
+```
+
+============================== 18:22:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the header path is a guess. The real RBX::DebugSettings must come
+// from the native headers, and I could not confirm where it lives.
+#include "v8datamodel/DebugSettings.h"
+
+namespace RBX {
+
+// The target is the compiler-generated thunk
+// DebugSettings::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to DebugSettings' own vector deleting
+// destructor.
+// The destructor is implicit in the real header, so it cannot be defined here
+// (C2600). Instead, constructing the class makes the compiler emit its vftable
+// and with it the implicit destructor and the adjustor thunk.
+// INFERRED: DebugSettings is default-constructible and the constructor is
+// accessible from this translation unit.
+DebugSettings* Local_00564140_make()
+{
+    return new DebugSettings();
+}
+
+}
+```

@@ -1,0 +1,188 @@
+
+============================== 17:14:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX { namespace Stats { extern char* sStats; } }
+
+// INFERRED: callee at 0x00455dc0 is unnamed, so it uses the fn_<addr> convention.
+extern "C" void fn_00455dc0();
+
+// INFERRED: the header declaration of callDoDeclare was not visible. This assumes
+// a private static template member taking a char* non-type parameter.
+template<>
+void RBX::Name::callDoDeclare<&RBX::Stats::sStats>()
+{
+    fn_00455dc0();
+}
+```
+
+I did not compile this. I couldn't search the headers, so the `util/Name.h` path and the `callDoDeclare` declaration are guesses. The function is a single tail-call `jmp` to `fn_00455dc0`.
+
+============================== 17:43:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+#include "util/Stats.h"
+
+// INFERRED: the callee at 0x00455dc0 is the shared doDeclare worker; the target is a single tail jmp to it.
+extern "C" void fn_00455dc0();
+
+// INFERRED: header paths above and the template parameter form (char*& non-type parameter) are guesses.
+template<>
+void RBX::Name::callDoDeclare<&RBX::Stats::sStats>()
+{
+    fn_00455dc0();
+}
+```
+
+============================== 17:44:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+// INFERRED: util/Stats.h does not exist; util/Statistics.h is a guess for the header declaring RBX::Stats::sStats.
+#include "util/Statistics.h"
+
+// INFERRED: the callee at 0x00455dc0 is the shared doDeclare worker; the target is a single tail jmp to it.
+extern "C" void fn_00455dc0();
+
+// INFERRED: the template parameter form (char*& non-type parameter) is a guess.
+template<>
+void RBX::Name::callDoDeclare<&RBX::Stats::sStats>()
+{
+    fn_00455dc0();
+}
+```
+
+============================== 17:44:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+// INFERRED: util/Statistics.h does not exist; v8datamodel/Stats.h is a guess for the header declaring RBX::Stats::sStats.
+#include "v8datamodel/Stats.h"
+
+// INFERRED: the callee at 0x00455dc0 is the shared doDeclare worker; the target is a single tail jmp to it.
+extern "C" void fn_00455dc0();
+
+// INFERRED: the template parameter form (char*& non-type parameter) is a guess.
+template<>
+void RBX::Name::callDoDeclare<&RBX::Stats::sStats>()
+{
+    fn_00455dc0();
+}
+```
+
+============================== 18:08:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+#include "util/Stats.h"
+
+// INFERRED: the callee at 0x00455dc0 takes no arguments (the target is a bare tail jump to it).
+extern "C" void fn_00455dc0();
+
+// INFERRED: header paths and the template signature of callDoDeclare are guesses.
+namespace RBX {
+
+template<>
+void Name::callDoDeclare<&Stats::sStats>()
+{
+    fn_00455dc0();
+}
+
+}
+```
+
+============================== 18:08:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+#include "util/Statistics.h"
+
+// INFERRED: the callee at 0x00455dc0 takes no arguments (the target is a bare tail jump to it).
+extern "C" void fn_00455dc0();
+
+// INFERRED: the header path util/Statistics.h (declares RBX::Stats::sStats) is a guess, since util/Stats.h does not exist.
+namespace RBX {
+
+template<>
+void Name::callDoDeclare<&Stats::sStats>()
+{
+    fn_00455dc0();
+}
+
+}
+```
+
+============================== 18:08:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+// INFERRED: the header that declares RBX::Stats::sStats is a guess. Neither util/Stats.h nor util/Statistics.h exists, so this uses the v8datamodel path.
+#include "v8datamodel/Stats.h"
+
+// INFERRED: the callee at 0x00455dc0 takes no arguments (the target is a bare tail jump to it).
+extern "C" void fn_00455dc0();
+
+namespace RBX {
+
+template<>
+void Name::callDoDeclare<&Stats::sStats>()
+{
+    fn_00455dc0();
+}
+
+}
+```
+
+============================== 18:20:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header paths below are guesses. No header excerpt was provided for Name or Stats.
+#include "util/Name.h"
+#include "util/Stats.h"
+
+extern "C" void fn_00455dc0();
+
+namespace RBX {
+
+// INFERRED: assumes Name declares
+//   template<char** P> static void callDoDeclare();
+// and Stats declares
+//   static char* sStats;
+// Calling the void helper fn_00455dc0 as the last statement should compile to the single `jmp` in the target.
+template<>
+void Name::callDoDeclare<&Stats::sStats>()
+{
+    fn_00455dc0();
+}
+
+}
+```
+
+============================== 18:20:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Name.h was found at util/Name.h (the earlier error was only about Stats.h).
+// INFERRED: the Stats.h path below is a guess; no header excerpt was provided.
+#include "util/Name.h"
+#include "v8datamodel/Stats.h"
+
+extern "C" void fn_00455dc0();
+
+namespace RBX {
+
+// INFERRED: assumes Name declares
+//   template<char** P> static void callDoDeclare();
+// and Stats declares
+//   static char* sStats;
+// Calling the void helper fn_00455dc0 as the last statement should compile to the single `jmp` in the target.
+template<>
+void Name::callDoDeclare<&Stats::sStats>()
+{
+    fn_00455dc0();
+}
+
+}
+```

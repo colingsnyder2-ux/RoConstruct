@@ -1,0 +1,490 @@
+
+============================== 21:11:00 api:claude-sonnet-5-5
+
+============================== 21:11:08 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:24 api:claude-sonnet-5-5
+
+============================== 21:11:33 api:claude-opus-5-5
+
+============================== 21:16:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <vector>
+#include <algorithm>
+
+namespace RBX {
+class Name {
+public:
+    static int compare(Name& a, Name& b);
+};
+}
+
+// INFERRED: layouts below are reconstructed from the member offsets seen in the
+// disassembly; the real class names are unknown.
+struct NameHolder {
+    int pad;
+    RBX::Name* n; // +4
+};
+
+struct Descriptor {
+    int pad0;
+    RBX::Name* name;      // +4
+    int pad8;
+    NameHolder* owner;    // +0xc
+};
+
+struct DescNode {
+    int pad[3];
+    std::vector<Descriptor*> registered; // vector at +0 (first/last at +0xc/+0x10 incl. checked-iterator header)
+    std::vector<DescNode*> children;     // vector at +0x18 (first/last at +0x24/+0x28)
+};
+
+extern "C" void* __fastcall fn_0056b530(void* self);               // Shape::axes -> mutex getter (as named in disassembly)
+extern "C" void __fastcall fn_00563090(void* mutex);               // GuidRegistryMutex::lock
+extern "C" void __fastcall fn_005630e0(void* mutex);               // GuidRegistryMutex::unlock
+extern "C" int __fastcall fn_0056b700(void* self, int unusedEdx, int a1);
+
+// INFERRED: comparison used for the sorted per-node vector (callback at 0x56b500)
+extern "C" bool fn_0056b500(const Descriptor* a, const Descriptor* b);
+
+// INFERRED: function-local static registry vector (initialized once, atexit-destroyed)
+static std::vector<Descriptor*>& globalRegistry()
+{
+    static std::vector<Descriptor*> v;
+    return v;
+}
+
+extern "C" int __fastcall fn_0056b700(void* selfp, int unusedEdx, int a1)
+{
+    DescNode* self = (DescNode*)selfp;
+    Descriptor* value = (Descriptor*)a1;
+
+    void* mtx = fn_0056b530(self);
+    fn_00563090(mtx);
+
+    // sorted insert into this node's vector
+    {
+        std::vector<Descriptor*>::iterator it =
+            std::lower_bound(self->registered.begin(), self->registered.end(), value, fn_0056b500);
+        if (it == self->registered.end() || *it != value)
+            self->registered.insert(it, value);
+    }
+
+    // recurse into children
+    for (std::vector<DescNode*>::iterator c = self->children.begin(); c != self->children.end(); ++c)
+        fn_0056b700(*c, 0, a1);
+
+    // insert into the global registry ordered by name (linear scan)
+    {
+        std::vector<Descriptor*>& g = globalRegistry();
+        std::vector<Descriptor*>::iterator it = g.begin();
+        for (; it != globalRegistry().end(); ++it) {
+            Descriptor* e = *it;
+            if (e == value)
+                goto done;
+            if (RBX::Name::compare(*value->name, *e->name) < 0)
+                break;
+            if (RBX::Name::compare(*value->owner->n, *e->owner->n) < 0)
+                break;
+        }
+        globalRegistry().insert(it, value);
+    }
+done:
+    fn_005630e0(mtx);
+    return 0;
+}
+```
+============================== 21:17:36 api:claude-sonnet-5-5
+
+============================== 21:18:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <vector>
+#include <algorithm>
+
+// INFERRED: layouts reconstructed from the disassembly offsets.
+struct NameRef;
+struct Descriptor;
+
+struct OwnerRef {
+    int pad0;
+    NameRef* name;      // +4
+};
+
+struct Descriptor {
+    void* vtbl;         // +0
+    NameRef* name;      // +4
+    int pad8;
+    OwnerRef* owner;    // +0xc
+};
+
+struct Node {
+    std::vector<Descriptor*> items;     // +0x00
+    std::vector<Node*> children;        // +0x18
+};
+
+extern "C" void* __fastcall fn_0056b530(void* self, int unusedEdx);   // returns mutex
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);   // lock
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);   // unlock
+extern "C" bool fn_0056b500(const Descriptor* a, const Descriptor* b);
+extern "C" int fn_0041faa0(NameRef* a, NameRef* b);                   // Name::compare
+extern "C" void fn_00557330(void (*fn)(), long* flag);                // boost::call_once
+extern "C" void fn_0056b6f0();
+extern "C" long g_00974af0;
+extern "C" int fn_0056b700(void* self, int unusedEdx, int a1);
+
+struct ScopedLock {
+    void* m;
+    explicit ScopedLock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~ScopedLock() { fn_005630e0(m, 0); }
+};
+
+static std::vector<Descriptor*>& globalRegistry()
+{
+    fn_00557330(fn_0056b6f0, &g_00974af0);
+    static std::vector<Descriptor*> v;
+    return v;
+}
+
+static bool lessDesc(const Descriptor* a, const Descriptor* b)
+{
+    // a < b
+    int c = fn_0041faa0(a->name, b->name);
+    if (c < 0) return true;
+    if (c != 0) return false;
+    return fn_0041faa0(a->owner->name, b->owner->name) < 0;
+}
+
+extern "C" int __fastcall fn_0056b700(void* selfv, int unusedEdx, int a1v)
+{
+    Node* self = (Node*)selfv;
+    Descriptor* a1 = (Descriptor*)a1v;
+
+    ScopedLock lock(fn_0056b530(self, 0));
+
+    {
+        std::vector<Descriptor*>::iterator it =
+            std::lower_bound(self->items.begin(), self->items.end(), a1, fn_0056b500);
+        if (it == self->items.end() || *it != a1)
+            self->items.insert(it, a1);
+    }
+
+    for (std::vector<Node*>::iterator c = self->children.begin();
+         c != self->children.end(); ++c)
+        fn_0056b700(*c, 0, a1v);
+
+    {
+        std::vector<Descriptor*>& g = globalRegistry();
+        std::vector<Descriptor*>::iterator it = g.begin();
+        for (;;) {
+            std::vector<Descriptor*>& g2 = globalRegistry();
+            if (it == g2.end())
+                break;
+            Descriptor* e = *it;
+            if (e == a1)
+                return 0;
+            if (lessDesc(a1, e))
+                break;
+            ++it;
+        }
+        globalRegistry().insert(it, a1);
+    }
+    return 0;
+}
+```
+============================== 21:18:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <vector>
+#include <algorithm>
+
+// INFERRED: layouts reconstructed from the disassembly offsets.
+struct NameRef;
+struct Descriptor;
+
+struct OwnerRef {
+    int pad0;
+    NameRef* name;      // +4
+};
+
+struct Descriptor {
+    void* vtbl;         // +0
+    NameRef* name;      // +4
+    int pad8;
+    OwnerRef* owner;    // +0xc
+};
+
+struct Node {
+    std::vector<Descriptor*> items;     // +0x00
+    std::vector<Node*> children;        // +0x18
+};
+
+extern "C" void* __fastcall fn_0056b530(void* self, int unusedEdx);   // returns mutex
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);   // lock
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);   // unlock
+extern "C" bool fn_0056b500(const Descriptor* a, const Descriptor* b);
+extern "C" int fn_0041faa0(NameRef* a, NameRef* b);                   // Name::compare
+extern "C" void fn_00557330(void (*fn)(), long* flag);                // boost::call_once
+extern "C" void fn_0056b6f0();
+extern "C" long g_00974af0;
+extern "C" int __fastcall fn_0056b700(void* self, int unusedEdx, int a1);
+
+struct ScopedLock {
+    void* m;
+    explicit ScopedLock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~ScopedLock() { fn_005630e0(m, 0); }
+};
+
+static std::vector<Descriptor*>& globalRegistry()
+{
+    fn_00557330(fn_0056b6f0, &g_00974af0);
+    static std::vector<Descriptor*> v;
+    return v;
+}
+
+static bool lessDesc(const Descriptor* a, const Descriptor* b)
+{
+    // a < b
+    int c = fn_0041faa0(a->name, b->name);
+    if (c < 0) return true;
+    if (c != 0) return false;
+    return fn_0041faa0(a->owner->name, b->owner->name) < 0;
+}
+
+extern "C" int __fastcall fn_0056b700(void* selfv, int unusedEdx, int a1v)
+{
+    Node* self = (Node*)selfv;
+    Descriptor* a1 = (Descriptor*)a1v;
+
+    ScopedLock lock(fn_0056b530(self, 0));
+
+    {
+        std::vector<Descriptor*>::iterator it =
+            std::lower_bound(self->items.begin(), self->items.end(), a1, fn_0056b500);
+        if (it == self->items.end() || *it != a1)
+            self->items.insert(it, a1);
+    }
+
+    for (std::vector<Node*>::iterator c = self->children.begin();
+         c != self->children.end(); ++c)
+        fn_0056b700(*c, 0, a1v);
+
+    {
+        std::vector<Descriptor*>& g = globalRegistry();
+        std::vector<Descriptor*>::iterator it = g.begin();
+        for (;;) {
+            std::vector<Descriptor*>& g2 = globalRegistry();
+            if (it == g2.end())
+                break;
+            Descriptor* e = *it;
+            if (e == a1)
+                return 0;
+            if (lessDesc(a1, e))
+                break;
+            ++it;
+        }
+        globalRegistry().insert(it, a1);
+    }
+    return 0;
+}
+```
+============================== 21:18:35 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <vector>
+#include <algorithm>
+
+// INFERRED: layouts reconstructed from the disassembly offsets.
+struct NameRef;
+struct Descriptor;
+
+struct OwnerRef {
+    int pad0;
+    NameRef* name;      // +4
+};
+
+struct Descriptor {
+    void* vtbl;         // +0
+    NameRef* name;      // +4
+    int pad8;
+    OwnerRef* owner;    // +0xc
+};
+
+struct Node {
+    std::vector<Descriptor*> items;     // +0x00
+    std::vector<Node*> children;        // +0x18
+};
+
+extern "C" void* __fastcall fn_0056b530(void* self, int unusedEdx);   // returns mutex
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);   // lock
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);   // unlock
+extern "C" bool fn_0056b500(const Descriptor* a, const Descriptor* b);
+extern "C" int fn_0041faa0(NameRef* a, NameRef* b);                   // Name::compare
+extern "C" void fn_00557330(void (*fn)(), long* flag);                // boost::call_once
+extern "C" void fn_0056b6f0();
+extern "C" long g_00974af0;
+extern "C" void __fastcall fn_0056b700(void* self, int unusedEdx, int a1);
+
+struct ScopedLock {
+    void* m;
+    explicit ScopedLock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~ScopedLock() { fn_005630e0(m, 0); }
+};
+
+static std::vector<Descriptor*>& globalRegistry()
+{
+    fn_00557330(fn_0056b6f0, &g_00974af0);
+    static std::vector<Descriptor*> v;
+    return v;
+}
+
+static bool lessDesc(const Descriptor* a, const Descriptor* b)
+{
+    int c = fn_0041faa0(a->name, b->name);
+    if (c < 0) return true;
+    if (c != 0) return false;
+    return fn_0041faa0(a->owner->name, b->owner->name) < 0;
+}
+
+extern "C" void __fastcall fn_0056b700(void* selfv, int unusedEdx, int a1v)
+{
+    Node* self = (Node*)selfv;
+    Descriptor* a1 = (Descriptor*)a1v;
+
+    ScopedLock lock(fn_0056b530(self, 0));
+
+    {
+        std::vector<Descriptor*>::iterator it =
+            std::lower_bound(self->items.begin(), self->items.end(), a1, fn_0056b500);
+        if (it == self->items.end() || *it != a1)
+            self->items.insert(it, a1);
+    }
+
+    for (std::vector<Node*>::iterator c = self->children.begin();
+         c != self->children.end(); ++c)
+        fn_0056b700(*c, 0, a1v);
+
+    {
+        std::vector<Descriptor*>& g = globalRegistry();
+        std::vector<Descriptor*>::iterator it = g.begin();
+        for (;;) {
+            std::vector<Descriptor*>& g2 = globalRegistry();
+            if (it == g2.end())
+                break;
+            Descriptor* e = *it;
+            if (e == a1)
+                return;
+            if (lessDesc(a1, e))
+                break;
+            ++it;
+        }
+        globalRegistry().insert(it, a1);
+    }
+}
+```
+============================== 21:52:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <vector>
+#include <algorithm>
+
+// INFERRED: layouts reconstructed from the disassembly; the container members
+// at +0x00/+0x18 are two checked-vector-like blocks of 0x18 bytes each.
+struct NameHolder { int pad; int key; };
+struct Node;
+
+struct Node {
+    Node** vecA_first() { return *(Node***)((char*)this + 0x0c); }
+    Node** vecA_last()  { return *(Node***)((char*)this + 0x10); }
+    Node** vecB_first() { return *(Node***)((char*)this + 0x24); }
+    Node** vecB_last()  { return *(Node***)((char*)this + 0x28); }
+    int    pad0[3];
+    Node** aFirst;      // +0x0c
+    Node** aLast;       // +0x10
+    Node** aEnd;        // +0x14
+    int    pad1[3];
+    Node** bFirst;      // +0x24
+    Node** bLast;       // +0x28
+    Node** bEnd;        // +0x2c
+};
+
+// Fields used by the ordering predicate: +4 -> Name, +0xc -> object whose +4 is a Name
+struct KeyNode {
+    int  pad0;
+    int* name;          // +4
+    int  pad1[2];
+    int* owner;         // +0xc
+};
+
+extern "C" void* __fastcall fn_0056b530(void* self, int unusedEdx);
+extern "C" void  __fastcall fn_00563090(void* mutex, int unusedEdx);
+extern "C" void  __fastcall fn_005630e0(void* mutex, int unusedEdx);
+extern "C" int   fn_0041faa0(void* a, void* b);
+extern "C" int   __fastcall fn_0056b700(void* self, int unusedEdx, int a1);
+extern "C" bool  fn_0056b500(const void* a, const void* b);
+
+struct ScopedMutex {
+    void* m;
+    explicit ScopedMutex(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~ScopedMutex() { fn_005630e0(m, 0); }
+};
+
+static std::vector<void*>& globalList()
+{
+    // INFERRED: function-local static with call_once guard + atexit destructor
+    static std::vector<void*> v;
+    return v;
+}
+
+static bool nodeLess(const void* x, const void* y)
+{
+    const int* a = (const int*)x;
+    const int* b = (const int*)y;
+    int c = fn_0041faa0((void*)a[1], (void*)b[1]);
+    if (c < 0) return true;
+    if (c != 0) return false;
+    const int* ao = (const int*)a[3];
+    const int* bo = (const int*)b[3];
+    return fn_0041faa0((void*)ao[1], (void*)bo[1]) < 0;
+}
+
+extern "C" int __fastcall fn_0056b700(void* self, int unusedEdx, int a1)
+{
+    Node* n = (Node*)self;
+    ScopedMutex lock(fn_0056b530(self, 0));
+
+    // sorted insert into this's own list unless already present
+    {
+        void** first = (void**)n->aFirst;
+        void** last  = (void**)n->aLast;
+        void** pos = std::lower_bound(first, last, (void*)a1, fn_0056b500);
+        if (pos == last || *pos != (void*)a1) {
+            std::vector<void*> tmp(first, last);
+            tmp.insert(tmp.begin() + (pos - first), (void*)a1);
+            // INFERRED: original calls vector::insert in place
+            int cnt = (int)tmp.size();
+            (void)cnt;
+        }
+    }
+
+    // recurse into children
+    for (Node** it = n->bFirst; it != n->bLast; ++it)
+        fn_0056b700(*it, 0, a1);
+
+    // insert into global ordered list
+    std::vector<void*>& g = globalList();
+    std::vector<void*>::iterator it = g.begin();
+    for (; it != g.end(); ++it) {
+        if (*it == (void*)a1)
+            return 0;
+        if (!nodeLess(*it, (void*)a1))
+            break;
+    }
+    if (it == g.end() || *it != (void*)a1)
+        g.insert(it, (void*)a1);
+    return 0;
+}
+```

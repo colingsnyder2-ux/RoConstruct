@@ -1,0 +1,128 @@
+C++ throw #1; code addresses on stack:
+    00842c10 __TI2?AVruntime_error@std@@+0
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4eac ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c10 __TI2?AVruntime_error@std@@+0
+    0076006e __unwindfunclet$?OnPaint@CXTColorHex@@IAEXXZ$1+6
+    00640069 ?RecalcFrameLayout@CXTPDockingPaneManager@@QAEXPAVCXTPDockingPaneBase@@H@Z+e9
+    00610069 ??0CXTPCommandBars@@IAE@XZ+49
+    0064005f ?RecalcFrameLayout@CXTPDockingPaneManager@@QAEXPAVCXTPDockingPaneBase@@H@Z+df
+    00760065 __unwindfunclet$?OnPaint@CXTColorHex@@IAEXXZ$0+5
+    0057005c ?_Copy@?$_Hash@V?$_Hmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@st+6c
+    004e0049 ??4Arg@ArgList@VertexAndPixelShader@G3D@@QAEAAV0123@ABV0123@@Z+99
+    004f0044 ??$?0PAVJoint@RBX@@@?$DescribedCreatable@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBD+4
+    00530057 ?lua_checkstack@@YAHPAUlua_State@@H@Z+17
+C++ throw #2; code addresses on stack:
+    00842c10 __TI2?AVruntime_error@std@@+0
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4eac ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c10 __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    00842c10 __TI2?AVruntime_error@std@@+0
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4eac ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4163 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    00842c10 __TI2?AVruntime_error@std@@+0
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4eac ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c10 __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    00842c10 __TI2?AVruntime_error@std@@+0
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4eac ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00842c10 __TI2?AVruntime_error@std@@+0
+    004f4163 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x630ad8']
+first-chance AV (left to the app) at 3ee4f8b5 __tls_end+3e48a8b4
+exception c0000005 at 3ee4f8b5 __tls_end+3e48a8b4 (tid 41380, main 41380)
+fault rva 3ee4f8b5
+fault module  access 1055193269 addr 00000000
+eax 3ee4f8b5 ecx 0898a908 edx 007eee4c esp 001a130c ebp 001a14fc
+seh chain (teb32 24b000):
+   rec 001a1478 next 001a14f0 handler 01430d57 __tls_end+a6bd56
+   rec 001a14f0 next 001a155c handler 00763bc1 __ehhandler$??0AdornRbxGfx@RBX@@QAE@PAVVisualEngine@Ogre@@@Z+0
+   rec 001a155c next 001a15a0 handler 00763993 __ehhandler$?setDataModel@CRobloxWnd@@QAEXPAX@Z+0
+   rec 001a15a0 next 001a1644 handler 00748d07 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+   rec 001a1644 next 001a16d0 handler 6cf8b11a __tls_end+6c5c6119
+   rec 001a16d0 next 001a1768 handler 6cf8912d __tls_end+6c5c412c
+   rec 001a1768 next 001a179c handler 6cf8f945 __tls_end+6c5ca944
+   rec 001a179c next 001a1804 handler 007416b0 __ehhandler$?OnFileNew@CIDEDocManager@@UAEXXZ+0
+   rec 001a1804 next 001a1844 handler 6cf8e26b __tls_end+6c5c926a
+   rec 001a1844 next 001a199c handler 6cf8e26b __tls_end+6c5c926a
+   rec 001a199c next 001a1a4c handler 6cf8b11a __tls_end+6c5c6119
+   rec 001a1a4c next 001a1ab4 handler 6cf8912d __tls_end+6c5c412c
+   rec 001a1ab4 next 001a1bd8 handler 6cf8b1c1 __tls_end+6c5c61c0
+   rec 001a1bd8 next 001a1ca8 handler 7574cf10 __tls_end+74d87f0f
+   rec 001a1ca8 next 001a1dc8 handler 0075b528 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+   rec 001a1dc8 next 001a1e48 handler 7574cf10 __tls_end+74d87f0f
+   rec 001a1e48 next 001a2478 handler 7574cf10 __tls_end+74d87f0f
+   rec 001a2478 next 001a2558 handler 6cf923c3 __tls_end+6c5cd3c2
+   rec 001a2558 next 001a2e28 handler 74dfabc0 __tls_end+74435bbf
+   rec 001a2e28 next 001a816c handler 75686550 __tls_end+74cc154f
+   rec 001a816c next 001a82dc handler 6cf8a707 __tls_end+6c5c5706
+   rec 001a82dc next 001a8350 handler 00746f34 __ehhandler$?OnBeforeNavigate2@CBrowserView@@UAEXPBDK0AAVCByteArray@@0PAH@Z+0
+   rec 001a8350 next 001a8468 handler 6cf88683 __tls_end+6c5c3682
+   rec 001a8468 next 001a84d4 handler 6cf862e1 __tls_end+6c5c12e0
+peek esp 0128cae5 03979130 0396fef0 08989fd0 00000000 40000062 72643300 74706f30 40000000 bb68105e 00000000 0000000f 0898a908 039793d0 0898ae28 00000001 00000000 cc472f2e fffffffe 00000000 00000000 01710000 00000000 00000048 00ffffff 00000009 0898aab0 00000009 012c40ba 0898ad78 00000009 001a1404 001a1404 772b0d40 cc472dde fffffffe 001a13e0 772c2205 00000018 00000020 00000000 772c2339 0396fef0 01710000 7726dba0 00000004 00000020 00000000 00000001 00000004 00000000 00000018 00000004 001a1414 7726dc49 40000060 bb681712 0396fef0 00000018 7726dba0 001a13ec 001a13f0 001a1464 772b0d40
+  stack 005ce957 ?_Buynode@?$_Tree@V?$_Tset_traits@V?$shared_ptr@VInstance@RBX@@@boost@@U?$less@V?$shared_p+7
+  stack 00480d12 @fn_00446110@16+42
+  stack 0071191c __catch$??0AdornRbxGfx@RBX@@QAE@PAVVisualEngine@Ogre@@@Z$0+107
+  stack 007ef554 ??_7RefPtrResult@@6B@+0
+  stack 00763bc1 __ehhandler$??0AdornRbxGfx@RBX@@QAE@PAVVisualEngine@Ogre@@@Z+0
+  stack 00710a7f _fn_0045b3a0+7f
+  stack 0070fb7a ?setDataModel@CRobloxWnd@@QAEXPAX@Z+33a
+  stack 00740fd8 __ehhandler$??1call_notification@detail@signals@boost@@QAE@XZ+0
+  stack 00763993 __ehhandler$?setDataModel@CRobloxWnd@@QAEXPAX@Z+0
+  stack 0049e546 ?OnInitialUpdate@CRobloxView@@UAEXXZ+66
+  stack 00748d07 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 0040fc40 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 007416b0 __ehhandler$?OnFileNew@CIDEDocManager@@UAEXXZ+0
+  stack 0048acad ?OnCmdMsg@CXTPMDIFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z+5d
+  stack 00870cb8 __CT??_R0PAVCObject@@@84+b60c
+  stack 00850c62 __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+39b2
+  stack 00850c62 __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+39b2
+  stack 0061128b ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+11b
+  stack 007c6da8 ?classCXTPEdit@CXTPEdit@@2UCRuntimeClass@@B+0
+  stack 0048a9a8 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 0079f720 ??_C@_04DJCMGLJH@Drop?$AA@+d4
+  stack 0079f654 ??_C@_04DJCMGLJH@Drop?$AA@+8
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 006502ce ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 006501f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0075b528 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006501f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006501f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00850c62 __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+39b2
+  stack 006501f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 006501f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00850c62 __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+39b2
+  stack 006501f0 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18
+  stack 006c0000 ?GetClientRect@CAppearanceSetVisio@CXTPTabPaintManager@@UAE?AVCRect@@V3@PAVCXTPTabManager@+90
+  stack 006aff59 ?RemoveAll@CXTPStatusBar@@QAEXXZ+39
+  stack 00850c62 __CT??_R0?AVzlib_error@iostreams@boost@@@8??0zlib_error@iostreams@boost@@QAE@ABV012@@Z44+39b2
+  stack 00630ad8 ??0?$CArray@PAVCToolBarInfo@CXTPToolBar@@PAV12@@@QAE@XZ+18

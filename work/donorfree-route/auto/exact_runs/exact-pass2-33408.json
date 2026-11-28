@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_005e22c0.cpp", "checks": [{"addr": "005e22c0", "symbol": "?setAmbientTop@Lighting@RBX@@QAEXVColor3@G3D@@@Z"}]}]}

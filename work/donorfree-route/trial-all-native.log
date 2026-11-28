@@ -1,0 +1,33 @@
+{
+ "sources": 2503,
+ "compiled": 2481,
+ "failed": 22,
+ "undefined": 7399,
+ "undefined_buckets": {
+  "other": 2008,
+  "vendor/runtime": 4769,
+  "RBX": 622
+ },
+ "mixed_name_forms": {
+  "sReplicator": [
+   "PADA",
+   "QBDB"
+  ],
+  "sLocalBackpack": [
+   "PADA",
+   "QBDB"
+  ],
+  "sNetworkSettings": [
+   "PADA",
+   "QBDB"
+  ],
+  "sMarker": [
+   "PADA",
+   "QBDB"
+  ],
+  "sRunService": [
+   "PADA",
+   "QBDB"
+  ]
+ }
+}

@@ -1,0 +1,1523 @@
+{
+  "original": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+  "client": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+  "cases": {
+    "type_nil": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_boolean": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_number": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_string": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_table": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "type_function": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "tonumber_decimal": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "tonumber_invalid": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "tostring_number": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "select_count": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "pcall_success": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "pcall_error": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "pairs": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "ipairs": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "rawget": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "rawset": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "metatable_index": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "assert_success": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "unpack": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "next": {
+      "category": "lua_core",
+      "status": "pass"
+    },
+    "string_len": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_sub": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_upper": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_lower": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_reverse": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_rep": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_byte": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_char": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_find": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_match": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_gsub": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "string_format": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "table_insert": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "table_remove": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "table_concat": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "table_sort": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "table_maxn": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_abs": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_floor": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_ceil": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_min": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_max": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_sqrt": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_pow": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_modf": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_sin": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_pi": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_deg": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "math_rad": {
+      "category": "lua_string_table_math",
+      "status": "pass"
+    },
+    "vector3_components": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "vector3_add": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "vector3_sub": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "vector3_scale": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "vector3_magnitude": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "vector3_dot": {
+      "category": "value_types",
+      "status": "original_failed"
+    },
+    "vector3_cross": {
+      "category": "value_types",
+      "status": "original_failed"
+    },
+    "vector3_unit": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "cframe_position": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "cframe_multiply": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "cframe_inverse": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "color3_components": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "brickcolor_identity": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "brickcolor_name": {
+      "category": "value_types",
+      "status": "pass"
+    },
+    "udim2_components": {
+      "category": "value_types",
+      "status": "original_failed"
+    },
+    "ray_direction": {
+      "category": "value_types",
+      "status": "original_failed"
+    },
+    "instance_create_part": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_create_model": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_name": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_parent": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_find": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_children": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_clone": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "instance_remove": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_anchored": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_locked": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_transparency": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_reflectance": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_size": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_position": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "part_brickcolor": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "value_string": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "value_int": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "value_number": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "value_bool": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "value_vector3": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "value_object": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "model_name": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "hint_text": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "message_text": {
+      "category": "instance_values",
+      "status": "pass"
+    },
+    "service_workspace": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "service_players": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "service_lighting": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "service_runservice": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "service_debris": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "service_starterpack": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "lighting_time": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "lighting_ambient": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "part_cancollide": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "part_velocity": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "part_cframe": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "part_surfaces": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "specialmesh_scale": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "specialmesh_offset": {
+      "category": "services_and_properties",
+      "status": "original_failed"
+    },
+    "decal_texture": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "explosion_radius": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "explosion_pressure": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "sound_volume": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "sound_looped": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "team_name": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "team_color": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "humanoid_health": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "humanoid_walkspeed": {
+      "category": "services_and_properties",
+      "status": "original_failed"
+    },
+    "intvalue_changed": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "object_parent_changed": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "enum_normalid_top": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "enum_surface_smooth": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "enum_material_plastic": {
+      "category": "services_and_properties",
+      "status": "original_failed"
+    },
+    "script_source": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "boolvalue_default": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "intvalue_default": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "stringvalue_default": {
+      "category": "services_and_properties",
+      "status": "fail"
+    },
+    "model_find_missing": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "model_children_empty": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "part_clone_name": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "part_clone_anchored": {
+      "category": "services_and_properties",
+      "status": "pass"
+    },
+    "gui_screen": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_frame": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_textlabel": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_textbutton": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_imagelabel": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_imagebutton": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_visible": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_position": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_size": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_background_transparency": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_background_color": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_border_size": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_zindex": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_text": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_text_color": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_text_transparency": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_text_size": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_button_text": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "gui_image": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "camera_instance": {
+      "category": "gui_camera_physics",
+      "status": "pass"
+    },
+    "camera_cframe": {
+      "category": "gui_camera_physics",
+      "status": "pass"
+    },
+    "camera_focus": {
+      "category": "gui_camera_physics",
+      "status": "pass"
+    },
+    "camera_fieldofview": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "camera_type": {
+      "category": "gui_camera_physics",
+      "status": "pass"
+    },
+    "weld_part0": {
+      "category": "gui_camera_physics",
+      "status": "fail"
+    },
+    "weld_part1": {
+      "category": "gui_camera_physics",
+      "status": "fail"
+    },
+    "weld_c0": {
+      "category": "gui_camera_physics",
+      "status": "fail"
+    },
+    "weld_c1": {
+      "category": "gui_camera_physics",
+      "status": "fail"
+    },
+    "bodyvelocity_velocity": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "bodyvelocity_maxforce": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "bodyforce_force": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "bodyposition_position": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "bodyposition_maxforce": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "bodygyro_cframe": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "workspace_gravity": {
+      "category": "gui_camera_physics",
+      "status": "original_failed"
+    },
+    "model_primarypart": {
+      "category": "gui_camera_physics",
+      "status": "pass"
+    }
+  },
+  "batches": [
+    {
+      "category": "lua_core",
+      "batch": 1,
+      "cases": [
+        "type_nil",
+        "type_boolean",
+        "type_number",
+        "type_string",
+        "type_table",
+        "type_function",
+        "tonumber_decimal",
+        "tonumber_invalid",
+        "tostring_number",
+        "select_count"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "lua_core",
+      "batch": 2,
+      "cases": [
+        "pcall_success",
+        "pcall_error",
+        "pairs",
+        "ipairs",
+        "rawget",
+        "rawset",
+        "metatable_index",
+        "assert_success",
+        "unpack",
+        "next"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "lua_string_table_math",
+      "batch": 1,
+      "cases": [
+        "string_len",
+        "string_sub",
+        "string_upper",
+        "string_lower",
+        "string_reverse",
+        "string_rep",
+        "string_byte",
+        "string_char",
+        "string_find",
+        "string_match"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "lua_string_table_math",
+      "batch": 2,
+      "cases": [
+        "string_gsub",
+        "string_format",
+        "table_insert",
+        "table_remove",
+        "table_concat",
+        "table_sort",
+        "table_maxn",
+        "math_abs",
+        "math_floor",
+        "math_ceil"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "lua_string_table_math",
+      "batch": 3,
+      "cases": [
+        "math_min",
+        "math_max",
+        "math_sqrt",
+        "math_pow",
+        "math_modf",
+        "math_sin",
+        "math_pi",
+        "math_deg",
+        "math_rad"
+      ],
+      "original": {
+        "R1": {
+          "pass": 9,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 9,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "value_types",
+      "batch": 1,
+      "cases": [
+        "vector3_components",
+        "vector3_add",
+        "vector3_sub",
+        "vector3_scale",
+        "vector3_magnitude",
+        "vector3_dot",
+        "vector3_cross",
+        "vector3_unit",
+        "cframe_position",
+        "cframe_multiply"
+      ],
+      "original": {
+        "R1": {
+          "pass": 8,
+          "fail": [
+            "vector3_dot",
+            "vector3_cross"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 8,
+          "fail": [
+            "vector3_dot",
+            "vector3_cross"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "value_types",
+      "batch": 2,
+      "cases": [
+        "cframe_inverse",
+        "color3_components",
+        "brickcolor_identity",
+        "brickcolor_name",
+        "udim2_components",
+        "ray_direction"
+      ],
+      "original": {
+        "R1": {
+          "pass": 4,
+          "fail": [
+            "udim2_components",
+            "ray_direction"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 4,
+          "fail": [
+            "udim2_components",
+            "ray_direction"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "instance_values",
+      "batch": 1,
+      "cases": [
+        "instance_create_part",
+        "instance_create_model",
+        "instance_name",
+        "instance_parent",
+        "instance_find",
+        "instance_children",
+        "instance_clone",
+        "instance_remove",
+        "part_anchored",
+        "part_locked"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "instance_values",
+      "batch": 2,
+      "cases": [
+        "part_transparency",
+        "part_reflectance",
+        "part_size",
+        "part_position",
+        "part_brickcolor",
+        "value_string",
+        "value_int",
+        "value_number",
+        "value_bool",
+        "value_vector3"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "instance_values",
+      "batch": 3,
+      "cases": [
+        "value_object",
+        "model_name",
+        "hint_text",
+        "message_text"
+      ],
+      "original": {
+        "R1": {
+          "pass": 4,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 4,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "services_and_properties",
+      "batch": 1,
+      "cases": [
+        "service_workspace",
+        "service_players",
+        "service_lighting",
+        "service_runservice",
+        "service_debris",
+        "service_starterpack",
+        "lighting_time",
+        "lighting_ambient",
+        "part_cancollide",
+        "part_velocity"
+      ],
+      "original": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Debris",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 10,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Debris",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "services_and_properties",
+      "batch": 2,
+      "cases": [
+        "part_cframe",
+        "part_surfaces",
+        "specialmesh_scale",
+        "specialmesh_offset",
+        "decal_texture",
+        "explosion_radius",
+        "explosion_pressure",
+        "sound_volume",
+        "sound_looped",
+        "team_name"
+      ],
+      "original": {
+        "R1": {
+          "pass": 9,
+          "fail": [
+            "specialmesh_offset"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 9,
+          "fail": [
+            "specialmesh_offset"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "services_and_properties",
+      "batch": 3,
+      "cases": [
+        "team_color",
+        "humanoid_health",
+        "humanoid_walkspeed",
+        "intvalue_changed",
+        "object_parent_changed",
+        "enum_normalid_top",
+        "enum_surface_smooth",
+        "enum_material_plastic",
+        "script_source",
+        "boolvalue_default"
+      ],
+      "original": {
+        "R1": {
+          "pass": 8,
+          "fail": [
+            "humanoid_walkspeed",
+            "enum_material_plastic"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 8,
+          "fail": [
+            "humanoid_walkspeed",
+            "enum_material_plastic"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "services_and_properties",
+      "batch": 4,
+      "cases": [
+        "intvalue_default",
+        "stringvalue_default",
+        "model_find_missing",
+        "model_children_empty",
+        "part_clone_name",
+        "part_clone_anchored"
+      ],
+      "original": {
+        "R1": {
+          "pass": 6,
+          "fail": []
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 5,
+          "fail": [
+            "stringvalue_default"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "gui_camera_physics",
+      "batch": 1,
+      "cases": [
+        "gui_screen",
+        "gui_frame",
+        "gui_textlabel",
+        "gui_textbutton",
+        "gui_imagelabel",
+        "gui_imagebutton",
+        "gui_visible",
+        "gui_position",
+        "gui_size",
+        "gui_background_transparency"
+      ],
+      "original": {
+        "R1": {
+          "pass": 0,
+          "fail": [
+            "gui_screen",
+            "gui_frame",
+            "gui_textlabel",
+            "gui_textbutton",
+            "gui_imagelabel",
+            "gui_imagebutton",
+            "gui_visible",
+            "gui_position",
+            "gui_size",
+            "gui_background_transparency"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 0,
+          "fail": [
+            "gui_screen",
+            "gui_frame",
+            "gui_textlabel",
+            "gui_textbutton",
+            "gui_imagelabel",
+            "gui_imagebutton",
+            "gui_visible",
+            "gui_position",
+            "gui_size",
+            "gui_background_transparency"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "gui_camera_physics",
+      "batch": 2,
+      "cases": [
+        "gui_background_color",
+        "gui_border_size",
+        "gui_zindex",
+        "gui_text",
+        "gui_text_color",
+        "gui_text_transparency",
+        "gui_text_size",
+        "gui_button_text",
+        "gui_image",
+        "camera_instance"
+      ],
+      "original": {
+        "R1": {
+          "pass": 1,
+          "fail": [
+            "gui_background_color",
+            "gui_border_size",
+            "gui_zindex",
+            "gui_text",
+            "gui_text_color",
+            "gui_text_transparency",
+            "gui_text_size",
+            "gui_button_text",
+            "gui_image"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 1,
+          "fail": [
+            "gui_background_color",
+            "gui_border_size",
+            "gui_zindex",
+            "gui_text",
+            "gui_text_color",
+            "gui_text_transparency",
+            "gui_text_size",
+            "gui_button_text",
+            "gui_image"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "gui_camera_physics",
+      "batch": 3,
+      "cases": [
+        "camera_cframe",
+        "camera_focus",
+        "camera_fieldofview",
+        "camera_type",
+        "weld_part0",
+        "weld_part1",
+        "weld_c0",
+        "weld_c1",
+        "bodyvelocity_velocity",
+        "bodyvelocity_maxforce"
+      ],
+      "original": {
+        "R1": {
+          "pass": 7,
+          "fail": [
+            "camera_fieldofview",
+            "bodyvelocity_velocity",
+            "bodyvelocity_maxforce"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 3,
+          "fail": [
+            "camera_fieldofview",
+            "weld_part0",
+            "weld_part1",
+            "weld_c0",
+            "weld_c1",
+            "bodyvelocity_velocity",
+            "bodyvelocity_maxforce"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    },
+    {
+      "category": "gui_camera_physics",
+      "batch": 4,
+      "cases": [
+        "bodyforce_force",
+        "bodyposition_position",
+        "bodyposition_maxforce",
+        "bodygyro_cframe",
+        "workspace_gravity",
+        "model_primarypart"
+      ],
+      "original": {
+        "R1": {
+          "pass": 1,
+          "fail": [
+            "bodyforce_force",
+            "bodyposition_position",
+            "bodyposition_maxforce",
+            "bodygyro_cframe",
+            "workspace_gravity"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      },
+      "client": {
+        "R1": {
+          "pass": 1,
+          "fail": [
+            "bodyforce_force",
+            "bodyposition_position",
+            "bodyposition_maxforce",
+            "bodygyro_cframe",
+            "workspace_gravity"
+          ]
+        },
+        "_workspace": 2,
+        "_roots": [
+          "Workspace",
+          "Players",
+          "Lighting",
+          "StarterPack",
+          "Soundscape"
+        ]
+      }
+    }
+  ],
+  "limits": "Only listed checks; original failures excluded; missing or invalid stages unknown. Survival does not prove behavior.",
+  "counts": {
+    "pass": 122,
+    "original_failed": 34,
+    "fail": 5
+  }
+}

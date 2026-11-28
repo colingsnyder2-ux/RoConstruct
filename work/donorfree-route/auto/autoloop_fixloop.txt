@@ -1,0 +1,28 @@
+  0 stubbed addresses with exact analogs (241 known failures skipped)
+  converted 0 / 0; newly active 0
+    [rl   69.8s] selection policies
+  16409 converted analogs ready; 0 draft objects replaced
+    [rl  169.6s] aliases + objs list
+    [rl  198.9s] vt_strip
+    [qt    7.8s] results swap + draft scan
+    [qt   28.3s] draft/gap-fill strip
+    [qt   38.5s] aliases + base stubs + chain prep
+  predicted 27 new undefined names (e.g. ['??_C@_0BG@JONFGJMH@GL_NV_texture_shader3?$AA@', '??_C@_0BI@HBOFFEDG@GL_NV_fragement_program?$AA@', '??_C@_0BJ@LJODJOAI@GL_NV_regi
+    [qt   41.5s] first lld link
+    [qt   44.2s] stub classification (qualname, ret bytes, data relocs)
+  stubbed 43471 new names; lld exit 0 in 34s (1 conflict rounds); undefined 10
+  stubbed 10 remaining; lld exit 0 in 44s (1 conflict rounds); undefined 0
+    [qt  124.3s] second/third link + copy
+  0 stubbed addresses with exact analogs (241 known failures skipped)
+  converted 0 / 0; newly active 2
+  A_main_not_defined_by_its_object             42   e.g. ['004039b0', '00409dc0', '0041bdf0']
+  B_native_data_under_other_name              360   e.g. ['00405aa0', '004060d0', '00407500']
+  C_stubbed_but_exact_source                  283   e.g. [('00576f90', 'compile'), ('00401110', 'error'), ('00407d40', 'nomatch')]
+  D_converted_and_native_both_define          145   e.g. [('?logDirectory@@YG?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ', ['00427ba0.obj'], ['candi
+  DIALOG: Failed to create empty document. | Failed to create empty document. (File->New sent 1.5s in)
+  NO CRASH in 40s
+  no crash within time; terminating
+  37 of 1890 shared classes have a different subobject layout
+  8 data symbols defined with different sizes by different native objects
+timing: stub_exact-pre 15s, link 201s, qt-link 126s, stub_exact 16s, classscan 1s, startcheck 15s, probe 23s
+RobloxPlay.exe updated (no crash)

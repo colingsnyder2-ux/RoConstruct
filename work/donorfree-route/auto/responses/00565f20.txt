@@ -1,0 +1,500 @@
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-sonnet-5-5
+
+============================== 21:10:55 api:claude-opus-5-5
+
+============================== 21:16:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// MSVC adjustor thunk (this -= 0x14, then jmp to the real vector deleting
+// destructor). It cannot be written as hand-written source, so the only way to
+// get the compiler to emit it is to explicitly instantiate the template, which
+// emits the vtable and its thunks.
+// INFERRED: the header path below is a guess at where Team and sTeam are declared.
+#include "v8datamodel/Team.h"
+
+template class RBX::DescribedCreatable<RBX::Team, RBX::Instance, &RBX::sTeam>;
+```
+============================== 21:17:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// MSVC adjustor thunk (this -= 0x14, then jmp to the real vector deleting
+// destructor). It cannot be written as hand-written source, so the only way to
+// get the compiler to emit it is to explicitly instantiate the template, which
+// emits the vtable and its thunks.
+// INFERRED: the header path below is a guess at where Team and sTeam are declared.
+// INFERRED: the previous attempt failed because the template parameter is a
+// plain 'const char*' while sTeam is declared as an array in the header, so
+// '&sTeam' has the wrong type. Passing 'sTeam' (array-to-pointer decay) avoids
+// that error. I could not check this against the real header.
+#include "v8datamodel/Team.h"
+
+template class RBX::DescribedCreatable<RBX::Team, RBX::Instance, RBX::sTeam>;
+```
+============================== 21:17:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so I declare minimal stand-in types in
+// namespace RBX. The target is a compiler-generated MSVC adjustor thunk
+// (this -= 0x14, then jmp to the real vector deleting destructor). It is emitted
+// as part of the vtable of a secondary base at offset 20, which I reproduce below
+// with multiple inheritance.
+// INFERRED: the real layout is unknown. Only the offset 20 of the second
+// polymorphic base matters for the thunk.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+// INFERRED: primary base, 4-byte vptr + 16 bytes of data = 20 bytes
+struct InstanceBase0 {
+    virtual ~InstanceBase0() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 20
+struct InstanceBase1 {
+    virtual ~InstanceBase1() {}
+};
+
+class Instance : public InstanceBase0, public InstanceBase1 {
+public:
+    virtual ~Instance() {}
+};
+
+class Team : public Instance {
+public:
+    virtual ~Team() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public T {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable and the adjustor{20} vector deleting
+// destructor thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+============================== 21:18:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available, so the adjustor thunk cannot be produced
+// by declaring the real class hierarchy (the previous draft did that and matched 0%).
+// The thunk is just "this -= 0x14; jmp <vector deleting destructor at 0x565f30>".
+// It is written here as a tail call using the fn_<addr> convention. Both functions
+// are __fastcall with the object pointer in ecx and a dummy edx, and the delete flags
+// are the single stack argument. A tail call with identical stack arguments lets the
+// compiler emit "sub ecx,14h / jmp".
+
+// INFERRED: 0x565f30 is the real vector deleting destructor of
+// DescribedCreatable<Team, Instance, &sTeam>.
+extern "C" void* __fastcall fn_00565f30(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: stands in for the thunk
+// ??_E?$DescribedCreatable@VTeam@RBX@@VInstance@2@$1?sTeam@2@3QBDB@RBX@@WBE@AEPAXI@Z
+extern "C" void* __fastcall fn_00565f20(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00565f30(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:18:22 api:claude-opus-5-5
+The original is a `__cdecl` function, so a `__thiscall`-style thunk cannot be written in plain C++ at that ABI. This version will not reproduce the original two instructions (`sub ecx,14h` / `jmp`). Expect the compiler to adjust the stack argument and jump instead.
+
+- **What changed:** both the thunk and its callee at `0x565f30` are now declared `__cdecl`. The object pointer is passed as the first stack argument instead of in `ecx`.
+- **Why it stays a tail call:** both functions are `__cdecl` with the same stack layout. That lets the compiler emit "subtract 0x14 from the pointer, then `jmp`".
+- **Naming:** no class headers are available, so the thunk keeps the `fn_<address>` name rather than its real mangled member name.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available, so the adjustor thunk
+// (this -= 0x14; jmp <vector deleting destructor at 0x565f30>) is expressed as a
+// plain __cdecl tail call using the fn_<addr> convention. The object pointer is
+// passed as the first stack argument, followed by the delete flags. The caller and
+// callee share the same cdecl stack layout, so the compiler can emit adjust + jmp.
+
+// INFERRED: 0x565f30 is the real vector deleting destructor of
+// DescribedCreatable<Team, Instance, &sTeam>.
+extern "C" void* __cdecl fn_00565f30(void* self, unsigned int flags);
+
+// INFERRED: stands in for the thunk
+// ??_E?$DescribedCreatable@VTeam@RBX@@VInstance@2@$1?sTeam@2@3QBDB@RBX@@WBE@AEPAXI@Z
+extern "C" void* __cdecl fn_00565f20(void* self, unsigned int flags)
+{
+    return fn_00565f30(static_cast<char*>(self) - 0x14, flags);
+}
+```
+============================== 21:51:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 20, then jump to the
+// real vector deleting destructor). It cannot be written by hand, so I rebuild a class layout
+// in which DescribedCreatable<Team,Instance,sTeam> overrides a virtual destructor of a
+// secondary base at offset 20. Explicit instantiation then makes the compiler emit the thunk.
+// The layout of Instance and its bases is a guess from the adjustor offset alone.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+class InstancePrimary {
+public:
+    virtual void primaryVirtual() {}
+    int data[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+class InstanceSecondary {
+public:
+    virtual ~InstanceSecondary() {}
+};
+
+class Instance : public InstancePrimary, public InstanceSecondary {
+public:
+    virtual ~Instance() {}
+};
+
+class Team;
+
+template<class Derived, class Base, const char* const& Name>
+class DescribedCreatable : public Base {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<Team, Instance, sTeam>;
+
+} // namespace RBX
+```
+============================== 21:51:44 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 20, then jump to the
+// real vector deleting destructor). It cannot be written by hand, so I rebuild a class layout
+// in which DescribedCreatable<Team,Instance,sTeam> overrides a virtual destructor of a
+// secondary base at offset 20. Explicit instantiation then makes the compiler emit the thunk.
+// INFERRED: the layout of Instance and its bases is a guess from the adjustor offset alone.
+// INFERRED: an explicit constructor is added so that the vftable (and with it the
+// adjustor thunk) is emitted by the explicit instantiation.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+class InstancePrimary {
+public:
+    InstancePrimary() {}
+    virtual void primaryVirtual() {}
+    int data[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+class InstanceSecondary {
+public:
+    InstanceSecondary() {}
+    virtual ~InstanceSecondary() {}
+};
+
+class Instance : public InstancePrimary, public InstanceSecondary {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+class Team;
+
+template<class Derived, class Base, const char* const& Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<Team, Instance, sTeam>;
+
+} // namespace RBX
+```
+============================== 21:52:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 20, then jump to the
+// real vector deleting destructor). It cannot be written by hand, so I rebuild a class layout
+// in which DescribedCreatable<Team,Instance,&sTeam> overrides a virtual destructor of a
+// secondary base at offset 20. Explicit instantiation then makes the compiler emit the thunk.
+// INFERRED: the layout of Instance and its bases is a guess from the adjustor offset alone.
+// INFERRED: the template's third parameter is a pointer to a const char* const, which matches
+// the mangled name $1?sTeam@2@3QBDB (address of RBX::sTeam). The previous draft used a
+// reference parameter, which mangles differently.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+class InstancePrimary {
+public:
+    InstancePrimary() {}
+    virtual void primaryVirtual() {}
+    int data[4];
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+class InstanceSecondary {
+public:
+    InstanceSecondary() {}
+    virtual ~InstanceSecondary() {}
+};
+
+class Instance : public InstancePrimary, public InstanceSecondary {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+class Team;
+
+template<class Derived, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+============================== 17:46:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h ; jmp the real vector deleting destructor).
+
+extern const char* const sTeam;
+
+class Team;
+
+// INFERRED: primary base, 20 bytes, no virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 with the virtual destructor.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance() : y(0) {}
+    virtual ~Instance() {}
+    int y;
+};
+
+template<class T, class B, const char* const& Name>
+class DescribedCreatable : public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftables and the adjustor{20} thunk.
+template class DescribedCreatable<Team, Instance, sTeam>;
+
+}
+```
+
+============================== 17:47:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+
+namespace RBX {
+
+// INFERRED: Team is only forward-declared here; its real header path is unknown.
+class Team;
+
+// INFERRED: sTeam is the non-type template argument, declared here in case no header declares it.
+extern const char* const sTeam;
+
+// The explicit instantiation emits the vftable and the
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h ; jmp real dtor).
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+}
+```
+
+============================== 17:47:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the previous attempt failed because reflection.h was reached through two
+// different include paths and it has no include guard. Include only Team.h, which
+// pulls in Instance.h and the reflection header through a single path.
+// INFERRED: the header path v8datamodel/Team.h is a guess.
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+// The explicit instantiation emits the vftable and the
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h ; jmp real dtor).
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+}
+```
+
+============================== 18:10:35 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to the real vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that Instance overrides.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance() : y(0) {}
+    virtual ~Instance() {}
+    int y;
+};
+
+extern const char* const sTeam;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Team;
+
+// Explicit instantiation emits the vftable and the adjustor{20} vector deleting destructor thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+}
+```
+
+============================== 18:10:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+// INFERRED: Team.h location and its declaration of RBX::sTeam are guesses.
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+// Explicit instantiation emits the vftable and the adjustor{20} vector deleting destructor thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+}
+```
+
+============================== 18:11:08 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Team.h location and its declaration of RBX::sTeam are guesses.
+// It is the only include, because reflection.h was previously pulled in
+// twice through different paths and caused the redefinition errors.
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+// Explicit instantiation emits the vftable and the adjustor{20} vector deleting destructor thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+}
+```
+
+============================== 18:22:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Team.h"
+
+// INFERRED: the target is the compiler-generated thunk
+// DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor'`adjustor{20}'.
+// It is `sub ecx,14h` followed by a jmp to the real vector deleting destructor.
+// The thunk is emitted together with the class vftable, so explicitly instantiating
+// the template should produce it. I could not check that Team.h declares sTeam and
+// the template, so the include path and the instantiation are guesses.
+template class RBX::DescribedCreatable<RBX::Team, RBX::Instance, &RBX::sTeam>;
+```
+
+============================== 18:22:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Team.h"
+
+// INFERRED: the target is the compiler-generated thunk
+// DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor'`adjustor{20}'.
+// It is `sub ecx,14h` followed by a jmp to the real vector deleting destructor.
+// The thunk is emitted together with the class vftable, so explicitly instantiating
+// the template should produce it.
+// INFERRED: the compiler error says sTeam is declared as an array (const char[]),
+// and the template parameter is a plain const char*. So the argument is the array
+// name itself, which decays to a pointer, instead of &sTeam.
+template class RBX::DescribedCreatable<RBX::Team, RBX::Instance, RBX::sTeam>;
+```
+
+============================== 18:23:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Team.h"
+
+// INFERRED: the target is the compiler-generated thunk
+// DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor'`adjustor{20}'.
+// It is `sub ecx,14h` followed by a jmp to the real vector deleting destructor.
+// The thunk is emitted together with the class vftable, so explicitly instantiating
+// the template should produce it.
+// INFERRED: sTeam is declared as an array (const char[]), so the template argument
+// is the array name itself, which decays to a pointer, instead of &sTeam.
+// INFERRED: the previous draft used /EHs in the flags line; the required line uses /EHsc.
+template class RBX::DescribedCreatable<RBX::Team, RBX::Instance, RBX::sTeam>;
+```

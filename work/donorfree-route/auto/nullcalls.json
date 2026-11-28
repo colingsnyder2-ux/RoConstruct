@@ -1,0 +1,66 @@
+[
+{
+"at": "004d5366",
+"in": "func_007a601d",
+"obj": "007a601d.obj",
+"target": "slot 00b09748=00000000",
+"kind": "slot-null",
+"reach": false
+},
+{
+"at": "004d5394",
+"in": "func_007a601d",
+"obj": "007a601d.obj",
+"target": "slot 00b09748=00000000",
+"kind": "slot-null",
+"reach": false
+},
+{
+"at": "004d53bf",
+"in": "func_007a601d",
+"obj": "007a601d.obj",
+"target": "slot 00b09744=00000000",
+"kind": "slot-null",
+"reach": false
+},
+{
+"at": "007bb6a0",
+"in": "??1String@@QAE@XZ",
+"obj": "candidate.obj",
+"target": "slot 00b7d7b0=00000000",
+"kind": "slot-null",
+"reach": false
+},
+{
+"at": "007bb722",
+"in": "func_004f0920",
+"obj": "candidate.obj",
+"target": "slot 00b7d7b0=00000000",
+"kind": "slot-null",
+"reach": true
+},
+{
+"at": "007bb759",
+"in": "func_004f0920",
+"obj": "candidate.obj",
+"target": "slot 00b7d7b0=00000000",
+"kind": "slot-null",
+"reach": true
+},
+{
+"at": "007bb78e",
+"in": "func_004f0920",
+"obj": "candidate.obj",
+"target": "slot 00b7d7b0=00000000",
+"kind": "slot-null",
+"reach": true
+},
+{
+"at": "007bbe30",
+"in": "?setInitialState@Node@Ogre@@UAEXXZ",
+"obj": "candidate.obj",
+"target": "slot 00c587b0=00000000",
+"kind": "slot-null",
+"reach": true
+}
+]

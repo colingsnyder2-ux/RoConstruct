@@ -1,0 +1,59 @@
+{
+ "004f7780": [
+  "func_004f7780",
+  [
+   "WedgeBuilder@ViewNew@RBX@@",
+   "WedgeMesh@ViewNew@RBX@@"
+  ]
+ ],
+ "0040a0e0": [
+  "func_0040a0e0",
+  [
+   "?$FactoryProduct@VAuthoringSettings@@VItem@GlobalSettings@RBX@@$1?sAuthoringSettings@@3PADA@RBX@@"
+  ]
+ ],
+ "00409960": [
+  "??0?$NonFactoryProduct@VInstance@RBX@@$0A@@RBX@@QAE@XZ",
+  [
+   "?$NonFactoryProduct@VInstance@RBX@@$0A@@RBX@@"
+  ]
+ ],
+ "005ae490": [
+  "func_005ae490",
+  [
+   "ScriptContext@RBX@@"
+  ]
+ ],
+ "00493da0": [
+  "??0Player@Network@RBX@@QAE@XZ",
+  [
+   "Player@Network@RBX@@"
+  ]
+ ],
+ "004a9b70": [
+  "func_004a9b70",
+  [
+   "?$FactoryProduct@VNetworkSettings@RBX@@VItem@GlobalSettings@2@$1?sNetworkSettings@2@3QBDB@RBX@@"
+  ]
+ ],
+ "00597da0": [
+  "func_00597da0",
+  [
+   "?$FactoryProduct@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@"
+  ]
+ ],
+ "004fcfb0": [
+  "func_004fcfb0",
+  [
+   "SphereBuilder@ViewNew@RBX@@",
+   "SphereMesh@ViewNew@RBX@@"
+  ]
+ ],
+ "004fa590": [
+  "func_004fa590",
+  [
+   "TorsoBuilder@ViewNew@RBX@@",
+   "TorsoMesh@ViewNew@RBX@@"
+  ]
+ ]
+}

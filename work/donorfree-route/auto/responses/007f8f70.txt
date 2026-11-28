@@ -1,0 +1,27 @@
+
+============================== 16:50:00 api:claude-sonnet-5-5
+This looks like a static initializer that sets `const Name& name_utterance = Name::declare("utterance", -1);`. I'm assuming the target is a plain function that stores the result in a global, so I declare `Name::declare` locally to avoid depending on header contents.
+
+The callee is `?declare@Name@RBX@@SAABV12@PBDH@Z`, which is `static const RBX::Name& RBX::Name::declare(const char*, int)`. The global at 0x97d948 holds a pointer (reference).
+
+To get that exact mangled name I declare a minimal `RBX::Name` class with the static `declare` member. That matches the exact mangling and the cdecl call. The target is unnamed, so it becomes `extern "C" void fn_007f8f70()`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: global holding pointer to declared Name (reference-like)
+extern const RBX::Name* g_0097d948;
+const RBX::Name* g_0097d948;
+
+extern "C" void fn_007f8f70()
+{
+    g_0097d948 = &RBX::Name::declare("utterance", -1);
+}
+```

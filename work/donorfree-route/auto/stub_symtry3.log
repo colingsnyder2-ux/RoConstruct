@@ -1,0 +1,7 @@
+no ??$visitDescendents@V?$bind_t@XV?$mf1@XVChangeHistoryService@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@b +ret 0x10
+no ??$visitDescendents@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@PAVAdorn@RBX@@H@ZV?$list3@V?$arg@$00@b +ret 0xc
+no ??$visitDescendents@V?$bind_t@XV?$mf1@XVViewRbxGfx@ViewNew@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boo  pop esi
+no ??$visitDescendents@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$alloc  call ebx
+no ??$visitDescendents@V?$bind_t@XV?$mf1@XVServer@Network@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@ +ret 0x10
+no ??$visitDescendents@V?$bind_t@XV?$mf1@XVViewG3D@ViewNew@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@  pop esi
+done 6

@@ -1,0 +1,98 @@
+
+============================== 16:56:05 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: This definition causes MSVC to generate the dynamic atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:56:37 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: This definition causes MSVC to generate the dynamic atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:57:09 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+// INFERRED: MSVC generates the dynamic atexit destructor for this definition.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+```
+============================== 16:58:22 api:claude-sonnet-5-5
+The disassembly shows a static destructor that deletes a pointer held in a global, then stores a vtable address into another global. The function is the compiler-generated atexit destructor for `Sky::prop_SkyRt`, a `BoundProp<TextureId,1>`.
+
+The code does three things:
+1. It loads the pointer at 0x97774c and, if it is non-null, calls `operator delete` on it.
+2. It writes 0x80b730 to 0x977734, the object's vtable slot.
+3. It returns.
+
+The pointer at 0x97774c sits 0x18 bytes after the object base at 0x977734, so it is a member of the property object (probably a descriptor pointer or a string member). The vtable store looks like the base-class destructor resetting the vtable to the base `PropDescriptor` vtable.
+
+Because the headers are not shown, I could not define the real class layout and mark this as a guess. I define a file-local struct that mirrors the observed layout. The real symbol is a static member of `Sky`, so I use the standard pattern of an extern global at a fixed address, with a helper function that carries the body.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout of the BoundProp object as seen by the atexit destructor:
+// vtable at +0x00, a heap-owned pointer at +0x18.
+struct BoundPropLayout {
+    void* vtable;
+    int pad[5];
+    void* owned;
+};
+
+extern "C" BoundPropLayout g_00977734;
+
+extern "C" void __cdecl fn_007fe600(void)
+{
+    // INFERRED: the dynamic atexit destructor deletes the owned member, then resets the vtable
+    void* p = g_00977734.owned;
+    if (p) {
+        ::operator delete(p);
+    }
+    g_00977734.vtable = (void*)0x80b730;
+}
+```
+============================== 16:58:27 api:claude-sonnet-5-5
+The target is the atexit destructor for `Sky::prop_SkyRt`. The disassembly reads the pointer at 0x97774c, deletes it if non-null, then writes a vtable pointer into 0x977734. 0x97774c − 0x977734 = 0x18, so the object's base is 0x977734.
+
+The compiler rejected the hardcoded vtable address 0x80b730, so I replaced it with a declared extern symbol. A named destructor and header are not available here, so I used an opaque extern for the vtable and kept the object layout as an INFERRED struct.
+
+The vtable is declared as `extern "C" void* g_0080b730[]`, and its address is stored into the object's first slot. The code assigns `g_0080b730`, which decays to the array's address, and the compiler emits `mov [0x977734], offset g_0080b730`. The object is declared as `extern "C" BoundPropLayout g_00977734`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout of the BoundProp object as seen by the atexit destructor:
+// vtable at +0x00, a heap-owned pointer at +0x18.
+struct BoundPropLayout {
+    void* vtable;
+    int pad[5];
+    void* owned;
+};
+
+extern "C" BoundPropLayout g_00977734;
+// INFERRED: base-class vtable symbol written back during destruction
+extern "C" void* g_0080b730[];
+
+extern "C" void __cdecl fn_007fe600(void)
+{
+    // INFERRED: the dynamic atexit destructor deletes the owned member, then resets the vtable
+    void* p = g_00977734.owned;
+    if (p) {
+        ::operator delete(p);
+    }
+    g_00977734.vtable = (void*)g_0080b730;
+}
+```

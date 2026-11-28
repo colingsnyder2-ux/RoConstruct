@@ -1,0 +1,112 @@
+image base 00400000 (delta +0)
+armed entry breakpoint
+POSTCMD to ['0x1970e2c']
+C++ throw #1 (type .?AVItemIdentityException@Ogre@@, thread 45148 main); code addresses on stack:
+    0058d214 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+370
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    00726567 ?Reposition@CXTPControlGallery@@IAEXXZ+7
+    00446542 func_0045cbf0+4b2
+    008f6948 __ehhandler$?sub_412d50@@YAPAUObject@@XZ+0
+    008fc045 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+    007ecf8f ?createRenderer@CRobloxWnd@@QAEXHH@Z+2f
+    007ed0ee ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+6e
+    007ed080 ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+    009247b0 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+    007ed17d ?OnWndMsg@CRobloxWnd@@UAEHIIJPAJ@Z+4d
+    00560054 ??R?$signal1@XHU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXH@ZV?$allocator@X@+64
+    00560054 ??R?$signal1@XHU?$last_value@X@boost@@HU?$less@H@std@@V?$function@$$A6AXH@ZV?$allocator@X@+64
+    007cec90 ?DrawCaptionBack@CXTCaptionThemeOfficeXP@@MAEXPAVCDC@@PAVCXTCaption@@AAVCRect@@@Z+10
+C++ throw #2 (type .?AVruntime_error@std@@, thread 45148 main); code addresses on stack:
+    0058d482 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+4f
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    0058d214 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+370
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    00726567 ?Reposition@CXTPControlGallery@@IAEXXZ+7
+    00446542 func_0045cbf0+4b2
+    008f6948 __ehhandler$?sub_412d50@@YAPAUObject@@XZ+0
+    008fc045 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+    007ecf8f ?createRenderer@CRobloxWnd@@QAEXHH@Z+2f
+thread 45148 (main) eip 7639123c win32u.dll esp 001ab704
+     main stack mod 7579fa39 user32.dll
+     main stack mod 7579fe84 user32.dll
+     main stack mod 7726dc49 ntdll.dll
+     main stack mod 757418ba user32.dll
+     main stack mod 757973f7 user32.dll
+     main stack mod 757973ab user32.dll
+     main stack mod 72f33eb8 msvcr90.dll
+     main stack mod 6c616369 ddraw.dll
+     main stack mod 72e459d5 msvcp90.dll
+     main stack mod 72e463b5 msvcp90.dll
+     main stack mod 72e473c3 msvcp90.dll
+     main stack mod 772c5c5e ntdll.dll
+     main stack mod 77281819 ntdll.dll
+     main stack mod 65726944 d3d9.dll
+     main stack mod 74636166 windows.storage.dll
+     main stack mod 7726d1fa ntdll.dll
+     main stack mod 65646f6e nvd3dum.dll
+     main stack mod 6c756166 msxml3.dll
+     main stack mod 72e45e43 msvcp90.dll
+     main stack mod 6cfe0364 mfc90.dll
+     main stack mod 72f2dfb7 msvcr90.dll
+     main stack mod 72f2df04 msvcr90.dll
+     main stack mod 72f2dbcd msvcr90.dll
+     main stack mod 655aa525 nvd3dum.dll
+     main stack 006c0b66 ?GenerateSYNCookieRandomNumber@RakPeer@@IAEXXZ+66
+     main stack 0060a830 ?PromptDlgProc@_internal@G3D@@YGHPAUHWND__@@IIJ@Z+0
+     main stack 0060a830 ?PromptDlgProc@_internal@G3D@@YGHPAUHWND__@@IIJ@Z+0
+     main stack 0060ae3d ?guiPrompt@G3D@@YAHPBD0PAPBDH@Z+12d
+     main stack 0060a830 ?PromptDlgProc@_internal@G3D@@YGHPAUHWND__@@IIJ@Z+0
+     main stack 0060ae7f ?prompt@G3D@@YAHPBD0PAPBDH_N@Z+1f
+     main stack 00607bc4 ?_handleErrorCheck_@_internal@G3D@@YA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+204
+     main stack 00747874 ??0CAppearanceSetFlat@CXTPTabPaintManager@@QAE@XZ+14
+     main stack 009016a3 __ehhandler$?_handleErrorCheck_@_internal@G3D@@YA_NPBDABV?$basic_string@DU?$char_traits@D@+0
+     main stack 00605cc0 ?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+3a0
+     main stack 009144b3 __ehhandler$?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+0
+     main stack 00606e4a ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@PAUHWND__@@@Z+fa
+     main stack 0044666a __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+     main stack 0091462e __ehhandler$??1Win32Window@G3D@@UAE@XZ+0
+thread 43932 eip 772aa1cc ntdll.dll esp 03b4fdb4
+thread 48700 eip 772aa1cc ntdll.dll esp 03c8fdb4
+thread 45956 eip 772aa1cc ntdll.dll esp 03dcfdb4
+thread 42680 eip 772aa1cc ntdll.dll esp 05a0fdb4
+thread 41260 eip 772a890c ntdll.dll esp 0707f964
+thread 24076 eip 772a837c ntdll.dll esp 07c9fd28
+thread 46292 eip 772a890c ntdll.dll esp 0864fdc0
+thread 43484 eip 772aa1cc ntdll.dll esp 0891fdb4
+thread 48868 eip 772a890c ntdll.dll esp 0f1afc2c
+thread 44320 eip 772aa1cc ntdll.dll esp 0f2afdb4
+thread 46344 eip 772aa1cc ntdll.dll esp 0f3afdb4
+thread 44240 eip 772a869c ntdll.dll esp 0f4afc34
+thread 39080 eip 772aa1cc ntdll.dll esp 0fc7fdb4
+thread 47928 eip 772aa1cc ntdll.dll esp 0fd7fdb4
+thread 8844 eip 772a837c ntdll.dll esp 05c4f700
+thread 8912 eip 772a837c ntdll.dll esp 0b53fe78
+thread 45836 eip 772a890c ntdll.dll esp 0b6bfd80
+thread 46408 eip 76395fdc win32u.dll esp 0c2ffea8
+windows:
+  b30ca8 vis=0 class=NVOpenGLPbuffer title='__wglDummyWindowFodder'
+  1590c56 vis=0 class=NVOpenGLPbuffer title='NVOGLDC invisible'
+  150f7a vis=0 class=ListBox title=''
+  51060a vis=0 class=OleDdeWndClass title='DDE Server Window'
+  1080b28 vis=0 class=ATL:00D47F50 title=''
+  970e2e vis=0 class=ListBox title=''
+  b90ec8 vis=0 class=ATL:00D35868 title=''
+  250cd0 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  890b74 vis=0 class=window title=''
+  5f0ba8 vis=0 class=G3DWindow title=''
+  1580b40 vis=1 class=#32770 title='Error'
+  160fca vis=0 class=ListBox title=''
+  f80ffc vis=0 class=tooltips_class32 title=''
+  1040d4a vis=0 class=ListBox title=''
+  1970e2c vis=1 class=Afx:00400000:0:00000000:00000000:2C6A0F23 title='Roblox - [Untitled]'
+  fb0ca6 vis=0 class=IME title='Default IME'
+  260c3c vis=0 class=IME title='Default IME'
+  1b50ad4 vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  300e34 vis=0 class=IME title='Default IME'
+no crash within time; terminating
+Closed 2 Internet Explorer process(es)

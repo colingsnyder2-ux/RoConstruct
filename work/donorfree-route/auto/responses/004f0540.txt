@@ -1,0 +1,304 @@
+
+============================== 17:45:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <math.h>
+
+extern "C" int __fastcall fn_004ef2b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004edeb0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004eedb0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ee3b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ef7b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ee8b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004dc4e0(void* self, int unusedEdx, int a1);
+
+// INFERRED: PartInstance::getPartSizeXml, declared through the fn_ convention
+extern "C" const float* __fastcall fn_00598cd0(void* part, int unusedEdx);
+// INFERRED: G3D::ReferenceCountedPointer<Texture>::setPointer
+extern "C" void __fastcall fn_00598fa0(void* ptr, int unusedEdx, int tex);
+
+// INFERRED: constants at 0x826fd0 / 0x819bac
+extern double g_00826fd0;
+extern float g_00819bac;
+
+struct Local_004f0540;
+
+extern "C" void __fastcall fn_004f0540(Local_004f0540* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    void* part = *(void**)(p + 0xbc);
+    if (!part)
+        return;
+
+    const float* sz = fn_00598cd0(part, 0);
+    float v[3];
+    v[0] = sz[0];
+    v[1] = sz[1];
+    v[2] = sz[2];
+
+    char* mesh = *(char**)(p + 0xd4);
+    if (mesh) {
+        v[0] *= *(float*)(mesh + 0x134);
+        v[1] *= *(float*)(mesh + 0x138);
+        v[2] *= *(float*)(mesh + 0x13c);
+    }
+
+    if (!mesh) {
+        char* d8 = *(char**)(p + 0xd8);
+        int a2 = *(int*)(d8 + 0x140);
+        int a3 = (int)(d8 + 0x16c);
+        int r;
+        switch (*(int*)((char*)*(void**)(p + 0xbc) + 0x1dc)) {
+        case 0:
+            r = fn_004eedb0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 1:
+            r = fn_004edeb0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 2:
+            r = fn_004ef2b0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        default:
+            goto done;
+        }
+        fn_00598fa0(p + 0xcc, 0, r);
+    } else {
+        char* d8 = *(char**)(p + 0xd8);
+        int a2 = *(int*)(d8 + 0x140);
+        int a3 = (int)(d8 + 0x16c);
+        int r;
+        switch (*(unsigned*)(mesh + 0x130)) {
+        case 0:
+            r = fn_004ef7b0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 1:
+            r = fn_004ee8b0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 2:
+            r = fn_004eedb0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 3:
+            r = fn_004ef2b0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 4:
+            r = fn_004edeb0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        case 5:
+        case 6:
+            r = fn_004ee3b0((void*)&v[0], 0, (int)&v[0], a2, a3);
+            break;
+        default:
+            goto done;
+        }
+        fn_004dc4e0(p + 0xcc, 0, r);
+    }
+done:
+    float ax = fabsf(v[0]);
+    float ay = fabsf(v[1]);
+    float az = fabsf(v[2]);
+    float m = ax;
+    if (m <= ay) m = ay;
+    if (m <= az) m = az;
+    *(float*)(p + 0x1c) = (float)sqrt(g_00826fd0) * m * g_00819bac;
+}
+```
+
+============================== 17:45:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <math.h>
+
+extern "C" int __fastcall fn_004ef2b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004edeb0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004eedb0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ee3b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ef7b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ee8b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004dc4e0(void* self, int unusedEdx, int a1);
+
+// INFERRED: PartInstance::getPartSizeXml, declared through the fn_ convention
+extern "C" const float* __fastcall fn_00598cd0(void* part, int unusedEdx);
+// INFERRED: G3D::ReferenceCountedPointer<Texture>::setPointer
+extern "C" void __fastcall fn_00598fa0(void* ptr, int unusedEdx, int tex);
+
+// INFERRED: constants at 0x826fd0 / 0x819bac
+extern double g_00826fd0;
+extern float g_00819bac;
+
+struct Local_004f0540;
+
+extern "C" void __fastcall fn_004f0540(Local_004f0540* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    void* part = *(void**)(p + 0xbc);
+    if (!part)
+        return;
+
+    const float* sz = fn_00598cd0(part, 0);
+    float v[3];
+    v[0] = sz[0];
+    v[1] = sz[1];
+    v[2] = sz[2];
+
+    char* mesh = *(char**)(p + 0xd4);
+    if (mesh) {
+        v[0] = v[0] * *(float*)(mesh + 0x134);
+        v[1] = v[1] * *(float*)(mesh + 0x138);
+        v[2] = v[2] * *(float*)(mesh + 0x13c);
+    }
+
+    if (!mesh) {
+        char* d8 = *(char**)(p + 0xd8);
+        switch (*(int*)((char*)*(void**)(p + 0xbc) + 0x1dc)) {
+        case 0:
+            fn_00598fa0(p + 0xcc, 0, fn_004eedb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c)));
+            break;
+        case 1:
+            fn_00598fa0(p + 0xcc, 0, fn_004edeb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c)));
+            break;
+        case 2:
+            fn_00598fa0(p + 0xcc, 0, fn_004ef2b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c)));
+            break;
+        default:
+            break;
+        }
+    } else {
+        char* d8 = *(char**)(p + 0xd8);
+        int r;
+        switch (*(unsigned*)(mesh + 0x130)) {
+        case 0:
+            r = fn_004ee3b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 1:
+            r = fn_004ef7b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 2:
+            r = fn_004ee8b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 3:
+            r = fn_004eedb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 4:
+            r = fn_004ef2b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 5:
+            r = fn_004edeb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        default:
+            goto done;
+        }
+        fn_004dc4e0(p + 0xcc, 0, r);
+    }
+done:
+    double ax = fabs((double)v[0]);
+    double ay = fabs((double)v[1]);
+    double az = fabs((double)v[2]);
+    double m = ax;
+    if (!(m <= ay)) {
+    } else {
+        m = ay;
+    }
+    if (m <= az)
+        m = az;
+    *(float*)(p + 0x1c) = (float)(sqrt(g_00826fd0) * m * g_00819bac);
+}
+```
+
+============================== 17:46:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <math.h>
+
+extern "C" int __fastcall fn_004ef2b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004edeb0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004eedb0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ee3b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ef7b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ee8b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004dc4e0(void* self, int unusedEdx, int a1);
+
+// INFERRED: PartInstance::getPartSizeXml, declared through the fn_ convention
+extern "C" const float* __fastcall fn_00598cd0(void* part, int unusedEdx);
+// INFERRED: G3D::ReferenceCountedPointer<Texture>::setPointer
+extern "C" void __fastcall fn_00598fa0(void* ptr, int unusedEdx, int tex);
+
+// INFERRED: constants at 0x826fd0 / 0x819bac
+extern double g_00826fd0;
+extern float g_00819bac;
+
+struct Local_004f0540;
+
+// INFERRED: vendor code was built with /fp:fast (inline fsqrt)
+#pragma float_control(precise, off, push)
+extern "C" void __fastcall fn_004f0540(Local_004f0540* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    void* part = *(void**)(p + 0xbc);
+    if (!part)
+        return;
+
+    const float* sz = fn_00598cd0(part, 0);
+    float v[3];
+    v[0] = sz[0];
+    v[1] = sz[1];
+    v[2] = sz[2];
+
+    char* mesh = *(char**)(p + 0xd4);
+    if (mesh) {
+        v[0] = v[0] * *(float*)(mesh + 0x134);
+        v[1] = v[1] * *(float*)(mesh + 0x138);
+        v[2] = v[2] * *(float*)(mesh + 0x13c);
+    }
+
+    if (!mesh) {
+        char* d8 = *(char**)(p + 0xd8);
+        switch (*(int*)((char*)*(void**)(p + 0xbc) + 0x1dc)) {
+        case 0:
+            fn_00598fa0(p + 0xcc, 0, fn_004eedb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c)));
+            break;
+        case 1:
+            fn_00598fa0(p + 0xcc, 0, fn_004edeb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c)));
+            break;
+        case 2:
+            fn_00598fa0(p + 0xcc, 0, fn_004ef2b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c)));
+            break;
+        default:
+            break;
+        }
+    } else {
+        char* d8 = *(char**)(p + 0xd8);
+        int r;
+        switch (*(unsigned*)(mesh + 0x130)) {
+        case 0:
+            r = fn_004ee3b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 1:
+            r = fn_004ef7b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 2:
+            r = fn_004ee8b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 3:
+            r = fn_004eedb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 4:
+            r = fn_004ef2b0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        case 5:
+            r = fn_004edeb0(v, 0, (int)v, *(int*)(d8 + 0x140), (int)(d8 + 0x16c));
+            break;
+        default:
+            goto done;
+        }
+        fn_004dc4e0(p + 0xcc, 0, r);
+    }
+done:
+    float ax = fabsf(v[0]);
+    float ay = fabsf(v[1]);
+    float az = fabsf(v[2]);
+    float m = (ax > ay) ? ax : ay;
+    m = (m > az) ? m : az;
+    *(float*)(p + 0x1c) = (float)(sqrt(g_00826fd0) * m * g_00819bac);
+}
+#pragma float_control(pop)
+```

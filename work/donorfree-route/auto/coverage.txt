@@ -1,0 +1,6 @@
+registry functions 41197
+exact source 22349
+native-named (no exact) 201
+NO code anywhere 18647
+  library-named 631
+  unnamed func_ 14857

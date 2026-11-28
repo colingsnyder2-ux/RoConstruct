@@ -1,0 +1,114 @@
+
+============================== 17:37:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the headers were not available, so the signatures, argument order and local types below are reconstructed from the disassembly and not checked against the real header. The function is the PropDescriptor<FlagStand,BrickColor> constructor.
+
+extern "C" int* __fastcall fn_005fdd50(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" void* fn_005c3810();
+extern "C" void* __fastcall fn_0059a4b0(void* self, int unusedEdx, void* desc, const char* name, const char* category);
+
+extern "C" void* __fastcall fn_005fe930(void* self, int unusedEdx,
+    const char* name, const char* category,
+    int g0, int g1, int g2,
+    int s0, int s1, int s2,
+    int functionality)
+{
+    // INFERRED: temp holder that takes ownership of the accessor object
+    int* holder = fn_005fdd50((void*)g2, 0, g0, g1, g2, s0, s1, s2, functionality);
+    int* acc = (int*)*holder;
+    *holder = 0;
+
+    void* desc = fn_005c3810();
+    fn_0059a4b0(self, 0, desc, name, category);
+
+    if (acc)
+        operator delete(acc);
+
+    *(unsigned int*)self = 0x841b18; // vtable of PropDescriptor<FlagStand,BrickColor>
+    return self;
+}
+```
+
+============================== 17:38:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the headers were not available, so the signatures, argument order and local types below are reconstructed from the disassembly and not checked against the real header. This is the PropDescriptor<FlagStand,BrickColor> constructor. I have not compiled this draft or compared it against the original bytes.
+#include <new>
+
+extern "C" char g_00841b18[];   // INFERRED: vtable of PropDescriptor<FlagStand,BrickColor>
+
+// INFERRED: 12-byte member-function-pointer blob passed by value (getter / setter)
+struct Local_005fe930Mfp { int a, b, c; };
+
+// INFERRED: owner of the accessor object; deletes it on scope exit, which gives the EH state change
+struct Local_005fe930Own {
+    int* p;
+    explicit Local_005fe930Own(int* q) : p(q) {}
+    ~Local_005fe930Own() { if (p) operator delete(p); }
+};
+
+extern "C" int** __fastcall fn_005fdd50(void* self, int unusedEdx, int** out,
+    Local_005fe930Mfp getter, Local_005fe930Mfp setter, int functionality);
+extern "C" void* fn_005c3810(const char* a, const char* b);
+extern "C" void* __fastcall fn_0059a4b0(void* self, int unusedEdx, void* desc);
+
+extern "C" void* __fastcall fn_005fe930(void* self, int unusedEdx,
+    const char* name, const char* category,
+    int g0, int g1, int g2,
+    int s0, int s1, int s2,
+    int functionality)
+{
+    Local_005fe930Mfp getter = { g0, g1, g2 };
+    Local_005fe930Mfp setter = { s0, s1, s2 };
+    int* slot = 0;
+    int** r = fn_005fdd50(self, 0, &slot, getter, setter, functionality);
+    Local_005fe930Own acc(*r);
+    *r = 0;
+
+    fn_0059a4b0(self, 0, fn_005c3810(name, category));
+
+    *(void**)self = (void*)g_00841b18;
+    return self;
+}
+```
+
+============================== 17:39:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: headers were not used. Signatures, argument order and local types are reconstructed from the disassembly.
+// INFERRED: this is the PropDescriptor<FlagStand,BrickColor> constructor.
+// INFERRED: I have not compiled this draft or compared it with the original bytes.
+// INFERRED: the call to fn_005fdd50 uses 7 stack dwords as declared, but the disassembly shows 8 dwords pushed. How the 8th (likely `functionality`) is passed is unresolved.
+#include <new>
+
+extern "C" char g_00841b18[];   // INFERRED: vtable of PropDescriptor<FlagStand,BrickColor>
+
+extern "C" int __fastcall fn_005fdd50(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" void* fn_005c3810(const char* a, const char* b);
+extern "C" void* __fastcall fn_0059a4b0(void* self, int unusedEdx, void* desc);
+
+// INFERRED: owner of the accessor object; deletes it on scope exit, which gives the EH state change
+struct Local_005fe930Own {
+    int* p;
+    Local_005fe930Own(int* q) : p(q) {}
+    ~Local_005fe930Own() { if (p) ::operator delete(p); }
+};
+
+extern "C" void* __fastcall fn_005fe930(void* self, int unusedEdx,
+    const char* name, const char* category,
+    int g0, int g1, int g2,
+    int s0, int s1, int s2,
+    int functionality)
+{
+    int slot = 0;
+    int* r = (int*)(long)fn_005fdd50(self, 0, (int)(long)&slot, g0, g1, g2, s0, s1, s2);
+    Local_005fe930Own acc((int*)(long)*r);
+    *r = 0;
+
+    fn_0059a4b0(self, 0, fn_005c3810(name, category));
+
+    *(void**)self = (void*)g_00841b18;
+    return self;
+}
+```

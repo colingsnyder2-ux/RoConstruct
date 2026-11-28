@@ -1,0 +1,4 @@
+binding diff: no good baseline yet (python linkgate.py --promote after a passing featladder)
+retcheck mismatches 4, bindcheck PROVEN/ctor 29, callee 0, stubs 7058
+FAIL: zero-address names: 2 ['func_0055f940', 'func_0061fb20']
+linkgate: FAIL

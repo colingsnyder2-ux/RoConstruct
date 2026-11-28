@@ -1,0 +1,3 @@
+{'type': 'send', 'payload': {'armed': True}}
+{'type': 'send', 'payload': {'empty_image': True, 'source': '0x1029de0', 'sourceRoot': '0x0', 'sourceShade': '0x0', 'caller': '0x5eb1d0', 'stack': ['0x5eb1d0', '0x76f55c5e', '0x76f11819', '0x76f1127a', '0x76f116cc', '0x76f55c5e', '0x76f55c5e', '0x76f11819', '0x76f0f957', '0x76f0f902', '0x7497364b', '0x76f00fe2', '0x76f00837', '0x76efe4a1', '0x76f00fe2', '0x76f521a6']}}
+exit= 3221226525

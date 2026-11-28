@@ -1,0 +1,508 @@
+
+============================== 21:10:53 api:claude-sonnet-5-5
+
+============================== 21:10:53 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-sonnet-5-5
+
+============================== 21:10:54 api:claude-opus-5-5
+
+============================== 21:17:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so this is a minimal local reconstruction of the class layout.
+// The adjustor{16} thunk (sub ecx,0x10 ; jmp real vector-deleting-dtor) is emitted by the compiler
+// for the secondary-base vtable at offset 16 when the template is instantiated.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+// INFERRED: primary base occupying 16 bytes (vptr + 12 bytes of data)
+struct InstancePrimaryBase {
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+struct InstanceSecondaryBase {
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~Instance() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public B {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+class Team : public DescribedCreatable<Team, Instance, &sTeam> {
+public:
+    virtual ~Team() {}
+};
+
+// Force emission of the vtables and the vector deleting destructor thunks.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+============================== 21:17:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so this is a minimal local reconstruction of the class layout.
+// The adjustor{16} thunk (sub ecx,0x10 ; jmp real vector-deleting-dtor) is emitted by the compiler
+// for the secondary-base vtable at offset 16 when the template's vftable is emitted.
+
+#include <new>
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+// INFERRED: primary base occupying 16 bytes (vptr + 12 bytes of data)
+struct InstancePrimaryBase {
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+struct InstanceSecondaryBase {
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~Instance() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Team : public DescribedCreatable<Team, Instance, &sTeam> {
+public:
+    Team() {}
+    virtual ~Team() {}
+};
+
+// Force emission of the DescribedCreatable vftables (and the adjustor thunks) by
+// constructing and deleting an instance through both base pointers.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+typedef DescribedCreatable<Team, Instance, &sTeam> TeamBase;
+
+void* forceEmit(int n)
+{
+    TeamBase* p = new TeamBase;
+    InstanceSecondaryBase* s = p;
+    if (n)
+        delete s;
+    else
+        delete p;
+    return p;
+}
+
+} // namespace RBX
+```
+============================== 21:17:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so this is a minimal local reconstruction of the class layout.
+// The adjustor{16} thunk (sub ecx,0x10 ; jmp real vector-deleting-dtor) is emitted by the compiler
+// for the secondary-base vtable at offset 16 when the template's vftable is emitted.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+class Team;
+
+// INFERRED: primary base occupying 16 bytes (vptr + 12 bytes of data)
+struct InstancePrimaryBase {
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+struct InstanceSecondaryBase {
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~Instance() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftables, the vector deleting destructor
+// and its adjustor{16} thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+============================== 21:18:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so this is a minimal local reconstruction of the class layout.
+// The adjustor{16} thunk (sub ecx,0x10 ; jmp real vector-deleting-dtor) is emitted by the compiler
+// for the secondary-base vtable at offset 16 when the template's vftable is emitted.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+class Team;
+
+// INFERRED: primary base occupying 16 bytes (vptr + 12 bytes of data)
+struct InstancePrimaryBase {
+    virtual ~InstancePrimaryBase() {}
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16
+struct InstanceSecondaryBase {
+    virtual ~InstanceSecondaryBase() {}
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~Instance() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftables, the vector deleting destructor
+// and its adjustor{16} thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+============================== 21:18:29 api:claude-opus-5-5
+The previous draft already produced the 8-byte thunk identically (relocations masked), yet scored 0.0%. The likely cause is that the matcher attached the comparison to another function emitted in the same object; the unit was labelled "RBX::VTeam::?$FactoryProduct". This is a guess. To reduce that noise, this version declares the base classes' virtual destructors but does not define them. The object file should then emit only the template's own destructor, its deleting destructors and the `adjustor{16}` thunk.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so this is a minimal local reconstruction of the class layout.
+// The adjustor{16} thunk (sub ecx,0x10 ; jmp real vector-deleting-dtor) is emitted by the compiler
+// for the secondary-base vtable at offset 16 when the template's vftable is emitted.
+
+namespace RBX {
+
+extern const char* const sTeam;
+
+class Team;
+
+// INFERRED: primary base occupying 16 bytes (vptr + 12 bytes of data); dtor defined elsewhere
+struct InstancePrimaryBase {
+    virtual ~InstancePrimaryBase();
+    int pad[3];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 16; dtor defined elsewhere
+struct InstanceSecondaryBase {
+    virtual ~InstanceSecondaryBase();
+};
+
+class Instance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~Instance();
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public B {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftables, the vector deleting destructor
+// and its adjustor{16} thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+============================== 17:46:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of DescribedCreatable<Team,Instance,&sTeam>.
+// The class is modelled locally as a 16-byte primary base plus a second
+// polymorphic base at offset 16, mirroring the byte-exact twin at 00455f30.
+
+namespace RBX {
+namespace Local_00565f70 {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct TeamPrimaryBase {
+    virtual ~TeamPrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct TeamSecondaryBase {
+    virtual ~TeamSecondaryBase() {}
+};
+
+class DescribedCreatableTeam : public TeamPrimaryBase, public TeamSecondaryBase {
+public:
+    DescribedCreatableTeam();
+    virtual ~DescribedCreatableTeam();
+private:
+    int data;
+};
+
+DescribedCreatableTeam::DescribedCreatableTeam()
+    : data(0)
+{
+}
+
+DescribedCreatableTeam::~DescribedCreatableTeam()
+{
+}
+
+} // namespace Local_00565f70
+} // namespace RBX
+```
+
+============================== 17:47:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp vector deleting destructor) for the
+// secondary-base vtable slot of DescribedCreatable<Team,Instance,&sTeam>.
+// The template is modelled locally with a 16-byte primary base and a second
+// polymorphic base at offset 16, mirroring the byte-exact twin at 00455f30.
+// The template carries its real name so the thunk gets the original mangled name.
+
+namespace RBX {
+
+class Instance;
+class Team;
+
+extern const char* const sTeam;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00565f70_Primary {
+    virtual ~Local_00565f70_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00565f70_Secondary {
+    virtual ~Local_00565f70_Secondary() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public Local_00565f70_Primary, public Local_00565f70_Secondary {
+public:
+    DescribedCreatable() : data(0) {}
+    virtual ~DescribedCreatable() {}
+private:
+    int data;
+};
+
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 17:47:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header paths are guesses. The real DescribedCreatable template comes
+// from the reflection header, and Team is assumed to live in v8datamodel/Team.h.
+// The target is the compiler-generated adjustor{16} thunk (this -= 16; jmp the
+// vector deleting destructor), so no code is written here. Explicitly
+// instantiating the real template makes the compiler emit it.
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 18:10:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor')
+// for the secondary-base vtable slot. Following the same-shape twin, the class is
+// modelled with a 16-byte polymorphic primary base and a second polymorphic base
+// placed at offset 16. Instance and Team are only forward-declared so that no
+// real class is redefined.
+
+namespace RBX {
+
+class Instance;
+class Team;
+
+extern const char* const sTeam;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00565f70_Primary {
+    virtual ~Local_00565f70_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00565f70_Secondary {
+    virtual ~Local_00565f70_Secondary() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public Local_00565f70_Primary, public Local_00565f70_Secondary {
+public:
+    DescribedCreatable() : data(0) {}
+    virtual ~DescribedCreatable() {}
+private:
+    int data;
+};
+
+// Explicit instantiation emits the destructor and its adjustor{16} thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 18:10:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor')
+// for the secondary-base vtable slot. It is emitted by instantiating the real
+// DescribedCreatable template from the native headers.
+#include "boundfunc-call3/reflection/reflection.h"
+// INFERRED: Team.h location guessed; it supplies RBX::Team, Instance and sTeam.
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+// Explicit instantiation emits the destructor and its adjustor{16} thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 18:11:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor')
+// for the secondary-base vtable slot. It is emitted by instantiating the real
+// DescribedCreatable template from the native headers.
+// INFERRED: Team.h location guessed; it supplies RBX::Team, Instance, sTeam and
+// pulls in reflection.h itself (included only once to avoid redefinition errors).
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+// Explicit instantiation emits the destructor and its adjustor{16} thunk.
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 18:22:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp DescribedCreatable<...>::`vector deleting destructor')
+// for the secondary-base vtable slot. DescribedCreatable is modelled locally with a
+// 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+class Instance;
+class Team;
+extern const char* const sTeam;
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_00565f70_Primary {
+    virtual ~Local_00565f70_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_00565f70_Secondary {
+    virtual ~Local_00565f70_Secondary() {}
+};
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Local_00565f70_Primary, public Local_00565f70_Secondary {
+public:
+    DescribedCreatable() : data(0) {}
+    virtual ~DescribedCreatable() {}
+private:
+    int data;
+};
+
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 18:22:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Team.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor').
+// Explicitly instantiating the real template from the header makes the compiler emit it.
+
+namespace RBX {
+
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```
+
+============================== 18:22:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Team.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp DescribedCreatable<Team,Instance,&sTeam>::`vector deleting destructor').
+// Explicitly instantiating the real template from the header makes the compiler emit it.
+// The duplicate reflection.h include is dropped: Team.h already pulls it in.
+
+namespace RBX {
+
+template class DescribedCreatable<Team, Instance, &sTeam>;
+
+} // namespace RBX
+```

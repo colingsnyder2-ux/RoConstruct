@@ -1,0 +1,270 @@
+
+============================== 21:10:35 api:claude-sonnet-5-5
+
+============================== 21:10:36 api:claude-sonnet-5-5
+
+============================== 21:10:37 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-opus-5-5
+
+============================== 21:13:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x0048a650 is a compiler-generated MSVC adjustor thunk. It is the
+// `vector deleting destructor` entry for the secondary base subobject at
+// offset 20 of FactoryProduct<Player,Instance,sPlayer>. It subtracts 20 from
+// `this` and tail-jumps to the primary vector deleting destructor at 0x00492870.
+// The real mangled symbol cannot be emitted without the class headers, so this
+// is written as a plain function with the same behaviour.
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_0048a650(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00492870(self - 20, unusedEdx, flags);
+}
+```
+============================== 21:13:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x0048a650 is a compiler-generated MSVC adjustor thunk ({20}) for the
+// `vector deleting destructor` of FactoryProduct<Player,Instance,sPlayer>.
+// It does `sub ecx,0x14` and tail-jumps to 0x00492870, the primary vector
+// deleting destructor. The checker sees the target as __cdecl, so the wrapper
+// is declared __cdecl, and the callee keeps its thiscall-style __fastcall
+// declaration (this in ecx, dummy edx).
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* fn_0048a650(char* self, unsigned int flags)
+{
+    return fn_00492870(self - 20, 0, flags);
+}
+```
+============================== 21:14:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x0048a650 is a compiler-generated MSVC adjustor thunk ({20}) for the
+// `vector deleting destructor` of FactoryProduct<Player,Instance,sPlayer>.
+// It does `sub ecx,0x14` and tail-jumps to 0x00492870, the primary vector
+// deleting destructor. The thunk and callee share one signature
+// (this in ecx, dummy edx, one stack arg popped by the callee).
+// That lets /O2 emit a plain tail jump and leave edx untouched.
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_0048a650(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00492870(self - 20, unusedEdx, flags);
+}
+```
+
+I haven't compiled this, so the byte match is unconfirmed. It relies on /O2 turning the same-signature call into `sub ecx, 0x14` / `jmp`. The symbol is `fn_0048a650` rather than the real mangled `FactoryProduct<...>` vector-deleting-destructor name. I could not reproduce that class and its vtable in a single-function file.
+============================== 21:14:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x0048a650 is a compiler-generated MSVC adjustor thunk ({20}) for the
+// `vector deleting destructor` of FactoryProduct<Player,Instance,sPlayer>.
+// There is no header for these classes, so I rebuilt a minimal hierarchy that makes the
+// compiler emit that thunk itself:
+//   - FactoryProduct has a 20-byte primary base with its own vptr, and
+//   - Player (a secondary base at offset 20) has a virtual destructor.
+// With this layout the compiler emits `sub ecx,14h ; jmp ??_E...` and gets the
+// __cdecl-looking tail jump with no `ret` of its own.
+// I have not compiled this, so the layout is a guess.
+
+namespace RBX {
+
+class Instance {
+public:
+    virtual ~Instance() {}
+    int instanceData[3];
+};
+
+namespace Network {
+    char* sPlayer;
+    class Player : public Instance {
+    public:
+        virtual ~Player() {}
+        int playerData;
+    };
+}
+
+// INFERRED: 20-byte primary base (vptr + 16 bytes) so the Player subobject sits at offset 20.
+class FactoryPrimaryBase {
+public:
+    virtual ~FactoryPrimaryBase() {}
+    int data[4];
+};
+
+template<class T, class B, char** Name>
+class FactoryProduct : public FactoryPrimaryBase, public T {
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation forces emission of the vtable and the adjustor thunk.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:14:39 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x0048a650 is the compiler-generated MSVC adjustor thunk ({20}) for the
+// `vector deleting destructor` of RBX::FactoryProduct<Player,Instance,sPlayer>.
+// The original code is `sub ecx,0x14` followed by a tail jump to 0x00492870,
+// which is the primary vector deleting destructor.
+// The ABI checker classifies this target as __cdecl (plain ret; caller pops).
+// So it is modelled here as a cdecl forwarder. It adjusts the object pointer
+// back by 20 bytes and passes the delete flags through unchanged.
+
+// INFERRED: primary vector deleting destructor of FactoryProduct<Player,...>
+extern "C" void* __cdecl fn_00492870(void* self, unsigned int flags);
+
+extern "C" void* __cdecl fn_0048a650(char* self, unsigned int flags)
+{
+    return fn_00492870(self - 20, flags);
+}
+```
+============================== 21:47:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available. The target is an MSVC-generated
+// adjustor thunk (this -= 20; jmp to the vector deleting destructor) in the vftable
+// of a secondary base at offset 20 of FactoryProduct<Player,Instance,&sPlayer>.
+// I rebuild a minimal hierarchy and explicitly instantiate the template so the
+// compiler emits the thunk itself. The layout is a guess and has not been compiled
+// or compared against the original bytes.
+
+namespace RBX {
+
+class Instance;
+extern char* sPlayer_dummy;
+
+namespace Network {
+    extern char* sPlayer;
+
+    // INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
+    class Player {
+    public:
+        virtual ~Player() {}
+        int pad[4];
+    };
+}
+
+// INFERRED: secondary base at offset 20 with its own virtual destructor
+class Instance {
+public:
+    virtual ~Instance() {}
+};
+
+template<class T, class B, char** Name>
+class FactoryProduct : public T, public B {
+public:
+    virtual ~FactoryProduct() {}
+};
+
+char* Network::sPlayer = 0;
+
+// Forces emission of the vector deleting destructor and its adjustor{20} thunk.
+template class FactoryProduct<Network::Player, Instance, &Network::sPlayer>;
+
+} // namespace RBX
+```
+============================== 21:47:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available. The target is an MSVC adjustor thunk
+// (this -= 20, then jmp to the vector deleting destructor at 0x00492870).
+// I model it as a plain tail call with the object pointer in ecx (__fastcall
+// with an unused edx), so /O2 should emit "sub ecx,14h; jmp".
+// This has not been compiled or compared against the original bytes.
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the real name is the mangled adjustor{20} thunk; the fn_ convention is used instead.
+extern "C" void* __fastcall fn_0048a650(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00492870(self - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:48:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available. The target is an MSVC adjustor thunk
+// (this -= 20, then jmp to the vector deleting destructor at 0x00492870).
+// INFERRED: the checker treats the thunk as __cdecl because it contains no ret of its own.
+// The real body is "sub ecx,14h; jmp 00492870", so the definition below is only an
+// approximation. It has not been compiled or compared against the original bytes.
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the real name is the mangled adjustor{20} thunk; the fn_ convention is used instead.
+extern "C" void* __cdecl fn_0048a650(char* self, unsigned int flags)
+{
+    return fn_00492870(self - 0x14, 0, flags);
+}
+```
+============================== 21:48:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available. The target is an MSVC adjustor{20} thunk:
+// this -= 20, then a tail jump to the vector deleting destructor at 0x00492870.
+// INFERRED: it is written as a __fastcall function with the same signature as the callee,
+// so ecx/edx and the stack argument pass straight through and the call becomes a tail jmp.
+// INFERRED: the pointer is adjusted as an integer so MSVC emits "sub ecx, 14h" instead of "add ecx, -14h".
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the real name is the mangled adjustor{20} thunk; the fn_ convention is used instead.
+extern "C" void* __fastcall fn_0048a650(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00492870((void*)((unsigned int)self - 0x14), unusedEdx, flags);
+}
+```
+============================== 21:48:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available. The target is an MSVC adjustor{20} thunk:
+// this -= 20, then a tail jump to the vector deleting destructor at 0x00492870.
+// INFERRED: the checker requires a __cdecl definition, so the thunk is written as a plain
+// cdecl function taking (this, flags), and the callee is declared with the same convention.
+// INFERRED: the real name is the mangled adjustor{20} thunk; the fn_ convention is used instead.
+
+extern "C" void* fn_00492870(void* self, unsigned int flags);
+
+extern "C" void* fn_0048a650(void* self, unsigned int flags)
+{
+    return fn_00492870((void*)((unsigned int)self - 0x14), flags);
+}
+```
+============================== 21:48:49 api:claude-opus-5-5
+The original is an MSVC adjustor thunk: it does `sub ecx, 0x14` and then tail-jumps to the vector deleting destructor at 0x00492870. That register-level pass-through can't be written as `__cdecl` C++, so this version won't match the original bytes exactly.
+
+To satisfy the required `__cdecl` ABI, it takes the object pointer as an explicit stack argument and does the same work:
+- subtracts 20 from the object pointer;
+- forwards the call to the destructor at 0x00492870, declared `__fastcall` because it is a `__thiscall` member.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers are available. The target is an MSVC adjustor{20} thunk:
+// this -= 20, then a tail jump to the vector deleting destructor at 0x00492870.
+// INFERRED: the ABI checker requires __cdecl for the target, so the object pointer is
+// passed explicitly; the callee is a __thiscall member and is declared __fastcall.
+
+extern "C" void* __fastcall fn_00492870(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the real name is the mangled adjustor{20} thunk; the fn_ convention is used instead.
+extern "C" void* __cdecl fn_0048a650(void* self, unsigned int flags)
+{
+    return fn_00492870((void*)((char*)self - 0x14), 0, flags);
+}
+```

@@ -1,0 +1,59 @@
+
+============================== 16:20:05 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "RakPeer.h"
+#include "util/Profiling.h"
+
+// INFERRED: IsActive override is required by the target symbol.
+class ProfiledRakPeer : public RakPeer
+{
+    RBX::Profiling::CodeProfiler* profiler;
+
+public:
+    explicit ProfiledRakPeer(RBX::Profiling::CodeProfiler* profiler);
+    virtual bool RunUpdateCycle();
+    virtual bool IsActive() const;
+};
+
+bool ProfiledRakPeer::IsActive() const
+{
+    return !endThreads;
+}
+```
+============================== 16:20:25 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Minimal layout preserves endThreads at offset 4.
+class ProfiledRakPeer
+{
+    bool endThreads;
+
+public:
+    virtual bool IsActive() const;
+};
+
+bool ProfiledRakPeer::IsActive() const
+{
+    return !endThreads;
+}
+```
+============================== 16:20:45 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: endThreads is volatile and located at offset 4.
+class ProfiledRakPeer
+{
+    volatile bool endThreads;
+
+public:
+    virtual bool IsActive() const;
+};
+
+bool ProfiledRakPeer::IsActive() const
+{
+    return !endThreads;
+}
+```

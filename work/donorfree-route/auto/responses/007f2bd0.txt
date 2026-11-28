@@ -1,0 +1,25 @@
+
+============================== 16:49:38 api:claude-sonnet-5-5
+This is a static initializer that calls `RBX::Name::declare("Name", 3000)` and stores the result in a global at 0x973ec4. The callee is named by its mangled name `?declare@Name@RBX@@SAABV12@PBDH@Z`, which demangles to `static const RBX::Name& RBX::Name::declare(const char*, int)`. No class header was provided, so I declare `RBX::Name` locally.
+
+The target itself is unnamed, so it takes the fixed `fn_007f2bd0` name with C linkage. The global is an `extern` pointer-sized variable at 0x973ec4, which I expose as `g_00973ec4`. The disassembly stores `eax` directly into it.
+
+Because I declare `Name` locally, the mangled name matches only if the class is declared as `RBX::Name` with a static `declare(const char*, int)`. The return type is a const reference, so the global is a `const Name*`, and taking the address of the returned reference stores the same pointer.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: global holding the declared Name's address at 0x00973ec4
+extern const RBX::Name* g_00973ec4;
+
+extern "C" void fn_007f2bd0()
+{
+    g_00973ec4 = &RBX::Name::declare("Name", 3000);
+}
+```

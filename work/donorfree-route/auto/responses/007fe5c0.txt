@@ -1,0 +1,83 @@
+
+============================== 16:56:02 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GameSettings.h"
+
+namespace RBX
+{
+	// INFERRED: MSVC generates the target dynamic atexit destructor for this object.
+	static Reflection::BoundProp<bool, 1> prop_SoundEnabled(
+		"SoundEnabled", "Sound", &GameSettings::soundEnabled,
+		Reflection::PropertyDescriptor::STANDARD);
+}
+```
+============================== 16:56:51 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GameSettings.h"
+
+namespace RBX
+{
+	// INFERRED: MSVC generates the target dynamic atexit destructor for this object.
+	static Reflection::BoundProp<bool, 1> prop_SoundEnabled(
+		"SoundEnabled", "Sound", &GameSettings::soundEnabled,
+		Reflection::PropertyDescriptor::STANDARD);
+}
+```
+============================== 16:57:32 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GameSettings.h"
+
+namespace RBX
+{
+	// INFERRED: Generates the target dynamic atexit destructor.
+	static Reflection::BoundProp<bool, 1> prop_SoundEnabled(
+		"SoundEnabled", "Sound", &GameSettings::soundEnabled,
+		Reflection::PropertyDescriptor::STANDARD);
+}
+```
+============================== 16:58:18 api:claude-sonnet-5-5
+The disassembly is a dynamic atexit destructor for a file-static `prop_SoundEnabled` (a `Reflection::PropDescriptor`-style object). It does two things:
+
+- **Delete a pointer.** It loads a pointer from 0x977730 and, if it is non-null, calls `operator delete` (`??3@YAXPAX@Z`) on it.
+- **Reset a vtable.** It stores 0x80b730 into 0x977718, which looks like the base class vtable being restored during destruction.
+
+The member layout is inferred from those two addresses: the object starts at 0x977718, and the pointer being deleted sits 0x18 bytes in. The vtable store therefore targets the object's first member.
+
+No class header was provided, so I modeled this with a small file-local struct holding a vtable pointer and a pointer at offset 0x18. The destructor is a file-local type's `~` whose body deletes the pointer, with the vtable store emitted by the compiler.
+
+To keep the output simple and match the bytes, I wrote the function directly with extern globals instead. The exact address-based globals are guesses. I used `extern "C"` with the `fn_<address>` name, since a mangled `__F` name cannot be written in source.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: global layout; object at 0x977718 with vtable at +0 and a heap pointer at +0x18
+extern void* g_00977730;
+extern void* g_00977718;
+extern "C" void fn_007fe5c0(void)
+{
+    if (g_00977730)
+        operator delete(g_00977730);
+    g_00977718 = (void*)0x80b730; // INFERRED: base vtable pointer reset
+}
+```
+============================== 16:58:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: prop_SoundEnabled is a file-local static whose destructor resets the vtable
+// and frees a heap pointer at +0x18. The real class is unknown, so declare the globals
+// as externs and the base vtable as an unknown global.
+extern "C" void* g_00977730;
+extern "C" void* g_00977718;
+extern "C" char g_0080b730[]; // INFERRED: vtable of the base class, address taken only
+
+extern "C" void fn_007fe5c0(void)
+{
+    if (g_00977730)
+        operator delete(g_00977730);
+    g_00977718 = (void*)g_0080b730; // INFERRED: base vtable pointer reset
+}
+```
