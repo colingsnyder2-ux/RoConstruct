@@ -35,9 +35,9 @@ namespace RBX
 
 	PartDragTool::PartDragTool(PartInstance* part, const G3D::Vector3& point, Workspace* workspace, boost::shared_ptr<Instance> decal)
 		: Named<MouseCommand, sPartDragTool>(workspace),
-		  dragDecal(decal),
-		  dragging(false),
-		  hitWorld(point)
+		dragDecal(decal),
+		dragging(false),
+		hitWorld(point)
 	{
 		runDragger.reset(new RunDragger);
 		std::vector<PVInstance*> items;
@@ -94,10 +94,10 @@ namespace RBX
 			{
 				switch (uiEvent.key)
 				{
-				case SDLK_r:
+					case SDLK_r:
 					runDragger->rotatePart(megaDragger->getMousePart().lock().get());
 					break;
-				case SDLK_t:
+					case SDLK_t:
 					runDragger->tiltPart(megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
 					break;
 				}

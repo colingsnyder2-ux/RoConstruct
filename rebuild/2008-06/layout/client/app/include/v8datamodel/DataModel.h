@@ -1,3 +1,19 @@
+// =============================================================================
+// DataModel.h
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/include/v8datamodel/DataModel.h
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #pragma once
 #include "v8tree/Service.h"
 #include "v8tree/VerbContainer.h"
@@ -8,7 +24,8 @@
 #include <string>
 #include <vector>
 
-namespace RBX {
+namespace RBX
+{
 class DataModel;
 class LocalBackpack;
 class Workspace;
@@ -54,6 +71,9 @@ public:
     bool renderEnabled;
     boost::shared_ptr<boost::recursive_mutex> mutex;
 
+    DataModel();   // 0057b9f0 (DataModelCtor2008.cpp)
+    virtual void onChildAdded(Instance*);   // 00575750 (DataModelEvents2008.cpp)
+    virtual void onEvent(const RunService*, RunTransition);   // 00575840 (Listener<RunService, RunTransition> override)
     // INFERRED: 0057ad70 donor destructor and DataModel RTTI/vtable evidence.
     virtual ~DataModel();
     virtual void setDirty(bool value) { dirty = value; }
@@ -82,6 +102,9 @@ private:
     // INFERRED: 00575890 analog and authentic private processAccelerators declaration.
     GuiResponse processAccelerators(const GuiEvent& event);
 protected:
+    // INFERRED: 0057b040/0057b070 vtable overrides (slots 5-6)
+    virtual void onDescendentAdded(Instance* instance);
+    virtual void onDescendentRemoving(const boost::shared_ptr<Instance>& instance);
     // INFERRED: 0057b630 target vtable slot and authentic onChildChanged signature.
     virtual void onChildChanged(Instance* instance, const PropertyChanged& event);
 };

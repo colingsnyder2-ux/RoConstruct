@@ -41,7 +41,7 @@ namespace RBX
 	}
 
 	MultiJoint::MultiJoint(Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0,
-	                       const G3D::CoordinateFrame& jointCoord1, int numBreaking)
+		const G3D::CoordinateFrame& jointCoord1, int numBreaking)
 		: Joint(p0, p1, jointCoord0, jointCoord1)
 	{
 		init(numBreaking);

@@ -18,12 +18,12 @@
 
 namespace RBX
 {
-float HitTest::distanceToHandleRadius(const G3D::Vector3& a, const G3D::Vector3& b) {
-	float distance = (a - b).magnitude();
-	float result = 0.5f;
-	if (distance > 28.66242027282715f) result = distance * 0.017444444820284843f;
-	return result;
-}
+	float HitTest::distanceToHandleRadius(const G3D::Vector3& a, const G3D::Vector3& b) {
+		float distance = (a - b).magnitude();
+		float result = 0.5f;
+		if (distance > 28.66242027282715f) result = distance * 0.017444444820284843f;
+		return result;
+	}
 }
 
 #include "AppDraw/HitTest.h"
@@ -64,13 +64,13 @@ namespace RBX
 		switch (part.type)
 		{
 			case Part::BALL_PART:
-				return hitTestBall(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
+			return hitTestBall(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
 
 			case Part::BLOCK_PART:
-				return hitTestBox(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
+			return hitTestBox(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
 
 			case Part::CYLINDER_PART:
-				return hitTestCylinder(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
+			return hitTestCylinder(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
 		}
 
 		return false;

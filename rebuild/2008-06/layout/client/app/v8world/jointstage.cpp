@@ -1,10 +1,10 @@
 // =============================================================================
-// JointStage.cpp
+// jointstage.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/JointStage.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/jointstage.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. Where this file
 // is a compiled unit, its object is checked identical to the live recovery source
@@ -111,6 +111,12 @@ namespace RBX
 		e->removeFromStage(this);
 	}
 
+	void RunningAverageState::update(const G3D::CoordinateFrame& cofm, float radius)
+	{
+		this->position = this->position * 0.75f + cofm.translation * 0.25f;
+		this->angles = this->angles * 0.75f + Quaternion(cofm.rotation) * (radius * 0.25f);
+	}
+
 	bool RunningAverageState::withinTolerance(const G3D::CoordinateFrame& cofm, float radius, float tolerance)
 	{
 		G3D::Vector3 deltaPos = Math::vector3Abs(this->position - cofm.translation);
@@ -126,11 +132,18 @@ namespace RBX
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Joint *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> > >;
-template class std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1>;
-template class std::_Tree<std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1> >;
-template class std::_Tree<std::_Tset_traits<RBX::Joint *,std::less<RBX::Joint *>,std::allocator<RBX::Joint *>,0> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Primitive * const,
+    RBX::Joint *> > >;
+template class std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,
+    std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1>;
+template class std::_Tree<std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,
+    std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1> >;
+template class std::_Tree<std::_Tset_traits<RBX::Joint *,std::less<RBX::Joint *>,std::allocator<RBX::Joint *>,
+    0> >;
 template class std::allocator<RBX::Joint *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Joint *,std::less<RBX::Joint *>,std::allocator<RBX::Joint *>,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,
+    std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,
+    1> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Joint *,std::less<RBX::Joint *>,
+    std::allocator<RBX::Joint *>,0> >::_Node *>;
 template class std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >;

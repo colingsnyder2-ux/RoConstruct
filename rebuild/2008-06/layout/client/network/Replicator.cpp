@@ -1,3 +1,19 @@
+// =============================================================================
+// Replicator.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/network/Replicator.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #undef _RELEASEASSERT // 004b7f20 builds its ConstProperty without RBXASSERT(isMemberOf): 00570c40 has one caller in the exe
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
@@ -35,7 +51,10 @@ namespace RBX
 
 				if (!instance)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: Can't create default object of type %s", className.c_str());
+					StandardOut::singleton()->print(
+						MESSAGE_ERROR,
+						"Replication: Can't create default object of type %s",
+						className.c_str());
 				}
 
 				defaultObjects[&className] = instance;
@@ -113,13 +132,21 @@ namespace RBX
 					{
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit", property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
+							StandardOut::singleton()->print(
+								MESSAGE_INFO,
+								"   write %s %s, 1 bit",
+								property.getDescriptor().type.name.c_str(),
+								property.getDescriptor().name.c_str());
 					}
 					else if (defaultInstance && property.getDescriptor().equalValues(instance, defaultInstance))
 					{
 						stream << true;
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit (default)", property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
+							StandardOut::singleton()->print(
+								MESSAGE_INFO,
+								"   write %s %s, 1 bit (default)",
+								property.getDescriptor().type.name.c_str(),
+								property.getDescriptor().name.c_str());
 					}
 					else
 					{
@@ -127,7 +154,12 @@ namespace RBX
 						stream << false;
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, %d bits", property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str(), stream.GetNumberOfBitsUsed() - bits);
+							StandardOut::singleton()->print(
+								MESSAGE_INFO,
+								"   write %s %s, %d bits",
+								property.getDescriptor().type.name.c_str(),
+								property.getDescriptor().name.c_str(),
+								stream.GetNumberOfBitsUsed() - bits);
 					}
 				}
 			}
@@ -154,12 +186,85 @@ namespace RBX
 				instanceSize->formatMem(instanceCount != 0 ? instanceBits / (instanceCount * 8) : 0);
 			}
 		}
+
+		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
+			: replicator(replicator),
+			  statistics(statistics),
+			  instanceCount(0),
+			  instanceBits(0)
+		{
+			ping = createChildItem("Ping");
+			Item* bitsSent = createBoundChildItem(*replicator->profileBitsSent);
+			bitsSent->createBoundChildItem<bool>("Bandwidth Exceeded", statistics->bandwidthExceeded);
+
+			packetLoss = createChildItem("Packet Loss");
+			createBoundChildItem(*replicator->profileBitsReceived);
+			createBoundChildItem(*replicator->profileUnsplitMessagesSent);
+			createBoundChildItem(*replicator->profileSplitMessagesSent);
+
+			Item* rep = createBoundChildItem(*replicator->profileReplication);
+			rep->createBoundChildItem(*replicator->profileDataListening);
+			rep->createBoundChildItem(*replicator->profileDataOut);
+			Item* physicsOut = rep->createBoundChildItem(*replicator->profilePhysicsOut);
+			physicsOut->createBoundChildItem(*replicator->profileStep);
+			physicsOut->createBoundChildItem(*replicator->profileWrite);
+			rep->createBoundChildItem(*replicator->profileDataIn);
+			rep->createBoundChildItem(*replicator->profilePhysicsIn);
+
+			instanceSize = rep->createChildItem("Instance size (In)");
+			waitingRefs = rep->createChildItem("Waiting Refs");
+		}
 	}
 
 	template boost::shared_ptr<Network::Replicator::ReplicatorStatsItem>
 	Creatable<Instance>::create<Network::Replicator::ReplicatorStatsItem, boost::shared_ptr<Network::Replicator>,
 								RakNetStatistics*>(boost::shared_ptr<Network::Replicator>, RakNetStatistics*); // 004b7e50
 }
+
+#ifdef REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
+#include "Network/ReplicatorMarker.h"
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Replicator::createStatsItems(Stats::StatsService* stats)
+		{
+			if (statsItem)
+			{
+				statsItem->setParent(NULL);
+				statsItem.reset();
+			}
+
+			if (stats)
+			{
+				boost::shared_ptr<Stats::Item> network = shared_from_polymorphic_downcast<Stats::Item>(stats->findFirstChildByName("Network"));
+
+				if (network)
+				{
+					statsItem = Creatable<Instance>::create<ReplicatorStatsItem>(shared_from(this), peer->GetStatistics(remotePlayerId));
+					statsItem->setName(getName());
+					statsItem->setParent2(network);
+				}
+			}
+		}
+
+		void Replicator::readMarker(RakNet::BitStream& inBitstream)
+		{
+			long markerId;
+			inBitstream >> markerId;
+
+			if (NetworkSettings::singleton().printInstances)
+			{
+				StandardOut::singleton()->print(MESSAGE_INFO, "Received marker %d from %s", (int)markerId, remotePlayerId.ToString());
+			}
+
+			Marker::event_Returned.fire(incomingMarkers.front().get());
+			incomingMarkers.pop();
+		}
+	}
+}
+#endif
 
 template class boost::shared_ptr<RBX::Network::Replicator::ReplicatorStatsItem>;
 template class boost::shared_ptr<RBX::Network::Replicator>;
@@ -172,6 +277,7 @@ template class boost::shared_ptr<RBX::Network::Replicator>;
 #include "util/scopedassign.h"
 #include "v8datamodel/Camera.h" // wantReplicate 004aaf90
 #include <stdexcept>
+#include <boost/bind.hpp> // disconnectReplicationData 004afd00 (visitChildren instance 004ae690)
 
 namespace RBX
 {
@@ -217,7 +323,11 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: Sending marker %d to %s", id, replicator.remotePlayerId.ToString(true));
+				StandardOut::singleton()->print(
+					MESSAGE_INFO,
+					"Replication: Sending marker %d to %s",
+					id,
+					replicator.remotePlayerId.ToString(true));
 			}
 
 			replicator.onSentMarker(id);
@@ -254,7 +364,11 @@ namespace RBX
 				writeItemType(bitStream, ItemTypeChangeProperty);
 
 				replicator.serializeId(bitStream, instance.get());
+#ifdef REPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
+				replicator.propNames.send(bitStream, &desc);
+#else
 				replicator.propNames.send(bitStream, desc);
+#endif
 
 				if (NetworkSettings::singleton().printProperties)
 				{
@@ -284,11 +398,68 @@ namespace RBX
 			replicator.pendingDeleteInstances.insert(instance.get());
 		}
 
+		// INFERRED: models the 2008 getGuid() that registers the guid before returning it (0049bba0 then the inline
+		static inline const Guid& registeredGuidOf(const Instance* instance)
+		{
+			const_cast<Instance*>(instance)->registerGuid();
+			return instance->getGuid();
+		}
+
+		void Replicator::DeleteInstanceItem::write(RakNet::BitStream& bitStream)
+		{
+			if (replicator.pendingDeleteInstances.erase(instance.get()))
+			{
+				if (!instance)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: ~NULL >> %s", replicator.remotePlayerId.ToString(true));
+					return;
+				}
+
+				try
+				{
+					writeItemType(bitStream, ItemTypeDelete);
+					replicator.serializeId(bitStream, instance.get());
+
+					if (NetworkSettings::singleton().printInstances)
+					{
+						// INFERRED: registerGuid (0049bba0) runs right before readableString, as in ChangePropertyItem::write.
+						StandardOut::singleton()->print(MESSAGE_INFO, "Replication: ~%s:%s >> %s",
+							instance->getClassName().c_str(),
+							registeredGuidOf(instance.get()).readableString(4).c_str(),
+							replicator.remotePlayerId.ToString(true));
+					}
+				}
+				catch (std::runtime_error& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: ~%s >> %s, %s",
+						instance->getClassName().c_str(),
+						replicator.remotePlayerId.ToString(true),
+						e.what());
+				}
+			}
+		}
+
 		// INFERRED: donor Replicator.cpp inline helper (no standalone body in the client: onParentChanged 004b01e0
 		inline bool Replicator::removeFromPendingNewInstances(const Instance* instance)
 		{
 			bool removed = pendingNewInstances.erase(instance) != 0;
 			return removed;
+		}
+
+		bool Replicator::disconnectReplicationData(boost::shared_ptr<Instance> instance)
+		{
+			if (!instance)
+				return false;
+
+			std::map<const Instance*, ReplicationData>::iterator iter = containerConnections.find(instance.get());
+			if (iter == containerConnections.end())
+				return false;
+
+			instance->visitChildren(boost::bind(&Replicator::disconnectReplicationData, this, _1));
+
+			closeReplicationItem(*iter);   // inlined 004ab850 (one checked dereference after the visit)
+			containerConnections.erase(iter);
+			return true;
 		}
 
 		void Replicator::onParentChanged(boost::shared_ptr<Instance> instance)
@@ -325,7 +496,11 @@ namespace RBX
 						if (property.getInstance())
 							property.setValue<bool>(value);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit", descriptor.type.name.c_str(), descriptor.name.c_str());
+							StandardOut::singleton()->print(
+								MESSAGE_INFO,
+								"   read %s %s, 1 bit",
+								descriptor.type.name.c_str(),
+								descriptor.name.c_str());
 					}
 					else
 					{
@@ -334,14 +509,23 @@ namespace RBX
 						if (equalValues)
 						{
 							if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-								StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit (default)", descriptor.type.name.c_str(), descriptor.name.c_str());
+								StandardOut::singleton()->print(
+									MESSAGE_INFO,
+									"   read %s %s, 1 bit (default)",
+									descriptor.type.name.c_str(),
+									descriptor.name.c_str());
 						}
 						else
 						{
 							int bits = stream.GetReadOffset();
 							deserializeValue(stream, property);
 							if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-								StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, %d bits", descriptor.type.name.c_str(), descriptor.name.c_str(), stream.GetReadOffset() - bits + 1);
+								StandardOut::singleton()->print(
+									MESSAGE_INFO,
+									"   read %s %s, %d bits",
+									descriptor.type.name.c_str(),
+									descriptor.name.c_str(),
+									stream.GetReadOffset() - bits + 1);
 						}
 					}
 				}
@@ -509,6 +693,22 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
+#ifdef REPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
+		template<class Descriptor>
+		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
+		{
+			int index = dictionary.find(descriptor)->second;
+			bitStream.WriteBits((const unsigned char*)&index, bits, true);
+		}
+#else
+		template<class Descriptor>
+		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor& descriptor)
+		{
+			int index = dictionary.find(&descriptor)->second;
+			bitStream.WriteBits((const unsigned char*)&index, bits, true);
+		}
+#endif
+
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)
 		{
 			item.second.connection0.disconnect();
@@ -520,6 +720,18 @@ namespace RBX
 }
 
 template class std::map<const RBX::Instance*, RBX::Network::Replicator::ReplicationData>;
+
+#include "AppUnit4AC/PeerHeartbeat.h"
+
+void checkDisconnect(RBX::Instance* instance)
+{
+	RBX::Network::Replicator* repl = dynamic_cast<RBX::Network::Replicator*>(instance);
+
+	if (repl && repl->disconnected)
+	{
+		repl->setParent(NULL);
+	}
+}
 
 namespace RBX { namespace Network {
 bool Replicator::canSendItems() { return receivedGlobals; }

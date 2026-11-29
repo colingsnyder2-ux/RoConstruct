@@ -14,22 +14,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <cstddef>
-
-namespace RBX
-{
-namespace RenderBase
-{
-// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
-int AggregateChunk(const char* name, int size);
-}
-}
-
-void func_007f2bd0()
-{
-	*(volatile int*)0x00973ec4 = RBX::RenderBase::AggregateChunk((const char*)0x0080f7cc, 0xbb8);
-}
-
 #include "engine-world/v8world/World.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/PartInstance.h"
@@ -116,6 +100,25 @@ template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::l
 template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
 
 #include "util/Name.h"
+
+// INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
+extern "C" void fn_00401a00();
+
+namespace RBX
+{
+
+// INFERRED: sRunService is declared as `extern char* sRunService`, matching the mangled template argument.
+extern char* sRunService;
+
+// INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
+template<>
+void Name::callDoDeclare<&sRunService>()
+{
+	fn_00401a00();
+}
+
+}
+
 #include "util/Debug.h"
 
 // intentionally outside of the RBX namespace

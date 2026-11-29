@@ -23,129 +23,129 @@
 
 namespace RBX
 {
-namespace RenderBase
-{
+	namespace RenderBase
+	{
 
-Clusterer::Cluster* Clusterer::findClosestCluster(Sample* sample)
-{
-	Cluster* bestCluster = NULL;
-	float bestDistance = G3D::inf();
+		Clusterer::Cluster* Clusterer::findClosestCluster(Sample* sample)
+		{
+			Cluster* bestCluster = NULL;
+			float bestDistance = G3D::inf();
 
-	Clusters::const_iterator end = clusters.end();
+			Clusters::const_iterator end = clusters.end();
 
-	for (Clusters::iterator it = clusters.begin(); it != end; ++it) {
-		float distance = (*it).getDistanceFromCentroid(sample);
+			for (Clusters::iterator it = clusters.begin(); it != end; ++it) {
+				float distance = (*it).getDistanceFromCentroid(sample);
 
-		if (distance < bestDistance) {
-			bestCluster = &(*it);
-			bestDistance = distance;
+				if (distance < bestDistance) {
+					bestCluster = &(*it);
+					bestDistance = distance;
+				}
+			}
+
+			return bestCluster;
 		}
-	}
 
-	return bestCluster;
-}
+		void Clusterer::Cluster::computeCentroid()
+		{
+			G3D::Vector3 c;
 
-void Clusterer::Cluster::computeCentroid()
-{
-	G3D::Vector3 c;
+			Samples::iterator it = samples.begin();
+			Samples::iterator end = samples.end();
 
-	Samples::iterator it = samples.begin();
-	Samples::iterator end = samples.end();
+			for (; it != end; ++it) {
+				c += (*it)->cframe().translation;
+			}
 
-	for (; it != end; ++it) {
-		c += (*it)->cframe().translation;
-	}
-
-	centroid = c / (float) samples.size();
-}
-
-unsigned int Clusterer::moveSample(Sample* sample, Cluster* cluster)
-{
-	while (true) {
-		if (cluster->visitIndex == cluster->samples.size()) {
-			cluster->samples.push_back(sample);
-			cluster->visitIndex++;
-			return 1;
+			centroid = c / (float) samples.size();
 		}
-		else {
-			Sample* visited = cluster->samples[cluster->visitIndex];
-			{
-				Cluster* bestCluster = findClosestCluster(visited);
-				if (bestCluster == cluster) {
+
+		unsigned int Clusterer::moveSample(Sample* sample, Cluster* cluster)
+		{
+			while (true) {
+				if (cluster->visitIndex == cluster->samples.size()) {
+					cluster->samples.push_back(sample);
 					cluster->visitIndex++;
+					return 1;
 				}
 				else {
-					cluster->samples[cluster->visitIndex] = sample;
-					return moveSample(visited, bestCluster) + 1;
+					Sample* visited = cluster->samples[cluster->visitIndex];
+					{
+						Cluster* bestCluster = findClosestCluster(visited);
+						if (bestCluster == cluster) {
+							cluster->visitIndex++;
+						}
+						else {
+							cluster->samples[cluster->visitIndex] = sample;
+							return moveSample(visited, bestCluster) + 1;
+						}
+					}
 				}
 			}
 		}
-	}
-}
 
-unsigned int Clusterer::moveSamples()
-{
-	unsigned int moveCount = 0;
+		unsigned int Clusterer::moveSamples()
+		{
+			unsigned int moveCount = 0;
 
-	for (Clusters::iterator it = clusters.begin(); it != clusters.end(); ++it) {
-		it->visitIndex = 0;
-	}
-
-	for (Clusters::iterator it = clusters.begin(); it != clusters.end(); ++it) {
-		Cluster& cluster = *it;
-
-		while (cluster.visitIndex < cluster.samples.size()) {
-			Sample* sample = cluster.samples[cluster.visitIndex];
-			Cluster* bestCluster = findClosestCluster(sample);
-
-			if (bestCluster != &cluster) {
-				cluster.samples[cluster.visitIndex] = cluster.samples.back();
-				cluster.samples.pop_back();
-				moveCount += moveSample(sample, bestCluster);
+			for (Clusters::iterator it = clusters.begin(); it != clusters.end(); ++it) {
+				it->visitIndex = 0;
 			}
-			else {
-				cluster.visitIndex++;
-			}
-		}
-	}
 
-	return moveCount;
-}
+			for (Clusters::iterator it = clusters.begin(); it != clusters.end(); ++it) {
+				Cluster& cluster = *it;
 
-Clusterer::Clusters* Clusterer::go(unsigned int maxSteps)
-{
-	if (clusterCount > 1) {
-		Clusters::iterator it = clusters.begin();
-		Clusters::iterator end = clusters.end();
-		for (; it != end; ++it) {
-			if (it->samples.size() > 0) {
-				unsigned int index = rand() % it->samples.size();
-				it->centroid = it->samples[index]->cframe().translation;
+				while (cluster.visitIndex < cluster.samples.size()) {
+					Sample* sample = cluster.samples[cluster.visitIndex];
+					Cluster* bestCluster = findClosestCluster(sample);
+
+					if (bestCluster != &cluster) {
+						cluster.samples[cluster.visitIndex] = cluster.samples.back();
+						cluster.samples.pop_back();
+						moveCount += moveSample(sample, bestCluster);
+					}
+					else {
+						cluster.visitIndex++;
+					}
+				}
 			}
+
+			return moveCount;
 		}
 
-		const unsigned int threshold = std::max(1u, sampleSize / 20);
+		Clusterer::Clusters* Clusterer::go(unsigned int maxSteps)
+		{
+			if (clusterCount > 1) {
+				Clusters::iterator it = clusters.begin();
+				Clusters::iterator end = clusters.end();
+				for (; it != end; ++it) {
+					if (it->samples.size() > 0) {
+						unsigned int index = rand() % it->samples.size();
+						it->centroid = it->samples[index]->cframe().translation;
+					}
+				}
 
-		unsigned int step = 0;
-		while (true) {
-			step++;
-			if (moveSamples() <= threshold) {
-				break;
-			}
-			if (step == maxSteps) {
-				break;
+				const unsigned int threshold = std::max(1u, sampleSize / 20);
+
+				unsigned int step = 0;
+				while (true) {
+					step++;
+					if (moveSamples() <= threshold) {
+						break;
+					}
+					if (step == maxSteps) {
+						break;
+					}
+
+					std::for_each(clusters.begin(), clusters.end(), boost::bind(&Cluster::computeCentroid, _1));
+				}
 			}
 
-			std::for_each(clusters.begin(), clusters.end(), boost::bind(&Cluster::computeCentroid, _1));
+			return &clusters;
 		}
-	}
 
-	return &clusters;
-}
+		Clusterer::Clusterer(unsigned int clusterCount) : sampleSize(0), clusterCount(clusterCount), clusters(clusterCount)
+		{
+		}
 
-Clusterer::Clusterer(unsigned int clusterCount) : sampleSize(0), clusterCount(clusterCount), clusters(clusterCount)
-{
-}
-
-} // namespace Render
+	} // namespace Render
 } // namespace RBX

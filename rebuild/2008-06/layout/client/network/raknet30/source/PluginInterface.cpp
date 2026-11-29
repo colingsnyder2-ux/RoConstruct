@@ -42,7 +42,7 @@ void PluginInterface::Update(RakPeerInterface*)
 
 PluginReceiveResult PluginInterface::OnReceive(RakPeerInterface*, Packet*)
 {
-    return RR_CONTINUE_PROCESSING;
+	return RR_CONTINUE_PROCESSING;
 }
 
 void PluginInterface::OnShutdown(RakPeerInterface*)

@@ -79,7 +79,11 @@ namespace RBX
 			if (mouse->Acquire() == 0)
 			{
 				G3D::Vector2 offset = position - sub_004673f0().center();
+#ifdef DXUSERINPUT_HEADER_RETURNS_VECTOR2_004672E0
+				lastPosition = sub_004672e0(offset, -10);
+#else
 				lastPosition = sub_004672e0(offset, offset, -10);
+#endif
 				mouseAcquired = true;
 				dragging = false;
 			}
@@ -265,9 +269,7 @@ namespace RBX
 		case WRAP_AUTO:
 			if (sub_004674a0() || dragging)
 			{
-				G3D::Vector2int16 size = sub_00467440();
-				G3D::Vector2 v((float)size.x, (float)size.y);
-				sub_0046a100(input, output, lastPosition, v);
+				sub_0046a100(input, output, lastPosition, sub_00467440());
 			}
 			else if (sub_00467d50())
 			{
@@ -275,13 +277,11 @@ namespace RBX
 			}
 			else if (sub_00467380())
 			{
-				G3D::Vector2 v(sub_00467440());
-				sub_0046a130(input, output, lastPosition, v);
+				sub_0046a130(input, output, lastPosition, sub_00467440());
 			}
 			else
 			{
-				G3D::Vector2 v(sub_00467440());
-				sub_0046a1b0(input, output, lastPosition, v);
+				sub_0046a1b0(input, output, lastPosition, sub_00467440());
 			}
 			break;
 		case WRAP_CENTER:
@@ -531,5 +531,44 @@ namespace RBX
 	void DxUserInput::centerCursor()
 	{
 		lastPosition = G3D::Vector2::zero();
+	}
+}
+
+namespace RBX
+{
+	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
+		: eventType(eventType),
+		  userInput(userInput),
+		  mousePosition(0, 0),
+		  mouseDelta(0, 0),
+		  windowSize(windowSize)
+	{
+	}
+
+	bool DxUserInput::sub_00467380() const
+	{
+		CRect rect;
+		window->GetClientRect(&rect);
+
+		CPoint clientOrigin = rect.TopLeft();
+		CPoint screenOrigin = clientOrigin;
+		window->ClientToScreen(&screenOrigin);
+
+		if (screenOrigin == clientOrigin)
+			return true;
+		return false;
+	}
+
+	G3D::Rect2D DxUserInput::sub_004673f0() const
+	{
+		CRect rect;
+		window->GetClientRect(&rect);
+		return G3D::Rect2D(G3D::Vector2(rect.Width(), rect.Height()));
+	}
+
+	G3D::Vector2int16 DxUserInput::sub_00467440() const
+	{
+		G3D::Rect2D rect = sub_004673f0();
+		return G3D::Vector2int16((G3D::int16)rect.width(), (G3D::int16)rect.height());
 	}
 }

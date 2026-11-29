@@ -16,6 +16,7 @@
 
 #include "util/Rect.h"
 #include <algorithm>
+#include "../../../../../../tools/rbxgs/Client/App/include/util/Rect.h"
 
 namespace RBX
 {
@@ -25,23 +26,23 @@ namespace RBX
 
 		switch (xLocation)
 		{
-		case LEFT:
+			case LEFT:
 			point.x = low.x;
 			break;
-		case RIGHT:
+			case RIGHT:
 			point.x = high.x;
 			break;
 		}
 
 		switch (yLocation)
 		{
-		case TOP:
+			case TOP:
 			point.y = low.y;
 			break;
-		case BOTTOM:
+			case BOTTOM:
 			point.y = high.y;
 			break;
-		case CENTER:
+			case CENTER:
 			return point;
 		}
 
@@ -54,20 +55,20 @@ namespace RBX
 
 		switch (xLocation)
 		{
-		case LEFT:
+			case LEFT:
 			answer.x = point.x + low.x;
 			break;
-		case RIGHT:
+			case RIGHT:
 			answer.x = high.x - point.x;
 			break;
 		}
 
 		switch (yLocation)
 		{
-		case TOP:
+			case TOP:
 			answer.y = point.y + low.y;
 			break;
-		case BOTTOM:
+			case BOTTOM:
 			answer.y = high.y - point.y;
 			break;
 		}
@@ -82,26 +83,26 @@ namespace RBX
 
 		switch (xLocation)
 		{
-		case LEFT:
+			case LEFT:
 			newLow.x = low.x;
 			break;
-		case RIGHT:
+			case RIGHT:
 			newLow.x = high.x - childSize.x;
 			break;
-		case CENTER:
+			case CENTER:
 			newLow.x = (high.x - childSize.x) * 0.5f;
 			break;
 		}
 
 		switch (yLocation)
 		{
-		case TOP:
+			case TOP:
 			newLow.y = low.y;
 			break;
-		case BOTTOM:
+			case BOTTOM:
 			newLow.y = high.y - childSize.y;
 			break;
-		case CENTER:
+			case CENTER:
 			newLow.y = (high.y - childSize.y) * 0.5f;
 			break;
 		}
@@ -118,4 +119,3 @@ namespace RBX
 	}
 }
 
-#include "../../../../../../tools/rbxgs/Client/App/include/util/Rect.h"

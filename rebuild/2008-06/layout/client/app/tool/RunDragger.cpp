@@ -70,7 +70,7 @@ namespace RBX
 
 	RunDragger::RunDragger()
 		: workspace(NULL),
-		  drag(NULL)
+		drag(NULL)
 	{
 	}
 

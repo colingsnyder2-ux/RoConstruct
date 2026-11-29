@@ -30,11 +30,14 @@ namespace RBX
 	extern const char sClothing[];     // 0083c1b0 "Clothing"
 	extern const char sSkin[];         // 0083c1bc "Skin"
 
+#ifndef RBX_IMODELMODIFIER_DEFINED
+#define RBX_IMODELMODIFIER_DEFINED
 	class __declspec(novtable) IModelModifier
 	{
 	public:
 		virtual ~IModelModifier() {}
 	};
+#endif
 
 	class __declspec(novtable) CharacterAppearance : public Instance, public IModelModifier
 	{

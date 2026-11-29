@@ -295,7 +295,10 @@ namespace RBX
 	public:
 		static GuiResponse processTarget(const GuiEvent&, GuiTarget*);
 		static void render2dItem(Adorn*, GuiItem*);
-		static void setCanvasSize(const G3D::Vector2&);
+		static void setCanvasSize(const G3D::Vector2& size)
+		{
+			canvasSize = size;
+		}
 		static G3D::Vector2 getCanvasSize()
 		{
 			return canvasSize;

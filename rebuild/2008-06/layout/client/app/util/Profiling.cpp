@@ -15,23 +15,13 @@
 // =============================================================================
 
 #include "util/Profiling.h"
-
-void nativeProfilerEnable(bool enabled)
-{
-	if (enabled)
-		RBX::Profiling::Mark::markTlsIndex = TlsAlloc();
-}
-
 #include "ProfiledRakPeer.h"
-
-bool ProfiledRakPeer::RunUpdateCycle()
-{
-	RBX::Profiling::Mark mark(*profiler, false);
-	return RakPeer::RunUpdateCycle();
-}
 
 namespace RBX
 {
+	// INFERRED: name from DebugSettingsProfiler.cpp / NativeGlobalData2008.cpp (double at 0094f638, initial 0.01).
+	extern double profilerBucketTimeSpan;
+
 	namespace Profiling
 	{
 		DWORD Mark::markTlsIndex = NULL;
@@ -44,8 +34,8 @@ namespace RBX
 
 		Bucket::Bucket()
 			: sampleTimeSpan(0),
-			  wallTimeSpan(0),
-			  frames(0)
+			wallTimeSpan(0),
+			frames(0)
 		{
 		}
 
@@ -59,16 +49,16 @@ namespace RBX
 		}
 
 		Profiler::Profiler(const char* name)
-			: bucketTimeSpan(0.01),
-			  currentBucket(0),
-			  lastSampleTime(G3D::System::getTick()),
-			  name(name)
+			: bucketTimeSpan(profilerBucketTimeSpan),
+			currentBucket(0),
+			lastSampleTime(G3D::System::getTick()),
+			name(name)
 		{
 		}
 
 		CodeProfiler::CodeProfiler(const char* name)
 			: Profiler(name),
-			  parent(NULL)
+			parent(NULL)
 		{
 		}
 
@@ -152,4 +142,16 @@ namespace RBX
 		}
 
 	}
+}
+
+void nativeProfilerEnable(bool enabled)
+{
+	if (enabled)
+		RBX::Profiling::Mark::markTlsIndex = TlsAlloc();
+}
+
+bool ProfiledRakPeer::RunUpdateCycle()
+{
+	RBX::Profiling::Mark mark(*profiler, false);
+	return RakPeer::RunUpdateCycle();
 }

@@ -307,6 +307,27 @@ namespace RBX
 		}
 	}
 
+	// 00669940 (registry func_00669940; declared INFERRED in AppUnit668/TreeStage.h; callers onEdgeAdded path 00669b60 and
+	void TreeStage::replaceLightest(Joint* oldJoint, Joint* newJoint, Primitive* p)
+	{
+		if (oldJoint)
+		{
+			dirtyAssemblies(oldJoint);
+			oldJoint->setActive(false);
+			if (!newJoint)
+			{
+				eraseDirtyAssemblyAndDelete(static_cast<Assembly*>(oldJoint->getPrimitive(0)->getClump()));
+				return;
+			}
+		}
+		if (newJoint)
+		{
+			dirtyAssemblies(newJoint);
+			newJoint->setActive(true);
+			walkEdges(newJoint, p, 0);
+		}
+	}
+
 	Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& lightestOther)
 	{
 		std::set<Primitive*> reachable;
@@ -393,5 +414,34 @@ namespace RBX
 			edges.erase(value);
 			e->setInEdgeList(false);
 		}
+	}
+
+	SnapJoint* SnapJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
+	{
+		SurfaceType s0 = p0->getSurfaceType(nId0);
+		SurfaceType s1 = p1->getSurfaceType(nId1);
+		if (((s0 == STUDS && s1 == INLET) || (s0 == INLET && s1 == STUDS))
+			&& Joint::canBuildJointTight(p0, p1, nId0, nId1))
+		{
+			G3D::CoordinateFrame c0;
+			G3D::CoordinateFrame c1;
+			RigidJoint::faceIdToCoords(p0, p1, nId0, nId1, c0, c1);
+			return new SnapJoint(p0, p1, c0, c1);
+		}
+		return NULL;
+	}
+
+	WeldJoint* WeldJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
+	{
+		SurfaceType s0 = p0->getSurfaceType(nId0);
+		SurfaceType s1 = p1->getSurfaceType(nId1);
+		if ((s0 == WELD || s1 == WELD) && Joint::canBuildJointTight(p0, p1, nId0, nId1))
+		{
+			G3D::CoordinateFrame c0;
+			G3D::CoordinateFrame c1;
+			RigidJoint::faceIdToCoords(p0, p1, nId0, nId1, c0, c1);
+			return new WeldJoint(p0, p1, c0, c1);
+		}
+		return NULL;
 	}
 }

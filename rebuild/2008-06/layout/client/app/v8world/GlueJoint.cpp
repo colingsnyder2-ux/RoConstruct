@@ -22,13 +22,15 @@
 #include "v8kernel/Connector2008.h"
 #include "util/Face.h"
 #include "util/Math.h"
+#include "v8kernel/Constants.h"
+#include "util/Units.h"
 
 namespace RBX
 {
 	GlueJoint::GlueJoint(Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0, const G3D::CoordinateFrame& jointCoord1)
 		: MultiJoint(p0, p1, jointCoord0, jointCoord1, 4),
-		  overlapInP0(),
-		  overlapInP1()
+		overlapInP0(),
+		overlapInP1()
 	{
 		NormalId nId0 = Matrix3ToNormalId(this->jointCoord0.rotation);
 		Face face0inP0 = p0->getFaceInObject(nId0);
@@ -105,17 +107,11 @@ namespace RBX
 			addToMultiJoint(p0, p1, connector);
 		}
 	}
-}
 
-#include "v8kernel/Constants.h"
-#include "util/Units.h"
-
-namespace RBX
-{
 	GlueJoint::GlueJoint()
 		: MultiJoint(4),
-		  overlapInP0(),
-		  overlapInP1()
+		overlapInP0(),
+		overlapInP1()
 	{
 	}
 

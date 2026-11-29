@@ -17,23 +17,25 @@
 #include "reflection/Metadata.h"
 namespace RBX
 {
-template<typename Class, typename DerivedClass, const char* ClassName>
-FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
-template<typename Class, typename DerivedClass, const char* ClassName>
-DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
-template<> const Name& FactoryProduct<Metadata::Reflection, Instance, Metadata::sReflection>::getClassName() const
-{
-    return Name::declare<Metadata::sReflection>();
-}
-namespace Metadata
-{
-char sReflection[] = "ReflectionMetadata";
-Reflection::Reflection() : classes(NULL) {}
-Reflection::~Reflection() {}
-bool Reflection::askAddChild(const Instance* child) const
-{
-    return dynamic_cast<const RBX::Reflection::Metadata::Classes*>(child) != NULL;
-}
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
+	template<> const Name& FactoryProduct<Metadata::Reflection, Instance, Metadata::sReflection>::getClassName() const
+	{
+		return Name::declare<Metadata::sReflection>();
+	}
+	namespace Metadata
+	{
+		char sReflection[] = "ReflectionMetadata";
+		Reflection::Reflection() : classes(NULL) {}
+		Reflection::~Reflection() {}
+		bool Reflection::askAddChild(const Instance* child) const
+		{
+			return dynamic_cast<const RBX::Reflection::Metadata::Classes*>(child) != NULL;
+		}
 }}
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::Metadata::sReflection>();

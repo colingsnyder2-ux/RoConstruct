@@ -13,8 +13,8 @@ namespace RBX
 
 		switch (widgetState)
 		{
-		case NOTHING:
-		case HOVER:
+			case NOTHING:
+			case HOVER:
 			if (inWidget)
 			{
 				if (!isEnabled())
@@ -25,16 +25,16 @@ namespace RBX
 
 				switch (event.eventType)
 				{
-				case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
+					case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
 					widgetState = DOWN_OVER;
 					onDown(event);
 					return GuiResponse::used();
 
-				case GuiEvent::MOUSE_MOVE:
+					case GuiEvent::MOUSE_MOVE:
 					widgetState = HOVER;
 					return GuiResponse::used();
 
-				default:
+					default:
 					return GuiResponse::used();
 				}
 			}
@@ -44,13 +44,13 @@ namespace RBX
 				return GuiResponse::notUsed();
 			}
 
-		case DOWN_OVER:
+			case DOWN_OVER:
 			switch (event.eventType)
 			{
-			case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
+				case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
 				return GuiResponse::used();
 
-			case GuiEvent::MOUSE_LEFT_BUTTON_UP:
+				case GuiEvent::MOUSE_LEFT_BUTTON_UP:
 				widgetState = NOTHING;
 				onUp(event);
 
@@ -64,7 +64,7 @@ namespace RBX
 					return GuiResponse::notUsed();
 				}
 
-			case GuiEvent::MOUSE_MOVE:
+				case GuiEvent::MOUSE_MOVE:
 				if (!inWidget)
 					widgetState = onDrag(event) ? NOTHING : DOWN_AWAY;
 
@@ -72,13 +72,13 @@ namespace RBX
 			}
 			break;
 
-		case DOWN_AWAY:
+			case DOWN_AWAY:
 			switch (event.eventType)
 			{
-			case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
+				case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
 				return GuiResponse::used();
 
-			case GuiEvent::MOUSE_LEFT_BUTTON_UP:
+				case GuiEvent::MOUSE_LEFT_BUTTON_UP:
 				widgetState = NOTHING;
 				onUp(event);
 
@@ -92,7 +92,7 @@ namespace RBX
 					return GuiResponse::notUsed();
 				}
 
-			case GuiEvent::MOUSE_MOVE:
+				case GuiEvent::MOUSE_MOVE:
 				widgetState = inWidget ? DOWN_OVER : DOWN_AWAY;
 				return GuiResponse::used();
 			}

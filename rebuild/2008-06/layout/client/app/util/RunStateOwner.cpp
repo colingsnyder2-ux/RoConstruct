@@ -18,6 +18,8 @@
 #include "util/StandardOut.h"
 #include <exception>
 #include "v8datamodel/DataModel.h"
+#include "AppUnit5F0_2008/RealTime2008.h"
+#include <algorithm>
 
 namespace RBX
 {
@@ -32,14 +34,14 @@ namespace RBX
 
 	RunService::RunService()
 		: framePeriod(1.0f / 30.0f),
-		  runState(RS_NORMAL),
-		  unknown0x1b8(0.0),
-		  unknown0x1c8(0.0),
-		  unknown0x1d0(0.0),
-		  unknown0x1d8(0.0),
-		  unknown0x1e0(0.0),
-		  invalidRunViewCount(0),
-		  stopRequested(false)
+		runState(RS_NORMAL),
+		unknown0x1b8(0.0),
+		unknown0x1c8(0.0),
+		unknown0x1d0(0.0),
+		unknown0x1d8(0.0),
+		unknown0x1e0(0.0),
+		invalidRunViewCount(0),
+		stopRequested(false)
 	{
 		setName("Run Service");
 		stopwatch.tick();
@@ -164,8 +166,6 @@ namespace RBX
 
 #ifdef NATIVE_RUNSERVICE_LAYOUT_PENDING
 // boost::thread::join 005a6850; start 00556520 stores it there) in place of the INFERRED `Workspace* workspace`, and
-#include "AppUnit5F0_2008/RealTime2008.h"
-#include <algorithm>
 
 namespace RBX
 {
@@ -204,30 +204,6 @@ namespace RBX
 }
 #endif
 
-template void RBX::Notifier<RBX::RunService, RBX::Heartbeat>::raise(RBX::Heartbeat) const;
-template void RBX::Notifier<RBX::RunService, RBX::Stepped>::raise(RBX::Stepped) const;
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::function<void __cdecl(void),std::allocator<void> >;
-template class boost::scoped_ptr<boost::thread>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,RBX::RunTransition> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,RBX::Stepped> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::function<void __cdecl(void),std::allocator<void> > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::IRunView * const,bool> > >;
-template class std::_Deque_const_iterator<boost::function<void __cdecl(void),std::allocator<void> >,std::allocator<boost::function<void __cdecl(void),std::allocator<void> > >,1>;
-template class std::_Deque_iterator<boost::function<void __cdecl(void),std::allocator<void> >,std::allocator<boost::function<void __cdecl(void),std::allocator<void> > >,1>;
-template class std::_Tmap_traits<RBX::IRunView *,bool,std::less<RBX::IRunView *>,std::allocator<std::pair<RBX::IRunView * const,bool> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::IRunView *,bool,std::less<RBX::IRunView *>,std::allocator<std::pair<RBX::IRunView * const,bool> >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::IRunView *,bool,std::less<RBX::IRunView *>,std::allocator<std::pair<RBX::IRunView * const,bool> >,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::IRunView * const,bool> >;
-template class std::vector<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
-template class std::vector<RBX::Listener<RBX::RunService,RBX::RunTransition> *,std::allocator<RBX::Listener<RBX::RunService,RBX::RunTransition> *> >;
-template class std::vector<RBX::Listener<RBX::RunService,RBX::Stepped> *,std::allocator<RBX::Listener<RBX::RunService,RBX::Stepped> *> >;
-template class std::vector<RBX::Listener<RBX::RunService,enum RBX::RunState> *,std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;
-
 #ifdef RUNSERVICE_HEADER_DECLARES_STEP_RAISES
 namespace RBX
 {
@@ -246,3 +222,40 @@ namespace RBX
 	}
 }
 #endif
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Notifier<RBX::RunService, RBX::Heartbeat>::raise(RBX::Heartbeat) const;
+template void RBX::Notifier<RBX::RunService, RBX::Stepped>::raise(RBX::Stepped) const;
+template class boost::function<void(void),std::allocator<void> >;
+template class boost::scoped_ptr<boost::thread>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,
+    RBX::Heartbeat> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,
+    RBX::RunTransition> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,
+    RBX::Stepped> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::RunService,
+    enum RBX::RunState> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<boost::function<void(void),
+    std::allocator<void> > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::IRunView * const,bool> > >;
+template class std::_Deque_const_iterator<boost::function<void(void),std::allocator<void> >,
+    std::allocator<boost::function<void(void),std::allocator<void> > >,1>;
+template class std::_Deque_iterator<boost::function<void(void),std::allocator<void> >,
+    std::allocator<boost::function<void(void),std::allocator<void> > >,1>;
+template class std::_Tmap_traits<RBX::IRunView *,bool,std::less<RBX::IRunView *>,
+    std::allocator<std::pair<RBX::IRunView * const,bool> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::IRunView *,bool,std::less<RBX::IRunView *>,
+    std::allocator<std::pair<RBX::IRunView * const,bool> >,0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::IRunView *,bool,
+    std::less<RBX::IRunView *>,std::allocator<std::pair<RBX::IRunView * const,bool> >,0> >::_Node *>;
+template class std::allocator<std::pair<RBX::IRunView * const,bool> >;
+template class std::vector<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
+    std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
+template class std::vector<RBX::Listener<RBX::RunService,RBX::RunTransition> *,
+    std::allocator<RBX::Listener<RBX::RunService,RBX::RunTransition> *> >;
+template class std::vector<RBX::Listener<RBX::RunService,RBX::Stepped> *,
+    std::allocator<RBX::Listener<RBX::RunService,RBX::Stepped> *> >;
+template class std::vector<RBX::Listener<RBX::RunService,enum RBX::RunState> *,
+    std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;

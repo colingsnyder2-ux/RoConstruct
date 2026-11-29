@@ -1,3 +1,19 @@
+// =============================================================================
+// Workspace.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/MouseCommand.h"
@@ -284,27 +300,26 @@ namespace RBX
 
 	Workspace::Workspace(IDataState* dataState)
 		: VerbContainer(NULL),
-		  dataState(dataState),
-		  unknown0x3cc(NULL),
-		  cameraTemplate(Creatable::create<Camera>()),
-		  unknown0x410(0.0), unknown0x418(0.0), unknown0x420(0.0),
-		  profileWorkspaceStep(new Profiling::CodeProfiler("DataModel Step")),
-		  profileWorkspaceStepInner(new Profiling::CodeProfiler("Workspace Step")),
-		  profileWorkspaceAssemble(new Profiling::CodeProfiler("Workspace Assemble")),
-		  profileRunServiceStepped(new Profiling::CodeProfiler("RunService Stepped")),
-		  profileRunServiceHeartbeat(new Profiling::CodeProfiler("RunService Heartbeat")),
-		  arrowCameraControls(false),
-		  inMouselookMode(false),
-		  isSimulating(false),
-		  scriptContext(NULL),
-		  imageServerViewHack(0)
+		dataState(dataState),
+		unknown0x3cc(NULL),
+		cameraTemplate(Creatable::create<Camera>()),
+		unknown0x410(0.0), unknown0x418(0.0), unknown0x420(0.0),
+		profileWorkspaceStep(new Profiling::CodeProfiler("DataModel Step")),
+		profileWorkspaceStepInner(new Profiling::CodeProfiler("Workspace Step")),
+		profileWorkspaceAssemble(new Profiling::CodeProfiler("Workspace Assemble")),
+		profileRunServiceStepped(new Profiling::CodeProfiler("RunService Stepped")),
+		profileRunServiceHeartbeat(new Profiling::CodeProfiler("RunService Heartbeat")),
+		arrowCameraControls(false),
+		inMouselookMode(false),
+		isSimulating(false),
+		scriptContext(NULL),
+		imageServerViewHack(0)
 	{
 		RBXASSERT(dataState);
 
 		setName("Workspace");
 
 		profileWorkspaceStepInner->parent = profileWorkspaceStep.get();
-		world->getProfileWorldStep().parent = profileWorkspaceStepInner.get();
 		profileWorkspaceAssemble->parent = profileWorkspaceStep.get();
 		profileRunServiceStepped->parent = profileWorkspaceStep.get();
 		profileRunServiceHeartbeat->parent = profileWorkspaceStep.get();
@@ -382,6 +397,18 @@ namespace RBX
 template G3D::Array<boost::shared_ptr<RBX::PartInstance> >::~Array();
 
 template boost::shared_ptr<RBX::Flag> RBX::Creatable<RBX::Instance>::create<RBX::Flag>();
+template const RBX::Reflection::RefType& RBX::Reflection::RefType::singleton<RBX::ModelInstance*>();
+
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+
+template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, boost::_mfi::cmf0<double, RBX::Workspace>, boost::_bi::list1<boost::_bi::value<const RBX::Workspace*> > >, double>;
+
+#include "util/Profiling.h"
+
+template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, double (*)(RBX::Profiling::CodeProfiler*), boost::_bi::list1<boost::_bi::value<RBX::Profiling::CodeProfiler*> > >, double>;
+template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>, boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >, int>;
+template struct boost::detail::function::functor_manager<boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>, boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >, std::allocator<boost::function_base> >;
 
 #include "v8datamodel/DataModel.h"
 #include "tool/MegaDragger.h"
@@ -389,52 +416,56 @@ template boost::shared_ptr<RBX::Flag> RBX::Creatable<RBX::Instance>::create<RBX:
 #include "tool/AxisMoveGrid.h"
 #include "StandardVerbs.h"
 
-namespace RBX {
-char sAxisMoveTool[] = "AxisMove";
-AxisMoveTool::AxisMoveTool(Workspace* w) : Named<ArrowToolBase, sAxisMoveTool>(w), cursor("ArrowCursor"), dragging(false) {}
-template<> MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand() {
-    return new AxisMoveTool(dataModel->getWorkspace());
-}
-template<> const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const { return NativeToolName<AxisMoveTool>::get(); }
+namespace RBX
+{
+	char sAxisMoveTool[] = "AxisMove";
+	AxisMoveTool::AxisMoveTool(Workspace* w) : Named<ArrowToolBase, sAxisMoveTool>(w), cursor("ArrowCursor"), dragging(false) {}
+	template<> MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand() {
+		return new AxisMoveTool(dataModel->getWorkspace());
+	}
+	template<> const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const { return NativeToolName<AxisMoveTool>::get(); }
 }
 
 #include "tool/ModelTools.h"
 
-namespace RBX {
-template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
+namespace RBX
 {
-    return new AnchorTool(dataModel->getWorkspace());
-}
+	template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
+	{
+		return new AnchorTool(dataModel->getWorkspace());
+	}
 
-template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
-{
-    return new LockTool(dataModel->getWorkspace());
-}
+	template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
+	{
+		return new LockTool(dataModel->getWorkspace());
+	}
 }
 
 #include "v8datamodel/ToolsPart.h"
 
-namespace RBX {
-template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
+namespace RBX
+{
+	template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
 }
 
 #undef _RELEASEASSERT
 #include "tool/SurfaceTools.h"
 
-namespace RBX {
+namespace RBX
+{
 #define RBX_SURFACE_FACTORY(T) \
 template<> MouseCommand* TToolVerb<T, RunStateVerb>::newMouseCommand() { return new T(dataModel->getWorkspace()); } \
 template<> const Name& Named<SurfaceTool, s##T>::getName() const { return NativeToolName<T>::get(); }
-RBX_SURFACE_FACTORY(GlueTool)
-RBX_SURFACE_FACTORY(WeldTool)
-RBX_SURFACE_FACTORY(StudsTool)
-RBX_SURFACE_FACTORY(InletTool)
-RBX_SURFACE_FACTORY(HingeTool)
-RBX_SURFACE_FACTORY(RightMotorTool)
-RBX_SURFACE_FACTORY(LeftMotorTool)
-RBX_SURFACE_FACTORY(OscillateMotorTool)
+	RBX_SURFACE_FACTORY(GlueTool)
+	RBX_SURFACE_FACTORY(WeldTool)
+	RBX_SURFACE_FACTORY(StudsTool)
+	RBX_SURFACE_FACTORY(InletTool)
+	RBX_SURFACE_FACTORY(HingeTool)
+	RBX_SURFACE_FACTORY(RightMotorTool)
+	RBX_SURFACE_FACTORY(LeftMotorTool)
+	RBX_SURFACE_FACTORY(OscillateMotorTool)
 #undef RBX_SURFACE_FACTORY
 }
 
@@ -442,44 +473,47 @@ RBX_SURFACE_FACTORY(OscillateMotorTool)
 #include "tool/BasicMouseTools.h"
 #include "tool/FlatTool.h"
 
-namespace RBX {
-template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand() { return new GameTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
+namespace RBX
+{
+	template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand() { return new GameTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
 }
 
 #include "v8datamodel/ModelInstance.h"
 
-namespace RBX {
+namespace RBX
+{
 
-extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
+	extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
 
-boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
-                                                   std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
-    boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
-    result->setParent(this);
-    for (; first != last; ++first) (*first)->setParent(result.get());
-    return result;
-}
+	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
+		std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
+		boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
+		result->setParent(this);
+		for (; first != last; ++first) (*first)->setParent(result.get());
+		return result;
+	}
 
 }
 
 #include "v8datamodel/Selection.h"
 
-namespace RBX {
-
-void Workspace::selectAll()
+namespace RBX
 {
-    ServiceClient<Selection> selection(this);
-    selection->clearSelection();
-    for (unsigned int i = 0; i < numChildren(); ++i) {
-        Instance* child = getChild(i);
-        if (dynamic_cast<IRenderable*>(child) && !PartInstance::getLocked(child))
-            selection->addToSelection(child);
-    }
-}
+
+	void Workspace::selectAll()
+	{
+		ServiceClient<Selection> selection(this);
+		selection->clearSelection();
+		for (unsigned int i = 0; i < numChildren(); ++i) {
+			Instance* child = getChild(i);
+			if (dynamic_cast<IRenderable*>(child) && !PartInstance::getLocked(child))
+				selection->addToSelection(child);
+		}
+	}
 
 }

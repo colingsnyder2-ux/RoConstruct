@@ -20,8 +20,8 @@ namespace RBX
 {
 	Cofm::Cofm(Body* body)
 		: body(body),
-		  dirty(true),
-		  cofmInBody(G3D::Vector3(0.0f, 0.0f, 0.0f))
+		dirty(true),
+		cofmInBody(G3D::Vector3(0.0f, 0.0f, 0.0f))
 	{
 	}
 

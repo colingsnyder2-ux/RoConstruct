@@ -27,12 +27,14 @@ class AnchorTool : public Named<ModelTool, sAnchorTool> {
     virtual const std::string getCursorName() const;
     virtual void onMouseHover(const UIEvent&);
     virtual MouseCommand* onMouseDown(const UIEvent&);
+    virtual MouseCommand* onMouseUp(const UIEvent&) { return this; }
 public:
     AnchorTool(Workspace* workspace) : Named<ModelTool, sAnchorTool>(workspace), anchored(false) {}
 };
 class LockTool : public Named<ModelTool, sLockTool> {
     virtual const std::string getCursorName() const;
     virtual MouseCommand* onMouseDown(const UIEvent&);
+    virtual MouseCommand* onMouseUp(const UIEvent&) { return this; }
 public:
     LockTool(Workspace* workspace) : Named<ModelTool, sLockTool>(workspace) {}
 };

@@ -15,6 +15,7 @@
 // =============================================================================
 
 #pragma once
+#define PLAYER_HEADER_DECLARES_EVENT_CHATTED
 #include "v8tree/Instance.h"
 #include "v8datamodel/BrickColor.h"
 #include "util/Events.h"
@@ -89,6 +90,7 @@ namespace RBX
 			static Reflection::BoundProp<G3D::Vector2int16, 1> prop_ServerDemandHigh;   // 0096feac
 			static Reflection::BoundProp<G3D::Vector2int16, 1> prop_ClientSimulateLow;  // 0096fdd0
 			static Reflection::BoundProp<G3D::Vector2int16, 1> prop_ClientSimulateHigh; // 0096fcf0
+			static Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> event_Chatted;
 
 		private:
 			virtual bool askAddChild(const Instance*) const

@@ -58,6 +58,8 @@ namespace RBX
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Mechanism *> >;
 template class std::list<RBX::SimJob *,std::allocator<RBX::SimJob *> >;
 template class std::vector<RBX::Mechanism *,std::allocator<RBX::Mechanism *> >;

@@ -15,6 +15,8 @@
 // =============================================================================
 
 #include "util/Quaternion.h"
+#include <math.h>
+#include <algorithm>
 
 extern "C" double __cdecl sqrt(double);
 namespace RBX
@@ -102,27 +104,18 @@ namespace RBX
 		rot[2][1] = fTyz + fTwx;
 		rot[2][2] = 1.0 - (fTxx + fTyy);
 	}
-}
 
-namespace RBX
-{
-void Quaternion::normalize()
-{
-	float inverse = 1.0f / (float)sqrt(x * x + y * y + z * z + w * w);
-	x *= inverse;
-	y *= inverse;
-	z *= inverse;
-	w *= inverse;
-}
-}
+	void Quaternion::normalize()
+	{
+		float inverse = 1.0f / (float)sqrt(x * x + y * y + z * z + w * w);
+		x *= inverse;
+		y *= inverse;
+		z *= inverse;
+		w *= inverse;
+	}
 
-// INFERRED: returns the largest of |x|, |y|, |z|, |w|; body derived from the 2008-06 binary.
+	// INFERRED: returns the largest of |x|, |y|, |z|, |w|; body derived from the 2008-06 binary.
 
-#include <math.h>
-#include <algorithm>
-
-namespace RBX
-{
 	float Quaternion::maxComponent() const
 	{
 		return std::max(std::max(fabs(x), fabs(y)), std::max(fabs(z), fabs(w)));

@@ -28,7 +28,7 @@ namespace RBX
 		public:
 			DeformFrontBack(float inset, float shoulderInset)
 				: inset(inset),
-				  shoulderInset(shoulderInset)
+				shoulderInset(shoulderInset)
 			{
 			}
 			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
@@ -63,7 +63,7 @@ namespace RBX
 		public:
 			DeformSide(float inset, float shoulderInset)
 				: inset(inset),
-				  shoulderInset(shoulderInset)
+				shoulderInset(shoulderInset)
 			{
 			}
 			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
@@ -89,7 +89,7 @@ namespace RBX
 		public:
 			DeformTop(float inset, float shoulderInset)
 				: inset(inset),
-				  shoulderInset(shoulderInset)
+				shoulderInset(shoulderInset)
 			{
 			}
 			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)

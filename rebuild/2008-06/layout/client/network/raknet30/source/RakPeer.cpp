@@ -2297,11 +2297,6 @@ bool RakPeer::RunUpdateCycle( void )
 	return true;
 }
 
-template class DataStructures::List<PluginInterface *>;
-template class DataStructures::SingleProducerConsumer<RakPeer::BufferedCommandStruct>;
-template class DataStructures::SingleProducerConsumer<RakPeer::RequestedConnectionStruct>;
-template class big::RSACrypt<unsigned int [8]>;
-
 void RakPeer::SecuredConnectionConfirmation( RakPeer::RemoteSystemStruct * remoteSystem, char* data )
 {
 #if !defined(_COMPATIBILITY_1)
@@ -2417,3 +2412,10 @@ void RakPeer::SecuredConnectionConfirmation( RakPeer::RemoteSystemStruct * remot
 
 #endif
 }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class DataStructures::List<PluginInterface *>;
+template class DataStructures::SingleProducerConsumer<RakPeer::BufferedCommandStruct>;
+template class DataStructures::SingleProducerConsumer<RakPeer::RequestedConnectionStruct>;
+template class big::RSACrypt<unsigned int [8]>;

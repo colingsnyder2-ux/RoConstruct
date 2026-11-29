@@ -36,6 +36,9 @@ namespace RBX
 			static void releaseUnused();              // 004e5710
 		public:
 			static void flushCache();                 // 004e5670
+			// calls). INFERRED: the name. Body: native-classes/ViewNewBrickMeshBuild2008.cpp. Spelled without the
+			void appendBevelQuad(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, int a, int b, int c, int d,
+				int* corners);
 		};
 	}
 }

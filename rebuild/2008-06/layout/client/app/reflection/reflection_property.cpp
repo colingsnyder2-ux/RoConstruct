@@ -117,6 +117,16 @@ namespace RBX
 			static Type type("Table", typeid(ValueCollection));
 			return type;
 		}
+		// TypeSingletonsBoot2008.cpp holds an INFERRED stand-in Type("Tuple", typeid(Tuple), "Complex") that says the exe has
+#ifdef APPUNIT564_DEFINES_TUPLE_SINGLETON
+		template<>
+		const Type& Type::singleton<Tuple>()
+		{
+			static Type type("Tuple", typeid(Tuple));
+			return type;
+		}
+#endif
+
 		template<>
 		const Type& Type::singleton<BrickColor>()
 		{

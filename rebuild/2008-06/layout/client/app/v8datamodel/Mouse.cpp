@@ -119,37 +119,37 @@ namespace RBX
 	{
 		switch (uiEvent.eventType)
 		{
-		case UIEvent::MOUSE_MOVE:
+			case UIEvent::MOUSE_MOVE:
 			cacheUIEvent(uiEvent);
 			event_Move.fire(this);
 			break;
-		case UIEvent::MOUSE_IDLE:
+			case UIEvent::MOUSE_IDLE:
 			cacheUIEvent(uiEvent);
 			event_Idle.fire(this);
 			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
 			cacheUIEvent(uiEvent);
 			event_Button1Down.fire(this);
 			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_UP:
+			case UIEvent::MOUSE_LEFT_BUTTON_UP:
 			cacheUIEvent(uiEvent);
 			event_Button1Up.fire(this);
 			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_DOWN:
+			case UIEvent::MOUSE_RIGHT_BUTTON_DOWN:
 			cacheUIEvent(uiEvent);
 			event_Button2Down.fire(this);
 			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_UP:
+			case UIEvent::MOUSE_RIGHT_BUTTON_UP:
 			cacheUIEvent(uiEvent);
 			event_Button2Up.fire(this);
 			break;
-		case UIEvent::MOUSE_WHEEL_FORWARD:
+			case UIEvent::MOUSE_WHEEL_FORWARD:
 			event_WheelForward.fire(this);
 			break;
-		case UIEvent::MOUSE_WHEEL_BACKWARD:
+			case UIEvent::MOUSE_WHEEL_BACKWARD:
 			event_WheelBackward.fire(this);
 			break;
-		case UIEvent::KEY_DOWN:
+			case UIEvent::KEY_DOWN:
 			event_KeyDown.fire(this, std::string(1, (char)uiEvent.key));
 			break;
 		}
@@ -158,4 +158,6 @@ namespace RBX
 	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sMouse>();

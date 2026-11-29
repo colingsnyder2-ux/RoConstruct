@@ -15,6 +15,7 @@
 // =============================================================================
 
 #include "v8datamodel/Selection.h"
+#include <algorithm>
 
 namespace RBX
 {
@@ -61,12 +62,6 @@ namespace RBX
 	}
 }
 
-template class std::_Vector_const_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
-template class std::_Vector_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
-template class std::vector<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
-
-#include <algorithm>
-
 namespace RBX
 {
 	bool Selection::isSelected(const Instance* instance) const
@@ -78,19 +73,19 @@ namespace RBX
 #ifdef NATIVE_SELECTION_ROOT_ANCESTOR_PENDING
 namespace RBX
 {
-void Selection::onEvent(const Instance* source, AncestorChanged event) {
-	if (source->getRootAncestor() != this->getRootAncestor()) removeFromSelection(source);
-}
+	void Selection::onEvent(const Instance* source, AncestorChanged event) {
+		if (source->getRootAncestor() != this->getRootAncestor()) removeFromSelection(source);
+	}
 }
 #endif
 
 namespace RBX
 {
 
-boost::shared_ptr<Instance> Selection::back() const
-{
-	return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
-}
+	boost::shared_ptr<Instance> Selection::back() const
+	{
+		return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
+	}
 
 }
 
@@ -113,7 +108,13 @@ SelectionIterator RBX::Selection::end() const
 
 namespace RBX
 {
-Selection::~Selection()
-{
+	Selection::~Selection()
+	{
+	}
 }
-}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class std::_Vector_const_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
+template class std::_Vector_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
+template class std::vector<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;

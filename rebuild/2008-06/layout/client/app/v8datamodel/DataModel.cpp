@@ -59,6 +59,11 @@ namespace RBX
 			dataModel->clearServices();
 		}
 	}
+
+	boost::shared_ptr<boost::recursive_mutex> DataModel::getMutex() const
+	{
+		return mutex;
+	}
 }
 
 #include "util/Name.h"
@@ -66,21 +71,21 @@ namespace RBX
 namespace RBX
 {
 
-boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
-{
-	if (!context)
-		return boost::shared_ptr<boost::recursive_mutex>();
+	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
+	{
+		if (!context)
+			return boost::shared_ptr<boost::recursive_mutex>();
 
-	Instance* root = context;
-	if (context->getParent())
-		root = context->getRootAncestor();
+		Instance* root = context;
+		if (context->getParent())
+			root = context->getRootAncestor();
 
-	DataModel* dataModel = dynamic_cast<DataModel*>(root);
-	if (!dataModel)
-		return boost::shared_ptr<boost::recursive_mutex>();
+		DataModel* dataModel = dynamic_cast<DataModel*>(root);
+		if (!dataModel)
+			return boost::shared_ptr<boost::recursive_mutex>();
 
-	return dataModel->getMutex();
-}
+		return dataModel->getMutex();
+	}
 
 }
 
@@ -98,11 +103,11 @@ namespace RBX
 
 namespace RBX
 {
-void DataModel::buildGui(Adorn* adorn)
-{
-	GuiBuilder builder;
-	builder.buildGui(adorn, this, workspace.get());
-}
+	void DataModel::buildGui(Adorn* adorn)
+	{
+		GuiBuilder builder;
+		builder.buildGui(adorn, this, workspace.get());
+	}
 }
 
 #include <limits>
@@ -113,6 +118,7 @@ void DataModel::buildGui(Adorn* adorn)
 #include "G3D/Color3.h"
 #include "G3D/Vector3.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 namespace RBX
 {
@@ -289,34 +295,45 @@ namespace RBX
 		value.z = (float)atof(text.substr(next, text.size() - next).c_str());
 		return true;
 	}
-}
 
-namespace RBX
-{
-extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
+	template<>
+	std::string StringConverter<BrickColor>::convertToString(const BrickColor& value)
+	{
+		return value.name();
+	}
 
-boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
-	boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
-	Lock lock(result);
-	result->initializeContents(start);
-	result->renderEnabled = true;
-	return result;
-}
+	template<>
+	std::string StringConverter<G3D::Color3>::convertToString(const G3D::Color3& value)
+	{
+		char szText[64];
+		_snprintf(szText, 64, "%g, %g, %g", value.r, value.g, value.b);
+		return szText;
+	}
+
+	extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
+
+	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
+		boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
+		Lock lock(result);
+		result->initializeContents(start);
+		result->renderEnabled = true;
+		return result;
+	}
 }
 
 double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
 
 namespace RBX
 {
-DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
-DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
-void DataModel::Lock::doLock(const DataModel* dataModel) {
-	if (dataModel) {
-		mutex = dataModel->mutex;
-		lock = new boost::recursive_mutex::scoped_lock(*mutex);
+	DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
+	DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
+	void DataModel::Lock::doLock(const DataModel* dataModel) {
+		if (dataModel) {
+			mutex = dataModel->mutex;
+			lock = new boost::recursive_mutex::scoped_lock(*mutex);
+		}
 	}
-}
-DataModel::Lock::~Lock() { delete lock; }
+	DataModel::Lock::~Lock() { delete lock; }
 }
 
 template class boost::shared_ptr<boost::recursive_mutex>;

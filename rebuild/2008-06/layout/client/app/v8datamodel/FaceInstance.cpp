@@ -31,6 +31,7 @@ bool FaceInstance::askSetParent(const Instance* instance) const {
 
 namespace RBX
 {
+	const Reflection::EnumPropDescriptor<FaceInstance, NormalId> FaceInstance::prop_Face("Face", "Data", &FaceInstance::getFace, &FaceInstance::setFace, Reflection::PropertyDescriptor::STANDARD);   // 0097b57c (init 007f7600)
 
 	void FaceInstance::render3dSelect(Adorn* adorn, SelectState selectState)
 	{

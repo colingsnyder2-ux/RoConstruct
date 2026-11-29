@@ -55,7 +55,6 @@ namespace RBX
 	template class FactoryProduct<Accoutrement, Instance, sAccoutrement>;
 	template class FactoryProduct<Hat, Accoutrement, sHat>;
 	template DescribedCreatable<Accoutrement, Instance, sAccoutrement>::DescribedCreatable();
-	template DescribedCreatable<Hat, Accoutrement, sHat>::DescribedCreatable();
 
 	Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint(
 		"AttachmentPoint",
@@ -109,7 +108,7 @@ namespace RBX
 		return attachmentPoint;
 	}
 
-	// it __declspec(noinline) for the same reason. INFERRED: the attribute is not proven to be original source.
+	// it for the same reason. INFERRED: the attribute is not proven to be original source.
 	__declspec(noinline) void Accoutrement::downFrom_InCharacter()
 	{
 		characterChildAdded.disconnect();
@@ -171,19 +170,19 @@ namespace RBX
 			{
 				switch (backendAccoutrementState)
 				{
-				case IN_CHARACTER:
+					case IN_CHARACTER:
 					upTo_Equipped();
 					break;
-				case IN_WORKSPACE:
+					case IN_WORKSPACE:
 					upTo_InCharacter();
 					break;
-				case HAS_HANDLE:
+					case HAS_HANDLE:
 					upTo_InWorkspace();
 					break;
-				case NOTHING:
+					case NOTHING:
 					connectTouchEvent();
 					break;
-				default:
+					default:
 					break;
 				}
 				setBackendAccoutrementState(backendAccoutrementState + HAS_HANDLE);
@@ -192,19 +191,19 @@ namespace RBX
 			{
 				switch (backendAccoutrementState)
 				{
-				case EQUIPPED:
+					case EQUIPPED:
 					downFrom_Equipped();
 					break;
-				case IN_CHARACTER:
+					case IN_CHARACTER:
 					downFrom_InCharacter();
 					break;
-				case IN_WORKSPACE:
+					case IN_WORKSPACE:
 					downFrom_InWorkspace();
 					break;
-				case HAS_HANDLE:
+					case HAS_HANDLE:
 					downFrom_HasHandle();
 					break;
-				default:
+					default:
 					break;
 				}
 				setBackendAccoutrementState(backendAccoutrementState - HAS_HANDLE);
@@ -324,9 +323,6 @@ namespace RBX
 		setName("Hat");
 	}
 }
-
-template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
-template void RBX::Name::callDoDeclare<RBX::sHat>();
 
 #include "v8xml/XmlElement.h"
 #include "Network/Players.h"
@@ -484,23 +480,37 @@ namespace RBX
 	}
 }
 
-template class RBX::Notifier<RBX::Workspace,RBX::DrawChanged>;
-template class boost::shared_ptr<RBX::Weld>;
-template class std::vector<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;
+namespace RBX
+{
+	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0).
+	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
+}
 
 #include "util/Name.h"
 
 namespace RBX
 {
 
-// INFERRED: noinline like downFrom_InCharacter in Accoutrement.cpp; the exe calls 005b1e50 from setDesiredState, joined into one TU MSVC inlines it.
-__declspec(noinline) void Accoutrement::upTo_InCharacter()
-{
-	characterChildAdded = Instance::event_childAdded.connect(getParent(), boost::bind(&Accoutrement::onEvent_AddedBackend, this, _1), 10);
-	characterChildRemoved = Instance::event_childRemoved.connect(
-		getParent(),
-		boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1),
-		10);
-}
+	// INFERRED: noinline like downFrom_InCharacter in Accoutrement.cpp; the exe calls 005b1e50 from setDesiredState, joined into one TU MSVC inlines it.
+	__declspec(noinline) void Accoutrement::upTo_InCharacter()
+	{
+		characterChildAdded = Instance::event_childAdded.connect(getParent(), boost::bind(&Accoutrement::onEvent_AddedBackend, this, _1), 10);
+		characterChildRemoved = Instance::event_childRemoved.connect(
+			getParent(),
+			boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1),
+			10);
+	}
 
 }
+
+// INFERRED: 0x005b1470 is the compiler-generated vtordisp{-4,0} thunk
+// INFERRED: ICameraSubject is assumed to be declared via Accoutrement.h (its base
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
+template void RBX::Name::callDoDeclare<RBX::sHat>();
+template class RBX::Notifier<RBX::Workspace,RBX::DrawChanged>;
+template class boost::shared_ptr<RBX::Weld>;
+template class std::vector<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,
+    std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;

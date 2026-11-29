@@ -28,6 +28,8 @@
 #include "v8datamodel/Teams.h"          // native (read only): getTeamColorForHumanoid 005d6180
 #include "util/Color.h"                 // Color::lightGreen 005d7560
 #include "RbxGraphics/Adorn.h"
+#include "v8datamodel/PartInstance.h"
+#include "humanoid/HumanoidState.h"
 
 namespace RBX
 {
@@ -58,9 +60,9 @@ namespace RBX
 			const char* arg2Name,
 			Security security)
 			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2()
+			function(function),
+			default1(),
+			default2()
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
@@ -101,7 +103,7 @@ namespace RBX
 		"TakeDamage",
 		"amount",
 		Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a288
-	static Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2> func_MoveTo(
+	Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2> func_MoveTo(
 		&Humanoid::moveTo2,
 		"MoveTo",
 		"location",
@@ -110,16 +112,16 @@ namespace RBX
 
 	Humanoid::Humanoid()
 		: health(100.0f),
-		  maxHealth(100.0f),
-		  walkMode(DIRECTION_MOVE),
-		  walkTimer(0),
-		  walkRotationalVelocity(0.0f),
-		  jump(false),
-		  imDead(false),
-		  hadHeadJoint(false),
-		  sit(false),
-		  strafe(false),
-		  world(NULL)
+		maxHealth(100.0f),
+		walkMode(DIRECTION_MOVE),
+		walkTimer(0),
+		walkRotationalVelocity(0.0f),
+		jump(false),
+		imDead(false),
+		hadHeadJoint(false),
+		sit(false),
+		strafe(false),
+		world(NULL)
 	{
 		setName("Humanoid");
 	}
@@ -217,12 +219,10 @@ namespace RBX
 		return cframe;
 	}
 
-#ifdef HUMANOID_HEADER_DECLARES_FINDRIGHTARM
 	PartInstance* Humanoid::findRightArm() const
 	{
 		return static_cast<PartInstance*>(getParent() ? getParent()->findFirstChildByName("Right Arm") : NULL);
 	}
-#endif
 
 	void Humanoid::renderWaypoint(Adorn* adorn, const G3D::Vector3& waypoint)
 	{
@@ -396,45 +396,44 @@ namespace RBX
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Seated("Seated", "active");
 }
 
-template class RBX::Reflection::SignalDescImpl<1,void __cdecl(float)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(float)>;
-template class std::auto_ptr<RBX::HUMAN::HumanoidState>;
-
-template void RBX::Name::callDoDeclare<RBX::sHumanoid>();
-
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-#include "v8datamodel/PartInstance.h"
-#include "humanoid/HumanoidState.h"
 
 namespace RBX
 {
-namespace HUMAN
-{
-
-bool HumanoidState::canTransition(int event)
-{
-	switch (event)
+	namespace HUMAN
 	{
-	case 0:  return humanoid->imDead;
-	case 1:  return humanoid->getJump();
-	case 4:  return humanoid->getSit();
-	case 5:  return !humanoid->getSit();
-	case 6:  return tipped();
-	case 7:  return upright();
-	case 8:  return floorFound;
-	case 9:  return !floorFound;
-	case 2:  return humanoid->getStrafe();
-	case 3:  return !humanoid->getStrafe();
-	case 11: return floorPart.get() != NULL;
-	case 10: return floorPart.get() == NULL;
-	case 12: return onFloorStep();
-	case 13: return !onFloorStep();
-	case 15: return value0c <= 0.0f;
-	case 14: return flag11;
-	case 16: return sub_00643eb0();
-	default: return false;
+
+		bool HumanoidState::canTransition(int event)
+		{
+			switch (event)
+			{
+				case 0:  return humanoid->imDead;
+				case 1:  return humanoid->getJump();
+				case 4:  return humanoid->getSit();
+				case 5:  return !humanoid->getSit();
+				case 6:  return tipped();
+				case 7:  return upright();
+				case 8:  return floorFound;
+				case 9:  return !floorFound;
+				case 2:  return humanoid->getStrafe();
+				case 3:  return !humanoid->getStrafe();
+				case 11: return floorPart.get() != NULL;
+				case 10: return floorPart.get() == NULL;
+				case 12: return onFloorStep();
+				case 13: return !onFloorStep();
+				case 15: return value0c <= 0.0f;
+				case 14: return flag11;
+				case 16: return sub_00643eb0();
+				default: return false;
+			}
+		}
+
 	}
 }
 
-}
-}
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class RBX::Reflection::SignalDescImpl<1,void(float)>;
+template class RBX::Reflection::TSignalDesc<void(float)>;
+template class std::auto_ptr<RBX::HUMAN::HumanoidState>;
+template void RBX::Name::callDoDeclare<RBX::sHumanoid>();

@@ -1,9 +1,26 @@
+// =============================================================================
+// Hopper.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Hopper.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ScriptMouseCommand.h"
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/DataModel.h"
 #include "v8tree/Verb.h"
+#include "v8datamodel/Backpack.h"
 
 namespace RBX
 {
@@ -81,12 +98,26 @@ namespace RBX
 		TextureId textureId = ContentId::fromAssets("Textures\\" + value + ".png");
 		setTextureId(textureId);
 	}
-}
 
-#include "v8datamodel/Backpack.h"
+	// INFERRED: the target takes text.c_str() before EnumDesc::singleton() and calls Name::lookup(const char*) after it,
+	template<class Enum>
+	static inline bool convertEnumText(const Reflection::EnumDesc<Enum>& desc, const char* text, Enum& value)
+	{
+		return desc.convertToValue(Name::lookup(text), value);
+	}
 
-namespace RBX
-{
+	void HopperBin::setLegacyCommand(const std::string& text)
+	{
+		BinType newBinType;
+
+		if (!convertEnumText(Reflection::EnumDesc<BinType>::singleton(), text.c_str(), newBinType))
+		{
+			newBinType = SCRIPT_BIN;
+		}
+
+		setBinType(newBinType);
+	}
+
 	const char sBackpackItem[] = "BackpackItem";        // 0083a730 (doDeclare / classDescriptor)
 	const char sHopperBin[] = "HopperBin";              // 0083a740
 	const char sStarterPackService[] = "StarterPack";   // 0083a74c (also the constructor's setName)
@@ -112,12 +143,32 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId("TextureId", "Data", &BackpackItem::getTextureId, &BackpackItem::setTextureId, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType("BinType", "Data", &HopperBin::getBinType, &HopperBin::setBinType, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId(
+		"TextureId",
+		"Data",
+		&BackpackItem::getTextureId,
+		&BackpackItem::setTextureId,
+		Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType(
+		"BinType",
+		"Data",
+		&HopperBin::getBinType,
+		&HopperBin::setBinType,
+		Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<HopperBin, void(boost::shared_ptr<Instance>)> desc_Selected("Selected", "mouse");
 	static Reflection::SignalDesc<HopperBin, void(void)> desc_Deselected("Deselected");
-	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyCommand("Command", "Data", NULL, &HopperBin::setLegacyCommand, Reflection::PropertyDescriptor::LEGACY);
-	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyTextureName("TextureName", "Data", NULL, &HopperBin::setLegacyTextureName, Reflection::PropertyDescriptor::LEGACY);
+	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyCommand(
+		"Command",
+		"Data",
+		NULL,
+		&HopperBin::setLegacyCommand,
+		Reflection::PropertyDescriptor::LEGACY);
+	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyTextureName(
+		"TextureName",
+		"Data",
+		NULL,
+		&HopperBin::setLegacyTextureName,
+		Reflection::PropertyDescriptor::LEGACY);
 
 	Reflection::EnumDesc<HopperBin::BinType>::EnumDesc()
 		: EnumDescriptor("BinType", typeid(HopperBin::BinType))
@@ -228,12 +279,14 @@ namespace RBX
 
 	HopperBin::HopperBin()
 		: binType(SCRIPT_BIN),
-		  active(false)
+		active(false)
 	{
 		setName("HopperBin");
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Reflection::EnumDesc<enum RBX::HopperBin::BinType>;
 template class RBX::Reflection::SignalDescImpl<0,void __cdecl(void)>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::HopperBin::BinType>;

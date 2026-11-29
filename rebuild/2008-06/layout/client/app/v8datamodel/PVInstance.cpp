@@ -21,13 +21,13 @@
 
 namespace RBX
 {
-	static Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(
+	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(
 		"CoordinateFrame",
 		"Data",
 		NULL,
 		&PVInstance::setPVGridOffsetLegacy,
 		Reflection::PropertyDescriptor::LEGACY);
-	static Reflection::PropDescriptor<PVInstance, bool> prop_ControllerFlagShown(
+	Reflection::PropDescriptor<PVInstance, bool> prop_ControllerFlagShown(
 		"ControllerFlagShown",
 		"Appearance",
 		&PVInstance::getShowControllerFlag,
@@ -45,12 +45,12 @@ namespace RBX
 #pragma warning (disable : 4355) // 'this' : used in base member initializer list
 	PVInstance::PVInstance(const char* name)
 		: Base(name),
-		  IsControllable(this, &PVInstance::computeIsControllable),
-		  IsTopFlag(this, &PVInstance::computeIsTopFlag),
-		  TopPVController(this, &PVInstance::computeTopPVController),
-		  controllerType(Controller::NO_CONTROLLER),
-		  showControllerFlag(true),
-		  legacyOffset(NULL)
+		IsControllable(this, &PVInstance::computeIsControllable),
+		IsTopFlag(this, &PVInstance::computeIsTopFlag),
+		TopPVController(this, &PVInstance::computeTopPVController),
+		controllerType(Controller::NO_CONTROLLER),
+		showControllerFlag(true),
+		legacyOffset(NULL)
 	{
 	}
 #pragma warning (pop)
@@ -252,10 +252,20 @@ template class G3D::ReferenceCountedPointer<RBX::Controller>;
 template class RBX::Reflection::EnumDesc<enum RBX::Controller::ControllerType>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Controller::ControllerType>;
 template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Controller::ControllerType> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >;
-template class std::_Vector_val<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
-template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
-template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,
+    enum RBX::Controller::ControllerType> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,
+    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
+    enum RBX::Controller::ControllerType> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,
+    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
+    enum RBX::Controller::ControllerType> >,0> >;
+template class std::_Vector_val<enum RBX::Controller::ControllerType,
+    std::allocator<enum RBX::Controller::ControllerType> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,
+    enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,
+    std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
+template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,
+    std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
+template class std::vector<enum RBX::Controller::ControllerType,
+    std::allocator<enum RBX::Controller::ControllerType> >;

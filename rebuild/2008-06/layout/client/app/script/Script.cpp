@@ -14,10 +14,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "util/NativeContentProvider.h"   // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/Script.h"
 #include "script/ScriptContext.h"
 #include "v8tree/Service.h"
-#include "util/ContentProvider.h"
 #include "boost/thread/once.hpp"
 
 namespace RBX
@@ -67,8 +67,8 @@ void initScriptCpp()   // 005862a0 (boost::call_once target)
 
 Script::Script()   // 00586960
 	: DescribedCreatable("Script"),
-      disabled(false),
-      owner(NULL)
+	disabled(false),
+	owner(NULL)
 {
 	boost::call_once(&initScriptCpp, flagInitScriptCpp);
 	embeddedSource = helloWorld;
@@ -147,16 +147,32 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 		requestCode();	// prefetch the script source when entering a provider
 }
 
+// INFERRED: ContentProvider::requestContentString (00562730, registry placeholder func_00562730, exact) is not declared
+extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(RBX::ContentProvider* self, int unusedEdx,
+	boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
+
 boost::shared_ptr<const std::string> Script::requestCode()
 {
 	if (scriptId.isNull())
 		return embeddedSource;
 	else
-		return ContentProvider::singleton().requestContentString(scriptId);
+	{
+		if (ContentProvider* provider = ServiceProvider::create<ContentProvider>(this))
+		{
+			typedef boost::shared_ptr<const std::string> Code;
+			union { char raw[sizeof(Code)]; double align; } slot;
+			fn_00562730(provider, 0, reinterpret_cast<Code*>(slot.raw), scriptId);
+			Code code = *reinterpret_cast<Code*>(slot.raw);
+			reinterpret_cast<Code*>(slot.raw)->~Code();
+			return code;
+		}
+		return boost::shared_ptr<const std::string>();
+	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::function1<void,RBX::Security::Context *,std::allocator<boost::function_base> >;
 template class boost::function1<void,void *,std::allocator<boost::function_base> >;
-template class boost::shared_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const >;
-
+template class boost::shared_ptr<std::string const >;
 template void RBX::Name::callDoDeclare<RBX::sScript>();

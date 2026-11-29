@@ -68,8 +68,8 @@ namespace RBX
 	Reflection::BoundFuncDesc<C, F, 1>::BoundFuncDesc(FunctionSig function, const char* name, const char* arg1Name,
 		Arg1 default1, Security security)
 		: FuncDesc<C>(name, security),
-		  function(function),
-		  default1(default1)
+		function(function),
+		default1(default1)
 	{
 		declareSignature(arg1Name);
 	}
@@ -201,10 +201,7 @@ namespace RBX
 			return NULL;
 		}
 	}
-}
 
-namespace RBX
-{
 	// INFERRED: process-wide profiling window, double at 0094f640 (.data, initial 3.0); no header declares it (the same
 	extern double profilerWindow;
 }
@@ -234,8 +231,9 @@ void ProfilingItem::update()
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::_bi::list1<boost::_bi::value<unsigned int const *> >;
 template class boost::_bi::value<unsigned int const *>;
 template class boost::shared_ptr<RBX::Stats::TypedMemItem>;
-
 template void RBX::Name::callDoDeclare<RBX::Stats::sStats>();

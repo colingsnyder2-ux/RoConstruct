@@ -50,5 +50,8 @@ namespace RBX
 
 	protected:
 		virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider);
+
+	private:
+		void onEvent_spawnerTouched(boost::shared_ptr<Instance> other);
 	};
 }

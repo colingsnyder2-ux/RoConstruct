@@ -14,32 +14,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8kernel/Body2008.h"
-#include "../../../../native-classes/PVFrameOps.h"
-
-namespace RBX
-{
-	void Body::updatePV() const
-	{
-		if (parent)
-		{
-			const Body* rootNow = root;              // root read once per state-index read (edi in the target)
-			rootNow->updatePV();
-			if (stateIndex != rootNow->stateIndex)
-			{
-				parent->updatePV();
-				const G3D::CoordinateFrame& meInParentNow = link ? link->getChildInParent() : meInParent;
-				recoveredPVLocalFrame(parent->getPV(), meInParentNow, pv);
-				const Body* rootAfter = root;
-				rootAfter->updatePV();
-				stateIndex = rootAfter->stateIndex;
-			}
-		}
-	}
-}
-
+#undef _RELEASEASSERT
 #include <boost/thread/once.hpp>
 #include <limits.h>
+#include "v8kernel/Body2008.h"
+#include "../../../../native-classes/PVFrameOps.h"
 
 namespace RBX
 {
@@ -49,18 +28,18 @@ namespace RBX
 
 	Body::Body()
 		: leafBodyIndex(-1),
-		  numConnectors(0),
-		  unreadFlag(false),
-		  root(NULL),
-		  parent(NULL),
-		  index(-1),
-		  cofm(NULL),
-		  simBody(NULL),
-		  canThrottle(true),
-		  link(NULL),
-		  moment(G3D::Matrix3::zero()),
-		  mass(0.0f),
-		  stateIndex(getNextStateIndex())
+		numConnectors(0),
+		unreadFlag(false),
+		root(NULL),
+		parent(NULL),
+		index(-1),
+		cofm(NULL),
+		simBody(NULL),
+		canThrottle(true),
+		link(NULL),
+		moment(G3D::Matrix3::identity()),   // 00614a1b calls 00513e20 Matrix3::identity (fld1 diagonal), not zero 00513dc0
+		mass(0.0f),
+		stateIndex(getNextStateIndex())
 	{
 		root = this;
 		simBody = new SimBody(this);
@@ -290,5 +269,23 @@ namespace RBX
 	{
 		boost::call_once(&initWorldBody, worldBodyFlag);
 		return worldBody;
+	}
+
+	void Body::updatePV() const
+	{
+		if (parent)
+		{
+			const Body* rootNow = root;              // root read once per state-index read (edi in the target)
+			rootNow->updatePV();
+			if (stateIndex != rootNow->stateIndex)
+			{
+				parent->updatePV();
+				const G3D::CoordinateFrame& meInParentNow = link ? link->getChildInParent() : meInParent;
+				recoveredPVLocalFrame(parent->getPV(), meInParentNow, pv);
+				const Body* rootAfter = root;
+				rootAfter->updatePV();
+				stateIndex = rootAfter->stateIndex;
+			}
+		}
 	}
 }

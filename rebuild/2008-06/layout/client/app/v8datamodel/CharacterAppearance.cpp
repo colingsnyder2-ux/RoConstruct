@@ -77,9 +77,6 @@ namespace RBX
 	template class FactoryProduct<Skin, CharacterAppearance, sSkin>;
 	template class FactoryProduct<Shirt, Clothing, sShirt>;
 	template class FactoryProduct<Pants, Clothing, sPants>;
-	template DescribedCreatable<Clothing, CharacterAppearance, sClothing>::DescribedCreatable();
-	template DescribedCreatable<ShirtGraphic, CharacterAppearance, sShirtGraphic>::DescribedCreatable();
-	template DescribedCreatable<Skin, CharacterAppearance, sSkin>::DescribedCreatable();
 	template DescribedCreatable<Shirt, Clothing, sShirt>::DescribedCreatable();
 	template DescribedCreatable<Pants, Clothing, sPants>::DescribedCreatable();
 
@@ -230,7 +227,7 @@ namespace RBX
 	{
 		if (PartInstance* torso = humanoid->getTorso())
 			if (Decal* decal = torso->findFirstChildOfType<Decal>())
-				decal->setTexture(graphic);
+			decal->setTexture(graphic);
 	}
 
 	// Skin
@@ -250,6 +247,8 @@ namespace RBX
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
 template void RBX::Name::callDoDeclare<RBX::sClothing>();
 template void RBX::Name::callDoDeclare<RBX::sSkin>();

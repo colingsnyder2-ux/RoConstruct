@@ -51,8 +51,7 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 {
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
-		// +0x328 of the 2008 PartInstance (accessor provisional); the original draws when it is non-zero.
-		if (part->getTransparencyXml() != 0.0f)
+		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
 			Draw::selectionBox(part->getPart(), adorn, G3D::Color4(a, 0.0f, 1.0f - a, 0.5f)); // 00676e00 (Draw.cpp, Color4 overload)
@@ -87,7 +86,7 @@ namespace RBX
 
 	ForceField::ForceField()
 		: rendered(false),
-		  sparkleCycle(0)
+		sparkleCycle(0)
 	{
 		setName("ForceField");
 	}
@@ -117,6 +116,7 @@ namespace RBX
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::_bi::value<RBX::Adorn *>;
-
 template void RBX::Name::callDoDeclare<RBX::sForceField>();

@@ -24,56 +24,75 @@ extern CRobloxApp theApp;
 
 STDMETHODIMP CApp::LaunchIDE()
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    return static_cast<CRobloxApp*>(AfxGetApp())->initializeFramework(false) ? S_OK : E_FAIL;
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	return static_cast<CRobloxApp*>(AfxGetApp())->initializeFramework(false) ? S_OK : E_FAIL;
 }
 
 STDMETHODIMP CApp::get_ErrorReporting(ERROR_REPORTING* value)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    *value = static_cast<ERROR_REPORTING>(RBX::DebugSettings::singleton().errorReporting);
-    return S_OK;
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	*value = static_cast<ERROR_REPORTING>(RBX::DebugSettings::singleton().errorReporting);
+	return S_OK;
 }
 
 STDMETHODIMP CApp::get_HasErrorFiles(VARIANT_BOOL* value)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    *value = theApp.logManager.hasCrashLogs() ? VARIANT_TRUE : VARIANT_FALSE;
-    return S_OK;
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	*value = theApp.logManager.hasCrashLogs() ? VARIANT_TRUE : VARIANT_FALSE;
+	return S_OK;
+}
+
+bool CApp::hasErrorFiles()
+{
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	return theApp.logManager.hasCrashLogs();
 }
 
 STDMETHODIMP CApp::DeleteErrorFiles()
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    theApp.logManager.archiveCrashLogs();
-    return S_OK;
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	theApp.logManager.archiveCrashLogs();
+	return S_OK;
 }
 
 STDMETHODIMP CApp::get_IsUploadingErrorFiles(VARIANT_BOOL* value)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    *value = theApp.errorUploader->IsUploading() ? VARIANT_TRUE : VARIANT_FALSE;
-    return S_OK;
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	*value = theApp.errorUploader->IsUploading() ? VARIANT_TRUE : VARIANT_FALSE;
+	return S_OK;
 }
 
 STDMETHODIMP CApp::get_Version(BSTR* value)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    CComBSTR version(static_cast<CRobloxApp*>(AfxGetApp())->version.c_str());
-    return version.CopyTo(value);
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	CComBSTR version(static_cast<CRobloxApp*>(AfxGetApp())->version.c_str());
+	return version.CopyTo(value);
 }
 
 void CApp::uploadErrorFiles(const char* url)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    theApp.errorUploader->Upload(url, false);
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	theApp.errorUploader->Upload(url, false);
 }
 
 STDMETHODIMP CApp::SendErrorFiles(BSTR url)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    uploadErrorFiles(CString(url));
-    return S_OK;
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	uploadErrorFiles(CString(url));
+	return S_OK;
+}
+
+namespace RBX
+{
+	// INFERRED: defined in ImageContentRegistration.cpp (0055fa70, free function in namespace RBX, cdecl); no native
+	void clearFileCache();
+}
+
+STDMETHODIMP CApp::ClearFileCache()
+{
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	RBX::clearFileCache();
+	return S_OK;
 }
 
 OBJECT_ENTRY_AUTO(CLSID_App, CApp)

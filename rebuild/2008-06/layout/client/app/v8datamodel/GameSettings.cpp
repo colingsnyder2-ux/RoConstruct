@@ -94,13 +94,15 @@ namespace RBX
 
 	GameSettings::GameSettings()
 		: chatHistory(50),
-		  chatScrollLength(5),
-		  soundEnabled(true),
-		  softwareSound(false),
-		  funnyPhysics(false)
+		chatScrollLength(5),
+		soundEnabled(true),
+		softwareSound(false),
+		funnyPhysics(false)
 	{
 		setName("Game Options");
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();

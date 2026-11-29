@@ -18,6 +18,9 @@
 #include "reflection/enumconverter.h"
 
 template class RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>;
+template class RBX::Reflection::EnumDesc<CRenderSettings::AASamples>;
+template class RBX::Reflection::EnumDesc<CRenderSettings::BevelMode>;
+template class RBX::Reflection::EnumDesc<CRenderSettings::ShadowMode>;
 
 template class RBX::Reflection::EnumDesc<CRenderSettings::FrameRateManagerMode>;
 

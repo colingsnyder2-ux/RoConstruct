@@ -26,20 +26,20 @@ namespace RBX
 {
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
 		: mousePart(shared_from(mousePartPtr)),
-		  dragParts(),
-		  joined(true),
-		  rootInstance(rootInstance),
-		  contactManager(rootInstance->getWorld()->getContactManager())
+		dragParts(),
+		joined(true),
+		rootInstance(rootInstance),
+		contactManager(rootInstance->getWorld()->getContactManager())
 	{
 		DragUtilities::pvsToParts(pvInstances, dragParts);
 	}
 
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<boost::weak_ptr<PartInstance> >& partArray, RootInstance* rootInstance)
 		: mousePart(shared_from(mousePartPtr)),
-		  dragParts(partArray),
-		  joined(true),
-		  rootInstance(rootInstance),
-		  contactManager(rootInstance->getWorld()->getContactManager())
+		dragParts(partArray),
+		joined(true),
+		rootInstance(rootInstance),
+		contactManager(rootInstance->getWorld()->getContactManager())
 	{
 	}
 
@@ -128,26 +128,20 @@ namespace RBX
 
 		Dragger::safeRotate(primitives, rotMatrix, contactManager);
 	}
-}
 
-namespace RBX
-{
-bool MegaDragger::mousePartAlive()
+	bool MegaDragger::mousePartAlive()
 	{
 		return PartInstance::nonNullInWorkspace(mousePart.lock());
 	}
-}
 
-namespace RBX
-{
-bool MegaDragger::anyDragPartAlive() { return DragUtilities::anyPartAlive(dragParts); }
-G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta) {
-	G3D::Array<Primitive*> primitives;
-	DragUtilities::partsToPrimitives(dragParts, primitives);
-	if (primitives.size() > 0) {
-		G3D::Vector3 result = Dragger::safeMoveAlongLine(primitives, delta, contactManager);
-		return result;
+	bool MegaDragger::anyDragPartAlive() { return DragUtilities::anyPartAlive(dragParts); }
+	G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta) {
+		G3D::Array<Primitive*> primitives;
+		DragUtilities::partsToPrimitives(dragParts, primitives);
+		if (primitives.size() > 0) {
+			G3D::Vector3 result = Dragger::safeMoveAlongLine(primitives, delta, contactManager);
+			return result;
+		}
+		return G3D::Vector3::zero();
 	}
-	return G3D::Vector3::zero();
-}
 }

@@ -1,3 +1,19 @@
+// =============================================================================
+// World.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8world/World.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
 #include <set>
@@ -11,8 +27,11 @@
 #include "v8world/Primitive2008.h"
 #include "v8world/World2008.h"
 #include "v8world/ContactManager2008.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/CleanStage2008.h"
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
 #include "v8world/AssemblyLayout.h"
+#include "v8world/SleepStage2008.h" // SleepStage::getAwakeAssemblies for computeFallen 005e9c40
 
 namespace RBX
 {
@@ -82,7 +101,93 @@ namespace RBX
 			contactManager->onPrimitiveExtentsChanged(*it);
 		}
 	}
-#ifdef WORLD_HEADER_DECLARES_PRIMITIVE_INDEXARRAY
+	void World::doBreakJoints()
+	{
+		std::set<Joint*>::iterator it = breakableJoints.begin();
+
+		while (it != breakableJoints.end())
+		{
+			Joint* joint = *it;
+			++it;
+
+			if (joint->inKernel() && joint->isBroken())
+			{
+				this->inJointNotification = true;
+				Notifier<World, AutoDestroy>::raise(AutoDestroy(joint));
+				this->inJointNotification = false;
+			}
+		}
+	}
+
+	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL
+	// test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
+	static inline bool assemblyIsMoving(Assembly* a)
+	{
+		int state = AssemblyLayout::getSleepStatus(a);
+		return state == 3 || state == 1 || state == 2;
+	}
+
+	void World::sub_005e9550(int unused)
+	{
+		for (int i = 0; i < primitives.size(); i++)
+		{
+			Primitive* p = primitives[i];
+			Assembly* a = p->getAssembly();
+			bool moving = assemblyIsMoving(a);
+
+			if (moving && p != a->getRootClump()->getRootPrimitive())
+				continue;
+
+			p->getCoordinateFrame();
+
+			if (!moving)
+				p->getFastFuzzyExtents();
+		}
+	}
+
+	void World::sub_005e9bb0()
+	{
+		unknownB8.resize(0);
+
+		for (int i = 0; i < primitives.size(); i++)
+		{
+			Primitive* p = primitives[i];
+			Assembly* a = p->getAssembly();
+
+			if (assemblyIsMoving(a))
+			{
+				unknownB8.append(p);
+
+				if (p != a->getRootClump()->getRootPrimitive())
+					p->getCoordinateFrame();
+
+				p->getFastFuzzyExtents();
+			}
+		}
+	}
+
+	void World::computeFallen(G3D::Array<Primitive*>& fallen) const
+	{
+		const SleepStage::AssemblySet& awake = static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->getAwakeAssemblies();
+
+		for (SleepStage::AssemblySet::const_iterator cIt = awake.begin(); cIt != awake.end(); cIt++)
+		{
+			Assembly* assembly = *cIt;
+
+			if (assembly->getRootClump()->getRootPrimitive()->getCoordinateFrame().translation.y < -500.0f)
+			{
+				PrimIterator pEnd = assembly->assemblyPrimEnd();
+
+				for (PrimIterator it = assembly->assemblyPrimBegin(); it != pEnd; ++it)
+				{
+					Primitive* p = *it;
+
+					if (p->getCoordinateFrame().translation.y < -500.0f)
+						fallen.append(p);
+				}
+			}
+		}
+	}
 
 	void World::insertPrimitive(Primitive* p)
 	{
@@ -105,5 +210,5 @@ namespace RBX
 
 		p->world = NULL;
 	}
-#endif
+
 }

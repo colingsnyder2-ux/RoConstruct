@@ -1,3 +1,19 @@
+// =============================================================================
+// Players.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/network/Players.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include <RakPeer.h>
 #include <PluginInterface.h>
 #include "Network/Players.h"
@@ -51,7 +67,7 @@ private:
 protected:
 	PluginInterfaceAdapter(Class* c)
 		: PluginInterface(),
-		  c(c)
+		c(c)
 	{
 	}
 public:
@@ -88,9 +104,9 @@ namespace RBX
 			const char* arg2Name,
 			Security security)
 			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2()
+			function(function),
+			default1(),
+			default2()
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
@@ -100,18 +116,68 @@ namespace RBX
 using namespace RBX;
 using namespace RBX::Network;
 
-static Reflection::PropDescriptor<Players, int> propPlayerCount("NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI); // 009703a8
-static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers, &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD); // 0097029c
-Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer("LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD); // 00970388
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(&Players::getPlayerByID, "GetPlayerByID", "userID", Reflection::FunctionDescriptor::AnyCaller); // 00970340
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(&Players::chat, "Chat", "message", Reflection::FunctionDescriptor::AnyCaller); // 009704d8
-static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(&Players::reportAbuse, "ReportAbuse", "player", "message", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_players(&Players::getPlayers, "players", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(&Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller); // 009702f8
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(&Players::setAbuseReportUrl, "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacterOld(&Players::playerFromCharacter, "playerFromCharacter", "character", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacter(&Players::playerFromCharacter, "GetPlayerFromCharacter", "character", Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
+static Reflection::PropDescriptor<Players, int> propPlayerCount(
+	"NumPlayers",
+	"Data",
+	&Players::numPlayers,
+	NULL,
+	Reflection::PropertyDescriptor::UI); // 009703a8
+static Reflection::PropDescriptor<Players, int> propPlayerMaxCount(
+	"MaxPlayers",
+	"Data",
+	&Players::getMaxPlayers,
+	&Players::setMaxPlayers,
+	Reflection::PropertyDescriptor::STANDARD); // 0097029c
+Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer(
+	"LocalPlayer",
+	"Data",
+	&Players::getLocalPlayer,
+	NULL,
+	Reflection::PropertyDescriptor::STANDARD); // 00970388
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(
+	&Players::getPlayerByID,
+	"GetPlayerByID",
+	"userID",
+	Reflection::FunctionDescriptor::AnyCaller); // 00970340
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(
+	&Players::chat,
+	"Chat",
+	"message",
+	Reflection::FunctionDescriptor::AnyCaller); // 009704d8
+static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(
+	&Players::reportAbuse,
+	"ReportAbuse",
+	"player",
+	"message",
+	static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_players(
+	&Players::getPlayers,
+	"players",
+	Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_GetPlayers(
+	&Players::getPlayers,
+	"GetPlayers",
+	Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(
+	&Players::createLocalPlayer,
+	"CreateLocalPlayer",
+	"userId",
+	Reflection::FunctionDescriptor::AnyCaller); // 009702f8
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(
+	&Players::setAbuseReportUrl,
+	"SetAbuseReportUrl",
+	"url",
+	static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacterOld(
+	&Players::playerFromCharacter,
+	"playerFromCharacter",
+	"character",
+	Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacter(
+	&Players::playerFromCharacter,
+	"GetPlayerFromCharacter",
+	"character",
+	Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded("PlayerAdded", "player"); // 009704a0
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerRemoving("PlayerRemoving", "player"); // 00970520
 
@@ -130,8 +196,8 @@ namespace RBX
 
 		Players::Players()
 			: players(std::vector<boost::shared_ptr<Instance> >()),
-			  peer(NULL),
-			  maxPlayers(12)
+			peer(NULL),
+			maxPlayers(12)
 		{
 			setName("Players");
 			plugin.reset(new Plugin(this));
@@ -328,10 +394,7 @@ namespace RBX
 			return localPlayer;
 		}
 	}
-}
 
-namespace RBX
-{
 	void makeGuidString(std::string& result); // 005a80d0 (body in Guid.cpp / GuidGeneration.cpp)
 
 	namespace Network
@@ -352,18 +415,114 @@ namespace RBX
 
 		ChatMessage::ChatMessage(const char* message, boost::shared_ptr<Player> source)
 			: message(message),
-			  source(source)
+			source(source)
 		{
 			makeGuidString(time);
 		}
 	}
 }
 
-template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
+#ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED
+#include "v8datamodel/GameSettings.h"
+#include "util/standardout.h"
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Players::addChatMessage(const ChatMessage& message)
+		{
+			chatHistory.push_front(message);
+
+			while (chatHistory.size() > (size_t)GameSettings::singleton().chatHistory)
+				chatHistory.pop_back();
+
+			Notifier<Players, ChatMessage>::raise(message);
+			Player::event_Chatted.fire(message.source.get(), message.message, message.destination);
+		}
+
+#ifdef NATIVE_GUID_REGISTRY_LOOKUP
+		bool Players::OnReceive(RakPeerInterface* peer, Packet* packet)
+		{
+			switch (packet->data[0])
+			{
+				case 0x51: // ID_CHAT_ALL (2008 numbering)
+				try
+				{
+					RakNet::BitStream inBitstream(packet->data, packet->length, false);
+					inBitstream.IgnoreBits(8);
+
+					std::string foo;
+					inBitstream >> foo;
+
+					Guid::Data id;
+					id.scope = &Name::lookup(foo);
+					inBitstream >> id.index;
+
+					Instance* player = NULL;
+					GuidItem<Instance>::sub_0049ba80(id, player);
+
+					std::string message;
+					inBitstream >> message;
+
+					if (!player)
+					{
+						StandardOut::singleton()->print(MESSAGE_WARNING, "Chat message from unknown Player %s %s",
+							packet->systemAddress.ToString(true), message.c_str());
+					}
+					else if (player->getParent() == this)
+					{
+						ChatMessage event(message.c_str(), shared_from_polymorphic_downcast<Player>(player));
+						addChatMessage(event);
+
+						peer->Send(reinterpret_cast<const char*>(packet->data), packet->length, HIGH_PRIORITY, RELIABLE, 2,
+							packet->systemAddress, true);
+					}
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+				}
+				return false;
+
+				case 0x52: // abuse report (2008 numbering)
+				try
+				{
+					if (abuseReporter)
+					{
+						RakNet::BitStream inBitstream(packet->data, packet->length, false);
+						inBitstream.IgnoreBits(8);
+
+						AbuseReport r;
+						inBitstream >> r.submitterID;
+						inBitstream >> r.allegedAbuserID;
+						inBitstream >> r.comment;
+
+						abuseReporter->add(r, chatHistory);
+					}
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+				}
+				return false;
+
+				default:
+				return true;
+			}
+		}
+#endif
+	}
+}
+#endif
 
 bool RBX::Network::Players::superSafeOn() const
 {
-    if (localPlayer)
-        return Player::prop_SuperSafeChat.getValue(localPlayer.get());
-    return false;
+	if (localPlayer)
+		return Player::prop_SuperSafeChat.getValue(localPlayer.get());
+	return false;
 }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);

@@ -46,30 +46,29 @@ namespace RBX
 			FlagHeight.setDirty();
 		}
 	}
-}
 
-namespace RBX
-{
-void ModelInstance::onDescendentAdded(Instance* instance) {
-	PVInstance::onDescendentAdded(instance);
-	LocalGridExtents.setDirty();
-	WorldGridExtents.setDirty();
-	FlagHeight.setDirty();
-	if (instance == (Instance*)candidatePrimaryPart.get()) {
-		candidatePrimaryPart.reset();
-		updatePrimaryPart((PartInstance*)instance);
+	void ModelInstance::onDescendentAdded(Instance* instance) {
+		PVInstance::onDescendentAdded(instance);
+		LocalGridExtents.setDirty();
+		WorldGridExtents.setDirty();
+		FlagHeight.setDirty();
+		if (instance == (Instance*)candidatePrimaryPart.get()) {
+			candidatePrimaryPart.reset();
+			updatePrimaryPart((PartInstance*)instance);
+		}
+		shouldRenderSetDirty();
 	}
-	shouldRenderSetDirty();
-}
-void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance) {
-	if (primaryPart == (PartInstance*)instance.get()) primaryPart = 0;
-	if (candidatePrimaryPart.get() == (PartInstance*)instance.get()) candidatePrimaryPart.reset();
-	LocalGridExtents.setDirty();
-	WorldGridExtents.setDirty();
-	FlagHeight.setDirty();
-	shouldRenderSetDirty();
-	PVInstance::onDescendentRemoving(instance);
-}
+	void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance) {
+		if (primaryPart == (PartInstance*)instance.get()) primaryPart = 0;
+		if (candidatePrimaryPart.get() == (PartInstance*)instance.get()) candidatePrimaryPart.reset();
+		LocalGridExtents.setDirty();
+		WorldGridExtents.setDirty();
+		FlagHeight.setDirty();
+		shouldRenderSetDirty();
+		PVInstance::onDescendentRemoving(instance);
+	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::ComputeProp<RBX::Extents,RBX::ModelInstance>;

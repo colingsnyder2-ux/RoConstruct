@@ -19,6 +19,7 @@
 #include "v8kernel/Connector2008.h"
 #include "v8kernel/Constants.h"
 #include "util/Profiling.h"
+#include "util/Math.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData2008.h"
 
@@ -32,6 +33,60 @@ namespace RBX
 			totalEnergy += kernelData->bodies[i]->kineticEnergy();
 
 		return totalEnergy;
+	}
+
+	float Kernel::connectorSpringEnergy() const
+	{
+		float springPotential = 0.0f;
+
+		for (int i = 0; i < kernelData->connectors.size(); ++i)
+			springPotential += kernelData->connectors[i]->potentialEnergy();
+
+		return springPotential;
+	}
+
+	// Math::orthonormalizeIfNecessary 005df0a0 of the rotation, Body::setCoordinateFrame 00614400. INFERRED name.
+	void Kernel::moveBodiesTest(const G3D::Vector3& delta)
+	{
+		KernelData* data = kernelData;
+
+		for (int i = 0; i < data->bodies.size(); i++)
+		{
+			Body* body = data->bodies[i];
+			G3D::CoordinateFrame cframe = body->getCoordinateFrame();
+			cframe.translation += delta;
+			Math::rotateAboutYGlobal(cframe, 0.01f);
+			Math::orthonormalizeIfNecessary(cframe.rotation);
+			body->setCoordinateFrame(cframe);
+		}
+	}
+
+	void Kernel::stepMoveBodiesTest(int worldStepId)
+	{
+		if (worldStepId % Constants::worldStepsPerUiStep() == 0)
+		{
+			int uiStepId = worldStepId / Constants::worldStepsPerUiStep();
+			G3D::Vector3 direction(0.0f, 0.0f, 0.0f);
+
+			switch ((uiStepId / Constants::uiStepsPerSec()) % 4)
+			{
+				case 0:
+				direction.x = 1.0f;
+				break;
+				case 1:
+				direction.y = 1.0f;
+				break;
+				case 2:
+				direction.x = -1.0f;
+				break;
+				case 3:
+				direction.y = -1.0f;
+				break;
+			}
+
+			direction *= 0.4f;
+			moveBodiesTest(direction);
+		}
 	}
 
 	void Kernel::insertConnector(Connector* c)
@@ -160,6 +215,95 @@ namespace RBX
 		}
 	}
 #endif
+#ifdef BODY_HEADER_GRANTS_KERNEL_ACCESS
+	// (Array<Body*>::append 005fabc0); then the child's own children. INFERRED name.
+	void KernelData::addLeafBodies(Body* b)
+	{
+		for (int i = 0; i < b->numChildren(); i++)
+		{
+			Body* child = b->getChild(i);
+			if (child->numConnectors > 0)
+			{
+				leafBodies.fastAppend(child);
+			}
+			addLeafBodies(child);
+		}
+	}
+
+	// children. INFERRED name.
+	void KernelData::removeLeafBodies(Body* b)
+	{
+		b->updatePV();
+
+		for (int i = 0; i < b->numChildren(); i++)
+		{
+			Body* child = b->getChild(i);
+			if (child->leafBodyIndex >= 0)
+				leafBodies.fastRemove(child);
+			removeLeafBodies(child);
+		}
+	}
+
+	// Array<Body*>::append 005fabc0), then addLeafBodies 005faed0. INFERRED name.
+	void KernelData::insertBody(Body* b)
+	{
+		if (b->leafBodyIndex >= 0)
+			leafBodies.fastRemove(b);
+		bodies.fastAppend(b);
+		addLeafBodies(b);
+	}
+
+	void Kernel::insertBody(Body* b)
+	{
+		kernelData->insertBody(b);
+
+		float dt = Constants::kernelDt();
+		if (b->simBody)
+			b->simBody->dt = dt;
+	}
+
+	// result discarded (INFERRED: an unused local), bodies +0x0 fastRemove inline (kernelIndex +0x0, Array<Body*>::resize
+	void Kernel::removeBody(Body* b)
+	{
+		float dt = Constants::kernelDt();
+		KernelData* data = kernelData;
+		data->bodies.fastRemove(b);
+		data->removeLeafBodies(b);
+
+		if (b->simBody)
+			b->simBody->dt = 0.0f;
+	}
+	void KernelData::onConnectorAdded(Connector* c)
+	{
+		for (int i = 0; i < 2; i++)
+		{
+			Body* b = c->getBody(i);
+			if (b)
+			{
+				b->numConnectors++;
+				Body* root = b->getRoot();
+				if (root->getKernelIndex() != -1 && b != root && b->leafBodyIndex < 0)
+				{
+					leafBodies.fastAppend(b);
+				}
+			}
+		}
+	}
+
+	void KernelData::onConnectorRemoved(Connector* c)
+	{
+		for (int i = 0; i < 2; i++)
+		{
+			Body* b = c->getBody(i);
+			if (b)
+			{
+				b->numConnectors--;
+				if (b->leafBodyIndex >= 0 && b->numConnectors == 0)
+					leafBodies.fastRemove(b);
+			}
+		}
+	}
+#endif
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
@@ -167,4 +311,10 @@ namespace RBX
 void RBX::Kernel::removeConnector2ndPass(Connector* connector)
 {
 	kernelData->connectors2ndPass.fastRemove(connector);
+}
+
+// 005fa620 (registry placeholder func_005fa620; declared with its INFERRED name in v8kernel/Kernel2008.h):
+int RBX::Kernel::getUnknownKernelData0x28() const
+{
+	return kernelData->connectors.size();
 }

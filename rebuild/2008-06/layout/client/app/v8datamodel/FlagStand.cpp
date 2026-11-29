@@ -19,6 +19,7 @@
 #include "v8datamodel/Flag.h"
 #include <vector>
 #include <stdlib.h>
+#include "reflection/property.h"
 
 namespace RBX
 {
@@ -43,17 +44,10 @@ namespace RBX
 
 		return possibleLocations[index];
 	}
-}
 
-#include "reflection/property.h"
 
-namespace RBX
-{
 FlagStandService::~FlagStandService() {}
-}
 
-namespace RBX
-{
 FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
  if (flagStands.empty()) return NULL;
  for (std::list<FlagStand*>::const_iterator iter=flagStands.begin();iter!=flagStands.end();iter++)

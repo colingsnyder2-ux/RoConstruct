@@ -20,11 +20,11 @@ namespace RBX
 {
 	Edge::Edge(Primitive* prim0, Primitive* prim1)
 		: edgeState(Sim::UNDEFINED),
-		  prim0(prim0),
-		  prim1(prim1),
-		  index0(-1),
-		  index1(-1),
-		  inEdgeList(false)
+		prim0(prim0),
+		prim1(prim1),
+		index0(-1),
+		index1(-1),
+		inEdgeList(false)
 	{
 	}
 
@@ -36,3 +36,44 @@ namespace RBX
 			prim1 = p;
 	}
 }
+
+#ifdef SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
+#include "v8world/SpatialHash2008.h"
+#include "v8world/Primitive2008.h"
+
+namespace RBX
+{
+	// INFERRED name (no donor counterpart: the 2007 SpatialHash has no tree levels).
+	void SpatialHash::releaseTreeNode(SpatialTreeNode* node)
+	{
+		SpatialTreeNode** temp = &levels[node->level][node->hashId].treeNodes;
+		while (*temp != node)
+			temp = &(*temp)->next;
+		*temp = node->next;
+		node->next = freeTreeNodes;
+		freeTreeNodes = node;
+	}
+
+	void SpatialHash::removeNodeFromHash(SpatialNode* remove)
+	{
+		SpatialNode** temp = &levels[remove->level][remove->hashId].nodes;
+		while (*temp != remove)
+			temp = &(*temp)->nextHashLink;
+		*temp = remove->nextHashLink;
+	}
+
+	SpatialNode* SpatialHash::findNode(Primitive* p, const Vector3int32& grid)
+	{
+		int level = p->spatialNodes->level;
+		int hash = getHash(level, grid);
+		SpatialNode* result = levels[level][hash].nodes;
+		while (result->primitive != p || result->gridId != grid)
+		{
+			result = result->nextHashLink;
+			if (!result)
+				break;
+		}
+		return result;
+	}
+}
+#endif

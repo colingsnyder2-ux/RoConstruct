@@ -23,11 +23,11 @@ namespace RBX
 	{
 		ClassDescriptor::ClassDescriptor()
 			: Descriptor("<<<ROOT>>>"),
-			  PropertyContainer(NULL),
-			  SignalContainer(NULL),
-			  FunctionContainer(NULL),
-			  derivedClasses(),
-			  base(NULL)
+			PropertyContainer(NULL),
+			SignalContainer(NULL),
+			FunctionContainer(NULL),
+			derivedClasses(),
+			base(NULL)
 		{
 		}
 
@@ -74,11 +74,11 @@ namespace RBX
 	{
 		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
 			: Descriptor(name),
-			  PropertyContainer(&base),
-			  SignalContainer(&base),
-			  FunctionContainer(&base),
-			  derivedClasses(),
-			  base(&base)
+			PropertyContainer(&base),
+			SignalContainer(&base),
+			FunctionContainer(&base),
+			derivedClasses(),
+			base(&base)
 		{
 			{
 				boost::recursive_mutex::scoped_lock lock(sync());

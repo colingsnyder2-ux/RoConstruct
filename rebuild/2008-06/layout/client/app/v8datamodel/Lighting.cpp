@@ -17,6 +17,8 @@
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
+#include "util/Name.h"
+#include <boost/date_time/posix_time/time_formatters.hpp>
 
 namespace RBX
 {
@@ -38,7 +40,7 @@ namespace RBX
 
 	Reflection::SignalDesc<Lighting, void(bool)> Lighting::event_LightingChanged("LightingChanged", "skyboxChanged");
 
-	static Reflection::PropDescriptor<Lighting, std::string> prop_Time(
+	Reflection::PropDescriptor<Lighting, std::string> prop_Time(
 		"TimeOfDay",
 		"Data",
 		&Lighting::getTimeStr,
@@ -46,7 +48,7 @@ namespace RBX
 		Reflection::PropertyDescriptor::STANDARD);
 
 	// INFERRED: the object name (desc_ShadowColor) follows the donor desc_ClearColor pattern; the binary records none.
-	static Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor(
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor(
 		"ShadowColor",
 		"Appearance",
 		&Lighting::getShadowColor3,
@@ -55,20 +57,20 @@ namespace RBX
 
 	Lighting::Lighting()
 		: ambientTop(209/255.0f, 208/255.0f, 217/255.0f),
-		  ambientBottom(122/255.0f, 134/255.0f, 120/255.0f),
-		  hasSky(true),
-		  clearColor(G3D::Color3::white()),
-		  shadowColor(0.7f, 0.7f, 0.72f, 1.0f),
-		  timeOfDay(boost::posix_time::duration_from_string("14:00:00")),
-		  colorShiftTop(0.0f, 0.0f, 0.0f),
-		  colorShiftBottom(0.0f, 0.0f, 0.0f),
-		  brightness(1.0f),
-		  ambient(0.5f, 0.5f, 0.5f),
-		  mainDiffuse(1.0f, 1.0f, 1.0f),
-		  mainSpecular(1.0f, 1.0f, 1.0f),
-		  fillDiffuse(1.0f, 1.0f, 1.0f),
-		  fillSpecular(0.0f, 0.0f, 0.0f),
-		  fillScale(1.0f, 1.0f, 1.0f)
+		ambientBottom(122/255.0f, 134/255.0f, 120/255.0f),
+		hasSky(true),
+		clearColor(G3D::Color3::white()),
+		shadowColor(0.7f, 0.7f, 0.72f, 1.0f),
+		timeOfDay(boost::posix_time::duration_from_string("14:00:00")),
+		colorShiftTop(0.0f, 0.0f, 0.0f),
+		colorShiftBottom(0.0f, 0.0f, 0.0f),
+		brightness(1.0f),
+		ambient(0.5f, 0.5f, 0.5f),
+		mainDiffuse(1.0f, 1.0f, 1.0f),
+		mainSpecular(1.0f, 1.0f, 1.0f),
+		fillDiffuse(1.0f, 1.0f, 1.0f),
+		fillSpecular(0.0f, 0.0f, 0.0f),
+		fillScale(1.0f, 1.0f, 1.0f)
 	{
 		skyParameters.lightColor = G3D::Color3(152/255.0f, 137/255.0f, 102/255.0f);
 		skyParameters.setTime(timeOfDay.total_seconds());
@@ -104,9 +106,8 @@ namespace RBX
 		}
 	}
 
-#ifdef NATIVE_LIGHTING_BRIGHTNESS_PENDING
-	// result. INFERRED: descriptor object name and "Appearance" category follow desc_ShadowColor above.
-	static Reflection::PropDescriptor<Lighting, float> desc_Brightness(
+	// INFERRED: descriptor object name and "Appearance" category follow desc_ShadowColor above.
+	Reflection::PropDescriptor<Lighting, float> desc_Brightness(
 		"Brightness",
 		"Appearance",
 		&Lighting::getBrightness,
@@ -126,7 +127,6 @@ namespace RBX
 				runService->invalidateRunViews();
 		}
 	}
-#endif // NATIVE_LIGHTING_BRIGHTNESS_PENDING
 
 	void Lighting::setTime(const boost::posix_time::time_duration& value)
 	{
@@ -161,8 +161,7 @@ namespace RBX
 		setTime(boost::posix_time::seconds(value * 60.0));
 	}
 
-#ifdef LIGHTING_HEADER_DECLARES_GEOGRAPHICLATITUDE
-	static Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude(
+	Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude(
 		"GeographicLatitude",
 		"Data",
 		&Lighting::getGeographicLatitude,
@@ -187,7 +186,6 @@ namespace RBX
 				runService->invalidateRunViews();
 		}
 	}
-#endif
 
 	void Lighting::replaceSky(Sky* newSky)
 	{
@@ -243,37 +241,32 @@ namespace RBX
 	template boost::shared_ptr<Lighting> Creatable<Instance>::create<Lighting>();
 }
 
-template class boost::token_iterator<boost::char_separator<char,std::char_traits<char> >,std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
-template class std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >;
-
-#include "util/Name.h"
-
 namespace RBX
 {
 
-G3D::Color3 Lighting::getAmbient() const
-{
-	return ambient;
-}
+	G3D::Color3 Lighting::getAmbient() const
+	{
+		return ambient;
+	}
 
 }
 
 namespace RBX
 {
 	// INFERRED: descriptor names and the "Appearance" category follow the donor Lighting pattern; the binary's
-	static Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop(
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop(
 		"ColorShift_Top",
 		"Appearance",
 		&Lighting::getColorShiftTop,
 		&Lighting::setColorShiftTop,
 		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftBottom(
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftBottom(
 		"ColorShift_Bottom",
 		"Appearance",
 		&Lighting::getColorShiftBottom,
 		&Lighting::setColorShiftBottom,
 		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Lighting, G3D::Color3> desc_Ambient(
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_Ambient(
 		"Ambient",
 		"Appearance",
 		&Lighting::getAmbient,
@@ -323,12 +316,17 @@ namespace RBX
 	}
 }
 
-#include <boost/date_time/posix_time/time_formatters.hpp>
-
 namespace RBX
 {
-std::string Lighting::getTimeStr() const
+	std::string Lighting::getTimeStr() const
 	{
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
 }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class boost::token_iterator<boost::char_separator<char,std::char_traits<char> >,
+    std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,
+    std::char_traits<char>,std::allocator<char> > >;
+template class std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >;

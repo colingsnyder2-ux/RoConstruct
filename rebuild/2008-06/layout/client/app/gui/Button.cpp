@@ -59,7 +59,7 @@ namespace RBX
 
 	KeyButton::KeyButton(const std::string& name, SDLKey keyCode)
 		: keyCode(keyCode),
-		  keyIsDown(false)
+		keyIsDown(false)
 	{
 		setName(name);
 	}
@@ -77,7 +77,7 @@ namespace RBX
 
 	ImageButton::ImageButton(Adorn* adorn, Verb* verb, const std::string& title)
 		: VerbWidget(verb),
-		  guiImageDraw(adorn, verb->getName().toString())
+		guiImageDraw(adorn, verb->getName().toString())
 	{
 		setName(title);
 	}
@@ -89,7 +89,7 @@ namespace RBX
 
 	ImageKeyButton::ImageKeyButton(Adorn* adorn, const std::string& name, SDLKey keyCode)
 		: KeyButton(name, keyCode),
-		  imageDraw(adorn, name)
+		imageDraw(adorn, name)
 	{
 	}
 

@@ -22,6 +22,21 @@
 #include "v8world/Block2008.h"
 #include "v8kernel/Body2008.h"
 #include <G3D/Vector3int16.h>
+#include <G3D/Array.h>
+#include <G3D/CoordinateFrame.h>
+#include <G3D/Vector2.h>
+#include "AppUnit658/Edge.h"
+#include "v8kernel/KernelIndex.h"
+#include "v8world/Geometry2008.h"
+#include "util/Guid.h"
+#include "util/Vector3int32.h"
+#include "util/Extents.h"
+#include "util/SurfaceType.h"
+#include "util/ComputeProp.h"
+#include "util/NormalId.h"
+#include "leaves2008/BlockBlockContact2008.h"
+#include "v8kernel/Kernel2008.h" // the 2008 Kernel (removeConnector 005fb1f0); formerly the donor v8kernel/Kernel.h
+#include "v8kernel/Connector.h"
 
 namespace RBX
 {
@@ -102,20 +117,6 @@ namespace RBX
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include <G3D/Array.h>
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Vector2.h>
-#include "AppUnit658/Edge.h"
-#include "v8kernel/KernelIndex.h"
-#include "v8world/Geometry2008.h"
-#include "util/Guid.h"
-#include "util/Vector3int32.h"
-#include "util/Extents.h"
-#include "util/SurfaceType.h"
-#include "util/ComputeProp.h"
-#include "util/NormalId.h"
-
-#include "leaves2008/BlockBlockContact2008.h"
 
 namespace RBX
 {
@@ -493,18 +494,15 @@ namespace RBX
 	}
 }
 
-#include "v8kernel/Kernel2008.h" // the 2008 Kernel (removeConnector 005fb1f0); formerly the donor v8kernel/Kernel.h
-#include "v8kernel/Connector.h"
-
 namespace RBX
 {
 	Contact::Contact(Primitive* prim0, Primitive* prim1)
 		: Edge(prim0, prim1),
-		  lastContactStep(-1),
-		  steppingIndex(-1),
-		  jointK(0),
-		  elasticJointK(0),
-		  kFriction(0)
+		lastContactStep(-1),
+		steppingIndex(-1),
+		jointK(0),
+		elasticJointK(0),
+		kFriction(0)
 	{
 	}
 

@@ -18,6 +18,9 @@
 #include "AppUnit668/TreeStage.h"
 #include "v8world/Primitive.h"
 #include "v8world/Joint.h"
+#include <v8world/Joint.h>
+#include <v8world/Primitive.h>
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -36,12 +39,12 @@ namespace RBX
 		p->removeFromStage(this);
 	}
 
-int TreeStage::getMetric(MetricType metricType)
-{
-	if (metricType != MAX_TREE_DEPTH)
-		return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
-	return maxTreeDepth;
-}
+	int TreeStage::getMetric(MetricType metricType)
+	{
+		if (metricType != MAX_TREE_DEPTH)
+			return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
+		return maxTreeDepth;
+	}
 
 	void TreeStage::dirtyAssemblies(Joint* j)
 	{
@@ -64,23 +67,15 @@ int TreeStage::getMetric(MetricType metricType)
 		process();
 		IStage::stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
 	}
-}
 
-#include <v8world/Joint.h>
-#include <v8world/Primitive.h>
-#include "util/Name.h"
-
-namespace RBX
-{
-
-class Joint* __cdecl getJoint(class Primitive* p, enum Joint::JointType jointType)
-{
-	for (class Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
+	class Joint* __cdecl getJoint(class Primitive* p, enum Joint::JointType jointType)
 	{
-		if (j->getJointType() == jointType)
-			return j;
+		for (class Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
+		{
+			if (j->getJointType() == jointType)
+				return j;
+		}
+		return 0;
 	}
-	return 0;
-}
 
 }
