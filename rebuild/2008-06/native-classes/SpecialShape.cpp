@@ -8,6 +8,7 @@
 #include "v8datamodel/SpecialShape.h"
 #include "v8datamodel/PartInstance.h"
 #include "reflection/enumconverter.h"
+#include "util/RunStateOwner.h"
 
 namespace RBX
 {
@@ -112,6 +113,30 @@ namespace RBX
 			setMeshType(FILE_MESH);
 		}
 	}
+}
+
+namespace RBX
+{
+	// Emitted right after this unit's last body (005a008d), so placed here; /fp:fast gives the target fld1; fdiv mem.
+	// 005a0090 / 005a00b0 / 005a00d0 (func_*, 21 B each): the RunService CPU-percent getters declared in
+	// util/RunStateOwner.h, bound by address in the WorkspaceStatsItem constructor 005a5c90 (pointer refs at
+	// 005a5df5 and its neighbours; "Physics CPU %" / "Render CPU %" / "Ui CPU %"). Target: fld1; fdiv framePeriod
+	// (+0x1c0); fmul time (+0x1c8 / +0x1d0 / +0x1d8); fmul 100.0 (0x817a88).
+	double RunService::getPhysicsCpuPercent() const
+	{
+		return 1.0 / framePeriod * unknown0x1c8 * 100.0;
+	}
+
+	double RunService::getRenderCpuPercent() const
+	{
+		return 1.0 / framePeriod * unknown0x1d0 * 100.0;
+	}
+
+	double RunService::getUiCpuPercent() const
+	{
+		return 1.0 / framePeriod * unknown0x1d8 * 100.0;
+	}
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

@@ -164,6 +164,23 @@ namespace RBX
 		runViewValid(view);
 		views.erase(view);
 	}
+
+	// 00554330 (func_00554330, 18 B): set stopRequested (+0x248) and notify stateChangedCondition (+0x264,
+	// boost::condition::notify_all 005f1d30, tail call). Caller DataModel::closeDataModel 0057b800 calls it on the
+	// copied runService under the first Lock (see DataModelClose.cpp).
+	void RunService::requestStop()
+	{
+		stopRequested = true;
+		stateChangedCondition.notify_all();
+	}
+
+	// 00554460 (func_00554460, 16 B): if (runThread) runThread->join() (boost::thread::join 005a6850, tail call).
+	// Caller DataModel::closeDataModel 0057b800 when joinRunThread is set.
+	void RunService::stop()
+	{
+		if (runThread.get())
+			runThread->join();
+	}
 }
 
 #ifdef NATIVE_RUNSERVICE_LAYOUT_PENDING
