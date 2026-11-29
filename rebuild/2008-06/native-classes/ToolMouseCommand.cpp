@@ -10,6 +10,15 @@ namespace RBX
 {
 	const char sToolMouseCommand[] = "ToolMouseCommand";
 
+	// 005fe240 (registry ?mutex@Name, which is wrong: ToolMouseCommand vtable slot 0 at 0084183c holds it): the inline
+	// Name::declare<sToolMouseCommand>() (call_once of callDoDeclare 005fd800, then doDeclare 005fd620, whose static Name
+	// is declared from the string "ToolMouseCommand" at 00961ed4). util/Name.h declares Named<>::getName without a body,
+	// so this unit gives it as an explicit specialization (the AxisMoveToolCore.cpp / AppUnit660 pattern).
+	template<> const Name& Named<ScriptMouseCommand, sToolMouseCommand>::getName() const
+	{
+		return Name::declare<sToolMouseCommand>();
+	}
+
 	ToolMouseCommand::ToolMouseCommand(Workspace* workspace, Tool* tool)
 		: Base(workspace),
 		  tool(shared_from(tool))

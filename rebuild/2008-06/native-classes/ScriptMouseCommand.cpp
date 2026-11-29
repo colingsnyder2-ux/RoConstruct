@@ -24,4 +24,40 @@ namespace RBX
 	{
 		return mouse->getIcon();
 	}
+
+	// 00643090 (placeholder func_00643090; ScriptMouseCommand vtable 0084a894 slots 0084a89c onMouseHover and 0084a8a0
+	// onMouseIdle, both ICF-folded to this one body): mov ecx,[ecx+0x1c]; jmp Mouse::update 0064e660. Bodies and source
+	// order from the rbxgs/openrbx ScriptMouseCommand.cpp (onMouseHover, onMouseIdle, onMouseDown, onMouseUp, onPeekKeyDown).
+	void ScriptMouseCommand::onMouseHover(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+	}
+
+	// 00643090 (folded with onMouseHover, vtable slot 0084a8a0).
+	void ScriptMouseCommand::onMouseIdle(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+	}
+
+	// 006430a0 (placeholder func_006430a0; vtable 0084a894 slots 0084a898 onMouseDown, 0084a8a8 onMouseUp and 0084a8b4
+	// onPeekKeyDown, ICF-folded): Mouse::update 0064e660 on mouse (+0x1c), returns this.
+	MouseCommand* ScriptMouseCommand::onMouseDown(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
+
+	// 006430a0 (folded with onMouseDown, vtable slot 0084a8a8).
+	MouseCommand* ScriptMouseCommand::onMouseUp(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
+
+	// 006430a0 (folded with onMouseDown, vtable slot 0084a8b4).
+	MouseCommand* ScriptMouseCommand::onPeekKeyDown(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
 }
