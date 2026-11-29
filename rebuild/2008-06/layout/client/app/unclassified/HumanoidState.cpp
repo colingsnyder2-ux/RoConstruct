@@ -9,8 +9,6 @@
 #include "RbxGraphics/Adorn.h"
 #include <G3D/AABox.h>
 #include <G3D/Ray.h>
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include
-#include "util/Name.h"
 
 namespace RBX
 {
@@ -262,13 +260,6 @@ bool HumanoidState::findClimbable(Adorn* adorn)
 		return true;
 	}
 	return false;
-}
-
-void __cdecl HumanoidState::stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller)
-{
-	state->preStep(dt);
-	transition(state, dt);
-	state->onStep(dt, controller);
 }
 
 }

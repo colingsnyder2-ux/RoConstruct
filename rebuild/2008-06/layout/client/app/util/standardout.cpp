@@ -17,7 +17,6 @@
 #include "leaves2008/StandardOut2008.h"
 #include "leaves2008/Log2008.h"
 #include <G3D/format.h>
-#include <new>
 
 namespace RBX
 {
@@ -83,6 +82,11 @@ namespace RBX
 #endif
 }
 
+template class boost::enable_shared_from_this<RBX::StandardOut>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::StandardOut,RBX::StandardOutMessage> *> >;
+
+#include <new>
+
 // INFERRED: this is the scalar deleting destructor (vector deleting dtor with flag bit 0 = delete).
 extern "C" RBX::StandardOut* __fastcall fn_005696d0(RBX::StandardOut* self, int unusedEdx, unsigned int flags)
 {
@@ -93,9 +97,3 @@ extern "C" RBX::StandardOut* __fastcall fn_005696d0(RBX::StandardOut* self, int 
 	}
 	return self;
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::enable_shared_from_this<RBX::StandardOut>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::StandardOut,
-    RBX::StandardOutMessage> *> >;

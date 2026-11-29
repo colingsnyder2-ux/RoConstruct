@@ -18,13 +18,9 @@
 ActiveDocView::ActiveDocView() { activeDocViews.insert(this); }
 ActiveDocView::~ActiveDocView() { activeDocViews.erase(this); }
 
+template class std::pair<std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator,std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator>;
+
 void ActiveDocView::refresh()
 {
-	update(activeDocDataModel, boost::shared_ptr<RBX::DataModel>());
+    update(activeDocDataModel, boost::shared_ptr<RBX::DataModel>());
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::pair<std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,
-    std::allocator<ActiveDocView *>,0> >::iterator,std::_Tree<std::_Tset_traits<ActiveDocView *,
-    std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator>;

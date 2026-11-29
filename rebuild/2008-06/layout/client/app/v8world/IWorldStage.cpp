@@ -15,8 +15,6 @@
 // =============================================================================
 
 #include "v8world/IWorldStage.h"
-#include "v8world/ClumpStage2008.h"
-#include "v8world/Joints2008.h"
 
 namespace RBX
 {
@@ -24,7 +22,13 @@ namespace RBX
 	{
 		return getDownstreamWS()->getMetric(metricType);
 	}
+}
 
+#include "v8world/ClumpStage2008.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
 	void ClumpStage::onEdgeAdded(Edge* e)
 	{
 		IWorldStage::onEdgeAdded(e);

@@ -16,8 +16,6 @@
 
 #include "v8tree/Verb.h"
 #include "util/Name.h"
-#include "StandardVerbs.h"
-#include "v8tree/VerbContainer.h"
 
 namespace RBX
 {
@@ -51,15 +49,25 @@ namespace RBX
 	}
 }
 
+#include "StandardVerbs.h"
+
 RBX::Verb::Verb(VerbContainer* container, std::string name)
 	: name(Name::declare(name.c_str(), -1)), container(container) {
 	container->verbs[&this->name] = this;
 }
 
+template class std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >;
+template class std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >;
+
 RBX::Verb::~Verb()
 {
 	if (container) container->verbs.erase(&name);
 }
+
+template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator>;
+
+#include "v8tree/VerbContainer.h"
 
 RBX::VerbContainer::VerbContainer(VerbContainer* parent) : parent(parent) {}
 
@@ -68,21 +76,6 @@ void RBX::VerbContainer::setVerbParent(VerbContainer* parent)
 	this->parent = parent;
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,
-    std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,
-    std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >;
-template class std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >;
-template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,
-    0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,
-    std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator>;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,
-    RBX::Verb *> > >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,
-    0> >::_Node *>;
-template class std::map<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,
-    std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> > >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::_Node *>;
+template class std::map<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> > >;

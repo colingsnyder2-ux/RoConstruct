@@ -11473,55 +11473,131 @@
 "client/rendering/renderlib/TextureProxy.cpp",
 "merged unit, partial"
 ],
-"00402420": [
-"client/app/unclassified/ChatMessage.cpp",
-"split unit"
-],
-"005acfa0": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"00597700": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"0059f190": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"005b7a40": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"0056d220": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"0056d260": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"0048b590": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
-"004f1910": [
-"client/app/unclassified/LuaArguments2008.cpp",
-"split unit"
-],
 "005ad380": [
 "client/app/unclassified/LuaArguments2008.cpp",
 "split unit"
 ],
-"005f20e0": [
-"client/app/unclassified/CLuaHtmlView.cpp",
+"005e4920": [
+"client/app/unclassified/Glue.cpp",
+"split unit"
+],
+"005e4d30": [
+"client/app/unclassified/RotateV.cpp",
+"split unit"
+],
+"005e4b90": [
+"client/app/unclassified/RotateP.cpp",
+"split unit"
+],
+"005e4a60": [
+"client/app/unclassified/Rotate.cpp",
+"split unit"
+],
+"004672d0": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"006fc7f0": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b1580": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b1660": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b16c0": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b1ce0": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b1f10": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b2140": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"007b2520": [
+"client/rendering/g3d/glg3dcpp/tonemap.cpp",
+"split unit"
+],
+"0068cf50": [
+"client/app/unclassified/VisualEngine.cpp",
+"split unit"
+],
+"004d73a0": [
+"client/app/unclassified/VisualEngine.cpp",
+"split unit"
+],
+"0068ddc0": [
+"client/app/unclassified/VisualEngine.cpp",
+"split unit"
+],
+"00718a10": [
+"client/app/unclassified/CXTCaption.cpp",
+"split unit"
+],
+"0078e770": [
+"client/app/unclassified/CXTCaption.cpp",
+"split unit"
+],
+"00760640": [
+"client/app/unclassified/CXTCaption.cpp",
+"split unit"
+],
+"007b0090": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"007b0170": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"007b0250": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"007b04e0": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"007b05b0": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"007b0c00": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"007fc550": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"00801510": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"008019f0": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"00801a30": [
+"client/rendering/g3d/glg3dcpp/draw.cpp",
+"split unit"
+],
+"00422a50": [
+"client/app/unclassified/CXTTreeCtrl.cpp",
 "split unit"
 ],
 "0043a0f0": [
-"client/app/unclassified/XBoolItem.cpp",
-"split unit"
-],
-"00441360": [
 "client/app/unclassified/XBoolItem.cpp",
 "split unit"
 ],
@@ -11543,130 +11619,6 @@
 ],
 "0043d330": [
 "client/app/unclassified/XBoolItem.cpp",
-"split unit"
-],
-"004dab30": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"006700c0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"00541ed0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068b780": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0067c4d0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"00546d60": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"006918c0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0069a2e0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0069af30": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068ce10": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068cd70": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068cc10": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068ccc0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068cb60": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068d030": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068cf50": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"004d7380": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068fe50": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"006918e0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"006918f0": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068d650": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068d660": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068d640": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068d630": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068dd90": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"0068d620": [
-"client/app/unclassified/CompositorManager.cpp",
-"split unit"
-],
-"00718a10": [
-"client/app/unclassified/CXTCaption.cpp",
-"split unit"
-],
-"0078e770": [
-"client/app/unclassified/CXTCaption.cpp",
-"split unit"
-],
-"00760640": [
-"client/app/unclassified/CXTCaption.cpp",
-"split unit"
-],
-"00422a50": [
-"client/app/unclassified/CXTTreeCtrl.cpp",
-"split unit"
-],
-"007fda60": [
-"client/app/v8datamodel/rootinstance.cpp",
 "split unit"
 ],
 "0075d8b0": [
@@ -11709,43 +11661,19 @@
 "client/app/unclassified/HumanoidState.cpp",
 "split unit"
 ],
-"00645450": [
-"client/app/unclassified/HumanoidState.cpp",
+"00681180": [
+"client/app/unclassified/RbxSky.cpp",
 "split unit"
 ],
 "006c47e0": [
 "client/app/unclassified/CXTPReportPaintManager.cpp",
 "split unit"
 ],
-"00701200": [
-"client/app/unclassified/CXTPTabManager.cpp",
-"split unit"
-],
 "0043d3a0": [
 "client/app/unclassified/CXTPPropertyGridItemBool.cpp",
 "split unit"
 ],
-"00445410": [
-"client/app/unclassified/GlobalSettingsItem.cpp",
-"split unit"
-],
-"00445cf0": [
-"client/app/unclassified/GlobalSettingsItem.cpp",
-"split unit"
-],
-"00445c10": [
-"client/app/unclassified/GlobalSettingsItem.cpp",
-"split unit"
-],
 "00443140": [
-"client/app/unclassified/Classes.cpp",
-"split unit"
-],
-"0040b810": [
-"client/app/unclassified/Classes.cpp",
-"split unit"
-],
-"0040dc70": [
 "client/app/unclassified/Classes.cpp",
 "split unit"
 ],
@@ -11773,6 +11701,18 @@
 "client/app/unclassified/SpecData.cpp",
 "split unit"
 ],
+"007fda60": [
+"client/app/v8datamodel/rootinstance.cpp",
+"split unit"
+],
+"005e4710": [
+"client/app/unclassified/Weld.cpp",
+"split unit"
+],
+"005e4810": [
+"client/app/unclassified/Weld.cpp",
+"split unit"
+],
 "00666350": [
 "client/app/unclassified/HUMAN.cpp",
 "split unit"
@@ -11791,18 +11731,6 @@
 ],
 "0070d650": [
 "client/app/unclassified/CXTThemeManagerStyleFactory.cpp",
-"split unit"
-],
-"0042e770": [
-"client/app/unclassified/CXTPControlEdit.cpp",
-"split unit"
-],
-"0042e830": [
-"client/app/unclassified/CXTPControlEdit.cpp",
-"split unit"
-],
-"0042e8f0": [
-"client/app/unclassified/CXTPControlEdit.cpp",
 "split unit"
 ],
 "004d87e0": [
@@ -11841,20 +11769,12 @@
 "client/app/unclassified/CBrowserDocManager.cpp",
 "split unit"
 ],
-"0046f820": [
-"client/app/unclassified/LDrawModel.cpp",
-"split unit"
-],
 "005da5b0": [
 "client/app/unclassified/RefPropertyDescriptor.cpp",
 "split unit"
 ],
 "005e8ec0": [
 "client/app/unclassified/PhysicsService.cpp",
-"split unit"
-],
-"006005e0": [
-"client/app/unclassified/MenuSpacer.cpp",
 "split unit"
 ],
 "00628fd0": [
@@ -13489,10 +13409,6 @@
 "client/win/DxUserInput.cpp",
 "exact copy in exported unit"
 ],
-"004672d0": [
-"client/app/gui/ArrowPanel.cpp",
-"exact copy in exported unit"
-],
 "00469070": [
 "client/win/DxUserInput.cpp",
 "exact copy in exported unit"
@@ -14977,7 +14893,7 @@
 "client/app/v8datamodel/BrickColor.cpp",
 "exact copy in exported unit"
 ],
-"004d73a0": [
+"004d7380": [
 "client/rendering/rbxogre/RbxFont.cpp",
 "exact copy in exported unit"
 ],
@@ -17965,6 +17881,10 @@
 "client/app/gui/ScoreHud.cpp",
 "exact copy in exported unit"
 ],
+"0068d030": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
 "0068d060": [
 "client/app/gui/ScoreHud.cpp",
 "exact copy in exported unit"
@@ -18005,8 +17925,8 @@
 "client/rendering/rbxogre/RbxSceneManager.cpp",
 "exact copy in exported unit"
 ],
-"0068ddc0": [
-"client/rendering/rbxogre/RbxFont.cpp",
+"0068dd90": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
 "exact copy in exported unit"
 ],
 "0068de20": [
@@ -18035,6 +17955,10 @@
 ],
 "0068e8b0": [
 "client/app/v8datamodel/custommesh.cpp",
+"exact copy in exported unit"
+],
+"0068fe50": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
 "exact copy in exported unit"
 ],
 "0068fef0": [
@@ -18159,10 +18083,6 @@
 ],
 "006fa5a0": [
 "client/rendering/g3d/glg3dcpp/Win32Window.cpp",
-"exact copy in exported unit"
-],
-"006fc7f0": [
-"client/app/util/FileSystem.cpp",
 "exact copy in exported unit"
 ],
 "006fd220": [

@@ -19,6 +19,6 @@
 
 void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 {
-	bytes = heapSize;
-	blocks = heapCount;
+    bytes = heapSize;
+    blocks = heapCount;
 }

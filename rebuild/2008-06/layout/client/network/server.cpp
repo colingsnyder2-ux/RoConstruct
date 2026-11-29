@@ -17,9 +17,6 @@
 #include "Network/Server2008.h"
 #include "Network/Replicator2008.h"
 #include <algorithm>
-#include "Network/ClientProxy2008.h"
-#include "v8datamodel/Selection.h"
-#include "util/Name.h"
 
 bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 {
@@ -59,15 +56,22 @@ namespace RBX
 			return 0;
 		}
 	}
+}
 
-	namespace Network
-	{
+#include "Network/ClientProxy2008.h"
+#include "v8datamodel/Selection.h"
+#include "util/Name.h"
 
-		bool __cdecl Server::serverIsPresent(const Instance* context, bool)
-		{
-			const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
-			return (sp ? sp->find<Selection>() : 0) != 0;
-		}
+namespace RBX
+{
+namespace Network
+{
 
-	}
+bool __cdecl Server::serverIsPresent(const Instance* context, bool)
+{
+	const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
+	return (sp ? sp->find<Selection>() : 0) != 0;
+}
+
+}
 }

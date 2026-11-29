@@ -15,7 +15,6 @@
 // =============================================================================
 
 #include "gui/Gui.h"
-#include "RbxGraphics/Adorn.h"
 
 namespace RBX
 {
@@ -171,30 +170,45 @@ GuiItem* GuiItem::getGuiItem(int index)
 {
 	return dynamic_cast<GuiItem*>(getChild(index));
 }
+}
 
+namespace RBX
+{
 const GuiItem* GuiItem::getGuiParent() const
 {
 	return dynamic_cast<const GuiItem*>(getParent());
 }
+}
 
+namespace RBX
+{
 const G3D::Color4& GuiItem::menuSelect()
 {
 	static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
 	return c;
 }
+}
 
+namespace RBX
+{
 const G3D::Color4& GuiItem::menuEnabledFill()
 {
 	static G3D::Color4 c(0.3f, 0.3f, 0.3f, 1.0f);
 	return c;
 }
+}
 
+namespace RBX
+{
 const G3D::Color4& GuiItem::menuDisabledFill()
 {
 	static G3D::Color4 c(0.6f, 0.6f, 0.6f, 1.0f);
 	return c;
 }
+}
 
+namespace RBX
+{
 #ifdef UNIFIEDWIDGET_OUTOFTITLE_IN_GUI_UNIT
 GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
 {
@@ -246,7 +260,12 @@ GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
 
 	return processShown_OutOfTitle(event);
 }
+}
 
+#include "RbxGraphics/Adorn.h"
+
+namespace RBX
+{
 	void GuiRoot::render2dItem(Adorn* adorn, GuiItem* item)
 	{
 		setCanvasSize(G3D::Vector2(G3D::Vector2int16(adorn->getWidth(), adorn->getHeight())));
@@ -277,28 +296,43 @@ GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
 		G3D::Vector2 pixelPosition = GuiRoot::toPixelSize(position);
 		return canvas.positionPoint(pixelPosition, xLocation, yLocation);
 	}
+}
 
+namespace RBX
+{
 PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
 	: TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
 {
 }
+}
 
+namespace RBX
+{
 	int TextDisplay::getFontSize() const
 	{
 		return fontSize;
 	}
+}
 
+namespace RBX
+{
 std::string TextDisplay::getLabel() const
 {
 	return label;
 }
+}
 
+namespace RBX
+{
 void TextDisplay::render2d(Adorn* adorn)
 	{
 		label2d(adorn, getLabel(), fontColor, borderColor, align);
 	}
+}
 
-void TextDisplay::init()
+namespace RBX
+{
+__declspec(noinline) void TextDisplay::init()
 	{
 		setGuiSize(G3D::Vector2(180.0f, 30.0f));
 		fontSize = 18;
@@ -306,20 +340,29 @@ void TextDisplay::init()
 		borderColor = G3D::Color4::zero();
 		align = Adorn::XALIGN_LEFT;
 	}
+}
 
+namespace RBX
+{
 TextDisplay::TextDisplay(const std::string& name, const std::string& text)
 	{
 		init();
 		setName(name);
 		label = text;
 	}
+}
 
+namespace RBX
+{
 GuiRoot::GuiRoot()
 		: GuiItem()
 	{
 		setName("GuiRoot");
 	}
+}
 
+namespace RBX
+{
 G3D::Vector2 GuiRoot::toPixelSize(const G3D::Vector2& percent)
 {
 	G3D::Vector2 pixelSize(0, 0);

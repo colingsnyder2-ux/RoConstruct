@@ -32,8 +32,8 @@ namespace RBX
 
 		Chunk::Chunk(float polygonOffset)
 			: sortValue(0.0f),
-			polygonOffset(polygonOffset),
-			radius(G3D::inf())
+			  polygonOffset(polygonOffset),
+			  radius(G3D::inf())
 		{
 			RenderStats::chunkCount++;
 			subEntity = NULL;

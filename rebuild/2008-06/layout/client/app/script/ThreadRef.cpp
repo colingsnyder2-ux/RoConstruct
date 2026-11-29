@@ -25,11 +25,11 @@ namespace RBX
 	{
 		ThreadRef::ThreadRef(lua_State* thread)
 			: sync(syncSingleton),
-			node(NULL),
-			previous(NULL),
-			next(NULL),
-			L(thread),
-			threadId(0)
+			  node(NULL),
+			  previous(NULL),
+			  next(NULL),
+			  L(thread),
+			  threadId(0)
 		{
 			boost::mutex::scoped_lock lock(*sync);
 
@@ -40,8 +40,8 @@ namespace RBX
 
 		ThreadRef::ThreadRef(const ThreadRef& other)
 			: sync(syncSingleton),
-			node(other.node),
-			L(other.L)
+			  node(other.node),
+			  L(other.L)
 		{
 			boost::mutex::scoped_lock lock(*sync);
 
@@ -121,7 +121,10 @@ namespace RBX
 			return *newPtr;
 		}
 	}
+}
 
+namespace RBX
+{
 	namespace Lua
 	{
 		void lua_pushfunction(lua_State* L, const FunctionRef& function)
@@ -129,7 +132,10 @@ namespace RBX
 			lua_rawgeti(L, LUA_REGISTRYINDEX, function.functionId);
 		}
 	}
+}
 
+namespace RBX
+{
 	namespace Lua
 	{
 		void ThreadRef::Node::eraseAllRefs()

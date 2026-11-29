@@ -18,18 +18,21 @@
 
 namespace RBX
 {
-	void IPipelined::removeFromPipeline(IStage*) { currentStage = NULL; }
+void IPipelined::removeFromPipeline(IStage*) { currentStage = NULL; }
+}
 
-	RBX::IStage* IPipelined::getStage(RBX::IStage::StageType stageType) const
+namespace RBX
+{
+RBX::IStage* IPipelined::getStage(RBX::IStage::StageType stageType) const
+{
+	IStage* stage = currentStage;
+	while (stage->getStageType() != stageType)
 	{
-		IStage* stage = currentStage;
-		while (stage->getStageType() != stageType)
-		{
-			if ((int)stage->getStageType() > (int)stageType)
-				stage = stage->getUpstream();
-			else
-				stage = stage->getDownstream();
-		}
-		return stage;
+		if ((int)stage->getStageType() > (int)stageType)
+			stage = stage->getUpstream();
+		else
+			stage = stage->getDownstream();
 	}
+	return stage;
+}
 }

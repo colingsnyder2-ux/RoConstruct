@@ -33,7 +33,7 @@ namespace RBX
 }
 
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
-	size_t& numSounds, size_t& numUnusedSounds);
+                 size_t& numSounds, size_t& numUnusedSounds);
 
 void SoundServiceStatsItem::update()
 {

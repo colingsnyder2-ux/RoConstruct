@@ -30,16 +30,16 @@ extern "C" unsigned char g_flag_009738a1;
 
 extern "C" void fn_00548fe0(IndexHolder* self, RenderDeviceOpaque* rd)
 {
-	if (g_flag_009738a1)
-		return;
-	if (!self)
-		return;
+    if (g_flag_009738a1)
+        return;
+    if (!self)
+        return;
 
-	char* base = reinterpret_cast<char*>(self);
-	int count = (int)fn_00442cd0(base + 0xc, 0);
-	if (count > 0) {
-		fn_005029c0(rd, 0, *reinterpret_cast<int*>(base + 0x18), base + 0xc);
-	}
+    char* base = reinterpret_cast<char*>(self);
+    int count = (int)fn_00442cd0(base + 0xc, 0);
+    if (count > 0) {
+        fn_005029c0(rd, 0, *reinterpret_cast<int*>(base + 0x18), base + 0xc);
+    }
 }
 
 // INFERRED: thiscall thunk; loads the member at +4 into ecx and tail-calls 0x00478450.
@@ -47,11 +47,11 @@ extern "C" void fn_00548fe0(IndexHolder* self, RenderDeviceOpaque* rd)
 extern "C" int __fastcall fn_00478450(void* self, int unusedEdx);
 
 struct Fn006764a0Obj {
-	void* unknown0;
-	void* inner; // +4
+    void* unknown0;
+    void* inner; // +4
 };
 
 extern "C" int __fastcall fn_006764a0(Fn006764a0Obj* self, int unusedEdx)
 {
-	return fn_00478450(self->inner, unusedEdx);
+    return fn_00478450(self->inner, unusedEdx);
 }

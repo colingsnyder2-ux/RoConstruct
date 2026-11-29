@@ -16,7 +16,6 @@
 
 #include "Network/Client2008.h"
 #include "Network/Players.h"
-#include "AppLeaves2008/Exposer2008.h"
 
 namespace RBX
 {
@@ -50,6 +49,7 @@ namespace RBX
 	}
 }
 
+#include "AppLeaves2008/Exposer2008.h"
 
 const char* Exposer::IDTOString(int id)
 {

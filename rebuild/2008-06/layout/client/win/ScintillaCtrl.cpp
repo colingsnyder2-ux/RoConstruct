@@ -1,5 +1,3 @@
-#include "stdafx.h"
-#include "ScintillaCtrl.h"
 // =============================================================================
 // ScintillaCtrl.cpp
 // =============================================================================
@@ -59,6 +57,8 @@ to maintain a single distribution point for the source code.
 
 /////////////////////////////////  Includes  //////////////////////////////////
 
+#include "stdafx.h"
+#include "ScintillaCtrl.h"
 
 //////////////////////////////// Statics / Macros /////////////////////////////
 

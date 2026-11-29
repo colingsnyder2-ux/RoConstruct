@@ -87,11 +87,11 @@ namespace RBX
 			float z = size[k];
 
 			float Ix = (mass / (2.0f * area)) * ((y * y * y * z / 3.0f)
-				+ (y * z * z * z / 3.0f)
-				+ (x * y * z * z)
-				+ (x * y * y * y / 3.0f)
-				+ (x * y * y * z)
-				+ (x * z * z * z / 3.0f));
+												+ (y * z * z * z / 3.0f)
+												+ (x * y * z * z)
+												+ (x * y * y * y / 3.0f)
+												+ (x * y * y * z)
+												+ (x * z * z * z / 3.0f));
 			I[i] = Ix;
 		}
 		return Math::fromDiagonal(I);
@@ -223,27 +223,27 @@ namespace RBX
 		G3D::Vector2 answer(0, 0);
 		switch (normalID)
 		{
-			case NORM_X:
+		case NORM_X:
 			answer.x = vertex.y;
 			answer.y = vertex.z;
 			break;
-			case NORM_Y:
+		case NORM_Y:
 			answer.x = vertex.z;
 			answer.y = vertex.x;
 			break;
-			case NORM_Z:
+		case NORM_Z:
 			answer.x = vertex.x;
 			answer.y = vertex.y;
 			break;
-			case NORM_X_NEG:
+		case NORM_X_NEG:
 			answer.x = vertex.z;
 			answer.y = vertex.y;
 			break;
-			case NORM_Y_NEG:
+		case NORM_Y_NEG:
 			answer.x = vertex.x;
 			answer.y = vertex.z;
 			break;
-			case NORM_Z_NEG:
+		case NORM_Z_NEG:
 			answer.x = vertex.y;
 			answer.y = vertex.x;
 			break;
@@ -360,12 +360,7 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<G3D::Vector3 const ,
-    RBX::BlockTemplate *> > >;
-template class std::_Tree<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,
-    std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,
-    std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >::_Node *>;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> > >;
+template class std::_Tree<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >::_Node *>;
 template class std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >;

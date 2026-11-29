@@ -15,7 +15,6 @@
 // =============================================================================
 
 #include "v8datamodel/BrickColor.h"
-#include <cstdlib>
 
 namespace RBX
 {
@@ -39,31 +38,40 @@ RBX::BrickColor RBX::BrickColor::closest(G3D::Color3uint8 color)
 
 namespace RBX
 {
-	G3D::Color4uint8 BrickColor::color4uint8() const
-	{
-		return BrickMap::singleton().map1.find(number)->second;
-	}
+G3D::Color4uint8 BrickColor::color4uint8() const
+{
+	return BrickMap::singleton().map1.find(number)->second;
+}
+}
 
-	BrickColor BrickColor::closest(G3D::Color4uint8 color)
-	{
-		Number number = lego_194;
-		int closestDistance = 10000;
-		std::map<Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.begin();
-		std::map<Number, G3D::Color4uint8>::iterator end = BrickMap::singleton().map1.end();
-		for (; it != end; ++it) {
-			int distance = abs(it->second.r - color.r);
-			distance += abs(it->second.g - color.g);
-			distance += abs(it->second.b - color.b);
-			if (distance < closestDistance) {
-				number = it->first;
-				if (distance == 0) break;
-				closestDistance = distance;
-			}
+#include <cstdlib>
+
+namespace RBX
+{
+
+BrickColor BrickColor::closest(G3D::Color4uint8 color)
+{
+	Number number = lego_194;
+	int closestDistance = 10000;
+	std::map<Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.begin();
+	std::map<Number, G3D::Color4uint8>::iterator end = BrickMap::singleton().map1.end();
+	for (; it != end; ++it) {
+		int distance = abs(it->second.r - color.r);
+		distance += abs(it->second.g - color.g);
+		distance += abs(it->second.b - color.b);
+		if (distance < closestDistance) {
+			number = it->first;
+			if (distance == 0) break;
+			closestDistance = distance;
 		}
-		return BrickColor(number);
 	}
+	return BrickColor(number);
+}
+}
 
-	void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
+namespace RBX
+{
+void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
 	{
 		G3D::Color4uint8 c;
 		c.r = r;
@@ -130,7 +138,7 @@ namespace RBX
 		}
 	}
 
-	BrickColor::BrickMap::BrickMap()
+BrickColor::BrickMap::BrickMap()
 	{
 		insert(lego_1, 242, 243, 242, "White");
 		insert(lego_2, 161, 165, 162, "Grey");
@@ -282,14 +290,35 @@ namespace RBX
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class std::_Vector_const_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class std::_Vector_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
+
 namespace RBX
 {
-	BrickColor::BrickMap& BrickColor::BrickMap::singleton()
-	{
-		static BrickMap map;
-		return map;
-	}
+BrickColor::BrickMap& BrickColor::BrickMap::singleton()
+{
+	static BrickMap map;
+	return map;
 }
+}
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::BrickColor> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
+template class std::_Vector_val<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >::_Node *>;
+template class std::map<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
+template class std::map<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
 
 namespace RBX
 {
@@ -380,50 +409,9 @@ namespace RBX
 
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Vector_const_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-template class std::_Vector_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::BrickColor> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    G3D::Color4> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    G3D::Color4uint8> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    int> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    std::string > > >;
-template class std::_Vector_val<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    G3D::Color4> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    G3D::Color4uint8> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,int,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    int> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    std::string > >,0> >::_Node *>;
-template class std::map<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,
-    std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
-template class std::map<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,
-    std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    G3D::Color4> >,0> >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    G3D::Color4uint8> >,0> >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,int,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    int> >,0> >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,
-    std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,
-    std::string > >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >;
 template class std::vector<RBX::BrickColor,std::allocator<RBX::BrickColor> >;

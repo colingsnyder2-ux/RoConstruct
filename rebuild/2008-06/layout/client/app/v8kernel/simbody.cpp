@@ -89,13 +89,13 @@ namespace RBX
 
 	SimBody::SimBody(Body* _body)
 		: body(_body),
-		dt(0.0f),
-		dirty(true),
-		constantForceY(0.0f),
-		force(G3D::Vector3::zero()),
-		torque(G3D::Vector3::zero()),
-		impulse(G3D::Vector3::zero()),
-		rotImpulse(G3D::Vector3::zero())
+		  dt(0.0f),
+		  dirty(true),
+		  constantForceY(0.0f),
+		  force(G3D::Vector3::zero()),
+		  torque(G3D::Vector3::zero()),
+		  impulse(G3D::Vector3::zero()),
+		  rotImpulse(G3D::Vector3::zero())
 	{
 	}
 

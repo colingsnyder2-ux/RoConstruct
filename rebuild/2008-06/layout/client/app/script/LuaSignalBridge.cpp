@@ -56,7 +56,7 @@ void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& ob
 }
 
 namespace RBX { namespace Lua {
-		template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
+template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
 }}
 
 static size_t pushArgs(lua_State* L, const Arguments& arguments)
@@ -116,9 +116,9 @@ static size_t pushArgs(lua_State* L, const Arguments& arguments)
 
 FunctionScriptSlot::FunctionScriptSlot(lua_State* thread, int functionIndex)
 	: context(ScriptContext::getContext(thread)),
-	function(FunctionRef(thread, functionIndex)),
-	cachedSlotThread(ThreadRef()),
-	callDepth(0)
+      function(FunctionRef(thread, functionIndex)),
+      cachedSlotThread(ThreadRef()),
+      callDepth(0)
 {
 }
 
@@ -164,12 +164,12 @@ void FunctionScriptSlot::operator()(const Arguments& arguments)
 
 	switch (resumeResult)
 	{
-		case ScriptContext::Yield:
+	case ScriptContext::Yield:
 		if (!reentrant)
 			cachedSlotThread.reset();
 		break;
 
-		case ScriptContext::Error:
+	case ScriptContext::Error:
 		if (!reentrant)
 			cachedSlotThread.reset();
 		cnction->disconnect();

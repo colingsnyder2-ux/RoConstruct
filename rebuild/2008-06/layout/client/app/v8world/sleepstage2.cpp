@@ -22,9 +22,6 @@
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
 #include "util/Profiling.h"
-#include "v8world/World2008.h"
-#include "v8world/JointStage2008.h"
-#include "AppUnit658/Edge.h"
 
 namespace RBX
 {
@@ -70,17 +67,17 @@ namespace RBX
 	{
 		switch (state)
 		{
-			case Sim::RECURSIVE_WAKE_PENDING:
+		case Sim::RECURSIVE_WAKE_PENDING:
 			return &recursiveWakePending;
-			case Sim::WAKE_PENDING:
+		case Sim::WAKE_PENDING:
 			return &wakePending;
-			case Sim::SLEEPING_CHECKING:
+		case Sim::SLEEPING_CHECKING:
 			return &sleepingChecking;
-			case Sim::SLEEPING_DEEPLY:
+		case Sim::SLEEPING_DEEPLY:
 			return &sleepingDeeply;
-			case Sim::REMOVED:
+		case Sim::REMOVED:
 			return &removed;
-			default:
+		default:
 			return &awake;
 		}
 	}
@@ -341,8 +338,12 @@ namespace RBX
 		e->removeFromStage(this);
 	}
 
-	// `void notifyAssemblyPhysics(Assembly* a, bool on);  // 005e9b80` (INFERRED name) onAssemblyAdded 0064aff0 is
+}
+// `void notifyAssemblyPhysics(Assembly* a, bool on);  // 005e9b80` (INFERRED name) onAssemblyAdded 0064aff0 is
+#include "v8world/World2008.h"
 
+namespace RBX
+{
 	void SleepStage::onAssemblyAdded(Assembly* a)
 	{
 		a->putInStage(this);
@@ -361,7 +362,10 @@ namespace RBX
 		a->setSleepInfo(NULL);
 		a->removeFromStage(this);
 	}
+}
 
+namespace RBX
+{
 	void SleepStage::wakeAssemblyAndNeighbors(Assembly* a, std::deque<Assembly*>& toWake, int recurseDepth)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -434,7 +438,10 @@ namespace RBX
 
 		externalBodyForceAdded = false;
 	}
+}
 
+namespace RBX
+{
 	bool SleepStage::computeCanSleep(Assembly* a)
 	{
 		return !Primitive::disableSleep && a->getCanSleep();
@@ -509,7 +516,10 @@ namespace RBX
 
 		return a->getSleepInfo()->runningAverageState.withinTolerance(cofm, radius, sleepTolerance());
 	}
+}
 
+namespace RBX
+{
 	bool SleepStage::computeShouldSleep(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
@@ -555,7 +565,10 @@ namespace RBX
 
 		return true;
 	}
+}
 
+namespace RBX
+{
 	bool SleepStage::isMoving(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();
@@ -638,11 +651,11 @@ namespace RBX
 
 			switch (state)
 			{
-				case Sim::AWAKE:
+			case Sim::AWAKE:
 				toWake.push_back(a);
 				break;
 
-				case Sim::SLEEPING_DEEPLY:
+			case Sim::SLEEPING_DEEPLY:
 				toDeep.push_back(a);
 				break;
 			}
@@ -682,6 +695,8 @@ void RBX::SleepStage::sub_0064c230(const std::vector<Joint*>& joints, Sim::EdgeS
 }
 
 // INFERRED: RBX::JointStage::sub_00668d30 (placeholder name for 00668d30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8world/JointStage2008.h"
+#include "AppUnit658/Edge.h"
 
 void RBX::JointStage::sub_00668d30(Edge* e)
 {

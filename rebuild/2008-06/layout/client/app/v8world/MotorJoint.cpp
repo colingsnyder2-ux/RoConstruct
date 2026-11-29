@@ -39,23 +39,23 @@ namespace RBX
 
 namespace RBX
 {
-	RBX::RevoluteLink* MotorJoint::resetLink()
-	{
-		int reversed = getPrimitive(1)->getBody()->getParent() != getPrimitive(0)->getBody();
-		link->reset(reversed == 0 ? jointCoord0 : jointCoord1,
-			reversed == 1 ? jointCoord0 : jointCoord1);
-		link->setJointAngle(currentAngle);
-		return link;
-	}
+RBX::RevoluteLink* MotorJoint::resetLink()
+{
+	int reversed = getPrimitive(1)->getBody()->getParent() != getPrimitive(0)->getBody();
+	link->reset(reversed == 0 ? jointCoord0 : jointCoord1,
+	            reversed == 1 ? jointCoord0 : jointCoord1);
+	link->setJointAngle(currentAngle);
+	return link;
+}
 }
 
 namespace RBX
 {
 	MotorJoint::MotorJoint()
 		: link(new RevoluteLink()),
-		currentAngle(0.0f),
-		maxVelocity(0.0f),
-		desiredAngle(0.0f)
+		  currentAngle(0.0f),
+		  maxVelocity(0.0f),
+		  desiredAngle(0.0f)
 	{
 	}
 

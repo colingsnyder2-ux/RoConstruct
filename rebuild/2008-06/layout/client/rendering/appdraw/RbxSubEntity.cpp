@@ -299,37 +299,28 @@ namespace Ogre
 	}
 }
 
-namespace Ogre
-{
-	const AxisAlignedBox& RbxSubEntity::getWorldBoundingBox(bool derive) const {
-		static AxisAlignedBox box;
-		RbxSubMesh* mesh = static_cast<RbxSubMesh*>(mShadowSubMesh ? mShadowSubMesh : getCurrentSubMesh());
-		Vector3 position = mTransform.getTrans();
-		Real radius = mesh->radius * 1.7f;
-		box.setExtents(position + Vector3(-radius, -radius, -radius), position + Vector3(radius, radius, radius));
-		return box;
-	}
-}
-
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::ShadowRenderable *> >;
 template class std::vector<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >;
-template class Ogre::VectorIterator<std::vector<Ogre::ShadowRenderable *,
-    std::allocator<Ogre::ShadowRenderable *> > >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::ShadowRenderable *,
-    std::allocator<Ogre::ShadowRenderable *> >,std::iterator<std::random_access_iterator_tag,
-    Ogre::ShadowRenderable *,int,Ogre::ShadowRenderable * const *,Ogre::ShadowRenderable * const &> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::ShadowRenderable *,
-    std::allocator<Ogre::ShadowRenderable *> >,std::iterator<std::random_access_iterator_tag,
-    Ogre::ShadowRenderable *,int,Ogre::ShadowRenderable * *,Ogre::ShadowRenderable * &> >;
-template class std::_Vector_const_iterator<Ogre::EdgeData::EdgeGroup,
-    std::allocator<Ogre::EdgeData::EdgeGroup> >;
-template class std::_Vector_const_iterator<Ogre::ShadowRenderable *,
-    std::allocator<Ogre::ShadowRenderable *> >;
+template class Ogre::VectorIterator<std::vector<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> > >;
+template class std::_Revranit<std::_Vector_const_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >,std::iterator<std::random_access_iterator_tag,Ogre::ShadowRenderable *,int,Ogre::ShadowRenderable * const *,Ogre::ShadowRenderable * const &> >;
+template class std::_Revranit<std::_Vector_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >,std::iterator<std::random_access_iterator_tag,Ogre::ShadowRenderable *,int,Ogre::ShadowRenderable * *,Ogre::ShadowRenderable * &> >;
+template class std::_Vector_const_iterator<Ogre::EdgeData::EdgeGroup,std::allocator<Ogre::EdgeData::EdgeGroup> >;
+template class std::_Vector_const_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >;
 template class std::_Vector_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::ShadowRenderable *,
-    std::allocator<Ogre::ShadowRenderable *> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::ShadowRenderable *,
-    std::allocator<Ogre::ShadowRenderable *> > >;
+template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> > >;
+template class std::reverse_iterator<std::_Vector_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> > >;
 template class std::vector<Ogre::EdgeData::EdgeGroup,std::allocator<Ogre::EdgeData::EdgeGroup> >;
+
+namespace Ogre
+{
+const AxisAlignedBox& RbxSubEntity::getWorldBoundingBox(bool derive) const {
+	static AxisAlignedBox box;
+	RbxSubMesh* mesh = static_cast<RbxSubMesh*>(mShadowSubMesh ? mShadowSubMesh : getCurrentSubMesh());
+	Vector3 position = mTransform.getTrans();
+	Real radius = mesh->radius * 1.7f;
+	box.setExtents(position + Vector3(-radius, -radius, -radius), position + Vector3(radius, radius, radius));
+	return box;
+}
+}

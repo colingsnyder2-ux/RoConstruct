@@ -22,8 +22,8 @@ namespace RBX
 	{
 		SignalDescriptor::SignalDescriptor(ClassDescriptor& classDescriptor, const char* name)
 			: MemberDescriptor(classDescriptor, name, "Signals"),
-			signalCreatedHook(NULL),
-			signature()
+			  signalCreatedHook(NULL),
+			  signature()
 		{
 			classDescriptor.SignalContainer::declare(this);
 		}

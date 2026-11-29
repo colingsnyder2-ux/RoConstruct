@@ -21,13 +21,12 @@
 #include <algorithm>
 #include <G3D/System.h>
 #include <utility>
-#include "v8world/Contact2008.h"
 
 namespace RBX
 {
 	SpatialHash::SpatialHash(World* world, ContactManager* contactManager)
 		: field0(0), world(world), contactManager(contactManager),
-		freeNodes(0), freeNodes2(0), freeTreeNodes(0), nodesOut(0), maxBucket(0)
+		  freeNodes(0), freeNodes2(0), freeTreeNodes(0), nodesOut(0), maxBucket(0)
 	{
 		for (int i = 0; i < spatialHashLevels; i++)
 		{
@@ -226,6 +225,7 @@ namespace RBX
 }
 
 #ifdef SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
+#include "v8world/Contact2008.h"
 #endif
 
 namespace RBX

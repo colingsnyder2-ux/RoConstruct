@@ -34,14 +34,14 @@ namespace RBX
 		{
 			switch (menuState)
 			{
-				case NOTHING:
+			case NOTHING:
 				return processNothing(event);
-				case HOVER:
+			case HOVER:
 				return processHover(event);
-				case SHOWN_APPEARING:
-				case SHOWN:
+			case SHOWN_APPEARING:
+			case SHOWN:
 				return processShown(event);
-				default:
+			default:
 				return GuiResponse::notUsed();
 			}
 		}
@@ -79,7 +79,10 @@ namespace RBX
 		return label;
 	}
 #endif
+}
 
+namespace RBX
+{
 	inline UnifiedWidget::MenuState UnifiedWidget::getMenuState() const { return menuState; }
 
 	void UnifiedImageWidget::render2dMe(Adorn* adorn)
@@ -89,14 +92,14 @@ namespace RBX
 			Widget::WidgetState state;
 			switch (getMenuState())
 			{
-				case HOVER:
+			case HOVER:
 				state = Widget::HOVER;
 				break;
-				case SHOWN_APPEARING:
-				case SHOWN:
+			case SHOWN_APPEARING:
+			case SHOWN:
 				state = Widget::DOWN_OVER;
 				break;
-				default:
+			default:
 				state = Widget::NOTHING;
 				break;
 			}

@@ -44,7 +44,7 @@ namespace Ogre
 	}
 
 	void RbxSceneNode::_findVisibleObjects(Camera* cam, RenderQueue* queue, VisibleObjectsBoundsInfo* visibleBounds,
-		bool includeChildren, bool displayNodes, bool onlyShadowCasters)
+	                                       bool includeChildren, bool displayNodes, bool onlyShadowCasters)
 	{
 		ObjectMap::iterator iobj;
 		ObjectMap::iterator iobjend = mObjectsByName.end();
@@ -157,49 +157,35 @@ namespace Ogre
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<void const * const,Ogre::Sphere> > >;
+template class std::_Tmap_traits<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >,0>;
+template class std::_Tmap_traits<void const *,Ogre::Sphere,std::less<void const *>,std::allocator<std::pair<void const * const,Ogre::Sphere> >,0>;
+template class std::_Tree<std::_Tmap_traits<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >,0> >;
+template class std::_Tree<std::_Tmap_traits<void const *,Ogre::Sphere,std::less<void const *>,std::allocator<std::pair<void const * const,Ogre::Sphere> >,0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<void const *,Ogre::Sphere,std::less<void const *>,std::allocator<std::pair<void const * const,Ogre::Sphere> >,0> >::_Node *>;
+template class std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >;
+template class std::allocator<std::pair<void const * const,Ogre::Sphere> >;
+template class std::list<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MovableObject *>,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MovableObject *> > >;
+template class std::list<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::Node *>,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::Node *> > >;
+template class std::map<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> > >;
+template class stdext::_Hash<stdext::_Hmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MovableObject *,stdext::hash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MovableObject *> >,0> >;
+template class stdext::_Hash<stdext::_Hmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::Node *,stdext::hash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::Node *> >,0> >;
+
 #undef OGRE_NONCLIENT_BUILD
 namespace Ogre
 {
-	// INFERRED: name and pointer type; original 00682150 erases from the sphere map.
-	bool eraseSphere(const void* key) {
-		if (!RbxSceneNode::spheres) return false;
-		RbxSceneNode::SphereMap::iterator i = RbxSceneNode::spheres->find(key);
-		if (i != RbxSceneNode::spheres->end()) {
-			RbxSceneNode::spheres->erase(i);
-			return true;
-		}
-		return false;
-	}
+// INFERRED: name and pointer type; original 00682150 erases from the sphere map.
+bool eraseSphere(const void* key) {
+ if (!RbxSceneNode::spheres) return false;
+ RbxSceneNode::SphereMap::iterator i = RbxSceneNode::spheres->find(key);
+ if (i != RbxSceneNode::spheres->end()) {
+  RbxSceneNode::spheres->erase(i);
+  return true;
+ }
+ return false;
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned long const ,
-    Ogre::Matrix4 *> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<void const * const,
-    Ogre::Sphere> > >;
-template class std::_Tmap_traits<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,
-    std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >,0>;
-template class std::_Tmap_traits<void const *,Ogre::Sphere,std::less<void const *>,
-    std::allocator<std::pair<void const * const,Ogre::Sphere> >,0>;
-template class std::_Tree<std::_Tmap_traits<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,
-    std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >,0> >;
-template class std::_Tree<std::_Tmap_traits<void const *,Ogre::Sphere,std::less<void const *>,
-    std::allocator<std::pair<void const * const,Ogre::Sphere> >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Ogre::Matrix4 *,
-    std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<void const *,Ogre::Sphere,
-    std::less<void const *>,std::allocator<std::pair<void const * const,Ogre::Sphere> >,0> >::_Node *>;
-template class std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> >;
-template class std::allocator<std::pair<void const * const,Ogre::Sphere> >;
-template class std::list<std::pair<std::string const ,Ogre::MovableObject *>,
-    std::allocator<std::pair<std::string const ,Ogre::MovableObject *> > >;
-template class std::list<std::pair<std::string const ,Ogre::Node *>,
-    std::allocator<std::pair<std::string const ,Ogre::Node *> > >;
-template class std::map<unsigned long,Ogre::Matrix4 *,std::less<unsigned long>,
-    std::allocator<std::pair<unsigned long const ,Ogre::Matrix4 *> > >;
-template class stdext::_Hash<stdext::_Hmap_traits<std::string,Ogre::MovableObject *,
-    stdext::hash_compare<std::string,std::less<std::string > >,std::allocator<std::pair<std::string const ,
-    Ogre::MovableObject *> >,0> >;
-template class stdext::_Hash<stdext::_Hmap_traits<std::string,Ogre::Node *,stdext::hash_compare<std::string,
-    std::less<std::string > >,std::allocator<std::pair<std::string const ,Ogre::Node *> >,0> >;
+}

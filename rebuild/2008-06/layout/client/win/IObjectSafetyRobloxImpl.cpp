@@ -22,7 +22,6 @@
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
 #include <exception>
-#include "CWorkspace.h"
 
 extern const CLSID browserAppClass;                                                  // 00816508
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);     // 00429330
@@ -32,91 +31,90 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 
 STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 {
-	AFX_MANAGE_STATE(AfxGetAppModuleState());
-	CRobloxDoc* doc = NULL;
-	try {
-		HRESULT hr = checkSite();
-		if (hr) return hr;
-		CWorkspace* workspace;
-		CRobloxApp* app = static_cast<CRobloxApp*>(AfxGetApp());
-		switch (type) {
-			case NoWindowType: {
-				ATL::CComObject<CWorkspace>* object;
-				hr = createWorkspaceObject(&object, 0);
-				if (hr) return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
-				workspace = object;
-				break;
-			}
-			case PlayWindowType: {
-				doc = app->getPlayDocument();   // 0044bbf0: needs a CRobloxApp.h declaration (proposal)
-				workspace = doc->workspace;
-				POSITION pos = doc->GetFirstViewPosition();
-				if (pos) {
-					CView* view = doc->GetNextView(pos);
-					if (view) {
-						if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
-							robloxView->showToolbox(false, true);
-						view->GetParentFrame()->ShowWindow(SW_SHOW);
-						::SetForegroundWindow(view->m_hWnd);
-					}
-				}
-				break;
-			}
-			default:
-			return reportWorkspaceSiteError(browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
-		}
-		ATL::CComPtr<IWorkspace> iworkspace(workspace);
-		hr = iworkspace.CopyTo(result);
-		if (FAILED(hr)) return reportWorkspaceSiteError(browserAppClass, "iworkspace.CopyTo failed", hr);
-		return S_OK;
-	} catch (std::exception& e) {
-		if (doc) doc->OnCloseDocument();
-		return reportWorkspaceSiteError(browserAppClass, e);
-	}
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    CRobloxDoc* doc = NULL;
+    try {
+        HRESULT hr = checkSite();
+        if (hr) return hr;
+        CWorkspace* workspace;
+        CRobloxApp* app = static_cast<CRobloxApp*>(AfxGetApp());
+        switch (type) {
+        case NoWindowType: {
+            ATL::CComObject<CWorkspace>* object;
+            hr = createWorkspaceObject(&object, 0);
+            if (hr) return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
+            workspace = object;
+            break;
+        }
+        case PlayWindowType: {
+            doc = app->getPlayDocument();   // 0044bbf0: needs a CRobloxApp.h declaration (proposal)
+            workspace = doc->workspace;
+            POSITION pos = doc->GetFirstViewPosition();
+            if (pos) {
+                CView* view = doc->GetNextView(pos);
+                if (view) {
+                    if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
+                        robloxView->showToolbox(false, true);
+                    view->GetParentFrame()->ShowWindow(SW_SHOW);
+                    ::SetForegroundWindow(view->m_hWnd);
+                }
+            }
+            break;
+        }
+        default:
+            return reportWorkspaceSiteError(browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
+        }
+        ATL::CComPtr<IWorkspace> iworkspace(workspace);
+        hr = iworkspace.CopyTo(result);
+        if (FAILED(hr)) return reportWorkspaceSiteError(browserAppClass, "iworkspace.CopyTo failed", hr);
+        return S_OK;
+    } catch (std::exception& e) {
+        if (doc) doc->OnCloseDocument();
+        return reportWorkspaceSiteError(browserAppClass, e);
+    }
 }
 #endif
 
+#include "CWorkspace.h"
 
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptions(
-	REFIID iid, DWORD* supported, DWORD* enabled)
+    REFIID iid, DWORD* supported, DWORD* enabled)
 {
-	T* owner = static_cast<T*>(this);
-	if (!supported || !enabled) return E_POINTER;
-	IUnknown* object;
-	HRESULT result = static_cast<IWorkspace*>(owner)->QueryInterface(iid, reinterpret_cast<void**>(&object));
-	if (SUCCEEDED(result)) {
-		object->Release();
-		if (checkSite()) {
-			*supported = Supported;
-			*enabled = 0;
-		} else {
-			*supported = Supported;
-			*enabled = currentSafety;
-		}
-	} else {
-		*supported = 0;
-		*enabled = 0;
-	}
-	return result;
+    T* owner = static_cast<T*>(this);
+    if (!supported || !enabled) return E_POINTER;
+    IUnknown* object;
+    HRESULT result = static_cast<IWorkspace*>(owner)->QueryInterface(iid, reinterpret_cast<void**>(&object));
+    if (SUCCEEDED(result)) {
+        object->Release();
+        if (checkSite()) {
+            *supported = Supported;
+            *enabled = 0;
+        } else {
+            *supported = Supported;
+            *enabled = currentSafety;
+        }
+    } else {
+        *supported = 0;
+        *enabled = 0;
+    }
+    return result;
 }
 
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::SetInterfaceSafetyOptions(
-	REFIID iid, DWORD mask, DWORD enabled)
+    REFIID iid, DWORD mask, DWORD enabled)
 {
-	T* owner = static_cast<T*>(this);
-	IUnknown* object;
-	if (FAILED(static_cast<IWorkspace*>(owner)->QueryInterface(iid, reinterpret_cast<void**>(&object))))
-		return E_NOINTERFACE;
-	object->Release();
-	if (mask & ~Supported) return E_FAIL;
-	HRESULT result = checkSite();
-	if (result != S_OK) return result;
-	currentSafety = (currentSafety & ~mask) | (mask & enabled);
-	return S_OK;
+    T* owner = static_cast<T*>(this);
+    IUnknown* object;
+    if (FAILED(static_cast<IWorkspace*>(owner)->QueryInterface(iid, reinterpret_cast<void**>(&object))))
+        return E_NOINTERFACE;
+    object->Release();
+    if (mask & ~Supported) return E_FAIL;
+    HRESULT result = checkSite();
+    if (result != S_OK) return result;
+    currentSafety = (currentSafety & ~mask) | (mask & enabled);
+    return S_OK;
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class IObjectSafetyRobloxImpl<CWorkspace, 1>;

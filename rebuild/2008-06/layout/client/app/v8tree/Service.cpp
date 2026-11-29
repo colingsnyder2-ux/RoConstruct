@@ -38,7 +38,7 @@ namespace RBX
 	}
 }
 
-#ifdef DEFINE_PENDING
+#ifdef NATIVE_APPUNIT570_PENDING
 namespace RBX
 {
 	void ServiceProvider::onDescendentAdded(Instance* instance)            // 005726a0: Instance::onDescendentAdded 0055ae20
@@ -88,7 +88,7 @@ namespace RBX
 		if (children) {
 			std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
 			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = children->begin(); iter != end;
-			++iter) {
+				 ++iter) {
 				if (dynamic_cast<Service*>(iter->get())) {
 					Notifier<ServiceProvider, ServiceAdded>::raise(iter->get(), listener);
 				}
@@ -133,20 +133,14 @@ boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(co
 	return boost::shared_ptr<Instance>();
 }
 
+template class std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,boost::shared_ptr<RBX::Instance> > >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,boost::shared_ptr<RBX::Instance> > >,0> >;
+
 namespace RBX
 {
-	void ServiceProvider::clearServices(void)
-	{
-		serviceArray.clear();
-		serviceMap.clear();
-	}
+void ServiceProvider::clearServices(void)
+{
+	serviceArray.clear();
+	serviceMap.clear();
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
-    boost::shared_ptr<RBX::Instance> > >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
-    boost::shared_ptr<RBX::Instance> > >,0> >;
+}

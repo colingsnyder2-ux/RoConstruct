@@ -70,7 +70,7 @@ void DHTMLWindow::bind(boost::shared_ptr<RBX::Instance> object, std::string prop
 		throw std::runtime_error(G3D::format("Instance does not have property %s", property));
 	const RBX::Reflection::PropertyDescriptor& descriptor = (*iter).getDescriptor();
 	htmlMarshaller->post(boost::bind(&DHTMLWindow::doBind, RBX::shared_from(this), object, boost::cref(descriptor),
-		htmlElementId));
+                                     htmlElementId));
 }
 
 namespace RBX
@@ -85,8 +85,8 @@ namespace RBX
 			typename BoundFuncDesc<Class, Function, 1>::Arg1 default1,
 			Security security)
 			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(default1)
+			  function(function),
+			  default1(default1)
 		{
 			declareSignature(arg1Name);
 		}
@@ -99,9 +99,9 @@ namespace RBX
 			const char* arg2Name,
 			Security security)
 			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(),
-			default2()
+			  function(function),
+			  default1(),
+			  default2()
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
@@ -115,10 +115,10 @@ namespace RBX
 			const char* arg3Name,
 			Security security)
 			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(),
-			default2(),
-			default3()
+			  function(function),
+			  default1(),
+			  default2(),
+			  default3()
 		{
 			declareSignature(arg1Name, arg2Name, arg3Name);
 		}
@@ -197,7 +197,7 @@ void DHTMLWindow::doSetBody(std::string html)
 }
 
 void DHTMLWindow::doBind(boost::shared_ptr<RBX::Instance> object, const RBX::Reflection::PropertyDescriptor& property,
-	std::string htmlElementId)
+                         std::string htmlElementId)
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);
 	if (view)

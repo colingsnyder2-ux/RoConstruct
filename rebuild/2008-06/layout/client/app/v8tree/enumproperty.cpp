@@ -184,7 +184,10 @@ void TypedPropertyDescriptor<bool>::readValue(DescribedBase* instance, const Xml
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -195,7 +198,10 @@ std::string TypedPropertyDescriptor<G3D::Vector3>::getStringValue(const Describe
 }
 
 } // namespace Reflection
+} // namespace RBX
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -214,7 +220,10 @@ void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(DescribedBase*
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -231,7 +240,10 @@ bool TypedPropertyDescriptor<float>::setStringValue(DescribedBase* instance, con
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -247,7 +259,10 @@ bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(DescribedBase* i
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -267,7 +282,10 @@ void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(DescribedBase* instan
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -278,7 +296,10 @@ std::string TypedPropertyDescriptor<std::string>::getStringValue(const Described
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -293,7 +314,10 @@ void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(const DescribedBase*
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 
@@ -309,7 +333,10 @@ void TypedPropertyDescriptor<int>::readValue(DescribedBase* instance, const XmlE
 }
 
 }
+}
 
+namespace RBX
+{
 namespace Reflection
 {
 

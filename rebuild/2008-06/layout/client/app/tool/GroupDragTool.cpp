@@ -33,7 +33,7 @@ namespace RBX
 
 	GroupDragTool::GroupDragTool(PartInstance* mousePart, const G3D::Vector3&, const std::vector<boost::weak_ptr<PartInstance> >& partArray, Workspace* workspace)
 		: Named<MouseCommand, sGroupDragTool>(workspace),
-		dragging(false)
+		  dragging(false)
 	{
 		megaDragger.reset(new MegaDragger(mousePart, partArray, static_cast<RootInstance*>(workspace)));
 	}
@@ -53,10 +53,10 @@ namespace RBX
 		{
 			switch (uiEvent.key)
 			{
-				case SDLK_r:
+			case SDLK_r:
 				megaDragger->safeRotate(Math::matrixRotateY());
 				break;
-				case SDLK_t:
+			case SDLK_t:
 				megaDragger->safeRotate(Math::matrixTiltZ());
 				break;
 			}

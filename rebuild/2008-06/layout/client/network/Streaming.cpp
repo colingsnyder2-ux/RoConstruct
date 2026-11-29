@@ -25,9 +25,6 @@
 #include "reflection/property.h"
 #include <typeinfo>
 #include <stdexcept>
-#include "v8tree/Instance.h"
-#include "Network/IdSerializer.h"
-#include "util/Name.h"
 
 namespace RBX
 {
@@ -391,8 +388,14 @@ namespace RBX
 				property.setValue(value);
 		}
 	}
+}
 
+#include "v8tree/Instance.h"
+#include "Network/IdSerializer.h"
+#include "util/Name.h"
 
+namespace RBX
+{
 namespace Network
 {
 

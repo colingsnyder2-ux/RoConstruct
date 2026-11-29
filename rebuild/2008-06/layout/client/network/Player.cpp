@@ -111,6 +111,8 @@ namespace RBX
 	template Network::Players* ServiceProvider::find<Network::Players>(const Instance* context);
 	template RunService* ServiceProvider::create<RunService>(const Instance* context);
 
+	template const Name& FactoryProduct<Network::Player, Instance, Network::sPlayer>::getClassName() const;
+
 	namespace Network
 	{
 		Backpack* Player::getPlayerBackpack() const
@@ -439,8 +441,8 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::SignalDescImpl<2,void __cdecl(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(std::string,boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::SignalDescImpl<2,void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::TSignalDesc<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::shared_ptr<RBX::Instance>)>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance *>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;

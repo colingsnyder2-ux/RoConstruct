@@ -65,19 +65,19 @@ namespace RBX
 				__asm
 				{
 					rdtsc
-						mov esi, eax
-						mov edi, edx
+					mov esi, eax
+					mov edi, edx
 
-						push uiParameter
-						call DelayFunction
+					push uiParameter
+					call DelayFunction
 
-						pop ebx
+					pop ebx
 
-						rdtsc
-						mov t1Hi, edx
-						mov t1Lo, eax
-						mov t0Hi, edi
-						mov t0Lo, esi
+					rdtsc
+					mov t1Hi, edx
+					mov t1Lo, eax
+					mov t0Hi, edi
+					mov t0Lo, esi
 				}
 			}
 			__except (1)
@@ -210,14 +210,14 @@ namespace RBX
 
 		SpecData::SpecData()
 			: shaderModel(glLoaded ? getShaderModel() : 0.0f),
-			videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
-			glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
-			gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
-			CPUSpeed(getCPUSpeed()),
-			CPUCount(getCPUCount()),
-			cpu(getCPUMake()),
-			ram(inline_getTotalRAM() / (1 << 20)),
-			resolution(getMaxRes())
+			  videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
+			  glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
+			  gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
+			  CPUSpeed(getCPUSpeed()),
+			  CPUCount(getCPUCount()),
+			  cpu(getCPUMake()),
+			  ram(inline_getTotalRAM() / (1 << 20)),
+			  resolution(getMaxRes())
 		{
 		}
 	}

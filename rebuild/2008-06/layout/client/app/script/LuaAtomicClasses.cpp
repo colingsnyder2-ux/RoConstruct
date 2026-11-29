@@ -437,53 +437,53 @@ int CoordinateFrameBridge::newCoordinateFrame(lua_State* L)
 
 	switch (nargs)
 	{
-		case 0:
+	case 0:
 		break;
 
-		case 1:
+	case 1:
 		cf.translation = Vector3Bridge::getObject(L, 1);
 		break;
 
-		case 2:
+	case 2:
 		cf.translation = Vector3Bridge::getObject(L, 1);
 		cf.lookAt(Vector3Bridge::getObject(L, 2));
 		break;
 
-		case 3:
+	case 3:
 		for (int i = 0; i < 3; i++)
 			cf.translation[i] = tonumberClamped(L, i+1);
 		break;
 
-		case 7:     // the switch byte table at 0061dbe0 maps 7 (not 4) to the quaternion case
+	case 7:     // the switch byte table at 0061dbe0 maps 7 (not 4) to the quaternion case
+	{
+		for (int i = 0; i < 3; i++)
+			cf.translation[i] = tonumberClamped(L, i+1);
+
+		G3D::Quat q;
+		q.x = tonumberClamped(L, 4);
+		q.y = tonumberClamped(L, 5);
+		q.z = tonumberClamped(L, 6);
+		q.w = tonumberClamped(L, 7);
+
+		cf.rotation = q;
+		break;
+	}
+
+	case 12:
+	{
+		for (int i = 0; i < 3; i++)
+			cf.translation[i] = tonumberClamped(L, i+1);
+
+		for (int i = 0; i < 3; i++)
 		{
-			for (int i = 0; i < 3; i++)
-				cf.translation[i] = tonumberClamped(L, i+1);
-
-			G3D::Quat q;
-			q.x = tonumberClamped(L, 4);
-			q.y = tonumberClamped(L, 5);
-			q.z = tonumberClamped(L, 6);
-			q.w = tonumberClamped(L, 7);
-
-			cf.rotation = q;
-			break;
+			for (int j = 0; j < 3; j++)
+				cf.rotation[i][j] = tonumberClamped(L, 4 + i*3 + j);
 		}
 
-		case 12:
-		{
-			for (int i = 0; i < 3; i++)
-				cf.translation[i] = tonumberClamped(L, i+1);
+		break;
+	}
 
-			for (int i = 0; i < 3; i++)
-			{
-				for (int j = 0; j < 3; j++)
-					cf.rotation[i][j] = tonumberClamped(L, 4 + i*3 + j);
-			}
-
-			break;
-		}
-
-		default:
+	default:
 		throw std::runtime_error(G3D::format("Invalid number of arguments: %d", nargs));
 	}
 
@@ -804,5 +804,5 @@ int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const ch
 }
 
 namespace RBX { namespace Lua {
-		template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
+template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 }}

@@ -15,7 +15,6 @@
 // =============================================================================
 
 #include "util/Profiling.h"
-#include "ProfiledRakPeer.h"
 
 namespace RBX
 {
@@ -34,8 +33,8 @@ namespace RBX
 
 		Bucket::Bucket()
 			: sampleTimeSpan(0),
-			wallTimeSpan(0),
-			frames(0)
+			  wallTimeSpan(0),
+			  frames(0)
 		{
 		}
 
@@ -50,15 +49,15 @@ namespace RBX
 
 		Profiler::Profiler(const char* name)
 			: bucketTimeSpan(profilerBucketTimeSpan),
-			currentBucket(0),
-			lastSampleTime(G3D::System::getTick()),
-			name(name)
+			  currentBucket(0),
+			  lastSampleTime(G3D::System::getTick()),
+			  name(name)
 		{
 		}
 
 		CodeProfiler::CodeProfiler(const char* name)
 			: Profiler(name),
-			parent(NULL)
+			  parent(NULL)
 		{
 		}
 
@@ -150,6 +149,7 @@ void nativeProfilerEnable(bool enabled)
 		RBX::Profiling::Mark::markTlsIndex = TlsAlloc();
 }
 
+#include "ProfiledRakPeer.h"
 
 bool ProfiledRakPeer::RunUpdateCycle()
 {
