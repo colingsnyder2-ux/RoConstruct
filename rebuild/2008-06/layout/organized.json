@@ -27416,6 +27416,2978 @@
 "00801a80": [
 "client/rendering/renderlib/TextureProxy__TextureProxyRender.cpp",
 "exact copy in exported unit"
+],
+"004086f0": [
+"client/win/App.cpp",
+"exact receipt in exported unit"
+],
+"0040e130": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"0040e790": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"0040e7f0": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"0040ed50": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"004108b0": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"004109e0": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"00410c40": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"00410cd0": [
+"client/win/BrowserView.cpp",
+"exact receipt in exported unit"
+],
+"0041db00": [
+"client/network/Players__ErrorUploaderUpload.cpp",
+"exact receipt in exported unit"
+],
+"0041f9b0": [
+"client/win/SettingsDialog.cpp",
+"exact receipt in exported unit"
+],
+"00420780": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00421e70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00427480": [
+"client/network/Players__LoginRenewer.cpp",
+"exact receipt in exported unit"
+],
+"00430ec0": [
+"client/win/Roblox__CRobloxApp.cpp",
+"exact receipt in exported unit"
+],
+"00431f10": [
+"client/win/MainFrm.cpp",
+"exact receipt in exported unit"
+],
+"00432b50": [
+"client/win/MarshalWindow.cpp",
+"exact receipt in exported unit"
+],
+"00434020": [
+"client/win/ObjectBrowser.cpp",
+"exact receipt in exported unit"
+],
+"004352a0": [
+"client/win/ObjectBrowser__CMemberTreeView.cpp",
+"exact receipt in exported unit"
+],
+"00437520": [
+"client/win/ObjectBrowser__COutputView.cpp",
+"exact receipt in exported unit"
+],
+"00437ae0": [
+"client/win/PropGrid__CPropertyGridItemBrickColor.cpp",
+"exact receipt in exported unit"
+],
+"00437c10": [
+"client/win/PropGrid__CPropertyGridItemBrickColor.cpp",
+"exact receipt in exported unit"
+],
+"004384b0": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"00438580": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043b400": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043c020": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043c440": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043c9b0": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043cfa0": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043d560": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043d6c0": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043d7d0": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043d930": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043db80": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"0043df50": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"00440d30": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"00440db0": [
+"client/win/PropGrid__PropertyGridItems2008.cpp",
+"exact receipt in exported unit"
+],
+"00442fc0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"00443020": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"00448ed0": [
+"client/app/v8datamodel/DebugSettings__DebugSettings.cpp",
+"exact receipt in exported unit"
+],
+"0044eb90": [
+"client/win/Roblox__CRobloxControlColorSelector.cpp",
+"exact receipt in exported unit"
+],
+"0044f5c0": [
+"client/win/RobloxDoc__CUploadPlaceDialog.cpp",
+"exact receipt in exported unit"
+],
+"00456820": [
+"client/win/RobloxReportView__CRobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"00456c30": [
+"client/win/RobloxReportView__CRobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"004582f0": [
+"client/win/RobloxReportView__CRobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"00459040": [
+"client/win/RobloxView__ViewVerbs.cpp",
+"exact receipt in exported unit"
+],
+"00459080": [
+"client/win/RobloxView__ViewVerbs.cpp",
+"exact receipt in exported unit"
+],
+"0045bf60": [
+"client/win/RobloxReportView__CRobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"0045f120": [
+"client/app/v8datamodel/Stats__StatsService.cpp",
+"exact receipt in exported unit"
+],
+"0045f230": [
+"client/app/v8datamodel/Stats__StatsService.cpp",
+"exact receipt in exported unit"
+],
+"00466b80": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00466e10": [
+"client/win/SettingsDialog.cpp",
+"exact receipt in exported unit"
+],
+"00467c50": [
+"client/win/DxUserInput__DxUserInput.cpp",
+"exact receipt in exported unit"
+],
+"00467cb0": [
+"client/win/DxUserInput__DxUserInput.cpp",
+"exact receipt in exported unit"
+],
+"00467f10": [
+"client/win/DxUserInput__DxUserInput.cpp",
+"exact receipt in exported unit"
+],
+"004680c0": [
+"client/win/DxUserInput__DxUserInput.cpp",
+"exact receipt in exported unit"
+],
+"00468520": [
+"client/win/DxUserInput__DxUserInput.cpp",
+"exact receipt in exported unit"
+],
+"00468b20": [
+"client/win/DxUserInput__DxUserInput.cpp",
+"exact receipt in exported unit"
+],
+"00479a60": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0047b4e0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"004807d0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"004957a0": [
+"client/network/Player__PlayerCharacter.cpp",
+"exact receipt in exported unit"
+],
+"00496c20": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"0049cb30": [
+"client/network/Players__PlayersRecovery_0049cb30.cpp",
+"exact receipt in exported unit"
+],
+"0049d630": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"0049dc70": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"0049ee20": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"004a0780": [
+"client/app/v8datamodel/Message__AppUnit4A0Creators.cpp",
+"exact receipt in exported unit"
+],
+"004a17f0": [
+"client/app/v8datamodel/Message__AppUnit4A0Creators.cpp",
+"exact receipt in exported unit"
+],
+"004a1af0": [
+"client/app/v8datamodel/Message__AppUnit4A0Creators.cpp",
+"exact receipt in exported unit"
+],
+"004a1d00": [
+"client/app/v8datamodel/Message__AppUnit4A0Creators.cpp",
+"exact receipt in exported unit"
+],
+"004a2250": [
+"client/network/server__AppUnit4A0ServerDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"004a3640": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"004a5a70": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a6ee0": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a7000": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a72c0": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a7520": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a75b0": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a7990": [
+"client/network/Streaming__AppUnit49C_2008Streaming.cpp",
+"exact receipt in exported unit"
+],
+"004a9a30": [
+"client/app/v8datamodel/DebugSettings__DebugSettings.cpp",
+"exact receipt in exported unit"
+],
+"004aafd0": [
+"client/network/Replicator__NetworkReplicator2008Items.cpp",
+"exact receipt in exported unit"
+],
+"004ac310": [
+"client/app/v8datamodel/Lighting__Lighting2008.cpp",
+"exact receipt in exported unit"
+],
+"004ac9e0": [
+"client/network/Replicator__NetworkClientServer2008Peer.cpp",
+"exact receipt in exported unit"
+],
+"004b60c0": [
+"client/app/v8datamodel/Stats__StatsService.cpp",
+"exact receipt in exported unit"
+],
+"004b6ab0": [
+"client/network/Replicator__NetworkReplicator2008Items.cpp",
+"exact receipt in exported unit"
+],
+"004b7e50": [
+"client/network/Replicator__NetworkReplicator2008StatsItem.cpp",
+"exact receipt in exported unit"
+],
+"004bcff0": [
+"client/network/raknet30/source/RakPeer__RakPeerBan2008.cpp",
+"exact receipt in exported unit"
+],
+"004bd630": [
+"client/network/raknet30/source/RakPeer__RakPeerSend2008.cpp",
+"exact receipt in exported unit"
+],
+"004bda30": [
+"client/network/raknet30/source/RakPeer__RakPeerSend2008.cpp",
+"exact receipt in exported unit"
+],
+"004bdae0": [
+"client/network/raknet30/source/RakPeer__RakPeerSend2008.cpp",
+"exact receipt in exported unit"
+],
+"004bf510": [
+"client/network/raknet30/source/RakPeer__RakPeerLifecycle2008.cpp",
+"exact receipt in exported unit"
+],
+"004bfae0": [
+"client/network/raknet30/source/RakPeer__RakPeerBan2008.cpp",
+"exact receipt in exported unit"
+],
+"004bfbe0": [
+"client/network/raknet30/source/RakPeer__RakPeerBan2008.cpp",
+"exact receipt in exported unit"
+],
+"004c3d90": [
+"client/network/raknet30/source/RakPeer__RakPeerLifecycle2008.cpp",
+"exact receipt in exported unit"
+],
+"004c5290": [
+"client/network/raknet30/source/RakPeer__RakPeerUpdate.cpp",
+"exact receipt in exported unit"
+],
+"004c99b0": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
+"004c9a70": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
+"004cd420": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
+"00515ed0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0053f1e0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0053fc00": [
+"client/rendering/renderlib/aggregatingscenemanager.cpp",
+"exact receipt in exported unit"
+],
+"005400f0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00540330": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00540350": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005404f0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00540510": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00540530": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00540e20": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00540e40": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00540e90": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00540f70": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00541090": [
+"client/rendering/renderlib/aggregatingscenemanager.cpp",
+"exact receipt in exported unit"
+],
+"005410b0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00541180": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005411a0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005411c0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00541240": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00541290": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005412b0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00541ed0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00542580": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"005425f0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00542640": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00542770": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00542820": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"005429e0": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00544320": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00544550": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"00545e30": [
+"client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp",
+"exact receipt in exported unit"
+],
+"005462c0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0054ac50": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0054ad10": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0054bf50": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0054bfe0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"0054c4e0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00551600": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005527b0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005527d0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005527f0": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00552810": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"005528a0": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"005528e0": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"005529b0": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"00552a60": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"00552bb0": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"00552d50": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"00552e00": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"00552e40": [
+"client/rendering/renderlib/Mesh__RenderBaseMeshVertices2008.cpp",
+"exact receipt in exported unit"
+],
+"00552fa0": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"005536d0": [
+"client/rendering/renderlib/clusterer.cpp",
+"exact receipt in exported unit"
+],
+"005580e0": [
+"client/app/v8tree/Instance__AppUnit558_2008Instance.cpp",
+"exact receipt in exported unit"
+],
+"00559350": [
+"client/app/v8tree/Instance__InstanceRecovery_00559350.cpp",
+"exact receipt in exported unit"
+],
+"0055a8f0": [
+"client/app/v8tree/Instance__InstanceRecovery_00559350.cpp",
+"exact receipt in exported unit"
+],
+"00565d40": [
+"client/app/v8datamodel/DebugSettings__DebugSettings.cpp",
+"exact receipt in exported unit"
+],
+"00567210": [
+"client/app/v8datamodel/Selection__AppUnit564_2008Selection.cpp",
+"exact receipt in exported unit"
+],
+"00568760": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact receipt in exported unit"
+],
+"00568f80": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact receipt in exported unit"
+],
+"0056bd10": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact receipt in exported unit"
+],
+"0056efc0": [
+"client/app/reflection/reflection_property__AppUnit564_2008Type.cpp",
+"exact receipt in exported unit"
+],
+"0056efd0": [
+"client/app/reflection/reflection_property__AppUnit564_2008Type.cpp",
+"exact receipt in exported unit"
+],
+"0056efe0": [
+"client/app/reflection/reflection_property__AppUnit564_2008Type.cpp",
+"exact receipt in exported unit"
+],
+"00573b10": [
+"client/app/gui/GUI__GuiRoot.cpp",
+"exact receipt in exported unit"
+],
+"00574e70": [
+"client/app/gui/ChatWidget__GuiWidgets2008Chat.cpp",
+"exact receipt in exported unit"
+],
+"0057dd80": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"00585170": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"00586330": [
+"client/app/unclassified/TypedPropertyDescriptor__TPD_ids.cpp",
+"exact receipt in exported unit"
+],
+"005864d0": [
+"client/app/unclassified/TypedPropertyDescriptor__Inferred_00597f30.cpp",
+"exact receipt in exported unit"
+],
+"00591c60": [
+"client/app/v8xml/XmlElement__XmlNameValuePair.cpp",
+"exact receipt in exported unit"
+],
+"00596e60": [
+"client/app/util/boost__ThreadNameStorage.cpp",
+"exact receipt in exported unit"
+],
+"00598cc0": [
+"client/app/v8datamodel/PartInstance__PartInstanceCoordinate.cpp",
+"exact receipt in exported unit"
+],
+"00599830": [
+"client/app/v8datamodel/PartInstance__PartInstanceCoordinate.cpp",
+"exact receipt in exported unit"
+],
+"00599850": [
+"client/app/v8datamodel/PartInstance__PartInstanceCoordinate.cpp",
+"exact receipt in exported unit"
+],
+"00599870": [
+"client/app/v8datamodel/PartInstance__PartInstanceCoordinate.cpp",
+"exact receipt in exported unit"
+],
+"0059acb0": [
+"client/app/v8datamodel/partinstance__TPD_cframe.cpp",
+"exact receipt in exported unit"
+],
+"0059aeb0": [
+"client/app/v8datamodel/partinstance__TPD_cframe.cpp",
+"exact receipt in exported unit"
+],
+"0059c640": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"0059c860": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0059ca00": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0059cad0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0059cba0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0059cd40": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0059d4d0": [
+"client/app/v8datamodel/PartInstance__PartInstanceLifetime.cpp",
+"exact receipt in exported unit"
+],
+"0059f280": [
+"client/app/unclassified/TypedPropertyDescriptor__TPD_ids.cpp",
+"exact receipt in exported unit"
+],
+"0059f400": [
+"client/app/unclassified/TypedPropertyDescriptor__Inferred_00597f30.cpp",
+"exact receipt in exported unit"
+],
+"005a0280": [
+"client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
+"exact receipt in exported unit"
+],
+"005a0660": [
+"client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
+"exact receipt in exported unit"
+],
+"005a4020": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a4160": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a44d0": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a45b0": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a4910": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a5200": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a7770": [
+"client/app/v8datamodel/Workspace__AppUnit5A4WorkspaceReflection.cpp",
+"exact receipt in exported unit"
+],
+"005a8c10": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005a9e90": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005a9fa0": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005aa650": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005ad030": [
+"client/app/script/ScriptContext__ScriptContext2008State.cpp",
+"exact receipt in exported unit"
+],
+"005aeaf0": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005affa0": [
+"client/app/script/ScriptContext__ScriptContextRecovery_005affa0.cpp",
+"exact receipt in exported unit"
+],
+"005b03b0": [
+"client/app/script/ScriptContext__ScriptContext2008State.cpp",
+"exact receipt in exported unit"
+],
+"005b0480": [
+"client/app/script/ScriptContext__ScriptContext2008State.cpp",
+"exact receipt in exported unit"
+],
+"005b0d90": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005b16d0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005b6960": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005b6990": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005b69c0": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005b69d0": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005b7660": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005b7670": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005b8240": [
+"client/app/unclassified/TypedPropertyDescriptor__TPD_ids.cpp",
+"exact receipt in exported unit"
+],
+"005b9920": [
+"client/app/util/sound__SoundChannelSessionExtra.cpp",
+"exact receipt in exported unit"
+],
+"005b9d90": [
+"client/app/unclassified/TypedPropertyDescriptor__Inferred_00597f30.cpp",
+"exact receipt in exported unit"
+],
+"005bb330": [
+"client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
+"exact receipt in exported unit"
+],
+"005bc6f0": [
+"client/app/util/Sound__SoundChannel.cpp",
+"exact receipt in exported unit"
+],
+"005bd360": [
+"client/app/util/Sound__SoundChannel.cpp",
+"exact receipt in exported unit"
+],
+"005bd6d0": [
+"client/app/util/Sound__SoundServiceFmod.cpp",
+"exact receipt in exported unit"
+],
+"005be240": [
+"client/app/v8datamodel/Lighting__Lighting2008.cpp",
+"exact receipt in exported unit"
+],
+"005bea10": [
+"client/app/v8datamodel/DataModel__StringConverterTemplates2008.cpp",
+"exact receipt in exported unit"
+],
+"005c4340": [
+"client/app/util/Profiling__Profiling.cpp",
+"exact receipt in exported unit"
+],
+"005c43d0": [
+"client/app/util/Profiling__WF_RBX_Profiling_Mark_005c3f80.cpp",
+"exact receipt in exported unit"
+],
+"005c6340": [
+"client/app/v8datamodel/UserController.cpp",
+"exact receipt in exported unit"
+],
+"005c6730": [
+"client/app/v8datamodel/Workspace__FlatTool.cpp",
+"exact receipt in exported unit"
+],
+"005c68a0": [
+"client/app/v8datamodel/Workspace__FlatTool.cpp",
+"exact receipt in exported unit"
+],
+"005c69f0": [
+"client/app/v8datamodel/Workspace__FlatTool.cpp",
+"exact receipt in exported unit"
+],
+"005c6b40": [
+"client/app/v8datamodel/Workspace__FlatTool.cpp",
+"exact receipt in exported unit"
+],
+"005c6c90": [
+"client/app/v8datamodel/Workspace__FlatTool.cpp",
+"exact receipt in exported unit"
+],
+"005c7210": [
+"client/app/v8datamodel/Workspace__ModelToolFactories.cpp",
+"exact receipt in exported unit"
+],
+"005cd9a0": [
+"client/app/v8datamodel/Camera__Camera.cpp",
+"exact receipt in exported unit"
+],
+"005d0ec0": [
+"client/app/v8datamodel/Hopper__HopperBinSelect.cpp",
+"exact receipt in exported unit"
+],
+"005d13d0": [
+"client/app/v8datamodel/Hopper__HopperBinSelect.cpp",
+"exact receipt in exported unit"
+],
+"005d1dd0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005d2b80": [
+"client/app/v8datamodel/SpawnLocation__SpawnLocation.cpp",
+"exact receipt in exported unit"
+],
+"005d3490": [
+"client/app/v8datamodel/SpawnLocation__SpawnLocation.cpp",
+"exact receipt in exported unit"
+],
+"005d77b0": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"005d7a90": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"005d8420": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"005d9010": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"005da4e0": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"005da640": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005da710": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005da7e0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005da8b0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005da980": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005e2420": [
+"client/app/v8datamodel/Lighting__Lighting2008.cpp",
+"exact receipt in exported unit"
+],
+"005e2e10": [
+"client/app/v8datamodel/JointInstance__JointInstanceAdorn.cpp",
+"exact receipt in exported unit"
+],
+"005e3870": [
+"client/app/v8datamodel/JointInstance__JointInstanceAdorn.cpp",
+"exact receipt in exported unit"
+],
+"005e4c60": [
+"client/app/v8datamodel/JointInstance__GlueRotateCtors.cpp",
+"exact receipt in exported unit"
+],
+"005e5020": [
+"client/app/v8datamodel/JointInstance__MotorRecovery_005e5080.cpp",
+"exact receipt in exported unit"
+],
+"005e5320": [
+"client/app/v8world/SimJob.cpp",
+"exact receipt in exported unit"
+],
+"005e5350": [
+"client/app/v8world/SimJob.cpp",
+"exact receipt in exported unit"
+],
+"005e7ca0": [
+"client/app/v8world/Primitive__PrimitiveState.cpp",
+"exact receipt in exported unit"
+],
+"005e7f20": [
+"client/app/v8world/Primitive__PrimitiveLifetime.cpp",
+"exact receipt in exported unit"
+],
+"005e9180": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9460": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005eed50": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"005eee80": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"005fb260": [
+"client/app/v8kernel/Kernel__KernelStep.cpp",
+"exact receipt in exported unit"
+],
+"005fec80": [
+"client/app/v8datamodel/Tool__Tool.cpp",
+"exact receipt in exported unit"
+],
+"00609690": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"0060a360": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060ab40": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060ab50": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060b1d0": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060b350": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060b4d0": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060bab0": [
+"client/app/v8datamodel/JointInstance__GlueRotateCtors.cpp",
+"exact receipt in exported unit"
+],
+"0060c580": [
+"client/app/v8datamodel/JointInstance__GlueRotateCtors.cpp",
+"exact receipt in exported unit"
+],
+"0060c5c0": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060c600": [
+"client/app/v8datamodel/JointInstance__MotorRecovery_005e5080.cpp",
+"exact receipt in exported unit"
+],
+"0060c910": [
+"client/app/v8datamodel/Feature__Feature.cpp",
+"exact receipt in exported unit"
+],
+"0060e540": [
+"client/app/tool/MegaDragger__MegaDraggerMoves.cpp",
+"exact receipt in exported unit"
+],
+"0060e630": [
+"client/app/tool/MegaDragger__MegaDraggerMoves.cpp",
+"exact receipt in exported unit"
+],
+"0060e700": [
+"client/app/tool/MegaDragger__MegaDraggerMoves.cpp",
+"exact receipt in exported unit"
+],
+"00614530": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"00614760": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"006147f0": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"006148b0": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"006149c0": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"00614ac0": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"00614dc0": [
+"client/app/v8world/IMoving__IMovingManager.cpp",
+"exact receipt in exported unit"
+],
+"006164a0": [
+"client/app/v8datamodel/MouseCommand__MouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"00616f60": [
+"client/app/v8datamodel/MouseCommand__MouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"00617150": [
+"client/app/v8datamodel/MouseCommand__MouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"006171e0": [
+"client/app/v8datamodel/MouseCommand__MouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"00617c10": [
+"client/app/v8datamodel/MouseCommand__MouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"00617cb0": [
+"client/app/v8datamodel/MouseCommand__MouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"00617de0": [
+"client/app/tool/NullTool__AppUnit610_2008NullTool.cpp",
+"exact receipt in exported unit"
+],
+"006191c0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"00621920": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact receipt in exported unit"
+],
+"00622050": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact receipt in exported unit"
+],
+"006220d0": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact receipt in exported unit"
+],
+"00629ba0": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062a150": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062a1c0": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062a290": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062a2f0": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062aad0": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062b1c0": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062b440": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062b5c0": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062b610": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062bb30": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0062bdc0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"0062be70": [
+"client/app/v8datamodel/Explosion__Explosion.cpp",
+"exact receipt in exported unit"
+],
+"0062c1c0": [
+"client/app/gui/GuiDraw__GuiDrawImage.cpp",
+"exact receipt in exported unit"
+],
+"0062c4c0": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0062c9c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"0062cde0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"0062d9e0": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"0062fae0": [
+"client/app/v8datamodel/Gyro__RocketControl.cpp",
+"exact receipt in exported unit"
+],
+"00635140": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"006353b0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"00635ad0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"00635d60": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"00635fc0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"00636200": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"00638660": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"006388b0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"0063aa10": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"0063ace0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"0063afa0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"0063b0f0": [
+"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact receipt in exported unit"
+],
+"0063c530": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0063c590": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"0063c810": [
+"client/app/v8datamodel/Seat__Seat.cpp",
+"exact receipt in exported unit"
+],
+"0063c8a0": [
+"client/app/v8datamodel/Seat__Seat.cpp",
+"exact receipt in exported unit"
+],
+"0063d390": [
+"client/app/v8datamodel/Seat__Seat.cpp",
+"exact receipt in exported unit"
+],
+"006404c0": [
+"client/app/tool/ToolsSurface__AxisMoveTool.cpp",
+"exact receipt in exported unit"
+],
+"006407a0": [
+"client/app/tool/ToolsSurface__AxisMoveTool.cpp",
+"exact receipt in exported unit"
+],
+"00640b40": [
+"client/app/tool/ToolsSurface__AxisMoveTool.cpp",
+"exact receipt in exported unit"
+],
+"00640f30": [
+"client/app/tool/ToolsSurface__AxisMoveTool.cpp",
+"exact receipt in exported unit"
+],
+"00646460": [
+"client/app/v8world/RotateJoint__RotateJointChannel.cpp",
+"exact receipt in exported unit"
+],
+"00646cc0": [
+"client/app/v8world/GlueJoint__GlueJointKernel.cpp",
+"exact receipt in exported unit"
+],
+"006492f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00649300": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00649310": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"0064a950": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064b330": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064b840": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0065ff20": [
+"client/app/v8kernel/Body__BodyPrimitive2008Body.cpp",
+"exact receipt in exported unit"
+],
+"00666270": [
+"client/app/util/Units__AppUnit660_2008Units.cpp",
+"exact receipt in exported unit"
+],
+"006670a0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00668f20": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"00668fa0": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"00669150": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"006691e0": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"00669290": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"006692e0": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"00669390": [
+"client/app/v8world/ClumpStage2__AppUnit668TreeStage.cpp",
+"exact receipt in exported unit"
+],
+"00669780": [
+"client/app/v8world/ClumpStage2__AppUnit668TreeStage.cpp",
+"exact receipt in exported unit"
+],
+"00669870": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"006699a0": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"00669c00": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"00669d30": [
+"client/app/v8world/SpatialFilter.cpp",
+"exact receipt in exported unit"
+],
+"0066c330": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066c810": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066c970": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066cc70": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066ccc0": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066ce20": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066d0d0": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066d260": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066d710": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066daf0": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066dc80": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066e1a0": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066e330": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066e3d0": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066f570": [
+"client/app/tool/RunDragger.cpp",
+"exact receipt in exported unit"
+],
+"0066f900": [
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx3.cpp",
+"exact receipt in exported unit"
+],
+"0066f910": [
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx3.cpp",
+"exact receipt in exported unit"
+],
+"006700e0": [
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx3.cpp",
+"exact receipt in exported unit"
+],
+"00671f00": [
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx3.cpp",
+"exact receipt in exported unit"
+],
+"0067c020": [
+"client/rendering/rbxogre/RbxGeometryGenerator__OgreGeometryIndices2008.cpp",
+"exact receipt in exported unit"
+],
+"006ce030": [
+"client/app/v8world/ContactManager__ContactUnit2008Manager.cpp",
+"exact receipt in exported unit"
+],
+"00732a60": [
+"client/app/v8world/ContactManager__ContactUnit2008Manager.cpp",
+"exact receipt in exported unit"
+],
+"0075b040": [
+"client/app/unclassified/FactoryProduct__FactoryProductCreators2008Backpack.cpp",
+"exact receipt in exported unit"
+],
+"00767690": [
+"client/app/unclassified/FactoryProduct__FactoryProductCreators2008Backpack.cpp",
+"exact receipt in exported unit"
+],
+"0076baf0": [
+"client/app/unclassified/FactoryProduct__FactoryProductCreators2008Backpack.cpp",
+"exact receipt in exported unit"
+],
+"0077d650": [
+"client/win/ObjectBrowser.cpp",
+"exact receipt in exported unit"
+],
+"00793c50": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"007b9000": [
+"client/rendering/renderlib/TextureProxy__TextureProxyRender.cpp",
+"exact receipt in exported unit"
+],
+"007eef20": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef430": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef470": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef4b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef4f0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef530": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef570": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef5b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef5f0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef630": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef670": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef6b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef6f0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007ef730": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f1080": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f1c00": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2000": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2040": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2290": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f2830": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2a60": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2a90": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2b10": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2b30": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2b50": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2b70": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2bb0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2f00": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2f40": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2f80": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f2fc0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3000": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3040": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3080": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f30c0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3100": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3140": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3180": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f31c0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3200": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3300": [
+"client/app/v8datamodel/Team__Team.cpp",
+"exact receipt in exported unit"
+],
+"007f36a0": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f37c0": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f37e0": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3840": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3880": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f38a0": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f38c0": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f38e0": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3940": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3b60": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3b80": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3ba0": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3c40": [
+"client/app/v8xml/XmlElement__XmlElement.cpp",
+"exact receipt in exported unit"
+],
+"007f3f30": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f3f70": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f4330": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f43f0": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f4450": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f45d0": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"007f4690": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f4810": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f4870": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f4930": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"007f49f0": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"007f4a50": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"007f4ab0": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"007f4b10": [
+"client/app/v8datamodel/PartInstance__PartInstanceProperties.cpp",
+"exact receipt in exported unit"
+],
+"007f4b70": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f4b90": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f4ce0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f4ea0": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f4f50": [
+"client/app/script/ScriptContext__InitStatics_ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"007f52b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f52f0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f5330": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f5370": [
+"client/app/v8datamodel/Camera__Camera.cpp",
+"exact receipt in exported unit"
+],
+"007f53b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f53f0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f5420": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f5c50": [
+"client/app/v8datamodel/Stats__StatsService.cpp",
+"exact receipt in exported unit"
+],
+"007f5c80": [
+"client/app/v8datamodel/Stats__StatsService.cpp",
+"exact receipt in exported unit"
+],
+"007f5d30": [
+"client/app/v8datamodel/Camera__Camera.cpp",
+"exact receipt in exported unit"
+],
+"007f5db0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f5df0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6010": [
+"client/app/v8datamodel/CharacterAppearance__Clothing.cpp",
+"exact receipt in exported unit"
+],
+"007f60a0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f60e0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6120": [
+"client/app/v8datamodel/CharacterAppearance__Clothing.cpp",
+"exact receipt in exported unit"
+],
+"007f6150": [
+"client/app/v8datamodel/CharacterAppearance__BodyColors.cpp",
+"exact receipt in exported unit"
+],
+"007f63f0": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f6450": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f64b0": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f6510": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f6570": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f65d0": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f6630": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f6690": [
+"client/app/humanoid/Humanoid__Humanoid2008.cpp",
+"exact receipt in exported unit"
+],
+"007f6910": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f69b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6a10": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6b40": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6b80": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6bc0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6c00": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6c40": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6c80": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6cc0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6d00": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6d40": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f6d80": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f7ac0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f7b00": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f7b40": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f7b80": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f7cc0": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f7d20": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f7d50": [
+"client/app/v8datamodel/Camera__Camera.cpp",
+"exact receipt in exported unit"
+],
+"007f7e90": [
+"client/app/v8datamodel/PVInstance__ContactUnit2008PVInstance.cpp",
+"exact receipt in exported unit"
+],
+"007f7ef0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f85e0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8630": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8680": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f86f0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8740": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f87b0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8800": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8860": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8880": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f88c0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8c40": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8c70": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8ca0": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8cd0": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8d00": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8d30": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8d60": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8d90": [
+"client/app/v8datamodel/Hopper__Hopper.cpp",
+"exact receipt in exported unit"
+],
+"007f8dc0": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007f8f30": [
+"client/network/Players__NetworkPlayers.cpp",
+"exact receipt in exported unit"
+],
+"007fa230": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fa250": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007faa80": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007faae0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fab00": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fab20": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fab40": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fab60": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fab90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fabb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fabd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fabf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fac10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fac30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fac50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fac70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fac90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007facb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007facd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007facf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fad10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fad30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fad50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fb0f0": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact receipt in exported unit"
+],
+"007fb220": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fb7c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbbb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbd50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbd70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbe10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbe50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbe70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbe90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbeb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbed0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbef0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbf10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbf30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbf50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fbf70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fc590": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact receipt in exported unit"
+],
+"007fc8e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fc900": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcc10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcc30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcc50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcc70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcc90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fccb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fccd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fccf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcd10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcd30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcd50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcd70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcd90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcdd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcdf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fce10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fce30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fce50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fce70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fce90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fceb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fced0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcef0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcf10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcf30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcf50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcf70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fcfd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fd3c0": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact receipt in exported unit"
+],
+"007fd770": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fd790": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fd8b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fd8d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fd8f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdbd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdbf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdc10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdc30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdc50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdc70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdc90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdcb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdcd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdcf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdd10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdd50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fdd90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fddb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fddd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fddf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fde30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fde50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe020": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe0b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe1a0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe310": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe330": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe350": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe370": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe390": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe3b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe3d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe3f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe410": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe430": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe450": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe5e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe600": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fe620": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fee30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fee90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007feef0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007feff0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff010": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff030": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff080": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff0a0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff0e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff1c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff1e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff2c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff320": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff340": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff3a0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff3c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff3e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff400": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff420": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff6c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff6e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff700": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff720": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff740": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff780": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff900": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff920": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff940": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff960": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff980": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff9a0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ff9c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffbf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffc10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffc30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffc50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffc70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffc90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffcb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffcd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffcf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffd10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffd30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffd50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffd70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffd90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffdb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffdd0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffdf0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffe10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffe30": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffe50": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffe70": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffe90": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffeb0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007ffed0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"007fff10": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008001d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008001f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800290": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008002b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800310": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800330": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800350": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008003b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008003d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008003f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800450": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800510": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008005b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008005d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008005f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800610": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800630": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800650": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800670": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800690": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008006b0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008006d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008006f0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800710": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800730": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800750": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800770": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800790": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008007d0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800810": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800a80": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800aa0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800ac0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800ae0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800b00": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800b20": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800b40": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800b60": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00800b80": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801060": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801090": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008010c0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008010e0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801100": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801120": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801140": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801160": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801180": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"008011a0": [
+"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"exact receipt in exported unit"
+],
+"00801ab0": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact receipt in exported unit"
 ]
 }
 }

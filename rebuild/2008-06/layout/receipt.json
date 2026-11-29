@@ -10481,5 +10481,10 @@
   "addresses_added": 2708,
   "tier": "exact copy in exported unit",
   "proof": "census exact check of a source exported in this tree; other exact copies exist outside it"
+ },
+ "receipt_units": {
+  "addresses_added": 743,
+  "tier": "exact receipt in exported unit",
+  "proof": "exact inactive receipt of the function; its source is exported in this tree"
  }
 }
