@@ -266,6 +266,16 @@ void ScriptContext::startPendingScripts()
     }
 }
 
+// 005b06a0 (17 B, registry placeholder func_005b06a0): the "ScriptsDisabled" BoundProp changed callback; the only
+// reference is the dynamic initializer 007f4f50 (propScriptsDisabled 00976b7c, InitStatics_ScriptContext.cpp), which
+// pushes it with +0x1ac. scriptsDisabled (+0x1ac) test, then startPendingScripts 005b0590 (donor body, 2007 ROBLOX
+// 0x00574e80).
+void ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescriptor&)
+{
+    if (scriptsDisabled)
+        startPendingScripts();
+}
+
 // 005aeaf0: "io" opens only when DebugSettings::ioEnabled (+0x131); settings() 005adc60 is the "settings" global.
 void ScriptContext::setThreadIdentity(lua_State* thread, Security::Identities identity)
 {

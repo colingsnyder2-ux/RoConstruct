@@ -156,6 +156,19 @@ namespace RBX
 	// 1/60000.0 (0083dc60; /fp:fast). Lighting2008.h does not declare the getter yet (header proposal):
 	//   double getMinutesAfterMidnight() const;   // 005e0610
 	// Not compiled or measured until LIGHTING_HEADER_DECLARES_MINUTES_GETTER is defined (or the guard is dropped).
+	// 0097a8c0, dynamic initializer 007f6a50: BoundFuncDesc ctor 005e1560 with "GetMoonPhase" 0083df78, security 0
+	// (AnyCaller), getter 005df480 (7 B: fld qword ptr [ecx + 0x1b0]; ret = skyParameters (+0x130) .moonPhase (+0x80,
+	// the G3D 6.09 LightingParameters double)). openrbx Lighting.h/.cpp: inline `float getMoonPhase() { return
+	// skyParameters.moonPhase; }` and BoundFuncDesc<Lighting, float(), 0> prop_GetMoonPhase(&Lighting::getMoonPhase,
+	// "GetMoonPhase", AnyCaller). The getter is the header inline's COMDAT copy, emitted here because this unit takes
+	// its address; 005df480 lies inside the Lighting unit just before getGeographicLatitude 005df490.
+	// GUARDED: Lighting2008.h does not declare getMoonPhase (header proposal, beside getBrightness:
+	//   float getMoonPhase() { return skyParameters.moonPhase; }   // 005df480 (non-const: BoundFuncDesc FunctionSig is result_type (Class::*)())
+	// ). Not compiled or measured until LIGHTING_HEADER_DECLARES_MOON_PHASE is defined.
+#ifdef LIGHTING_HEADER_DECLARES_MOON_PHASE
+	static Reflection::BoundFuncDesc<Lighting, float(), 0> prop_GetMoonPhase(&Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::AnyCaller);
+#endif
+
 #ifdef LIGHTING_HEADER_DECLARES_MINUTES_GETTER
 	double Lighting::getMinutesAfterMidnight() const
 	{

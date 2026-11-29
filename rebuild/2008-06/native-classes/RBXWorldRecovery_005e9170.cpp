@@ -257,4 +257,35 @@ namespace RBX
 		p->world = NULL;
 	}
 
+#ifdef WORLD_HEADER_DECLARES_DESTROYJOINT
+	// 005ea320 (113 B, registry placeholder func_005ea320; `ret 4`): World::insertJoint, named by its callers
+	// (JointInstanceAdorn.cpp / WorldJoint.cpp 00645750 / createJoints 005ea4d0 in this file). Openrbx 2007 World.cpp
+	// body with the 2008 p0 != p1 test: prim0 / prim1 (+0xc / +0x10) both non-NULL and different -> static
+	// Primitive::getJoint(p0, p1) 005e7ce0 -> destroyJoint 005e9dd0; jointStage (+0x88) onEdgeAdded (slot 4);
+	// ++numJoints (+0xe4); Joint::isBreakable (slot 6) -> breakableJoints (+0xc4) insert 005e8c40.
+	// GUARDED: v8world/World2008.h does not declare the private `void destroyJoint(Joint* j);` (005e9dd0, defined in
+	// AppUnit5E8_2008World.cpp against engine-world World.h). Header proposal: declare it beside destroyJoints. Enabling
+	// the guard also needs #include "v8world/IWorldStage.h" at the top (WorldJointRemoval.cpp includes it).
+	void World::insertJoint(Joint* j)
+	{
+		Primitive* p0 = j->getPrimitive(0);
+		Primitive* p1 = j->getPrimitive(1);
+
+		if (p0 != NULL && p1 != NULL && p0 != p1)
+		{
+			Joint* existing = Primitive::getJoint(p0, p1);
+			if (existing != NULL)
+				destroyJoint(existing);
+		}
+
+		// INFERRED: World2008.h types jointStage as IStage* (2008: a CleanStage); the call is IWorldStage slot 4.
+		static_cast<IWorldStage*>(jointStage)->onEdgeAdded(j);
+
+		numJoints++;
+
+		if (j->isBreakable())
+			breakableJoints.insert(j);
+	}
+#endif
+
 }

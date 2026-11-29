@@ -298,19 +298,22 @@ namespace RBX
 
 namespace RBX {
 namespace Soundscape {
+// 005bc5b0: both branches call 004651c0, the static ServiceProvider::find<RunService>(const Instance*) (dynamic-cast
+// walk up the parent chain at +0x104, then the find<RunService>() const member 00452c80), not the static
+// create<RunService> 00492e00 (same walk, then create<RunService>() const 004530f0). Batch 59: create -> find.
 void SoundChannel::updateListenState()
 {
 	if (part != 0 && is3D && fmod_channel != 0)
 	{
 		Listener<RunService, Heartbeat>* self = this;
-		RunService* runService = ServiceProvider::create<RunService>(this);
+		RunService* runService = ServiceProvider::find<RunService>(this);
 		if (runService)
 			runService->Notifier<RunService, Heartbeat>::addListener(self);
 	}
 	else
 	{
 		Listener<RunService, Heartbeat>* self = this;
-		RunService* runService = ServiceProvider::create<RunService>(this);
+		RunService* runService = ServiceProvider::find<RunService>(this);
 		if (runService)
 			runService->Notifier<RunService, Heartbeat>::removeListener(self);
 	}

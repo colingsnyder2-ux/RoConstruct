@@ -87,6 +87,14 @@ namespace RBX
 	{
 	}
 
+	// 005e7ae0 (13 B, thiscall `ret 4`; registry placeholder func_005e7ae0; declared INFERRED in Primitive2008.h):
+	// joints.edges[i] (data +0x38). Only caller World::destroyJoints 005ea3f0 (call at 005ea41e, index loop from
+	// joints.edges.size() - 1 down to 0).
+	Joint* Primitive::getJoint(int i) const
+	{
+		return static_cast<Joint*>(joints.edges[i]);
+	}
+
 	// 005e7bd0: contacts.edges (+0x18 + 0x4: data +0x1c, size +0x20), first element or NULL.
 	Contact* Primitive::getFirstContact()
 	{
