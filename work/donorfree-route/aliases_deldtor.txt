@@ -3,7 +3,6 @@
 ??_9PartChunk@View@RBX@@$BCE@AE=??_9Vc@@$BCE@AE
 ??_E?$BoundFuncDesc@VDebrisService@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@N@Z$01@Reflection@RBX@@UAEPAXI@Z=?g@Dd_004a4740@@QAEPAXI@Z
 ??_E?$BoundFuncDesc@VHumanoid@RBX@@$$A6AXVVector3@G3D@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z$01@Reflection@RBX@@UAEPAXI@Z=?g@Dd_005db210@@QAEPAXI@Z
-??_E?$BoundFuncDesc@VPlayer@Network@RBX@@$$A6AX_N@Z$00@Reflection@RBX@@UAEPAXI@Z=?g@Dd_004a4910@@QAEPAXI@Z
 ??_E?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@UAEPAXI@Z=?g@Dd_004305d0@@QAEPAXI@Z
 ??_E?$CXTPCommandBarsSiteBase@VCSecureHtmlView@@@@UAEPAXI@Z=?g@Dd_0040e430@@QAEPAXI@Z
 ??_E?$MarshaledListener@VInstance@RBX@@UChildAdded@2@V12@U32@@RBX@@UAEPAXI@Z=?g@Dd_00457a00@@QAEPAXI@Z
@@ -773,7 +772,6 @@ func_00586e90=?g@Da_00586e90@@QAEPAXI@Z
 func_00586ea0=?g@Da_00586ea0@@QAEPAXI@Z
 func_00586f10=?g@Dd_00586f10@@QAEPAXI@Z
 func_005897d0=?g@Dx_005897d0@@QAE_KXZ
-func_00595780=?g@Dx_00595780@@QAE_KI@Z
 func_005965c0=?g@Dx_005965c0@@QAE_KXZ
 func_005ab070=?g@Dd_005ab070@@QAEPAXI@Z
 func_005b7860=?g@Da_005b7860@@QAEPAXI@Z

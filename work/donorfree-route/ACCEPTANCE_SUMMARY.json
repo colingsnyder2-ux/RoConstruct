@@ -1,147 +1,316 @@
-[
-  {
-    "label": "max2",
-    "exe": "run/RobloxQTSweepMax2.exe",
-    "direct_matches": 42257,
-    "direct_different": 366,
-    "direct_zero": 3,
-    "vtable_matches": 48357,
-    "runtime_ok": true,
-    "runtime": {
-      "scorecard": "137",
-      "api": {
-        "pass": 122,
-        "original_failed": 34,
-        "fail": 5
+{
+  "candidates": [
+    {
+      "label": "max2",
+      "exe": "run/RobloxQTSweepMax2.exe",
+      "direct_matches": 42257,
+      "direct_different": 366,
+      "direct_zero": 3,
+      "vtable_matches": 48357,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "137",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
       },
-      "api_fails": [
-        "stringvalue_default",
-        "weld_c0",
-        "weld_c1",
-        "weld_part0",
-        "weld_part1"
-      ],
-      "errors": []
-    },
-    "camera_ok": false,
-    "camera": {
-      "gui": "missing",
-      "run": "missing"
-    },
-    "accepted": false
-  },
-  {
-    "label": "vt",
-    "exe": "run/RobloxQTSweepVT.exe",
-    "direct_matches": 42257,
-    "direct_different": 366,
-    "direct_zero": 3,
-    "vtable_matches": 48359,
-    "runtime_ok": true,
-    "runtime": {
-      "scorecard": "137",
-      "api": {
-        "pass": 122,
-        "original_failed": 34,
-        "fail": 5
+      "camera_ok": true,
+      "camera": {
+        "gui": {
+          "stddev": 35.8,
+          "diff_mean": 10.315,
+          "valid": true
+        },
+        "run": {
+          "stddev": 35.8,
+          "diff_mean": 10.338,
+          "valid": true
+        }
       },
-      "api_fails": [
-        "stringvalue_default",
-        "weld_c0",
-        "weld_c1",
-        "weld_part0",
-        "weld_part1"
-      ],
-      "errors": []
+      "accepted": true
     },
-    "camera_ok": false,
-    "camera": {
-      "gui": "missing",
-      "run": "missing"
+    {
+      "label": "vt",
+      "exe": "run/RobloxQTSweepVT.exe",
+      "direct_matches": 42257,
+      "direct_different": 366,
+      "direct_zero": 3,
+      "vtable_matches": 48359,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "137",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": true,
+      "camera": {
+        "gui": {
+          "stddev": 28.1,
+          "diff_mean": 28.145,
+          "valid": true
+        },
+        "run": {
+          "stddev": 28.1,
+          "diff_mean": 28.19,
+          "valid": true
+        }
+      },
+      "accepted": true
     },
-    "accepted": false
-  },
-  {
-    "label": "ir2",
-    "exe": "run/RobloxQTSweepIR2.exe",
-    "direct_matches": 42258,
-    "direct_different": 365,
-    "direct_zero": 3,
-    "vtable_matches": 48359,
-    "runtime_ok": false,
-    "runtime": {
-      "scorecard": "137",
-      "api": {},
-      "api_fails": [],
-      "errors": [
-        "API parity incomplete or new failures: []"
-      ]
+    {
+      "label": "ir2",
+      "exe": "run/RobloxQTSweepIR2.exe",
+      "direct_matches": 42258,
+      "direct_different": 365,
+      "direct_zero": 3,
+      "vtable_matches": 48359,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "137",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
     },
-    "camera_ok": false,
-    "camera": {
-      "gui": "missing",
-      "run": "missing"
+    {
+      "label": "ir5",
+      "exe": "run/RobloxQTSweepIR5.exe",
+      "direct_matches": 42289,
+      "direct_different": 334,
+      "direct_zero": 3,
+      "vtable_matches": 48359,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "146",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
     },
-    "accepted": false
-  },
-  {
-    "label": "ir5",
-    "exe": "run/RobloxQTSweepIR5.exe",
-    "direct_matches": 42289,
-    "direct_different": 334,
-    "direct_zero": 3,
-    "vtable_matches": 48359,
-    "runtime_ok": false,
-    "runtime": {
-      "errors": [
-        "scorecard.log missing"
-      ]
+    {
+      "label": "ir5z",
+      "exe": "run/RobloxQTSweepIR5Z.exe",
+      "direct_matches": 42292,
+      "direct_different": 331,
+      "direct_zero": 0,
+      "vtable_matches": 48359,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "137",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
     },
-    "camera_ok": false,
-    "camera": {
-      "gui": "missing",
-      "run": "missing"
+    {
+      "label": "ir6",
+      "exe": "run/RobloxQTSweepIR6.exe",
+      "direct_matches": 42292,
+      "direct_different": 331,
+      "direct_zero": 0,
+      "vtable_matches": 48401,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "136",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": true,
+      "camera": {
+        "gui": {
+          "stddev": 28.1,
+          "diff_mean": 18.11,
+          "valid": true
+        },
+        "run": {
+          "stddev": 28.1,
+          "diff_mean": 18.158,
+          "valid": true
+        }
+      },
+      "accepted": true
     },
-    "accepted": false
-  },
-  {
-    "label": "ir5z",
-    "exe": "run/RobloxQTSweepIR5Z.exe",
-    "direct_matches": 42292,
-    "direct_different": 331,
-    "direct_zero": 0,
-    "vtable_matches": 48359,
-    "runtime_ok": false,
-    "runtime": {
-      "errors": [
-        "scorecard.log missing"
-      ]
+    {
+      "label": "callretarget",
+      "exe": "run/RobloxQTCallRetarget.exe",
+      "direct_matches": 42292,
+      "direct_different": 331,
+      "direct_zero": 0,
+      "vtable_matches": 48785,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "137",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
     },
-    "camera_ok": false,
-    "camera": {
-      "gui": "missing",
-      "run": "missing"
+    {
+      "label": "bindingdedup",
+      "exe": "run/RobloxQTBindingDedup.exe",
+      "direct_matches": 42292,
+      "direct_different": 331,
+      "direct_zero": 0,
+      "vtable_matches": 51275,
+      "runtime_ok": false,
+      "runtime": {
+        "scorecard": "136",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": [
+          "featladder.json mismatch",
+          "insertsweep.json mismatch"
+        ]
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
     },
-    "accepted": false
-  },
-  {
-    "label": "ir6",
-    "exe": "run/RobloxQTSweepIR6.exe",
-    "direct_matches": 42292,
-    "direct_different": 331,
-    "direct_zero": 0,
-    "vtable_matches": 48785,
-    "runtime_ok": false,
-    "runtime": {
-      "errors": [
-        "scorecard.log missing"
-      ]
+    {
+      "label": "bindingworld",
+      "exe": "run/RobloxQTBindingWorld.exe",
+      "direct_matches": 42292,
+      "direct_different": 331,
+      "direct_zero": 0,
+      "vtable_matches": 48958,
+      "runtime_ok": false,
+      "runtime": {
+        "errors": [
+          "scorecard.log missing"
+        ]
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
+    }
+  ],
+  "rejected": [
+    {
+      "label": "bindingrootfix",
+      "reason": "static regression",
+      "detail": "linkexp/qt.map still encodes func_0070bdf0 -> 0x005dd850; ret-8 slots patched to 0x0044cc10 audit as different_expected=10828"
     },
-    "camera_ok": false,
-    "camera": {
-      "gui": "missing",
-      "run": "missing"
+    {
+      "label": "bindingfull",
+      "reason": "internal plan conflict",
+      "detail": "folded vtables share file offsets; 6437 patches collide and the applier context check fails"
     },
-    "accepted": false
-  }
-]
+    {
+      "label": "max",
+      "reason": "unsafe max build",
+      "detail": "rejected by the established gate"
+    }
+  ]
+}

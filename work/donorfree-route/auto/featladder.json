@@ -1,10 +1,10 @@
 {
- "ours_exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+ "ours_exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTBindingWorld.exe",
  "orig_exe": "run/RobloxOrig.exe",
  "rows": [
   {
    "step": "startup",
-   "ours": "ok 2.9s",
+   "ours": "ok 2.8s",
    "orig": "ok 3.3s",
    "ok": "ok"
   },
@@ -16,7 +16,7 @@
   },
   {
    "step": "cpu_idle",
-   "ours": "1%",
+   "ours": "5%",
    "orig": "7%",
    "ok": "ok"
   },
@@ -143,9 +143,9 @@
   },
   {
    "step": "game_time",
-   "ours": "n/a",
+   "ours": "advanced",
    "orig": "advanced",
-   "ok": "DIFF"
+   "ok": "ok"
   },
   {
    "step": "reset",

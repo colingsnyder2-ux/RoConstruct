@@ -34,25 +34,57 @@ class BIH(ctypes.Structure):
 
 
 def windows(pid):
+    """Return visible Roblox top-level windows, largest first.
+
+    The first enumerated window can be a 160x28 splash/popup. The camera proof
+    must compare the actual Studio main window, so prefer Afx windows and then
+    sort by client area instead of relying on enumeration order.
+    """
     found = []
 
     def cb(h, _):
         p = w.DWORD()
         u.GetWindowThreadProcessId(h, ctypes.byref(p))
+        if p.value != pid or not u.IsWindowVisible(h):
+            return True
         t = ctypes.create_unicode_buffer(256)
         u.GetWindowTextW(h, t, 256)
-        if p.value == pid and 'Roblox' in t.value and u.IsWindowVisible(h):
-            found.append(h)
+        c = ctypes.create_unicode_buffer(128)
+        u.GetClassNameW(h, c, 128)
+        if 'Roblox' not in t.value and not c.value.startswith('Afx:'):
+            return True
+        r = w.RECT()
+        u.GetWindowRect(h, ctypes.byref(r))
+        area = (r.right - r.left) * (r.bottom - r.top)
+        found.append((area, c.value.startswith('Afx:'), h))
         return True
 
     u.EnumWindows(CB(cb), 0)
+    found.sort(key=lambda x: (x[1], x[0], x[2]), reverse=True)
     return found
+
+
+def acquire(pid, timeout=25):
+    """Wait for the real Studio frame, not the first enumerated popup."""
+    main = None
+    best = None
+    end = time.time() + timeout
+    while time.time() < end:
+        ws = windows(pid)
+        if ws:
+            best = ws[0]
+            if best[0] >= 120000 and best[1]:
+                return best[2]
+        time.sleep(0.25)
+    return best[2] if best else None
 
 
 def capture(h, out):
     r = w.RECT()
     u.GetWindowRect(h, ctypes.byref(r))
     W, Hgt = r.right - r.left, r.bottom - r.top
+    cls = ctypes.create_unicode_buffer(128)
+    u.GetClassNameW(h, cls, 128)
     hdc = u.GetWindowDC(h)
     mdc = g.CreateCompatibleDC(hdc)
     bmp = g.CreateCompatibleBitmap(hdc, W, Hgt)
@@ -69,7 +101,8 @@ def capture(h, out):
     u.ReleaseDC(h, hdc)
     view = im.crop((W // 4, Hgt // 3, 3 * W // 4, 5 * Hgt // 6))
     sd = sum(ImageStat.Stat(view).stddev) / 3
-    print(out.name, 'PrintWindow=', ok, 'size=', im.size, 'view stddev=%.1f' % sd)
+    print(out.name, 'PrintWindow=', ok, 'size=', im.size, 'view stddev=%.1f' % sd,
+          'class=', cls.value, 'rect=', (r.left, r.top, r.right, r.bottom))
     return im
 
 
@@ -77,13 +110,20 @@ def run(label, exe):
     exe = str(Path(exe).resolve())
     p = subprocess.Popen([exe], cwd=os.path.dirname(exe))
     main = None
-    end = time.time() + 20
+    best = None
+    end = time.time() + 25
     while time.time() < end and p.poll() is None:
         ws = windows(p.pid)
         if ws:
-            main = ws[0]
-            break
+            best = ws[0]
+            # A real Studio frame is at least a few hundred pixels in each
+            # dimension. Keep waiting briefly if only a splash/popup exists.
+            if best[0] >= 120000 and best[1]:
+                main = best[2]
+                break
         time.sleep(0.25)
+    if main is None and best is not None:
+        main = best[2]
     if not main:
         p.kill()
         raise SystemExit('no main window: ' + exe)

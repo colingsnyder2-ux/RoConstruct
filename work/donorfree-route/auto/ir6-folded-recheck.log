@@ -1,0 +1,10 @@
+secondary/local vtables compared: 3843
+vtables compared 5437 with wrong slots 1664 layout-shifted 88
+{
+  "mapped_slots": 55991,
+  "known_expected": 55222,
+  "unknown_expected": 769,
+  "matching_expected": 48401,
+  "different_expected": 6821
+}
+C:\Users\colin\RoConstruct\work\donorfree-route\auto\ir6-folded-recheck.json

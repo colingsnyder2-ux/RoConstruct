@@ -99,7 +99,6 @@ dat_0089a658=??_R4?$EnumDesc@W4PartType@Part@RBX@@@Reflection@RBX@@6B@
 dat_0089a750=??_R4?$PropDescriptor@VPartInstance@RBX@@VVector3@G3D@@@Reflection@RBX@@6B@
 dat_0089a91c=??_R4?$SignalDesc@VPartInstance@RBX@@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@6B@
 dat_0089caa4=??_R4?$holder@V?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@@any@boost@@6B@
-dat_0089d120=??_R4Accoutrement@RBX@@6B@
 dat_0089d648=??_R4?$PropDescriptor@VAccoutrement@RBX@@VCoordinateFrame@G3D@@@Reflection@RBX@@6B@
 dat_0089e20c=??_R4?$BoundPropGetSet@VSoundService@Soundscape@RBX@@@?$BoundProp@M$00@Reflection@RBX@@6B@
 dat_0089f4e0=??_R4StockSound@@6B@

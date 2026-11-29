@@ -1,10 +1,10 @@
 {
- "ours_exe": "run/RobloxQTSweepVT.exe",
+ "ours_exe": "run/RobloxQTSweepIR5Z.exe",
  "orig_exe": "run/RobloxOrig.exe",
  "rows": [
   {
    "step": "startup",
-   "ours": "ok 3.7s",
+   "ours": "ok 3.4s",
    "orig": "ok 3.3s",
    "ok": "ok"
   },
@@ -16,7 +16,7 @@
   },
   {
    "step": "cpu_idle",
-   "ours": "2%",
+   "ours": "13%",
    "orig": "7%",
    "ok": "ok"
   },

@@ -1,0 +1,27 @@
+{
+  "input_map_sha256": "69aca4693a6a7f05039db909c68986f6df49e6cbc1e36c988cbf3c5710420cd1",
+  "override_symbol": "func_00458e90",
+  "override_address": "005dd850",
+  "changed_lines": [
+    3058
+  ],
+  "output_map_sha256": "cd116a2d3e4d2bbef9d0beedae6ed03b93fa9cee98068182857cf02a31053807",
+  "results": {
+    "ir6": {
+      "exe_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+      "recorded_bad_slots": 3265,
+      "full_nbad": 6821,
+      "world_slots": 557,
+      "matching_expected": 48401
+    },
+    "bindingworld": {
+      "exe_sha256": "7351dc40aed2cb0540b47b7fa2014bdf94a78d1be9f920f16877ad9ad6ea4c43",
+      "recorded_bad_slots": 2708,
+      "full_nbad": 6264,
+      "world_slots": 0,
+      "matching_expected": 48958
+    }
+  },
+  "world_delta": 557,
+  "limit": "Identity model of the frozen folded map, not a real relink, runtime or camera proof."
+}

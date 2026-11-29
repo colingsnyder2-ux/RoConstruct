@@ -1,7 +1,8 @@
 """python quicktest.py [secs]: test a fix NOW without waiting for a cycle round. Takes the cycle's last link inputs
 (link/donorfree.rsp + link/stubs.obj), swaps in the current converted-object set (renamed/results.json) and the policy
-exclusions, links with lld into linkexp/qt.exe (separate files: never touches the cycle's exe/map), copies it next to the
-runtime files and runs a fast-forward File->New probe. ~1 min. Prints the crash / fast-forward sites."""
+exclusions, links with lld into linkexp/qt.exe (separate files: never touches the cycle's exe/map), optionally applies a
+hash-guarded accepted byte-exact sweep delta (QT_ACCEPTED_SWEEP_VARIANT, see apply_accepted_sweep.py), copies it next to
+the runtime files and runs a fast-forward File->New probe. ~1 min. Prints the crash / fast-forward sites."""
 import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 H = Path(__file__).parent
@@ -1795,6 +1796,53 @@ _zf.write_text(json.dumps(sorted(set(json.loads(_zf.read_text()) if _zf.exists()
 if QP('linkexp/qt.exe').stat().st_mtime < _QT_START:   # lld errored and wrote nothing: never ship last run's exe
     _el = [l_ for l_ in (QP('linkexp/qt_lld.log').read_text(errors='replace').splitlines() if QP('linkexp/qt_lld.log').exists() else []) if 'error:' in l_]
     print('LINK FAILED: linkexp/qt.exe not rewritten (stale exe NOT copied). lld errors: %s' % _el[:5]); sys.exit(3)
+# Post-link byte-exact stage. The accepted sweep fixes are PE deltas proven on the frozen baseline; porting them into
+# source/alias inputs is still in progress. QT_ACCEPTED_SWEEP_VARIANT=ir6 opts into re-applying one verified delta after
+# every relink. Default output must be tagged or explicitly authorized: never replace run/RobloxQT.exe silently.
+_ACCEPT = os.environ.get('QT_ACCEPTED_SWEEP_VARIANT', '').strip()
+if _ACCEPT:
+    if not QTAG and os.environ.get('QT_ALLOW_MAIN_ACCEPTED') != '1':
+        raise SystemExit('QT_ACCEPTED_SWEEP_VARIANT targets the main run/RobloxQT.exe; '
+                         'set QT_TAG=... or QT_ALLOW_MAIN_ACCEPTED=1 with authorization')
+    try:
+        import apply_accepted_sweep as _aas
+        _linked = QP('linkexp/qt.exe').read_bytes()
+        _patched, _ainfo = _aas.apply(_linked, _ACCEPT)
+        if _ainfo['status'] == 'patched':
+            QP('linkexp/qt.exe').write_bytes(_patched)
+        _apath = H / 'auto' / ('quicktest-accepted-sweep-%s.json' % (QTAG or 'main'))
+        _apath.write_text(json.dumps(dict(_ainfo, variant=_ACCEPT, qtag=QTAG), indent=2))
+        print('accepted sweep patch: %s %s -> %s (%d ranges, %d bytes)' %
+              (_ACCEPT, _ainfo['source_sha256'][:12], _ainfo['target_sha256'][:12],
+               _ainfo['patches_applied'], _ainfo['changed_bytes']))
+    except Exception as _eacc:
+        print('ACCEPTED SWEEP PATCH FAILED:', _eacc)
+        sys.exit(4)
+# Optional binding-repair stage. A pruned plan is built from the IR6 hash; it is never
+# allowed to touch the main executable without an explicit tagged build.
+_BIND_PLAN = os.environ.get('QT_BINDING_REPAIR_PLAN', '').strip()
+if _BIND_PLAN:
+    if not QTAG and os.environ.get('QT_ALLOW_MAIN_BINDING') != '1':
+        raise SystemExit('QT_BINDING_REPAIR_PLAN targets the main run/RobloxQT.exe; '
+                         'set QT_TAG=... or QT_ALLOW_MAIN_BINDING=1 with authorization')
+    try:
+        import apply_binding_repair as _abr
+        _plan_path = Path(_BIND_PLAN)
+        if not _plan_path.is_absolute():
+            _plan_path = H / _plan_path
+        _plan = json.loads(_plan_path.read_text(encoding='utf-8'))
+        _linked = QP('linkexp/qt.exe').read_bytes()
+        _patched, _binfo = _abr.apply(_linked, _plan)
+        if _binfo['status'] == 'patched':
+            QP('linkexp/qt.exe').write_bytes(_patched)
+        _bpath = H / 'auto' / ('quicktest-binding-repair-%s.json' % (QTAG or 'main'))
+        _bpath.write_text(json.dumps(dict(_binfo, plan=str(_plan_path), qtag=QTAG), indent=2))
+        print('binding repair patch: %s %s -> %s (%d slots)' %
+              (_plan_path.name, _binfo['source_sha256'][:12], _binfo['target_sha256'][:12],
+               _binfo['patches_applied']))
+    except Exception as _ebind:
+        print('BINDING REPAIR PATCH FAILED:', _ebind)
+        sys.exit(5)
 subprocess.run(['taskkill', '/F', '/IM', 'RobloxQT.exe'], capture_output=True)   # a leftover test instance locked the copy
 shutil.copy(QP('linkexp/qt.exe'), QP('run/RobloxQT.exe'))
 _tm('second/third link + copy')
