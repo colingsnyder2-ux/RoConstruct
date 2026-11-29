@@ -1686,6 +1686,64 @@
    }
   ]
  },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp": {
+  "source": "rebuild/2008-06/native-classes/ICharacterSubject.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// Donor-derived TU (rbxgs v8datamodel/ICharacterSubject.cpp) on the native headers with the 2008 compiler; exact functions verified by",
+     "// check_native_class.py (inactive range evidence, not identity/layout gated)."
+    ]
+   },
+   {
+    "line": 38,
+    "text": [
+     "// 00641390 (415 bytes, `ret 0xc`; vtable ICameraSubject slot, registry ?zoom@ICharacterSubject@RBX@@EAE_NMAAVCoordinateFrame@G3D@@0@Z).",
+     "// The 2008 body differs from the donor: it works on a copy of the goal that starts from goalFromDistance 00641280",
+     "// (focus, goal, unoccludedDistance +0x40) while wasOccluded (+0x3d) is set (Matrix3 copy 00513220), and at the end",
+     "// either stores the new distance in unoccludedDistance (occluded) or writes the copy back to cameraGoal.",
+     "// Camera::getNewZoomDistance 005cc240, Vector3::unitize 00518470."
+    ]
+   },
+   {
+    "line": 71,
+    "text": [
+     "// 00641530 (registry placeholder func_00641530). 2008 differences from the donor body, read from the target: an",
+     "// early `return false` when there is no ContactManager (00641560), and a FilterCharacterOcclusion(0) 00660210",
+     "// built after the original distance is stored (00641605) and passed to ContactManager::getHit 0060db10 as the",
+     "// hit-test filter (the donor passes NULL).",
+     "// PARKED (b45, 718 vs 716 B, was 720 B): frame, EH states, filter and early return now match; the only residual is",
+     "// the x87 operand order of the x component of `translation + pointOnMan * x` (target `fxch st(1); fadd [t.x]`,",
+     "// here `fld [t.x]; faddp st(2); fxch st(1)`), y/z identical. Rejected: `pointOnMan * x + translation` (no change),",
+     "// `r = translation; r += pointOnMan * x` (702 B, frame 0xa4)."
+    ]
+   },
+   {
+    "line": 148,
+    "text": [
+     "// 00641800 (1085 bytes; vtable 0083d39c, ICameraSubject slot 5). No donor body. Close to the subject (< 2.75, the",
+     "// constant 0084a5f8 that onHeartBeat also uses) the goal follows the focus; otherwise the focus offset is smoothed",
+     "// (focusOffsetERA +0x18 pushAndGetAverage 00666290, focusERA +0x8 getAverage 006662d0, movement * 16 /= 30 through",
+     "// Vector3::operator/= 005183c0), the goal keeps its horizontal distance (Vector3::xz 005185f0, Vector2::direction",
+     "// 005cbe70) and its height offset, and goalInFocus +0x48 is stored in Math::getFocusSpace 005dec60 space",
+     "// (pointToObjectSpace 00501ca0). Then occlusion: goalFromDistance 00641280, testOcclusion 00641530, wasOccluded",
+     "// +0x3d, unoccludedDistance +0x40, tellCameraNear (slot 8). getLocation is ILocation slot 0 through the vbptr +4;",
+     "// getIntendedMovementVector slot 9, getIntendedRotationAboutYAxis slot 10 (result unused), rotationERA +0x34",
+     "// getAverage 00666270 / pushAndGetAverage 00666250 (results unused), CoordinateFrame::getHeading (getColumn 00513240).",
+     "// PARKED (b23, 3 hypotheses): the assigned focusOffset gives the target frame (sub esp, 0x10c; first divergence",
+     "// moves from insn 0 to insn 43) but 1145 B vs 1085 B (with the Camera::updateGoal forms below; 1155 B without). Remaining: the target calls Vector2::direction out of line",
+     "// (005cbe70, placeholder COMDAT) where this unit inlines it, and the getLocation return slots (0xbc / 0x8c) are",
+     "// swapped. Rejected alone: Camera::updateGoal forms (`goal += focus - old`, `.direction() * distance`): frame unchanged;",
+     "// `.fastDirection()`: still inlined."
+    ]
+   }
+  ]
+ },
  "rebuild/2008-06/layout/client/app/v8datamodel/JointsService.cpp": {
   "source": "rebuild/2008-06/native-classes/JointsService.cpp",
   "build": {},
@@ -10542,6 +10600,172 @@
     "text": [
      "// Split from the recovered Verb.h so native IDataState can be used without",
      "// importing the donor's incompatible StateStack-based IDataState declaration."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/boost.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/ThreadNameStorage.cpp",
+   "rebuild/2008-06/native-classes/ThreadPrioritySetter.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Thread-name storage of RBX util/boost.cpp (2008-06 client): foo 00975c90, once_init_foo 00975c94, init_foo 00596d50.",
+     "// Flags: the previous default flags plus the boost-function-pod-vtable profile that FunctorInst_00596bd0.cpp proves for",
+     "// thread_specific_ptr<std::string>::thread_specific_ptr() 00596bd0 and function1<void, void*>(tss_adapter) 00596b30,",
+     "// which init_foo's static constructs here."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 00596e60 (registry placeholder func_00596e60): RBX::get_thread_name (declared by AppFramework.cpp,",
+     "// AppDocumentStartup.cpp, MainLogManagerState.cpp; ThreadLogManager's constructor calls it, caller 0042a4f0).",
+     "// Body: call_once(init_foo 00596d50, once_init_foo 00975c94), foo 00975c90 ->get() 005a7570, then name->c_str()",
+     "// or the function-local static 00949c60 (\"rbx_thread\" 00832314). Shape: openrbx Client/App/util/boost.cpp",
+     "// get_thread_name (threadName() inline helper; `static const char* none`), placed after set_thread_name 00596db0."
+    ]
+   },
+   {
+    "line": 37,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 40,
+    "text": [
+     "// 2008-06 util/boost.cpp: RBX::ThreadPrioritySetter (a class local to boost.cpp in the donor rbxgs util/boost.cpp) and",
+     "// its only user run_in_background 00596ea0 (inactive). The other util/boost.cpp bodies (SetThreadName 00595a80,",
+     "// worker_thread, set_thread_name 00596db0) live in ReflectionDescriptors.cpp (another owner); flags line copied from it.",
+     "// ??1ThreadPrioritySetter 00595ae0 is out of line only for the EH unwind funclet 007d2319 (lea ecx,[ebp-0x1c]; jmp),",
+     "// run_in_background inlines it on the normal path (00596f17..00596f21), so it needs this parent in the same unit."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// Donor rbxgs util/boost.cpp shape: old priority +0x0, success flag +0x4 (00596ef6 / 00596f07)."
+    ]
+   },
+   {
+    "line": 67,
+    "text": [
+     "// 00595ae0 ??1ThreadPrioritySetter@RBX@@QAE@XZ (registry)"
+    ]
+   },
+   {
+    "line": 75,
+    "text": [
+     "// 00596ea0: identity from its neighbours (set_thread_name 00596db0, background_function 00597110 binds it), the",
+     "// GetThreadPriority / SetThreadPriority pair and the catch string 00832320 \"Crashed via C++ exception in",
+     "// thread_function:\". INFERRED: the 2008 signature adds the thread priority (ebp+0x28, after the by-value name);",
+     "// ReflectionDescriptors.cpp declares the matching background_function(threadfunc, name, priority)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector2.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/Inferred_0046a100.cpp",
+   "rebuild/2008-06/native-classes/G3DVector2.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/widget-rect-2008"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// INFERRED: sub_0046a100 (placeholder name for 0046a100 from the identity tier): forwards to sub_0046a010 with count 6 and 0.0f; body byte-proved",
+     "// sub_0046a010 (placeholder 0046a010, DxUserInput unit 004675e0..0046a1f0): flags copied from DxUserInput.cpp (/fp:fast,",
+     "// the x87 values stay in registers) plus the Rect header the binary's unionWith 005cf000 caller needs."
+    ]
+   },
+   {
+    "line": 7,
+    "text": [
+     "// 0046a010 (cdecl, 6 args; callers 0046a100 / 0046a130 / 0046a1b0). Half-size a4 * 0.5f (00819bac) Rect inset by n",
+     "// (inline Rect::inset(int)), Rect::unionWith 005cf000 with the point a3 (Rect(p, p)), the moved point a1 + p clamped by",
+     "// G3D::Vector2::clamp 00469fa0 into the same slot, then a3 = clamped + overshoot * f and a2 += overshoot.",
+     "// INFERRED: argument roles from the disassembly (a1 delta, a2 accumulated overshoot, a3 position, a4 window size)."
+    ]
+   },
+   {
+    "line": 27,
+    "text": [
+     "// 0046a100: util/DxUserInput.h declares the reference signature its caller DxUserInput::applyMouseDelta 00467f10 uses."
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 2008-06 native G3DVector2 (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Vector2.cpp, verbatim."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8xml/XmlElement.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/XmlElementValues.cpp",
+   "rebuild/2008-06/native-classes/XmlElement.cpp",
+   "rebuild/2008-06/native-classes/XmlNameValuePairValueType.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native XmlElement / XmlWriter leaves (inactive).",
+     "// XmlNameValuePair::setValue(InstanceHandle) 004915e0, setValue(ContentId) 0056c9e0 and XmlElement::addChild(const Name&)",
+     "// 00496bc0 are already defined inline in native-headers/v8xml/XmlElement.h; they are not repeated here."
+    ]
+   },
+   {
+    "line": 6,
+    "text": [
+     "// 0057c810 ?isXsiNil@XmlElement@@QBE_NXZ",
+     "// The attribute walk (first attribute at +0x20, tag reference at +8, sibling link at +0) is findAttribute(name_xsinil)",
+     "// inlined; findAttribute is out of line in XmlElement.cpp, so this unit spells the same loop. getValue(bool&) 0057c5b0."
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// 0057cf50 ?getHandleIndex@XmlWriter@@QAEHVInstanceHandle@RBX@@@Z",
+     "// handles.find 0057c8b0; on a miss the new index is handles.size() (+0x20) stored through operator[] 0057ce40."
+    ]
+   },
+   {
+    "line": 124,
+    "text": [
+     "// 0057c670 (registry func_0057c670; after getValue(float&) 0057c610, caller 0056e760): the DOUBLE (9) read, the FLOAT",
+     "// (7) widening and the STRING parse (StringConverter<double>::convertToValue 005be680) share one clearValue 0057c2d0 /",
+     "// store-double tail (0057c6b7)."
+    ]
+   },
+   {
+    "line": 214,
+    "text": [
+     "// 2008-06 native XmlNameValuePair::isValueType<RBX::ContentId>() (inactive). v8xml/XmlElement.h declares the member",
+     "// template without a body; flags line copied from XmlNameValuePair.cpp. The original sits in the XmlElement object",
+     "// (0057c1b0..0057c250, between getValue overloads 0057c1b0 / 0057c210 and findFirstChildByTag 0057c230 of",
+     "// XmlElement.cpp), which is not this batch's file, so the specialization is kept in its own unit."
+    ]
+   },
+   {
+    "line": 219,
+    "text": [
+     "// 0057c1f0 ??$isValueType@VContentId@RBX@@@XmlNameValuePair@@QBE_NXZ (registry; callers 0058ecd6 / 0058f29e in the",
+     "// XmlSerializer ContentId read path, AppUnit58CXmlSerializer.cpp): valueType (+4) == CONTENTID (3)."
     ]
    }
   ]
@@ -23667,6 +23891,42 @@
     "line": 99,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/gimage.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/G3DGImage.cpp",
+   "rebuild/2008-06/native-classes/G3DGImage_bayer.cpp",
+   "rebuild/2008-06/native-classes/G3DGImage_png.cpp",
+   "rebuild/2008-06/native-classes/G3DGImage_ppm.cpp",
+   "rebuild/2008-06/native-classes/G3DGImage_tga.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ReferenceCount.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/G3DGModule.cpp",
+   "rebuild/2008-06/native-classes/G3DRenderbuffer.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native G3DGModule (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/GModule.cpp, verbatim."
+    ]
+   },
+   {
+    "line": 195,
+    "text": [
+     "// 2008-06 native G3DRenderbuffer (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/Renderbuffer.cpp, verbatim."
     ]
    }
   ]

@@ -1,6 +1,44 @@
 {
- "files": 624,
+ "files": 630,
  "merged_units": {
+  "rebuild/2008-06/layout/client/app/util/boost.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/ThreadNameStorage.cpp",
+    "rebuild/2008-06/native-classes/ThreadPrioritySetter.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_unit_a7ba09e28ae2b551__O2Ob2OyGFGSE.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector2.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/Inferred_0046a100.cpp",
+    "rebuild/2008-06/native-classes/G3DVector2.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/widget-rect-2008",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_sol_native_input_integer_a89a5d40d7db7e42__O2GSEHscMDfp.cpp",
+    "rebuild/2008-06/native-classes/vendor/g3d-6.09/G3Dcpp__roc_export_5ac1dc0db0a820d6__O2GSEHscMDfp.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/app/v8xml/XmlElement.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/XmlElementValues.cpp",
+    "rebuild/2008-06/native-classes/XmlElement.cpp",
+    "rebuild/2008-06/native-classes/XmlNameValuePairValueType.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/XmlNameValuePair.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/app/gui/ArrowPanel.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/GuiWidgets2008Arrow.cpp",
@@ -2040,13 +2078,55 @@
     "rebuild/2008-06/native-classes/WorkspaceEvents.cpp",
     "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp"
    ]
+  },
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/gimage.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/G3DGImage.cpp",
+    "rebuild/2008-06/native-classes/G3DGImage_bayer.cpp",
+    "rebuild/2008-06/native-classes/G3DGImage_png.cpp",
+    "rebuild/2008-06/native-classes/G3DGImage_ppm.cpp",
+    "rebuild/2008-06/native-classes/G3DGImage_tga.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008",
+   "status": "merged (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-g3d-dll/roc_gimage_jpeg_native_visible_lifetime_cdeddbeb26c4f2e5__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/vendor/g3d-6.09/G3Dcpp__roc_line_d3a5963a6289e8b9__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/vendor/g3d-6.09/roc_g3d_bmp_exception_38498d93767fe727__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/vendor_i/g3d-6.09/G3Dcpp__roc_line_d3a5963a6289e8b9__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/vendor_i/g3d-6.09/roc_g3d_bmp_exception_38498d93767fe727__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_0045acc0.cpp",
+    "rebuild/2008-06/native-classes/G3DGImage_bmp.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ReferenceCount.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/G3DGModule.cpp",
+    "rebuild/2008-06/native-classes/G3DRenderbuffer.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-view-dll/roc_espeon_materialnativefiltered898f72142e782492__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-view-dll/roc_espeon_materialnativevirtualslots68ab05449f862196__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/vendor/g3d-6.09/GLG3Dcpp__Texture__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/vendor_i/g3d-6.09/GLG3Dcpp__Texture__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/ViewNewPartMesh2008PBB.cpp",
+    "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp",
+    "rebuild/2008-06/native-classes/ViewNewHeadMesh.cpp",
+    "rebuild/2008-06/native-classes/TextureProxyBase2008.cpp",
+    "rebuild/2008-06/native-classes/G3DFramebuffer.cpp",
+    "rebuild/2008-06/native-classes/G3DNetworkDevice.cpp"
+   ]
   }
  },
  "inferred_path_files": 188,
  "status": {
-  "clean-identical": 207,
+  "clean-identical": 208,
   "verbatim-identical": 13,
-  "dropped": 19,
+  "dropped": 18,
   "clean (token-identical)": 236,
   "verbatim (line-sensitive macros)": 18
  },
@@ -2658,7 +2738,7 @@
   },
   "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp": {
    "source": "rebuild/2008-06/native-classes/ICharacterSubject.cpp",
-   "status": "dropped",
+   "status": "clean-identical",
    "path": "original"
   },
   "rebuild/2008-06/layout/client/app/v8world/clump.cpp": {
@@ -4535,8 +4615,8 @@
  "coverage": {
   "note": "code bytes whose native source is in this export; not a link or runtime claim",
   "executable_code_bytes": 3742156,
-  "exported_bytes": 749457,
-  "exported_percent": 20.03,
+  "exported_bytes": 760901,
+  "exported_percent": 20.33,
   "tiers": {
    "inferred path": {
     "files": 113,
@@ -4544,14 +4624,14 @@
     "bytes": 103688
    },
    "original path": {
-    "files": 107,
-    "functions": 1019,
-    "bytes": 230131
+    "files": 108,
+    "functions": 1023,
+    "bytes": 230868
    },
    "merged unit, partial": {
-    "files": 103,
-    "functions": 1781,
-    "bytes": 290425
+    "files": 108,
+    "functions": 1810,
+    "bytes": 301132
    },
    "merged unit, complete": {
     "files": 47,
@@ -5983,7 +6063,7 @@
   "proof": "layout_split.py: pieces' objects equal the original unit's symbols, bytes and relocations (compare_merge, dedupe)"
  },
  "multicopy": {
-  "addresses_added": 1661,
+  "addresses_added": 1685,
   "tier": "exact copy in exported unit",
   "proof": "census exact check of a source exported in this tree; other exact copies exist outside it"
  }

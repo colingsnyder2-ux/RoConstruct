@@ -3545,6 +3545,98 @@
 "client/app/util/Face.cpp",
 "merged unit, complete"
 ],
+"00509ba0": [
+"client/rendering/g3d/g3dcpp/Vector2.cpp",
+"merged unit, partial"
+],
+"00509bd0": [
+"client/rendering/g3d/g3dcpp/Vector2.cpp",
+"merged unit, partial"
+],
+"00509c30": [
+"client/rendering/g3d/g3dcpp/Vector2.cpp",
+"merged unit, partial"
+],
+"00509c80": [
+"client/rendering/g3d/g3dcpp/Vector2.cpp",
+"merged unit, partial"
+],
+"0050ab60": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050b1a0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050b5d0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050b620": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050b6a0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050b700": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050ba30": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050bb30": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050cdb0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050cdd0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050d1f0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050d800": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050ddc0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050eaf0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050ec40": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050edb0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"0050fef0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"005102d0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
+"00510490": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"merged unit, partial"
+],
 "005106a0": [
 "client/rendering/g3d/g3dcpp/Color3uint8.cpp",
 "inferred path"
@@ -5227,6 +5319,30 @@
 ],
 "0057c100": [
 "client/app/v8datamodel/DataModel.cpp",
+"merged unit, partial"
+],
+"0057c230": [
+"client/app/v8xml/XmlElement.cpp",
+"merged unit, partial"
+],
+"0057c250": [
+"client/app/v8xml/XmlElement.cpp",
+"merged unit, partial"
+],
+"0057c2b0": [
+"client/app/v8xml/XmlElement.cpp",
+"merged unit, partial"
+],
+"0057c2d0": [
+"client/app/v8xml/XmlElement.cpp",
+"merged unit, partial"
+],
+"0057c4f0": [
+"client/app/v8xml/XmlElement.cpp",
+"merged unit, partial"
+],
+"0057c810": [
+"client/app/v8xml/XmlElement.cpp",
 "merged unit, partial"
 ],
 "0057d2d0": [
@@ -12750,7 +12866,7 @@
 "exact copy in exported unit"
 ],
 "0042e3d0": [
-"client/rendering/renderlib/TextureProxy.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "0042e400": [
@@ -13122,7 +13238,7 @@
 "exact copy in exported unit"
 ],
 "0044b7d0": [
-"client/rendering/g3d/glg3dcpp/GFont.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "0044bee0": [
@@ -13482,7 +13598,7 @@
 "exact copy in exported unit"
 ],
 "00470700": [
-"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "00470b70": [
@@ -13498,11 +13614,11 @@
 "exact copy in exported unit"
 ],
 "004728b0": [
-"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "00472920": [
-"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "00472990": [
@@ -13530,7 +13646,7 @@
 "exact copy in exported unit"
 ],
 "004734a0": [
-"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "00473600": [
@@ -13578,7 +13694,7 @@
 "exact copy in exported unit"
 ],
 "00475fb0": [
-"client/rendering/g3d/glg3dcpp/VARArea.cpp",
+"client/rendering/g3d/g3dcpp/ReferenceCount.cpp",
 "exact copy in exported unit"
 ],
 "00476520": [
@@ -13966,7 +14082,7 @@
 "exact copy in exported unit"
 ],
 "00487b00": [
-"client/rendering/g3d/glg3dcpp/GFont.cpp",
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "00489810": [
@@ -15189,6 +15305,10 @@
 "client/rendering/g3d/g3dcpp/BinaryInput.cpp",
 "exact copy in exported unit"
 ],
+"0050aa30": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
 "0050aa60": [
 "client/rendering/g3d/g3dcpp/BinaryInput.cpp",
 "exact copy in exported unit"
@@ -15211,6 +15331,58 @@
 ],
 "0050ab80": [
 "client/rendering/g3d/g3dcpp/BinaryOutput.cpp",
+"exact copy in exported unit"
+],
+"0050d530": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050d600": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050e160": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050e1b0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050e210": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050e230": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050e260": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050eea0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050f2e0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050f360": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"0050f430": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"005105b0": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
+"exact copy in exported unit"
+],
+"00510670": [
+"client/rendering/g3d/g3dcpp/gimage.cpp",
 "exact copy in exported unit"
 ],
 "00510720": [
@@ -16113,12 +16285,28 @@
 "client/app/v8datamodel/DataModel.cpp",
 "exact copy in exported unit"
 ],
+"0057c1b0": [
+"client/app/v8xml/XmlElement.cpp",
+"exact copy in exported unit"
+],
+"0057c210": [
+"client/app/v8xml/XmlElement.cpp",
+"exact copy in exported unit"
+],
+"0057c360": [
+"client/app/v8xml/XmlElement.cpp",
+"exact copy in exported unit"
+],
 "0057c850": [
-"client/win/ClipboardVerbs.cpp",
+"client/app/v8xml/XmlElement.cpp",
 "exact copy in exported unit"
 ],
 "0057ce40": [
-"client/win/ClipboardVerbs.cpp",
+"client/app/v8xml/XmlElement.cpp",
+"exact copy in exported unit"
+],
+"0057cf50": [
+"client/app/v8xml/XmlElement.cpp",
 "exact copy in exported unit"
 ],
 "0057d210": [
@@ -16397,8 +16585,24 @@
 "client/app/script/Script.cpp",
 "exact copy in exported unit"
 ],
+"00595bf0": [
+"client/app/util/boost.cpp",
+"exact copy in exported unit"
+],
 "005961b0": [
 "client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005967d0": [
+"client/app/util/boost.cpp",
+"exact copy in exported unit"
+],
+"00596a10": [
+"client/app/util/boost.cpp",
+"exact copy in exported unit"
+],
+"00596d50": [
+"client/app/util/boost.cpp",
 "exact copy in exported unit"
 ],
 "00597500": [
@@ -16839,6 +17043,10 @@
 ],
 "005caa00": [
 "client/app/v8datamodel/UserController.cpp",
+"exact copy in exported unit"
+],
+"005cbe70": [
+"client/app/v8datamodel/ICharacterSubject.cpp",
 "exact copy in exported unit"
 ],
 "005cbf20": [
@@ -18054,7 +18262,7 @@
 "exact copy in exported unit"
 ],
 "006c4d80": [
-"client/win/ClipboardVerbs.cpp",
+"client/app/v8xml/XmlElement.cpp",
 "exact copy in exported unit"
 ],
 "006c81f0": [
@@ -18379,6 +18587,10 @@
 ],
 "007fd060": [
 "client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"007fdad0": [
+"client/app/util/boost.cpp",
 "exact copy in exported unit"
 ],
 "007fdb80": [
