@@ -13868,6 +13868,6526 @@
 "004d8830": [
 "client/app/unclassified/CXTPShadowsManager.cpp",
 "split unit"
+],
+"00401000": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00401110": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00401120": [
+"client/win/AboutRobloxDialog.cpp",
+"exact copy in exported unit"
+],
+"00401130": [
+"client/win/AboutRobloxDialog.cpp",
+"exact copy in exported unit"
+],
+"00401140": [
+"client/win/AboutRobloxDialog.cpp",
+"exact copy in exported unit"
+],
+"00401150": [
+"client/win/AboutRobloxDialog.cpp",
+"exact copy in exported unit"
+],
+"00401670": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00401680": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00401710": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00401740": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00401760": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"004017a0": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"004017e0": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00401810": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00401840": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"004018f0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"004019e0": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"00401a00": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"00401c50": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00401c80": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00402390": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004023f0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00402400": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00402520": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00402570": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004025b0": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00402610": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"004029c0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"004029f0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"00402b20": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00402d20": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00402f50": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00404fb0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00405e10": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004060f0": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"004066b0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"004066c0": [
+"client/app/gui/GuiDraw.cpp",
+"exact copy in exported unit"
+],
+"00406b80": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"00406ce0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00406d60": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00407130": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"004073e0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00407400": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"004077a0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004077d0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004093b0": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"00409750": [
+"client/win/Content.cpp",
+"exact copy in exported unit"
+],
+"00409950": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00409aa0": [
+"client/boost_1_34_1/libs/python/src/object/class.cpp",
+"exact copy in exported unit"
+],
+"00409e60": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00409ef0": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"00409f60": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00409ff0": [
+"client/boost_1_34_1/libs/python/src/object/class.cpp",
+"exact copy in exported unit"
+],
+"0040a070": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040a300": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040a310": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040a320": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040a3a0": [
+"client/app/v8tree/enumproperty.cpp",
+"exact copy in exported unit"
+],
+"0040a420": [
+"client/app/v8tree/enumproperty.cpp",
+"exact copy in exported unit"
+],
+"0040a500": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0040a890": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040a8e0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040aaa0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040ab30": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040abb0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040abc0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040ac30": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040af30": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040b050": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0040b8a0": [
+"client/boost_1_34_1/libs/python/src/object/class.cpp",
+"exact copy in exported unit"
+],
+"0040df50": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e1f0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e210": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e370": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e3a0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e3b0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e3e0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e420": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e450": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040e470": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040edd0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040f1c0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0040faf0": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00410350": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00410bd0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"00411120": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00411540": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004116f0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00411790": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004117b0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004117c0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004117f0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00411840": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00411870": [
+"client/app/gui/Button.cpp",
+"exact copy in exported unit"
+],
+"004119d0": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00411a50": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00411ad0": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00411b40": [
+"client/app/v8datamodel/DataModel.cpp",
+"exact copy in exported unit"
+],
+"00412050": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00412100": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00412240": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"004129c0": [
+"client/win/ChatPrompt.cpp",
+"exact copy in exported unit"
+],
+"00412ac0": [
+"client/win/ChildFrm.cpp",
+"exact copy in exported unit"
+],
+"00413470": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00413560": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004135b0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004135d0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004135f0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00413970": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"004139b0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00413a70": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00413b00": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"00413b90": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00413be0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00413d70": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00414070": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00414370": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"004143e0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00414470": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00414490": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00415350": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00415ae0": [
+"client/app/gui/GuiDraw.cpp",
+"exact copy in exported unit"
+],
+"00415b90": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415bd0": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415c10": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415c50": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415c90": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415d10": [
+"client/app/v8datamodel/Value.cpp",
+"exact copy in exported unit"
+],
+"00415ed0": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415f60": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00415ff0": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00416080": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00416110": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"00416690": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"00417000": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"00417060": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"004171b0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00417230": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"004172a0": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"00417510": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"00417f00": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004187b0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a600": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a6b0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a700": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a7e0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a800": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a8f0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041a9e0": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"0041aa50": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041ad40": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"0041ade0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041af90": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041b170": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041bdf0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0041d500": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0041fbe0": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"0041fc10": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00420190": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00420770": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004207c0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004207d0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420810": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420820": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420850": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420870": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420890": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004208b0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004208c0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004208e0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"004208f0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420920": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420930": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420940": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420950": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420960": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420970": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420a80": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420ae0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420b50": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00420bd0": [
+"client/win/ActiveDocView.cpp",
+"exact copy in exported unit"
+],
+"00420ce0": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"00420d20": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00421100": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004211b0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004213a0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00421530": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004218a0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00421ea0": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00422550": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00422560": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00422590": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"004228d0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004229f0": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00422a20": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00422c60": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00423940": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004239c0": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00423c00": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00424030": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00425ba0": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00425c10": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00425c20": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"004273b0": [
+"client/app/v8datamodel/Mouse.cpp",
+"exact copy in exported unit"
+],
+"00427b70": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00427e50": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00428990": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004289c0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00428a20": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00428e50": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00428fb0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00429040": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00429200": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004293d0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00429440": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00429480": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00429870": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004299c0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00429aa0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0042a5f0": [
+"client/app/v8datamodel/DataModel.cpp",
+"exact copy in exported unit"
+],
+"0042a620": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0042a7a0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0042a8f0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0042ad40": [
+"client/win/LuaHtmlView.cpp",
+"exact copy in exported unit"
+],
+"0042af90": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"0042afc0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0042b1e0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0042b730": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0042bc10": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"0042bc90": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"0042cf50": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0042d240": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0042d280": [
+"client/app/v8datamodel/Visit.cpp",
+"exact copy in exported unit"
+],
+"0042e3d0": [
+"client/rendering/renderlib/TextureProxy.cpp",
+"exact copy in exported unit"
+],
+"0042e400": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0042e430": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0042e450": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0042e550": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"0042ee80": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0042ef40": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0042f080": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"004309a0": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"00432a30": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00432fd0": [
+"client/win/NullDoc.cpp",
+"exact copy in exported unit"
+],
+"004330c0": [
+"client/win/NullDoc.cpp",
+"exact copy in exported unit"
+],
+"004331c0": [
+"client/win/NullDoc.cpp",
+"exact copy in exported unit"
+],
+"00433210": [
+"client/win/NullDoc.cpp",
+"exact copy in exported unit"
+],
+"00433370": [
+"client/win/ObjectBrowser.cpp",
+"exact copy in exported unit"
+],
+"004334f0": [
+"client/win/ObjectBrowser.cpp",
+"exact copy in exported unit"
+],
+"00433790": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00436060": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"00436420": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00436800": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004377b0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00437810": [
+"client/app/v8datamodel/UserController.cpp",
+"exact copy in exported unit"
+],
+"00437ed0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00438060": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"00438690": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00438940": [
+"client/app/v8datamodel/DataModel.cpp",
+"exact copy in exported unit"
+],
+"004389f0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00438a30": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00438ae0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00438b30": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"00438b60": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00438cf0": [
+"client/win/PropGrid.cpp",
+"exact copy in exported unit"
+],
+"00439180": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00439480": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"00439510": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"0043a1c0": [
+"client/win/PropGrid.cpp",
+"exact copy in exported unit"
+],
+"0043afb0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0043b4c0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"0043c640": [
+"client/win/PropGrid.cpp",
+"exact copy in exported unit"
+],
+"0043d050": [
+"client/app/gui/Button.cpp",
+"exact copy in exported unit"
+],
+"0043d0a0": [
+"client/app/gui/GuiDraw.cpp",
+"exact copy in exported unit"
+],
+"0043d710": [
+"client/win/PropGrid.cpp",
+"exact copy in exported unit"
+],
+"0043d790": [
+"client/win/PropGrid.cpp",
+"exact copy in exported unit"
+],
+"0043d880": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"0043e840": [
+"client/win/PropGrid.cpp",
+"exact copy in exported unit"
+],
+"0043e900": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00442cd0": [
+"client/rendering/g3d/g3dcpp/CoordinateFrame.cpp",
+"exact copy in exported unit"
+],
+"00443190": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"004431f0": [
+"client/app/v8datamodel/GameSettings.cpp",
+"exact copy in exported unit"
+],
+"00443400": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00443a10": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00443a60": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00443d60": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00443ec0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00443ef0": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00443f80": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00444000": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00444050": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"004440a0": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00444200": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"004442c0": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00444a70": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"004451e0": [
+"client/win/RobloxWnd.cpp",
+"exact copy in exported unit"
+],
+"004451f0": [
+"client/win/RobloxWnd.cpp",
+"exact copy in exported unit"
+],
+"00445200": [
+"client/win/RobloxWnd.cpp",
+"exact copy in exported unit"
+],
+"00445210": [
+"client/win/RobloxWnd.cpp",
+"exact copy in exported unit"
+],
+"00445220": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00445260": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"00445280": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00445290": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004452a0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"004452f0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00445310": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"00445370": [
+"client/app/v8datamodel/Team.cpp",
+"exact copy in exported unit"
+],
+"004459a0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00445b60": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00445b90": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00445dc0": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00446020": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"00446110": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00446190": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00446290": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00446d40": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00446f20": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00448300": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"00448320": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00448360": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00448420": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"00448450": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"00449410": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"0044b7d0": [
+"client/rendering/g3d/glg3dcpp/GFont.cpp",
+"exact copy in exported unit"
+],
+"0044bee0": [
+"client/app/v8datamodel/GameSettings.cpp",
+"exact copy in exported unit"
+],
+"0044df60": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"0044f1b0": [
+"client/app/v8datamodel/Visit.cpp",
+"exact copy in exported unit"
+],
+"0044f2b0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0044f2d0": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"00450450": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"00451600": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00455d30": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00456e80": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00457050": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"004570d0": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00457150": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"004571d0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00457270": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00457330": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"004573f0": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"004574b0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00457590": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00457650": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00457710": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004577e0": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00457860": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"004578f0": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00457970": [
+"client/win/RobloxReportView.cpp",
+"exact copy in exported unit"
+],
+"00458e90": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00459660": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"00459670": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00459830": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00459890": [
+"client/win/RobloxView.cpp",
+"exact copy in exported unit"
+],
+"00459af0": [
+"client/win/RobloxView.cpp",
+"exact copy in exported unit"
+],
+"00459b40": [
+"client/win/RobloxView.cpp",
+"exact copy in exported unit"
+],
+"0045ac40": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0045ac70": [
+"client/rendering/g3d/glg3dcpp/TextureManager.cpp",
+"exact copy in exported unit"
+],
+"0045aca0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"0045ace0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0045ad50": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0045ad80": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0045ad90": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0045adc0": [
+"client/rendering/g3d/glg3dcpp/TextureManager.cpp",
+"exact copy in exported unit"
+],
+"0045ae10": [
+"client/rendering/g3d/glg3dcpp/TextureManager.cpp",
+"exact copy in exported unit"
+],
+"0045aef0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"0045af00": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"0045b310": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0045b640": [
+"client/rendering/g3d/glg3dcpp/TextureManager.cpp",
+"exact copy in exported unit"
+],
+"0045b950": [
+"client/rendering/appdraw/AdornRbxGfx.cpp",
+"exact copy in exported unit"
+],
+"0045b9d0": [
+"client/rendering/appdraw/AdornRbxGfx.cpp",
+"exact copy in exported unit"
+],
+"0045ba10": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"0045c680": [
+"client/rendering/g3d/glg3dcpp/TextureManager.cpp",
+"exact copy in exported unit"
+],
+"0045ebe0": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"0045ec80": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"0045ee60": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"00461450": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461470": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"004614a0": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461560": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"004615a0": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461610": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461620": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"004619d0": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461a40": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00461af0": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461b70": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461be0": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00461e10": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00462c10": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"004630d0": [
+"client/win/ScintillaDocView.cpp",
+"exact copy in exported unit"
+],
+"00463910": [
+"client/win/ObjectBrowser.cpp",
+"exact copy in exported unit"
+],
+"004671f0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00467260": [
+"client/app/gui/Button.cpp",
+"exact copy in exported unit"
+],
+"00467270": [
+"client/win/DxUserInput.cpp",
+"exact copy in exported unit"
+],
+"00469070": [
+"client/win/DxUserInput.cpp",
+"exact copy in exported unit"
+],
+"0046a200": [
+"client/win/VersionInfo.cpp",
+"exact copy in exported unit"
+],
+"0046a220": [
+"client/win/VersionInfo.cpp",
+"exact copy in exported unit"
+],
+"0046a370": [
+"client/win/VersionInfo.cpp",
+"exact copy in exported unit"
+],
+"0046a440": [
+"client/win/VersionInfo.cpp",
+"exact copy in exported unit"
+],
+"0046a4b0": [
+"client/win/VersionInfo.cpp",
+"exact copy in exported unit"
+],
+"0046cee0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"0046cf00": [
+"client/rendering/g3d/g3dcpp/stringutils.cpp",
+"exact copy in exported unit"
+],
+"0046d1f0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"0046d3d0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"0046dfc0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0046e040": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0046f9c0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0046fc10": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"0046fc30": [
+"client/app/tool/MegaDragger.cpp",
+"exact copy in exported unit"
+],
+"0046fc40": [
+"client/app/tool/MegaDragger.cpp",
+"exact copy in exported unit"
+],
+"00470600": [
+"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"exact copy in exported unit"
+],
+"00470680": [
+"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"exact copy in exported unit"
+],
+"00470700": [
+"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"exact copy in exported unit"
+],
+"00470b70": [
+"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"exact copy in exported unit"
+],
+"004713f0": [
+"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"exact copy in exported unit"
+],
+"00471690": [
+"client/rendering/g3d/glg3dcpp/GLCaps.cpp",
+"exact copy in exported unit"
+],
+"004728b0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00472920": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00472990": [
+"client/app/util/Face.cpp",
+"exact copy in exported unit"
+],
+"00472a80": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00472ac0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00472b20": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00472da0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"004731c0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"004734a0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00473600": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00473670": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00473700": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00473740": [
+"client/app/v8world/Contact.cpp",
+"exact copy in exported unit"
+],
+"00473ef0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00473fc0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00474320": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00474440": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00474690": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00474950": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"00475a40": [
+"client/app/util/Face.cpp",
+"exact copy in exported unit"
+],
+"00475fb0": [
+"client/rendering/g3d/glg3dcpp/VARArea.cpp",
+"exact copy in exported unit"
+],
+"00476520": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00476550": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00476570": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00476580": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"004765e0": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"00476640": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00476670": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004766a0": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00476700": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00477c50": [
+"client/rendering/g3d/g3dcpp/GLight.cpp",
+"exact copy in exported unit"
+],
+"004781c0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"004781f0": [
+"client/rendering/g3d/g3dcpp/CoordinateFrame.cpp",
+"exact copy in exported unit"
+],
+"00478240": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"004782d0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00478330": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00478bd0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0047d410": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0047ea20": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047eac0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ec20": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ec50": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ec80": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ecb0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ecc0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ecd0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ed30": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ed60": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047edc0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047edd0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047edf0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ee00": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ee50": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ee70": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047eea0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ef10": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047ef40": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f010": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f030": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f110": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f210": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f2a0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f610": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"0047f640": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0047f6f0": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"0047f770": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f7e0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f7f0": [
+"client/rendering/g3d/glg3dcpp/GWindow.cpp",
+"exact copy in exported unit"
+],
+"0047f860": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f8a0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f900": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f940": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f980": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047f9c0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047faf0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047fb40": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047fb80": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"0047fe70": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00480120": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"00480180": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"004806b0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"004806c0": [
+"client/rendering/g3d/glg3dcpp/GWindow.cpp",
+"exact copy in exported unit"
+],
+"00480970": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00480a20": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00480b60": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00480c20": [
+"client/rendering/g3d/g3dcpp/MeshAlg.cpp",
+"exact copy in exported unit"
+],
+"00480c50": [
+"client/rendering/g3d/glg3dcpp/GWindow.cpp",
+"exact copy in exported unit"
+],
+"00480da0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00481320": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00481460": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00481520": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"00481530": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00481570": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00482360": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"004823d0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"004829e0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00482b30": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00482ba0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00482d20": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"004830d0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00483260": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00483320": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00483390": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"004833b0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"004833e0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"00483410": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00485360": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00485390": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"004858b0": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"00485920": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"004859a0": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"00485a40": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"00485a80": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"00485e70": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"004867f0": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"00486850": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"00486ba0": [
+"client/rendering/g3d/glg3dcpp/GPUProgram.cpp",
+"exact copy in exported unit"
+],
+"00487b00": [
+"client/rendering/g3d/glg3dcpp/GFont.cpp",
+"exact copy in exported unit"
+],
+"00489810": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00489960": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004899a0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00489bd0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"00489fb0": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"0048a330": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048a580": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048a660": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0048a8c0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0048aa90": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"0048aac0": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"0048aad0": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"0048aaf0": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"0048ab00": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"0048ab10": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"0048ab70": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"0048abf0": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"0048ad60": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0048ae20": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"0048ae40": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0048b320": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0048b360": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048b720": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0048b970": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"0048bb80": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0048bd70": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"0048bf30": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0048c2b0": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048c4d0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0048c6a0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0048c830": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048d440": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0048d850": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048da90": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048dac0": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048e410": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048e4c0": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0048f990": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"004908a0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00491270": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"00491540": [
+"client/app/v8tree/enumproperty.cpp",
+"exact copy in exported unit"
+],
+"004915b0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00493760": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004937f0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004940e0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00494470": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"00495e50": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"00496020": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"004962b0": [
+"client/app/v8datamodel/TimerService.cpp",
+"exact copy in exported unit"
+],
+"00496740": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"004967c0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"004969c0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00496a00": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00496ac0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"00496bc0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00496c10": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00496ef0": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"004971c0": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"004973f0": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00497430": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"004974c0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00499630": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"00499ed0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0049ad50": [
+"client/app/v8datamodel/Teams.cpp",
+"exact copy in exported unit"
+],
+"0049add0": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"0049bdc0": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"0049cd00": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"0049cec0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0049d200": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"0049d2b0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"0049ed50": [
+"client/network/raknet30/source/PluginInterface.cpp",
+"exact copy in exported unit"
+],
+"0049f710": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"004a1560": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"004a2070": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"004a27e0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"004a34e0": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"004a3d40": [
+"client/app/v8datamodel/Visit.cpp",
+"exact copy in exported unit"
+],
+"004a5050": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a5940": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"004a59e0": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a5b10": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a6100": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"004a61a0": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a6350": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a6400": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a6700": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a69a0": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a6a00": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a73a0": [
+"client/rendering/appdraw/AdornRbxGfx.cpp",
+"exact copy in exported unit"
+],
+"004a7460": [
+"client/network/Streaming.cpp",
+"exact copy in exported unit"
+],
+"004a8010": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004aa0d0": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"004ab010": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004ab070": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"004ab5b0": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"004abda0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004abdf0": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"004abf40": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"004ac390": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004acac0": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"004acb30": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004acbf0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004accd0": [
+"client/rendering/g3d/g3dcpp/Vector3.cpp",
+"exact copy in exported unit"
+],
+"004ad120": [
+"client/rendering/g3d/g3dcpp/Vector3.cpp",
+"exact copy in exported unit"
+],
+"004ad180": [
+"client/rendering/g3d/g3dcpp/Vector3.cpp",
+"exact copy in exported unit"
+],
+"004ad8b0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004adb60": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact copy in exported unit"
+],
+"004ae060": [
+"client/app/v8world/ContactManager.cpp",
+"exact copy in exported unit"
+],
+"004aea80": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"004af530": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"004aff20": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"004b0b90": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"004b0d80": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"004b36f0": [
+"client/network/Replicator.cpp",
+"exact copy in exported unit"
+],
+"004b4ed0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004b5950": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004b5f40": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004ba240": [
+"client/network/raknet30/source/StringCompressor.cpp",
+"exact copy in exported unit"
+],
+"004ba400": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004bc090": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc120": [
+"client/network/raknet30/source/RPCMap.cpp",
+"exact copy in exported unit"
+],
+"004bc1a0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc240": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc380": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc400": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc440": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc630": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc670": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc6c0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc720": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc780": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc7e0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc8c0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc900": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc960": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bc9a0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bca30": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bca60": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bcae0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bcbf0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bcc90": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bcd90": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bd860": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bd9c0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bdc10": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bdd20": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bdf80": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004be1a0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004be7f0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004be8b0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004beb80": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004beca0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bf060": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bf2c0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004bf400": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c07a0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c0a30": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c0ba0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c0e40": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c0ee0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c11e0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c1380": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c1600": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c33f0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c37a0": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c3860": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c4b30": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c4d10": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c6580": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact copy in exported unit"
+],
+"004c6ce0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004c6d40": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004c71b0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"004c7700": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"004c77b0": [
+"client/network/NetworkSettings.cpp",
+"exact copy in exported unit"
+],
+"004c7890": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004c7a90": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"004c7e60": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"004c9b50": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004c9d40": [
+"client/app/util/quaternion.cpp",
+"exact copy in exported unit"
+],
+"004ca2b0": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"004cad50": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004cb300": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"004cddf0": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004cded0": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004cdf90": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004ced00": [
+"client/network/raknet30/source/RPCMap.cpp",
+"exact copy in exported unit"
+],
+"004ceda0": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004cede0": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004ceeb0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cefa0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf0a0": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004cf200": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf280": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf2e0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf420": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf490": [
+"client/network/raknet30/source/DS_HuffmanEncodingTree.cpp",
+"exact copy in exported unit"
+],
+"004cf660": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf6d0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf740": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cf9a0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cfa70": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cfbb0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cfcc0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004cfdd0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d02d0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d0a00": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d0b90": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d0bf0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d0c30": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d0fd0": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d1530": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d1780": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d2570": [
+"client/network/raknet30/source/ReliabilityLayer.cpp",
+"exact copy in exported unit"
+],
+"004d3f20": [
+"client/network/raknet30/source/RPCMap.cpp",
+"exact copy in exported unit"
+],
+"004d41e0": [
+"client/network/raknet30/source/RPCMap.cpp",
+"exact copy in exported unit"
+],
+"004d6f60": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact copy in exported unit"
+],
+"004d71b0": [
+"client/rendering/g3d/glg3dcpp/Texture.cpp",
+"exact copy in exported unit"
+],
+"004d71c0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"004d71d0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004d7200": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004d7220": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004d7240": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004d73c0": [
+"client/rendering/rbxogre/RbxFont.cpp",
+"exact copy in exported unit"
+],
+"004d7420": [
+"client/rendering/rbxogre/RbxFont.cpp",
+"exact copy in exported unit"
+],
+"004d7560": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004d75f0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004d76e0": [
+"client/app/util/Face.cpp",
+"exact copy in exported unit"
+],
+"004d7ae0": [
+"client/rendering/renderlib/Chunk.cpp",
+"exact copy in exported unit"
+],
+"004dc3c0": [
+"client/network/raknet30/source/systemaddresslist.cpp",
+"exact copy in exported unit"
+],
+"004dc3e0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004dc3f0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc410": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"004dc480": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc4e0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc500": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc520": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc620": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc960": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dc9b0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dca20": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dca40": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dcfd0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dd2b0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dd400": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dd430": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dd480": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004dd8e0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"004e5b30": [
+"client/rendering/renderlib/Chunk.cpp",
+"exact copy in exported unit"
+],
+"004e5b70": [
+"client/rendering/renderlib/Chunk.cpp",
+"exact copy in exported unit"
+],
+"004e5bb0": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"004e5be0": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"004e5bf0": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"004e5e10": [
+"client/rendering/g3d/g3dcpp/MeshAlgAdjacency.cpp",
+"exact copy in exported unit"
+],
+"004e5e90": [
+"client/rendering/g3d/g3dcpp/MeshAlgAdjacency.cpp",
+"exact copy in exported unit"
+],
+"004e6030": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004e6270": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004e6c00": [
+"client/rendering/renderlib/Chunk.cpp",
+"exact copy in exported unit"
+],
+"004e83a0": [
+"client/network/raknet30/source/PluginInterface.cpp",
+"exact copy in exported unit"
+],
+"004f0820": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"004f0840": [
+"client/rendering/renderlib/Chunk.cpp",
+"exact copy in exported unit"
+],
+"004f0fc0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"004f1ff0": [
+"client/app/util/Face.cpp",
+"exact copy in exported unit"
+],
+"004f35d0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"004f4e40": [
+"client/rbxview/TorsoMesh.cpp",
+"exact copy in exported unit"
+],
+"004fab30": [
+"client/app/util/Face.cpp",
+"exact copy in exported unit"
+],
+"004fab70": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00500690": [
+"client/rbxview/FileMesh.cpp",
+"exact copy in exported unit"
+],
+"005011d0": [
+"client/rendering/renderlib/Profiler.cpp",
+"exact copy in exported unit"
+],
+"00501400": [
+"client/rendering/renderlib/Profiler.cpp",
+"exact copy in exported unit"
+],
+"005014b0": [
+"client/rendering/renderlib/Profiler.cpp",
+"exact copy in exported unit"
+],
+"00501520": [
+"client/rendering/renderlib/Profiler.cpp",
+"exact copy in exported unit"
+],
+"005016f0": [
+"client/rendering/renderlib/Profiler.cpp",
+"exact copy in exported unit"
+],
+"00501800": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00501860": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00501890": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"005018d0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"005019f0": [
+"client/rendering/renderlib/Profiler.cpp",
+"exact copy in exported unit"
+],
+"00501c70": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00501ca0": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00501d10": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"00501d50": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"00501ee0": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact copy in exported unit"
+],
+"00501f10": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact copy in exported unit"
+],
+"00502080": [
+"client/app/tool/MegaDragger.cpp",
+"exact copy in exported unit"
+],
+"005025c0": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact copy in exported unit"
+],
+"00502910": [
+"client/rendering/g3d/g3dcpp/Vector3.cpp",
+"exact copy in exported unit"
+],
+"00502a70": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00502f40": [
+"client/app/v8datamodel/GeometryService.cpp",
+"exact copy in exported unit"
+],
+"00502f50": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact copy in exported unit"
+],
+"00503100": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact copy in exported unit"
+],
+"00503cb0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"00507e80": [
+"client/rendering/g3d/g3dcpp/System.cpp",
+"exact copy in exported unit"
+],
+"005098f0": [
+"client/rendering/g3d/g3dcpp/System.cpp",
+"exact copy in exported unit"
+],
+"00509b40": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0050aa60": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0050aa80": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0050aab0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0050ab00": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"0050ab30": [
+"client/rendering/g3d/g3dcpp/BinaryOutput.cpp",
+"exact copy in exported unit"
+],
+"0050ab80": [
+"client/rendering/g3d/g3dcpp/BinaryOutput.cpp",
+"exact copy in exported unit"
+],
+"00510720": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00510740": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00510770": [
+"client/app/tool/MegaDragger.cpp",
+"exact copy in exported unit"
+],
+"00510830": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"00510840": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"00510960": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"005109e0": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"00510a30": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00510e00": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"00510e50": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"00511000": [
+"client/rendering/g3d/g3dcpp/GCamera.cpp",
+"exact copy in exported unit"
+],
+"00511ce0": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"00513080": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"005130d0": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"00513120": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"00513220": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00514890": [
+"client/rendering/g3d/g3dcpp/Capsule.cpp",
+"exact copy in exported unit"
+],
+"005148b0": [
+"client/app/util/NormalId.cpp",
+"exact copy in exported unit"
+],
+"00514be0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00515c90": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00515ea0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"00515ee0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00515f30": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00515f50": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00515f80": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00515fb0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00516040": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"005160d0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00516100": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00516280": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00516330": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"005163e0": [
+"client/network/NetworkSettings.cpp",
+"exact copy in exported unit"
+],
+"005163f0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"00516a10": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005183c0": [
+"client/rendering/g3d/g3dcpp/Color3.cpp",
+"exact copy in exported unit"
+],
+"005185d0": [
+"client/app/v8datamodel/Message.cpp",
+"exact copy in exported unit"
+],
+"005187a0": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"005187c0": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00518830": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00518b80": [
+"client/rendering/g3d/g3dcpp/CoordinateFrame.cpp",
+"exact copy in exported unit"
+],
+"00518ed0": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"00518f20": [
+"client/app/util/Extents.cpp",
+"exact copy in exported unit"
+],
+"0051e380": [
+"client/rendering/g3d/ijg/jcapimin.c",
+"exact copy in exported unit"
+],
+"0051fc70": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"0051fc90": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"0051fcb0": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"0051fcd0": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"0051fd60": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"0051fda0": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"00520030": [
+"client/rendering/g3d/png/pngtrans.c",
+"exact copy in exported unit"
+],
+"00525e00": [
+"client/app/util/Extents.cpp",
+"exact copy in exported unit"
+],
+"00525e60": [
+"client/app/util/Extents.cpp",
+"exact copy in exported unit"
+],
+"00525ec0": [
+"client/app/v8datamodel/JointInstance.cpp",
+"exact copy in exported unit"
+],
+"00525ed0": [
+"client/app/v8datamodel/JointInstance.cpp",
+"exact copy in exported unit"
+],
+"00525f40": [
+"client/rendering/g3d/g3dcpp/CollisionDetection.cpp",
+"exact copy in exported unit"
+],
+"00525fb0": [
+"client/rendering/g3d/g3dcpp/Capsule.cpp",
+"exact copy in exported unit"
+],
+"00530730": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"0054ad30": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054ad50": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054ad70": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054ae30": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054ae50": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054ae90": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054aeb0": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054bda0": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054bdc0": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054bf70": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054c290": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054d120": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054d160": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"0054ebc0": [
+"client/rendering/renderlib/Mesh.cpp",
+"exact copy in exported unit"
+],
+"00553980": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"005539d0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00554440": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00554810": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"00554b90": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"00554ca0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00554da0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00554f90": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00555040": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00555470": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00555780": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"005557c0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00555830": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00555b70": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00557490": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005574b0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005576e0": [
+"client/app/tool/DragTool.cpp",
+"exact copy in exported unit"
+],
+"00557700": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00557780": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00557d60": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00557e30": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558030": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558730": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005587c0": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"00558830": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558910": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558b80": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558c50": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558d90": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00558fa0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00559170": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00559230": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00559a20": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"0055a470": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055a4a0": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"0055acc0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055ae20": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055ae90": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055af90": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055b6a0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055b780": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0055bae0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0055bb50": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0055bbc0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055bc30": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055bca0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055be30": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055bea0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055c0e0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055c100": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c120": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c140": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c170": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055c190": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055c1f0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c290": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c2d0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c330": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055c910": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055c930": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055ca20": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055cb20": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055cbb0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055cc20": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"0055cdc0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055ced0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055d000": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055d150": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055d210": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055d270": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055d3d0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0055d400": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055d6b0": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"0055d760": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055d950": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055d9f0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055dae0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055ddd0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0055df40": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055dfd0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055e010": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055e250": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055e7d0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055ec20": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0055ee20": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0055efc0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0055f2c0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00563230": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00563260": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00563290": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00563940": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00563a50": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00563b00": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00563c40": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00563ce0": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"00563f10": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"00564050": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"005642c0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"005644a0": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00565430": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00565950": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00565e30": [
+"client/app/v8datamodel/Team.cpp",
+"exact copy in exported unit"
+],
+"00565ff0": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"00566950": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"00568af0": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00568d60": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"005690f0": [
+"client/app/v8datamodel/GlobalSettings.cpp",
+"exact copy in exported unit"
+],
+"00569870": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00569cb0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00569d60": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"00569fe0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"0056a590": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056a5f0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056a6e0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056a790": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056a870": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056acc0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056ad40": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056b060": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056b140": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0056b500": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"0056c050": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0056d3d0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"0056f880": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0056fe90": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"00570cb0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00570d10": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00570d40": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00570d60": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00570e00": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00570ea0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00571080": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00571470": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00571650": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005716f0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00571870": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00571a70": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00571c10": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00573130": [
+"client/app/gui/Widget.cpp",
+"exact copy in exported unit"
+],
+"00573250": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"005732d0": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00573310": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"005735c0": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"005737e0": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00573e00": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00573e20": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00574fa0": [
+"client/win/ChildFrm.cpp",
+"exact copy in exported unit"
+],
+"00574fb0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00576450": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"00576f00": [
+"client/app/v8datamodel/DataModel.cpp",
+"exact copy in exported unit"
+],
+"00577310": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"005773c0": [
+"client/app/v8datamodel/DataModel.cpp",
+"exact copy in exported unit"
+],
+"0057c850": [
+"client/win/ClipboardVerbs.cpp",
+"exact copy in exported unit"
+],
+"0057ce40": [
+"client/win/ClipboardVerbs.cpp",
+"exact copy in exported unit"
+],
+"0057d210": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0057d240": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"0057d250": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"0057d320": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"0057d3b0": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"0057d450": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"0057d4a0": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"0057db90": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"00583640": [
+"client/app/v8datamodel/ModelInstance.cpp",
+"exact copy in exported unit"
+],
+"00583a00": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00584020": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"005840a0": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"00584940": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00584950": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"00585db0": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"00587050": [
+"client/app/v8world/ClumpStage2.cpp",
+"exact copy in exported unit"
+],
+"005872d0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00587360": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00587420": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005875a0": [
+"client/app/v8datamodel/FlagStand.cpp",
+"exact copy in exported unit"
+],
+"005875e0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005888f0": [
+"client/app/v8world/SimJob.cpp",
+"exact copy in exported unit"
+],
+"00589190": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00589330": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005897e0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"0058bec0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0058c990": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058ca20": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058cab0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058cc80": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d200": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d2a0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d3f0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d450": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d4b0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d530": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d5b0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"0058d5f0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d630": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d660": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d6a0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d780": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058d900": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058e810": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058eb10": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058ecb0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058ee00": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058f230": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"0058fff0": [
+"client/app/v8xml/XmlSerializer.cpp",
+"exact copy in exported unit"
+],
+"00590390": [
+"client/app/tool/DragTool.cpp",
+"exact copy in exported unit"
+],
+"005917c0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00591830": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00591880": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"005918f0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00591930": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00591bd0": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00591e60": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00592140": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"005922d0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00592610": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00594de0": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00594e00": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00595120": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00595140": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00595190": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"00595b00": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00595b70": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"00595b90": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"005961b0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00597500": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"00597d20": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"00597d30": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"00597fa0": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"00598310": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00598400": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"00598870": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"00598990": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00598a50": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"00598a60": [
+"client/app/v8kernel/simbody.cpp",
+"exact copy in exported unit"
+],
+"00598be0": [
+"client/app/v8datamodel/Filters.cpp",
+"exact copy in exported unit"
+],
+"00598bf0": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"00598c10": [
+"client/app/v8datamodel/Filters.cpp",
+"exact copy in exported unit"
+],
+"00598fa0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00598ff0": [
+"client/app/v8datamodel/UserController.cpp",
+"exact copy in exported unit"
+],
+"005990d0": [
+"client/app/v8datamodel/ICameraOwner.cpp",
+"exact copy in exported unit"
+],
+"00599db0": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"00599e50": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"0059a0d0": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"0059a4a0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0059a9e0": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"0059bb10": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"0059bb20": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"0059c0d0": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"0059c7e0": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"0059d490": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"0059d4a0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"0059eff0": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"005a0140": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"005a0150": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"005a0460": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"005a04a0": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"005a0f80": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"005a1140": [
+"client/app/util/Name.cpp",
+"exact copy in exported unit"
+],
+"005a1990": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005a3410": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005a67f0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005a6da0": [
+"client/app/util/Log.cpp",
+"exact copy in exported unit"
+],
+"005a6e60": [
+"client/app/util/Log.cpp",
+"exact copy in exported unit"
+],
+"005a6ef0": [
+"client/app/util/Log.cpp",
+"exact copy in exported unit"
+],
+"005a7920": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"005a7a80": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"005a87f0": [
+"client/app/tool/ToolsArrow.cpp",
+"exact copy in exported unit"
+],
+"005a8c50": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"005a8d90": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"005a9000": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"005aaa00": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005aae30": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"005ab8f0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"005ac050": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"005aca50": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"005acaf0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"005ae210": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005b0ac0": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"005b0c30": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005b0c90": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005b1430": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"005b2ec0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"005b3020": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"005b3060": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"005b38a0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"005b3990": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"005b3d20": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005b6590": [
+"client/app/v8datamodel/Teams.cpp",
+"exact copy in exported unit"
+],
+"005b6aa0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005b6ac0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005b6ae0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"005b6c20": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"005b6c40": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"005b7250": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"005b73c0": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"005b7400": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"005b7450": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"005b7630": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"005b78a0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"005b82d0": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"005bd680": [
+"client/network/NetworkSettings.cpp",
+"exact copy in exported unit"
+],
+"005bdcf0": [
+"client/rendering/renderlib/RenderScene.cpp",
+"exact copy in exported unit"
+],
+"005be120": [
+"client/app/v8datamodel/DataModel.cpp",
+"exact copy in exported unit"
+],
+"005c56e0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c5750": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c57c0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c5830": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c58a0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c5910": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c5980": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c59f0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c5a60": [
+"client/app/v8datamodel/ModelSetFrontTool.cpp",
+"exact copy in exported unit"
+],
+"005c60f0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6100": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6110": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6120": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6130": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6140": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6150": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6160": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6170": [
+"client/app/v8datamodel/ModelSetFrontTool.cpp",
+"exact copy in exported unit"
+],
+"005c67b0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6900": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6a50": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6ba0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6cf0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6db0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6e70": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c6fa0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005c7090": [
+"client/app/v8datamodel/ModelSetFrontTool.cpp",
+"exact copy in exported unit"
+],
+"005c72e0": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"005c8920": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"005c96c0": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"005caa00": [
+"client/app/v8datamodel/UserController.cpp",
+"exact copy in exported unit"
+],
+"005cbf20": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cc010": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cc410": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cc420": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cc450": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005ccaa0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005ccb50": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cce80": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cd0d0": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"005cd240": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cd850": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cd8b0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cdcf0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cddd0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cde10": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cdf00": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005ce0d0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005ce400": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005cf360": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"005cf4e0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"005cf500": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"005cf530": [
+"client/app/gui/Button.cpp",
+"exact copy in exported unit"
+],
+"005cf5d0": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"005cf660": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"005cf770": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"005cf870": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"005cf8d0": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"005cfb40": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"005cfe50": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"005cff90": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"005d0c10": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"005d2130": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"005d2260": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"005d4640": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"005d5ed0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"005d6aa0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"005d6ac0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"005d74a0": [
+"client/app/v8world/GlueJoint.cpp",
+"exact copy in exported unit"
+],
+"005d74b0": [
+"client/app/gui/HealthHud.cpp",
+"exact copy in exported unit"
+],
+"005d74c0": [
+"client/app/gui/HealthHud.cpp",
+"exact copy in exported unit"
+],
+"005d7500": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005d7640": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005d7b20": [
+"client/app/v8datamodel/Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"005d7bb0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005d7d10": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005d8690": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005dc090": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005dd2c0": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005dd330": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005dd360": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005dd400": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005dd4c0": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005dd4d0": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005dd540": [
+"client/app/util/IRenderable.cpp",
+"exact copy in exported unit"
+],
+"005de630": [
+"client/app/util/Face.cpp",
+"exact copy in exported unit"
+],
+"005df490": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"005df620": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005df680": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005df6d0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005df780": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005df7e0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005df870": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005df8e0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"005dfa20": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005e0160": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005e03c0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"005e0560": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005e0a10": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005e0ae0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005e1e00": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact copy in exported unit"
+],
+"005e1f00": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact copy in exported unit"
+],
+"005e2790": [
+"client/app/v8world/ClumpStage2.cpp",
+"exact copy in exported unit"
+],
+"005e27a0": [
+"client/app/v8datamodel/JointInstance.cpp",
+"exact copy in exported unit"
+],
+"005e5a80": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005e6110": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"005e6240": [
+"client/app/v8world/clump.cpp",
+"exact copy in exported unit"
+],
+"005e72c0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005e72f0": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"005e7530": [
+"client/app/v8world/Primitive.cpp",
+"exact copy in exported unit"
+],
+"005e7580": [
+"client/app/v8world/Primitive.cpp",
+"exact copy in exported unit"
+],
+"005e7850": [
+"client/app/v8world/Primitive.cpp",
+"exact copy in exported unit"
+],
+"005e7910": [
+"client/app/v8world/Primitive.cpp",
+"exact copy in exported unit"
+],
+"005e7bd0": [
+"client/app/v8world/Primitive.cpp",
+"exact copy in exported unit"
+],
+"005e7f10": [
+"client/app/v8world/Primitive.cpp",
+"exact copy in exported unit"
+],
+"005e8a40": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005e8c40": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005e92b0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005e9340": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005e9ec0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"005e9f20": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"005ecca0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"005ed300": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"005ed800": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"005ee1d0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005ee850": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"005eed40": [
+"client/app/v8world/GlueJoint.cpp",
+"exact copy in exported unit"
+],
+"005f1270": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005f2310": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"005f26c0": [
+"client/app/v8world/SimJob.cpp",
+"exact copy in exported unit"
+],
+"005fa610": [
+"client/app/v8kernel/Kernel.cpp",
+"exact copy in exported unit"
+],
+"005faa20": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"005fd700": [
+"client/app/v8datamodel/tool.cpp",
+"exact copy in exported unit"
+],
+"005fd960": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"005fdec0": [
+"client/app/v8datamodel/tool.cpp",
+"exact copy in exported unit"
+],
+"005fe600": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"005ff3b0": [
+"client/app/v8datamodel/Mouse.cpp",
+"exact copy in exported unit"
+],
+"00600660": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"006060b0": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"00606a50": [
+"client/app/v8kernel/Connector.cpp",
+"exact copy in exported unit"
+],
+"00606c20": [
+"client/app/v8world/Contact.cpp",
+"exact copy in exported unit"
+],
+"00606d40": [
+"client/app/v8world/Contact.cpp",
+"exact copy in exported unit"
+],
+"006078f0": [
+"client/app/v8world/Contact.cpp",
+"exact copy in exported unit"
+],
+"00608c20": [
+"client/app/v8datamodel/Hopper.cpp",
+"exact copy in exported unit"
+],
+"00608cd0": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"00608e70": [
+"client/app/v8datamodel/PVInstance.cpp",
+"exact copy in exported unit"
+],
+"00609a30": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"00609a40": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"00609a50": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"00609a60": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"00609bb0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00609bd0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"0060a2f0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0060b7d0": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"0060ca00": [
+"client/app/v8datamodel/Feature.cpp",
+"exact copy in exported unit"
+],
+"0060e8f0": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00613e30": [
+"client/app/v8kernel/Body.cpp",
+"exact copy in exported unit"
+],
+"00613f00": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"00614170": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00614ff0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00615030": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"00615490": [
+"client/app/v8datamodel/UserController.cpp",
+"exact copy in exported unit"
+],
+"00615b80": [
+"client/app/tool/RunDragger.cpp",
+"exact copy in exported unit"
+],
+"00617dd0": [
+"client/app/v8datamodel/Workspace.cpp",
+"exact copy in exported unit"
+],
+"00617e70": [
+"client/app/tool/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"00618580": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"00618650": [
+"client/app/v8datamodel/Commands.cpp",
+"exact copy in exported unit"
+],
+"00618830": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"00618940": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"006189a0": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"006189e0": [
+"client/app/reflection/signal.cpp",
+"exact copy in exported unit"
+],
+"00618a40": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"00618d70": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"00618e50": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"00618e80": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"0061a4f0": [
+"client/app/script/LuaSignalBridge.cpp",
+"exact copy in exported unit"
+],
+"0061a7b0": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"0061c7b0": [
+"client/app/script/LuaAtomicClasses.cpp",
+"exact copy in exported unit"
+],
+"00620910": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"006217d0": [
+"client/rendering/g3d/g3dcpp/BinaryInput.cpp",
+"exact copy in exported unit"
+],
+"00621b50": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact copy in exported unit"
+],
+"00621cd0": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact copy in exported unit"
+],
+"00622300": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact copy in exported unit"
+],
+"00622580": [
+"client/app/lua-5.1.4/src/ldo.c",
+"exact copy in exported unit"
+],
+"00628f80": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0062a130": [
+"client/network/NetworkSettings.cpp",
+"exact copy in exported unit"
+],
+"0062c0c0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0062e100": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"0062e140": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"0062e190": [
+"client/app/v8datamodel/FaceInstance.cpp",
+"exact copy in exported unit"
+],
+"0062e2a0": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"0062e2e0": [
+"client/app/v8datamodel/gyro.cpp",
+"exact copy in exported unit"
+],
+"00631180": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact copy in exported unit"
+],
+"00633750": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"00634730": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0063b210": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"0063dd00": [
+"client/app/script/Script.cpp",
+"exact copy in exported unit"
+],
+"006433e0": [
+"client/app/tool/MegaDragger.cpp",
+"exact copy in exported unit"
+],
+"006457e0": [
+"client/app/v8world/ipipelined.cpp",
+"exact copy in exported unit"
+],
+"00645830": [
+"client/network/raknet30/source/PacketLogger.cpp",
+"exact copy in exported unit"
+],
+"00645a60": [
+"client/app/v8world/GlueJoint.cpp",
+"exact copy in exported unit"
+],
+"00645d60": [
+"client/app/v8world/RotateJoint.cpp",
+"exact copy in exported unit"
+],
+"00646970": [
+"client/app/v8world/mutiljoint.cpp",
+"exact copy in exported unit"
+],
+"00647a20": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00647c70": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00647dd0": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00647df0": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00647e50": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648120": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648190": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"006481e0": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"006483c0": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648400": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648450": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648490": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648690": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648b70": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648bf0": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648e10": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00648f30": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00649030": [
+"client/app/v8world/Block.cpp",
+"exact copy in exported unit"
+],
+"00649320": [
+"client/app/v8kernel/Constants.cpp",
+"exact copy in exported unit"
+],
+"00649390": [
+"client/app/v8kernel/Constants.cpp",
+"exact copy in exported unit"
+],
+"0064a380": [
+"client/app/v8world/ClumpStage2.cpp",
+"exact copy in exported unit"
+],
+"0064a5b0": [
+"client/app/v8world/sleepstage2.cpp",
+"exact copy in exported unit"
+],
+"0064a5f0": [
+"client/app/v8world/sleepstage2.cpp",
+"exact copy in exported unit"
+],
+"0064a660": [
+"client/app/v8world/sleepstage2.cpp",
+"exact copy in exported unit"
+],
+"0064a900": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0064aa20": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0064b2a0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0064d0b0": [
+"client/app/v8datamodel/SpawnLocation.cpp",
+"exact copy in exported unit"
+],
+"0064d530": [
+"client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"0064f280": [
+"client/app/gui/Button.cpp",
+"exact copy in exported unit"
+],
+"0064f6f0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0064f730": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0064f7b0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0064f7f0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0064f910": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0064fa10": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00650e10": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00650e90": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00651160": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00651250": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00651420": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"006514d0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00651550": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"006515e0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00658c50": [
+"client/app/v8kernel/simbody.cpp",
+"exact copy in exported unit"
+],
+"00659f60": [
+"client/app/v8world/SpatialHash.cpp",
+"exact copy in exported unit"
+],
+"0065a830": [
+"client/app/v8world/SpatialHash.cpp",
+"exact copy in exported unit"
+],
+"0065af80": [
+"client/rendering/rbxogre/RbxEntity.cpp",
+"exact copy in exported unit"
+],
+"00667fd0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00668210": [
+"client/app/v8world/jointstage.cpp",
+"exact copy in exported unit"
+],
+"00668470": [
+"client/app/v8world/jointstage.cpp",
+"exact copy in exported unit"
+],
+"00668d40": [
+"client/app/v8world/ClumpStage2.cpp",
+"exact copy in exported unit"
+],
+"00668d50": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"00669050": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0066a070": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact copy in exported unit"
+],
+"0066fc30": [
+"client/rendering/appdraw/AdornRbxGfx.cpp",
+"exact copy in exported unit"
+],
+"0066fc80": [
+"client/rendering/appdraw/AdornRbxGfx.cpp",
+"exact copy in exported unit"
+],
+"0066fce0": [
+"client/rendering/appdraw/AdornRbxGfx.cpp",
+"exact copy in exported unit"
+],
+"0066fd40": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0066fe90": [
+"client/rendering/rbxogre/RbxFont.cpp",
+"exact copy in exported unit"
+],
+"0066ff20": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"00670740": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00670820": [
+"client/app/v8world/SpatialHash.cpp",
+"exact copy in exported unit"
+],
+"006713b0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00671910": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00671ae0": [
+"client/rbxview/BrickMesh.cpp",
+"exact copy in exported unit"
+],
+"00677140": [
+"client/rendering/appdraw/HitTest.cpp",
+"exact copy in exported unit"
+],
+"00677380": [
+"client/rendering/appdraw/HitTest.cpp",
+"exact copy in exported unit"
+],
+"006787f0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0067c5e0": [
+"client/app/v8xml/SerializerV2.cpp",
+"exact copy in exported unit"
+],
+"0067c910": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0067ca20": [
+"client/rendering/rbxogre/RbxEntity.cpp",
+"exact copy in exported unit"
+],
+"0067ca50": [
+"client/rendering/g3d/g3dcpp/MeshAlg.cpp",
+"exact copy in exported unit"
+],
+"0067d820": [
+"client/rendering/g3d/g3dcpp/MeshAlg.cpp",
+"exact copy in exported unit"
+],
+"0067fb10": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"00681a50": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"00681c30": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"00682ad0": [
+"client/app/util/ContentProvider.cpp",
+"exact copy in exported unit"
+],
+"00682b40": [
+"client/app/v8datamodel/FlagStand.cpp",
+"exact copy in exported unit"
+],
+"00682cc0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"0068bd90": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068cf80": [
+"client/rendering/rbxogre/Quadric.cpp",
+"exact copy in exported unit"
+],
+"0068cfd0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0068d060": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0068d080": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0068d0a0": [
+"client/app/script/ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"0068d1a0": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0068d280": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068d2a0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068d350": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0068d3e0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068d4b0": [
+"client/app/v8world/SimJob.cpp",
+"exact copy in exported unit"
+],
+"0068dd70": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068de20": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068de40": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068de80": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068df00": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0068dfa0": [
+"client/app/util/RunStateOwner.cpp",
+"exact copy in exported unit"
+],
+"0068e880": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0068e8b0": [
+"client/app/v8datamodel/custommesh.cpp",
+"exact copy in exported unit"
+],
+"0068fef0": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0068ff20": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"0068ff50": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"0068fff0": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"00690030": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"006900d0": [
+"client/rendering/rbxogre/Quadric.cpp",
+"exact copy in exported unit"
+],
+"00691f90": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"00693970": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00693fe0": [
+"client/network/NetworkSettings.cpp",
+"exact copy in exported unit"
+],
+"00696c50": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"00699b30": [
+"client/app/gui/ScoreHud.cpp",
+"exact copy in exported unit"
+],
+"0069aff0": [
+"client/app/v8datamodel/BrickColor.cpp",
+"exact copy in exported unit"
+],
+"006a6ee0": [
+"client/network/NetworkSettings.cpp",
+"exact copy in exported unit"
+],
+"006a6f00": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"006a6f30": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"006aca90": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"006acab0": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"006ad2a0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"006b8f40": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"006b9a60": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"006ba690": [
+"client/win/ChildFrm.cpp",
+"exact copy in exported unit"
+],
+"006ba6b0": [
+"client/win/RobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"006c4cb0": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"006c4d80": [
+"client/win/ClipboardVerbs.cpp",
+"exact copy in exported unit"
+],
+"006c81f0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"006c8250": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"006cb020": [
+"client/app/v8world/Joint.cpp",
+"exact copy in exported unit"
+],
+"006cb080": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"006f6a20": [
+"client/app/gui/ChatOutput.cpp",
+"exact copy in exported unit"
+],
+"006fa590": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"006fa5a0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"006fc7f0": [
+"client/app/util/FileSystem.cpp",
+"exact copy in exported unit"
+],
+"006fd220": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"006fd900": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"006fd910": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"006fe710": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"00701400": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00702d70": [
+"client/win/ObjectBrowser.cpp",
+"exact copy in exported unit"
+],
+"00709eb0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"00709ed0": [
+"client/win/App.cpp",
+"exact copy in exported unit"
+],
+"0070bdf0": [
+"client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0070e1d0": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0070e320": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"00710290": [
+"client/win/AboutRobloxDialog.cpp",
+"exact copy in exported unit"
+],
+"007110c0": [
+"client/win/BrowserView.cpp",
+"exact copy in exported unit"
+],
+"00718ac0": [
+"client/win/SelectionCaption.cpp",
+"exact copy in exported unit"
+],
+"0071d070": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0071f210": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"0074eed0": [
+"client/app/v8world/SimJob.cpp",
+"exact copy in exported unit"
+],
+"007505e0": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00762d50": [
+"client/network/raknet30/source/PluginInterface.cpp",
+"exact copy in exported unit"
+],
+"0077bc00": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0077d6c0": [
+"client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"0077d810": [
+"client/app/v8datamodel/UserController.cpp",
+"exact copy in exported unit"
+],
+"00787550": [
+"client/win/MainFrm.cpp",
+"exact copy in exported unit"
+],
+"0078c540": [
+"client/rendering/rbxogre/RbxSceneManager.cpp",
+"exact copy in exported unit"
+],
+"00792450": [
+"client/app/v8datamodel/partinstance.cpp",
+"exact copy in exported unit"
+],
+"007a0770": [
+"client/win/InstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"007a1400": [
+"client/network/raknet30/source/networkidobject.cpp",
+"exact copy in exported unit"
+],
+"007a1c90": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"007accc0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007accd0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007acd20": [
+"client/rendering/g3d/glg3dcpp/TextureManager.cpp",
+"exact copy in exported unit"
+],
+"007acd70": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007acda0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007acef0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007ad160": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007b76a0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007b76b0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007b76c0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007b76d0": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007b9450": [
+"client/rendering/g3d/g3dcpp/MeshAlg.cpp",
+"exact copy in exported unit"
+],
+"007ba570": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"007bacc0": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"007bacf0": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"007badc0": [
+"client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
+"exact copy in exported unit"
+],
+"007efaa0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"007efac0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"007efae0": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"007efb00": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"007efb20": [
+"client/app/util/utilities.cpp",
+"exact copy in exported unit"
+],
+"007efe20": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"007f2ad0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"007f2b90": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"007f5c00": [
+"client/app/v8datamodel/Visit.cpp",
+"exact copy in exported unit"
+],
+"007f5cf0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"007f5d70": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"007fa270": [
+"client/boost_1_34_1/libs/python/src/object/class.cpp",
+"exact copy in exported unit"
+],
+"007fa280": [
+"client/boost_1_34_1/libs/python/src/object/class.cpp",
+"exact copy in exported unit"
+],
+"007fa2a0": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"007fa300": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"007fa6f0": [
+"client/app/v8datamodel/Visit.cpp",
+"exact copy in exported unit"
+],
+"007fa9f0": [
+"client/app/reflection/reflection_object.cpp",
+"exact copy in exported unit"
+],
+"007fab80": [
+"client/win/ReflectionMetadata.cpp",
+"exact copy in exported unit"
+],
+"007faf30": [
+"client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"007fb0c0": [
+"client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"007fb2c0": [
+"client/network/Player.cpp",
+"exact copy in exported unit"
+],
+"007fb2f0": [
+"client/app/v8datamodel/CharacterAppearance.cpp",
+"exact copy in exported unit"
+],
+"007fb820": [
+"client/network/Players.cpp",
+"exact copy in exported unit"
+],
+"007fba50": [
+"client/network/server.cpp",
+"exact copy in exported unit"
+],
+"007fba70": [
+"client/network/server.cpp",
+"exact copy in exported unit"
+],
+"007fc8a0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"007fc8c0": [
+"client/app/v8tree/Instance.cpp",
+"exact copy in exported unit"
+],
+"007fd010": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"007fd060": [
+"client/app/v8datamodel/Selection.cpp",
+"exact copy in exported unit"
+],
+"007fdb80": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"007fdb90": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"007fdba0": [
+"client/app/v8datamodel/Decal.cpp",
+"exact copy in exported unit"
+],
+"007fde70": [
+"client/app/v8datamodel/JointInstance.cpp",
+"exact copy in exported unit"
+],
+"007fe670": [
+"client/app/humanoid/Humanoid.cpp",
+"exact copy in exported unit"
+],
+"007fe6e0": [
+"client/app/v8datamodel/Visit.cpp",
+"exact copy in exported unit"
+],
+"007fe860": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"007fe8a0": [
+"client/app/v8datamodel/Flag.cpp",
+"exact copy in exported unit"
+],
+"007fee50": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"007fee70": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"007feeb0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"007feec0": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
+],
+"007ff7a0": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact copy in exported unit"
+],
+"00800040": [
+"client/app/v8datamodel/Mouse.cpp",
+"exact copy in exported unit"
+],
+"00800190": [
+"client/app/v8datamodel/Camera.cpp",
+"exact copy in exported unit"
 ]
 }
 }

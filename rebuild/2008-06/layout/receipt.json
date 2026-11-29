@@ -5975,5 +5975,10 @@
   ],
   "addresses_added": 47,
   "proof": "layout_split.py: pieces' objects equal the original unit's symbols, bytes and relocations (compare_merge, dedupe)"
+ },
+ "multicopy": {
+  "addresses_added": 1630,
+  "tier": "exact copy in exported unit",
+  "proof": "census exact check of a source exported in this tree; other exact copies exist outside it"
  }
 }
