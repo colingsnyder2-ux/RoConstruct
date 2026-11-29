@@ -39,8 +39,8 @@ namespace RBX
 
 	NewNullTool::NewNullTool(Workspace* workspace)
 		: Named<MouseCommand, sNewNullTool>(workspace),
-		cursor("ArrowCursor"),
-		hasWaypoint(false)
+		  cursor("ArrowCursor"),
+		  hasWaypoint(false)
 	{
 	}
 

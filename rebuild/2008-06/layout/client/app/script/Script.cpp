@@ -67,8 +67,8 @@ void initScriptCpp()   // 005862a0 (boost::call_once target)
 
 Script::Script()   // 00586960
 	: DescribedCreatable("Script"),
-	disabled(false),
-	owner(NULL)
+      disabled(false),
+      owner(NULL)
 {
 	boost::call_once(&initScriptCpp, flagInitScriptCpp);
 	embeddedSource = helloWorld;
@@ -170,9 +170,8 @@ boost::shared_ptr<const std::string> Script::requestCode()
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::function1<void,RBX::Security::Context *,std::allocator<boost::function_base> >;
 template class boost::function1<void,void *,std::allocator<boost::function_base> >;
-template class boost::shared_ptr<std::string const >;
+template class boost::shared_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const >;
+
 template void RBX::Name::callDoDeclare<RBX::sScript>();

@@ -21,13 +21,6 @@
 #include "v8datamodel/Workspace.h"
 #include "util/standardout.h"
 #include <stdexcept>
-#include "util/StandardOut.h"
-#include "fmod.hpp"
-#include "axis-vector-negation/G3D/Vector3.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/PVInstance.h"
-#include "v8datamodel/Stats.h"
-#include <g3d/system.h>
 
 namespace RBX
 {
@@ -284,92 +277,102 @@ namespace RBX
 			}
 		}
 	}
+}
 
-	namespace Soundscape
+namespace RBX
+{
+namespace Soundscape
+{
+void SoundChannel::updateListenState()
+{
+	if (part != 0 && is3D && fmod_channel != 0)
 	{
-		void SoundChannel::updateListenState()
-		{
-			if (part != 0 && is3D && fmod_channel != 0)
-			{
-				Listener<RunService, Heartbeat>* self = this;
-				RunService* runService = ServiceProvider::create<RunService>(this);
-				if (runService)
-					runService->Notifier<RunService, Heartbeat>::addListener(self);
-			}
-			else
-			{
-				Listener<RunService, Heartbeat>* self = this;
-				RunService* runService = ServiceProvider::create<RunService>(this);
-				if (runService)
-					runService->Notifier<RunService, Heartbeat>::removeListener(self);
-			}
-		}
+		Listener<RunService, Heartbeat>* self = this;
+		RunService* runService = ServiceProvider::create<RunService>(this);
+		if (runService)
+			runService->Notifier<RunService, Heartbeat>::addListener(self);
 	}
-
-	namespace Soundscape
+	else
 	{
+		Listener<RunService, Heartbeat>* self = this;
+		RunService* runService = ServiceProvider::create<RunService>(this);
+		if (runService)
+			runService->Notifier<RunService, Heartbeat>::removeListener(self);
+	}
+}
+}
+}
 
-		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
-		void checkFmodResult(FMOD_RESULT result); // 005b6fe0 (throwing check)
+#include "util/StandardOut.h"
 
-		void SoundService::openFmod()
+namespace RBX
+{
+namespace Soundscape
+{
+
+void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
+void checkFmodResult(FMOD_RESULT result); // 005b6fe0 (throwing check)
+
+void SoundService::openFmod()
+{
+	if (soundDisabled || mySoundDisabled || !GameSettings::singleton().soundEnabled)
+		return;
+	try
+	{
+		checkFmodResult(FMOD::System_Create(&system));
+		checkFmodResult(system->getVersion(&fmod_version));
+		if (fmod_version < 0x41406) // INFERRED: FMOD_VERSION of the 4.14.06 SDK the client linked (cmp [edi], 0x41406 at 005ba0e6); the tree header says 4.08.08
+			throw std::runtime_error("Incorrect FMODEX DLL version");
+		int driver = -1;
+		logFmodResult(system->getDriver(&driver));
+		if (driver < 0)
+			StandardOut::singleton()->print(MESSAGE_WARNING, "No active sound driver detected");
+		FMOD_CAPS caps;
+		FMOD_SPEAKERMODE speakerMode;
+		checkFmodResult(system->getDriverCaps(0, &caps, NULL, NULL, &speakerMode));
+		checkFmodResult(system->setSpeakerMode(speakerMode));
+		if ((caps & FMOD_CAPS_HARDWARE_EMULATED) != 0)
 		{
-			if (soundDisabled || mySoundDisabled || !GameSettings::singleton().soundEnabled)
-				return;
-			try
-			{
-				checkFmodResult(FMOD::System_Create(&system));
-				checkFmodResult(system->getVersion(&fmod_version));
-				if (fmod_version < 0x41406) // INFERRED: FMOD_VERSION of the 4.14.06 SDK the client linked (cmp [edi], 0x41406 at 005ba0e6); the tree header says 4.08.08
-					throw std::runtime_error("Incorrect FMODEX DLL version");
-				int driver = -1;
-				logFmodResult(system->getDriver(&driver));
-				if (driver < 0)
-					StandardOut::singleton()->print(MESSAGE_WARNING, "No active sound driver detected");
-				FMOD_CAPS caps;
-				FMOD_SPEAKERMODE speakerMode;
-				checkFmodResult(system->getDriverCaps(0, &caps, NULL, NULL, &speakerMode));
-				checkFmodResult(system->setSpeakerMode(speakerMode));
-				if ((caps & FMOD_CAPS_HARDWARE_EMULATED) != 0)
-				{
-					StandardOut::singleton()->print(MESSAGE_WARNING, "The acceleration slider in the Sound Control Panel set to 'off'");
-					checkFmodResult(system->setDSPBufferSize(1024, 10));
-				}
-				if (system->init(100, 0, NULL) == FMOD_ERR_OUTPUT_CREATEBUFFER)
-				{
-					StandardOut::singleton()->print(MESSAGE_WARNING, "The speaker mode selected isn't supported by this soundcard.  Using Stereo");
-					checkFmodResult(system->setSpeakerMode(FMOD_SPEAKERMODE_STEREO));
-					checkFmodResult(system->init(100, 0, NULL));
-				}
-				update3DSettings();
-				if (ambientReverb != NoReverb)
-					updateAmbientReverb();
-			}
-			catch (std::exception&)
-			{
-				if (system)
-				{
-					logFmodResult(system->release());
-					system = NULL;
-				}
-			}
+			StandardOut::singleton()->print(MESSAGE_WARNING, "The acceleration slider in the Sound Control Panel set to 'off'");
+			checkFmodResult(system->setDSPBufferSize(1024, 10));
 		}
-
+		if (system->init(100, 0, NULL) == FMOD_ERR_OUTPUT_CREATEBUFFER)
+		{
+			StandardOut::singleton()->print(MESSAGE_WARNING, "The speaker mode selected isn't supported by this soundcard.  Using Stereo");
+			checkFmodResult(system->setSpeakerMode(FMOD_SPEAKERMODE_STEREO));
+			checkFmodResult(system->init(100, 0, NULL));
+		}
+		update3DSettings();
+		if (ambientReverb != NoReverb)
+			updateAmbientReverb();
+	}
+	catch (std::exception&)
+	{
+		if (system)
+		{
+			logFmodResult(system->release());
+			system = NULL;
+		}
 	}
 }
 
+}
+}
+
+#include "fmod.hpp"
+
 bool convert(const G3D::Vector3&, FMOD_VECTOR&);
 namespace RBX { namespace Soundscape {
-		void logFmodResult(FMOD_RESULT);
-		void SoundChannel::update3D(FMOD::Channel* channel) {
-			if (is3D && part) {
-				FMOD_VECTOR pos;
-				if (!convert(part->getCoordinateFrame().translation, pos)) return;
-				FMOD_VECTOR vel;
-				if (!convert(part->getVelocity().linear, vel)) return;
-				logFmodResult(channel->set3DAttributes(&pos, &vel));
-			}
-		}
+void logFmodResult(FMOD_RESULT);
+void SoundChannel::update3D(FMOD::Channel* channel) {
+	if (is3D && part) {
+		FMOD_VECTOR pos;
+		if (!convert(part->getCoordinateFrame().translation, pos)) return;
+		FMOD_VECTOR vel;
+		if (!convert(part->getVelocity().linear, vel)) return;
+		logFmodResult(channel->set3DAttributes(&pos, &vel));
+	}
+}
 }}
 
 namespace RBX
@@ -381,33 +384,39 @@ namespace RBX
 }
 
 namespace RBX { namespace Soundscape {
-		void logFmodResult(FMOD_RESULT);
-		SoundChannel::~SoundChannel() {}
-		SoundChannel::SoundChannel()
-			: fmod_channel(0), volume(0.5f), playOnRemove(false), is3D(false), looped(false),
-			soundDisabled(false), playCount(-1), part(0)
-		{
-			setName("Sound");
-		}
-		void SoundChannel::onChannelEnd()
-		{
-			if (fmod_channel) {
-				logFmodResult(fmod_channel->setUserData(0));
-				fmod_channel = 0;
-			}
-			if (sound) {
-				--sound->refCount;
-				sound.reset();
-			}
-			updateListenState();
-		}
+void logFmodResult(FMOD_RESULT);
+SoundChannel::~SoundChannel() {}
+SoundChannel::SoundChannel()
+	: fmod_channel(0), volume(0.5f), playOnRemove(false), is3D(false), looped(false),
+      soundDisabled(false), playCount(-1), part(0)
+{
+	setName("Sound");
+}
+void SoundChannel::onChannelEnd()
+{
+	if (fmod_channel) {
+		logFmodResult(fmod_channel->setUserData(0));
+		fmod_channel = 0;
+	}
+	if (sound) {
+		--sound->refCount;
+		sound.reset();
+	}
+	updateListenState();
+}
 }}
+
+#include "axis-vector-negation/G3D/Vector3.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/PVInstance.h"
+#include "v8datamodel/Stats.h"
+#include <g3d/system.h>
 
 namespace RBX
 {
-	namespace Soundscape
-	{
-		void SoundService::loadStockSounds()
+namespace Soundscape
+{
+void SoundService::loadStockSounds()
 		{
 			stockSounds.clear();
 			removeAllChildren();
@@ -426,5 +435,5 @@ namespace RBX
 			loadStockSounds(SWOOSH_SOUND, "Sounds\\swoosh.wav");
 			loadStockSounds(VICTORY_SOUND, "Sounds\\victory.wav");
 		}
-	}
+}
 }

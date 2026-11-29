@@ -17,7 +17,6 @@
 #include "tool/DragUtilities.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Math.h"
-#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -31,7 +30,12 @@ namespace RBX
 		}
 		part->setCoordinateFrame(frame);
 	}
+}
 
+#include "v8datamodel/Workspace.h"
+
+namespace RBX
+{
 	World* DragUtilities::partsToPrimitives(const std::vector<boost::weak_ptr<PartInstance> >& parts, G3D::Array<Primitive*>& primitives)
 	{
 		World* answer = NULL;
@@ -59,7 +63,10 @@ namespace RBX
 				part->join();
 		}
 	}
+}
 
+namespace RBX
+{
 	bool DragUtilities::anyPartAlive(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (size_t i = 0; i < parts.size(); i++)

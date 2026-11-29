@@ -115,23 +115,23 @@ namespace RBX
 
 		Material::Level::Level()
 			: emptyLevel(true),
-			mColor(G3D::Color3::white()),
-			mSpecular(0.0f),
-			mShiny(0.0f),
-			mReflect(0.0f),
-			mTransparent(0.0f)
+			  mColor(G3D::Color3::white()),
+			  mSpecular(0.0f),
+			  mShiny(0.0f),
+			  mReflect(0.0f),
+			  mTransparent(0.0f)
 		{
 		}
 
 		Material::Level::Level(TextureProxyBaseRef baseTexture, G3D::Color3 color, float specular, float shiny,
-			float reflect, float transparent)
+		                       float reflect, float transparent)
 			: emptyLevel(false),
-			mBaseTexture(baseTexture),
-			mColor(color),
-			mSpecular(specular),
-			mShiny(shiny),
-			mReflect(reflect),
-			mTransparent(transparent)
+			  mBaseTexture(baseTexture),
+			  mColor(color),
+			  mSpecular(specular),
+			  mShiny(shiny),
+			  mReflect(reflect),
+			  mTransparent(transparent)
 		{
 			if (baseTexture.notNull())
 				mMatte = dynamic_cast<TextureProxy*>(baseTexture.getPointer())->alphaOnlyVersion();
@@ -153,16 +153,16 @@ namespace RBX
 			{
 				switch (mBaseTexture->getIntProperty())
 				{
-					case 0:
+				case 0:
 					rd->setTextureCombineMode(0, G3D::RenderDevice::TEX_INTERPOLATE);
 					break;
-					case 1:
+				case 1:
 					rd->setTextureCombineMode(0, G3D::RenderDevice::TEX_MODULATE);
 					break;
-					case 2:
+				case 2:
 					rd->setTextureCombineMode(0, G3D::RenderDevice::TEX_REPLACE);
 					break;
-					default:
+				default:
 					rd->setTextureCombineMode(0, G3D::RenderDevice::TEX_MODULATE);
 					break;
 				}
@@ -198,6 +198,4 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;

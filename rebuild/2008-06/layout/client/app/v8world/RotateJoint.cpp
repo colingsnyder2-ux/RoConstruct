@@ -43,25 +43,25 @@ namespace RBX
 
 		switch (axleSurface.inputType)
 		{
-			case Controller::NO_INPUT:
+		case Controller::NO_INPUT:
 			return 0.0;
-			case Controller::CONSTANT_INPUT:
+		case Controller::CONSTANT_INPUT:
 			return paramB;
-			case Controller::SIN_INPUT:
+		case Controller::SIN_INPUT:
 			return sin(dt * paramB) * paramA;
-			case Controller::LEFT_TRACK_INPUT:
+		case Controller::LEFT_TRACK_INPUT:
 			if (value < -0.1)
 				return value * fabs(paramA);
 			else if (value > 0.1)
 				return value * fabs(paramB);
 			return 0.0;
-			case Controller::RIGHT_TRACK_INPUT:
+		case Controller::RIGHT_TRACK_INPUT:
 			if (value < -0.1)
 				return -(value * fabs(paramA));
 			else if (value > 0.1)
 				return -(value * fabs(paramB));
 			return 0.0;
-			default:
+		default:
 			if (value < -0.1)
 				return -(value * paramA);
 			else if (value > 0.1)

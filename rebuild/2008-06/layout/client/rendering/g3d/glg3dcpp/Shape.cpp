@@ -16,26 +16,19 @@
 
 #include "CRenderSettings.h"
 #include "reflection/enumconverter.h"
+#include "util/Sound.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/Feature.h"
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>;
 template class RBX::Reflection::EnumDesc<CRenderSettings::AASamples>;
 template class RBX::Reflection::EnumDesc<CRenderSettings::BevelMode>;
 template class RBX::Reflection::EnumDesc<CRenderSettings::ShadowMode>;
-
 template class RBX::Reflection::EnumDesc<CRenderSettings::FrameRateManagerMode>;
-
 template class RBX::Reflection::EnumDesc<CRenderSettings::AntialiasingMode>;
-
-#include "util/Sound.h"
-
 template class RBX::Reflection::EnumDesc<RBX::Soundscape::ReverbType>;
-
-#include "v8datamodel/Camera.h"
-
 template class RBX::Reflection::EnumDesc<RBX::Camera::CameraType>;
-
-#include "v8datamodel/Feature.h"
-
 template class RBX::Reflection::EnumDesc<RBX::Feature::LeftRight>;
-
 template class RBX::Reflection::EnumDesc<RBX::Feature::InOut>;

@@ -150,6 +150,7 @@ void nativeProfilerEnable(bool enabled)
 		RBX::Profiling::Mark::markTlsIndex = TlsAlloc();
 }
 
+
 bool ProfiledRakPeer::RunUpdateCycle()
 {
 	RBX::Profiling::Mark mark(*profiler, false);

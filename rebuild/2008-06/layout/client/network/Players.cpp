@@ -67,7 +67,7 @@ private:
 protected:
 	PluginInterfaceAdapter(Class* c)
 		: PluginInterface(),
-		c(c)
+		  c(c)
 	{
 	}
 public:
@@ -104,9 +104,9 @@ namespace RBX
 			const char* arg2Name,
 			Security security)
 			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(),
-			default2()
+			  function(function),
+			  default1(),
+			  default2()
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
@@ -196,8 +196,8 @@ namespace RBX
 
 		Players::Players()
 			: players(std::vector<boost::shared_ptr<Instance> >()),
-			peer(NULL),
-			maxPlayers(12)
+			  peer(NULL),
+			  maxPlayers(12)
 		{
 			setName("Players");
 			plugin.reset(new Plugin(this));
@@ -394,7 +394,10 @@ namespace RBX
 			return localPlayer;
 		}
 	}
+}
 
+namespace RBX
+{
 	void makeGuidString(std::string& result); // 005a80d0 (body in Guid.cpp / GuidGeneration.cpp)
 
 	namespace Network
@@ -415,7 +418,7 @@ namespace RBX
 
 		ChatMessage::ChatMessage(const char* message, boost::shared_ptr<Player> source)
 			: message(message),
-			source(source)
+			  source(source)
 		{
 			makeGuidString(time);
 		}
@@ -446,7 +449,7 @@ namespace RBX
 		{
 			switch (packet->data[0])
 			{
-				case 0x51: // ID_CHAT_ALL (2008 numbering)
+			case 0x51: // ID_CHAT_ALL (2008 numbering)
 				try
 				{
 					RakNet::BitStream inBitstream(packet->data, packet->length, false);
@@ -485,7 +488,7 @@ namespace RBX
 				}
 				return false;
 
-				case 0x52: // abuse report (2008 numbering)
+			case 0x52: // abuse report (2008 numbering)
 				try
 				{
 					if (abuseReporter)
@@ -507,7 +510,7 @@ namespace RBX
 				}
 				return false;
 
-				default:
+			default:
 				return true;
 			}
 		}
@@ -516,13 +519,11 @@ namespace RBX
 }
 #endif
 
+template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
+
 bool RBX::Network::Players::superSafeOn() const
 {
 	if (localPlayer)
 		return Player::prop_SuperSafeChat.getValue(localPlayer.get());
 	return false;
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);

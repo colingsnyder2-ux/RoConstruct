@@ -76,7 +76,6 @@ namespace RBX
 
 }
 
-
 namespace RBX
 {
 	G3D::Vector2 ArrowPanel::getSize() const
@@ -95,7 +94,6 @@ namespace RBX
 	{
 	}
 }
-
 
 namespace RBX
 {

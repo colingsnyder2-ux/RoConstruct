@@ -98,8 +98,8 @@ namespace RBX
 {
 	SpecialShape::SpecialShape()
 		: meshType(HEAD_MESH),
-		scale(1.0f, 1.0f, 1.0f),
-		vertColor(1.0f, 1.0f, 1.0f)
+		  scale(1.0f, 1.0f, 1.0f),
+		  vertColor(1.0f, 1.0f, 1.0f)
 	{
 		setName("Mesh");
 	}
@@ -161,22 +161,13 @@ namespace RBX
 // where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::SpecialShape::MeshType>;
 template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::SpecialShape::MeshType> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,
-    enum RBX::SpecialShape::MeshType> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::SpecialShape::MeshType,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
-    enum RBX::SpecialShape::MeshType> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::SpecialShape::MeshType,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
-    enum RBX::SpecialShape::MeshType> >,0> >;
-template class std::_Vector_const_iterator<enum RBX::SpecialShape::MeshType,
-    std::allocator<enum RBX::SpecialShape::MeshType> >;
-template class std::_Vector_iterator<enum RBX::SpecialShape::MeshType,
-    std::allocator<enum RBX::SpecialShape::MeshType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,
-    enum RBX::SpecialShape::MeshType,std::less<RBX::Name const *>,
-    std::allocator<std::pair<RBX::Name const * const,enum RBX::SpecialShape::MeshType> >,0> >::_Node *>;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::SpecialShape::MeshType> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::SpecialShape::MeshType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::SpecialShape::MeshType> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::SpecialShape::MeshType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::SpecialShape::MeshType> >,0> >;
+template class std::_Vector_const_iterator<enum RBX::SpecialShape::MeshType,std::allocator<enum RBX::SpecialShape::MeshType> >;
+template class std::_Vector_iterator<enum RBX::SpecialShape::MeshType,std::allocator<enum RBX::SpecialShape::MeshType> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::SpecialShape::MeshType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::SpecialShape::MeshType> >,0> >::_Node *>;
 template class std::allocator<std::pair<RBX::Name const * const,enum RBX::SpecialShape::MeshType> >;
-template class std::vector<enum RBX::SpecialShape::MeshType,
-    std::allocator<enum RBX::SpecialShape::MeshType> >;
+template class std::vector<enum RBX::SpecialShape::MeshType,std::allocator<enum RBX::SpecialShape::MeshType> >;
+
 template void RBX::Name::callDoDeclare<RBX::sSpecialShape>();

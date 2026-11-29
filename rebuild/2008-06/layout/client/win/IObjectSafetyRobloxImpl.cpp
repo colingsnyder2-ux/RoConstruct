@@ -76,6 +76,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 }
 #endif
 
+
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptions(
 	REFIID iid, DWORD* supported, DWORD* enabled)

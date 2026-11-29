@@ -126,7 +126,6 @@ namespace RBX
 	}
 }
 
-
 #include "v8datamodel/GameSettings.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Team.h"

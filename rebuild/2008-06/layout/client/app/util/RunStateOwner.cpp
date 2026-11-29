@@ -18,8 +18,6 @@
 #include "util/StandardOut.h"
 #include <exception>
 #include "v8datamodel/DataModel.h"
-#include "AppUnit5F0_2008/RealTime2008.h"
-#include <algorithm>
 
 namespace RBX
 {
@@ -166,6 +164,8 @@ namespace RBX
 
 #ifdef NATIVE_RUNSERVICE_LAYOUT_PENDING
 // boost::thread::join 005a6850; start 00556520 stores it there) in place of the INFERRED `Workspace* workspace`, and
+#include "AppUnit5F0_2008/RealTime2008.h"
+#include <algorithm>
 
 namespace RBX
 {

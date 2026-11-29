@@ -133,7 +133,6 @@ boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(co
 	return boost::shared_ptr<Instance>();
 }
 
-
 namespace RBX
 {
 	void ServiceProvider::clearServices(void)

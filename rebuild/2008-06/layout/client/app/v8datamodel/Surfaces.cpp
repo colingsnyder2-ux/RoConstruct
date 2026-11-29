@@ -18,7 +18,6 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surfaces.h"
 #include "reflection/reflection.h"
-#include "v8datamodel/Surface.h"
 
 namespace RBX
 {
@@ -27,12 +26,12 @@ namespace RBX
 	{
 		switch (face)
 		{
-			case NORM_Y: return Top;
-			case NORM_Y_NEG: return Bottom;
-			case NORM_X_NEG: return Left;
-			case NORM_X: return Right;
-			case NORM_Z_NEG: return Front;
-			default: return Back;
+		case NORM_Y: return Top;
+		case NORM_Y_NEG: return Bottom;
+		case NORM_X_NEG: return Left;
+		case NORM_X: return Right;
+		case NORM_Z_NEG: return Front;
+		default: return Back;
 		}
 	}
 
@@ -69,7 +68,7 @@ namespace RBX
 		SurfaceEnumPropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
 			Reflection::PropertyDescriptor::Functionality flags)
 			: Reflection::EnumPropertyDescriptor(PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
-			getset(new GetSetImpl<GetFunction, SetFunction>(get, set))
+			  getset(new GetSetImpl<GetFunction, SetFunction>(get, set))
 		{
 		}
 		virtual bool isReadOnly() const;
@@ -115,7 +114,7 @@ namespace RBX
 		SurfacePropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
 			Reflection::PropertyDescriptor::Functionality flags)
 			: Reflection::TypedPropertyDescriptor<T>(PartInstance::classDescriptor(), name, category,
-			std::auto_ptr<typename Reflection::TypedPropertyDescriptor<T>::GetSet>(new GetSetImpl<GetFunction, SetFunction>(get, set)), flags)
+				std::auto_ptr<typename Reflection::TypedPropertyDescriptor<T>::GetSet>(new GetSetImpl<GetFunction, SetFunction>(get, set)), flags)
 		{
 		}
 	};
@@ -280,18 +279,18 @@ namespace RBX
 	{
 		switch (face)
 		{
-			case NORM_X:
+		case NORM_X:
 			return desc_RightType;
-			case NORM_Z:
+		case NORM_Z:
 			return desc_BackType;
-			case NORM_X_NEG:
+		case NORM_X_NEG:
 			return desc_LeftType;
-			case NORM_Y_NEG:
+		case NORM_Y_NEG:
 			return desc_BottomType;
-			case NORM_Z_NEG:
+		case NORM_Z_NEG:
 			return desc_FrontType;
-			default:
-			case NORM_Y:
+		default:
+		case NORM_Y:
 			return desc_TopType;
 		}
 	}
@@ -300,18 +299,18 @@ namespace RBX
 	{
 		switch (face)
 		{
-			case NORM_X:
+		case NORM_X:
 			return desc_RightSurfaceInput;
-			case NORM_Z:
+		case NORM_Z:
 			return desc_BackSurfaceInput;
-			case NORM_X_NEG:
+		case NORM_X_NEG:
 			return desc_LeftSurfaceInput;
-			case NORM_Y_NEG:
+		case NORM_Y_NEG:
 			return desc_BottomSurfaceInput;
-			case NORM_Z_NEG:
+		case NORM_Z_NEG:
 			return desc_FrontSurfaceInput;
-			default:
-			case NORM_Y:
+		default:
+		case NORM_Y:
 			return desc_TopSurfaceInput;
 		}
 	}
@@ -320,18 +319,18 @@ namespace RBX
 	{
 		switch (face)
 		{
-			case NORM_X:
+		case NORM_X:
 			return desc_RightParamA;
-			case NORM_Z:
+		case NORM_Z:
 			return desc_BackParamA;
-			case NORM_X_NEG:
+		case NORM_X_NEG:
 			return desc_LeftParamA;
-			case NORM_Y_NEG:
+		case NORM_Y_NEG:
 			return desc_BottomParamA;
-			case NORM_Z_NEG:
+		case NORM_Z_NEG:
 			return desc_FrontParamA;
-			default:
-			case NORM_Y:
+		default:
+		case NORM_Y:
 			return desc_TopParamA;
 		}
 	}
@@ -340,25 +339,25 @@ namespace RBX
 	{
 		switch (face)
 		{
-			case NORM_X:
+		case NORM_X:
 			return desc_RightParamB;
-			case NORM_Z:
+		case NORM_Z:
 			return desc_BackParamB;
-			case NORM_X_NEG:
+		case NORM_X_NEG:
 			return desc_LeftParamB;
-			case NORM_Y_NEG:
+		case NORM_Y_NEG:
 			return desc_BottomParamB;
-			case NORM_Z_NEG:
+		case NORM_Z_NEG:
 			return desc_FrontParamB;
-			default:
-			case NORM_Y:
+		default:
+		case NORM_Y:
 			return desc_TopParamB;
 		}
 	}
 
 	Surfaces::Surfaces(PartInstance* partInstance)
 		: Top(partInstance, NORM_Y), Bottom(partInstance, NORM_Y_NEG), Left(partInstance, NORM_X_NEG),
-		Right(partInstance, NORM_X), Front(partInstance, NORM_Z_NEG), Back(partInstance, NORM_Z)
+		  Right(partInstance, NORM_X), Front(partInstance, NORM_Z_NEG), Back(partInstance, NORM_Z)
 	{
 	}
 
@@ -368,8 +367,12 @@ namespace RBX
 			&& Back.getSurfaceType() == NO_SURFACE && Left.getSurfaceType() == NO_SURFACE
 			&& Right.getSurfaceType() == NO_SURFACE;
 	}
+}
 
+#include "v8datamodel/Surface.h"
 
+namespace RBX
+{
 	namespace Reflection
 	{
 		template<>

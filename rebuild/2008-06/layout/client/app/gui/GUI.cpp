@@ -19,7 +19,7 @@
 
 namespace RBX
 {
-	GuiItem::GuiItem() : guiSize(0, 0) { setName("Unnamed GuiItem"); }
+GuiItem::GuiItem() : guiSize(0, 0) { setName("Unnamed GuiItem"); }
 }
 
 void RBX::GuiItem::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
@@ -32,92 +32,92 @@ void RBX::GuiItem::onDescendentRemoving(const boost::shared_ptr<Instance>& insta
 namespace RBX
 {
 
-	// INFERRED: unit-local inline definitions (the ScriptFileLoad.cpp getContext pattern). gui/Gui.h declares both out of
-	inline GuiItem* GuiItem::getFocus()
-	{
-		return focus.get();
-	}
+// INFERRED: unit-local inline definitions (the ScriptFileLoad.cpp getContext pattern). gui/Gui.h declares both out of
+inline GuiItem* GuiItem::getFocus()
+{
+	return focus.get();
+}
 
-	// INFERRED: same pattern; getMyRect 00573310 (UnifiedWidgetLayout.cpp) is inlined by the handlers (getPosition slot
-	inline Rect GuiItem::getMyRect() const
-	{
-		G3D::Vector2 position = getPosition();
-		return Rect(position, position + getSize());
-	}
+// INFERRED: same pattern; getMyRect 00573310 (UnifiedWidgetLayout.cpp) is inlined by the handlers (getPosition slot
+inline Rect GuiItem::getMyRect() const
+{
+	G3D::Vector2 position = getPosition();
+	return Rect(position, position + getSize());
+}
 
-	inline void UnifiedWidget::setMenuState(MenuState state)
+inline void UnifiedWidget::setMenuState(MenuState state)
+{
+	if (menuState != state)
 	{
-		if (menuState != state)
+		menuState = state;
+		onMenuStateChanged();
+	}
+}
+
+GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
+{
+	loseFocus();
+
+	if (menuState == SHOWN)
+	{
+		if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+			setMenuState(HOVER);
+		return GuiResponse::used();
+	}
+	else
+	{
+		if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+			setMenuState(SHOWN);
+		return GuiResponse::used();
+	}
+}
+
+GuiResponse UnifiedWidget::processHover(const GuiEvent& event)
+{
+	loseFocus();
+
+	if (getMyRect().pointInRect(event.mousePosition))
+	{
+		switch (event.eventType)
 		{
-			menuState = state;
-			onMenuStateChanged();
+		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+			setMenuState(SHOWN_APPEARING);
+			break;
+		case UIEvent::MOUSE_LEFT_BUTTON_UP:
+			setMenuState(SHOWN);
+			break;
 		}
+
+		return GuiResponse::used();
 	}
 
-	GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
-	{
-		loseFocus();
+	setMenuState(NOTHING);
+	return GuiResponse::notUsed();
+}
 
-		if (menuState == SHOWN)
+GuiResponse UnifiedWidget::processNothing(const GuiEvent& event)
+{
+	loseFocus();
+
+	if (getMyRect().pointInRect(event.mousePosition))
+	{
+		switch (event.eventType)
 		{
-			if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
-				setMenuState(HOVER);
+		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+		case UIEvent::MOUSE_LEFT_BUTTON_UP:
+			setMenuState(SHOWN_APPEARING);
+			return GuiResponse::used();
+		case UIEvent::MOUSE_MOVE:
+			setMenuState(HOVER);
 			return GuiResponse::used();
 		}
-		else
-		{
-			if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
-				setMenuState(SHOWN);
-			return GuiResponse::used();
-		}
-	}
 
-	GuiResponse UnifiedWidget::processHover(const GuiEvent& event)
-	{
-		loseFocus();
-
-		if (getMyRect().pointInRect(event.mousePosition))
-		{
-			switch (event.eventType)
-			{
-				case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-				setMenuState(SHOWN_APPEARING);
-				break;
-				case UIEvent::MOUSE_LEFT_BUTTON_UP:
-				setMenuState(SHOWN);
-				break;
-			}
-
-			return GuiResponse::used();
-		}
-
-		setMenuState(NOTHING);
 		return GuiResponse::notUsed();
 	}
 
-	GuiResponse UnifiedWidget::processNothing(const GuiEvent& event)
-	{
-		loseFocus();
-
-		if (getMyRect().pointInRect(event.mousePosition))
-		{
-			switch (event.eventType)
-			{
-				case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-				case UIEvent::MOUSE_LEFT_BUTTON_UP:
-				setMenuState(SHOWN_APPEARING);
-				return GuiResponse::used();
-				case UIEvent::MOUSE_MOVE:
-				setMenuState(HOVER);
-				return GuiResponse::used();
-			}
-
-			return GuiResponse::notUsed();
-		}
-
-		setMenuState(NOTHING);
-		return GuiResponse::notUsed();
-	}
+	setMenuState(NOTHING);
+	return GuiResponse::notUsed();
+}
 }
 
 RBX::GuiResponse RBX::GuiItem::process(const GuiEvent& event)
@@ -167,86 +167,85 @@ RBX::GuiResponse RBX::GuiItem::processNonFocus(const GuiEvent& event)
 }
 namespace RBX
 {
-	GuiItem* GuiItem::getGuiItem(int index)
-	{
-		return dynamic_cast<GuiItem*>(getChild(index));
-	}
+GuiItem* GuiItem::getGuiItem(int index)
+{
+	return dynamic_cast<GuiItem*>(getChild(index));
+}
 
-	const GuiItem* GuiItem::getGuiParent() const
-	{
-		return dynamic_cast<const GuiItem*>(getParent());
-	}
+const GuiItem* GuiItem::getGuiParent() const
+{
+	return dynamic_cast<const GuiItem*>(getParent());
+}
 
-	const G3D::Color4& GuiItem::menuSelect()
-	{
-		static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
-		return c;
-	}
+const G3D::Color4& GuiItem::menuSelect()
+{
+	static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
+	return c;
+}
 
-	const G3D::Color4& GuiItem::menuEnabledFill()
-	{
-		static G3D::Color4 c(0.3f, 0.3f, 0.3f, 1.0f);
-		return c;
-	}
+const G3D::Color4& GuiItem::menuEnabledFill()
+{
+	static G3D::Color4 c(0.3f, 0.3f, 0.3f, 1.0f);
+	return c;
+}
 
-	const G3D::Color4& GuiItem::menuDisabledFill()
-	{
-		static G3D::Color4 c(0.6f, 0.6f, 0.6f, 1.0f);
-		return c;
-	}
+const G3D::Color4& GuiItem::menuDisabledFill()
+{
+	static G3D::Color4 c(0.6f, 0.6f, 0.6f, 1.0f);
+	return c;
+}
 
 #ifdef UNIFIEDWIDGET_OUTOFTITLE_IN_GUI_UNIT
-	GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
+GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
+{
+	UnifiedWidget* oldFocus = dynamic_cast<UnifiedWidget*>(getFocus());
+
+	switch (event.eventType)
 	{
-		UnifiedWidget* oldFocus = dynamic_cast<UnifiedWidget*>(getFocus());
-
-		switch (event.eventType)
+	case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+	case UIEvent::MOUSE_LEFT_BUTTON_UP:
 		{
-			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-			case UIEvent::MOUSE_LEFT_BUTTON_UP:
+			GuiResponse response = GuiItem::process(event);
+
+			if (response.wasNotUsed() || response.wasFinished())
 			{
-				GuiResponse response = GuiItem::process(event);
+				if (response.wasFinished())
+					loseFocus();
 
-				if (response.wasNotUsed() || response.wasFinished())
-				{
-					if (response.wasFinished())
-						loseFocus();
-
-					setMenuState(NOTHING);
-				}
-
-				return response;
+				setMenuState(NOTHING);
 			}
-			case UIEvent::MOUSE_MOVE:
-			{
-				MenuState state = oldFocus != NULL ? oldFocus->getMenuState() : NOTHING;
 
-				GuiItem::process(event);
-
-				if (oldFocus != NULL)
-				{
-					UnifiedWidget* newFocus = dynamic_cast<UnifiedWidget*>(getFocus());
-
-					if (newFocus != NULL && newFocus != oldFocus)
-						newFocus->setMenuState(state);
-				}
-
-				return GuiResponse::used();
-			}
+			return response;
 		}
+	case UIEvent::MOUSE_MOVE:
+		{
+			MenuState state = oldFocus != NULL ? oldFocus->getMenuState() : NOTHING;
 
-		return GuiResponse::notUsed();
+			GuiItem::process(event);
+
+			if (oldFocus != NULL)
+			{
+				UnifiedWidget* newFocus = dynamic_cast<UnifiedWidget*>(getFocus());
+
+				if (newFocus != NULL && newFocus != oldFocus)
+					newFocus->setMenuState(state);
+			}
+
+			return GuiResponse::used();
+		}
 	}
+
+	return GuiResponse::notUsed();
+}
 #endif
 
-	GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
-	{
-		if (getMyRect().pointInRect(event.mousePosition))
-			return processShown_InTitle(event);
+GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
+{
+	if (getMyRect().pointInRect(event.mousePosition))
+		return processShown_InTitle(event);
 
-		return processShown_OutOfTitle(event);
-	}
-
+	return processShown_OutOfTitle(event);
+}
 
 	void GuiRoot::render2dItem(Adorn* adorn, GuiItem* item)
 	{
@@ -279,27 +278,27 @@ namespace RBX
 		return canvas.positionPoint(pixelPosition, xLocation, yLocation);
 	}
 
-	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-		: TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
-	{
-	}
+PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
+	: TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
+{
+}
 
 	int TextDisplay::getFontSize() const
 	{
 		return fontSize;
 	}
 
-	std::string TextDisplay::getLabel() const
-	{
-		return label;
-	}
+std::string TextDisplay::getLabel() const
+{
+	return label;
+}
 
-	void TextDisplay::render2d(Adorn* adorn)
+void TextDisplay::render2d(Adorn* adorn)
 	{
 		label2d(adorn, getLabel(), fontColor, borderColor, align);
 	}
 
-	void TextDisplay::init()
+void TextDisplay::init()
 	{
 		setGuiSize(G3D::Vector2(180.0f, 30.0f));
 		fontSize = 18;
@@ -308,26 +307,26 @@ namespace RBX
 		align = Adorn::XALIGN_LEFT;
 	}
 
-	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
+TextDisplay::TextDisplay(const std::string& name, const std::string& text)
 	{
 		init();
 		setName(name);
 		label = text;
 	}
 
-	GuiRoot::GuiRoot()
+GuiRoot::GuiRoot()
 		: GuiItem()
 	{
 		setName("GuiRoot");
 	}
 
-	G3D::Vector2 GuiRoot::toPixelSize(const G3D::Vector2& percent)
-	{
-		G3D::Vector2 pixelSize(0, 0);
-		if (canvasSize.y > 0.75f * canvasSize.x)
-			pixelSize = (0.01f * percent) * G3D::Vector2(canvasSize.x, 0.75f * canvasSize.x);
-		else
-			pixelSize = (0.01f * percent) * G3D::Vector2(1.33f * canvasSize.y, canvasSize.y);
-		return pixelSize;
-	}
+G3D::Vector2 GuiRoot::toPixelSize(const G3D::Vector2& percent)
+{
+	G3D::Vector2 pixelSize(0, 0);
+	if (canvasSize.y > 0.75f * canvasSize.x)
+		pixelSize = (0.01f * percent) * G3D::Vector2(canvasSize.x, 0.75f * canvasSize.x);
+	else
+		pixelSize = (0.01f * percent) * G3D::Vector2(1.33f * canvasSize.y, canvasSize.y);
+	return pixelSize;
+}
 }

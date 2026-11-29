@@ -23,7 +23,7 @@ namespace RBX
 	class Primitive
 	{
 	public:
-		const G3D::CoordinateFrame& getCoordinateFrame() const;   // 005e82c0
+		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const;   // 005e82c0
 		Face getFaceInWorld(NormalId objectFace);                                       // 005e81b0
 	};
 
@@ -47,7 +47,10 @@ namespace RBX
 
 		return true;
 	}
+}
 
+namespace RBX
+{
 	void Joint::setJointOwner(IJointOwner* value)
 	{
 		jointOwner = value;

@@ -72,7 +72,7 @@ namespace RBX
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{
 		for (const XmlElement* child = parentElement->findFirstChildByTag(utterance); child != NULL;
-		child = parentElement->findNextChildWithSameTag(child))
+			 child = parentElement->findNextChildWithSameTag(child))
 		{
 			std::string text;
 			child->getValue(text);

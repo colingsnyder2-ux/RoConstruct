@@ -136,32 +136,32 @@ namespace RBX
 
 namespace RBX
 {
-	namespace Reflection
-	{
+namespace Reflection
+{
 
-		template<>
-		const Type& Type::singleton<DescribedBase*>()
-		{
-			static Type type("Object", typeid(DescribedBase*));
-			return type;
-		}
+template<>
+const Type& Type::singleton<DescribedBase*>()
+{
+	static Type type("Object", typeid(DescribedBase*));
+	return type;
+}
 
-		bool RefPropertyDescriptor::isWriteOnly() const
-		{
-			return false;
-		}
+bool RefPropertyDescriptor::isWriteOnly() const
+{
+	return false;
+}
 
-		void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
-		{
-			value = getRefValue(instance);
-		}
+void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
+{
+	value = getRefValue(instance);
+}
 
-		void RefPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const
-		{
-			setRefValue(instance, value.cast<DescribedBase*>());
-		}
+void RefPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const
+{
+	setRefValue(instance, value.cast<DescribedBase*>());
+}
 
-	}
+}
 }
 
 #include "v8xml/XmlElement.h"
@@ -169,163 +169,163 @@ namespace RBX
 
 namespace RBX
 {
-	namespace Reflection
+namespace Reflection
+{
+
+template<>
+void TypedPropertyDescriptor<bool>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+{
+	if (!element->isXsiNil())
 	{
-
-		template<>
-		void TypedPropertyDescriptor<bool>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			if (!element->isXsiNil())
-			{
-				bool value;
-				if (element->getValue(value))
-					getset->setValue(instance, value);
-			}
-		}
-
+		bool value;
+		if (element->getValue(value))
+			getset->setValue(instance, value);
 	}
+}
 
-	namespace Reflection
+}
+
+namespace Reflection
+{
+
+template<>
+std::string TypedPropertyDescriptor<G3D::Vector3>::getStringValue(const DescribedBase* instance) const
+{
+	return StringConverter<G3D::Vector3>::convertToString(getValue(instance));
+}
+
+} // namespace Reflection
+
+namespace Reflection
+{
+
+template<>
+void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+{
+	if (!element->isXsiNil())
 	{
-
-		template<>
-		std::string TypedPropertyDescriptor<G3D::Vector3>::getStringValue(const DescribedBase* instance) const
+		RBX::Soundscape::SoundId value;
+		if (element->getValue(value))
 		{
-			return StringConverter<G3D::Vector3>::convertToString(getValue(instance));
+			RBX::Soundscape::SoundId copy(value);
+			setValue(instance, copy);
 		}
-
-	} // namespace Reflection
-
-	namespace Reflection
-	{
-
-		template<>
-		void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			if (!element->isXsiNil())
-			{
-				RBX::Soundscape::SoundId value;
-				if (element->getValue(value))
-				{
-					RBX::Soundscape::SoundId copy(value);
-					setValue(instance, copy);
-				}
-			}
-		}
-
 	}
+}
 
-	namespace Reflection
+}
+
+namespace Reflection
+{
+
+template<>
+bool TypedPropertyDescriptor<float>::setStringValue(DescribedBase* instance, const std::string& text) const
+{
+	float value;
+	if (StringConverter<float>::convertToValue(text, value))
 	{
-
-		template<>
-		bool TypedPropertyDescriptor<float>::setStringValue(DescribedBase* instance, const std::string& text) const
-		{
-			float value;
-			if (StringConverter<float>::convertToValue(text, value))
-			{
-				getset->setValue(instance, value);
-				return true;
-			}
-			return false;
-		}
-
+		getset->setValue(instance, value);
+		return true;
 	}
+	return false;
+}
 
-	namespace Reflection
+}
+
+namespace Reflection
+{
+
+bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(DescribedBase* instance, const std::string& text) const
+{
+	G3D::Vector2int16 value(0, 0);
+	if (StringConverter<G3D::Vector2int16>::convertToValue(text, value))
 	{
-
-		bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(DescribedBase* instance, const std::string& text) const
-		{
-			G3D::Vector2int16 value(0, 0);
-			if (StringConverter<G3D::Vector2int16>::convertToValue(text, value))
-			{
-				getset->setValue(instance, value);
-				return true;
-			}
-			return false;
-		}
-
+		getset->setValue(instance, value);
+		return true;
 	}
+	return false;
+}
 
-	namespace Reflection
+}
+
+namespace Reflection
+{
+
+template<>
+void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+{
+	if (!element->isXsiNil())
 	{
-
-		template<>
-		void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			if (!element->isXsiNil())
-			{
-				const XmlElement* xElement = element->findFirstChildByTag(tag_X);
-				const XmlElement* yElement = element->findFirstChildByTag(tag_Y);
-				int x;
-				int y;
-				xElement->getValue(x);
-				yElement->getValue(y);
-				setValue(instance, G3D::Vector2int16((G3D::int16)x, (G3D::int16)y));
-			}
-		}
-
+		const XmlElement* xElement = element->findFirstChildByTag(tag_X);
+		const XmlElement* yElement = element->findFirstChildByTag(tag_Y);
+		int x;
+		int y;
+		xElement->getValue(x);
+		yElement->getValue(y);
+		setValue(instance, G3D::Vector2int16((G3D::int16)x, (G3D::int16)y));
 	}
+}
 
-	namespace Reflection
+}
+
+namespace Reflection
+{
+
+template<>
+std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* object) const
+{
+	return getValue(object);
+}
+
+}
+
+namespace Reflection
+{
+
+template<>
+void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(const DescribedBase* instance, XmlElement* element) const
+{
+	XmlElement* x = element->addChild(tag_X);
+	XmlElement* y = element->addChild(tag_Y);
+	G3D::Vector2int16 value = getValue(instance);
+	x->setValue((int)value.x);
+	y->setValue((int)value.y);
+}
+
+}
+
+namespace Reflection
+{
+
+template<>
+void TypedPropertyDescriptor<int>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+{
+	if (!element->isXsiNil())
 	{
-
-		template<>
-		std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* object) const
-		{
-			return getValue(object);
-		}
-
+		int value;
+		if (element->getValue(value))
+			getset->setValue(instance, value);
 	}
+}
 
-	namespace Reflection
-	{
+}
 
-		template<>
-		void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(const DescribedBase* instance, XmlElement* element) const
-		{
-			XmlElement* x = element->addChild(tag_X);
-			XmlElement* y = element->addChild(tag_Y);
-			G3D::Vector2int16 value = getValue(instance);
-			x->setValue((int)value.x);
-			y->setValue((int)value.y);
-		}
+namespace Reflection
+{
 
-	}
+template<>
+void TypedPropertyDescriptor<G3D::Vector3>::writeValue(const DescribedBase* instance, XmlElement* element) const
+{
+	XmlElement* x = element->addChild(tag_X);
+	XmlElement* y = element->addChild(tag_Y);
+	XmlElement* z = element->addChild(tag_Z);
+	G3D::Vector3 value = getValue(instance);
+	x->setValue(value.x);
+	y->setValue(value.y);
+	z->setValue(value.z);
+}
 
-	namespace Reflection
-	{
-
-		template<>
-		void TypedPropertyDescriptor<int>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			if (!element->isXsiNil())
-			{
-				int value;
-				if (element->getValue(value))
-					getset->setValue(instance, value);
-			}
-		}
-
-	}
-
-	namespace Reflection
-	{
-
-		template<>
-		void TypedPropertyDescriptor<G3D::Vector3>::writeValue(const DescribedBase* instance, XmlElement* element) const
-		{
-			XmlElement* x = element->addChild(tag_X);
-			XmlElement* y = element->addChild(tag_Y);
-			XmlElement* z = element->addChild(tag_Z);
-			G3D::Vector3 value = getValue(instance);
-			x->setValue(value.x);
-			y->setValue(value.y);
-			z->setValue(value.z);
-		}
-
-	}
+}
 }
 
 #include "v8tree/Instance.h"
@@ -333,47 +333,47 @@ namespace RBX
 
 namespace RBX { namespace Reflection {
 
-		template<>
-		boost::shared_ptr<Instance>& Value::convert<boost::shared_ptr<Instance> >()
+template<>
+boost::shared_ptr<Instance>& Value::convert<boost::shared_ptr<Instance> >()
+{
+	if (isType<void>())
+	{
+		value = boost::shared_ptr<Instance>();
+		_type = &Type::singleton<boost::shared_ptr<Instance> >();
+	}
+	if (isType<boost::shared_ptr<DescribedBase> >())
+	{
+		boost::shared_ptr<DescribedBase>* base = boost::any_cast<boost::shared_ptr<DescribedBase> >(&value);
+		if (base)
 		{
-			if (isType<void>())
-			{
-				value = boost::shared_ptr<Instance>();
-				_type = &Type::singleton<boost::shared_ptr<Instance> >();
-			}
-			if (isType<boost::shared_ptr<DescribedBase> >())
-			{
-				boost::shared_ptr<DescribedBase>* base = boost::any_cast<boost::shared_ptr<DescribedBase> >(&value);
-				if (base)
-				{
-					Instance* instance = dynamic_cast<Instance*>(base->get());
-					if (!instance)
-						throw std::runtime_error("Unable to cast value to Object");
-
-					value = shared_from(instance);
-				}
-				else
-				{
-					value = boost::shared_ptr<Instance>();
-				}
-
-				_type = &Type::singleton<boost::shared_ptr<Instance> >();
-			}
-
-			boost::shared_ptr<Instance>* val = boost::any_cast<boost::shared_ptr<Instance> >(&value);
-			if (!val)
+			Instance* instance = dynamic_cast<Instance*>(base->get());
+			if (!instance)
 				throw std::runtime_error("Unable to cast value to Object");
 
-			return *val;
+			value = shared_from(instance);
 		}
+		else
+		{
+			value = boost::shared_ptr<Instance>();
+		}
+
+		_type = &Type::singleton<boost::shared_ptr<Instance> >();
+	}
+
+	boost::shared_ptr<Instance>* val = boost::any_cast<boost::shared_ptr<Instance> >(&value);
+	if (!val)
+		throw std::runtime_error("Unable to cast value to Object");
+
+	return *val;
+}
 
 }}
 
 namespace RBX { namespace Reflection {
-		template<> float& Value::convert<float>() {
-			if (isType<int>()) { value = (float)boost::any_cast<int>(value); _type = &Type::singleton<float>(); }
-			if (isType<double>()) { value = (float)boost::any_cast<double>(value); _type = &Type::singleton<float>(); }
-			if (isType<bool>()) { value = (float)(int)(boost::any_cast<bool>(value) != 0); _type = &Type::singleton<float>(); }
-			return genericConvert<float>();
-		}
+template<> float& Value::convert<float>() {
+ if (isType<int>()) { value = (float)boost::any_cast<int>(value); _type = &Type::singleton<float>(); }
+ if (isType<double>()) { value = (float)boost::any_cast<double>(value); _type = &Type::singleton<float>(); }
+ if (isType<bool>()) { value = (float)(int)(boost::any_cast<bool>(value) != 0); _type = &Type::singleton<float>(); }
+ return genericConvert<float>();
+}
 }}

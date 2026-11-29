@@ -56,7 +56,7 @@ namespace RBX
 		}
 
 		items.push_back(item);
-		done:
+	done:
 		;
 	}
 
@@ -96,10 +96,8 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;
 template class std::allocator<RBX::TimerService::Item>;
-template class std::allocator<std::_List_nod<RBX::TimerService::Item,
-    std::allocator<RBX::TimerService::Item> >::_Node *>;
+template class std::allocator<std::_List_nod<RBX::TimerService::Item,std::allocator<RBX::TimerService::Item> >::_Node *>;
+
 template void RBX::Name::callDoDeclare<RBX::sTimerService>();

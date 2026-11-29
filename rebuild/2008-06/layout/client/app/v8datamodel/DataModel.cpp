@@ -59,7 +59,10 @@ namespace RBX
 			dataModel->clearServices();
 		}
 	}
+}
 
+namespace RBX
+{
 	boost::shared_ptr<boost::recursive_mutex> DataModel::getMutex() const
 	{
 		return mutex;
@@ -71,21 +74,21 @@ namespace RBX
 namespace RBX
 {
 
-	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
-	{
-		if (!context)
-			return boost::shared_ptr<boost::recursive_mutex>();
+boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
+{
+	if (!context)
+		return boost::shared_ptr<boost::recursive_mutex>();
 
-		Instance* root = context;
-		if (context->getParent())
-			root = context->getRootAncestor();
+	Instance* root = context;
+	if (context->getParent())
+		root = context->getRootAncestor();
 
-		DataModel* dataModel = dynamic_cast<DataModel*>(root);
-		if (!dataModel)
-			return boost::shared_ptr<boost::recursive_mutex>();
+	DataModel* dataModel = dynamic_cast<DataModel*>(root);
+	if (!dataModel)
+		return boost::shared_ptr<boost::recursive_mutex>();
 
-		return dataModel->getMutex();
-	}
+	return dataModel->getMutex();
+}
 
 }
 
@@ -103,11 +106,11 @@ namespace RBX
 
 namespace RBX
 {
-	void DataModel::buildGui(Adorn* adorn)
-	{
-		GuiBuilder builder;
-		builder.buildGui(adorn, this, workspace.get());
-	}
+void DataModel::buildGui(Adorn* adorn)
+{
+	GuiBuilder builder;
+	builder.buildGui(adorn, this, workspace.get());
+}
 }
 
 #include <limits>
@@ -309,31 +312,34 @@ namespace RBX
 		_snprintf(szText, 64, "%g, %g, %g", value.r, value.g, value.b);
 		return szText;
 	}
+}
 
-	extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
+namespace RBX
+{
+extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
-		boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
-		Lock lock(result);
-		result->initializeContents(start);
-		result->renderEnabled = true;
-		return result;
-	}
+boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
+	boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
+	Lock lock(result);
+	result->initializeContents(start);
+	result->renderEnabled = true;
+	return result;
+}
 }
 
 double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
 
 namespace RBX
 {
-	DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
-	DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
-	void DataModel::Lock::doLock(const DataModel* dataModel) {
-		if (dataModel) {
-			mutex = dataModel->mutex;
-			lock = new boost::recursive_mutex::scoped_lock(*mutex);
-		}
+DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
+DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
+void DataModel::Lock::doLock(const DataModel* dataModel) {
+	if (dataModel) {
+		mutex = dataModel->mutex;
+		lock = new boost::recursive_mutex::scoped_lock(*mutex);
 	}
-	DataModel::Lock::~Lock() { delete lock; }
+}
+DataModel::Lock::~Lock() { delete lock; }
 }
 
 template class boost::shared_ptr<boost::recursive_mutex>;

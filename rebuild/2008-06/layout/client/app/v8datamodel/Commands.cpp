@@ -145,10 +145,7 @@ TiltSelectionVerb::TiltSelectionVerb(DataModel* model) : RotateAxisCommand("Sele
 PrimaryControllerCommand::PrimaryControllerCommand(DataModel* model) : ControllerCommand("Controller1", model) {}
 SecondaryControllerCommand::SecondaryControllerCommand(DataModel* model) : ControllerCommand("Controller2", model) {}
 G3D::Matrix3 RotateSelectionVerb::getRotationAxis() { return Math::matrixRotateY(); }
-}
 
-namespace RBX
-{
 
 FirstPersonCommand::FirstPersonCommand(DataModel* model) : Verb(model, "FirstPersonIndicator"), dataModel(model) {}
 StatsCommand::StatsCommand(DataModel* model) : Verb(model, "Stats"), dataModel(model) {}
@@ -267,18 +264,12 @@ void DuplicateSelectionVerb::doIt(IDataState* state) {
 	state->setDirty(true);
 }
 
-}
 
-namespace RBX
-{
 template<> boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 
 EditSelectionVerb::EditSelectionVerb(std::string name, DataModel* model)
 	: Verb(model, name), workspace(shared_from(model->getWorkspace())), selection(model), dataModel(model) {}
-}
 
-namespace RBX
-{
 
 class MotorFeature {
 public:
@@ -364,16 +355,10 @@ void ResetCommand::doIt(IDataState*) {
 	service->setRunState(RS_NORMAL);
 }
 
-}
 
-namespace RBX
-{
 RunStateVerb::RunStateVerb(std::string name, DataModel* model)
 	: Verb(model, name), dataModel(model), runService(model) {}
-}
 
-namespace RBX
-{
 
 BoolPropertyVerb::BoolPropertyVerb(const std::string& name, DataModel* model, const char* property)
 	: EditSelectionVerb(name, model), propertyName(Name::declare(property, -1)) {}
@@ -392,10 +377,7 @@ FollowCameraCommand::FollowCameraCommand(DataModel* model) : EditSelectionVerb("
 WatchCameraCommand::WatchCameraCommand(DataModel* model) : EditSelectionVerb("WatchCamera", model) {}
 MoveDownSelectionVerb::MoveDownSelectionVerb(DataModel* model) : EditSelectionVerb("SelectionDown", model) {}
 
-}
 
-namespace RBX
-{
 
 void AttachCameraCommand::doIt(IDataState* state) {
 	PVInstance* subject = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel))->front();

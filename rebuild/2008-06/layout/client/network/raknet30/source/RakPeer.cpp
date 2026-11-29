@@ -757,9 +757,7 @@ void* UpdateNetworkLoop( void* arguments )
 #endif
 
 #ifdef _RAKNET_THREADSAFE
-	#pragma message("-- RakNet: _RAKNET_THREADSAFE defined.  Safe to use multiple threads on the same instance of RakPeer (Slow!). --")
 #else
-	#pragma message("-- RakNet: _RAKNET_THREADSAFE not defined.  Do NOT use multiple threads on the same instance of RakPeer (Fast!). --")
 #endif
 
 	rakPeer->isMainLoopThreadActive = true;

@@ -40,6 +40,7 @@ void CChatPrompt::bind(RBX::DataModel* model, CWnd* host) {
 	if (m_hWnd) EnableWindow(players != 0);
 }
 
+
 CChatPrompt::~CChatPrompt()
 {
 	bind(NULL, NULL);

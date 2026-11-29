@@ -20,7 +20,6 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/DataModel.h"
 #include "v8tree/Verb.h"
-#include "v8datamodel/Backpack.h"
 
 namespace RBX
 {
@@ -117,7 +116,12 @@ namespace RBX
 
 		setBinType(newBinType);
 	}
+}
 
+#include "v8datamodel/Backpack.h"
+
+namespace RBX
+{
 	const char sBackpackItem[] = "BackpackItem";        // 0083a730 (doDeclare / classDescriptor)
 	const char sHopperBin[] = "HopperBin";              // 0083a740
 	const char sStarterPackService[] = "StarterPack";   // 0083a74c (also the constructor's setName)
@@ -279,7 +283,7 @@ namespace RBX
 
 	HopperBin::HopperBin()
 		: binType(SCRIPT_BIN),
-		active(false)
+		  active(false)
 	{
 		setName("HopperBin");
 	}

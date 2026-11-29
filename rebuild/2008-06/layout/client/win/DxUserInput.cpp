@@ -245,15 +245,15 @@ namespace RBX
 		CComCritSecLock<DxCriticalSection> lock(mutex);
 		switch (device->GetDeviceData(sizeof(DxDeviceObjectData), data, count, 0))
 		{
-		case 0:
+			case 0:
 			break;
-		case 1:
+			case 1:
 			{
 				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
 				StandardOut::singleton()->print(MESSAGE_ERROR, (name + "DI_BUFFEROVERFLOW!\n").c_str());
 			}
 			break;
-		default:
+			default:
 			{
 				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
 				return false;
@@ -266,7 +266,7 @@ namespace RBX
 	{
 		switch (wrapMode)
 		{
-		case WRAP_AUTO:
+			case WRAP_AUTO:
 			if (sub_004674a0() || dragging)
 			{
 				sub_0046a100(input, output, lastPosition, sub_00467440());
@@ -284,7 +284,7 @@ namespace RBX
 				sub_0046a1b0(input, output, lastPosition, sub_00467440());
 			}
 			break;
-		case WRAP_CENTER:
+			case WRAP_CENTER:
 			sub_00469320(input, output, lastPosition);
 			break;
 		}
@@ -384,25 +384,25 @@ namespace RBX
 		{
 			switch (data[i].dwOfs)
 			{
-			case 0xc: // DIMOFS_BUTTON0
+				case 0xc: // DIMOFS_BUTTON0
 				window->PostMessage(0x4bb);
 				postMouseEvent(data[i].dwData == 0x80 ? UIEvent::MOUSE_LEFT_BUTTON_DOWN : UIEvent::MOUSE_LEFT_BUTTON_UP,
-							   getCursorPosition());
+					getCursorPosition());
 				break;
-			case 0xd: // DIMOFS_BUTTON1
+				case 0xd: // DIMOFS_BUTTON1
 				window->PostMessage(0x4bb);
 				postMouseEvent(data[i].dwData == 0x80 ? UIEvent::MOUSE_RIGHT_BUTTON_DOWN : UIEvent::MOUSE_RIGHT_BUTTON_UP,
-							   getCursorPosition());
+					getCursorPosition());
 				break;
-			case 0:   // DIMOFS_X
-			case 4:   // DIMOFS_Y
+				case 0:   // DIMOFS_X
+				case 4:   // DIMOFS_Y
 				moved = true;
 				applyMouseDelta(sub_00469340(data[i]), delta);
 				break;
-			case 8:   // DIMOFS_Z
+				case 8:   // DIMOFS_Z
 				postMouseEvent((int)data[i].dwData * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
-																		 : UIEvent::MOUSE_WHEEL_BACKWARD,
-							   getCursorPosition());
+					: UIEvent::MOUSE_WHEEL_BACKWARD,
+					getCursorPosition());
 				break;
 			}
 		}
@@ -439,21 +439,21 @@ namespace RBX
 
 	DxUserInput::DxUserInput(CWnd* wnd, DataModel* dataModel)
 		: UserInputBase(),
-		  accelerators(NULL),
-		  numAccelerators(0),
-		  ignoreNextLeftClick(false),
-		  dragging(false),
-		  wrapMode(WRAP_AUTO),
-		  lastPosition(0, 0),
-		  heldKey((SDLKey)0),
-		  window(wnd),
-		  hwnd(topLevelHwnd(wnd)),
-		  dataModel(shared_from(dataModel)),
-		  runService(shared_from(dataModel ? dataModel->create<RunService>() : NULL)),
-		  mouseWanted(false),
-		  keyboardWanted(false),
-		  mouseAcquired(false),
-		  keyboardAcquired(false)
+		accelerators(NULL),
+		numAccelerators(0),
+		ignoreNextLeftClick(false),
+		dragging(false),
+		wrapMode(WRAP_AUTO),
+		lastPosition(0, 0),
+		heldKey((SDLKey)0),
+		window(wnd),
+		hwnd(topLevelHwnd(wnd)),
+		dataModel(shared_from(dataModel)),
+		runService(shared_from(dataModel ? dataModel->create<RunService>() : NULL)),
+		mouseWanted(false),
+		keyboardWanted(false),
+		mouseAcquired(false),
+		keyboardAcquired(false)
 	{
 		mainFrame = this->window->GetParentFrame();
 		while (mainFrame)
@@ -538,10 +538,10 @@ namespace RBX
 {
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
 		: eventType(eventType),
-		  userInput(userInput),
-		  mousePosition(0, 0),
-		  mouseDelta(0, 0),
-		  windowSize(windowSize)
+		userInput(userInput),
+		mousePosition(0, 0),
+		mouseDelta(0, 0),
+		windowSize(windowSize)
 	{
 	}
 

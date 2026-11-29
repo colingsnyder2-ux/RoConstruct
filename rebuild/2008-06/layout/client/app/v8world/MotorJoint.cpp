@@ -35,7 +35,10 @@ namespace RBX
 		}
 		return false;
 	}
+}
 
+namespace RBX
+{
 	RBX::RevoluteLink* MotorJoint::resetLink()
 	{
 		int reversed = getPrimitive(1)->getBody()->getParent() != getPrimitive(0)->getBody();
@@ -44,7 +47,10 @@ namespace RBX
 		link->setJointAngle(currentAngle);
 		return link;
 	}
+}
 
+namespace RBX
+{
 	MotorJoint::MotorJoint()
 		: link(new RevoluteLink()),
 		currentAngle(0.0f),

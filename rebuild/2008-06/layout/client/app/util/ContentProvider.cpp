@@ -50,9 +50,12 @@ bool ContentProvider::hasContent(ContentId id)
 	return loadContent(id, 0, 0) != 0;
 }
 
+}
 
-// INFERRED: ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)
+// INFERRED: RBX::ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)
 
+namespace RBX
+{
 void ContentProvider::sub_00562670(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
 {
 	CachedContent* content = loadContent(id, 1, NULL);
@@ -71,7 +74,10 @@ void ContentProvider::sub_00562670(const ContentId& id, ::RBX::RequestResult& re
 	filename = *content->filename;
 	result = (::RBX::RequestResult)1;
 }
+}
 
+namespace RBX
+{
 ContentId ContentId::fromAssets(const char* path) {
  std::string prefix("rbxasset://");
  return ContentId(prefix + path);
@@ -144,22 +150,22 @@ template class boost::_bi::value<RBX::ContentProvider *>;
 template class boost::_bi::value<boost::shared_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
 template class boost::_bi::value<enum RBX::RequestResult>;
 template class boost::function2<void,enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &,std::allocator<void> >;
-template class boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >;
+template class boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >;
 template class boost::shared_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ContentProvider::FailedUrl> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ContentRequest> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> > >;
 template class std::_Tree<std::_Tmap_traits<RBX::ContentId,RBX::ContentProvider::CachedContent,std::less<RBX::ContentId>,std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> >,0> >;
-template class std::_Vector_const_iterator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
-template class std::_Vector_iterator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
+template class std::_Vector_const_iterator<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
+template class std::_Vector_iterator<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
 template class std::allocator<RBX::ContentProvider::FailedUrl>;
 template class std::allocator<RBX::ContentRequest>;
 template class std::allocator<std::_List_nod<RBX::ContentProvider::FailedUrl,std::allocator<RBX::ContentProvider::FailedUrl> >::_Node *>;
 template class std::allocator<std::_List_nod<RBX::ContentRequest,std::allocator<RBX::ContentRequest> >::_Node *>;
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::ContentId,RBX::ContentProvider::CachedContent,std::less<RBX::ContentId>,std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> >,0> >::_Node *>;
 template class std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> >;
-template class std::vector<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
+template class std::vector<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void __cdecl(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
 
 namespace RBX
 {
@@ -205,7 +211,10 @@ std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 		return std::auto_ptr<std::istream>(new std::istringstream(*content->data, std::ios::in));
 	return std::auto_ptr<std::istream>(new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
 }
+}
 
+namespace RBX
+{
 std::string ContentProvider::getFile(ContentId ticket)
 {
 	CachedContent* content = loadContent(ticket, /* SyncHttpRequest */ 2, 0);

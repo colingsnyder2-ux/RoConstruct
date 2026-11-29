@@ -17,8 +17,6 @@
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
-#include "util/Name.h"
-#include <boost/date_time/posix_time/time_formatters.hpp>
 
 namespace RBX
 {
@@ -57,20 +55,20 @@ namespace RBX
 
 	Lighting::Lighting()
 		: ambientTop(209/255.0f, 208/255.0f, 217/255.0f),
-		ambientBottom(122/255.0f, 134/255.0f, 120/255.0f),
-		hasSky(true),
-		clearColor(G3D::Color3::white()),
-		shadowColor(0.7f, 0.7f, 0.72f, 1.0f),
-		timeOfDay(boost::posix_time::duration_from_string("14:00:00")),
-		colorShiftTop(0.0f, 0.0f, 0.0f),
-		colorShiftBottom(0.0f, 0.0f, 0.0f),
-		brightness(1.0f),
-		ambient(0.5f, 0.5f, 0.5f),
-		mainDiffuse(1.0f, 1.0f, 1.0f),
-		mainSpecular(1.0f, 1.0f, 1.0f),
-		fillDiffuse(1.0f, 1.0f, 1.0f),
-		fillSpecular(0.0f, 0.0f, 0.0f),
-		fillScale(1.0f, 1.0f, 1.0f)
+		  ambientBottom(122/255.0f, 134/255.0f, 120/255.0f),
+		  hasSky(true),
+		  clearColor(G3D::Color3::white()),
+		  shadowColor(0.7f, 0.7f, 0.72f, 1.0f),
+		  timeOfDay(boost::posix_time::duration_from_string("14:00:00")),
+		  colorShiftTop(0.0f, 0.0f, 0.0f),
+		  colorShiftBottom(0.0f, 0.0f, 0.0f),
+		  brightness(1.0f),
+		  ambient(0.5f, 0.5f, 0.5f),
+		  mainDiffuse(1.0f, 1.0f, 1.0f),
+		  mainSpecular(1.0f, 1.0f, 1.0f),
+		  fillDiffuse(1.0f, 1.0f, 1.0f),
+		  fillSpecular(0.0f, 0.0f, 0.0f),
+		  fillScale(1.0f, 1.0f, 1.0f)
 	{
 		skyParameters.lightColor = G3D::Color3(152/255.0f, 137/255.0f, 102/255.0f);
 		skyParameters.setTime(timeOfDay.total_seconds());
@@ -241,13 +239,18 @@ namespace RBX
 	template boost::shared_ptr<Lighting> Creatable<Instance>::create<Lighting>();
 }
 
+template class boost::token_iterator<boost::char_separator<char,std::char_traits<char> >,std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
+template class std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >;
+
+#include "util/Name.h"
+
 namespace RBX
 {
 
-	G3D::Color3 Lighting::getAmbient() const
-	{
-		return ambient;
-	}
+G3D::Color3 Lighting::getAmbient() const
+{
+	return ambient;
+}
 
 }
 
@@ -316,17 +319,12 @@ namespace RBX
 	}
 }
 
+#include <boost/date_time/posix_time/time_formatters.hpp>
+
 namespace RBX
 {
-	std::string Lighting::getTimeStr() const
+std::string Lighting::getTimeStr() const
 	{
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::token_iterator<boost::char_separator<char,std::char_traits<char> >,
-    std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,
-    std::char_traits<char>,std::allocator<char> > >;
-template class std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >;

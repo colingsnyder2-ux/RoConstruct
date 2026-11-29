@@ -18,8 +18,6 @@
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Math.h"
-#include "v8datamodel/BodyMovers.h"
-#include <G3D/g3dmath.h>
 
 namespace RBX
 {
@@ -177,6 +175,8 @@ namespace RBX
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
+#include "v8datamodel/BodyMovers.h"
+#include <G3D/g3dmath.h>
 
 namespace RBX
 {

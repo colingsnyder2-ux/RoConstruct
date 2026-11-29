@@ -58,17 +58,17 @@ namespace RBX
 
 		switch (type0)
 		{
-			case Geometry::GEOMETRY_BALL:
+		case Geometry::GEOMETRY_BALL:
 			switch (type1)
 			{
-				case Geometry::GEOMETRY_BALL:
+			case Geometry::GEOMETRY_BALL:
 				return new BallBallContact(p0, p1);
-				case Geometry::GEOMETRY_BLOCK:
+			case Geometry::GEOMETRY_BLOCK:
 				return new BallBlockContact(p0, p1);
 			}
-			case Geometry::GEOMETRY_BLOCK:
+		case Geometry::GEOMETRY_BLOCK:
 			return new BlockBlockContact(p0, p1);
-			default:
+		default:
 			return NULL;
 		}
 	}

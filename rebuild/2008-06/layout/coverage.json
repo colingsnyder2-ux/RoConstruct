@@ -14,15 +14,15 @@
    "functions": 1019,
    "bytes": 230131
   },
-  "merged unit, complete": {
-   "files": 47,
-   "functions": 520,
-   "bytes": 125213
-  },
   "merged unit, partial": {
    "files": 103,
    "functions": 1781,
    "bytes": 290425
+  },
+  "merged unit, complete": {
+   "files": 47,
+   "functions": 520,
+   "bytes": 125213
   }
  }
 }
