@@ -1424,17 +1424,5 @@
 },
 "00494830.obj": {
 "?prop_Under13@Player@Network@RBX@@2V?$BoundProp@_N$00@Reflection@3@A": "_prop_userId"
-},
-"004f66d0.obj": {
-"??_V@YAXPAX@Z": "func_006a067a"
-},
-"004f6a80.obj": {
-"??_V@YAXPAX@Z": "func_006a067a"
-},
-"004f9ca0.obj": {
-"??_V@YAXPAX@Z": "func_006a067a"
-},
-"0063f630.obj": {
-"?onMouseHover@ArrowToolBase@RBX@@MAEXABVUIEvent@2@@Z": "func_0063f040"
 }
 }

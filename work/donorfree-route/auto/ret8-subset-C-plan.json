@@ -1,0 +1,25 @@
+{
+  "name": "IR6 ret-8 subset C slots 5,6,7",
+  "input_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "target_sha256": "27a2380ceeacb0e8b5a858b349038b6227ca87c49d8ddc7df346738a8ec89796",
+  "old": "005dd850",
+  "new": "0044cc10",
+  "patch_count": 3,
+  "patches": [
+    {
+      "file_off": 5139584,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139808,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139880,
+      "old": "005dd850",
+      "new": "0044cc10"
+    }
+  ]
+}

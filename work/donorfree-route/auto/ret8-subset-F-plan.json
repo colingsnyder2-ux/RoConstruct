@@ -1,0 +1,15 @@
+{
+  "name": "IR6 ret-8 subset F slots 9",
+  "input_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "target_sha256": "ae6b83c573de81f41da96aa0bdb2a28923571cee5b5b950ce9f52f2737b7a572",
+  "old": "005dd850",
+  "new": "0044cc10",
+  "patch_count": 1,
+  "patches": [
+    {
+      "file_off": 5726472,
+      "old": "005dd850",
+      "new": "0044cc10"
+    }
+  ]
+}

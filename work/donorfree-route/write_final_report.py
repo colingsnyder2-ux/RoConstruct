@@ -22,12 +22,15 @@ FOLDERS = [
     ('bindingdedup', 'sweep-bindingdedup-20261128'),
     ('bindingworld', 'sweep-bindingworld-20261128'),
     ('bindingrootfix', 'sweep-bindingrootfix-20261128'),
+    ('idfixfinal', 'sweep-idfixfinal-20261128'),
+    ('ret8ir6', 'sweep-ret8ir6-20261128'),
 ]
 RUNTIME = ['sweep-max2-20261128', 'sweep-vt-20261128', 'sweep-ir2-20261128',
            'sweep-ir3-20261128', 'sweep-ir3z-20261128', 'sweep-ir4-20261128',
            'sweep-ir4z-20261128', 'sweep-ir5-20261128', 'sweep-ir5z-20261128',
            'sweep-ir6-20261128', 'sweep-callretarget-20261128',
-           'sweep-bindingdedup-20261128', 'sweep-bindingworld-20261128']
+           'sweep-bindingdedup-20261128', 'sweep-bindingworld-20261128',
+           'sweep-idfixfinal-20261128', 'sweep-ret8ir6-20261128']
 
 
 def read_text(path):
@@ -65,7 +68,8 @@ def camera_summary():
     out = []
     from PIL import Image, ImageChops, ImageStat
     labels = ('max2', 'vt', 'ir2', 'ir5', 'ir5z', 'ir6',
-              'callretarget', 'bindingdedup', 'bindingworld')
+              'callretarget', 'bindingdedup', 'bindingworld',
+              'idfixfinal', 'ret8ir6')
     for phase in ('gui', 'run'):
         base_path = H / 'auto' / ('camera_%s_pw_orig.png' % phase)
         if not base_path.exists():
@@ -183,17 +187,19 @@ parts.append('- Zero-call and masked-handler repairs require runtime evidence be
 parts.append('- Static audits do not launch the client; runtime sweeps do not prove every code path.')
 parts.append('')
 parts.append('## World / Notifier binding fault (2026-11-28)')
-parts.append('- Code-level root cause: original `0x0070bdf0` is `ret 8` (`c2 08 00`) while rebuilt `0x005dd850` is `ret 4` (`c2 04 00`). Eight World Notifier vtable slots inherited the ret-4 folded stub where the caller supplies two arguments, so the stack is not balanced at the virtual listener call.')
-parts.append('- Source fix: `renamed/rename.json` now maps original `0070bdf0` to the already-correct ret-8 provider `func_00458e90` (rebuilt `0x0044cc10`), splitting the identity instead of changing the 152-symbol shared ret-4 stub.')
-parts.append('- `0070bdf0` is not stored into `ContactManager+4`, `World+0x88`, or `World+0x84`; those constructor/caller paths are byte-equivalent to the original. The defect is the vtable slot ABI mismatch plus a distinct direct-call retarget, not a code pointer assigned to an object field.')
+parts.append('- Code-level root cause: a link/alias/vtable binding fault puts a CODE pointer where an OBJECT pointer is expected. `ContactManager::getHit` loads `ecx = [esi+4]` (should be `World*`) and calls `World::update` at `0x00543430`; the faulting dereference is `mov esi,[ecx+0x88]` followed by `mov eax,[esi]` / `mov edx,[eax+4]` / `call edx`. `ecx` is observed as `0x005dd850`, the rebuilt folded `ret 4` stub (`c2 04 00` + int3 padding) shared by 152 symbols including `func_0070bdf0` and `?onAddListener@?$Notifier@VWorld@RBX@@UAssemblyPhysicsOn@2@@RBX@@...`. Dereferencing a code address as a `World` object produces the `World::update +9` fault.')
+parts.append('- `World::update` is byte-equivalent to the original (original `0x005e9520`, rebuilt `0x00543430`); the defect is not in the update logic. Three reachable code sites can produce the same fault: rebuilt `0x50f196` (original `0x5a0e36`, AutoRecover thunk loads `World*` from `this+0x2e4` and tail-jumps to update), rebuilt `0x55db28` (original `0x60d6e8`, `ContactManager::getHit` -> the drag path), and rebuilt `0x57e5c0` (original `0x629de0`, `func_00629d60` loads `World*` from `[esp+0x10]`).')
+parts.append('- The constructor path is byte-correct and does not introduce the bad pointer: `ContactManager(World*)` at rebuilt `0x55d730` (original `0x60d260`) stores its argument into `[esi+4]`, and its only caller `World::World()` at rebuilt `0x544628` pushes `esi` (the `World` this). The bad value therefore enters through a later data/vtable/relocation binding, which is why the repair must be a binding fix rather than a `World::update` code change.')
+parts.append('- Direct evidence that the folded stub is used as an object pointer: the IR6 vtable audit contains 174 slots whose current value is `func_0070bdf0` (`0x005dd850`). Many of their original symbols are pointer-returning virtuals, e.g. `??_7SoundService@Soundscape@RBX@@6B@` slot 7 expected `?getAssembly@MovingNoPhysicsBase@HUMAN@RBX@@UAEPAVAssembly@3@XZ`, `??_7PercentPanel@RBX@@6B@` slot 7 expected `?getTechnique@Renderable@Ogre@@UBEPAVTechnique@2@XZ`, and `??_7CXTPRibbonBar@@6B@` slot 2 expected `?HitTestGroup@CXTPRibbonBar@@UBEPAVCXTPRibbonGroup@@VCPoint@@@Z`. A `ret 4` stub leaves EAX unchanged, so each of these returns the stub address `0x005dd850` to a caller that treats it as an object pointer. This is the same wrong-kind-of-pointer binding class as the `ContactManager+4` drag fault.')
+parts.append('- The superseded ret-width theory is discarded: changing the shared ret-4 stub to ret-8 was tried as `bindingrootfix` and regressed the audit (`different_expected=10828`) and failed on open. `renamed/rename.json` now keeps `0070bdf0` and `00458e90` as distinct source identities, and the loader aliases were cleaned first-wins at HEAD, but neither had ever been linked into an exe; the guarded `IDFIX` relink below is the first build to carry both source fixes.')
 parts.append('- The three reachable code sites (`0x50f196`, `0x55db28`, `0x57e5c0`) are byte-equivalent to their originals (`0x5a0e36`, `0x60d6e8`, `0x629de0`); no logic change is warranted in `World::update`.')
 parts.append('- `bindingworld` applies the 557 conflict-free World subsystem patches (byte check: all 557 new values present in `run/RobloxQTBindingWorld.exe`, none in IR6). Under the frozen folded-identity convention (`python recheck_bindingworld_folded.py`, result in `auto/folded-identity-provenance.json`) IR6 has 557 World / 3265 recorded bad slots and bindingworld has 0 World / 2708 — a reduction of exactly 557. A fresh slot audit against the current split-identity `linkexp/qt.map` is not comparable with the frozen 2876 baseline because the map/pkl inputs drifted; no improvement is claimed from that fresh audit.')
 parts.append('- `callretarget` repairs the separate rel32 at rebuilt `0x005fc7c5` (calls `0x005dd850` where the correct provider is `0x0043a120`).')
 parts.append('- Alias cleanup is behavior-preserving first-wins deletion across 22 loader alias files; `aliases_override.txt` is untouched and loader-order conflicting rows are now 0 (180 conflicting keys / 560 removable rows before cleanup).')
-parts.append('- Rejected `bindingrootfix`: the post-link ret-8 plan regresses the audit to `different_expected=10828` because `linkexp/qt.map` still encodes the old `func_0070bdf0` identity; the source fix requires a regenerated map/relink before it can be proven.')
+parts.append('- Rejected `bindingrootfix`: the post-link ret-8 plan regresses the audit to `different_expected=10828` because `linkexp/qt.map` still encodes the old `func_0070bdf0` identity; the source fix requires a regenerated map/relink before it can be proven. The owner also observed it fail on open, so it is not a drag fix.')
 parts.append('- Rejected `bindingfull`: the 6437-row full plan has colliding file offsets at folded vtables, so its applier context check fails; no candidate was produced from it.')
 parts.append('- Count reconciliation (`python reconcile_binding_counts.py`, result in `auto/binding-count-reconciliation.json`): the whole-client `2876` and the World/Notifier/ContactManager `557 = 503 function-to-wrong-function + 54 data-to-function` are EXACTLY reproducible from `auto/sweep-ir6-20261128/vtable-audit.json` when MSVC mangling is classified correctly (`??_E`/`??_G` are deleting-destructor functions, not data; only `??_7`/`??_8`/`??_R`/`dat_`/`??_C`/`@@6B@`/`@@3` are data/vtable/RTTI). An earlier draft misclassified deleting destructors as data and wrongly called these counts unreproducible; that error is corrected here. The frozen audit stores at most 8 bad slots per table; the full `nbad` total is 6437, which is reported in the same reconciliation file so the count definition is explicit.')
-parts.append('- Alias `331` and map `418` are not reproduced by the current frozen artifacts: the loader-order cleanup plan accounts for 180 conflicting-key rows and 380 duplicate-same-target rows (560 deletions total), while the map has 1338 broad or 3 strict function-vs-data-address overlaps. No count is invented; `reconcile_binding_counts.py` records the exact provenance for the three that are proven.')
+parts.append('- Alias `331` and map `418` are reproduced by `python reconcile_alias_map_counts.py` (receipt `auto/alias-map-count-reconciliation.json`): `331` is the number of distinct conflicting keys in the pre-cleanup HEAD^ union of `aliases_renamed.txt` plus `aliases_override.txt` (HEAD now has 0); `418` is the number of `linkexp/qt.map` addresses carrying a function symbol plus a data/vtable/RTTI symbol under the recorded classifier (384 data+func and 34 data+func+other). `331` is historical and distinct from the unrelated static `direct_different=331`; `418` is a category-mix heuristic, not a count of proven bad bindings or a repair target by itself.')
 parts.append('')
 parts.append('## Candidate lineage')
 parts.append('- `max_safe` (Max2) is the runtime-verified fallback: 33 audited sites plus 302 safe direct-clone retargets.')
@@ -203,7 +209,9 @@ parts.append('- `ir5` adds nine call-site retargets from eight groups whose orig
 parts.append('- `ir5z` is IR5 plus three zero-call repairs; those sites have no current target body, so whole-runtime evidence was required before acceptance even though the static call count improves.')
 parts.append('- `ir6` is IR5Z plus 426 masked-equivalent vtable slot retargets (111 strong, 315 redirect-only) after layout-shift and duplicate-offset filtering; a whole runtime sweep and valid PrintWindow captures were required before acceptance.')
 parts.append('- A broader normalized recheck found additional semantic leads, but after requiring masked body equality at both addresses only the eight groups already applied remain safe; 64 groups / 249 sites remain rejected.')
-parts.append('- No main build was replaced; the evidence/tooling branches were pushed. Acceptance requires clean whole runtime sweeps and valid PrintWindow camera captures.')
+parts.append('- `idfixfinal` is REJECTED: IDFIX plus the 334-patch World/Notifier plan has strong static counters but fails startup, crashes all 25 insert cases, has no scorecard/API parity, and has no valid PrintWindow proof. The nine-slot repair applied to IDFIX (`ret8idfix`) also exits with 0xC0000005, so IDFIX is not a safe base.')
+parts.append('- `ret8ir6` is REJECTED. It is the minimal hash-guarded repair of the nine slots whose original target is `func_00458e90` (`ret 8`) but whose IR6 dword is the folded `ret 4` stub `0x005dd850`. The static receipt (`auto/ret8-candidate-static-receipt.json`) proves exactly 27 bytes in nine dwords and byte-exact `World::update`, and isolated Drag/ObjectValue probes pass. The full cumulative insert sweep nevertheless crashes `ObjectValue` with `0xC0000096`, one full gate lost the `remove_clone` milestone, and another crashed the Drag tool with `0xC0000005`. Slots 8 and 9 (Hint/Message `AncestorChanged` notifier vtables) interact to reproduce the insert crash; variants excluding either one still crash Drag on repeat. No PrintWindow proof was captured and no call-context chain from these slots to `ContactManager+4` was proven, so this ABI inference is not accepted as the drag fix.')
+parts.append('- No main build was replaced; the evidence/tooling branches were pushed. `ir6` remains the only accepted safe fallback: it has a clean whole runtime sweep and valid real-PrintWindow camera captures. Acceptance requires a new candidate to beat that bar, not merely an isolated probe.')
 
 (H / 'FINAL_EVIDENCE_REPORT.md').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print(H / 'FINAL_EVIDENCE_REPORT.md')

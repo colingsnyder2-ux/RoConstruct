@@ -130,6 +130,13 @@ cannot silently receive stale patches. It also refuses to write `run\RobloxQT.ex
 is set explicitly. Tagged outputs are the normal path. This stage is a bridge, not the final source-level port; every
 candidate must still pass the whole runtime sweeps and valid PrintWindow camera captures before being accepted.
 
+The nine-slot `ret8ir6` experiment is **REJECTED**. It is a hash-guarded post-link patch of the nine
+`0x005dd850 -> 0x0044cc10` dwords, statically exact and byte-clean for `World::update`, but the full
+cumulative `insertsweep` crashes `ObjectValue` with `0xC0000096`, one whole gate lost `remove_clone`,
+and another crashed the Drag tool with `0xC0000005`. Slots 8 and 9 are Hint/Message `AncestorChanged`
+notifier vtables and interact to reproduce the insert crash; eight-slot variants still crash Drag on
+repeat. No PrintWindow proof was captured. `ir6` remains the only accepted safe fallback.
+
 To make one native C++ draft part of the link:
 
 ```powershell

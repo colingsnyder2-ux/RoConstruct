@@ -1,10 +1,10 @@
 {
- "ours_exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTBindingWorld.exe",
+ "ours_exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTRet8IR6.exe",
  "orig_exe": "run/RobloxOrig.exe",
  "rows": [
   {
    "step": "startup",
-   "ours": "ok 2.8s",
+   "ours": "ok 2.9s",
    "orig": "ok 3.3s",
    "ok": "ok"
   },
@@ -16,7 +16,7 @@
   },
   {
    "step": "cpu_idle",
-   "ours": "5%",
+   "ours": "2%",
    "orig": "7%",
    "ok": "ok"
   },

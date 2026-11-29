@@ -1,0 +1,20 @@
+{
+  "name": "IR6 ret-8 subset D slots 8,9",
+  "input_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "target_sha256": "9fd5c0d1eee90f981501f1e143ee66a94df02ab3da750a286d365725a133a451",
+  "old": "005dd850",
+  "new": "0044cc10",
+  "patch_count": 2,
+  "patches": [
+    {
+      "file_off": 5687864,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5726472,
+      "old": "005dd850",
+      "new": "0044cc10"
+    }
+  ]
+}

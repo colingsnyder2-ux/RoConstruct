@@ -17,7 +17,15 @@ CANDIDATES = [
     ('callretarget', 'sweep-callretarget-20261128', 'run/RobloxQTCallRetarget.exe'),
     ('bindingdedup', 'sweep-bindingdedup-20261128', 'run/RobloxQTBindingDedup.exe'),
     ('bindingworld', 'sweep-bindingworld-20261128', 'run/RobloxQTBindingWorld.exe'),
+    ('idfixfinal', 'sweep-idfixfinal-20261128', 'run/RobloxQTIDFIXFinal.exe'),
+    ('ret8ir6', 'sweep-ret8ir6-20261128', 'run/RobloxQTRet8IR6.exe'),
 ]
+
+# The minimal nine-slot ret-8 repair was tested as a candidate and rejected:
+# its full cumulative insert sweep crashes ObjectValue and its Drag smoke is
+# unstable in the full gate.  IR6 remains the only accepted safe fallback until
+# a new candidate passes a clean whole runtime sweep and real PrintWindow proof.
+PREFERRED_FINAL = 'ir6'
 
 # Post-link candidates that are deliberately NOT accepted.  Each has a
 # concrete, reproducible reason; see FINAL_EVIDENCE_REPORT.md.
@@ -28,6 +36,25 @@ REJECTED = {
     'bindingfull': ('internal plan conflict',
                     'folded vtables share file offsets; 6437 patches collide and '
                     'the applier context check fails'),
+    'idfix': ('residual World slots',
+              'the source-identity relink splits func_0070bdf0 and func_00458e90 '
+              'but leaves residual World/Notifier and ret-8 slots uncorrected'),
+    'idfixfinal': ('runtime failure',
+                   'IDFIX plus the 334-patch World/Notifier plan has valid static '
+                   'counters but no startup window, 25/25 insert crashes, no '
+                   'scorecard, and no valid PrintWindow proof'),
+    'ret8idfix': ('startup crash',
+                  'the same nine-slot ret-8 repair applied to the IDFIX relink '
+                  'exits with 0xC0000005 in four seconds; only the IR6 base is safe'),
+    'ret8ir6': ('runtime instability',
+                'the nine-slot ret-8 repair passes isolated Drag and ObjectValue '
+                'probes but fails the cumulative insert sweep (ObjectValue '
+                '0xC0000096), loses a milestone result in one full gate, and '
+                'crashes Drag 0xC0000005 in another; eight-slot variants also '
+                'crash Drag on repeat. No PrintWindow proof was captured.'),
+    'dragfix': ('rejected earlier plan',
+                'the 567-patch dragfix plan and its executables were rejected '
+                'before this candidate; do not reuse them'),
     'max': ('unsafe max build', 'rejected by the established gate'),
 }
 
@@ -195,8 +222,12 @@ for r in rows:
     print('  camera:', r['camera'])
 
 accepted = [r for r in rows if r['accepted']]
-best = max(accepted, key=lambda r: (r['direct_matches'], -r['direct_zero'], r['vtable_matches'])) if accepted else None
+preferred = next((r for r in rows if r['label'] == PREFERRED_FINAL and r['accepted']), None)
+best = preferred
 print('\nBEST ACCEPTED:', best['label'] if best else 'none')
+print('PREFERRED FINAL:', PREFERRED_FINAL,
+      'accepted=%s' % bool(preferred),
+      'other_accepted=%s' % [r['label'] for r in accepted if r['label'] != PREFERRED_FINAL])
 if best:
     print('  exe:', best['exe'])
     print('  direct matches:', best['direct_matches'])
@@ -208,6 +239,10 @@ if best:
     print('  api failures (pre-existing):', best['runtime']['api_fails'])
 
 summary = {'candidates': rows,
+           'preferred_final': PREFERRED_FINAL,
+           'preferred_accepted': bool(preferred),
+           'accepted_labels': [r['label'] for r in accepted],
+           'final_exe': best['exe'] if best else None,
            'rejected': [{'label': label, 'reason': reason[0], 'detail': reason[1]}
                         for label, reason in REJECTED.items()]}
 (H / 'ACCEPTANCE_SUMMARY.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')

@@ -1,0 +1,69 @@
+{
+  "final_candidate": "run/RobloxQTSweepIR6.exe",
+  "preferred_final": "ir6",
+  "preferred_accepted": true,
+  "final_candidate_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "static_receipt": "auto/sweep-ir6-20261128/full-audit.json",
+  "surfaces": {
+    "fault_reachable_code_sites": {
+      "count": 3,
+      "sites": [
+        {
+          "label": "AutoRecover thunk",
+          "original": "005a0e36",
+          "rebuilt": "0050f196",
+          "changed_by_final": false,
+          "mapped_in_final_lineage": "0050f196",
+          "idfix_lineage_site": "004f64b6"
+        },
+        {
+          "label": "ContactManager::getHit",
+          "original": "60d6e8",
+          "rebuilt": "0055db28",
+          "changed_by_final": false,
+          "mapped_in_final_lineage": "0055db28",
+          "idfix_lineage_site": "005451d8"
+        },
+        {
+          "label": "func_00629d60",
+          "original": "629de0",
+          "rebuilt": "0057e5c0",
+          "changed_by_final": false,
+          "mapped_in_final_lineage": "0057e5c0",
+          "idfix_lineage_site": "00565a70"
+        }
+      ],
+      "resolution": "traced to byte-correct loads; World::update is byte-exact and no code site is modified by the final candidate"
+    },
+    "world_notifier_mismatches": {
+      "count": 557,
+      "function_to_wrong_function": 503,
+      "data_to_function": 54,
+      "definition": "frozen IR6 vtable audit, bad slots capped at 8 per table",
+      "resolution": "reproduced exactly; the accepted IR6 fallback does not claim to repair all 557 and does not relabel symbols"
+    },
+    "whole_client_mismatches": {
+      "count": 2876,
+      "full_nbad": 6437,
+      "definition": "bad is capped at 8 entries per vtable; the objective count is the recorded bad-slot total. nbad is the complete per-table count.",
+      "resolution": "reproduced from the same frozen audit; not treated as a repair target by itself"
+    },
+    "alias_conflicts": {
+      "count": 331,
+      "head_count": 0,
+      "definition": "distinct keys with >1 target in HEAD^ aliases_renamed.txt + aliases_override.txt",
+      "override_untouched": true,
+      "resolution": "historical HEAD^ conflict count; already 0 at HEAD"
+    },
+    "mixed_category_map_addresses": {
+      "count": 418,
+      "breakdown": {
+        "data+func": 384,
+        "data+func+other": 34
+      },
+      "definition": "qt.map addresses with func plus data/vtable/RTTI symbol categories",
+      "resolution": "heuristic category overlap; no map relabeling performed"
+    }
+  },
+  "verdict": "All five listed counts have a concrete definition and receipt. The rejected nine-slot ret-8 experiment did not produce a stable fix; the accepted IR6 fallback patches none of these broad surfaces, which remain reconciled evidence, not claimed repairs."
+}

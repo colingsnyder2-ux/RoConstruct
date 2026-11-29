@@ -1,0 +1,10 @@
+{
+  "status": "patched",
+  "source_sha256": "1aeb91c404a278a97cbc86fc1cf14c838f412a55015903b058f06d34cf03c602",
+  "target_sha256": "b6d28eebeceabb52f50ff725e3fdd6050d764c0796cba2a19c1662257327c0e1",
+  "patches_applied": 9,
+  "plan": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\ret8-slot-plan-idfix.json",
+  "plan_sha256": "e5bd627398e4935933e6023e6ce3e96f8b1162503eedd8e549042b825db718e9",
+  "input": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTIDFIX.exe",
+  "output": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTRet8IDFIX.exe"
+}

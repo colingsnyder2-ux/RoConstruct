@@ -1,0 +1,57 @@
+{
+  "name": "minimal nine-slot ret-8 vtable repair",
+  "input": "run\\RobloxQTIDFIX.exe",
+  "input_sha256": "1aeb91c404a278a97cbc86fc1cf14c838f412a55015903b058f06d34cf03c602",
+  "target_sha256": "b6d28eebeceabb52f50ff725e3fdd6050d764c0796cba2a19c1662257327c0e1",
+  "old": "005c4520",
+  "new": "004385d0",
+  "new_opcode": "c20800",
+  "patch_count": 9,
+  "patches": [
+    {
+      "file_off": 4832484,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 4832508,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 4832812,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 4833360,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 4833376,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 4833600,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 4833672,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 5367824,
+      "old": "005c4520",
+      "new": "004385d0"
+    },
+    {
+      "file_off": 5406384,
+      "old": "005c4520",
+      "new": "004385d0"
+    }
+  ]
+}

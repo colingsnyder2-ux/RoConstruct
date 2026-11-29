@@ -1,0 +1,10 @@
+{
+  "status": "patched",
+  "source_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "target_sha256": "f332636b304347a1c74488c404d2d309e7704e5ed8af8f99b3a478a67e0fa96e",
+  "patches_applied": 9,
+  "plan": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\ret8-slot-plan-ir6.json",
+  "plan_sha256": "b3776e5da69768ea7806251381176802d245bf974f7f89c4800f7226753944e3",
+  "input": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR6.exe",
+  "output": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTRet8IR6.exe"
+}

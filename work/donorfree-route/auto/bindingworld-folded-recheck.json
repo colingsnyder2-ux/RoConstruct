@@ -58,7 +58,7 @@
     [
      8,
      "?onServiceProvider@Instance@RBX@@UAEXPBVServiceProvider@2@0@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 22,
@@ -110,7 +110,7 @@
     [
      2,
      "??_R4CSettingsPropGrid@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -120,7 +120,7 @@
     [
      4,
      "??_ECSelectionPropGrid@@WCDI@AEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -159,7 +159,7 @@
     [
      2,
      "func_0043bc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -169,7 +169,7 @@
     [
      4,
      "func_0043b5b0",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -208,7 +208,7 @@
     [
      2,
      "func_0043c6a0",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -218,7 +218,7 @@
     [
      4,
      "func_0043a870",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -257,7 +257,7 @@
     [
      2,
      "func_0043cc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -267,7 +267,7 @@
     [
      4,
      "func_0043cc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -306,7 +306,7 @@
     [
      2,
      "func_0043b0d0",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -316,7 +316,7 @@
     [
      4,
      "func_0043cc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -355,7 +355,7 @@
     [
      2,
      "func_0043b5b0",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -365,7 +365,7 @@
     [
      4,
      "func_0043b0d0",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -404,7 +404,7 @@
     [
      2,
      "?process@KeyButton@RBX@@MAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -414,7 +414,7 @@
     [
      4,
      "?process@TopMenuBar@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -448,7 +448,7 @@
     [
      2,
      "func_0043a870",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -458,7 +458,7 @@
     [
      4,
      "func_0043bc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -502,7 +502,7 @@
     [
      2,
      "func_0043cc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -512,7 +512,7 @@
     [
      4,
      "??_E?$access_control@V?$chain_client@V?$chain@Uinput@iostreams@boost@@DU?$char_traits@D@st",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -551,12 +551,12 @@
     [
      2,
      "??_E?$access_control@V?$chain_client@V?$chain@Uinput@iostreams@boost@@DU?$char_traits@D@st",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      4,
      "??_R4?$chain_client@V?$chain@Uoutput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -600,7 +600,7 @@
     [
      2,
      "??_E?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@UAEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -610,7 +610,7 @@
     [
      4,
      "??_R4?$BoundFuncDesc@VBodyPosition@RBX@@$$A6A?AVVector3@G3D@@XZ$0A@@Reflection@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -649,7 +649,7 @@
     [
      2,
      "?QueryInterface@XDocHostUIHandler@CHTMLToolTip@CXTPToolTipContext@@UAGJABU_GUID@@PAPAX@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -659,7 +659,7 @@
     [
      4,
      "func_0070b200",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -698,7 +698,7 @@
     [
      2,
      "??_EVerbContainer@RBX@@UAEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -708,7 +708,7 @@
     [
      4,
      "func_00488190",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -747,7 +747,7 @@
     [
      2,
      "func_0060a2f0",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -796,7 +796,7 @@
     [
      2,
      "??_EItem@EnumDescriptor@Reflection@RBX@@UAEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -806,7 +806,7 @@
     [
      4,
      "??_R4ReferenceCountedObject@G3D@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -845,7 +845,7 @@
     [
      2,
      "func_0056a560",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -855,7 +855,7 @@
     [
      4,
      "?isEnabled@ControllerCommand@RBX@@UBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -889,7 +889,7 @@
     [
      2,
      "func_00473790",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -899,7 +899,7 @@
     [
      4,
      "??_R4EventData@?$MarshaledListener@VInstance@RBX@@UChildAdded@2@V12@U32@@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -943,7 +943,7 @@
     [
      2,
      "func_0043cc20",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -953,7 +953,7 @@
     [
      4,
      "?process@TopMenuBar@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -992,7 +992,7 @@
     [
      2,
      "?process@TopMenuBar@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -1002,7 +1002,7 @@
     [
      4,
      "??_EBodyColors@RBX@@WBDA@AEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -1041,7 +1041,7 @@
     [
      2,
      "??_ESphere@G3D@@UAEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -1051,7 +1051,7 @@
     [
      4,
      "??_R4SphereBuilder@ViewNew@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -1090,7 +1090,7 @@
     [
      2,
      "??_EMegaTextureProxy@Render@RBX@@UAEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -1100,7 +1100,7 @@
     [
      4,
      "?getIntProperty@TextureProxyBase@RBX@@UBEHXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -1167,7 +1167,7 @@
     [
      2,
      "?onEvent@CSelectionPropGrid@@UAEXPBVSelection@RBX@@VSelectionChanged@3@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -1177,7 +1177,7 @@
     [
      4,
      "??_R4CSettingsPropGrid@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -1216,7 +1216,7 @@
     [
      2,
      "??_R4CXTPControlCustom@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -1226,7 +1226,7 @@
     [
      4,
      "?OnHookMessage@CXTPControlCustom@@MAEHPAUHWND__@@IAAIAAJ2@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -1290,7 +1290,7 @@
     [
      7,
      "dat_0088794c",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -1339,7 +1339,7 @@
     [
      7,
      "??_E?$FilteredListener@VSelection@RBX@@VSelectionChanged@2@V12@V32@@RBX@@UAEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -1388,7 +1388,7 @@
     [
      7,
      "?marshal@?$FilteredListener@VSelection@RBX@@VSelectionChanged@2@V12@V32@@RBX@@UAEXPBVSelec",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -1437,7 +1437,7 @@
     [
      7,
      "func_004aa0d0",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -1486,7 +1486,7 @@
     [
      7,
      "func_00447000",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -1535,7 +1535,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -1584,7 +1584,7 @@
     [
      7,
      "??_R4SimJobStage@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -1647,7 +1647,7 @@
     [
      7,
      "?OnCloseConnection@PluginInterface@@UAEXPAVRakPeerInterface@@USystemAddress@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 22,
@@ -1724,7 +1724,7 @@
     [
      9,
      "??_R4Hint@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 13,
@@ -1773,7 +1773,7 @@
     [
      7,
      "?OnCloseConnection@PluginInterface@@UAEXPAVRakPeerInterface@@USystemAddress@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 20,
@@ -1970,7 +1970,7 @@
     [
      7,
      "??_R4HopperBin@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -2019,7 +2019,7 @@
     [
      7,
      "??_R4ImageButton@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 23,
@@ -2068,7 +2068,7 @@
     [
      7,
      "??_R4VelocityMotor@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -2117,7 +2117,7 @@
     [
      7,
      "?render3dAdorn@JointInstance@RBX@@MAEXPAVAdorn@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 29,
@@ -2166,7 +2166,7 @@
     [
      7,
      "??_R4TimerService@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 26,
@@ -2210,12 +2210,12 @@
     [
      7,
      "??_R4ArrowPanel@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      8,
      "?process@TopMenuBar@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -2259,12 +2259,12 @@
     [
      7,
      "??_R4ArrowButton@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      8,
      "?process@KeyButton@RBX@@MAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -2376,7 +2376,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -2425,7 +2425,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -2474,7 +2474,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -2523,7 +2523,7 @@
     [
      7,
      "??_R4FaceInstance@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -2572,7 +2572,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -2621,7 +2621,7 @@
     [
      7,
      "??_ETimerService@RBX@@WBDA@AEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -2757,7 +2757,7 @@
     [
      7,
      "?receivePacket@DirectPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -2834,7 +2834,7 @@
     [
      7,
      "func_005b7890",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -2883,7 +2883,7 @@
     [
      7,
      "func_005ef400",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -2956,7 +2956,7 @@
     [
      7,
      "?getAssembly@MovingNoPhysicsBase@HUMAN@RBX@@UAEPAVAssembly@3@XZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -3029,7 +3029,7 @@
     [
      7,
      "func_00574b10",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -3092,7 +3092,7 @@
     [
      7,
      "??_R4?$GetImpl@P8DebugSettings@RBX@@BEHXZ@?$PropDescriptor@VDebugSettings@RBX@@H@Reflectio",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3141,7 +3141,7 @@
     [
      7,
      "dat_00887b54",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3190,7 +3190,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 30,
@@ -3239,7 +3239,7 @@
     [
      7,
      "??_R4RotateP@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3288,7 +3288,7 @@
     [
      7,
      "??_R4ImageWidget@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 24,
@@ -3337,7 +3337,7 @@
     [
      7,
      "?matte@Level@Material@Render@RBX@@UBE?AV?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@PAVR",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3386,7 +3386,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 34,
@@ -3435,7 +3435,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 30,
@@ -3484,7 +3484,7 @@
     [
      7,
      "??_R4?$EnumDesc@W4AssertAction@Debugable@RBX@@@Reflection@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3533,7 +3533,7 @@
     [
      7,
      "dat_008888c4",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3582,7 +3582,7 @@
     [
      7,
      "?onEvent@CSelectionPropGrid@@UAEXPBVSelection@RBX@@VSelectionChanged@3@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 35,
@@ -3631,7 +3631,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 34,
@@ -3680,7 +3680,7 @@
     [
      7,
      "??_R4JointInstance@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 34,
@@ -3729,7 +3729,7 @@
     [
      7,
      "dat_008afcd4",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3778,7 +3778,7 @@
     [
      7,
      "dat_008b03c4",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -3827,7 +3827,7 @@
     [
      7,
      "?render3dAdorn@JointInstance@RBX@@MAEXPAVAdorn@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -3876,7 +3876,7 @@
     [
      7,
      "dat_008afb70",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -3925,7 +3925,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -3974,7 +3974,7 @@
     [
      7,
      "?render3dAdorn@JointInstance@RBX@@MAEXPAVAdorn@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -4023,7 +4023,7 @@
     [
      7,
      "dat_008886b4",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4072,7 +4072,7 @@
     [
      7,
      "dat_008b02e8",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4121,7 +4121,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4170,7 +4170,7 @@
     [
      7,
      "?render3dAdorn@JointInstance@RBX@@MAEXPAVAdorn@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4219,7 +4219,7 @@
     [
      7,
      "?getStateType@Jumping@HUMAN@RBX@@UBEHXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4268,7 +4268,7 @@
     [
      7,
      "??_R4SoundChannel@Soundscape@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4317,7 +4317,7 @@
     [
      7,
      "??_R4BrickMesh@ViewNew@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -4366,7 +4366,7 @@
     [
      7,
      "?process@UnifiedWidget@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -4410,12 +4410,12 @@
     [
      7,
      "??_R4BackpackItem@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      8,
      "func_00642210",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -4464,7 +4464,7 @@
     [
      9,
      "??_R4Message@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 13,
@@ -4513,7 +4513,7 @@
     [
      7,
      "??_R4MenuItem@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -4562,7 +4562,7 @@
     [
      7,
      "func_005b7890",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -4611,7 +4611,7 @@
     [
      7,
      "??_R4?$FilteredSelection@VPVInstance@RBX@@@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -4660,7 +4660,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -4709,7 +4709,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -4758,7 +4758,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -4807,7 +4807,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -4856,7 +4856,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -4905,7 +4905,7 @@
     [
      7,
      "func_0060a2f0",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -4954,7 +4954,7 @@
     [
      7,
      "func_0060a2f0",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -5003,7 +5003,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -5052,7 +5052,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -5101,7 +5101,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -5150,7 +5150,7 @@
     [
      7,
      "__roc_abs_zero",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -5199,7 +5199,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -5248,7 +5248,7 @@
     [
      7,
      "??_ESoundChannel@Soundscape@RBX@@WBDA@AEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -5297,7 +5297,7 @@
     [
      7,
      "??_R4GuiRoot@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -5346,7 +5346,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -5395,7 +5395,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -5444,7 +5444,7 @@
     [
      7,
      "?getAssembly@MovingNoPhysicsBase@HUMAN@RBX@@UAEPAVAssembly@3@XZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -5493,7 +5493,7 @@
     [
      7,
      "?getAssembly@MovingNoPhysicsBase@HUMAN@RBX@@UAEPAVAssembly@3@XZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -5626,7 +5626,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 14,
@@ -5724,7 +5724,7 @@
     [
      7,
      "??_R4?$FilteredListener@VSelection@RBX@@VSelectionChanged@2@V12@V32@@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 31,
@@ -5773,7 +5773,7 @@
     [
      7,
      "dat_008a45e4",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 24,
@@ -5822,7 +5822,7 @@
     [
      7,
      "??_R4?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 31,
@@ -5871,7 +5871,7 @@
     [
      7,
      "dat_008a55c8",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -5920,7 +5920,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 36,
@@ -5969,7 +5969,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 34,
@@ -6018,7 +6018,7 @@
     [
      7,
      "??_R4Motor@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -6067,7 +6067,7 @@
     [
      7,
      "?getTechnique@Renderable@Ogre@@UBEPAVTechnique@2@XZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 24,
@@ -6116,7 +6116,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 28,
@@ -6165,7 +6165,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 27,
@@ -6214,7 +6214,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -6263,7 +6263,7 @@
     [
      7,
      "func_00565950",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -6312,7 +6312,7 @@
     [
      7,
      "??_R4XBoolItem@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -6361,7 +6361,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -6410,7 +6410,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 18,
@@ -6459,7 +6459,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -6508,7 +6508,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 16,
@@ -6557,7 +6557,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 17,
@@ -6655,7 +6655,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 15,
@@ -6732,7 +6732,7 @@
     [
      7,
      "func_0041bdf0",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 31,
@@ -6781,7 +6781,7 @@
     [
      7,
      "??_R4?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 30,
@@ -6830,7 +6830,7 @@
     [
      7,
      "??_R4ClientProxy@Server@Network@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 28,
@@ -6879,7 +6879,7 @@
     [
      7,
      "?render3dAdorn@ModelInstance@RBX@@EAEXPAVAdorn@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 30,
@@ -6928,7 +6928,7 @@
     [
      7,
      "func_00584310",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 30,
@@ -6977,7 +6977,7 @@
     [
      7,
      "??_R4KeyButton@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 31,
@@ -7026,7 +7026,7 @@
     [
      7,
      "?shouldRender3dAdorn@JointInstance@RBX@@MBE_NXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 30,
@@ -7075,7 +7075,7 @@
     [
      7,
      "?render3dAdorn@JointInstance@RBX@@MAEXPAVAdorn@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 31,
@@ -7124,7 +7124,7 @@
     [
      7,
      "??_R4ImageKeyButton@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -7173,7 +7173,7 @@
     [
      7,
      "??_R4Feature@RBX@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 26,
@@ -7222,7 +7222,7 @@
     [
      7,
      "??_R4CSelectionPropGrid@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 31,
@@ -7271,7 +7271,7 @@
     [
      7,
      "??_ECSelectionPropGrid@@WCDI@AEPAXI@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 25,
@@ -7640,7 +7640,7 @@
     [
      2,
      "func_00701e00",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7650,7 +7650,7 @@
     [
      4,
      "?GetItemIcon@CWorkspace@CXTPTabClientWnd@@MBEPAUHICON__@@PBVCXTPTabManagerItem@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -7689,7 +7689,7 @@
     [
      2,
      "?HitTestGroup@CXTPRibbonBar@@UBEPAVCXTPRibbonGroup@@VCPoint@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7699,7 +7699,7 @@
     [
      4,
      "?decimal_point@?$numpunct@D@std@@QBEDXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -7738,7 +7738,7 @@
     [
      2,
      "?GetEventIconsToDrawPart@CTODayViewEvent@CXTPCalendarThemeOffice2007@@UAEPAVCTOEventIconsT",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7748,7 +7748,7 @@
     [
      4,
      "?GetScrollBarRect@CXTPControlGallery@@MAE?AVCRect@@XZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -7787,7 +7787,7 @@
     [
      2,
      "??_R4CXTPControlGallery@@6B@",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7797,7 +7797,7 @@
     [
      4,
      "?IsScrollBarEnabled@CXTPControlGallery@@UBEHXZ",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -7883,7 +7883,7 @@
     [
      2,
      "?HitTestGroup@CXTPRibbonTabPopupToolBar@@UBEPAVCXTPRibbonGroup@@VCPoint@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7893,7 +7893,7 @@
     [
      4,
      "?process@UnifiedWidget@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -7932,7 +7932,7 @@
     [
      2,
      "?HitTestGroup@CXTPRibbonGroupPopupToolBar@@UBEPAVCXTPRibbonGroup@@VCPoint@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7942,7 +7942,7 @@
     [
      4,
      "?OnGroupsScroll@CXTPRibbonTabPopupToolBar@@UAEXH@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -7981,7 +7981,7 @@
     [
      2,
      "func_00799560",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      3,
@@ -7991,7 +7991,7 @@
     [
      4,
      "?GetItemIcon@CXTPTabManager@@UBEPAUHICON__@@PBVCXTPTabManagerItem@@@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ],
     [
      5,
@@ -22755,7 +22755,7 @@
     [
      19,
      "?onSentMarker@Replicator@Network@RBX@@MAEXJ@Z",
-     "func_00458e90"
+     "func_0070bdf0"
     ]
    ],
    "nbad": 2,

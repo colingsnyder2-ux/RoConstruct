@@ -1,0 +1,50 @@
+{
+  "name": "IR6 ret-8 subset H slots 1,2,3,4,5,6,7,9",
+  "input_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "target_sha256": "f9cd69cbbfe75c58d31f0e4ab593a59ce4a3b032f9c213cc6e6e293a90dcf790",
+  "old": "005dd850",
+  "new": "0044cc10",
+  "patch_count": 8,
+  "patches": [
+    {
+      "file_off": 5138660,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5138684,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5138988,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139568,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139584,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139808,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139880,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5726472,
+      "old": "005dd850",
+      "new": "0044cc10"
+    }
+  ]
+}

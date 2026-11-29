@@ -1,0 +1,81 @@
+{
+  "ir6": {
+    "base": "run\\RobloxQTSweepIR6.exe",
+    "output": "run\\RobloxQTRet8IR6.exe",
+    "base_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+    "output_sha256": "f332636b304347a1c74488c404d2d309e7704e5ed8af8f99b3a478a67e0fa96e",
+    "plan_sha256": "b3776e5da69768ea7806251381176802d245bf974f7f89c4800f7226753944e3",
+    "hash_matches_plan": true,
+    "patch_count": 9,
+    "changing_bytes": 27,
+    "changing_dwords": [
+      5138660,
+      5138684,
+      5138988,
+      5139568,
+      5139584,
+      5139808,
+      5139880,
+      5687864,
+      5726472
+    ],
+    "planned_dwords": [
+      5138660,
+      5138684,
+      5138988,
+      5139568,
+      5139584,
+      5139808,
+      5139880,
+      5687864,
+      5726472
+    ],
+    "only_planned_bytes_changed": true,
+    "new_provider": "0044cc10",
+    "new_provider_bytes": "c20800cccccccccc",
+    "new_provider_is_ret8": true,
+    "world_update_bytes": "568bb1880000008b068b50048bceffd283f80274118b76088b068b50048bceff",
+    "world_update_byte_exact": true
+  },
+  "idfix": {
+    "base": "run\\RobloxQTIDFIX.exe",
+    "output": "run\\RobloxQTRet8IDFIX.exe",
+    "base_sha256": "1aeb91c404a278a97cbc86fc1cf14c838f412a55015903b058f06d34cf03c602",
+    "output_sha256": "b6d28eebeceabb52f50ff725e3fdd6050d764c0796cba2a19c1662257327c0e1",
+    "plan_sha256": "e5bd627398e4935933e6023e6ce3e96f8b1162503eedd8e549042b825db718e9",
+    "hash_matches_plan": true,
+    "patch_count": 9,
+    "changing_bytes": 27,
+    "changing_dwords": [
+      4832484,
+      4832508,
+      4832812,
+      4833360,
+      4833376,
+      4833600,
+      4833672,
+      5367824,
+      5406384
+    ],
+    "planned_dwords": [
+      4832484,
+      4832508,
+      4832812,
+      4833360,
+      4833376,
+      4833600,
+      4833672,
+      5367824,
+      5406384
+    ],
+    "only_planned_bytes_changed": true,
+    "new_provider": "004385d0",
+    "new_provider_bytes": "c20800cccccccccc",
+    "new_provider_is_ret8": true,
+    "world_update_bytes": "568bb1880000008b068b50048bceffd283f80274118b76088b068b50048bceff",
+    "world_update_byte_exact": true,
+    "split_ret8": "c20800cccccccccc",
+    "split_ret4": "c20400cccccccccc",
+    "split_identities_ok": true
+  }
+}

@@ -25,22 +25,7 @@
   "Model": "missing",
   "Motor": "missing",
   "NumberValue": "ok",
-  "ObjectValue": "ok",
-  "Pants": "missing",
-  "Part": "missing",
-  "Script": "ok",
-  "Seat": "missing",
-  "Shirt": "missing",
-  "ShirtGraphic": "missing",
-  "Skin": "missing",
-  "Sound": "ok",
-  "Sparkles": "missing",
-  "SpawnLocation": "missing",
-  "StarterPack": "ok",
-  "StringValue": "ok",
-  "Texture": "missing",
-  "Tool": "ok",
-  "Vector3Value": "ok"
+  "ObjectValue": "ok"
  },
  "ours": {
   "Accoutrement": "ok",
@@ -68,22 +53,7 @@
   "Model": "missing",
   "Motor": "missing",
   "NumberValue": "ok",
-  "ObjectValue": "ok",
-  "Pants": "missing",
-  "Part": "missing",
-  "Script": "ok",
-  "Seat": "missing",
-  "Shirt": "missing",
-  "ShirtGraphic": "missing",
-  "Skin": "missing",
-  "Sound": "ok",
-  "Sparkles": "missing",
-  "SpawnLocation": "missing",
-  "StarterPack": "ok",
-  "StringValue": "ok",
-  "Texture": "missing",
-  "Tool": "ok",
-  "Vector3Value": "ok"
+  "ObjectValue": "ok"
  },
  "bad": {}
 }
