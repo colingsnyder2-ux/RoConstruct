@@ -1,0 +1,49 @@
+// =============================================================================
+// Clump.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Clump.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: RBX::Clump::sub_005e6ba0 (placeholder name for 005e6ba0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#define NATIVE_CLUMP_DECL
+#include "v8world/AssemblyLayout.h"
+
+#include "v8world/Primitive2008.h"
+#include "v8kernel/Body2008.h"
+
+void RBX::Clump::sub_005e6ba0(G3D::Array<const void*>& edges)
+{
+	RBX::EdgeIterator it = RBX::EdgeIterator::begin(rootPrimitive);
+	static RBX::EdgeIterator stop;
+	RBX::EdgeIterator finish = stop;
+	while (it != finish)
+	{
+		edges.append(*it);
+		++it;
+	}
+}
+
+namespace RBX
+{
+void Clump::removePrimitiveImp(RBX::Primitive* p)
+{
+	RBX::Primitive* child = RBX::PrimIterator::findFirstChild(p, RBX::PrimIterator::IN_CLUMP);
+	while (child) {
+		removePrimitiveImp(child);
+		onPrimitivesChanged();
+		child = RBX::PrimIterator::findFirstChild(p, RBX::PrimIterator::IN_CLUMP);
+	}
+	p->getBody()->setParent(NULL);
+	p->setClump(NULL);
+}
+}

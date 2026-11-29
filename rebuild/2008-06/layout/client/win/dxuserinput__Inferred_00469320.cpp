@@ -1,0 +1,27 @@
+// =============================================================================
+// dxuserinput__Inferred_00469320.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/win/dxuserinput__Inferred_00469320.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "util/Name.h"
+
+struct DxUserInput;
+
+void __cdecl Add(struct DxUserInput* a, struct DxUserInput* b)
+{
+	float* pa = reinterpret_cast<float*>(a);
+	float* pb = reinterpret_cast<float*>(b);
+	pb[0] += pa[0];
+	pb[1] += pa[1];
+}

@@ -1,0 +1,68 @@
+// =============================================================================
+// Instance.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Instance.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "v8tree/Instance.h"
+
+namespace RBX
+{
+	bool Instance::isAncestorOf(const Instance* descendent) const
+	{
+		if (descendent)
+		{
+			do
+			{
+				descendent = descendent->parent;
+				if (descendent == this)
+					return true;
+			} while (descendent);
+		}
+		return false;
+	}
+
+	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
+	{
+		for (Instance* p = beginParent; p != NULL; p = p->parent)
+		{
+			if (p == oldParent || p->isAncestorOf(oldParent))
+				break;
+			p->onDescendentAdded(instance);
+		}
+
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = instance->children.read();
+		if (c)
+		{
+			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); iter++)
+				signalDescendentAdded((*iter).get(), beginParent, oldParent);
+		}
+	}
+
+	void Instance::signalDescendentRemoving(const boost::shared_ptr<Instance>& instance, Instance* beginParent, Instance* newParent)
+	{
+		for (Instance* p = beginParent; p != NULL; p = p->parent)
+		{
+			if (p == newParent || p->isAncestorOf(newParent))
+				break;
+			p->onDescendentRemoving(instance);
+		}
+
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = instance->children.read();
+		if (c)
+		{
+			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); iter++)
+				signalDescendentRemoving(*iter, beginParent, newParent);
+		}
+	}
+}

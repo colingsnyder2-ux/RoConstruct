@@ -1,0 +1,33 @@
+// =============================================================================
+// AutoRecover_0045f0a0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045f0a0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include <stdlib.h>
+
+// INFERRED: func_0045eef0 is the RBX::Script ctor (object size 0x178), one stack arg.
+extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, void* arg);
+// INFERRED: func_0045c300 is boost::shared_ptr<Script>::shared_ptr<Script, Creatable<Instance>::Deleter>(p, d); the Deleter is an empty 4-byte value.
+extern "C" void* __fastcall fn_0045c300(void* self, int unusedEdx, void* p, int deleter);
+
+extern "C" void* fn_0045f0a0(void* out, void* arg)
+{
+    int deleter = 0;
+    void* p = malloc(0x178);
+    void* obj = 0;
+    if (p)
+        obj = fn_0045eef0(p, 0, arg);
+    fn_0045c300(out, 0, obj, deleter);
+    return out;
+}

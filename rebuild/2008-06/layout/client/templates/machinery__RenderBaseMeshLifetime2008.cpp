@@ -1,0 +1,40 @@
+// =============================================================================
+// machinery__RenderBaseMeshLifetime2008.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/templates/machinery__RenderBaseMeshLifetime2008.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "ViewNew/RenderBaseMesh.h"
+#include "OgreRbx/GeometryCreate2008.h"
+#include "OgreRbx/RbxSubMesh2008.h"
+#include <OgreLogManager.h>
+namespace RBX { namespace RenderBase {
+// INFERRED name: original 0054ab40 accesses the shared registry/once state.
+static Ogre::GeometryContext* geometryContextForMesh()
+{
+	boost::call_once(Ogre::initializeGeometryContext, Ogre::geometryOnce);
+	return Ogre::geometryContext;
+}
+Mesh::~Mesh()
+{
+	if (subMesh) {
+		delete subMesh;
+		Ogre::GeometryContext* context = geometryContextForMesh();
+		boost::recursive_mutex::scoped_lock lock(context->mutex);
+		// INFERRED disabled invariant: original retains the release debugAssert loop here.
+		debugAssert(context->names.find(subMesh) != context->names.end());
+		Ogre::LogManager::getSingleton().logMessage("RBX rm " + context->names[subMesh] + " shd");
+		context->names.erase(context->names.find(subMesh));
+	}
+}
+} }

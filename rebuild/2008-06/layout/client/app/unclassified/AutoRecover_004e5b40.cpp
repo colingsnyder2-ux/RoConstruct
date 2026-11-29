@@ -1,0 +1,39 @@
+// =============================================================================
+// AutoRecover_004e5b40.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e5b40.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: G3D::_WeakPtr is an empty polymorphic base (only a vptr) with an
+// inline virtual destructor. The original is the compiler-generated
+// deleting destructor: it sets the vptr, calls operator delete(this) when
+// bit 0 of the flag is set, and returns this. There is no array loop, so only
+// bit 0 is tested.
+namespace G3D
+{
+class _WeakPtr {
+public:
+    virtual ~_WeakPtr() {}
+};
+}
+
+// INFERRED: a compiler-generated ??_E cannot be written directly, so the same
+// body is spelled out by hand. Calling the destructor explicitly inlines the
+// vptr store.
+extern "C" void* __fastcall fn_004e5b40(G3D::_WeakPtr* self, int unusedEdx, unsigned int flags)
+{
+    self->G3D::_WeakPtr::~_WeakPtr();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
+}

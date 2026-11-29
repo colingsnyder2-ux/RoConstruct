@@ -1,0 +1,36 @@
+// =============================================================================
+// AutoRecover_005a12a0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005a12a0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: the supplied __fastcall declaration for fn_005a0a90 does not fit the
+// disassembly. The caller pushes 4 stack arguments and pops them itself
+// (add esp, 0x10) without setting ecx, so this is declared as plain __cdecl.
+extern "C" int __cdecl fn_005a0a90(int a1, int a2, int a3, int a4);
+
+// INFERRED: the value stored at [b] is a vtable-like data address in the original exe.
+extern "C" int g_0094b8c8[];
+
+extern "C" void __cdecl fn_005a12a0(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        // The low byte is zeroed and the upper bytes of the stack slot are
+        // reused from c, then passed as the 4th argument.
+        char zero = 0;
+        fn_005a0a90(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(void**)b = (void*)g_0094b8c8;
+}

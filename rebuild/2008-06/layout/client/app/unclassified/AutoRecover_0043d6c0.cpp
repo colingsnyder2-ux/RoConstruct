@@ -1,0 +1,37 @@
+// =============================================================================
+// AutoRecover_0043d6c0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0043d6c0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: file-local layout; offsets taken from the disassembly (multiple-inheritance vptrs at 0, 0x20, 0x10c).
+struct Local_0043d6c0 {
+    char pad[0x130];
+    int field130;
+    int field134;
+    int field138;
+};
+
+extern "C" void __fastcall fn_0043c020(Local_0043d6c0* self, int unusedEdx, int a, int b);
+
+extern "C" Local_0043d6c0* __fastcall fn_0043d6c0(Local_0043d6c0* self, int unusedEdx, int a, int b) {
+    // edx passed through untouched: the original callee is plain __thiscall, so no edx setup is emitted.
+    fn_0043c020(self, unusedEdx, a, b);
+    self->field138 = 0;
+    self->field134 = 0;
+    self->field130 = 0;
+    *(int*)self = 0x81497c;
+    *(int*)((char*)self + 0x20) = 0x81491c;
+    *(int*)((char*)self + 0x10c) = 0x814914;
+    return self;
+}

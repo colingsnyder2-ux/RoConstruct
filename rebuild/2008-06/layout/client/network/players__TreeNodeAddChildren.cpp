@@ -1,0 +1,32 @@
+// =============================================================================
+// players__TreeNodeAddChildren.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/network/players__TreeNodeAddChildren.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "CRobloxTreeCtrl.h"
+
+void CRobloxTreeCtrlNode::addChildren()
+{
+    for (int i = 0; i < 10; ++i) {
+        boost::recursive_mutex::scoped_lock lock(tree->mutex);
+        std::set<boost::shared_ptr<RBX::Instance> >::iterator it = addedChildren.begin();
+        if (it == addedChildren.end()) return;
+        boost::shared_ptr<RBX::Instance> child(*it);
+        addedChildren.erase(it);
+        lock.unlock();
+        addChild(child);
+    }
+}
+
+template class std::_Tree<std::_Tset_traits<boost::shared_ptr<RBX::Instance>,std::less<boost::shared_ptr<RBX::Instance> >,std::allocator<boost::shared_ptr<RBX::Instance> >,0> >;

@@ -1,0 +1,53 @@
+// =============================================================================
+// CRobloxViewRecovery.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CRobloxViewRecovery.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "CRobloxView.h"
+#include "CRobloxDoc.h"
+#include "CWorkspace.h"
+#include "Network/Players.h"
+
+void CRobloxView::showToolbox(bool show, bool notify)
+{
+    if (show == (slot_1d8 != 0)) return;
+    if (show) {
+        slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
+        slot_1d8->external = RobloxDocument()->workspace;
+        slot_1d8->owner = &window;
+        CRect rect(0, 0, 0, 0);
+        if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0)) {
+            slot_1d8 = 0;
+            return;
+        }
+        if (notify) ::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
+    } else {
+        slot_1d8->DestroyWindow();
+        slot_1d8 = 0;
+    }
+    layout();
+}
+
+void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
+{
+    if (event.service->getClassName() == "NetworkClient")
+        ::PostMessageA(m_hWnd, 0x46c, 0, 0);
+    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
+        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
+    if (event.service->getClassName() == "Players") {
+        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
+        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
+        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
+    }
+}

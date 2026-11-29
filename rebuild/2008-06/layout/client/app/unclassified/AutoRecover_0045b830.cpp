@@ -1,0 +1,44 @@
+// =============================================================================
+// AutoRecover_0045b830.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b830.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+extern "C" void* fn_006a0920(unsigned int size);
+
+// INFERRED: 0x14-byte refcount-style control block; vtable at 0x819868, two counts at +4/+8, payload at +0xc.
+struct CtrlBlock {
+    virtual ~CtrlBlock() {}
+    int uses;
+    int weak;
+    void* ptr;
+    int pad; // INFERRED: size 0x14 requires it
+};
+
+struct Holder {
+    CtrlBlock* block;
+};
+
+// INFERRED: unknown owner class, treated as a holder of one pointer
+extern "C" Holder* __fastcall fn_0045b830(Holder* self, int unusedEdx, void* arg)
+{
+    self->block = 0;
+    CtrlBlock* b = (CtrlBlock*)fn_006a0920(0x14);
+    if (b) {
+        b->uses = 1;
+        b->weak = 1;
+        b->ptr = arg;
+    }
+    self->block = b;
+    return self;
+}

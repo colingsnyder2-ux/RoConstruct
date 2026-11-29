@@ -1,0 +1,27 @@
+// =============================================================================
+// AutoRecover_0054c000.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c000.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: class unknown; object has an int field at +4 used as count/index.
+struct Obj54c000 { int f0; int f4; };
+
+extern "C" int __fastcall fn_0054d6e0(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_0054d910(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0054c000(Obj54c000* self, int unusedEdx)
+{
+    fn_0054d6e0(self, 0, self->f4 + 1, 0);
+    fn_0054d910(self, 0);
+}

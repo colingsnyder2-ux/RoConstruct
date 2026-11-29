@@ -1,0 +1,33 @@
+// =============================================================================
+// AutoRecover_005a1220.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005a1220.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: the disassembly pushes four stack args and the caller cleans up
+extern "C" int __cdecl fn_005a09d0(int a1, int a2, int a3, int a4);
+
+// INFERRED: unknown global at 0x94b7c8 (probably a vtable); the target stores its address.
+extern "C" char g_0094b7c8[];
+
+// INFERRED: this target's own name is unknown, so it uses the fn_<address> convention.
+extern "C" void __cdecl fn_005a1220(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_005a09d0(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = (int)g_0094b7c8;
+}

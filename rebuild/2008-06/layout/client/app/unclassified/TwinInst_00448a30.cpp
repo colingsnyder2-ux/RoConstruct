@@ -1,0 +1,44 @@
+// =============================================================================
+// TwinInst_00448a30.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448a30.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

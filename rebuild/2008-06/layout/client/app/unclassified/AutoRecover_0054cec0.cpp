@@ -1,0 +1,31 @@
+// =============================================================================
+// AutoRecover_0054cec0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054cec0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: unnamed class; callee takes 3 stack args per the convention note,
+// but the target pushes only one (field at +0x18), so the others are unused here.
+struct Fn54cec0Obj {
+    char pad[0x18];
+    int field18;
+};
+
+extern "C" char *fn_00541da0(char* self);
+
+extern "C" int __fastcall fn_0054cec0(Fn54cec0Obj* self, int unusedEdx)
+{
+    // INFERRED: the callee is a plain cdecl-style call with one pushed arg and
+    // caller-cleanup (add esp, 4), so it is declared separately here.
+    return ((int (__cdecl*)(int))fn_00541da0)(self->field18);
+}
