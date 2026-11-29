@@ -1,0 +1,110 @@
+// =============================================================================
+// Replicator__NetworkClientServer2008Peer.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/network/Replicator__NetworkClientServer2008Peer.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "Network/Peer2008.h"
+#include "util/Log.h"
+#include "util/standardout.h"
+#include "GetTime.h"
+#include <stdio.h>
+
+namespace RBX
+{
+	namespace Network
+	{
+		const char sPeer[] = "NetworkPeer"; // 008244d8 (classDescriptor 0049ea10)
+
+		Peer::Peer()
+			: profilePacketsThread(new Profiling::CodeProfiler("Packets Thread"))
+		{
+			rakPeer.reset(new ProfiledRakPeer(profilePacketsThread.get()));
+			rakPeer->AttachPlugin(this);
+		}
+
+		Peer::~Peer()
+		{
+			rakPeer->DetachPlugin(this);
+		}
+
+		RakPeerInterface* Peer::peerInterface()
+		{
+			return rakPeer.get();
+		}
+	}
+}
+
+// 004ac9e0 Peer::logPackets (INFERRED name; registry placeholder func_004ac9e0): the setter of the reflected function
+class FilePacketLogger : public PacketLogger
+{
+private:
+	FILE* packetLogFile;
+
+public:
+	FilePacketLogger(RBX::Network::Peer*);
+	virtual ~FilePacketLogger();
+	virtual void OnAttach(RakPeerInterface* peer);
+	virtual void WriteLog(const char*);
+	// INFERRED: 004aae00 is the UserIDTOString vftable override identified by class RTTI and link order.
+	virtual char* UserIDTOString(unsigned char id);
+};
+
+FilePacketLogger::FilePacketLogger(RBX::Network::Peer* peer)
+	: packetLogFile(NULL)
+{
+	char filename[256];
+
+	std::string pathName = RBX::Log::current()->logFile;
+	pathName.erase(pathName.rfind('\\') + 1);
+
+	sprintf(filename, "PacketLog%i.csv", RakNet::GetTime());
+	pathName += filename;
+
+	packetLogFile = fopen(pathName.c_str(), "wt");
+
+	if (packetLogFile)
+	{
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "Logging packets to %s", pathName.c_str());
+	}
+	else
+	{
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "Failed to create log file %s", pathName.c_str());
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Peer::logPackets(bool value)
+		{
+			if (!value)
+			{
+				if (logger)
+				{
+					rakPeer->DetachPlugin(logger.get());
+					logger.reset();
+				}
+			}
+			else
+			{
+				logger.reset(new FilePacketLogger(this));
+				rakPeer->AttachPlugin(logger.get());
+			}
+		}
+	}
+}
+
+template class boost::scoped_ptr<PacketLogger>;
+template class boost::scoped_ptr<RBX::Profiling::CodeProfiler>;

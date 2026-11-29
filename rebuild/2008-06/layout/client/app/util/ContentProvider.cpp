@@ -76,14 +76,6 @@ void ContentProvider::sub_00562670(const ContentId& id, ::RBX::RequestResult& re
 }
 }
 
-namespace RBX
-{
-ContentId ContentId::fromAssets(const char* path) {
- std::string prefix("rbxasset://");
- return ContentId(prefix + path);
-}
-}
-
 #include "util/Http.h"
 #include "util/standardout.h"
 #include <algorithm>
@@ -223,26 +215,6 @@ std::string ContentProvider::getFile(ContentId ticket)
 	throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
 }
 }
-
-#include "v8xml/XmlSerializer.h"
-#include "v8xml/SerializerV2.h"
-#include <boost/scoped_ptr.hpp>
-#include <istream>
-
-namespace RBX
-{
-void ContentProvider::load(ContentId id, std::vector<boost::shared_ptr<Instance> >& instances)
-{
-	boost::scoped_ptr<std::istream> stream(getContent(id));
-	TextXmlParser machine(stream->rdbuf());
-	boost::scoped_ptr<XmlElement> root(machine.parse());
-	SerializerV2().loadInstances(root.get(), instances);
-}
-}
-
-template class boost::scoped_ptr<XmlElement>;
-template class boost::scoped_ptr<std::basic_istream<char,std::char_traits<char> > >;
-template class std::auto_ptr<std::basic_istream<char,std::char_traits<char> > >;
 
 #include "util/ImageContent.h"
 

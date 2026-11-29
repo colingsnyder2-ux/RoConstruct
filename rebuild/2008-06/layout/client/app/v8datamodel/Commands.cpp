@@ -134,6 +134,11 @@ bool StatsCommand::isChecked() const {
 }
 }
 
+#include "v8tree/Verb.h"
+
+RBX::RunStateVerb::~RunStateVerb() {}
+RBX::EditSelectionVerb::~EditSelectionVerb() {}
+
 #include "util/Math.h"
 
 namespace RBX

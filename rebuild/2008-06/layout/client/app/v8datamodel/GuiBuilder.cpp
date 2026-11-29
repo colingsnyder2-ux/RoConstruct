@@ -14,6 +14,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "gui/Gui.h"
+
+namespace RBX
+{
+	RelativePanel::RelativePanel(const Layout& layout)
+	{
+		init(layout);
+	}
+}
+
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "gui/HealthHud.h"
 #include "gui/ScoreHud.h"

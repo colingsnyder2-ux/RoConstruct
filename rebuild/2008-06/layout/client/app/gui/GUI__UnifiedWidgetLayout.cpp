@@ -1,0 +1,147 @@
+// =============================================================================
+// GUI__UnifiedWidgetLayout.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/gui/GUI__UnifiedWidgetLayout.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "gui/Gui.h"
+
+namespace RBX
+{
+	const G3D::Color4& GuiItem::menuSelect()
+	{
+		static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
+		return c;
+	}
+
+	Rect GuiItem::getMyRect() const
+	{
+		G3D::Vector2 position = getPosition();
+		return Rect(position, position + getSize());
+	}
+
+	void GuiItem::label2d(Adorn* adorn, const std::string& label, const G3D::Color4& fill, const G3D::Color4& border,
+		Adorn::XAlign align) const
+	{
+		if (label.size() == 0)
+			return;
+
+		Rect myRect = getMyRect();
+
+		G3D::Vector2 size = myRect.size();
+		G3D::Vector2 pos = myRect.center();
+
+		switch (align)
+		{
+		case Adorn::XALIGN_RIGHT:
+			pos.x = myRect.high.x - size.x * 0.1f;
+			break;
+
+		case Adorn::XALIGN_CENTER:
+			break;
+
+		default:
+			pos.x = myRect.low.x + size.x * 0.1f;
+			break;
+		}
+
+		adorn->drawFont2D(label, pos, getFontSize(), fill, border, align, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
+	}
+
+	G3D::Vector2 UnifiedWidget::childOffset() const
+	{
+		return G3D::Vector2(0.0f, 28.0f);
+	}
+
+	void TopMenuBar::render2d(Adorn* adorn)
+	{
+		if (isVisible())
+		{
+			if (backdropColor != G3D::Color4::clear())
+				adorn->rect2d(getMyRect2D(), backdropColor);
+
+			for (size_t i = 0; i < numChildren(); i++)
+			{
+				GuiItem* current = dynamic_cast<GuiItem*>(getChild(i));
+				if (current)
+					current->render2d(adorn);
+			}
+		}
+	}
+
+	void UnifiedWidget::render2dMe(Adorn* adorn)
+	{
+		adorn->rect2d(getMyRect2D(), menuState != NOTHING ? menuSelect() : G3D::Color4(G3D::Color3::white()));
+		adorn->outlineRect2d(getMyRect2D(), 1.0f, G3D::Color3::black());
+		label2d(adorn, getName(), G3D::Color3::black(), G3D::Color4::clear(), Adorn::XALIGN_CENTER);
+	}
+
+	void UnifiedWidget::render2dChildren(Adorn* adorn)
+	{
+		if (showChildren())
+		{
+			for (size_t i = 0; i < numChildren(); ++i)
+			{
+				GuiItem* item = dynamic_cast<GuiItem*>(getChild(i));
+				if (item)
+					item->render2d(adorn);
+			}
+		}
+	}
+
+	void UnifiedWidget::render2d(Adorn* adorn)
+	{
+		if (isVisible())
+		{
+			render2dMe(adorn);
+			render2dChildren(adorn);
+		}
+	}
+
+	G3D::Vector2 UnifiedWidget::firstChildPosition() const
+	{
+		G3D::Vector2 position = getPosition();
+		G3D::Vector2 size = getSize();
+		position.x = (size.x + 4.0f) + position.x;
+		int rowHeight = int(size.y) + 4;
+		int maxRows = (int(GuiRoot::getCanvasSize().y) - 120) / rowHeight;
+		int row = (int(position.y) - 20) / rowHeight;
+		int half = int(numChildren()) / 2;
+		maxRows -= half;
+		row = std::max(half, row);
+		row = std::min(maxRows, row);
+		position.y = float((row - half) * rowHeight + 20);
+		return position;
+	}
+
+	G3D::Vector2 UnifiedWidget::getChildPosition(const GuiItem* child) const
+	{
+		G3D::Vector2 position = firstChildPosition();
+		for (size_t i = 0; i < numChildren(); ++i)
+		{
+			const GuiItem* item = dynamic_cast<const GuiItem*>(getChild(i));
+			if (item)
+			{
+				if (item == child)
+					return position;
+				position += childOffset();
+			}
+		}
+		return position;
+	}
+
+	void UnifiedWidget::onLoseFocus()
+	{
+		menuState = NOTHING;
+	}
+}

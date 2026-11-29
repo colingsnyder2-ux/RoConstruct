@@ -15,7 +15,35 @@
 // =============================================================================
 
 #include <afxwin.h>
+#include <atlbase.h>
+#include <fstream>
 #include "CWorkspace.h"
+#include "v8datamodel/DataModel.h"
+#include "v8xml/XmlElement.h"
+
+extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
+extern const CLSID workspaceSiteErrorContext;
+
+HRESULT __stdcall CWorkspace::SaveToFile(BSTR path) {
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    try {
+        std::ofstream stream;
+        stream.open(CStringA(path), std::ios::out | std::ios::binary);
+        RBX::DataModel::Lock lock(dataModel);
+        return write(writeXmlModel().get(), stream);
+    } catch (const std::exception& e) {
+        return reportWorkspaceSiteError(workspaceSiteErrorContext, e.what(), 0);
+    }
+}
+
+HRESULT __stdcall CWorkspace::SaveSelectionToFile(BSTR path) {
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    std::ofstream stream;
+    stream.open(CStringA(path), std::ios::out | std::ios::binary);
+    RBX::DataModel::Lock lock(dataModel);
+    write(writeXmlSelection().get(), stream);
+    return S_OK;
+}
 
 HRESULT __stdcall CWorkspace::Close() {
     AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -24,7 +52,6 @@ HRESULT __stdcall CWorkspace::Close() {
 }
 
 #include "util/NativeContentProvider.h"
-#include "v8datamodel/DataModel.h"
 
 extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
@@ -53,7 +80,6 @@ HRESULT __stdcall CWorkspace::Insert(BSTR url) {
 
 #include <afxdisp.h>
 #include "CContent.h"
-#include "v8xml/XmlElement.h"
 
 extern const CLSID workspaceSiteErrorContext;
 extern void __cdecl reportWorkspaceHResult(int, HRESULT, const char*, int);

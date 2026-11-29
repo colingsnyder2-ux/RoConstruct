@@ -123,6 +123,42 @@ namespace RBX
 	}
 }
 
+#include "G3D/format.h"
+#include <stdexcept>
+
+namespace RBX
+{
+	namespace Lua
+	{
+		void ThreadRef::removeRef()
+		{
+			if (L)
+			{
+				lua_unref(L, threadId);
+				threadId = 0;
+				L = NULL;
+			}
+		}
+
+		template<>
+		int ThreadRef::NodeBridge::on_index(const ThreadRef::NodePtr& object, const char* name, lua_State* L)
+		{
+			throw std::runtime_error(G3D::format("%s is not a valid member", name));
+		}
+
+		void FunctionRef::removeRef()
+		{
+			if (functionId && !empty())
+			{
+				lua_unref(thread(), functionId);
+				functionId = 0;
+			}
+
+			ThreadRef::removeRef();
+		}
+	}
+}
+
 namespace RBX
 {
 	namespace Lua

@@ -77,3 +77,16 @@ namespace RBX
 		return false;
 	}
 }
+
+#include "tool/Dragger.h"
+
+namespace RBX
+{
+	Extents DragUtilities::computeExtents(const std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		G3D::Array<Primitive*> primitives;
+
+		partsToPrimitives(parts, primitives);
+		return Dragger::computeExtents(primitives);
+	}
+}

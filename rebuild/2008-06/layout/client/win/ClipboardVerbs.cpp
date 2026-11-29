@@ -14,12 +14,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "ClipboardVerbs.h"
+#include "StandardVerbs.h"
+#include <string>
+
+__declspec(noinline) void use(){CutVerb x(0);}
+ CopyVerb::CopyVerb(RBX::DataModel * p)
+:RBX::EditSelectionVerb("Copy",p){}
+
 #include <afxwin.h>
 #include <sstream>
 #include <algorithm>
 #include <boost/bind.hpp>
 #include <intrin.h>
-#include "ClipboardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"

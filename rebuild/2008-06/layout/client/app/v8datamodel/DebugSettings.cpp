@@ -538,21 +538,3 @@ std::string DebugSettings::osVer() const       // 005632c0
 		return G3D::format("%d.%d.%d.%d", osvi.dwOSVersionInfoSize, osvi.dwMajorVersion, osvi.dwMinorVersion, osvi.dwBuildNumber);
 	}
 }
-
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Workspace.h"
-
-namespace RBX
-{
-#ifndef NATIVE_DEBUGSETTINGS_PENDING
-bool DebugSettings::getShowModelCoordinateFrames() const
-{
-	return ModelInstance::showModelCoord;
-}
-#endif
-
-bool DebugSettings::getShowWorldCoordinateFrames() const
-{
-	return Workspace::showWorldCoord;
-}
-}

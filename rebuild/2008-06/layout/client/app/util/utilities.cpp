@@ -14,42 +14,88 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "PropertyGridItems.h"
+#include <limits>
 #include <stdio.h>
+#include <boost/lexical_cast.hpp>
 #include "util/Utilities.h"
 
-template<>
-void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::displayValue(const float& value)
+namespace RBX
 {
-    char text[32];
-    sprintf(text, "%.3g", value);
-    SetValue(CString(text));
-}
+	template<>
+	std::string StringConverter<bool>::convertToString(const bool& value)
+	{
+		return value ? "true" : "false";
+	}
 
-template<>
-void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::displayValue(const int& value)
-{
-    char text[32];
-    sprintf(text, "%d", value);
-    SetValue(CString(text));
-}
+	template<>
+	bool StringConverter<bool>::convertToValue(const std::string& text, bool& value)
+	{
+		if (text == "true" || text == "True" || text == "TRUE")
+		{
+			value = true;
+			return true;
+		}
+		if (text == "false" || text == "False" || text == "FALSE")
+		{
+			value = false;
+			return true;
+		}
+		return false;
+	}
 
-template<>
-float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::readValue()
-{
-    float value;
-    if (RBX::StringConverter<float>::convertToValue((LPCTSTR)GetValue(), value))
-        return value;
-    return 0.0f;
-}
+	template<>
+	std::string StringConverter<int>::convertToString(const int& value)
+	{
+		char buffer[16];
+		_snprintf(buffer, 16, "%d", value);
+		return buffer;
+	}
 
-template<>
-int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::readValue()
-{
-    int value;
-    if (RBX::StringConverter<int>::convertToValue((LPCTSTR)GetValue(), value))
-        return value;
-    return 0;
-}
+	template<>
+	std::string StringConverter<unsigned int>::convertToString(const unsigned int& value)
+	{
+		char buffer[16];
+		_snprintf(buffer, 16, "%u", value);
+		return buffer;
+	}
 
-template class XItem<int,CXTPPropertyGridItem,RBX::Reflection::TypedPropertyDescriptor<int> >;
+	template<>
+	bool StringConverter<unsigned int>::convertToValue(const std::string& text, unsigned int& value)
+	{
+		unsigned length = text.size();
+		if (length)
+		{
+			try
+			{
+				value = boost::lexical_cast<unsigned int>(text);
+				return true;
+			}
+			catch (...)
+			{
+			}
+		}
+		return false;
+	}
+
+	template<>
+	std::string StringConverter<double>::convertToString(const double& value)
+	{
+		char buffer[64];
+		if (value == std::numeric_limits<double>::infinity()) return "INF";
+		if (-std::numeric_limits<double>::infinity() == value) return "-INF";
+		if (!(value < 0.0 || value >= 0.0)) return "NAN";
+		_snprintf(buffer, 64, "%.20g", value);
+		return buffer;
+	}
+
+	template<>
+	std::string StringConverter<float>::convertToString(const float& value)
+	{
+		char buffer[32];
+		if (value == std::numeric_limits<float>::infinity()) return "INF";
+		if (-std::numeric_limits<float>::infinity() == value) return "-INF";
+		if (!(value < 0.0f || value >= 0.0f)) return "NAN";
+		_snprintf(buffer, 32, "%.9g", value);
+		return buffer;
+	}
+}

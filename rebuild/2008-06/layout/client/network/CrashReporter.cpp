@@ -79,6 +79,7 @@ void TextureItem::browse()
 }
 
 #include <boost/any.hpp>
+
 template RBX::ContentId boost::any_cast<RBX::ContentId>(boost::any&);
 
 template std::string RBX::Reflection::Value::cast<std::string>();

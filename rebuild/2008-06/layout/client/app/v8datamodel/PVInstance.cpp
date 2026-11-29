@@ -259,3 +259,15 @@ template class std::_Vector_val<enum RBX::Controller::ControllerType,std::alloca
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
 template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
 template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
+
+namespace RBX
+{
+	// INFERRED: no explicit statements are needed in the body; the members' destructors do the work.
+	PVInstance::~PVInstance()
+	{
+	}
+}
+
+namespace RBX
+{
+}

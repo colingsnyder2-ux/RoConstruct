@@ -118,6 +118,15 @@ ScriptContext::Result ScriptContext::resume(lua_State* thread, int narg)
 }
 }
 
+unsigned int RBX::ScriptContext::getThreadCount() const
+{
+	void* p = globalState;
+	if (p != 0) {
+		return **(int**)((char*)p - 0xc);
+	}
+	return 0;
+}
+
 #include "util/Name.h"
 
 namespace RBX

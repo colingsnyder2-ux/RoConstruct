@@ -117,5 +117,3 @@ namespace RBX
 		high.y = std::max(high.y, other.high.y);
 	}
 }
-
-#include "../../../../../../tools/rbxgs/Client/App/include/util/Rect.h"

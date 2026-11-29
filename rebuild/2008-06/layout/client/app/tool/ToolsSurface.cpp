@@ -349,11 +349,6 @@ MouseCommand* SlingshotTool::isSticky() const { return new SlingshotTool(workspa
 
 namespace RBX
 {
-SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
-}
-
-namespace RBX
-{
 void recordCameraHistory(const char*, const Instance*);
 MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input) {
 	onMouseHover(input);

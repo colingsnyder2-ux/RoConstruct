@@ -15,6 +15,15 @@
 // =============================================================================
 
 #include "v8datamodel/Explosion.h"
+
+template void RBX::Name::callDoDeclare<RBX::sExplosion>();
+
+#include "../../../../native-classes/Explosion.cpp"
+
+// INFERRED: 0062a290 is a 5-byte jump to RBX::FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>::~FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_0062a290 : RBX::FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion> { ~Thunk_0062a290(); };
+Thunk_0062a290::~Thunk_0062a290() {}
+
 #include "v8datamodel/PartInstance.h"
 #include "v8world/Primitive.h"
 #include "v8world/World.h"
@@ -78,12 +87,6 @@ namespace RBX
 		}
 	}
 
-	void Explosion::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-	{
-		Notifier<RunService, Stepped>::disconnect(ServiceProvider::find<RunService>(oldProvider), this);
-		Notifier<RunService, Stepped>::connect(ServiceProvider::find<RunService>(newProvider), this);
-	}
-
 	void Explosion::signalBlast(const G3D::Array<Primitive*>& primitives)
 	{
 		if (!signal_Hit.empty(this))
@@ -130,15 +133,3 @@ namespace RBX
 		adorn->explosion(G3D::Sphere(G3D::Vector3::zero(), radius), G3D::Color4(G3D::Color3::red()), G3D::Color4::clear());
 	}
 }
-
-namespace RBX
-{
-char sExplosion[] = "Explosion";
-template<class C,class D,const char* N> FactoryProduct<C,D,N>::FactoryProduct():D() {}
-template<class C,class D,const char* N> const Name& FactoryProduct<C,D,N>::className() { return Name::declare<N>(); }
-template<class C,class D,const char* N> const Name& FactoryProduct<C,D,N>::getClassName() const { return className(); }
-template<class C,class D,const char* N> DescribedCreatable<C,D,N>::DescribedCreatable():Reflection::Described<C,N,FactoryProduct<C,D,N> >() {}
-Explosion::Explosion():blastRadius(4.0f),blastPressure(500000.0f),age(0.0f) { setName("Explosion"); }
-}
-
-template void RBX::Name::callDoDeclare<RBX::sExplosion>();

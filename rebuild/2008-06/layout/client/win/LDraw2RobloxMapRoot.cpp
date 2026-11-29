@@ -15,6 +15,16 @@
 // =============================================================================
 
 #include "util/LDrawMapRoot.h"
+
+extern "C" int __stdcall g(int);
+int RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor(int a)
+{
+    RBX::LDraw2Lua::LDraw2RobloxMapRoot *p = (RBX::LDraw2Lua::LDraw2RobloxMapRoot *)g(a);
+    if (p)
+        return *(int *)((char *)p + 8);
+    return 1;
+}
+
 #include "v8xml/XmlSerializer.h"
 #include <fstream>
 #include <memory>

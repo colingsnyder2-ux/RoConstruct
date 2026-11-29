@@ -14,6 +14,37 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "reflection/enumconverter.h"
+#include <map>
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		std::vector<const EnumDescriptor*>& EnumDescriptor::allEnums()
+		{
+			static std::vector<const EnumDescriptor*> enums;
+			return enums;
+		}
+
+		std::map<const Name*, const EnumDescriptor*>& EnumDescriptor::allEnumsByName()
+		{
+			static std::map<const Name*, const EnumDescriptor*> enums;
+			return enums;
+		}
+
+		EnumDescriptor::EnumDescriptor(const char* typeName, const type_info& type)
+			: Type(typeName, type, "token"),
+			  allItems(),
+			  enumCount(0),
+			  enumCountMSB(0)
+		{
+			allEnums().push_back(this);
+			allEnumsByName()[&name] = this;
+		}
+	}
+}
+
 #include "reflection/reflection.h"
 #include "v8tree/Instance.h"
 #include "util/ContentProvider.h"
@@ -153,6 +184,23 @@ namespace RBX
 			writeValue(instance, element);
 
 			return element;
+		}
+	}
+}
+
+#include "reflection/object.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		PropertyDescriptor::PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name, const char* category, Functionality flags)
+			: MemberDescriptor(classDescriptor, name, category),
+			  bIsPublic(flags & UI),
+			  bCanStreamWrite((flags & STREAMING) >> 2),
+			  type(type)
+		{
+			classDescriptor.PropertyContainer::declare(this);
 		}
 	}
 }

@@ -212,3 +212,27 @@ namespace RBX
 	}
 
 }
+
+#undef _RELEASEASSERT
+#define NATIVE_WORLD_LAYOUT
+#include "v8world/IWorldStage.h"
+
+namespace RBX
+{
+	// INFERRED: file-local copy of the openrbx 2007 inline World::removeFromBreakable (World2008.h does not declare it).
+	static inline void removeFromBreakable(std::set<Joint*>& breakableJoints, Joint* j)
+	{
+		if (j->isBreakable())
+			breakableJoints.erase(j);
+	}
+
+	void World::removeJoint(Joint* j)
+	{
+		removeFromBreakable(breakableJoints, j);
+
+		// INFERRED: World2008.h types jointStage as IStage* (2008: a CleanStage); the call is IWorldStage slot 5.
+		static_cast<IWorldStage*>(jointStage)->onEdgeRemoving(j);
+
+		numJoints--;
+	}
+}

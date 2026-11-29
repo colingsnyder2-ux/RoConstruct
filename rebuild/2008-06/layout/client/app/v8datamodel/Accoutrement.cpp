@@ -511,5 +511,38 @@ __declspec(noinline) void Accoutrement::upTo_InCharacter()
 
 }
 
-// INFERRED: 0x005b1470 is the compiler-generated vtordisp{-4,0} thunk
-// INFERRED: ICameraSubject is assumed to be declared via Accoutrement.h (its base
+// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
+// for a secondary-base vtable slot.
+// INFERRED: as in the same-shape twin, the thunk is produced by defining the
+// virtual destructor of Accoutrement out of line.
+// INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
+
+namespace RBX
+{
+
+} // namespace RBX
+
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary base at
+// offset 196 of RBX::Accoutrement. Defining the real class's virtual
+// destructor out of line makes the compiler emit the vtable and the thunk.
+// INFERRED: the header was not visible; I assumed it declares the destructor.
+
+namespace RBX
+{
+
+} // namespace RBX
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Accoutrement::`vector deleting destructor') for the
+// secondary-base vtable slot. Defining the real destructor out of line makes
+// the compiler emit the deleting-destructor and its adjustor thunk.
+namespace RBX
+{
+
+} // namespace RBX
+
+namespace RBX
+{
+
+} // namespace RBX

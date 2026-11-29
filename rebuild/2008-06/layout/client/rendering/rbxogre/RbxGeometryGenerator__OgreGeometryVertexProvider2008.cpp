@@ -1,0 +1,87 @@
+// =============================================================================
+// RbxGeometryGenerator__OgreGeometryVertexProvider2008.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/rendering/rbxogre/RbxGeometryGenerator__OgreGeometryVertexProvider2008.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#undef OGRE_NONCLIENT_BUILD
+#include "OgreRbx/GeometryCreate2008.h"
+#include <OgreRoot.h>
+#include <OgreRenderSystem.h>
+#include <OgreHardwareBufferManager.h>
+#include <vector>
+namespace Ogre
+{
+// Inferred receiver and signature; adapted from existing vertex-data implementation.
+Ogre::VertexData* GeometryBuilder::createVertexData(const float* positions, unsigned int count, const float* normals, const float* colors, const float* texCoords)
+{
+    Ogre::RenderSystem* rs = Ogre::Root::getSingleton().getRenderSystem();
+    Ogre::VertexData* vd = new Ogre::VertexData();
+    vd->vertexCount = count;
+    Ogre::VertexDeclaration* decl = vd->vertexDeclaration;
+    unsigned short source = 0;
+    decl->addElement(source, 0, Ogre::VET_FLOAT3, Ogre::VES_POSITION);
+    unsigned int vsize = Ogre::VertexElement::getTypeSize(Ogre::VET_FLOAT3);
+    Ogre::HardwareVertexBufferSharedPtr vbuf = Ogre::HardwareBufferManager::getSingleton().createVertexBuffer(
+        vsize,
+        vd->vertexCount,
+        Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
+    vbuf->writeData(0, vbuf->getSizeInBytes(), positions, true);
+    Ogre::VertexBufferBinding* bind = vd->vertexBufferBinding;
+    bind->setBinding(source, vbuf);
+    ++source;
+    if (colors) {
+        std::vector<Ogre::uint32> colourData;
+        colourData.resize(count);
+        for (unsigned int i = 0; i < count; ++i) {
+            float ca = colors[i * 4];
+            float cb = colors[i * 4];
+            float cg = colors[i * 4];
+            float cr = colors[i * 4];
+            Ogre::ColourValue c(cr, cg, cb, ca);
+            rs->convertColourValue(c, &colourData[i]);
+        }
+        decl->addElement(source, 0, Ogre::VET_COLOUR, Ogre::VES_DIFFUSE);
+        unsigned int csize = Ogre::VertexElement::getTypeSize(Ogre::VET_COLOUR);
+        vbuf = Ogre::HardwareBufferManager::getSingleton().createVertexBuffer(
+            csize,
+            vd->vertexCount,
+            Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
+        vbuf->writeData(0, vbuf->getSizeInBytes(), &colourData[0], true);
+        bind->setBinding(source, vbuf);
+        ++source;
+    }
+    if (normals) {
+        decl->addElement(source, 0, Ogre::VET_FLOAT3, Ogre::VES_NORMAL);
+        unsigned int size = Ogre::VertexElement::getTypeSize(Ogre::VET_FLOAT3);
+        vbuf = Ogre::HardwareBufferManager::getSingleton().createVertexBuffer(
+            size,
+            vd->vertexCount,
+            Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
+        vbuf->writeData(0, vbuf->getSizeInBytes(), normals, true);
+        bind->setBinding(source, vbuf);
+        ++source;
+    }
+    if (texCoords) {
+        decl->addElement(source, 0, Ogre::VET_FLOAT2, Ogre::VES_TEXTURE_COORDINATES);
+        unsigned int size = Ogre::VertexElement::getTypeSize(Ogre::VET_FLOAT2);
+        vbuf = Ogre::HardwareBufferManager::getSingleton().createVertexBuffer(
+            size,
+            vd->vertexCount,
+            Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
+        vbuf->writeData(0, vbuf->getSizeInBytes(), texCoords, true);
+        bind->setBinding(source, vbuf);
+    }
+    return vd;
+}
+}
