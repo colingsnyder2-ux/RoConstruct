@@ -558,19 +558,19 @@
     ]
    },
    {
-    "line": 323,
+    "line": 324,
     "text": [
      "// 0066d4f0"
     ]
    },
    {
-    "line": 335,
+    "line": 336,
     "text": [
      "// 0066e1a0 (G3D::Array<NormalId>::append 0066d3c0 / resize 0066cfd0 instantiated here)"
     ]
    },
    {
-    "line": 354,
+    "line": 355,
     "text": [
      "// 0066e3d0. Not exact (batch 24): 639 B against 642. The only difference is the inline colliding(): the target reads",
      "// the ContactManager at World +0x84 (`mov eax, [eax + 0x84]`, disp32), the engine-world v8world/World.h declares",
@@ -579,13 +579,13 @@
     ]
    },
    {
-    "line": 392,
+    "line": 393,
     "text": [
      "// 0066d710"
     ]
    },
    {
-    "line": 414,
+    "line": 415,
     "text": [
      "// 0066dd90 (not exact: same size, x87 scheduling of the snap normal differs; see the recorder)"
     ]
@@ -1706,7 +1706,7 @@
     ]
    },
    {
-    "line": 148,
+    "line": 147,
     "text": [
      "// 00641800 (1085 bytes; vtable 0083d39c, ICameraSubject slot 5). No donor body. Close to the subject (< 2.75, the",
      "// constant 0084a5f8 that onHeartBeat also uses) the goal follows the focus; otherwise the focus offset is smoothed",
@@ -14204,7 +14204,7 @@
     ]
    },
    {
-    "line": 116,
+    "line": 115,
     "text": [
      "// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in",
      "// batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:",
@@ -14213,14 +14213,14 @@
     ]
    },
    {
-    "line": 121,
+    "line": 120,
     "text": [
      "// File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120",
      "// (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp)."
     ]
    },
    {
-    "line": 126,
+    "line": 125,
     "text": [
      "// INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool",
      "// that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample",
@@ -14228,7 +14228,7 @@
     ]
    },
    {
-    "line": 134,
+    "line": 133,
     "text": [
      "// Original 00456c30 (559 B, registry name updateStats): under the DataModel lock repopulates and redraws the report;",
      "// when the (disabled) benchmark log is on, the first call records the start time and every later call past",
@@ -14238,7 +14238,7 @@
     ]
    },
    {
-    "line": 162,
+    "line": 161,
     "text": [
      "// Original 00456820 (1038 B, registry placeholder; INFERRED name logRecords): writes \"<indent><name> = <value>\\n\" for",
      "// every record whose value caption is not empty, skipping the \"Render\" and \"Sound\" subtrees, and recurses into child",
@@ -14247,7 +14247,7 @@
     ]
    },
    {
-    "line": 190,
+    "line": 189,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
@@ -17949,7 +17949,7 @@
     ]
    },
    {
-    "line": 100,
+    "line": 98,
     "text": [
      "// INFERRED: the 2007 openrbx FlagStand.h defines RegisterFlagStand / UnregisterFlagStand inline in the class",
      "// (flagStands.push_back / remove); the 2008 binary has no out-of-line copy (onServiceProvider 0062cf40 inlines the",
@@ -17958,7 +17958,7 @@
     ]
    },
    {
-    "line": 114,
+    "line": 112,
     "text": [
      "// 0062cde0 (thiscall, ret 8; bound into standTouched by onServiceProvider 0062cf40): Humanoid::modelIsCharacter",
      "// 005d9a20 on the parent (+0x104), findFirstChildOfType<Flag> 0062bf20, Players::getPlayerFromCharacter 0049acd0,",
@@ -17968,7 +17968,7 @@
     ]
    },
    {
-    "line": 146,
+    "line": 144,
     "text": [
      "// 0062cf40 (vtable 0084657c slot 12, ret 8): no base-class call in the 2008 body. create<FlagStandService>",
      "// 00619360 on the provider, RegisterFlagStand (inline push_back), PartInstance::event_Touched (00976164)",
@@ -17979,7 +17979,7 @@
     ]
    },
    {
-    "line": 172,
+    "line": 170,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
@@ -19461,16 +19461,6 @@
  },
  "rebuild/2008-06/layout/client/app/util/Http__HttpTrustCheck.cpp": {
   "source": "rebuild/2008-06/native-classes/HttpTrustCheck.cpp",
-  "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/util/Http__HttpWinHttp.cpp": {
-  "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
-  "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/util/Http__HttpWinInet.cpp": {
-  "source": "rebuild/2008-06/native-classes/HttpWinInet.cpp",
   "build": {},
   "notes": []
  },
@@ -28270,7 +28260,7 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/replicator__ReplicatorReadMarker_004b8490.cpp": {
+ "rebuild/2008-06/layout/client/network/Replicator__ReplicatorReadMarker_004b8490.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorReadMarker_004b8490.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
@@ -29460,7 +29450,7 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/datamodel__ServiceProviderAskAddChild.cpp": {
+ "rebuild/2008-06/layout/client/app/v8datamodel/DataModel__ServiceProviderAskAddChild.cpp": {
   "source": "rebuild/2008-06/native-classes/ServiceProviderAskAddChild.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -36436,6 +36426,44 @@
    }
   ]
  },
+ "rebuild/2008-06/layout/client/app/v8datamodel/FlagStand.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
+   "rebuild/2008-06/native-classes/FlagStandService.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/part-embedded"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::FlagStandService::FindClosestEmptyStandForFlag 0062c2e0 (inactive), a row of the original",
+     "// FlagStand/FlagStandService unit (0062b8f0..0062cf40). FlagStand.cpp / FlagStandService.cpp belong to other",
+     "// contributors, so this row lives in its own unit (flags from native-classes/FlagStand.cpp).",
+     "// Identity: Flag::onServiceProvider 006194a0 calls 0062c2e0 on the FlagStandService after FindStandWithFlag 0062bfc0",
+     "// (see native-classes/FlagClone.cpp) and AffixFlag 0062bdc0s its result; it sits between FindStandWithFlag 0062bfc0",
+     "// and the FlagStand constructor 0062c9c0. Shape after the donor tools/openrbx v8datamodel/FlagStand.cpp",
+     "// FindClosestEmptyStandForFlag (list walk into a vector, rand() % size)."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// 0062c2e0: flagStands +0x144 (list head), checked list iterators (_invalid_parameter_noinfo); per stand the",
+     "// inline FlagStand teamColor +0x3fc against Flag::getTeamColor 00618380 and FlagStand::GetFlag 0062b900, then",
+     "// vector<FlagStand*>::push_back 004213a0; rand() % size picks the result."
+    ]
+   },
+   {
+    "line": 28,
+    "text": [
+     "// The original unit inlines FlagStand::getTeamColor 0062b8f0 (a by-value copy of +0x3fc read before the",
+     "// Flag::getTeamColor call); this unit copies the field the same way."
+    ]
+   }
+  ]
+ },
  "rebuild/2008-06/layout/client/app/gui/ArrowPanel.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/GuiWidgets2008Arrow.cpp",
@@ -36935,163 +36963,6 @@
     "line": 367,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Humanoid2008.cpp",
-   "rebuild/2008-06/native-classes/HumanoidStateTransition.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Humanoid (inactive): one original unit (005d74a0..005dccxx; initializers 007f62d0..007f6950,",
-     "// atexit 007ff300..007ff660). Evidence in native-headers/humanoid/Humanoid2008.h; verified by",
-     "// tests/record_native_humanoid2008.py. Bodies after the donor tools/rbxgs Humanoid.cpp where the 2008 bytes agree."
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// Dynamic initializers 007f62d0..007f6950, in this order (descriptor statics 0097a2..0097a6). The PartInstance",
-     "// reference properties Torso / LeftLeg / RightLeg / WalkToPart (007f62d0..007f63f0) are defined in",
-     "// Humanoid2008Parts.cpp with the bodies that need a complete PartInstance."
-    ]
-   },
-   {
-    "line": 69,
-    "text": [
-     "// TakeDamage 007f67b0 and MoveTo 007f67f0 push security 0 (NeedTrustedCaller)."
-    ]
-   },
-   {
-    "line": 109,
-    "text": [
-     "// 005d76d0 (127 bytes): std::string(\"Torso\") from 00832a1c, getParent (+0x104)->findFirstChildByName 00557950, then",
-     "// __RTDynamicCast(Instance 0092907c -> PartInstance 0092dd50). No parent test and no cache (getTorso 005d8b10 caches)."
-    ]
-   },
-   {
-    "line": 116,
-    "text": [
-     "// 005d9a20 (45 bytes): dynamic_cast<const ModelInstance*> then a tail jump to ModelInstance::findModifierOfType<Humanoid>",
-     "// 005d8690 (member template in the native v8datamodel/ModelInstance.h since batch 16)."
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// 005d9bb0 (54 bytes): Network::Players::findLocalCharacter 0049aca0, then modelIsCharacter inlined."
-    ]
-   },
-   {
-    "line": 135,
-    "text": [
-     "// 005db560 (145 bytes, Instance slot 4). Order read from the target: Instance::onAncestorChanged 0055acc0 first,",
-     "// Workspace::getWorldIfInWorkspace 005a3390, then the world swap. World::getKernel 005e9150 (defined in",
-     "// AppUnit5E8_2008World.cpp as `Kernel& World::getKernel()`; this unit sees it through the donor v8world/World.h that",
-     "// PartInstance.h includes) and the donor Kernel::removeConnector2ndPass 005fad80 / insertConnector2ndPass 005fad50 with",
-     "// the Connector subobject (+0x130). The new state is HumanoidState::createDefault 00643280 stored through",
-     "// auto_ptr::reset (old state deleted through slot 6 when different), then onLocalHumanoidEnteringWorkspace 005db4c0."
-    ]
-   },
-   {
-    "line": 159,
-    "text": [
-     "// 005db4c0 (151 bytes): donor onLocalHumanoidEnteringWorkspace without the render-importance calls. The target does",
-     "// not test the Workspace pointer; each Camera access is ICameraOwner::getCamera (Workspace +0x288, slot 1)."
-    ]
-   },
-   {
-    "line": 171,
-    "text": [
-     "// 005db680 renderMultiplayer is recovered byte-exact in HumanoidRecovery_005db680.cpp (same unit family);",
-     "// it lives there so the two recovered bodies of this class have one definition each."
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 005db960 (115 bytes, IRenderable slot; `this` is the IRenderable subobject +0x13c): donor body. findLocalCharacter",
-     "// 0049aca0, modelIsCharacter inlined (findModifierOfType<Humanoid> 005d8690), Workspace::findWorkspace 005a3380,",
-     "// getGCamera through ICameraOwner (Workspace +0x288, slot 2), renderMultiplayer 005db680."
-    ]
-   },
-   {
-    "line": 192,
-    "text": [
-     "// 005d7a30 ?getRightArmGrip@Humanoid@RBX@@QBE?AVCoordinateFrame@G3D@@XZ (90 bytes; caller Tool weld \"RightGrip\").",
-     "// Declared in humanoid/Humanoid2008.h. Donor tools/rbxgs",
-     "// Humanoid.cpp body: CoordinateFrame() 004782d0, lookAt 00518b90 with target (0,-1,0) and up (0,0,-1) (-1.0f",
-     "// 0081c3b8), translation (0,-1,0) stored at +0x24..+0x2c. A trial (2026-11-14) compiled this body against the",
-     "// donor humanoid/Humanoid.h declaration (HumanoidStateFloor.cpp flags) and it was byte-identical to 005d7a30",
-     "// (90/90 bytes, relocations masked; prove.py inactive_exact). The body reads no Humanoid field."
-    ]
-   },
-   {
-    "line": 207,
-    "text": [
-     "// 005d7a90 (placeholder func_005d7a90; caller Tool::computeDesiredState 005fd460, ToolEvents.cpp): openrbx",
-     "// humanoid/Humanoid.cpp findRightArm. getParent (+0x104) tested first, the std::string(\"Right Arm\") 0083c4dc built",
-     "// only on that branch (flag byte, conditional ~basic_string), findFirstChildByName 00557950, no cast code.",
-     "// Declared in native-headers/humanoid/Humanoid2008.h since batch 46 (measured byte-identical in batch 44)."
-    ]
-   },
-   {
-    "line": 227,
-    "text": [
-     "// 005d9a50 (337 bytes): donor tools/rbxgs Humanoid.cpp body. walkMode +0x1b8 (3 DIRECTION_MOVE -> walkDirection",
-     "// +0x1d0; 2 CLICK_TO_MOVE -> getTorso 005d8b10, hasWalkToPoint 005d79b0, getCoordinateFrame 00598cb0,",
-     "// Vector3::zero 004782a0, Vector3::direction 004fab70)."
-    ]
-   },
-   {
-    "line": 245,
-    "text": [
-     "// Target: the distance test adds 3.0f (0081e380) to the y difference and the flattened delta",
-     "// (y = 0) is stored before the 2.0f (0081c434) comparison; the delta lives in worldPosition's slot.",
-     "// Rejected: donor body (delta.y = 0 before magnitude; separate delta, 308 bytes); separate",
-     "// G3D::Vector3 delta = worldPosition - torsoPosition with y += 3 (335 bytes, extra 12-byte local);",
-     "// in-place `worldPosition -= translation; worldPosition.y += 3.0f` (339 bytes, stores x'/y'/z' as",
-     "// computed). Batch 25: (1) `-=` with `(worldPosition + G3D::Vector3(0, 3, 0)).magnitude()` -> 337",
-     "// bytes, y' no longer stored but x'/z' stored before the subtractions finish; (2) this form",
-     "// (assignment from operator- plus the temporary magnitude) -> 337 bytes, first divergence insn 63",
-     "// (0x5d9b2f): z' is stored before `fadd 3.0f` and the flattened y = 0 store is scheduled before the",
-     "// squares (target: z' stored after the fadd, y = 0 after the sum, sum order z'^2 + x'^2 + Y^2);",
-     "// (3) assignment from operator- with `worldPosition.y += 3.0f; magnitude()` -> 339 bytes (y = 0",
-     "// placed as the target, but sum order Y^2 last via fld st(2)). PARKED after three hypotheses.",
-     "// Batch 36 rejected: `(Vector3(0, 3, 0) + worldPosition).magnitude()` and a named `raised` temporary with",
-     "// y = 0 before the test (both identical, insn 63); y = 0 moved into the else branch (341 bytes)."
-    ]
-   },
-   {
-    "line": 355,
-    "text": [
-     "// setWalkRotationalVelocity 005dc090: inline body in humanoid/Humanoid2008.h (emitted here through the descriptor)."
-    ]
-   },
-   {
-    "line": 407,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 412,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 422,
-    "text": [
-     "// 00644670 (thiscall, ret 4): the 17 transition event ids. Case bodies are laid out in source order, not id order."
     ]
    }
   ]
@@ -38145,44 +38016,6 @@
     "line": 331,
     "text": [
      "// 00649af0"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Http.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit5F8WinInet.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native WinINet transport of util/Http.cpp (inactive); declarations in native-headers/AppUnit5F8/HttpTransport.h.",
-     "// Verified by tests/record_native_app_unit5f8.py."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and",
-     "// .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and",
-     "// throws through a named message string; the WinHttp source reuses the WinINet message text (string bytes in the image)."
-    ]
-   },
-   {
-    "line": 71,
-    "text": [
-     "// Handle owner (analog name): its destructor is the out-of-line row 005f9440 (InternetCloseHandle) that the transport's unwind",
-     "// paths call."
-    ]
-   },
-   {
-    "line": 92,
-    "text": [
-     "// 005f9c30"
     ]
    }
   ]
@@ -39690,44 +39523,6 @@
     "line": 140,
     "text": [
      "// 006195b0: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/FlagStand.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
-   "rebuild/2008-06/native-classes/FlagStandService.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::FlagStandService::FindClosestEmptyStandForFlag 0062c2e0 (inactive), a row of the original",
-     "// FlagStand/FlagStandService unit (0062b8f0..0062cf40). FlagStand.cpp / FlagStandService.cpp belong to other",
-     "// contributors, so this row lives in its own unit (flags from native-classes/FlagStand.cpp).",
-     "// Identity: Flag::onServiceProvider 006194a0 calls 0062c2e0 on the FlagStandService after FindStandWithFlag 0062bfc0",
-     "// (see native-classes/FlagClone.cpp) and AffixFlag 0062bdc0s its result; it sits between FindStandWithFlag 0062bfc0",
-     "// and the FlagStand constructor 0062c9c0. Shape after the donor tools/openrbx v8datamodel/FlagStand.cpp",
-     "// FindClosestEmptyStandForFlag (list walk into a vector, rand() % size)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0062c2e0: flagStands +0x144 (list head), checked list iterators (_invalid_parameter_noinfo); per stand the",
-     "// inline FlagStand teamColor +0x3fc against Flag::getTeamColor 00618380 and FlagStand::GetFlag 0062b900, then",
-     "// vector<FlagStand*>::push_back 004213a0; rand() % size picks the result."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// The original unit inlines FlagStand::getTeamColor 0062b8f0 (a by-value copy of +0x3fc read before the",
-     "// Flag::getTeamColor call); this unit copies the field the same way."
     ]
    }
   ]
@@ -44012,121 +43807,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit570_2008ServiceProvider.cpp",
-   "rebuild/2008-06/native-classes/ServiceLookup.cpp"
-  ],
-  "build": {
-   "flags": ""
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Inactive 2008-06 native recovery: ServiceProvider::create(Instance*, const Name&) 005726f0 of the v8tree/Service.cpp",
-     "// unit 005726a0..00573060, against the committed native v8tree/Service.h and v8tree/Instance.h (read-only).",
-     "// Evidence (005726f0, 216 B): walks context -> parent (+0x104) until __RTDynamicCast(context, 0, Instance, ServiceProvider)",
-     "// is non-null, then calls createChild through the Instance vtable (slot 0x34) and Instance::setParent 0055a8f0 when the",
-     "// returned child is non-null; returns child.get(). See tests/record_native_app_unit570_2008.py."
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// Batch 32 measurement against a scratch v8tree/Service.h that declares the five protected overrides below and",
-     "// gives ServiceAdded / ServiceRemoving an `X(Instance* service) : service(shared_from(service)) {}` constructor:",
-     "// onChildRemoving 00572b40, onChildAdded 00572ca0, onDescendentAdded 005726a0, onDescendentRemoving 005726c0 and",
-     "// clearServices 00572db0 IDENTICAL (relocs masked). createChild 00572e40 stays a near miss (224 B vs 191 B: the",
-     "// target shares one release of `instance` between both returns; the ternary `instance ? instance : create(...)`",
-     "// was worse, 263 B).",
-     "// Needs the ServiceProvider overrides declared in v8tree/Service.h (proposal; the recorder builds these only against a",
-     "// generated copy of that header under out/app-unit570-2008/pending/ and records them exact=false)."
-    ]
-   },
-   {
-    "line": 62,
-    "text": [
-     "// Batch 11 (mb04): the remaining Service.cpp vtable bodies. All four are slots of ??_7ServiceProvider@RBX@@6B@",
-     "// 0082f1bc (askAddChild slot 2, onChildAdded slot 7, onChildRemoving slot 8) and need the overrides, plus an",
-     "// Instance* constructor for ServiceAdded/ServiceRemoving (in-place shared_from into the raise argument slot, the",
-     "// Network::CharacterRemoving pattern), declared in v8tree/Service.h (proposal). Built only in the pending header copy."
-    ]
-   },
-   {
-    "line": 68,
-    "text": [
-     "// __RTDynamicCast(child, 0, Instance 0092907c, Service 00929844); getNullName 00554270 compared with the",
-     "// DescribedBase (+0x10) getClassName slot 1; serviceMap operator[] (folded 00592610) + shared_ptr assign",
-     "// 004025b0; raise of the ServiceAdded notifier at +0x150 (folded 0048ba70). No Instance::onChildAdded call."
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// serviceMap.find (folded 00591bd0) against end(); raise of the ServiceRemoving notifier at +0x170 (folded",
-     "// 005728f0). The binary neither erases the map entry nor calls Instance::onChildRemoving.",
-     "// Trial 2: named iterator, end() read after find (trial 1 compared find() with end() directly: end() was",
-     "// loaded before the find call and the returned iterator was used through its address, 129 B)."
-    ]
-   },
-   {
-    "line": 93,
-    "text": [
-     "// 00572bc0 (registry placeholder func_00572bc0, 223 B, ret 4): ServiceProvider::onAddListener, slot 1 of the",
-     "// Notifier<ServiceProvider, ServiceAdded> subobject vtables at +0x150 (ServiceProvider 0082f130, GlobalSettings,",
-     "// DataModel and their DescribedNonCreatable/NonFactoryProduct vtables; util/Events.h declares the virtual). Children",
-     "// at [this-0x48] (Instance +0x108); __RTDynamicCast(child, 0, Instance 0092907c, Service 00929844); the event built",
-     "// in place by shared_from 00618a40 and raise(event, listener) 0048b030. Body: the 2007 openrbx",
-     "// v8tree/Service.cpp ServiceProvider::onAddListener. Needs the override and ServiceAdded(Instance*) declared in",
-     "// v8tree/Service.h (proposal)."
-    ]
-   },
-   {
-    "line": 116,
-    "text": [
-     "// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80",
-     "// and head reset at +0x1a8 (same body as openrbx-selective/v8tree/ServiceSelected.cpp)."
-    ]
-   },
-   {
-    "line": 125,
-    "text": [
-     "// 00575240 (36 B) ServiceProvider::askAddChild, vtable slot 2. It lies in the DataModel.cpp COMDAT run",
-     "// (00574f10..0057c1af), not in Service.cpp 005726a0..00573060, so it is an in-class inline body of v8tree/Service.h",
-     "// emitted out of line; proposal for that header:",
-     "//     virtual bool askAddChild(const Instance* instance) const { return dynamic_cast<const Service*>(instance) != NULL; }",
-     "// (__RTDynamicCast(instance, 0, Instance, Service); neg/sbb/neg)."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// Batch 32 measurement (scratch copy of v8tree/Service.h with the proposal below plus the NATIVE_APPUNIT570_PENDING",
-     "// declarations, compiled with this unit's default flags): 005729c0 IDENTICAL (relocs masked, 197 B).",
-     "// 005729c0 (197 B, ret 0x20): ?findServiceByClassNameString@ServiceProvider@RBX@@AAE?AV?$shared_ptr@VInstance@RBX@@@",
-     "// boost@@V?$basic_string@...@@Z (registry; private, by-value std::string). Name::lookup(const std::string&) 00554180",
-     "// compared by address with getNullName 00554270; on a miss G3D::format 00509b10 of \"'%s' is not a valid Service name\"",
-     "// (0082f7e8) into std::runtime_error 00409d50, thrown (_CxxThrowException, 008d1bc8); else create(this, name) 005726f0",
-     "// and shared_from 00618a40 (folded) into the return slot; the argument string is destroyed (MSVCP90 import).",
-     "// Blocked: v8tree/Service.h (core) does not declare it. Proposal for that header, in the private section:",
-     "//     boost::shared_ptr<Instance> findServiceByClassNameString(std::string className);"
-    ]
-   },
-   {
-    "line": 146,
-    "text": [
-     "// Batch 32: getNullName on the left gives the target `cmp eax, esi` (the reverse order compared esi, eax)."
-    ]
-   },
-   {
-    "line": 168,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/Verb.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/VerbContainerLookup.cpp",
@@ -47294,6 +46974,444 @@
   },
   "notes": []
  },
+ "rebuild/2008-06/layout/client/network/Replicator.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
+   "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorRecovery_004aafc0.cpp",
+   "rebuild/2008-06/native-classes/PeerLifetime.cpp",
+   "rebuild/2008-06/native-classes/PeerConstructor.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 2,
+    "text": [
+     "// 2008-06 native RBX::Network::Replicator::ReplicatorStatsItem rows that do not depend on the (partial) Replicator",
+     "// layout (inactive); evidence in native-headers/Network/Replicator2008.h. Verified by",
+     "// tests/record_native_network_replicator2008.py. Original bodies: Creatable<Instance>::create<ReplicatorStatsItem,",
+     "// shared_ptr<Replicator>, RakNetStatistics*> 004b7e50 (Replicator::createStatsItems 004b82d0 calls it) and",
+     "// shared_ptr<ReplicatorStatsItem>(ReplicatorStatsItem*, Creatable<Instance>::Deleter) 004acf50. The constructor",
+     "// 004b62c0 and update 004b6530 read Replicator members past +0x2b90 and stay open; the implicit destructor 004b6690,",
+     "// deleting destructor 004b6710 and its thunks are only emitted with the constructor's vtable.",
+     "// Replicator members here: getDefault 004b4bb0, getSharedDictionary 004b6730, writeProperties 004b7f20 (parked);",
+     "// serializeValue 004b6890."
+    ]
+   },
+   {
+    "line": 35,
+    "text": [
+     "// 004b4bb0 (donor Replicator::getDefault; Impersonator(Replicator) 0042bc10, map find 00591bd0 and operator[]",
+     "// 00592610 (both identical-code folded with other pointer-keyed maps), AbstractFactoryProduct<Instance>::create",
+     "// 00420190, \"Replication: Can't create default object of type %s\" 00824de4 at MESSAGE_ERROR)."
+    ]
+   },
+   {
+    "line": 62,
+    "text": [
+     "// 004b6730 (donor Replicator::getSharedDictionary; strings +0x2b90 find 00591bd0 / operator[] 00592610 (identical-",
+     "// code folded), new(0x2a24) SharedStringDictionary 004b3d10, shared_count(SharedStringDictionary*) 004b5d20)."
+    ]
+   },
+   {
+    "line": 81,
+    "text": [
+     "// 004b6890 (donor Replicator::serializeValue). StringSender::serializeString 004a83e0 and IdSerializer::serializeRef",
+     "// 004a8b90 are in AppUnit49C_2008IdSerializerTemplates.cpp. Branch order and callees read from the target:",
+     "// singleton<std::string> 0056cdf0 -> getSharedDictionary 004b6730 + serializeString; <bool> 0056cc30 ->",
+     "// getValue<bool> 004ad000 + operator<<(bool) 004a5b10; <int> 0056cbc0 -> 004ad060 + 004a61a0; <float> 0056cca0",
+     "// -> 004ad0c0 + 004a6400; <double> 0056cd10 -> serialize<double> 004ae7b0; <BrickColor> 0056d120 -> 004a7570;",
+     "// <Color3> 0056cf40 -> 004ada80; <Vector3> 0056ce60 -> PartInstance::prop_Size 00976148 ? writeBrickVector",
+     "// 004a6700 (getValue<Vector3> 004accd0) : serialize<Vector3> 004acd30; <CoordinateFrame> 00599a00 -> 004adaa0;",
+     "// dynamic_cast EnumPropertyDescriptor (0092fea4) -> serializeEnum 004a5a30; RefPropertyDescriptor (0092fe70) ->",
+     "// serializeRef; <ContentId> 0056cd80 -> 004a6d00 (serialize<std::string>: the ContentId instance is identical-code",
+     "// folded or the 2008 source streams the content string). The bool argument is never read in 2008."
+    ]
+   },
+   {
+    "line": 124,
+    "text": [
+     "// 004b7f20 (name INFERRED, see Replicator2008.h; getDefault 004b4bb0, serializeValue 004b6890,",
+     "// operator<<(bool) 004a5b10, NetworkSettings::singleton 0049e890 +0x131 / +0x132, StandardOut::print 005693a0).",
+     "// PARKED, not exact (848 of 938 bytes): same control flow and calls, but the target inlines the StandardOut",
+     "// shared_ptr release after the \"1 bit\" and \"%d bits\" prints (lock xadd, ebx = -1) and calls ~shared_ptr",
+     "// 00600660 only after the \"(default)\" print; this compile calls 00600660 after all three prints.",
+     "// Building the ConstProperty first and reading the descriptor through it gives the target's stack slots",
+     "// (described instance at esp+0x14, end at the argument slot); first divergence is now insn 28 (004b7f75).",
+     "// Rejected: ConstProperty from *iter (does not compile: Describing is Property), RBXASSERT(isMemberOf)",
+     "// active (target has no 00570c40 call), \"%d bits\" branch written before the \"(default)\" branch (same object,",
+     "// also with this form), a descriptor reference taken from property.getDescriptor() (first divergence insn 20)."
+    ]
+   },
+   {
+    "line": 169,
+    "text": [
+     "// 004b6530 (donor Replicator::ReplicatorStatsItem::update without the 2007 bps row): peer slots GetLowestPing",
+     "// 0x94, GetAveragePing 0x8c, GetLastPing 0x90 (twice), formatValue(double, const char*, ...) 005c8f20 with",
+     "// \"%d avg:%d best:%d\" 00825008, formatValue<unsigned int> 005c9140 on waitItems.size() (+0x2b70),",
+     "// \"%.1g%%\" 00825000, formatMem 005c8ea0."
+    ]
+   },
+   {
+    "line": 187,
+    "text": [
+     "// INFERRED: double holder (the donor has float ratio): the target divides with float conversions (fadd dword",
+     "// 2^32) but never rounds the quotient to a float before both uses."
+    ]
+   },
+   {
+    "line": 196,
+    "text": [
+     "// 004b62c0 (donor Replicator::ReplicatorStatsItem constructor, 2008 profiler tree read from the target): Item()",
+     "// 0045ebe0, createChildItem 005c9c70 (\"Ping\" 00824f34, \"Packet Loss\" 00824f14, \"Instance size (In)\" 00824f00,",
+     "// \"Waiting Refs\" 00824ef0), createBoundChildItem(const Profiler&) 005ca240 on the Replicator profilers",
+     "// +0x2d1c..+0x2d48 (read through the argument), createBoundChildItem<bool> 004b60c0 (\"Bandwidth Exceeded\"",
+     "// 00824f20, statistics->bandwidthExceeded +0xc4). Emitting it also emits the implicit destructor 004b6690 and",
+     "// the deleting destructor 004b6710 with the vtable 00824fbc."
+    ]
+   },
+   {
+    "line": 209,
+    "text": [
+     "// A named item: the target calls 005ca240 before pushing the arguments of 004b60c0."
+    ]
+   },
+   {
+    "line": 238,
+    "text": [
+     "// REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER (header proposals, batch 47 nr01): needs",
+     "//   Network/Replicator2008.h  (Replicator, private, after readInstanceDelete):",
+     "//       void createStatsItems(Stats::StatsService* stats);                     // 004b82d0",
+     "//       void readMarker(RakNet::BitStream& inBitstream);                       // 004b8490",
+     "//   Network/ReplicatorMarker.h (Marker, public; #include \"reflection/signal.h\"):",
+     "//       static Reflection::SignalDesc<Marker, void(void)> event_Returned;     // 00971690",
+     "//   v8tree/Instance.h (public, after setParent): the donor inline",
+     "//       void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // out of line 004ab530",
+     "// Measured with those three lines in scratch header copies: 004b82d0, 004b8490 and 004ab530 byte-identical",
+     "// (relocations masked). The native RakPeerInterface.h (/I{headers} first on the flags line) supplies the 2008",
+     "// SetPerConnectionOutgoingBandwidthLimit slot, which puts GetStatistics at +0x10c as in 004b8384."
+    ]
+   },
+   {
+    "line": 256,
+    "text": [
+     "// 004b82d0 (donor Replicator::createStatsItems): Instance::setParent(NULL) 0055a8f0, shared_ptr reset 00456e80,",
+     "// findFirstChildByName 00557950 (\"Network\" 00824384), shared_from_polymorphic_downcast 004c7530 (from the",
+     "// enable_shared_from_this base +0xe4), shared_from 00618a40, peer->GetStatistics (slot +0x10c),",
+     "// Creatable<Instance>::create<ReplicatorStatsItem> 004b7e50, setName (slot 1) with the name +0x110,",
+     "// Instance::setParent2 004ab530."
+    ]
+   },
+   {
+    "line": 282,
+    "text": [
+     "// 004b8490 (donor Replicator::readMarker; caller 004b8970): operator>>(BitStream&, long&) 004a61d0,",
+     "// NetworkSettings::singleton 0049e890 printInstances +0x131, \"Received marker %d from %s\" 008251c8,",
+     "// SystemAddress::ToString 004a98b0, SignalDescriptor::findSignalInstance 0056b620 on Marker::event_Returned",
+     "// 00971690, signal0::operator() 004b5950, deque pop_front 004ae2f0."
+    ]
+   },
+   {
+    "line": 303,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 308,
+    "text": [
+     "// 2008-06 native RBX::Network::Replicator item/sender rows (inactive): Replicator::ItemSender::~ItemSender 004aba60,",
+     "// Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write",
+     "// 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map",
+     "// members (implicit ReplicationData destructor 004ab8c0). Shapes after the donor",
+     "// tools/rbxgs Client/Network/Replicator.cpp; declarations in native-headers/Network/Replicator2008.h."
+    ]
+   },
+   {
+    "line": 324,
+    "text": [
+     "// Same inline shape as the ConstIterator definition in NetworkReplicator2008StatsItem.cpp (reflection/member.h",
+     "// only declares it); readProperties 004b6f00 inlines the checked vector-iterator increment."
+    ]
+   },
+   {
+    "line": 336,
+    "text": [
+     "// 004aba60: a partly filled packet is terminated with ItemTypeEnd and sent (peer slot 0x34 Send, MEDIUM_PRIORITY,",
+     "// RELIABLE_ORDERED, channel 0, remotePlayerId, no broadcast), then the stream is reset."
+    ]
+   },
+   {
+    "line": 349,
+    "text": [
+     "// 004ab5d0 (donor Replicator::Item::writeItemType): Delete/New/ChangeProperty are 2-bit codes, every other type is",
+     "// the 2-bit escape 0 followed by the full 32-bit value."
+    ]
+   },
+   {
+    "line": 365,
+    "text": [
+     "// 004ae9a0"
+    ]
+   },
+   {
+    "line": 379,
+    "text": [
+     "// 004ab960 (virtual slot 20): exact with the donor if/else inline isDescendentOf shape (helper above), which lays",
+     "// the `mov al,1; ret 4` block first. Rejected: raw member comparison with `if (...) return true` (59 B, block",
+     "// order swapped), locals, single `return a || b` (63 B), direct `return instance == findLocalCharacter` (63 B).",
+     "// INFERRED: the donor v8tree/Instance.h inline isDescendentOf body (if/else form); the native Instance.h declares",
+     "// it out of line only (00422ae0), so the inlined first level is spelled here."
+    ]
+   },
+   {
+    "line": 398,
+    "text": [
+     "// The target inlines the first level of Instance::isDescendentOf (004ab960 compares the +0x104 parent with",
+     "// players, then calls 00422ae0 on the parent)."
+    ]
+   },
+   {
+    "line": 409,
+    "text": [
+     "// 004b6d10 (donor Replicator::ChangePropertyItem::write; statement order after the server-verified mined analog",
+     "// src/2008-06/004b6d10.cpp). The 2008 replication-scope test is a lookup of the instance in the +0x2c38 map",
+     "// (find 004adfd0) instead of the donor isInReplicationScope; writeItemType 004ab5d0, serializeId 004a8ae0,",
+     "// propNames.send 004aeba0, NetworkSettings printProperties (+0x132), registerGuid 0049bba0,",
+     "// Guid::readableString 004aadd0, \"Replication: %s:%s.%s >> %s\" 0082501c, serializeValue 004b6890.",
+     "// NEAR MISS (nw04 b23, parked after 3 hypotheses): 491 B vs 490 B. The target loads the instance pointer once into",
+     "// edi before registerGuid and keeps it (lea ebp,[edi+0x10] for getClassName, lea ecx,[edi+8] for the guid); this",
+     "// compile reloads [esi+0xc] after the call. Rejected: (1) separate registerGuid statement on instance.get()",
+     "// (515 B, plus an RBXASSERT compare fixed by the #undef above); (2) a local Instance* for registerGuid /",
+     "// getClassName / getGuid (482 B, lea ebp computed after the call); (3) this comma form inside the argument list.",
+     "// Likely needs the 2008 GuidItem::getGuid() that registers itself (util/GuidItem.h proposal)."
+    ]
+   },
+   {
+    "line": 435,
+    "text": [
+     "// INFERRED: the target registers the guid (0049bba0) inside the argument list, right before",
+     "// Guid::readableString reads it inline (the 2008 getGuid() registers first; util/GuidItem.h proposal)."
+    ]
+   },
+   {
+    "line": 448,
+    "text": [
+     "// 004afc70 (donor Replicator::NewInstanceItem constructor; identity: stores vtable 00824b20 whose slot 1 is the",
+     "// write 004b8620, called from the descendant-added handler 004aff70 after new(0x10)). The 2008 constructor also",
+     "// records the instance in pendingNewInstances +0x2c90 (set insert 005e8c40, identical-code folded)."
+    ]
+   },
+   {
+    "line": 458,
+    "text": [
+     "// 004afe90 (donor Replicator::DeleteInstanceItem constructor; vtable 00824b2c, slot 1 write 004b47b0, which",
+     "// erases the instance from pendingDeleteInstances as the donor DeleteInstanceItem::write does). The 2008",
+     "// constructor records the instance in pendingDeleteInstances +0x2cb0 (same folded set insert 005e8c40)."
+    ]
+   },
+   {
+    "line": 468,
+    "text": [
+     "// INFERRED: models the 2008 getGuid() that registers the guid before returning it (0049bba0 then the inline",
+     "// `lea ecx,[instance+8]`, the instance pointer loaded once): util/GuidItem.h proposal. Unit-local, no body."
+    ]
+   },
+   {
+    "line": 476,
+    "text": [
+     "// 004b47b0 (donor Replicator::DeleteInstanceItem::write, vtable 00824b2c slot 1; catch(std::runtime_error&)",
+     "// funclet 004b4965 returns to 004b486c). Identity: pendingDeleteInstances +0x2cb0 erase 005e9f60,",
+     "// \"Replication: ~NULL >> %s\" 00824d24 (MESSAGE_ERROR), writeItemType 004ab5d0 (ItemTypeDelete), serializeId",
+     "// 004a8ae0, printInstances +0x131, registerGuid 0049bba0, Guid::readableString 004aadd0,",
+     "// \"Replication: ~%s:%s >> %s\" 00824d08, catch print \"Replication: ~%s >> %s, %s\" 00824cec (MESSAGE_ERROR,",
+     "// e.what() last); remotePlayerId +0x2d54 ToString(true) 004a98b0. The 2008 strings differ from the donor's."
+    ]
+   },
+   {
+    "line": 499,
+    "text": [
+     "// INFERRED: registerGuid (0049bba0) runs right before readableString, as in ChangePropertyItem::write."
+    ]
+   },
+   {
+    "line": 516,
+    "text": [
+     "// INFERRED: donor Replicator.cpp inline helper (no standalone body in the client: onParentChanged 004b01e0",
+     "// tests the set erase 005e9f60 result through `setne al; test al,al`)."
+    ]
+   },
+   {
+    "line": 524,
+    "text": [
+     "// 004afd00 (donor Replicator::disconnectReplicationData; thiscall, shared_ptr by value, ret 8). Identity: the",
+     "// containerConnections (+0x2c38) find 004adfd0, the recursive visitChildren instance 004ae690 over a",
+     "// bind(&Replicator::disconnectReplicationData, this, _1) (the bound pointer is 004afd00 itself), both",
+     "// connection disconnects 00595230 on node +0x18 / +0x28, the removeOnClose test with setParent(NULL) 0055a8f0",
+     "// and the map erase 004aed00; callers onParentChanged 004b01e0 and the delete reader 004b0800."
+    ]
+   },
+   {
+    "line": 545,
+    "text": [
+     "// 004b01e0 (donor Replicator::onParentChanged; identity: the parent lookup in the +0x2c38 map (find",
+     "// 004adfd0 on instance +0x104), new(0x14) ChangePropertyItem with Instance::propParent 00973d34 and",
+     "// shared_ptr<Item> 004ac160, else disconnectReplicationData 004afd00, pendingNewInstances erase and new(0x10)",
+     "// DeleteInstanceItem 004afe90 with shared_ptr<Item> 004ac1f0; list push_back 004ad860 / 004acb50)."
+    ]
+   },
+   {
+    "line": 566,
+    "text": [
+     "// 004b6f00 (donor Replicator::readProperties; identity: the reader twin of writeProperties 004b7f20, strings",
+     "// \"   read %s %s, 1 bit\" 00825070, \"   read %s %s, 1 bit (default)\" 00825050, \"   read %s %s, %d bits\"",
+     "// 00825038; operator>>(bool) 004a5b30, setValue<bool> 004ad1e0, deserializeValue 004b6ab0, NetworkSettings",
+     "// printInstances +0x131 / printProperties +0x132, StandardOut::print 005693a0). Every streamed property except",
+     "// Instance::propParent: a bool is read in place, any other first reads the \"equals default\" bit.",
+     "// NEAR MISS (nw01 b26, parked): 791 of 846 bytes, identical except that the target expands the StandardOut",
+     "// shared_ptr release after the \"1 bit\" print (lock xadd pair) where this compile calls ~shared_ptr 00600660,",
+     "// the same residual as writeProperties 004b7f20. Rejected: (1) every read through property.getDescriptor()",
+     "// (815 B, frame 4 bytes short, stream kept in ebx); (2) the named descriptor reference below fixed the frame."
+    ]
+   },
+   {
+    "line": 615,
+    "text": [
+     "// 004b6ab0 (donor Replicator::deserializeValue; identity: the mirror of serializeValue 004b6890 with the same",
+     "// Type::singleton order 0056cdf0 .. 0056cd80, reading through operator>> 004a5b30 / 004a6250 and the",
+     "// deserialize<T> instances 004adac0 (float), 004ae7d0 (double), 004a75b0 (BrickColor), 004adaf0 (Color3),",
+     "// 004acdb0 (Vector3), 004adb20 (CoordinateFrame), deserializeEnum 004a5a70, StringReceiver::deserializeString",
+     "// 004a7150 at SharedStringDictionary +0xe24, readBrickVector 004a67c0 for PartInstance::prop_Size 00976148 and",
+     "// deserialize<std::string> 004a6d60 for ContentId). ScopedAssign<const Property*> over deserializeProperty",
+     "// +0x2cd4 (restored at the shared exit). bool / int are expanded in place (setValue<bool> 004ad1e0, <int>",
+     "// 004ad240 behind the property.getInstance() test), the other types call their deserialize<T>.",
+     "// The Ref branch calls IdSerializer::deserializeRef (thiscall 004a9440, declared in Network/IdSerializer.h)."
+    ]
+   },
+   {
+    "line": 674,
+    "text": [
+     "// 004b7a30 (donor Replicator::readChangedProperty; identity: strings \"Replication: %s-%s.%s << %s\" 0082515c",
+     "// and \"Replication rejected property: %s-%s.%s << %s\" 0082512c, deserializeInstanceRef 004a8b60, the inline",
+     "// propNames receive (+0x2c30 bits, +0x2c24 descriptors), printProperties +0x132, Guid::Data::readableString",
+     "// 005a8440, SystemAddress::ToString 004a98b0, virtual slot 16 (replicates) on the instance, deserializeValue",
+     "// 004b6ab0). The 2008 body reads a rejected property into a property without instance (the value is still",
+     "// consumed from the stream) instead of the donor skipValue, and records the property name at +0x2d60."
+    ]
+   },
+   {
+    "line": 714,
+    "text": [
+     "// 004b0800 (donor Replicator::readInstanceDelete; identity: strings \"Replication: ~%s:%d << %s\" 00824b4c,",
+     "// \"NULL\" 00824858, \"Replication ~??? << %s\" 00824b34, deserializeInstanceRef 004a8b60, shared_from<Instance>",
+     "// 00618a40, printInstances +0x131, disconnectReplicationData 004afd00, pendingNewInstances erase 005e9f60,",
+     "// ScopedAssign of removingInstance +0x2cd8 around Instance::setParent(NULL) 0055a8f0, then",
+     "// IdSerializer::resolvePendingBindings(NULL, id) 004a9250). The 2008 print guards the class name against a",
+     "// NULL instance and prints the received id rather than the instance guid.",
+     "// NEAR MISS, parked (nw01 b27; all callees now declared, compiled with the guard defined): 623 of 627 B. The",
+     "// target reloads `instance` ([esp+0x54]) after the ScopedAssign store `mov [esi],ecx` and before setParent;",
+     "// this compile reuses ecx (downstream: the hold shared_ptr release blocks are laid out in the other order).",
+     "// Rejected: (1) pendingNewInstances.erase(instance) instead of the inline helper (608 B); (2) a",
+     "// `const Instance*` removingInstance with ScopedAssign<const Instance*> (scratch header; still 623 B);",
+     "// (3) `Instance* instance = NULL` (632 B, prologue differs); (4, nw03 b36) a by-value ScopedAssign newValue",
+     "// (scratch copy, still 623 B). SOLVED in a scratch measurement (nw03 b36): with the donor ScopedAssign",
+     "// constructor body `*this->value = newValue;` (tools/openrbx util/scopedassign.h; the native core",
+     "// util/scopedassign.h writes `value = newValue` through the parameter reference) this body is 627 B IDENTICAL and",
+     "// the unit gains 004b0800 plus its EH handler 007c8659 with no loss. Remaining blocker: that one-line change to",
+     "// core util/scopedassign.h (proposal). Guarded until it lands."
+    ]
+   },
+   {
+    "line": 764,
+    "text": [
+     "// 004ae860 (donor Replicator.h inline getPlayer; findTargetPlayer slot 17, shared_from<Player> 00618a40)"
+    ]
+   },
+   {
+    "line": 770,
+    "text": [
+     "// 004aaf90 (donor Replicator::wantReplicate, vtable 008254fc slot 18; identity: decorated name",
+     "// ?wantReplicate@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z, __RTDynamicCast from Instance 0092907c to",
+     "// Camera 0093ab54, `sete al`, ret 4)."
+    ]
+   },
+   {
+    "line": 778,
+    "text": [
+     "// 004aafd0 (donor Replicator::closeConnection; the 2008 body tests peer first): CloseConnection slot 0x64."
+    ]
+   },
+   {
+    "line": 786,
+    "text": [
+     "// 004b49e0 (donor Replicator::requestCharacter; the 2008 body first throws without a connection):",
+     "// \"Attempting to send a Character request without a connection\" 00824da8 / \"... without a local Player\"",
+     "// 00824d68, operator<<(uchar) 004a6350 with 0x4c (2008 ID_REQUEST_CHARACTER), serializeId 004a8ae0,",
+     "// printInstances (+0x131), registerGuid 0049bba0, Guid::Data::readableString 005a8440,",
+     "// \"Replicator: Requesting character for %s\" 00824d40, Send(MEDIUM_PRIORITY, RELIABLE_ORDERED, 0)."
+    ]
+   },
+   {
+    "line": 807,
+    "text": [
+     "// INFERRED: the target registers the guid (0049bba0) before copying it inline (+8 / +0xc)."
+    ]
+   },
+   {
+    "line": 818,
+    "text": [
+     "// 004aeba0 (registry placeholder func_004aeba0, 102 B, thiscall ret 8): DescriptorDictionary<Descriptor>::send,",
+     "// declared by Network/Replicator2008.h; called by ChangePropertyItem::write 004b6d10 on propNames (+0x2bf4) and by",
+     "// 004b8781. Body: map::find 00451600 (COMDAT) keyed by the descriptor address, the checked iterator ->second",
+     "// (two _invalid_parameter_noinfo tests), then BitStream::WriteBits 004a5600 of `bits` (+0x20), right aligned.",
+     "// Batch 55 r02pn: the target passes the address of the incoming argument slot itself as the map::find key",
+     "// (`lea eax,[esp+0x20]`, no temporary), so the parameter is the key type `const Descriptor*`, not a reference",
+     "// (a reference needs a spilled &descriptor temporary: 110 B). With the pointer parameter this body measured",
+     "// 102 B, IDENTICAL (relocs masked) against 004aeba0 (scratch header copy). Guarded until",
+     "// Network/Replicator2008.h declares `void send(RakNet::BitStream&, const Descriptor* descriptor);` (proposal)."
+    ]
+   },
+   {
+    "line": 843,
+    "text": [
+     "// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)"
+    ]
+   },
+   {
+    "line": 854,
+    "text": [
+     "// Template members emitted by this unit: the containerConnections (+0x2c38) map, whose node destruction emits the",
+     "// implicit Replicator::ReplicationData destructor 004ab8c0 (two ~connection 00595370, then the shared_ptr release)."
+    ]
+   },
+   {
+    "line": 860,
+    "text": [
+     "// 004aaf50: donor Replicator.cpp checkDisconnect (pushed by Peer::onEvent 004add50 for for_eachChild): removes",
+     "// replicators whose +0x2d4d disconnected flag is set (setParent 0055a8f0)."
+    ]
+   },
+   {
+    "line": 877,
+    "text": [
+     "// RBX::Network::Peer::~Peer() 004ac830 (rakPeer->DetachPlugin(this); __ehhandler 007c8420) is exact in",
+     "// NetworkClientServer2008Peer.cpp. The duplicate was removed so the body is kept only once; this unit previously",
+     "// failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h)."
+    ]
+   },
+   {
+    "line": 881,
+    "text": [
+     "// RBX::Network::Peer::Peer() 004b4640 (and its __ehhandler 007c888e) is exact in NetworkClientServer2008Peer.cpp,",
+     "// with the same body this unit held (profilePacketsThread(new CodeProfiler(\"Packets Thread\")), rakPeer.reset(new",
+     "// ProfiledRakPeer(...)), rakPeer->AttachPlugin(this)). The duplicate was removed so the body is kept only once;",
+     "// this unit previously failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h)."
+    ]
+   }
+  ]
+ },
  "rebuild/2008-06/layout/client/network/server.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit4A0ServerDescriptors.cpp",
@@ -47655,6 +47773,198 @@
     "line": 288,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AdornRbxGfx3.cpp",
+   "rebuild/2008-06/native-classes/AdornRbxGfx2d.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006741f0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// RBX::AdornRbxGfx viewport size / 2D text members as compiled into the June 2008 client (inactive native recovery).",
+     "// Same original unit as AdornRbxGfx.cpp (image block 0066f900..006743eb). Declarations: RbxGraphics/AdornRbxGfx2008.h."
+    ]
+   },
+   {
+    "line": 10,
+    "text": [
+     "// 00962da8: the 2D text font, an Ogre::SharedPtr<RbxFont> (vptr 0084d1d4, pRep at 00962dac) assigned from",
+     "// RbxFont::fromFile by the AdornRbxGfx constructor 00674210 (guard `[00962dac] == 0`, call 00670670 on 00962da8).",
+     "// INFERRED: the global is defined here (dynamic init constructs the empty SharedPtr: vptr + null pRep, the state the",
+     "// constructor's `[00962dac] == 0` guard tests); declared extern only, nothing constructed it and exact code",
+     "// assigned into a null-vptr object.",
+     "// 00962da8: font2d (SharedPtr vptr; pRep 00962dac, pUseCount 00962db0)"
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// 0066f900 (slot 5): tail-jumps to Viewport::getActualWidth (rgmain import)."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// 0066f910 (slot 6)"
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// 0066fda0 (slot 13): RbxFont::draw2D 00684730 with the y position flipped against the viewport height; the",
+     "// result is written back as (x, y) of the returned Vector2."
+    ]
+   },
+   {
+    "line": 55,
+    "text": [
+     "// 00673a90 (slot 0). NEAR MISS: 1613 B like the target, identical instruction stream; only the stack spill slot",
+     "// numbering (esp+0x10/0x14/0x1c vs the target's 0x14/0x10) and frame size (0x14 vs 0x18) differ. The",
+     "// explosion / sparkle nodes hold ParticleSystems (getAttachedObject(0) at -0x20, destroyParticleSystem slot",
+     "// 0x134, removeAndDestroyChild slot 0x170). Tried: single-expression sm loads, sm locals per call, sm",
+     "// local per if-block; none reproduced the extra temp.",
+     "// 2026-11-29: one `sm` local hoisted to the top gives 99.88% (only the explosion loop's spill slot,",
+     "// esp+0x10 vs 0x14, still differs); a loop-local sm there, sm after root, or a hoisted i change nothing."
+    ]
+   },
+   {
+    "line": 114,
+    "text": [
+     "// 00670210 (vtable slot 8, ret 8 = hidden Rect2D + TextureProxyBaseRef by value): resolve (TextureProxyBase slot 6,",
+     "// the visual engine pointer passed as in setTexture 006700e0) with its RCP discarded, then",
+     "// TextureManager::getSingleton().getByName(filename +0x0c) (ResourceManager vtable +0x4c) into a TexturePtr;",
+     "// getHeight (+0x64) is read before getWidth (+0x60) (right-to-left arguments), both size_t (unsigned fild fix-up)."
+    ]
+   },
+   {
+    "line": 127,
+    "text": [
+     "// 00670d50 (vtable slot 2): the particle budget from the video memory (Ogre::getVideoMemory 00678510: 5000 under",
+     "// 60,000,000 bytes, 12000 over 300,000,000, else 10000), particleCount (+0x44) = the quotas of every explosion",
+     "// (+0xb8) and sparkle (+0xf4) system (the node's attached object 0, ParticleSystem at -0x20). Over budget, every",
+     "// explosion's quota is scaled and its emitter 0 slowed by scale^(1/3) (0084d230, a float 1/3 widened) with",
+     "// duration + (scale - 1) * 0.4 (00827494 1.0f, 00832a18 0.4f); every sparkle keeps one particle. ParticleEmitter",
+     "// slots from the Ogre 1.4.5 class layout: +0x48/+0x4c set{Min,Max}ParticleVelocity, +0x54/+0x58 get..., +0xbc",
+     "// getDuration, +0xc0/+0xc4 set{Min,Max}Duration.",
+     "// NEAR MISS 96.8%: same 903 bytes and frame; maxParticles / the iterators sit 4 / 8 bytes lower than the target's",
+     "// (esp+0x14 vs 0x18, 0x30 vs 0x38). Tried: one shared iterator (frame 0x28, 95.1%), iterator vs const_iterator,",
+     "// quota or all loop locals declared first."
+    ]
+   },
+   {
+    "line": 181,
+    "text": [
+     "// 00671f00 (ret 0xc, called by the 3D primitives): per submesh of MESH a pooled sub-entity (allocateSubEntity",
+     "// 00671d60) gets the submesh (004208f0), the transform (Matrix4 +0xf0, rep movsd) and the material (setMaterial",
+     "// 006850a0), and joins the RbxEntity (+0x98, func_0067da50). getNumSubMeshes is re-read every iteration."
+    ]
+   },
+   {
+    "line": 196,
+    "text": [
+     "// 006700e0 (vtable slot 7, ret 8 = int + TextureProxyBaseRef by value): the 2D texture name (+0x08) becomes \"\"",
+     "// for a null proxy, else the proxy's filename (+0x0c), and the proxy is resolved against the visual engine",
+     "// (TextureProxyBase slot 6, its RCP result discarded) as in getTextureSize 00670210. `id` is unused."
+    ]
+   },
+   {
+    "line": 218,
+    "text": [
+     "// 00670400 (thiscall, ret 8; callers cylinderAlongX 006726a0, sphere 00672ba0, quad 00672f50, ray 006735a0).",
+     "// INFERRED: name and the int parameter's meaning (registry placeholder func_00670400; the openrbx 2007 analog",
+     "// AppDraw/AdornRbxGfx.cpp calls it FUN_0066aae0). Body: _snprintf format 0084d214 (64-byte buffer), MaterialManager",
+     "// getByName (vtable +0x4c) into textureMaterial +0x24, create (vtable +0x10, group \"General\" 008163c4) when null, then pass 0",
+     "// of technique 0: setAmbient / setDiffuse / setSpecular / setShininess (0x827490) and setLightingEnabled(true)."
+    ]
+   },
+   {
+    "line": 251,
+    "text": [
+     "// 00672ba0 (vtable slot 17): one cached unit-sphere mesh \"sph0001\" (meshes +0x78; getMesh 006712e0), built on first",
+     "// use by RbxAdornState::sphere 006892d0 (radius 1, 17 slices, 17 stacks) as ManualObject \"sph\" + uniqueName, every",
+     "// section on the colour material (+0x24, setColorMaterial 00670400 with solidColor * 0.8f 00819b48), converted to",
+     "// mesh sceneManager name + \"smsh\" + meshes.size() in the default resource group, cached, and its bounding sphere",
+     "// registered per submesh on renderNode (+0x34, RbxSceneNode::setSphere slot 113). Then scaled by the radius at",
+     "// the centre (getObjectToWorld 0066faf0, identity rotation) into sub-entities (addMesh 00671f00).",
+     "// DRAFT 72.5%: same calls in the same order, frame 0x14c vs the target's 0x144 (8 bytes more temporaries shift",
+     "// every stack offset). Tried: named radius local, named rotation/scale/offset locals, MeshPtr assigned after",
+     "// declaration, setColorMaterial before the RbxAdornState (80.5% but reorders the constructor call: wrong)."
+    ]
+   },
+   {
+    "line": 285,
+    "text": [
+     "// RBX::AdornRbxGfx 2D drawing and render-pass members as compiled into the June 2008 client (inactive native recovery).",
+     "// Same original unit as native-classes/AdornRbxGfx.cpp (image block 0066f900..006743eb); kept in a separate file",
+     "// because that file is read-only for this batch. Declarations: native-headers/RbxGraphics/AdornRbxGfx2008.h.",
+     "// The VisualEngine (+0x4) members used here come from OgreRbx/VisualEngine2008.h: viewport +0x10, twoD +0x14,",
+     "// sceneManager +0x4. The 2D primitives go through Ogre::TwoDManager (OgreRbxNode/TwoDManager2008.h)."
+    ]
+   },
+   {
+    "line": 294,
+    "text": [
+     "// 0097da58: the uniqueName counter, reset here. finishRenderPass is exact only with an external-linkage counter:",
+     "// with a file-local `static int` MSVC hoists the entity (+0x98) load above the store, while 00671fb0 stores",
+     "// first. AdornRbxGfx.cpp (same original unit) still defines it `static`; see the batch header proposal."
+    ]
+   },
+   {
+    "line": 299,
+    "text": [
+     "// 0066f920 (slot 11): addQuad 00682d60 with a copy of texture2d (+0x8), full texture coordinates (0, 0, 1, 1).",
+     "// y is flipped against the viewport height (slot 6 getHeight 0066f910)."
+    ]
+   },
+   {
+    "line": 309,
+    "text": [
+     "// Inline helper of 0066f9c0 (no out-of-line copy in the image). Its by-value float parameters are evaluated right",
+     "// to left (color, y1, x1, y0, x0, then twoD), which is the original's spill order: y1, x1, y0, x0 are stored before",
+     "// visualEngine->twoD is loaded into edi and before the two getHeight calls. The helper's name is a naming choice."
+    ]
+   },
+   {
+    "line": 321,
+    "text": [
+     "// 0066f9c0 (slot 10): primitive 00683000 with operation type 2 (OT_LINE_LIST); thick is unused. Exact (138 B) with",
+     "// the rect floats passed through the inline helper above. Rejected (same size, store order differs): a",
+     "// `TwoDManager* twoD` local with direct rect.x0().. arguments (twoD loaded first), no local (twoD loaded after the",
+     "// getHeight calls), float locals x0/y0/x1/y1 (spill order reversed), a Rect2D local copy (spill order reversed)."
+    ]
+   },
+   {
+    "line": 330,
+    "text": [
+     "// 0066fa50 (slot 9): 006830b0 with the two end points."
+    ]
+   },
+   {
+    "line": 339,
+    "text": [
+     "// 00670020 (slot 4): Rect2D::xyxy is out of line at 0045b950."
+    ]
+   },
+   {
+    "line": 347,
+    "text": [
+     "// 00671f90 (slot 3)"
+    ]
+   },
+   {
+    "line": 364,
+    "text": [
+     "// INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90",
+     "// is declared as an extern \"C\" __fastcall helper (ecx = this, edx = dummy)."
     ]
    }
   ]
@@ -49749,126 +50059,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/RobloxReportView.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxReportView.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 10,
-    "text": [
-     "// Entry order from the AFX_MSGMAP_ENTRY table at 008187b8 (base 006c6890 CXTPReportView::GetThisMessageMap)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// Original 00457a40."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// Original 00458b70."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// Original 00455fd0: two read-only columns (\"Name\" tree column, \"Value\"), no group-by box."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// Original 00456e60."
-    ]
-   },
-   {
-    "line": 53,
-    "text": [
-     "// Original 004589c0."
-    ]
-   },
-   {
-    "line": 64,
-    "text": [
-     "// Original 00458700 (open, 669 vs 700 bytes): every statement aligns; the original emits a separate release of",
-     "// the argument for the early return and tail-merges it into the final release, this build jumps to the common one.",
-     "// PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside",
-     "// `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).",
-     "// The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result)."
-    ]
-   },
-   {
-    "line": 75,
-    "text": [
-     "// ServiceProvider::find<RunService>(provider) inline form (null test, member find 00452c80; result unused)."
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical",
-     "// (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').",
-     "// The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().",
-     "// (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)"
-    ]
-   },
-   {
-    "line": 115,
-    "text": [
-     "// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in",
-     "// batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:",
-     "// updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString",
-     "// conversions through mfc90 #910, as in the target) keeps every other body of this unit identical."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120",
-     "// (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp)."
-    ]
-   },
-   {
-    "line": 125,
-    "text": [
-     "// INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool",
-     "// that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample",
-     "// time), 00931800 a .data float 60.0 (seconds between samples, compared as `* 1.01`), 0096dd84 the FILE*."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// Original 00456c30 (559 B, registry name updateStats): under the DataModel lock repopulates and redraws the report;",
-     "// when the (disabled) benchmark log is on, the first call records the start time and every later call past",
-     "// 1.01 * interval opens \"c:\\roblox_bench_<time>.txt\" once (std::exception on failure) and appends the wall time and",
-     "// the record tree. The exception message stays a CString temporary converted in the throw expression (EH state 6",
-     "// covers it; a named const char* local was rejected: extra frame slot and early destruction)."
-    ]
-   },
-   {
-    "line": 161,
-    "text": [
-     "// Original 00456820 (1038 B, registry placeholder; INFERRED name logRecords): writes \"<indent><name> = <value>\\n\" for",
-     "// every record whose value caption is not empty, skipping the \"Render\" and \"Sound\" subtrees, and recurses into child",
-     "// records with the indent extended by \"<name>::\". The name / value items are found by dynamic_cast over the",
-     "// record's items (TypeDescriptors 00932114 CNameItem, 00932168 CValueItem; the last match wins)."
-    ]
-   },
-   {
-    "line": 189,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/RobloxTreeCtrl.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
@@ -50225,632 +50415,432 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Replicator.cpp": {
+ "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
   "sources": [
-   "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
-   "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorRecovery_004aafc0.cpp",
-   "rebuild/2008-06/native-classes/PeerLifetime.cpp",
-   "rebuild/2008-06/native-classes/PeerConstructor.cpp"
+   "rebuild/2008-06/native-classes/Humanoid2008.cpp",
+   "rebuild/2008-06/native-classes/HumanoidStateTransition.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 2,
-    "text": [
-     "// 2008-06 native RBX::Network::Replicator::ReplicatorStatsItem rows that do not depend on the (partial) Replicator",
-     "// layout (inactive); evidence in native-headers/Network/Replicator2008.h. Verified by",
-     "// tests/record_native_network_replicator2008.py. Original bodies: Creatable<Instance>::create<ReplicatorStatsItem,",
-     "// shared_ptr<Replicator>, RakNetStatistics*> 004b7e50 (Replicator::createStatsItems 004b82d0 calls it) and",
-     "// shared_ptr<ReplicatorStatsItem>(ReplicatorStatsItem*, Creatable<Instance>::Deleter) 004acf50. The constructor",
-     "// 004b62c0 and update 004b6530 read Replicator members past +0x2b90 and stay open; the implicit destructor 004b6690,",
-     "// deleting destructor 004b6710 and its thunks are only emitted with the constructor's vtable.",
-     "// Replicator members here: getDefault 004b4bb0, getSharedDictionary 004b6730, writeProperties 004b7f20 (parked);",
-     "// serializeValue 004b6890."
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// 004b4bb0 (donor Replicator::getDefault; Impersonator(Replicator) 0042bc10, map find 00591bd0 and operator[]",
-     "// 00592610 (both identical-code folded with other pointer-keyed maps), AbstractFactoryProduct<Instance>::create",
-     "// 00420190, \"Replication: Can't create default object of type %s\" 00824de4 at MESSAGE_ERROR)."
-    ]
-   },
-   {
-    "line": 62,
-    "text": [
-     "// 004b6730 (donor Replicator::getSharedDictionary; strings +0x2b90 find 00591bd0 / operator[] 00592610 (identical-",
-     "// code folded), new(0x2a24) SharedStringDictionary 004b3d10, shared_count(SharedStringDictionary*) 004b5d20)."
-    ]
-   },
-   {
-    "line": 81,
-    "text": [
-     "// 004b6890 (donor Replicator::serializeValue). StringSender::serializeString 004a83e0 and IdSerializer::serializeRef",
-     "// 004a8b90 are in AppUnit49C_2008IdSerializerTemplates.cpp. Branch order and callees read from the target:",
-     "// singleton<std::string> 0056cdf0 -> getSharedDictionary 004b6730 + serializeString; <bool> 0056cc30 ->",
-     "// getValue<bool> 004ad000 + operator<<(bool) 004a5b10; <int> 0056cbc0 -> 004ad060 + 004a61a0; <float> 0056cca0",
-     "// -> 004ad0c0 + 004a6400; <double> 0056cd10 -> serialize<double> 004ae7b0; <BrickColor> 0056d120 -> 004a7570;",
-     "// <Color3> 0056cf40 -> 004ada80; <Vector3> 0056ce60 -> PartInstance::prop_Size 00976148 ? writeBrickVector",
-     "// 004a6700 (getValue<Vector3> 004accd0) : serialize<Vector3> 004acd30; <CoordinateFrame> 00599a00 -> 004adaa0;",
-     "// dynamic_cast EnumPropertyDescriptor (0092fea4) -> serializeEnum 004a5a30; RefPropertyDescriptor (0092fe70) ->",
-     "// serializeRef; <ContentId> 0056cd80 -> 004a6d00 (serialize<std::string>: the ContentId instance is identical-code",
-     "// folded or the 2008 source streams the content string). The bool argument is never read in 2008."
-    ]
-   },
-   {
-    "line": 124,
-    "text": [
-     "// 004b7f20 (name INFERRED, see Replicator2008.h; getDefault 004b4bb0, serializeValue 004b6890,",
-     "// operator<<(bool) 004a5b10, NetworkSettings::singleton 0049e890 +0x131 / +0x132, StandardOut::print 005693a0).",
-     "// PARKED, not exact (848 of 938 bytes): same control flow and calls, but the target inlines the StandardOut",
-     "// shared_ptr release after the \"1 bit\" and \"%d bits\" prints (lock xadd, ebx = -1) and calls ~shared_ptr",
-     "// 00600660 only after the \"(default)\" print; this compile calls 00600660 after all three prints.",
-     "// Building the ConstProperty first and reading the descriptor through it gives the target's stack slots",
-     "// (described instance at esp+0x14, end at the argument slot); first divergence is now insn 28 (004b7f75).",
-     "// Rejected: ConstProperty from *iter (does not compile: Describing is Property), RBXASSERT(isMemberOf)",
-     "// active (target has no 00570c40 call), \"%d bits\" branch written before the \"(default)\" branch (same object,",
-     "// also with this form), a descriptor reference taken from property.getDescriptor() (first divergence insn 20)."
-    ]
-   },
-   {
-    "line": 169,
-    "text": [
-     "// 004b6530 (donor Replicator::ReplicatorStatsItem::update without the 2007 bps row): peer slots GetLowestPing",
-     "// 0x94, GetAveragePing 0x8c, GetLastPing 0x90 (twice), formatValue(double, const char*, ...) 005c8f20 with",
-     "// \"%d avg:%d best:%d\" 00825008, formatValue<unsigned int> 005c9140 on waitItems.size() (+0x2b70),",
-     "// \"%.1g%%\" 00825000, formatMem 005c8ea0."
-    ]
-   },
-   {
-    "line": 187,
-    "text": [
-     "// INFERRED: double holder (the donor has float ratio): the target divides with float conversions (fadd dword",
-     "// 2^32) but never rounds the quotient to a float before both uses."
-    ]
-   },
-   {
-    "line": 196,
-    "text": [
-     "// 004b62c0 (donor Replicator::ReplicatorStatsItem constructor, 2008 profiler tree read from the target): Item()",
-     "// 0045ebe0, createChildItem 005c9c70 (\"Ping\" 00824f34, \"Packet Loss\" 00824f14, \"Instance size (In)\" 00824f00,",
-     "// \"Waiting Refs\" 00824ef0), createBoundChildItem(const Profiler&) 005ca240 on the Replicator profilers",
-     "// +0x2d1c..+0x2d48 (read through the argument), createBoundChildItem<bool> 004b60c0 (\"Bandwidth Exceeded\"",
-     "// 00824f20, statistics->bandwidthExceeded +0xc4). Emitting it also emits the implicit destructor 004b6690 and",
-     "// the deleting destructor 004b6710 with the vtable 00824fbc."
-    ]
-   },
-   {
-    "line": 209,
-    "text": [
-     "// A named item: the target calls 005ca240 before pushing the arguments of 004b60c0."
-    ]
-   },
-   {
-    "line": 238,
-    "text": [
-     "// REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER (header proposals, batch 47 nr01): needs",
-     "//   Network/Replicator2008.h  (Replicator, private, after readInstanceDelete):",
-     "//       void createStatsItems(Stats::StatsService* stats);                     // 004b82d0",
-     "//       void readMarker(RakNet::BitStream& inBitstream);                       // 004b8490",
-     "//   Network/ReplicatorMarker.h (Marker, public; #include \"reflection/signal.h\"):",
-     "//       static Reflection::SignalDesc<Marker, void(void)> event_Returned;     // 00971690",
-     "//   v8tree/Instance.h (public, after setParent): the donor inline",
-     "//       void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // out of line 004ab530",
-     "// Measured with those three lines in scratch header copies: 004b82d0, 004b8490 and 004ab530 byte-identical",
-     "// (relocations masked). The native RakPeerInterface.h (/I{headers} first on the flags line) supplies the 2008",
-     "// SetPerConnectionOutgoingBandwidthLimit slot, which puts GetStatistics at +0x10c as in 004b8384."
-    ]
-   },
-   {
-    "line": 256,
-    "text": [
-     "// 004b82d0 (donor Replicator::createStatsItems): Instance::setParent(NULL) 0055a8f0, shared_ptr reset 00456e80,",
-     "// findFirstChildByName 00557950 (\"Network\" 00824384), shared_from_polymorphic_downcast 004c7530 (from the",
-     "// enable_shared_from_this base +0xe4), shared_from 00618a40, peer->GetStatistics (slot +0x10c),",
-     "// Creatable<Instance>::create<ReplicatorStatsItem> 004b7e50, setName (slot 1) with the name +0x110,",
-     "// Instance::setParent2 004ab530."
-    ]
-   },
-   {
-    "line": 282,
-    "text": [
-     "// 004b8490 (donor Replicator::readMarker; caller 004b8970): operator>>(BitStream&, long&) 004a61d0,",
-     "// NetworkSettings::singleton 0049e890 printInstances +0x131, \"Received marker %d from %s\" 008251c8,",
-     "// SystemAddress::ToString 004a98b0, SignalDescriptor::findSignalInstance 0056b620 on Marker::event_Returned",
-     "// 00971690, signal0::operator() 004b5950, deque pop_front 004ae2f0."
-    ]
-   },
-   {
-    "line": 303,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 308,
-    "text": [
-     "// 2008-06 native RBX::Network::Replicator item/sender rows (inactive): Replicator::ItemSender::~ItemSender 004aba60,",
-     "// Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write",
-     "// 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map",
-     "// members (implicit ReplicationData destructor 004ab8c0). Shapes after the donor",
-     "// tools/rbxgs Client/Network/Replicator.cpp; declarations in native-headers/Network/Replicator2008.h."
-    ]
-   },
-   {
-    "line": 324,
-    "text": [
-     "// Same inline shape as the ConstIterator definition in NetworkReplicator2008StatsItem.cpp (reflection/member.h",
-     "// only declares it); readProperties 004b6f00 inlines the checked vector-iterator increment."
-    ]
-   },
-   {
-    "line": 336,
-    "text": [
-     "// 004aba60: a partly filled packet is terminated with ItemTypeEnd and sent (peer slot 0x34 Send, MEDIUM_PRIORITY,",
-     "// RELIABLE_ORDERED, channel 0, remotePlayerId, no broadcast), then the stream is reset."
-    ]
-   },
-   {
-    "line": 349,
-    "text": [
-     "// 004ab5d0 (donor Replicator::Item::writeItemType): Delete/New/ChangeProperty are 2-bit codes, every other type is",
-     "// the 2-bit escape 0 followed by the full 32-bit value."
-    ]
-   },
-   {
-    "line": 365,
-    "text": [
-     "// 004ae9a0"
-    ]
-   },
-   {
-    "line": 379,
-    "text": [
-     "// 004ab960 (virtual slot 20): exact with the donor if/else inline isDescendentOf shape (helper above), which lays",
-     "// the `mov al,1; ret 4` block first. Rejected: raw member comparison with `if (...) return true` (59 B, block",
-     "// order swapped), locals, single `return a || b` (63 B), direct `return instance == findLocalCharacter` (63 B).",
-     "// INFERRED: the donor v8tree/Instance.h inline isDescendentOf body (if/else form); the native Instance.h declares",
-     "// it out of line only (00422ae0), so the inlined first level is spelled here."
-    ]
-   },
-   {
-    "line": 398,
-    "text": [
-     "// The target inlines the first level of Instance::isDescendentOf (004ab960 compares the +0x104 parent with",
-     "// players, then calls 00422ae0 on the parent)."
-    ]
-   },
-   {
-    "line": 409,
-    "text": [
-     "// 004b6d10 (donor Replicator::ChangePropertyItem::write; statement order after the server-verified mined analog",
-     "// src/2008-06/004b6d10.cpp). The 2008 replication-scope test is a lookup of the instance in the +0x2c38 map",
-     "// (find 004adfd0) instead of the donor isInReplicationScope; writeItemType 004ab5d0, serializeId 004a8ae0,",
-     "// propNames.send 004aeba0, NetworkSettings printProperties (+0x132), registerGuid 0049bba0,",
-     "// Guid::readableString 004aadd0, \"Replication: %s:%s.%s >> %s\" 0082501c, serializeValue 004b6890.",
-     "// NEAR MISS (nw04 b23, parked after 3 hypotheses): 491 B vs 490 B. The target loads the instance pointer once into",
-     "// edi before registerGuid and keeps it (lea ebp,[edi+0x10] for getClassName, lea ecx,[edi+8] for the guid); this",
-     "// compile reloads [esi+0xc] after the call. Rejected: (1) separate registerGuid statement on instance.get()",
-     "// (515 B, plus an RBXASSERT compare fixed by the #undef above); (2) a local Instance* for registerGuid /",
-     "// getClassName / getGuid (482 B, lea ebp computed after the call); (3) this comma form inside the argument list.",
-     "// Likely needs the 2008 GuidItem::getGuid() that registers itself (util/GuidItem.h proposal)."
-    ]
-   },
-   {
-    "line": 435,
-    "text": [
-     "// INFERRED: the target registers the guid (0049bba0) inside the argument list, right before",
-     "// Guid::readableString reads it inline (the 2008 getGuid() registers first; util/GuidItem.h proposal)."
-    ]
-   },
-   {
-    "line": 448,
-    "text": [
-     "// 004afc70 (donor Replicator::NewInstanceItem constructor; identity: stores vtable 00824b20 whose slot 1 is the",
-     "// write 004b8620, called from the descendant-added handler 004aff70 after new(0x10)). The 2008 constructor also",
-     "// records the instance in pendingNewInstances +0x2c90 (set insert 005e8c40, identical-code folded)."
-    ]
-   },
-   {
-    "line": 458,
-    "text": [
-     "// 004afe90 (donor Replicator::DeleteInstanceItem constructor; vtable 00824b2c, slot 1 write 004b47b0, which",
-     "// erases the instance from pendingDeleteInstances as the donor DeleteInstanceItem::write does). The 2008",
-     "// constructor records the instance in pendingDeleteInstances +0x2cb0 (same folded set insert 005e8c40)."
-    ]
-   },
-   {
-    "line": 468,
-    "text": [
-     "// INFERRED: models the 2008 getGuid() that registers the guid before returning it (0049bba0 then the inline",
-     "// `lea ecx,[instance+8]`, the instance pointer loaded once): util/GuidItem.h proposal. Unit-local, no body."
-    ]
-   },
-   {
-    "line": 476,
-    "text": [
-     "// 004b47b0 (donor Replicator::DeleteInstanceItem::write, vtable 00824b2c slot 1; catch(std::runtime_error&)",
-     "// funclet 004b4965 returns to 004b486c). Identity: pendingDeleteInstances +0x2cb0 erase 005e9f60,",
-     "// \"Replication: ~NULL >> %s\" 00824d24 (MESSAGE_ERROR), writeItemType 004ab5d0 (ItemTypeDelete), serializeId",
-     "// 004a8ae0, printInstances +0x131, registerGuid 0049bba0, Guid::readableString 004aadd0,",
-     "// \"Replication: ~%s:%s >> %s\" 00824d08, catch print \"Replication: ~%s >> %s, %s\" 00824cec (MESSAGE_ERROR,",
-     "// e.what() last); remotePlayerId +0x2d54 ToString(true) 004a98b0. The 2008 strings differ from the donor's."
-    ]
-   },
-   {
-    "line": 499,
-    "text": [
-     "// INFERRED: registerGuid (0049bba0) runs right before readableString, as in ChangePropertyItem::write."
-    ]
-   },
-   {
-    "line": 516,
-    "text": [
-     "// INFERRED: donor Replicator.cpp inline helper (no standalone body in the client: onParentChanged 004b01e0",
-     "// tests the set erase 005e9f60 result through `setne al; test al,al`)."
-    ]
-   },
-   {
-    "line": 524,
-    "text": [
-     "// 004afd00 (donor Replicator::disconnectReplicationData; thiscall, shared_ptr by value, ret 8). Identity: the",
-     "// containerConnections (+0x2c38) find 004adfd0, the recursive visitChildren instance 004ae690 over a",
-     "// bind(&Replicator::disconnectReplicationData, this, _1) (the bound pointer is 004afd00 itself), both",
-     "// connection disconnects 00595230 on node +0x18 / +0x28, the removeOnClose test with setParent(NULL) 0055a8f0",
-     "// and the map erase 004aed00; callers onParentChanged 004b01e0 and the delete reader 004b0800."
-    ]
-   },
-   {
-    "line": 545,
-    "text": [
-     "// 004b01e0 (donor Replicator::onParentChanged; identity: the parent lookup in the +0x2c38 map (find",
-     "// 004adfd0 on instance +0x104), new(0x14) ChangePropertyItem with Instance::propParent 00973d34 and",
-     "// shared_ptr<Item> 004ac160, else disconnectReplicationData 004afd00, pendingNewInstances erase and new(0x10)",
-     "// DeleteInstanceItem 004afe90 with shared_ptr<Item> 004ac1f0; list push_back 004ad860 / 004acb50)."
-    ]
-   },
-   {
-    "line": 566,
-    "text": [
-     "// 004b6f00 (donor Replicator::readProperties; identity: the reader twin of writeProperties 004b7f20, strings",
-     "// \"   read %s %s, 1 bit\" 00825070, \"   read %s %s, 1 bit (default)\" 00825050, \"   read %s %s, %d bits\"",
-     "// 00825038; operator>>(bool) 004a5b30, setValue<bool> 004ad1e0, deserializeValue 004b6ab0, NetworkSettings",
-     "// printInstances +0x131 / printProperties +0x132, StandardOut::print 005693a0). Every streamed property except",
-     "// Instance::propParent: a bool is read in place, any other first reads the \"equals default\" bit.",
-     "// NEAR MISS (nw01 b26, parked): 791 of 846 bytes, identical except that the target expands the StandardOut",
-     "// shared_ptr release after the \"1 bit\" print (lock xadd pair) where this compile calls ~shared_ptr 00600660,",
-     "// the same residual as writeProperties 004b7f20. Rejected: (1) every read through property.getDescriptor()",
-     "// (815 B, frame 4 bytes short, stream kept in ebx); (2) the named descriptor reference below fixed the frame."
-    ]
-   },
-   {
-    "line": 615,
-    "text": [
-     "// 004b6ab0 (donor Replicator::deserializeValue; identity: the mirror of serializeValue 004b6890 with the same",
-     "// Type::singleton order 0056cdf0 .. 0056cd80, reading through operator>> 004a5b30 / 004a6250 and the",
-     "// deserialize<T> instances 004adac0 (float), 004ae7d0 (double), 004a75b0 (BrickColor), 004adaf0 (Color3),",
-     "// 004acdb0 (Vector3), 004adb20 (CoordinateFrame), deserializeEnum 004a5a70, StringReceiver::deserializeString",
-     "// 004a7150 at SharedStringDictionary +0xe24, readBrickVector 004a67c0 for PartInstance::prop_Size 00976148 and",
-     "// deserialize<std::string> 004a6d60 for ContentId). ScopedAssign<const Property*> over deserializeProperty",
-     "// +0x2cd4 (restored at the shared exit). bool / int are expanded in place (setValue<bool> 004ad1e0, <int>",
-     "// 004ad240 behind the property.getInstance() test), the other types call their deserialize<T>.",
-     "// The Ref branch calls IdSerializer::deserializeRef (thiscall 004a9440, declared in Network/IdSerializer.h)."
-    ]
-   },
-   {
-    "line": 674,
-    "text": [
-     "// 004b7a30 (donor Replicator::readChangedProperty; identity: strings \"Replication: %s-%s.%s << %s\" 0082515c",
-     "// and \"Replication rejected property: %s-%s.%s << %s\" 0082512c, deserializeInstanceRef 004a8b60, the inline",
-     "// propNames receive (+0x2c30 bits, +0x2c24 descriptors), printProperties +0x132, Guid::Data::readableString",
-     "// 005a8440, SystemAddress::ToString 004a98b0, virtual slot 16 (replicates) on the instance, deserializeValue",
-     "// 004b6ab0). The 2008 body reads a rejected property into a property without instance (the value is still",
-     "// consumed from the stream) instead of the donor skipValue, and records the property name at +0x2d60."
-    ]
-   },
-   {
-    "line": 714,
-    "text": [
-     "// 004b0800 (donor Replicator::readInstanceDelete; identity: strings \"Replication: ~%s:%d << %s\" 00824b4c,",
-     "// \"NULL\" 00824858, \"Replication ~??? << %s\" 00824b34, deserializeInstanceRef 004a8b60, shared_from<Instance>",
-     "// 00618a40, printInstances +0x131, disconnectReplicationData 004afd00, pendingNewInstances erase 005e9f60,",
-     "// ScopedAssign of removingInstance +0x2cd8 around Instance::setParent(NULL) 0055a8f0, then",
-     "// IdSerializer::resolvePendingBindings(NULL, id) 004a9250). The 2008 print guards the class name against a",
-     "// NULL instance and prints the received id rather than the instance guid.",
-     "// NEAR MISS, parked (nw01 b27; all callees now declared, compiled with the guard defined): 623 of 627 B. The",
-     "// target reloads `instance` ([esp+0x54]) after the ScopedAssign store `mov [esi],ecx` and before setParent;",
-     "// this compile reuses ecx (downstream: the hold shared_ptr release blocks are laid out in the other order).",
-     "// Rejected: (1) pendingNewInstances.erase(instance) instead of the inline helper (608 B); (2) a",
-     "// `const Instance*` removingInstance with ScopedAssign<const Instance*> (scratch header; still 623 B);",
-     "// (3) `Instance* instance = NULL` (632 B, prologue differs); (4, nw03 b36) a by-value ScopedAssign newValue",
-     "// (scratch copy, still 623 B). SOLVED in a scratch measurement (nw03 b36): with the donor ScopedAssign",
-     "// constructor body `*this->value = newValue;` (tools/openrbx util/scopedassign.h; the native core",
-     "// util/scopedassign.h writes `value = newValue` through the parameter reference) this body is 627 B IDENTICAL and",
-     "// the unit gains 004b0800 plus its EH handler 007c8659 with no loss. Remaining blocker: that one-line change to",
-     "// core util/scopedassign.h (proposal). Guarded until it lands."
-    ]
-   },
-   {
-    "line": 764,
-    "text": [
-     "// 004ae860 (donor Replicator.h inline getPlayer; findTargetPlayer slot 17, shared_from<Player> 00618a40)"
-    ]
-   },
-   {
-    "line": 770,
-    "text": [
-     "// 004aaf90 (donor Replicator::wantReplicate, vtable 008254fc slot 18; identity: decorated name",
-     "// ?wantReplicate@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z, __RTDynamicCast from Instance 0092907c to",
-     "// Camera 0093ab54, `sete al`, ret 4)."
-    ]
-   },
-   {
-    "line": 778,
-    "text": [
-     "// 004aafd0 (donor Replicator::closeConnection; the 2008 body tests peer first): CloseConnection slot 0x64."
-    ]
-   },
-   {
-    "line": 786,
-    "text": [
-     "// 004b49e0 (donor Replicator::requestCharacter; the 2008 body first throws without a connection):",
-     "// \"Attempting to send a Character request without a connection\" 00824da8 / \"... without a local Player\"",
-     "// 00824d68, operator<<(uchar) 004a6350 with 0x4c (2008 ID_REQUEST_CHARACTER), serializeId 004a8ae0,",
-     "// printInstances (+0x131), registerGuid 0049bba0, Guid::Data::readableString 005a8440,",
-     "// \"Replicator: Requesting character for %s\" 00824d40, Send(MEDIUM_PRIORITY, RELIABLE_ORDERED, 0)."
-    ]
-   },
-   {
-    "line": 807,
-    "text": [
-     "// INFERRED: the target registers the guid (0049bba0) before copying it inline (+8 / +0xc)."
-    ]
-   },
-   {
-    "line": 818,
-    "text": [
-     "// 004aeba0 (registry placeholder func_004aeba0, 102 B, thiscall ret 8): DescriptorDictionary<Descriptor>::send,",
-     "// declared by Network/Replicator2008.h; called by ChangePropertyItem::write 004b6d10 on propNames (+0x2bf4) and by",
-     "// 004b8781. Body: map::find 00451600 (COMDAT) keyed by the descriptor address, the checked iterator ->second",
-     "// (two _invalid_parameter_noinfo tests), then BitStream::WriteBits 004a5600 of `bits` (+0x20), right aligned.",
-     "// Batch 55 r02pn: the target passes the address of the incoming argument slot itself as the map::find key",
-     "// (`lea eax,[esp+0x20]`, no temporary), so the parameter is the key type `const Descriptor*`, not a reference",
-     "// (a reference needs a spilled &descriptor temporary: 110 B). With the pointer parameter this body measured",
-     "// 102 B, IDENTICAL (relocs masked) against 004aeba0 (scratch header copy). Guarded until",
-     "// Network/Replicator2008.h declares `void send(RakNet::BitStream&, const Descriptor* descriptor);` (proposal)."
-    ]
-   },
-   {
-    "line": 843,
-    "text": [
-     "// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)"
-    ]
-   },
-   {
-    "line": 854,
-    "text": [
-     "// Template members emitted by this unit: the containerConnections (+0x2c38) map, whose node destruction emits the",
-     "// implicit Replicator::ReplicationData destructor 004ab8c0 (two ~connection 00595370, then the shared_ptr release)."
-    ]
-   },
-   {
-    "line": 860,
-    "text": [
-     "// 004aaf50: donor Replicator.cpp checkDisconnect (pushed by Peer::onEvent 004add50 for for_eachChild): removes",
-     "// replicators whose +0x2d4d disconnected flag is set (setParent 0055a8f0)."
-    ]
-   },
-   {
-    "line": 877,
-    "text": [
-     "// RBX::Network::Peer::~Peer() 004ac830 (rakPeer->DetachPlugin(this); __ehhandler 007c8420) is exact in",
-     "// NetworkClientServer2008Peer.cpp. The duplicate was removed so the body is kept only once; this unit previously",
-     "// failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h)."
-    ]
-   },
-   {
-    "line": 881,
-    "text": [
-     "// RBX::Network::Peer::Peer() 004b4640 (and its __ehhandler 007c888e) is exact in NetworkClientServer2008Peer.cpp,",
-     "// with the same body this unit held (profilePacketsThread(new CodeProfiler(\"Packets Thread\")), rakPeer.reset(new",
-     "// ProfiledRakPeer(...)), rakPeer->AttachPlugin(this)). The duplicate was removed so the body is kept only once;",
-     "// this unit previously failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AdornRbxGfx3.cpp",
-   "rebuild/2008-06/native-classes/AdornRbxGfx2d.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006741f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
     "line": 1,
     "text": [
-     "// RBX::AdornRbxGfx viewport size / 2D text members as compiled into the June 2008 client (inactive native recovery).",
-     "// Same original unit as AdornRbxGfx.cpp (image block 0066f900..006743eb). Declarations: RbxGraphics/AdornRbxGfx2008.h."
+     "// 2008-06 native RBX::Humanoid (inactive): one original unit (005d74a0..005dccxx; initializers 007f62d0..007f6950,",
+     "// atexit 007ff300..007ff660). Evidence in native-headers/humanoid/Humanoid2008.h; verified by",
+     "// tests/record_native_humanoid2008.py. Bodies after the donor tools/rbxgs Humanoid.cpp where the 2008 bytes agree."
     ]
    },
+   {
+    "line": 56,
+    "text": [
+     "// Dynamic initializers 007f62d0..007f6950, in this order (descriptor statics 0097a2..0097a6). The PartInstance",
+     "// reference properties Torso / LeftLeg / RightLeg / WalkToPart (007f62d0..007f63f0) are defined in",
+     "// Humanoid2008Parts.cpp with the bodies that need a complete PartInstance."
+    ]
+   },
+   {
+    "line": 69,
+    "text": [
+     "// TakeDamage 007f67b0 and MoveTo 007f67f0 push security 0 (NeedTrustedCaller)."
+    ]
+   },
+   {
+    "line": 109,
+    "text": [
+     "// 005d76d0 (127 bytes): std::string(\"Torso\") from 00832a1c, getParent (+0x104)->findFirstChildByName 00557950, then",
+     "// __RTDynamicCast(Instance 0092907c -> PartInstance 0092dd50). No parent test and no cache (getTorso 005d8b10 caches)."
+    ]
+   },
+   {
+    "line": 116,
+    "text": [
+     "// 005d9a20 (45 bytes): dynamic_cast<const ModelInstance*> then a tail jump to ModelInstance::findModifierOfType<Humanoid>",
+     "// 005d8690 (member template in the native v8datamodel/ModelInstance.h since batch 16)."
+    ]
+   },
+   {
+    "line": 129,
+    "text": [
+     "// 005d9bb0 (54 bytes): Network::Players::findLocalCharacter 0049aca0, then modelIsCharacter inlined."
+    ]
+   },
+   {
+    "line": 135,
+    "text": [
+     "// 005db560 (145 bytes, Instance slot 4). Order read from the target: Instance::onAncestorChanged 0055acc0 first,",
+     "// Workspace::getWorldIfInWorkspace 005a3390, then the world swap. World::getKernel 005e9150 (defined in",
+     "// AppUnit5E8_2008World.cpp as `Kernel& World::getKernel()`; this unit sees it through the donor v8world/World.h that",
+     "// PartInstance.h includes) and the donor Kernel::removeConnector2ndPass 005fad80 / insertConnector2ndPass 005fad50 with",
+     "// the Connector subobject (+0x130). The new state is HumanoidState::createDefault 00643280 stored through",
+     "// auto_ptr::reset (old state deleted through slot 6 when different), then onLocalHumanoidEnteringWorkspace 005db4c0."
+    ]
+   },
+   {
+    "line": 159,
+    "text": [
+     "// 005db4c0 (151 bytes): donor onLocalHumanoidEnteringWorkspace without the render-importance calls. The target does",
+     "// not test the Workspace pointer; each Camera access is ICameraOwner::getCamera (Workspace +0x288, slot 1)."
+    ]
+   },
+   {
+    "line": 171,
+    "text": [
+     "// 005db680 renderMultiplayer is recovered byte-exact in HumanoidRecovery_005db680.cpp (same unit family);",
+     "// it lives there so the two recovered bodies of this class have one definition each."
+    ]
+   },
+   {
+    "line": 174,
+    "text": [
+     "// 005db960 (115 bytes, IRenderable slot; `this` is the IRenderable subobject +0x13c): donor body. findLocalCharacter",
+     "// 0049aca0, modelIsCharacter inlined (findModifierOfType<Humanoid> 005d8690), Workspace::findWorkspace 005a3380,",
+     "// getGCamera through ICameraOwner (Workspace +0x288, slot 2), renderMultiplayer 005db680."
+    ]
+   },
+   {
+    "line": 192,
+    "text": [
+     "// 005d7a30 ?getRightArmGrip@Humanoid@RBX@@QBE?AVCoordinateFrame@G3D@@XZ (90 bytes; caller Tool weld \"RightGrip\").",
+     "// Declared in humanoid/Humanoid2008.h. Donor tools/rbxgs",
+     "// Humanoid.cpp body: CoordinateFrame() 004782d0, lookAt 00518b90 with target (0,-1,0) and up (0,0,-1) (-1.0f",
+     "// 0081c3b8), translation (0,-1,0) stored at +0x24..+0x2c. A trial (2026-11-14) compiled this body against the",
+     "// donor humanoid/Humanoid.h declaration (HumanoidStateFloor.cpp flags) and it was byte-identical to 005d7a30",
+     "// (90/90 bytes, relocations masked; prove.py inactive_exact). The body reads no Humanoid field."
+    ]
+   },
+   {
+    "line": 207,
+    "text": [
+     "// 005d7a90 (placeholder func_005d7a90; caller Tool::computeDesiredState 005fd460, ToolEvents.cpp): openrbx",
+     "// humanoid/Humanoid.cpp findRightArm. getParent (+0x104) tested first, the std::string(\"Right Arm\") 0083c4dc built",
+     "// only on that branch (flag byte, conditional ~basic_string), findFirstChildByName 00557950, no cast code.",
+     "// Declared in native-headers/humanoid/Humanoid2008.h since batch 46 (measured byte-identical in batch 44)."
+    ]
+   },
+   {
+    "line": 227,
+    "text": [
+     "// 005d9a50 (337 bytes): donor tools/rbxgs Humanoid.cpp body. walkMode +0x1b8 (3 DIRECTION_MOVE -> walkDirection",
+     "// +0x1d0; 2 CLICK_TO_MOVE -> getTorso 005d8b10, hasWalkToPoint 005d79b0, getCoordinateFrame 00598cb0,",
+     "// Vector3::zero 004782a0, Vector3::direction 004fab70)."
+    ]
+   },
+   {
+    "line": 245,
+    "text": [
+     "// Target: the distance test adds 3.0f (0081e380) to the y difference and the flattened delta",
+     "// (y = 0) is stored before the 2.0f (0081c434) comparison; the delta lives in worldPosition's slot.",
+     "// Rejected: donor body (delta.y = 0 before magnitude; separate delta, 308 bytes); separate",
+     "// G3D::Vector3 delta = worldPosition - torsoPosition with y += 3 (335 bytes, extra 12-byte local);",
+     "// in-place `worldPosition -= translation; worldPosition.y += 3.0f` (339 bytes, stores x'/y'/z' as",
+     "// computed). Batch 25: (1) `-=` with `(worldPosition + G3D::Vector3(0, 3, 0)).magnitude()` -> 337",
+     "// bytes, y' no longer stored but x'/z' stored before the subtractions finish; (2) this form",
+     "// (assignment from operator- plus the temporary magnitude) -> 337 bytes, first divergence insn 63",
+     "// (0x5d9b2f): z' is stored before `fadd 3.0f` and the flattened y = 0 store is scheduled before the",
+     "// squares (target: z' stored after the fadd, y = 0 after the sum, sum order z'^2 + x'^2 + Y^2);",
+     "// (3) assignment from operator- with `worldPosition.y += 3.0f; magnitude()` -> 339 bytes (y = 0",
+     "// placed as the target, but sum order Y^2 last via fld st(2)). PARKED after three hypotheses.",
+     "// Batch 36 rejected: `(Vector3(0, 3, 0) + worldPosition).magnitude()` and a named `raised` temporary with",
+     "// y = 0 before the test (both identical, insn 63); y = 0 moved into the else branch (341 bytes)."
+    ]
+   },
+   {
+    "line": 355,
+    "text": [
+     "// setWalkRotationalVelocity 005dc090: inline body in humanoid/Humanoid2008.h (emitted here through the descriptor)."
+    ]
+   },
+   {
+    "line": 407,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 412,
+    "text": [
+     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 422,
+    "text": [
+     "// 00644670 (thiscall, ret 4): the 17 transition event ids. Case bodies are laid out in source order, not id order."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Http.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit5F8WinInet.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native WinINet transport of util/Http.cpp (inactive); declarations in native-headers/AppUnit5F8/HttpTransport.h.",
+     "// Verified by tests/record_native_app_unit5f8.py."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and",
+     "// .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and",
+     "// throws through a named message string; the WinHttp source reuses the WinINet message text (string bytes in the image)."
+    ]
+   },
+   {
+    "line": 71,
+    "text": [
+     "// Handle owner (analog name): its destructor is the out-of-line row 005f9440 (InternetCloseHandle) that the transport's unwind",
+     "// paths call."
+    ]
+   },
+   {
+    "line": 92,
+    "text": [
+     "// 005f9c30"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit570_2008ServiceProvider.cpp",
+   "rebuild/2008-06/native-classes/ServiceLookup.cpp"
+  ],
+  "build": {
+   "flags": ""
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Inactive 2008-06 native recovery: ServiceProvider::create(Instance*, const Name&) 005726f0 of the v8tree/Service.cpp",
+     "// unit 005726a0..00573060, against the committed native v8tree/Service.h and v8tree/Instance.h (read-only).",
+     "// Evidence (005726f0, 216 B): walks context -> parent (+0x104) until __RTDynamicCast(context, 0, Instance, ServiceProvider)",
+     "// is non-null, then calls createChild through the Instance vtable (slot 0x34) and Instance::setParent 0055a8f0 when the",
+     "// returned child is non-null; returns child.get(). See tests/record_native_app_unit570_2008.py."
+    ]
+   },
+   {
+    "line": 31,
+    "text": [
+     "// Batch 32 measurement against a scratch v8tree/Service.h that declares the five protected overrides below and",
+     "// gives ServiceAdded / ServiceRemoving an `X(Instance* service) : service(shared_from(service)) {}` constructor:",
+     "// onChildRemoving 00572b40, onChildAdded 00572ca0, onDescendentAdded 005726a0, onDescendentRemoving 005726c0 and",
+     "// clearServices 00572db0 IDENTICAL (relocs masked). createChild 00572e40 stays a near miss (224 B vs 191 B: the",
+     "// target shares one release of `instance` between both returns; the ternary `instance ? instance : create(...)`",
+     "// was worse, 263 B).",
+     "// Needs the ServiceProvider overrides declared in v8tree/Service.h (proposal; the recorder builds these only against a",
+     "// generated copy of that header under out/app-unit570-2008/pending/ and records them exact=false)."
+    ]
+   },
+   {
+    "line": 62,
+    "text": [
+     "// Batch 11 (mb04): the remaining Service.cpp vtable bodies. All four are slots of ??_7ServiceProvider@RBX@@6B@",
+     "// 0082f1bc (askAddChild slot 2, onChildAdded slot 7, onChildRemoving slot 8) and need the overrides, plus an",
+     "// Instance* constructor for ServiceAdded/ServiceRemoving (in-place shared_from into the raise argument slot, the",
+     "// Network::CharacterRemoving pattern), declared in v8tree/Service.h (proposal). Built only in the pending header copy."
+    ]
+   },
+   {
+    "line": 68,
+    "text": [
+     "// __RTDynamicCast(child, 0, Instance 0092907c, Service 00929844); getNullName 00554270 compared with the",
+     "// DescribedBase (+0x10) getClassName slot 1; serviceMap operator[] (folded 00592610) + shared_ptr assign",
+     "// 004025b0; raise of the ServiceAdded notifier at +0x150 (folded 0048ba70). No Instance::onChildAdded call."
+    ]
+   },
+   {
+    "line": 84,
+    "text": [
+     "// serviceMap.find (folded 00591bd0) against end(); raise of the ServiceRemoving notifier at +0x170 (folded",
+     "// 005728f0). The binary neither erases the map entry nor calls Instance::onChildRemoving.",
+     "// Trial 2: named iterator, end() read after find (trial 1 compared find() with end() directly: end() was",
+     "// loaded before the find call and the returned iterator was used through its address, 129 B)."
+    ]
+   },
+   {
+    "line": 93,
+    "text": [
+     "// 00572bc0 (registry placeholder func_00572bc0, 223 B, ret 4): ServiceProvider::onAddListener, slot 1 of the",
+     "// Notifier<ServiceProvider, ServiceAdded> subobject vtables at +0x150 (ServiceProvider 0082f130, GlobalSettings,",
+     "// DataModel and their DescribedNonCreatable/NonFactoryProduct vtables; util/Events.h declares the virtual). Children",
+     "// at [this-0x48] (Instance +0x108); __RTDynamicCast(child, 0, Instance 0092907c, Service 00929844); the event built",
+     "// in place by shared_from 00618a40 and raise(event, listener) 0048b030. Body: the 2007 openrbx",
+     "// v8tree/Service.cpp ServiceProvider::onAddListener. Needs the override and ServiceAdded(Instance*) declared in",
+     "// v8tree/Service.h (proposal)."
+    ]
+   },
+   {
+    "line": 116,
+    "text": [
+     "// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80",
+     "// and head reset at +0x1a8 (same body as openrbx-selective/v8tree/ServiceSelected.cpp)."
+    ]
+   },
+   {
+    "line": 125,
+    "text": [
+     "// 00575240 (36 B) ServiceProvider::askAddChild, vtable slot 2. It lies in the DataModel.cpp COMDAT run",
+     "// (00574f10..0057c1af), not in Service.cpp 005726a0..00573060, so it is an in-class inline body of v8tree/Service.h",
+     "// emitted out of line; proposal for that header:",
+     "//     virtual bool askAddChild(const Instance* instance) const { return dynamic_cast<const Service*>(instance) != NULL; }",
+     "// (__RTDynamicCast(instance, 0, Instance, Service); neg/sbb/neg)."
+    ]
+   },
+   {
+    "line": 133,
+    "text": [
+     "// Batch 32 measurement (scratch copy of v8tree/Service.h with the proposal below plus the NATIVE_APPUNIT570_PENDING",
+     "// declarations, compiled with this unit's default flags): 005729c0 IDENTICAL (relocs masked, 197 B).",
+     "// 005729c0 (197 B, ret 0x20): ?findServiceByClassNameString@ServiceProvider@RBX@@AAE?AV?$shared_ptr@VInstance@RBX@@@",
+     "// boost@@V?$basic_string@...@@Z (registry; private, by-value std::string). Name::lookup(const std::string&) 00554180",
+     "// compared by address with getNullName 00554270; on a miss G3D::format 00509b10 of \"'%s' is not a valid Service name\"",
+     "// (0082f7e8) into std::runtime_error 00409d50, thrown (_CxxThrowException, 008d1bc8); else create(this, name) 005726f0",
+     "// and shared_from 00618a40 (folded) into the return slot; the argument string is destroyed (MSVCP90 import).",
+     "// Blocked: v8tree/Service.h (core) does not declare it. Proposal for that header, in the private section:",
+     "//     boost::shared_ptr<Instance> findServiceByClassNameString(std::string className);"
+    ]
+   },
+   {
+    "line": 146,
+    "text": [
+     "// Batch 32: getNullName on the left gives the target `cmp eax, esi` (the reverse order compared esi, eax)."
+    ]
+   },
+   {
+    "line": 168,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/RobloxReportView.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/CRobloxReportView.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+  },
+  "notes": [
    {
     "line": 10,
     "text": [
-     "// 00962da8: the 2D text font, an Ogre::SharedPtr<RbxFont> (vptr 0084d1d4, pRep at 00962dac) assigned from",
-     "// RbxFont::fromFile by the AdornRbxGfx constructor 00674210 (guard `[00962dac] == 0`, call 00670670 on 00962da8).",
-     "// INFERRED: the global is defined here (dynamic init constructs the empty SharedPtr: vptr + null pRep, the state the",
-     "// constructor's `[00962dac] == 0` guard tests); declared extern only, nothing constructed it and exact code",
-     "// assigned into a null-vptr object.",
-     "// 00962da8: font2d (SharedPtr vptr; pRep 00962dac, pUseCount 00962db0)"
+     "// Entry order from the AFX_MSGMAP_ENTRY table at 008187b8 (base 006c6890 CXTPReportView::GetThisMessageMap)."
     ]
    },
    {
-    "line": 18,
+    "line": 16,
     "text": [
-     "// 0066f900 (slot 5): tail-jumps to Viewport::getActualWidth (rgmain import)."
+     "// Original 00457a40."
     ]
    },
    {
-    "line": 24,
+    "line": 22,
     "text": [
-     "// 0066f910 (slot 6)"
+     "// Original 00458b70."
     ]
    },
    {
-    "line": 30,
+    "line": 28,
     "text": [
-     "// 0066fda0 (slot 13): RbxFont::draw2D 00684730 with the y position flipped against the viewport height; the",
-     "// result is written back as (x, y) of the returned Vector2."
+     "// Original 00455fd0: two read-only columns (\"Name\" tree column, \"Value\"), no group-by box."
     ]
    },
    {
-    "line": 55,
+    "line": 46,
     "text": [
-     "// 00673a90 (slot 0). NEAR MISS: 1613 B like the target, identical instruction stream; only the stack spill slot",
-     "// numbering (esp+0x10/0x14/0x1c vs the target's 0x14/0x10) and frame size (0x14 vs 0x18) differ. The",
-     "// explosion / sparkle nodes hold ParticleSystems (getAttachedObject(0) at -0x20, destroyParticleSystem slot",
-     "// 0x134, removeAndDestroyChild slot 0x170). Tried: single-expression sm loads, sm locals per call, sm",
-     "// local per if-block; none reproduced the extra temp.",
-     "// 2026-11-29: one `sm` local hoisted to the top gives 99.88% (only the explosion loop's spill slot,",
-     "// esp+0x10 vs 0x14, still differs); a loop-local sm there, sm after root, or a hoisted i change nothing."
+     "// Original 00456e60."
+    ]
+   },
+   {
+    "line": 53,
+    "text": [
+     "// Original 004589c0."
+    ]
+   },
+   {
+    "line": 64,
+    "text": [
+     "// Original 00458700 (open, 669 vs 700 bytes): every statement aligns; the original emits a separate release of",
+     "// the argument for the early return and tail-merges it into the final release, this build jumps to the common one.",
+     "// PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside",
+     "// `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).",
+     "// The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result)."
+    ]
+   },
+   {
+    "line": 75,
+    "text": [
+     "// ServiceProvider::find<RunService>(provider) inline form (null test, member find 00452c80; result unused)."
+    ]
+   },
+   {
+    "line": 99,
+    "text": [
+     "// Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical",
+     "// (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').",
+     "// The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().",
+     "// (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)"
     ]
    },
    {
     "line": 114,
     "text": [
-     "// 00670210 (vtable slot 8, ret 8 = hidden Rect2D + TextureProxyBaseRef by value): resolve (TextureProxyBase slot 6,",
-     "// the visual engine pointer passed as in setTexture 006700e0) with its RCP discarded, then",
-     "// TextureManager::getSingleton().getByName(filename +0x0c) (ResourceManager vtable +0x4c) into a TexturePtr;",
-     "// getHeight (+0x64) is read before getWidth (+0x60) (right-to-left arguments), both size_t (unsigned fild fix-up)."
+     "// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in",
+     "// batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:",
+     "// updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString",
+     "// conversions through mfc90 #910, as in the target) keeps every other body of this unit identical."
     ]
    },
    {
-    "line": 127,
+    "line": 119,
     "text": [
-     "// 00670d50 (vtable slot 2): the particle budget from the video memory (Ogre::getVideoMemory 00678510: 5000 under",
-     "// 60,000,000 bytes, 12000 over 300,000,000, else 10000), particleCount (+0x44) = the quotas of every explosion",
-     "// (+0xb8) and sparkle (+0xf4) system (the node's attached object 0, ParticleSystem at -0x20). Over budget, every",
-     "// explosion's quota is scaled and its emitter 0 slowed by scale^(1/3) (0084d230, a float 1/3 widened) with",
-     "// duration + (scale - 1) * 0.4 (00827494 1.0f, 00832a18 0.4f); every sparkle keeps one particle. ParticleEmitter",
-     "// slots from the Ogre 1.4.5 class layout: +0x48/+0x4c set{Min,Max}ParticleVelocity, +0x54/+0x58 get..., +0xbc",
-     "// getDuration, +0xc0/+0xc4 set{Min,Max}Duration.",
-     "// NEAR MISS 96.8%: same 903 bytes and frame; maxParticles / the iterators sit 4 / 8 bytes lower than the target's",
-     "// (esp+0x14 vs 0x18, 0x30 vs 0x38). Tried: one shared iterator (frame 0x28, 95.1%), iterator vs const_iterator,",
-     "// quota or all loop locals declared first."
+     "// File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120",
+     "// (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp)."
     ]
    },
    {
-    "line": 181,
+    "line": 124,
     "text": [
-     "// 00671f00 (ret 0xc, called by the 3D primitives): per submesh of MESH a pooled sub-entity (allocateSubEntity",
-     "// 00671d60) gets the submesh (004208f0), the transform (Matrix4 +0xf0, rep movsd) and the material (setMaterial",
-     "// 006850a0), and joins the RbxEntity (+0x98, func_0067da50). getNumSubMeshes is re-read every iteration."
+     "// INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool",
+     "// that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample",
+     "// time), 00931800 a .data float 60.0 (seconds between samples, compared as `* 1.01`), 0096dd84 the FILE*."
     ]
    },
    {
-    "line": 196,
+    "line": 132,
     "text": [
-     "// 006700e0 (vtable slot 7, ret 8 = int + TextureProxyBaseRef by value): the 2D texture name (+0x08) becomes \"\"",
-     "// for a null proxy, else the proxy's filename (+0x0c), and the proxy is resolved against the visual engine",
-     "// (TextureProxyBase slot 6, its RCP result discarded) as in getTextureSize 00670210. `id` is unused."
+     "// Original 00456c30 (559 B, registry name updateStats): under the DataModel lock repopulates and redraws the report;",
+     "// when the (disabled) benchmark log is on, the first call records the start time and every later call past",
+     "// 1.01 * interval opens \"c:\\roblox_bench_<time>.txt\" once (std::exception on failure) and appends the wall time and",
+     "// the record tree. The exception message stays a CString temporary converted in the throw expression (EH state 6",
+     "// covers it; a named const char* local was rejected: extra frame slot and early destruction)."
     ]
    },
    {
-    "line": 218,
+    "line": 160,
     "text": [
-     "// 00670400 (thiscall, ret 8; callers cylinderAlongX 006726a0, sphere 00672ba0, quad 00672f50, ray 006735a0).",
-     "// INFERRED: name and the int parameter's meaning (registry placeholder func_00670400; the openrbx 2007 analog",
-     "// AppDraw/AdornRbxGfx.cpp calls it FUN_0066aae0). Body: _snprintf format 0084d214 (64-byte buffer), MaterialManager",
-     "// getByName (vtable +0x4c) into textureMaterial +0x24, create (vtable +0x10, group \"General\" 008163c4) when null, then pass 0",
-     "// of technique 0: setAmbient / setDiffuse / setSpecular / setShininess (0x827490) and setLightingEnabled(true)."
+     "// Original 00456820 (1038 B, registry placeholder; INFERRED name logRecords): writes \"<indent><name> = <value>\\n\" for",
+     "// every record whose value caption is not empty, skipping the \"Render\" and \"Sound\" subtrees, and recurses into child",
+     "// records with the indent extended by \"<name>::\". The name / value items are found by dynamic_cast over the",
+     "// record's items (TypeDescriptors 00932114 CNameItem, 00932168 CValueItem; the last match wins)."
     ]
    },
    {
-    "line": 251,
+    "line": 188,
     "text": [
-     "// 00672ba0 (vtable slot 17): one cached unit-sphere mesh \"sph0001\" (meshes +0x78; getMesh 006712e0), built on first",
-     "// use by RbxAdornState::sphere 006892d0 (radius 1, 17 slices, 17 stacks) as ManualObject \"sph\" + uniqueName, every",
-     "// section on the colour material (+0x24, setColorMaterial 00670400 with solidColor * 0.8f 00819b48), converted to",
-     "// mesh sceneManager name + \"smsh\" + meshes.size() in the default resource group, cached, and its bounding sphere",
-     "// registered per submesh on renderNode (+0x34, RbxSceneNode::setSphere slot 113). Then scaled by the radius at",
-     "// the centre (getObjectToWorld 0066faf0, identity rotation) into sub-entities (addMesh 00671f00).",
-     "// DRAFT 72.5%: same calls in the same order, frame 0x14c vs the target's 0x144 (8 bytes more temporaries shift",
-     "// every stack offset). Tried: named radius local, named rotation/scale/offset locals, MeshPtr assigned after",
-     "// declaration, setColorMaterial before the RbxAdornState (80.5% but reorders the constructor call: wrong)."
-    ]
-   },
-   {
-    "line": 285,
-    "text": [
-     "// RBX::AdornRbxGfx 2D drawing and render-pass members as compiled into the June 2008 client (inactive native recovery).",
-     "// Same original unit as native-classes/AdornRbxGfx.cpp (image block 0066f900..006743eb); kept in a separate file",
-     "// because that file is read-only for this batch. Declarations: native-headers/RbxGraphics/AdornRbxGfx2008.h.",
-     "// The VisualEngine (+0x4) members used here come from OgreRbx/VisualEngine2008.h: viewport +0x10, twoD +0x14,",
-     "// sceneManager +0x4. The 2D primitives go through Ogre::TwoDManager (OgreRbxNode/TwoDManager2008.h)."
-    ]
-   },
-   {
-    "line": 294,
-    "text": [
-     "// 0097da58: the uniqueName counter, reset here. finishRenderPass is exact only with an external-linkage counter:",
-     "// with a file-local `static int` MSVC hoists the entity (+0x98) load above the store, while 00671fb0 stores",
-     "// first. AdornRbxGfx.cpp (same original unit) still defines it `static`; see the batch header proposal."
-    ]
-   },
-   {
-    "line": 299,
-    "text": [
-     "// 0066f920 (slot 11): addQuad 00682d60 with a copy of texture2d (+0x8), full texture coordinates (0, 0, 1, 1).",
-     "// y is flipped against the viewport height (slot 6 getHeight 0066f910)."
-    ]
-   },
-   {
-    "line": 309,
-    "text": [
-     "// Inline helper of 0066f9c0 (no out-of-line copy in the image). Its by-value float parameters are evaluated right",
-     "// to left (color, y1, x1, y0, x0, then twoD), which is the original's spill order: y1, x1, y0, x0 are stored before",
-     "// visualEngine->twoD is loaded into edi and before the two getHeight calls. The helper's name is a naming choice."
-    ]
-   },
-   {
-    "line": 321,
-    "text": [
-     "// 0066f9c0 (slot 10): primitive 00683000 with operation type 2 (OT_LINE_LIST); thick is unused. Exact (138 B) with",
-     "// the rect floats passed through the inline helper above. Rejected (same size, store order differs): a",
-     "// `TwoDManager* twoD` local with direct rect.x0().. arguments (twoD loaded first), no local (twoD loaded after the",
-     "// getHeight calls), float locals x0/y0/x1/y1 (spill order reversed), a Rect2D local copy (spill order reversed)."
-    ]
-   },
-   {
-    "line": 330,
-    "text": [
-     "// 0066fa50 (slot 9): 006830b0 with the two end points."
-    ]
-   },
-   {
-    "line": 339,
-    "text": [
-     "// 00670020 (slot 4): Rect2D::xyxy is out of line at 0045b950."
-    ]
-   },
-   {
-    "line": 347,
-    "text": [
-     "// 00671f90 (slot 3)"
-    ]
-   },
-   {
-    "line": 364,
-    "text": [
-     "// INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90",
-     "// is declared as an extern \"C\" __fastcall helper (ecx = this, edx = dummy)."
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]

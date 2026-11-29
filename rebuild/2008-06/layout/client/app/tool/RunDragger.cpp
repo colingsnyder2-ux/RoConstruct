@@ -295,13 +295,14 @@ namespace RBX
 			snapInfo.snap = NULL;
 	}
 
-	void RunDragger::smartPtrHackPost()
-	{
-		if (snapInfo.snap)
-			snapPart = shared_from(PartInstance::fromPrimitive(snapInfo.snap));
-		else
-			snapPart.reset();
-	}
+void RunDragger::smartPtrHackPost()
+{
+	boost::shared_ptr<PartInstance> value = snapPart.lock();
+	if (PartInstance::nonNullInWorkspace(value))
+		snapInfo.snap = value->getPrimitive();
+	else
+		snapInfo.snap = NULL;
+}
 
 	void RunDragger::init(Workspace* workspace, boost::weak_ptr<PartInstance> part, const G3D::Vector3& hitPoint)
 	{

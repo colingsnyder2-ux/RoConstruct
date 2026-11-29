@@ -144,3 +144,10 @@ void ServiceProvider::clearServices(void)
 	serviceMap.clear();
 }
 }
+
+namespace RBX
+{
+ServiceProvider::ServiceProvider(void)
+{
+}
+}

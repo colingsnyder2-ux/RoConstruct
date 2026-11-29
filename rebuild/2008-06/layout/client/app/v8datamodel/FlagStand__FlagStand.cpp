@@ -76,25 +76,23 @@ namespace RBX
 		return NULL;
 	}
 
-	void FlagStand::AffixFlag(Flag* flag)
-	{
-		if (!GetFlag())
-		{
-			flag->setParent(getParent());
+void FlagStand::AffixFlag(Flag* flag)
+{
+	if (GetFlag())
+		return;
 
-			PartInstance* handle = flag->getHandle();
-			if (handle)
-			{
-				handle->setCoordinateFrame(G3D::CoordinateFrame());
+	flag->setParent(getParent());
+	PartInstance* handle = flag->getHandle();
+	if (!handle)
+		return;
 
-				G3D::Vector3 location = getLocation().translation;
-				location.y += 0.5f;
+	handle->setCoordinateFrame(G3D::CoordinateFrame());
 
-				handle->moveToPoint(location);
-				handle->join();
-			}
-		}
-	}
+	G3D::Vector3 position = getLocation().translation;
+	position.y += 0.5f;
+	handle->moveToPoint(position);
+	handle->join();
+}
 
 	void FlagStand::setTeamColor(BrickColor color)
 	{

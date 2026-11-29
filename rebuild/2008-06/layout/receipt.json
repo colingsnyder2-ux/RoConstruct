@@ -1,6 +1,21 @@
 {
- "files": 1466,
+ "files": 1464,
  "merged_units": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/FlagStand.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
+    "rebuild/2008-06/native-classes/FlagStandService.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/part-embedded",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espclaude_12fb1623c20ba0ae__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandservicelocalaa4966d7c1be1498__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandvirtualbe7b24435e7fb07c__O2GSEHscMDfp.cpp",
+    "rebuild/2008-06/native-classes/FlagStand.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/app/gui/ArrowPanel.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/GuiWidgets2008Arrow.cpp",
@@ -79,24 +94,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/Humanoid2008.cpp",
-    "rebuild/2008-06/native-classes/HumanoidStateTransition.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_walknativehumanoidlayoutefa12ae2d470dac4__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_listenerclasstypesb23cf820a44cdb4c__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/HumanoidCamera.cpp",
-    "rebuild/2008-06/native-classes/HumanoidRecovery_005db680.cpp",
-    "rebuild/2008-06/native-classes/HumanoidLocalHead.cpp",
-    "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_005d7d20.cpp"
-   ]
   },
   "rebuild/2008-06/layout/client/app/reflection/reflection_object.cpp": {
    "sources": [
@@ -285,24 +282,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/Http.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/AppUnit5F8WinInet.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/HttpResultCheck.cpp",
-    "rebuild/2008-06/native-classes/HttpRobloxSite.cpp",
-    "rebuild/2008-06/native-classes/HttpScriptCheck.cpp",
-    "rebuild/2008-06/native-classes/HttpTransport.cpp",
-    "rebuild/2008-06/native-classes/HttpTrustCheck.cpp",
-    "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
-    "rebuild/2008-06/native-classes/HttpWinInet.cpp",
-    "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp"
-   ]
   },
   "rebuild/2008-06/layout/client/app/util/irenderable.cpp": {
    "sources": [
@@ -636,21 +615,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/FlagStand.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
-    "rebuild/2008-06/native-classes/FlagStandService.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/part-embedded",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espclaude_12fb1623c20ba0ae__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandservicelocalaa4966d7c1be1498__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandvirtualbe7b24435e7fb07c__O2GSEHscMDfp.cpp",
-    "rebuild/2008-06/native-classes/FlagStand.cpp"
-   ]
   },
   "rebuild/2008-06/layout/client/app/v8datamodel/GuiBuilder.cpp": {
    "sources": [
@@ -1118,19 +1082,6 @@
     "rebuild/2008-06/native-classes/InstanceReadProperty.cpp"
    ]
   },
-  "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/AppUnit570_2008ServiceProvider.cpp",
-    "rebuild/2008-06/native-classes/ServiceLookup.cpp"
-   ],
-   "flags": "",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/AutoRecover_00572b40.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_00572ca0.cpp"
-   ]
-  },
   "rebuild/2008-06/layout/client/app/v8tree/Verb.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/VerbContainerLookup.cpp",
@@ -1562,6 +1513,30 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
   },
+  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
+    "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
+    "rebuild/2008-06/native-classes/ReplicatorRecovery_004aafc0.cpp",
+    "rebuild/2008-06/native-classes/PeerLifetime.cpp",
+    "rebuild/2008-06/native-classes/PeerConstructor.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espclaude_75b06e686af54303__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_3c5ef1110f0fff6f__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_e3630ff3e82b33fa__O2Ob2GSEHscM.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-net-dll/roc_replicator_property_native_offset_91d34afc4bce4141__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-net-dll/roc_unit_c815068b43dd88be__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-net-dll/roc_unit_cc32e74e273c8479__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
+    "rebuild/2008-06/native-classes/ReplicatorReadMarker_004b8490.cpp",
+    "rebuild/2008-06/native-classes/AppUnit4ACPeerHeartbeat.cpp",
+    "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/network/server.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/AppUnit4A0ServerDescriptors.cpp",
@@ -1611,6 +1586,27 @@
    "path": "inferred",
    "left_out": [
     "rebuild/2008-06/native-classes/AutoRecover_006765b0.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/AdornRbxGfx3.cpp",
+    "rebuild/2008-06/native-classes/AdornRbxGfx2d.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_006741f0.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_owner_native_context_snapshote7de5a5d309ab388__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_owner_native_particle_localb0ade42fadd1538d__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_ray_native_orientation4aeecbaf163133f1__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeM_854f25b05ca3c1ba__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_codex_alias_55cb3ee98c5c3f01__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_369ebbc72e42bae0__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_8ec9b5cde1252dbf__O2Ob2OiOtOyG.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
+    "rebuild/2008-06/native-classes/AdornRbxGfx.cpp"
    ]
   },
   "rebuild/2008-06/layout/client/rendering/appdraw/HitTest.cpp": {
@@ -2084,17 +2080,6 @@
     "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_publishideliteral21970d0d89d3ee76__O2GSEHscMD.cpp"
    ]
   },
-  "rebuild/2008-06/layout/client/win/RobloxReportView.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/CRobloxReportView.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp"
-   ]
-  },
   "rebuild/2008-06/layout/client/win/RobloxTreeCtrl.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
@@ -2178,63 +2163,76 @@
     "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp"
    ]
   },
-  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
+  "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
    "sources": [
-    "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
-    "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
-    "rebuild/2008-06/native-classes/ReplicatorRecovery_004aafc0.cpp",
-    "rebuild/2008-06/native-classes/PeerLifetime.cpp",
-    "rebuild/2008-06/native-classes/PeerConstructor.cpp"
+    "rebuild/2008-06/native-classes/Humanoid2008.cpp",
+    "rebuild/2008-06/native-classes/HumanoidStateTransition.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espclaude_75b06e686af54303__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_3c5ef1110f0fff6f__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_e3630ff3e82b33fa__O2Ob2GSEHscM.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-net-dll/roc_replicator_property_native_offset_91d34afc4bce4141__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-net-dll/roc_unit_c815068b43dd88be__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-net-dll/roc_unit_cc32e74e273c8479__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
-    "rebuild/2008-06/native-classes/ReplicatorReadMarker_004b8490.cpp",
-    "rebuild/2008-06/native-classes/AppUnit4ACPeerHeartbeat.cpp",
-    "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp"
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_walknativehumanoidlayoutefa12ae2d470dac4__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_listenerclasstypesb23cf820a44cdb4c__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/HumanoidCamera.cpp",
+    "rebuild/2008-06/native-classes/HumanoidRecovery_005db680.cpp",
+    "rebuild/2008-06/native-classes/HumanoidLocalHead.cpp",
+    "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_005d7d20.cpp"
    ]
   },
-  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http.cpp": {
    "sources": [
-    "rebuild/2008-06/native-classes/AdornRbxGfx3.cpp",
-    "rebuild/2008-06/native-classes/AdornRbxGfx2d.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_006741f0.cpp"
+    "rebuild/2008-06/native-classes/AppUnit5F8WinInet.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_owner_native_context_snapshote7de5a5d309ab388__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_owner_native_particle_localb0ade42fadd1538d__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_ray_native_orientation4aeecbaf163133f1__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeM_854f25b05ca3c1ba__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_codex_alias_55cb3ee98c5c3f01__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_369ebbc72e42bae0__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_8ec9b5cde1252dbf__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
-    "rebuild/2008-06/native-classes/AdornRbxGfx.cpp"
+    "rebuild/2008-06/native-classes/HttpResultCheck.cpp",
+    "rebuild/2008-06/native-classes/HttpRobloxSite.cpp",
+    "rebuild/2008-06/native-classes/HttpScriptCheck.cpp",
+    "rebuild/2008-06/native-classes/HttpTransport.cpp",
+    "rebuild/2008-06/native-classes/HttpTrustCheck.cpp",
+    "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/AppUnit570_2008ServiceProvider.cpp",
+    "rebuild/2008-06/native-classes/ServiceLookup.cpp"
+   ],
+   "flags": "",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/AutoRecover_00572b40.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_00572ca0.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/win/RobloxReportView.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/CRobloxReportView.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp"
    ]
   }
  },
- "inferred_path_files": 1018,
+ "inferred_path_files": 1016,
  "status": {
-  "clean-identical": 1032,
+  "clean-identical": 1030,
   "verbatim-identical": 21,
   "dropped": 51,
   "clean (token-identical)": 236,
   "verbatim (line-sensitive macros)": 18
  },
  "held_back": {
-  "no original path": 3178,
-  "merge or conflict, exported as piece": 861,
+  "no original path": 3180,
+  "merge or conflict, exported as piece": 859,
   "inferred path with no folder evidence": 30,
   "requires_inline_placement_review": 5,
   "library source (XTP, MFC, ATL): no Roblox path": 232,
@@ -4758,16 +4756,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/Http__HttpWinHttp.cpp": {
-   "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/Http__HttpWinInet.cpp": {
-   "source": "rebuild/2008-06/native-classes/HttpWinInet.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/network/raknet30/source/DS_HuffmanEncodingTree__HuffmanEncodingTree.cpp": {
    "source": "rebuild/2008-06/native-classes/HuffmanEncodingTree.cpp",
    "status": "clean-identical",
@@ -6523,7 +6511,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/replicator__ReplicatorReadMarker_004b8490.cpp": {
+  "rebuild/2008-06/layout/client/network/Replicator__ReplicatorReadMarker_004b8490.cpp": {
    "source": "rebuild/2008-06/native-classes/ReplicatorReadMarker_004b8490.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -6743,7 +6731,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/datamodel__ServiceProviderAskAddChild.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel__ServiceProviderAskAddChild.cpp": {
    "source": "rebuild/2008-06/native-classes/ServiceProviderAskAddChild.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -9042,13 +9030,13 @@
  "coverage": {
   "note": "code bytes whose native source is in this export; not a link or runtime claim",
   "executable_code_bytes": 3742156,
-  "exported_bytes": 975513,
-  "exported_percent": 26.07,
+  "exported_bytes": 968807,
+  "exported_percent": 25.89,
   "tiers": {
    "inferred path": {
-    "files": 943,
-    "functions": 1687,
-    "bytes": 321683
+    "files": 941,
+    "functions": 1671,
+    "bytes": 314977
    },
    "original path": {
     "files": 110,
@@ -10490,7 +10478,7 @@
   "proof": "layout_split.py: pieces' objects equal the original unit's symbols, bytes and relocations (compare_merge, dedupe)"
  },
  "multicopy": {
-  "addresses_added": 2678,
+  "addresses_added": 2708,
   "tier": "exact copy in exported unit",
   "proof": "census exact check of a source exported in this tree; other exact copies exist outside it"
  }

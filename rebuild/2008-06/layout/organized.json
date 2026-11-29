@@ -10209,70 +10209,6 @@
 "client/app/util/Timer.cpp",
 "inferred path"
 ],
-"005f20e0": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f2c40": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f2cf0": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f3e80": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f3f00": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f4280": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f4990": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f8b60": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"inferred path"
-],
-"005f9440": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9450": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9510": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9800": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9880": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9920": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9ae0": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
-"005f9c30": [
-"client/app/util/Http__HttpWinInet.cpp",
-"inferred path"
-],
 "005fa770": [
 "client/app/v8kernel/Body.cpp",
 "merged unit, complete"
@@ -17329,6 +17265,10 @@
 "client/win/DHTMLWindow.cpp",
 "exact copy in exported unit"
 ],
+"00417bd0": [
+"client/win/DHTMLWindow.cpp",
+"exact copy in exported unit"
+],
 "00417c70": [
 "client/win/DHTMLWindow.cpp",
 "exact copy in exported unit"
@@ -17403,6 +17343,10 @@
 ],
 "0041b310": [
 "client/win/DHTMLWindow__AppLeaves2008Marshaller.cpp",
+"exact copy in exported unit"
+],
+"0041b660": [
+"client/win/DHTMLWindow.cpp",
 "exact copy in exported unit"
 ],
 "0041bbe0": [
@@ -19401,6 +19345,10 @@
 "client/app/gui/ScoreHud__ScoreHud.cpp",
 "exact copy in exported unit"
 ],
+"00492320": [
+"client/network/Player__NetworkPlayerRecovery_00492320.cpp",
+"exact copy in exported unit"
+],
 "00493760": [
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact copy in exported unit"
@@ -19561,6 +19509,10 @@
 "client/network/raknet30/source/PluginInterface.cpp",
 "exact copy in exported unit"
 ],
+"0049f130": [
+"client/network/Client__Thunk_004968f0.cpp",
+"exact copy in exported unit"
+],
 "0049f2e0": [
 "client/network/Client__Thunk_004968f0.cpp",
 "exact copy in exported unit"
@@ -19653,6 +19605,10 @@
 "client/network/Streaming__AppUnit49C_2008Streaming.cpp",
 "exact copy in exported unit"
 ],
+"004a6de0": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact copy in exported unit"
+],
 "004a6ea0": [
 "client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
 "exact copy in exported unit"
@@ -19689,12 +19645,20 @@
 "client/rbxview/BrickMesh__ViewNewBrickMeshBuild2008.cpp",
 "exact copy in exported unit"
 ],
+"004a83e0": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact copy in exported unit"
+],
 "004a8d50": [
 "client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
 "exact copy in exported unit"
 ],
 "004aa0d0": [
 "client/app/util/SoundWorld.cpp",
+"exact copy in exported unit"
+],
+"004aae00": [
+"client/network/Replicator__FilePacketLoggerRecovery_004aae00.cpp",
 "exact copy in exported unit"
 ],
 "004aaea0": [
@@ -19813,6 +19777,10 @@
 "client/app/v8datamodel/GlobalSettings.cpp",
 "exact copy in exported unit"
 ],
+"004aeac0": [
+"client/app/unclassified/_Tree__ReplicatorIsSerializePending_004aeac0.cpp",
+"exact copy in exported unit"
+],
 "004af360": [
 "client/app/v8datamodel/DebrisService.cpp",
 "exact copy in exported unit"
@@ -19851,6 +19819,10 @@
 ],
 "004b7e10": [
 "client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact copy in exported unit"
+],
+"004b8490": [
+"client/network/Replicator__ReplicatorReadMarker_004b8490.cpp",
 "exact copy in exported unit"
 ],
 "004ba240": [
@@ -20473,6 +20445,10 @@
 "client/rendering/renderlib/Chunk__SceneManager2008.cpp",
 "exact copy in exported unit"
 ],
+"004e73b0": [
+"client/boost_1_34_1/libs/signals/src/connection__ViewNewPartChunkChildRemoved.cpp",
+"exact copy in exported unit"
+],
 "004e83a0": [
 "client/network/raknet30/source/PluginInterface.cpp",
 "exact copy in exported unit"
@@ -20739,6 +20715,10 @@
 ],
 "00503cb0": [
 "client/rendering/renderlib/Material__RenderMaterial.cpp",
+"exact copy in exported unit"
+],
+"00504b00": [
+"client/rendering/renderlib/RenderScene__RenderSceneClearProxy_00504b00.cpp",
 "exact copy in exported unit"
 ],
 "00507e80": [
@@ -21949,6 +21929,14 @@
 "client/app/util/ContentProvider__ContentProvider.cpp",
 "exact copy in exported unit"
 ],
+"00562670": [
+"client/app/util/ContentProvider__ContentProviderSub00562670.cpp",
+"exact copy in exported unit"
+],
+"00562730": [
+"client/app/util/ContentProvider__ContentProviderSub00562730.cpp",
+"exact copy in exported unit"
+],
 "00563150": [
 "client/app/v8datamodel/DebugSettings__DebugSettings.cpp",
 "exact copy in exported unit"
@@ -22445,6 +22433,10 @@
 "client/win/NullDoc.cpp",
 "exact copy in exported unit"
 ],
+"00575240": [
+"client/app/v8datamodel/DataModel__ServiceProviderAskAddChild.cpp",
+"exact copy in exported unit"
+],
 "00576450": [
 "client/app/v8datamodel/Accoutrement__AppUnit5B0_2008Accoutrement.cpp",
 "exact copy in exported unit"
@@ -22642,6 +22634,22 @@
 "exact copy in exported unit"
 ],
 "00584b30": [
+"client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp",
+"exact copy in exported unit"
+],
+"00584b90": [
+"client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp",
+"exact copy in exported unit"
+],
+"00584c00": [
+"client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp",
+"exact copy in exported unit"
+],
+"00584fc0": [
+"client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp",
+"exact copy in exported unit"
+],
+"00585050": [
 "client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp",
 "exact copy in exported unit"
 ],
@@ -23125,7 +23133,15 @@
 "client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
 "exact copy in exported unit"
 ],
+"005a05c0": [
+"client/app/v8datamodel/WorkspaceReset.cpp",
+"exact copy in exported unit"
+],
 "005a05d0": [
+"client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
+"exact copy in exported unit"
+],
+"005a0610": [
 "client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
 "exact copy in exported unit"
 ],
@@ -23206,6 +23222,10 @@
 "exact copy in exported unit"
 ],
 "005a24d0": [
+"client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
+"exact copy in exported unit"
+],
+"005a2730": [
 "client/app/v8datamodel/Workspace__AppUnit5A0_2008Workspace.cpp",
 "exact copy in exported unit"
 ],
@@ -23357,6 +23377,10 @@
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact copy in exported unit"
 ],
+"005a9320": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact copy in exported unit"
+],
 "005a9810": [
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact copy in exported unit"
@@ -23406,6 +23430,10 @@
 "exact copy in exported unit"
 ],
 "005ad8c0": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005adc60": [
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact copy in exported unit"
 ],
@@ -23466,6 +23494,10 @@
 "exact copy in exported unit"
 ],
 "005b1020": [
+"client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
+"exact copy in exported unit"
+],
+"005b1110": [
 "client/app/v8datamodel/Accoutrement__Accoutrement.cpp",
 "exact copy in exported unit"
 ],
@@ -23803,6 +23835,10 @@
 ],
 "005c96c0": [
 "client/app/v8datamodel/Stats__StatsService.cpp",
+"exact copy in exported unit"
+],
+"005c9fe0": [
+"client/app/v8datamodel/Stats__Thunk_005c9ba0.cpp",
 "exact copy in exported unit"
 ],
 "005caa00": [
@@ -24453,6 +24489,10 @@
 "client/app/v8datamodel/JointInstance__GlueRotateCtors.cpp",
 "exact copy in exported unit"
 ],
+"005ef400": [
+"client/app/v8datamodel/FaceInstance__AppUnit5E8_2008FaceInstance.cpp",
+"exact copy in exported unit"
+],
 "005f1270": [
 "client/app/script/ScriptContext__ScriptContext2008State.cpp",
 "exact copy in exported unit"
@@ -24497,20 +24537,8 @@
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
 ],
-"005f24a0": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"exact copy in exported unit"
-],
-"005f24b0": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"exact copy in exported unit"
-],
 "005f2540": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
-"exact copy in exported unit"
-],
-"005f25c0": [
-"client/app/util/Http__HttpWinHttp.cpp",
 "exact copy in exported unit"
 ],
 "005f25d0": [
@@ -24519,10 +24547,6 @@
 ],
 "005f2630": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
-"exact copy in exported unit"
-],
-"005f26b0": [
-"client/app/util/Http__HttpWinHttp.cpp",
 "exact copy in exported unit"
 ],
 "005f26c0": [
@@ -24547,10 +24571,6 @@
 ],
 "005f2950": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
-"exact copy in exported unit"
-],
-"005f29d0": [
-"client/app/util/Http__HttpWinHttp.cpp",
 "exact copy in exported unit"
 ],
 "005f2a00": [
@@ -24631,14 +24651,6 @@
 ],
 "005f3740": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
-"exact copy in exported unit"
-],
-"005f37d0": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"exact copy in exported unit"
-],
-"005f3850": [
-"client/app/util/Http__HttpWinHttp.cpp",
 "exact copy in exported unit"
 ],
 "005f38e0": [
@@ -24759,10 +24771,6 @@
 ],
 "005f55c0": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
-"exact copy in exported unit"
-],
-"005f5650": [
-"client/app/util/Http__HttpWinHttp.cpp",
 "exact copy in exported unit"
 ],
 "005f56b0": [
@@ -24917,10 +24925,6 @@
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
 ],
-"005f6fd0": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"exact copy in exported unit"
-],
 "005f7080": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
@@ -24981,10 +24985,6 @@
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
 ],
-"005f8200": [
-"client/app/util/Http__HttpWinHttp.cpp",
-"exact copy in exported unit"
-],
 "005f8350": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
@@ -25013,6 +25013,10 @@
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
 ],
+"005f9450": [
+"client/app/util/Http__AppUnit5F8WinInet.cpp",
+"exact copy in exported unit"
+],
 "005f9520": [
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
@@ -25037,8 +25041,16 @@
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
 ],
+"005f9c30": [
+"client/app/util/Http__AppUnit5F8WinInet.cpp",
+"exact copy in exported unit"
+],
 "005fa610": [
 "client/app/v8kernel/Kernel__Kernel2008.cpp",
+"exact copy in exported unit"
+],
+"005fa620": [
+"client/app/v8kernel/Kernel__KernelRecovery.cpp",
 "exact copy in exported unit"
 ],
 "005faa20": [
@@ -25163,6 +25175,10 @@
 ],
 "00607ea0": [
 "client/app/v8world/Contact__BlockBlockContactRecovery_00607ea0.cpp",
+"exact copy in exported unit"
+],
+"00607f90": [
+"client/app/v8world/Contact__BlockBlockContactRecovery_00607f90.cpp",
 "exact copy in exported unit"
 ],
 "00608030": [
@@ -26033,6 +26049,18 @@
 "client/app/v8world/ClumpStage2__AppUnit668TreeStage.cpp",
 "exact copy in exported unit"
 ],
+"0064a420": [
+"client/app/unclassified/CleanStage__CleanStageRecovery_0064a420.cpp",
+"exact copy in exported unit"
+],
+"0064a460": [
+"client/app/unclassified/CleanStage__CleanStageRecovery_0064a420.cpp",
+"exact copy in exported unit"
+],
+"0064a510": [
+"client/app/unclassified/CleanStage__CleanStageRecovery_0064a420.cpp",
+"exact copy in exported unit"
+],
 "0064a5b0": [
 "client/app/v8world/sleepstage2.cpp",
 "exact copy in exported unit"
@@ -26045,6 +26073,10 @@
 "client/app/v8world/sleepstage2.cpp",
 "exact copy in exported unit"
 ],
+"0064a8c0": [
+"client/app/v8world/sleepstage__Recovery_0064a740_SleepStageRecovery_0064a740.cpp",
+"exact copy in exported unit"
+],
 "0064a900": [
 "client/app/gui/ChatOutput__ChatOutput.cpp",
 "exact copy in exported unit"
@@ -26055,6 +26087,18 @@
 ],
 "0064b2a0": [
 "client/app/script/ScriptContext__ScriptContextLifetime.cpp",
+"exact copy in exported unit"
+],
+"0064ca00": [
+"client/app/v8world/sleepstage__Recovery_0064a740_SleepStageRecovery_0064a740.cpp",
+"exact copy in exported unit"
+],
+"0064cec0": [
+"client/app/v8world/iworldstage__ClumpStageRecovery_0064cec0.cpp",
+"exact copy in exported unit"
+],
+"0064cf10": [
+"client/app/v8world/iworldstage__ClumpStageRecovery_0064cec0.cpp",
 "exact copy in exported unit"
 ],
 "0064d0b0": [
@@ -26146,6 +26190,10 @@
 "exact copy in exported unit"
 ],
 "00658200": [
+"client/app/v8datamodel/SafeChat.cpp",
+"exact copy in exported unit"
+],
+"00658360": [
 "client/app/v8datamodel/SafeChat.cpp",
 "exact copy in exported unit"
 ],
@@ -26761,6 +26809,10 @@
 "client/app/util/Http__AppUnit5F8WinInet.cpp",
 "exact copy in exported unit"
 ],
+"007a9c90": [
+"client/rendering/renderlib/RenderScene__RenderBaseMeshAccessors.cpp",
+"exact copy in exported unit"
+],
 "007accc0": [
 "client/rendering/renderlib/Material__RenderMaterial.cpp",
 "exact copy in exported unit"
@@ -27183,6 +27235,10 @@
 ],
 "007fba70": [
 "client/network/Client__NetworkClientServer2008Client.cpp",
+"exact copy in exported unit"
+],
+"007fbfc0": [
+"client/network/Replicator__ReplicatorReadMarker_004b8490.cpp",
 "exact copy in exported unit"
 ],
 "007fc8a0": [
