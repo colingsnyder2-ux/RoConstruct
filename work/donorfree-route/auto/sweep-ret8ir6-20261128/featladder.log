@@ -1,0 +1,11 @@
+step             | ours                               | orig                               | ok
+startup          | ok 4.0s                            | ok 3.3s                            | ok
+file_new         | alive "Roblox - [Place1]"          | alive "Roblox - [Place1]"          | ok
+cpu_idle         | 0%                                 | 7%                                 | ok
+explorer_roots   | Workspace, Players, Lighting, Star | Workspace, Players, Lighting, Star | ok
+insert_dialog    | visible                            | visible                            | ok
+insert_items     | Accoutrement, Backpack, BodyColors | Accoutrement, Backpack, BodyColors | ok
+run              | alive                              | alive                              | ok
+game_time        | n/a                                | advanced                           | DIFF
+reset            | alive                              | alive                              | ok
+score: 8/9

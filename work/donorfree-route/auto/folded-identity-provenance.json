@@ -20,8 +20,16 @@
       "full_nbad": 6264,
       "world_slots": 0,
       "matching_expected": 48958
+    },
+    "dragfix": {
+      "exe_sha256": "06ca83a26c1fd20b30bd37712ec1a9b048739ca1f1b34bf995e9fea8f7485a38",
+      "recorded_bad_slots": 2710,
+      "full_nbad": 6280,
+      "world_slots": 2,
+      "matching_expected": 48942
     }
   },
   "world_delta": 557,
+  "ret8_slot_divergence": 16,
   "limit": "Identity model of the frozen folded map, not a real relink, runtime or camera proof."
 }

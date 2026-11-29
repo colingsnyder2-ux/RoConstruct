@@ -15,6 +15,7 @@ args = sys.argv[1:]
 EXE = next((a for a in args if a.lower().endswith('.exe') and args[max(0, args.index(a) - 1)] != '--orig'), str(H / 'run/RobloxQT.exe'))
 ORIG = args[args.index('--orig') + 1] if '--orig' in args else str(H / 'run/RobloxOrig.exe')
 ONLY = set(args[args.index('--only') + 1].split(',')) if '--only' in args else None
+THROUGH = args[args.index('--through') + 1] if '--through' in args else None
 
 
 def cls(h):
@@ -119,6 +120,8 @@ def sweep(exe, names=None):
         if not d:
             c.close(); return {'_error': 'no dialog'}
         names = c.items(d)[1]; u.PostMessageW(d, 0x111, 2, 0); time.sleep(1)
+    if THROUGH and names and THROUGH in names:
+        names = names[:names.index(THROUGH) + 1]
     for n in names:
         if ONLY and n not in ONLY:
             continue

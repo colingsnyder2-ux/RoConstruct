@@ -1,14 +1,17 @@
-"""Compare IR6 and bindingworld under the frozen audit's folded-identity map.
+"""Compare IR6, bindingworld and dragfix under the frozen folded-identity map.
 
 The frozen IR6 audit was produced when func_00458e90 and func_0070bdf0 shared
 the rebuilt folded address 0x005dd850.  The current linkexp/qt.map splits those
 identities, so a fresh audit reports different totals and is not comparable with
 the frozen 2876/557 evidence.  This script models the frozen convention with a
-single-symbol map override and runs the SAME slot auditor on both candidates.
+single-symbol map override and runs the SAME slot auditor on each candidate.
 
 Result (2026-11-28): IR6 557 World / 3265 recorded bad slots; bindingworld
-0 World / 2708 recorded bad slots.  Delta is exactly the 557 World repairs.
-This is a code-level identity check, not a real relink or runtime proof.
+0 World / 2708 recorded bad slots; dragfix 0 World / 2717 recorded bad slots.
+The World delta is exactly 557.  Dragfix intentionally adds nine non-World
+folded-model divergences; those are the nine true ret-8 slots repaired from
+0x005dd850 to 0x0044cc10.  This is a code-level identity check, not a real
+relink, runtime or camera proof.
 """
 import hashlib
 import json
@@ -23,6 +26,7 @@ PROV = H / 'auto' / 'folded-identity-provenance.json'
 CANDIDATES = {
     'ir6': ('run/RobloxQTSweepIR6.exe', 'c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c'),
     'bindingworld': ('run/RobloxQTBindingWorld.exe', '7351dc40aed2cb0540b47b7fa2014bdf94a78d1be9f920f16877ad9ad6ea4c43'),
+    'dragfix': ('run/RobloxQTDragFix.exe', '06ca83a26c1fd20b30bd37712ec1a9b048739ca1f1b34bf995e9fea8f7485a38'),
 }
 SYMBOL = 'func_00458e90'
 FOLDED = '005dd850'
@@ -71,6 +75,8 @@ def main():
         }
 
     delta = results['ir6']['recorded_bad_slots'] - results['bindingworld']['recorded_bad_slots']
+    ret8_divergence = (results['dragfix']['full_nbad'] -
+                       results['bindingworld']['full_nbad'])
     prov = {
         'input_map_sha256': map_hash,
         'override_symbol': SYMBOL,
@@ -79,6 +85,7 @@ def main():
         'output_map_sha256': sha256(OUTMAP),
         'results': results,
         'world_delta': delta,
+        'ret8_slot_divergence': ret8_divergence,
         'limit': 'Identity model of the frozen folded map, not a real relink, runtime or camera proof.',
     }
     PROV.write_text(json.dumps(prov, indent=2), encoding='utf-8')

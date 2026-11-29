@@ -514,6 +514,13 @@
 "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 ]
 },
+"0041b6f0": {
+"file": "AppLeaves2008DHTMLWindowService.cpp",
+"signature": "Marshaller* acquireMarshaller()",
+"headers": [
+"AppLeaves2008/DHTMLWindowService2008.h"
+]
+},
 "0044a170": {
 "file": "AppLeaves2008DocTemplates.cpp",
 "signature": "CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* pDoc, CFrameWnd* pOther)",
@@ -541,6 +548,16 @@
 "00428180": {
 "file": "AppLeftovers.cpp",
 "signature": "void MainLogManager::startCrashReporter()",
+"headers": [
+"../native-donor-2007/LogManager.h",
+"PropertyGridItems2008.h",
+"v8datamodel/DataModel.h",
+"util/ContentProvider.h"
+]
+},
+"0049e490": {
+"file": "AppLeftovers.cpp",
+"signature": "LONG WINAPI CrashExceptionFilter(_EXCEPTION_POINTERS* ExceptionInfo)",
 "headers": [
 "../native-donor-2007/LogManager.h",
 "PropertyGridItems2008.h",
@@ -1329,6 +1346,51 @@
 "AppUnit5F0_2008/RealTime2008.h"
 ]
 },
+"00973934": {
+"file": "AppUnit550AggregateChunk.cpp",
+"signature": "MaterialBase* createMaterial()",
+"headers": [
+"RenderLib/AggregateChunk2008.h",
+"RenderLib/Material2008.h",
+"RenderLib/TextureProxy2008.h"
+]
+},
+"00551730": {
+"file": "AppUnit550AggregateChunk.cpp",
+"signature": "MaterialBase* createMaterial()",
+"headers": [
+"RenderLib/AggregateChunk2008.h",
+"RenderLib/Material2008.h",
+"RenderLib/TextureProxy2008.h"
+]
+},
+"004eb190": {
+"file": "AppUnit550AggregateChunk.cpp",
+"signature": "MaterialBase* createMaterial()",
+"headers": [
+"RenderLib/AggregateChunk2008.h",
+"RenderLib/Material2008.h",
+"RenderLib/TextureProxy2008.h"
+]
+},
+"00551920": {
+"file": "AppUnit550AggregateChunk.cpp",
+"signature": "RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, const std::string& filename, bool tiled)",
+"headers": [
+"RenderLib/AggregateChunk2008.h",
+"RenderLib/Material2008.h",
+"RenderLib/TextureProxy2008.h"
+]
+},
+"00551a30": {
+"file": "AppUnit550AggregateChunk.cpp",
+"signature": "RBX::TextureProxyBase* createStripTexture(G3D::TextureManager* textureManager, const std::string& filename)",
+"headers": [
+"RenderLib/AggregateChunk2008.h",
+"RenderLib/Material2008.h",
+"RenderLib/TextureProxy2008.h"
+]
+},
 "0055af90": {
 "file": "AppUnit558_2008Instance.cpp",
 "signature": "void Instance::setName(const std::string& value)",
@@ -1464,6 +1526,15 @@
 "v8datamodel/MergeBinder2008.h"
 ]
 },
+"005580e0": {
+"file": "AppUnit558_2008Instance.cpp",
+"signature": "boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()",
+"headers": [
+"AppUnit558_2008/InstanceDescendantRemoving2008.h",
+"v8xml/XmlElement.h",
+"v8datamodel/MergeBinder2008.h"
+]
+},
 "0055b5a0": {
 "file": "AppUnit558_2008Instance.cpp",
 "signature": "void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)",
@@ -1494,15 +1565,6 @@
 "005581b0": {
 "file": "AppUnit558_2008Instance.cpp",
 "signature": "Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) const",
-"headers": [
-"AppUnit558_2008/InstanceDescendantRemoving2008.h",
-"v8xml/XmlElement.h",
-"v8datamodel/MergeBinder2008.h"
-]
-},
-"005580e0": {
-"file": "AppUnit558_2008Instance.cpp",
-"signature": "boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()",
 "headers": [
 "AppUnit558_2008/InstanceDescendantRemoving2008.h",
 "v8xml/XmlElement.h",
@@ -1555,16 +1617,6 @@
 "signature": "void Selection::toggleSelection(Instance* instance)",
 "headers": [
 "v8datamodel/Selection.h"
-]
-},
-"0056cfb0": {
-"file": "AppUnit564_2008Type.cpp",
-"signature": "XmlElement* PropertyDescriptor::write(const DescribedBase* instance, bool ignoreWriteProtection) const",
-"headers": [
-"reflection/reflection.h",
-"v8tree/Instance.h",
-"util/ContentProvider.h",
-"G3D/Vector2int16.h"
 ]
 },
 "0056bee0": {
@@ -1731,6 +1783,16 @@
 "util/Object.h"
 ]
 },
+"00583860": {
+"file": "AppUnit57C_2008ModelInstance.cpp",
+"signature": "const Extents& Extents::zero()",
+"headers": [
+"v8datamodel/ModelInstance.h",
+"v8datamodel/PartInstance.h",
+"v8world/Primitive.h",
+"tool/DragUtilities.h"
+]
+},
 "00585050": {
 "file": "AppUnit57C_2008ModelInstance.cpp",
 "signature": "const Primitive* ModelInstance::getBiggestPrimitive() const",
@@ -1825,60 +1887,60 @@
 "file": "AppUnit57C_2008Script.cpp",
 "signature": "const Name& FactoryProduct<C, D, N>::className()",
 "headers": [
+"util/NativeContentProvider.h",
 "script/Script.h",
 "script/ScriptContext.h",
-"v8tree/Service.h",
-"util/ContentProvider.h"
+"v8tree/Service.h"
 ]
 },
 "00586f30": {
 "file": "AppUnit57C_2008Script.cpp",
 "signature": "void Script::setEmbeddedCode(const std::string& value)",
 "headers": [
+"util/NativeContentProvider.h",
 "script/Script.h",
 "script/ScriptContext.h",
-"v8tree/Service.h",
-"util/ContentProvider.h"
+"v8tree/Service.h"
 ]
 },
 "00586fc0": {
 "file": "AppUnit57C_2008Script.cpp",
 "signature": "void Script::setScriptId(const ContentId& value)",
 "headers": [
+"util/NativeContentProvider.h",
 "script/Script.h",
 "script/ScriptContext.h",
-"v8tree/Service.h",
-"util/ContentProvider.h"
+"v8tree/Service.h"
 ]
 },
 "00586a70": {
 "file": "AppUnit57C_2008Script.cpp",
 "signature": "void Script::onAncestorChanged(const AncestorChanged& event)",
 "headers": [
+"util/NativeContentProvider.h",
 "script/Script.h",
 "script/ScriptContext.h",
-"v8tree/Service.h",
-"util/ContentProvider.h"
+"v8tree/Service.h"
 ]
 },
 "00586bf0": {
 "file": "AppUnit57C_2008Script.cpp",
 "signature": "void Script::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)",
 "headers": [
+"util/NativeContentProvider.h",
 "script/Script.h",
 "script/ScriptContext.h",
-"v8tree/Service.h",
-"util/ContentProvider.h"
+"v8tree/Service.h"
 ]
 },
 "00586b10": {
 "file": "AppUnit57C_2008Script.cpp",
 "signature": "boost::shared_ptr<const std::string> Script::requestCode()",
 "headers": [
+"util/NativeContentProvider.h",
 "script/Script.h",
 "script/ScriptContext.h",
-"v8tree/Service.h",
-"util/ContentProvider.h"
+"v8tree/Service.h"
 ]
 },
 "005804a0": {
@@ -2148,7 +2210,17 @@
 },
 "0059b970": {
 "file": "AppUnit598PartInstance.cpp",
-"signature": "Surfaces& PartInstance::getSurfaces()",
+"signature": "void PartInstance::setName(const std::string& name)",
+"headers": [
+"v8datamodel/PartInstance.h",
+"v8datamodel/Workspace.h",
+"v8world/World.h",
+"AppDraw/Draw.h"
+]
+},
+"00598c20": {
+"file": "AppUnit598PartInstance.cpp",
+"signature": "void PartInstance::setName(const std::string& name)",
 "headers": [
 "v8datamodel/PartInstance.h",
 "v8datamodel/Workspace.h",
@@ -2459,6 +2531,56 @@
 "0059aa40": {
 "file": "AppUnit598PartInstance.cpp",
 "signature": "bool PartInstance::reportTouches() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"v8datamodel/Workspace.h",
+"v8world/World.h",
+"AppDraw/Draw.h"
+]
+},
+"005a6569": {
+"file": "AppUnit598PartInstance.cpp",
+"signature": "double Workspace::getUnknown0x410() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"v8datamodel/Workspace.h",
+"v8world/World.h",
+"AppDraw/Draw.h"
+]
+},
+"005a00f0": {
+"file": "AppUnit598PartInstance.cpp",
+"signature": "double Workspace::getUnknown0x410() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"v8datamodel/Workspace.h",
+"v8world/World.h",
+"AppDraw/Draw.h"
+]
+},
+"005a0100": {
+"file": "AppUnit598PartInstance.cpp",
+"signature": "double Workspace::getUnknown0x418() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"v8datamodel/Workspace.h",
+"v8world/World.h",
+"AppDraw/Draw.h"
+]
+},
+"005a0110": {
+"file": "AppUnit598PartInstance.cpp",
+"signature": "double Workspace::getUnknown0x420() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"v8datamodel/Workspace.h",
+"v8world/World.h",
+"AppDraw/Draw.h"
+]
+},
+"005a0120": {
+"file": "AppUnit598PartInstance.cpp",
+"signature": "double Workspace::getUnknownSum() const",
 "headers": [
 "v8datamodel/PartInstance.h",
 "v8datamodel/Workspace.h",
@@ -2827,6 +2949,33 @@
 "v8datamodel/Stats.h"
 ]
 },
+"00629120": {
+"file": "AppUnit5B4SoundReflection.cpp",
+"signature": "StockSound::StockSound()",
+"headers": [
+"util/Sound.h",
+"reflection/enumconverter.h",
+"v8datamodel/Stats.h"
+]
+},
+"005bbeb0": {
+"file": "AppUnit5B4SoundReflection.cpp",
+"signature": "void registerSound()",
+"headers": [
+"util/Sound.h",
+"reflection/enumconverter.h",
+"v8datamodel/Stats.h"
+]
+},
+"005bd250": {
+"file": "AppUnit5B4SoundReflection.cpp",
+"signature": "StockSound::StockSound()",
+"headers": [
+"util/Sound.h",
+"reflection/enumconverter.h",
+"v8datamodel/Stats.h"
+]
+},
 "005bc000": {
 "file": "AppUnit5BC_2008Visit.cpp",
 "signature": "FactoryProduct<C, D, N>::FactoryProduct()",
@@ -2956,6 +3105,16 @@
 "005e7c80": {
 "file": "AppUnit5E4Primitive.cpp",
 "signature": "RigidJoint* Primitive::getFirstRigid()",
+"headers": [
+"v8world/Contact2008.h",
+"v8world/Primitive2008.h",
+"v8kernel/Constants.h",
+"v8world/IMoving.h"
+]
+},
+"005e7ce0": {
+"file": "AppUnit5E4Primitive.cpp",
+"signature": "Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)",
 "headers": [
 "v8world/Contact2008.h",
 "v8world/Primitive2008.h",
@@ -4015,6 +4174,16 @@
 "v8world/Joints2008.h"
 ]
 },
+"00669940": {
+"file": "AppUnit668TreeStage2.cpp",
+"signature": "void TreeStage::replaceLightest(Joint* oldJoint, Joint* newJoint, Primitive* p)",
+"headers": [
+"AppUnit668/TreeStage.h",
+"AppUnit66C/AssemblyStage.h",
+"v8kernel/Body2008.h",
+"v8world/Joints2008.h"
+]
+},
 "006699a0": {
 "file": "AppUnit668TreeStage2.cpp",
 "signature": "Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& lightestOther)",
@@ -4048,6 +4217,36 @@
 "00669710": {
 "file": "AppUnit668TreeStage2.cpp",
 "signature": "void TreeStage::onEdgeRemovingNonJoint(Edge* e)",
+"headers": [
+"AppUnit668/TreeStage.h",
+"AppUnit66C/AssemblyStage.h",
+"v8kernel/Body2008.h",
+"v8world/Joints2008.h"
+]
+},
+"00669d30": {
+"file": "AppUnit668TreeStage2.cpp",
+"signature": "SnapJoint* SnapJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)",
+"headers": [
+"AppUnit668/TreeStage.h",
+"AppUnit66C/AssemblyStage.h",
+"v8kernel/Body2008.h",
+"v8world/Joints2008.h"
+]
+},
+"006455c0": {
+"file": "AppUnit668TreeStage2.cpp",
+"signature": "SnapJoint* SnapJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)",
+"headers": [
+"AppUnit668/TreeStage.h",
+"AppUnit66C/AssemblyStage.h",
+"v8kernel/Body2008.h",
+"v8world/Joints2008.h"
+]
+},
+"00669e20": {
+"file": "AppUnit668TreeStage2.cpp",
+"signature": "WeldJoint* WeldJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)",
 "headers": [
 "AppUnit668/TreeStage.h",
 "AppUnit66C/AssemblyStage.h",
@@ -4682,6 +4881,13 @@
 "signature": "SleepInfo::SleepInfo()",
 "headers": [
 "v8world/SleepStage2008.h"
+]
+},
+"0040a5c0": {
+"file": "AuthoringSettings.cpp",
+"signature": "inline bool TypedPropertyDescriptor<bool>::equalValues(const DescribedBase* a, const DescribedBase* b) const",
+"headers": [
+"AuthoringSettings.h"
 ]
 },
 "0041fcf0": {
@@ -5647,6 +5853,20 @@
 "CApp2008.h",
 "CRobloxApp.h",
 "util/ContentProvider.h"
+]
+},
+"00407180": {
+"file": "CAppObjectSafety.cpp",
+"signature": "HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)",
+"headers": [
+"CApp2008.h"
+]
+},
+"00407500": {
+"file": "CAppObjectSafety.cpp",
+"signature": "HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()",
+"headers": [
+"CApp2008.h"
 ]
 },
 "00407690": {
@@ -6628,13 +6848,6 @@
 "v8kernel/Connector2008.h"
 ]
 },
-"006064f3": {
-"file": "ContactUnit2008ConnectorBody.cpp",
-"signature": "void RotateConnector::computeForce(const float dt, bool throttling)",
-"headers": [
-"v8kernel/Connector2008.h"
-]
-},
 "00606100": {
 "file": "ContactUnit2008ConnectorBody.cpp",
 "signature": "float ContactConnector::percentConnectorsActive()",
@@ -7285,6 +7498,14 @@
 "reflection/enumconverter.h"
 ]
 },
+"00449440": {
+"file": "CRenderSettings.cpp",
+"signature": "CRenderSettings::GraphicsMode CRenderSettings::getLatchedGraphicsMode()",
+"headers": [
+"CRenderSettings.h",
+"reflection/enumconverter.h"
+]
+},
 "004491b0": {
 "file": "CRenderSettings.cpp",
 "signature": "void CRenderSettings::setFrameRateManagerMode(FrameRateManagerMode value)",
@@ -7830,6 +8051,15 @@
 "../native-headers/InsertModelFromRobloxVerb.h"
 ]
 },
+"00974d74": {
+"file": "CRobloxWndFinishAttach.cpp",
+"signature": "void CRobloxWnd::finishAttach()",
+"headers": [
+"../native-headers/CRobloxView.h",
+"GLG3D/GWindow.h",
+"v8datamodel/DataModel.h"
+]
+},
 "0045c890": {
 "file": "CRobloxWndRenderSettings.cpp",
 "signature": "void CRobloxWnd::sub_0045c890()",
@@ -7838,6 +8068,13 @@
 "RenderLib/ViewBase2008.h",
 "v8datamodel/DataModel.h",
 "v8datamodel/Workspace.h"
+]
+},
+"0096df6c": {
+"file": "CRobloxWndThrottle.cpp",
+"signature": "void CRobloxWnd::AdjustThrottle(double value)",
+"headers": [
+"CRobloxView.h"
 ]
 },
 "0045ba60": {
@@ -7950,6 +8187,46 @@
 "0045d4c0": {
 "file": "CRobloxWndWindow.cpp",
 "signature": "void CRobloxWnd::createRenderer(int width, int height)",
+"headers": [
+"CRobloxView.h",
+"util/DxUserInput.h",
+"OgreRbx/VisualEngine2008.h",
+"GLG3D/GWindow.h"
+]
+},
+"0045bf60": {
+"file": "CRobloxWndWindow.cpp",
+"signature": "void CRobloxWnd::OnWindowPosChanging(WINDOWPOS* lpwndpos)",
+"headers": [
+"CRobloxView.h",
+"util/DxUserInput.h",
+"OgreRbx/VisualEngine2008.h",
+"GLG3D/GWindow.h"
+]
+},
+"0045bf80": {
+"file": "CRobloxWndWindow.cpp",
+"signature": "void CRobloxWnd::OnClose()",
+"headers": [
+"CRobloxView.h",
+"util/DxUserInput.h",
+"OgreRbx/VisualEngine2008.h",
+"GLG3D/GWindow.h"
+]
+},
+"0045bf30": {
+"file": "CRobloxWndWindow.cpp",
+"signature": "void CRobloxWnd::OnKillFocus(CWnd* newWnd)",
+"headers": [
+"CRobloxView.h",
+"util/DxUserInput.h",
+"OgreRbx/VisualEngine2008.h",
+"GLG3D/GWindow.h"
+]
+},
+"0045aff0": {
+"file": "CRobloxWndWindow.cpp",
+"signature": "BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)",
 "headers": [
 "CRobloxView.h",
 "util/DxUserInput.h",
@@ -8903,16 +9180,6 @@
 "util/Object.h"
 ]
 },
-"004685b0": {
-"file": "DxUserInput.cpp",
-"signature": "processMouse are then byte-identical (both exact, with CWnd::PostMessage 004112a0 and the processMouse // EH handler 007c36e1). Until the header has it, the five-argument constructor with a Vector2int16(0, 0) // temporar",
-"headers": [
-"CMainFrame.h",
-"util/DxUserInput.h",
-"v8datamodel/DataModel.h",
-"util/Object.h"
-]
-},
 "004681b0": {
 "file": "DxUserInput.cpp",
 "signature": "void DxUserInput::processKeyboard()",
@@ -8923,9 +9190,19 @@
 "util/Object.h"
 ]
 },
+"004685b0": {
+"file": "DxUserInput.cpp",
+"signature": "void DxUserInput::processMouse()",
+"headers": [
+"CMainFrame.h",
+"util/DxUserInput.h",
+"v8datamodel/DataModel.h",
+"util/Object.h"
+]
+},
 "004689c0": {
 "file": "DxUserInput.cpp",
-"signature": "if (!readDeviceData(data, &count, mouse))",
+"signature": "void DxUserInput::processMouse()",
 "headers": [
 "CMainFrame.h",
 "util/DxUserInput.h",
@@ -9426,9 +9703,9 @@
 "v8datamodel/FlagStandService.h"
 ]
 },
-"00598c20": {
+"0062b900": {
 "file": "FlagStand.cpp",
-"signature": "and PVInstance::onChildRemoving binds to 00608a60 (see Seat.cpp). FlagStand::FlagStand()",
+"signature": "Flag* FlagStand::GetFlag()",
 "headers": [
 "v8datamodel/FlagStand.h",
 "reflection/signal.h",
@@ -9436,9 +9713,19 @@
 "v8datamodel/FlagStandService.h"
 ]
 },
-"0062b900": {
+"0062bdc0": {
 "file": "FlagStand.cpp",
-"signature": "Flag* FlagStand::GetFlag()",
+"signature": "if (!GetFlag())",
+"headers": [
+"v8datamodel/FlagStand.h",
+"reflection/signal.h",
+"v8datamodel/Flag.h",
+"v8datamodel/FlagStandService.h"
+]
+},
+"005fd760": {
+"file": "FlagStand.cpp",
+"signature": "void FlagStand::AffixFlag(Flag* flag)",
 "headers": [
 "v8datamodel/FlagStand.h",
 "reflection/signal.h",
@@ -9658,16 +9945,6 @@
 "0062dc10": {
 "file": "GeometryService.cpp",
 "signature": "G3D::Vector3 GeometryService::getHitLocationFilterStairs(Instance* filterModel, G3D::Ray ray)",
-"headers": [
-"v8datamodel/GeometryService.h",
-"v8datamodel/Workspace.h",
-"v8datamodel/PartInstance.h",
-"v8world/World.h"
-]
-},
-"0062dccc": {
-"file": "GeometryService.cpp",
-"signature": "compares the getHit result with the cached zero register (cmp eax, ebx)",
 "headers": [
 "v8datamodel/GeometryService.h",
 "v8datamodel/Workspace.h",
@@ -10612,6 +10889,36 @@
 "v8datamodel/GeometryService.h"
 ]
 },
+"006439b0": {
+"file": "HumanoidStateFloor.cpp",
+"signature": "bool HumanoidState::tipped() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"humanoid/HumanoidState.h",
+"humanoid/Humanoid.h",
+"v8datamodel/GeometryService.h"
+]
+},
+"00643a30": {
+"file": "HumanoidStateFloor.cpp",
+"signature": "bool HumanoidState::tipped() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"humanoid/HumanoidState.h",
+"humanoid/Humanoid.h",
+"v8datamodel/GeometryService.h"
+]
+},
+"00643a50": {
+"file": "HumanoidStateFloor.cpp",
+"signature": "bool HumanoidState::upright() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"humanoid/HumanoidState.h",
+"humanoid/Humanoid.h",
+"v8datamodel/GeometryService.h"
+]
+},
 "006432e0": {
 "file": "HumanoidStateFloor.cpp",
 "signature": "HitTestFilter::Result HumanoidState::filterResult(const Primitive* testMe) const",
@@ -10912,6 +11219,15 @@
 "util/Name.h"
 ]
 },
+"0055f940": {
+"file": "ImageContentRegistration.cpp",
+"signature": "static ATL::CPath getLocalCachePath(bool createPath)",
+"headers": [
+"util/FileSystem.h",
+"util/ContentProvider.h",
+"util/ImageContent.h"
+]
+},
 "0055fa70": {
 "file": "ImageContentRegistration.cpp",
 "signature": "void clearFileCache()",
@@ -10993,12 +11309,26 @@
 "util/Name.h"
 ]
 },
+"0046a010": {
+"file": "Inferred_0046a100.cpp",
+"signature": "void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f)",
+"headers": [
+"G3D/Vector2.h",
+"util/Rect.h"
+]
+},
+"0046a100": {
+"file": "Inferred_0046a100.cpp",
+"signature": "void sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)",
+"headers": [
+"G3D/Vector2.h",
+"util/Rect.h"
+]
+},
 "0046a1b0": {
 "file": "Inferred_0046a1b0.cpp",
-"signature": "void __cdecl update(struct Vec2* pa, struct Vec2* pb, struct Vec2* pc, void* context)",
-"headers": [
-"util/Name.h"
-]
+"signature": "void sub_0046a1b0(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)",
+"headers": []
 },
 "00491480": {
 "file": "Inferred_00491480.cpp",
@@ -11158,7 +11488,27 @@
 },
 "005c8c10": {
 "file": "Inferred_005c8fa0.cpp",
-"signature": "void* bucketRealloc(void* ptr, size_t osize, size_t nsize)",
+"signature": "void LuaAllocator::clearHeapMax()",
+"headers": [
+"Replicator.h",
+"util/Log.h",
+"util/Name.h",
+"script/LuaMemory.h"
+]
+},
+"005c8930": {
+"file": "Inferred_005c8fa0.cpp",
+"signature": "void LuaAllocator::clearHeapMax()",
+"headers": [
+"Replicator.h",
+"util/Log.h",
+"util/Name.h",
+"script/LuaMemory.h"
+]
+},
+"005c8960": {
+"file": "Inferred_005c8fa0.cpp",
+"signature": "void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& maxHeapSize, size_t& maxHeapCount) const",
 "headers": [
 "Replicator.h",
 "util/Log.h",
@@ -11258,6 +11608,15 @@
 "0060ecd0": {
 "file": "Inferred_0060ecd0.cpp",
 "signature": "void DragUtilities::joinToOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)",
+"headers": [
+"tool/DragUtilities.h",
+"v8world/World.h",
+"v8datamodel/PartInstance.h"
+]
+},
+"0060ef30": {
+"file": "Inferred_0060ecd0.cpp",
+"signature": "void DragUtilities::joinAndStopDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)",
 "headers": [
 "tool/DragUtilities.h",
 "v8world/World.h",
@@ -11626,6 +11985,13 @@
 "v8world/World.h"
 ]
 },
+"006454a0": {
+"file": "JointSetJointOwner.cpp",
+"signature": "void Joint::setJointOwner(IJointOwner* value)",
+"headers": [
+"v8world/Joint.h"
+]
+},
 "005e5500": {
 "file": "JointsService.cpp",
 "signature": "void JointsService::onEvent(const World* source, AutoDestroy event)",
@@ -11905,6 +12271,15 @@
 "v8kernel/Connector2008.h"
 ]
 },
+"005fa620": {
+"file": "KernelRecovery.cpp",
+"signature": "int RBX::Kernel::getUnknownKernelData0x28() const",
+"headers": [
+"v8kernel/Connector2008.h",
+"v8kernel/Kernel2008.h",
+"v8kernel/KernelData2008.h"
+]
+},
 "005fb3f0": {
 "file": "KernelRecovery_005fb650.cpp",
 "signature": "void Kernel::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)",
@@ -12130,6 +12505,13 @@
 ]
 },
 "005a6d10": {
+"file": "Leaves2008Log.cpp",
+"signature": "static void timeStamp(std::ofstream& stream, bool includeDate)",
+"headers": [
+"leaves2008/Log2008.h"
+]
+},
+"00976b4c": {
 "file": "Leaves2008Log.cpp",
 "signature": "void Log::setLogProvider(ILogProvider* provider)",
 "headers": [
@@ -12489,9 +12871,29 @@
 "G3D/format.h"
 ]
 },
+"00443530": {
+"file": "LuaBridge2008Instance.cpp",
+"signature": "inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues( const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const",
+"headers": [
+"LuaBridge2008/LuaSignalBridge2008.h",
+"LuaBridge2008/LuaEnumBridge2008.h",
+"LuaBridge2008/LuaArguments2008.h",
+"script/LuaArguments.h"
+]
+},
 "0061a5f0": {
 "file": "LuaBridge2008Instance.cpp",
 "signature": "size_t LuaArguments2008::size() const",
+"headers": [
+"LuaBridge2008/LuaSignalBridge2008.h",
+"LuaBridge2008/LuaEnumBridge2008.h",
+"LuaBridge2008/LuaArguments2008.h",
+"script/LuaArguments.h"
+]
+},
+"0061a400": {
+"file": "LuaBridge2008Instance.cpp",
+"signature": "bool Reflection::EnumPropertyDescriptor::setEnumItem(Reflection::DescribedBase* instance, const Reflection::EnumDescriptor::Item& item) const",
 "headers": [
 "LuaBridge2008/LuaSignalBridge2008.h",
 "LuaBridge2008/LuaEnumBridge2008.h",
@@ -12896,6 +13298,16 @@
 "reflection/reflection.h"
 ]
 },
+"0044ac80": {
+"file": "MachineConfiguration2008.cpp",
+"signature": "void writeCategory(const char* category, std::stringstream* stream, const RBX::Reflection::ConstProperty& property)",
+"headers": [
+"v8datamodel/DebugSettings.h",
+"../native-headers/CRenderSettings.h",
+"util/Http.h",
+"reflection/reflection.h"
+]
+},
 "00429f30": {
 "file": "MainLogManagerState.cpp",
 "signature": "void MainLogManager::CullLogs(const char* folder, int maxLogs)",
@@ -13006,16 +13418,6 @@
 ]
 },
 "0060e700": {
-"file": "MegaDraggerMoves.cpp",
-"signature": "void MegaDragger::startDragging()",
-"headers": [
-"tool/MegaDragger.h",
-"tool/DragUtilities.h",
-"tool/Dragger.h",
-"v8world/ContactManager.h"
-]
-},
-"0060ef30": {
 "file": "MegaDraggerMoves.cpp",
 "signature": "void MegaDragger::startDragging()",
 "headers": [
@@ -13222,6 +13624,14 @@
 "v8datamodel/PartInstance.h"
 ]
 },
+"004448f0": {
+"file": "NativeInitializeTypes.cpp",
+"signature": "void nativeInitializeTypes()",
+"headers": [
+"v8tree/Instance.h",
+"reflection/Metadata.h"
+]
+},
 "0049f2e0": {
 "file": "NetworkClientServer2008Client.cpp",
 "signature": "FactoryProduct<C, D, N>::FactoryProduct()",
@@ -13238,14 +13648,28 @@
 },
 "0049fd90": {
 "file": "NetworkClientServer2008Client.cpp",
-"signature": "bool Client::clientIsPresent(const Instance* context, bool testInDatamodel)",
+"signature": "size_t ServiceProvider::doGetClassIndex()",
 "headers": [
 "Network/Client2008.h"
 ]
 },
 "00822fa8": {
 "file": "NetworkClientServer2008Client.cpp",
-"signature": "bool Client::clientIsPresent(const Instance* context, bool testInDatamodel)",
+"signature": "size_t ServiceProvider::doGetClassIndex()",
+"headers": [
+"Network/Client2008.h"
+]
+},
+"0049fc50": {
+"file": "NetworkClientServer2008Client.cpp",
+"signature": "size_t ServiceProvider::doGetClassIndex()",
+"headers": [
+"Network/Client2008.h"
+]
+},
+"004124c0": {
+"file": "NetworkClientServer2008Client.cpp",
+"signature": "size_t ServiceProvider::doGetClassIndex()",
 "headers": [
 "Network/Client2008.h"
 ]
@@ -13643,6 +14067,16 @@
 "util/standardout.h"
 ]
 },
+"004afd00": {
+"file": "NetworkReplicator2008Items.cpp",
+"signature": "bool Replicator::disconnectReplicationData(boost::shared_ptr<Instance> instance)",
+"headers": [
+"Network/Replicator2008.h",
+"Network/NetworkSettings.h",
+"Network/Players.h",
+"util/standardout.h"
+]
+},
 "004b01e0": {
 "file": "NetworkReplicator2008Items.cpp",
 "signature": "void Replicator::onParentChanged(boost::shared_ptr<Instance> instance)",
@@ -13785,7 +14219,7 @@
 },
 "004aeba0": {
 "file": "NetworkReplicator2008Items.cpp",
-"signature": "void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor& descriptor)",
+"signature": "void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)",
 "headers": [
 "Network/Replicator2008.h",
 "Network/NetworkSettings.h",
@@ -14349,9 +14783,54 @@
 "../../../tools/rbxgs/Client/Network/raknet30/Source/InternalPacket.h"
 ]
 },
+"007f4330": {
+"file": "PartInstanceCoordinate.cpp",
+"signature": "void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)",
+"headers": [
+"v8datamodel/PartInstance.h",
+"util/Math.h",
+"v8datamodel/Workspace.h"
+]
+},
 "007f43f0": {
 "file": "PartInstanceCoordinate.cpp",
 "signature": "void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)",
+"headers": [
+"v8datamodel/PartInstance.h",
+"util/Math.h",
+"v8datamodel/Workspace.h"
+]
+},
+"00598cc0": {
+"file": "PartInstanceCoordinate.cpp",
+"signature": "float PartInstance::getMass()",
+"headers": [
+"v8datamodel/PartInstance.h",
+"util/Math.h",
+"v8datamodel/Workspace.h"
+]
+},
+"00599830": {
+"file": "PartInstanceCoordinate.cpp",
+"signature": "const G3D::Vector3& PartInstance::getTranslationUi() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"util/Math.h",
+"v8datamodel/Workspace.h"
+]
+},
+"00599850": {
+"file": "PartInstanceCoordinate.cpp",
+"signature": "const G3D::Vector3& PartInstance::getLinearVelocity() const",
+"headers": [
+"v8datamodel/PartInstance.h",
+"util/Math.h",
+"v8datamodel/Workspace.h"
+]
+},
+"00599870": {
+"file": "PartInstanceCoordinate.cpp",
+"signature": "const G3D::Vector3& PartInstance::getRotationalVelocity() const",
 "headers": [
 "v8datamodel/PartInstance.h",
 "util/Math.h",
@@ -15480,6 +15959,13 @@
 "../../../tools/rbxgs/Client/App/include/gui/ProfanityFilter.h"
 ]
 },
+"005c4340": {
+"file": "Profiling.cpp",
+"signature": "void CountProfiler::sample(unsigned int count)",
+"headers": [
+"util/Profiling.h"
+]
+},
 "0056c650": {
 "file": "PropertyDescriptorCtor.cpp",
 "signature": "PropertyDescriptor::PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name, const char* category, Functionality flags)",
@@ -15635,26 +16121,6 @@
 "util/Extents.h"
 ]
 },
-"005e99d0": {
-"file": "RBXWorldRecovery_005e9170.cpp",
-"signature": "on the +0x20 base under inJointNotification (+0xa5). // Batch 28: exact with the inIgnoreGroup helper (batch 27 near miss: end() register choice in the find block). void World::destroyJoints(Primitive* p, std::set<Primit",
-"headers": [
-"v8kernel/IPipelined2008.h",
-"v8kernel/Body2008.h",
-"v8world/Geometry2008.h",
-"util/Extents.h"
-]
-},
-"005e8287": {
-"file": "RBXWorldRecovery_005e9170.cpp",
-"signature": "void World::onAssemblyExtentsChanged(Assembly* a)",
-"headers": [
-"v8kernel/IPipelined2008.h",
-"v8kernel/Body2008.h",
-"v8world/Geometry2008.h",
-"util/Extents.h"
-]
-},
 "005e9e00": {
 "file": "RBXWorldRecovery_005e9170.cpp",
 "signature": "void World::doBreakJoints()",
@@ -15705,27 +16171,7 @@
 "util/Extents.h"
 ]
 },
-"0059ab3a": {
-"file": "RBXWorldRecovery_005e9170.cpp",
-"signature": "void World::insertPrimitive(Primitive* p)",
-"headers": [
-"v8kernel/IPipelined2008.h",
-"v8kernel/Body2008.h",
-"v8world/Geometry2008.h",
-"util/Extents.h"
-]
-},
 "005ea8b0": {
-"file": "RBXWorldRecovery_005e9170.cpp",
-"signature": "void World::removePrimitive(Primitive* p)",
-"headers": [
-"v8kernel/IPipelined2008.h",
-"v8kernel/Body2008.h",
-"v8world/Geometry2008.h",
-"util/Extents.h"
-]
-},
-"0059ab21": {
 "file": "RBXWorldRecovery_005e9170.cpp",
 "signature": "void World::removePrimitive(Primitive* p)",
 "headers": [
@@ -15863,6 +16309,26 @@
 "signature": "SignatureDescriptor::SignatureDescriptor()",
 "headers": [
 "reflection/type.h"
+]
+},
+"0049ab10": {
+"file": "RefPropDescriptorTemplates2008.cpp",
+"signature": "void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const",
+"headers": [
+"util/NativeContentProvider.h",
+"reflection/reflection.h",
+"v8tree/Instance.h",
+"v8datamodel/PartInstance.h"
+]
+},
+"0060b9c0": {
+"file": "RefPropDescriptorTemplates2008.cpp",
+"signature": "void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const",
+"headers": [
+"util/NativeContentProvider.h",
+"reflection/reflection.h",
+"v8tree/Instance.h",
+"v8datamodel/PartInstance.h"
 ]
 },
 "00600f90": {
@@ -16121,6 +16587,20 @@
 "v8datamodel/Workspace.h"
 ]
 },
+"0060a2f0": {
+"file": "RenderStatsItem2008.cpp",
+"signature": "CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats)",
+"headers": [
+"RenderStatsItem2008/RenderStatsItem2008.h"
+]
+},
+"0045eef0": {
+"file": "RenderStatsItem2008.cpp",
+"signature": "CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats)",
+"headers": [
+"RenderStatsItem2008/RenderStatsItem2008.h"
+]
+},
 "0045f570": {
 "file": "RenderStatsItem2008.cpp",
 "signature": "void CRobloxWnd::RenderStatsItem::update()",
@@ -16133,6 +16613,15 @@
 "signature": "bool Replicator::isSerializePending(const Instance* instance) const",
 "headers": [
 "Network/Replicator2008.h"
+]
+},
+"004aaf50": {
+"file": "ReplicatorRecovery_004aafc0.cpp",
+"signature": "void checkDisconnect(RBX::Instance* instance)",
+"headers": [
+"Network/Replicator2008.h",
+"Network/Players.h",
+"AppUnit4AC/PeerHeartbeat.h"
 ]
 },
 "004b96b0": {
@@ -16592,7 +17081,15 @@
 },
 "00642fc0": {
 "file": "ScriptMouseCommand.cpp",
-"signature": "ScriptMouseCommand::~ScriptMouseCommand()",
+"signature": "TextureId ScriptMouseCommand::getCursorId() const",
+"headers": [
+"v8datamodel/ScriptMouseCommand.h",
+"v8datamodel/Mouse.h"
+]
+},
+"00643070": {
+"file": "ScriptMouseCommand.cpp",
+"signature": "TextureId ScriptMouseCommand::getCursorId() const",
 "headers": [
 "v8datamodel/ScriptMouseCommand.h",
 "v8datamodel/Mouse.h"
@@ -16750,29 +17247,9 @@
 "metadata-load/v8xml/SerializerV2.h"
 ]
 },
-"00455744": {
-"file": "SerializerV2Load.cpp",
-"signature": "and loadXML 00593570 at 00593690). Same ArchiveBinder object: ArchiveBinder() 00592940, the data model's // Instance::readChildren 0055b6a0 (public in v8tree/Instance.h), resolveRefs 00592720 called directly, // ~Archive",
-"headers": [
-"util/NativeContentProvider.h",
-"v8datamodel/DataModel.h",
-"../native-headers/v8xml/XmlElement.h",
-"metadata-load/v8xml/SerializerV2.h"
-]
-},
 "00593250": {
 "file": "SerializerV2Load.cpp",
 "signature": "if (version && version->getValue(schemaVersionLoading) && schemaVersionLoading >= 4)",
-"headers": [
-"util/NativeContentProvider.h",
-"v8datamodel/DataModel.h",
-"../native-headers/v8xml/XmlElement.h",
-"metadata-load/v8xml/SerializerV2.h"
-]
-},
-"00592720": {
-"file": "SerializerV2Load.cpp",
-"signature": "void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance> >& instances)",
 "headers": [
 "util/NativeContentProvider.h",
 "v8datamodel/DataModel.h",
@@ -17285,6 +17762,23 @@
 "v8world/Primitive2008.h"
 ]
 },
+"0064c850": {
+"file": "SleepStageRecovery_0064a740.cpp",
+"signature": "void SleepStage::sub_0064c850()",
+"headers": [
+"v8world/SleepStage2008.h"
+]
+},
+"005bc6f0": {
+"file": "SoundChannel.cpp",
+"signature": "FMOD::Sound* Sound::get(const Instance* context)",
+"headers": [
+"util/NativeContentProvider.h",
+"v8datamodel/GameSettings.h",
+"SoundChannel/SoundChannel.h",
+"v8datamodel/Workspace.h"
+]
+},
 "005bceb0": {
 "file": "SoundChannel.cpp",
 "signature": "if (fmod_channel->isPlaying(&playing) != FMOD_ERR_INVALID_HANDLE && playing)",
@@ -17406,6 +17900,15 @@
 "v8world/ContactManager2008.h"
 ]
 },
+"00659670": {
+"file": "SpatialHash2008.cpp",
+"signature": "SpatialTreeNode* SpatialHash::findTreeNode(int level, int hash, const Vector3int32& grid)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/ContactManager2008.h"
+]
+},
 "0065a220": {
 "file": "SpatialHash2008.cpp",
 "signature": "void SpatialHash::addNode(int level, Primitive* p, const Vector3int32& grid)",
@@ -17424,9 +17927,27 @@
 "v8world/ContactManager2008.h"
 ]
 },
+"00659b60": {
+"file": "SpatialHash2008.cpp",
+"signature": "bool SpatialHash::shareCommonGrid(Primitive* me, Primitive* other)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/ContactManager2008.h"
+]
+},
 "006593d0": {
 "file": "SpatialHash2008.cpp",
 "signature": "bool SpatialHash::shareCommonGrid(Primitive* me, Primitive* other)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/ContactManager2008.h"
+]
+},
+"0065a4e0": {
+"file": "SpatialHash2008.cpp",
+"signature": "void SpatialHash::onPrimitiveAdded(Primitive* p)",
 "headers": [
 "v8world/SpatialHash2008.h",
 "v8world/Primitive2008.h",
@@ -17438,7 +17959,59 @@
 "signature": "void SpatialHash::onPrimitiveExtentsChanged(Primitive* p)",
 "headers": [
 "v8world/SpatialHash2008.h",
-"v8world/Primitive2008.h"
+"v8world/Primitive2008.h",
+"v8world/Contact2008.h",
+"v8world/ContactManager2008.h"
+]
+},
+"0065a6f0": {
+"file": "SpatialHashRecovery_0065abd0.cpp",
+"signature": "void SpatialHash::getPrimitivesInGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/Contact2008.h",
+"v8world/ContactManager2008.h"
+]
+},
+"0065a7d0": {
+"file": "SpatialHashRecovery_0065abd0.cpp",
+"signature": "void SpatialHash::getPrimitivesInGrid(const Vector3int32& grid, G3D::Array<Primitive*>& found)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/Contact2008.h",
+"v8world/ContactManager2008.h"
+]
+},
+"0065abf0": {
+"file": "SpatialHashRecovery_0065abd0.cpp",
+"signature": "void SpatialHash::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/Contact2008.h",
+"v8world/ContactManager2008.h"
+]
+},
+"0065a870": {
+"file": "SpatialHashRecovery_0065abd0.cpp",
+"signature": "void SpatialHash::releaseUnsharedContacts(Primitive* p)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/Contact2008.h",
+"v8world/ContactManager2008.h"
+]
+},
+"0065a080": {
+"file": "SpatialHashRecovery_0065abd0.cpp",
+"signature": "void SpatialHash::destroyNode(SpatialNode* destroy)",
+"headers": [
+"v8world/SpatialHash2008.h",
+"v8world/Primitive2008.h",
+"v8world/Contact2008.h",
+"v8world/ContactManager2008.h"
 ]
 },
 "005d2320": {
@@ -17531,6 +18104,15 @@
 "007f4c20": {
 "file": "SpecialShape.cpp",
 "signature": "FactoryProduct<C, D, N>::FactoryProduct()",
+"headers": [
+"v8datamodel/SpecialShape.h",
+"v8datamodel/PartInstance.h",
+"reflection/enumconverter.h"
+]
+},
+"0059eca0": {
+"file": "SpecialShape.cpp",
+"signature": "const float SpecialShape::getAlpha() const",
 "headers": [
 "v8datamodel/SpecialShape.h",
 "v8datamodel/PartInstance.h",
@@ -17649,6 +18231,26 @@
 "G3D/Color3.h"
 ]
 },
+"005becc0": {
+"file": "StringConverterTemplates2008.cpp",
+"signature": "std::string StringConverter<BrickColor>::convertToString(const BrickColor& value)",
+"headers": [
+"util/Utilities.h",
+"v8datamodel/BrickColor.h",
+"G3D/Vector2int16.h",
+"G3D/Color3.h"
+]
+},
+"005becf0": {
+"file": "StringConverterTemplates2008.cpp",
+"signature": "std::string StringConverter<G3D::Color3>::convertToString(const G3D::Color3& value)",
+"headers": [
+"util/Utilities.h",
+"v8datamodel/BrickColor.h",
+"G3D/Vector2int16.h",
+"G3D/Color3.h"
+]
+},
 "005eed50": {
 "file": "SurfacePropDescriptor.cpp",
 "signature": "virtual bool isReadOnly() const",
@@ -17745,6 +18347,15 @@
 "v8datamodel/Teams.h"
 ]
 },
+"00597620": {
+"file": "TextureIdValueConvert.cpp",
+"signature": "swapped in, holder deleted through slot 0), the Type singleton is stored (0056cd80: the ContentId // singleton, as in the MeshId twin 006156c0), then genericConvert<TextureId> 00597740. template<> TextureId& Value::conve",
+"headers": [
+"reflection/type.h",
+"util/TextureId.h",
+"AppUnit594_2008/TextureIdType2008.h"
+]
+},
 "00597740": {
 "file": "TextureIdValueGenericConvert.cpp",
 "signature": "if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value), v))",
@@ -17839,7 +18450,7 @@
 },
 "0046b740": {
 "file": "Thunk_0046b740.cpp",
-"signature": "void Thunk_0046b740::sub_0046b740()",
+"signature": "void CWorkspace::FinalRelease()",
 "headers": [
 "CWorkspace.cpp"
 ]
@@ -19017,6 +19628,13 @@
 "util/ContentProvider.h"
 ]
 },
+"0061aa5b": {
+"file": "TypedPropertyDescribedBaseString.cpp",
+"signature": "std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(const DescribedBase* instance) const",
+"headers": [
+"reflection/property.h"
+]
+},
 "00443490": {
 "file": "TypedPropertyEqualValues.cpp",
 "signature": "inline bool TypedPropertyDescriptor<std::string>::equalValues(const DescribedBase* a, const DescribedBase* b) const",
@@ -19458,6 +20076,14 @@
 "util/Math.h"
 ]
 },
+"005863e0": {
+"file": "ValueGetContentId_005863e0.cpp",
+"signature": "template<class T> T Value::get() const",
+"headers": [
+"reflection/type.h",
+"util/ContentProvider.h"
+]
+},
 "0059f310": {
 "file": "ValueGetMeshId.cpp",
 "signature": "template<class T> T Value::get() const",
@@ -19614,6 +20240,14 @@
 "ViewNew/FileMesh.h"
 ]
 },
+"004fdcc0": {
+"file": "ViewNewHeadMesh.cpp",
+"signature": "void EndcapTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)",
+"headers": [
+"ViewNew/HeadMesh.h",
+"ViewNew/QuadVolumeFace.h"
+]
+},
 "00500080": {
 "file": "ViewNewHeadMesh.cpp",
 "signature": "void HeadBuilder::buildLeft(Purpose purpose)",
@@ -19646,11 +20280,49 @@
 "ViewNew/QuadVolumeFace.h"
 ]
 },
+"00941d5c": {
+"file": "ViewNewMaterialFactorySurfaces.cpp",
+"signature": "void initDatabases()",
+"headers": [
+"v8datamodel/BrickColor.h",
+"RbxGraphics/TextureProxyBase2008.h",
+"RenderLib/Material2008.h"
+]
+},
+"004f1a00": {
+"file": "ViewNewMaterialFactorySurfaces.cpp",
+"signature": "G3D::ReferenceCountedPointer<TextureProxyBase> MaterialFactory::getSurfacesTexture(G3D::Color3 tint)",
+"headers": [
+"v8datamodel/BrickColor.h",
+"RbxGraphics/TextureProxyBase2008.h",
+"RenderLib/Material2008.h"
+]
+},
 "004f0a20": {
 "file": "ViewNewMaterialFactorySurfaces.cpp",
 "signature": "G3D::ReferenceCountedPointer<TextureProxyBase> MaterialFactory::getSurfacesTexture(G3D::Color3 tint)",
 "headers": [
-"ViewNew/MaterialFactory2008.h"
+"v8datamodel/BrickColor.h",
+"RbxGraphics/TextureProxyBase2008.h",
+"RenderLib/Material2008.h"
+]
+},
+"004f1a60": {
+"file": "ViewNewMaterialFactorySurfaces.cpp",
+"signature": "G3D::ReferenceCountedPointer<RenderBase::MaterialBase> MaterialFactory::getMegaMaterial(Attributes attributes)",
+"headers": [
+"v8datamodel/BrickColor.h",
+"RbxGraphics/TextureProxyBase2008.h",
+"RenderLib/Material2008.h"
+]
+},
+"004f1c60": {
+"file": "ViewNewMaterialFactorySurfaces.cpp",
+"signature": "G3D::ReferenceCountedPointer<RenderBase::MaterialBase> MaterialFactory::getMaterial(Attributes attributes)",
+"headers": [
+"v8datamodel/BrickColor.h",
+"RbxGraphics/TextureProxyBase2008.h",
+"RenderLib/Material2008.h"
 ]
 },
 "007f7600": {
@@ -19729,17 +20401,7 @@
 "RenderLib/SceneManager2008.h"
 ]
 },
-"00551730": {
-"file": "ViewNewPartMaterial.cpp",
-"signature": "G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()",
-"headers": [
-"util/NativeContentProvider.h",
-"ViewNew/PartChunk.h",
-"v8tree/Service.h",
-"RenderLib/ViewBase2008.h"
-]
-},
-"004eb190": {
+"009326f8": {
 "file": "ViewNewPartMaterial.cpp",
 "signature": "G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()",
 "headers": [
@@ -19819,72 +20481,72 @@
 "file": "ViewVerbs.cpp",
 "signature": "void HelpCommand::doIt(RBX::IDataState*)",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "00459100": {
 "file": "ViewVerbs.cpp",
 "signature": "bool ToggleFullscreenVerb::isChecked() const",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "00459120": {
 "file": "ViewVerbs.cpp",
 "signature": "void ToggleFullscreenVerb::doIt(RBX::IDataState*)",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "004590d0": {
 "file": "ViewVerbs.cpp",
 "signature": "void LockPlayModeVerb::doIt(RBX::IDataState*)",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "00458fd0": {
 "file": "ViewVerbs.cpp",
 "signature": "bool ToggleIDEModeVerb::isEnabled() const",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "00459040": {
 "file": "ViewVerbs.cpp",
 "signature": "bool ToggleIDEModeVerb::isEnabled() const",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "00459080": {
 "file": "ViewVerbs.cpp",
 "signature": "bool ToggleIDEModeVerb::isChecked() const",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "004590a0": {
 "file": "ViewVerbs.cpp",
 "signature": "void ToggleIDEModeVerb::doIt(RBX::IDataState*)",
 "headers": [
+"../native-headers/CMainFrame.h",
 "../native-headers/ViewVerbs.h",
-"../native-headers/CRobloxView.h",
-"../native-headers/CMainFrame.h"
+"../native-headers/CRobloxView.h"
 ]
 },
 "00421ed0": {
@@ -19979,15 +20641,6 @@
 ]
 },
 "0084ad44": {
-"file": "WorldJoint.cpp",
-"signature": "Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0, const G3D::CoordinateFrame& _jointCoord1)",
-"headers": [
-"v8world/Joints2008.h",
-"v8world/World2008.h",
-"util/Math.h"
-]
-},
-"006455c0": {
 "file": "WorldJoint.cpp",
 "signature": "Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0, const G3D::CoordinateFrame& _jointCoord1)",
 "headers": [

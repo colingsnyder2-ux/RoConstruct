@@ -282,6 +282,37 @@
       "direct_different": 331,
       "direct_zero": 0,
       "vtable_matches": 48958,
+      "runtime_ok": true,
+      "runtime": {
+        "scorecard": "121",
+        "api": {
+          "pass": 122,
+          "original_failed": 34,
+          "fail": 5
+        },
+        "api_fails": [
+          "stringvalue_default",
+          "weld_c0",
+          "weld_c1",
+          "weld_part0",
+          "weld_part1"
+        ],
+        "errors": []
+      },
+      "camera_ok": false,
+      "camera": {
+        "gui": "PrintWindow proof missing",
+        "run": "PrintWindow proof missing"
+      },
+      "accepted": false
+    },
+    {
+      "label": "idfixfinal",
+      "exe": "run/RobloxQTIDFIXFinal.exe",
+      "direct_matches": 39151,
+      "direct_different": 648,
+      "direct_zero": 0,
+      "vtable_matches": 41895,
       "runtime_ok": false,
       "runtime": {
         "errors": [
@@ -294,8 +325,23 @@
         "run": "PrintWindow proof missing"
       },
       "accepted": false
+    },
+    {
+      "label": "ret8ir6",
+      "exe": "run/RobloxQTRet8IR6.exe",
+      "status": "static-only",
+      "accepted": false,
+      "note": "full audit not generated; see FINAL_EVIDENCE_REPORT.md"
     }
   ],
+  "preferred_final": "ir6",
+  "preferred_accepted": true,
+  "accepted_labels": [
+    "max2",
+    "vt",
+    "ir6"
+  ],
+  "final_exe": "run/RobloxQTSweepIR6.exe",
   "rejected": [
     {
       "label": "bindingrootfix",
@@ -306,6 +352,31 @@
       "label": "bindingfull",
       "reason": "internal plan conflict",
       "detail": "folded vtables share file offsets; 6437 patches collide and the applier context check fails"
+    },
+    {
+      "label": "idfix",
+      "reason": "residual World slots",
+      "detail": "the source-identity relink splits func_0070bdf0 and func_00458e90 but leaves residual World/Notifier and ret-8 slots uncorrected"
+    },
+    {
+      "label": "idfixfinal",
+      "reason": "runtime failure",
+      "detail": "IDFIX plus the 334-patch World/Notifier plan has valid static counters but no startup window, 25/25 insert crashes, no scorecard, and no valid PrintWindow proof"
+    },
+    {
+      "label": "ret8idfix",
+      "reason": "startup crash",
+      "detail": "the same nine-slot ret-8 repair applied to the IDFIX relink exits with 0xC0000005 in four seconds; only the IR6 base is safe"
+    },
+    {
+      "label": "ret8ir6",
+      "reason": "runtime instability",
+      "detail": "the nine-slot ret-8 repair passes isolated Drag and ObjectValue probes but fails the cumulative insert sweep (ObjectValue 0xC0000096), loses a milestone result in one full gate, and crashes Drag 0xC0000005 in another; eight-slot variants also crash Drag on repeat. No PrintWindow proof was captured."
+    },
+    {
+      "label": "dragfix",
+      "reason": "rejected earlier plan",
+      "detail": "the 567-patch dragfix plan and its executables were rejected before this candidate; do not reuse them"
     },
     {
       "label": "max",
