@@ -112,6 +112,24 @@ Useful environment toggles for bisecting (each turns one fix family off):
 
 `QT_NO_DATCOLLIDE`, `QT_SKIP_RESULTS=<run ids>`, `QT_SKIP_ALIASES=<alias file names>`, `QT_NO_COLALIAS`, `QT_NO_GADJ`, `QT_NO_DLLEXSTRIP`, `QT_NO_MSGMAPFIX`, `QT_NO_TIFIX`, `QT_NO_ALIASDROP`, `QT_OLD_CLASSGUARD`, `QT_OLD_AZERO`, `VTORIG_OBJ`.
 
+### Post-link byte-exact patch stage (opt-in)
+
+The accepted whole-sweep fixes (IR6 is currently the strongest candidate) were made as PE byte deltas against the
+frozen baseline. They are not yet fully ported into source/aliases/generated objects. `quicktest.py` therefore has an
+explicit post-link stage that re-applies the exact, hash-guarded delta after each relink:
+
+```powershell
+python make_accepted_sweep_plan.py             # regenerate auto/accepted-sweep-patch-plan.json after a new baseline
+$env:QT_TAG='IR6'                               # keep the main exe alone
+$env:QT_ACCEPTED_SWEEP_VARIANT='ir6'
+python quicktest.py 0                           # links, patches linkexp\qtIR6.exe, copies to run\RobloxQTIR6.exe
+```
+
+`apply_accepted_sweep.py` refuses any linked exe whose SHA-256 is not the frozen baseline, so a changed build input
+cannot silently receive stale patches. It also refuses to write `run\RobloxQT.exe` unless `QT_ALLOW_MAIN_ACCEPTED=1`
+is set explicitly. Tagged outputs are the normal path. This stage is a bridge, not the final source-level port; every
+candidate must still pass the whole runtime sweeps and valid PrintWindow camera captures before being accepted.
+
 To make one native C++ draft part of the link:
 
 ```powershell

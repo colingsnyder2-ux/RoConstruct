@@ -14,7 +14,23 @@ CANDIDATES = [
     ('ir5', 'sweep-ir5-20261128', 'run/RobloxQTSweepIR5.exe'),
     ('ir5z', 'sweep-ir5z-20261128', 'run/RobloxQTSweepIR5Z.exe'),
     ('ir6', 'sweep-ir6-20261128', 'run/RobloxQTSweepIR6.exe'),
+    ('callretarget', 'sweep-callretarget-20261128', 'run/RobloxQTCallRetarget.exe'),
+    ('bindingdedup', 'sweep-bindingdedup-20261128', 'run/RobloxQTBindingDedup.exe'),
+    ('bindingworld', 'sweep-bindingworld-20261128', 'run/RobloxQTBindingWorld.exe'),
 ]
+
+# Post-link candidates that are deliberately NOT accepted.  Each has a
+# concrete, reproducible reason; see FINAL_EVIDENCE_REPORT.md.
+REJECTED = {
+    'bindingrootfix': ('static regression',
+                       'linkexp/qt.map still encodes func_0070bdf0 -> 0x005dd850; '
+                       'ret-8 slots patched to 0x0044cc10 audit as different_expected=10828'),
+    'bindingfull': ('internal plan conflict',
+                    'folded vtables share file offsets; 6437 patches collide and '
+                    'the applier context check fails'),
+    'max': ('unsafe max build', 'rejected by the established gate'),
+}
+
 
 
 def load(path):
@@ -93,8 +109,35 @@ def runtime_check(S):
     return not errors, details
 
 
+def capture_log(label):
+    """Prefer corrected recapture logs over the stale popup-baseline logs."""
+    recapture = H / 'auto' / ('recapture-camera-%s.log' % label)
+    if recapture.exists():
+        return recapture
+    if label == 'ir6':
+        return H / 'auto' / 'finish-validation-ir6-camera.log'
+    return H / 'auto' / ('finish-validation-camera-%s.log' % label)
+
+
+def printwindow_proven(label):
+    """Only PrintWindow captures of a real Studio frame count as camera proof."""
+    p = capture_log(label)
+    if not p.exists():
+        return False
+    text = read_text(p)
+    if text.count('PrintWindow= 1') < 2 or text.count('view stddev=') < 2:
+        return False
+    if text.count('class= Afx:') < 2:
+        return False
+    sizes = re.findall(r'size=\s*\((\d+),\s*(\d+)\)', text)
+    return len(sizes) >= 2 and all(int(w) >= 600 and int(h) >= 400 for w, h in sizes[:2])
+
+
 def camera_check(label):
     result = {}
+    # The baseline comparison must also be a genuine PrintWindow capture.
+    if not printwindow_proven(label) or not printwindow_proven('orig'):
+        return {phase: 'PrintWindow proof missing' for phase in ('gui', 'run')}
     for phase in ('gui', 'run'):
         p = H / 'auto' / ('camera_%s_pw_%s.png' % (phase, label))
         base_p = H / 'auto' / ('camera_%s_pw_orig.png' % phase)
@@ -118,8 +161,16 @@ def camera_check(label):
 rows = []
 for label, folder, exe in CANDIDATES:
     S = H / 'auto' / folder
+    if not (S / 'full-audit.json').exists():
+        rows.append({'label': label, 'exe': exe, 'status': 'static-only',
+                     'accepted': False,
+                     'note': 'full audit not generated; see FINAL_EVIDENCE_REPORT.md'})
+        continue
     fa = load(S / 'full-audit.json')['direct_calls']['counts']
-    vt = load(S / 'vtable-audit.json')['slots']['matching_expected']
+    # Use the frozen folded-identity convention for candidates that have one;
+    # a fresh audit against the drifted split-identity map is not comparable.
+    folded = H / 'auto' / ('%s-folded-recheck.json' % label)
+    vt = load(folded if folded.exists() else S / 'vtable-audit.json')['slots']['matching_expected']
     runtime_ok, runtime = runtime_check(S)
     camera = camera_check(label)
     camera_ok = all(isinstance(v, dict) and v['valid'] for v in camera.values())
@@ -133,6 +184,9 @@ for label, folder, exe in CANDIDATES:
                  'accepted': runtime_ok and camera_ok})
 
 for r in rows:
+    if r.get('status') == 'static-only':
+        print('%s %s: %s' % (r['label'], r['status'], r['note']))
+        continue
     print('%s direct=%d/%d zero=%d vtable=%d runtime=%s camera=%s accepted=%s' % (
         r['label'], r['direct_matches'], r['direct_different'], r['direct_zero'],
         r['vtable_matches'], r['runtime_ok'], r['camera_ok'], r['accepted']))
@@ -153,5 +207,8 @@ if best:
     print('  api counts:', best['runtime']['api'])
     print('  api failures (pre-existing):', best['runtime']['api_fails'])
 
-(H / 'ACCEPTANCE_SUMMARY.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
+summary = {'candidates': rows,
+           'rejected': [{'label': label, 'reason': reason[0], 'detail': reason[1]}
+                        for label, reason in REJECTED.items()]}
+(H / 'ACCEPTANCE_SUMMARY.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
 print(H / 'ACCEPTANCE_SUMMARY.json')

@@ -47,82 +47,49 @@
  },
  "ours": {
   "select-click": "alive, view changed 0.0%",
-  "Drag": "CRASH 0xC0000005",
-  "Resize": "SKIP",
-  "MoveAxis": "SKIP",
-  "Rotate": "SKIP",
-  "Tilt": "SKIP",
-  "Anchor": "SKIP",
-  "Lock": "SKIP",
-  "Glue": "SKIP",
-  "Weld": "SKIP",
-  "Hinge": "SKIP",
-  "Paint": "SKIP",
-  "MoveUp": "SKIP",
-  "MoveDown": "SKIP",
-  "Run": "SKIP",
-  "Reset": "SKIP"
+  "Drag": "alive, view changed 0.0%",
+  "Resize": "alive, view changed 0.0%",
+  "MoveAxis": "alive, view changed 0.0%",
+  "Rotate": "alive, view changed 0.0%",
+  "Tilt": "alive, view changed 0.0%",
+  "Anchor": "alive, view changed 0.0%",
+  "Lock": "alive, view changed 0.0%",
+  "Glue": "alive, view changed 0.0%",
+  "Weld": "alive, view changed 0.0%",
+  "Hinge": "alive, view changed 0.0%",
+  "Paint": "alive, view changed 0.0%",
+  "MoveUp": "alive, view changed 0.0%",
+  "MoveDown": "alive, view changed 0.0%",
+  "Run": "alive, view changed 0.0%",
+  "Reset": "alive, view changed 0.0%",
+  "_part_before": {
+   "xyz": [
+    "-5.5",
+    "6.4000001",
+    "11.5"
+   ],
+   "size": [
+    [
+     "43",
+     "1.20000005",
+     "35"
+    ]
+   ]
+  },
+  "_part_after": {
+   "xyz": [
+    "-5.5",
+    "6.4000001",
+    "11.5"
+   ],
+   "size": [
+    [
+     "43",
+     "1.20000005",
+     "35"
+    ]
+   ]
+  }
  },
- "bad": {
-  "Drag": [
-   "CRASH 0xC0000005",
-   "alive, view changed 0.0%"
-  ],
-  "Resize": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "MoveAxis": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Rotate": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Tilt": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Anchor": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Lock": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Glue": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Weld": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Hinge": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Paint": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "MoveUp": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "MoveDown": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Run": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ],
-  "Reset": [
-   "SKIP",
-   "alive, view changed 0.0%"
-  ]
- }
+ "bad": {}
 }

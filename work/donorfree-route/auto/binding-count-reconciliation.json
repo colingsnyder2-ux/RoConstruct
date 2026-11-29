@@ -1,0 +1,11 @@
+{
+  "whole_client_mismatches": 2876,
+  "whole_client_full_nbad": 6437,
+  "world_tables": 557,
+  "world_mismatches": 557,
+  "world_full_nbad": 557,
+  "world_func_to_wrong_func": 503,
+  "world_data_to_func": 54,
+  "world_other": 0,
+  "definition_note": "bad is capped at 8 entries per vtable; the objective count is the recorded bad-slot total. nbad is the complete per-table count."
+}

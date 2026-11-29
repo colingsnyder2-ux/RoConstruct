@@ -1,5 +1,4 @@
 ?size@?$Array@H@G3D@@QBEHXZ=?size@?$Array@VVector3@G3D@@@G3D@@QBEHXZ
-func_00518650=?random@Vector3@G3D@@SA?AV12@XZ
 ??1PartChunk@View@RBX@@UAE@XZ=??1PartChunk@ViewNew@RBX@@UAE@XZ
 ??_GPart@View@RBX@@UAEPAXI@Z=??_GPart@ViewNew@RBX@@UAEPAXI@Z
 ??0WedgeMesh@View@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@@Z=??0WedgeMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@@Z
@@ -43,10 +42,8 @@ func_00518650=?random@Vector3@G3D@@SA?AV12@XZ
 ?onPropertyChanged@Part@View@RBX@@MAEXPBVPropertyDescriptor@Reflection@3@@Z=?onPropertyChanged@Part@ViewNew@RBX@@MAEXPBVPropertyDescriptor@Reflection@3@@Z
 ?onPropertyChanged@PartChunk@View@RBX@@MAEXPBVPropertyDescriptor@Reflection@3@@Z=?onPropertyChanged@PartChunk@ViewNew@RBX@@MAEXPBVPropertyDescriptor@Reflection@3@@Z
 ??0CylinderAlongXMesh@View@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@@Z=??0CylinderAlongXMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@@Z
-?decalCache@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@2V?$map@VDecalKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@U?$less@VDecalKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@@std@@V?$allocator@U?$pair@$$CBVDecalKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@@std@@@8@@std@@A=?decalCache@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@0V?$map@VDecalKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@U?$less@VDecalKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@@std@@V?$allocator@U?$pair@$$CBVDecalKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@@std@@@8@@std@@A
 ?className@?$Bridge@V?$shared_ptr@VDescribedBase@Reflection@RBX@@@boost@@$0A@@Lua@RBX@@2PBDB=?className@?$Bridge@V?$shared_ptr@VDescribedBase@Reflection@RBX@@@boost@@$0A@@Lua@RBX@@1PBDB
 ?className@?$Bridge@VCoordinateFrame@G3D@@$00@Lua@RBX@@2PBDB=?className@?$Bridge@VCoordinateFrame@G3D@@$00@Lua@RBX@@1PBDB
-?textureCache@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@2V?$map@VTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@@std@@@8@@std@@A=?textureCache@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@0V?$map@VTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VPBBMesh@View@RBX@@$03@View@RBX@@V?$ReferenceCountedPointer@VMesh@Render@RBX@@@G3D@@@std@@@8@@std@@A
 ?className@?$Bridge@V?$shared_ptr@VSignalInstance@Reflection@RBX@@@boost@@$0A@@Lua@RBX@@2PBDB=?className@?$Bridge@V?$shared_ptr@VSignalInstance@Reflection@RBX@@@boost@@$0A@@Lua@RBX@@1PBDB
 ?className@?$Bridge@VColor3@G3D@@$00@Lua@RBX@@2PBDB=?className@?$Bridge@VColor3@G3D@@$00@Lua@RBX@@1PBDB
 ?className@?$Bridge@VVector3@G3D@@$00@Lua@RBX@@2PBDB=?className@?$Bridge@VVector3@G3D@@$00@Lua@RBX@@1PBDB

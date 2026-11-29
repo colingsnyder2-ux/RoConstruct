@@ -90,7 +90,6 @@
 ??$callDoGetClassIndex@VDebrisService@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VDebrisService@RBX@@@ServiceProvider@RBX@@SAXXZ
 ??$callDoGetClassIndex@VGeometryService@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VGeometryService@RBX@@@ServiceProvider@RBX@@SAXXZ
 ??$callDoGetClassIndex@VJointsService@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VJointsService@RBX@@@ServiceProvider@RBX@@SAXXZ
-??$callDoGetClassIndex@VLighting@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VLighting@RBX@@@ServiceProvider@RBX@@SAXXZ
 ??$callDoGetClassIndex@VPlayers@Network@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VPlayers@Network@RBX@@@ServiceProvider@RBX@@SAXXZ
 ??$callDoGetClassIndex@VRunService@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VRunService@RBX@@@ServiceProvider@RBX@@SAXXZ
 ??$callDoGetClassIndex@VScriptContext@RBX@@@ServiceProvider@RBX@@CAXXZ=??$callDoGetClassIndex@VScriptContext@RBX@@@ServiceProvider@RBX@@SAXXZ
@@ -167,7 +166,6 @@
 ??$doGetClassIndex@VControllerService@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VControllerService@RBX@@@ServiceProvider@RBX@@SAIXZ
 ??$doGetClassIndex@VGeometryService@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VGeometryService@RBX@@@ServiceProvider@RBX@@SAIXZ
 ??$doGetClassIndex@VJointsService@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VJointsService@RBX@@@ServiceProvider@RBX@@SAIXZ
-??$doGetClassIndex@VLighting@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VLighting@RBX@@@ServiceProvider@RBX@@SAIXZ
 ??$doGetClassIndex@VPlayers@Network@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VPlayers@Network@RBX@@@ServiceProvider@RBX@@SAIXZ
 ??$doGetClassIndex@VRunService@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VRunService@RBX@@@ServiceProvider@RBX@@SAIXZ
 ??$doGetClassIndex@VScriptContext@RBX@@@ServiceProvider@RBX@@CAIXZ=??$doGetClassIndex@VScriptContext@RBX@@@ServiceProvider@RBX@@SAIXZ
@@ -598,7 +596,6 @@
 ?addPair@?$EnumDesc@W4SurfaceType@RBX@@@Reflection@RBX@@QAEXW4SurfaceType@3@PBD@Z=?addPair@?$EnumDesc@W4SurfaceType@RBX@@@Reflection@RBX@@AAEXW4SurfaceType@3@PBD@Z
 ?addPair@?$EnumDesc@W4TopBottom@Feature@RBX@@@Reflection@RBX@@QAEXW4TopBottom@Feature@3@PBD@Z=?addPair@?$EnumDesc@W4TopBottom@Feature@RBX@@@Reflection@RBX@@AAEXW4TopBottom@Feature@3@PBD@Z
 ?askAddChild@Instance@RBX@@MBE_NPBV12@@Z=?askAddChild@Instance@RBX@@UBE_NPBV12@@Z
-?askSetParent@Instance@RBX@@MBE_NPBV12@@Z=?askSetParent@Instance@RBX@@UBE_NPBV12@@Z
 ?classDescriptor@?$Described@VFaceInstance@RBX@@$1?sFaceInstance@2@3QBDBVInstance@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ=?classDescriptor@?$Described@VFaceInstance@RBX@@$1?sFaceInstance@2@3PADAVInstance@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ
 ?classDescriptor@?$Described@VGlobalSettings@RBX@@$1?sGlobalSettings@2@3QBDBV?$NonFactoryProduct@VServiceProvider@RBX@@$1?sGlobalSettings@2@3QBDB@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ=?classDescriptor@?$Described@VGlobalSettings@RBX@@$1?sGlobalSettings@2@3PADAV?$NonFactoryProduct@VServiceProvider@RBX@@$1?sGlobalSettings@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ
 ?classDescriptor@?$Described@VRunService@RBX@@$1?sRunService@2@3QBDBV?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ=?classDescriptor@?$Described@VRunService@RBX@@$1?sRunService@2@3PADAV?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ
@@ -609,7 +606,6 @@
 ?creator@?$FactoryProduct@VHint@RBX@@VMessage@2@$1?sHint@2@3QBDB@RBX@@0VCreator@12@B=?creator@?$FactoryProduct@VHint@RBX@@VMessage@2@$1?sHint@2@3PADA@RBX@@0VCreator@12@B
 ?creator@?$FactoryProduct@VMessage@RBX@@VInstance@2@$1?sMessage@2@3QBDB@RBX@@0VCreator@12@B=?creator@?$FactoryProduct@VMessage@RBX@@VInstance@2@$1?sMessage@2@3PADA@RBX@@0VCreator@12@B
 ?creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3PADA@RBX@@0VCreator@12@B=?creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX@@0VCreator@12@B
-?dereference@?$transform_iterator@U?$copy_iterator_rangeF@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@detail@algorithm@boost@@V?$split_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@34@Uuse_default@4@U64@@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=?dereference@?$transform_iterator@U?$copy_iterator_rangeF@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@detail@algorithm@boost@@V?$split_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@34@Uuse_default@4@U64@@boost@@ABE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 ?destroy@?$optional_base@Uunusable@detail@signals@boost@@@optional_detail@boost@@QAEXXZ=?destroy@?$optional_base@Uunusable@detail@signals@boost@@@optional_detail@boost@@IAEXXZ
 ?equal@?$split_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@algorithm@boost@@QBE_NABV123@@Z=?equal@?$split_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@algorithm@boost@@ABE_NABV123@@Z
 ?getClassName@?$FactoryProduct@VMessage@RBX@@VInstance@2@$1?sMessage@2@3PADA@RBX@@UBEABVName@2@XZ=?getClassName@?$FactoryProduct@VMessage@RBX@@VInstance@2@$1?sMessage@2@3QBDB@RBX@@UBEABVName@2@XZ
@@ -627,7 +623,6 @@
 ?onAddListener@?$Notifier@VInstance@RBX@@VPropertyChanged@2@@RBX@@UBEXPAV?$Listener@VInstance@RBX@@VPropertyChanged@2@@2@@Z=?onAddListener@?$Notifier@VInstance@RBX@@VPropertyChanged@2@@RBX@@MBEXPAV?$Listener@VInstance@RBX@@VPropertyChanged@2@@2@@Z
 ?onAddListener@Instance@RBX@@MBEXPAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z=?onAddListener@Instance@RBX@@UBEXPAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z
 ?onAncestorChanged@?$FilteredSelection@VPartInstance@RBX@@@RBX@@MAEXABUAncestorChanged@2@@Z=?onAncestorChanged@?$FilteredSelection@VPartInstance@RBX@@@RBX@@UAEXABUAncestorChanged@2@@Z
-?onChildChanged@Instance@RBX@@MAEXPAV12@ABVPropertyChanged@2@@Z=?onChildChanged@Instance@RBX@@UAEXPAV12@ABVPropertyChanged@2@@Z
 ?onEvent@CRobloxTreeCtrlNode@@UAEXPBVInstance@RBX@@UChildAdded@3@@Z=?onEvent@CRobloxTreeCtrlNode@@MAEXPBVInstance@RBX@@UChildAdded@3@@Z
 ?onEvent@CRobloxTreeCtrlNode@@UAEXPBVInstance@RBX@@UChildRemoved@3@@Z=?onEvent@CRobloxTreeCtrlNode@@MAEXPBVInstance@RBX@@UChildRemoved@3@@Z
 ?onEvent@CRobloxTreeCtrlNode@@UAEXPBVInstance@RBX@@VPropertyChanged@3@@Z=?onEvent@CRobloxTreeCtrlNode@@MAEXPBVInstance@RBX@@VPropertyChanged@3@@Z

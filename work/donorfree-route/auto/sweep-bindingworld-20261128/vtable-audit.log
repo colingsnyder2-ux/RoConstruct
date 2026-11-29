@@ -1,0 +1,10 @@
+secondary/local vtables compared: 3843
+vtables compared 5437 with wrong slots 3384 layout-shifted 56
+{
+  "mapped_slots": 55991,
+  "known_expected": 55222,
+  "unknown_expected": 769,
+  "matching_expected": 43608,
+  "different_expected": 11614
+}
+auto\sweep-bindingworld-20261128\vtable-audit.json

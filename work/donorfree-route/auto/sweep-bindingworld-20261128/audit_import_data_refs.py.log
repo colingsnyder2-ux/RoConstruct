@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "observed": 1911,
+    "same": 1896,
+    "unpaired": 15
+  },
+  "examples": [],
+  "limits": "Candidate pairing and matching instruction offsets inferred; indirect value use and runtime effects unverified."
+}
