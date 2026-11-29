@@ -52,11 +52,14 @@ namespace RBX
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
 #include <OgreParticleSystem.h>
+#include <OgreParticleEmitter.h>
+#include <math.h>
 
 namespace RBX
 {
     AdornRbxGfx::~AdornRbxGfx()
     {
+        Ogre::SceneManager* sm;
         meshes.clear();
         Ogre::SceneNode* root = visualEngine->sceneManager->getRootSceneNode();
         root->removeAndDestroyChild(rootNode->getName());
@@ -70,27 +73,27 @@ namespace RBX
         for (int i = 0; i < (int)explosionNodes.size(); ++i)
         {
             Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
+            sm = visualEngine->sceneManager;
             sm->destroyParticleSystem(e->getName());
             sm = visualEngine->sceneManager;
             sm->destroySceneNode(explosionNodes[i]->getName());
         }
         if (explosionRoot)
         {
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
+            sm = visualEngine->sceneManager;
             sm->destroySceneNode(explosionRoot->getName());
         }
         for (int i = 0; i < (int)sparkleNodes.size(); ++i)
         {
             Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
+            sm = visualEngine->sceneManager;
             sm->destroyParticleSystem(e->getName());
             sm = visualEngine->sceneManager;
             sm->destroySceneNode(sparkleNodes[i]->getName());
         }
         if (sparkleRoot)
         {
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
+            sm = visualEngine->sceneManager;
             sm->destroySceneNode(sparkleRoot->getName());
         }
         explosionNodes.clear();
@@ -114,9 +117,75 @@ namespace RBX
         size_t height = texture->getHeight();
         return G3D::Rect2D(G3D::Vector2(width, height));
     }
+
+    void AdornRbxGfx::prepareRenderPass()
+    {
+        DWORD videoMemory = Ogre::getVideoMemory();
+        int maxParticles = 10000;
+        if (videoMemory < 60000000)
+            maxParticles = 5000;
+        else if (videoMemory > 300000000)
+            maxParticles = 12000;
+
+        particleCount = 0;
+        for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end(); ++it)
+            particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
+        for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+            particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
+
+        if (particleCount > maxParticles)
+        {
+            float scale = (float)maxParticles / particleCount;
+            for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end(); ++it)
+            {
+                Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+                Ogre::ParticleEmitter* emitter = system->getEmitter(0);
+                int quota = system->getParticleQuota();
+                float minVelocity = emitter->getMinParticleVelocity();
+                float maxVelocity = emitter->getMaxParticleVelocity();
+                float duration = emitter->getDuration();
+                system->setParticleQuota((size_t)(quota * scale));
+                float velocityScale = pow(scale, 1.0f / 3.0f);
+                emitter->setMinParticleVelocity(velocityScale * minVelocity);
+                emitter->setMaxParticleVelocity(velocityScale * maxVelocity);
+                duration = (scale - 1.0f) * 0.4f + duration;
+                emitter->setMinDuration(duration);
+                emitter->setMaxDuration(duration);
+            }
+            for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+            {
+                Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+                system->getEmitter(0);
+                system->setParticleQuota(1);
+            }
+            particleCount = maxParticles;
+        }
+    }
+
+    void AdornRbxGfx::addMesh(const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform, const Ogre::MaterialPtr& material)
+    {
+        for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+        {
+            Ogre::RbxSubEntity* subEntity = allocateSubEntity();
+            subEntity->setSubMesh(mesh->getSubMesh(i));
+            subEntity->mTransform = transform;
+            subEntity->setMaterial(material);
+            entity->func_0067da50(subEntity);
+        }
+    }
+
+    void AdornRbxGfx::setTexture(int id, TextureProxyBaseRef _texture)
+    {
+        if (_texture.isNull())
+        {
+            texture2d = "";
+            return;
+        }
+        texture2d = _texture->filename;
+        _texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
+    }
 }
 
-#ifdef ADORNRBXGFX_HEADER_DECLARES_SET_COLOR_MATERIAL
 #include <OgreMaterialManager.h>
 #include <OgreTechnique.h>
 #include <OgrePass.h>
@@ -128,11 +197,11 @@ namespace RBX
     void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
     {
         char name[64];
-        _snprintf(name, sizeof(name), "setColor%.3f%.3f%.3f%.3f%d", color.r, color.g, color.b, color.a, variant);
+        _snprintf(name, sizeof(name), "adrnClr%.3f%.3f%.3f%.3f%d", color.r, color.g, color.b, color.a, variant);
         textureMaterial = Ogre::MaterialManager::getSingleton().getByName(name);
         if (textureMaterial.isNull())
         {
-            textureMaterial = Ogre::MaterialManager::getSingleton().create(name, "adorn3d");
+            textureMaterial = Ogre::MaterialManager::getSingleton().create(name, "General");
             Ogre::Pass* pass = textureMaterial->getTechnique(0)->getPass(0);
             pass->setAmbient(color.r, color.g, color.b);
             pass->setDiffuse(color.r, color.g, color.b, color.a);
@@ -142,4 +211,38 @@ namespace RBX
         }
     }
 }
-#endif
+
+#include <OgreManualObject.h>
+#include <OgreMesh.h>
+#include <OgreSubMesh.h>
+#include <OgreStringConverter.h>
+#include <OgreResourceGroupManager.h>
+#include <OgreSphere.h>
+#include "OgreRbx/RbxAdornState2008.h"
+
+namespace RBX
+{
+    void AdornRbxGfx::sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
+    {
+        Ogre::RbxAdornState state;
+        setColorMaterial(solidColor * 0.8f, 0);
+        std::string name("sph0001");
+        Ogre::MeshPtr mesh = getMesh(name);
+        if (mesh.isNull())
+        {
+            Ogre::ManualObject* object = state.sphere(visualEngine->sceneManager, "sph" + uniqueName(), NULL, 1.0f, 17, 17);
+            for (int i = 0; i < (int)object->getNumSections(); ++i)
+                object->setMaterialName(i, textureMaterial->getName());
+            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
+                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+            meshes[name] = mesh;
+            Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
+            for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+                renderNode->setSphere(mesh->getSubMesh(i), bounds);
+        }
+        Ogre::Matrix4 transform;
+        getObjectToWorld(transform, Ogre::Vector3(sphere.center.x, sphere.center.y, sphere.center.z),
+                         Ogre::Vector3(sphere.radius, sphere.radius, sphere.radius), Ogre::Quaternion(1, 0, 0, 0));
+        addMesh(mesh, transform, textureMaterial);
+    }
+}

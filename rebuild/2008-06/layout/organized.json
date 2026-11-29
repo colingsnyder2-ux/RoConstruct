@@ -12802,20 +12802,20 @@
 "merged unit, partial"
 ],
 "0066fac0": [
-"client/rendering/appdraw/AdornRbxGfx.cpp",
-"merged unit, partial"
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp",
+"inferred path"
 ],
 "0066faf0": [
-"client/rendering/appdraw/AdornRbxGfx.cpp",
-"merged unit, partial"
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp",
+"inferred path"
 ],
 "0066fba0": [
-"client/rendering/appdraw/AdornRbxGfx.cpp",
-"merged unit, partial"
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp",
+"inferred path"
 ],
 "0066fc00": [
-"client/rendering/appdraw/AdornRbxGfx.cpp",
-"merged unit, partial"
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp",
+"inferred path"
 ],
 "0066fda0": [
 "client/rendering/appdraw/AdornRbxGfx.cpp",
@@ -12830,16 +12830,16 @@
 "merged unit, partial"
 ],
 "00670380": [
-"client/rendering/appdraw/AdornRbxGfx.cpp",
-"merged unit, partial"
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp",
+"inferred path"
 ],
 "00670710": [
 "client/rendering/rbxogre/RbxFont.cpp",
 "inferred path"
 ],
 "00671e20": [
-"client/rendering/appdraw/AdornRbxGfx.cpp",
-"merged unit, partial"
+"client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp",
+"inferred path"
 ],
 "00671f90": [
 "client/rendering/appdraw/AdornRbxGfx.cpp",
