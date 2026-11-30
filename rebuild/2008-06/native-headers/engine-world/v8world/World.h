@@ -137,7 +137,7 @@ namespace RBX
 		void insertPrimitive(Primitive* p);
 		void removePrimitive(Primitive* p);
 		void ticklePrimitive(Primitive* p);
-		void ticklePrimitive(Primitive* p, int value); // 005e9410 (`ret 8`; v8world/World2008.h declares the same)
+		void ticklePrimitive(Primitive* p, bool value); // 005e9410 (`ret 8`; v8world/World2008.h declares the same)
 		void joinAll();
 		void createJointsToWorld(const G3D::Array<Primitive*>&);
 		void destroyJointsToWorld(const G3D::Array<Primitive*>&);

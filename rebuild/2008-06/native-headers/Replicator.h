@@ -33,7 +33,7 @@ namespace RBX
 
 	namespace Network
 	{
-		extern char sMarker[];
+		extern const char sMarker[]; // INFERRED: exe RTTI $1?sMarker@23@3QBDB
 
 		class Marker : public DescribedNonCreatable<Marker, Reflection::DescribedBase, sMarker>, private boost::noncopyable
 		{
@@ -70,7 +70,7 @@ namespace RBX
 			static Marker* fromId(long);
 		};
 
-		extern char sReplicator[];
+		extern const char sReplicator[]; // INFERRED: exe RTTI $1?sReplicator@23@3QBDB
 
 		class Replicator : public DescribedNonCreatable<Replicator, IdSerializer, sReplicator>, public PluginInterface
 		{

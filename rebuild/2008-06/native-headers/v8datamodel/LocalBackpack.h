@@ -19,7 +19,7 @@ public:
     BackpackItem* getItem() { return myItem.get(); }
 };
 
-extern char sLocalBackpack[];
+extern const char sLocalBackpack[]; // INFERRED: exe RTTI $1?sLocalBackpack@2@3QBDB (const char array)
 class LocalBackpack : public DescribedCreatable<LocalBackpack, RelativePanel, sLocalBackpack>, public Service,
     public Listener<Instance, ChildAdded>, public Listener<Instance, ChildRemoved>,
     public Listener<Instance, DescendentAdded>, public Listener<Instance, DescendentRemoving>,

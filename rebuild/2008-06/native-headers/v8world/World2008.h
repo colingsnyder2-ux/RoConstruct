@@ -117,7 +117,7 @@ namespace RBX
 		void onJointPrimitiveSet(Joint* j, Primitive* p);
 		void insertJoint(Joint* j);
 		void removeJoint(Joint* j);
-		void ticklePrimitive(Primitive* p, int value);   // 005e9410
+		void ticklePrimitive(Primitive* p, bool value);   // 005e9410
 
 		// 005e91c0: contactManager (+0x84) -> ContactManager 0060cc50 (tail jump); donor name by call site
 		// (Primitive setMassInertia 005e8000 / setCoordinateFrame 005e8200 after an extents change).

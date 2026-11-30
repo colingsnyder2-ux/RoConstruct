@@ -24,6 +24,8 @@
 #define NOMINMAX
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include <winsock2.h>
+// The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard that
+// util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "v8tree/Service.h"

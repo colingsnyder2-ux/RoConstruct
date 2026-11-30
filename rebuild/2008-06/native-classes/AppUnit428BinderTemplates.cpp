@@ -37,9 +37,9 @@ typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
 }
 
 // 0042b6d0 (with functor_manager<OnChangeCall>::manage 0042aba0 / manager 0042a6c0).
-template boost::function0<bool, std::allocator<boost::function_base> >::function0(OnChangeCall, int);
+template boost::function0<bool, std::allocator<boost::function_base> >::function0(OnChangeCall, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<OnChangeCall>::value)>::value), int>::type);
 // 0042b950 (with assign_to 0042b8b0, functor_manager<UpdateCall>::manage 0042b870 / manager 0042b550).
-template boost::function0<void, std::allocator<boost::function_base> >::function0(UpdateCall, int);
+template boost::function0<void, std::allocator<boost::function_base> >::function0(UpdateCall, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<UpdateCall>::value)>::value), int>::type);
 // 0042b9a0 (with function<void(const PropertyDescriptor*)>::function 0042b800, functor_manager::manage 0042abe0 /
 // manager 0042a8a0 and void_function_obj_invoker1::invoke 0042b330).
 template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
