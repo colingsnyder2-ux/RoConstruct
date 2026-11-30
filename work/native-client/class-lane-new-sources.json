@@ -467,5 +467,7 @@
  "rebuild/2008-06/native-classes/WF_range_005a4af0_005a4cb0_005a4af0.cpp",
  "rebuild/2008-06/native-classes/ScriptContextRecovery_005aefa0.cpp",
  "rebuild/2008-06/native-classes/TwinInst_005e4710.cpp",
- "rebuild/2008-06/native-classes/TwinInst_005e4810.cpp"
+ "rebuild/2008-06/native-classes/TwinInst_005e4810.cpp",
+ "rebuild/2008-06/native-classes/ZlibBaseRecovery_0064dac0.cpp",
+ "rebuild/2008-06/native-classes/AtlStrMgrRecovery_007a5e04.cpp"
 ]
