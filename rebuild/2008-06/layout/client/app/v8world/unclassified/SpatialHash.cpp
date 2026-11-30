@@ -14,56 +14,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of
-#define inline __forceinline
-#include <G3D/Array.h>
-#undef inline
+#include "v8world/ContactManager2008.h"
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
 
 namespace RBX
 {
-	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	void ContactManager::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
 	{
-		int hash = getHash(level, grid);
-
-		for (SpatialNode* node = levels[level][hash].nodes; node != NULL; node = node->nextHashLink)
-		{
-			if (node->gridId.x == grid.x && node->gridId.y == grid.y && node->gridId.z == grid.z)
-				found.append(node->primitive);
-		}
+		spatialHash->onPrimitivesExtentsChanged(primitives);
 	}
 
-	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	void SpatialHash::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
 	{
-		Vector3int32 g = grid;
-
-		for (int level = 0; level < spatialHashLevels; level++)
-		{
-			getPrimitivesAtGrid(level, g, found);
-			g.x >>= 1;
-			g.y >>= 1;
-			g.z >>= 1;
-		}
-	}
-
-	// the first one that is still in use. INFERRED name (the 2007 SpatialHash has no tree levels).
-	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
-	{
-		for (int i = level + 1; i < spatialHashLevels; i++)
-		{
-			int shift = i - level;
-			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
-			SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
-
-			int child = ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
-			tree->childMask &= ~(1 << child);
-			tree->children[child] = 0xffff;
-
-			if (tree->refCount != 0 || tree->childMask != 0)
-				break;
-
-			releaseTreeNode(tree);
-		}
+		for (int i = 0; i < primitives.size(); i++)
+			onPrimitiveExtentsChanged(primitives[i], primitives[i]->fuzzyExtents);
 	}
 }

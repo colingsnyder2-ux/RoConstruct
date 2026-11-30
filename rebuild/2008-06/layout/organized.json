@@ -1190,7 +1190,7 @@
 "inferred path"
 ],
 "00427eb0": [
-"client/app/unclassified/ThreadLogFactory.cpp",
+"client/win/logmanager__ThreadLogFactory.cpp",
 "inferred path"
 ],
 "00427f30": [
@@ -1686,7 +1686,7 @@
 "inferred path"
 ],
 "00434470": [
-"client/app/v8datamodel/Visit__StringValueGet.cpp",
+"client/app/v8datamodel/visit__StringValueGet.cpp",
 "inferred path"
 ],
 "00434500": [
@@ -1714,7 +1714,7 @@
 "merged unit, partial"
 ],
 "00434f20": [
-"client/app/v8datamodel/Visit__StringValueGet.cpp",
+"client/app/v8datamodel/visit__StringValueGet.cpp",
 "inferred path"
 ],
 "00435180": [
@@ -1906,7 +1906,7 @@
 "inferred path"
 ],
 "00438630": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "inferred path"
 ],
 "00438d40": [
@@ -5114,7 +5114,7 @@
 "merged unit, partial"
 ],
 "004ab090": [
-"client/network/replicator__AppUnit4B0_2008Signals.cpp",
+"client/rendering/g3d/g3dcpp/Vector3__AppUnit4B0_2008Signals.cpp",
 "inferred path"
 ],
 "004ab5d0": [
@@ -11933,6 +11933,82 @@
 "client/app/util/Profiling.cpp",
 "merged unit, partial"
 ],
+"005c4400": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4450": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4510": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c46a0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4720": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4790": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c48f0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4910": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c49d0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4a00": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4a60": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4ae0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4bb0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4d10": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4ea0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4f80": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c4ff0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c50e0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"005c5220": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
 "005c5300": [
 "client/app/v8datamodel/Commands.cpp",
 "merged unit, partial"
@@ -12174,7 +12250,7 @@
 "merged unit, partial"
 ],
 "005c8fa0": [
-"client/app/v8datamodel/Stats__Inferred_005c8fa0.cpp",
+"client/app/script/LuaMemory.cpp",
 "inferred path"
 ],
 "005c90b0": [
@@ -15442,7 +15518,7 @@
 "inferred path"
 ],
 "00618ec0": [
-"client/app/v8datamodel/Flag__BoostFunctionBindCtors2008.cpp",
+"client/app/v8datamodel/JointInstance__BoostFunctionBindCtors2008.cpp",
 "inferred path"
 ],
 "00618f70": [
@@ -15534,15 +15610,15 @@
 "inferred path"
 ],
 "0061a090": [
-"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"client/app/v8datamodel/ToolsSurface__Boosttss_hooks.cpp",
 "inferred path"
 ],
 "0061a0c0": [
-"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"client/app/v8datamodel/ToolsSurface__Boosttss_hooks.cpp",
 "inferred path"
 ],
 "0061a110": [
-"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"client/app/v8datamodel/ToolsSurface__Boosttss_hooks.cpp",
 "inferred path"
 ],
 "0061a400": [
@@ -16438,7 +16514,7 @@
 "inferred path"
 ],
 "006329e0": [
-"client/app/v8datamodel/gyro__DonorCtx_006329e0.cpp",
+"client/app/script/Script__DonorCtx_006329e0.cpp",
 "inferred path"
 ],
 "00632a60": [
@@ -21513,6 +21589,14 @@
 "client/app/unclassified/FactoryProduct__FactoryProductCreators2008.cpp",
 "inferred path"
 ],
+"007f5ba0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
+"007f5bd0": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
 "007f5e30": [
 "client/app/v8datamodel/Hopper.cpp",
 "merged unit, partial"
@@ -22377,6 +22461,10 @@
 "client/app/unclassified/FactoryProduct__FactoryProductCreators2008.cpp",
 "inferred path"
 ],
+"007fed40": [
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
+"inferred path"
+],
 "007feed0": [
 "client/app/v8datamodel/Hopper.cpp",
 "merged unit, partial"
@@ -22862,11 +22950,11 @@
 "split unit"
 ],
 "00401000": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00401110": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00401120": [
@@ -22978,7 +23066,7 @@
 "exact copy in exported unit"
 ],
 "004029f0": [
-"client/app/script/unclassified/Thunk_0042d180.cpp",
+"client/app/script/Script__DonorCtx_006329e0.cpp",
 "exact copy in exported unit"
 ],
 "00402b20": [
@@ -22986,7 +23074,7 @@
 "exact copy in exported unit"
 ],
 "00402d20": [
-"client/win/App.cpp",
+"client/app/v8datamodel/datamodel__DataModelPrintExceptionInvoker.cpp",
 "exact copy in exported unit"
 ],
 "00402f50": [
@@ -23002,7 +23090,7 @@
 "exact copy in exported unit"
 ],
 "00404fb0": [
-"client/app/unclassified/FactoryProduct__FactoryProductCreators2008.cpp",
+"client/app/script/Script__DonorCtx_006329e0.cpp",
 "exact copy in exported unit"
 ],
 "00405aa0": [
@@ -23018,7 +23106,7 @@
 "exact copy in exported unit"
 ],
 "004060f0": [
-"client/app/unclassified/CBrowserViewExternal.cpp",
+"client/app/script/Script.cpp",
 "exact copy in exported unit"
 ],
 "004062a0": [
@@ -23186,11 +23274,11 @@
 "exact copy in exported unit"
 ],
 "0040a3a0": [
-"client/app/unclassified/Boostvalue_semantic.cpp",
+"client/app/script/LuaAtomicClasses.cpp",
 "exact copy in exported unit"
 ],
 "0040a420": [
-"client/app/unclassified/FunctorInst_005dbc70.cpp",
+"client/app/script/LuaAtomicClasses.cpp",
 "exact copy in exported unit"
 ],
 "0040a500": [
@@ -23298,11 +23386,11 @@
 "exact copy in exported unit"
 ],
 "0040edd0": [
-"client/app/unclassified/Boostcregex.cpp",
+"client/app/v8datamodel/BrickColor__Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "0040f1c0": [
-"client/app/unclassified/Boostcregex.cpp",
+"client/app/v8datamodel/BrickColor__Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "0040faf0": [
@@ -23327,6 +23415,10 @@
 ],
 "00411120": [
 "client/app/gui/GUI.cpp",
+"exact copy in exported unit"
+],
+"004112c0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "00411540": [
@@ -23374,7 +23466,7 @@
 "exact copy in exported unit"
 ],
 "00411b40": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00412050": [
@@ -23846,7 +23938,7 @@
 "exact copy in exported unit"
 ],
 "0041e0d0": [
-"client/app/unclassified/FactoryProduct__FactoryProductCreators2008.cpp",
+"client/app/script/Script__DonorCtx_006329e0.cpp",
 "exact copy in exported unit"
 ],
 "0041e0f0": [
@@ -23886,7 +23978,7 @@
 "exact copy in exported unit"
 ],
 "004207c0": [
-"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"client/app/unclassified/AutoRecover_0045e6c0.cpp",
 "exact copy in exported unit"
 ],
 "004207d0": [
@@ -24035,6 +24127,10 @@
 ],
 "00422c60": [
 "client/app/unclassified/CSelectionPropGrid.cpp",
+"exact copy in exported unit"
+],
+"004237d0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrlDblClk.cpp",
 "exact copy in exported unit"
 ],
 "00423940": [
@@ -24206,7 +24302,7 @@
 "exact copy in exported unit"
 ],
 "0042b390": [
-"client/rbxview/BrickMesh__Boostinstances.cpp",
+"client/app/v8datamodel/unclassified/Replicator.cpp",
 "exact copy in exported unit"
 ],
 "0042b730": [
@@ -24246,7 +24342,7 @@
 "exact copy in exported unit"
 ],
 "0042d240": [
-"client/app/v8datamodel/Value__LuaArgs.cpp",
+"client/app/script/LuaAtomicClasses.cpp",
 "exact copy in exported unit"
 ],
 "0042d280": [
@@ -24267,6 +24363,10 @@
 ],
 "0042d950": [
 "client/app/v8datamodel/Value__AppUnit424_2008ScriptContextTemplates.cpp",
+"exact copy in exported unit"
+],
+"0042da40": [
+"client/app/script/Script.cpp",
 "exact copy in exported unit"
 ],
 "0042de90": [
@@ -24302,47 +24402,51 @@
 "exact copy in exported unit"
 ],
 "0042e6d0": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042e700": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"0042e730": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042e9d0": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042e9f0": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ea00": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ea30": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ea50": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ea70": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ea80": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ea90": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042eab0": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0042ecf0": [
@@ -24391,6 +24495,10 @@
 ],
 "00430ae0": [
 "client/app/unclassified/CMainFrame.cpp",
+"exact copy in exported unit"
+],
+"00430ec0": [
+"client/app/script/unclassified/ScriptContextSetTimeout.cpp",
 "exact copy in exported unit"
 ],
 "00430ef0": [
@@ -24478,11 +24586,11 @@
 "exact copy in exported unit"
 ],
 "00437ea0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00437ed0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00438060": [
@@ -24498,19 +24606,19 @@
 "exact copy in exported unit"
 ],
 "00438850": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "004388c0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00438940": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00438990": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "004389f0": [
@@ -24538,11 +24646,11 @@
 "exact copy in exported unit"
 ],
 "00438db0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00439180": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "004391d0": [
@@ -24550,7 +24658,7 @@
 "exact copy in exported unit"
 ],
 "00439370": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/app/v8tree/unclassified/CPropGridEvents.cpp",
 "exact copy in exported unit"
 ],
 "00439480": [
@@ -24558,7 +24666,7 @@
 "exact copy in exported unit"
 ],
 "00439510": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00439600": [
@@ -24566,15 +24674,15 @@
 "exact copy in exported unit"
 ],
 "00439660": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/app/v8tree/Instance.cpp",
 "exact copy in exported unit"
 ],
 "00439d70": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "0043a1c0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "0043afb0": [
@@ -24582,7 +24690,7 @@
 "exact copy in exported unit"
 ],
 "0043b4c0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "0043c640": [
@@ -24598,7 +24706,7 @@
 "exact copy in exported unit"
 ],
 "0043d660": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "0043d710": [
@@ -24618,7 +24726,7 @@
 "exact copy in exported unit"
 ],
 "0043e900": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00441bc0": [
@@ -24806,7 +24914,7 @@
 "exact copy in exported unit"
 ],
 "00445dc0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00446020": [
@@ -24877,6 +24985,10 @@
 "client/win/Roblox.cpp",
 "exact copy in exported unit"
 ],
+"00449550": [
+"client/win/Roblox.cpp",
+"exact copy in exported unit"
+],
 "00449720": [
 "client/win/Roblox.cpp",
 "exact copy in exported unit"
@@ -24887,6 +24999,10 @@
 ],
 "0044a1f0": [
 "client/app/unclassified/CRobloxApp.cpp",
+"exact copy in exported unit"
+],
+"0044a2e0": [
+"client/app/unclassified/CRobloxApp__WinRecovery2008Roblox.cpp",
 "exact copy in exported unit"
 ],
 "0044a300": [
@@ -24946,15 +25062,15 @@
 "exact copy in exported unit"
 ],
 "0044df60": [
-"client/win/MainFrm.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0044df80": [
-"client/win/Roblox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0044ed40": [
-"client/win/Roblox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0044ed50": [
@@ -24974,11 +25090,15 @@
 "exact copy in exported unit"
 ],
 "0044f1b0": [
-"client/app/v8datamodel/Visit.cpp",
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
 "exact copy in exported unit"
 ],
 "0044f1f0": [
 "client/app/v8datamodel/unclassified/CRobloxDoc.cpp",
+"exact copy in exported unit"
+],
+"0044f220": [
+"client/win/RobloxDoc__CRobloxDocRecovery_0044f220.cpp",
 "exact copy in exported unit"
 ],
 "0044f2b0": [
@@ -25109,6 +25229,10 @@
 "client/win/RobloxView.cpp",
 "exact copy in exported unit"
 ],
+"0045a140": [
+"client/app/unclassified/CRobloxView.cpp",
+"exact copy in exported unit"
+],
 "0045ac40": [
 "client/app/humanoid/Humanoid.cpp",
 "exact copy in exported unit"
@@ -25197,6 +25321,14 @@
 "client/app/unclassified/AutoRecover_0045c680.cpp",
 "exact copy in exported unit"
 ],
+"0045d650": [
+"client/rendering/g3d/glg3dcpp/unclassified/CRobloxWnd.cpp",
+"exact copy in exported unit"
+],
+"0045d7c0": [
+"client/rendering/g3d/glg3dcpp/unclassified/CRobloxWnd.cpp",
+"exact copy in exported unit"
+],
 "0045db40": [
 "client/app/util/unclassified/Inferred_0045dbc0.cpp",
 "exact copy in exported unit"
@@ -25213,6 +25345,10 @@
 "client/app/v8datamodel/unclassified/CRobloxWnd.cpp",
 "exact copy in exported unit"
 ],
+"0045eaa0": [
+"client/app/v8datamodel/unclassified/CRobloxWnd.cpp",
+"exact copy in exported unit"
+],
 "0045ebe0": [
 "client/app/unclassified/AutoRecover_005c9c70.cpp",
 "exact copy in exported unit"
@@ -25223,6 +25359,10 @@
 ],
 "0045ee60": [
 "client/app/v8datamodel/Stats.cpp",
+"exact copy in exported unit"
+],
+"0045fbe0": [
+"client/win/RobloxWnd.cpp",
 "exact copy in exported unit"
 ],
 "00461450": [
@@ -25258,7 +25398,7 @@
 "exact copy in exported unit"
 ],
 "00461a40": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00461af0": [
@@ -25338,7 +25478,7 @@
 "exact copy in exported unit"
 ],
 "004671f0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00467260": [
@@ -25367,6 +25507,10 @@
 ],
 "00469070": [
 "client/win/DxUserInput.cpp",
+"exact copy in exported unit"
+],
+"00469340": [
+"client/app/unclassified/DxUserInputMath.cpp",
 "exact copy in exported unit"
 ],
 "00469fa0": [
@@ -26230,7 +26374,7 @@
 "exact copy in exported unit"
 ],
 "0048c4d0": [
-"client/network/Player.cpp",
+"client/app/script/unclassified/ScriptContextSetTimeout.cpp",
 "exact copy in exported unit"
 ],
 "0048c6a0": [
@@ -26310,7 +26454,7 @@
 "exact copy in exported unit"
 ],
 "00492320": [
-"client/network/Player__AutoRecover_00492320.cpp",
+"client/network/Player.cpp",
 "exact copy in exported unit"
 ],
 "00493760": [
@@ -26454,7 +26598,7 @@
 "exact copy in exported unit"
 ],
 "00498270": [
-"client/network/players__NetworkPlayersAbuseReporter.cpp",
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
 "exact copy in exported unit"
 ],
 "00499630": [
@@ -26478,7 +26622,7 @@
 "exact copy in exported unit"
 ],
 "0049aba0": [
-"client/network/players__PlayersAbuseReporterCtor.cpp",
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
 "exact copy in exported unit"
 ],
 "0049abe0": [
@@ -26546,7 +26690,7 @@
 "exact copy in exported unit"
 ],
 "0049ed50": [
-"client/network/raknet30/source/PluginInterface.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0049f200": [
@@ -26555,6 +26699,10 @@
 ],
 "0049f2e0": [
 "client/network/Client__Thunk_004968f0.cpp",
+"exact copy in exported unit"
+],
+"0049f500": [
+"client/network/Replicator.cpp",
 "exact copy in exported unit"
 ],
 "0049f710": [
@@ -26602,7 +26750,7 @@
 "exact copy in exported unit"
 ],
 "004a5050": [
-"client/app/util/unclassified/DirectPhysicsReceiverPacket.cpp",
+"client/app/unclassified/RakBitStreamNormQuat2008.cpp",
 "exact copy in exported unit"
 ],
 "004a5940": [
@@ -26678,7 +26826,11 @@
 "exact copy in exported unit"
 ],
 "004a8010": [
-"client/app/unclassified/Boostcregex.cpp",
+"client/app/unclassified/OgreMainOgreAlignedAllocator.cpp",
+"exact copy in exported unit"
+],
+"004a8cc0": [
+"client/network/unclassified/IdSerializer.cpp",
 "exact copy in exported unit"
 ],
 "004a8d50": [
@@ -26701,6 +26853,10 @@
 "client/network/Replicator.cpp",
 "exact copy in exported unit"
 ],
+"004aafc0": [
+"client/network/unclassified/Exact_ReplicatorRecovery_004aafc0.cpp",
+"exact copy in exported unit"
+],
 "004ab010": [
 "client/app/unclassified/Thunk_00561320.cpp",
 "exact copy in exported unit"
@@ -26719,6 +26875,14 @@
 ],
 "004ab880": [
 "client/network/raknet30/source/RakPeer__ReplicatorOnPropertyChanged_004b0540.cpp",
+"exact copy in exported unit"
+],
+"004ab8c0": [
+"client/app/v8datamodel/unclassified/Replicator.cpp",
+"exact copy in exported unit"
+],
+"004ab9a0": [
+"client/network/unclassified/Exact_ReplicatorRecovery_004aafc0.cpp",
 "exact copy in exported unit"
 ],
 "004abda0": [
@@ -26845,6 +27009,10 @@
 "client/app/unclassified/_Tree__ReplicatorIsSerializePending_004aeac0.cpp",
 "exact copy in exported unit"
 ],
+"004af0c0": [
+"client/app/v8datamodel/unclassified/Replicator.cpp",
+"exact copy in exported unit"
+],
 "004af100": [
 "client/rbxview/BrickMesh__Boostinstances.cpp",
 "exact copy in exported unit"
@@ -26885,6 +27053,10 @@
 "client/app/v8datamodel/unclassified/ServiceProviderMembersBoot2008.cpp",
 "exact copy in exported unit"
 ],
+"004b3c30": [
+"client/network/replicator__FunctorInst_004b5220.cpp",
+"exact copy in exported unit"
+],
 "004b4ed0": [
 "client/app/humanoid/Humanoid.cpp",
 "exact copy in exported unit"
@@ -26907,6 +27079,18 @@
 ],
 "004b8490": [
 "client/network/Replicator.cpp",
+"exact copy in exported unit"
+],
+"004b8620": [
+"client/app/unclassified/NewInstanceItem.cpp",
+"exact copy in exported unit"
+],
+"004b87f0": [
+"client/app/v8datamodel/unclassified/Replicator.cpp",
+"exact copy in exported unit"
+],
+"004b8970": [
+"client/network/unclassified/ReplicatorReadItems_004b8970.cpp",
 "exact copy in exported unit"
 ],
 "004b9190": [
@@ -27885,6 +28069,10 @@
 "client/rendering/g3d/glg3dcpp/Draw__G3DDraw.cpp",
 "exact copy in exported unit"
 ],
+"00502b00": [
+"client/rendering/renderlib/RenderScene__RenderSceneShadow2008.cpp",
+"exact copy in exported unit"
+],
 "00502f40": [
 "client/app/tool/Dragger.cpp",
 "exact copy in exported unit"
@@ -27899,6 +28087,10 @@
 ],
 "00503100": [
 "client/app/unclassified/G3DConvexPolyhedron.cpp",
+"exact copy in exported unit"
+],
+"005033e0": [
+"client/rendering/renderlib/RenderScene__RenderSceneShadow2008.cpp",
 "exact copy in exported unit"
 ],
 "00503820": [
@@ -28011,6 +28203,10 @@
 ],
 "0050d3a0": [
 "client/app/unclassified/AutoRecover_0050d3a0.cpp",
+"exact copy in exported unit"
+],
+"0050d3c0": [
+"client/app/unclassified/G3DColor4uint8Lerp2008.cpp",
 "exact copy in exported unit"
 ],
 "0050d530": [
@@ -29133,6 +29329,10 @@
 "client/rbxgraphics/rbxgraphics/TextureProxyBase.cpp",
 "exact copy in exported unit"
 ],
+"00551cb0": [
+"client/rbxgraphics/rbxgraphics/TextureProxyBase.cpp",
+"exact copy in exported unit"
+],
 "00553980": [
 "client/app/gui/ScoreHud.cpp",
 "exact copy in exported unit"
@@ -29165,8 +29365,12 @@
 "client/app/util/RunStateOwner.cpp",
 "exact copy in exported unit"
 ],
+"00554460": [
+"client/app/util/unclassified/RunStateOwnerRecovery2008.cpp",
+"exact copy in exported unit"
+],
 "00554810": [
-"client/app/util/Name.cpp",
+"client/app/script/unclassified/ScriptContextSetTimeout.cpp",
 "exact copy in exported unit"
 ],
 "00554b90": [
@@ -29297,6 +29501,10 @@
 "client/app/v8tree/Instance.cpp",
 "exact copy in exported unit"
 ],
+"00558ac0": [
+"client/app/v8tree/unclassified/Instance.cpp",
+"exact copy in exported unit"
+],
 "00558b80": [
 "client/app/v8tree/Instance.cpp",
 "exact copy in exported unit"
@@ -29334,15 +29542,15 @@
 "exact copy in exported unit"
 ],
 "00559d70": [
-"client/app/v8tree/Instance__BoundFuncDescRecovery_00559cb0.cpp",
+"client/app/script/LuaAtomicClasses.cpp",
 "exact copy in exported unit"
 ],
 "00559e30": [
-"client/app/v8tree/Instance__BoundFuncDescRecovery_00559cb0.cpp",
+"client/app/script/LuaAtomicClasses.cpp",
 "exact copy in exported unit"
 ],
 "0055a130": [
-"client/app/v8datamodel/unclassified/Exact_BoundFunctionLists.cpp",
+"client/app/script/LuaAtomicClasses.cpp",
 "exact copy in exported unit"
 ],
 "0055a470": [
@@ -29550,7 +29758,7 @@
 "exact copy in exported unit"
 ],
 "0055dfd0": [
-"client/app/unclassified/Boostcregex.cpp",
+"client/app/util/ContentProvider.cpp",
 "exact copy in exported unit"
 ],
 "0055e010": [
@@ -29663,6 +29871,10 @@
 ],
 "00565950": [
 "client/app/gui/ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"00565960": [
+"client/app/v8datamodel/unclassified/Exact_SurfaceEnumPropDescriptor_setIndexValue.cpp",
 "exact copy in exported unit"
 ],
 "00565e30": [
@@ -29829,6 +30041,10 @@
 "client/app/reflection/reflection_property.cpp",
 "exact copy in exported unit"
 ],
+"0056dfe0": [
+"client/app/unclassified/FamilyAnyCastVector3.cpp",
+"exact copy in exported unit"
+],
 "0056e0e0": [
 "client/app/v8tree/enumproperty.cpp",
 "exact copy in exported unit"
@@ -29882,7 +30098,7 @@
 "exact copy in exported unit"
 ],
 "0056e820": [
-"client/app/v8tree/enumproperty.cpp",
+"client/app/v8datamodel/Commands__NativeLinkReflectionBodies.cpp",
 "exact copy in exported unit"
 ],
 "0056e850": [
@@ -30077,8 +30293,16 @@
 "client/app/v8datamodel/DataModel.cpp",
 "exact copy in exported unit"
 ],
+"00575750": [
+"client/app/v8datamodel/unclassified/DataModel.cpp",
+"exact copy in exported unit"
+],
 "00575820": [
 "client/app/unclassified/AutoRecover_00575820.cpp",
+"exact copy in exported unit"
+],
+"00575840": [
+"client/app/v8datamodel/unclassified/DataModel.cpp",
 "exact copy in exported unit"
 ],
 "00576450": [
@@ -30102,7 +30326,7 @@
 "exact copy in exported unit"
 ],
 "00576f00": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00576f90": [
@@ -30118,7 +30342,7 @@
 "exact copy in exported unit"
 ],
 "005773c0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00577460": [
@@ -30133,6 +30357,14 @@
 "client/app/unclassified/BoostFunctionRecovery_577630.cpp",
 "exact copy in exported unit"
 ],
+"00577650": [
+"client/app/v8datamodel/datamodel__DataModelPrintExceptionInvoker.cpp",
+"exact copy in exported unit"
+],
+"005778c0": [
+"client/app/v8datamodel/datamodel__DataModelPrintExceptionInvoker.cpp",
+"exact copy in exported unit"
+],
 "00577aa0": [
 "client/app/unclassified/BoostStringBindInvoker_00577630.cpp",
 "exact copy in exported unit"
@@ -30143,6 +30375,10 @@
 ],
 "00578400": [
 "client/app/v8datamodel/unclassified/TmplInst_00578480.cpp",
+"exact copy in exported unit"
+],
+"00578c20": [
+"client/app/unclassified/Fn00578c20Self.cpp",
 "exact copy in exported unit"
 ],
 "00578ef0": [
@@ -30162,7 +30398,7 @@
 "exact copy in exported unit"
 ],
 "00579420": [
-"client/app/v8tree/Instance__BoundFuncDescRecovery_00559cb0.cpp",
+"client/app/v8datamodel/visit__007f3530_httpgetinit.cpp",
 "exact copy in exported unit"
 ],
 "0057b800": [
@@ -30721,6 +30957,10 @@
 "client/app/unclassified/FunctorInst_00596b30.cpp",
 "exact copy in exported unit"
 ],
+"00596860": [
+"client/app/v8datamodel/datamodel__DataModelPrintExceptionInvoker.cpp",
+"exact copy in exported unit"
+],
 "00596a10": [
 "client/app/unclassified/FunctorInst_00596b30.cpp",
 "exact copy in exported unit"
@@ -30913,6 +31153,30 @@
 "client/app/v8datamodel/Workspace__Exact_RunServiceCpuStats2008.cpp",
 "exact copy in exported unit"
 ],
+"005a00b0": [
+"client/app/v8datamodel/Workspace__Exact_RunServiceCpuStats2008.cpp",
+"exact copy in exported unit"
+],
+"005a00d0": [
+"client/app/v8datamodel/Workspace__Exact_RunServiceCpuStats2008.cpp",
+"exact copy in exported unit"
+],
+"005a00f0": [
+"client/app/v8datamodel/unclassified/Exact_WorkspaceTimingGetters.cpp",
+"exact copy in exported unit"
+],
+"005a0100": [
+"client/app/v8datamodel/unclassified/Exact_WorkspaceTimingGetters.cpp",
+"exact copy in exported unit"
+],
+"005a0110": [
+"client/app/v8datamodel/unclassified/Exact_WorkspaceTimingGetters.cpp",
+"exact copy in exported unit"
+],
+"005a0120": [
+"client/app/v8datamodel/unclassified/Exact_WorkspaceGetUnknownSum.cpp",
+"exact copy in exported unit"
+],
 "005a0140": [
 "client/app/tool/GroupDragTool.cpp",
 "exact copy in exported unit"
@@ -31034,7 +31298,7 @@
 "exact copy in exported unit"
 ],
 "005a16b0": [
-"client/app/humanoid/unclassified/Inferred_00643eb0.cpp",
+"client/app/humanoid/unclassified/HumanoidState__Inferred_00643eb0.cpp",
 "exact copy in exported unit"
 ],
 "005a1750": [
@@ -31202,7 +31466,7 @@
 "exact copy in exported unit"
 ],
 "005a7080": [
-"client/app/unclassified/Boostcregex.cpp",
+"client/app/util/Profiling.cpp",
 "exact copy in exported unit"
 ],
 "005a7770": [
@@ -31334,11 +31598,15 @@
 "exact copy in exported unit"
 ],
 "005ab8f0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
+"exact copy in exported unit"
+],
+"005abf90": [
+"client/app/script/unclassified/ScriptContextCall.cpp",
 "exact copy in exported unit"
 ],
 "005ac050": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "005ac150": [
@@ -31370,7 +31638,7 @@
 "exact copy in exported unit"
 ],
 "005acaf0": [
-"client/app/unclassified/FunctorInst_00419fe0.cpp",
+"client/app/script/unclassified/ScriptContextSetTimeout.cpp",
 "exact copy in exported unit"
 ],
 "005ad8c0": [
@@ -31389,8 +31657,16 @@
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact copy in exported unit"
 ],
+"005ae8f0": [
+"client/app/script/unclassified/ScriptContextSetTimeout.cpp",
+"exact copy in exported unit"
+],
 "005aeaf0": [
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact copy in exported unit"
+],
+"005af830": [
+"client/app/script/unclassified/ScriptContextCall.cpp",
 "exact copy in exported unit"
 ],
 "005affa0": [
@@ -31717,6 +31993,10 @@
 "client/app/v8datamodel/Value.cpp",
 "exact copy in exported unit"
 ],
+"005c3ca0": [
+"client/app/v8datamodel/unclassified/NativeClassRegistration.cpp",
+"exact copy in exported unit"
+],
 "005c3f00": [
 "client/app/util/Profiling.cpp",
 "exact copy in exported unit"
@@ -31726,7 +32006,7 @@
 "exact copy in exported unit"
 ],
 "005c4b20": [
-"client/app/v8datamodel/Visit__FunctorInst_00427720.cpp",
+"client/app/v8datamodel/visit__FunctorInst_00427720.cpp",
 "exact copy in exported unit"
 ],
 "005c56e0": [
@@ -31846,7 +32126,7 @@
 "exact copy in exported unit"
 ],
 "005c8920": [
-"client/app/unclassified/Boostcregex.cpp",
+"client/app/unclassified/Thunk_00561320.cpp",
 "exact copy in exported unit"
 ],
 "005c8990": [
@@ -32518,7 +32798,7 @@
 "exact copy in exported unit"
 ],
 "005e9f20": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "005ea3a0": [
@@ -33293,6 +33573,10 @@
 "client/app/v8kernel/Kernel__Kernel2008.cpp",
 "exact copy in exported unit"
 ],
+"005fa970": [
+"client/app/v8kernel/unclassified/KernelData.cpp",
+"exact copy in exported unit"
+],
 "005faa20": [
 "client/app/v8kernel/Kernel__Kernel2008.cpp",
 "exact copy in exported unit"
@@ -33950,7 +34234,7 @@
 "exact copy in exported unit"
 ],
 "00618830": [
-"client/app/v8datamodel/DebrisService.cpp",
+"client/app/script/unclassified/ScriptContextSetTimeout.cpp",
 "exact copy in exported unit"
 ],
 "00618940": [
@@ -33993,8 +34277,20 @@
 "client/app/v8datamodel/unclassified/ServiceProviderStaticFind2008.cpp",
 "exact copy in exported unit"
 ],
+"00619a80": [
+"client/app/v8datamodel/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"00619c90": [
+"client/app/v8datamodel/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
+"00619d00": [
+"client/app/v8datamodel/ToolsSurface.cpp",
+"exact copy in exported unit"
+],
 "0061a260": [
-"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"client/app/v8datamodel/ToolsSurface__Boosttss_hooks.cpp",
 "exact copy in exported unit"
 ],
 "0061a420": [
@@ -34574,7 +34870,7 @@
 "exact copy in exported unit"
 ],
 "00645830": [
-"client/app/v8world/IPipelined.cpp",
+"client/app/v8tree/unclassified/Instance.cpp",
 "exact copy in exported unit"
 ],
 "00645a60": [
@@ -34921,8 +35217,12 @@
 "client/app/unclassified/AutoRecover_00659f60.cpp",
 "exact copy in exported unit"
 ],
+"0065a6f0": [
+"client/app/v8world/unclassified/SpatialHash__SpatialHashBatch.cpp",
+"exact copy in exported unit"
+],
 "0065a7d0": [
-"client/app/v8world/unclassified/SpatialHash.cpp",
+"client/app/v8world/unclassified/SpatialHash__SpatialHashBatch.cpp",
 "exact copy in exported unit"
 ],
 "0065a830": [
@@ -34931,6 +35231,10 @@
 ],
 "0065abd0": [
 "client/app/v8world/SpatialHash.cpp",
+"exact copy in exported unit"
+],
+"0065abf0": [
+"client/app/v8world/unclassified/SpatialHash.cpp",
 "exact copy in exported unit"
 ],
 "0065af80": [
@@ -35121,6 +35425,10 @@
 "client/app/v8world/ClumpStage2__JointStageOrdering.cpp",
 "exact copy in exported unit"
 ],
+"00668ea0": [
+"client/app/v8world/unclassified/TreeStage.cpp",
+"exact copy in exported unit"
+],
 "00669050": [
 "client/app/humanoid/humanoidstate__Inferred_00644420.cpp",
 "exact copy in exported unit"
@@ -35163,6 +35471,10 @@
 ],
 "0066a9d0": [
 "client/app/tool/GroupDragTool.cpp",
+"exact copy in exported unit"
+],
+"0066eb30": [
+"client/app/unclassified/NoPhysicsVectorPair.cpp",
 "exact copy in exported unit"
 ],
 "0066fc30": [
@@ -35271,6 +35583,10 @@
 ],
 "0067ca50": [
 "client/app/unclassified/AutoRecover_0067daf0.cpp",
+"exact copy in exported unit"
+],
+"0067d2d0": [
+"client/rendering/appdraw/RbxEntity.cpp",
 "exact copy in exported unit"
 ],
 "0067d820": [
@@ -35441,20 +35757,88 @@
 "client/app/v8datamodel/BrickColor.cpp",
 "exact copy in exported unit"
 ],
+"006a2710": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
 "006a2f90": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006a3130": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
+"exact copy in exported unit"
+],
+"006a67d0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6850": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6890": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a68b0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6970": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6990": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6a20": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6a70": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6a90": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6b70": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6cb0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6d10": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6e00": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6e70": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006a6e80": [
-"client/win/MainFrm__CPatchedControlComboBox.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6ea0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006a6ee0": [
-"client/app/v8tree/Instance__CRenderSettings.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6ef0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006a6f00": [
@@ -35465,12 +35849,244 @@
 "client/rendering/g3d/png/png__Png5png.c",
 "exact copy in exported unit"
 ],
+"006a6f20": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
 "006a6f30": [
-"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6f40": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a6fb0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7010": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7030": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7050": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7090": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a70c0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7150": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a71c0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7210": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7230": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7250": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7270": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a72b0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006a72d0": [
 "client/app/unclassified/CXTPReportRecordItem.cpp",
+"exact copy in exported unit"
+],
+"006a7320": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7360": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a73a0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a73c0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a73e0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7410": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7440": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7460": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7480": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7530": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a75c0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7610": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a78a0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7940": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7ae0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a7f90": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8010": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a81e0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8200": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8230": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8280": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8320": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a85a0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8730": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8940": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8950": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8a80": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8c80": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8d30": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8da0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a8dc0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a9460": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a9d40": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006a9db0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa150": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa2c0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa390": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa3e0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa660": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa730": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006aa790": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006ab360": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"006ab370": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006aca90": [
@@ -35482,7 +36098,7 @@
 "exact copy in exported unit"
 ],
 "006ad2a0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "006aeb40": [
@@ -35950,7 +36566,7 @@
 "exact copy in exported unit"
 ],
 "006fa590": [
-"client/win/BrowserView.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "006fa5a0": [
@@ -35977,8 +36593,12 @@
 "client/app/unclassified/Exact_RegistrationMode.cpp",
 "exact copy in exported unit"
 ],
+"00701210": [
+"client/app/unclassified/AutoRecover_00557630.cpp",
+"exact copy in exported unit"
+],
 "00701400": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00701c20": [
@@ -35994,7 +36614,7 @@
 "exact copy in exported unit"
 ],
 "00709eb0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "00709ed0": [
@@ -36014,7 +36634,7 @@
 "exact copy in exported unit"
 ],
 "00710290": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007110b0": [
@@ -36022,7 +36642,7 @@
 "exact copy in exported unit"
 ],
 "007110c0": [
-"client/win/BrowserView.cpp",
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "00712680": [
@@ -36033,12 +36653,16 @@
 "client/app/v8datamodel/unclassified/CPropGridRefresh.cpp",
 "exact copy in exported unit"
 ],
+"00714090": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
 "00718ac0": [
 "client/win/SelectionCaption.cpp",
 "exact copy in exported unit"
 ],
 "0071c2e0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "0071d070": [
@@ -36050,7 +36674,23 @@
 "exact copy in exported unit"
 ],
 "00721440": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
+"exact copy in exported unit"
+],
+"00741c70": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"00741da0": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"00741f30": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
+"exact copy in exported unit"
+],
+"00742c40": [
+"client/app/unclassified/WinRecovery2008XtpComboBox.cpp",
 "exact copy in exported unit"
 ],
 "0074eed0": [
@@ -36086,7 +36726,7 @@
 "exact copy in exported unit"
 ],
 "00787550": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "0078c540": [
@@ -36234,7 +36874,7 @@
 "exact copy in exported unit"
 ],
 "007a1c90": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007a1ca0": [
@@ -36247,6 +36887,10 @@
 ],
 "007a5d12": [
 "client/app/unclassified/AutoRecover_007a5d12.cpp",
+"exact copy in exported unit"
+],
+"007a60ea": [
+"client/app/unclassified/HttpRecovery_007a60ea.cpp",
 "exact copy in exported unit"
 ],
 "007a6470": [
@@ -36286,6 +36930,10 @@
 "exact copy in exported unit"
 ],
 "007ad160": [
+"client/rendering/renderlib/Material.cpp",
+"exact copy in exported unit"
+],
+"007ad9b0": [
 "client/rendering/renderlib/Material.cpp",
 "exact copy in exported unit"
 ],
@@ -36373,6 +37021,14 @@
 "client/rendering/g3d/g3dcpp/MeshAlgWeld.cpp",
 "exact copy in exported unit"
 ],
+"007bca0b": [
+"client/app/unclassified/HttpRecovery_007bca0b.cpp",
+"exact copy in exported unit"
+],
+"007ee940": [
+"client/app/unclassified/Exact_LocaleId.cpp",
+"exact copy in exported unit"
+],
 "007eed70": [
 "client/win/DHTMLWindow.cpp",
 "exact copy in exported unit"
@@ -36406,23 +37062,23 @@
 "exact copy in exported unit"
 ],
 "007efaa0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007efac0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007efae0": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007efb00": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007efb20": [
-"client/app/script/unclassified/CPropGridRecovery_00439d70.cpp",
+"client/app/script/unclassified/CPropGrid.cpp",
 "exact copy in exported unit"
 ],
 "007efb40": [
@@ -36517,6 +37173,10 @@
 "client/app/unclassified/AutoRecover_007f2bf0.cpp",
 "exact copy in exported unit"
 ],
+"007f3530": [
+"client/app/v8datamodel/visit__007f3530_httpgetinit.cpp",
+"exact copy in exported unit"
+],
 "007f3d50": [
 "client/app/util/unclassified/AutoRecover_007f3d50.cpp",
 "exact copy in exported unit"
@@ -36594,7 +37254,7 @@
 "exact copy in exported unit"
 ],
 "007f5c00": [
-"client/app/v8datamodel/Visit.cpp",
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
 "exact copy in exported unit"
 ],
 "007f5cf0": [
@@ -36777,6 +37437,10 @@
 "client/app/unclassified/CXTPReportRecordItem.cpp",
 "exact copy in exported unit"
 ],
+"007fa03c": [
+"client/app/unclassified/NetRecover_007fa03c.cpp",
+"exact copy in exported unit"
+],
 "007fa230": [
 "client/app/unclassified/AutoRecover_007fdc90.cpp",
 "exact copy in exported unit"
@@ -36830,7 +37494,7 @@
 "exact copy in exported unit"
 ],
 "007fa6f0": [
-"client/app/v8datamodel/Visit.cpp",
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
 "exact copy in exported unit"
 ],
 "007fa740": [
@@ -37058,7 +37722,7 @@
 "exact copy in exported unit"
 ],
 "007fe6e0": [
-"client/app/v8datamodel/Visit.cpp",
+"client/app/v8datamodel/Visit__AppUnit5BC_2008Visit.cpp",
 "exact copy in exported unit"
 ],
 "007fe7c0": [
@@ -37187,6 +37851,10 @@
 ],
 "00401ab0": [
 "client/app/unclassified/CComObject__WorkspaceFactory.cpp",
+"exact receipt in exported unit"
+],
+"00402750": [
+"client/win/App.cpp",
 "exact receipt in exported unit"
 ],
 "00404e30": [
@@ -37325,6 +37993,10 @@
 "client/win/BrowserView.cpp",
 "exact receipt in exported unit"
 ],
+"00411300": [
+"client/app/unclassified/ChatEnter.cpp",
+"exact receipt in exported unit"
+],
 "00412e60": [
 "client/win/ChildFrm.cpp",
 "exact receipt in exported unit"
@@ -37335,6 +38007,18 @@
 ],
 "00417290": [
 "client/win/DHTMLWindow.cpp",
+"exact receipt in exported unit"
+],
+"004178a0": [
+"client/win/DHTMLWindow.cpp",
+"exact receipt in exported unit"
+],
+"00417ea0": [
+"client/app/util/RunStateOwner.cpp",
+"exact receipt in exported unit"
+],
+"004186d0": [
+"client/app/util/RunStateOwner.cpp",
 "exact receipt in exported unit"
 ],
 "004199b0": [
@@ -37363,6 +38047,14 @@
 ],
 "00425320": [
 "client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"exact receipt in exported unit"
+],
+"00427480": [
+"client/network/Players__LoginRenewer.cpp",
+"exact receipt in exported unit"
+],
+"00427890": [
+"client/app/unclassified/ThreadLogManager.cpp",
 "exact receipt in exported unit"
 ],
 "00427b90": [
@@ -37405,6 +38097,10 @@
 "client/win/logmanager__MainLogManagerState.cpp",
 "exact receipt in exported unit"
 ],
+"0042a4f0": [
+"client/win/logmanager__ThreadLogFactory.cpp",
+"exact receipt in exported unit"
+],
 "0042a5c0": [
 "client/app/unclassified/MainLogManager.cpp",
 "exact receipt in exported unit"
@@ -37423,6 +38119,10 @@
 ],
 "0042c8c0": [
 "client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"exact receipt in exported unit"
+],
+"004318b0": [
+"client/app/util/unclassified/CMainFrame.cpp",
 "exact receipt in exported unit"
 ],
 "00431f10": [
@@ -37477,6 +38177,10 @@
 "client/win/PropGrid__CPropertyGridItemBrickColor.cpp",
 "exact receipt in exported unit"
 ],
+"004380c0": [
+"client/app/util/utilities__PropertyGridNumericValues.cpp",
+"exact receipt in exported unit"
+],
 "00438160": [
 "client/app/util/utilities__PropertyGridNumericValues.cpp",
 "exact receipt in exported unit"
@@ -37494,55 +38198,91 @@
 "exact receipt in exported unit"
 ],
 "00439810": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "00439940": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "00439a70": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "00439ba0": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043a1e0": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043a3b0": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043a650": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043a700": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043a730": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043a7d0": [
+"client/win/SettingsDialog__PropertyGridWriteTrial.cpp",
+"exact receipt in exported unit"
+],
+"0043a870": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043ab10": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043abc0": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043ac60": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043af00": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043b0d0": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043b400": [
 "client/win/PropGrid.cpp",
 "exact receipt in exported unit"
 ],
+"0043b510": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043b5b0": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043b930": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
 "0043b9d0": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043bc20": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043c020": [
@@ -37550,15 +38290,23 @@
 "exact receipt in exported unit"
 ],
 "0043c0d0": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043c170": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043c440": [
 "client/win/PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043c510": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"0043c6a0": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043c9b0": [
@@ -37566,7 +38314,7 @@
 "exact receipt in exported unit"
 ],
 "0043cb00": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "0043cfa0": [
@@ -37609,12 +38357,32 @@
 "client/win/PropGrid.cpp",
 "exact receipt in exported unit"
 ],
+"00440e30": [
+"client/app/script/unclassified/CPropGrid.cpp",
+"exact receipt in exported unit"
+],
+"004414e0": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"00441560": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
+"004415d0": [
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
+"exact receipt in exported unit"
+],
 "00441660": [
-"client/app/v8tree/Instance__AppUnit438PropGrid.cpp",
+"client/win/PropGrid__AppUnit438PropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "004416e0": [
 "client/win/PropGrid__WF_ContentItem_Vector3Item_0043e840.cpp",
+"exact receipt in exported unit"
+],
+"00443530": [
+"client/app/script/ScriptContext__LuaBridge2008Instance.cpp",
 "exact receipt in exported unit"
 ],
 "00443ab0": [
@@ -37681,12 +38449,20 @@
 "client/win/Roblox.cpp",
 "exact receipt in exported unit"
 ],
-"0044f220": [
-"client/win/RobloxDoc__CRobloxDocRecovery_0044f220.cpp",
-"exact receipt in exported unit"
-],
 "0044f5c0": [
 "client/win/RobloxDoc.cpp",
+"exact receipt in exported unit"
+],
+"004518e0": [
+"client/app/v8datamodel/unclassified/CRobloxDoc.cpp",
+"exact receipt in exported unit"
+],
+"00455060": [
+"client/app/v8datamodel/unclassified/CRobloxDoc.cpp",
+"exact receipt in exported unit"
+],
+"00456570": [
+"client/win/RobloxReportView.cpp",
 "exact receipt in exported unit"
 ],
 "004566f0": [
@@ -37697,11 +38473,27 @@
 "client/app/v8datamodel/unclassified/CValueItem.cpp",
 "exact receipt in exported unit"
 ],
+"00456820": [
+"client/win/RobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"00456c30": [
+"client/win/RobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"00457f30": [
+"client/win/RobloxReportView.cpp",
+"exact receipt in exported unit"
+],
 "00457ff0": [
 "client/win/RobloxReportView.cpp",
 "exact receipt in exported unit"
 ],
 "004581a0": [
+"client/win/RobloxReportView.cpp",
+"exact receipt in exported unit"
+],
+"004582f0": [
 "client/win/RobloxReportView.cpp",
 "exact receipt in exported unit"
 ],
@@ -37713,6 +38505,10 @@
 "client/win/RobloxView__ViewVerbs.cpp",
 "exact receipt in exported unit"
 ],
+"0045b0d0": [
+"client/win/RobloxWnd__Inferred_0045b0d0.cpp",
+"exact receipt in exported unit"
+],
 "0045b6f0": [
 "client/app/util/Name__AppUnit454_2008ReportStats.cpp",
 "exact receipt in exported unit"
@@ -37721,12 +38517,28 @@
 "client/app/util/unclassified/CRobloxWnd.cpp",
 "exact receipt in exported unit"
 ],
+"0045beb0": [
+"client/app/util/unclassified/CRobloxWnd.cpp",
+"exact receipt in exported unit"
+],
 "0045bf60": [
 "client/win/RobloxReportView.cpp",
 "exact receipt in exported unit"
 ],
-"0045eaa0": [
-"client/app/unclassified/CRobloxWnd.cpp",
+"0045c890": [
+"client/win/RobloxWnd__CRobloxWndRenderSettings.cpp",
+"exact receipt in exported unit"
+],
+"0045d4c0": [
+"client/app/util/unclassified/CRobloxWnd.cpp",
+"exact receipt in exported unit"
+],
+"0045d550": [
+"client/app/util/unclassified/CRobloxWnd.cpp",
+"exact receipt in exported unit"
+],
+"0045ead0": [
+"client/rendering/g3d/glg3dcpp/unclassified/CRobloxWnd.cpp",
 "exact receipt in exported unit"
 ],
 "0045f120": [
@@ -37781,6 +38593,10 @@
 "client/win/ScintillaDocView.cpp",
 "exact receipt in exported unit"
 ],
+"00463890": [
+"client/app/script/Script.cpp",
+"exact receipt in exported unit"
+],
 "00464710": [
 "client/app/v8datamodel/DataModel.cpp",
 "exact receipt in exported unit"
@@ -37791,6 +38607,10 @@
 ],
 "00466e10": [
 "client/win/SettingsDialog.cpp",
+"exact receipt in exported unit"
+],
+"00467000": [
+"client/app/v8tree/unclassified/CSettingsPropGrid.cpp",
 "exact receipt in exported unit"
 ],
 "00467440": [
@@ -37821,12 +38641,16 @@
 "client/win/DxUserInput.cpp",
 "exact receipt in exported unit"
 ],
-"00469340": [
-"client/win/DxUserInput.cpp",
+"0046a100": [
+"client/rendering/g3d/g3dcpp/Vector2.cpp",
 "exact receipt in exported unit"
 ],
 "0046b740": [
 "client/win/BrowserView__Thunk_0046b740.cpp",
+"exact receipt in exported unit"
+],
+"0046b9d0": [
+"client/app/v8tree/Instance__CWorkspaceInsert.cpp",
 "exact receipt in exported unit"
 ],
 "0046ea00": [
@@ -37842,19 +38666,43 @@
 "exact receipt in exported unit"
 ],
 "0048a7c0": [
-"client/app/v8tree/Instance__AppUnit480_2008PlayerTemplates.cpp",
+"client/network/Player__AppUnit480_2008PlayerTemplates.cpp",
 "exact receipt in exported unit"
 ],
 "0048ad80": [
-"client/app/v8tree/Instance__AppUnit480_2008PlayerTemplates.cpp",
+"client/network/Player__AppUnit480_2008PlayerTemplates.cpp",
+"exact receipt in exported unit"
+],
+"0048ad90": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact receipt in exported unit"
+],
+"0048ae50": [
+"client/network/Player__AppUnit480_2008PlayerTemplates.cpp",
+"exact receipt in exported unit"
+],
+"0048c3e0": [
+"client/network/Player__PlayerCharacter.cpp",
 "exact receipt in exported unit"
 ],
 "0048c5e0": [
 "client/app/v8tree/enumproperty.cpp",
 "exact receipt in exported unit"
 ],
+"0048c9d0": [
+"client/network/Player__FunctorInst_00493210.cpp",
+"exact receipt in exported unit"
+],
+"0048d370": [
+"client/network/Player__PlayerCharacter.cpp",
+"exact receipt in exported unit"
+],
 "0048df70": [
 "client/network/Players__LoginRenewer.cpp",
+"exact receipt in exported unit"
+],
+"0048efb0": [
+"client/app/v8datamodel/hopper__AppUnit48C_2008Creators.cpp",
 "exact receipt in exported unit"
 ],
 "0048fbe0": [
@@ -37873,12 +38721,28 @@
 "client/app/v8tree/enumproperty.cpp",
 "exact receipt in exported unit"
 ],
+"004957a0": [
+"client/network/Player__PlayerCharacter.cpp",
+"exact receipt in exported unit"
+],
+"00495ee0": [
+"client/network/Player.cpp",
+"exact receipt in exported unit"
+],
+"004960a0": [
+"client/network/players__NetworkPlayersAbuseReporter.cpp",
+"exact receipt in exported unit"
+],
 "004965a0": [
 "client/network/Players.cpp",
 "exact receipt in exported unit"
 ],
 "00496c20": [
 "client/network/players__DonorCtx_00496c20.cpp",
+"exact receipt in exported unit"
+],
+"00496d90": [
+"client/network/Players.cpp",
 "exact receipt in exported unit"
 ],
 "00496ff0": [
@@ -37889,12 +38753,80 @@
 "client/network/Players.cpp",
 "exact receipt in exported unit"
 ],
+"00498680": [
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"00498d40": [
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"00498e40": [
+"client/network/players__PlayersAbuseReport.cpp",
+"exact receipt in exported unit"
+],
+"004990a0": [
+"client/network/players__NetworkPlayersAbuseReporter.cpp",
+"exact receipt in exported unit"
+],
+"00499e30": [
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"0049a450": [
+"client/app/script/Script__DonorCtx_006329e0.cpp",
+"exact receipt in exported unit"
+],
 "0049ab10": [
 "client/app/v8tree/Instance__RefPropDescriptorTemplates2008.cpp",
 "exact receipt in exported unit"
 ],
+"0049acd0": [
+"client/network/Players.cpp",
+"exact receipt in exported unit"
+],
+"0049bf90": [
+"client/network/players__NetworkPlayersAbuseReporter.cpp",
+"exact receipt in exported unit"
+],
 "0049c440": [
-"client/network/players__PlayersAbuseReporterCtor.cpp",
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"0049c710": [
+"client/network/players__PlayersAbuseReport.cpp",
+"exact receipt in exported unit"
+],
+"0049c7b0": [
+"client/network/players__PlayersAbuseReport.cpp",
+"exact receipt in exported unit"
+],
+"0049cb30": [
+"client/network/Players.cpp",
+"exact receipt in exported unit"
+],
+"0049d140": [
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"0049d1a0": [
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"0049d630": [
+"client/network/Players.cpp",
+"exact receipt in exported unit"
+],
+"0049dc70": [
+"client/network/Players.cpp",
+"exact receipt in exported unit"
+],
+"0049e040": [
+"client/network/Player__PlayersAbuseReporterCtor.cpp",
+"exact receipt in exported unit"
+],
+"0049ee50": [
+"client/network/Client.cpp",
 "exact receipt in exported unit"
 ],
 "0049f030": [
@@ -37903,6 +38835,10 @@
 ],
 "0049f130": [
 "client/network/Client__NetworkClientServer2008Client.cpp",
+"exact receipt in exported unit"
+],
+"0049f210": [
+"client/app/v8datamodel/Value.cpp",
 "exact receipt in exported unit"
 ],
 "0049f590": [
@@ -37923,6 +38859,10 @@
 ],
 "004a17f0": [
 "client/app/v8datamodel/Message.cpp",
+"exact receipt in exported unit"
+],
+"004a1880": [
+"client/network/server.cpp",
 "exact receipt in exported unit"
 ],
 "004a18c0": [
@@ -37947,6 +38887,10 @@
 ],
 "004a21c0": [
 "client/network/server__NetworkClientServer2008Server.cpp",
+"exact receipt in exported unit"
+],
+"004a2250": [
+"client/network/server.cpp",
 "exact receipt in exported unit"
 ],
 "004a3290": [
@@ -37989,6 +38933,10 @@
 "client/network/Streaming.cpp",
 "exact receipt in exported unit"
 ],
+"004a71e0": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact receipt in exported unit"
+],
 "004a72c0": [
 "client/network/Streaming.cpp",
 "exact receipt in exported unit"
@@ -38011,6 +38959,22 @@
 ],
 "004a7ca0": [
 "client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"004a7e20": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact receipt in exported unit"
+],
+"004a83e0": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact receipt in exported unit"
+],
+"004a8ae0": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
+"exact receipt in exported unit"
+],
+"004a8b60": [
+"client/network/Streaming__AppUnit49C_2008IdSerializerTemplates.cpp",
 "exact receipt in exported unit"
 ],
 "004a8b90": [
@@ -38049,6 +39013,10 @@
 "client/app/v8tree/Instance__CRenderSettings.cpp",
 "exact receipt in exported unit"
 ],
+"004aafd0": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
 "004ab630": [
 "client/network/Replicator__NetworkClientServer2008Peer.cpp",
 "exact receipt in exported unit"
@@ -38065,6 +39033,10 @@
 "client/network/replicator__AppUnit4ACNames.cpp",
 "exact receipt in exported unit"
 ],
+"004ac7a0": [
+"client/rendering/g3d/g3dcpp/Vector3__AppUnit4B0_2008Signals.cpp",
+"exact receipt in exported unit"
+],
 "004ac9e0": [
 "client/network/Replicator__NetworkClientServer2008Peer.cpp",
 "exact receipt in exported unit"
@@ -38077,8 +39049,36 @@
 "client/network/Players__LoginRenewer.cpp",
 "exact receipt in exported unit"
 ],
+"004ad760": [
+"client/rendering/g3d/g3dcpp/Vector3__AppUnit4B0_2008Signals.cpp",
+"exact receipt in exported unit"
+],
+"004ad7c0": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
+"004ae800": [
+"client/app/v8datamodel/JointInstance__BoostFunctionBindCtors2008.cpp",
+"exact receipt in exported unit"
+],
+"004ae860": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
 "004ae910": [
 "client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp",
+"exact receipt in exported unit"
+],
+"004ae950": [
+"client/app/v8datamodel/Stats__PeerRecovery_004b5700.cpp",
+"exact receipt in exported unit"
+],
+"004aec10": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
+"004aed00": [
+"client/network/Replicator.cpp",
 "exact receipt in exported unit"
 ],
 "004af1b0": [
@@ -38089,6 +39089,10 @@
 "client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp",
 "exact receipt in exported unit"
 ],
+"004afd00": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
 "004afe90": [
 "client/network/Replicator.cpp",
 "exact receipt in exported unit"
@@ -38097,12 +39101,32 @@
 "client/network/Replicator.cpp",
 "exact receipt in exported unit"
 ],
+"004b0e70": [
+"client/app/v8datamodel/JointInstance__BoostFunctionBindCtors2008.cpp",
+"exact receipt in exported unit"
+],
 "004b1530": [
 "client/network/Players__LoginRenewer.cpp",
 "exact receipt in exported unit"
 ],
 "004b15e0": [
 "client/app/unclassified/AggregateChunkTail.cpp",
+"exact receipt in exported unit"
+],
+"004b3570": [
+"client/app/v8datamodel/JointInstance__BoostFunctionBindCtors2008.cpp",
+"exact receipt in exported unit"
+],
+"004b44c0": [
+"client/app/v8datamodel/JointInstance__BoostFunctionBindCtors2008.cpp",
+"exact receipt in exported unit"
+],
+"004b49e0": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
+"004b5700": [
+"client/app/v8datamodel/Stats__PeerRecovery_004b5700.cpp",
 "exact receipt in exported unit"
 ],
 "004b5a70": [
@@ -38121,16 +39145,28 @@
 "client/app/v8datamodel/Stats.cpp",
 "exact receipt in exported unit"
 ],
+"004b6530": [
+"client/network/Replicator__NetworkReplicator2008StatsItem.cpp",
+"exact receipt in exported unit"
+],
 "004b6690": [
 "client/network/Replicator__NetworkReplicator2008StatsItem.cpp",
+"exact receipt in exported unit"
+],
+"004b6ab0": [
+"client/network/Replicator.cpp",
+"exact receipt in exported unit"
+],
+"004b7a30": [
+"client/network/Replicator.cpp",
 "exact receipt in exported unit"
 ],
 "004b7e50": [
 "client/network/Replicator__NetworkReplicator2008StatsItem.cpp",
 "exact receipt in exported unit"
 ],
-"004b8620": [
-"client/app/unclassified/NewInstanceItem.cpp",
+"004b82d0": [
+"client/network/Replicator__NetworkReplicator2008StatsItem.cpp",
 "exact receipt in exported unit"
 ],
 "004b9670": [
@@ -38145,6 +39181,14 @@
 "client/network/raknet30/source/StringCompressor__ReplicatorBases.cpp",
 "exact receipt in exported unit"
 ],
+"004b96b0": [
+"client/network/replicator__ReplicatorRecovery_004b96b0.cpp",
+"exact receipt in exported unit"
+],
+"004b9bd0": [
+"client/network/replicator__ReplicatorRecovery_004b96b0.cpp",
+"exact receipt in exported unit"
+],
 "004bb520": [
 "client/templates/machinery__TmplInst_005acd10.cpp",
 "exact receipt in exported unit"
@@ -38155,6 +39199,14 @@
 ],
 "004bd630": [
 "client/network/raknet30/source/RakPeer__RakPeerSend2008.cpp",
+"exact receipt in exported unit"
+],
+"004bd720": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact receipt in exported unit"
+],
+"004bd770": [
+"client/network/raknet30/source/RakPeer.cpp",
 "exact receipt in exported unit"
 ],
 "004bda30": [
@@ -38177,6 +39229,10 @@
 "client/network/raknet30/source/RakPeer__RakPeerBan2008.cpp",
 "exact receipt in exported unit"
 ],
+"004bff40": [
+"client/network/raknet30/source/RakPeer.cpp",
+"exact receipt in exported unit"
+],
 "004c18d0": [
 "client/network/raknet30/source/RakPeer__RakPeerLifetime.cpp",
 "exact receipt in exported unit"
@@ -38197,12 +39253,44 @@
 "client/templates/machinery__TmplInst_005acd10.cpp",
 "exact receipt in exported unit"
 ],
-"004c8da0": [
-"client/network/interpolatingphysicsreceiver__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"004c6dc0": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
 "exact receipt in exported unit"
 ],
-"004c8ef0": [
-"client/network/interpolatingphysicsreceiver__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"004c6ed0": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c6f70": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c7530": [
+"client/network/interpolatingphysicsreceiver__DirectPhysicsReceiverPacket.cpp",
+"exact receipt in exported unit"
+],
+"004c8010": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c8150": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c8b70": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c8da0": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c8fa0": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
+"exact receipt in exported unit"
+],
+"004c9120": [
+"client/network/raknet30/source/RakPeer__InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
 "exact receipt in exported unit"
 ],
 "004c99b0": [
@@ -38213,8 +39301,20 @@
 "client/network/RoundRobinPhysicsSender.cpp",
 "exact receipt in exported unit"
 ],
+"004c9a70": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
+"004c9c80": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
 "004c9d90": [
 "client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp",
+"exact receipt in exported unit"
+],
+"004ca210": [
+"client/network/RoundRobinPhysicsSender.cpp",
 "exact receipt in exported unit"
 ],
 "004ca5b0": [
@@ -38233,12 +39333,36 @@
 "client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp",
 "exact receipt in exported unit"
 ],
+"004cb1b0": [
+"client/app/util/Name__PhysicsSenderRecovery_004cce00.cpp",
+"exact receipt in exported unit"
+],
+"004cb3c0": [
+"client/app/util/Name__PhysicsSenderRecovery_004cce00.cpp",
+"exact receipt in exported unit"
+],
+"004cbad0": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
+"004cbb60": [
+"client/network/replicator__PhysicsSenderWriteSnapshot.cpp",
+"exact receipt in exported unit"
+],
+"004cbd40": [
+"client/network/RoundRobinPhysicsSender.cpp",
+"exact receipt in exported unit"
+],
 "004cc720": [
 "client/network/replicator__PhysicsSenderWriteSnapshot.cpp",
 "exact receipt in exported unit"
 ],
 "004ccb10": [
 "client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp",
+"exact receipt in exported unit"
+],
+"004cd420": [
+"client/network/RoundRobinPhysicsSender.cpp",
 "exact receipt in exported unit"
 ],
 "004d6f80": [
@@ -38281,6 +39405,14 @@
 "client/rbxview/BrickMesh.cpp",
 "exact receipt in exported unit"
 ],
+"004e5b80": [
+"client/app/v8datamodel/PartInstance__InitStatics_PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"004e5b90": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
 "004e6520": [
 "client/rendering/g3d/g3dcpp/Vector3__ViewNewPartChunkRecovery2008.cpp",
 "exact receipt in exported unit"
@@ -38314,10 +39446,6 @@
 "exact receipt in exported unit"
 ],
 "005023e0": [
-"client/rendering/renderlib/renderscene__RenderSceneBase2008.cpp",
-"exact receipt in exported unit"
-],
-"005033e0": [
 "client/rendering/renderlib/renderscene__RenderSceneBase2008.cpp",
 "exact receipt in exported unit"
 ],
@@ -38358,6 +39486,18 @@
 "exact receipt in exported unit"
 ],
 "0053f280": [
+"client/templates/machinery__AppUnit540_2008AggregatingSceneManager.cpp",
+"exact receipt in exported unit"
+],
+"0053f340": [
+"client/templates/machinery__AppUnit540_2008AggregatingSceneManager.cpp",
+"exact receipt in exported unit"
+],
+"0053f470": [
+"client/templates/machinery__AppUnit540_2008AggregatingSceneManager.cpp",
+"exact receipt in exported unit"
+],
+"0053f4e0": [
 "client/templates/machinery__AppUnit540_2008AggregatingSceneManager.cpp",
 "exact receipt in exported unit"
 ],
@@ -38605,6 +39745,14 @@
 "client/rendering/renderlib/Mesh__AppUnit550AggregateChunk.cpp",
 "exact receipt in exported unit"
 ],
+"00551920": [
+"client/rendering/renderlib/Mesh__AppUnit550AggregateChunk.cpp",
+"exact receipt in exported unit"
+],
+"00551a30": [
+"client/rendering/renderlib/Mesh__AppUnit550AggregateChunk.cpp",
+"exact receipt in exported unit"
+],
 "00551d50": [
 "client/templates/machinery__WmlConvexHull3.cpp",
 "exact receipt in exported unit"
@@ -38697,8 +39845,20 @@
 "client/rendering/renderlib/clusterer.cpp",
 "exact receipt in exported unit"
 ],
+"00554180": [
+"client/app/util/Name.cpp",
+"exact receipt in exported unit"
+],
 "005561e0": [
 "client/network/Players__LoginRenewer.cpp",
+"exact receipt in exported unit"
+],
+"00556520": [
+"client/app/util/RunStateOwner__AppUnit54C_2008RunService.cpp",
+"exact receipt in exported unit"
+],
+"005580e0": [
+"client/app/v8tree/Instance.cpp",
 "exact receipt in exported unit"
 ],
 "00559350": [
@@ -38707,6 +39867,10 @@
 ],
 "0055a8f0": [
 "client/app/v8tree/Instance.cpp",
+"exact receipt in exported unit"
+],
+"005641e0": [
+"client/app/v8tree/enumproperty.cpp",
 "exact receipt in exported unit"
 ],
 "00564550": [
@@ -38721,6 +39885,10 @@
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
+"00564be0": [
+"client/app/v8datamodel/DebugSettings.cpp",
+"exact receipt in exported unit"
+],
 "00565360": [
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
@@ -38733,12 +39901,20 @@
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
-"00565960": [
-"client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp",
-"exact receipt in exported unit"
-],
 "00565d40": [
 "client/app/v8datamodel/DebugSettings.cpp",
+"exact receipt in exported unit"
+],
+"00566a80": [
+"client/app/v8datamodel/Selection.cpp",
+"exact receipt in exported unit"
+],
+"00567180": [
+"client/app/v8datamodel/Selection.cpp",
+"exact receipt in exported unit"
+],
+"00567210": [
+"client/app/v8datamodel/Selection.cpp",
 "exact receipt in exported unit"
 ],
 "00568740": [
@@ -38773,12 +39949,12 @@
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
-"0056c080": [
+"0056bee0": [
 "client/app/reflection/reflection_property.cpp",
 "exact receipt in exported unit"
 ],
-"0056dfe0": [
-"client/app/v8tree/enumproperty__ValueGetVector3_0059b650.cpp",
+"0056c080": [
+"client/app/reflection/reflection_property.cpp",
 "exact receipt in exported unit"
 ],
 "0056e760": [
@@ -38787,6 +39963,10 @@
 ],
 "0056efd0": [
 "client/app/reflection/reflection_property.cpp",
+"exact receipt in exported unit"
+],
+"0056fac0": [
+"client/app/util/contentid__NormalIdEnums.cpp",
 "exact receipt in exported unit"
 ],
 "0056fc60": [
@@ -38829,6 +40009,10 @@
 "client/app/gui/GUI.cpp",
 "exact receipt in exported unit"
 ],
+"00573cb0": [
+"client/app/v8datamodel/GuiBuilder__TopMenuBarLifetime.cpp",
+"exact receipt in exported unit"
+],
 "005746e0": [
 "client/app/gui/GUI.cpp",
 "exact receipt in exported unit"
@@ -38849,12 +40033,20 @@
 "client/app/v8datamodel/DataModel.cpp",
 "exact receipt in exported unit"
 ],
+"00577230": [
+"client/app/v8tree/Instance.cpp",
+"exact receipt in exported unit"
+],
 "00577840": [
 "client/network/Players__LoginRenewer.cpp",
 "exact receipt in exported unit"
 ],
 "00577ae0": [
 "client/network/Players__LoginRenewer.cpp",
+"exact receipt in exported unit"
+],
+"00579600": [
+"client/app/v8datamodel/datamodel__DataModelHttpPostDescriptor.cpp",
 "exact receipt in exported unit"
 ],
 "0057a850": [
@@ -38875,6 +40067,26 @@
 ],
 "0057b030": [
 "client/app/v8datamodel/DataModel__DataModelRecovery_00578ef0.cpp",
+"exact receipt in exported unit"
+],
+"0057b170": [
+"client/app/v8tree/Instance.cpp",
+"exact receipt in exported unit"
+],
+"0057b1e0": [
+"client/app/v8tree/Instance.cpp",
+"exact receipt in exported unit"
+],
+"0057b2b0": [
+"client/app/v8tree/Instance.cpp",
+"exact receipt in exported unit"
+],
+"0057b3a0": [
+"client/app/v8tree/Instance.cpp",
+"exact receipt in exported unit"
+],
+"0057b570": [
+"client/app/v8tree/Instance.cpp",
 "exact receipt in exported unit"
 ],
 "0057b630": [
@@ -38914,6 +40126,10 @@
 "exact receipt in exported unit"
 ],
 "00584c00": [
+"client/app/v8datamodel/ModelInstance__AppUnit57C_2008ModelInstance.cpp",
+"exact receipt in exported unit"
+],
+"00584c90": [
 "client/app/v8datamodel/ModelInstance__AppUnit57C_2008ModelInstance.cpp",
 "exact receipt in exported unit"
 ],
@@ -38961,6 +40177,74 @@
 "client/app/v8xml/XmlElement__XmlNameValuePair.cpp",
 "exact receipt in exported unit"
 ],
+"00595a30": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00595c50": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00595f90": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596010": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"005961d0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"005962d0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596340": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596400": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596430": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596470": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"005964f0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"005965d0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596700": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"005968d0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596a50": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596cd0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"00596e60": [
+"client/app/util/boost__ThreadName.cpp",
+"exact receipt in exported unit"
+],
 "00596f90": [
 "client/app/util/boost__ReflectionDescriptors.cpp",
 "exact receipt in exported unit"
@@ -38973,8 +40257,44 @@
 "client/app/util/boost__ReflectionDescriptors.cpp",
 "exact receipt in exported unit"
 ],
+"00597110": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
+"005971d0": [
+"client/app/util/boost__ReflectionDescriptors.cpp",
+"exact receipt in exported unit"
+],
 "00597740": [
 "client/app/v8datamodel/Value.cpp",
+"exact receipt in exported unit"
+],
+"00598cc0": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"00599830": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"00599850": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"00599870": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"00599d70": [
+"client/app/v8datamodel/PartInstance__InitStatics_PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"00599df0": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059a200": [
+"client/app/v8datamodel/PartInstance__PartInstanceLifetime.cpp",
 "exact receipt in exported unit"
 ],
 "0059acb0": [
@@ -38985,12 +40305,20 @@
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
+"0059b310": [
+"client/app/v8datamodel/PartInstance__PartInstanceLifetime.cpp",
+"exact receipt in exported unit"
+],
 "0059b5d0": [
 "client/app/v8datamodel/Value__G3DTypedProperties2008.cpp",
 "exact receipt in exported unit"
 ],
 "0059b650": [
 "client/app/v8tree/enumproperty.cpp",
+"exact receipt in exported unit"
+],
+"0059b810": [
+"client/app/v8datamodel/PartInstance__PartInstanceLifetime.cpp",
 "exact receipt in exported unit"
 ],
 "0059b8d0": [
@@ -39002,6 +40330,14 @@
 "exact receipt in exported unit"
 ],
 "0059c430": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059c4a0": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059c640": [
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
@@ -39030,6 +40366,54 @@
 "exact receipt in exported unit"
 ],
 "0059d390": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059d4d0": [
+"client/app/v8datamodel/PartInstance__PartInstanceLifetime.cpp",
+"exact receipt in exported unit"
+],
+"0059d7f0": [
+"client/app/v8datamodel/unclassified/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059da10": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059dc70": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059dd80": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059ddf0": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059df10": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059df70": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059dfa0": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059e0f0": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059eb50": [
+"client/app/v8datamodel/PartInstance.cpp",
+"exact receipt in exported unit"
+],
+"0059ebe0": [
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
@@ -39121,6 +40505,10 @@
 "client/app/v8datamodel/Workspace__WorkspaceUpdate.cpp",
 "exact receipt in exported unit"
 ],
+"005a85b0": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
 "005a8c10": [
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact receipt in exported unit"
@@ -39130,6 +40518,10 @@
 "exact receipt in exported unit"
 ],
 "005a9e90": [
+"client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005a9ef0": [
 "client/app/script/ScriptContext__AppUnit5A8_2008ScriptContext.cpp",
 "exact receipt in exported unit"
 ],
@@ -39161,10 +40553,6 @@
 "client/app/script/ScriptContext__ScriptContext2008State.cpp",
 "exact receipt in exported unit"
 ],
-"005abf90": [
-"client/app/script/ScriptContext__ScriptContext2008State.cpp",
-"exact receipt in exported unit"
-],
 "005ac450": [
 "client/app/script/ScriptContext__ScriptContext2008State.cpp",
 "exact receipt in exported unit"
@@ -39181,12 +40569,20 @@
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
 "exact receipt in exported unit"
 ],
+"005adbf0": [
+"client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
 "005add30": [
 "client/app/script/ScriptContext.cpp",
 "exact receipt in exported unit"
 ],
 "005ae280": [
 "client/app/script/ScriptContext__ScriptContext2008State.cpp",
+"exact receipt in exported unit"
+],
+"005ae490": [
+"client/app/script/ScriptContext.cpp",
 "exact receipt in exported unit"
 ],
 "005b03b0": [
@@ -39203,6 +40599,14 @@
 ],
 "005b16d0": [
 "client/app/v8datamodel/Accoutrement.cpp",
+"exact receipt in exported unit"
+],
+"005b2f80": [
+"client/app/v8datamodel/BrickColor__Boostcregex.cpp",
+"exact receipt in exported unit"
+],
+"005b3860": [
+"client/app/v8datamodel/BrickColor__Boostcregex.cpp",
 "exact receipt in exported unit"
 ],
 "005b6960": [
@@ -39241,6 +40645,10 @@
 "client/app/script/Script.cpp",
 "exact receipt in exported unit"
 ],
+"005b9920": [
+"client/app/util/Sound.cpp",
+"exact receipt in exported unit"
+],
 "005b9d90": [
 "client/app/unclassified/TypedPropertyDescriptor__Inferred_00597f30.cpp",
 "exact receipt in exported unit"
@@ -39265,8 +40673,20 @@
 "client/app/util/Sound__AppUnit5B4SoundReflection.cpp",
 "exact receipt in exported unit"
 ],
+"005bc6f0": [
+"client/app/util/Sound.cpp",
+"exact receipt in exported unit"
+],
 "005bcb60": [
 "client/app/v8tree/Instance__CRenderSettings.cpp",
+"exact receipt in exported unit"
+],
+"005bd360": [
+"client/app/util/Sound.cpp",
+"exact receipt in exported unit"
+],
+"005bd6d0": [
+"client/app/util/Sound__SoundServiceFmod.cpp",
 "exact receipt in exported unit"
 ],
 "005bea10": [
@@ -39281,6 +40701,14 @@
 "client/app/v8datamodel/DataModel.cpp",
 "exact receipt in exported unit"
 ],
+"005c1040": [
+"client/app/v8datamodel/explosion__AppUnit5BC_2008Creators.cpp",
+"exact receipt in exported unit"
+],
+"005c4340": [
+"client/app/util/Profiling.cpp",
+"exact receipt in exported unit"
+],
 "005c6340": [
 "client/app/v8datamodel/UserController.cpp",
 "exact receipt in exported unit"
@@ -39289,8 +40717,40 @@
 "client/app/v8datamodel/workspace.cpp",
 "exact receipt in exported unit"
 ],
+"005c8930": [
+"client/app/script/LuaMemory.cpp",
+"exact receipt in exported unit"
+],
+"005c8960": [
+"client/app/script/LuaMemory.cpp",
+"exact receipt in exported unit"
+],
+"005c8c40": [
+"client/app/script/LuaMemory.cpp",
+"exact receipt in exported unit"
+],
+"005c8dd0": [
+"client/app/script/LuaMemory.cpp",
+"exact receipt in exported unit"
+],
+"005c9880": [
+"client/app/v8datamodel/Stats.cpp",
+"exact receipt in exported unit"
+],
+"005c9950": [
+"client/app/v8datamodel/Stats.cpp",
+"exact receipt in exported unit"
+],
 "005c9bb0": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005c9fe0": [
+"client/app/v8datamodel/Stats.cpp",
+"exact receipt in exported unit"
+],
+"005ca1c0": [
+"client/app/v8datamodel/Stats.cpp",
 "exact receipt in exported unit"
 ],
 "005ca240": [
@@ -39417,12 +40877,44 @@
 "client/app/v8datamodel/PartInstance.cpp",
 "exact receipt in exported unit"
 ],
+"005df4a0": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
+"005dffa0": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
+"005dffe0": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
 "005e1960": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
 "exact receipt in exported unit"
 ],
+"005e22c0": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
+"005e2370": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
+"005e2420": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
+"005e2670": [
+"client/app/v8datamodel/Lighting.cpp",
+"exact receipt in exported unit"
+],
 "005e2ad0": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005e2e10": [
+"client/app/v8datamodel/JointInstance.cpp",
 "exact receipt in exported unit"
 ],
 "005e3040": [
@@ -39451,6 +40943,10 @@
 ],
 "005e3490": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005e3870": [
+"client/app/v8datamodel/JointInstance.cpp",
 "exact receipt in exported unit"
 ],
 "005e4ad0": [
@@ -39505,7 +41001,75 @@
 "client/app/v8world/Assembly2__Clump.cpp",
 "exact receipt in exported unit"
 ],
+"005e7770": [
+"client/app/v8world/Primitive__PrimitiveSurfaceData.cpp",
+"exact receipt in exported unit"
+],
+"005e7a50": [
+"client/app/v8world/Primitive__PrimitiveLifetime.cpp",
+"exact receipt in exported unit"
+],
+"005e7c10": [
+"client/app/v8world/Primitive__AppUnit5E4Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e7c80": [
+"client/app/v8world/Primitive__AppUnit5E4Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e7ca0": [
+"client/app/v8world/Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e7f20": [
+"client/app/v8world/Primitive__PrimitiveLifetime.cpp",
+"exact receipt in exported unit"
+],
+"005e81b0": [
+"client/app/v8world/Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e82e0": [
+"client/app/v8world/Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e8500": [
+"client/app/v8world/Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e86f0": [
+"client/app/v8world/Primitive.cpp",
+"exact receipt in exported unit"
+],
+"005e9170": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9180": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9260": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9280": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
 "005e9460": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9550": [
+"client/app/v8world/World.cpp",
+"exact receipt in exported unit"
+],
+"005e9740": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9800": [
 "client/app/v8world/World__AppUnit5E8_2008World.cpp",
 "exact receipt in exported unit"
 ],
@@ -39513,12 +41077,36 @@
 "client/app/v8world/World.cpp",
 "exact receipt in exported unit"
 ],
+"005e9bb0": [
+"client/app/v8world/World.cpp",
+"exact receipt in exported unit"
+],
+"005e9dd0": [
+"client/app/v8world/World__AppUnit5E8_2008World.cpp",
+"exact receipt in exported unit"
+],
+"005e9e00": [
+"client/app/v8world/World.cpp",
+"exact receipt in exported unit"
+],
+"005ea320": [
+"client/app/v8world/World.cpp",
+"exact receipt in exported unit"
+],
 "005ea5e0": [
 "client/app/v8world/world__WorldLifetime.cpp",
 "exact receipt in exported unit"
 ],
+"005ea8b0": [
+"client/app/v8world/World.cpp",
+"exact receipt in exported unit"
+],
 "005eb160": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005ec9f0": [
+"client/app/v8datamodel/Surfaces.cpp",
 "exact receipt in exported unit"
 ],
 "005ecc00": [
@@ -39625,11 +41213,23 @@
 "client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp",
 "exact receipt in exported unit"
 ],
+"005eed10": [
+"client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp",
+"exact receipt in exported unit"
+],
 "005eed50": [
 "client/app/v8datamodel/PVInstance.cpp",
 "exact receipt in exported unit"
 ],
 "005eedc0": [
+"client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp",
+"exact receipt in exported unit"
+],
+"005eee20": [
+"client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp",
+"exact receipt in exported unit"
+],
+"005eee50": [
 "client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp",
 "exact receipt in exported unit"
 ],
@@ -39649,6 +41249,10 @@
 "client/app/v8tree/Instance__CRenderSettings.cpp",
 "exact receipt in exported unit"
 ],
+"005f17a0": [
+"client/app/v8datamodel/Surface.cpp",
+"exact receipt in exported unit"
+],
 "005faaa0": [
 "client/app/v8kernel/kernel.cpp",
 "exact receipt in exported unit"
@@ -39659,6 +41263,14 @@
 ],
 "005fae00": [
 "client/app/v8kernel/kernel.cpp",
+"exact receipt in exported unit"
+],
+"005fb260": [
+"client/app/v8kernel/kernel.cpp",
+"exact receipt in exported unit"
+],
+"005fb900": [
+"client/app/v8datamodel/LocakBackpack__LocalBackpack2008.cpp",
 "exact receipt in exported unit"
 ],
 "005fbc60": [
@@ -39681,12 +41293,52 @@
 "client/app/v8datamodel/Tool__ToolRecovery_005fd3d0.cpp",
 "exact receipt in exported unit"
 ],
+"005fd460": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
 "005fda30": [
 "client/app/v8datamodel/BrickColor__BoostFunctionBindTemplates2008.cpp",
 "exact receipt in exported unit"
 ],
+"005fdb70": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
+"005fdc40": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
+"005fdfe0": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
+"005fe030": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
 "005fe240": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"005fe280": [
+"client/app/unclassified/ToolMouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"005fe2f0": [
+"client/app/unclassified/ToolMouseCommand.cpp",
+"exact receipt in exported unit"
+],
+"005fe6d0": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
+"005fec80": [
+"client/app/v8datamodel/Tool.cpp",
+"exact receipt in exported unit"
+],
+"005ff1a0": [
+"client/app/v8datamodel/Tool.cpp",
 "exact receipt in exported unit"
 ],
 "006093a0": [
@@ -39777,8 +41429,24 @@
 "client/app/v8world/ContactManager__ContactManagerLifetime.cpp",
 "exact receipt in exported unit"
 ],
+"0060e540": [
+"client/app/tool/MegaDragger.cpp",
+"exact receipt in exported unit"
+],
+"0060e630": [
+"client/app/tool/MegaDragger.cpp",
+"exact receipt in exported unit"
+],
+"0060e700": [
+"client/app/tool/MegaDragger.cpp",
+"exact receipt in exported unit"
+],
 "0060e970": [
 "client/app/util/Extents.cpp",
+"exact receipt in exported unit"
+],
+"0060ef30": [
+"client/app/v8datamodel/UserController.cpp",
 "exact receipt in exported unit"
 ],
 "0060f0a0": [
@@ -39850,7 +41518,7 @@
 "exact receipt in exported unit"
 ],
 "0061a070": [
-"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"client/app/v8datamodel/ToolsSurface__Boosttss_hooks.cpp",
 "exact receipt in exported unit"
 ],
 "0061a600": [
@@ -39895,6 +41563,10 @@
 ],
 "0061ca00": [
 "client/app/script/ScriptContext__LuaBridge2008Instance.cpp",
+"exact receipt in exported unit"
+],
+"0061f0f0": [
+"client/app/util/Name__LuaBridge2008Enum.cpp",
 "exact receipt in exported unit"
 ],
 "0061fab0": [
@@ -39965,6 +41637,14 @@
 "client/app/unclassified/LuaRobloxLiolib.cpp",
 "exact receipt in exported unit"
 ],
+"006243b0": [
+"client/app/unclassified/LuaRobloxLiolib.cpp",
+"exact receipt in exported unit"
+],
+"00624480": [
+"client/app/unclassified/LuaRobloxLiolib.cpp",
+"exact receipt in exported unit"
+],
 "00624f80": [
 "client/app/unclassified/LuaRobloxLiolib.cpp",
 "exact receipt in exported unit"
@@ -39981,11 +41661,31 @@
 "client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
 "exact receipt in exported unit"
 ],
+"00625b90": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
 "00625bc0": [
 "client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
 "exact receipt in exported unit"
 ],
+"00625bf0": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
 "00625c20": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
+"00625c50": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
+"00625c80": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
+"00625cb0": [
 "client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
 "exact receipt in exported unit"
 ],
@@ -39997,7 +41697,15 @@
 "client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
 "exact receipt in exported unit"
 ],
+"00625db0": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
 "00625e50": [
+"client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
+"exact receipt in exported unit"
+],
+"00625e80": [
 "client/app/script/LuaAtomicClasses__LuaRobloxLmathlib.cpp",
 "exact receipt in exported unit"
 ],
@@ -40225,8 +41933,24 @@
 "client/app/tool/ToolsSurface.cpp",
 "exact receipt in exported unit"
 ],
+"00643280": [
+"client/app/humanoid/unclassified/HumanoidState.cpp",
+"exact receipt in exported unit"
+],
 "006434f0": [
 "client/app/util/Name__AppUnit454_2008ReportStats.cpp",
+"exact receipt in exported unit"
+],
+"00643660": [
+"client/app/humanoid/unclassified/HumanoidState.cpp",
+"exact receipt in exported unit"
+],
+"00643d30": [
+"client/app/humanoid/unclassified/HumanoidState.cpp",
+"exact receipt in exported unit"
+],
+"00643eb0": [
+"client/app/humanoid/unclassified/HumanoidState__Inferred_00643eb0.cpp",
 "exact receipt in exported unit"
 ],
 "00643ed0": [
@@ -40235,6 +41959,14 @@
 ],
 "00643ef0": [
 "client/app/util/Name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"00643f10": [
+"client/app/humanoid/unclassified/HumanoidState.cpp",
+"exact receipt in exported unit"
+],
+"006453a0": [
+"client/app/unclassified/HumanoidState__HumanoidStateStep.cpp",
 "exact receipt in exported unit"
 ],
 "00646460": [
@@ -40265,7 +41997,35 @@
 "client/app/util/Face.cpp",
 "exact receipt in exported unit"
 ],
+"0064a740": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064a790": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064a950": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064aff0": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064b330": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
 "0064b840": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064b890": [
+"client/app/v8world/sleepstage2.cpp",
+"exact receipt in exported unit"
+],
+"0064c6b0": [
 "client/app/v8world/sleepstage2.cpp",
 "exact receipt in exported unit"
 ],
@@ -40281,6 +42041,18 @@
 "client/app/v8world/SimJobStage.cpp",
 "exact receipt in exported unit"
 ],
+"0064d2a0": [
+"client/app/v8world/SimJobStage.cpp",
+"exact receipt in exported unit"
+],
+"00658170": [
+"client/app/v8datamodel/SafeChat.cpp",
+"exact receipt in exported unit"
+],
+"00658360": [
+"client/app/v8datamodel/SafeChat.cpp",
+"exact receipt in exported unit"
+],
 "00659330": [
 "client/app/v8world/ContactManager.cpp",
 "exact receipt in exported unit"
@@ -40291,6 +42063,26 @@
 ],
 "00659830": [
 "client/app/v8world/Edge.cpp",
+"exact receipt in exported unit"
+],
+"00659890": [
+"client/app/v8world/Edge.cpp",
+"exact receipt in exported unit"
+],
+"00659a10": [
+"client/app/v8world/SpatialHash.cpp",
+"exact receipt in exported unit"
+],
+"00659f90": [
+"client/app/v8world/SpatialHash.cpp",
+"exact receipt in exported unit"
+],
+"0065a080": [
+"client/app/v8world/SpatialHash.cpp",
+"exact receipt in exported unit"
+],
+"0065a870": [
+"client/app/v8world/SpatialHash.cpp",
 "exact receipt in exported unit"
 ],
 "0065caf0": [
@@ -40613,6 +42405,14 @@
 "client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
 "exact receipt in exported unit"
 ],
+"0067c020": [
+"client/rendering/rbxogre/RbxGeometryGenerator.cpp",
+"exact receipt in exported unit"
+],
+"00682c70": [
+"client/rendering/rbxogre/TwoDManager.cpp",
+"exact receipt in exported unit"
+],
 "006c6c10": [
 "client/templates/machinery__TmplInst_005acd10.cpp",
 "exact receipt in exported unit"
@@ -40711,6 +42511,18 @@
 ],
 "007a32b0": [
 "client/win/MarshalWindow__ZlibWzutil.cpp",
+"exact receipt in exported unit"
+],
+"007b8180": [
+"client/rendering/renderlib/TextureProxy__TextureProxyRender.cpp",
+"exact receipt in exported unit"
+],
+"007b82f0": [
+"client/rendering/renderlib/TextureProxy__TextureProxyRender.cpp",
+"exact receipt in exported unit"
+],
+"007b9000": [
+"client/rendering/renderlib/TextureProxy__TextureProxyRender.cpp",
 "exact receipt in exported unit"
 ],
 "007be2b0": [
@@ -41317,8 +43129,20 @@
 "client/network/NetworkSettings__InitStatics_ChangeHistoryService.cpp",
 "exact receipt in exported unit"
 ],
+"007f1b60": [
+"client/network/Client.cpp",
+"exact receipt in exported unit"
+],
 "007f1ba0": [
 "client/network/players__InitStatics_NetworkClient.cpp",
+"exact receipt in exported unit"
+],
+"007f1c50": [
+"client/app/gui/ProfanityFilter.cpp",
+"exact receipt in exported unit"
+],
+"007f1c90": [
+"client/app/gui/ProfanityFilter.cpp",
 "exact receipt in exported unit"
 ],
 "007f1cc0": [
@@ -41387,6 +43211,10 @@
 ],
 "007f28b0": [
 "client/network/NetworkSettings__InitStatics_ChangeHistoryService.cpp",
+"exact receipt in exported unit"
+],
+"007f2910": [
+"client/app/script/LuaAtomicClasses.cpp",
 "exact receipt in exported unit"
 ],
 "007f2a30": [
@@ -41475,6 +43303,10 @@
 ],
 "007f34d0": [
 "client/network/NetworkSettings__InitStatics_ChangeHistoryService.cpp",
+"exact receipt in exported unit"
+],
+"007f3570": [
+"client/app/v8datamodel/datamodel__DataModelHttpPostDescriptor.cpp",
 "exact receipt in exported unit"
 ],
 "007f35b0": [

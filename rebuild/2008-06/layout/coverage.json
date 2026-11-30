@@ -5,17 +5,17 @@
  "exported_percent": 33.17,
  "tiers": {
   "inferred path": {
-   "files": 3144,
-   "functions": 3255,
-   "bytes": 590333
+   "files": 3145,
+   "functions": 3277,
+   "bytes": 593029
   },
   "original path": {
-   "files": 109,
-   "functions": 939,
-   "bytes": 202738
+   "files": 107,
+   "functions": 917,
+   "bytes": 200042
   },
   "merged unit, partial": {
-   "files": 114,
+   "files": 115,
    "functions": 1950,
    "bytes": 327292
   },
