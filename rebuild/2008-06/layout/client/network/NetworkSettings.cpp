@@ -18,6 +18,7 @@
 #include "reflection/enumconverter.h"
 #include <G3D/format.h>
 #include <stdexcept>
+#include <deque>   // INFERRED: explicit std::deque<char> instantiation below no longer reaches <deque> through the shared headers
 
 namespace RBX
 {

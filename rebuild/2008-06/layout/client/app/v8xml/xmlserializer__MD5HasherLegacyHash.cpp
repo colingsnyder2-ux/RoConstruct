@@ -19,7 +19,7 @@
 
 namespace RBX
 {
-#ifdef MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
+#if 1 // util/ContentProvider.h now declares MD5Hasher::convertToLegacyHash (INFERRED), so the body is enabled
 	std::string MD5Hasher::convertToLegacyHash(std::string hash)
 	{
 		std::string result;

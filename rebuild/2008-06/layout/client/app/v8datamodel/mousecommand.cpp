@@ -1,19 +1,3 @@
-// =============================================================================
-// mousecommand.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/mousecommand.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #pragma float_control(precise, off)
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
@@ -87,8 +71,8 @@ namespace RBX
 	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent, ICameraOwner* _workspace)
 	{
 		return _workspace->getGCamera().worldRay(
-			uiEvent.mousePosition.x,
-			uiEvent.mousePosition.y,
+			uiEvent.mousePosition.x, 
+			uiEvent.mousePosition.y, 
 			G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y)
 		);
 	}
@@ -151,7 +135,41 @@ namespace RBX
 			if (dynamic_cast<ISelectable3d*>(current))
 				top = current;
 		}
-
+		
 		return top;
 	}
+}
+
+#undef _RELEASEASSERT
+#include "v8datamodel/Surface.h"
+#include "v8datamodel/Decal.h"
+
+namespace RBX {
+inline NormalId FaceInstance::getFace() const { return face; }
+
+Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
+{
+    int normal;
+    Surface* surface = getSurface(input, part, normal);
+    if (surface && part->children) {
+        std::vector<boost::shared_ptr<Instance> >::const_iterator end = part->children->end();
+        std::vector<boost::shared_ptr<Instance> >::const_iterator it = part->children->begin();
+        for (; it != end; ++it) {
+            Decal* decal = dynamic_cast<Decal*>(it->get());
+            if (decal && decal->getFace() == surface->getNormalId()) return decal;
+        }
+    }
+    return NULL;
+}
+}
+
+namespace RBX {
+UnlockedPartByLocalCharacter::UnlockedPartByLocalCharacter(Instance* root)
+    : PartByLocalCharacter(root) {}
+
+PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event, G3D::Vector3& hitWorld)
+{
+    UnlockedPartByLocalCharacter filter(workspace);
+    return getPart(event, &filter, hitWorld);
+}
 }

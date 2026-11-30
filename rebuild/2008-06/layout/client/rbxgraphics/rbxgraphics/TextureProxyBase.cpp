@@ -20,3 +20,9 @@ void RBX::TextureProxyBase::setIntProperty(int v)
 {
     intProperty = v;
 }
+
+#pragma optimize("", off)
+void RBX::TextureProxyBase::setFloatProperty(float value)
+{
+    floatProperty = value;
+}

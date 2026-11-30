@@ -14,64 +14,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define NOMINMAX
 #include "RenderLib/ViewNew2008.h"
-#include "RenderLib/RenderSceneNew2008.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/Lighting2008.h"
-#include "v8tree/Service.h"
-
-namespace RBX
+void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
 {
-	namespace ViewNew
-	{
-		float ViewRbxGfx::getShadingQuality() const
-		{
-			return renderLibScene->getShadingQuality();
-		}
-
-		float ViewRbxGfx::getMeshDetail() const
-		{
-			return renderLibScene->getMeshDetail();
-		}
-
-		void ViewRbxGfx::updateSettings(float shadingQuality, float meshDetail, bool shadows, float cameraDistance)
-		{
-			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
-		}
-
-		void ViewRbxGfx::suppressSkybox()
-		{
-			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
-			renderLibScene->presetLighting(NULL, lighting->getSkyParameters(),
-			                               lighting->getAmbientTop(), lighting->getAmbientBottom());
-			renderLibScene->colorClearValue = lighting->getClearColor();
-			dynamic_cast<RenderNew::RenderScene*>(renderLibScene.get())->shadowColor = lighting->getShadowColor();
-		}
-
-		Instance* ViewRbxGfx::getWorkspace()
-		{
-			return dataModel->getWorkspace();
-		}
-
-		RenderStats& ViewRbxGfx::getRenderStats()
-		{
-			return renderLibScene->renderStats;
-		}
-
-		void ViewRbxGfx::updateLighting()
-		{
-		}
-
-		void ViewRbxGfx::invalidateLighting(bool updateSkybox)
-		{
-			lightingValid = false;
-			if (updateSkybox)
-				skyValid = false;
-		}
-	}
+    // INFERRED: Ogre context passes through the common render-device ABI.
+    updateLighting(reinterpret_cast<Ogre::VisualEngine*>(rd));
+    renderLibScene->render(rd, dataModel->getWorkspace()->getGCamera());
 }
-
-template class std::auto_ptr<RBX::RenderBase::RenderSceneBase>;
-template class std::deque<G3D::Token,std::allocator<G3D::Token> >;

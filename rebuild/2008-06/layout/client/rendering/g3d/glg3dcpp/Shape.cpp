@@ -26,6 +26,24 @@ template class RBX::Reflection::EnumDesc<CRenderSettings::FrameRateManagerMode>;
 
 template class RBX::Reflection::EnumDesc<CRenderSettings::AntialiasingMode>;
 
+// INFERRED: the wrapper names; the targets are separately compiled out-of-line functions.
+#include <vector>
+
+namespace RBX { namespace Reflection { class ClassDescriptor; } }
+
+std::vector<RBX::Reflection::ClassDescriptor*>& __cdecl classDescriptorList_0056fef0();   // 0056fef0
+void __cdecl clientStatics_0049edb0();                                                    // 0049edb0
+
+std::vector<RBX::Reflection::ClassDescriptor*>& __cdecl sub_0056ff50()
+{
+	return classDescriptorList_0056fef0();
+}
+
+void __cdecl sub_0049f2d0()
+{
+	clientStatics_0049edb0();
+}
+
 // INFERRED: 0056be10 is an identical-COMDAT-folded function-local-static getter, not a real Shape::axes body.
 
 namespace G3D

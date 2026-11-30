@@ -1,22 +1,22 @@
-// =============================================================================
-// CRobloxApp.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/CRobloxApp.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// ThreadLogManager's donor inline constructor needs this original declaration.
+namespace RBX { const char* get_thread_name(); }
 #include "CRobloxApp.h"
-#include <string>
-int CRobloxApp::openFileFailed(std::basic_string<char,std::char_traits<char>,std::allocator<char> > value)
+#include "CIDEDocManager.h"
+
+void CRobloxApp::initializeEmptyDocument()
 {
-    return !openFile(value);
+    static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
+}
+
+#include "CRobloxDoc.h"
+
+BOOL CRobloxApp::openFile(std::string file)
+{
+    CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
+    CDocTemplate* documents = manager->templates[1];
+    for (POSITION position = documents->GetFirstDocPosition(); position;) {
+        CRobloxDoc* document = static_cast<CRobloxDoc*>(documents->GetNextDoc(position));
+        if (!document->loadFromString(file)) return FALSE;
+    }
+    return TRUE;
 }

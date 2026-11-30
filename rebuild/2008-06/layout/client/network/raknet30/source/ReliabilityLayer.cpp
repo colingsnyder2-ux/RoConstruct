@@ -1,19 +1,3 @@
-// =============================================================================
-// ReliabilityLayer.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/network/raknet30/source/ReliabilityLayer.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "ReliabilityLayer.h"
 
 bool ReliabilityLayer::AckTimeout(RakNetTimeNS curTime)
@@ -40,6 +24,7 @@ bool ReliabilityLayer::IsOutgoingDataWaiting(void)
 			return true;
 	}
 
+
 	return acknowlegements.Size() > 0 || resendList.IsEmpty()==false;// || outputQueue.Size() > 0 || orderingList.Size() > 0 || splitPacketChannelList.Size() > 0;
 }
 
@@ -48,6 +33,7 @@ bool ReliabilityLayer::AreAcksWaiting(void)
 	return acknowlegements.Size() > 0;
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class DataStructures::Queue<InternalPacket *>;
 
 int ReliabilityLayer::WriteToBitStreamFromInternalPacket( RakNet::BitStream *bitStream, const InternalPacket *const internalPacket, RakNetTimeNS curTime )
@@ -76,7 +62,9 @@ int ReliabilityLayer::WriteToBitStreamFromInternalPacket( RakNet::BitStream *bit
 //		int a=5;
 //	}
 
+
 	// Acknowledgment packets have no more data than the messageNumber and whether it is anacknowledgment
+
 
 #ifdef _DEBUG
 	assert( internalPacket->dataBitLength > 0 );
@@ -141,6 +129,7 @@ RakNetTimeNS ReliabilityLayer::GetAckPing(void) const
 	return ackPing;
 }
 
+// Methods recovered from exact mined packets: field offsets mapped to this header by compiler layout.
 unsigned int ReliabilityLayer::GetTimeoutTime() { return timeoutTime; }
 bool ReliabilityLayer::IsCheater() const { return cheater; }
 bool ReliabilityLayer::IsDeadConnection() const { return deadConnection; }
@@ -181,6 +170,7 @@ static const RakNetTimeNS STARTING_TIME_BETWEEN_PACKETS=100000;
 #else
 #include <stdlib.h>
 #endif
+
 
 ReliabilityLayer::ReliabilityLayer() : updateBitStream( DEFAULT_MTU_SIZE + 21 )   // preallocate the update bitstream so we can avoid a lot of reallocs at runtime
 {
@@ -224,8 +214,7 @@ void ReliabilityLayer::FreeThreadedMemory()
 {
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class DataStructures::MemoryPool<DataStructures::Page<unsigned int,InternalPacket *,32> >;
 template class DataStructures::MemoryPool<InternalPacket>;
 template class DataStructures::Queue<DataStructures::Page<unsigned int,InternalPacket *,32> *>;
@@ -260,6 +249,7 @@ void ReliabilityLayer::InitializeVariables( void )
 	histogramStart = 0;
 	histogramBitsSent = 0;
 }
+
 
 void ReliabilityLayer::FreeThreadSafeMemory( void )
 {
@@ -319,6 +309,7 @@ void ReliabilityLayer::FreeThreadSafeMemory( void )
 	}
 	resendQueue.ClearAndForceAllocation( DEFAULT_HAS_RECEIVED_PACKET_QUEUE_SIZE );
 
+
 	for ( i = 0; i < NUMBER_OF_PRIORITIES; i++ )
 	{
 		j = 0;
@@ -341,12 +332,15 @@ void ReliabilityLayer::FreeThreadSafeMemory( void )
 	acknowlegements.Clear();
 }
 
+
+
 void ReliabilityLayer::Reset( bool resetVariables )
 {
 	FreeMemory( true ); // true because making a memory reset pending in the update cycle causes resets after reconnects.  Instead, just call Reset from a single thread
 	if (resetVariables)
 		InitializeVariables();
 }
+
 
 void ReliabilityLayer::SetEncryptionKey( const unsigned char* key )
 {
@@ -356,10 +350,12 @@ void ReliabilityLayer::SetEncryptionKey( const unsigned char* key )
 		encryptor.UnsetKey();
 }
 
+
 void ReliabilityLayer::SetTimeoutTime( RakNetTime time )
 {
 	timeoutTime=time;
 }
+
 
 void ReliabilityLayer::SendBitStream( SOCKET s, SystemAddress systemAddress, RakNet::BitStream *bitStream )
 {
@@ -398,6 +394,7 @@ void ReliabilityLayer::SendBitStream( SOCKET s, SystemAddress systemAddress, Rak
 	// lastPacketSendTime=time;
 }
 
+
 void ReliabilityLayer::ApplyNetworkSimulator( double _maxSendBPS, RakNetTime _minExtraPing, RakNetTime _extraPingVariance )
 {
 
@@ -406,6 +403,8 @@ void ReliabilityLayer::ApplyNetworkSimulator( double _maxSendBPS, RakNetTime _mi
 	extraPingVariance=_extraPingVariance;
 
 }
+
+
 
 bool ReliabilityLayer::IsOlderOrderedPacket( OrderingIndexType newPacketOrderingIndex, OrderingIndexType waitingForPacketOrderingIndex )
 {
@@ -430,6 +429,7 @@ bool ReliabilityLayer::IsOlderOrderedPacket( OrderingIndexType newPacketOrdering
 	// Old packet
 	return false;
 }
+
 
 bool ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer( const char *buffer, int length, SystemAddress systemAddress, DataStructures::List<PluginInterface*> &messageHandlerList, int MTUSize )
 {
@@ -564,24 +564,13 @@ bool ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer( const char *buffe
 	while ( internalPacket )
 	{
 		for (i=0; i < messageHandlerList.Size(); i++)
-			messageHandlerList[i]->OnInternalPacket(
-				internalPacket,
-				receivePacketCount,
-				systemAddress,
-				(RakNetTime)(time/(RakNetTimeNS)1000),
-				false);
+			messageHandlerList[i]->OnInternalPacket(internalPacket, receivePacketCount, systemAddress, (RakNetTime)(time/(RakNetTimeNS)1000), false);
 
 		{
 #ifdef _DEBUG_LOGGER
 			{
 				char temp[256];
-				sprintf(
-					temp,
-					"%p: Got packet %i data: %i bitlen: %i\n",
-					this,
-					internalPacket->messageNumber,
-					(unsigned char) internalPacket->data[0],
-					internalPacket->dataBitLength);
+				sprintf(temp, "%p: Got packet %i data: %i bitlen: %i\n", this, internalPacket->messageNumber, (unsigned char) internalPacket->data[0], internalPacket->dataBitLength);
 				OutputDebugStr(temp);
 			}
 #endif
@@ -699,11 +688,13 @@ bool ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer( const char *buffe
 				{
 					statistics.sequencedMessagesInOrder++;
 
+
 					// Is this a split packet?
 					if ( internalPacket->splitPacketCount > 0 )
 					{
 						// Generate the split
 						// Verify some parameters to make sure we don't get junk data
+
 
 						// Check for a rebuilt packet
 						InsertIntoSplitPacketList( internalPacket, time );
@@ -778,10 +769,7 @@ bool ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer( const char *buffe
 				if ( internalPacket->orderingChannel >= NUMBER_OF_ORDERED_STREAMS )
 				{
 #ifdef _DEBUG
-					printf(
-						"Got invalid ordering channel %i from packet %i\n",
-						internalPacket->orderingChannel,
-						internalPacket->messageNumber);
+					printf("Got invalid ordering channel %i from packet %i\n", internalPacket->orderingChannel, internalPacket->messageNumber);
 #endif
 					// Invalid packet
 					delete [] internalPacket->data;
@@ -824,18 +812,11 @@ bool ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer( const char *buffe
 								if ( orderingListAtOrderingStream->Peek()->orderingIndex == waitingForOrderedPacketReadIndex[ orderingChannelCopy ] )
 								{
 									/*
-									RakNet::BitStream temp(
-										orderingListAtOrderingStream->Peek()->data,
-										BITS_TO_BYTES(orderingListAtOrderingStream->Peek()->dataBitLength),
-										false);
+									RakNet::BitStream temp(orderingListAtOrderingStream->Peek()->data, BITS_TO_BYTES(orderingListAtOrderingStream->Peek()->dataBitLength), false);
 									temp.IgnoreBits(8);
 									unsigned int receivedPacketNumber=0;
 									temp.Read(receivedPacketNumber);
-									printf(
-										"Receive: receivedPacketNumber=%i orderingIndex=%i waitingFor=%i\n",
-										receivedPacketNumber,
-										orderingListAtOrderingStream->Peek()->orderingIndex,
-										waitingForOrderedPacketReadIndex[ orderingChannelCopy ]);
+									printf("Receive: receivedPacketNumber=%i orderingIndex=%i waitingFor=%i\n", receivedPacketNumber, orderingListAtOrderingStream->Peek()->orderingIndex, waitingForOrderedPacketReadIndex[ orderingChannelCopy ]);
 									*/
 
 									//printf("Pushing delayed packet %i with ordering index %i. outputQueue.Size()==%i\n", orderingListAtOrderingStream->Peek()->messageNumber, orderingListAtOrderingStream->Peek()->orderingIndex, outputQueue.Size() );
@@ -936,6 +917,7 @@ bool ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer( const char *buffe
 	return true;
 }
 
+
 void ReliabilityLayer::UpdateThreadedMemory(void)
 {
 	if ( freeThreadedMemoryOnNextUpdate )
@@ -944,6 +926,7 @@ void ReliabilityLayer::UpdateThreadedMemory(void)
 		FreeThreadedMemory();
 	}
 }
+
 
 void ReliabilityLayer::Update( SOCKET s, SystemAddress systemAddress, int MTUSize, RakNetTimeNS time, unsigned bitsPerSecondLimit, DataStructures::List<PluginInterface*> &messageHandlerList )
 {
@@ -1020,6 +1003,7 @@ void ReliabilityLayer::Update( SOCKET s, SystemAddress systemAddress, int MTUSiz
 			if ( GenerateDatagram( &updateBitStream, MTUSize, &reliableDataSent, time, systemAddress, messageHandlerList )==false )
 				break;
 
+
 			if (minExtraPing > 0 || extraPingVariance > 0)
 			{
 				// Delay the send to simulate lag
@@ -1091,6 +1075,58 @@ DO_LAGGED_SENDS:
 			i++;
 	}
 
+
 }
 
+
+
+
+
 template void DataStructures::RangeList<MessageNumberType>::Insert(MessageNumberType);
+
+// ReliabilityLayer statistics from preserved RakNet source; inactive pending ABI and integration.
+RakNetStatistics * const ReliabilityLayer::GetStatistics( void )
+{
+	unsigned i;
+
+	for ( i = 0; i < NUMBER_OF_PRIORITIES; i++ )
+	{
+		statistics.messageSendBuffer[i] = sendPacketSet[i].Size();
+	}
+
+	statistics.acknowlegementsPending = acknowlegements.Size();
+	if (lastUpdateTime>histogramStart && histogramBitsSent >0)
+		statistics.bitsPerSecond=(long double)histogramBitsSent / ((long double) (lastUpdateTime-histogramStart) / 1000000.0f);
+	else
+		statistics.bitsPerSecond=0.0;
+	statistics.messagesWaitingForReassembly = 0;
+	for (i=0; i < splitPacketChannelList.Size(); i++)
+		statistics.messagesWaitingForReassembly+=splitPacketChannelList[i]->splitPacketList.Size();
+	statistics.internalOutputQueueSize = outputQueue.Size();
+	//statistics.lossySize = lossyWindowSize == MAXIMUM_WINDOW_SIZE + 1 ? 0 : lossyWindowSize;
+	//	statistics.lossySize=0;
+	// The connection is full if we are continuously sending data and we had to throttle back recently.
+	statistics.bandwidthExceeded = continuousSend && (lastUpdateTime-lastTimeBetweenPacketsIncrease) > (RakNetTimeNS) 1000000;
+	statistics.messagesOnResendQueue = GetResendListDataSize();
+
+	return &statistics;
+}
+
+//-------------------------------------------------------------------------------------------------------
+// Returns the number of packets in the resend queue, not counting holes
+//-------------------------------------------------------------------------------------------------------
+unsigned int ReliabilityLayer::GetResendListDataSize(void) const
+{
+	/*
+	unsigned int i, count;
+	for (count=0, i=0; i < resendList.Size(); i++)
+	if (resendList[i]!=0)
+	count++;
+	return count;
+	*/
+
+	// Not accurate but thread-safe.  The commented version might crash if the queue is cleared while we loop through it
+	return resendList.Size();
+}
+
+//-------------------------------------------------------------------------------------------------------

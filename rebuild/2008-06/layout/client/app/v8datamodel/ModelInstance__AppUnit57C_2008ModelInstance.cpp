@@ -52,11 +52,11 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_breakJoints(
 		&ModelInstance::breakJoints,
 		"BreakJoints",
-		Reflection::FunctionDescriptor::AnyCaller);
+		Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_makeJoints(
 		&ModelInstance::makeJoints,
 		"MakeJoints",
-		Reflection::FunctionDescriptor::AnyCaller);
+		Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<ModelInstance, void(G3D::Vector3), 1> model_moveFunctionOld(
 		&PVInstance::moveToPoint,
 		"move",

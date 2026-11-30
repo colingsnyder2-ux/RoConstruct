@@ -1,24 +1,8 @@
-// =============================================================================
-// RakPeer.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "RakPeer.h"
 
 void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
 {
-	maxOutgoingBPS = maxBitsPerSecond;
+    maxOutgoingBPS = maxBitsPerSecond;
 }
 
 /// \file
@@ -87,34 +71,13 @@ unsigned __stdcall UpdateNetworkLoop( LPVOID arguments );
 void* UpdateNetworkLoop( void* arguments );
 #endif
 
+
 bool RakPeer::RPC( const char* uniqueID, const RakNet::BitStream *bitStream, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast, RakNetTime *includedTimestamp, NetworkID networkID, RakNet::BitStream *replyFromTarget )
 {
 	if (bitStream)
-		return RPC(
-			uniqueID,
-			(const char*) bitStream->GetData(),
-			bitStream->GetNumberOfBitsUsed(),
-			priority,
-			reliability,
-			orderingChannel,
-			systemAddress,
-			broadcast,
-			includedTimestamp,
-			networkID,
-			replyFromTarget);
+		return RPC(uniqueID, (const char*) bitStream->GetData(), bitStream->GetNumberOfBitsUsed(), priority, reliability, orderingChannel, systemAddress, broadcast, includedTimestamp, networkID, replyFromTarget);
 	else
-		return RPC(
-			uniqueID,
-			0,
-			0,
-			priority,
-			reliability,
-			orderingChannel,
-			systemAddress,
-			broadcast,
-			includedTimestamp,
-			networkID,
-			replyFromTarget);
+		return RPC(uniqueID, 0,0, priority, reliability, orderingChannel, systemAddress, broadcast, includedTimestamp, networkID, replyFromTarget);
 }
 
 /// \file
@@ -132,6 +95,7 @@ bool RakPeer::RPC( const char* uniqueID, const RakNet::BitStream *bitStream, Pac
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
+
 
 static const unsigned int SYN_COOKIE_OLD_RANDOM_NUMBER_DURATION = 10000;
 
@@ -277,7 +241,7 @@ void RakPeer::RemoveRouterInterface( RouterInterface *routerInterface )
 
 bool RakPeer::IsNetworkSimulatorActive( void )
 {
-	return _maxSendBPS>0 || _minExtraPing>0 || _extraPingVariance>0;
+    return _maxSendBPS>0 || _minExtraPing>0 || _extraPingVariance>0;
 }
 
 unsigned short RakPeer::GetNumberOfRemoteInitiatedConnections( void ) const
@@ -381,6 +345,7 @@ void RakPeer::GenerateSYNCookieRandomNumber( void )
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
+
 #include "SocketLayer.h"
 #include "BitStream.h"
 
@@ -423,12 +388,9 @@ void RakPeer::AdvertiseSystem( const char *host, unsigned short remotePort, cons
 	unsigned i;
 	for (i=0; i < messageHandlerList.Size(); i++)
 		messageHandlerList[i]->OnDirectSocketSend((const char*)bitStream.GetData(), bitStream.GetNumberOfBitsUsed(), systemAddress);
-	SocketLayer::Instance()->SendTo(
-		connectionSockets[connectionSocketIndex],
-		(const char*)bitStream.GetData(),
-		bitStream.GetNumberOfBytesUsed(),
-		( char* ) host,
-		remotePort);
+	SocketLayer::Instance()->SendTo( connectionSockets[connectionSocketIndex], (const char*)bitStream.GetData(), bitStream.GetNumberOfBytesUsed(), ( char* ) host, remotePort );
+
+
 
 	/*
 	// If the host starts with something other than 0, 1, or 2 it's (probably) a domain name.
@@ -515,16 +477,7 @@ void RakPeer::PingInternal( const SystemAddress target, bool performImmediate, P
 	RakNetTime currentTime = RakNet::GetTime();
 	bitStream.Write(currentTime);
 	if (performImmediate)
-		SendImmediate(
-			(char*)bitStream.GetData(),
-			bitStream.GetNumberOfBitsUsed(),
-			SYSTEM_PRIORITY,
-			reliability,
-			0,
-			target,
-			false,
-			false,
-			currentTimeNS);
+		SendImmediate( (char*)bitStream.GetData(), bitStream.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, reliability, 0, target, false, false, currentTimeNS );
 	else
 		Send( &bitStream, SYSTEM_PRIORITY, reliability, 0, target, false );
 }
@@ -608,30 +561,13 @@ void RakPeer::NotifyAndFlagForShutdown( const SystemAddress systemAddress, bool 
 	temp.Write( (MessageID)ID_DISCONNECTION_NOTIFICATION );
 	if (performImmediate)
 	{
-		SendImmediate(
-			(char*)temp.GetData(),
-			temp.GetNumberOfBitsUsed(),
-			LOW_PRIORITY,
-			RELIABLE_ORDERED,
-			orderingChannel,
-			systemAddress,
-			false,
-			false,
-			RakNet::GetTimeNS());
+		SendImmediate((char*)temp.GetData(), temp.GetNumberOfBitsUsed(), LOW_PRIORITY, RELIABLE_ORDERED, orderingChannel, systemAddress, false, false, RakNet::GetTimeNS());
 		RemoteSystemStruct *rss=GetRemoteSystemFromSystemAddress(systemAddress, true, true);
 		rss->connectMode=RemoteSystemStruct::DISCONNECT_ASAP;
 	}
 	else
 	{
-		SendBuffered(
-			(const char*)temp.GetData(),
-			temp.GetNumberOfBitsUsed(),
-			LOW_PRIORITY,
-			RELIABLE_ORDERED,
-			orderingChannel,
-			systemAddress,
-			false,
-			RemoteSystemStruct::DISCONNECT_ASAP);
+		SendBuffered((const char*)temp.GetData(), temp.GetNumberOfBitsUsed(), LOW_PRIORITY, RELIABLE_ORDERED, orderingChannel, systemAddress, false, RemoteSystemStruct::DISCONNECT_ASAP);
 	}
 }
 
@@ -647,7 +583,7 @@ void RakPeer::ClearBufferedCommands(void)
 		if (bcs->data)
 			delete [] bcs->data;
 
-		bufferedCommands.ReadUnlock();
+        bufferedCommands.ReadUnlock();
 	}
 	bufferedCommands.Clear();
 #ifdef _RAKNET_THREADSAFE
@@ -697,6 +633,7 @@ void RakPeer::AddPacketToProducer(Packet *p)
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
+
 #ifdef _WIN32
 //#include <Shlwapi.h>
 #else
@@ -723,6 +660,7 @@ unsigned __stdcall UpdateNetworkLoop( LPVOID arguments );
 #else
 void* UpdateNetworkLoop( void* arguments );
 #endif
+
 
 #ifdef _WIN32
 unsigned __stdcall UpdateNetworkLoop( LPVOID arguments )
@@ -794,6 +732,7 @@ void* UpdateNetworkLoop( void* arguments )
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
+
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -973,16 +912,8 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 		RakNet::BitStream rpcMapBitStream;
 		rpcMapBitStream.Write((MessageID)ID_RPC_MAPPING);
 		stringCompressor->EncodeString(node->uniqueIdentifier, 256, &rpcMapBitStream);
-		rpcMapBitStream.WriteCompressed(rpcIndex);
-		SendBuffered(
-			(const char*)rpcMapBitStream.GetData(),
-			rpcMapBitStream.GetNumberOfBitsUsed(),
-			HIGH_PRIORITY,
-			UNRELIABLE,
-			0,
-			systemAddress,
-			false,
-			RemoteSystemStruct::NO_ACTION);
+        rpcMapBitStream.WriteCompressed(rpcIndex);
+		SendBuffered( (const char*)rpcMapBitStream.GetData(), rpcMapBitStream.GetNumberOfBitsUsed(), HIGH_PRIORITY, UNRELIABLE, 0, systemAddress, false, RemoteSystemStruct::NO_ACTION );
 	}
 
 	rpcParms.functionName=node->uniqueIdentifier;
@@ -1027,6 +958,7 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 #endif
 			userData = new unsigned char[BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits())];
 
+
 		// The false means read out the internal representation of the bitstream data rather than
 		// aligning it as we normally would with user data.  This is so the end user can cast the data received
 		// into a bitstream for reading
@@ -1061,6 +993,7 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 			node->staticFunctionPointer( &rpcParms );
 		}
 
+
 		if (usedAlloca==false)
 			delete [] userData;
 	}
@@ -1092,6 +1025,7 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
+
 #ifdef _WIN32
 //#include <Shlwapi.h>
 #else
@@ -1118,6 +1052,7 @@ unsigned __stdcall UpdateNetworkLoop( LPVOID arguments );
 #else
 void* UpdateNetworkLoop( void* arguments );
 #endif
+
 
 bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLength, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast, RakNetTime *includedTimestamp, NetworkID networkID, RakNet::BitStream *replyFromTarget )
 {
@@ -1171,8 +1106,8 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 		remoteSystemIndex=GetIndexFromSystemAddress( systemAddress, false );
 		if (remoteSystemIndex!=(unsigned)-1 &&
 			remoteSystemList[remoteSystemIndex].isActive &&
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP &&
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY &&
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP && 
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY && 
 			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ON_NO_ACK)
 		{
 			sendList[0]=remoteSystemIndex;
@@ -1249,27 +1184,16 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 			outgoingBitStream.Write(networkID);
 		}
 
+
 		if ( bitLength > 0 )
 			outgoingBitStream.WriteBits( (const unsigned char *) data, bitLength, false ); // Last param is false to write the raw data originally from another bitstream, rather than shifting from user data
 		else
 			outgoingBitStream.WriteCompressed( ( unsigned int ) 0 );
 
 		if (routeSend)
-			router->Send(
-				(const char*)outgoingBitStream.GetData(),
-				outgoingBitStream.GetNumberOfBitsUsed(),
-				priority,
-				reliability,
-				orderingChannel,
-				systemAddress);
+			router->Send((const char*)outgoingBitStream.GetData(), outgoingBitStream.GetNumberOfBitsUsed(), priority,reliability,orderingChannel,systemAddress);
 		else
-			Send(
-				&outgoingBitStream,
-				priority,
-				reliability,
-				orderingChannel,
-				remoteSystemList[sendList[sendListIndex]].systemAddress,
-				false);
+			Send(&outgoingBitStream, priority, reliability, orderingChannel, remoteSystemList[sendList[sendListIndex]].systemAddress, false);
 	}
 
 #if defined(_COMPATIBILITY_1)
@@ -1353,7 +1277,7 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 		blockOnRPCReply=false;
 	}
 
-	return true;
+	return true;	
 }
 
 // 2008 native headers, with simulator fields; complete ABI and runtime unverified.
@@ -1373,6 +1297,7 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
+
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -1423,8 +1348,8 @@ bool RakPeer::SendImmediate( char *data, int numberOfBitsToSend, PacketPriority 
 		remoteSystemIndex=GetIndexFromSystemAddress( systemAddress, true );
 		if (remoteSystemIndex!=(unsigned)-1 &&
 			remoteSystemList[remoteSystemIndex].isActive &&
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP &&
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY &&
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP && 
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY && 
 			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ON_NO_ACK)
 		{
 			sendList[0]=remoteSystemIndex;
@@ -1474,29 +1399,13 @@ bool RakPeer::SendImmediate( char *data, int numberOfBitsToSend, PacketPriority 
 			RakNet::BitStream bitStreamCopy( numberOfBytesUsed );
 			outputTree->EncodeArray( (unsigned char*) data, numberOfBytesUsed, &bitStreamCopy );
 			compressedBytesSent += bitStreamCopy.GetNumberOfBytesUsed();
-			remoteSystemList[sendList[sendListIndex]].reliabilityLayer.Send(
-				(char*) bitStreamCopy.GetData(),
-				bitStreamCopy.GetNumberOfBitsUsed(),
-				priority,
-				reliability,
-				orderingChannel,
-				true,
-				remoteSystemList[sendList[sendListIndex]].MTUSize,
-				currentTime);
+			remoteSystemList[sendList[sendListIndex]].reliabilityLayer.Send( (char*) bitStreamCopy.GetData(), bitStreamCopy.GetNumberOfBitsUsed(), priority, reliability, orderingChannel, true, remoteSystemList[sendList[sendListIndex]].MTUSize, currentTime );
 		}
 		else
 		{
 			// Send may split the packet and thus deallocate data.  Don't assume data is valid if we use the callerAllocationData
 			bool useData = useCallerDataAllocation && callerDataAllocationUsed==false && sendListIndex+1==sendListSize;
-			remoteSystemList[sendList[sendListIndex]].reliabilityLayer.Send(
-				data,
-				numberOfBitsToSend,
-				priority,
-				reliability,
-				orderingChannel,
-				useData==false,
-				remoteSystemList[sendList[sendListIndex]].MTUSize,
-				currentTime);
+			remoteSystemList[sendList[sendListIndex]].reliabilityLayer.Send( data, numberOfBitsToSend, priority, reliability, orderingChannel, useData==false, remoteSystemList[sendList[sendListIndex]].MTUSize, currentTime );
 			if (useData)
 				callerDataAllocationUsed=true;
 		}
@@ -1528,6 +1437,7 @@ bool RakPeer::SendImmediate( char *data, int numberOfBitsToSend, PacketPriority 
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
+
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -1606,11 +1516,7 @@ bool RakPeer::RunUpdateCycle( void )
 		do
 		{
 			// Read a packet
-			gotData = SocketLayer::Instance()->RecvFrom(
-				connectionSockets[connectionSocketIndex],
-				this,
-				&errorCode,
-				connectionSocketIndex);
+			gotData = SocketLayer::Instance()->RecvFrom( connectionSockets[connectionSocketIndex], this, &errorCode, connectionSocketIndex );
 
 			if ( gotData == SOCKET_ERROR )
 			{
@@ -1653,7 +1559,7 @@ bool RakPeer::RunUpdateCycle( void )
 		}
 		while ( gotData>0 ); // Read until there is nothing left
 	}
-
+	
 	timeNS=0;
 	timeMS=0;
 
@@ -1666,16 +1572,7 @@ bool RakPeer::RunUpdateCycle( void )
 			if (timeNS==0)
 				timeNS = RakNet::GetTimeNS();
 
-			callerDataAllocationUsed=SendImmediate(
-				(char*)bcs->data,
-				bcs->numberOfBitsToSend,
-				bcs->priority,
-				bcs->reliability,
-				bcs->orderingChannel,
-				bcs->systemAddress,
-				bcs->broadcast,
-				true,
-				timeNS);
+			callerDataAllocationUsed=SendImmediate((char*)bcs->data, bcs->numberOfBitsToSend, bcs->priority, bcs->reliability, bcs->orderingChannel, bcs->systemAddress, bcs->broadcast, true, timeNS);
 			if ( callerDataAllocationUsed==false )
 				delete bcs->data;
 
@@ -1705,7 +1602,7 @@ bool RakPeer::RunUpdateCycle( void )
 	// Process connection attempts
 	RequestedConnectionStruct *rcsFirst, *rcs;
 	bool condition1, condition2;
-	rcsFirst = requestedConnectionList.ReadLock();
+    rcsFirst = requestedConnectionList.ReadLock();
 	rcs=rcsFirst;
 	while (rcs)
 	{
@@ -1765,12 +1662,7 @@ bool RakPeer::RunUpdateCycle( void )
 			unsigned i;
 			for (i=0; i < messageHandlerList.Size(); i++)
 				messageHandlerList[i]->OnDirectSocketSend((char*)&c, 16, rcs->systemAddress);
-			SocketLayer::Instance()->SendTo(
-				connectionSockets[rcs->socketIndex],
-				(char*)&c,
-				2,
-				rcs->systemAddress.binaryAddress,
-				rcs->systemAddress.port);
+			SocketLayer::Instance()->SendTo( connectionSockets[rcs->socketIndex], (char*)&c, 2, rcs->systemAddress.binaryAddress, rcs->systemAddress.port );
 		}
 
 		rcs=requestedConnectionList.ReadLock();
@@ -1779,6 +1671,7 @@ bool RakPeer::RunUpdateCycle( void )
 	if (rcsFirst)
 		requestedConnectionList.CancelReadLock(rcsFirst);
 
+	 
 	// remoteSystemList in network thread
 	for ( remoteSystemIndex = 0; remoteSystemIndex < maximumNumberOfPeers; ++remoteSystemIndex )
 	//for ( remoteSystemIndex = 0; remoteSystemIndex < remoteSystemListSize; ++remoteSystemIndex )
@@ -1805,6 +1698,7 @@ bool RakPeer::RunUpdateCycle( void )
 				//printf("timeNS = %I64i timeMS=%i\n", timeNS, timeMS);
 			}
 
+
 			if (timeMS > remoteSystem->lastReliableSend && timeMS-remoteSystem->lastReliableSend > 5000 && remoteSystem->connectMode==RemoteSystemStruct::CONNECTED)
 			{
 				// If no reliable packets are waiting for an ack, do a one byte reliable send so that disconnections are noticed
@@ -1827,13 +1721,7 @@ bool RakPeer::RunUpdateCycle( void )
 				SendImmediate((char*)&keepAlive,8,LOW_PRIORITY, RELIABLE, 0, remoteSystem->systemAddress, false, false, timeNS);
 			}
 
-			remoteSystem->reliabilityLayer.Update(
-				connectionSockets[remoteSystem->connectionSocketIndex],
-				systemAddress,
-				remoteSystem->MTUSize,
-				timeNS,
-				maxOutgoingBPS,
-				messageHandlerList); // systemAddress only used for the internet simulator test
+			remoteSystem->reliabilityLayer.Update( connectionSockets[remoteSystem->connectionSocketIndex], systemAddress, remoteSystem->MTUSize, timeNS, maxOutgoingBPS, messageHandlerList ); // systemAddress only used for the internet simulator test
 
 			// Check for failure conditions
 			if ( remoteSystem->reliabilityLayer.IsDeadConnection() ||
@@ -2076,16 +1964,7 @@ bool RakPeer::RunUpdateCycle( void )
 						timeMS = RakNet::GetTime();
 						timeNS = RakNet::GetTimeNS();
 						outBitStream.Write(timeMS);
-						SendImmediate(
-							(char*)outBitStream.GetData(),
-							outBitStream.GetNumberOfBitsUsed(),
-							SYSTEM_PRIORITY,
-							UNRELIABLE,
-							0,
-							systemAddress,
-							false,
-							false,
-							timeNS);
+						SendImmediate( (char*)outBitStream.GetData(), outBitStream.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, UNRELIABLE, 0, systemAddress, false, false, timeNS );
 
 						delete [] data;
 					}
@@ -2105,7 +1984,7 @@ bool RakPeer::RunUpdateCycle( void )
 						inBitStream.IgnoreBits(8);
 						stringCompressor->DecodeString(output, 255, &inBitStream);
 						inBitStream.ReadCompressed(index);
-						remoteSystem->rpcMap.AddIdentifierAtIndex((char*)output,index);
+                        remoteSystem->rpcMap.AddIdentifierAtIndex((char*)output,index);
 						delete [] data;
 					}
 #if !defined(_COMPATIBILITY_1)
@@ -2220,6 +2099,7 @@ bool RakPeer::RunUpdateCycle( void )
 							remoteSystem->myExternalSystemAddress = externalID;
 							remoteSystem->connectMode=RemoteSystemStruct::CONNECTED;
 
+
 							if (alreadyConnected==false)
 							{
 								// Use the stored encryption key
@@ -2244,16 +2124,7 @@ bool RakPeer::RunUpdateCycle( void )
 							// As soon as a 16 byte packet arrives on the remote system, we will turn on AES.  This works because all encrypted packets are multiples of 16 and the
 							// packets I happen to be sending before this are less than 16 bytes.  Otherwise there is no way to know if a packet that arrived is
 							// encrypted or not so the other side won't know to turn on encryption or not.
-							SendImmediate(
-								(char*)outBitStream.GetData(),
-								outBitStream.GetNumberOfBitsUsed(),
-								SYSTEM_PRIORITY,
-								RELIABLE,
-								0,
-								systemAddress,
-								false,
-								false,
-								RakNet::GetTimeNS());
+							SendImmediate( (char*)outBitStream.GetData(), outBitStream.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, RELIABLE, 0, systemAddress, false, false, RakNet::GetTimeNS() );
 
 							if (alreadyConnected==false)
 							{
@@ -2278,7 +2149,7 @@ bool RakPeer::RunUpdateCycle( void )
 							packet->bitSize = bitSize;
 							packet->systemAddress = systemAddress;
 							packet->systemIndex = ( SystemIndex ) remoteSystemIndex;
-							AddPacketToProducer(packet);
+							AddPacketToProducer(packet);					
 						}
 						else
 						{
@@ -2297,6 +2168,7 @@ bool RakPeer::RunUpdateCycle( void )
 	return true;
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class DataStructures::List<PluginInterface *>;
 template class DataStructures::SingleProducerConsumer<RakPeer::BufferedCommandStruct>;
 template class DataStructures::SingleProducerConsumer<RakPeer::RequestedConnectionStruct>;
@@ -2403,17 +2275,22 @@ void RakPeer::SecuredConnectionConfirmation( RakPeer::RemoteSystemStruct * remot
 		//SocketLayer::Instance()->SendTo( connectionSocket, reply, 1 + 20 + sizeof( RSA_BIT_SIZE ), systemAddress.binaryAddress, systemAddress.port );
 		// All secure connection requests are unreliable because the entire process needs to be restarted if any part fails.
 		// Connection requests are resent periodically
-		SendImmediate(
-			(char*)reply,
-			(1 + 20 + sizeof( RSA_BIT_SIZE )) * 8,
-			SYSTEM_PRIORITY,
-			UNRELIABLE,
-			0,
-			remoteSystem->systemAddress,
-			false,
-			false,
-			RakNet::GetTimeNS());
+		SendImmediate((char*)reply, (1 + 20 + sizeof( RSA_BIT_SIZE )) * 8, SYSTEM_PRIORITY, UNRELIABLE, 0, remoteSystem->systemAddress, false, false, RakNet::GetTimeNS());
 //	}
 
 #endif
+}
+
+float RakPeer::GetCompressionRatio() const
+{
+    if (rawBytesSent > 0)
+        return (float)compressedBytesSent / (float)rawBytesSent;
+    return 0.0f;
+}
+
+float RakPeer::GetDecompressionRatio() const
+{
+    if (rawBytesReceived > 0)
+        return (float)compressedBytesReceived / (float)rawBytesReceived;
+    return 0.0f;
 }

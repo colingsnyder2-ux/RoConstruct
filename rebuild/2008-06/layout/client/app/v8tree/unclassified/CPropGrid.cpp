@@ -15,15 +15,20 @@
 // =============================================================================
 
 #include "CPropGrid.h"
-#include "v8tree/PropertyChanged.h"
+#include "v8tree/Instance.h"
 
-void CPropGrid::onEvent(const RBX::Instance*, RBX::PropertyChanged event)
+void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
 {
-    boost::recursive_mutex::scoped_lock lock(mutex);
-    if (!dirty) {
-        std::map<const RBX::Reflection::PropertyDescriptor*, Item*>::const_iterator found =
-            propertyItems.find(&event.getDescriptor());
-        if (found != propertyItems.end()) pendingItems.insert(found->second);
-        requestUpdate();
-    }
+    RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
+    groups.remove(instance.get());
 }
+
+void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
+{
+    groups.add(instance.get());
+    RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::connect(instance, this);
+}
+
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
+template class std::vector<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;

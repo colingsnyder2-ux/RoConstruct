@@ -1,26 +1,13 @@
-// =============================================================================
-// BrowserView.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/win/BrowserView.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "CBrowserView.h"
 #include "CBrowserDoc.h"
 #include "CBrowserViewExternal.h"
 #include <SensAPI.h>
 
+// Original 004060d0 returns the application-owned base URL CString.
 CString applicationBaseUrl();
+// Original 0042f380: loads the browser toolbar icons (ID_BROWSER_* commands) into an image manager.
 void __cdecl loadBrowserIcons(CXTPImageManager* imageManager);
+// Original 0056a160: true when the cracked URL is a roblox.com address.
 bool __cdecl isRobloxUrl(const char* url);
 
 IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)
@@ -245,6 +232,15 @@ int CBrowserView::OnCreateControl(LPCREATECONTROLSTRUCT create)
     return FALSE;
 }
 
+// 0040fff0 (171 bytes). Parked: not exact. The original loads `object` once after __RTDynamicCast
+// (mov ecx,eax; mov eax,[esp+0x1c]; neg/sbb ecx; lea edi,[eax+0x14]; mov word [eax+0x1c],cx), so the
+// IDispatch* for `external` is formed from the pre-store value; this body reloads `object` after the
+// VARIANT_BOOL store (173 bytes). Rejected variants (lf01):
+//  1. VARIANT_BOOL local for the cast + `CBrowserViewExternal* created = object` copy: no reload, but adds
+//     movzx ax and swaps eax/ecx (172 bytes).
+//  2. `CIDEBrowserView* ide = dynamic_cast...` + `created` copy, store `ide ? VARIANT_TRUE : VARIANT_FALSE`:
+//     closest (169 bytes), only the eax/ecx role swap and the missing `mov ecx,eax` differ.
+//  3. `ide` pointer local with the store through `object`: same reload as this body (173 bytes).
 HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 {
     if (!external) {
@@ -301,3 +297,89 @@ void CBrowserView::OnBeforeNavigate2(LPCTSTR url, DWORD flags, LPCTSTR targetFra
             history.erase(history.begin());
     }
 }
+
+// INFERRED: the disassembly pushes four stack arguments (0, value, 0x6e, [0x96c268])
+// and ecx is only used as a scratch register to hold the global before pushing it.
+// So fn_004057f0 is declared as a plain __stdcall with 4 args, matching the
+// byte-exact analog, rather than as the __fastcall thiscall form the brief suggested.
+extern "C" int __stdcall fn_004057f0(int a1, int a2, int a3, int a4);
+
+// INFERRED: unknown global dword at 0x96c268 (type guessed as int).
+extern "C" int g_0096c268;
+
+// INFERRED: return type is int, since eax from the callee is returned unchanged.
+extern "C" int __stdcall fn_00408870(int value)
+{
+    return fn_004057f0(g_0096c268, 0x6E, value, 0);
+}
+
+#include <Controls/XTFunctions.h>
+
+CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* external)
+{
+    CFrameWnd* frame = new CFrameWnd;
+    frame->Create(NULL, NULL, WS_OVERLAPPEDWINDOW, CRect(0, 0, 0, 0), parent, NULL, 0, NULL);
+    frame->ModifyStyleEx(WS_EX_CLIENTEDGE, WS_EX_TOOLWINDOW);
+    CBrowserView* view = dynamic_cast<CBrowserView*>(XTFuncCreateView(frame, const_cast<CRuntimeClass*>(&CBrowserView::classCBrowserView), NULL, NULL, AFX_WS_DEFAULT_VIEW, NULL, AFX_IDW_PANE_FIRST));
+    view->external = external;
+    const char* value = url;
+    view->homeUrl = value;
+    view->Navigate(value);
+    parent->ClientToScreen(&rect);
+    frame->SetWindowPos(NULL, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, SWP_NOZORDER);
+    frame->InitialUpdateFrame(NULL, TRUE);
+    return view;
+}
+
+// Inactive native 2008-06 recovery: CComAggObject<CWorkspace> destructor 00403410 and
+// CComAggObject<CLuaFunction> constructor 00418800. The real ATL template supplies both bodies;
+// RTTI, vftables and the original call/link evidence identify these two specializations.
+#include <afxwin.h>
+#include "CWorkspace.h"
+#include "LuaFunctionCom2008.h"
+
+template class ATL::CComAggObject<CWorkspace>;
+template class ATL::CComAggObject<CLuaFunction>;
+
+#include <afxole.h>
+#include <afxcmn.h>
+#include <afxext.h>
+#include <afxmt.h>
+#include <XTToolkitPro.h>
+#include <sstream>
+#include <boost/iostreams/copy.hpp>
+#include "util/NativeContentProvider.h"
+#include "CRobloxDoc.h"
+#include "v8datamodel/DataModel.h"
+#include "script/ScriptContext.h"
+#include "util/StandardOut.h"
+
+void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
+{
+    CXTPControlComboBox* combo = static_cast<CXTPControlComboBox*>(reinterpret_cast<NMXTPCONTROL*>(header)->pControl);
+    if (combo->GetType() != xtpControlComboBox) return;
+    std::string script(combo->GetEditText());
+    if (combo->FindString(-1, script.c_str()) == -1) {
+        combo->InsertString(0, script.c_str());
+        if (combo->GetCount() > 10) combo->DeleteItem(combo->GetCount() - 1);
+    }
+    combo->SetEnabled(FALSE);
+    RBX::StandardOut::singleton()->print(RBX::MESSAGE_OUTPUT, "> %s", script.c_str());
+    try {
+        if (RBX::ContentProvider::isUrl(script)) {
+            std::auto_ptr<std::istream> stream(RBX::ServiceProvider::create<RBX::ContentProvider>(getDataModel().get())->getContent(RBX::ContentId(script)));
+            std::ostringstream buffer;
+            boost::iostreams::copy(*stream, buffer, 4096);
+            script = buffer.str();
+        }
+        RBX::DataModel::Lock lock(getDataModel());
+        workspace->getDataModel()->create<RBX::ScriptContext>()->executeInNewThread(RBX::Security::CmdLine, script.c_str(), "Cmd");
+    } catch (std::exception&) {}
+    combo->SetEnabled(TRUE);
+    combo->GetEditCtrl()->SetSel(0, -1);
+    combo->GetEditCtrl()->SetFocus();
+    *result = 1;
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::iostreams::detail::basic_buffer<char,std::allocator<char> >;

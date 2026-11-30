@@ -1,19 +1,6 @@
-// =============================================================================
-// Body.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8kernel/Body.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::Body (inactive): rows of the original Body unit (00613e80..00614bc7) against the Body / Cofm /
+// SimBody layouts of native-headers/v8kernel/Body2008.h (SimBody 0xb4: constructor 00658ae0, step 00658fb0, Kernel
+// insertBody 005fb0e0). Verified by tests/record_native_body_primitive2008.py.
 #undef _RELEASEASSERT
 #include <boost/thread/once.hpp>
 #include <limits.h>
@@ -25,6 +12,7 @@ namespace RBX
 
 	static boost::once_flag worldBodyFlag = BOOST_ONCE_INIT;   // 0097bed8 (call_once flag of getWorldBody)
 
+	// 006149c0
 	Body::Body()
 		: leafBodyIndex(-1),
 		  numConnectors(0),
@@ -44,25 +32,30 @@ namespace RBX
 		simBody = new SimBody(this);
 	}
 
+	// 00613ef0
 	Body* Body::calcRoot()
 	{
 		return parent ? parent->calcRoot() : this;
 	}
 
+	// 00613f20
 	int Body::getNextStateIndex()
 	{
 		// INFERRED: initializer 1 from the client image, whose .data word at 0095a898 is 01 00 00 00 (the donor has no
+		// initializer; a zero-initialized static would be .bss and fail the referenced-data check).
 		static int p = 1;                        // 0095a898
 		if (++p == INT_MAX)
 			p = 1;
 		return p;
 	}
 
+	// 00613f40
 	void Body::advanceStateIndex()
 	{
 		stateIndex = getNextStateIndex();
 	}
 
+	// 00613f70
 	void Body::makeCofmDirty()
 	{
 		if (!cofm || !cofm->getIsDirty())
@@ -81,6 +74,7 @@ namespace RBX
 		}
 	}
 
+	// 00613fb0
 	void Body::setPv(const PV& _pv)
 	{
 		if (!parent)
@@ -92,6 +86,7 @@ namespace RBX
 		}
 	}
 
+	// 00614040
 	void Body::setVelocity(const Velocity& worldVelocity)
 	{
 		if (!getParent())
@@ -103,6 +98,7 @@ namespace RBX
 		}
 	}
 
+	// 006140b0
 	void Body::setMass(float _mass)
 	{
 		if (mass != _mass)
@@ -112,6 +108,7 @@ namespace RBX
 		}
 	}
 
+	// 00614110
 	void Body::setMoment(const G3D::Matrix3& _momentInBody)
 	{
 		if (moment != _momentInBody)
@@ -121,6 +118,7 @@ namespace RBX
 		}
 	}
 
+	// 00614200
 	void Body::step(bool throttling)
 	{
 		if (throttling && canThrottle)
@@ -135,6 +133,7 @@ namespace RBX
 		}
 	}
 
+	// 006142d0
 	void Body::setMeInParent(const G3D::CoordinateFrame& _meInParent)
 	{
 		if (link)
@@ -150,6 +149,7 @@ namespace RBX
 		}
 	}
 
+	// 00614380
 	void Body::setMeInParent(Link* _link)
 	{
 		if (link && link != _link)
@@ -163,21 +163,25 @@ namespace RBX
 		}
 	}
 
+	// 00614400
 	void Body::setCoordinateFrame(const G3D::CoordinateFrame& worldCord)
 	{
 		setPv(PV(worldCord, getVelocity()));
 	}
 
+	// 00614480
 	G3D::Vector3 Body::getBranchCofmPos() const
 	{
 		return cofm ? getCoordinateFrame().pointToWorldSpace(cofm->getCofmInBody()) : getCoordinateFrame().translation;
 	}
 
+	// 006144e0
 	G3D::CoordinateFrame Body::getBranchCofmCoordinateFrame() const
 	{
 		return G3D::CoordinateFrame(getPV().position.rotation, getBranchCofmPos());
 	}
 
+	// 00614530
 	void Body::resetRoot(Body* newRoot)
 	{
 		root = newRoot;
@@ -185,16 +189,19 @@ namespace RBX
 			children[i]->resetRoot(newRoot);
 	}
 
+	// 00614560
 	G3D::Matrix3 Body::getIWorldAtPoint(const G3D::Vector3& point) const
 	{
 		return Math::getIWorldAtPoint(getPos(), point, getIWorld(), getMass());
 	}
 
+	// 006145e0
 	G3D::Matrix3 Body::getBranchIWorldAtPoint(const G3D::Vector3& point) const
 	{
 		return Math::getIWorldAtPoint(getBranchCofmPos(), point, getBranchIWorld(), getBranchMass());
 	}
 
+	// 00614670
 	float Body::kineticEnergy() const
 	{
 		// named result (the direct return schedules the matrix-row products differently; see the recorder)
@@ -203,6 +210,7 @@ namespace RBX
 		return calc;
 	}
 
+	// 00614760
 	void Body::onChildRemoved(Body* child)
 	{
 		children.fastRemove(child);
@@ -214,6 +222,7 @@ namespace RBX
 		makeCofmDirty();
 	}
 
+	// 006147f0
 	void Body::onChildAdded(Body* child)
 	{
 		makeCofmDirty();
@@ -222,6 +231,7 @@ namespace RBX
 			cofm = new Cofm(this);
 	}
 
+	// 006148b0
 	void Body::setParent(Body* newParent)
 	{
 		if (parent != newParent)
@@ -251,6 +261,7 @@ namespace RBX
 		}
 	}
 
+	// 00614ac0
 	Body::~Body()
 	{
 		if (parent)
@@ -259,11 +270,13 @@ namespace RBX
 		simBody = NULL;
 	}
 
+	// 00614b40 (boost::call_once target of getWorldBody)
 	void Body::initWorldBody()
 	{
 		worldBody = new Body();
 	}
 
+	// 00614bb0
 	Body* Body::getWorldBody()
 	{
 		boost::call_once(&initWorldBody, worldBodyFlag);
@@ -271,10 +284,20 @@ namespace RBX
 	}
 }
 
+// 2008-06 native RBX::Body::updatePV (inactive) against the Body layout of native-headers/v8kernel/Body2008.h.
+// Flags copied from BodyPrimitive2008Body.cpp (the sibling Body rows).
+// The other Body rows of this assignment already have bodies and are not repeated here:
+//   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
+//   native-headers/v8kernel/Body2008.h (Body::accumulateTorque / Body::getBranchMass).
 #include "../../../../native-classes/PVFrameOps.h"
 
 namespace RBX
 {
+	// 00599360 (?updatePV@Body@RBX@@ABEXXZ). Evidence from the target body: parent +0x14 tested first; the root
+	// (+0x10) is brought up to date (recursive call) before its stateIndex +0x90 is compared with ours; the parent is
+	// updated, the frame in parent is Link::getChildInParent 00613d60 when link +0x34 is set, else meInParent +0x38;
+	// the parent pv +0x94 is re-read through getPV (second parent updatePV call) and transformed into pv +0x94 by the
+	// cdecl helper 005991c0 (PVFrameOps.h, descriptive name); finally stateIndex = root stateIndex (root updated again).
 	void Body::updatePV() const
 	{
 		if (parent)
@@ -292,4 +315,54 @@ namespace RBX
 			}
 		}
 	}
+}
+
+// 2008-06 native Reflection::EnumDesc<Controller::InputType>::EnumDesc() 00615070 and
+// EnumDesc<Controller::ControllerType>::EnumDesc() 00615280 (registry placeholders func_00615070 / func_00615280), inactive.
+// Identity: both follow Controller::controllerTypeToColor 00614f80 in the Controller unit (v8world/Controller.cpp of the
+// 2007 analog, which defines both specializations there) and call the EnumDescriptor(name, type_info) ctor 0056c590 with
+// "InputType" 00843960 / "ControllerType" 008439b4, then addPair 0064d530 with the values and names read from the
+// pushes: InputType 0 "NoInput" .. 4 "Throtle", 6 "UpDown" .. 13 "Sin" (no STRAFE_INPUT entry, as in the 2007 analog);
+// ControllerType 7 "Player", 1 "KeyboardRight" .. 6 "Flee", 0 "None" (00815f14). Flags line copied from the sibling
+// EnumDesc unit PartTypeEnums.cpp. The Controller unit itself has no native home yet.
+#include "util/Controller.h"
+#include "reflection/enumconverter.h"
+
+namespace RBX {
+namespace Reflection {
+
+// 00615070
+template <>
+EnumDesc<Controller::InputType>::EnumDesc() : EnumDescriptor("InputType", typeid(Controller::InputType))
+{
+	addPair(Controller::NO_INPUT, "NoInput");
+	addPair(Controller::LEFT_TRACK_INPUT, "LeftTread");
+	addPair(Controller::RIGHT_TRACK_INPUT, "RightTread");
+	addPair(Controller::RIGHT_LEFT_INPUT, "Steer");
+	addPair(Controller::BACK_FORWARD_INPUT, "Throtle");
+	addPair(Controller::UP_DOWN_INPUT, "UpDown");
+	addPair(Controller::BUTTON_1_INPUT, "Action1");
+	addPair(Controller::BUTTON_2_INPUT, "Action2");
+	addPair(Controller::BUTTON_3_INPUT, "Action3");
+	addPair(Controller::BUTTON_4_INPUT, "Action4");
+	addPair(Controller::BUTTON_3_4_INPUT, "Action5");
+	addPair(Controller::CONSTANT_INPUT, "Constant");
+	addPair(Controller::SIN_INPUT, "Sin");
+}
+
+// 00615280
+template <>
+EnumDesc<Controller::ControllerType>::EnumDesc() : EnumDescriptor("ControllerType", typeid(Controller::ControllerType))
+{
+	addPair(Controller::PLAYER_CONTROLLER, "Player");
+	addPair(Controller::PRIMARY_CONTROLLER, "KeyboardRight");
+	addPair(Controller::SECONDARY_CONTROLLER, "KeyboardLeft");
+	addPair(Controller::PAD_ONE_CONTROLLER, "Joypad1");
+	addPair(Controller::PAD_TWO_CONTROLLER, "Joypad2");
+	addPair(Controller::AI_CHASE_CONTROLLER, "Chase");
+	addPair(Controller::AI_FLEE_CONTROLLER, "Flee");
+	addPair(Controller::NO_CONTROLLER, "None");
+}
+
+}
 }

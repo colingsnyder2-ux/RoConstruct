@@ -1,241 +1,18 @@
-// =============================================================================
-// Streaming.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/network/Streaming.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
-#include "Network/IdSerializer.h"
+// 2008-06 native RBX::Network streaming rows of the Network/Streaming.cpp unit inside the application range
+// 0049c000..004a8000 (inactive). Declarations: native-headers/AppUnit49C_2008/Streaming2008.h. RakNet::BitStream and
+// StringCompressor are the RakNet 3.x library headers (tools/rbxgs/Client/Network/raknet30/Source, read-only).
+// Bodies are in address order of the original. Verified by tests/record_native_app_unit49c_2008.py.
 #include "AppUnit49C_2008/Streaming2008.h"
-#include "reflection/property.h"
 #include <BitStream.h>
-#include <boost/bind.hpp>
-#include <algorithm>
-#include <stdexcept>
-
-namespace RBX
-{
-	namespace Network
-	{
-		void IdSerializer::setRefValue(WaitItem& wi, Instance* instance)                      // 004a6de0
-		{
-			wi.desc->setRefValue(wi.instance.get(), instance);
-		}
-
-		void StringReceiver::receive(RakNet::BitStream& stream, std::string& value)          // 004a6e20
-		{
-			unsigned char id;
-			stream >> id;                                                                     // 004a6380
-
-			if (id == 0)
-			{
-				value.clear();
-			}
-			else if (id >> 7)
-			{
-				stream >> value;                                                              // 004a6610
-				strings[id & 127] = value;
-			}
-			else
-			{
-				value = strings[id];
-			}
-		}
-
-		void StringReceiver::receive(RakNet::BitStream& stream, const Name*& value)          // 004a6f70
-		{
-			std::string s;
-			receive(stream, s);
-
-			value = &Name::declare(s.c_str(), -1);                                            // 00553f90
-		}
-
-		void IdSerializer::deserializeId(RakNet::BitStream& stream, Guid::Data& id)
-		{
-			scopeNames.receive(stream, id.scope);
-			if (id.scope != &Name::getNullName())
-			{
-				id.index = 0;
-				if (!stream.ReadBits((unsigned char*)&id.index, 24))
-					throw std::runtime_error("BitStream >> RBX::Guid::Data failed");
-			}
-			else
-			{
-				id.index = 0;
-			}
-		}
-
-		bool StringSender::trySend(RakNet::BitStream& stream, const std::string& value)      // 004a7ba0
-		{
-			if (value == "")
-			{
-				stream.Write((unsigned char)0);
-				return true;
-			}
-
-			std::map<std::string, unsigned char>::const_iterator iter = dictionary.find(value);
-
-			if (iter == dictionary.end())
-			{
-				return false;
-			}
-			else
-			{
-				stream.Write(iter->second);
-				return true;
-			}
-		}
-
-		void StringSender::send(RakNet::BitStream& stream, const std::string& value)         // 004a7e20
-		{
-			if (value == "")
-			{
-				stream.Write((unsigned char)0);
-				return;
-			}
-
-			std::pair<std::map<std::string, unsigned char>::iterator, bool> pair =
-				dictionary.insert(std::pair<const std::string, unsigned char>(value, (unsigned char)lastIndex)); // 004a7a30
-
-			if (!pair.second)
-			{
-				stream.Write(pair.first->second);
-			}
-			else
-			{
-				dictionary.erase(strings[lastIndex]);
-				strings[lastIndex] = value;
-
-				stream.Write((unsigned char)(lastIndex | 0x80));
-				stream << value;                                                              // 004a6560
-				lastIndex = lastIndex % 127 + 1;
-			}
-		}
-
-		void StringSender::serializeString(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a83e0
-		{
-			const Instance* instance = static_cast<const Instance*>(property.getInstance());
-			const Reflection::PropertyDescriptor& desc = property.getDescriptor();
-
-			std::string value = desc.getStringValue(instance);
-			send(bitStream, value);
-		}
-
-		void IdSerializer::serializeId(RakNet::BitStream& stream, const Instance* instance)
-		{
-			if (instance)
-			{
-				// INFERRED: the 2008 getGuid() registers first (util/GuidItem.h proposal); registerGuid is non-const.
-				const_cast<Instance*>(instance)->registerGuid();
-				Guid::Data id;
-				instance->getGuid().extract(id);
-				scopeNames.send(stream, id.scope->name);
-				stream.WriteBits((unsigned char*)&id.index, 24);
-			}
-			else
-			{
-				scopeNames.send(stream, Name::getNullName().name);
-			}
-		}
-
-		void IdSerializer::serializeRef(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a8b90
-		{
-			const Reflection::RefPropertyDescriptor& prop = static_cast<const Reflection::RefPropertyDescriptor&>(property.getDescriptor());
-			serializeId(bitStream, (Instance*)prop.getRefValue(property.getInstance()));
-		}
-
-#ifdef NATIVE_GUID_REGISTRY_LOOKUP
-		// `static bool sub_0049ba80(const Guid::Data& id, T*& item); // INFERRED: 0049ba80` (placeholder name, the
-
-		bool IdSerializer::deserializeInstanceRef(RakNet::BitStream& stream, Instance*& instance, Guid::Data& id)
-		{
-			deserializeId(stream, id);
-			return GuidItem<Instance>::sub_0049ba80(id, instance);
-		}
-#endif
-
-		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
-		{
-			std::map<Guid::Data, std::vector<WaitItem> >::iterator iter = waitItems.find(id);
-			if (iter != waitItems.end())
-			{
-				std::for_each(iter->second.begin(), iter->second.end(), boost::bind(&IdSerializer::setRefValue, _1, instance));
-				waitItems.erase(iter);
-			}
-		}
-
-#ifdef NATIVE_GUID_REGISTRY_LOOKUP
-		void IdSerializer::deserializeRef(Reflection::Property& property, RakNet::BitStream& stream)
-		{
-			Guid::Data id;
-			deserializeId(stream, id);
-
-			if (Instance* instance = static_cast<Instance*>(property.getInstance()))
-			{
-				const Reflection::RefPropertyDescriptor& desc = static_cast<const Reflection::RefPropertyDescriptor&>(property.getDescriptor());
-				Instance* target;
-				if (GuidItem<Instance>::sub_0049ba80(id, target))
-				{
-					desc.setRefValue(instance, target);
-				}
-				else
-				{
-					WaitItem item = { &desc, shared_from(instance) };
-					waitItems[id].push_back(item);
-				}
-			}
-		}
-#endif
-	}
-}
-
-template class std::vector<RBX::Network::IdSerializer::WaitItem>;
-template class std::map<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> >;
-template class std::map<std::string, unsigned char>;
-// std::map derives from std::_Tree (VS2008 <xtree>); an explicit instantiation of the map does not instantiate the
-// members of its base, so the trees are instantiated as well.
-template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>,
-	std::less<RBX::Guid::Data>, std::allocator<std::pair<const RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> > >, false> >;
-template class std::_Tree<std::_Tmap_traits<std::string, unsigned char, std::less<std::string>,
-	std::allocator<std::pair<const std::string, unsigned char> >, false> >;
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::IdSerializer::WaitItem> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> > >;
-template class std::_Revranit<std::_Vector_const_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::iterator<std::random_access_iterator_tag,RBX::Network::IdSerializer::WaitItem,int,RBX::Network::IdSerializer::WaitItem const *,RBX::Network::IdSerializer::WaitItem const &> >;
-template class std::_Revranit<std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::iterator<std::random_access_iterator_tag,RBX::Network::IdSerializer::WaitItem,int,RBX::Network::IdSerializer::WaitItem *,RBX::Network::IdSerializer::WaitItem &> >;
-template class std::_Tmap_traits<RBX::Guid::Data,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,0>;
-template class std::_Vector_const_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >;
-template class std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Guid::Data,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >;
-template class std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >;
-template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Guid::Data,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,0> >::const_iterator,std::_Tree<std::_Tmap_traits<RBX::Guid::Data,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,0> >::const_iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Guid::Data,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Guid::Data,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> >,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,0> >::iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::const_iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::const_iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::iterator>;
-template class std::reverse_iterator<std::_Vector_const_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
-template class std::reverse_iterator<std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
-
 #include <StringCompressor.h>
 #include <G3D/CoordinateFrame.h>
 #include <G3D/vectorMath.h>
 #include "util/Math.h"
 #include "util/Quaternion.h"
 #include "v8datamodel/BrickColor.h"
+#include "reflection/property.h"
 #include <typeinfo>
+#include <stdexcept>
 
 namespace RBX
 {
@@ -254,6 +31,7 @@ namespace RBX
 			int value = 0;
 			if (!bitStream.ReadBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1))
 				throw std::runtime_error("deserializeEnum failed");
+			// 004a5ae8: the setter is skipped for a null instance
 			if (property.getInstance())
 				prop.setIndexValue(property.getInstance(), value);
 		}
@@ -276,6 +54,8 @@ namespace RBX
 			return a == b || fabs(a - b) <= 0.0005f;
 		}
 
+		// Internal linkage: the original passes v in esi (writeBrickVector 004a6700 pushes only x, y, z), the custom
+		// convention MSVC gives a static function of the unit.
 		static bool isBrickLocation(const G3D::Vector3& v, short& x, unsigned short& y, short& z) // 004a5c00
 		{
 			if (v.x >= 512.0f)
@@ -473,6 +253,8 @@ namespace RBX
 			}
 			else
 			{
+				// G3D::clamp(v, low, high) is v.clamp(low, high): the first argument is the vector clamped (004a6a92 calls
+				// Vector3::clamp 004a6100 on the (-1e6) temporary).
 				value.translation = G3D::clamp(G3D::Vector3(-1e+6f, -1e+6f, -1e+6f), value.translation, G3D::Vector3(1e+6f, 1e+6f, 1e+6f));
 			}
 		}
@@ -555,6 +337,9 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Declared in the read-only native reflection/property.h and defined in no native header (same definition as
+		// native-classes/LuaBridge2008Instance.cpp): checked dynamic_cast of the descriptor to TypedPropertyDescriptor<T>
+		// (type descriptor 0092ff20 in both bodies), std::bad_cast on failure, then the getset slot.
 		template<typename T>
 		T ConstProperty::getValue() const                                                       // 004a7460
 		{
@@ -577,6 +362,8 @@ namespace RBX
 	namespace Network
 	{
 		// INFERRED: an inline by-value BrickColor writer. 004a7570 copies the getValue<BrickColor> 004a7460 result into a
+		// second local before getClosestPaletteIndex 005b5c90 and loads the stream after it, the shape of a by-value
+		// parameter of an inlined helper (the out-of-line reader is operator>> 004a7000).
 		inline RakNet::BitStream& operator<<(RakNet::BitStream& stream, BrickColor value)
 		{
 			int index = value.getClosestPaletteIndex();
@@ -601,13 +388,13 @@ namespace RBX
 	}
 }
 
+// 004a7150: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "v8tree/Instance.h"
+#include "Network/IdSerializer.h"
 #include "util/Name.h"
 
-namespace RBX
-{
-namespace Network
-{
+namespace RBX {
+namespace Network {
 
 void StringReceiver::deserializeString(Reflection::Property& property, RakNet::BitStream& bitStream)
 {
@@ -623,4 +410,70 @@ void StringReceiver::deserializeString(Reflection::Property& property, RakNet::B
 }
 
 }
+}
+
+// Inactive registry interfaces: names provisional; offsets and calls from 004b3760.
+#include "util/GuidRegistry.h"
+#include <boost/thread/once.hpp>
+
+namespace RBX {
+extern GuidRegistry* guidRegistry;
+extern boost::once_flag guidRegistryInitialized;
+extern void initializeGuidRegistry();
+struct GuidRegistryLock {
+    GuidRegistryMutex* mutex; bool locked;
+    GuidRegistryLock(GuidRegistryMutex& value) : mutex(&value), locked(false) { mutex->lock(); locked = true; }
+    ~GuidRegistryLock() { if (locked) mutex->unlock(); }
+};
+template<class T> GuidItem<T>::~GuidItem()
+{
+    if (registeredGuid) {
+        Guid::Data key;
+        guid.extract(key);
+        boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
+        GuidRegistry* value = guidRegistry;
+        GuidRegistryLock lock(value->mutex);
+        value->tree.erase(key);
+    }
+    registeredGuid = false;
+}
+template GuidItem<Instance>::~GuidItem();
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >;
+template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::iterator>;
+
+RBX::GuidRegistry::GuidRegistry() : tree(), mutex() {}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> > >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::_Node *>;
+template class std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >;
+template class std::map<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> > >;
+
+// INFERRED: sub_00449440 (placeholder name for 00449440 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+extern int nativeStartupMode; // defined in NativeAppStartupState.cpp (odrdiff: duplicate definition)
+
+int __fastcall sub_00449440(const char* source)
+{
+    if (!nativeStartupMode)
+        nativeStartupMode = *reinterpret_cast<const int*>(source + 0x130);
+    return nativeStartupMode;
+}
+
+// INFERRED: sub_004a5d40 (placeholder name for 004a5d40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "reflection/object.h"
+#include "reflection/member.h"
+#include "reflection/descriptor.h"
+
+namespace RBX {
+
+std::string __stdcall sub_004a5d40(const Reflection::MemberDescriptor* desc)
+{
+	return desc->owner.name.toString() + ":" + desc->name.toString();
+}
+
 }

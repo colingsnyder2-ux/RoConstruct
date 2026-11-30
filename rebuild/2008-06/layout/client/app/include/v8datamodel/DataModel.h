@@ -57,6 +57,11 @@ public:
         ~Lock();
     };
 
+    // INFERRED: 0057be10 (bound as "HttpPost"(url, data, synchronous) by the initializer 007f3570); signature from the descriptor type
+    std::string httpPost(std::string url, std::string data, bool synchronous);
+    // INFERRED: 0057bc00 (bound as "HttpGet"(url, synchronous) by the initializer 007f3530).
+    std::string httpGet(std::string url, bool synchronous);
+
     boost::shared_ptr<LocalBackpack> localBackpack;
     boost::shared_ptr<Workspace> workspace;
     boost::shared_ptr<RunService> runService;

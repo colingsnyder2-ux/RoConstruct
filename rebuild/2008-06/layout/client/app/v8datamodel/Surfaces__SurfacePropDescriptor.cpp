@@ -218,16 +218,11 @@ namespace RBX
 							getset->setValue(instance, val);
 							return;
 						}
-						if (text.size() == 0)
-						{
-							if (setIndexValue(instance, 0))
-								return;
-						}
 					}
 				}
 				int value;
 				if (element->getValue(value))
-					setValue(instance, (Enum) value);
+					getset->setValue(instance, (Enum) value);
 			}
 		}
 		virtual unsigned getIndexValue(const Reflection::DescribedBase* instance) const
@@ -258,6 +253,31 @@ namespace RBX
 			return false;
 		}
 	};
+
+	// setVariant below calls them out of line. INFERRED which address is which (unit labels).
+	namespace Reflection
+	{
+		template<> SurfaceType Value::get<SurfaceType>() const
+		{
+			if (isType<SurfaceType>())
+				return boost::any_cast<const SurfaceType&>(value);
+			Value copy(*this);
+			return copy.convert<SurfaceType>();
+		}
+		template<> Controller::InputType Value::get<Controller::InputType>() const
+		{
+			if (isType<Controller::InputType>())
+				return boost::any_cast<const Controller::InputType&>(value);
+			Value copy(*this);
+			return copy.convert<Controller::InputType>();
+		}
+	}
+
+	template<NormalId id, typename Enum>
+	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(Reflection::DescribedBase* instance, const Reflection::Value& value) const
+	{
+		getset->setValue(instance, value.get<Enum>());
+	}
 
 	// Dynamic initializers 007f7000..007f7140 (in this order). INFERRED: object names from the donor Surfaces.cpp
 	static SurfaceDescriptor<NORM_Y> desc_LegacyTop("Top");

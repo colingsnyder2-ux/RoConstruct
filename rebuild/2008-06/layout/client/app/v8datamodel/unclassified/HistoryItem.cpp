@@ -15,57 +15,46 @@
 // =============================================================================
 
 #include "v8datamodel/HistoryRecord.h"
-#include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/Instance.h"
-#include <boost/bind.hpp>
 #include <algorithm>
-#include <deque>
+#include <boost/bind.hpp>
 
-static __forceinline RBX::HistoryItem* lookup(RBX::HistoryRecord* record, RBX::Instance* object)
+template<>
+inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator&
+RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
 {
-    RBX::HistoryRecord::iterator it = record->find(object);
-    if (it == record->end()) return NULL;
-    return &it->second;
+    ++iter;
+    return *this;
 }
 
-void RBX::HistoryItem::play()
+void RBX::HistoryItem::reset()
 {
-    switch (kind) {
-    case 1:
-        std::for_each(properties.begin(), properties.end(), boost::bind(&HistoryItem::applyProperty, this, _1));
-        object->setParent(parent.get());
-        break;
-    case 2:
-        std::for_each(properties.begin(), properties.end(), boost::bind(&HistoryItem::applyProperty, this, _1));
-        break;
-    case 3:
-        object->setParent(NULL);
-        break;
-    }
+    parent.reset();
+    properties.clear();
+    kind = kind == 1 ? 0 : 3;
 }
 
-void RBX::HistoryItem::unplay()
+void RBX::HistoryItem::update(const Reflection::PropertyDescriptor* property)
 {
-    std::deque<HistoryItem*> pending;
-    std::list<HistoryRecord*>::iterator it = service->backward;
-    while (it != service->history.begin()) {
-        --it;
-        HistoryItem* item = lookup(*it, object.get());
-        if (item) {
-            if (item->kind == 1) {
-                item->play();
-                break;
-            }
-            pending.push_back(item);
-        }
+    captureProperty(property);
+    if (kind != 1) {
+        kind = 2;
+        return;
     }
-    while (!pending.empty()) {
-        pending.back()->play();
-        pending.pop_back();
-    }
+    if (property == &Instance::propParent) parent = shared_from(object->getParent());
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::HistoryItem *> >;
-template class std::_Deque_const_iterator<RBX::HistoryItem *,std::allocator<RBX::HistoryItem *>,1>;
-template class std::_Deque_iterator<RBX::HistoryItem *,std::allocator<RBX::HistoryItem *>,1>;
-template class std::deque<RBX::HistoryItem *,std::allocator<RBX::HistoryItem *> >;
+void RBX::HistoryItem::captureAll()
+{
+    std::for_each(object->properties_begin(), object->properties_end(), boost::bind(&HistoryItem::capture, this, _1));
+    parent = shared_from(object->getParent());
+    kind = 1;
+}
+
+void RBX::HistoryItem::capture(const Reflection::Property& property)
+{
+    const Reflection::PropertyDescriptor* descriptor = &property.getDescriptor();
+    if (descriptor != &Instance::propParent) captureProperty(descriptor);
+}
+
+template class boost::_mfi::mf1<void,RBX::HistoryItem,RBX::Reflection::Property const &>;

@@ -93,6 +93,10 @@ namespace RBX
 		public:
 			static DWORD markTlsIndex;
 
+			// INFERRED: the 2008 client calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line in some units (ProfiledRakPeer
+#ifdef RBX_PROFILING_MARK_NOINLINE
+			__declspec(noinline)
+#endif
 			Mark(CodeProfiler& sectionSet, bool frameTickSet)
 				: section(sectionSet), frameTick(frameTickSet)
 			{
@@ -104,6 +108,9 @@ namespace RBX
 				}
 			}
 
+#ifdef RBX_PROFILING_MARK_NOINLINE
+			__declspec(noinline)
+#endif
 			~Mark()
 			{
 				if (markTlsIndex)

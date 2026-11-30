@@ -68,4 +68,8 @@ namespace RBX
 
 		template class BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3>;
 	}
+
+	// 007f3570: dynamic initializer of the "HttpPost" descriptor (object 00975158; atexit 007fd4f0). INFERRED: the security value 4
+	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3> f_httpPost(
+		&DataModel::httpPost, "HttpPost", "url", "data", "synchronous", false, (Reflection::FunctionDescriptor::Security)4);
 }

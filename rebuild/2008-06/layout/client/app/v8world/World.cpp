@@ -29,6 +29,7 @@
 #include "v8world/ContactManager2008.h"
 #include "v8world/JointStage2008.h"
 #include "v8world/CleanStage2008.h"
+#include "v8world/IWorldStage.h"
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
 #include "v8world/AssemblyLayout.h"
 #include "v8world/SleepStage2008.h" // SleepStage::getAwakeAssemblies for computeFallen 005e9c40
@@ -211,11 +212,46 @@ namespace RBX
 		p->world = NULL;
 	}
 
+	void World::insertJoint(Joint* j)
+	{
+		Primitive* p0 = j->getPrimitive(0);
+		Primitive* p1 = j->getPrimitive(1);
+
+		if (p0 && p1 && p0 != p1)
+		{
+			if (Joint* existing = Primitive::getJoint(p0, p1))
+				destroyJoint(existing);
+		}
+
+		static_cast<IWorldStage*>(jointStage)->onEdgeAdded(j);
+		numJoints++;
+		// the set insert takes the address of the incoming argument slot (no copy), so the openrbx inline helper is open-coded
+		if (j->isBreakable())
+			breakableJoints.insert(j);
+	}
+
+	// the +0x40 (AssemblyPhysicsOn) or +0x60 (AssemblyPhysicsOff) notifier base. INFERRED name; see World2008.h.
+	void World::notifyAssemblyPhysics(Assembly* a, bool on)
+	{
+		Primitive* root = a->getRootClump()->getRootPrimitive();
+
+		if (on)
+		{
+			AssemblyPhysicsOn e;
+			e.primitive = root;
+			Notifier<World, AssemblyPhysicsOn>::raise(e);
+		}
+		else
+		{
+			AssemblyPhysicsOff e;
+			e.primitive = root;
+			Notifier<World, AssemblyPhysicsOff>::raise(e);
+		}
+	}
 }
 
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
-#include "v8world/IWorldStage.h"
 
 namespace RBX
 {

@@ -50,6 +50,12 @@ void Guid::generateGUID(std::string& result)
 	result.erase(12, 1);
 	result.erase(3, 1);
 }
+const Name& Guid::getLocalScope()
+{
+	static boost::once_flag flag = BOOST_ONCE_INIT;
+	boost::call_once(initLocalScope, flag);
+	return *localScope;
+}
 Guid::Guid()
 {
 	static boost::once_flag flag = BOOST_ONCE_INIT;

@@ -1,0 +1,170 @@
+// =============================================================================
+// Stats__Inferred_005c8fa0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Stats__Inferred_005c8fa0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "Replicator.h"
+#include "util/Log.h"
+#include "util/Name.h"
+
+namespace RBX
+{
+
+template<>
+void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
+{
+	val = sw.smoothElapsedTime();
+	if (sw.smoothElapsedTime() > 0) {
+		std::string t = Log::formatTime(sw.smoothElapsedTime());
+		sValue = G3D::format("%s (%.3gfps)", t.c_str(), 1.0 / sw.smoothElapsedTime());
+	} else {
+		sValue = Log::formatTime(sw.smoothElapsedTime());
+	}
+}
+
+}
+
+#include "script/LuaMemory.h"
+#include <boost/pool/singleton_pool.hpp>
+#include <algorithm>
+
+void LuaAllocator::clearHeapMax()
+{
+	maxHeapSize = 0;
+	maxHeapCount = 0;
+}
+
+void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& maxHeapSize, size_t& maxHeapCount) const
+{
+	heapSize = this->heapSize;
+	heapCount = this->heapCount;
+	maxHeapSize = this->maxHeapSize;
+	maxHeapCount = this->maxHeapCount;
+}
+
+template <int a, int b>
+void* bucketRealloc(void* ptr, size_t osize, size_t nsize)
+{
+	void* result;
+
+	if (nsize > b)
+	{
+		if (osize <= b && osize)
+		{
+			result = malloc(nsize);
+			memcpy(result, ptr, osize);
+
+			if (osize > a)
+				boost::singleton_pool<LuaAllocator, b>::free(ptr);
+			else
+				boost::singleton_pool<LuaAllocator, a>::free(ptr);
+		}
+		else
+		{
+			result = realloc(ptr, nsize);
+		}
+	}
+	else
+	{
+		if (nsize > a)
+		{
+			if (osize > b)
+			{
+				result = boost::singleton_pool<LuaAllocator, b>::malloc();
+				memcpy(result, ptr, nsize);
+				free(ptr);
+			}
+			else
+			{
+				if (osize > a)
+				{
+					result = ptr;
+				}
+				else
+				{
+					result = boost::singleton_pool<LuaAllocator, b>::malloc();
+
+					if (osize > 0)
+					{
+						memcpy(result, ptr, osize);
+						boost::singleton_pool<LuaAllocator, a>::free(ptr);
+					}
+				}
+			}
+		}
+		else
+		{
+			if (nsize > 0)
+			{
+				if (osize > b)
+				{
+					result = boost::singleton_pool<LuaAllocator, a>::malloc();
+					memcpy(result, ptr, nsize);
+					free(ptr);
+				}
+				else if (osize > a)
+				{
+					result = boost::singleton_pool<LuaAllocator, a>::malloc();
+					memcpy(result, ptr, nsize);
+					boost::singleton_pool<LuaAllocator, b>::free(ptr);
+				}
+				else if (osize > 0)
+				{
+					result = ptr;
+				}
+				else
+				{
+					result = boost::singleton_pool<LuaAllocator, a>::malloc();
+				}
+			}
+			else
+			{
+				if (osize > b)
+				{
+					free(ptr);
+				}
+				else if (osize > a)
+				{
+					boost::singleton_pool<LuaAllocator, b>::free(ptr);
+				}
+				else if (osize > 0)
+				{
+					boost::singleton_pool<LuaAllocator, a>::free(ptr);
+				}
+
+				result = 0;
+			}
+		}
+	}
+
+	return result;
+}
+
+void* LuaAllocator::alloc(void* ptr, size_t osize, size_t nsize)
+{
+	void* result = bucketRealloc<16, 32>(ptr, osize, nsize);
+
+	heapSize += (nsize - osize);
+
+	if (osize == 0)
+		heapCount++;
+
+	if (nsize == 0)
+		heapCount--;
+
+	maxHeapSize = std::max<size_t>(maxHeapSize, heapSize);
+	maxHeapCount = std::max<size_t>(maxHeapCount, heapCount);
+
+	return result;
+}

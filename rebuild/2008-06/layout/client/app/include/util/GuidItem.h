@@ -32,6 +32,8 @@ protected:
 	bool registeredGuid;
 	Guid guid;
 	public:
+		// INFERRED: 0049ba80 (cdecl): true with NULL for the null scope Name, else locks the registry mutex (singleton 009705e8 +0x20) and finds the Guid::Data.
+		static bool sub_0049ba80(const RBX::Guid::Data& id, T*& item);
 		void sub_004b3dd0(const RBX::Guid::Data& data);   // INFERRED: 004b3dd0, placeholder name (identity tier), body byte-proved (Inferred_004b3dd0.cpp)
 };
 }

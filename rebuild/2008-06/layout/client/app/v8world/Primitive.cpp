@@ -287,108 +287,94 @@ namespace RBX
 	}
 }
 
-#undef _RELEASEASSERT
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#include "v8kernel/Connector2008.h"
+#include "v8kernel/Kernel2008.h"
 #include "v8kernel/Constants.h"
-#include "v8world/Joints2008.h"   // complete Joint (Edge subclass) for getJoint 005e7ce0
-#include "v8kernel/Body2008.h"   // Body::getParent / sub_005e7370 (Body +0x14 parent) for getBodyDepth 005e7470
+#include <G3D/Vector3int16.h>
+#include <algorithm>
 
 namespace RBX
 {
-	// INFERRED: file-local helper (no code of its own). The 2008 awake test of the assembly reached through the clump
-	static inline bool clumpIsMoving(Clump* clump)
+	bool BallBlockContact::computeIsColliding(float overlapIgnored)
 	{
-		int state = AssemblyLayout::getSleepStatus(reinterpret_cast<AssemblyLayout::ClumpFields*>(clump)->assembly);
-		return state == 3 || state == 1 || state == 2;
+		int onBorder;
+		G3D::Vector3int16 clip;
+		G3D::Vector3 projectionInBlock;
+		return computeIsColliding(onBorder, clip, projectionInBlock, overlapIgnored);
 	}
 
-	void newTouch(Primitive* touch, Primitive* touchOther)
+	void Contact::onPrimitiveContactParametersChanged()
 	{
-		Clump* clumpTouch = touch->getClump();
-		Clump* clumpOTouch = touchOther->getClump();
+		Primitive* prim0 = getPrimitive(0);
+		Primitive* prim1 = getPrimitive(1);
 
-		if (touch->getOwner()->reportTouches() && (clumpIsMoving(clumpTouch) || clumpIsMoving(clumpOTouch)))
+		kFriction = std::min(prim0->getFriction(), prim1->getFriction());
+		float elasticity = std::min(prim0->getElasticity(), prim1->getElasticity());
+
+		jointK = std::min(prim0->getJointK(), prim1->getJointK());
+		elasticJointK = Constants::getElasticMultiplier(elasticity) * jointK;
+	}
+
+	int Contact::contactPairMatches;           // 0097b880 (++ by BlockBlockContact 00607d3b)
+	int Contact::contactPairMisses;            // 0097b884 (++ by 00607d07)
+	int Contact::contactFeatureMatches;        // 0097b888 (++ by 00607588)
+	int Contact::contactFeatureMisses;         // 0097b88c (++ by 00607548)
+
+	float Contact::contactPairHitRatio()
+	{
+		int sum = contactPairMatches + contactPairMisses;
+		if (sum == 0)
+			return -1.0f;
+		else
+			return (float)contactPairMatches / sum;
+	}
+
+	float Contact::contactFeatureHitRatio()
+	{
+		int sum = contactFeatureMatches + contactFeatureMisses;
+		if (sum == 0)
+			return -1.0f;
+		else
+			return (float)contactFeatureMatches / sum;
+	}
+
+	ContactConnector* Contact::createConnector(Body* b0, Body* b1)
+	{
+		ContactConnector* answer = new ContactConnector(jointK, elasticJointK, kFriction);
+		answer->setBody(0, b0);
+		answer->setBody(1, b1);
+		getKernel()->insertConnector(answer);
+		return answer;
+	}
+
+	bool Contact::step(int uiStepId)
+	{
+		bool result = stepContact();
+		if (result)
 		{
-			touch->getWorld()->onPrimitiveTouched(touch, touchOther);
+			if (lastContactStep == -1)
+				Primitive::onNewTouch(getPrimitive(0), getPrimitive(1));
+			lastContactStep = uiStepId;
 		}
-	}
-
-	void Primitive::setUnknown0x14(int value)
-	{
-		if (value != unknown0x14 && world == NULL)
-			unknown0x14 = value;
-	}
-
-	// 005e7470 (registry placeholder func_005e7470; declared INFERRED in Primitive2008.h, callers TreeStage 00669b83 /
-	int Primitive::getBodyDepth() const
-	{
-		const Body* parent = body->getParent();
-		return parent ? parent->sub_005e7370() + 1 : 1;
-	}
-
-	void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
-	{
-		newTouch(p0, p1);
-		newTouch(p1, p0);
-	}
-
-	float Primitive::computeJointK() const
-	{
-		Geometry::GeometryType type = geometry->getGeometryType();
-		return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
-	}
-
-	void Primitive::setSurfaceType(NormalId id, SurfaceType newSurfaceType)
-	{
-		if (surfaceType[id] != newSurfaceType)
-			surfaceType[id] = newSurfaceType;
-	}
-
-	EdgeList::~EdgeList()
-	{
-	}
-
-	Contact* Primitive::getFirstContact()
-	{
-		return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
-	}
-
-#ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
-	RigidJoint* Primitive::getFirstRigid()
-	{
-		return getFirstRigidAt(joints.edges.size() > 0 ? joints.edges[0] : NULL);
-	}
-#endif
-
-	// 005e7ce0 (74 B, cdecl; registry placeholder func_005e7ce0; declared INFERRED in Primitive2008.h): the joint twin
-	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
-	{
-		Primitive* least = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
-		Primitive* other = least == p0 ? p1 : p0;
-		for (int i = 0; i < least->joints.edges.size(); ++i)
+		else if (lastContactStep < uiStepId)
 		{
-			if (least->joints.otherPrimitives[i] == other)
-				return static_cast<Joint*>(least->joints.edges[i]);
+			lastContactStep = -1;
 		}
-		return NULL;
+		return result;
 	}
 
-	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
+	bool Contact::computeIsAdjacent(float spaceAllowed)
 	{
-		Primitive* least = p0->contacts.edges.size() < p1->contacts.edges.size() ? p0 : p1;
-		Primitive* other = least == p0 ? p1 : p0;
-		for (int i = 0; i < least->contacts.edges.size(); ++i)
-		{
-			if (least->contacts.otherPrimitives[i] == other)
-				return static_cast<Contact*>(least->contacts.edges[i]);
-		}
-		return NULL;
-	}
-
-	float Primitive::getRadius() const
-	{
-		return geometry->getRadius();
+		if (computeIsColliding(spaceAllowed))
+			return false;
+		else
+			return computeIsColliding(-spaceAllowed);
 	}
 }
+
+void RBX::Primitive::setCanSleep(bool v) { if (v != canSleep) canSleep = v; }
+void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value) { if (surfaceType[index] != value) surfaceType[index] = value; }
 
 #define NATIVE_CLUMP_DECL
 

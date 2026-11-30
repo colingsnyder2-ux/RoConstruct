@@ -21,7 +21,8 @@
 
 void CRobloxView::showToolbox(bool show, bool notify)
 {
-    if (show == (slot_1d8 != 0)) return;
+    bool shown = slot_1d8 != 0;   // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
+    if (show == shown) return;
     if (show) {
         slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
         slot_1d8->external = RobloxDocument()->workspace;

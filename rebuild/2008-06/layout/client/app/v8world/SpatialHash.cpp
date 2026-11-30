@@ -309,6 +309,73 @@ namespace RBX
 		maxBucket = std::max(maxBucket, numNodes);
 	}
 
+	// 00659f90 (INFERRED name, `ret 0xc`; callers addNode 0065a220): a level-0 node comes from the free list +0x6c or a
+	SpatialNode* SpatialHash::newNode(int level, int hash, const Vector3int32& grid)
+	{
+		if (level == 0)
+		{
+			if (freeNodes)
+			{
+				SpatialNode* node = freeNodes;
+				freeNodes = node->nextHashLink;
+				node->hashId = hash;
+				node->gridId = grid;
+				return node;
+			}
+			return new SpatialNode();
+		}
+
+		SpatialLevelNode* node;
+		if (freeNodes2)
+		{
+			node = static_cast<SpatialLevelNode*>(freeNodes2);
+			freeNodes2 = node->nextHashLink;
+			node->level = (unsigned short)level;
+		}
+		else
+		{
+			node = new SpatialLevelNode((unsigned short)level);
+		}
+
+		node->hashId = hash;
+		node->gridId = grid;
+		node->treeNode = findTreeNode(level, hash, grid);
+		if (!node->treeNode)
+			node->treeNode = newTreeNode(level, hash, grid);
+		node->treeNode->refCount++;
+		return node;
+	}
+
+	// 00659a10 (INFERRED name, `ret 8`; callers addNode 0065a220 and itself): for every child cell present in the tree node
+	void SpatialHash::addTreePairs(SpatialTreeNode* tree, Primitive* p)
+	{
+		Vector3int32 base(tree->gridId.x * 2, tree->gridId.y * 2, tree->gridId.z * 2);
+		for (int child = 0; child < 8; child++)
+		{
+			if (tree->childMask & (unsigned char)(1 << child))
+			{
+				Vector3int32 grid;
+				grid.x = base.x + (child & 1);
+				grid.y = base.y + ((child >> 1) & 1);
+				grid.z = base.z + ((child >> 2) & 1);
+				for (SpatialNode* node = levels[tree->level - 1][tree->children[child]].nodes; node; node = node->nextHashLink)
+				{
+					Primitive* other = node->primitive;
+					if (other != p && node->gridId == grid)
+					{
+						if (!Primitive::getContact(p, other))
+							contactManager->onNewPair(p, other);
+					}
+				}
+				if (tree->level > 1)
+				{
+					SpatialTreeNode* childTree = findTreeNode(tree->level - 1, tree->children[child], grid);
+					addTreePairs(childTree, p);
+				}
+			}
+		}
+	}
+
 	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(
 		int fromLevel,
 		int toLevel,
