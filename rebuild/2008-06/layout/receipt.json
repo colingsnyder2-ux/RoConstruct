@@ -2322,7 +2322,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/vector3__ActiveDocument.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__ActiveDocument.cpp": {
    "source": "rebuild/2008-06/native-classes/ActiveDocument.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2352,7 +2352,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/rbxogre/rbxscenemanager__AdornRbxGfxBounds_0066fe30.cpp": {
+  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__AdornRbxGfxBounds_0066fe30.cpp": {
    "source": "rebuild/2008-06/native-classes/AdornRbxGfxBounds_0066fe30.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2567,7 +2567,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/roblox__AppLeaves2008PlayDocument.cpp": {
+  "rebuild/2008-06/layout/client/win/Roblox__AppLeaves2008PlayDocument.cpp": {
    "source": "rebuild/2008-06/native-classes/AppLeaves2008PlayDocument.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2577,7 +2577,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__AppLeaves2008RobloxModule.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__AppLeaves2008RobloxModule.cpp": {
    "source": "rebuild/2008-06/native-classes/AppLeaves2008RobloxModule.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2592,12 +2592,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/log__AppOpenFiles.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Log__AppOpenFiles.cpp": {
    "source": "rebuild/2008-06/native-classes/AppOpenFiles.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__AppUnit400_2008Creators.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__AppUnit400_2008Creators.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit400_2008Creators.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2607,7 +2607,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__AppUnit404Templates.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__AppUnit404Templates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit404Templates.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2622,7 +2622,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__AppUnit410BrowserExternal.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__AppUnit410BrowserExternal.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit410BrowserExternal.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2637,12 +2637,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__AppUnit414ContentAtl.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__AppUnit414ContentAtl.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit414ContentAtl.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__AppUnit418_2008Content.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__AppUnit418_2008Content.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2652,12 +2652,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__AppUnit424_2008ScriptContextTemplates.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__AppUnit424_2008ScriptContextTemplates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit424_2008ScriptContextTemplates.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__AppUnit428BinderTemplates.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__AppUnit428BinderTemplates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit428BinderTemplates.cpp",
    "status": "dropped",
    "path": "inferred"
@@ -2672,12 +2672,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__AppUnit438PropGrid.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__AppUnit438PropGrid.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8xml/serializerv2__AppUnit440Metadata.cpp": {
+  "rebuild/2008-06/layout/client/app/v8xml/SerializerV2__AppUnit440Metadata.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit440Metadata.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2692,12 +2692,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxreportview__AppUnit454_2008ReportStats.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxReportView__AppUnit454_2008ReportStats.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit454_2008ReportStats.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/forcefield__AppUnit454_2008WndServices.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ForceField__AppUnit454_2008WndServices.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit454_2008WndServices.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2717,17 +2717,17 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/glcaps__AppUnit46CStringIterators.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/GLCaps__AppUnit46CStringIterators.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit46CStringIterators.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__AppUnit480_2008Player.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__AppUnit480_2008Player.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit480_2008Player.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/player__AppUnit480_2008PlayerTemplates.cpp": {
+  "rebuild/2008-06/layout/client/network/Player__AppUnit480_2008PlayerTemplates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit480_2008PlayerTemplates.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2742,7 +2742,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/timerservice__AppUnit48C_2008CreatorsHumanoid.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/TimerService__AppUnit48C_2008CreatorsHumanoid.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit48C_2008CreatorsHumanoid.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2822,7 +2822,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__AppUnit4B4Templates.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__AppUnit4B4Templates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit4B4Templates.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2857,7 +2857,7 @@
    "status": "clean-identical",
    "path": "original"
   },
-  "rebuild/2008-06/layout/client/rendering/renderlib/depthblur__AppUnit504EffectSettings.cpp": {
+  "rebuild/2008-06/layout/client/rendering/renderlib/DepthBlur__AppUnit504EffectSettings.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit504EffectSettings.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2872,17 +2872,17 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/runstateowner__AppUnit54C_2008RunService.cpp": {
+  "rebuild/2008-06/layout/client/app/util/RunStateOwner__AppUnit54C_2008RunService.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit54C_2008RunService.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/renderlib/mesh__AppUnit550AggregateChunk.cpp": {
+  "rebuild/2008-06/layout/client/rendering/renderlib/Mesh__AppUnit550AggregateChunk.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit550AggregateChunk.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/runstateowner__AppUnit554RunServiceTemplates.cpp": {
+  "rebuild/2008-06/layout/client/app/util/RunStateOwner__AppUnit554RunServiceTemplates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit554RunServiceTemplates.cpp",
    "status": "dropped",
    "path": "inferred"
@@ -2892,7 +2892,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__AppUnit55CContentTemplates.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__AppUnit55CContentTemplates.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit55CContentTemplates.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2902,7 +2902,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__AppUnit564_2008GenericConvert.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__AppUnit564_2008GenericConvert.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit564_2008GenericConvert.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -2962,7 +2962,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/modelinstance__AppUnit57C_2008ModelInstance.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance__AppUnit57C_2008ModelInstance.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit57C_2008ModelInstance.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -3022,7 +3022,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__AppUnit5ACScriptContext.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__AppUnit5ACScriptContext.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit5ACScriptContext.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -3142,7 +3142,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__AppUnit5F8WinHttp.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__AppUnit5F8WinHttp.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit5F8WinHttp.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -3257,7 +3257,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/script__ApplicationBaseUrl.cpp": {
+  "rebuild/2008-06/layout/client/app/script/Script__ApplicationBaseUrl.cpp": {
    "source": "rebuild/2008-06/native-classes/ApplicationBaseUrl.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -3267,7 +3267,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/roblox__ApplicationWindowClass.cpp": {
+  "rebuild/2008-06/layout/client/win/Roblox__ApplicationWindowClass.cpp": {
    "source": "rebuild/2008-06/native-classes/ApplicationWindowClass.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -3302,7 +3302,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__AuthoringSettings.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__AuthoringSettings.cpp": {
    "source": "rebuild/2008-06/native-classes/AuthoringSettings.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -3427,7 +3427,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__AutoRecover_00408870.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__AutoRecover_00408870.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00408870.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -4222,7 +4222,7 @@
    "status": "verbatim-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/texture__AutoRecover_00473350.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Texture__AutoRecover_00473350.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00473350.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -4457,7 +4457,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/player__AutoRecover_00492320.cpp": {
+  "rebuild/2008-06/layout/client/network/Player__AutoRecover_00492320.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00492320.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -4587,7 +4587,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/roblox__AutoRecover_0049ecf0.cpp": {
+  "rebuild/2008-06/layout/client/win/Roblox__AutoRecover_0049ecf0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_0049ecf0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -4817,7 +4817,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/vector3__AutoRecover_004d71a0.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__AutoRecover_004d71a0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_004d71a0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -5182,7 +5182,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/vector3__AutoRecover_004e6bc0.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__AutoRecover_004e6bc0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_004e6bc0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -6862,7 +6862,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/runstateowner__AutoRecover_00557150.cpp": {
+  "rebuild/2008-06/layout/client/app/util/RunStateOwner__AutoRecover_00557150.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00557150.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -7207,7 +7207,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/gui/gui__AutoRecover_00574fe0.cpp": {
+  "rebuild/2008-06/layout/client/app/gui/GUI__AutoRecover_00574fe0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00574fe0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -7532,7 +7532,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__AutoRecover_005a19e0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__AutoRecover_005a19e0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005a19e0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -7762,7 +7762,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/sound__AutoRecover_005b87a0.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Sound__AutoRecover_005b87a0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -7832,7 +7832,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/stats__AutoRecover_005c9f70.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Stats__AutoRecover_005c9f70.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005c9f70.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -7927,7 +7927,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/backpack__AutoRecover_005d1bb0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Backpack__AutoRecover_005d1bb0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005d1bb0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8012,7 +8012,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/humanoid/humanoid__AutoRecover_005d9db0.cpp": {
+  "rebuild/2008-06/layout/client/app/humanoid/Humanoid__AutoRecover_005d9db0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005d9db0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8202,12 +8202,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__AutoRecover_005ee210.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__AutoRecover_005ee210.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005ee210.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__AutoRecover_005ee310.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__AutoRecover_005ee310.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005ee310.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8217,12 +8217,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__AutoRecover_005ee860.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__AutoRecover_005ee860.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__AutoRecover_005ee970.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__AutoRecover_005ee970.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8237,7 +8237,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__AutoRecover_005ef180.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__AutoRecover_005ef180.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8257,12 +8257,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surface__AutoRecover_005f1dd0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surface__AutoRecover_005f1dd0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005f1dd0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surface__AutoRecover_005f1df0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surface__AutoRecover_005f1df0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005f1df0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8647,7 +8647,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/seat__AutoRecover_0063c650.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Seat__AutoRecover_0063c650.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_0063c650.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8662,7 +8662,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/seat__AutoRecover_0063d1b0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Seat__AutoRecover_0063d1b0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_0063d1b0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -8947,7 +8947,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/rbxogre/rbxentity__AutoRecover_0067c510.cpp": {
+  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxEntity__AutoRecover_0067c510.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_0067c510.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -9672,7 +9672,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/marshalwindow__AutoRecover_007a5d12.cpp": {
+  "rebuild/2008-06/layout/client/win/MarshalWindow__AutoRecover_007a5d12.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_007a5d12.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -9922,7 +9922,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxreportview__AutoRecover_007f2bd0.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxReportView__AutoRecover_007f2bd0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_007f2bd0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10627,12 +10627,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/flag__BoostFunctionBindCtors2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Flag__BoostFunctionBindCtors2008.cpp": {
    "source": "rebuild/2008-06/native-classes/BoostFunctionBindCtors2008.cpp",
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/brickcolor__BoostFunctionBindTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/BrickColor__BoostFunctionBindTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/BoostFunctionBindTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10662,7 +10662,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__BoostThreadStartup2008.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__BoostThreadStartup2008.cpp": {
    "source": "rebuild/2008-06/native-classes/BoostThreadStartup2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10702,7 +10702,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rbxview/brickmesh__Boostinstances.cpp": {
+  "rebuild/2008-06/layout/client/rbxview/BrickMesh__Boostinstances.cpp": {
    "source": "rebuild/2008-06/native-classes/Boostinstances.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10717,7 +10717,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/runstateowner__Boostonce.cpp": {
+  "rebuild/2008-06/layout/client/app/util/RunStateOwner__Boostonce.cpp": {
    "source": "rebuild/2008-06/native-classes/Boostonce.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10732,17 +10732,17 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__Boostrecursive_mutex.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__Boostrecursive_mutex.cpp": {
    "source": "rebuild/2008-06/native-classes/Boostrecursive_mutex.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__Boostsignal_base.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__Boostsignal_base.cpp": {
    "source": "rebuild/2008-06/native-classes/Boostsignal_base.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/threadref__Boostslot.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ThreadRef__Boostslot.cpp": {
    "source": "rebuild/2008-06/native-classes/Boostslot.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10752,7 +10752,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/profiling__Boosttss.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Profiling__Boosttss.cpp": {
    "source": "rebuild/2008-06/native-classes/Boosttss.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10777,7 +10777,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__BoundFuncDescClientRecovery_004a06b0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__BoundFuncDescClientRecovery_004a06b0.cpp": {
    "source": "rebuild/2008-06/native-classes/BoundFuncDescClientRecovery_004a06b0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10792,7 +10792,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__BoundFuncDescRecovery_00559cb0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__BoundFuncDescRecovery_00559cb0.cpp": {
    "source": "rebuild/2008-06/native-classes/BoundFuncDescRecovery_00559cb0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10832,12 +10832,12 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__BrowserPopup.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__BrowserPopup.cpp": {
    "source": "rebuild/2008-06/native-classes/BrowserPopup.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__BrowserViewExternalFactory.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__BrowserViewExternalFactory.cpp": {
    "source": "rebuild/2008-06/native-classes/BrowserViewExternalFactory.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10857,7 +10857,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__BrowserViewExternalRegistration.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__BrowserViewExternalRegistration.cpp": {
    "source": "rebuild/2008-06/native-classes/BrowserViewExternalRegistration.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10897,7 +10897,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/nulldoc__CBrowserDoc.cpp": {
+  "rebuild/2008-06/layout/client/win/NullDoc__CBrowserDoc.cpp": {
    "source": "rebuild/2008-06/native-classes/CBrowserDoc.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10927,7 +10927,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/objectbrowser__CClassTreeView.cpp": {
+  "rebuild/2008-06/layout/client/win/ObjectBrowser__CClassTreeView.cpp": {
    "source": "rebuild/2008-06/native-classes/CClassTreeView.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10952,7 +10952,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__CContentRegistration.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__CContentRegistration.cpp": {
    "source": "rebuild/2008-06/native-classes/CContentRegistration.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10962,12 +10962,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/accoutrement__CDataModelPropGrid.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement__CDataModelPropGrid.cpp": {
    "source": "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__CDataModelPropGridUpdate.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__CDataModelPropGridUpdate.cpp": {
    "source": "rebuild/2008-06/native-classes/CDataModelPropGridUpdate.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -10982,12 +10982,12 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/roblox__CIDEDocManager.cpp": {
+  "rebuild/2008-06/layout/client/win/Roblox__CIDEDocManager.cpp": {
    "source": "rebuild/2008-06/native-classes/CIDEDocManager.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/insertobjectdialog__CInsertObjectDialog.cpp": {
+  "rebuild/2008-06/layout/client/win/InsertObjectDialog__CInsertObjectDialog.cpp": {
    "source": "rebuild/2008-06/native-classes/CInsertObjectDialog.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11022,7 +11022,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__CMainFrameConstructor.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__CMainFrameConstructor.cpp": {
    "source": "rebuild/2008-06/native-classes/CMainFrameConstructor.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11032,12 +11032,12 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__CMainFrameDestructor.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__CMainFrameDestructor.cpp": {
    "source": "rebuild/2008-06/native-classes/CMainFrameDestructor.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__CMainFrameDisplay.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__CMainFrameDisplay.cpp": {
    "source": "rebuild/2008-06/native-classes/CMainFrameDisplay.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11072,7 +11072,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__CMainFrameToolbars.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__CMainFrameToolbars.cpp": {
    "source": "rebuild/2008-06/native-classes/CMainFrameToolbars.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11157,7 +11157,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/objectbrowser__CPropGridRebuild.cpp": {
+  "rebuild/2008-06/layout/client/win/ObjectBrowser__CPropGridRebuild.cpp": {
    "source": "rebuild/2008-06/native-classes/CPropGridRebuild.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11197,12 +11197,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__CRenderSettings.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__CRenderSettings.cpp": {
    "source": "rebuild/2008-06/native-classes/CRenderSettings.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__CRenderSettingsBase.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__CRenderSettingsBase.cpp": {
    "source": "rebuild/2008-06/native-classes/CRenderSettingsBase.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11257,7 +11257,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxdoc__CRobloxDoc.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxDoc__CRobloxDoc.cpp": {
    "source": "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11277,12 +11277,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxreportview__CRobloxReportViewDataModel.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxReportView__CRobloxReportViewDataModel.cpp": {
    "source": "rebuild/2008-06/native-classes/CRobloxReportViewDataModel.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxreportview__CRobloxReportViewStatsItemRecord.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxReportView__CRobloxReportViewStatsItemRecord.cpp": {
    "source": "rebuild/2008-06/native-classes/CRobloxReportViewStatsItemRecord.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11362,7 +11362,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/scriptdoc__CScriptDoc.cpp": {
+  "rebuild/2008-06/layout/client/win/ScriptDoc__CScriptDoc.cpp": {
    "source": "rebuild/2008-06/native-classes/CScriptDoc.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11392,7 +11392,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/accoutrement__CSelectionPropGrid.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement__CSelectionPropGrid.cpp": {
    "source": "rebuild/2008-06/native-classes/CSelectionPropGrid.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11402,7 +11402,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__CSelectionPropGridSelection.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__CSelectionPropGridSelection.cpp": {
    "source": "rebuild/2008-06/native-classes/CSelectionPropGridSelection.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11417,7 +11417,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/aboutrobloxdialog__CSettingsPropGridProperties.cpp": {
+  "rebuild/2008-06/layout/client/win/AboutRobloxDialog__CSettingsPropGridProperties.cpp": {
    "source": "rebuild/2008-06/native-classes/CSettingsPropGridProperties.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11427,7 +11427,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__CValueItemRecovery_004566f0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__CValueItemRecovery_004566f0.cpp": {
    "source": "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11442,7 +11442,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/workspace__CWebToolboxPage.cpp": {
+  "rebuild/2008-06/layout/client/win/Workspace__CWebToolboxPage.cpp": {
    "source": "rebuild/2008-06/native-classes/CWebToolboxPage.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11457,17 +11457,17 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__CWorkspaceExecScriptHelper.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__CWorkspaceExecScriptHelper.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__CWorkspaceInsert.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__CWorkspaceInsert.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxdoc__CWorkspaceLoad.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxDoc__CWorkspaceLoad.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceLoad.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11477,7 +11477,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/app__CWorkspaceRegistration.cpp": {
+  "rebuild/2008-06/layout/client/win/App__CWorkspaceRegistration.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceRegistration.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11487,17 +11487,17 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__CWorkspaceSelection.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__CWorkspaceSelection.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/iobjectsafetyrobloximpl__CWorkspaceSiteCheck.cpp": {
+  "rebuild/2008-06/layout/client/win/IObjectSafetyRobloxImpl__CWorkspaceSiteCheck.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceSiteCheck.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/iobjectsafetyrobloximpl__CWorkspaceSiteUrl.cpp": {
+  "rebuild/2008-06/layout/client/win/IObjectSafetyRobloxImpl__CWorkspaceSiteUrl.cpp": {
    "source": "rebuild/2008-06/native-classes/CWorkspaceSiteUrl.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11537,7 +11537,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8xml/xmlserializer__CameraHistory.cpp": {
+  "rebuild/2008-06/layout/client/app/v8xml/XmlSerializer__CameraHistory.cpp": {
    "source": "rebuild/2008-06/native-classes/CameraHistory.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11557,7 +11557,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistory__ChangeHistoryCommit.cpp": {
    "source": "rebuild/2008-06/native-classes/ChangeHistoryCommit.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11577,7 +11577,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/changehistory__ChangeHistoryLifetime.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistory__ChangeHistoryLifetime.cpp": {
    "source": "rebuild/2008-06/native-classes/ChangeHistoryLifetime.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11617,7 +11617,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/chatprompt__ChatEnterProcess.cpp": {
+  "rebuild/2008-06/layout/client/win/ChatPrompt__ChatEnterProcess.cpp": {
    "source": "rebuild/2008-06/native-classes/ChatEnterProcess.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11732,7 +11732,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__ClientRecovery_004a0a70.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__ClientRecovery_004a0a70.cpp": {
    "source": "rebuild/2008-06/native-classes/ClientRecovery_004a0a70.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11742,7 +11742,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__CloneProp_0041e220.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__CloneProp_0041e220.cpp": {
    "source": "rebuild/2008-06/native-classes/CloneProp_0041e220.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11772,7 +11772,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__CloneProp_00565430.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__CloneProp_00565430.cpp": {
    "source": "rebuild/2008-06/native-classes/CloneProp_00565430.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11842,7 +11842,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/lighting__CloneProp_005e0150.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Lighting__CloneProp_005e0150.cpp": {
    "source": "rebuild/2008-06/native-classes/CloneProp_005e0150.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -11882,7 +11882,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__CloneProp_00633560.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__CloneProp_00633560.cpp": {
    "source": "rebuild/2008-06/native-classes/CloneProp_00633560.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12012,7 +12012,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/assembly2__Clump.cpp": {
+  "rebuild/2008-06/layout/client/app/v8world/Assembly2__Clump.cpp": {
    "source": "rebuild/2008-06/native-classes/Clump.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12187,12 +12187,12 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__ContentProviderWorkerBinding.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__ContentProviderWorkerBinding.cpp": {
    "source": "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__ContentRead.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__ContentRead.cpp": {
    "source": "rebuild/2008-06/native-classes/ContentRead.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12202,7 +12202,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__ControllerApply.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__ControllerApply.cpp": {
    "source": "rebuild/2008-06/native-classes/ControllerApply.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12222,7 +12222,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__ControllerInputTypeValueGenericConvert.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__ControllerInputTypeValueGenericConvert.cpp": {
    "source": "rebuild/2008-06/native-classes/ControllerInputTypeValueGenericConvert.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12272,7 +12272,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/guibuilder__CreatableGuiTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/GuiBuilder__CreatableGuiTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/CreatableGuiTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12312,7 +12312,7 @@
    "status": "clean-identical",
    "path": "original"
   },
-  "rebuild/2008-06/layout/client/app/util/name__DataModelClassName.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__DataModelClassName.cpp": {
    "source": "rebuild/2008-06/native-classes/DataModelClassName.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12442,7 +12442,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/decal__DecalBases.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Decal__DecalBases.cpp": {
    "source": "rebuild/2008-06/native-classes/DecalBases.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12477,7 +12477,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__DocumentExecute.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__DocumentExecute.cpp": {
    "source": "rebuild/2008-06/native-classes/DocumentExecute.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12487,12 +12487,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/crashreporter__DocumentInsertModel.cpp": {
+  "rebuild/2008-06/layout/client/network/CrashReporter__DocumentInsertModel.cpp": {
    "source": "rebuild/2008-06/native-classes/DocumentInsertModel.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/robloxdoc__DocumentLDraw.cpp": {
+  "rebuild/2008-06/layout/client/win/RobloxDoc__DocumentLDraw.cpp": {
    "source": "rebuild/2008-06/native-classes/DocumentLDraw.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12502,7 +12502,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__DocumentLoadFile.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__DocumentLoadFile.cpp": {
    "source": "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12512,7 +12512,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__DocumentUrl.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__DocumentUrl.cpp": {
    "source": "rebuild/2008-06/native-classes/DocumentUrl.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12547,7 +12547,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__DonorCtx_00553970.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__DonorCtx_00553970.cpp": {
    "source": "rebuild/2008-06/native-classes/DonorCtx_00553970.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12572,7 +12572,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/modelinstance__DragPrimitiveBounds.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance__DragPrimitiveBounds.cpp": {
    "source": "rebuild/2008-06/native-classes/DragPrimitiveBounds.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12687,7 +12687,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/roblox__ErrorUploaderConstructor.cpp": {
+  "rebuild/2008-06/layout/client/win/Roblox__ErrorUploaderConstructor.cpp": {
    "source": "rebuild/2008-06/native-classes/ErrorUploaderConstructor.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12982,7 +12982,7 @@
    "status": "clean-identical",
    "path": "original"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/toolspart__FillToolColor.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ToolsPart__FillToolColor.cpp": {
    "source": "rebuild/2008-06/native-classes/FillToolColor.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -12992,7 +12992,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__FilteredSelectionFactory.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__FilteredSelectionFactory.cpp": {
    "source": "rebuild/2008-06/native-classes/FilteredSelectionFactory.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -13002,7 +13002,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__FilteredSelectionMethods.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__FilteredSelectionMethods.cpp": {
    "source": "rebuild/2008-06/native-classes/FilteredSelectionMethods.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -13112,7 +13112,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/visit__FunctorInst_00427720.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Visit__FunctorInst_00427720.cpp": {
    "source": "rebuild/2008-06/native-classes/FunctorInst_00427720.cpp",
    "status": "verbatim-identical",
    "path": "inferred"
@@ -13542,7 +13542,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/gimage__G3DGImage_jpeg.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImage__G3DGImage_jpeg.cpp": {
    "source": "rebuild/2008-06/native-classes/G3DGImage_jpeg.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -13797,7 +13797,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/coordinateframe__G3DTypedProperties2008.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/CoordinateFrame__G3DTypedProperties2008.cpp": {
    "source": "rebuild/2008-06/native-classes/G3DTypedProperties2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14042,12 +14042,12 @@
    "status": "clean-identical",
    "path": "original"
   },
-  "rebuild/2008-06/layout/client/app/util/guid__GuidGeneration.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Guid__GuidGeneration.cpp": {
    "source": "rebuild/2008-06/native-classes/GuidGeneration.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/streaming__GuidItem.cpp": {
+  "rebuild/2008-06/layout/client/network/Streaming__GuidItem.cpp": {
    "source": "rebuild/2008-06/native-classes/GuidItem.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14057,7 +14057,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/streaming__GuidRegistryConstructor.cpp": {
+  "rebuild/2008-06/layout/client/network/Streaming__GuidRegistryConstructor.cpp": {
    "source": "rebuild/2008-06/native-classes/GuidRegistryConstructor.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14067,7 +14067,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__GuidRegistryInitialize.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__GuidRegistryInitialize.cpp": {
    "source": "rebuild/2008-06/native-classes/GuidRegistryInitialize.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14107,7 +14107,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/changehistory__HistoryItemPropertyTrial.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistory__HistoryItemPropertyTrial.cpp": {
    "source": "rebuild/2008-06/native-classes/HistoryItemPropertyTrial.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14127,7 +14127,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/changehistory__HistoryRecordPlayback.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistory__HistoryRecordPlayback.cpp": {
    "source": "rebuild/2008-06/native-classes/HistoryRecordPlayback.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14177,7 +14177,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__HttpTrustInitialize.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__HttpTrustInitialize.cpp": {
    "source": "rebuild/2008-06/native-classes/HttpTrustInitialize.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14187,12 +14187,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__HttpWinHttp.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__HttpWinHttp.cpp": {
    "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__HttpWinInet.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__HttpWinInet.cpp": {
    "source": "rebuild/2008-06/native-classes/HttpWinInet.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14257,12 +14257,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__HumanoidStates2.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__HumanoidStates2.cpp": {
    "source": "rebuild/2008-06/native-classes/HumanoidStates2.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__HumanoidStates3.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__HumanoidStates3.cpp": {
    "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14317,12 +14317,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__ImageContentRegistration.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__ImageContentRegistration.cpp": {
    "source": "rebuild/2008-06/native-classes/ImageContentRegistration.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/crashreporter__ImageMimeType.cpp": {
+  "rebuild/2008-06/layout/client/network/CrashReporter__ImageMimeType.cpp": {
    "source": "rebuild/2008-06/native-classes/ImageMimeType.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14332,7 +14332,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/app__Inferred_00408870.cpp": {
+  "rebuild/2008-06/layout/client/win/App__Inferred_00408870.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00408870.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14417,7 +14417,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__Inferred_0041e720.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__Inferred_0041e720.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0041e720.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14437,7 +14437,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__Inferred_0042b330.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__Inferred_0042b330.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0042b330.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14452,7 +14452,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/accoutrement__Inferred_004306c0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement__Inferred_004306c0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_004306c0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14507,17 +14507,17 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/partinstance__Inferred_00448c20.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__Inferred_00448c20.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00448c20.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/streaming__Inferred_00449440.cpp": {
+  "rebuild/2008-06/layout/client/network/Streaming__Inferred_00449440.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00449440.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__Inferred_00449d20.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__Inferred_00449d20.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00449d20.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14572,37 +14572,37 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_004692f0.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_004692f0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_004692f0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_00469320.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_00469320.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00469320.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_00469360.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_00469360.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00469360.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_004697e0.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_004697e0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_004697e0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_00469c60.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_00469c60.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00469c60.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_00469f00.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_00469f00.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00469f00.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_00469f50.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_00469f50.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00469f50.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14612,7 +14612,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dxuserinput__Inferred_0046a1b0.cpp": {
+  "rebuild/2008-06/layout/client/win/DxUserInput__Inferred_0046a1b0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0046a1b0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14687,7 +14687,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__Inferred_004914b0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__Inferred_004914b0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14722,7 +14722,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__Inferred_0049fa40.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__Inferred_0049fa40.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0049fa40.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14742,7 +14742,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/streaming__Inferred_004a5d40.cpp": {
+  "rebuild/2008-06/layout/client/network/Streaming__Inferred_004a5d40.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_004a5d40.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14752,7 +14752,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/jointsservice__Inferred_004ac550.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/JointsService__Inferred_004ac550.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_004ac550.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14827,7 +14827,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surface__Inferred_0050e280.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surface__Inferred_0050e280.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0050e280.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14852,7 +14852,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__Inferred_00562530.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__Inferred_00562530.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00562530.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14862,7 +14862,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__Inferred_00564290.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__Inferred_00564290.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00564290.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14872,12 +14872,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__Inferred_0056e200.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__Inferred_0056e200.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0056e200.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__Inferred_0056e240.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__Inferred_0056e240.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0056e240.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14912,7 +14912,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__Inferred_0057d540.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__Inferred_0057d540.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0057d540.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14952,7 +14952,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/threadref__Inferred_005947f0.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ThreadRef__Inferred_005947f0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005947f0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14977,7 +14977,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__Inferred_005a1910.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__Inferred_005a1910.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005a1910.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -14987,7 +14987,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__Inferred_005a2330.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__Inferred_005a2330.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005a2330.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15007,12 +15007,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/modelinstance__Inferred_005a52c0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance__Inferred_005a52c0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005a52c0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__Inferred_005a88d0.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__Inferred_005a88d0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005a88d0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15022,12 +15022,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__Inferred_005a9a50.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__Inferred_005a9a50.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005a9a50.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__Inferred_005aba10.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__Inferred_005aba10.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005aba10.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15037,7 +15037,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/gui/scorehud__Inferred_005ad6d0.cpp": {
+  "rebuild/2008-06/layout/client/app/gui/ScoreHud__Inferred_005ad6d0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005ad6d0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15107,7 +15107,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/forcefield__Inferred_005c1810.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ForceField__Inferred_005c1810.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005c1810.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15152,37 +15152,37 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/stats__Inferred_005c8b60.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Stats__Inferred_005c8b60.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005c8b60.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/stats__Inferred_005c8ba0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Stats__Inferred_005c8ba0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005c8ba0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/stats__Inferred_005c8bd0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Stats__Inferred_005c8bd0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005c8bd0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/stats__Inferred_005c8c10.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Stats__Inferred_005c8c10.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005c8c10.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/luamemory__Inferred_005c8fa0.cpp": {
+  "rebuild/2008-06/layout/client/app/script/LuaMemory__Inferred_005c8fa0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005c8fa0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/usercontroller__Inferred_005ca3e0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/UserController__Inferred_005ca3e0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005ca3e0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/usercontroller__Inferred_005ca400.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/UserController__Inferred_005ca400.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005ca400.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15192,22 +15192,22 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/characterappearance__Inferred_005d4640.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/CharacterAppearance__Inferred_005d4640.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005d4640.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/math__Inferred_005dd820.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Math__Inferred_005dd820.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005dd820.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/math__Inferred_005df140.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Math__Inferred_005df140.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005df140.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/spatialfilter__Inferred_005e6040.cpp": {
+  "rebuild/2008-06/layout/client/app/v8world/SpatialFilter__Inferred_005e6040.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005e6040.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15232,12 +15232,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/spatialfilter__Inferred_005e7490.cpp": {
+  "rebuild/2008-06/layout/client/app/v8world/SpatialFilter__Inferred_005e7490.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005e7490.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__Inferred_005eecc0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__Inferred_005eecc0.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_005eecc0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15277,7 +15277,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/tool/toolsarrow__Inferred_00616320.cpp": {
+  "rebuild/2008-06/layout/client/app/tool/ToolsArrow__Inferred_00616320.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00616320.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15292,7 +15292,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/luaatomicclasses__Inferred_0061a400.cpp": {
+  "rebuild/2008-06/layout/client/app/script/LuaAtomicClasses__Inferred_0061a400.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_0061a400.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15302,7 +15302,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__Inferred_00637a30.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__Inferred_00637a30.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00637a30.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15427,12 +15427,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/contactmanager__Inferred_00659370.cpp": {
+  "rebuild/2008-06/layout/client/app/v8world/ContactManager__Inferred_00659370.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/contactmanager__Inferred_00659460.cpp": {
+  "rebuild/2008-06/layout/client/app/v8world/ContactManager__Inferred_00659460.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_00659460.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15467,7 +15467,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__Inferred_007a9c40.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__Inferred_007a9c40.cpp": {
    "source": "rebuild/2008-06/native-classes/Inferred_007a9c40.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15482,7 +15482,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/networksettings__InitStatics_ChangeHistoryService.cpp": {
+  "rebuild/2008-06/layout/client/network/NetworkSettings__InitStatics_ChangeHistoryService.cpp": {
    "source": "rebuild/2008-06/native-classes/InitStatics_ChangeHistoryService.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15687,7 +15687,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/partinstance__InterpolatingPhysicsReceiverRecovery_004b6290.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__InterpolatingPhysicsReceiverRecovery_004b6290.cpp": {
    "source": "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -15977,17 +15977,17 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__LDrawAssetState.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__LDrawAssetState.cpp": {
    "source": "rebuild/2008-06/native-classes/LDrawAssetState.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/ldrawparser__LDrawEntityLifetime.cpp": {
+  "rebuild/2008-06/layout/client/win/LDrawParser__LDrawEntityLifetime.cpp": {
    "source": "rebuild/2008-06/native-classes/LDrawEntityLifetime.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/ldraw2robloxmaproot__LDrawMapOperations.cpp": {
+  "rebuild/2008-06/layout/client/win/LDraw2RobloxMapRoot__LDrawMapOperations.cpp": {
    "source": "rebuild/2008-06/native-classes/LDrawMapOperations.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16002,7 +16002,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/luaatomicclasses__LDrawMapTags.cpp": {
+  "rebuild/2008-06/layout/client/app/script/LuaAtomicClasses__LDrawMapTags.cpp": {
    "source": "rebuild/2008-06/native-classes/LDrawMapTags.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16047,12 +16047,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/contentprovider__LDrawPath.cpp": {
+  "rebuild/2008-06/layout/client/app/util/ContentProvider__LDrawPath.cpp": {
    "source": "rebuild/2008-06/native-classes/LDrawPath.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/glcaps__LDrawStringCompare.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/GLCaps__LDrawStringCompare.cpp": {
    "source": "rebuild/2008-06/native-classes/LDrawStringCompare.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16102,7 +16102,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/locakbackpack__LocalBackpack2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/LocakBackpack__LocalBackpack2008.cpp": {
    "source": "rebuild/2008-06/native-classes/LocalBackpack2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16292,12 +16292,12 @@
    "status": "clean-identical",
    "path": "original"
   },
-  "rebuild/2008-06/layout/client/app/util/name__LuaBridge2008Enum.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__LuaBridge2008Enum.cpp": {
    "source": "rebuild/2008-06/native-classes/LuaBridge2008Enum.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__LuaBridge2008Instance.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__LuaBridge2008Instance.cpp": {
    "source": "rebuild/2008-06/native-classes/LuaBridge2008Instance.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16307,7 +16307,7 @@
    "status": "clean-identical",
    "path": "original"
   },
-  "rebuild/2008-06/layout/client/app/script/threadref__LuaBridge2008Yield.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ThreadRef__LuaBridge2008Yield.cpp": {
    "source": "rebuild/2008-06/native-classes/LuaBridge2008Yield.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16417,7 +16417,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/filters__LuaRobloxLparser.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Filters__LuaRobloxLparser.cpp": {
    "source": "rebuild/2008-06/native-classes/LuaRobloxLparser.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16522,12 +16522,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/brickcolor__MarshalWindowGlobals.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/BrickColor__MarshalWindowGlobals.cpp": {
    "source": "rebuild/2008-06/native-classes/MarshalWindowGlobals.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/marshalwindow__MarshalWindowRegistry.cpp": {
+  "rebuild/2008-06/layout/client/win/MarshalWindow__MarshalWindowRegistry.cpp": {
    "source": "rebuild/2008-06/native-classes/MarshalWindowRegistry.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16602,7 +16602,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__MeshIdValueGenericConvert.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__MeshIdValueGenericConvert.cpp": {
    "source": "rebuild/2008-06/native-classes/MeshIdValueGenericConvert.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16652,7 +16652,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__MetadataItemLifetime.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__MetadataItemLifetime.cpp": {
    "source": "rebuild/2008-06/native-classes/MetadataItemLifetime.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16677,7 +16677,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__MetadataReflectionLoad.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__MetadataReflectionLoad.cpp": {
    "source": "rebuild/2008-06/native-classes/MetadataReflectionLoad.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16812,7 +16812,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__MoveHandleHit.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__MoveHandleHit.cpp": {
    "source": "rebuild/2008-06/native-classes/MoveHandleHit.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16827,7 +16827,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__MyXTPCommandBars.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__MyXTPCommandBars.cpp": {
    "source": "rebuild/2008-06/native-classes/MyXTPCommandBars.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16882,7 +16882,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8xml/serializerv2__NativeInitializeTypes.cpp": {
+  "rebuild/2008-06/layout/client/app/v8xml/SerializerV2__NativeInitializeTypes.cpp": {
    "source": "rebuild/2008-06/native-classes/NativeInitializeTypes.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16897,7 +16897,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/profiling__NativeProfilerEnable.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Profiling__NativeProfilerEnable.cpp": {
    "source": "rebuild/2008-06/native-classes/NativeProfilerEnable.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -16957,7 +16957,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/partinstance__NetworkPhysicsSenders2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp": {
    "source": "rebuild/2008-06/native-classes/NetworkPhysicsSenders2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17027,12 +17027,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__NotifierRaiseTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__NotifierRaiseTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/NotifierRaiseTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/partinstance__NotifierRaiseTemplatesB2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__NotifierRaiseTemplatesB2008.cpp": {
    "source": "rebuild/2008-06/native-classes/NotifierRaiseTemplatesB2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17042,7 +17042,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/referencecount__OgreAutoCylinderTransform.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ReferenceCount__OgreAutoCylinderTransform.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreAutoCylinderTransform.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17092,7 +17092,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/tool/partdragtool__OgreAuto_RBX_HUMAN.cpp": {
+  "rebuild/2008-06/layout/client/app/tool/PartDragTool__OgreAuto_RBX_HUMAN.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_HUMAN.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17127,7 +17127,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__OgreAuto_RBX_Metadata_Reflection.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__OgreAuto_RBX_Metadata_Reflection.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_Metadata_Reflection.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17152,7 +17152,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/sound__OgreAuto_RBX_Soundscape_Sound.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Sound__OgreAuto_RBX_Soundscape_Sound.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_Soundscape_Sound.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17192,7 +17192,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/normalid__OgreColourConversion2008.cpp": {
+  "rebuild/2008-06/layout/client/app/util/NormalId__OgreColourConversion2008.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreColourConversion2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17237,7 +17237,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/rbxogre/rbxscenemanager__OgreMainOgreCompositorManager.cpp": {
+  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__OgreMainOgreCompositorManager.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreMainOgreCompositorManager.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17337,7 +17337,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/partinstance__PVFrameOps.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__PVFrameOps.cpp": {
    "source": "rebuild/2008-06/native-classes/PVFrameOps.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17347,7 +17347,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__PXEnumTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__PXEnumTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/PXEnumTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17437,7 +17437,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/stats__PeerRecovery_004b5700.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Stats__PeerRecovery_004b5700.cpp": {
    "source": "rebuild/2008-06/native-classes/PeerRecovery_004b5700.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17492,7 +17492,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Face__PlayerNativeMaterialRecovery_004f1a00.cpp": {
    "source": "rebuild/2008-06/native-classes/PlayerNativeMaterialRecovery_004f1a00.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17537,7 +17537,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/player__PlayersServiceFind.cpp": {
+  "rebuild/2008-06/layout/client/network/Player__PlayersServiceFind.cpp": {
    "source": "rebuild/2008-06/native-classes/PlayersServiceFind.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17687,7 +17687,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/player__PolymorphicCastTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/network/Player__PolymorphicCastTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/PolymorphicCastTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17857,7 +17857,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/raknet30/source/rakpeer__RakPeerLifetime.cpp": {
+  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer__RakPeerLifetime.cpp": {
    "source": "rebuild/2008-06/native-classes/RakPeerLifetime.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17947,7 +17947,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__RefPropDescriptorAssignIDREF.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__RefPropDescriptorAssignIDREF.cpp": {
    "source": "rebuild/2008-06/native-classes/RefPropDescriptorAssignIDREF.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17957,7 +17957,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__RefPropDescriptorGetRefValue.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__RefPropDescriptorGetRefValue.cpp": {
    "source": "rebuild/2008-06/native-classes/RefPropDescriptorGetRefValue.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -17972,7 +17972,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__RefPropDescriptorTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__RefPropDescriptorTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/RefPropDescriptorTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18047,7 +18047,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/renderlib/mesh__RenderBaseMeshLevelLifetime2008.cpp": {
+  "rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshLevelLifetime2008.cpp": {
    "source": "rebuild/2008-06/native-classes/RenderBaseMeshLevelLifetime2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18062,7 +18062,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/renderlib/mesh__RenderBaseMeshMethods2008.cpp": {
+  "rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshMethods2008.cpp": {
    "source": "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18072,12 +18072,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/renderlib/mesh__RenderBaseMeshShadow2008.cpp": {
+  "rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshShadow2008.cpp": {
    "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadow2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/contact__RenderBaseMeshShadowVolume2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8world/Contact__RenderBaseMeshShadowVolume2008.cpp": {
    "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadowVolume2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18132,7 +18132,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rbxviewbase/viewbase__RenderSceneViewBase2008.cpp": {
+  "rebuild/2008-06/layout/client/rbxviewbase/ViewBase__RenderSceneViewBase2008.cpp": {
    "source": "rebuild/2008-06/native-classes/RenderSceneViewBase2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18157,7 +18157,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/raknet30/source/stringcompressor__ReplicatorBases.cpp": {
+  "rebuild/2008-06/layout/client/network/raknet30/source/StringCompressor__ReplicatorBases.cpp": {
    "source": "rebuild/2008-06/native-classes/ReplicatorBases.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18202,7 +18202,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/usercontroller__ResizeToolFind.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/UserController__ResizeToolFind.cpp": {
    "source": "rebuild/2008-06/native-classes/ResizeToolFind.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18217,7 +18217,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/appdraw/drawadorn__ResizeToolRender.cpp": {
+  "rebuild/2008-06/layout/client/rendering/appdraw/DrawAdorn__ResizeToolRender.cpp": {
    "source": "rebuild/2008-06/native-classes/ResizeToolRender.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18267,7 +18267,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/runstateowner__RunService.cpp": {
+  "rebuild/2008-06/layout/client/app/util/RunStateOwner__RunService.cpp": {
    "source": "rebuild/2008-06/native-classes/RunService.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18297,7 +18297,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__SafeArray.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__SafeArray.cpp": {
    "source": "rebuild/2008-06/native-classes/SafeArray.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18367,7 +18367,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/scriptcontext__ScriptContextVersion.cpp": {
+  "rebuild/2008-06/layout/client/app/script/ScriptContext__ScriptContextVersion.cpp": {
    "source": "rebuild/2008-06/native-classes/ScriptContextVersion.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18427,7 +18427,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__SelectionGroup.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__SelectionGroup.cpp": {
    "source": "rebuild/2008-06/native-classes/SelectionGroup.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18482,7 +18482,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__ServiceChangeHistory.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__ServiceChangeHistory.cpp": {
    "source": "rebuild/2008-06/native-classes/ServiceChangeHistory.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18497,7 +18497,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__ServiceProvider.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__ServiceProvider.cpp": {
    "source": "rebuild/2008-06/native-classes/ServiceProvider.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18537,12 +18537,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__ServiceSelection.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__ServiceSelection.cpp": {
    "source": "rebuild/2008-06/native-classes/ServiceSelection.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/settingsdialog__SettingsDialogShow.cpp": {
+  "rebuild/2008-06/layout/client/win/SettingsDialog__SettingsDialogShow.cpp": {
    "source": "rebuild/2008-06/native-classes/SettingsDialogShow.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18557,12 +18557,12 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/mousecommand__ShootToolShoot.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand__ShootToolShoot.cpp": {
    "source": "rebuild/2008-06/native-classes/ShootToolShoot.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__SignalDescImplTemplates2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__SignalDescImplTemplates2008.cpp": {
    "source": "rebuild/2008-06/native-classes/SignalDescImplTemplates2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18617,7 +18617,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/math__SlingshotBallistic.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Math__SlingshotBallistic.cpp": {
    "source": "rebuild/2008-06/native-classes/SlingshotBallistic.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18747,7 +18747,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/decal__SoundStringConverter.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Decal__SoundStringConverter.cpp": {
    "source": "rebuild/2008-06/native-classes/SoundStringConverter.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18892,7 +18892,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/visit__StringValueGet.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Visit__StringValueGet.cpp": {
    "source": "rebuild/2008-06/native-classes/StringValueGet.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18907,7 +18907,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/surfaces__SurfacePropDescriptor.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__SurfacePropDescriptor.cpp": {
    "source": "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18947,7 +18947,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__SurfaceToolSiblings.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__SurfaceToolSiblings.cpp": {
    "source": "rebuild/2008-06/native-classes/SurfaceToolSiblings.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18962,7 +18962,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__SurfaceVisitors.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__SurfaceVisitors.cpp": {
    "source": "rebuild/2008-06/native-classes/SurfaceVisitors.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -18987,7 +18987,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__TPD_double.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__TPD_double.cpp": {
    "source": "rebuild/2008-06/native-classes/TPD_double.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19132,7 +19132,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__Thunk_0046b740.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__Thunk_0046b740.cpp": {
    "source": "rebuild/2008-06/native-classes/Thunk_0046b740.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19312,12 +19312,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/teams__TmplInst_00408ce0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Teams__TmplInst_00408ce0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_00408ce0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/debugsettings__TmplInst_00408f50.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__TmplInst_00408f50.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_00408f50.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19357,7 +19357,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/name__TmplInst_0040d5e0.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Name__TmplInst_0040d5e0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0040d5e0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19377,12 +19377,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__TmplInst_0040d8a0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__TmplInst_0040d8a0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0040d8a0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/instance__TmplInst_0040dd60.cpp": {
+  "rebuild/2008-06/layout/client/app/v8tree/Instance__TmplInst_0040dd60.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0040dd60.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19397,7 +19397,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__TmplInst_0040f1e0.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__TmplInst_0040f1e0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0040f1e0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19427,12 +19427,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/player__TmplInst_00415150.cpp": {
+  "rebuild/2008-06/layout/client/network/Player__TmplInst_00415150.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_00415150.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/dhtmlwindow__TmplInst_0041a1d0.cpp": {
+  "rebuild/2008-06/layout/client/win/DHTMLWindow__TmplInst_0041a1d0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0041a1d0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19462,7 +19462,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__TmplInst_0041ecb0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__TmplInst_0041ecb0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0041ecb0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19482,7 +19482,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/mainfrm__TmplInst_004325a0.cpp": {
+  "rebuild/2008-06/layout/client/win/MainFrm__TmplInst_004325a0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_004325a0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19512,7 +19512,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/gamesettings__TmplInst_0044d560.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/GameSettings__TmplInst_0044d560.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0044d560.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19537,7 +19537,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/forcefield__TmplInst_0045d950.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/ForceField__TmplInst_0045d950.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_0045d950.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19642,7 +19642,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/characterappearance__TmplInst_004949f0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/CharacterAppearance__TmplInst_004949f0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_004949f0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19657,7 +19657,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/player__TmplInst_004992e0.cpp": {
+  "rebuild/2008-06/layout/client/network/Player__TmplInst_004992e0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_004992e0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19687,7 +19687,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/lighting__TmplInst_004b21c0.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Lighting__TmplInst_004b21c0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_004b21c0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19727,7 +19727,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/runstateowner__TmplInst_004b40a0.cpp": {
+  "rebuild/2008-06/layout/client/app/util/RunStateOwner__TmplInst_004b40a0.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_004b40a0.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19762,7 +19762,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__TmplInst_00563f60.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__TmplInst_00563f60.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_00563f60.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -19862,7 +19862,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__TmplInst_005a3230.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__TmplInst_005a3230.cpp": {
    "source": "rebuild/2008-06/native-classes/TmplInst_005a3230.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20062,12 +20062,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__ToolVerbCore.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__ToolVerbCore.cpp": {
    "source": "rebuild/2008-06/native-classes/ToolVerbCore.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__ToolVerbFactories.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__ToolVerbFactories.cpp": {
    "source": "rebuild/2008-06/native-classes/ToolVerbFactories.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20082,7 +20082,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/guibuilder__TopMenuBarLifetime.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/GuiBuilder__TopMenuBarLifetime.cpp": {
    "source": "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20312,7 +20312,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/sound__TwinInst_005a4cb0.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Sound__TwinInst_005a4cb0.cpp": {
    "source": "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp",
    "status": "dropped",
    "path": "inferred"
@@ -20637,7 +20637,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/commands__UngroupOperation.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Commands__UngroupOperation.cpp": {
    "source": "rebuild/2008-06/native-classes/UngroupOperation.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20687,12 +20687,12 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/crashreporter__ValueConverter.cpp": {
+  "rebuild/2008-06/layout/client/network/CrashReporter__ValueConverter.cpp": {
    "source": "rebuild/2008-06/native-classes/ValueConverter.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/value__ValueDouble2008.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value__ValueDouble2008.cpp": {
    "source": "rebuild/2008-06/native-classes/ValueDouble2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20707,7 +20707,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/script/script__ValueGetTextureId_00597e40.cpp": {
+  "rebuild/2008-06/layout/client/app/script/Script__ValueGetTextureId_00597e40.cpp": {
    "source": "rebuild/2008-06/native-classes/ValueGetTextureId_00597e40.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20767,7 +20767,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rbxview/brickmesh__ViewG3D2008.cpp": {
+  "rebuild/2008-06/layout/client/rbxview/BrickMesh__ViewG3D2008.cpp": {
    "source": "rebuild/2008-06/native-classes/ViewG3D2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20822,7 +20822,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rbxview/part__ViewNewPart.cpp": {
+  "rebuild/2008-06/layout/client/rbxview/Part__ViewNewPart.cpp": {
    "source": "rebuild/2008-06/native-classes/ViewNewPart.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20832,12 +20832,12 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/vector3__ViewNewPartChunkRecovery2008.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__ViewNewPartChunkRecovery2008.cpp": {
    "source": "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rbxview/part__ViewNewPartConstructor2008.cpp": {
+  "rebuild/2008-06/layout/client/rbxview/Part__ViewNewPartConstructor2008.cpp": {
    "source": "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20882,7 +20882,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/vector3__ViewRbxGfxConstructor2008.cpp": {
+  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__ViewRbxGfxConstructor2008.cpp": {
    "source": "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -20932,7 +20932,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/visit__VisitServiceLookup.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Visit__VisitServiceLookup.cpp": {
    "source": "rebuild/2008-06/native-classes/VisitServiceLookup.cpp",
    "status": "dropped",
    "path": "inferred"
@@ -20962,7 +20962,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/log__WF_range_00455d70_00455d70_00455d70.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Log__WF_range_00455d70_00455d70_00455d70.cpp": {
    "source": "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21072,7 +21072,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__WorkspaceHResult.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__WorkspaceHResult.cpp": {
    "source": "rebuild/2008-06/native-classes/WorkspaceHResult.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21082,7 +21082,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__WorkspaceRaiseError.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__WorkspaceRaiseError.cpp": {
    "source": "rebuild/2008-06/native-classes/WorkspaceRaiseError.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21127,7 +21127,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace__WorkspaceUpdate.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace__WorkspaceUpdate.cpp": {
    "source": "rebuild/2008-06/native-classes/WorkspaceUpdate.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21137,7 +21137,7 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/browserview__WorkspaceXmlWriter.cpp": {
+  "rebuild/2008-06/layout/client/win/BrowserView__WorkspaceXmlWriter.cpp": {
    "source": "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21182,7 +21182,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/jointsservice__WorldServiceFactories.cpp": {
+  "rebuild/2008-06/layout/client/app/v8datamodel/JointsService__WorldServiceFactories.cpp": {
    "source": "rebuild/2008-06/native-classes/WorldServiceFactories.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21262,7 +21262,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/http__ZlibWinflate.cpp": {
+  "rebuild/2008-06/layout/client/app/util/Http__ZlibWinflate.cpp": {
    "source": "rebuild/2008-06/native-classes/ZlibWinflate.cpp",
    "status": "clean-identical",
    "path": "inferred"
@@ -21312,7 +21312,7 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/tool/groupdragtool__AppUnit660_2008_unsplit.cpp": {
+  "rebuild/2008-06/layout/client/app/tool/GroupDragTool__AppUnit660_2008_unsplit.cpp": {
    "source": "rebuild/2008-06/native-classes/_unsplit/AppUnit660_2008_unsplit.cpp",
    "status": "clean-identical",
    "path": "inferred"
