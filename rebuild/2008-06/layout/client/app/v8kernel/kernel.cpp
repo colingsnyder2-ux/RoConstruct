@@ -1,10 +1,10 @@
 // =============================================================================
-// Kernel.cpp
+// kernel.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8kernel/Kernel.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8kernel/kernel.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. Where this file
 // is a compiled unit, its object is checked identical to the live recovery source
@@ -304,6 +304,17 @@ namespace RBX
 		}
 	}
 #endif
+}
+
+// Method name is an INFERRED placeholder (identity tier); only the body is byte-proved.
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+	int Kernel::matrixSize() const
+	{
+		return kernelData->connectors.size() + 6 * kernelData->bodies.size();
+	}
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY

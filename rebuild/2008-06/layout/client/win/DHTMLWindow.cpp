@@ -222,3 +222,18 @@ static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Close(&DHTMLWindow
 static Reflection::BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3> func_Bind(&DHTMLWindow::bind, "Bind", "object", "property", "htmlElementId", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cdf8
 static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Unbind(&DHTMLWindow::unbind, "Unbind", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096ce50
 static Reflection::SignalDesc<DHTMLWindow, void(std::string)> event_DocumentComplete("DocumentComplete", "url");   // 0096ce90
+
+#include <stddef.h>
+
+struct DHTMLWindowLayout
+{
+	static int instanceSize() { return sizeof(RBX::Instance); }
+	static int viewLock() { return offsetof(DHTMLWindow, viewLock); }
+	static int view() { return offsetof(DHTMLWindow, view); }
+	static int lockSize() { return sizeof(boost::recursive_mutex); }
+};
+int nativeDHTMLWindowInstanceSize() { return DHTMLWindowLayout::instanceSize(); }
+int nativeDHTMLWindowViewLockOffset() { return DHTMLWindowLayout::viewLock(); }
+int nativeDHTMLWindowViewOffset() { return DHTMLWindowLayout::view(); }
+int nativeDHTMLWindowLockSize() { return DHTMLWindowLayout::lockSize(); }
+int nativeDHTMLWindowMemberPointerSize() { return sizeof(&DHTMLWindow::show); }

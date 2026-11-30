@@ -665,6 +665,22 @@
 "client/win/InstanceExplorer.cpp",
 "merged unit, partial"
 ],
+"0041f9b0": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
+"0041f9c0": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
+"0041f9d0": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
+"0041f9f0": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
 "0041faa0": [
 "client/app/util/Name__NameCompare.cpp",
 "inferred path"
@@ -673,12 +689,124 @@
 "client/boost_1_34_1/libs/python/src/object/class.cpp",
 "merged unit, complete"
 ],
+"0041fbb0": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
+"0041fcb0": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
 "0041fcf0": [
 "client/app/v8datamodel/value__AuthoringSettings.cpp",
 "inferred path"
 ],
+"0041fe00": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
+"0041ff40": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
 "004202b0": [
 "client/app/unclassified/CInsertObjectDialogAction.cpp",
+"inferred path"
+],
+"00420580": [
+"client/win/InsertObjectDialog.cpp",
+"inferred path"
+],
+"00420780": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00420790": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00420990": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00420c20": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00420db0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00420ee0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00420fb0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421080": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421130": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421240": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"004212f0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421410": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"004214a0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421620": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"004216a0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421740": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"004217c0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421940": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"004219f0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421a50": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421bc0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421d00": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00421e70": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "inferred path"
 ],
 "00421ed0": [
@@ -733,12 +861,28 @@
 "client/boost_1_34_1/libs/python/src/object/class.cpp",
 "merged unit, complete"
 ],
+"00422620": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422630": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
 "00422640": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
 ],
 "00422650": [
 "client/app/unclassified/CRobloxTreeCtrlNode.cpp",
+"inferred path"
+],
+"004226a0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"004226c0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
 "inferred path"
 ],
 "004226e0": [
@@ -781,9 +925,45 @@
 "client/app/v8tree/Instance.cpp",
 "merged unit, partial"
 ],
+"00422b40": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422bd0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422d10": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422da0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422e10": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
 "00422e50": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
+],
+"00422e90": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422ed0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00422f70": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00423050": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
 ],
 "004230f0": [
 "client/win/RobloxTreeCtrl.cpp",
@@ -792,6 +972,10 @@
 "00423240": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
+],
+"004232a0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
 ],
 "004233d0": [
 "client/win/RobloxTreeCtrl.cpp",
@@ -809,6 +993,10 @@
 "client/app/v8tree/Instance__InstanceChildAcceptance.cpp",
 "inferred path"
 ],
+"00423ac0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
 "00423c40": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
@@ -816,6 +1004,10 @@
 "00423d50": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
+],
+"00424580": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
 ],
 "00424600": [
 "client/win/RobloxTreeCtrl.cpp",
@@ -829,13 +1021,53 @@
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
 ],
+"00424900": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00424ae0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00424b60": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00424c00": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00424dd0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
 "00424eb0": [
 "client/app/v8datamodel/Selection.cpp",
 "merged unit, partial"
 ],
+"00424f80": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00425050": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00425450": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"004256c0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
 "00425810": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
+],
+"00425b00": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
 ],
 "00425c90": [
 "client/win/RobloxTreeCtrl.cpp",
@@ -844,6 +1076,22 @@
 "00425da0": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
+],
+"00425de0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00426010": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"00426100": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
+"004262c0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
 ],
 "004265e0": [
 "client/win/RobloxTreeCtrl.cpp",
@@ -873,6 +1121,10 @@
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
 ],
+"00426d60": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
+],
 "00426db0": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
@@ -888,6 +1140,10 @@
 "004271e0": [
 "client/win/RobloxTreeCtrl.cpp",
 "merged unit, partial"
+],
+"004272f0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"inferred path"
 ],
 "00427300": [
 "client/win/RobloxTreeCtrl.cpp",
@@ -933,6 +1189,10 @@
 "client/app/v8datamodel/workspace__WorkspaceHResult.cpp",
 "inferred path"
 ],
+"00427eb0": [
+"client/app/unclassified/ThreadLogFactory.cpp",
+"inferred path"
+],
 "00427f30": [
 "client/win/logmanager__MainLogPath.cpp",
 "inferred path"
@@ -940,6 +1200,10 @@
 "004285e0": [
 "client/win/LogManager.cpp",
 "merged unit, partial"
+],
+"0042a720": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
 ],
 "0042acb0": [
 "client/win/LuaHtmlView.cpp",
@@ -957,8 +1221,24 @@
 "client/win/LuaHtmlView.cpp",
 "inferred path"
 ],
+"0042ae50": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042b0e0": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
 "0042b130": [
 "client/win/LuaHtmlView.cpp",
+"inferred path"
+],
+"0042b280": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042b310": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
 "inferred path"
 ],
 "0042b330": [
@@ -975,6 +1255,42 @@
 ],
 "0042b680": [
 "client/rendering/g3d/g3dcpp/vector3__ViewNewPartChunkRecovery2008.cpp",
+"inferred path"
+],
+"0042b8b0": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042b950": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042baf0": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042bcd0": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042bd70": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042c3c0": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042c500": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042c570": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
+"0042c760": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
 "inferred path"
 ],
 "0042d200": [
@@ -3309,12 +3625,24 @@
 "client/win/SettingsDialog.cpp",
 "inferred path"
 ],
+"00466b80": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
+"00466b90": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"inferred path"
+],
 "00466c00": [
 "client/win/SettingsDialog.cpp",
 "inferred path"
 ],
 "00466ca0": [
 "client/win/SettingsDialog.cpp",
+"inferred path"
+],
+"00466d40": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "inferred path"
 ],
 "00466e00": [
@@ -4853,6 +5181,10 @@
 "client/win/dhtmlwindow__AppUnit4B4Templates.cpp",
 "inferred path"
 ],
+"004ad860": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
+"inferred path"
+],
 "004ada80": [
 "client/rendering/g3d/g3dcpp/Vector3.cpp",
 "merged unit, partial"
@@ -4903,6 +5235,10 @@
 ],
 "004afc00": [
 "client/app/v8datamodel/DataModel__DataModelInitialize.cpp",
+"inferred path"
+],
+"004b0a80": [
+"client/win/DHTMLWindow__LuaHtmlBinder2008.cpp",
 "inferred path"
 ],
 "004b0df0": [
@@ -6557,12 +6893,56 @@
 "client/rendering/renderlib/renderscene__RenderSceneBase2008.cpp",
 "inferred path"
 ],
+"005058f0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00505940": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00505a20": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
 "00505b90": [
 "client/rendering/renderlib/depthblur__AppUnit504EffectSettings.cpp",
 "inferred path"
 ],
+"00505c70": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00505d20": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00505e30": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00505ee0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00505ff0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00506890": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"00506ae0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
 "00506c00": [
 "client/rendering/renderlib/depthblur__AppUnit504EffectSettings.cpp",
+"inferred path"
+],
+"00506c80": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
 "inferred path"
 ],
 "005074f0": [
@@ -8063,6 +8443,14 @@
 ],
 "005558b0": [
 "client/app/util/runstateowner__AppUnit54C_2008RunService.cpp",
+"inferred path"
+],
+"00557310": [
+"client/app/util/runstateowner__Boostonce.cpp",
+"inferred path"
+],
+"00557330": [
+"client/app/util/runstateowner__Boostonce.cpp",
 "inferred path"
 ],
 "005574d0": [
@@ -9849,6 +10237,10 @@
 "client/app/v8datamodel/changehistory__HistoryItemPropertyTrial.cpp",
 "inferred path"
 ],
+"00587a20": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
 "00587a90": [
 "client/app/unclassified/ChangeHistoryService__ChangeHistoryQueries.cpp",
 "inferred path"
@@ -9877,6 +10269,10 @@
 "client/app/v8datamodel/changehistory__HistoryRecordPlayback.cpp",
 "inferred path"
 ],
+"00588780": [
+"client/app/v8datamodel/ChangeHistory.cpp",
+"inferred path"
+],
 "00588db0": [
 "client/app/v8tree/Instance.cpp",
 "merged unit, partial"
@@ -9893,6 +10289,10 @@
 "client/app/unclassified/HistoryItem__HistoryItemState.cpp",
 "inferred path"
 ],
+"005894e0": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
 "00589530": [
 "client/app/unclassified/HistoryItem__HistoryItemState.cpp",
 "inferred path"
@@ -9905,12 +10305,24 @@
 "client/templates/machinery__HistoryRecordLookup.cpp",
 "inferred path"
 ],
+"00589950": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
+"005899b0": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
 "00589a20": [
 "client/app/unclassified/HistoryItem.cpp",
 "inferred path"
 ],
 "0058a040": [
 "client/app/v8datamodel/changehistory__HistoryRecordPlayback.cpp",
+"inferred path"
+],
+"0058a130": [
+"client/app/v8datamodel/ChangeHistory.cpp",
 "inferred path"
 ],
 "0058a2a0": [
@@ -9941,12 +10353,28 @@
 "client/app/unclassified/ChangeHistoryService__ChangeHistoryEvents.cpp",
 "inferred path"
 ],
+"0058bcb0": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
 "0058bf20": [
 "client/templates/machinery__HistoryRecordLifetime.cpp",
 "inferred path"
 ],
+"0058bf80": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
+"0058c0f0": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
+"inferred path"
+],
 "0058c1c0": [
 "client/app/v8datamodel/changehistory__ChangeHistoryLifetime.cpp",
+"inferred path"
+],
+"0058c2c0": [
+"client/app/v8datamodel/changehistory__ChangeHistoryCommit.cpp",
 "inferred path"
 ],
 "0058c4f0": [
@@ -10047,6 +10475,26 @@
 ],
 "00594b40": [
 "client/app/util/boost__ReflectionDescriptors.cpp",
+"inferred path"
+],
+"00594c90": [
+"client/app/util/handle__Boostmutex.cpp",
+"inferred path"
+],
+"00594ce0": [
+"client/app/util/handle__Boostmutex.cpp",
+"inferred path"
+],
+"00594d00": [
+"client/app/util/handle__Boostmutex.cpp",
+"inferred path"
+],
+"00594d20": [
+"client/app/util/handle__Boostmutex.cpp",
+"inferred path"
+],
+"00594d40": [
+"client/app/util/handle__Boostmutex.cpp",
 "inferred path"
 ],
 "00594e20": [
@@ -10393,6 +10841,10 @@
 "client/app/v8datamodel/partinstance__NotifierRaiseTemplatesB2008.cpp",
 "inferred path"
 ],
+"0059b440": [
+"client/templates/machinery__Boostoptions_description.cpp",
+"inferred path"
+],
 "0059b4d0": [
 "client/app/v8datamodel/PartInstance__AppUnit598PartInstance.cpp",
 "inferred path"
@@ -10553,8 +11005,76 @@
 "client/app/v8datamodel/workspace__Inferred_005a52c0.cpp",
 "inferred path"
 ],
+"005a6840": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
+"005a6850": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
+"005a6870": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
+"005a6900": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
+"005a6990": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
+"005a69f0": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
+"005a6a80": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"inferred path"
+],
 "005a6bb0": [
 "client/app/util/Log__Leaves2008Log.cpp",
+"inferred path"
+],
+"005a6ff0": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a70c0": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a71e0": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a7300": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a73f0": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a7410": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a7500": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a7570": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a75d0": [
+"client/app/util/filesystem__Boosttss.cpp",
+"inferred path"
+],
+"005a76b0": [
+"client/app/util/filesystem__Boosttss.cpp",
 "inferred path"
 ],
 "005a80d0": [
@@ -10988,6 +11508,10 @@
 "005b6530": [
 "client/app/v8datamodel/ToolsPart.cpp",
 "merged unit, partial"
+],
+"005b6940": [
+"client/app/unclassified/Boostconvert.cpp",
+"inferred path"
 ],
 "005b6ed0": [
 "client/app/util/Sound__SoundServiceFmod.cpp",
@@ -13430,7 +13954,7 @@
 "inferred path"
 ],
 "005faa50": [
-"client/app/v8kernel/Kernel.cpp",
+"client/app/v8kernel/kernel.cpp",
 "merged unit, partial"
 ],
 "005fabc0": [
@@ -13442,19 +13966,19 @@
 "inferred path"
 ],
 "005fb160": [
-"client/app/v8kernel/Kernel.cpp",
+"client/app/v8kernel/kernel.cpp",
 "merged unit, partial"
 ],
 "005fb1a0": [
-"client/app/v8kernel/Kernel.cpp",
+"client/app/v8kernel/kernel.cpp",
 "merged unit, partial"
 ],
 "005fb1f0": [
-"client/app/v8kernel/Kernel.cpp",
+"client/app/v8kernel/kernel.cpp",
 "merged unit, partial"
 ],
 "005fb3c0": [
-"client/app/v8kernel/Kernel.cpp",
+"client/app/v8kernel/kernel.cpp",
 "merged unit, partial"
 ],
 "005fbd10": [
@@ -14961,6 +15485,18 @@
 "client/app/v8datamodel/workspace__SurfaceToolSiblings.cpp",
 "inferred path"
 ],
+"0061a090": [
+"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"inferred path"
+],
+"0061a0c0": [
+"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"inferred path"
+],
+"0061a110": [
+"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"inferred path"
+],
 "0061a400": [
 "client/app/script/luaatomicclasses__Inferred_0061a400.cpp",
 "inferred path"
@@ -15630,7 +16166,7 @@
 "inferred path"
 ],
 "0062bfc0": [
-"client/app/v8datamodel/FlagStand.cpp",
+"client/app/v8datamodel/flagstand.cpp",
 "merged unit, partial"
 ],
 "0062cdc0": [
@@ -20085,6 +20621,26 @@
 "client/app/util/http__Inferred_007a9c40.cpp",
 "inferred path"
 ],
+"007aa770": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"007aa8b0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"007aaa30": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"007aacc0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"007aae40": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
 "007acdb0": [
 "client/rendering/renderlib/Material__RenderMaterialNew.cpp",
 "inferred path"
@@ -20196,6 +20752,14 @@
 "007aec70": [
 "client/rendering/renderlib/TextureProxy.cpp",
 "merged unit, partial"
+],
+"007afc60": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
+],
+"007afce0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"inferred path"
 ],
 "007b0090": [
 "client/rendering/g3d/glg3dcpp/Draw__G3DDraw.cpp",
@@ -22558,7 +23122,7 @@
 "exact copy in exported unit"
 ],
 "0040a3a0": [
-"client/app/unclassified/BoundFuncDescTemplates2008.cpp",
+"client/app/unclassified/Boostvalue_semantic.cpp",
 "exact copy in exported unit"
 ],
 "0040a420": [
@@ -22670,11 +23234,11 @@
 "exact copy in exported unit"
 ],
 "0040edd0": [
-"client/win/BrowserView.cpp",
+"client/app/unclassified/Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "0040f1c0": [
-"client/win/BrowserView.cpp",
+"client/app/unclassified/Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "0040faf0": [
@@ -22938,11 +23502,11 @@
 "exact copy in exported unit"
 ],
 "00417000": [
-"client/app/unclassified/ChangeHistoryService__ChangeHistoryServiceRecovery_00589d60.cpp",
+"client/app/unclassified/Boostvalue_semantic.cpp",
 "exact copy in exported unit"
 ],
 "00417060": [
-"client/app/unclassified/ChangeHistoryService__ChangeHistoryServiceRecovery_00589d60.cpp",
+"client/app/unclassified/Boostvalue_semantic.cpp",
 "exact copy in exported unit"
 ],
 "004171b0": [
@@ -22950,7 +23514,7 @@
 "exact copy in exported unit"
 ],
 "00417230": [
-"client/app/unclassified/ChangeHistoryService__ChangeHistoryServiceRecovery_00589d60.cpp",
+"client/app/unclassified/Boostvalue_semantic.cpp",
 "exact copy in exported unit"
 ],
 "004172a0": [
@@ -23026,7 +23590,7 @@
 "exact copy in exported unit"
 ],
 "0041a9e0": [
-"client/app/unclassified/ChangeHistorySlotCtors.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "0041aa50": [
@@ -23034,7 +23598,7 @@
 "exact copy in exported unit"
 ],
 "0041ad40": [
-"client/app/unclassified/ChangeHistorySlotCtors.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "0041ade0": [
@@ -23142,11 +23706,11 @@
 "exact copy in exported unit"
 ],
 "00420770": [
-"client/win/RobloxReportView__CRobloxReportView.cpp",
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "004207c0": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "004207d0": [
@@ -23173,6 +23737,10 @@
 "client/app/unclassified/CXTPReportRecordItem.cpp",
 "exact copy in exported unit"
 ],
+"004208b0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
 "004208c0": [
 "client/app/unclassified/CXTPReportRecordItem.cpp",
 "exact copy in exported unit"
@@ -23181,8 +23749,32 @@
 "client/app/unclassified/CScintillaView.cpp",
 "exact copy in exported unit"
 ],
+"004208f0": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420920": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420930": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420940": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
 "00420950": [
 "client/app/unclassified/AutoRecover_00420950.cpp",
+"exact copy in exported unit"
+],
+"00420960": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
+"00420970": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "00420a80": [
@@ -23214,7 +23806,7 @@
 "exact copy in exported unit"
 ],
 "004211b0": [
-"client/win/SelectionCaption__CSelectionCaption.cpp",
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "004213a0": [
@@ -23222,7 +23814,7 @@
 "exact copy in exported unit"
 ],
 "00421530": [
-"client/win/SelectionCaption__CSelectionCaption.cpp",
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "004218a0": [
@@ -23234,27 +23826,35 @@
 "exact copy in exported unit"
 ],
 "00422550": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CSelectionTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "00422560": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CSelectionTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "00422590": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CSelectionTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "004228d0": [
 "client/app/script/scriptcontext__AppUnit480_2008Player.cpp",
 "exact copy in exported unit"
 ],
+"004229c0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
+"exact copy in exported unit"
+],
 "004229f0": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CSelectionTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "00422a20": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CSelectionTreeCtrl.cpp",
+"exact copy in exported unit"
+],
+"00422ab0": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "00422c60": [
@@ -23290,7 +23890,7 @@
 "exact copy in exported unit"
 ],
 "00425c20": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "004273b0": [
@@ -23411,6 +24011,10 @@
 ],
 "0042b1e0": [
 "client/app/unclassified/MergeBinder.cpp",
+"exact copy in exported unit"
+],
+"0042b390": [
+"client/rbxview/brickmesh__Boostinstances.cpp",
 "exact copy in exported unit"
 ],
 "0042b730": [
@@ -23610,7 +24214,7 @@
 "exact copy in exported unit"
 ],
 "00433370": [
-"client/win/ObjectBrowser.cpp",
+"client/win/ObjectBrowser__CDeclarationView.cpp",
 "exact copy in exported unit"
 ],
 "004334f0": [
@@ -24071,6 +24675,10 @@
 ],
 "0044b7d0": [
 "client/app/unclassified/G3DIFSModel.cpp",
+"exact copy in exported unit"
+],
+"0044bca0": [
+"client/app/v8tree/Instance__GlobalSettingsLog2008.cpp",
 "exact copy in exported unit"
 ],
 "0044bee0": [
@@ -25666,7 +26274,7 @@
 "exact copy in exported unit"
 ],
 "0049f710": [
-"client/app/unclassified/SpawnLocationTouched.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "004a0990": [
@@ -25682,7 +26290,7 @@
 "exact copy in exported unit"
 ],
 "004a27e0": [
-"client/app/v8tree/Instance__ChangeHistoryStart.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "004a34e0": [
@@ -25782,7 +26390,7 @@
 "exact copy in exported unit"
 ],
 "004a8010": [
-"client/app/unclassified/OgreMainOgreAlignedAllocator.cpp",
+"client/app/unclassified/Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "004a83e0": [
@@ -25939,6 +26547,10 @@
 ],
 "004aeac0": [
 "client/app/unclassified/_Tree__ReplicatorIsSerializePending_004aeac0.cpp",
+"exact copy in exported unit"
+],
+"004af100": [
+"client/rbxview/brickmesh__Boostinstances.cpp",
 "exact copy in exported unit"
 ],
 "004af360": [
@@ -26466,15 +27078,15 @@
 "exact copy in exported unit"
 ],
 "004d7200": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "004d7220": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "004d7240": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "004d7380": [
@@ -26498,7 +27110,7 @@
 "exact copy in exported unit"
 ],
 "004d75f0": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "004d7640": [
@@ -26674,7 +27286,7 @@
 "exact copy in exported unit"
 ],
 "004f0fc0": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "004f1ff0": [
@@ -28169,10 +28781,6 @@
 "client/app/util/runstateowner__AutoRecover_00557150.cpp",
 "exact copy in exported unit"
 ],
-"00557310": [
-"client/app/unclassified/AutoRecover_00557330.cpp",
-"exact copy in exported unit"
-],
 "00557490": [
 "client/app/v8tree/Instance__AppUnit558_2008Instance.cpp",
 "exact copy in exported unit"
@@ -28458,7 +29066,7 @@
 "exact copy in exported unit"
 ],
 "0055dfd0": [
-"client/app/util/ContentProvider__ContentProvider.cpp",
+"client/app/unclassified/Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "0055e010": [
@@ -28542,11 +29150,11 @@
 "exact copy in exported unit"
 ],
 "00563ce0": [
-"client/app/unclassified/TwinInst_005e1780.cpp",
+"client/app/unclassified/FunctorInst_00638dd0.cpp",
 "exact copy in exported unit"
 ],
 "00563f10": [
-"client/app/unclassified/TwinInst_005e1780.cpp",
+"client/app/unclassified/FunctorInst_00638dd0.cpp",
 "exact copy in exported unit"
 ],
 "00564050": [
@@ -28938,7 +29546,7 @@
 "exact copy in exported unit"
 ],
 "00574fb0": [
-"client/win/NullDoc.cpp",
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "00574fc0": [
@@ -29015,6 +29623,14 @@
 ],
 "00578400": [
 "client/app/unclassified/TmplInst_00578480.cpp",
+"exact copy in exported unit"
+],
+"00578ef0": [
+"client/app/v8datamodel/DataModel__DataModelRecovery_00578ef0.cpp",
+"exact copy in exported unit"
+],
+"00579100": [
+"client/app/unclassified/AutoRecover_00579100.cpp",
 "exact copy in exported unit"
 ],
 "0057b800": [
@@ -29119,6 +29735,10 @@
 ],
 "00583640": [
 "client/app/unclassified/AutoRecover_005a08f0.cpp",
+"exact copy in exported unit"
+],
+"00583860": [
+"client/app/v8datamodel/pvinstance__AutoRecover_00583860.cpp",
 "exact copy in exported unit"
 ],
 "00583920": [
@@ -29274,7 +29894,7 @@
 "exact copy in exported unit"
 ],
 "00587050": [
-"client/app/unclassified/AssemblyStage.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "005872d0": [
@@ -29286,7 +29906,7 @@
 "exact copy in exported unit"
 ],
 "00587420": [
-"client/app/unclassified/ChangeHistorySlotCtors.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "005875a0": [
@@ -29310,7 +29930,7 @@
 "exact copy in exported unit"
 ],
 "00589410": [
-"client/app/unclassified/HistoryItemCaptureProperty.cpp",
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "005897e0": [
@@ -29323,6 +29943,10 @@
 ],
 "0058bec0": [
 "client/app/gui/ArrowPanel__ArrowPanel.cpp",
+"exact copy in exported unit"
+],
+"0058c3c0": [
+"client/app/unclassified/AppUnit588_2008ChangeHistory.cpp",
 "exact copy in exported unit"
 ],
 "0058d3f0": [
@@ -29338,7 +29962,7 @@
 "exact copy in exported unit"
 ],
 "0058d6a0": [
-"client/rendering/rbxogre/RbxSceneManager__OgreRbxSceneManager.cpp",
+"client/rbxview/brickmesh__Boostinstances.cpp",
 "exact copy in exported unit"
 ],
 "0058ee00": [
@@ -29509,6 +30133,10 @@
 "client/app/unclassified/GuidRegistryCriticalSection.cpp",
 "exact copy in exported unit"
 ],
+"00594cb0": [
+"client/app/util/handle__Boostmutex.cpp",
+"exact copy in exported unit"
+],
 "00594de0": [
 "client/network/players__TreeNodeAddChildren.cpp",
 "exact copy in exported unit"
@@ -29562,11 +30190,11 @@
 "exact copy in exported unit"
 ],
 "005967d0": [
-"client/app/unclassified/FunctorInst_00596bd0.cpp",
+"client/app/unclassified/FunctorInst_00596b30.cpp",
 "exact copy in exported unit"
 ],
 "00596a10": [
-"client/app/unclassified/FunctorInst_00596bd0.cpp",
+"client/app/unclassified/FunctorInst_00596b30.cpp",
 "exact copy in exported unit"
 ],
 "00596d50": [
@@ -29746,7 +30374,7 @@
 "exact copy in exported unit"
 ],
 "0059eff0": [
-"client/app/unclassified/ChangeHistoryService__ChangeHistoryServiceRecovery_00589d60.cpp",
+"client/app/unclassified/Boostvalue_semantic.cpp",
 "exact copy in exported unit"
 ],
 "005a0140": [
@@ -29854,7 +30482,7 @@
 "exact copy in exported unit"
 ],
 "005a1680": [
-"client/app/v8datamodel/mousecommand__ShootToolShoot.cpp",
+"client/app/unclassified/Boostconvert.cpp",
 "exact copy in exported unit"
 ],
 "005a16b0": [
@@ -29999,6 +30627,10 @@
 ],
 "005a6ef0": [
 "client/app/util/Log__Leaves2008Log.cpp",
+"exact copy in exported unit"
+],
+"005a7080": [
+"client/app/unclassified/Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "005a7770": [
@@ -30262,15 +30894,15 @@
 "exact copy in exported unit"
 ],
 "005b2ec0": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "005b3020": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "005b3060": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "005b38a0": [
@@ -30538,7 +31170,7 @@
 "exact copy in exported unit"
 ],
 "005c8920": [
-"client/app/unclassified/Thunk_00561320.cpp",
+"client/app/unclassified/Boostcregex.cpp",
 "exact copy in exported unit"
 ],
 "005c8990": [
@@ -31341,6 +31973,10 @@
 "client/app/v8datamodel/Surface__AppUnit5F0_2008Surface.cpp",
 "exact copy in exported unit"
 ],
+"005f1b30": [
+"client/app/script/scriptcontext__BoostThreadStartup2008.cpp",
+"exact copy in exported unit"
+],
 "005f1dd0": [
 "client/app/v8datamodel/surface__AutoRecover_005f1dd0.cpp",
 "exact copy in exported unit"
@@ -31985,6 +32621,10 @@
 "client/app/v8datamodel/Tool__ToolEvents.cpp",
 "exact copy in exported unit"
 ],
+"005ff900": [
+"client/app/v8datamodel/Tool__ToolRecovery_005fd3d0.cpp",
+"exact copy in exported unit"
+],
 "005ffa10": [
 "client/app/v8datamodel/Tool__ToolEvents.cpp",
 "exact copy in exported unit"
@@ -32541,6 +33181,10 @@
 "client/app/v8datamodel/Flag__Flag.cpp",
 "exact copy in exported unit"
 ],
+"0061a260": [
+"client/app/v8datamodel/toolssurface__Boosttss_hooks.cpp",
+"exact copy in exported unit"
+],
 "0061a420": [
 "client/app/script/scriptcontext__LuaBridge2008Instance.cpp",
 "exact copy in exported unit"
@@ -32887,6 +33531,14 @@
 ],
 "006385f0": [
 "client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
+"exact copy in exported unit"
+],
+"00638660": [
+"client/app/unclassified/AutoRecover_00638660.cpp",
+"exact copy in exported unit"
+],
+"006388b0": [
+"client/app/unclassified/AutoRecover_006388b0.cpp",
 "exact copy in exported unit"
 ],
 "006390a0": [
@@ -33250,15 +33902,15 @@
 "exact copy in exported unit"
 ],
 "0064a5b0": [
-"client/app/v8world/sleepstage2.cpp",
+"client/app/v8world/SleepStage2__SleepStage2008.cpp",
 "exact copy in exported unit"
 ],
 "0064a5f0": [
-"client/app/v8world/sleepstage2.cpp",
+"client/app/v8world/SleepStage2__SleepStage2008.cpp",
 "exact copy in exported unit"
 ],
 "0064a660": [
-"client/app/v8world/sleepstage2.cpp",
+"client/app/v8world/SleepStage2__SleepStage2008.cpp",
 "exact copy in exported unit"
 ],
 "0064a8c0": [
@@ -33762,7 +34414,7 @@
 "exact copy in exported unit"
 ],
 "00681c30": [
-"client/app/v8datamodel/BrickColor__BrickColorMapPopulation.cpp",
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
 "exact copy in exported unit"
 ],
 "00682ad0": [
@@ -33941,6 +34593,10 @@
 "client/rendering/g3d/png/png__Png5png.c",
 "exact copy in exported unit"
 ],
+"006a6f30": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
 "006a72d0": [
 "client/app/unclassified/CXTPReportRecordItem.cpp",
 "exact copy in exported unit"
@@ -33985,6 +34641,10 @@
 "client/app/gui/scorehud__Inferred_005ad6d0.cpp",
 "exact copy in exported unit"
 ],
+"006b9a30": [
+"client/rbxview/brickmesh__Boostinstances.cpp",
+"exact copy in exported unit"
+],
 "006b9a60": [
 "client/rendering/g3d/glg3dcpp/Win32Window.cpp",
 "exact copy in exported unit"
@@ -33994,7 +34654,7 @@
 "exact copy in exported unit"
 ],
 "006ba6b0": [
-"client/win/RobloxTreeCtrl.cpp",
+"client/win/RobloxTreeCtrl__CSelectionTreeCtrl.cpp",
 "exact copy in exported unit"
 ],
 "006ba700": [
@@ -34197,6 +34857,10 @@
 "client/app/v8world/Joint__JointFaces.cpp",
 "exact copy in exported unit"
 ],
+"006cb080": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
+"exact copy in exported unit"
+],
 "006cf1c0": [
 "client/app/unclassified/CXTPBatchAllocManagerT__TwinInst_006d06a0.cpp",
 "exact copy in exported unit"
@@ -34385,6 +35049,10 @@
 "client/app/unclassified/Thunk_006da420.cpp",
 "exact copy in exported unit"
 ],
+"006e8d20": [
+"client/rbxview/brickmesh__Boostinstances.cpp",
+"exact copy in exported unit"
+],
 "006f6a20": [
 "client/app/gui/ChatOutput__ChatOutput.cpp",
 "exact copy in exported unit"
@@ -34399,6 +35067,10 @@
 ],
 "006fa5a0": [
 "client/rendering/g3d/glg3dcpp/Win32Window.cpp",
+"exact copy in exported unit"
+],
+"006fd220": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "006fd900": [
@@ -34659,6 +35331,10 @@
 ],
 "0079fd20": [
 "client/app/unclassified/ZlibDeflateOb1.cpp",
+"exact copy in exported unit"
+],
+"007a0770": [
+"client/win/InstanceExplorer__CInstanceExplorer.cpp",
 "exact copy in exported unit"
 ],
 "007a1400": [
@@ -35673,40 +36349,8 @@
 "client/network/Players__ErrorUploaderUpload.cpp",
 "exact receipt in exported unit"
 ],
-"0041f9b0": [
-"client/win/SettingsDialog.cpp",
-"exact receipt in exported unit"
-],
-"0041f9d0": [
-"client/win/insertobjectdialog__CInsertObjectDialog.cpp",
-"exact receipt in exported unit"
-],
-"0041f9f0": [
-"client/win/insertobjectdialog__CInsertObjectDialog.cpp",
-"exact receipt in exported unit"
-],
-"0041fbb0": [
-"client/win/insertobjectdialog__CInsertObjectDialog.cpp",
-"exact receipt in exported unit"
-],
-"0041fe00": [
-"client/win/insertobjectdialog__CInsertObjectDialog.cpp",
-"exact receipt in exported unit"
-],
-"0041ff40": [
-"client/win/insertobjectdialog__CInsertObjectDialog.cpp",
-"exact receipt in exported unit"
-],
-"00420580": [
-"client/win/insertobjectdialog__CInsertObjectDialog.cpp",
-"exact receipt in exported unit"
-],
-"00420780": [
-"client/app/v8datamodel/FlagStand__FlagStand.cpp",
-"exact receipt in exported unit"
-],
-"00421e70": [
-"client/app/v8datamodel/FlagStand__FlagStand.cpp",
+"00425320": [
+"client/win/RobloxTreeCtrl__CRobloxTreeCtrl.cpp",
 "exact receipt in exported unit"
 ],
 "00427480": [
@@ -35762,7 +36406,7 @@
 "exact receipt in exported unit"
 ],
 "00431f10": [
-"client/win/MainFrm.cpp",
+"client/win/MainFrm__CMainFrameCommands.cpp",
 "exact receipt in exported unit"
 ],
 "00432000": [
@@ -35786,7 +36430,7 @@
 "exact receipt in exported unit"
 ],
 "00434020": [
-"client/win/ObjectBrowser.cpp",
+"client/win/ObjectBrowser__CDeclarationView.cpp",
 "exact receipt in exported unit"
 ],
 "00434ff0": [
@@ -36027,10 +36671,6 @@
 ],
 "00461750": [
 "client/app/unclassified/CScintillaView.cpp",
-"exact receipt in exported unit"
-],
-"00466b80": [
-"client/app/v8datamodel/FlagStand__FlagStand.cpp",
 "exact receipt in exported unit"
 ],
 "00466e10": [
@@ -36441,6 +37081,10 @@
 "client/rbxview/part__ViewNewPartConstructor2008.cpp",
 "exact receipt in exported unit"
 ],
+"004f1a00": [
+"client/app/util/face__PlayerNativeMaterialRecovery_004f1a00.cpp",
+"exact receipt in exported unit"
+],
 "005023e0": [
 "client/rendering/renderlib/renderscene__RenderSceneBase2008.cpp",
 "exact receipt in exported unit"
@@ -36451,6 +37095,14 @@
 ],
 "00504bf0": [
 "client/app/unclassified/RenderScene.cpp",
+"exact receipt in exported unit"
+],
+"00506b80": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
+"exact receipt in exported unit"
+],
+"00506dd0": [
+"client/rendering/renderlib/renderscene__RenderSceneNew2008.cpp",
 "exact receipt in exported unit"
 ],
 "00507740": [
@@ -36901,12 +37553,20 @@
 "client/app/util/boost__ReflectionDescriptors.cpp",
 "exact receipt in exported unit"
 ],
-"00579100": [
-"client/network/players__BoundFuncDescCallTemplates2008.cpp",
-"exact receipt in exported unit"
-],
 "0057a850": [
 "client/app/util/name__AppUnit5ACScriptContext.cpp",
+"exact receipt in exported unit"
+],
+"0057ad70": [
+"client/app/v8datamodel/DataModel__DataModelRecovery_00578ef0.cpp",
+"exact receipt in exported unit"
+],
+"0057b020": [
+"client/app/v8datamodel/DataModel__DataModelRecovery_00578ef0.cpp",
+"exact receipt in exported unit"
+],
+"0057b030": [
+"client/app/v8datamodel/DataModel__DataModelRecovery_00578ef0.cpp",
 "exact receipt in exported unit"
 ],
 "0057b630": [
@@ -37677,6 +38337,10 @@
 "client/app/v8datamodel/locakbackpack__LocalBackpack2008.cpp",
 "exact receipt in exported unit"
 ],
+"005fd3d0": [
+"client/app/v8datamodel/Tool__ToolRecovery_005fd3d0.cpp",
+"exact receipt in exported unit"
+],
 "005fe240": [
 "client/app/util/name__AppUnit5ACScriptContext.cpp",
 "exact receipt in exported unit"
@@ -38057,14 +38721,6 @@
 "client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
 "exact receipt in exported unit"
 ],
-"00638660": [
-"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
-"exact receipt in exported unit"
-],
-"006388b0": [
-"client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
-"exact receipt in exported unit"
-],
 "0063aa10": [
 "client/app/v8datamodel/Value__AppUnit634_2008Value.cpp",
 "exact receipt in exported unit"
@@ -38138,15 +38794,15 @@
 "exact receipt in exported unit"
 ],
 "0064a950": [
-"client/app/v8world/sleepstage2.cpp",
+"client/app/v8world/SleepStage2__SleepStage2008.cpp",
 "exact receipt in exported unit"
 ],
 "0064b330": [
-"client/app/v8world/sleepstage2.cpp",
+"client/app/v8world/SleepStage2__SleepStage2008.cpp",
 "exact receipt in exported unit"
 ],
 "0064b840": [
-"client/app/v8world/sleepstage2.cpp",
+"client/app/v8world/SleepStage2__SleepStage2008.cpp",
 "exact receipt in exported unit"
 ],
 "0065ff20": [

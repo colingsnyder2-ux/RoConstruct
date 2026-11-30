@@ -1,10 +1,10 @@
 // =============================================================================
-// FlagStand.cpp
+// flagstand.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/FlagStand.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/flagstand.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. Where this file
 // is a compiled unit, its object is checked identical to the live recovery source
@@ -44,6 +44,26 @@ namespace RBX
 		return possibleLocations[index];
 	}
 }
+
+#include <stddef.h>
+
+struct NativeFlagFamilyLayout
+{
+	static size_t teamColorAfterConnection()
+	{
+		return offsetof(RBX::FlagStand, teamColor) - offsetof(RBX::FlagStand, standTouched);
+	}
+	static size_t connectionSize() { return sizeof(boost::signals::scoped_connection); }
+#ifdef NATIVE_FLAGSTAND_LAYOUT
+	typedef char StandTouched[offsetof(RBX::FlagStand, standTouched) == 0x3e8 ? 1 : -1];
+	typedef char TeamColor[offsetof(RBX::FlagStand, teamColor) == 0x3fc ? 1 : -1];
+	typedef char Size[sizeof(RBX::FlagStand) == 0x41c ? 1 : -1];
+#endif
+};
+
+size_t nativeFlagStandTeamColorAfterConnection() { return NativeFlagFamilyLayout::teamColorAfterConnection(); }
+size_t nativeFlagStandConnectionSize() { return NativeFlagFamilyLayout::connectionSize(); }
+size_t nativeFlagStandBrickColorSize() { return sizeof(RBX::BrickColor); }
 
 #include "reflection/property.h"
 

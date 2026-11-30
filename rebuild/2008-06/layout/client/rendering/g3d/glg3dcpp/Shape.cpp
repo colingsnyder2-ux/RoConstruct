@@ -64,6 +64,43 @@ template class RBX::Reflection::EnumDesc<RBX::Soundscape::ReverbType>;
 
 template class RBX::Reflection::EnumDesc<RBX::Camera::CameraType>;
 
+// INFERRED: method name getEnumItem (placeholder; no donor name recovered; the slot/binding is evidence).
+#undef _RELEASEASSERT
+#include <memory>
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Surfaces.h"
+#include "reflection/reflection.h"
+#include "util/SurfaceTypeType.h"
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		inline const Type& Type::singleton<Controller::InputType>()
+		{
+			return EnumDesc<Controller::InputType>::singleton();
+		}
+	}
+
+	template<NormalId id, typename Enum>
+	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
+	{
+	private:
+		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
+	public:
+		// slot 16 (+0x40)
+		const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
+		{
+			Enum value = getset->getValue(instance);
+			return Reflection::EnumDesc<Enum>::singleton().convertToItem(value);
+		}
+	};
+
+	template class SurfaceEnumPropDescriptor<NORM_Y, SurfaceType>;
+	template class SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType>;
+}
+
 #include "v8datamodel/Feature.h"
 
 template class RBX::Reflection::EnumDesc<RBX::Feature::LeftRight>;

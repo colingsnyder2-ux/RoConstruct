@@ -404,6 +404,25 @@ template class std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost
 
 bool RBX::Instance::isDescendentOf(RBX::Instance const * node) const { Instance* p = parent; while (node != p) { if (!p) return false; p = p->parent; } return true; }
 
+#include <stddef.h>
+#include "v8datamodel/Seat.h"
+
+struct NativeSeatLayout
+{
+#ifdef NATIVE_SEAT_LAYOUT
+	typedef char SeatTouched[offsetof(RBX::Seat, seatTouched) == 0x3e8 ? 1 : -1];
+	typedef char HumanoidSeated[offsetof(RBX::Seat, humanoidSeated) == 0x3fc ? 1 : -1];
+	typedef char SleepTime[offsetof(RBX::Seat, sleepTime) == 0x410 ? 1 : -1];
+	typedef char Weld[offsetof(RBX::Seat, weld) == 0x418 ? 1 : -1];
+	typedef char Size[sizeof(RBX::Seat) == 0x43c ? 1 : -1];
+#endif
+	static size_t partSize() { return sizeof(RBX::PartInstance); }
+};
+
+size_t nativeSeatInstanceSize() { return sizeof(RBX::Instance); }
+size_t nativeSeatPartInstanceSize() { return NativeSeatLayout::partSize(); }
+size_t nativeSeatSize() { return sizeof(RBX::Seat); }
+
 namespace RBX
 {
 Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)>
