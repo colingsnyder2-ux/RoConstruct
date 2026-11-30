@@ -1,38 +1,6 @@
 {
- "files": 4096,
+ "files": 4097,
  "merged_units": {
-  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Shape.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/Thunk_00447e70.cpp",
-    "rebuild/2008-06/native-classes/Thunk_00447ee0.cpp",
-    "rebuild/2008-06/native-classes/Thunk_00447f50.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_0056be10.cpp",
-    "rebuild/2008-06/native-classes/Thunk_005bbea0.cpp",
-    "rebuild/2008-06/native-classes/Thunk_005cd8b0.cpp",
-    "rebuild/2008-06/native-classes/Exact_enum_item.cpp",
-    "rebuild/2008-06/native-classes/Thunk_0060b840.cpp",
-    "rebuild/2008-06/native-classes/Thunk_0060b8b0.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/flagstand.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
-    "rebuild/2008-06/native-classes/Exact_NativeFlagFamilyLayout.cpp",
-    "rebuild/2008-06/native-classes/FlagStandService.cpp"
-   ],
-   "flags": "",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espclaude_12fb1623c20ba0ae__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandservicelocalaa4966d7c1be1498__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandvirtualbe7b24435e7fb07c__O2GSEHscMDfp.cpp",
-    "rebuild/2008-06/native-classes/FlagStand.cpp"
-   ]
-  },
   "rebuild/2008-06/layout/client/app/gui/ArrowPanel.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/GuiWidgets2008Arrow.cpp",
@@ -667,6 +635,22 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
   },
+  "rebuild/2008-06/layout/client/app/v8datamodel/flagstand.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp",
+    "rebuild/2008-06/native-classes/Exact_NativeFlagFamilyLayout.cpp",
+    "rebuild/2008-06/native-classes/FlagStandService.cpp"
+   ],
+   "flags": "",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espclaude_12fb1623c20ba0ae__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandservicelocalaa4966d7c1be1498__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_flagstandvirtualbe7b24435e7fb07c__O2GSEHscMDfp.cpp",
+    "rebuild/2008-06/native-classes/FlagStand.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/app/v8datamodel/GuiBuilder.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
@@ -965,6 +949,40 @@
     "rebuild/2008-06/native-classes/LuaArgs.cpp"
    ]
   },
+  "rebuild/2008-06/layout/client/app/v8datamodel/workspace.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/AppUnit5A0_2008Workspace.cpp",
+    "rebuild/2008-06/native-classes/AxisMoveToolCore.cpp",
+    "rebuild/2008-06/native-classes/ModelToolFactories.cpp",
+    "rebuild/2008-06/native-classes/PartToolFactories.cpp",
+    "rebuild/2008-06/native-classes/SurfaceTool.cpp",
+    "rebuild/2008-06/native-classes/SurfaceToolFactories.cpp",
+    "rebuild/2008-06/native-classes/ToolVerbFactoriesBasic.cpp",
+    "rebuild/2008-06/native-classes/WorkspaceGroup.cpp",
+    "rebuild/2008-06/native-classes/WorkspaceSelectAll.cpp"
+   ],
+   "flags": "",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_camerastatevirtual_594bbcc27dbeb602__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_workspacecameracall_f1bc359cfb700d43__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeL_184cf9025cd54f62__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_6f0d189a6d77d9cd__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_a0963462eb77d728__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_a34b51fb93b16b65__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_workspacepositiveitemsfd18f79fafefab0d__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_workspacestarterasece39cbbb8deeb878__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/AppUnit5A4WorkspaceReflection.cpp",
+    "rebuild/2008-06/native-classes/Exact_RunServiceCpuStats2008.cpp",
+    "rebuild/2008-06/native-classes/AnalogConv_005a0de0.cpp",
+    "rebuild/2008-06/native-classes/ArrowToolFactory.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_006159f0.cpp",
+    "rebuild/2008-06/native-classes/FlatTool.cpp",
+    "rebuild/2008-06/native-classes/ResizeToolCore.cpp",
+    "rebuild/2008-06/native-classes/RocketToolCore.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/app/v8kernel/Body.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/BodyPrimitive2008Body.cpp",
@@ -996,6 +1014,21 @@
    "path": "inferred",
    "left_out": [
     "rebuild/2008-06/native-classes/donor_i/openrbx-client/roc_kms_barrier_9872e41c7b51c383__O2Ob2OyGFGSE.cpp"
+   ]
+  },
+  "rebuild/2008-06/layout/client/app/v8kernel/kernel.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/KernelStep.cpp",
+    "rebuild/2008-06/native-classes/Exact_KernelMatrixSize.cpp",
+    "rebuild/2008-06/native-classes/KernelRecovery.cpp"
+   ],
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_kernelindexoffset_1f119e5d97fd81c5__O2Ob2OyGFGSE.cpp",
+    "rebuild/2008-06/native-classes/KernelRecovery_005fb650.cpp",
+    "rebuild/2008-06/native-classes/Kernel2008.cpp"
    ]
   },
   "rebuild/2008-06/layout/client/app/v8kernel/Link.cpp": {
@@ -1046,6 +1079,46 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8tree/Instance.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/InstanceRecovery_00559350.cpp",
+    "rebuild/2008-06/native-classes/AppUnit558_2008Instance.cpp",
+    "rebuild/2008-06/native-classes/Exact_NativeSeatLayout.cpp",
+    "rebuild/2008-06/native-classes/func_007f1c20.cpp",
+    "rebuild/2008-06/native-classes/InstanceSignalDescriptors.cpp",
+    "rebuild/2008-06/native-classes/ChangeHistoryStart.cpp",
+    "rebuild/2008-06/native-classes/InstanceAnchorChildren.cpp",
+    "rebuild/2008-06/native-classes/InstanceArchivableDescriptor.cpp",
+    "rebuild/2008-06/native-classes/InstanceClassLookup.cpp",
+    "rebuild/2008-06/native-classes/InstanceDescendantPropagation.cpp",
+    "rebuild/2008-06/native-classes/InstanceFullName.cpp",
+    "rebuild/2008-06/native-classes/InstanceLifetime.cpp",
+    "rebuild/2008-06/native-classes/InstanceNameDescriptor.cpp",
+    "rebuild/2008-06/native-classes/InstanceParentDescriptor.cpp"
+   ],
+   "flags": "",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_reconstructvector_fbc3142ffebf0181__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_instance_predelete_774736f7fbf4a3d4__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeM_a5aa04164fc901dc__O2GSEHscMD.cpp",
+    "rebuild/2008-06/native-classes/InstanceChildPermission.cpp",
+    "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
+    "rebuild/2008-06/native-classes/InstanceBaseCallbacks.cpp",
+    "rebuild/2008-06/native-classes/InstanceSerialization.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_0055a8f0.cpp",
+    "rebuild/2008-06/native-classes/InstanceAncestorChanged.cpp",
+    "rebuild/2008-06/native-classes/InstanceAncestorChangedNative.cpp",
+    "rebuild/2008-06/native-classes/InstanceChildAcceptance.cpp",
+    "rebuild/2008-06/native-classes/InstanceChildListener.cpp",
+    "rebuild/2008-06/native-classes/InstanceContainment.cpp",
+    "rebuild/2008-06/native-classes/InstanceDescendantEvents.cpp",
+    "rebuild/2008-06/native-classes/InstanceParent.cpp",
+    "rebuild/2008-06/native-classes/InstanceReadChildren.cpp",
+    "rebuild/2008-06/native-classes/InstanceReadProperty.cpp"
+   ]
   },
   "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
    "sources": [
@@ -1207,6 +1280,25 @@
    "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "original"
+  },
+  "rebuild/2008-06/layout/client/app/v8world/Primitive.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/PrimitiveState.cpp",
+    "rebuild/2008-06/native-classes/EdgeListInsert.cpp",
+    "rebuild/2008-06/native-classes/AppUnit5E4Primitive.cpp",
+    "rebuild/2008-06/native-classes/SleepStage2008Primitive.cpp",
+    "rebuild/2008-06/native-classes/PrimitiveEdges.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/PrimitiveLifetime.cpp",
+    "rebuild/2008-06/native-classes/ContactUnit2008Contact.cpp",
+    "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp",
+    "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
+    "rebuild/2008-06/native-classes/Exact_PrimitiveEdgeMembership.cpp"
+   ]
   },
   "rebuild/2008-06/layout/client/app/v8world/RigidJoint.cpp": {
    "sources": [
@@ -1695,6 +1787,22 @@
     "rebuild/2008-06/native-classes/G3DRenderDevice.cpp"
    ]
   },
+  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Shape.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/Thunk_00447e70.cpp",
+    "rebuild/2008-06/native-classes/Thunk_00447ee0.cpp",
+    "rebuild/2008-06/native-classes/Thunk_00447f50.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_0056be10.cpp",
+    "rebuild/2008-06/native-classes/Thunk_005bbea0.cpp",
+    "rebuild/2008-06/native-classes/Thunk_005cd8b0.cpp",
+    "rebuild/2008-06/native-classes/Exact_enum_item.cpp",
+    "rebuild/2008-06/native-classes/Thunk_0060b840.cpp",
+    "rebuild/2008-06/native-classes/Thunk_0060b8b0.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred"
+  },
   "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/TextureManager.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/G3DTextureManager.cpp"
@@ -1869,6 +1977,20 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
   },
+  "rebuild/2008-06/layout/client/win/DHTMLWindow.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindow.cpp",
+    "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008DHTMLLayout.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string /I{headers}/boost-function-pod-vtable-memptr",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/LuaHtmlBinder2008.cpp",
+    "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindowService.cpp",
+    "rebuild/2008-06/native-classes/AppLeaves2008Marshaller.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/win/DxUserInput.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/DxUserInput.cpp",
@@ -1982,6 +2104,25 @@
     "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
    ]
   },
+  "rebuild/2008-06/layout/client/win/Roblox.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/CRobloxApp.cpp",
+    "rebuild/2008-06/native-classes/CRobloxDHtmlDialog.cpp",
+    "rebuild/2008-06/native-classes/AppLeaves2008DocTemplates.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string",
+   "status": "merged and tidied (per-symbol identical; link order unproven)",
+   "path": "inferred",
+   "left_out": [
+    "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008Layout3.cpp",
+    "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManager.cpp",
+    "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManagerCtor.cpp",
+    "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
+    "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
+    "rebuild/2008-06/native-classes/CRobloxCommandLineInfo.cpp",
+    "rebuild/2008-06/native-classes/CRobloxControlColorSelector.cpp"
+   ]
+  },
   "rebuild/2008-06/layout/client/win/RobloxDoc.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/CUploadPlaceDialog.cpp",
@@ -2087,159 +2228,18 @@
     "rebuild/2008-06/native-classes/WorkspaceEvents.cpp",
     "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp"
    ]
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/workspace.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/AppUnit5A0_2008Workspace.cpp",
-    "rebuild/2008-06/native-classes/AxisMoveToolCore.cpp",
-    "rebuild/2008-06/native-classes/ModelToolFactories.cpp",
-    "rebuild/2008-06/native-classes/PartToolFactories.cpp",
-    "rebuild/2008-06/native-classes/SurfaceTool.cpp",
-    "rebuild/2008-06/native-classes/SurfaceToolFactories.cpp",
-    "rebuild/2008-06/native-classes/ToolVerbFactoriesBasic.cpp",
-    "rebuild/2008-06/native-classes/WorkspaceGroup.cpp",
-    "rebuild/2008-06/native-classes/WorkspaceSelectAll.cpp"
-   ],
-   "flags": "",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_camerastatevirtual_594bbcc27dbeb602__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_workspacecameracall_f1bc359cfb700d43__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeL_184cf9025cd54f62__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_6f0d189a6d77d9cd__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_a0963462eb77d728__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_a34b51fb93b16b65__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_workspacepositiveitemsfd18f79fafefab0d__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_workspacestarterasece39cbbb8deeb878__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/AppUnit5A4WorkspaceReflection.cpp",
-    "rebuild/2008-06/native-classes/Exact_RunServiceCpuStats2008.cpp",
-    "rebuild/2008-06/native-classes/AnalogConv_005a0de0.cpp",
-    "rebuild/2008-06/native-classes/ArrowToolFactory.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_006159f0.cpp",
-    "rebuild/2008-06/native-classes/FlatTool.cpp",
-    "rebuild/2008-06/native-classes/ResizeToolCore.cpp",
-    "rebuild/2008-06/native-classes/RocketToolCore.cpp"
-   ]
-  },
-  "rebuild/2008-06/layout/client/app/v8kernel/kernel.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/KernelStep.cpp",
-    "rebuild/2008-06/native-classes/Exact_KernelMatrixSize.cpp",
-    "rebuild/2008-06/native-classes/KernelRecovery.cpp"
-   ],
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espeon_kernelindexoffset_1f119e5d97fd81c5__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/KernelRecovery_005fb650.cpp",
-    "rebuild/2008-06/native-classes/Kernel2008.cpp"
-   ]
-  },
-  "rebuild/2008-06/layout/client/app/v8tree/Instance.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/InstanceRecovery_00559350.cpp",
-    "rebuild/2008-06/native-classes/AppUnit558_2008Instance.cpp",
-    "rebuild/2008-06/native-classes/Exact_NativeSeatLayout.cpp",
-    "rebuild/2008-06/native-classes/func_007f1c20.cpp",
-    "rebuild/2008-06/native-classes/InstanceSignalDescriptors.cpp",
-    "rebuild/2008-06/native-classes/ChangeHistoryStart.cpp",
-    "rebuild/2008-06/native-classes/InstanceAnchorChildren.cpp",
-    "rebuild/2008-06/native-classes/InstanceArchivableDescriptor.cpp",
-    "rebuild/2008-06/native-classes/InstanceClassLookup.cpp",
-    "rebuild/2008-06/native-classes/InstanceDescendantPropagation.cpp",
-    "rebuild/2008-06/native-classes/InstanceFullName.cpp",
-    "rebuild/2008-06/native-classes/InstanceLifetime.cpp",
-    "rebuild/2008-06/native-classes/InstanceNameDescriptor.cpp",
-    "rebuild/2008-06/native-classes/InstanceParentDescriptor.cpp"
-   ],
-   "flags": "",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_reconstructvector_fbc3142ffebf0181__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_instance_predelete_774736f7fbf4a3d4__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeM_a5aa04164fc901dc__O2GSEHscMD.cpp",
-    "rebuild/2008-06/native-classes/InstanceChildPermission.cpp",
-    "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
-    "rebuild/2008-06/native-classes/InstanceBaseCallbacks.cpp",
-    "rebuild/2008-06/native-classes/InstanceSerialization.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_0055a8f0.cpp",
-    "rebuild/2008-06/native-classes/InstanceAncestorChanged.cpp",
-    "rebuild/2008-06/native-classes/InstanceAncestorChangedNative.cpp",
-    "rebuild/2008-06/native-classes/InstanceChildAcceptance.cpp",
-    "rebuild/2008-06/native-classes/InstanceChildListener.cpp",
-    "rebuild/2008-06/native-classes/InstanceContainment.cpp",
-    "rebuild/2008-06/native-classes/InstanceDescendantEvents.cpp",
-    "rebuild/2008-06/native-classes/InstanceParent.cpp",
-    "rebuild/2008-06/native-classes/InstanceReadChildren.cpp",
-    "rebuild/2008-06/native-classes/InstanceReadProperty.cpp"
-   ]
-  },
-  "rebuild/2008-06/layout/client/app/v8world/Primitive.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/PrimitiveState.cpp",
-    "rebuild/2008-06/native-classes/EdgeListInsert.cpp",
-    "rebuild/2008-06/native-classes/AppUnit5E4Primitive.cpp",
-    "rebuild/2008-06/native-classes/SleepStage2008Primitive.cpp",
-    "rebuild/2008-06/native-classes/PrimitiveEdges.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/PrimitiveLifetime.cpp",
-    "rebuild/2008-06/native-classes/ContactUnit2008Contact.cpp",
-    "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp",
-    "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
-    "rebuild/2008-06/native-classes/Exact_PrimitiveEdgeMembership.cpp"
-   ]
-  },
-  "rebuild/2008-06/layout/client/win/DHTMLWindow.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindow.cpp",
-    "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008DHTMLLayout.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string /I{headers}/boost-function-pod-vtable-memptr",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/LuaHtmlBinder2008.cpp",
-    "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindowService.cpp",
-    "rebuild/2008-06/native-classes/AppLeaves2008Marshaller.cpp"
-   ]
-  },
-  "rebuild/2008-06/layout/client/win/Roblox.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/CRobloxApp.cpp",
-    "rebuild/2008-06/native-classes/CRobloxDHtmlDialog.cpp",
-    "rebuild/2008-06/native-classes/AppLeaves2008DocTemplates.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string",
-   "status": "merged and tidied (per-symbol identical; link order unproven)",
-   "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008Layout3.cpp",
-    "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManager.cpp",
-    "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManagerCtor.cpp",
-    "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
-    "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
-    "rebuild/2008-06/native-classes/CRobloxCommandLineInfo.cpp",
-    "rebuild/2008-06/native-classes/CRobloxControlColorSelector.cpp"
-   ]
   }
  },
- "inferred_path_files": 3648,
+ "inferred_path_files": 3649,
  "status": {
-  "clean-identical": 3644,
+  "clean-identical": 3645,
   "verbatim-identical": 39,
   "dropped": 156,
   "clean (token-identical)": 236,
   "verbatim (line-sensitive macros)": 18
  },
  "held_back": {
-  "no original path, exported as function-map piece or unclassified source": 2617,
+  "no original path, exported as function-map piece or unclassified source": 2618,
   "merge or conflict, exported as piece": 867,
   "no original path, exported as unclassified/<Class>": 112,
   "inferred path with no folder evidence": 31,
@@ -2247,7 +2247,7 @@
   "library source (XTP, MFC, ATL): no Roblox path": 232,
   "requires_identity_review": 6,
   "wrapper around donor or library source": 349,
-  "no original path": 484,
+  "no original path": 483,
   "merge or conflict": 11,
   "profile overlay header (reached only through a unit /I flag)": 79,
   "absolute local path survives tidy": 1,
@@ -11188,6 +11188,11 @@
   },
   "rebuild/2008-06/layout/client/win/Roblox__CRbxDocTemplate.cpp": {
    "source": "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/unclassified/CReflectorWnd__CReflectorWnd.cpp": {
+   "source": "rebuild/2008-06/native-classes/CReflectorWnd.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -22729,7 +22734,7 @@
   "exported_percent": 33.15,
   "tiers": {
    "inferred path": {
-    "files": 3573,
+    "files": 3574,
     "functions": 3247,
     "bytes": 586590
    },
@@ -22738,15 +22743,15 @@
     "functions": 948,
     "bytes": 205698
    },
-   "merged unit, complete": {
-    "files": 47,
-    "functions": 464,
-    "bytes": 120725
-   },
    "merged unit, partial": {
     "files": 112,
     "functions": 1946,
     "bytes": 327407
+   },
+   "merged unit, complete": {
+    "files": 47,
+    "functions": 464,
+    "bytes": 120725
    }
   }
  },
