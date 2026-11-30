@@ -1,10 +1,10 @@
 // =============================================================================
-// WinRecovery2008Roblox.cpp
+// CRobloxApp__WinRecovery2008Roblox.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/WinRecovery2008Roblox.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CRobloxApp__WinRecovery2008Roblox.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. Where this file
 // is a compiled unit, its object is checked identical to the live recovery source
