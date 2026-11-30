@@ -5,7 +5,7 @@
  "exported_percent": 33.15,
  "tiers": {
   "inferred path": {
-   "files": 3574,
+   "files": 3091,
    "functions": 3247,
    "bytes": 586590
   },
