@@ -16,23 +16,19 @@
 
 #include "util/LDrawEntities.h"
 
-namespace RBX { namespace LDraw2Lua {
-void LDrawModel::writeLua(std::ostream& out) const
+namespace RBX
 {
-    if (items.size() > 0) {
-        out << "-- " << "Get the current workspace" << "\n";
-        out << "local w = game:service(\"Workspace\")" << "\n";
-        out << "\n";
-        out << "-- " << "Create a new model" << "\n";
-        out << "m = Instance.new(\"Model\")" << "\n";
-        out << "m.Name = \"" << name.c_str() << "\"" << "\n";
-        out << "m.Parent = w" << "\n";
-        out << "\n";
-        size_t count = items.size();
-        for (size_t i = 0; i < count; ++i) items.at(i)->writeLua(out, "m");
+namespace LDraw2Lua
+{
+LDrawModel::~LDrawModel()
+{
+    unsigned int count = items.size();
+    for (unsigned int i = 0; i < count; ++i) {
+        LDrawItem *p = items.at(i);
+        if (p)
+            delete p;
     }
+    items.erase(items.begin(), items.end());
 }
-} }
-
-template class std::_Vector_const_iterator<RBX::LDraw2Lua::LDrawItem *,std::allocator<RBX::LDraw2Lua::LDrawItem *> >;
-template class std::vector<RBX::LDraw2Lua::LDrawItem *,std::allocator<RBX::LDraw2Lua::LDrawItem *> >;
+}
+}

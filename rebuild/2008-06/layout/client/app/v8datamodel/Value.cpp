@@ -1,15 +1,19 @@
-// 2008-06 native RBX::Value<T, sXValue> instances other than Value<double> (application range 00634000..00640000),
-// inactive. The class template, its descriptor statics and the class-name arrays are declared by the committed
-// read-only native v8datamodel/Value.h; ValueDouble2008.cpp (value-double2008-working.json) owns T = double.
-// Evidence (verified by tests/record_native_app_unit634_2008.py):
-//   * RTTI .?AV?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@, _N sBoolValue, basic_string sStringValue, Vector3 sVector3Value,
-//     CoordinateFrame sCFrameValue, Color3 sColor3Value, BrickColor sBrickColorValue (non-const char arrays, 3PADA);
-//     the 2008 binary has no Value<float>.
-//   * The shared_count<Value<T>*, Deleter> instances 00635150..00636210 (creatable-shared-count) give the per-T order
-//     int, bool, double, string, Vector3, CFrame, Color3, BrickColor; the instances below follow it.
-//   * Each Value<T> body (constructor, desc_Value BoundProp<T, 1>("Value", "Data", +0x130, onValueChanged, STANDARD),
-//     desc_ValueChanged SignalDesc<Value, void(T)>("Changed", "value")) has the DoubleValue shape; the allocation
-//     sizes are read from the create<T> bodies by the recorder.
+// =============================================================================
+// Value.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/Value.h"
 #include "util/Object.h"
 
@@ -54,18 +58,12 @@ namespace RBX
 		}
 	}
 
-	// util/Object.h declares Creator::create() only (same definition as AppUnit48C_2008Creators.cpp): slot 0 of
-	// each Value Creator vtable, 00639f20..0063a3f0 (175 B each).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
 		return Creatable<Instance>::create<Class>();
 	}
 
-	// The constructors copy the class's defaultValue: a load of the constant for int / bool, a copy from the
-	// statics std::string 0097d280 (initializer 007f86a0), Vector3 009611c0 (static zero data), CoordinateFrame
-	// 0097d3a0 (initializer 007f8760), Color3 0097d320 (zero-filled, no initializer: empty Color3()) and BrickColor
-	// 0097d3ec (initializer 007f8820 calls BrickColor::random 005b5ee0).
 	template<typename ValueType, const char* ClassName>
 	Value<ValueType, ClassName>::Value()
 		: value(defaultValue)
@@ -95,8 +93,6 @@ namespace RBX
 	template class Value<T, N>; \
 	template boost::shared_ptr<Value<T, N> > Creatable<Instance>::create<Value<T, N> >();
 
-	// Dynamic initializers in this order: 007f85b0..007f8630 (int, bool), [007f8650 / 007f8680 DoubleValue,
-	// ValueDouble2008.cpp], 007f86a0..007f8860 (string, Vector3, CFrame, Color3, BrickColor).
 	NATIVE_APPUNIT634_VALUE(int, sIntValue, 0)
 	NATIVE_APPUNIT634_VALUE(bool, sBoolValue, false)
 	NATIVE_APPUNIT634_VALUE(std::string, sStringValue, std::string())
@@ -106,8 +102,6 @@ namespace RBX
 	NATIVE_APPUNIT634_VALUE(BrickColor, sBrickColorValue, BrickColor::random())
 #undef NATIVE_APPUNIT634_VALUE
 
-	// Creator::create for every Value class (DoubleValue's 0063a080 too; create<DoubleValue> 00639800 is counted by
-	// value-double2008-working.json).
 	template boost::shared_ptr<Object> FactoryProduct<IntValue, Instance, sIntValue>::Creator::create() const;
 	template boost::shared_ptr<Object> FactoryProduct<BoolValue, Instance, sBoolValue>::Creator::create() const;
 	template boost::shared_ptr<Object> FactoryProduct<DoubleValue, Instance, sDoubleValue>::Creator::create() const;
@@ -117,9 +111,12 @@ namespace RBX
 	template boost::shared_ptr<Object> FactoryProduct<Color3Value, Instance, sColor3Value>::Creator::create() const;
 	template boost::shared_ptr<Object> FactoryProduct<BrickColorValue, Instance, sBrickColorValue>::Creator::create() const;
 
-	// ObjectValue (Value.h): desc_Value RefPropDescriptor<ObjectValue, Instance> 0097d364 (initializer 007f8880:
-	// getValue 00565e30, setValue 0063a920, STANDARD), desc_ValueChanged 0097d330 (initializer 007f88c0).
-	Reflection::RefPropDescriptor<ObjectValue, Instance> ObjectValue::desc_Value("Value", "Data", &ObjectValue::getValue, &ObjectValue::setValue, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::RefPropDescriptor<ObjectValue, Instance> ObjectValue::desc_Value(
+		"Value",
+		"Data",
+		&ObjectValue::getValue,
+		&ObjectValue::setValue,
+		Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<ObjectValue, void(boost::shared_ptr<Instance>)> ObjectValue::desc_ValueChanged("Changed", "value");
 
 	Instance* ObjectValue::getValue() const
@@ -127,7 +124,6 @@ namespace RBX
 		return value.get();
 	}
 
-	// 0063a920: compare, assign shared_from(newValue), raisePropertyChanged(desc_Value), fire desc_ValueChanged.
 	void ObjectValue::setValue(Instance* newValue)
 	{
 		if (value.get() != newValue)
@@ -138,7 +134,6 @@ namespace RBX
 		}
 	}
 
-	// 00637ae0: the classDescriptor calls in the order the original makes them (the DoubleValue one is 00636b50).
 	void registerValueClasses()
 	{
 		IntValue::classDescriptor();
@@ -153,7 +148,8 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::Color3)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::CoordinateFrame)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::Vector3)>;
@@ -195,18 +191,18 @@ template class std::allocator<std::_List_nod<boost::signals::connection,std::all
 template class std::vector<boost::any,std::allocator<boost::any> >;
 template class std::vector<boost::signals::trackable const *,std::allocator<boost::signals::trackable const *> >;
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sIntValue>();
 template void RBX::Name::callDoDeclare<RBX::sBoolValue>();
 template void RBX::Name::callDoDeclare<RBX::sStringValue>();
 template void RBX::Name::callDoDeclare<RBX::sCFrameValue>();
 template void RBX::Name::callDoDeclare<RBX::sBrickColorValue>();
 
-namespace RBX {
+namespace RBX
+{
 ObjectValue::ObjectValue()
 {
-    std::string name("Value");
-    Instance::setName(name);
+	std::string name("Value");
+	Instance::setName(name);
 }
 }
 
@@ -221,17 +217,17 @@ ObjectValue::ObjectValue()
 
 namespace RBX { namespace Reflection {
 template<class T> T& Value::genericConvert() {
-    T* id = boost::any_cast<T>(&value);
-    if (id) return *id;
-    if (isType<std::string>()) {
-        T v;
-        if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
-            value = v;
-            _type = &Type::singleton<T>();
-            return *boost::any_cast<T>(&value);
-        }
-    }
-    throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
+	T* id = boost::any_cast<T>(&value);
+	if (id) return *id;
+	if (isType<std::string>()) {
+		T v;
+		if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
+			value = v;
+			_type = &Type::singleton<T>();
+			return *boost::any_cast<T>(&value);
+		}
+	}
+	throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
 }
 template float& Value::genericConvert<float>();
 }}
@@ -240,154 +236,12 @@ template float& Value::genericConvert<float>();
 
 namespace RBX { namespace Reflection {
 template<class T> T Value::get() const {
-    if (isType<T>()) return boost::any_cast<const T&>(value);
-    Value copy(*this);
-    return copy.convert<T>();
+	if (isType<T>()) return boost::any_cast<const T&>(value);
+	Value copy(*this);
+	return copy.convert<T>();
 }
 template bool Value::get<bool>() const;
 template float Value::get<float>() const;
 template int Value::get<int>() const;
 template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 }}
-
-// Name registrations of the original Value unit (00634000 range) that AppUnit634_2008Value.cpp does not instantiate.
-// 00633560 'jmp 006332d0' and 00633580 'jmp 006333b0': each tail-calls the doDeclare whose .data name relocation is
-// 0095da08 ?sVector3Value@RBX@@3PADA / 0095da24 ?sColor3Value@RBX@@3PADA (registry), between callDoDeclare<sIntValue>
-// 00633520 and callDoDeclare<sDoubleValue> 00633540 (AppUnit634_2008Value.cpp / ValueDouble2008.cpp).
-// (The former sHint clone row here bound to no target: candidates 00401a00 / 00406700, identity not established.)
-#include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sVector3Value>(); // 00633560
-template void RBX::Name::callDoDeclare<RBX::sColor3Value>();  // 00633580
-
-// INFERRED: sub_00637a30 (placeholder name for 00637a30 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "reflection/signal.h"
-
-void sub_00637a30(RBX::Reflection::SignalDescImpl<1, void(G3D::Vector3)>::GenericSlotAdapter* self, G3D::Vector3 v)
-{
-	(*self)(v);
-}
-
-// 006154e0: Value::genericConvert<MeshId> (inactive)
-#include "util/MeshId.h"
-#include "util/MeshIdType.h"
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<>
-		MeshId& Value::genericConvert<MeshId>()
-		{
-			MeshId* id = boost::any_cast<MeshId>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				MeshId v;
-				if (StringConverter<MeshId>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<MeshId>();
-					return *boost::any_cast<MeshId>(&value);
-				}
-			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
-		}
-	}
-}
-
-#include "reflection/Metadata.h"
-
-namespace RBX {
-namespace Metadata {
-RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
-{
-    if (classes)
-        return classes->lookup(descriptor, flag);
-    return 0;
-}
-}
-}
-
-#include <afxwin.h>
-#include <atlsafe.h>
-
-extern void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
-
-SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
-    ATL::CComSafeArray<VARIANT> array;
-    array.Create(static_cast<ULONG>(values->size()));
-    for (unsigned int i = 0; i < values->size(); i++)
-        { RBX::Reflection::Value* value=&(*values)[i]; VARIANT* dest=&array[(LONG)i]; valueToVariant(value,dest); }
-    return array.Detach();
-}
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class ATL::CComSafeArray<tagVARIANT,12>;
-
-// 2008-06 native SignalDescImpl<N, S>::GenericSlotAdapter::operator() and ::fire instances (inactive) of the owner
-// units listed per row below. The 1-argument operator() body is the inline one of the native reflection/signal.h; the
-// 2-argument one is declared only, so it is defined here exactly like AppUnit554RunServiceTemplates.cpp /
-// AppUnit628Explosion.cpp (vector<any>(2), args[0] = a, args[1] = b, wrapper->execute).
-#include "reflection/property.h"
-#include "v8tree/Instance.h"
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Color3.h>
-#include <string>
-#include <vector>
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
-		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
-		}
-	}
-}
-
-using namespace RBX;
-using namespace RBX::Reflection;
-typedef boost::shared_ptr<Instance> InstancePtr;
-
-#define ADAPTER1(T) template void SignalDescImpl<1, void(T)>::GenericSlotAdapter::operator()(T);
-ADAPTER1(std::string)               // 0041b5a0
-ADAPTER1(InstancePtr)               // 0049a770
-ADAPTER1(double)                    // 00636430
-ADAPTER1(G3D::Vector3)              // 006364f0
-ADAPTER1(G3D::CoordinateFrame)      // 006365c0
-ADAPTER1(G3D::Color3)               // 00636670
-ADAPTER1(BrickColor)                // 00636740
-template void SignalDescImpl<2, void(std::string, InstancePtr)>::GenericSlotAdapter::operator()(std::string, InstancePtr); // 00491090
-template void SignalDescImpl<2, void(std::string, bool)>::GenericSlotAdapter::operator()(std::string, bool);               // 004b35e0
-template void SignalDescImpl<2, void(InstancePtr, const PropertyDescriptor*)>::GenericSlotAdapter::operator()(InstancePtr, const PropertyDescriptor*); // 00578670
-template void SignalDescImpl<2, void(std::string, int)>::fire(SignalSource*, std::string, int);                            // 004b6040
-
-// 004a0c90 (registry placeholder func_004a0c90): boost::signal3<void, std::string, int, std::string>::operator()
-// (thiscall, ret 0x40: hidden unusable result + string, int, string; ecx = TSignalInstance + 0x10). Its only caller is
-// SignalDescImpl<3, void(std::string, int, std::string)>::fire 004a0f00 (Client::event_ConnectionFailed, fired by
-// Client::OnReceive 004a1070), whose body stays blocked: the core reflection/signal.h has no arity-3 fire (proposal).
-// Same explicit-instantiation pattern as the signal2 rows of AppUnit4B0_2008Signals.cpp / AppUnit48C_2008Signals.cpp.
-template class boost::signal3<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> > >;
-
-// 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-
-template double & boost::any_cast<double &>(boost::any &);

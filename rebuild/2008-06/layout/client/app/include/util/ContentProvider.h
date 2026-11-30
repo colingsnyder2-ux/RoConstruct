@@ -15,6 +15,7 @@
 // =============================================================================
 
 #pragma once
+#define MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
 #include "util/ContentId.h"
 #include "util/ContentRequest.h" // INFERRED: 2008 ContentProvider stores std::list<ContentRequest> (NativeContentProvider.h, sizeof 0x19c)
 #include "util/boost.hpp"
@@ -133,5 +134,7 @@ namespace RBX
 
 	public:
 		static MD5Hasher* create();
+		// INFERRED: 0055bf20 (called only by TextXmlParser::parse 0058f6c0); donor/2007 MD5Hasher::convertToLegacyHash.
+		static std::string convertToLegacyHash(std::string hash);
 	};
 }

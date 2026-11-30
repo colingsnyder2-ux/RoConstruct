@@ -1,35 +1,20 @@
+// =============================================================================
+// CPropGrid.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CPropGrid.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "CPropGrid.h"
-#include "v8tree/PropertyChanged.h"
-
-void CPropGrid::onEvent(const RBX::Instance*, RBX::PropertyChanged event)
-{
-    boost::recursive_mutex::scoped_lock lock(mutex);
-    if (!dirty) {
-        std::map<const RBX::Reflection::PropertyDescriptor*, Item*>::const_iterator found =
-            propertyItems.find(&event.getDescriptor());
-        if (found != propertyItems.end()) pendingItems.insert(found->second);
-        requestUpdate();
-    }
-}
-
-#include "v8tree/Instance.h"
-
-void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
-{
-    RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
-    groups.remove(instance.get());
-}
-
-void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
-{
-    groups.add(instance.get());
-    RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::connect(instance, this);
-}
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
-template class std::vector<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
 
 BEGIN_MESSAGE_MAP(CPropGrid, CXTPPropertyGrid)
     ON_WM_CREATE()

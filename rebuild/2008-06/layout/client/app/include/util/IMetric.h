@@ -19,7 +19,8 @@
 
 namespace RBX
 {
-	class IMetric
+	// INFERRED: __declspec(novtable) - CRobloxWnd's ctor 0045c730 stores each vtable once and registers no EH state for this base
+	class __declspec(novtable) IMetric
 	{
 	public:
 		IMetric()

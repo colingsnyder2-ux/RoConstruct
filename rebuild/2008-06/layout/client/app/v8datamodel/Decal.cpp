@@ -1,12 +1,19 @@
-// 2008-06 native RBX::Decal / RBX::Texture unit (Decal.cpp) of the application range 00594000..005a0000 (inactive),
-// against the committed native v8datamodel/Decal.h and FaceInstance.h (read-only). Original unit 00597350..0059898c,
-// dynamic initializers 007f4190..007f42c7, atexit 007fdae0..007fdba9. Verified by
-// tests/record_native_app_unit594_2008.py (receipt work/2008-06/shared-layouts/app-unit594-2008-working.json).
-// Layout (constructors 00598400 / 00598870, destructor 00597d30): texture +0x144 (TextureId, 0x20), specular +0x164
-// (0.0f), shiny +0x168 (20.0f 008222f0), Texture studsPerTile +0x16c/+0x170 (2.0f 0081c434).
-// The Decal / Texture constructors are the bodies of native-classes/DecalLifetime.cpp (counted by
-// decal-lifetime-trial.json); they are defined here only so this unit emits the Decal / Texture vtables, ??_G and the
-// ??_E adjustor thunks.
+// =============================================================================
+// Decal.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Decal.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "AppUnit594_2008/TextureIdType2008.h"   // Type::singleton<TextureId> = singleton<ContentId> (005978a0)
 #include "v8datamodel/Decal.h"
 
@@ -29,13 +36,36 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	// Dynamic initializers 007f4190, 007f41d0, 007f4210, 007f4250, 007f4290 (this order; "Appearance" 008329ac,
-	// Functionality 5 = STANDARD).
-	const Reflection::PropDescriptor<Decal, TextureId> Decal::prop_Texture("Texture", "Appearance", &Decal::getTexture, &Decal::setTexture, Reflection::PropertyDescriptor::STANDARD);
-	const Reflection::PropDescriptor<Decal, float> Decal::prop_Specular("Specular", "Appearance", &Decal::getSpecular, &Decal::setSpecular, Reflection::PropertyDescriptor::STANDARD);
-	const Reflection::PropDescriptor<Decal, float> Decal::prop_Shiny("Shiny", "Appearance", &Decal::getShiny, &Decal::setShiny, Reflection::PropertyDescriptor::STANDARD);
-	const Reflection::PropDescriptor<Texture, float> Texture::prop_StudsPerTileU("StudsPerTileU", "Appearance", &Texture::getStudsPerTileU, &Texture::setStudsPerTileU, Reflection::PropertyDescriptor::STANDARD);
-	const Reflection::PropDescriptor<Texture, float> Texture::prop_StudsPerTileV("StudsPerTileV", "Appearance", &Texture::getStudsPerTileV, &Texture::setStudsPerTileV, Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<Decal, TextureId> Decal::prop_Texture(
+		"Texture",
+		"Appearance",
+		&Decal::getTexture,
+		&Decal::setTexture,
+		Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<Decal, float> Decal::prop_Specular(
+		"Specular",
+		"Appearance",
+		&Decal::getSpecular,
+		&Decal::setSpecular,
+		Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<Decal, float> Decal::prop_Shiny(
+		"Shiny",
+		"Appearance",
+		&Decal::getShiny,
+		&Decal::setShiny,
+		Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<Texture, float> Texture::prop_StudsPerTileU(
+		"StudsPerTileU",
+		"Appearance",
+		&Texture::getStudsPerTileU,
+		&Texture::setStudsPerTileU,
+		Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<Texture, float> Texture::prop_StudsPerTileV(
+		"StudsPerTileV",
+		"Appearance",
+		&Texture::getStudsPerTileV,
+		&Texture::setStudsPerTileV,
+		Reflection::PropertyDescriptor::STANDARD);
 
 	Decal::Decal() : specular(0.0f), shiny(20.0f) { setName("Decal"); }       // 00598400
 	Texture::Texture() : studsPerTile(2.0f, 2.0f) { setName("Texture"); }   // 00598870
@@ -86,20 +116,10 @@ namespace RBX
 	}
 }
 
-// boost::any instantiations for the TextureId property values (boost 1.34.1 any.hpp; the unit's Value helpers use them):
-//   holder<TextureId> (vtable 0083236c .?AV?$holder@VTextureId@RBX@@@any@boost@@): constructor 005973b0, type 00597410
-//   (typeid(TextureId) 00949c78), clone 00597420 (new 0x24), ??_G 0059eff0 (ICF-shared with holder<MeshId>);
-//   any(const TextureId&) 00597620, any::operator=(const TextureId&) 00597700, any_cast<TextureId>(any*) 00597370,
-//   any_cast<const TextureId&>(const any&) 00597a00 (throws bad_any_cast through 0040a3f0).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::any::holder<RBX::TextureId>;
 template boost::any::any(const RBX::TextureId&);
 template boost::any& boost::any::operator=(const RBX::TextureId&);
 template RBX::TextureId* boost::any_cast<RBX::TextureId>(boost::any*);
 template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boost::any&);
-
-#include "util/Sound.h"
-#include "util/Utilities.h"
-
-namespace RBX {
-template<> bool StringConverter<Soundscape::SoundId>::convertToValue(const std::string& text, Soundscape::SoundId& value) { value = Soundscape::SoundId(text); return true; }
-}

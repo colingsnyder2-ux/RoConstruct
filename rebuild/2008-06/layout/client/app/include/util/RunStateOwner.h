@@ -82,7 +82,8 @@ namespace RBX
 		}
 	};
 
-	class IRunView
+	// INFERRED: __declspec(novtable), same evidence as IMetric (CRobloxWnd 0045c730 stores 0x54 once); only CRobloxWnd derives.
+	class __declspec(novtable) IRunView
 	{
 	public:
 		virtual void InvalidateRunView() = 0;

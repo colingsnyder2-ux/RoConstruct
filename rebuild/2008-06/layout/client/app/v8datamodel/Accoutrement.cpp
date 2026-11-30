@@ -1,5 +1,19 @@
-// Inactive native recovery of RBX::Accoutrement and RBX::Hat.
-// Layout and evidence: native-headers/v8datamodel/Accoutrement.h. Verified by tests/record_native_appearance.py.
+// =============================================================================
+// Accoutrement.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
@@ -14,8 +28,6 @@ namespace RBX
 	const char sAccoutrement[] = "Accoutrement";
 	const char sHat[] = "Hat";
 
-	// Factory/reflection template members (the generic definitions are not in the shared headers yet;
-	// same local definitions as native-classes/Clothing.cpp).
 	template<class C, class D, const char* N>
 	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
 
@@ -45,13 +57,42 @@ namespace RBX
 	template DescribedCreatable<Accoutrement, Instance, sAccoutrement>::DescribedCreatable();
 	template DescribedCreatable<Hat, Accoutrement, sHat>::DescribedCreatable();
 
-	// Property descriptors (static initializers 007f4fb0..007f5190).
-	Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint("AttachmentPoint", "Appearance", &Accoutrement::getAttachmentPoint, &Accoutrement::setAttachmentPoint, Reflection::PropertyDescriptor::STREAMING);
-	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentPos("AttachmentPos", "Appearance", &Accoutrement::getAttachmentPos, &Accoutrement::setAttachmentPos, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentForward("AttachmentForward", "Appearance", &Accoutrement::getAttachmentForward, &Accoutrement::setAttachmentForward, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentUp("AttachmentUp", "Appearance", &Accoutrement::getAttachmentUp, &Accoutrement::setAttachmentUp, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentRight("AttachmentRight", "Appearance", &Accoutrement::getAttachmentRight, &Accoutrement::setAttachmentRight, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<Accoutrement, int> prop_BackendAccoutrementState("BackendAccoutrementState", "Appearance", &Accoutrement::getBackendAccoutrementState, &Accoutrement::setBackendAccoutrementState, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint(
+		"AttachmentPoint",
+		"Appearance",
+		&Accoutrement::getAttachmentPoint,
+		&Accoutrement::setAttachmentPoint,
+		Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentPos(
+		"AttachmentPos",
+		"Appearance",
+		&Accoutrement::getAttachmentPos,
+		&Accoutrement::setAttachmentPos,
+		Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentForward(
+		"AttachmentForward",
+		"Appearance",
+		&Accoutrement::getAttachmentForward,
+		&Accoutrement::setAttachmentForward,
+		Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentUp(
+		"AttachmentUp",
+		"Appearance",
+		&Accoutrement::getAttachmentUp,
+		&Accoutrement::setAttachmentUp,
+		Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentRight(
+		"AttachmentRight",
+		"Appearance",
+		&Accoutrement::getAttachmentRight,
+		&Accoutrement::setAttachmentRight,
+		Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<Accoutrement, int> prop_BackendAccoutrementState(
+		"BackendAccoutrementState",
+		"Appearance",
+		&Accoutrement::getBackendAccoutrementState,
+		&Accoutrement::setBackendAccoutrementState,
+		Reflection::PropertyDescriptor::STREAMING);
 
 	Accoutrement::Accoutrement()
 		: backendAccoutrementState(NOTHING)
@@ -68,8 +109,6 @@ namespace RBX
 		return attachmentPoint;
 	}
 
-	// 005b0920. Only caller setDesiredState 005b2510 calls it out of line (as Tool::setDesiredState 005ff900 calls
-	// the two-disconnect steps 005fd4c0 / 005fd4e0), while VS2008 /Ob2 inlines a plain body; the rbxgs donor marks
 	// it __declspec(noinline) for the same reason. INFERRED: the attribute is not proven to be original source.
 	__declspec(noinline) void Accoutrement::downFrom_InCharacter()
 	{
@@ -124,9 +163,6 @@ namespace RBX
 		}
 	}
 
-	// 005b2510: walk one state per pass toward desiredState (backendAccoutrementState +0x154), the inlined
-	// setBackendAccoutrementState raising prop_BackendAccoutrementState (00976ccc) through 0040db00. serviceProvider is
-	// only read by the donor's RBXASSERT(Network::Players::backendProcessing(...)), absent in this release build.
 	void Accoutrement::setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider)
 	{
 		do
@@ -176,7 +212,6 @@ namespace RBX
 		} while (desiredState != backendAccoutrementState);
 	}
 
-	// 005b1830 (donor Accoutrement::upTo_Equipped)
 	void Accoutrement::upTo_Equipped()
 	{
 		handleTouched.disconnect();
@@ -194,7 +229,6 @@ namespace RBX
 		buildWeld(head, handle, humanoid->getTopOfHead(), attachmentPoint, "HeadWeld");
 	}
 
-	// 005b1fc0 (donor Accoutrement::downFrom_Equipped)
 	void Accoutrement::downFrom_Equipped()
 	{
 		ModelInstance* character = NULL;
@@ -229,7 +263,6 @@ namespace RBX
 		connectTouchEvent();
 	}
 
-	// 005b1d70 (donor Accoutrement::connectTouchEvent)
 	void Accoutrement::connectTouchEvent()
 	{
 		if (PartInstance* handle = getHandle())
@@ -238,10 +271,6 @@ namespace RBX
 			handleTouched.disconnect();
 	}
 
-	// 005b1620 (registry placeholder func_005b1620; the handleTouched bind target of connectTouchEvent 005b1d70, vtable
-	// slot reference at 005b1da2). openrbx Accoutrement::onEvent_HandleTouched: IN_WORKSPACE (+0x154 == 2), the touching
-	// part's parent (+0x104) through Humanoid::modelIsCharacter 005d9a20 and getTorso 005d8b10, no Accoutrement child
-	// yet (findFirstChildOfType<Accoutrement> 005b1520) -> setParent 0055a8f0.
 	void Accoutrement::onEvent_HandleTouched(boost::shared_ptr<Instance> other)
 	{
 		if (backendAccoutrementState == IN_WORKSPACE)
@@ -256,15 +285,12 @@ namespace RBX
 		}
 	}
 
-	// 005b1110 (openrbx 0x005baec0): updateDesiredState 005b10a0 unless the child is this; the by-value child
-	// shared_ptr is released on return.
 	void Accoutrement::onEvent_AddedBackend(boost::shared_ptr<Instance> child)
 	{
 		if (child.get() != this)
 			updateDesiredState();
 	}
 
-	// 005b1190 (openrbx 0x005baf40): the removed child being the weld (+0x134) drops the state to NOTHING first.
 	void Accoutrement::onEvent_RemovedBackend(boost::shared_ptr<Instance> child)
 	{
 		if (child.get() != this)
@@ -275,7 +301,6 @@ namespace RBX
 		}
 	}
 
-	// 005b15e0 (openrbx 0x005bb390)
 	void Accoutrement::dropAllOthers(ModelInstance* model, Accoutrement* accoutrement)
 	{
 		Workspace* workspace = Workspace::findWorkspace(model);
@@ -300,20 +325,14 @@ namespace RBX
 	}
 }
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
 template void RBX::Name::callDoDeclare<RBX::sHat>();
 
-// 2008-06 native RBX::Accoutrement members (inactive), original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
-// the application range 005b0000..005bc000. Built against the committed native v8datamodel/Accoutrement.h (read-only).
-// Verified by tests/record_native_app_unit5b0_2008.py (receipt app-unit5b0-2008-working.json).
 #include "v8xml/XmlElement.h"
 #include "Network/Players.h"
 
 namespace RBX
 {
-	// Property descriptors of the unit (static initializers 007f4fb0..007f5190, counted by appearance-working.json);
-	// defined here because setAttachmentPoint raises prop_AttachmentPoint (00976d20).
 	// INFERRED: the one definition lives in Accoutrement.cpp (same original unit, external linkage); these are references.
 	extern Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint;
 	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentPos;
@@ -322,12 +341,6 @@ namespace RBX
 	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentRight;
 	extern Reflection::PropDescriptor<Accoutrement, int> prop_BackendAccoutrementState;
 
-	// @005b0840: name_name 00975338, findAttribute 0057c2b0, getValue 0057c360, "BackendAccoutrementState" 00834a0c,
-	// Instance::readProperty 00559170
-	// Exact with the public Name::name member read directly: through the inline Name::toString() (marked "guess" in
-	// util/Name.h) the string pointer lands in eax and binder in edx, the original has them in edx / eax.
-	// Rejected: donor nested ifs with name->toString() (eax/edx swap at 005b0873); a single combined
-	// `attrib && getValue && toString() ==` condition (identical codegen, same swap).
 	void Accoutrement::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -342,21 +355,17 @@ namespace RBX
 		Instance::readProperty(propertyElement, binder);
 	}
 
-	// @005b08a0: findFirstChildByName 00557950 ("Handle" 00834a28), dynamic_cast Instance -> PartInstance
 	const PartInstance* Accoutrement::getHandleConst() const
 	{
 		return dynamic_cast<PartInstance*>(findFirstChildByName("Handle"));
 	}
 
-	// @005b0b70 (ILocation this): PartInstance::getCoordinateFrame 00598cb0, CoordinateFrame() 004782d0
 	const G3D::CoordinateFrame Accoutrement::getLocation() const
 	{
 		const PartInstance* handle = getHandleConst();
 		return handle ? handle->getCoordinateFrame() : G3D::CoordinateFrame();
 	}
 
-	// @005b2670: CoordinateFrame != 004765e0, find<Workspace> 00491e50, raiseDrawChanged (Notifier raise 00576940
-	// at Workspace +0x344), raisePropertyChanged 0040db00 (prop_AttachmentPoint 00976d20), weld (+0x134) setC1 005e44c0
 	void Accoutrement::setAttachmentPoint(const G3D::CoordinateFrame& value)
 	{
 		if (value != attachmentPoint)
@@ -370,7 +379,6 @@ namespace RBX
 		}
 	}
 
-	// @005b2750
 	void Accoutrement::setAttachmentForward(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = attachmentPoint;
@@ -387,7 +395,6 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// @005b28d0 (copies as in setAttachmentRight; the x87 order needs both copies of the first cross product)
 	void Accoutrement::setAttachmentUp(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = attachmentPoint;
@@ -408,7 +415,6 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// @005b2a40 (copies of the direction and the old column are needed for the x87 order the bytes show)
 	void Accoutrement::setAttachmentRight(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = attachmentPoint;
@@ -429,10 +435,6 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// The state-machine members and writeUnlocked are declared in v8datamodel/Accoutrement.h (donor shape).
-
-	// @005b1480: writeUnlocked 00976cad; new(0x28) XmlElement(tag_External 00975358, InstanceHandle(this) 00594e00)
-	// 00417510; Instance::write 00558c50
 	XmlElement* Accoutrement::write()
 	{
 		if (!writeUnlocked)
@@ -441,8 +443,6 @@ namespace RBX
 			return Instance::write();
 	}
 
-	// Inlined into updateDesiredState 005b10a0: Humanoid::modelIsCharacter 005d9a20, Humanoid::getTorso 005d8b10
-	// (neg/sbb/and 4: EQUIPPED with a torso, else NOTHING); IN_WORKSPACE when the parent is no character.
 	Accoutrement::AccoutrementState Accoutrement::computeDesiredState(Instance* testParent)
 	{
 		Humanoid* humanoid = Humanoid::modelIsCharacter(testParent);
@@ -453,8 +453,6 @@ namespace RBX
 		return EQUIPPED;
 	}
 
-	// Inlined into updateDesiredState 005b10a0: getHandleConst 005b08a0, Workspace::contextInWorkspace 005a33d0,
-	// then the parent (+0x104).
 	Accoutrement::AccoutrementState Accoutrement::computeDesiredState()
 	{
 		if (!getHandleConst())
@@ -464,14 +462,11 @@ namespace RBX
 		return computeDesiredState(getParent());
 	}
 
-	// @005b10a0: getHandleConst, Workspace::contextInWorkspace 005a33d0, Humanoid::modelIsCharacter 005d9a20,
-	// Humanoid::getTorso 005d8b10, findServiceProvider 004898d0, setDesiredState 005b2510
 	void Accoutrement::updateDesiredState()
 	{
 		setDesiredState(computeDesiredState(), ServiceProvider::findServiceProvider(this));
 	}
 
-	// @005b25f0: findServiceProvider(oldParent / newParent), backendProcessing 00495eb0, Instance::onAncestorChanged 0055acc0
 	void Accoutrement::onAncestorChanged(const AncestorChanged& event)
 	{
 		const ServiceProvider* oldProvider = ServiceProvider::findServiceProvider(event.oldParent);
@@ -489,7 +484,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Notifier<RBX::Workspace,RBX::DrawChanged>;
 template class boost::shared_ptr<RBX::Weld>;
 template class std::vector<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;
@@ -497,20 +491,22 @@ template class std::vector<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std:
 namespace RBX
 {
 	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0).
-	// Taking its address forces the out-of-line copy: mov al,1 / ret 4.
 	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
 }
 
-// 005b1e50: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "util/Name.h"
 
-namespace RBX {
+namespace RBX
+{
 
 // INFERRED: noinline like downFrom_InCharacter in Accoutrement.cpp; the exe calls 005b1e50 from setDesiredState, joined into one TU MSVC inlines it.
 __declspec(noinline) void Accoutrement::upTo_InCharacter()
 {
 	characterChildAdded = Instance::event_childAdded.connect(getParent(), boost::bind(&Accoutrement::onEvent_AddedBackend, this, _1), 10);
-	characterChildRemoved = Instance::event_childRemoved.connect(getParent(), boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1), 10);
+	characterChildRemoved = Instance::event_childRemoved.connect(
+		getParent(),
+		boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1),
+		10);
 }
 
 }
@@ -521,7 +517,8 @@ __declspec(noinline) void Accoutrement::upTo_InCharacter()
 // virtual destructor of Accoutrement out of line.
 // INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
 
-namespace RBX {
+namespace RBX
+{
 
 } // namespace RBX
 
@@ -531,7 +528,8 @@ namespace RBX {
 // destructor out of line makes the compiler emit the vtable and the thunk.
 // INFERRED: the header was not visible; I assumed it declares the destructor.
 
-namespace RBX {
+namespace RBX
+{
 
 } // namespace RBX
 
@@ -539,22 +537,12 @@ namespace RBX {
 // (this -= 16; jmp Accoutrement::`vector deleting destructor') for the
 // secondary-base vtable slot. Defining the real destructor out of line makes
 // the compiler emit the deleting-destructor and its adjustor thunk.
-namespace RBX {
-
-} // namespace RBX
-
-namespace RBX {
-
-} // namespace RBX
-
-// INFERRED: sub_004306c0 (placeholder name for 004306c0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/DataModel.h"
-
-namespace RBX { class DataModel; }
-
-extern boost::shared_ptr<RBX::DataModel> activeDocDataModel;
-
-boost::shared_ptr<RBX::DataModel> sub_004306c0()
+namespace RBX
 {
-    return activeDocDataModel;
-}
+
+} // namespace RBX
+
+namespace RBX
+{
+
+} // namespace RBX

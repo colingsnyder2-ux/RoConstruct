@@ -1,4 +1,19 @@
-// App COM registration and recovered methods, inactive pending ABI and provider proof.
+// =============================================================================
+// App.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/win/App.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include <afx.h>
 #include "CApp2008.h"
 #include "CRobloxApp.h"
@@ -27,7 +42,6 @@ STDMETHODIMP CApp::get_HasErrorFiles(VARIANT_BOOL* value)
     return S_OK;
 }
 
-// 004061e0 (registry placeholder func_004061e0, 120 B): openrbx FUN_00407300 shape.
 bool CApp::hasErrorFiles()
 {
     AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -71,12 +85,9 @@ STDMETHODIMP CApp::SendErrorFiles(BSTR url)
 namespace RBX
 {
     // INFERRED: defined in ImageContentRegistration.cpp (0055fa70, free function in namespace RBX, cdecl); no native
-    // header declares it.
     void clearFileCache();
 }
 
-// 00406260 (registry placeholder func_00406260, 64 B, ret 4): openrbx CApp::ClearFileCache shape; the 2008 client
-// calls the free function RBX::clearFileCache 0055fa70 instead of ContentProvider::singleton().clearFileCache().
 STDMETHODIMP CApp::ClearFileCache()
 {
     AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -85,8 +96,3 @@ STDMETHODIMP CApp::ClearFileCache()
 }
 
 OBJECT_ENTRY_AUTO(CLSID_App, CApp)
-
-// Workspace COM object map entry, inactive pending object-map and provider selection proof.
-#include "CWorkspace.h"
-
-OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)

@@ -1,15 +1,19 @@
-// 2008-06 native std template instances of the ScoreHud unit's leaderboard tables, in the application range
-// 00650000..00654000 (inactive). Verified by tests/record_native_app_unit650.py (receipt app-unit650-working.json).
+// =============================================================================
+// ScoreHud.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/gui/ScoreHud.cpp
 //
-// The element types are the members of BoardData / LeaderboardData in the read-only native gui/ScoreHud.h (owner:
-// ScoreHud / ChatOutput): BoardData::data (vector<vector<string>>, +0x00), LeaderboardData::playersByTeamList
-// (map<Team*, vector<string>>, +0x18), statMap (map<string, map<string, int>>, +0x38) and teamTotals
-// (map<Team*, map<string, int>>, +0x58). Every instance below is called only from rows of this unit
-// (AddTuple 006546d0, CompileData 00654860, SetSize 00654630, ~BoardData 00654100, ~LeaderboardData 006558f0,
-// renderFFALeaderboard 006551e0, renderTeamDeathmatchLeaderboard 00655a20), from each other, or from their EH
-// funclets (the recorder checks every caller).
-//
-// Explicit instantiations only (no helper function that the binary does not contain).
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "gui/ScoreHud.h"
 
 template class std::map<RBX::Team*, std::vector<std::string> >;
@@ -30,12 +34,8 @@ template class std::_Tree<std::_Tmap_traits<RBX::Team*, std::map<std::string, in
 
 template class std::vector<std::vector<std::string> >;
 
-// AddTuple 006546d0 searches statNamesList / playersByTeamList[team] with std::find; the checked iterators unwrap to
-// _Find<string*, string> (00650eb0).
 template std::string* std::_Find<std::string*, std::string>(std::string*, std::string*, const std::string&);
 
-// 2008-06 native RBX::ScoreHud unit (inactive): 00650f80..00656488.
-// Layout and addresses in native-headers/gui/ScoreHud.h; verified by tests/record_native_hud.py.
 #include "v8tree/Service.h"
 #include "v8tree/InstanceEvents.h"
 #include "Network/Players.h"
@@ -119,8 +119,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::ScoreHud leaderboards (inactive): BoardData, BuildBoardData 00654d20, renderFFALeaderboard
-// 006551e0. Layout and addresses in native-headers/gui/ScoreHud.h; verified by tests/record_native_scorehud_leaderboard.py.
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Team.h"
@@ -244,7 +242,11 @@ namespace RBX
 				{
 					IntValue* value = dynamic_cast<IntValue*>(stats->getChild(j));
 					if (value)
-						AddTuple(player->getName(), teams->getTeamFromPlayer(player), value->getName(), IntValue::desc_Value.getValue(value));
+						AddTuple(
+							player->getName(),
+							teams->getTeamFromPlayer(player),
+							value->getName(),
+							IntValue::desc_Value.getValue(value));
 				}
 			}
 		}
@@ -364,7 +366,8 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Team * const,std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> > > > > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Team * const,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> > >;
@@ -387,25 +390,3 @@ template class std::allocator<std::pair<RBX::Team * const,std::vector<std::basic
 template class std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >;
 template class std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> > > > >;
 template class std::vector<std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > >;
-
-// INFERRED: sub_005ad6d0 (placeholder name for 005ad6d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <vector>
-#include <memory>
-#include "util/Name.h"
-#include "LuaBridge2008/LuaArguments2008.h"
-
-namespace RBX {
-
-void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count)
-{
-    values.reset(new std::vector<Reflection::Value>(count));
-
-    for (unsigned int i = 0; i < count; )
-    {
-        Reflection::Value& value = values->at(i);
-        ++i;
-        Lua::LuaArguments2008::get(L, i, value, true);
-    }
-}
-
-}

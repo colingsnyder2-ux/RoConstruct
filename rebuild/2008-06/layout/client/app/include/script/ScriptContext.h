@@ -89,7 +89,8 @@ namespace RBX
         boost::shared_ptr<Stats::Item> statsItem;
         double exeTime0;
         double exeTime1;
-        int exeState;
+        // INFERRED: volatile — the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and
+        volatile int exeState;
         boost::scoped_ptr<boost::thread> exeThread;
         boost::mutex exeMutex;
         boost::condition exeCondition;

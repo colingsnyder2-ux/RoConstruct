@@ -40,6 +40,7 @@ class ContentId;
 class Adorn;
 class GuiEvent;
 class GuiResponse;
+class UIEvent;
 extern char sDataModel[];
 
 class DataModel : public DescribedNonCreatable<DataModel, ServiceProvider, sDataModel>,
@@ -91,6 +92,8 @@ public:
     // INFERRED: 00579f70 (DataModelGetObjectsFunctions) returns the loaded instances by ContentId.
     boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > get(ContentId contentId);
     void buildGui(Adorn* adorn);   // INFERRED: 005756e0 (DataModelGui)
+    // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from the openrbx donor DataModel.cpp (ret 4, this = DataModel*).
+    void processEvent(const UIEvent& event);
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
     ContentProvider* getContentProvider();
     void initializeContents(bool);

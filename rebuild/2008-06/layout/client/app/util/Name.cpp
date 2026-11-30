@@ -1,7 +1,25 @@
+// =============================================================================
+// Name.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/util/Name.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include <cstddef>
 
-namespace RBX {
-namespace RenderBase {
+namespace RBX
+{
+namespace RenderBase
+{
 // INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
 int AggregateChunk(const char* name, int size);
 }
@@ -9,11 +27,9 @@ int AggregateChunk(const char* name, int size);
 
 void func_007f2bd0()
 {
-    *(volatile int*)0x00973ec4 = RBX::RenderBase::AggregateChunk((const char*)0x0080f7cc, 0xbb8);
+	*(volatile int*)0x00973ec4 = RBX::RenderBase::AggregateChunk((const char*)0x0080f7cc, 0xbb8);
 }
 
-// 2008-06 native RBX::PhysicsService (inactive); evidence in native-headers/v8datamodel/PhysicsService.h.
-// Unsplit/combined: includes onEvent bodies and service find/create (mew 5fe2214 integration, native-doc link).
 #include "engine-world/v8world/World.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/PartInstance.h"
@@ -32,7 +48,6 @@ namespace RBX
 	template<class D, const char* N>
 	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
 
-	// Dynamic initializers 007f6e40, 007f6e60 (atexit 007ffa50 / 007ffa10 region).
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded("AssemblyAdded", "part");
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventRemoved("AssemblyRemoved", "part");
 
@@ -90,23 +105,23 @@ namespace RBX
 	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance *> >;
 template class std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >;
 template class std::allocator<RBX::PartInstance *>;
 template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::_Node *>;
 template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator,std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator>;
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
 
 #include "util/Name.h"
 
 // INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
-// The target is a tail jump to it, which is probably the inlined doDeclare body.
 extern "C" void fn_00401a00();
 
-namespace RBX {
+namespace RBX
+{
 
 // INFERRED: sRunService is declared as `extern char* sRunService`, matching the mangled template argument.
 extern char* sRunService;
@@ -115,7 +130,7 @@ extern char* sRunService;
 template<>
 void Name::callDoDeclare<&sRunService>()
 {
-    fn_00401a00();
+	fn_00401a00();
 }
 
 }
@@ -139,7 +154,7 @@ void initMoo()
 static const RBX::Name* nullName;
 static void initNullName()
 {
-    nullName = &RBX::Name::declare("", 0);
+	nullName = &RBX::Name::declare("", 0);
 }
 
 namespace RBX
@@ -165,10 +180,10 @@ namespace RBX
 
 	const Name& Name::getNullName()
 	{
-        static boost::once_flag nullNameFlag = BOOST_ONCE_INIT;
-        boost::call_once(initNullName, nullNameFlag);
-        return *nullName;
-    }
+		static boost::once_flag nullNameFlag = BOOST_ONCE_INIT;
+		boost::call_once(initNullName, nullNameFlag);
+		return *nullName;
+	}
 
 	const Name& Name::declare(const char* sName, int dictionaryIndex)
 	{
@@ -224,23 +239,3 @@ namespace RBX
 		return lookup(std::string(sName));
 	}
 }
-
-#include "v8datamodel/DataModel.h"
-
-namespace RBX {
-char sDataModel[] = "DataModel";
-}
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sDataModel>();
-
-#include "reflection/Metadata.h"
-
-namespace RBX {
-template<> const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
-{
-    return Name::declare<Reflection::Metadata::sItem>();
-}
-namespace Reflection { namespace Metadata {
-Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
-}}}

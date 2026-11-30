@@ -189,7 +189,7 @@ void ScriptContext::watchdog()
                 {
                     timeout = exeTime0;
 
-                    if (InterlockedExchange(reinterpret_cast<long*>(&exeState), 1) == 0)
+                    if (InterlockedExchange(reinterpret_cast<volatile long*>(&exeState), 1) == 0)
                         InterlockedIncrement(&timedOutScripts);
                 }
             }
@@ -206,7 +206,7 @@ void ScriptContext::onEvent(const RunService* source, Heartbeat event)
     if (exeTime0 > 0)
         exeTime1 = G3D::System::getLocalTime() + exeTime0;
 
-    if (InterlockedExchange(reinterpret_cast<long*>(&exeState), 0) == 1)
+    if (InterlockedExchange(reinterpret_cast<volatile long*>(&exeState), 0) == 1)
         InterlockedDecrement(&timedOutScripts);
 
     boost::posix_time::ptime t(boost::posix_time::second_clock::local_time());

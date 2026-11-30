@@ -1,5 +1,19 @@
-// 2008-06 native RBX::TimerService (inactive); evidence in native-headers/v8datamodel/TimerService.h.
-// Verified by tests/record_native_spawn.py.
+// =============================================================================
+// TimerService.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TimerService.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/TimerService.h"
 #include "util/standardout.h"
 #include <G3D/System.h>
@@ -32,7 +46,6 @@ namespace RBX
 		item.time = G3D::System::getLocalTime() + seconds;
 		item.func = func;
 
-		// 005d6e10 walks forward and inserts before the first later item, else appends.
 		for (std::list<Item>::iterator iter = items.begin(); iter != items.end(); ++iter)
 		{
 			if (iter->time > item.time)
@@ -83,36 +96,8 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;
 template class std::allocator<RBX::TimerService::Item>;
 template class std::allocator<std::_List_nod<RBX::TimerService::Item,std::allocator<RBX::TimerService::Item> >::_Node *>;
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sTimerService>();
-
-// 2008-06 native rows of the Humanoid Creatable instances inside the application range 0048c000..00498000 (inactive).
-// Verified by tests/record_native_app_unit48c_2008.py. Built against the native 2008 humanoid/Humanoid2008.h (sizeof
-// 0x22c, extern char sHumanoid[]: RTTI 3PADA), which cannot share a unit with humanoid/Humanoid.h; headers read-only.
-//   * FactoryProduct<Humanoid, Instance, sHumanoid>::Creator::create() const 004907f0 (Creator vtable 00821b30 slot 0);
-//   * Creatable<Instance>::create<Humanoid>() 00490770 (malloc 0x22c, Humanoid() 005db280);
-//   * boost::shared_ptr<Humanoid>(Humanoid*, Creatable<Instance>::Deleter) 004906c0 (shared_count 00490630, counted
-//     by creatable-shared-count).
-#include "humanoid/Humanoid2008.h"
-#include "util/Object.h"
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only; the same definition as AppUnit48C_2008Creators.cpp.
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
-
-template boost::shared_ptr<RBX::Humanoid> RBX::Creatable<RBX::Instance>::create<RBX::Humanoid>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::Instance, RBX::sHumanoid>::Creator::create() const;
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::shared_ptr<RBX::Humanoid>;

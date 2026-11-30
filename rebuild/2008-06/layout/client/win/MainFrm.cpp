@@ -1,17 +1,35 @@
+// =============================================================================
+// MainFrm.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/win/MainFrm.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "CMainFrame.h"
 
 extern bool nativeLockA, nativeLockB, nativeLockC;
 
-// 0042e500
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 {
     if (!CMDIFrameWnd::PreCreateWindow(create)) return FALSE;
     AfxGetModuleState();
-    create.lpszClass = AfxRegisterWndClass(0, 0, 0, ::LoadIcon(AfxFindResourceHandle(MAKEINTRESOURCE(0x80), RT_GROUP_ICON), MAKEINTRESOURCE(0x80)));
+    create.lpszClass = AfxRegisterWndClass(
+        0,
+        0,
+        0,
+        ::LoadIcon(AfxFindResourceHandle(MAKEINTRESOURCE(0x80), RT_GROUP_ICON), MAKEINTRESOURCE(0x80)));
     return TRUE;
 }
 
-// 00430ae0
 void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 {
     GetCommandBars()->OnSetPreviewMode(preview);
@@ -21,7 +39,6 @@ void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
     CMDIFrameWnd::OnSetPreviewMode(preview, state);
 }
 
-// 00430bd0
 void CMainFrame::handle_430bd0()
 {
     if (!nativeLockC) {
@@ -91,7 +108,6 @@ BOOL CWrapperView::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT*
     return handled;
 }
 
-// XTPWM_DOCKINGPANE_NOTIFY (0x2aad, 004314e0): create pane contents the first time they are shown.
 LRESULT CMainFrame::handle_4314e0(WPARAM wParam, LPARAM lParam)
 {
     if (wParam == XTP_DPN_SHOWWINDOW) {
@@ -144,7 +160,6 @@ LRESULT CMainFrame::handle_4314e0(WPARAM wParam, LPARAM lParam)
     return FALSE;
 }
 
-// WM_XTP_CREATECOMMANDBAR (0x2861, 0042fcf0): the "Camera Positioning" popup becomes a tear-off bar.
 int CMainFrame::handle_42fcf0(void* p)
 {
     LPCREATEBARSTRUCT lpCreatePopup = (LPCREATEBARSTRUCT)p;
@@ -157,7 +172,6 @@ int CMainFrame::handle_42fcf0(void* p)
     return FALSE;
 }
 
-// WM_XTP_CREATECONTROL (0x285e, 0042fe00): Roblox's custom toolbar controls.
 int CMainFrame::handle_42fe00(void* p)
 {
     LPCREATECONTROLSTRUCT lpCreateControl = (LPCREATECONTROLSTRUCT)p;
@@ -209,7 +223,6 @@ int CMainFrame::handle_42fe00(void* p)
     return FALSE;
 }
 
-// XTP customization command (ON_COMMAND 0x88b9, 0042fbf0): the toolkit's stock customize sheet.
 void CMainFrame::handle_42fbf0()
 {
     CXTPCommandBars* commandBars = GetCommandBars();
@@ -226,7 +239,6 @@ void CMainFrame::handle_42fbf0()
     }
 }
 
-// (OnClose 00431f10 needs CString::operator PCXSTR out of line; hideEditorChrome 004309f0, showEditorChrome 00430f50)
 #include "util/standardout.h"
 #include "util/boost.hpp"
 #include <G3D/Vector2int16.h>
@@ -302,7 +314,10 @@ void CMainFrame::restoreFullscreen()
     if (::GetMonitorInfoA(monitor, &info)) {
         ShowWindow(0);
         LONG result = ::ChangeDisplaySettingsExA(info.szDevice, NULL, NULL, 0, NULL);
-        if (result) RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "CMainFrame::RestoreResolution ChangeDisplaySettings == %d", result);
+        if (result) RBX::StandardOut::singleton()->print(
+            RBX::MESSAGE_ERROR,
+            "CMainFrame::RestoreResolution ChangeDisplaySettings == %d",
+            result);
     }
     ModifyStyle(0, WS_CAPTION | WS_THICKFRAME, 0);
 }
@@ -366,8 +381,6 @@ void CMainFrame::hideEditorChrome()
     }
 }
 
-
-
 void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 {
     CXTPCommandBars* bars = GetCommandBars();
@@ -415,7 +428,9 @@ void CMainFrame::OnClose()
 void CMainFrame::updateMonitor()
 {
     monitor = ::MonitorFromWindow(m_hWnd, MONITOR_DEFAULTTONEAREST);
-    if (!monitor) RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "CMainFrameFrameWnd::getMonitorInfo MonitorFromWindow returned NULL");
+    if (!monitor) RBX::StandardOut::singleton()->print(
+        RBX::MESSAGE_WARNING,
+        "CMainFrameFrameWnd::getMonitorInfo MonitorFromWindow returned NULL");
 }
 
 #include "v8datamodel/BrickColor.h"
@@ -449,7 +464,6 @@ void CMainFrame::handle_4300d0(CCmdUI* ui)
     ui->Enable(TRUE);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class CArray<CXTPControl *,CXTPControl *>;
 
 #include "LoginRenewer.h"
@@ -489,102 +503,4 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
     ::PostMessageA(m_hWnd, WM_COMMAND, 0x8101, 0);
     keepAlive.reset(new LoginRenewer());
     return 0;
-}
-
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-
-void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model,
-                              boost::shared_ptr<RBX::DataModel>)
-{
-    if (dataModel) {
-        RBX::DataModel::Lock lock(dataModel);
-        setSelection(NULL);
-    }
-    dataModel = model.get();
-    if (dataModel) {
-        RBX::DataModel::Lock lock(dataModel);
-        setSelection(RBX::ServiceProvider::create<RBX::Selection>(dataModel));
-    }
-}
-
-#include "util/FileSystem.h"
-#include <atlbase.h>
-
-extern bool nativeLockA, nativeLockB, nativeLockC;
-
-CMainFrame::CMainFrame()
-    : stateF8(false), stateF9(false), stateFA(false), monitor(NULL), resource(NULL),
-      state104(false), state105(false), splitter(NULL), propertyGrid(NULL), selectionCaption(NULL)
-{
-    {
-        DWORD value = 0;
-        ATL::CRegKey key;
-        if (key.Open(HKEY_CURRENT_USER, "Software\\ROBLOX Corporation\\Roblox", KEY_READ) == ERROR_SUCCESS)
-            key.QueryDWORDValue("OverrideLockViewGamelayout", value);
-        nativeLockA = nativeLockB = nativeLockC = (value == 1);
-    }
-    std::string path = RBX::FileSystem::getUserAppDataDirectory(true, NULL);
-    if (path.size() > 0)
-        text.Format("%s\\IDESettings.xml", path.c_str());
-    RBX::FillTool::color.addListener(this);
-    XTPImageManager()->InternalAddRef();
-    dockingPanes.SetImageManager(XTPImageManager());
-}
-
-#include "util/scopedassign.h"
-
-
-// 00430bf0 (96%: the original loads the return-slot pointer into ebx at entry): the display mode closest to the requested pixel count with the current mode's
-// aspect ratio (within 10%), colour depth and refresh rate.
-DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels)
-{
-    DEVMODEA best;
-    DEVMODEA mode;
-    memset(&mode, 0, sizeof(mode));
-    mode.dmSize = sizeof(DEVMODEA);
-    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &mode, 0))
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
-    double aspect = (double)mode.dmPelsWidth / (double)mode.dmPelsHeight;
-    best = mode;
-    DWORD i = 0;
-    while (EnumDisplaySettingsExA(deviceName, i, &mode, 0)) {
-        ++i;
-        if (fabs(aspect - (double)mode.dmPelsWidth / (double)mode.dmPelsHeight) * (1.0 / aspect) <= 0.1
-            && best.dmBitsPerPel == mode.dmBitsPerPel && best.dmDisplayFrequency == mode.dmDisplayFrequency
-            && abs(pixels - (int)(mode.dmPelsWidth * mode.dmPelsHeight)) < abs(pixels - (int)(best.dmPelsWidth * best.dmPelsHeight)))
-            best = mode;
-    }
-    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
-    return best;
-}
-
-// 004318b0: switch the frame's monitor to the configured fullscreen resolution.
-void CMainFrame::configureFullscreen()
-{
-    if (monitor == NULL) {
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "CMainFrame::ChangeResolution hm is NULL");
-        return;
-    }
-    RBX::ScopedAssign<bool> changing(stateFA, true);
-    MONITORINFOEXA info;
-    info.cbSize = sizeof(info);
-    if (!GetMonitorInfoA(monitor, &info)) {
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "GetMonitorInfo failed");
-        return;
-    }
-    G3D::Vector2int16 resolution = CRenderSettings::singleton().getFullscreenSize();
-    DEVMODEA mode;
-    mode = findDisplayMode(info.szDevice, resolution.x * resolution.y);
-    LONG result = ChangeDisplaySettingsExA(info.szDevice, &mode, NULL, CDS_FULLSCREEN, NULL);
-    if (result == DISP_CHANGE_SUCCESSFUL) {
-        ModifyStyle(WS_CAPTION | WS_THICKFRAME, 0, 0);
-        CRect area = XTPMultiMonitor()->GetScreenArea(this);
-        int cxBorder = GetSystemMetrics(SM_CXBORDER);
-        int cyBorder = GetSystemMetrics(SM_CYBORDER);
-        SetWindowPos(NULL, area.left - cxBorder, area.top - cyBorder,
-                     area.right - area.left + 2 * cxBorder, area.bottom - area.top + 2 * cyBorder, SWP_NOZORDER);
-    } else {
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "ChangeDisplaySettings == %d", result);
-    }
 }
