@@ -17,6 +17,7 @@
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
+#include "util/boost.hpp"   // worker_thread (pingThread, ping)
 
 namespace RBX
 {

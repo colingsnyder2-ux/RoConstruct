@@ -1,0 +1,30 @@
+// =============================================================================
+// AutoRecover_00450860.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00450860.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "v8datamodel/DataModel.h"
+
+namespace RBX { class RunService; }
+
+// INFERRED: the target is a single tail jmp to 0x0044f3c0, a void(void) cdecl function.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: DataModel.h pulls in ServiceProvider.h (v8datamodel/ServiceProvider.h does not exist
+// as a standalone path), which declares this static member template.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}

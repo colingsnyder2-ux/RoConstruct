@@ -1,0 +1,70 @@
+// =============================================================================
+// WorkspaceServiceFind.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceServiceFind.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include <boost/thread/once.hpp>
+#include "v8datamodel/Workspace.h"
+
+extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
+
+namespace RBX
+{
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
+	{
+		static boost::once_flag flag = BOOST_ONCE_INIT;
+		boost::call_once(&callDoGetClassIndex<Class>, flag);
+		return doGetClassIndex<Class>();
+	}
+
+	template<>
+	Workspace* ServiceProvider::find<Workspace>() const
+	{
+		size_t index = getClassIndex<Workspace>();
+		Workspace* service;
+		if (index + 1 > serviceArray.size())
+		{
+			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
+			service = NULL;
+		}
+		else
+		{
+			service = static_cast<Workspace*>(serviceArray[index].get());
+			if (service)
+				return service;
+		}
+
+		boost::shared_ptr<Instance> item = findServiceByClassName(Name::declare<sWorkspace>());
+		if (!item)
+			return NULL;
+
+		service = static_cast<Workspace*>(item.get());
+		serviceArray[index] = item;
+		return service;
+	}
+}

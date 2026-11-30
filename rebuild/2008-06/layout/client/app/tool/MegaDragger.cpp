@@ -1,19 +1,7 @@
-// =============================================================================
-// MegaDragger.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/tool/MegaDragger.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// MegaDragger drag/move methods (2008-06). Identities from work/2008-06/identity-registry.json
+// (decorated-signature + identity-closure votes); callees: DragUtilities 0060eb30/0060ead0/0060f2d0,
+// Dragger::safeMoveYDrop 00610830, Dragger::safeMoveNoDrop 00610930, MouseCommand::getUnitMouseRay 00615c30,
+// ICameraOwner::setCameraIgnoreParts 00641f40, RootInstance::setInsertPoint 00590030.
 #include "tool/MegaDragger.h"
 #include "tool/DragUtilities.h"
 #include "tool/Dragger.h"
@@ -24,6 +12,10 @@
 
 namespace RBX
 {
+	// 0060e540 ??0MegaDragger@RBX@@QAE@PAVPartInstance@1@ABV?$vector@PAVPVInstance@RBX@@...@PAVRootInstance@1@@Z
+	// (shared_from<PartInstance> 00618a40; new(4) vector proxy; joined +0x20, rootInstance +0x24, contactManager
+	// +0x28 = world (+0x2e4) ->contactManager (+0x84); then pvsToParts 0060e920, which the registry names
+	// collectDragParts after an identical folded body).
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
 		: mousePart(shared_from(mousePartPtr)),
 		  dragParts(),
@@ -34,6 +26,8 @@ namespace RBX
 		DragUtilities::pvsToParts(pvInstances, dragParts);
 	}
 
+	// 0060e630 ??0MegaDragger@RBX@@QAE@PAVPartInstance@1@ABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@PAVRootInstance@1@@Z
+	// (vector copy constructor 0060e450).
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<boost::weak_ptr<PartInstance> >& partArray, RootInstance* rootInstance)
 		: mousePart(shared_from(mousePartPtr)),
 		  dragParts(partArray),
@@ -43,6 +37,9 @@ namespace RBX
 	{
 	}
 
+	// 0060e700 ??1MegaDragger@RBX@@QAE@XZ (called by ~PartDragTool 00665bd0): when not joined, joinAndStopDragging
+	// 0060ef30 on dragParts (+8); then the vector destructor 00590550 and the mousePart weak_ptr (+0/+4) release.
+	// Donor tools/rbxgs tool/MegaDragger.cpp (RBXASSERT compiled out).
 	MegaDragger::~MegaDragger()
 	{
 		if (!joined)
@@ -51,6 +48,7 @@ namespace RBX
 		}
 	}
 
+	// 0060de00
 	void MegaDragger::startDragging()
 	{
 		DragUtilities::unJoinAndSetDragging(dragParts);
@@ -62,11 +60,13 @@ namespace RBX
 		joined = false;
 	}
 
+	// 0060dd60
 	void MegaDragger::continueDragging()
 	{
 		DragUtilities::unJoinAndSetDragging(dragParts);
 	}
 
+	// 0060e780
 	void MegaDragger::finishDragging()
 	{
 		rootInstance->clearCameraIgnoreParts();
@@ -78,6 +78,7 @@ namespace RBX
 		joined = true;
 	}
 
+	// 0060dec0
 	G3D::Vector3 MegaDragger::hitObjectOrPlane(const UIEvent& uiEvent)
 	{
 		G3D::Vector3 result;
@@ -87,6 +88,7 @@ namespace RBX
 		return result;
 	}
 
+	// 0060df80
 	void MegaDragger::alignAndCleanParts()
 	{
 		if (PartInstance::nonNullInWorkspace(mousePart.lock()))
@@ -103,6 +105,7 @@ namespace RBX
 		DragUtilities::clean(dragParts);
 	}
 
+	// 0060e100
 	G3D::Vector3 MegaDragger::safeMoveYDrop(const G3D::Vector3& tryDrag)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -112,6 +115,7 @@ namespace RBX
 		return result;
 	}
 
+	// 0060e180
 	G3D::Vector3 MegaDragger::safeMoveNoDrop(const G3D::Vector3& tryDrag)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -121,6 +125,7 @@ namespace RBX
 		return result;
 	}
 
+	// 0060e310
 	void MegaDragger::safeRotate(const G3D::Matrix3& rotMatrix)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -130,10 +135,22 @@ namespace RBX
 	}
 }
 
-namespace RBX
-{
+namespace RBX {
 bool MegaDragger::mousePartAlive()
 	{
 		return PartInstance::nonNullInWorkspace(mousePart.lock());
 	}
+}
+
+namespace RBX {
+bool MegaDragger::anyDragPartAlive() { return DragUtilities::anyPartAlive(dragParts); }
+G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta) {
+    G3D::Array<Primitive*> primitives;
+    DragUtilities::partsToPrimitives(dragParts, primitives);
+    if (primitives.size() > 0) {
+        G3D::Vector3 result = Dragger::safeMoveAlongLine(primitives, delta, contactManager);
+        return result;
+    }
+    return G3D::Vector3::zero();
+}
 }

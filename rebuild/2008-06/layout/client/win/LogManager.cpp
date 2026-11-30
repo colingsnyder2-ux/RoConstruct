@@ -85,36 +85,6 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception&
     return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, 0);
 }
 
-// OpenRBX COM error reporting; inactive pending provider and ABI proof.
-#include <afxdisp.h>
-#include <atlcom.h>
-
-void LogManager::ReportEvent(WORD type, HRESULT hr, const char* file, int line)
-{
-	COleException exception;
-	exception.m_sc = hr;
-	char message[1024];
-	exception.GetErrorMessage(message, 1024);
-
-	CString text;
-	text.Format("HRESULT = %d: %s\n%s(%d)", hr, message, file, line);
-	ReportEvent(type, text);
-}
-
-
-// FUNCTION: ROBLOX 0x0042bf70
-HRESULT LogManager::ReportCOMError(const GUID& guid, const char* message, HRESULT hr)
-{
-	ReportEvent(EVENTLOG_ERROR_TYPE, message);
-	return AtlReportError(guid, message, GUID_NULL, hr);
-}
-
-// FUNCTION: ROBLOX 0x0042bfa0
-HRESULT LogManager::ReportExceptionAsCOMError(const GUID& guid, const std::exception& e)
-{
-	return ReportCOMError(guid, e.what(), S_OK);
-}
-
 // Recovered OpenRBX log manager methods; inactive pending provider and ABI proof.
 #include "util/FileSystem.h"
 #include "util/standardout.h"

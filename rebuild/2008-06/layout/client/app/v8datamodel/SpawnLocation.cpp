@@ -144,93 +144,63 @@ template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation 
 // exact). Every exact row this unit used to produce is also exact in SpawnLocation.cpp. This file no longer defines
 // anything; it can be removed by the owner.
 
-namespace RBX {
-class PartInstance;
-class SpawnLocation;
-extern char sSpawnLocation[];
+// 2008-06 native RBX::SpawnLocation touch/registration members of the original SpawnLocation unit 005d1ba0..005d39f0
+// (the rest is native-classes/SpawnLocation.cpp). Flags copied from SpawnLocation.cpp.
+// native-headers/v8datamodel/SpawnLocation.h declares the private slot member onEvent_spawnerTouched (005d1ec0, openrbx
+// SpawnLocation.h) since batch 46, so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
+// left for its owner to retire). Proposal: move both bodies into SpawnLocation.cpp, their original unit (getTeamColor
+// 005d1ba0 is then inlined through the accessor as in the original).
+#include "humanoid/Humanoid.h"
+#include "Network/Players.h"
+#include <boost/bind.hpp>
 
-template<class Class, class Base, const char* ClassName>
-class FactoryProduct;
-}
-
-typedef RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance,
-    RBX::sSpawnLocation> SpawnLocationFactoryProduct;
-
-// INFERRED: The ABI view exposes the hidden most-derived argument as an int.
-struct SpawnLocationFactoryProductStorage {
-    unsigned int data[257];
-    void __thiscall constructPartInstanceBase(int mostDerived);
-};
-
-#pragma comment(linker, "/alternatename:?constructPartInstanceBase@SpawnLocationFactoryProductStorage@@QAEXH@Z=??0PartInstance@RBX@@QAE@XZ")
-
-extern "C" {
-extern char g_00849e6c[];
-extern char g_00846144[];
-extern char g_0083bb3c[];
-extern char g_0083bb2c[];
-extern char g_0083bb24[];
-extern char g_0083bb1c[];
-extern char g_0083bb0c[];
-extern char g_0083bafc[];
-extern char g_0083baec[];
-extern char g_0083badc[];
-extern char g_0083bacc[];
-extern char g_0083babc[];
-extern char g_0083bab0[];
-extern char g_0083baa0[];
-extern char g_0083ba94[];
-extern char g_0083ba7c[];
-extern char g_0083ba70[];
-extern char g_0083ba68[];
-extern char g_0083ba4c[];
-}
-
-// MSVC 2008 byte match unverified for this translation unit.
-extern "C" SpawnLocationFactoryProduct* __fastcall fn_005d1fa0(
-    SpawnLocationFactoryProduct* self, int unusedEdx, int complete)
+namespace RBX
 {
-    SpawnLocationFactoryProductStorage* storage =
-        reinterpret_cast<SpawnLocationFactoryProductStorage*>(self);
-    volatile int state = 0;
-    if (complete) {
-        storage->data[0x134 / 4] = reinterpret_cast<unsigned int>(g_00849e6c);
-        storage->data[0x400 / 4] = reinterpret_cast<unsigned int>(g_00846144);
-    }
+	// 005d1ec0 (placeholder func_005d1ec0): allowTeamChangeOnTouch +0x401, parent +0x104, Humanoid::modelIsCharacter
+	// 005d9a20, Players::getPlayerFromCharacter 0049acd0, Player::setTeamColor 00494600 with teamColor +0x3e8 read
+	// directly (INFERRED: openrbx calls getTeamColor(), which the original unit inlines; it is out of line here),
+	// Player::setNeutral 00494620 (neutral +0x400). openrbx SpawnLocation::onEvent_spawnerTouched.
+	// NEAR MISS (190 B vs 222 B): identical instruction stream except that the original keeps a separate partial copy
+	// of the shared_ptr parameter release on the early-return path (laid out first, tail-merged at its lock xadd) where
+	// this build merges both exits. Rejected (batch 42): early return + combined test; nested if with a named Humanoid*;
+	// positive if wrapping the body with an inner return. Parked.
+	void SpawnLocation::onEvent_spawnerTouched(boost::shared_ptr<Instance> other)
+	{
+		if (!allowTeamChangeOnTouch)
+			return;
 
-    storage->constructPartInstanceBase(0);
+		Instance* character = other->getParent();
+		if (character && Humanoid::modelIsCharacter(character))
+		{
+			Network::Player* player = Network::Players::getPlayerFromCharacter(character);
+			if (player)
+			{
+				player->setTeamColor(teamColor);
+				player->setNeutral(neutral);
+			}
+		}
+	}
 
-    int* table = (int*)storage->data[0x134 / 4];
-    storage->data[0] = reinterpret_cast<unsigned int>(g_0083bb3c);
-    storage->data[0x10 / 4] = reinterpret_cast<unsigned int>(g_0083bb2c);
-    storage->data[0x14 / 4] = reinterpret_cast<unsigned int>(g_0083bb24);
-    storage->data[0x20 / 4] = reinterpret_cast<unsigned int>(g_0083bb1c);
-    storage->data[0x24 / 4] = reinterpret_cast<unsigned int>(g_0083bb0c);
-    storage->data[0x44 / 4] = reinterpret_cast<unsigned int>(g_0083bafc);
-    storage->data[0x64 / 4] = reinterpret_cast<unsigned int>(g_0083baec);
-    storage->data[0x84 / 4] = reinterpret_cast<unsigned int>(g_0083badc);
-    storage->data[0xa4 / 4] = reinterpret_cast<unsigned int>(g_0083bacc);
-    storage->data[0xc4 / 4] = reinterpret_cast<unsigned int>(g_0083babc);
-    storage->data[0x130 / 4] = reinterpret_cast<unsigned int>(g_0083bab0);
-    storage->data[0x1a0 / 4] = reinterpret_cast<unsigned int>(g_0083baa0);
-    storage->data[0x1c0 / 4] = reinterpret_cast<unsigned int>(g_0083ba94);
-    storage->data[0x1cc / 4] = reinterpret_cast<unsigned int>(g_0083ba7c);
+	// 005d37d0 (placeholder func_005d37d0, vtable slot 12): the 2008 body makes no base onServiceProvider call.
+	// event_Touched 00976164 connect 004a3340 (third argument 10), slot ctor 005d2a60, scoped_connection assign
+	// 00595540; create<SpawnerService>() 005d33a0 with RegisterSpawner (list push_back) inlined; find<SpawnerService>()
+	// 00490c30 with UnregisterSpawner (list remove 0062c0c0) inlined.
+	void SpawnLocation::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+	{
+		if (oldProvider == NULL)
+		{
+			spawnerTouched = PartInstance::event_Touched.connect(this, boost::bind(&SpawnLocation::onEvent_spawnerTouched, this, _1), 10);
 
-    *(unsigned int*)((char*)storage + 0x134 + table[1]) =
-        reinterpret_cast<unsigned int>(g_0083ba70);
-    *(unsigned int*)((char*)storage + 0x134 +
-        ((int*)storage->data[0x134 / 4])[2]) =
-        reinterpret_cast<unsigned int>(g_0083ba68);
-    *(unsigned int*)((char*)storage + 0x134 +
-        ((int*)storage->data[0x134 / 4])[3]) =
-        reinterpret_cast<unsigned int>(g_0083ba4c);
+			SpawnerService* spawnerService = newProvider ? newProvider->create<SpawnerService>() : NULL;
+			spawnerService->RegisterSpawner(this);
+		}
 
-    int offset = ((int*)storage->data[0x134 / 4])[1];
-    *(int*)((char*)storage + 0x130 + offset) = offset - 0x2b8;
-    offset = ((int*)storage->data[0x134 / 4])[2];
-    *(int*)((char*)storage + 0x130 + offset) = offset - 0x2c0;
-    offset = ((int*)storage->data[0x134 / 4])[3];
-    *(int*)((char*)storage + 0x130 + offset) = offset - 0x2c8;
+		if (newProvider == NULL)
+		{
+			spawnerTouched.disconnect();
 
-    return self;
+			SpawnerService* spawnerService = oldProvider ? oldProvider->find<SpawnerService>() : NULL;
+			spawnerService->UnregisterSpawner(this);
+		}
+	}
 }

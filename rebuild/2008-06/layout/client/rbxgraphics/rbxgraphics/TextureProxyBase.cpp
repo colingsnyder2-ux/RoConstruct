@@ -26,3 +26,8 @@ void RBX::TextureProxyBase::setFloatProperty(float value)
 {
     floatProperty = value;
 }
+
+#include "util/Name.h"
+
+#pragma optimize("", off)
+#pragma optimize("", on)

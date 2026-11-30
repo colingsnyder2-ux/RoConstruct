@@ -331,16 +331,7 @@ CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* 
     return view;
 }
 
-// Inactive native 2008-06 recovery: CComAggObject<CWorkspace> destructor 00403410 and
-// CComAggObject<CLuaFunction> constructor 00418800. The real ATL template supplies both bodies;
-// RTTI, vftables and the original call/link evidence identify these two specializations.
 #include <afxwin.h>
-#include "CWorkspace.h"
-#include "LuaFunctionCom2008.h"
-
-template class ATL::CComAggObject<CWorkspace>;
-template class ATL::CComAggObject<CLuaFunction>;
-
 #include <afxole.h>
 #include <afxcmn.h>
 #include <afxext.h>
@@ -350,6 +341,7 @@ template class ATL::CComAggObject<CLuaFunction>;
 #include <boost/iostreams/copy.hpp>
 #include "util/NativeContentProvider.h"
 #include "CRobloxDoc.h"
+#include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
 #include "util/StandardOut.h"
@@ -383,3 +375,11 @@ void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::iostreams::detail::basic_buffer<char,std::allocator<char> >;
+
+// 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
+#include "LuaFunctionCom2008.h"
+
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
+template class ATL::CComObject<CLuaFunction>;
+
+CLuaFunction::CLuaFunction() : identity() {}

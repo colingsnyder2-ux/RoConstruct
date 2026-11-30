@@ -1,0 +1,33 @@
+// =============================================================================
+// datamodel__WorkspaceXmlWriter.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__WorkspaceXmlWriter.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include <afxwin.h>
+#include "util/NativeContentProvider.h"
+#include "CWorkspace.h"
+#include "v8datamodel/DataModel.h"
+#include "v8xml/XmlSerializer.h"
+
+HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
+{
+    TextXmlWriterWithEmbeddedContent writer(dataModel ? RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get()) : 0, stream);
+    writer.serialize(element);
+    return S_OK;
+}
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ContentId> >;
+template class std::_Tree<std::_Tset_traits<RBX::ContentId,std::less<RBX::ContentId>,std::allocator<RBX::ContentId>,0> >;
+template class std::allocator<RBX::ContentId>;
+template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::ContentId,std::less<RBX::ContentId>,std::allocator<RBX::ContentId>,0> >::_Node *>;

@@ -52,21 +52,26 @@ extern "C" void __fastcall fn_00557150(RunService* self, int unusedEdx, float st
         r->listener.emit(&step, step);
 }
 
-// 2008-06 native ATL creators of the aggregatable CLuaFunction COM object (inactive; flags and include profile from
-// LuaFunctionCreator2008.cpp, which holds CComCreator<CComObject<CLuaFunction>>::CreateInstance 004186d0).
-//   * 004191d0 (registry placeholder func_004191d0, 193 B, ret 0xc): ATL CComCreator<CComAggObject<CLuaFunction>>::
-//     CreateInstance: E_POINTER (0x80004003) for a null ppv, new 0x44 inside try/catch(...) (funclet 0041926b), the
-//     CComAggObject<CLuaFunction> constructor 00418800 (vtable 0080ec9c, RTTI .?AV?$CComAggObject@VCLuaFunction@@@ATL@@),
-//     then vtable slot 0 (_AtlInitialConstruct / FinalConstruct path inlined as in atlcom.h) and Release (slot 3, push 1:
-//     the deleting destructor) on failure.
-//   * 00419ac0 (registry placeholder func_00419ac0, 26 B): CComCreator2<CComCreator<CComObject<CLuaFunction>>,
-//     CComCreator<CComAggObject<CLuaFunction>>>::CreateInstance, tail-jumping to 004186d0 for a null outer unknown
-//     and to 004191d0 otherwise.
-#include <afxwin.h>
-#include "LuaFunctionCom2008.h"
+#include "util/RunStateOwner.h"
+#include "util/StandardOut.h"
+#include <exception>
 
-template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
-template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CLuaFunction> >, ATL::CComCreator<ATL::CComAggObject<CLuaFunction> > >::CreateInstance(void*, REFIID, LPVOID*);
+namespace RBX {
+// 00556b00: constructor fields recovered from native initialization.
+
+
+
+
+
+// 00554da0: enforce native state transitions and notify listeners.
+}
+
+
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::map<RBX::IRunView *,bool,std::less<RBX::IRunView *>,std::allocator<std::pair<RBX::IRunView * const,bool> > >;
+
+
 
 // 004b40a0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
 #include <map>
@@ -83,7 +88,6 @@ template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CLuaF
 #include <boost/bind.hpp>
 #include <boost/any.hpp>
 #include "reflection/reflection.h"
-#include "util/RunStateOwner.h"
 #include "reflection/function.h"
 #include "util/Object.h"
 

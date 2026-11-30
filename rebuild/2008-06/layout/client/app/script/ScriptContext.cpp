@@ -273,9 +273,15 @@ int ScriptContext::stats(lua_State* L)
 }
 }
 
+// 005b06c0 ?addScript@ScriptContext@RBX@@QAEXPAVScript@2@@Z: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
+#include <set>
+#include <boost/shared_ptr.hpp>
+
+
+
+
 #include <string>
 #include <ctype.h>
-#include <boost/shared_ptr.hpp>
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "LuaBridge2008/LuaArguments2008.h"

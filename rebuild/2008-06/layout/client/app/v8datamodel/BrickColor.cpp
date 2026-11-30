@@ -1,23 +1,6 @@
-// =============================================================================
-// BrickColor.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/BrickColor.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "v8datamodel/BrickColor.h"
 
-namespace RBX
-{
+namespace RBX {
 	G3D::Color3 BrickColor::color3() const
 	{
 		G3D::Color4 color = color4();
@@ -27,17 +10,16 @@ namespace RBX
 
 G3D::Color3uint8 RBX::BrickColor::color3uint8() const
 {
-	G3D::Color4uint8 color = color4uint8();
-	return G3D::Color3uint8(color.r, color.g, color.b);
+    G3D::Color4uint8 color = color4uint8();
+    return G3D::Color3uint8(color.r, color.g, color.b);
 }
 
 RBX::BrickColor RBX::BrickColor::closest(G3D::Color3uint8 color)
 {
-	return closest(G3D::Color4uint8(color, 0));
+    return closest(G3D::Color4uint8(color, 0));
 }
 
-namespace RBX
-{
+namespace RBX {
 G3D::Color4uint8 BrickColor::color4uint8() const
 {
 	return BrickMap::singleton().map1.find(number)->second;
@@ -46,31 +28,29 @@ G3D::Color4uint8 BrickColor::color4uint8() const
 
 #include <cstdlib>
 
-namespace RBX
-{
+namespace RBX {
 
 BrickColor BrickColor::closest(G3D::Color4uint8 color)
 {
-	Number number = lego_194;
-	int closestDistance = 10000;
-	std::map<Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.begin();
-	std::map<Number, G3D::Color4uint8>::iterator end = BrickMap::singleton().map1.end();
-	for (; it != end; ++it) {
-		int distance = abs(it->second.r - color.r);
-		distance += abs(it->second.g - color.g);
-		distance += abs(it->second.b - color.b);
-		if (distance < closestDistance) {
-			number = it->first;
-			if (distance == 0) break;
-			closestDistance = distance;
-		}
-	}
-	return BrickColor(number);
+    Number number = lego_194;
+    int closestDistance = 10000;
+    std::map<Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.begin();
+    std::map<Number, G3D::Color4uint8>::iterator end = BrickMap::singleton().map1.end();
+    for (; it != end; ++it) {
+        int distance = abs(it->second.r - color.r);
+        distance += abs(it->second.g - color.g);
+        distance += abs(it->second.b - color.b);
+        if (distance < closestDistance) {
+            number = it->first;
+            if (distance == 0) break;
+            closestDistance = distance;
+        }
+    }
+    return BrickColor(number);
 }
 }
 
-namespace RBX
-{
+namespace RBX {
 void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
 	{
 		G3D::Color4uint8 c;
@@ -137,6 +117,8 @@ void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char 
 			generatePaletteMap(iter->number);
 		}
 	}
+
+	
 
 BrickColor::BrickMap::BrickMap()
 	{
@@ -290,23 +272,22 @@ BrickColor::BrickMap::BrickMap()
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Vector_const_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
 template class std::_Vector_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
 
-namespace RBX
-{
+namespace RBX {
 BrickColor::BrickMap& BrickColor::BrickMap::singleton()
 {
-	static BrickMap map;
-	return map;
+    static BrickMap map;
+    return map;
 }
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::BrickColor> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> > >;
@@ -320,8 +301,7 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickCo
 template class std::map<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
 template class std::map<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
 
-namespace RBX
-{
+namespace RBX {
 	const std::vector<BrickColor>& BrickColor::colorPalette()
 	{
 		return BrickMap::singleton().colorPalette;
@@ -409,9 +389,35 @@ namespace RBX
 
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >;
 template class std::vector<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+
+// 2008-06 native boost::function / boost::slot instances of RBX::Instance child-signal binds (inactive):
+// function1<void, shared_ptr<Instance>, allocator<void>>::assign_to<bind_t<mf1<void, X, shared_ptr<Instance>>, list2<value<X*>, arg<1>>>>
+// and boost::slot<function<void(shared_ptr<Instance>)>>::slot(const bind_t&) for Accoutrement, Tool, Flag and Seat.
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/shared_ptr.hpp>
+#include "util/Name.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/Seat.h"
+
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+typedef boost::function1<void, InstancePtr, std::allocator<void> > InstanceFn1;
+typedef boost::slot<boost::function<void(InstancePtr)> > InstanceSlot;
+
+#define INST(C) 	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::C, InstancePtr>, 		boost::_bi::list2<boost::_bi::value<RBX::C*>, boost::arg<1> > > C##Bind; 	template void InstanceFn1::assign_to<C##Bind>(const C##Bind&); 	template InstanceSlot::slot(const C##Bind&);
+INST(Accoutrement)
+INST(Tool)
+INST(Flag)
+INST(Seat)
+
+// retry

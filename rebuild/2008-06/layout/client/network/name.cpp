@@ -1,0 +1,26 @@
+// =============================================================================
+// Inferred_004cb3c0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/network/Inferred_004cb3c0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: RBX::Network::RoundRobinPhysicsSender::sub_004cb3c0 (placeholder name for 004cb3c0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "Network/PhysicsReplication.h"
+
+RakNet::BitStream* RBX::Network::RoundRobinPhysicsSender::sub_004cb3c0(RakNet::BitStream* result, RoundRobinPhysicsSender* owner)
+{
+    volatile int state;
+    state = 0;
+    owner->sendPhysicsData(*result, reinterpret_cast<const Assembly*>(this));
+    return result;
+}

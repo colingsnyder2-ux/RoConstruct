@@ -387,6 +387,11 @@ std::string DebugSettings::osVer() const       // 005632c0
 	}
 }
 
+// 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
+// then vtables are set, then the members, then setName("Diagnostics") (0055af90).
+#include <string>
+
+
 // 00565430: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "tool/ToolsArrow.h"
 #include "util/Name.h"

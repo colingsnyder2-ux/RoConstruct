@@ -523,6 +523,26 @@ bool RBX::Network::Players::superSafeOn() const
     return false;
 }
 
+
+namespace RBX
+{
+	namespace Network
+	{
+
+
+
+} }
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::scoped_ptr<RBX::Network::Players::Plugin>;
+template class boost::shared_ptr<RBX::Network::AbuseReporter::data>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::ChatMessage> >;
+template class std::allocator<RBX::Network::ChatMessage>;
+template class std::allocator<std::_List_nod<RBX::Network::ChatMessage,std::allocator<RBX::Network::ChatMessage> >::_Node *>;
+template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *,std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
+
 // 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances with Value::set<T> inlined (value-set-inline
 // overlay of reflection/type.h) (inactive): execute() and the
 // private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units

@@ -284,6 +284,50 @@ template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CCont
                                           ATL::CComCreator<ATL::CComAggObject<CContent> > >::CreateInstance(void*, REFIID,
                                                                                                           LPVOID*);
 
+// 004495a0: register the application window class and create its MFC frame.
+void nativeInitializeCom()
+{
+    WNDCLASS windowClass;
+    windowClass.style = CS_HREDRAW | CS_VREDRAW;
+    windowClass.lpfnWndProc = DefWindowProc;
+    windowClass.cbClsExtra = 0;
+    windowClass.cbWndExtra = 0;
+    windowClass.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
+    windowClass.hIcon = LoadIcon(NULL, IDI_APPLICATION);
+    windowClass.hCursor = LoadCursor(NULL, IDC_ARROW);
+    windowClass.hbrBackground = NULL;
+    windowClass.lpszMenuName = "Menu";
+    windowClass.lpszClassName = "ROBLOX-ATOM";
+    RegisterClass(&windowClass);
+    CFrameWnd* frame = static_cast<CFrameWnd*>(RUNTIME_CLASS(CFrameWnd)->CreateObject());
+    frame->Create(windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW,
+                  CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
+}
+
+#include <string>
+
+extern std::string g_00970b88; // INFERRED: global version string at 0x970b88 (std::string, assigned via MSVCP90 operator=(const char*))
+
+extern "C" void fn_0049eb30();
+extern "C" void fn_0049eba0();
+extern "C" void fn_00491360();
+extern "C" void fn_0049a8a0();
+extern "C" void fn_0049ec10();
+extern "C" void fn_0049ec80();
+extern "C" void fn_0049e890();
+
+void __cdecl nativeSetVersion(const char* version)
+{
+    g_00970b88 = version;
+    fn_0049eb30();
+    fn_0049eba0();
+    fn_00491360();
+    fn_0049a8a0();
+    fn_0049ec10();
+    fn_0049ec80();
+    fn_0049e890();
+}
+
 // 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "util/Name.h"
 

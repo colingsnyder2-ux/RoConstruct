@@ -140,6 +140,7 @@ namespace RBX
 	}
 }
 
+
 #undef _RELEASEASSERT
 #include "v8datamodel/Surface.h"
 #include "v8datamodel/Decal.h"
@@ -173,3 +174,4 @@ PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event
     return getPart(event, &filter, hitWorld);
 }
 }
+

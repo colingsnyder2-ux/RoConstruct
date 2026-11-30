@@ -57,17 +57,30 @@ void Log::writeEntry(Severity severity, const char* message)
 }
 }
 
-#include "CRobloxApp.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-
-BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first,
-                          std::vector<std::string>::iterator last)
+std::string RBX::Log::formatMem(unsigned bytes)
 {
-    return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
+    char buffer[64];
+    if (bytes < 1000)
+        sprintf(buffer, "%dB", bytes);
+    else if (bytes < 1000 * 1000)
+        sprintf(buffer, "%dKB", bytes / 1000);
+    else if (bytes < 1000 * 1000 * 1000)
+        sprintf(buffer, "%dMB", bytes / (1000 * 1000));
+    else
+        sprintf(buffer, "%dGB", bytes / (1000 * 1000 * 1000));
+    return buffer;
 }
 
-int CRobloxApp::openFileFailed(std::string file)
+std::string RBX::Log::formatTime(double time)
 {
-    return !openFile(file);
+    char buffer[64];
+    if (time == 0.0)
+        sprintf(buffer, "0s");
+    if (time < 0.0)
+        sprintf(buffer, "%.3gs", time);
+    else if (time >= 0.1)
+        sprintf(buffer, "%.3gs", time);
+    else
+        sprintf(buffer, "%.3gms", time * 1000.0);
+    return buffer;
 }

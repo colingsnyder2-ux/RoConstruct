@@ -1,0 +1,29 @@
+// =============================================================================
+// AutoRecover_005773c0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005773c0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. Where this file
+// is a compiled unit, its object is checked identical to the live recovery source
+// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "v8datamodel/DataModel.h"
+
+namespace RBX
+{
+	// INFERRED: layout from the disassembly: mutex shared_ptr at +0 (px) / +4 (pn), lock at +8.
+	// delete lock runs scoped_lock::~scoped_lock inline (if locked: mutex->unlock(), the call to 0x5630e0
+	// is the folded recursive_mutex::unlock), then operator delete. The shared_ptr member destructor
+	// (interlocked use/weak count decrements, dispose/destroy virtual calls) is emitted inline after it.
+	DataModel::Lock::~Lock()
+	{
+		delete lock;
+	}
+}

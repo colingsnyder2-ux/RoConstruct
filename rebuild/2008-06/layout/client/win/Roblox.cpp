@@ -357,50 +357,6 @@ int CRobloxApp::openFileFailed(std::basic_string<char,std::char_traits<char>,std
     return !openFile(value);
 }
 
-#include <afxwin.h>
-
-// 004495a0: register the application window class and create its MFC frame.
-void nativeInitializeCom()
-{
-    WNDCLASS windowClass;
-    windowClass.style = CS_HREDRAW | CS_VREDRAW;
-    windowClass.lpfnWndProc = DefWindowProc;
-    windowClass.cbClsExtra = 0;
-    windowClass.cbWndExtra = 0;
-    windowClass.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
-    windowClass.hIcon = LoadIcon(NULL, IDI_APPLICATION);
-    windowClass.hCursor = LoadCursor(NULL, IDC_ARROW);
-    windowClass.hbrBackground = NULL;
-    windowClass.lpszMenuName = "Menu";
-    windowClass.lpszClassName = "ROBLOX-ATOM";
-    RegisterClass(&windowClass);
-    CFrameWnd* frame = static_cast<CFrameWnd*>(RUNTIME_CLASS(CFrameWnd)->CreateObject());
-    frame->Create(windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW,
-                  CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
-}
-
-extern std::string g_00970b88; // INFERRED: global version string at 0x970b88 (std::string, assigned via MSVCP90 operator=(const char*))
-
-extern "C" void fn_0049eb30();
-extern "C" void fn_0049eba0();
-extern "C" void fn_00491360();
-extern "C" void fn_0049a8a0();
-extern "C" void fn_0049ec10();
-extern "C" void fn_0049ec80();
-extern "C" void fn_0049e890();
-
-void __cdecl nativeSetVersion(const char* version)
-{
-    g_00970b88 = version;
-    fn_0049eb30();
-    fn_0049eba0();
-    fn_00491360();
-    fn_0049a8a0();
-    fn_0049ec10();
-    fn_0049ec80();
-    fn_0049e890();
-}
-
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/BrickColor.h"
 #include <G3D/Color3uint8.h>
@@ -536,24 +492,3 @@ void CRobloxControlColorSelector::OnLButtonUp(CPoint point)
 template class std::_Container_base_aux_alloc_real<std::allocator<CRobloxControlColorSelector::CColorInfo> >;
 template class std::_Vector_const_iterator<CRobloxControlColorSelector::CColorInfo,std::allocator<CRobloxControlColorSelector::CColorInfo> >;
 template class std::_Vector_iterator<CRobloxControlColorSelector::CColorInfo,std::allocator<CRobloxControlColorSelector::CColorInfo> >;
-
-#include "ErrorUploaderState.h"
-
-// Constructor 0044d0c0; allocation 0x48 in ErrorUploader's constructor.
-
-ErrorUploader::data::data()
-{
-}
-
-// 00449550: flash the main window, show string 0xc4 and quit. INFERRED: free function, name from address.
-void __stdcall sub_00449550(int, int)
-{
-    CWinThread* thread = AfxGetThread();
-    if (thread && thread->GetMainWnd()) {
-        thread = AfxGetThread();
-        CWnd* wnd = thread ? thread->GetMainWnd() : 0;
-        FlashWindow(wnd->m_hWnd, FALSE);
-        AfxMessageBox(0xc4, 0, (UINT)-1);
-    }
-    AfxPostQuitMessage(0);
-}

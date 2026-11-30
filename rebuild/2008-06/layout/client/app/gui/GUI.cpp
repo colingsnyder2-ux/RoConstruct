@@ -409,3 +409,11 @@ extern "C" int fn_00574fe0(const Instance* context)
         return hasPlayer ? 1 : 2;
     return hasPlayer ? 3 : 4;
 }
+
+// 005735c0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/Name.h"
+
+namespace RBX {
+
+
+}

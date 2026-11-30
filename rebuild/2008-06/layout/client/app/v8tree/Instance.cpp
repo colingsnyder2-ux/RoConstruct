@@ -738,6 +738,19 @@ namespace RBX {
 const Reflection::RefPropDescriptor<Instance, Instance> Instance::propParent("Parent", "Data", &Instance::getParent, &Instance::setParent, Reflection::PropertyDescriptor::UI);
 }
 
+#include "CRobloxApp.h"
+
+BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first,
+                          std::vector<std::string>::iterator last)
+{
+    return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
+}
+
+int CRobloxApp::openFileFailed(std::string file)
+{
+    return !openFile(file);
+}
+
 // 2008-06 native rows of the application range 00404000..00408000 (inactive): Roblox template instances that the
 // ATL COM unit of CApp (00405da0..0040995f) emits. Verified by tests/record_native_app_unit404.py (document-swap
 // flags, VS2008 RTM 21022). Only committed native headers are included, read-only; no declaration is added.
@@ -769,6 +782,14 @@ template RBX::DebugSettings& RBX::GlobalSettingsItem<RBX::DebugSettings, RBX::sD
 // 0096c2b4 with guard bit 0096c2d4, the _Tree constructor 00446110 and the atexit 006a17af of its destructor 007fa0a0).
 template std::map<const RBX::Name*, const RBX::ICreator*>& RBX::AbstractFactoryProduct<RBX::Instance>::getCreators();
 
+#include "ErrorUploaderState.h"
+
+// Constructor 0044d0c0; allocation 0x48 in ErrorUploader's constructor.
+
+ErrorUploader::data::data()
+{
+}
+
 #include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>
 
@@ -794,6 +815,76 @@ void sub_0057d540(Controller::ControllerType type, PVInstance* pv)
 	pv->setControllerType(type);
 }
 
+}
+
+namespace RBX {
+
+}
+
+
+#ifndef NATIVE_INSTANCE_EXTERNAL_BASE_CALLBACKS
+
+#endif
+
+bool RBX::Instance::askAddChild(const Instance*) const { return false; }
+bool RBX::Instance::askSetParent(const Instance*) const { return false; }
+
+void RBX::Instance::onChildAdded(Instance*) {}
+void RBX::Instance::onChildRemoving(Instance*) {}
+void RBX::Instance::onChildRemoved(Instance*) {}
+void RBX::Instance::onLastChildRemoved() {}
+// Original 00458e90 returns without modifying either service provider.
+#ifndef NATIVE_INSTANCE_EXTERNAL_BASE_CALLBACKS
+void RBX::Instance::onServiceProvider(const ServiceProvider*, const ServiceProvider*) {}
+#endif
+
+
+#include "v8tree/InstanceEvents.h"
+
+namespace RBX {
+
+
+}
+
+
+// Inactive candidate: listener and signal ABI still under investigation.
+
+namespace RBX {
+#if !defined(NATIVE_DESCENDANT_HELPERS_ONLY) && !defined(NATIVE_DESCENDANT_REMOVE_ONLY)
+#endif
+
+#if !defined(NATIVE_DESCENDANT_HELPERS_ONLY) && !defined(NATIVE_DESCENDANT_ADD_ONLY)
+#endif
+}
+
+// 2008-06 native RBX::Instance::findChildIndex 00558ac0 (inactive). Called on the parent by LocalBackpackItem::render2d
+// 005fb900 and BackpackItem render 005d05d0: the index of `child` in the children vector (+0x108), found by comparing
+// shared_ptr<Instance> (the child's shared_from_this, enable_shared_from_this base +0xe4).
+
+namespace RBX
+{
+	int Instance::findChildIndex(const Instance* child) const
+	{
+		const std::vector<boost::shared_ptr<Instance> >& all = *children;
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it = std::find(all.begin(), all.end(), const_cast<Instance*>(child)->shared_from_this());
+		return it - all.begin();
+	}
+}
+
+
+
+namespace RBX {
+
+// 00558110: serialize each child that returns an XML element.
+void Instance::writeChildren(XmlElement* container) {
+    if (children) {
+        const std::vector<boost::shared_ptr<Instance> >& list = *children;
+        for (std::vector<boost::shared_ptr<Instance> >::const_iterator it = list.begin(); it != list.end(); ++it) {
+            XmlElement* element = (*it)->write();
+            if (element) container->pushBackChild(element);
+        }
+    }
+}
 }
 
 // 2008-06 native RefPropDescriptor<Class, ReturnType>::assignIDREF (inactive). reflection/reflection.h declares the
@@ -939,6 +1030,11 @@ namespace RBX
 	template Teams* ServiceProvider::create<Teams>() const;                  // 004b3b40
 	template void ServiceProvider::callDoGetClassIndex<JointsService>();     // 004ac610
 }
+
+// 2008-06 subchat_2 recoveries (inactive). 00578790: Instance "ChildAdded"-style signal ctor.
+#include "reflection/signal.h"
+
+template RBX::Reflection::SignalDesc<RBX::Instance, void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>::SignalDesc(const char*, const char*, const char*);
 
 // 0040d8a0 ?create@Creator@?$FactoryProduct@VAuthoringSettings@@VItem@GlobalSettings@RBX@@$1?sAuthoringSettings@@3PADA@RBX@@UBE?AV?: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "AuthoringSettings.h"

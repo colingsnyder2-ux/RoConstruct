@@ -152,6 +152,8 @@ namespace RBX
                 lua_pushboolean(L, getObject(L, 1) == getObject(L, 2));
                 return 1;
             }
+        public:
+        	static int sub_005aad90(lua_State* L);   // INFERRED: 005aad90, placeholder name (identity tier), body byte-proved (Inferred_005aad90.cpp)
         };
 
         template <typename T>

@@ -87,6 +87,8 @@ namespace RBX
 			RoundRobinPhysicsSender(Replicator* replicator);                      // 004c99c0
 			/*override*/ virtual void step();                                     // 0047d410 (empty)
 			/*override*/ virtual int sendPackets(int maxPackets);                 // 004cd420
+		public:
+			RakNet::BitStream* sub_004cb3c0(RakNet::BitStream* result, RoundRobinPhysicsSender* owner);   // INFERRED: 004cb3c0, placeholder name (identity tier), body byte-proved (Inferred_004cb3c0.cpp)
 		};
 	}
 }

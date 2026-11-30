@@ -173,5 +173,7 @@ namespace RBX
 		void runProc(boost::shared_ptr<DataModel> dataModel);
 	public:
 		void sub_005550a0(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+	public:
+		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};
 }

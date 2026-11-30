@@ -108,21 +108,19 @@ namespace RBX {
 	}
 }
 
-// GuiBuilder is the native 2008-06 one (GuiHud2008/GuiBuilder2008.h: 8-byte dataModel/workspace, buildGui 00605c20),
-// not the donor v8datamodel/GuiBuilder.h. 005756e0 reads DataModel::workspace at +0x204 and passes it with `this`.
-// BLOCKED (core header): native-headers/v8datamodel/DataModel.h does not declare `void buildGui(Adorn*)`
-// (?buildGui@DataModel@RBX@@QAEXPAVAdorn@2@@Z, identity registry 005756e0), so this unit fails with C2039 until
-// the owner adds it. With that one declaration (plus `class Adorn;`) in a test overlay this body compiled
-// byte-exact (prove.py, inactive_exact, 31 bytes).
+// 005756e0: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "GuiHud2008/GuiBuilder2008.h"
+#include "RbxGraphics/Adorn.h"
+#include "v8datamodel/Workspace.h"
 
 namespace RBX {
-// 005756e0
+
 void DataModel::buildGui(Adorn* adorn)
 {
-    GuiBuilder builder;
-    builder.buildGui(adorn, this, workspace.get());
+	GuiBuilder builder;
+	builder.buildGui(adorn, this, workspace.get());
 }
+
 }
 
 // 2008-06 native StringConverter<T>::convertToValue instances (inactive). util/Utilities.h declares the member without a body.
@@ -400,6 +398,88 @@ template class boost::shared_ptr<boost::recursive_mutex>;
 double RBX::DataModel::getGameTime() const { return runService->gameTime(); }
 double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
 
+// 2008-06 native DataModel::onChildAdded 00575750 and DataModel::onEvent(RunService, RunTransition) 00575840 (inactive).
+// Same logic as the 2007 donor DataModel.cpp:82/96 (read for evidence): a NetworkClient child locks play mode and nulls the
+// workspace mouse command; run-state transitions drive the workspace (RS_RUNNING -> start, RS_PAUSED -> stop, back to
+// RS_NORMAL from running -> reset). The 2008 onEvent first tests the flag at +0x259 (renderEnabled) and has no TimeState.
+
+namespace RBX
+{
+	void DataModel::onChildAdded(Instance* child)
+	{
+		ServiceProvider::onChildAdded(child);
+
+		if (child->getClassName() == "NetworkClient")
+		{
+			Verb* lockPlayMode = getVerb("LockPlayMode");
+			if (lockPlayMode)
+				lockPlayMode->doIt(NULL);
+
+			workspace->setNullMouseCommand();
+		}
+	}
+
+	void DataModel::onEvent(const RunService* source, RunTransition event)
+	{
+		if (!renderEnabled)
+			return;
+
+		switch (event.newState)
+		{
+		case RS_NORMAL:
+			if (event.oldState == RS_RUNNING)
+				workspace->reset();
+			break;
+		case RS_RUNNING:
+			workspace->start();
+			break;
+		case RS_PAUSED:
+			workspace->stop();
+			break;
+		}
+	}
+}
+
+// GuiBuilder is the native 2008-06 one (GuiHud2008/GuiBuilder2008.h: 8-byte dataModel/workspace, buildGui 00605c20),
+// not the donor v8datamodel/GuiBuilder.h. 005756e0 reads DataModel::workspace at +0x204 and passes it with `this`.
+// BLOCKED (core header): native-headers/v8datamodel/DataModel.h does not declare `void buildGui(Adorn*)`
+// (?buildGui@DataModel@RBX@@QAEXPAVAdorn@2@@Z, identity registry 005756e0), so this unit fails with C2039 until
+// the owner adds it. With that one declaration (plus `class Adorn;`) in a test overlay this body compiled
+// byte-exact (prove.py, inactive_exact, 31 bytes).
+
+
+#include "v8tree/PropertyChanged.h"
+
+namespace RBX {
+void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
+{
+    Instance::onChildChanged(instance, event);
+    setDirty(true);
+    Instance::event_itemChanged.fire(this, shared_from(instance), &event.getProperty().getDescriptor());
+}
+}
+
+// DataModel vtable 008303cc slots 5 / 6 (vtable-slot-base over ??_7ServiceProvider slots 5 / 6, onDescendentAdded
+// 005726a0 / onDescendentRemoving 005726c0): each calls the ServiceProvider override, then setDirty(true) through the
+// IDataState subobject at +0x1f0 (virtual slot 0, tail call). Both overrides are now declared in the core headers
+// v8tree/Service.h (ServiceProvider) and v8datamodel/DataModel.h (DataModel), so the former
+// DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS guard is dropped.
+namespace RBX {
+// 0057b040
+void DataModel::onDescendentAdded(Instance* instance)
+{
+    ServiceProvider::onDescendentAdded(instance);
+    setDirty(true);
+}
+
+// 0057b070
+void DataModel::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
+{
+    ServiceProvider::onDescendentRemoving(instance);
+    setDirty(true);
+}
+}
+
 // 2008-06 native rows of the Creatable / ServiceProvider template instances that the DataModel translation unit
 // (v8datamodel/DataModel.cpp, 00574f10..0057c1af) emits inside the application range 00574000..00578000, inactive.
 // Verified by tests/record_native_app_unit574.py. Every header is a committed native header, read-only here.
@@ -415,7 +495,6 @@ double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
 //   * ServiceProvider::doGetClassIndex<LocalBackpack>() 00575630 and callDoGetClassIndex<LocalBackpack>() 00576800.
 #include <boost/thread/once.hpp>
 #include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Workspace.h"
 #include "gui/Gui.h"
 #include "util/Object.h"
 
@@ -468,25 +547,17 @@ typedef boost::_bi::bind_t<
 template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
 template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
 
-// 2008-06 native Creatable<Instance>::create<ControllerService>() instance (inactive): malloc 0x144, constructor
-// ControllerService::ControllerService 005cb9e0. The registry names this address create<ForceField> (0045c580), but
-// create<ForceField> is 005c1520 (malloc 0x148, constructor 0062d6b0, v8datamodel/ForceField.h sizeof 0x148), so the
-// original ForceField size was right and the address is the ControllerService factory.
-#include "v8datamodel/UserController.h"
+// 2008-06 boost::function0<void> holding bind(string(*)(string), string): invoke thunks 00577630 / 00577670.
 
-using namespace RBX;
-template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
+std::string rbxStringFnA(std::string s);
+std::string rbxStringFnB(std::string s);
 
-// 00577670 ?invoke@?$void_function_obj_invoker0@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/any.hpp>
+void assignStringBindA(boost::function0<void>& f, const std::string& s)
+{
+	f = boost::bind(&rbxStringFnA, s);
+}
 
-template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,void>;
+void assignStringBindB(boost::function0<void>& f, const std::string& s)
+{
+	f = boost::bind(&rbxStringFnB, s);
+}

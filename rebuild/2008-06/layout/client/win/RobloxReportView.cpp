@@ -189,6 +189,15 @@ void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::ChildAdded,RBX::Instance,RBX::ChildAdded>::EventData *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::ChildRemoved,RBX::Instance,RBX::ChildRemoved>::EventData *> >;
 
+
+// INFERRED: global holding the declared Name's address at 0x00973ec4
+extern const RBX::Name* g_00973ec4;
+
+extern "C" void fn_007f2bd0()
+{
+    g_00973ec4 = &RBX::Name::declare("Name", 3000);
+}
+
 // CRobloxReportView::setDataModel 00458700 lives in CRobloxReportView.cpp (this unit held a duplicate copy until
 // batch 29); this unit keeps the template members below.
 
