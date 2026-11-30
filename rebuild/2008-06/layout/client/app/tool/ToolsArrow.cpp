@@ -1,19 +1,3 @@
-// =============================================================================
-// ToolsArrow.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/tool/ToolsArrow.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #undef _RELEASEASSERT
 #include "tool/ToolsArrow.h"
 #include "tool/DragTool.h"
@@ -41,6 +25,9 @@ namespace RBX
 		onMouseIdle(uiEvent);
 	}
 
+	// 00617780. Frame 0x34: the shared_from temporary (frame +0) shares its slot with the by-value decal argument's
+	// unwind pointer (mov [esp+0x18], esp at 006178dc), so the FilteredSelection client and the DragTool call sit in
+	// their own block. Rejected (frame 0x38): no inner block; shift-first early return; `if (!isSelected) setSelection`.
 	MouseCommand* ArrowToolBase::onMouseDown(const UIEvent& uiEvent)
 	{
 		RBXASSERT(uiEvent.eventType == UIEvent::MOUSE_LEFT_BUTTON_DOWN);
@@ -91,7 +78,24 @@ namespace RBX
 
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::FilteredSelection<RBX::Instance>;
 template class RBX::ServiceClient<RBX::FilteredSelection<RBX::Instance> >;
 template class boost::shared_ptr<RBX::Decal>;
 template class boost::shared_ptr<RBX::FilteredSelection<RBX::Instance> >;
+
+// INFERRED: sub_00616320 (placeholder name for 00616320 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include <set>
+#include <boost/ref.hpp>
+#include "util/Name.h"
+
+namespace RBX {
+
+boost::reference_wrapper<Selection> sub_00616320(std::set<PartInstance*>::const_iterator first, std::set<PartInstance*>::const_iterator last, boost::reference_wrapper<Selection> selection)
+{
+	for (; first != last; ++first)
+		selection.get().removeFromSelection(*first);
+	return selection;
+}
+
+}

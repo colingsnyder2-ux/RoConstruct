@@ -1,19 +1,3 @@
-// =============================================================================
-// Roblox.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/win/Roblox.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "CRobloxApp.h"
 #include <atlbase.h>
 #include "util/standardout.h"
@@ -22,6 +6,7 @@
 
 IMPLEMENT_DYNAMIC(CRobloxApp, CWinApp)
 
+// The original map (openrbx Roblox.cpp:125) also routes ID_APP_ABOUT, ID_HELP, 0x80de, WM_USER+2, 0x80f1 and 0x8101 to members that are not recovered yet.
 BEGIN_MESSAGE_MAP(CRobloxApp, CWinApp)
     ON_COMMAND(ID_FILE_NEW, CWinApp::OnFileNew)
     ON_COMMAND(ID_FILE_OPEN, CWinApp::OnFileOpen)
@@ -42,6 +27,8 @@ int CRobloxApp::Run()
     return CWinApp::Run();
 }
 
+// Callees of InitInstance outside this class. Addresses are the original call targets; names
+// are provisional where the owning class is not recovered yet.
 #include <afxpriv.h>
 #include <afxole.h>
 #include <afxdisp.h>
@@ -69,6 +56,7 @@ public:
     CIDEDocManager(bool);              // 00449910 (sizeof 48)
 };
 class NativeAtlModule { public: HRESULT RegisterServer(BOOL, const CLSID*); }; // 0044bea0
+// LogManager::ReportException (00428850) comes from LogManager.h via CRobloxApp.h
 class NativeClassRegistration { public: NativeClassRegistration(); };             // 005c3ca0
 
 extern CString nativeCrashReportText;                 // 0096dcf0
@@ -82,7 +70,9 @@ void nativeInitializeCom();                           // 004495a0
 void nativeRegisterNames1();                          // 0041b8a0
 void nativeRegisterNames2();                          // 0041bb70
 void nativeRegisterNames3();                          // 0041bc40
+// 0049ecf0 is RBX::Network::API::init (NetworkApiInit2008.cpp)
 void nativeInitializeCallbacks();                     // 0044cbb0
+// 00412d50 is GlobalSettingsItem<CRenderSettings>::singleton(); its +0x130 field is graphicsMode.
 void __stdcall nativeSetRegistrationMode(bool);       // 0044d150
 
 BOOL CRobloxApp::InitInstance()
@@ -218,6 +208,7 @@ BEGIN_EVENTSINK_MAP(CRobloxDHtmlDialog, CDHtmlDialog)
     ON_EVENT(CRobloxDHtmlDialog, 102, DISPID_WINDOWCLOSING, WindowClosing, VTS_BOOL VTS_PBOOL)
 END_EVENTSINK_MAP()
 
+// Original 0041dcb0; name inferred from its call to Http::trustCheck.
 __declspec(noinline) HRESULT __cdecl checkDialogUrl(const char* url)
 {
     return RBX::Http::trustCheck(url) ? S_OK : E_FAIL;
@@ -278,12 +269,20 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
         OnCancel();
 }
 
+// Inactive native 2008-06 CRbxDocTemplate / CRbxPlayDocTemplate (native-headers/AppLeaves2008/RbxDocTemplates2008.h).
+// LogManager.h (donor, via CRobloxApp.h) builds ThreadLogManager's inline constructor from RBX::get_thread_name;
+// declared here as in the sibling AppLeftovers.cpp unit.
 namespace RBX { const char* get_thread_name(); }
 #include "AppLeaves2008/RbxDocTemplates2008.h"
 
 extern CRobloxApp theApp;   // 0096dbe0 (ecx of the 00449bf0 call in 0044a170)
 
 #ifdef NATIVE_APPLEAVES2008_PENDING
+// 0044a170: theApp.initializeFramework(true) (push 1; 00449bf0 tests its argument as a byte), then the
+// CDocTemplate::CreateNewFrame import. The header blocker is gone (CRobloxApp.h:40 declares
+// BOOL initializeFramework(bool) // 00449bf0) and with the guard defined this body is exact in this unit (batch 22
+// isolated trial). It stays guarded only because native-classes/CRbxDocTemplate.cpp (native-headers/CRbxDocTemplate.h)
+// already defines the same CRbxDocTemplate::CreateNewFrame, exact there: one class owner must be chosen first.
 CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* pDoc, CFrameWnd* pOther)
 {
     theApp.initializeFramework(true);
@@ -349,3 +348,185 @@ CDocument* CRbxPlayDocTemplate::openDocumentFile(LPCTSTR lpszPathName, BOOL bMak
     InitialUpdateFrame(pFrame, pDocument, bMakeVisible);
     return pDocument;
 }
+
+#include <afxwin.h>
+
+// 004495a0: register the application window class and create its MFC frame.
+void nativeInitializeCom()
+{
+    WNDCLASS windowClass;
+    windowClass.style = CS_HREDRAW | CS_VREDRAW;
+    windowClass.lpfnWndProc = DefWindowProc;
+    windowClass.cbClsExtra = 0;
+    windowClass.cbWndExtra = 0;
+    windowClass.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
+    windowClass.hIcon = LoadIcon(NULL, IDI_APPLICATION);
+    windowClass.hCursor = LoadCursor(NULL, IDC_ARROW);
+    windowClass.hbrBackground = NULL;
+    windowClass.lpszMenuName = "Menu";
+    windowClass.lpszClassName = "ROBLOX-ATOM";
+    RegisterClass(&windowClass);
+    CFrameWnd* frame = static_cast<CFrameWnd*>(RUNTIME_CLASS(CFrameWnd)->CreateObject());
+    frame->Create(windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW,
+                  CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
+}
+
+#include <string>
+
+extern std::string g_00970b88; // INFERRED: global version string at 0x970b88 (std::string, assigned via MSVCP90 operator=(const char*))
+
+extern "C" void fn_0049eb30();
+extern "C" void fn_0049eba0();
+extern "C" void fn_00491360();
+extern "C" void fn_0049a8a0();
+extern "C" void fn_0049ec10();
+extern "C" void fn_0049ec80();
+extern "C" void fn_0049e890();
+
+void __cdecl nativeSetVersion(const char* version)
+{
+    g_00970b88 = version;
+    fn_0049eb30();
+    fn_0049eba0();
+    fn_00491360();
+    fn_0049a8a0();
+    fn_0049ec10();
+    fn_0049ec80();
+    fn_0049e890();
+}
+
+#include "CRobloxControlColorSelector.h"
+#include "v8datamodel/BrickColor.h"
+#include <G3D/Color3uint8.h>
+#include <algorithm>
+
+IMPLEMENT_XTP_CONTROL(CRobloxControlColorSelector, CXTPControl)
+
+int CRobloxControlColorSelector::nextColorId;
+std::vector<CRobloxControlColorSelector::CColorInfo> CRobloxControlColorSelector::colors;
+
+// Inlined into addColor and SetColor: both copy the BrickColor argument into a local first.
+static COLORREF toColorRef(RBX::BrickColor color)
+{
+    return RGB(color.color3uint8().r, color.color3uint8().g, color.color3uint8().b);
+}
+
+void CRobloxControlColorSelector::addColor(RBX::BrickColor color)
+{
+    CColorInfo info(toColorRef(color), nextColorId++);
+    info.strTip = color.name().c_str();
+    colors.push_back(info);
+}
+
+CRobloxControlColorSelector::CRobloxControlColorSelector()
+    : m_bColorPicked(false)
+{
+    if (colors.empty())
+        std::for_each(RBX::BrickColor::colorPalette().begin(), RBX::BrickColor::colorPalette().end(), &addColor);
+    m_nSelected = -1;
+    m_clr = (COLORREF)-1;
+    SetFlags(xtpFlagNoMovable);
+    m_nPressed = -1;
+}
+
+COLORREF CRobloxControlColorSelector::GetColor() const
+{
+    return m_clr;
+}
+
+void CRobloxControlColorSelector::SetColor(COLORREF clr)
+{
+    m_clr = toColorRef(RBX::BrickColor::closest(G3D::Color3uint8(GetRValue(clr), GetGValue(clr), GetBValue(clr))));
+    RedrawParent();
+}
+
+CSize CRobloxControlColorSelector::GetSize(CDC* /*pDC*/)
+{
+    return CSize(260, 132);
+}
+
+CRect CRobloxControlColorSelector::GetRect(int nIndex) const
+{
+    int x = nIndex % 8, y = nIndex / 8;
+    return CRect(CPoint(2 + m_rcControl.left + x * 32, 2 + m_rcControl.top + y * 32), CSize(32, 32));
+}
+
+int CRobloxControlColorSelector::HitTest(CPoint point) const
+{
+    int nCount = (int)colors.size();
+    if (!m_rcControl.PtInRect(point))
+        return -1;
+    for (int i = 0; i < nCount; i++) {
+        if (GetRect(i).PtInRect(point))
+            return i;
+    }
+    return -1;
+}
+
+void CRobloxControlColorSelector::Draw(CDC* pDC)
+{
+    int nCount = (int)colors.size();
+    for (int i = 0; i < nCount; i++) {
+        CRect rcButton = GetRect(i);
+        if (i == m_nSelected || colors[i].clrButton == m_clr) {
+            BOOL bPressed = GetPressed() && i == m_nSelected;
+            GetPaintManager()->DrawRectangle(pDC, rcButton, i == m_nSelected, bPressed, GetEnabled(),
+                                             colors[i].clrButton == m_clr, FALSE, xtpBarTypeNormal, xtpBarPopup);
+        }
+        rcButton.DeflateRect(3, 3);
+        if (GetEnabled())
+            pDC->FillSolidRect(rcButton, colors[i].clrButton);
+        pDC->Draw3dRect(rcButton, GetXtremeColor(COLOR_3DSHADOW), GetXtremeColor(COLOR_3DSHADOW));
+    }
+}
+
+void CRobloxControlColorSelector::OnMouseMove(CPoint point)
+{
+    int nHit = HitTest(point);
+    if (nHit != -1) {
+        m_nSelected = nHit;
+        RedrawParent();
+    }
+}
+
+BOOL CRobloxControlColorSelector::OnSetSelected(int bSelected)
+{
+    if (!bSelected)
+        m_nSelected = -1;
+    return CXTPControl::OnSetSelected(bSelected);
+}
+
+void CRobloxControlColorSelector::OnExecute()
+{
+    if (m_nPressed != -1) {
+        m_clr = colors[m_nPressed].clrButton;
+        m_bColorPicked = true;
+    }
+    CXTPControl::OnExecute();
+}
+
+void CRobloxControlColorSelector::OnClick(BOOL bKeyboard, CPoint pt)
+{
+    if (!GetEnabled())
+        return;
+    int nHit = HitTest(pt);
+    if (nHit == -1)
+        return;
+    m_nPressed = nHit;
+    if (!bKeyboard)
+        ClickToolBarButton();
+    else
+        OnExecute();
+    m_nPressed = -1;
+}
+
+void CRobloxControlColorSelector::OnLButtonUp(CPoint point)
+{
+    if (GetEnabled() && m_pParent->GetPosition() == xtpBarPopup)
+        OnClick(TRUE, point);
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::_Container_base_aux_alloc_real<std::allocator<CRobloxControlColorSelector::CColorInfo> >;
+template class std::_Vector_const_iterator<CRobloxControlColorSelector::CColorInfo,std::allocator<CRobloxControlColorSelector::CColorInfo> >;
+template class std::_Vector_iterator<CRobloxControlColorSelector::CColorInfo,std::allocator<CRobloxControlColorSelector::CColorInfo> >;

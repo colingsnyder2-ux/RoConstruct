@@ -17,6 +17,8 @@
 #include <string>
 #include <stdexcept>
 #include <new>
+#include <windows.h>
+#include <GL/gl.h>
 
 // INFERRED: minimal local G3D declarations; real headers not shown in the prompt.
 namespace G3D
@@ -45,7 +47,6 @@ public:
 }
 
 extern "C" void* fn_006a0920(int a1, int a2);
-extern "C" unsigned int __stdcall glGetError(void);
 
 extern G3D::GWindow* g_currentWindow;      // 0x96eff4
 extern bool g_renderDeviceCreated;         // 0x972888
@@ -75,20 +76,24 @@ extern "C" void __fastcall fn_0045ba90(RenderOwner* self, int unusedEdx, G3D::GW
     }
 
     if (G3D::GLCaps::renderer() == "GDI Generic") {
-        throw std::runtime_error(std::string("This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation"));
+        { std::string msg("This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation"); throw std::runtime_error(msg); }
     }
 
-    G3D::RenderDevice* dev = new G3D::RenderDevice();
-    G3D::RenderDevice* old = self->renderDevice;
-    if (dev != old && old) {
-        delete old;
+    // INFERRED: renderDevice at +0xac is a scoped_ptr-like owner: reset(new) deletes the old one when different
+    {
+        G3D::RenderDevice* dev = new G3D::RenderDevice();
+        G3D::RenderDevice* old = self->renderDevice;
+        if (dev != old && old) {
+            delete old;
+        }
+        self->renderDevice = dev;
     }
-    self->renderDevice = dev;
 
-    if (!dev->init(self->window, G3D::Log::common())) {
+    if (!self->renderDevice->init(self->window, G3D::Log::common())) {
         delete self->renderDevice;
         self->renderDevice = 0;
-        throw std::runtime_error(std::string("renderDevice->init failed"));
+        std::string msg("renderDevice->init failed");
+        throw std::runtime_error(msg);
     }
 
     g_renderDeviceCreated = true;
@@ -97,6 +102,6 @@ extern "C" void __fastcall fn_0045ba90(RenderOwner* self, int unusedEdx, G3D::GW
         self->renderDevice->enableAlphaWrite();
     }
     if (glGetError() != 0) {
-        throw std::runtime_error(std::string("GL error creating RenderDevice"));
+        { std::string msg("GL error creating RenderDevice"); throw std::runtime_error(msg); }
     }
 }

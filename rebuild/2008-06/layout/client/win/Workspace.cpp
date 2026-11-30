@@ -1,19 +1,3 @@
-// =============================================================================
-// Workspace.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/win/Workspace.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include <afxwin.h>
 #include <atlbase.h>
 #include <fstream>
@@ -138,4 +122,62 @@ HRESULT __stdcall CWorkspace::WriteSelection(IContent** result) {
     return S_OK;
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComPtrBase<IContent>;
+
+#include "CWebToolbox.h"
+
+CString applicationBaseUrl();
+
+void CWebToolbox::showPage(int page)
+{
+    CString url;
+    url.Format("%s/IDE/ClientToolbox.aspx?Category=%d", static_cast<LPCSTR>(applicationBaseUrl()), page);
+    Navigate(static_cast<LPCSTR>(url));
+}
+
+#include <atlstr.h>
+#include <string>
+#include "util/ContentProvider.h"
+
+HRESULT __stdcall CWorkspace::ExecScript(BSTR script, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    BSTR original = script;
+    std::string text(static_cast<const char*>(CStringA(original)));
+    if (RBX::ContentProvider::isUrl(text))
+        return ExecUrlScript(original, a, b, c, d, result);
+    return execScript(text.c_str(), a, b, c, d, result);
+}
+
+#include <sstream>
+#include <boost/iostreams/copy.hpp>
+#include <G3D/format.h>
+
+extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
+extern const CLSID workspaceSiteErrorContext;
+
+HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
+    try {
+        AFX_MANAGE_STATE(AfxGetAppModuleState());
+        std::ostringstream stream;
+        try {
+            CStringA path(url);
+            std::auto_ptr<std::istream> content(RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get())->getContent(RBX::ContentId((const char*)path)));
+            boost::iostreams::copy(*content, stream, 4096);
+        } catch (std::exception& e) {
+            std::string message = G3D::format("Failed to get URL, %s", e.what());
+            return reportWorkspaceSiteError(workspaceSiteErrorContext, message.c_str(), 0);
+        }
+        return execScript(stream.str().c_str(), a, b, c, d, result);
+    } catch (CException* e) {
+        char buffer[255];
+        e->GetErrorMessage(buffer, 255);
+        std::string message = G3D::format("CException %s", buffer);
+        return reportWorkspaceSiteError(workspaceSiteErrorContext, message.c_str(), 0);
+    } catch (ATL::CAtlException e) {
+        std::string message = G3D::format("CAtlException %d", e.m_hr);
+        return reportWorkspaceSiteError(workspaceSiteErrorContext, message.c_str(), 0);
+    } catch (...) {
+        return reportWorkspaceSiteError(workspaceSiteErrorContext, "Unexpected exception", 0);
+    }
+}

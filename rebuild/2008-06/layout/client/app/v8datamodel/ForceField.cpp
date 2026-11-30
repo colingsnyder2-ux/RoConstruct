@@ -1,19 +1,9 @@
-// =============================================================================
-// ForceField.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ForceField.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::ForceField (inactive); evidence in native-headers/v8datamodel/ForceField.h.
+// Verified by tests/record_native_debris_forcefield.py (built with /fp:fast: renderPart 0062d200 reuses the 0.0f of
+// the transparency compare as the green channel).
+// askSetParent 0062d090 and the ancestor walk 0062d380 dynamic_cast to the native RBX::Workspace; render3dAdorn
+// 0062d570 uses the native Instance::visitDescendents (0062d400). renderPart 0062d200 reads the part-embedded
+// PartInstance alphaModifier (+0x328).
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/PartInstance.h"
 #include "AppDraw/Draw.h"
@@ -38,6 +28,9 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
+	// 005c0400: the Described<ForceField, sForceField, FactoryProduct<...> >::classDescriptor row called by the
+	// 005c3ca0 class-registration constructor (same static-local ClassDescriptor(parent, name) shape as the other
+	// rows in the class-registration block).  sForceField is the 2008 char[] (.data at 0095c3a8), not a QBDB array.
 	template<> Reflection::ClassDescriptor& Reflection::Described<ForceField, sForceField,
 		FactoryProduct<ForceField, Instance, sForceField> >::classDescriptor() {
 		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sForceField);
@@ -47,10 +40,13 @@ namespace RBX
 
 using namespace RBX;
 
+// 0062d200: bound with the adorn and cycle by render3dAdorn and applied to the parent and each descendant.
 static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int cycle)
 {
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
+		// 0062d241: fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
+		// /I{headers}/part-embedded, as Explosion's unit does); the original draws when it is non-zero.
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
@@ -61,6 +57,7 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 
 namespace RBX
 {
+	// 0062d310: first half of its function-list row (0x70 bytes).
 	bool ForceField::hasForceField(Instance* instance)
 	{
 		for (size_t i = 0; i < instance->numChildren(); ++i)
@@ -72,6 +69,7 @@ namespace RBX
 		return false;
 	}
 
+	// 0062d380: second half of the 0062d310 row; the tail recursion is a loop in the original.
 	bool ForceField::isProtectedRecursive(Instance* instance)
 	{
 		if (hasForceField(instance))
@@ -116,6 +114,36 @@ namespace RBX
 	}
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::_bi::value<RBX::Adorn *>;
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sForceField>();
+
+// INFERRED: sub_005c1810 (placeholder name for 005c1810 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/Name.h"
+#include "v8datamodel/GeometryService.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c1810()
+{
+	return Creatable<Instance>::create<GeometryService>();
+}
+
+}
+
+// 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "v8datamodel/UserController.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ControllerService, RBX::Instance, RBX::sControllerService>::Creator::create() const;

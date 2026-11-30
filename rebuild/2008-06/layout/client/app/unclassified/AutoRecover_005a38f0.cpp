@@ -15,6 +15,10 @@
 // =============================================================================
 
 #include <string>
+#include <cstddef>
+// INFERRED: the temporary returned by slot 14 is 0x20 bytes (frame sub esp,0x20) yet destroyed by the plain
+// std::string dtor import: a std::string-derived class with one extra dword (a plain std::string temp is 0x1c).
+struct S32 : std::string { int x; }; // INFERRED: extra dword, evidence = frame size, byte-exact
 
 // INFERRED: all class layouts and names below are guesses derived from the disassembly offsets.
 
@@ -34,7 +38,7 @@ struct NameSource {
     virtual void v12() {}
     virtual void v13() {}
     // slot 14 (+0x38): returns a std::string by value
-    virtual std::string getName() const;
+    virtual S32 getName() const;
 };
 
 struct Receiver {

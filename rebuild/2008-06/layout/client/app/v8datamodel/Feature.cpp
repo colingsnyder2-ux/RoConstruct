@@ -1,22 +1,21 @@
-// =============================================================================
-// Feature.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Feature.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::Feature, RBX::Hole, RBX::MotorFeature and RBX::VelocityMotor (inactive); evidence in
+// native-headers/v8datamodel/Feature.h. Verified by tests/record_native_feature.py.
+// VelocityMotor::setHole 0060c400 uses the 2008 SignalDesc::connect(source, slot, int group) of reflection/signal.h;
+// VelocityMotor::onAncestorChanged 0060a0f0 uses JointInstance::onAncestorChanged 005e3a80 (native JointInstance.h),
+// Workspace::getWorldIfInWorkspace 005a3390 and the inline IPipelined::getWorld with the 2008 KERNEL_STAGE 7 (opt-in
+// kernel-stages IStage.h on the flags line). The VelocityMotor bodies that read MotorJoint fields use the 2008
+// MotorJoint of v8world/Joints2008.h (NATIVE_MOTOR_JOINT_DONOR_BASE: declared over the donor Joint that native
+// JointInstance.h reaches; no polarity, so currentAngle +0x8c / maxVelocity +0x90 / desiredAngle +0x94 as 005e2900,
+// 0060a240, 0060a250, 0060c580, 0060c5c0 and 0060c600 read them).
+// Unit profile: document-swap flags plus /fp:fast (float setters 0060c580..0060c600), /I{headers}/kernel-stages and /U_RELEASEASSERT
+// (rbx_static_cast without the debug dynamic_cast, so IPipelined::getWorld inlines in 0060a0f0), and
+// /I{headers}/part-embedded (the 2008 PartInstance embeds its Primitive at +0x228: setPart 0060a020 takes
+// `lea edi, [eax + 0x228]` for part->getPrimitive()).
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/PartInstance.h"
 
+// The 2008 MotorJoint (no polarity: currentAngle +0x8c, maxVelocity +0x90, desiredAngle +0x94, read by 0060a240 /
+// 0060a250 / 0060c580 / 0060c5c0 / 0060c600) over the donor Joint that JointInstance.h reaches.
 #define NATIVE_MOTOR_JOINT_DONOR_BASE
 #include "v8world/Joints2008.h"
 #include "reflection/enumconverter.h"
@@ -54,30 +53,13 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	static Reflection::RefPropDescriptor<VelocityMotor, Hole> prop_Hole(
-		"Hole",
-		"Data",
-		&VelocityMotor::getHole,
-		&VelocityMotor::setHole,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<VelocityMotor, float> prop_MaxVelocity(
-		"MaxVelocity",
-		"Data",
-		&VelocityMotor::getMaxVelocity,
-		&VelocityMotor::setMaxVelocity,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<VelocityMotor, float> prop_DesiredAngle(
-		"DesiredAngle",
-		"Data",
-		&VelocityMotor::getDesiredAngle,
-		&VelocityMotor::setDesiredAngle,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<VelocityMotor, float> prop_CurrentAngle(
-		"CurrentAngle",
-		"Data",
-		&VelocityMotor::getCurrentAngle,
-		&VelocityMotor::setCurrentAngle,
-		Reflection::PropertyDescriptor::STANDARD);
+	// DescribedCreatable(Arg0Type) (VelocityMotor instance 0060bab0) is defined inline in reflection/reflection.h.
+
+	// Dynamic initializers 007f7ac0, 007f7b00, 007f7b40, 007f7b80 (before the Feature ones; Functionality 5).
+	static Reflection::RefPropDescriptor<VelocityMotor, Hole> prop_Hole("Hole", "Data", &VelocityMotor::getHole, &VelocityMotor::setHole, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<VelocityMotor, float> prop_MaxVelocity("MaxVelocity", "Data", &VelocityMotor::getMaxVelocity, &VelocityMotor::setMaxVelocity, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<VelocityMotor, float> prop_DesiredAngle("DesiredAngle", "Data", &VelocityMotor::getDesiredAngle, &VelocityMotor::setDesiredAngle, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<VelocityMotor, float> prop_CurrentAngle("CurrentAngle", "Data", &VelocityMotor::getCurrentAngle, &VelocityMotor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
 
 	Reflection::EnumDesc<Feature::TopBottom>::EnumDesc()   // 0060b1d0
 		: EnumDescriptor("TopBottom", typeid(Feature::TopBottom))
@@ -103,30 +85,13 @@ namespace RBX
 		addPair(Feature::CENTER_IO, "Center");
 	}
 
-	static Reflection::EnumPropDescriptor<Feature, NormalId> prop_FaceId(
-		"FaceId",
-		"Data",
-		&Feature::getFaceId,
-		&Feature::setFaceId,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::EnumPropDescriptor<Feature, Feature::TopBottom> prop_TopBottom(
-		"TopBottom",
-		"Data",
-		&Feature::getTopBottom,
-		&Feature::setTopBottom,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::EnumPropDescriptor<Feature, Feature::LeftRight> prop_LeftRight(
-		"LeftRight",
-		"Data",
-		&Feature::getLeftRight,
-		&Feature::setLeftRight,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::EnumPropDescriptor<Feature, Feature::InOut> prop_InOut(
-		"InOut",
-		"Data",
-		&Feature::getInOut,
-		&Feature::setInOut,
-		Reflection::PropertyDescriptor::STANDARD);
+	// Dynamic initializers 007f7bc0, 007f7c00, 007f7c40, 007f7c80 (in this order; Functionality 5 = STANDARD).
+	// The EnumPropDescriptor constructors they call (0060bd80, 0060c040, 0060c180, 0060c260) follow the 2008
+	// reflection.h shape (call_once singleton, EnumDesc member at +0x20), not the shared native header.
+	static Reflection::EnumPropDescriptor<Feature, NormalId> prop_FaceId("FaceId", "Data", &Feature::getFaceId, &Feature::setFaceId, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<Feature, Feature::TopBottom> prop_TopBottom("TopBottom", "Data", &Feature::getTopBottom, &Feature::setTopBottom, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<Feature, Feature::LeftRight> prop_LeftRight("LeftRight", "Data", &Feature::getLeftRight, &Feature::setLeftRight, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<Feature, Feature::InOut> prop_InOut("InOut", "Data", &Feature::getInOut, &Feature::setInOut, Reflection::PropertyDescriptor::STANDARD);
 
 	Feature::Feature()
 		: faceId(NORM_X),
@@ -141,6 +106,17 @@ namespace RBX
 	{
 	}
 
+	// 0060a490: not exact (same instructions, the original allocates ecx/edx/eax for the temporaries).
+	// Parked (hard-leftover batch 8, 2026-11-13). Rejected variants, each recompiled and diffed against 0060a490:
+	//   1. c = part->getCoordinateFrame() * computeLocalCoordinateFrame(); -- worse: eax reused for the call
+	//      result as the operator* argument (no re-lea of the temporary).
+	//   2. const G3D::CoordinateFrame& local = computeLocalCoordinateFrame(); -- identical to this body
+	//      (lea eax / lea ecx / lea edx; the original uses lea ecx / lea edx / lea eax).
+	//   3. if (PartInstance* part = dynamic_cast<PartInstance*>(getParent())) -- identical to this body.
+	//   Remaining difference is register naming only; no further source-shape evidence.
+	// Batch 36 rejected: 4. const PartInstance* part = dynamic_cast<const PartInstance*>(getParent()) -- identical to
+	//   this body (lea eax first). 5. early `if (!part) return false;` -- worse (the je becomes jne, first divergence
+	//   moves up to 0060a4b8).
 	bool Feature::getRenderCoord(G3D::CoordinateFrame& c) const
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
@@ -153,6 +129,18 @@ namespace RBX
 		return false;
 	}
 
+	// 00609da0: __RTDynamicCast of the parent (+0x104) to PartInstance, else the default CoordinateFrame 004782d0; the
+	// embedded Primitive's geometry (PartInstance +0x2c4 = Primitive +0x228 + geometry +0x9c) grid size * 0.5f (inline
+	// Primitive::getExtentsLocal), objectToUvw 005ec450, Math::vector3Abs 005de630, the leftRight +0x148 / topBottom
+	// +0x144 / inOut +0x14c switches, uvwToObject 005ec330, Extents::faceCenter 0060f7b0, the virtual
+	// getCoordOrientation (slot 16, +0x40), intToNormalId 005ec170 ((faceId + 3) % 6), normalIdToMatrix3 005ec800 and
+	// Matrix3::operator= 00513220 into the return slot. Donor tools/rbxgs v8datamodel/Feature.cpp.
+	// NEAR MISS: 627 B against 625; only the x87 scheduling of the INSET case (00609f11..00609f5e: the sign * max
+	// products and the order of the two std::max temporaries in the uv.y line) differs. Batch 27 rejected: an explicit
+	// native-flags line without /fp:fast (631 B, and loses 004766a0 / 00476700 / 00485360 / 0060a020 / 0060a0f0 /
+	// 0060c600 elsewhere in the unit). Batch 28 rejected: the openrbx spelling std::max(fabs(uv.x) - 1.0f, 0.0f) (633 B,
+	// worse: the max operands swap and the uv.x spills move). Batch 36 rejected: the products written
+	// std::max(...) * Math::sign(uv) (641 B, worse). PARKED. FeatureRecovery.cpp holds a 630 B donor-header copy (not this unit's owner).
 	G3D::CoordinateFrame Feature::computeLocalCoordinateFrame() const
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
@@ -307,6 +295,7 @@ namespace RBX
 		return static_cast<MotorJoint*>(joint);
 	}
 
+	// 0060bbb0: new MotorJoint (0x98 bytes, MotorJoint() 005e5bf0), DescribedCreatable(Joint*) 0060bab0, setName.
 	VelocityMotor::VelocityMotor()
 		: DescribedCreatable(new MotorJoint())
 	{
@@ -328,6 +317,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// 0060a020: part->getPrimitive() is the embedded Primitive (+0x228, part-embedded profile).
 	void VelocityMotor::setPart(int i, Feature* feature)
 	{
 		Primitive* prim = getParentPrimitive(feature);
@@ -342,6 +332,7 @@ namespace RBX
 		}
 	}
 
+	// 0060a0f0: JointInstance::onAncestorChanged 005e3a80, Workspace::getWorldIfInWorkspace 005a3390.
 	void VelocityMotor::onAncestorChanged(const AncestorChanged& event)
 	{
 		JointInstance::onAncestorChanged(event);
@@ -370,6 +361,7 @@ namespace RBX
 		setPart(1, hole.get());
 	}
 
+	// 0060c400: the 2008 SignalDesc::connect(source, slot, int group) (004a3340, group 10) of reflection/signal.h.
 	void VelocityMotor::setHole(Hole* value)
 	{
 		if (value != getHole())
@@ -380,20 +372,20 @@ namespace RBX
 			setPart(1, getHole());
 
 			if (getHole())
-				holeAncestorChanged = event_ancestryChanged.connect(
-					hole.get(),
-					boost::bind(&VelocityMotor::onEvent_HoleAncestorChanged, this),
-					10);
+				holeAncestorChanged = event_ancestryChanged.connect(hole.get(), boost::bind(&VelocityMotor::onEvent_HoleAncestorChanged, this), 10);
 			else
 				holeAncestorChanged.disconnect();
 		}
 	}
 
+	// 0060a240: maxVelocity +0x90.
 	float VelocityMotor::getMaxVelocity() const
 	{
 		return motorJoint()->maxVelocity;
 	}
 
+	// 0060c580 (prop_MaxVelocity 0097be1c, paired with 0060a240 in its initializer 007f7b00). Same bytes as
+	// Motor::setMaxVelocity 005e4fe0 apart from the property.
 	void VelocityMotor::setMaxVelocity(float value)
 	{
 		if (value != motorJoint()->maxVelocity)
@@ -403,11 +395,15 @@ namespace RBX
 		}
 	}
 
+	// 0060a250: desiredAngle +0x94.
 	float VelocityMotor::getDesiredAngle() const
 	{
 		return motorJoint()->desiredAngle;
 	}
 
+	// 0060c5c0 (prop_DesiredAngle 0097be9c, paired with getDesiredAngle 0060a250 in its initializer 007f7b40). The identity
+	// registry still names 0060c5c0 setMaxVelocity and 0097be9c _prop_MaxVelocity: a closure from the donor layout, whose
+	// maxVelocity sits at +0x94 behind `polarity`.
 	void VelocityMotor::setDesiredAngle(float value)
 	{
 		if (value != motorJoint()->desiredAngle)
@@ -417,11 +413,13 @@ namespace RBX
 		}
 	}
 
+	// 005e2900 (currentAngle +0x8c; folded with an identical getter of the RotatePJoint unit).
 	float VelocityMotor::getCurrentAngle() const
 	{
 		return motorJoint()->getCurrentAngle();
 	}
 
+	// 0060c600: compares currentAngle +0x8c, calls MotorJoint::setCurrentAngle 005e5da0.
 	void VelocityMotor::setCurrentAngle(float value)
 	{
 		if (value != motorJoint()->getCurrentAngle())
@@ -432,11 +430,15 @@ namespace RBX
 	}
 }
 
+// The slot VelocityMotor::setHole 0060c400 builds from boost::bind(&VelocityMotor::onEvent_HoleAncestorChanged, this)
+// (0060b650) is also instantiated here explicitly, so this unit emits its boost::function manager / invoker rows
+// (0060a300, 0060aac0, 0060abe0).
+// 0060b650 slot ctor and its out-of-line function<void(shared_ptr<Instance>)>(F, int) 0060ac60 (functor stored at +8,
+// `ret 0x14`) match only with the boost-function-pod-vtable profile on the flags line (batch 32; no other row changes).
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::VelocityMotor>, boost::_bi::list1<boost::_bi::value<RBX::VelocityMotor*> > > VelocityMotorHoleBinder;
 template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>)> >::slot(const VelocityMotorHoleBinder&);
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::Hole *>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::InOut>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::LeftRight>;
@@ -485,5 +487,21 @@ template class std::vector<enum RBX::Feature::LeftRight,std::allocator<enum RBX:
 template class std::vector<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
 template class std::vector<enum RBX::NormalId,std::allocator<enum RBX::NormalId> >;
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sVelocityMotor>();
 template void RBX::Name::callDoDeclare<RBX::sFeature>();
+
+// 00580520 ?create@Creator@?$FactoryProduct@VVelocityMotor@RBX@@VJointInstance@2@$1?sVelocityMotor@2@3QBDB@RBX@@UBE?AV?$shared_ptr@: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::VelocityMotor, RBX::JointInstance, RBX::sVelocityMotor>::Creator::create() const;

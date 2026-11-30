@@ -1,21 +1,26 @@
-// =============================================================================
-// signal.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/reflection/signal.cpp
+// 2008-06 native rows of the reflection/signal.cpp translation unit 0056a590..0056bd8f of the application range
+// 00568000..0056c000 (inactive). Verified by tests/record_native_app_unit568.py; the unit map is in its receipt.
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// The unit defines the SignalDescriptor / Signal / SignalSource members (evidence names):
+//   SignalDescriptor(ClassDescriptor&, const char*) 0056bab0 (MemberDescriptor 0056b480 with category "Signals"
+//   0082f624, SignatureDescriptor() 00594bf0, MemberDescriptorContainer<SignalDescriptor>::declare 0056b700 on the
+//   container at ClassDescriptor+0x3c), findSignalInstance 0056b620, getSignalInstance 0056bb20,
+//   Signal::getSignalInstance 0056bd10, ~SignalSource 0056bd40 and disconnect_all_slots 0056bd60.
+// It is also the first unit to emit the header-inline MemberDescriptor(ClassDescriptor&, const char*, const char*)
+// 0056b480 and MemberDescriptorContainer<SignalDescriptor>::compare 0056b500 (identical-code folded: the same body
+// is pushed by the property / class containers 0056c1cc, 0057004c, 005709fa). The boost::signals named_slot_map /
+// signal_base instances 0056a590..0056b480 are library code and are not recovered.
+// Headers are read-only here (reflection/signal.h, reflection/object.h).
+// BLOCKER (core reflection/member.h, owner proposal): MemberDescriptorContainer<SignalDescriptor>::declare 0056b700 (and
+// the Property 0056c170 / Function 0056fff0 twins) also keeps a global registry sorted by name then owner name: after
+// the derived-container loop it walks allDescriptors() (call_once 00557330 on initAllDescriptors 0056b6f0, function-local
+// static vector 00974ad4 in allDescriptorsUnsafe 0056b690), returns when the descriptor is already present, breaks on
+// Name::compare 0041faa0 < 0 (then on the owners' names when equal) and inserts there. With that body in a scratch copy
+// of member.h all three declare instances are 931 bytes, IDENTICAL apart from the recursive self call, and
+// 0056b690 / 0056b6f0 are IDENTICAL.
 #include "reflection/signal.h"
 #include "reflection/object.h"
+
 namespace RBX
 {
 	namespace Reflection
@@ -74,3 +79,13 @@ namespace RBX
 		}
 	}
 }
+
+#include "reflection/reflection.h"
+#include "reflection/property.h"
+
+namespace RBX { namespace Reflection {
+template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
+template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
+template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
+template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
+}}

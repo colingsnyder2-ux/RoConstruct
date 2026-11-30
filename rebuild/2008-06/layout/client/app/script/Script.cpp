@@ -1,19 +1,15 @@
-// =============================================================================
-// Script.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/script/Script.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// Inactive native 2008-06 recovery: the RBX::Script / LocalScript unit (script/Script.cpp) of the application range
+// 0057c000..00588000, 00585c60..0058704f (after the ModelInstance unit, before ChangeHistoryService.cpp, which starts
+// with ~FactoryProduct<ChangeHistoryService> 00587060). Verified by tests/record_native_app_unit57c_2008.py.
+// Layout: the committed native script/Script.h (read-only here).
+//   RTTI     vtables 008311dc .?AVScript@RBX@@ (~Script 00585e40, Script() 00586960) and 00831594 .?AVLocalScript@RBX@@
+//            (~LocalScript 00586eb0, LocalScript() 00586d70); FactoryProduct<Script, Instance, sScript> 008310dc and
+//            FactoryProduct<LocalScript, Script, sLocalScript> 0083129c, the class names non-const char arrays
+//            ($1?sScript@2@3PADA / $1?sLocalScript@2@3PADA).
+//   size     0x160: Creatable<Instance>::create<Script> 00414bd0 mallocs 0x160 and calls Script() 00586960.
+// Unit profile: document-swap flags, /fp:fast and /U_RELEASEASSERT (the unit profile of the ModelInstance unit).
+// Codegen analog: bodies follow the donor tools/rbxgs script/Script.cpp; the recorder proves each against the bytes
+// and every call / data target.
 #include "util/NativeContentProvider.h"   // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/Script.h"
 #include "script/ScriptContext.h"
@@ -39,44 +35,30 @@ namespace RBX
 
 using namespace RBX;
 
-const Reflection::PropDescriptor<Script, std::string> Script::prop_EmbeddedSourceCode(
-	"Source",
-	"Data",
-	&Script::getEmbeddedCode,
-	&Script::setEmbeddedCode,
-	Reflection::PropertyDescriptor::LEGACY);
-const Reflection::PropDescriptor<Script, ContentId> Script::prop_SourceCodeId(
-	"LinkedSource",
-	"Data",
-	&Script::getScriptId,
-	&Script::setScriptId,
-	Reflection::PropertyDescriptor::LEGACY);
-Reflection::BoundProp<bool, true> Script::prop_Disabled(
-	"Disabled",
-	"Behavior",
-	&Script::disabled,
-	Reflection::PropertyDescriptor::STANDARD);
+const Reflection::PropDescriptor<Script, std::string> Script::prop_EmbeddedSourceCode("Source", "Data", &Script::getEmbeddedCode, &Script::setEmbeddedCode, Reflection::PropertyDescriptor::LEGACY);
+const Reflection::PropDescriptor<Script, ContentId> Script::prop_SourceCodeId("LinkedSource", "Data", &Script::getScriptId, &Script::setScriptId, Reflection::PropertyDescriptor::LEGACY);
+Reflection::BoundProp<bool, true> Script::prop_Disabled("Disabled", "Behavior", &Script::disabled, Reflection::PropertyDescriptor::STANDARD);
 
 static boost::shared_ptr<const std::string> helloWorld;
 static boost::once_flag flagInitScriptCpp = BOOST_ONCE_INIT;
 
 void initScriptCpp()   // 005862a0 (boost::call_once target)
 {
-	helloWorld.reset(new std::string("print(\"Hello world!\")\r\n"));
+    helloWorld.reset(new std::string("print(\"Hello world!\")\r\n"));
 }
 
 Script::Script()   // 00586960
-	: DescribedCreatable("Script"),
+    : DescribedCreatable("Script"),
       disabled(false),
       owner(NULL)
 {
-	boost::call_once(&initScriptCpp, flagInitScriptCpp);
-	embeddedSource = helloWorld;
+    boost::call_once(&initScriptCpp, flagInitScriptCpp);
+    embeddedSource = helloWorld;
 }
 
 LocalScript::LocalScript()   // 00586d70
 {
-	setName("LocalScript");
+    setName("LocalScript");
 }
 
 Script::~Script()   // 00585e40
@@ -87,56 +69,63 @@ LocalScript::~LocalScript()   // 00586eb0
 {
 }
 
+// 00586f30
 void Script::setEmbeddedCode(const std::string& value)
 {
-	if (getEmbeddedCode() != value)
-	{
-		embeddedSource.reset(new std::string(value));
-		raisePropertyChanged(prop_EmbeddedSourceCode);
-	}
+    if (getEmbeddedCode() != value)
+    {
+        embeddedSource.reset(new std::string(value));
+        raisePropertyChanged(prop_EmbeddedSourceCode);
+    }
 }
 
+// 00586fc0
 void Script::setScriptId(const ContentId& value)
 {
-	if (getScriptId() != value)
-	{
-		scriptId = value;
-		requestCode();
-		raisePropertyChanged(prop_SourceCodeId);
-	}
+    if (getScriptId() != value)
+    {
+        scriptId = value;
+        requestCode();
+        raisePropertyChanged(prop_SourceCodeId);
+    }
 }
 
+// 00586a70
 void Script::onAncestorChanged(const AncestorChanged& event)
 {
-	Instance::onAncestorChanged(event);
-	IScriptOwner* newOwner = NULL;
-	Instance* parent = this->getParent();
-	while (parent)
-	{
-		IScriptOwner* parentOwner = dynamic_cast<IScriptOwner*>(parent);
-		if (parentOwner)
-		{
-			newOwner = parentOwner->scriptShouldRun(this);
-			if (newOwner)
-				break;
-		}
-		parent = parent->getParent();
-	}
-	if (newOwner != owner)
-	{
-		if (owner)
-			owner->releaseScript(this);
-		owner = newOwner;
-		ScriptContext* sc = ServiceProvider::find<ScriptContext>(this);
-		if (sc)
-		{
-			sc->removeScript(this);
-			if (owner)
-				owner->runScript(this, sc);
-		}
-	}
+    Instance::onAncestorChanged(event);
+    IScriptOwner* newOwner = NULL;
+    Instance* parent = this->getParent();
+    while (parent)
+    {
+        IScriptOwner* parentOwner = dynamic_cast<IScriptOwner*>(parent);
+        if (parentOwner)
+        {
+            newOwner = parentOwner->scriptShouldRun(this);
+            if (newOwner)
+                break;
+        }
+        parent = parent->getParent();
+    }
+    if (newOwner != owner)
+    {
+        if (owner)
+            owner->releaseScript(this);
+        owner = newOwner;
+        ScriptContext* sc = ServiceProvider::find<ScriptContext>(this);
+        if (sc)
+        {
+            sc->removeScript(this);
+            if (owner)
+                owner->runScript(this, sc);
+        }
+    }
 }
 
+// 00586bf0: after find<ScriptContext>(old) 0042de90 / removeScript 005ad030 the original tests newProvider
+// (00586c0f), calls requestCode 00586b10 (00586c1d) into a discarded shared_ptr (released at 00586c22..00586c52)
+// and returns: no Instance::onServiceProvider call in 2008 (as BodyMover 00632db0 / DebrisService 0063c280).
+// Rejected: the donor tail `Instance::onServiceProvider(oldProvider, newProvider);` (call the original lacks).
 void Script::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 {
 	if (ScriptContext* sc = ServiceProvider::find<ScriptContext>(oldProvider))
@@ -148,30 +137,61 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 }
 
 // INFERRED: ContentProvider::requestContentString (00562730, registry placeholder func_00562730, exact) is not declared
+// in util/NativeContentProvider.h yet; called through its address name until the header declares it.
 extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(RBX::ContentProvider* self, int unusedEdx,
-	boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
+    boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
 
+// 00586b10: NOT exact (see the receipt)
 boost::shared_ptr<const std::string> Script::requestCode()
 {
-	if (scriptId.isNull())
-		return embeddedSource;
-	else
-	{
-		if (ContentProvider* provider = ServiceProvider::create<ContentProvider>(this))
-		{
-			typedef boost::shared_ptr<const std::string> Code;
-			union { char raw[sizeof(Code)]; double align; } slot;
-			fn_00562730(provider, 0, reinterpret_cast<Code*>(slot.raw), scriptId);
-			Code code = *reinterpret_cast<Code*>(slot.raw);
-			reinterpret_cast<Code*>(slot.raw)->~Code();
-			return code;
-		}
-		return boost::shared_ptr<const std::string>();
-	}
+    if (scriptId.isNull())
+        return embeddedSource;
+    else
+    {
+        // 00586b10: the context's ContentProvider service (ServiceProvider::create<ContentProvider> 00465210), then
+        // requestContentString 00562730 (thiscall, result by hidden pointer, ret 8); no singleton in 2008.
+        if (ContentProvider* provider = ServiceProvider::create<ContentProvider>(this))
+        {
+            typedef boost::shared_ptr<const std::string> Code;
+            union { char raw[sizeof(Code)]; double align; } slot;
+            fn_00562730(provider, 0, reinterpret_cast<Code*>(slot.raw), scriptId);
+            Code code = *reinterpret_cast<Code*>(slot.raw);
+            reinterpret_cast<Code*>(slot.raw)->~Code();
+            return code;
+        }
+        return boost::shared_ptr<const std::string>();
+    }
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::function1<void,RBX::Security::Context *,std::allocator<boost::function_base> >;
 template class boost::function1<void,void *,std::allocator<boost::function_base> >;
 template class boost::shared_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const >;
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sScript>();
+
+#include <afxwin.h>
+
+// Original 0096dcf0, populated by application registry/settings startup.
+CString applicationBaseUrlText;
+
+CString applicationBaseUrl()
+{
+    return applicationBaseUrlText;
+}
+
+// 00597e40: RBX::Reflection::Value::get<RBX::TextureId>() const
+#include "reflection/type.h"
+#include "util/TextureId.h"
+#include <boost/any.hpp>
+
+namespace RBX { namespace Reflection {
+template<class T> T Value::get() const
+{
+	if (isType<T>()) return boost::any_cast<const T&>(value);
+	Value copy(*this);
+	return copy.convert<T>();
+}
+template TextureId Value::get<TextureId>() const;
+}}

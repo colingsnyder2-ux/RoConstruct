@@ -1,19 +1,11 @@
-// =============================================================================
-// Players.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/network/Players.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::Network::Players::chat 0049cb30 (inactive). The Players unit is NetworkPlayers.cpp (its funcChat
+// BoundFuncDesc 009704d8 binds this member); this body is kept in its own unit. Declaration in
+// native-headers/Network/Players.h. Shape after the donor tools/rbxgs Client/Network/Players.cpp Players::chat; callees
+// read from the target: runtime_error 00409d50 ("No local Player to chat from" 00822ad4), BitStream 004a5090,
+// operator<<(uchar) 004a6350 with 0x51 (2008 ID_CHAT_ALL), GuidItem<Instance>::registerGuid 0049bba0, operator<<(const
+// std::string&) 004a6560, operator<<(int) 004a61a0, peer slot 0x34 Send(HIGH_PRIORITY, RELIABLE, channel 2,
+// UNASSIGNED_SYSTEM_ADDRESS 00937854, broadcast), ChatMessage(const char*, shared_ptr<Player>) 00496c20, copy 00496480,
+// Notifier<Players, ChatMessage>::raise 00496d90, ~ChatMessage 004963c0.
 #include <RakPeer.h>
 #include <PluginInterface.h>
 #include "Network/Players.h"
@@ -26,6 +18,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// 0049cb30
 		void Players::chat(std::string message)
 		{
 			if (!localPlayer)
@@ -35,6 +28,7 @@ namespace RBX
 			bitStream << (unsigned char)0x51; // ID_CHAT_ALL (2008 numbering: ID_DATA is 0x4e, ID_PHYSICS 0x50)
 
 			// INFERRED: the target registers the guid (0049bba0) before reading it inline (+8 scope, +0xc index); the
+			// donor reads it through getGuid().extract().
 			Player* player = localPlayer.get();
 			player->registerGuid();
 			Guid::Data data;
@@ -52,6 +46,10 @@ namespace RBX
 	}
 }
 
+// 2008-06 native RBX::Network::Players (inactive); evidence in native-headers/Network/Players.h.
+// Verified by tests/record_native_network_players.py. Network::Client / Network::Server come from the native 2008
+// headers Network/Client2008.h / Network/Server2008.h (clientIsPresent 0049fe20, serverIsPresent 004a40d0); they
+// replace the earlier declaration-only stand-ins "Client.h" / "Server.h" (tests/NativeNetworkPlayersPeers.h).
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 #include "v8datamodel/ModelInstance.h"
@@ -74,6 +72,7 @@ public:
 	virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet);
 };
 
+// PluginInterfaceAdapter<Players>::OnReceive 0049df50: forward to owner at +4, then map bool to RakNet result.
 template<class Class>
 PluginReceiveResult PluginInterfaceAdapter<Class>::OnReceive(RakPeerInterface* peer, Packet* packet)
 {
@@ -96,6 +95,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Declared (not defined) in reflection/reflection.h; ReportAbuse 0049b3b0 is its instance.
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
 			typename BoundFuncDesc<Class, Function, 2>::FunctionSig function,
@@ -116,68 +116,21 @@ namespace RBX
 using namespace RBX;
 using namespace RBX::Network;
 
-static Reflection::PropDescriptor<Players, int> propPlayerCount(
-	"NumPlayers",
-	"Data",
-	&Players::numPlayers,
-	NULL,
-	Reflection::PropertyDescriptor::UI); // 009703a8
-static Reflection::PropDescriptor<Players, int> propPlayerMaxCount(
-	"MaxPlayers",
-	"Data",
-	&Players::getMaxPlayers,
-	&Players::setMaxPlayers,
-	Reflection::PropertyDescriptor::STANDARD); // 0097029c
-Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer(
-	"LocalPlayer",
-	"Data",
-	&Players::getLocalPlayer,
-	NULL,
-	Reflection::PropertyDescriptor::STANDARD); // 00970388
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(
-	&Players::getPlayerByID,
-	"GetPlayerByID",
-	"userID",
-	Reflection::FunctionDescriptor::AnyCaller); // 00970340
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(
-	&Players::chat,
-	"Chat",
-	"message",
-	Reflection::FunctionDescriptor::AnyCaller); // 009704d8
-static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(
-	&Players::reportAbuse,
-	"ReportAbuse",
-	"player",
-	"message",
-	static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_players(
-	&Players::getPlayers,
-	"players",
-	Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_GetPlayers(
-	&Players::getPlayers,
-	"GetPlayers",
-	Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(
-	&Players::createLocalPlayer,
-	"CreateLocalPlayer",
-	"userId",
-	Reflection::FunctionDescriptor::AnyCaller); // 009702f8
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(
-	&Players::setAbuseReportUrl,
-	"SetAbuseReportUrl",
-	"url",
-	static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacterOld(
-	&Players::playerFromCharacter,
-	"playerFromCharacter",
-	"character",
-	Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacter(
-	&Players::playerFromCharacter,
-	"GetPlayerFromCharacter",
-	"character",
-	Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
+// Dynamic initializers 007f17c0..007f1a30, in this order.
+// ReportAbuse (007f18c0) and SetAbuseReportUrl (007f1980) push security level 4; the current reflection/function.h
+// FunctionDescriptor::Security names only 0 and 1, so the value is cast until that header gains the 2008 enumerator.
+static Reflection::PropDescriptor<Players, int> propPlayerCount("NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI); // 009703a8
+static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers, &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD); // 0097029c
+Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer("LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD); // 00970388
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(&Players::getPlayerByID, "GetPlayerByID", "userID", Reflection::FunctionDescriptor::AnyCaller); // 00970340
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(&Players::chat, "Chat", "message", Reflection::FunctionDescriptor::AnyCaller); // 009704d8
+static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(&Players::reportAbuse, "ReportAbuse", "player", "message", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_players(&Players::getPlayers, "players", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(&Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller); // 009702f8
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(&Players::setAbuseReportUrl, "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacterOld(&Players::playerFromCharacter, "playerFromCharacter", "character", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacter(&Players::playerFromCharacter, "GetPlayerFromCharacter", "character", Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded("PlayerAdded", "player"); // 009704a0
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerRemoving("PlayerRemoving", "player"); // 00970520
 
@@ -185,6 +138,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Players ctor 0049bdc0 allocates 8 bytes; owner pointer is at +4 and adapter OnReceive is vtable slot 5.
 		class Players::Plugin : public PluginInterfaceAdapter<Players>
 		{
 		public:
@@ -211,6 +165,10 @@ namespace RBX
 			peer = NULL;
 		}
 
+		// 00495e60 / 00495e70: 5-byte tail jumps (jmp 0049fe20 Client::clientIsPresent / jmp 004a40d0
+		// Server::serverIsPresent) in the Players unit. backendProcessing 00495eb0, frontendProcessing 00495e80,
+		// canReportAbuse 00496390 and onChildAdded 0049dc70 / onChildRemoving 0049daa0 call 0049fe20 / 004a40d0
+		// directly, as this source does.
 		bool Players::clientIsPresent(const Instance* context, bool testInDatamodel)
 		{
 			return Client::clientIsPresent(context, testInDatamodel);
@@ -402,6 +360,12 @@ namespace RBX
 
 	namespace Network
 	{
+		// 00496c20 (registry placeholder func_00496c20): callers Players::chat 0049cb30 and 0049d770; default-constructs
+		// time +0x00, message +0x1c from the const char*, copies source +0x38, clears destination +0x40, then
+		// makeGuidString 005a80d0 fills +0x00 (EH states 1..4 follow the member order).
+		// 0049acd0 (registry placeholder func_0049acd0): static Players::getPlayerFromCharacter (callers include
+		// SpawnLocation touched 005d1ec0 and Inferred_006195b0): find<Players> 00491d50, shared_from 00618a40,
+		// playerFromCharacter 00498030. Donor tools/rbxgs Players.cpp shape.
 		Player* Players::getPlayerFromCharacter(Instance* character)
 		{
 			Players* players = ServiceProvider::find<Players>(character);
@@ -425,6 +389,35 @@ namespace RBX
 	}
 }
 
+// 0049d630 (registry placeholder func_0049d630): Players::addChatMessage (Players.h donor declaration). Identity: callers
+// OnReceive 0049d770 (ID_CHAT_ALL branch) only; thiscall ret 4 (const ChatMessage&). Body read from the target: list
+// insert at begin (_Buynode 00497860, _Incsize 00496ff0) = chatHistory.push_front (+0x178), then while size (+0x190) >
+// (unsigned) GameSettings::singleton() 0044bee0 ->chatHistory (+0x130) erase(--end()) 00498870 (= pop_back), then a
+// by-value copy 00496480 for Notifier<Players, ChatMessage>::raise 00496d90 (+0x130), then the Player "Chatted" signal
+// 0096fca0 fire 0049d2b0 (source.get() as SignalSource, message, destination). Shape: donor tools/rbxgs Players.cpp.
+// BLOCKED (guard): native Network/Player.h (not this batch's file) does not declare the signal; NetworkPlayer.cpp
+// defines it as a file-static `event_Chatted` (0096fca0). Proposal: declare
+// `static Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> event_Chatted; // 0096fca0`
+// in Player (public) with the NetworkPlayer.cpp definition made the member's, and define
+// PLAYER_HEADER_DECLARES_EVENT_CHATTED. Measured (batch 45, scratch copy of Network/Player.h with that declaration):
+// 318 B, byte-identical to 0049d630 (relocs masked).
+//
+// 0049d770 Players::OnReceive (Players.h; caller PluginInterfaceAdapter<Players>::OnReceive 0049df50). Body read from
+// the target (805 B): switch on packet->data[0]: 0x52 (abuse report; tested second) and 0x51 (ID_CHAT_ALL), any other id
+// returns true. Both cases are try/catch(std::exception&) blocks printing "Players::OnReceive packet %d: %s" (00822b38,
+// MESSAGE_ERROR) through StandardOut::singleton() 00569620 / print 005693a0, and return false. Chat: BitStream(data,
+// length, false) 004a5120, IgnoreBits(8) 004a5470, >> string 004a6610, Name::lookup 00554180, >> int 004a6250, the
+// GuidItem<Instance> registry lookup 0049ba80, >> message; unknown player: MESSAGE_WARNING "Chat message from unknown
+// Player %s %s" (00822b10) with systemAddress.ToString(true) 004a98b0; player->getParent() (+0x104) == this: ChatMessage
+// (message.c_str(), shared_from_polymorphic_downcast<Player>) 00496c20, addChatMessage 0049d630, peer slot 0x38
+// Send(data, length, HIGH_PRIORITY, RELIABLE, 2, systemAddress, true). Abuse report: if (abuseReporter) BitStream,
+// IgnoreBits(8), AbuseReport 00499320, >> submitterID, >> allegedAbuserID, >> comment, AbuseReporter::add 0049c710.
+// Shape: openrbx Client/Network/Players.cpp Players::OnReceive (ROBLOX 0x004b6fc0).
+// BLOCKED (guard): additionally needs the 0049ba80 declaration in core util/GuidItem.h (the NATIVE_GUID_REGISTRY_LOOKUP
+// proposal of AppUnit49C_2008IdSerializerTemplates.cpp: `static bool sub_0049ba80(const Guid::Data& id, T*& item);`).
+// Measured (batch 45, scratch Player.h + GuidItem.h): 805 B, same instructions; only the frame differs (sub esp 0x68 vs
+// 0x64, one extra 4-byte slot: the original reuses the dead `player` slot +0x60 for the ChatMessage argument's esp save,
+// and the catch-block StandardOut temporaries sit at +0x28/+0x20/+0x34 instead of +0x38/+0x30/+0x1c). Near miss.
 #ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED
 #include "v8datamodel/GameSettings.h"
 #include "util/standardout.h"
@@ -519,11 +512,38 @@ namespace RBX
 }
 #endif
 
+// 00496ff0 (registry placeholder func_00496ff0): std::list<ChatMessage>::_Incsize (max_size 0x38e38e3 = ~0u / 0x48,
+// "list<T> too long"); its only caller is the chatHistory push 0049d630 (Players::addChatMessage, not built here).
 template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
 
 bool RBX::Network::Players::superSafeOn() const
 {
-	if (localPlayer)
-		return Player::prop_SuperSafeChat.getValue(localPlayer.get());
-	return false;
+    if (localPlayer)
+        return Player::prop_SuperSafeChat.getValue(localPlayer.get());
+    return false;
 }
+
+// 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances with Value::set<T> inlined (value-set-inline
+// overlay of reflection/type.h) (inactive): execute() and the
+// private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units
+// (Server 004a49a0, Instance 0055a300, Lighting 005e15d0/005e1700, PartInstance 0059d050, ScriptContext 005ada90,
+// ones of the native reflection/reflection.h (0..2 arguments); explicit class instantiation emits execute + call.
+#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/DataModel.h"
+#include "script/ScriptContext.h"
+
+using namespace RBX;
+using namespace RBX::Reflection;
+
+template class BoundFuncDesc<Network::Server, int(void), 0>;
+template class BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1>;
+template class BoundFuncDesc<Lighting, float(void), 0>;
+template class BoundFuncDesc<Lighting, G3D::Vector3(void), 0>;
+template class BoundFuncDesc<PartInstance, float(void), 0>;
+template class BoundFuncDesc<ScriptContext, void(double), 1>;
+template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>;
+template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
+template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;
