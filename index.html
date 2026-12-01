@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="roblox2010.css?v=20261201-3">
+<link rel="stylesheet" href="roblox2010.css?v=20261201-4">
 <style>
 /* Stat boxes (2010 Roblox Stats style, Dark) */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
@@ -653,8 +653,8 @@ function integrationSummary(i, name, compact = false) {
   const nearly = total ? 100 * (i.groups.owned_waiting?.bytes || 0) / total : 0;
   const og = i.native_code?.organized || {bytes: 0, integrated_bytes: 0, inactive_bytes: 0};
   const au = i.native_code?.authentic || {bytes: 0, integrated_bytes: 0, inactive_bytes: 0}, pc = b => total ? 100 * b / total : 0;
-  return `<div class="integration-summary">${compact ? "" : `<div class="label">Native coverage · ${percent.toFixed(2)}%</div>`}
-    <div class="bar native" role="progressbar" aria-label="Native code coverage bytes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent.toFixed(2)}"><i class="a" style="width:${pc(au.bytes)}%"></i><i class="o" style="width:${pc(og.bytes)}%"></i><i class="n" style="width:${selected - pc(au.integrated_bytes + og.integrated_bytes)}%"></i><i class="i" style="width:${pc(inactive - au.inactive_bytes - og.inactive_bytes)}%"></i><i class="d" style="width:${nearly - pc(inactive)}%"></i><i class="e" style="width:${waiting}%"></i></div></div>`;
+  const barHtml = `<div class="bar native" role="progressbar" aria-label="Native code coverage bytes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent.toFixed(2)}"><i class="a" style="width:${pc(au.bytes)}%"></i><i class="o" style="width:${pc(og.bytes)}%"></i><i class="n" style="width:${selected - pc(au.integrated_bytes + og.integrated_bytes)}%"></i><i class="i" style="width:${pc(inactive - au.inactive_bytes - og.inactive_bytes)}%"></i><i class="d" style="width:${nearly - pc(inactive)}%"></i><i class="e" style="width:${waiting}%"></i></div>`;
+  return compact ? `<div class="integration-summary">${barHtml}</div>` : `<div class="row">${barHtml}<span>${percent.toFixed(2)}%</span></div><div class="count" style="color:#c4a3ff">Native coverage</div>`;
 }
 
 function integrationDays(i) {
