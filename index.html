@@ -127,37 +127,48 @@
 }
 .card:hover { border-color: var(--link); background: #233147; }
 .game-thumb {
-  position: relative; aspect-ratio: 16 / 10; margin-bottom: 8px;
-  border: 1px solid var(--line); overflow: hidden;
+  position: relative; aspect-ratio: 16 / 10; margin-bottom: 10px;
+  border: 1px solid #4c73a3; border-radius: 3px; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background-color: #162842;
-  background-image:
-    radial-gradient(circle at 8px 8px, rgba(130, 185, 255, .18) 2px, transparent 2.5px),
-    linear-gradient(180deg, #274a78 0%, #15263f 100%);
-  background-size: 16px 16px, 100% 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -18px 24px rgba(6, 13, 24, .55);
+  background:
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .03) 48%, transparent 52%),
+    radial-gradient(85% 65% at 50% 85%, rgba(86, 160, 245, .36), transparent 72%),
+    linear-gradient(180deg, #1b3b68 0%, #234b80 56%, #11233e 100%);
+}
+.game-thumb.native-tile {
+  border-color: #7c5fc4;
+  background:
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, .15) 0%, rgba(255, 255, 255, .03) 48%, transparent 52%),
+    radial-gradient(85% 65% at 50% 85%, rgba(168, 118, 245, .38), transparent 72%),
+    linear-gradient(180deg, #272352 0%, #362e6e 56%, #161830 100%);
 }
 .game-thumb.queued {
-  background-image:
-    radial-gradient(circle at 8px 8px, rgba(160, 175, 195, .12) 2px, transparent 2.5px),
-    linear-gradient(180deg, #242e3d 0%, #161d28 100%);
+  border-color: #3a4a60;
+  background:
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, .08) 0%, transparent 50%),
+    linear-gradient(180deg, #222d3d 0%, #161e2b 100%);
 }
 .game-thumb .yr {
-  font: 700 28px/1 var(--head); color: #ffffff;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .55), 0 0 10px rgba(75, 134, 212, .45);
-  letter-spacing: .04em;
+  font: 900 32px/1 "Arial Black", "Segoe UI", Verdana, sans-serif;
+  color: #ffffff;
+  letter-spacing: .03em;
+  text-shadow: 0 2px 0 #0b1c36, 0 4px 10px rgba(0, 0, 0, .55);
 }
 .game-thumb .build-id {
-  margin-top: 4px; font: 700 10px var(--mono); color: #b9d7f7;
-  background: rgba(12, 18, 28, .65); padding: 1px 6px; border: 1px solid rgba(107, 181, 255, .3);
+  margin-top: 5px; font: 700 10px/1 var(--mono); color: rgba(215, 234, 255, .78);
+  letter-spacing: .12em; text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
 }
 .game-thumb .badge {
-  position: absolute; top: 5px; right: 5px;
+  position: absolute; top: 6px; right: 6px;
   font: 700 9px var(--sans); text-transform: uppercase; letter-spacing: .05em;
-  padding: 2px 5px; border: 1px solid rgba(0, 0, 0, .45); color: #ffffff;
+  padding: 2px 6px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); color: #ffffff;
 }
-.game-thumb .badge.native { background: #6b46c1; }
-.game-thumb .badge.active { background: #2e8b22; }
-.game-thumb .badge.queued { background: #3f4e63; color: #c7d4e6; }
+.game-thumb .badge.native { background: linear-gradient(180deg, #875ee0, #5d38ab); }
+.game-thumb .badge.active { background: linear-gradient(180deg, #49ad2a, #2c7816); }
+.game-thumb .badge.queued { background: linear-gradient(180deg, #4b5c73, #334052); color: #d1dceb; }
 .card h3 {
   margin: 0 0 3px; padding: 0; background: none; border: 0;
   font: 700 13px/1.25 var(--head);
@@ -795,7 +806,7 @@ function overview() {
            <div class="count">${fmt(c.matched)} / ${fmt(c.functions)} matched</div>`
         : `<div class="count">not started</div>`);
       return `<div class="card">
-        <div class="game-thumb${c.started ? "" : " queued"}">${badge}<span class="yr">${esc(title(c))}</span><span class="build-id">${esc(c.name)}</span></div>
+        <div class="game-thumb${intBar ? " native-tile" : c.started ? "" : " queued"}">${badge}<span class="yr">${esc(title(c))}</span><span class="build-id">${esc(c.name)}</span></div>
         <h3><a href="#${esc(c.name)}">Roblox ${esc(title(c))}</a><span class="chev">›</span></h3>
         <div class="meta">${esc(builtOn(c))}${esc(c.compiler)}</div>
         ${progressBlock}
