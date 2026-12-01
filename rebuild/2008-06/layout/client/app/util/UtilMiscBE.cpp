@@ -1,10 +1,10 @@
 // =============================================================================
-// standardout__AutoRecover_005545d0.cpp
+// TwinInst_006154e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/standardout__AutoRecover_005545d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_006154e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,49 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <exception>
-#include <string>
-
-// INFERRED: the third stack argument is an object whose first vtable slot is a
-// __thiscall function taking (adjusted this, arg1, arg2).
-struct VisitorIface {
-    virtual void Visit(void* adjustedThis, int arg1, int arg2) = 0;
-};
-
-struct Derived150;
+#include "reflection/type.h"
+#include "util/MeshId.h"
+#include "util/Utilities.h"
+#include "G3D/format.h"
+#include "util/MeshIdType.h"
+#include <stdexcept>
 
 namespace RBX
 {
-    // INFERRED: exe ?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ (005693a0): RBX-scope enum; arg 2 is MESSAGE_WARNING.
-    enum MessageType { MESSAGE_OUTPUT, MESSAGE_INFO, MESSAGE_WARNING, MESSAGE_ERROR };
-    class StandardOut;
-
-    // INFERRED: smart pointer returned by value (8 bytes) with out-of-line dtor
-    struct StandardOutPtr {
-        StandardOut* p;
-        void* cnt;
-        ~StandardOutPtr();
-        StandardOut* operator->() const { return p; }
-    };
-
-    // INFERRED: logging singleton with a variadic (cdecl) print member
-    class StandardOut {
-    public:
-        static StandardOutPtr singleton();
-        void print(MessageType type, const char* fmt, ...);
-    };
-}
-
-extern "C" void __fastcall fn_005545d0(Derived150* self, int unusedEdx, int arg1, int arg2, VisitorIface* visitor)
-{
-    try {
-        void* adjusted = 0;
-        if (self)
-            adjusted = reinterpret_cast<char*>(self) - 0x150;
-        visitor->Visit(adjusted, arg1, arg2);
-    }
-    catch (std::exception& e) {
-        std::string s(e.what());
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "Exception caught in onEvent. %s", s.c_str()); // format string read from exe 0x80b9c4
-    }
+	namespace Reflection
+	{
+		template<>
+		MeshId& Value::genericConvert<MeshId>()
+		{
+			MeshId* id = boost::any_cast<MeshId>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				MeshId v;
+				if (StringConverter<MeshId>::convertToValue(*boost::any_cast<std::string>(&value), v))
+				{
+					value = v;
+					_type = &Type::singleton<MeshId>();
+					return *boost::any_cast<MeshId>(&value);
+				}
+			}
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
+		}
+	}
 }

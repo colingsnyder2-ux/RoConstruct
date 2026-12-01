@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004dbb40.cpp
+// Instance__InstanceTreeSignals2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/FunctorInst_004dbb40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__InstanceTreeSignals2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,55 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "ViewG3D2008/ViewG3D2008.h"
 #include "v8tree/Instance.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
+
+namespace RBX
+{
+	bool Instance::isAncestorOf(const Instance* descendent) const
+	{
+		if (descendent)
+		{
+			do
+			{
+				descendent = descendent->parent;
+				if (descendent == this)
+					return true;
+			} while (descendent);
+		}
+		return false;
+	}
+
+	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
+	{
+		for (Instance* p = beginParent; p != NULL; p = p->parent)
+		{
+			if (p == oldParent || p->isAncestorOf(oldParent))
+				break;
+			p->onDescendentAdded(instance);
+		}
+
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = instance->children.read();
+		if (c)
+		{
+			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); iter++)
+				signalDescendentAdded((*iter).get(), beginParent, oldParent);
+		}
+	}
+
+	void Instance::signalDescendentRemoving(const boost::shared_ptr<Instance>& instance, Instance* beginParent, Instance* newParent)
+	{
+		for (Instance* p = beginParent; p != NULL; p = p->parent)
+		{
+			if (p == newParent || p->isAncestorOf(newParent))
+				break;
+			p->onDescendentRemoving(instance);
+		}
+
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = instance->children.read();
+		if (c)
+		{
+			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); iter++)
+				signalDescendentRemoving(*iter, beginParent, newParent);
+		}
+	}
+}

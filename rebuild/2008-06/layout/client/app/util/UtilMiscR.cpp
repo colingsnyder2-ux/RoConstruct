@@ -1,10 +1,10 @@
 // =============================================================================
-// ContentProvider__ContentProviderReadContent.cpp
+// LDrawPart__LDrawPartWrite.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__ContentProviderReadContent.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/LDrawPart__LDrawPartWrite.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,52 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <windows.h>
-#include <atlbase.h>
-#include <atlstr.h>
-#include <atlpath.h>
-#include <atlutil.h>
-#include <fstream>
-#include <boost/scoped_ptr.hpp>
-#include "util/FileSystem.h"
-#include "util/ContentProvider.h"
+#include "util/LDrawEntities.h"
 
-namespace RBX
+namespace RBX { namespace LDraw2Lua {
+bool LDrawPart::writeLua(std::ostream& out, std::string parent) const
 {
-static ATL::CPath getLocalCachePath(bool createPath)
-{
-    ATL::CPath path;
-    if (createPath) {
-        static std::string cached = FileSystem::getCacheDirectory(true);
-        path.m_strPath = cached.c_str();
-    } else {
-        static std::string cached = FileSystem::getCacheDirectory(false);
-        path.m_strPath = cached.c_str();
-    }
-    return path;
-}
-
-ContentId ContentProvider::readContent(const char* id, std::istream& stream, unsigned long dataLength)
-{
-    ContentId result(id);
-
-    if (hasContent(result)) {
-        stream.clear();
-        stream.seekg(dataLength, std::ios_base::cur);
-    } else {
-        ATL::CPath filePath = getLocalCachePath(true);
-        filePath.Append(result.c_str());
-
-        std::ofstream content;
-        content.open(filePath, std::ios_base::out | std::ios_base::binary);
-
-        for (; dataLength > 0; --dataLength) {
-            char data;
-            stream.get(data);
-            content << data;
+    if (type == 1) {
+        LDraw2RobloxPartMap* entry = output->findPartCaseInsensitive(name);
+        if (entry) {
+            NativeRobloxPart* part = entry->getPart();
+            if (part) {
+                writeShape(out, part);
+                writeColor(out);
+                writeTransform(out, part->offset);
+                writeParent(out, parent);
+                out << "\n";
+                return true;
+            }
         }
     }
-
-    return result;
+    return false;
 }
-}
+} }

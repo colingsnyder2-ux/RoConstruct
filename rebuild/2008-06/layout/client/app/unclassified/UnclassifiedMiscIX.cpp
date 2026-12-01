@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005411a0.cpp
+// FunctorInst_00638ef0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005411a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00638ef0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was provided, so this minimal ConvexHull2 template
-// is declared locally to produce the right mangled name. The members of
-// SortedVertex are guesses, and the body forwards to fn_00544500 and returns
-// its result as a bool.
-
-extern "C" bool __fastcall fn_00544500(void* self, int unusedEdx, int a1);
-
-namespace Wml
-{
-
-template <class Real>
-class ConvexHull2 {
-public:
-    class SortedVertex {
-    public:
-        // INFERRED: layout of the members is a guess (a 2D point plus an index)
-        Real x, y;
-        int  index;
-
-        bool operator==(const SortedVertex& rkV) const;
-    };
-};
-
-template <>
-bool ConvexHull2<float>::SortedVertex::operator==(const SortedVertex& rkV) const
-{
-    return fn_00544500(const_cast<SortedVertex*>(this), 0, (int)&rkV);
-}
-
-} // namespace Wml
+// INFERRED: std::allocator<void> (signal path: caller 00639d10) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "G3D/CoordinateFrame.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (G3D::CoordinateFrame)>::GenericSlotAdapter F;
+template boost::function1<void, G3D::CoordinateFrame, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

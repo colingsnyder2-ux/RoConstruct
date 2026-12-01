@@ -1,18 +1,8 @@
-// INFERRED: RBX::HUMAN::HumanoidState::sub_00643eb0 (placeholder name for 00643eb0 from the identity tier): whether the humanoid's character has a PartInstance child; body byte-proved
-#include "humanoid/HumanoidState.h"
-#include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid.h"
-#include "v8datamodel/ModelInstance.h"
-
-bool RBX::HUMAN::HumanoidState::sub_00643eb0() const
-{
-	return RBX::Humanoid::getCharacterFromHumanoid(humanoid)->findFirstChildOfType<RBX::PartInstance>() != NULL;
-}
-
 // 2008-06 RBX::Humanoid::getLocalHeadFromContext (inactive). The native Humanoid2008.h (Humanoid2008*.cpp, other
 // owners) does not declare it, so this unit takes the declaration from native-headers/humanoid/Humanoid.h (same
 // static cdecl signature, ?getLocalHeadFromContext@Humanoid@RBX@@SAPAVPartInstance@2@PBVInstance@2@@Z) as the
 // MouseCommand / LaserTool / ShootTool callers do. Flags line from Humanoid2008Parts.cpp.
+#include "humanoid/Humanoid.h"
 #include "Network/Players.h"
 
 namespace RBX
@@ -39,3 +29,11 @@ HUMAN::Landed* sub_00643280(Humanoid* humanoid)
 }
 
 }
+
+// 00644420: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "set"
+#include "v8world/Primitive2008.h"
+
+template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*> >::set(
+    std::vector<RBX::Primitive*>::iterator,
+    std::vector<RBX::Primitive*>::iterator);

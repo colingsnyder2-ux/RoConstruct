@@ -1,10 +1,10 @@
 // =============================================================================
-// ScriptContext__AppUnit480_2008Player.cpp
+// TwinInst_005ab6c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext__AppUnit480_2008Player.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/TwinInst_005ab6c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,109 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Player.h"
-#include "v8tree/Service.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Clothing.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/TimerService.h"
+#include <boost/shared_ptr.hpp>
+#include "lua/LuaBridge.h"
+#include "script/ThreadRef.h"
 #include "reflection/reflection.h"
-#include <stdexcept>
-
-namespace RBX
-{
-	// Template members the shared headers only declare (the same definitions NetworkPlayer.cpp / Team.cpp use).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
-
-	const ServiceProvider* ServiceProvider::findServiceProvider(const Instance* context)
-	{
-		while (context)
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-				return provider;
-			context = context->getParent();
-		}
-		return NULL;
-	}
-}
-
-void addChild(const boost::shared_ptr<RBX::ModelInstance>& parent, const boost::shared_ptr<RBX::Instance>& child)
-{
-	child->setParent(parent.get());
-}
-
-void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance)
-{
-	if (dynamic_cast<RBX::CharacterAppearance*>(instance.get()))
-	{
-		instance->setParent(parent.get());
-	}
-	else if (dynamic_cast<RBX::Accoutrement*>(instance.get()))
-	{
-		instance->setParent(parent.get());
-	}
-	else
-	{
-		throw std::runtime_error("Attempt to add a non-CharacterAppearance/Accoutrement object to a character");
-	}
-}
-
-void setAppearanceParentNull(RBX::Instance* instance)
-{
-	if (dynamic_cast<RBX::CharacterAppearance*>(instance))
-		instance->setParent(NULL);
-}
-
-// Out-of-line copies of the header inlines (address taken so this build emits the COMDAT bodies).
-size_t (RBX::Instance::*const numChildrenOutOfLine)() const = &RBX::Instance::numChildren;
-void (RBX::Network::Player::*const setUnder13OutOfLine)(bool) = &RBX::Network::Player::setUnder13;
-void (RBX::Network::Player::*const setSuperSafeChatOutOfLine)(bool) = &RBX::Network::Player::setSuperSafeChat;
-
-template<>
-inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValues(
-	const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
-{
-	return getValue(a) == getValue(b);
-}
-
-template class boost::any::holder<RBX::BrickColor>;
-template bool RBX::Reflection::Value::isType<RBX::BrickColor>() const;
-template RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::TypedPropertyDescriptor(
-	RBX::Reflection::ClassDescriptor&, const char*, const char*,
-	std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>,
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template boost::shared_ptr<RBX::ModelInstance> boost::shared_dynamic_cast<RBX::ModelInstance, RBX::Instance>(
-	const boost::shared_ptr<RBX::Instance>&);
-
-template boost::any& boost::any::operator=<RBX::BrickColor>(const RBX::BrickColor&);
-template const RBX::BrickColor& boost::any_cast<const RBX::BrickColor&>(const boost::any&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::BrickColor>(const RBX::BrickColor&);
-
-template RBX::Backpack* RBX::Instance::findFirstChildOfType<RBX::Backpack>() const;
-template boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>();
-template boost::shared_ptr<RBX::TimerService> RBX::Creatable<RBX::Instance>::create<RBX::TimerService>();
-
-template class RBX::DescribedCreatable<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>;
-
-template class RBX::Reflection::PropDescriptor<RBX::Network::Player, std::string>::GetSetImpl<
-	std::string (RBX::Network::Player::*)() const, void (RBX::Network::Player::*)(const std::string&)>;
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::TypedPropertyDescriptor<bool>;
-template class RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
-template class boost::function0<void,std::allocator<boost::function_base> >;
-template class boost::function0<void,std::allocator<void> >;
-template class boost::shared_ptr<RBX::Backpack>;
-template class boost::shared_ptr<RBX::ModelInstance>;
-template class boost::shared_ptr<RBX::TimerService>;
-template class boost::weak_ptr<RBX::Instance>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<bool>::GetSet>;
-template class std::deque<boost::function<void __cdecl(void),std::allocator<void> >,std::allocator<boost::function<void __cdecl(void),std::allocator<void> > > >;
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
+    lua_State*,
+    size_t,
+    RBX::Reflection::Value&);
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.

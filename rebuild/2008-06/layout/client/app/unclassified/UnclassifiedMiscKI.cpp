@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0049b160.cpp
+// AutoRecover_004db130.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049b160.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db130.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,95 +16,75 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
+// INFERRED: layout from the disassembly offsets. Registry = singleton holding a hash bucket array
+// (+4 count, +8 buckets, +0xc capacity), a mutex at +0x10 and two std::map-style trees at +0x1c / +0x3c.
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+};
 
-extern "C" char g_009291fc;
-extern "C" char g_00937c18;
-extern "C" _ThrowInfo g_008d362c;
+struct Tree {
+    int pad[6];
+    TreeNode* head;
+    int size;
+};
 
-namespace std
-{
-    // INFERRED: Storage size follows the verified analog.
-    struct bad_cast {
-        char storage[12];
-        bad_cast(const char*);
-    };
-}
+struct Registry {
+    int unused0;
+    int count;
+    void* buckets;
+    int capacity;
+    char mutex[12];
+    Tree decals;
+    Tree textures;
+};
 
-extern "C" void (__thiscall *g_00802864)(std::bad_cast*, const char*);
-
-__forceinline std::bad_cast::bad_cast(const char* message) {
-    g_00802864(this, message);
+extern "C" {
+void fn_004d9810();
+void fn_00557330(void (*fn)(), long* flag);
+void __fastcall fn_00563090(void* mutex, int unusedEdx);
+void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+int __fastcall fn_004d8ea0(void* self, int unusedEdx);
+void* fn_00508580(unsigned size, unsigned align);
+void fn_00508a30(void* p, unsigned char value, unsigned count);
+void __fastcall fn_004d83e0(Tree* self, int unusedEdx, TreeNode* root);
+void __fastcall fn_004d8470(Tree* self, int unusedEdx, TreeNode* root);
+extern Registry* g_registry_0097272c;
+extern long g_registryOnce_00972744;
 }
 
 namespace {
-    // INFERRED: The destructor and clone occupy vtable slots 0 and 2.
-    struct Value {
-        virtual ~Value();
-        virtual void unused();
-        virtual Value* clone();
-    };
+struct Lock {
+    void* m;
+    explicit Lock(void* mutex) : m(mutex) { fn_00563090(m, 0); }
+    ~Lock() { fn_005630e0(m, 0); }
+};
 
-    __forceinline Value* cloneValue(Value* value) {
-        if (value)
-            return value->clone();
-        return 0;
-    }
-
-    // INFERRED: The copied argument holds a pointer and its cloned owner.
-    struct Argument {
-        void* value;
-        Value* owner;
-
-        Argument(void*, Value*);
-        ~Argument();
-    };
-
-    __forceinline Argument::Argument(void* p, Value* q) : value(p) {
-        owner = cloneValue(q);
-    }
-
-    __forceinline Argument::~Argument() {
-        if (owner)
-            delete owner;
-    }
-
-    // INFERRED: The input method occupies vtable slot 1.
-    struct Input {
-        virtual void unused();
-        virtual void get(int, Argument*);
-    };
-
-    // INFERRED: The object holds these fields at offsets 0x40 and 0x44.
-    struct S {
-        char padding[64];
-        void* value;
-        Value* owner;
-    };
+void resetTree(Tree* t) {
+    TreeNode* head = t->head;
+    head->parent = head;
+    t->size = 0;
+    head->left = head;
+    t->head->right = t->head;
+}
 }
 
-extern "C" int __fastcall fn_0049b0b0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" void fn_004db130()
+{
+    fn_00557330(fn_004d9810, &g_registryOnce_00972744);
+    Registry* r = g_registry_0097272c;
+    Lock lock(r->mutex);
 
-extern "C" void __fastcall fn_0049b160(S* self, int unusedEdx, void* object, Input* input) {
-    Argument argument(self->value, self->owner);
-    input->get(1, &argument);
+    fn_004d8ea0(r, 0);
+    r->capacity = 0x14;
+    r->count = 0;
+    r->buckets = fn_00508580(0x50, 0x10);
+    fn_00508a30(r->buckets, 0, r->capacity * 4);
 
-    void* result = __RTDynamicCast(
-        object, 0,
-        &g_009291fc,
-        &g_00937c18,
-        0);
+    fn_004d83e0(&r->decals, 0, r->decals.head->parent);
+    resetTree(&r->decals);
 
-    if (!result) {
-        std::bad_cast error("bad cast");
-        _CxxThrowException(&error, &g_008d362c);
-        __assume(0);
-    }
-
-    fn_0049b0b0(
-        self,
-        reinterpret_cast<int>(&argument),
-        reinterpret_cast<int>(result),
-        reinterpret_cast<int>(reinterpret_cast<char*>(input) + 4),
-        reinterpret_cast<int>(&argument));
+    fn_004d8470(&r->textures, 0, r->textures.head->parent);
+    resetTree(&r->textures);
 }

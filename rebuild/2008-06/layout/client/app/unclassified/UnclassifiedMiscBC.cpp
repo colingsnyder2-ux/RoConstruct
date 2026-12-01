@@ -1,192 +1,208 @@
-#include <string>
-#include <stdexcept>
+// INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
 
-// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
-struct Local_0054f3f0
-{
-    char pad[0x18];
-    void* _Myhead;
-    unsigned int _Mysize;
-    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
+struct Vec4 { float x, y, z, w; };
+
+struct Vec4Array {
+    Vec4* data;
+    int size;
+    int capacity;
 };
 
-// INFERRED: max_size()
-extern "C" unsigned int __fastcall fn_00543650(Local_0054f3f0* self);
-// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
-extern "C" void* __fastcall fn_00550a30(Local_0054f3f0* self, int unusedEdx, void* larg, void* parg, void* rarg, const void* val, char carg);
-// INFERRED: _Root()
-extern "C" void** __fastcall fn_005423f0(Local_0054f3f0* self);
-// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
-extern "C" void** __fastcall fn_005508e0(Local_0054f3f0* self);
-// INFERRED: _Rmost()
-extern "C" void** __fastcall fn_0054cec0(Local_0054f3f0* self);
-// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
-extern "C" void** __cdecl fn_0054c630(void* node);
-extern "C" void** __cdecl fn_00541da0(void* node);
-extern "C" void** __cdecl fn_0054c640(void* node);
-extern "C" char* __cdecl fn_00543630(void* node);
-// INFERRED: _Lrotate / _Rrotate
-extern "C" void __fastcall fn_00550900(Local_0054f3f0* self, int unusedEdx, void* node);
-extern "C" void __fastcall fn_00544070(Local_0054f3f0* self, int unusedEdx, void* node);
-// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
-extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054f3f0* tree);
+// INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
+extern "C" void __fastcall fn_0048a7c0(Vec4Array* self, int unusedEdx, int newSize, int flag);
 
-// INFERRED: original vendor TU was built /Od; keep this function unoptimized
-#pragma optimize("", off)
-
-// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
-void* Local_0054f3f0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
+extern "C" void __fastcall fn_0048ae50(Vec4Array* self, int unusedEdx, const Vec4* v)
 {
-    if (fn_00543650(this) - 1 <= this->_Mysize)
-        throw std::length_error("map/set<T> too long");
-
-    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_00550a30)(this, this->_Myhead, _Wherenode, this->_Myhead, _Val, 0);
-
-    ++this->_Mysize;
-    if (_Wherenode == this->_Myhead)
-    {
-        *fn_005423f0(this) = _Newnode;
-        *fn_005508e0(this) = _Newnode;
-        *fn_0054cec0(this) = _Newnode;
-    }
-    else if (_Addleft)
-    {
-        *fn_0054c630(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_005508e0(this))
-            *fn_005508e0(this) = _Newnode;
-    }
-    else
-    {
-        *fn_00541da0(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_0054cec0(this))
-            *fn_0054cec0(this) = _Newnode;
-    }
-
-    for (void* _Pnode = _Newnode; *fn_00543630(*fn_0054c640(_Pnode)) == 0; )
-    {
-        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
-        {
-            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_00543630(_Wherenode) == 0)
-            {
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(_Wherenode) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_00550900)(this, _Pnode);
-                }
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_00544070)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
-            }
+    if (self->size < self->capacity) {
+        Vec4* slot = self->data + self->size;
+        if (slot) {
+            slot->x = v->x;
+            slot->y = v->y;
+            slot->z = v->z;
+            slot->w = v->w;
         }
-        else
-        {
-            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_00543630(_Wherenode) == 0)
-            {
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(_Wherenode) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_00544070)(this, _Pnode);
-                }
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_00550900)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
-            }
-        }
+        ++self->size;
+        return;
     }
 
-    *fn_00543630(*fn_005423f0(this)) = 1;
-    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
-    return result;
+    if (v >= self->data && v < self->data + self->size) {
+        // value lives inside the buffer that is about to be reallocated: copy first
+        Vec4 tmp = *v;
+        fn_0048ae50(self, 0, &tmp);
+        return;
+    }
+
+    fn_0048a7c0(self, 0, self->size + 1, 0);
+    Vec4* last = self->data + (self->size - 1);
+    last->x = v->x;
+    last->y = v->y;
+    last->z = v->z;
+    last->w = v->w;
 }
 
-#pragma optimize("", on)
+// INFERRED: signature from the disassembly (thiscall, 3 stack args, ret 0xc); the arg types are guesses.
+struct Vec2 { float x, y; };
+struct Vec2i16 { short x, y; };
 
-// INFERRED: no class header was provided, so the types are minimal local stand-ins.
-// The target returns a G3D::ReferenceCountedPointer<Texture> by value. The single
-// stack argument is the hidden return slot, and the function returns that pointer in eax.
-namespace G3D {
-    class Texture;
-    template <class T>
-    class ReferenceCountedPointer {
-    public:
-        T* m_pointer;
-        void* m_rc;
-    };
-}
+// INFERRED: callee at +0xc in the vtable of the object at [arg+0x18]; takes (ptr, Vector2int16*).
+struct Target { virtual void v0(); virtual void v1(); virtual void v2(); virtual void set(void* sub, Vec2i16* v); };
+struct Holder { char pad[0x18]; Target* target; };
 
-struct TextureHolder; // INFERRED: owner class, holds the texture pointer at +0x28
+// G3D::Vector2int16::Vector2int16(const Vector2&)
+extern "C" void __fastcall fn_005122d0(Vec2i16* self, int unusedEdx, const Vec2* v);
 
-typedef G3D::ReferenceCountedPointer<G3D::Texture> TexturePtr;
-
-// ??0?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@ABV01@@Z (copy constructor)
-extern "C" TexturePtr* __fastcall fn_004f0820(TexturePtr* self, int unusedEdx, const TexturePtr* other);
-
-extern "C" TexturePtr* __fastcall fn_005526e0(TextureHolder* self, int unusedEdx, TexturePtr* out)
+extern "C" void __fastcall fn_0048b8a0(char* self, int unusedEdx, const Vec2* pair, Holder* a, Holder* b)
 {
-    fn_004f0820(out, 0, reinterpret_cast<const TexturePtr*>(reinterpret_cast<char*>(self) + 0x28));
-    return out;
+    Vec2i16 v;
+    fn_005122d0(&v, 0, pair);
+    a->target->set(self ? self + 0x14 : 0, &v);
+
+    Vec2i16 w;
+    fn_005122d0(&w, 0, pair + 1);
+    b->target->set(self ? self + 0x14 : 0, &w);
 }
 
-// Derived std::logic_error-style exception ctor: base ctor, then store derived vtable.
-struct LogicErrorDerived;
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
 
-// std::logic_error::logic_error(const std::string&), __thiscall, 1 stack arg
-extern "C" LogicErrorDerived* __fastcall fn_00402420(LogicErrorDerived* self, int unusedEdx, const void* msg);
+struct Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+    void release();
+};
 
-// INFERRED: vtable of the derived exception class (unknown global, address-named)
-extern "C" char g_0080b128[];
-
-extern "C" LogicErrorDerived* __fastcall fn_004024a0(LogicErrorDerived* self, int unusedEdx, const void* msg)
+__forceinline void Control::release()
 {
-    fn_00402420(self, 0, msg);
-    *(const void**)self = g_0080b128;
+    if (_InterlockedDecrement(&strong) == 0) {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+struct S {
+    void* pointer;
+};
+
+// INFERRED: callee takes a pointer to the first of the 5 stack dwords (a by-value record)
+extern "C" int __stdcall fn_0048e3b0(unsigned long* a1);
+
+// INFERRED: the 5 stack dwords form a record: 3 words, a ref-count control block pointer, and a trailing dword
+extern "C" S* __fastcall fn_0048e5d0(S* self, int unusedEdx,
+                                     unsigned long a1, unsigned long a2, unsigned long a3,
+                                     Control* control, unsigned long last)
+{
+    self->pointer = 0;
+    fn_0048e3b0(&a1);
+
+    if (control)
+        control->release();
+
     return self;
 }
 
-// INFERRED: no Wml headers were provided, so Box2 and Vector2 are declared minimally here.
-// The layout follows Wild Magic's Box2: center, two axes, then two extents. With doubles
-// that puts m_afExtent at offset 0x30, matching the disassembly's "add eax, 0x30".
+extern "C" int __fastcall fn_0048d9e0(void* self, int unusedEdx, int a1, int a2);
 
-namespace Wml {
+extern "C" void* _AddressOfReturnAddress(void);
+#pragma intrinsic(_AddressOfReturnAddress)
 
-template <class Real>
-struct Vector2 {
-    Real m_afTuple[2];
-};
-
-template <class Real>
-class Box2 {
-public:
-    const Real* Extents() const;
-
-protected:
-    Vector2<Real> m_kCenter;
-    Vector2<Real> m_akAxis[2];
-    Real m_afExtent[2];
-};
-
-template <class Real>
-const Real* Box2<Real>::Extents() const
+// INFERRED: the original reads two stack dwords (object, const char*) and returns with
+// a plain ret, so no callee-cleaned stack args. The required signature is
+// (self, unusedEdx) with 0 stack args, so the two real args are read from the caller's
+// stack right above the return address.
+extern "C" void* __fastcall fn_0048e620(void* self, int unusedEdx)
 {
-    return m_afExtent;
+    void** ra = (void**)_AddressOfReturnAddress();
+    void* obj = ra[1];
+    const char* s = (const char*)ra[2];
+
+    volatile int dummy = 0; // INFERRED: dead local stored to [esp+4]
+    (void)dummy;
+    const char* p = s;
+    while (*p++ != '\0') {
+    }
+    const char* end = s + (p - (s + 1));
+    fn_0048d9e0(obj, 0, (int)s, (int)end);
+    return obj;
 }
 
-template class Box2<double>;
+// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
+// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
+struct Dst;
+struct Src {
+    virtual ~Src() {}
+    char pad[0x100];
+    Src* parent; // +0x104
+};
+struct Dst : Src {
+};
 
-} // namespace Wml
+extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
+
+// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
+extern "C" void* fn_00492e00(Src* node)
+{
+    for (; node; node = node->parent) {
+        Dst* d = dynamic_cast<Dst*>(node);
+        if (d)
+            return fn_004530f0(d, 0);
+    }
+    return 0;
+}
+
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
+namespace boost {
+    class any {
+    public:
+        template<class T> any& operator=(const T& rhs);
+        void* content;
+    };
+}
+
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type {
+        public:
+            template<class T> static const Type& singleton();
+        };
+        struct Value {
+            const Type* type;
+            boost::any  value;
+            template<class T> T& convert();
+            // INFERRED: inline setter storing type then value
+            template<class T> void set(const T& v)
+            {
+                type = &Type::singleton<T>();
+                value = v;
+            }
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+
+// INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
+struct ObjThis {
+    boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
+};
+typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char       pad[0x38];
+    InstFn     fn;
+    int        thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    result->set(((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >()));
+}

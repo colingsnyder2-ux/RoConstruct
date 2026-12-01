@@ -1,10 +1,10 @@
 // =============================================================================
-// SpatialHash__SpatialHashBatch.cpp
+// Primitive__PrimitiveLifetime.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/SpatialHash__SpatialHashBatch.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive__PrimitiveLifetime.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,56 +16,120 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of
-#define inline __forceinline
-#include <G3D/Array.h>
-#undef inline
-#include "v8world/SpatialHash2008.h"
-#include "v8world/Primitive2008.h"
+#undef _RELEASEASSERT
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#include "v8world/Primitive.h"
+#include "v8world/Contact2008.h"
+#include "v8world/Joints2008.h"
+#include "v8kernel/Constants.h"
+#include "v8world/Controller.h"
 
 namespace RBX
 {
-	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
-	{
-		int hash = getHash(level, grid);
+void newTouch(Primitive* touch, Primitive* touchOther);
 
-		for (SpatialNode* node = levels[level][hash].nodes; node != NULL; node = node->nextHashLink)
-		{
-			if (node->gridId.x == grid.x && node->gridId.y == grid.y && node->gridId.z == grid.z)
-				found.append(node->primitive);
-		}
-	}
+bool Primitive::disableSleep = false;
 
-	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
-	{
-		Vector3int32 g = grid;
-
-		for (int level = 0; level < spatialHashLevels; level++)
-		{
-			getPrimitivesAtGrid(level, g, found);
-			g.x >>= 1;
-			g.y >>= 1;
-			g.z >>= 1;
-		}
-	}
-
-	// the first one that is still in use. INFERRED name (the 2007 SpatialHash has no tree levels).
-	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
-	{
-		for (int i = level + 1; i < spatialHashLevels; i++)
-		{
-			int shift = i - level;
-			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
-			SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
-
-			int child = ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
-			tree->childMask &= ~(1 << child);
-			tree->children[child] = 0xffff;
-
-			if (tree->refCount != 0 || tree->childMask != 0)
-				break;
-
-			releaseTreeNode(tree);
-		}
-	}
+Primitive::Primitive(Geometry::GeometryType geometryType)
+    : guidSetExternally(false), edgeVersion(1), contacts(this), joints(this),
+      worldIndex(-1), traverseId(-1), world(NULL), clump(NULL), clumpDepth(-1),
+      spatialNodes(NULL), fuzzyExtentsStateId(-2), geometry(newGeometry(geometryType)),
+      body(new Body), myOwner(NULL), dragging(false), anchored(false),
+      jointAnchored(false), canSleep(false), canCollide(true), friction(0.0f),
+      elasticity(0.75f), controller(NullController::getStaticNullController()),
+      JointK(this, &Primitive::computeJointK)
+{
+    for (int i = 0; i < 6; i++) {
+        surfaceType[i] = NO_SURFACE;
+        surfaceData[i] = NULL;
+    }
 }
+
+Primitive::~Primitive()
+{
+    Geometry::GeometryType type = geometry->getGeometryType();
+    if (type != Geometry::GEOMETRY_NONE) {
+        delete geometry;
+        delete body;
+    }
+    for (int i = 0; i < 6; i++)
+        delete surfaceData[i];
+}
+
+Contact* Primitive::getFirstContact()
+{
+    return contacts.edges.size() > 0 ? rbx_static_cast<Contact*>(contacts.edges[0]) : NULL;
+}
+
+Joint* Primitive::getFirstJoint() const
+{
+    return joints.edges.size() > 0 ? rbx_static_cast<Joint*>(joints.edges[0]) : NULL;
+}
+
+Edge* Primitive::getFirstEdge() const
+{
+    return joints.edges.size() > 0 ? joints.edges[0] : (contacts.edges.size() > 0 ? contacts.edges[0] : NULL);
+}
+
+const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
+{
+    return body->getPV().position;
+}
+
+Extents Primitive::computeFuzzyExtents() const
+{
+    const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;
+    const G3D::Vector3& translation = body->getCoordinateFrame().translation;
+
+    Extents extents = Extents::fromCenterCorner(translation, geometry->getCenterToCorner(rotation));
+    extents.expand(0.01f);
+
+    return extents;
+}
+
+const Extents& Primitive::getFastFuzzyExtents() const
+{
+    if (fuzzyExtentsStateId != body->getStateIndex()) {
+        fuzzyExtents = computeFuzzyExtents();
+        fuzzyExtentsStateId = body->getStateIndex();
+    }
+
+    return fuzzyExtents;
+}
+
+bool Primitive::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint, bool& inside)
+{
+    G3D::Ray localRay = body->getCoordinateFrame().toObjectSpace(worldRay);
+    G3D::Vector3 localHitPoint;
+
+    if (geometry->hitTest(localRay, localHitPoint, inside)) {
+        worldHitPoint = body->getCoordinateFrame().pointToWorldSpace(localHitPoint);
+        return true;
+    }
+
+    return false;
+}
+
+void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
+{
+    newTouch(p0, p1);
+    newTouch(p1, p0);
+}
+
+void Primitive::setController(Controller* _controller)
+{
+    if (!_controller)
+        _controller = NullController::getStaticNullController();
+
+    if (controller != _controller)
+        controller = _controller;
+}
+
+float Primitive::computeJointK() const
+{
+    Geometry::GeometryType type = geometry->getGeometryType();
+    return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
+}
+}
+
+template class G3D::Array<RBX::Edge *>;

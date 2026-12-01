@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541160.cpp
+// AutoRecover_007f9090.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541160.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9090.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with zero stack args here, unlike the 2-arg prototype in
-// the task text. It is probably the default constructor of a member (e.g. a
-// vertex or point sub-object).
-extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-namespace Wml
+// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
+extern std::string g_0097daa0;
+
+// INFERRED: atexit destructor stub for g_0097daa0 at 0x801470
+extern "C" void __cdecl fn_008014c0(void);
+
+extern "C" void __cdecl fn_007f9090(void)
 {
-
-// INFERRED: no class header was available, so this is a minimal layout.
-template <class Real>
-class ConvexHull2 {
-public:
-    class SortedVertex {
-    public:
-        SortedVertex();
-        // INFERRED: members are unknown; the constructor only forwards to fn_00542930.
-        Real m_afData[3];
-    };
-};
-
-template <>
-ConvexHull2<float>::SortedVertex::SortedVertex()
-{
-    fn_00542930(this, 0);
+    new (&g_0097daa0) std::string("q0adorn");
+    atexit(fn_008014c0);
 }
-
-} // namespace Wml

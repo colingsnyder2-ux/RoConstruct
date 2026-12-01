@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e22c0.cpp
+// TmplInst_005c1a80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005e22c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_005c1a80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,55 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Lighting2008.h"
-
-extern "C" char g_0097a900[];   // PropertyDescriptor for ColorShift_Top
-extern "C" void __fastcall fn_005e1f00(void* signal, int unusedEdx, void* retBuf, bool arg);
-extern "C" int fn_004651c0(int a1);
+#include "v8datamodel/BodyMovers.h"
+#include "util/Object.h"
 
 namespace RBX
 {
-
-// INFERRED: minimal declaration of RunService (header not available).
-class RunService
-{
-public:
-    void invalidateRunViews();
-};
-
-namespace {
-// INFERRED: access helper to reach the protected SignalDescriptor::findSignalInstance.
-struct SignalDescAccess : public Reflection::SignalDescriptor
-{
-    typedef Reflection::SignalInstance* (Reflection::SignalDescriptor::*FindFn)(const Reflection::SignalSource*) const;
-    static FindFn find() { return &SignalDescAccess::findSignalInstance; }
-};
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
 }
-
-// INFERRED: the binary writes the ColorShift_Top group (+0x270), not ambientTop (+0x228).
-void Lighting::setAmbientTop(G3D::Color3 value)
-{
-    if (colorShiftTop != value)
-    {
-        colorShiftTop = value;
-
-        raisePropertyChanged(
-            *reinterpret_cast<const Reflection::PropertyDescriptor*>(g_0097a900));
-
-        // INFERRED: inlined fireLightingChanged(false)
-        const Reflection::SignalSource* source = this;
-        const Reflection::SignalDescriptor& desc = event_LightingChanged;
-        Reflection::SignalInstance* inst = (desc.*SignalDescAccess::find())(source);
-        if (inst)
-        {
-            char retBuf;
-            fn_005e1f00((char*)inst + 0x10, 0, &retBuf, false);
-        }
-
-        RunService* runService = (RunService*)fn_004651c0((int)this);
-        if (runService)
-            runService->invalidateRunViews();
-    }
-}
-
-}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover, RBX::sBodyGyro>::Creator::create() const;

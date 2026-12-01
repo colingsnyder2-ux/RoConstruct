@@ -33,20 +33,22 @@ template class ATL::CComObject<CLuaFunction>;
 
 CLuaFunction::CLuaFunction() : identity() {}
 
-// 0040f1e0 ?_Buynode@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "util/Object.h"
+// 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/Name.h"
 
-template class std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
+void __cdecl f(void *a, void *b)
+{
+	typedef void (__cdecl *Fn)(void *, void *, void *);
+	void **p = (void **)a;
+	Fn fn = (Fn)p[0];
+	fn(b, p[1], p[2]);
+}
+
+// INFERRED: sub_00449d20 (placeholder name for 00449d20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "CAboutRobloxDialog.h"
+
+void sub_00449d20()
+{
+    CAboutRobloxDialog dlg(NULL);
+    dlg.DoModal();
+}

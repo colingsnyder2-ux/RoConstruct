@@ -1,25 +1,3 @@
-// INFERRED: RBX::UserInputBase::sub_004674a0 (placeholder name for 004674a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/UserInputBase.h"
-
-bool RBX::UserInputBase::sub_004674a0()
-{
-    return keyDown(SDLK_w) ||
-           keyDown(SDLK_s) ||
-           keyDown(SDLK_a) ||
-           keyDown(SDLK_d) ||
-           keyDown(SDLK_UP) ||
-           keyDown(SDLK_DOWN) ||
-           keyDown(SDLK_LEFT) ||
-           keyDown(SDLK_RIGHT);
-}
-
-namespace RBX {
-bool UserInputBase::ctrlKeyDown() const
-{
-    return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
-}
-}
-
 // INFERRED: sub_005b1720 (placeholder name for 005b1720 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include <boost/bind.hpp>
 #include <boost/function.hpp>
@@ -67,6 +45,19 @@ boost::shared_ptr<Object> __stdcall sub_00490260()
 
 }
 
+// INFERRED: sub_00578160 (placeholder name for 00578160 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8tree/Instance.h"
+#include "v8datamodel/BodyMovers.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00578160()
+{
+    return Creatable<Instance>::create<BodyGyro>();
+}
+
+}
+
 // 005772b0 ??R?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A?AV12@V12@@ZV?$list1@V?$value@V?$: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
 #include <map>
 #include <set>
@@ -96,3 +87,12 @@ template class boost::detail::function::void_function_obj_invoker0<boost::_bi::b
 #include "reflection/function.h"
 
 template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;
+
+// 0041cda0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/Metadata.h"
+
+namespace RBX {
+
+template boost::shared_ptr<Reflection::Metadata::Functions> Creatable<Instance>::create<Reflection::Metadata::Functions>();
+
+}

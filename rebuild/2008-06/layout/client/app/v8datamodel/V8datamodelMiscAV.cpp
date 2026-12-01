@@ -1,10 +1,10 @@
 // =============================================================================
-// datamodel__AppUnit578_2008Creators.cpp
+// Decal__ViewNewPartSurfaceUpdate2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__AppUnit578_2008Creators.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Decal__ViewNewPartSurfaceUpdate2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,83 +16,72 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Tool.h"
-#include "util/Object.h"
-
-namespace RBX
-{
-	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
-
-	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class> Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class> Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
-	template LocalBackpack* ServiceProvider::find<LocalBackpack>() const;
-	template LocalBackpack* ServiceProvider::create<LocalBackpack>() const;
+// INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+#include "ViewNew/PartChunk.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/SpecialShape.h"
+#include "v8datamodel/Decal.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include <cmath>
+namespace RBX { namespace ViewNew {
+static inline float maxf(float a, float b) { return a > b ? a : b; }
+void Decal::updateMesh() {
+ if (!partInstance) return;
+ G3D::Vector3 size = partInstance->getPartSizeXml();
+ if (specialShape) { const G3D::Vector3& scale = specialShape->getScale(); size.x = scale.x * size.x; size.y = scale.y * size.y; size.z = scale.z * size.z; }
+ if (!specialShape) {
+  switch (partInstance->getPartType()) {
+   case 0: mesh = SphereMesh::createDecal(size, decal->getFace()); break;
+   case 1: mesh = PBBMesh::createDecal(size, decal->getFace()); break;
+   case 2: mesh = CylinderAlongXMesh::createDecal(size, decal->getFace()); break;
+  }
+ } else {
+  switch (specialShape->getMeshType()) {
+   case 2: mesh = WedgeMesh::createDecal(size, decal->getFace()); break;
+   case 0: mesh = HeadMesh::createDecal(size, decal->getFace()); break;
+   case 1: mesh = TorsoMesh::createDecal(size, decal->getFace()); break;
+   case 3: mesh = SphereMesh::createDecal(size, decal->getFace()); break;
+   case 4: mesh = CylinderAlongXMesh::createDecal(size, decal->getFace()); break;
+   case 6: mesh = PBBMesh::createDecal(size, decal->getFace()); break;
+  }
+ }
+ float s2 = (float)sqrt(2.0);
+ float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
+ float d = s2 * maxf(maxf(ax, ay), az);
+ radius = d * 0.5f;
+ if (mesh.getPointer()) mesh->meshKind = 4;
+}
+void Texture::updateMesh() {
+ if (!partInstance) return;
+ G3D::Vector3 size = partInstance->getPartSizeXml();
+ if (specialShape) { const G3D::Vector3& scale = specialShape->getScale(); size.x = scale.x * size.x; size.y = scale.y * size.y; size.z = scale.z * size.z; }
+ if (!specialShape) {
+  switch (partInstance->getPartType()) {
+   case 0: mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 1: mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 2: mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+  }
+ } else {
+  switch (specialShape->getMeshType()) {
+   case 2: mesh = WedgeMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 0: mesh = HeadMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 1: mesh = TorsoMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 3: mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 4: mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+   case 6: mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
+  }
+ }
+ float s2 = (float)sqrt(2.0);
+ float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
+ float d = s2 * maxf(maxf(ax, ay), az);
+ radius = d * 0.5f;
 }
 
-template boost::shared_ptr<RBX::LocalBackpackItem> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpackItem>();
-template boost::shared_ptr<RBX::Tool> RBX::Creatable<RBX::Instance>::create<RBX::Tool>();
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Tool, RBX::BackpackItem, RBX::sTool>::Creator::create() const;
-
-#include <boost/bind.hpp>
-template boost::_bi::bind_t<std::string, std::string (*)(std::string, std::string),
-	boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
-	boost::bind<std::string, std::string, std::string, std::string, std::string>(
-		std::string (*)(std::string, std::string), std::string, std::string);
+}}

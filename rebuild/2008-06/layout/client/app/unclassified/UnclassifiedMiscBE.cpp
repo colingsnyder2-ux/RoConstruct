@@ -1,116 +1,246 @@
-// INFERRED: class unknown; object has an int field at +4 used as count/index.
-struct Obj54c000 { int f0; int f4; };
+// INFERRED: the disassembly pushes 9 dwords (a1,a2,a3,a4f,a5f,a6,a7,0.0f,G),
+// so the callee is declared with 9 parameters rather than the 5 in the hint.
+extern "C" int fn_00687860(int a1, int a2, int a3, float a4, float a5,
+                           int a6, int a7, float a8, float a9);
 
-extern "C" int __fastcall fn_0054d6e0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_0054d910(void* self, int unusedEdx);
+// INFERRED: global float read from 0x84e97c
+extern float g_float_0084e97c;
 
-extern "C" void __fastcall fn_0054c000(Obj54c000* self, int unusedEdx)
+extern "C" int __stdcall fn_0068b5c0(int a1, int a2, int a3, float a4, float a5, int a6, int a7)
 {
-    fn_0054d6e0(self, 0, self->f4 + 1, 0);
-    fn_0054d910(self, 0);
+    return fn_00687860(a1, a2, a3, a4, a5, a6, a7, 0.0f, g_float_0084e97c);
 }
 
-// INFERRED: the object's first dword is a pointer to an array of 0x18-byte elements,
-// and the function returns the address of element [index].
-// The two never-taken self-loops (xor/jne) in the disassembly have no source-level
-// equivalent that survives /O2, so they are not reproduced.
-struct Elem24 {
-    char data[0x18];
+// INFERRED: partial draft. The disassembly was truncated, so the tail of the function is missing.
+// INFERRED: no native headers were shown, so the types are file-local stand-ins.
+#include <stdlib.h>
+#include <math.h>
+
+struct Vec2 { float x, y; };
+struct Vec3 { float x, y, z; };
+struct Rect2D { Vec2 lo, hi; };
+struct UIntArray;
+
+extern "C" Vec3* __cdecl fn_005ec220(Vec3* out, const Vec3* uvw);
+extern "C" unsigned __cdecl fn_00548000(const Vec3* pos, const Vec3* normal, const Vec2* uv, bool flag);
+extern "C" void __fastcall fn_004dc6a0(UIntArray* self, int unusedEdx, const unsigned* a, const unsigned* b, const unsigned* c, const unsigned* d);
+
+struct MeshOut { UIntArray* indexArrayBase() { return 0; } };
+
+// INFERRED: arg layout from [ebp+8..0x1c]: uvw, extent, packed face bits, scale, mesh**, out[4]
+extern "C" void __cdecl fn_004e2040(const Vec3* uvw, float extent, unsigned packed,
+                                    float scale, char** mesh, unsigned* out)
+{
+    unsigned face = (packed >> 15) & 7;
+    Vec3 o;
+    fn_005ec220(&o, uvw);
+    float ax = fabsf(o.x), ay = fabsf(o.y), az = fabsf(o.z);
+    float hx = extent - az;
+    float hy = extent - ay;
+    float hz = extent - ax;
+    (void)hx; (void)hy; (void)hz; (void)face; (void)scale;
+
+    Vec3 n = { 0, 0, 1 };
+    Vec3 p = { 0, 0, 0 };
+    Vec2 uv = { 0, 0 };
+    unsigned v0 = fn_00548000(&p, &n, &uv, true);
+    unsigned v1 = fn_00548000(&p, &n, &uv, true);
+    unsigned v2 = fn_00548000(&p, &n, &uv, true);
+    unsigned v3 = fn_00548000(&p, &n, &uv, true);
+    fn_004dc6a0((UIntArray*)(*mesh + 0xc), 0, &v0, &v1, &v2, &v3);
+    out[0] = v0; out[1] = v1; out[2] = v2; out[3] = v3;
+}
+
+// INFERRED: boost multi_index ordered_index_node_impl style rotate_left
+// with compressed parent/colour word (low bit = colour).
+struct OINode;
+
+struct OIParentRef {
+    unsigned int* pc;
+
+    OINode* pointer() const { return (OINode*)(*pc & 0xfffffffeu); }
+
+    OIParentRef& operator=(OINode* p) {
+        *pc = (unsigned int)p | (*pc & 1u);
+        return *this;
+    }
+    OIParentRef& operator=(const OIParentRef& r) {
+        // INFERRED: keep own colour bit, take other's pointer bits
+        *pc = (*pc & 1u) | (*r.pc & 0xfffffffeu);
+        return *this;
+    }
 };
 
-struct Elem24Array {
-    Elem24* items;
+struct OINode {
+    unsigned int parentcolor;
+    OINode* leftp;
+    OINode* rightp;
+
+    OIParentRef parent() { OIParentRef r; r.pc = &parentcolor; return r; }
+    OINode*& left() { return leftp; }
+    OINode*& right() { return rightp; }
 };
 
-extern "C" Elem24* __fastcall fn_0054c030(Elem24Array* self, int unusedEdx, int index)
+extern "C" void fn_004c6770(OINode* x, unsigned int* rootpc)
 {
-    return self->items + index;
+    OIParentRef root;
+    root.pc = rootpc;
+
+    OINode* y = x->right();
+    x->right() = y->left();
+    if (y->left() != 0) {
+        y->left()->parent() = x;
+    }
+    y->parent() = x->parent();
+    if (x == root.pointer()) {
+        root = y;
+    } else if (x == x->parent().pointer()->left()) {
+        x->parent().pointer()->left() = y;
+    } else {
+        x->parent().pointer()->right() = y;
+    }
+    y->left() = x;
+    x->parent() = y;
 }
 
-// INFERRED: class unknown; getter returns byte at offset 0x60.
-struct Obj60 {
-    char pad[0x60];
-    unsigned char value;
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::rotate_right
+// with compressed parent/colour word (low bit = colour).
+struct Local_004c67f0_Node;
+
+struct Local_004c67f0_ParentRef {
+    unsigned int* pc;
+
+    Local_004c67f0_Node* pointer() const { return (Local_004c67f0_Node*)(*pc & 0xfffffffeu); }
+
+    Local_004c67f0_ParentRef& operator=(Local_004c67f0_Node* p) {
+        *pc = (unsigned int)p | (*pc & 1u);
+        return *this;
+    }
+    Local_004c67f0_ParentRef& operator=(const Local_004c67f0_ParentRef& r) {
+        *pc = (*pc & 1u) | (*r.pc & 0xfffffffeu);
+        return *this;
+    }
 };
 
-extern "C" unsigned char __fastcall fn_00552690(Obj60* self, int unusedEdx)
-{
-    return self->value;
-}
+struct Local_004c67f0_Node {
+    unsigned int parentcolor;
+    Local_004c67f0_Node* leftp;
+    Local_004c67f0_Node* rightp;
 
-// INFERRED: unknown class; the function returns the byte at offset 0x61 of this.
-struct Fn_005526b0_Obj {
-    char pad[0x61];
-    unsigned char value;
+    Local_004c67f0_ParentRef parent() { Local_004c67f0_ParentRef r; r.pc = &parentcolor; return r; }
+    Local_004c67f0_Node*& left() { return leftp; }
+    Local_004c67f0_Node*& right() { return rightp; }
 };
 
-extern "C" unsigned char __fastcall fn_005526b0(Fn_005526b0_Obj* self, int unusedEdx)
+extern "C" void fn_004c67f0(Local_004c67f0_Node* x, unsigned int* rootpc)
 {
-    return self->value;
+    Local_004c67f0_ParentRef root;
+    root.pc = rootpc;
+
+    Local_004c67f0_Node* y = x->left();
+    x->left() = y->right();
+    if (y->right() != 0) {
+        y->right()->parent() = x;
+    }
+    y->parent() = x->parent();
+    if (x == root.pointer()) {
+        root = y;
+    } else if (x == x->parent().pointer()->right()) {
+        x->parent().pointer()->right() = y;
+    } else {
+        x->parent().pointer()->left() = y;
+    }
+    y->right() = x;
+    x->parent() = y;
 }
 
-// INFERRED: wrapper calling G3D::Array<const void*>::resize(0) (clear without dealloc); ABI from disassembly.
-extern "C" void __fastcall fn_00503100(void* self, int unusedEdx, int newSize);
-extern "C" void __fastcall fn_005527b0(void* self, int unusedEdx);
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::link with compressed parent/color word.
+struct Local_004c6980_Node;
 
-extern "C" void __fastcall fn_005527b0(void* self, int unusedEdx)
+struct Local_004c6980_ParentRef {
+    unsigned int* r;
+    Local_004c6980_ParentRef(unsigned int* r_) : r(r_) {}
+    operator Local_004c6980_Node*() const {
+        return (Local_004c6980_Node*)(*r & ~1u);
+    }
+    Local_004c6980_ParentRef& operator=(Local_004c6980_Node* p) {
+        *r = (unsigned int)p | (*r & 1u);
+        return *this;
+    }
+};
+
+struct Local_004c6980_Node {
+    unsigned int parentcolor_;
+    Local_004c6980_Node* left_;
+    Local_004c6980_Node* right_;
+
+    Local_004c6980_ParentRef parent() { return Local_004c6980_ParentRef(&parentcolor_); }
+    Local_004c6980_Node*& left() { return left_; }
+    Local_004c6980_Node*& right() { return right_; }
+};
+
+extern "C" void fn_004c6870(Local_004c6980_Node* x, Local_004c6980_ParentRef root);
+
+extern "C" void fn_004c6980(Local_004c6980_Node* x, int side, Local_004c6980_Node* position, Local_004c6980_Node* header)
 {
-    fn_00503100(self, 0, 0);
+    if (side == 0) {
+        position->left() = x;
+        if (position == header) {
+            header->parent() = x;
+            header->right() = x;
+        } else if (position == header->left()) {
+            header->left() = x;
+        }
+    } else {
+        position->right() = x;
+        if (position == header->right()) {
+            header->right() = x;
+        }
+    }
+    x->parent() = position;
+    x->left() = 0;
+    x->right() = 0;
+    fn_004c6870(x, header->parent());
 }
 
-// INFERRED: no class header was provided, so a minimal G3D::Array<T> declaration is used.
-// It exists only so the call mangles to ?resize@?$Array@PBX@G3D@@QAEXH@Z.
-// The real definition lives elsewhere in the binary.
-namespace G3D {
-    template <class T>
-    class Array {
-    public:
-        void resize(int n);
-    private:
-        // INFERRED: layout is irrelevant here; the function only forwards to resize(0).
-        int m_dummy;
-    };
+// INFERRED: this is std::__push_heap on 8-byte {int, float} elements, ordered by the float member.
+struct HeapPair {
+    int   first;
+    float second;
+};
+
+extern "C" void fn_0067c640(HeapPair* heap, int hole, int top, HeapPair value)
+{
+    int parent = (hole - 1) / 2;
+    while (top < hole && heap[parent].second < value.second) {
+        heap[hole] = heap[parent];
+        hole = parent;
+        parent = (hole - 1) / 2;
+    }
+    heap[hole] = value;
 }
 
-// INFERRED: the function is unnamed, so it is exported under the fn_<addr> convention.
-// It behaves like Array<const void*>::clear(), i.e. resize(0).
-extern "C" void __fastcall fn_005527d0(G3D::Array<const void*>* self, int unusedEdx)
+// INFERRED: 8-byte element {payload, float sort key at +4}; 3-element sorting network, cdecl.
+struct KeyedPair {
+    int value;
+    float key;
+};
+
+static inline void swapPair(KeyedPair* a, KeyedPair* b)
 {
-    self->resize(0);
+    if (a != b) {
+        KeyedPair t = *a;
+        *a = *b;
+        *b = t;
+    }
 }
 
-// INFERRED: the second stack argument is used both as a RakNet::BitStream (GetWriteOffset)
-// and as a DataStructures::List<RegisteredCommand> (Size). This is probably COMDAT-folded
-// code, so the argument is treated as an opaque pointer.
-extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);   // BitStream::GetWriteOffset
-extern "C" unsigned int __fastcall fn_00442cd0(void* self, int unusedEdx); // List<RegisteredCommand>::Size
-extern "C" int __fastcall fn_00552860(void* self, int unusedEdx, int a1, int a2, int a3);
-
-extern "C" int __fastcall fn_00552830(void* self, int unusedEdx, int arg1, void* arg2)
+extern "C" void fn_0067c800(KeyedPair* a, KeyedPair* b, KeyedPair* c)
 {
-    int writeOffset = fn_0071f210(arg2, 0);
-    unsigned int size = fn_00442cd0(arg2, 0);
-    return fn_00552860(self, 0, arg1, (int)size, writeOffset);
-}
-
-struct Obj552f10 { int pad; };
-// INFERRED: local temp is ~0x28 bytes (ebp-0x38 .. ebp-0x10); layout unknown
-struct Tmp552f10 { int v[10]; };
-
-extern "C" int __fastcall fn_0054e310(void* self, int unusedEdx);
-extern "C" int __fastcall fn_0054da40(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00552fa0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00552ff0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_00547020(void* self, int unusedEdx);
-
-extern "C" Obj552f10* __fastcall fn_00552f10(Obj552f10* self, int unusedEdx, int arg1)
-{
-    // INFERRED: by-value temp passed via stack slot, built by XMin call
-    Tmp552f10 tmp;
-    fn_0054e310(self, 0);
-    fn_0054da40(self, 0);
-    int r = fn_00552fa0(&tmp, 0);
-    fn_00552ff0(self, 0, arg1, r);
-    fn_00547020(&tmp, 0);
-    return self;
+    if (a->key > b->key)
+        swapPair(b, a);
+    if (b->key > c->key)
+        swapPair(c, b);
+    if (a->key > b->key)
+        swapPair(b, a);
 }

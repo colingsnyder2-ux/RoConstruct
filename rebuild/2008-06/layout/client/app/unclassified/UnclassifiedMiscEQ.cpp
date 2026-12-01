@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0046a130.cpp
+// AutoRecover_00541160.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0046a130.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541160.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: args are 4 float-vector pointers (cdecl, 4 stack args); only the y/[+4] slot is used.
-// INFERRED: real callee takes 6 stack dwords (a,b,c,d,6,0.0f); the 9-arg convention hint is wrong.
-extern "C" void fn_0046a010(float* a, float* b, float* c, float* d, int n, float z);
-// INFERRED: constants at 0x819bac and 0x81c434 are read-only floats.
-extern "C" const float g_00819bac;
-extern "C" const float g_0081c434;
+// INFERRED: the disassembly pushes no stack arguments before the call, so the
+// callee is declared with zero stack args here, unlike the 2-arg prototype in
+// the task text. It is probably the default constructor of a member (e.g. a
+// vertex or point sub-object).
+extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
 
-extern "C" void fn_0046a130(float* a, float* b, float* c, float* d)
+namespace Wml
 {
-    float t = a[1] + c[1];
-    fn_0046a010(a, b, c, d, 6, 0.0f);
-    b[1] = 0.0f;
-    c[1] = t;
-    float v = -(d[1] * g_00819bac - g_0081c434);
-    if (v > c[1])
-        c[1] = v;
+
+// INFERRED: no class header was available, so this is a minimal layout.
+template <class Real>
+class ConvexHull2 {
+public:
+    class SortedVertex {
+    public:
+        SortedVertex();
+        // INFERRED: members are unknown; the constructor only forwards to fn_00542930.
+        Real m_afData[3];
+    };
+};
+
+template <>
+ConvexHull2<float>::SortedVertex::SortedVertex()
+{
+    fn_00542930(this, 0);
 }
+
+} // namespace Wml

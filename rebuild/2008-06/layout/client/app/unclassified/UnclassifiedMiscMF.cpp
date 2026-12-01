@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0044a320.cpp
+// SceneNode__AutoRecover_0069fedc.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0044a320.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069fedc.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <ostream>
-#include <new>
+// INFERRED: a tail call through a dllimport function (same register convention) compiles to
+// INFERRED: no headers were given, so this minimal class stands in for the real one.
 
-// INFERRED: this is the out-of-line copy of std::basic_ostream<char>::sentry::sentry(ostream&).
-// Layout: [0] = _Myostr reference, [4] = _Ok.
-extern "C" std::ostream::sentry* __fastcall fn_0044a320(std::ostream::sentry* self, int unusedEdx, std::ostream* os)
+namespace Ogre
 {
-    return new (self) std::ostream::sentry(*os);
+	class SceneNode;
+}
+
+// INFERRED: stand-in for the imported Ogre implementation; this pointer arrives in ecx.
+extern "C" __declspec(dllimport) void __fastcall ogre_SceneNode_notifyRootNode_import(Ogre::SceneNode* self);
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual void _notifyRootNode(void);
+	};
+
+	void SceneNode::_notifyRootNode(void)
+	{
+		ogre_SceneNode_notifyRootNode_import(this);
+	}
 }

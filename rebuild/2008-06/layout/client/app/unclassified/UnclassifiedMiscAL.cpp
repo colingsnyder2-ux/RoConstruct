@@ -1,211 +1,161 @@
-// INFERRED: prop_SoundEnabled is a file-local static whose destructor resets the vtable
-// and frees a heap pointer at +0x18. The real class is unknown, so declare the globals
-// as externs and the base vtable as an unknown global.
-extern "C" void* g_00977730;
-extern "C" void* g_00977718;
-extern "C" char g_0080b730[]; // INFERRED: vtable of the base class, address taken only
+// INFERRED: no class header was supplied, so this is a minimal local
+// reconstruction of Wml::AxisAlignedBox2 with only what XMin needs.
+namespace Wml {
 
-extern "C" void fn_007fe5c0(void)
-{
-    if (g_00977730)
-        operator delete(g_00977730);
-    g_00977718 = (void*)g_0080b730; // INFERRED: base vtable pointer reset
-}
-
-// INFERRED: target is a bare tail-jump thunk to 0x0051b6b0; signature unknown, cdecl passthrough.
-extern "C" void fn_0051b6b0();
-
-extern "C" void fn_0051e380()
-{
-    fn_0051b6b0();
-}
-
-// INFERRED: layout from the disassembly; [+4] is a 32-bit element buffer and [+8] is the row stride.
-struct Grid2D {
-    int pad0;
-    int* data;
-    int stride;
+template <class Real>
+class AxisAlignedBox2 {
+public:
+    Real& XMin();
+private:
+    Real m_fXMin, m_fXMax, m_fYMin, m_fYMax;
 };
 
-extern "C" void fn_0050d3a0(Grid2D* g, int x, int y, int value)
+template <class Real>
+Real& AxisAlignedBox2<Real>::XMin()
 {
-    g->data[g->stride * y + x] = value;
+    return m_fXMin;
 }
 
-// INFERRED: color lerp, out[i] = (int)(a[i]*(1-t)) + b[i]*t per byte; signature from stack usage.
-extern "C" void fn_0050d3c0(unsigned char* out, unsigned int a, unsigned int b, float t)
-{
-    float s = 1.0f - t;
-    out[0] = (unsigned char)((float)(int)((a & 0xff) * s) + (b & 0xff) * t);
-    out[1] = (unsigned char)((float)(int)(((a >> 8) & 0xff) * s) + ((b >> 8) & 0xff) * t);
-    out[2] = (unsigned char)((float)(int)(((a >> 16) & 0xff) * s) + ((b >> 16) & 0xff) * t);
-    out[3] = (unsigned char)((float)(int)((a >> 24) * s) + (b >> 24) * t);
+// Force emission of the float instantiation of XMin.
+template float& AxisAlignedBox2<float>::XMin();
+
 }
+
+namespace Wml {
+
+// INFERRED: no class header was provided. The real layout is unknown, so this
+// declares only what the function needs: an int member at offset 0x1c
+// (likely the hull's quantity, m_iHQuantity), with padding before it.
+template <class Real>
+class ConvexHull2 {
+public:
+    int GetQuantity() const { return m_iHQuantity; }
+
+private:
+    char m_pad[0x1c];
+    int m_iHQuantity;
+};
+
+template int ConvexHull2<float>::GetQuantity() const;
+
+} // namespace Wml
 
 #include <string>
+#include <stdexcept>
 
-// INFERRED: G3D GImage::resolveFormat; enum values from return constants.
-// Arg order inferred from stack offsets (arg3 unused, length is arg5).
-extern std::string toUpper_G3D(const std::string& s);
-extern "C" int fn_0050d600(const std::string* ext); // GImage::stringToFormat
-extern "C" int fn_0051dbf0(const unsigned char* sig, int start, int num); // png_sig_cmp
-
-extern "C" int fn_0050ddc0(const std::string* filename, const unsigned char* data,
-                           int unused, int maybeFormat, int length)
+// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
+struct Local_0054e6b0
 {
-    if (maybeFormat != 8)
-        return maybeFormat;
+    char pad[0x18];
+    void* _Myhead;
+    unsigned int _Mysize;
+    // INFERRED: member form to force __thiscall (ecx-only) entry and EH prologue
+    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
+};
 
-    std::string ext;
-    int size = (int)filename->size();
-    if (size >= 5) {
-        int n = size - 1;
-        if (n < 5) n = 5;
-        for (int i = 1; i <= n; ++i) {
-            if ((*filename)[size - i] == '.') {
-                ext = toUpper_G3D(filename->substr(size - i + 1));
-                break;
+// INFERRED: max_size()
+extern "C" unsigned int __fastcall fn_0054f980(Local_0054e6b0* self);
+// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
+extern "C" void* __fastcall fn_0054fb80(Local_0054e6b0* self, int unusedEdx, void* larg, void* parg, void* rarg, const void* val, char carg);
+// INFERRED: _Root()
+extern "C" void** __fastcall fn_005423f0(Local_0054e6b0* self);
+// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
+extern "C" void** __fastcall fn_005508e0(Local_0054e6b0* self);
+// INFERRED: _Rmost()
+extern "C" void** __fastcall fn_0054cec0(Local_0054e6b0* self);
+// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
+extern "C" void** __cdecl fn_0054c630(void* node);
+extern "C" void** __cdecl fn_00541da0(void* node);
+extern "C" void** __cdecl fn_0054c640(void* node);
+extern "C" char* __cdecl fn_0054c5f0(void* node);
+// INFERRED: _Lrotate / _Rrotate
+extern "C" void __fastcall fn_0054cd10(Local_0054e6b0* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_0054cee0(Local_0054e6b0* self, int unusedEdx, void* node);
+// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
+extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054e6b0* tree);
+
+// INFERRED: original vendor TU was built /Od; keep this function unoptimized
+#pragma optimize("", off)
+
+// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+void* Local_0054e6b0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
+{
+    if (fn_0054f980(this) - 1 <= this->_Mysize)
+        throw std::length_error("map/set<T> too long");
+
+    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_0054fb80)(this, this->_Myhead, _Wherenode, this->_Myhead, _Val, 0);
+
+    ++this->_Mysize;
+    if (_Wherenode == this->_Myhead)
+    {
+        *fn_005423f0(this) = _Newnode;
+        *fn_005508e0(this) = _Newnode;
+        *fn_0054cec0(this) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_005508e0(this))
+            *fn_005508e0(this) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_0054cec0(this))
+            *fn_0054cec0(this) = _Newnode;
+    }
+
+    for (void* _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    ((void(__thiscall*)(void*,void*))fn_0054cd10)(this, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                ((void(__thiscall*)(void*,void*))fn_0054cee0)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    ((void(__thiscall*)(void*,void*))fn_0054cee0)(this, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                ((void(__thiscall*)(void*,void*))fn_0054cd10)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
             }
         }
     }
 
-    if (ext == "PPM" && length > 3) {
-        if (data[0] == 'P' && data[1] == '6')
-            return 7;
-        return 6;
-    }
-
-    int f = fn_0050d600(&ext);
-    if (f != 8 && f != 9)
-        return f;
-
-    if (length > 3 && data[0] == 'P') {
-        if (data[1] == '3' || data[1] == '2' || data[1] == '1')
-            return 6;
-        if (data[1] == '6')
-            return 7;
-    }
-    if (length > 8 && fn_0051dbf0(data, 0, 8) == 0)
-        return 5;
-    if (length > 0 && data[0] == 'B')
-        return 1;
-    if (length > 10 && length > 11 && data[0] == 0xff && data[1] == 0xd8 && data[2] == 0xff)
-        return 0;
-    if (length > 0x28 && memcmp(data + length - 0x12, "TRUEVISION-XFILE", 16) == 0)
-        return 2;
-    if (length > 4 && data[0] == 0 && data[1] == 0 && data[2] == 0 && data[3] == 1)
-        return 4;
-    if (length > 0 && data[0] == 10)
-        return 3;
-    return 9;
+    *fn_0054c5f0(*fn_005423f0(this)) = 1;
+    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
+    return result;
 }
 
-// INFERRED: no GImage header was provided, so GImage is forward-declared and the
-// private GImage::_copy is reached through the fn_0050e1b0 extern.
-// INFERRED: the target looks like GImage::operator=(const GImage&), i.e. { _copy(other); return *this; }.
-namespace G3D {
-class GImage;
-}
-
-// ?_copy@GImage@G3D@@AAEXABV12@@Z
-extern "C" void __fastcall fn_0050e1b0(G3D::GImage* self, int unusedEdx, const G3D::GImage& other);
-
-extern "C" G3D::GImage* __fastcall fn_0050e260(G3D::GImage* self, int unusedEdx, const G3D::GImage& other)
-{
-    fn_0050e1b0(self, 0, other);
-    return self;
-}
-
-// INFERRED: no native headers were shown, so G3D is declared minimally here.
-// The target is GImage::decode(BinaryInput&, Format). ecx = this is passed
-// through unchanged to the decodeXXX callees, so it is a thiscall member
-// despite the "stdcall, 2 args" hint.
-namespace G3D {
-
-class BinaryInput {
-public:
-    std::string getFilename() const;
-};
-
-class GImage {
-public:
-    // INFERRED: the order is taken from the jump table at 0x510470.
-    enum Format {
-        JPEG = 0,
-        BMP,
-        TGA,
-        PCX,
-        ICO,
-        PNG,
-        PPM_ASCII,
-        PPM
-    };
-
-    class Error {
-    public:
-        std::string reason;
-        std::string filename;
-        Error(const std::string& reason, const std::string& filename);
-    };
-
-    void decode(BinaryInput& input, Format format);
-
-private:
-    void decodeJPEG(BinaryInput& input);
-    void decodeBMP(BinaryInput& input);
-    void decodeTGA(BinaryInput& input);
-    void decodePCX(BinaryInput& input);
-    void decodeICO(BinaryInput& input);
-    void decodePNG(BinaryInput& input);
-    void decodePPMASCII(BinaryInput& input);
-    void decodePPM(BinaryInput& input);
-};
-
-// INFERRED: 0x50cb40 is unnamed in the disassembly; the callee conventions
-// give it as a __thiscall helper taking one stack arg, and it sits in the
-// JPEG slot of the jump table. It is the target's own member, so it is
-// bridged through the fixed fn_ name.
-} // namespace G3D
-
-extern "C" int __fastcall fn_0050cb40(void* self, int unusedEdx, int a1);
-
-namespace G3D {
-
-void GImage::decodeJPEG(BinaryInput& input)
-{
-    fn_0050cb40(this, 0, (int)&input);
-}
-
-void GImage::decode(BinaryInput& input, Format format)
-{
-    switch (format) {
-    case JPEG:
-        decodeJPEG(input);
-        break;
-    case BMP:
-        decodeBMP(input);
-        break;
-    case TGA:
-        decodeTGA(input);
-        break;
-    case PCX:
-        decodePCX(input);
-        break;
-    case ICO:
-        decodeICO(input);
-        break;
-    case PNG:
-        decodePNG(input);
-        break;
-    case PPM_ASCII:
-        decodePPMASCII(input);
-        break;
-    case PPM:
-        decodePPM(input);
-        break;
-    default:
-        throw Error(std::string("invalid format"), input.getFilename());
-    }
-}
-
-} // namespace G3D
+#pragma optimize("", on)

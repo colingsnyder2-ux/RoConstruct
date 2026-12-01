@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00458590.cpp
+// Inst_005ef120.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00458590.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inst_005ef120.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "util/Name.h"
+#include "reflection/type.h"
+#include "reflection/reflection.h"
+#include <boost/any.hpp>
+#include "util/SurfaceType.h"
 
-namespace RBX
-{
-
-template<>
-template<>
-boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::Properties>()
-{
-	return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
-}
-
-}
+template boost::any& boost::any::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);
+template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);

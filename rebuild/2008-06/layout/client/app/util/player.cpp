@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f12f0.cpp
+// FunctorInst_0048e470.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/AutoRecover_007f12f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/FunctorInst_0048e470.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "util/NativeContentProvider.h"
 #include "util/RunStateOwner.h"
-
-// INFERRED: The constructor is emitted out of line in the target.
-template<>
-__declspec(noinline) RBX::Reflection::SignalDesc<RBX::RunService, void(float)>::SignalDesc(
-    const char* name, const char* arg1name);
-
-RBX::Reflection::SignalDesc<RBX::RunService, void(float)> event_Idled("Idled", "time");
+#include "v8datamodel/ModelInstance.h"
+typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<RBX::RunService>,RBX::ContentProvider::RequestResult,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,boost::_bi::value<boost::shared_ptr<RBX::RunService> >,boost::arg<1>,boost::arg<2> > > F;
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;

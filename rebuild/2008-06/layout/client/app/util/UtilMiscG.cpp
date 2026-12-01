@@ -1,163 +1,220 @@
-// 005e3ba0: explicit instantiation of the class the body at 005e3ba0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "util/Object.h"
-#include "v8datamodel/JointInstance.h"
-
-template class RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
-namespace RBX { template RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::FactoryProduct(Joint*); }
-
-// 005e3c10: explicit instantiation of the class the body at 005e3c10 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
-namespace RBX { template RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::FactoryProduct(Joint*); }
-
-// 005e3c80: explicit instantiation of the class the body at 005e3c80 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>;
-namespace RBX { template RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>::FactoryProduct(Joint*); }
-
-// 005e3cf0: explicit instantiation of the class the body at 005e3cf0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
-namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::FactoryProduct(Joint*); }
-
-// 005e3d60: explicit instantiation of the class the body at 005e3d60 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
-namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::FactoryProduct(Joint*); }
-
-// 2008-06 native RBX::Log (inactive), declared in native-headers/leaves2008/Log2008.h. Original unit 005a6bb0..005a6fa2
-// (setLogProvider, formatMem, formatTime, the file-local timeStamp, Log(), ~Log(), writeEntry) and the scalar
-// deleting destructor 005a6fb0. Verified by tests/record_native_leaves2008.py.
-#define _CRT_SECURE_NO_DEPRECATE
-#include "leaves2008/Log2008.h"
-#include <windows.h>
-
-// 005a6d10 (file-local; /O2 passes the stream in esi): the timestamp format strings 00834198 / 00834180.
-static void timeStamp(std::ofstream& stream, bool includeDate)
-{
-	char buffer[256];
-
-	SYSTEMTIME systemTime;
-	GetLocalTime(&systemTime);
-
-	if (includeDate)
-	{
-		sprintf(buffer, "%02u.%02u.%u ", systemTime.wDay, systemTime.wMonth, systemTime.wYear);
-		stream << buffer;
-	}
-
-	sprintf(buffer, "%02u:%02u:%02u.%03u ", systemTime.wHour, systemTime.wMinute, systemTime.wSecond, systemTime.wMilliseconds);
-	stream << buffer;
-
-	stream.flush();
-}
+// 2008-06 native template instances of the util/ContentProvider.cpp unit in the application range 0055c000..00560000
+// (inactive). Verified by tests/record_native_app_unit55c.py (receipt app-unit55c-working.json).
+//
+// All headers are read-only here. The unit includes the content-cache-inline variant of util/NativeContentProvider.h
+// (ContentProvider owner), which declares RBX::operator<(const ContentId&, const ContentId&) inline: the original
+// std::less<ContentId>::operator() 0055c000 and the map members that compare keys (_Lbound 0055ca90, find 0055e750,
+// insert 0055eed0 / 0055ffc0, operator[] 00560720) call msvcp90 operator<(const string&, const string&) through the
+// import directly, so the comparison is inline there; the out-of-line copy 0055bd50 is a one-jmp thunk to that import.
+//
+// Explicit instantiations only (no helper function that the binary does not contain):
+//   * std::map<ContentId, ContentProvider::CachedContent> and its _Tree base (ContentProvider::contentCache, +0x178);
+//   * the std::list<ContentRequest> (requestQueue, +0x138) and std::list<FailedUrl> (failedUrls, +0x154) members the
+//     unit uses (ctor, push_back / push_front, erase, clear, dtor);
+//   * std::vector<RequestCallback> (ContentRequest::callbacks);
+//   * boost::shared_ptr<const std::string> from std::string* and its sp_counted_impl_p<std::string>;
+//   * Name::declare<sContentProvider>() 0055ddb0 and NonFactoryProduct<Instance, sContentProvider>() 0055c080.
+#include "content-cache-inline/util/NativeContentProvider.h"
 
 namespace RBX
 {
-	// 00976b4c: Log::provider (setLogProvider 005a6bb0 stores it; the registry labels that address G3D::_internal::_debugHook)
-	ILogProvider* Log::provider;
-
-	void Log::setLogProvider(ILogProvider* provider)
-	{
-		Log::provider = provider;
-	}
-
-	std::string Log::formatMem(unsigned bytes)
-	{
-		char buffer[64];
-		if (bytes < 1000)
-			sprintf(buffer, "%dB", bytes);
-		else if (bytes < 1000*1000)
-			sprintf(buffer, "%dKB", bytes / 1000);
-		else if (bytes < 1000*1000*1000)
-			sprintf(buffer, "%dMB", bytes / (1000*1000));
-		else
-			sprintf(buffer, "%dGB", bytes / (1000*1000*1000));
-
-		return buffer;
-	}
-
-	std::string Log::formatTime(double time)
-	{
-		char buffer[64];
-		if (time == 0.0)
-			sprintf(buffer, "0s");
-
-		if (time < 0.0)
-			sprintf(buffer, "%.3gs", time);
-		else if (time >= 0.1)
-			sprintf(buffer, "%.3gs", time);
-		else
-			sprintf(buffer, "%.3gms", time * 1000.0);
-
-		return buffer;
-	}
-
-	static const char* information = "          ";
-	static const char* warning     = " Warning: ";
-	static const char* error       = " Error:   ";
-
-	// 005a6ef0: the 2008 entry writes to its own stream and each severity prints one prefix (no fall-through).
-	void Log::writeEntry(Severity severity, const char* message)
-	{
-		::timeStamp(stream, false);
-
-		switch (severity)
-		{
-		case Information:
-			stream << information;
-			break;
-		case Warning:
-			stream << warning;
-			break;
-		case Error:
-			stream << error;
-			break;
-		}
-
-		stream << message;
-		stream << '\n';
-		stream.flush();
-	}
-
-	Log::Log(const char* logFile, const char* name)
-		: name(name),
-		  worstSeverity(Information),
-		  logFile(logFile),
-		  stream(logFile, 2, 64)
-	{
-		::timeStamp(stream, true);
-		stream << "Log \"" << name << "\"\n";
-		stream.flush();
-	}
-
-	Log::~Log()
-	{
-		::timeStamp(stream, true);
-		stream << "End Log\n";
-	}
+	template const Name& Name::declare<sContentProvider>();
+	// 0055c080: Instance() 0055b7e0, then the ten NonFactoryProduct<Instance, sContentProvider> vtables
+	// 0x82dba4 (+0x0) .. 0x82db28 (+0xc4), RTTI .?AV?$NonFactoryProduct@VInstance@RBX@@$1?sContentProvider@...
+	template NonFactoryProduct<Instance, sContentProvider>::NonFactoryProduct();
 }
 
-// INFERRED: sub_004a38d0 (placeholder name for 004a38d0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Clothing.h"
-#include "v8tree/Instance.h"
-#include "boost/shared_ptr.hpp"
+template class std::map<RBX::ContentId, RBX::ContentProvider::CachedContent>;
+template class std::_Tree<std::_Tmap_traits<RBX::ContentId, RBX::ContentProvider::CachedContent,
+	std::less<RBX::ContentId>,
+	std::allocator<std::pair<const RBX::ContentId, RBX::ContentProvider::CachedContent> >, false> >;
+
+template std::list<RBX::ContentProvider::FailedUrl>::list();
+template void std::list<RBX::ContentProvider::FailedUrl>::push_front(const RBX::ContentProvider::FailedUrl&);
+template std::list<RBX::ContentProvider::FailedUrl>::iterator std::list<RBX::ContentProvider::FailedUrl>::erase(
+	std::list<RBX::ContentProvider::FailedUrl>::const_iterator, std::list<RBX::ContentProvider::FailedUrl>::const_iterator);
+template void std::list<RBX::ContentProvider::FailedUrl>::clear();
+template std::list<RBX::ContentProvider::FailedUrl>::~list();
+
+template std::list<RBX::ContentRequest>::list();
+template void std::list<RBX::ContentRequest>::push_back(const RBX::ContentRequest&);
+template std::list<RBX::ContentRequest>::iterator std::list<RBX::ContentRequest>::erase(
+	std::list<RBX::ContentRequest>::const_iterator);
+template void std::list<RBX::ContentRequest>::clear();
+template std::list<RBX::ContentRequest>::~list();
+
+template class std::vector<RBX::RequestCallback>;
+
+template class boost::detail::sp_counted_impl_p<std::string>;
+template boost::shared_ptr<const std::string>::shared_ptr(std::string*);
+template void boost::shared_ptr<const std::string>::reset(std::string*);
+
+// 2008-06 native rows of the ScriptContext translation unit (script/ScriptContext.cpp) inside the application range
+// 005ac000..005b0000 (inactive). Verified by tests/record_native_app_unit5ac.py; the unit map is in its receipt.
+//
+// Headers are read-only here: the native script/ScriptContext.h (RTTI .?AV?$DescribedCreatable@VScriptContext@RBX@@
+// VInstance@2@$1?sScriptContext@2@3PADA@RBX@@, vtable 0083465c: the class name is a char array, 3PADA, as the header
+// declares it) and reflection/reflection.h / v8tree/Instance.h, which declare these template members without bodies.
+#include <boost/thread/once.hpp>
+#include "script/ScriptContext.h"
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+
+namespace RBX
+{
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() {}
+
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable() {}
+
+	template<class C, class D, const char* N>
+	const RBX::Name& FactoryProduct<C, D, N>::className() { return RBX::Name::declare<N>(); }
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+}
+
+namespace R = RBX::Reflection;
+
+// DescribedCreatable<ScriptContext>() 005ad930 (base constructor of ScriptContext() 005ae490; it calls
+// FactoryProduct<ScriptContext>() 005a8970 and Described<ScriptContext>::classDescriptor() 005ad200)
+template RBX::DescribedCreatable<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::DescribedCreatable();
+
+// Described<ScriptContext>::classDescriptor() 005ad200 ("ScriptContext", classDescriptor<Instance> 0040ad80)
+template R::ClassDescriptor& R::Described<RBX::ScriptContext, RBX::sScriptContext,
+	RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext> >::classDescriptor();
+
+// FactoryProduct<ScriptContext>::getClassName() const 005ac030 (call_once 00557330 on callDoDeclare<sScriptContext>
+// 0042d090, then doDeclare 0042ced0)
+template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getClassName() const;
+
+// BoundFuncDesc<ScriptContext, void(double), 1>(function, name, arg1Name, security) 005ad9f0 (the header's
+// default-argument-free constructor: Value() at +0x40, ret 0x14; its only caller is the static-initializer code at
+// 007f4f9a) and its execute 005ada90 (vtable 008346a0,
+// RTTI .?AV?$BoundFuncDesc@VScriptContext@RBX@@$$A6AXN@Z$00@Reflection@RBX@@: slot 1).
+template R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::BoundFuncDesc(
+	R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::FunctionSig, const char*, const char*,
+	R::FunctionDescriptor::Security);
+
+// scoped_ptr<Lua::YieldingThreads>::~scoped_ptr 005ae210 (ScriptContext::yieldEvent +0x1a8): ~vector<WaitingThread>
+// of the waitingThreads member at +4, then operator delete.
+template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
+
+// boost::function0<void> holding boost::bind(&ScriptContext::<void() member>, shared_ptr<ScriptContext>) (RTTI type
+// descriptor 0094c938 .?AV?$bind_t@XV?$mf0@XVScriptContext@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VScriptContext
+// @RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@), built by the timeout-watchdog setter 005ae8f0 (not recovered: its
+// member is not declared in script/ScriptContext.h) through function0<void>::function0 005ad140 / assign_to 005acee0,
+// which store the constant stored vtable 008345d4 = { manager 005acc70, invoker 005acaf0 }. The functor (16 B: the
+// 8-byte mf0 plus the shared_ptr) is kept in the function buffer.
+typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
+	boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > > ScriptContextSharedBind;
+// 005acaf0 void_function_obj_invoker0<ScriptContextSharedBind, void>::invoke (registry name is the Network::Player twin).
+template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;
+// 005acc70 manage(in, out, op) (get_functor_type_tag 3 -> typeid 0094c938, else the tag-dispatched manager) and 005ac960
+// manager(in, out, op, mpl::true_) (registry placeholder func_005ac960, 155 B: clone copies the four words in place and
+// adds a use_count reference, destroy releases the shared_ptr, check_functor_type compares type_info 0094c938). Both
+// compile byte-identical here; the target's manage calls 005ac960 directly, while this compile keeps the 33-byte
+// function_obj_tag forwarder out of line (same bytes, different call target).
+template struct boost::detail::function::functor_manager<ScriptContextSharedBind, std::allocator<boost::function_base> >;
+// 005ad140 function0<void>::function0<ScriptContextSharedBind> and assign_to 005acee0 are instantiated by
+// FunctorInst_005ad140.cpp / FunctorInst_005acee0.cpp, not here.
+
+#ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
+// 005adbf0 (registry placeholder func_005adbf0, 112 B, ret 8): the member that the static lua_Hook scriptHook 005ae230
+// (count hook set by openState 005aefa0) calls on getContext(L) while timedOutScripts (00976b78) > 0. exeState (+0x1c8)
+// set and Security::Context::current() 00493760 identity GameScript (2) -> std::runtime_error("Game script timout")
+// 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
+// Blocked by headers this unit may not edit: script/ScriptContext.h must declare 'void onHook(lua_State* L,
+// lua_Debug* ar);' and core security/SecurityContext.h keeps Context::identity private. Measured byte-identical
+// (credited by --infer-names, with __ehhandler 007cfeb9) against scratch copies of both headers; the volatile read
+// gives the target's mov/test (exeState is shared with the watchdog through InterlockedExchange).
+#include <stdexcept>
+#include "security/SecurityContext.h"
+
+namespace RBX
+{
+	void ScriptContext::onHook(lua_State* L, lua_Debug* ar)
+	{
+		if (*static_cast<volatile int*>(&exeState))
+		{
+			if (Security::Context::current().identity == Security::GameScript)
+				throw std::runtime_error("Game script timout");
+		}
+	}
+}
+#endif
+
+// INFERRED: sub_004096a0 (placeholder name for 004096a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
+#include "v8datamodel/Selection.h"
 
 namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_004a38d0()
+boost::shared_ptr<Object> __stdcall sub_004096a0()
 {
-    return Creatable<Instance>::create<Shirt>();
+	return Creatable<Instance>::create<Selection>();
 }
 
 }
 
-// 005df140: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "G3D/Matrix3.h"
-#include "AppUnit49C_2008/Streaming2008.h"
+// 0040d210: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/Metadata.h"
 
-struct Matrix3;
+namespace RBX {
 
-void __cdecl rotate(::Matrix3& matrix, float angle)
+template boost::shared_ptr<Reflection::Metadata::Classes> __cdecl Creatable<Instance>::create<Reflection::Metadata::Classes>();
+
+}
+
+// INFERRED: sub_005c3370 (placeholder name for 005c3370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/BodyColors.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c3370()
 {
-	G3D::Matrix3& m = reinterpret_cast<G3D::Matrix3&>(matrix);
-	G3D::Matrix3 r = G3D::Matrix3::fromAxisAngle(G3D::Vector3::unitY(), angle);
-	m = r * m;
+	return Creatable<Instance>::create<BodyColors>();
+}
+
+}
+
+// 0048d200: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/RunStateOwner.h"
+#include "v8datamodel/DataModel.h"
+
+typedef boost::shared_ptr<RBX::RunService> SA;
+typedef boost::shared_ptr<RBX::DataModel> SB;
+typedef void (*Fn)(SA, SB, int, int);
+
+template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
+boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
+
+// 0048c1c0 ??R?$bind_t@XP6AXV?$shared_ptr@X@boost@@0@ZV?$list2@V?$value@V?$shared_ptr@X@boost@@@_bi@boost@@V123@@_bi@2@@_: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/any.hpp>
+#include "util/Object.h"
+
+template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;
+
+// 00458590: real name from the identity registry; body byte-proved against the native headers (named lane)
+
+namespace RBX {
+
+template<>
+template<>
+boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::Properties>()
+{
+	return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
+}
+
 }

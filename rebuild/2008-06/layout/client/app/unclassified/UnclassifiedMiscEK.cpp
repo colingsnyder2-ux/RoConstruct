@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_0041ce20.cpp
+// AutoRecover_00552760.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0041ce20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552760.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >)>::GenericSlotAdapter F;
-template boost::function1<void, std::basic_string<char,std::char_traits<char>,std::allocator<char> >, std::allocator<void> >::function1(
-    F,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: no Wml headers were provided, so Box2 and Vector2 are declared minimally here.
+
+namespace Wml
+{
+
+template <class Real>
+struct Vector2 {
+    Real m_afTuple[2];
+};
+
+template <class Real>
+class Box2 {
+public:
+    const Real* Extents() const;
+
+protected:
+    Vector2<Real> m_kCenter;
+    Vector2<Real> m_akAxis[2];
+    Real m_afExtent[2];
+};
+
+template <class Real>
+const Real* Box2<Real>::Extents() const
+{
+    return m_afExtent;
+}
+
+template class Box2<double>;
+
+} // namespace Wml

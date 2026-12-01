@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004fdaf0.cpp
+// HumanoidState__HumanoidStateStep.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004fdaf0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/HumanoidState__HumanoidStateStep.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,59 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <windows.h>
+#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/GameSettings.h"
+#include "humanoid/HumanoidState.h"
+#include "humanoid/Humanoid2008.h"
 
-// INFERRED: minimal local stand-ins for the types involved (no headers were provided).
-struct RcObject {
-    virtual void* deleting_dtor(unsigned flags) = 0;
-    volatile LONG refCount;
-};
-
-struct LevelPtr {
-    RcObject* p;
-    ~LevelPtr();
-};
-
-struct DerivedBuilder {
-    void* vtbl;
-    char  base[0x1c];
-    float f20;
-    int   i24;
-};
-
-// INFERRED: vtable of the derived builder class (unknown global at 0x00827194)
-extern "C" void* g_00827194[];
-
-// ReferenceCountedObject::zeroWeakPointers
-extern "C" void __fastcall fn_0045ad90(RcObject* self, int unusedEdx);
-
-// LevelBuilder::LevelBuilder(ReferenceCountedPointer<Level>&, 3 floats by value, int)
-extern "C" DerivedBuilder* __fastcall fn_00500d80(DerivedBuilder* self, int unusedEdx,
-                                                  LevelPtr& level,
-                                                  float x, float y, float z,
-                                                  int arg);
-
-inline LevelPtr::~LevelPtr()
+namespace RBX
 {
-    if (p) {
-        if (InterlockedDecrement(&p->refCount) == 0) {
-            fn_0045ad90(p, 0);
-            if (p)
-                p->deleting_dtor(1);
+namespace HUMAN
+{
+
+void HumanoidState::transition(std::auto_ptr<HumanoidState>& state, float dt)
+{
+    int current = state->getStateType();
+    for (int i = 0; i < 17; ++i)
+    {
+        int next;
+        if (GameSettings::singleton().funnyPhysics)
+            next = 7;
+        else
+        {
+            next = transitionTable[current][i];
+            if (next == 13)
+                continue;
+        }
+        if (next != current && state->canTransition(i))
+        {
+            Humanoid* owner = state->humanoid;
+            state.reset();
+            HumanoidState* created = create(next, owner);
+            state.reset(created);
+            created->preStep(dt);
+            return;
         }
     }
 }
 
-extern "C" DerivedBuilder* __fastcall fn_004fdaf0(DerivedBuilder* self, int unusedEdx,
-                                                  LevelPtr level,
-                                                  float a, float y, float b,
-                                                  int arg5, int arg6, float arg7)
+void HumanoidState::stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller)
 {
-    const float* p1 = (b < a) ? &b : &a;
-    const float* p2 = (b < a) ? &b : &a;
-    fn_00500d80(self, 0, level, *p2, y, *p1, arg5);
-    self->f20 = arg7;
-    self->vtbl = g_00827194; // INFERRED: vtable of derived class
-    self->i24 = arg6;
-    return self;
+    state->preStep(dt);
+    transition(state, dt);
+    state->onStep(dt, controller);
+}
+
+}
 }

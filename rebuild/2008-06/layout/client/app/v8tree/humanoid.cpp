@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005d8540.cpp
+// FunctorInst_00490a60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/AutoRecover_005d8540.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/FunctorInst_00490a60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
 #include "v8tree/Instance.h"
-
-// INFERRED: The two arguments form a bound callback and its reference argument.
-extern "C" void __fastcall fn_005d8540(
-    RBX::Instance* self, int unusedEdx,
-    void (__cdecl *callback)(boost::shared_ptr<RBX::Instance>, void*),
-    void* argument)
-{
-    if (self->children)
-    {
-        boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > c =
-            self->children.read();
-        std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator end = c->end();
-        std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator iter = c->begin();
-
-        for (; iter != end; iter++)
-        {
-            callback(*iter, argument);
-            fn_005d8540(iter->get(), 0, callback, argument);
-        }
-    }
-}
+typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
+template boost::function0<void, std::allocator<void> >::function0(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

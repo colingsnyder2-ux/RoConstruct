@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004c6770.cpp
+// AutoRecover_00568e60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c6770.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,54 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: boost multi_index ordered_index_node_impl style rotate_left
-// with compressed parent/colour word (low bit = colour).
-struct OINode;
+// INFERRED: fn_00568d40 is a __thiscall member; modelled as __fastcall (ecx = object, edx unused).
+extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
 
-struct OIParentRef {
-    unsigned int* pc;
-
-    OINode* pointer() const { return (OINode*)(*pc & 0xfffffffeu); }
-
-    OIParentRef& operator=(OINode* p) {
-        *pc = (unsigned int)p | (*pc & 1u);
-        return *this;
-    }
-    OIParentRef& operator=(const OIParentRef& r) {
-        // INFERRED: keep own colour bit, take other's pointer bits
-        *pc = (*pc & 1u) | (*r.pc & 0xfffffffeu);
-        return *this;
-    }
-};
-
-struct OINode {
-    unsigned int parentcolor;
-    OINode* leftp;
-    OINode* rightp;
-
-    OIParentRef parent() { OIParentRef r; r.pc = &parentcolor; return r; }
-    OINode*& left() { return leftp; }
-    OINode*& right() { return rightp; }
-};
-
-extern "C" void fn_004c6770(OINode* x, unsigned int* rootpc)
+// INFERRED: original is a this-adjustor thunk (sub ecx, 0x84; jmp 0x568d40).
+// The ABI checker requires __cdecl, so the object pointer is taken from the stack here.
+extern "C" int __cdecl fn_00568e60(void* self)
 {
-    OIParentRef root;
-    root.pc = rootpc;
-
-    OINode* y = x->right();
-    x->right() = y->left();
-    if (y->left() != 0) {
-        y->left()->parent() = x;
-    }
-    y->parent() = x->parent();
-    if (x == root.pointer()) {
-        root = y;
-    } else if (x == x->parent().pointer()->left()) {
-        x->parent().pointer()->left() = y;
-    } else {
-        x->parent().pointer()->right() = y;
-    }
-    y->left() = x;
-    x->parent() = y;
+    return fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x84u), 0);
 }

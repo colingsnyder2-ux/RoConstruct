@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6630.cpp
+// AutoRecover_00541e20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6630.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541e20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: std::set<int>::erase(first, last) with 8-byte iterators; begin/end/clear/==/!=/++/erase/_Make_iter are extern helpers.
+struct It8 { int a, b; };
 
-// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
-struct FnPtrRec {
-    int fn;
-    int adj;
-    int zero;
-};
+extern "C" It8* __fastcall fn_0054f140(void* self, int unusedEdx, It8* ret);
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, It8* a1);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, It8* a1);
+extern "C" int __fastcall fn_00540d60(void* self, int unusedEdx);
+extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, It8* a1);
+extern "C" It8* __fastcall fn_00544570(void* self, int unusedEdx, It8* ret, int a2);
+extern "C" int __fastcall fn_00543670(void* self, int unusedEdx, It8* ret, int a, int b);
+extern "C" It8* __fastcall fn_00544730(void* self, int unusedEdx, It8* ret, int a, int b);
 
-// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
-extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      FnPtrRec first, FnPtrRec second, int flags);
-
-// INFERRED: the two function targets stored in the records (unknown functions).
-extern "C" void fn_005d7530(void);
-extern "C" void fn_005dc2b0(void);
-
-extern "C" void fn_007ff320(void);
-
-// INFERRED: global object at 0x97a3ec constructed during static initialization.
-extern "C" char g_0097a3ec[];
-
-extern "C" void fn_007f6630(void)
+extern "C" It8* __fastcall fn_00541e20(void* self, int unusedEdx, It8* ret, It8 first, It8 last)
 {
-    FnPtrRec getter = { (int)&fn_005dc2b0, -332, 0 };
-    FnPtrRec setter = { (int)&fn_005d7530, -332, 0 };
-    // INFERRED: dummy edx value chosen to equal the value already in edx (original is __thiscall, edx untouched)
-    fn_005da8b0(g_0097a3ec, -332, "Sit", "Control", setter, getter, 4);
-    atexit(fn_007ff320);
+    It8 t8, t10, t18, t20;
+    if ((unsigned char)fn_00540ed0(&first, 0, fn_0054f140(self, 0, &t8))
+        && (unsigned char)fn_00540ed0(&last, 0, (It8*)fn_005409b0(self, 0, &t10)))
+    {
+        fn_00540d60(self, 0);
+        fn_0054f140(self, 0, ret);
+        return ret;
+    }
+    while ((unsigned char)fn_00540f20(&first, 0, &last)) {
+        It8* p = fn_00544570(&first, 0, &t18, 0);
+        fn_00543670(self, 0, &t20, p->a, p->b);
+    }
+    fn_00544730(self, 0, ret, first.a, first.b);
+    return ret;
 }

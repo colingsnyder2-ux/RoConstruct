@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0048dca0.cpp
+// AutoRecover_0054cec0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048dca0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054cec0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-
-extern "C" int __fastcall fn_0048dc30(void* self, int unusedEdx, int a1);
-
-struct Local_0048dca0 {
-    char pad[0x28];
-    // INFERRED: holder copy-ctor, 0x28-byte object; 0x6a0920 is the global operator new
-    __forceinline Local_0048dca0(const void* held) { fn_0048dc30(this, 0, (int)held); }
+// INFERRED: unnamed class; callee takes 3 stack args per the convention note,
+// but the target pushes only one (field at +0x18), so the others are unused here.
+struct Fn54cec0Obj {
+    char pad[0x18];
+    int field18;
 };
 
-// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone
-extern "C" Local_0048dca0* __fastcall fn_0048dca0(char* self, int unusedEdx)
+extern "C" char *fn_00541da0(char* self);
+
+extern "C" int __fastcall fn_0054cec0(Fn54cec0Obj* self, int unusedEdx)
 {
-    return new Local_0048dca0(self + 8);
+    // INFERRED: the callee is a plain cdecl-style call with one pushed arg and
+    // caller-cleanup (add esp, 4), so it is declared separately here.
+    return ((int (__cdecl*)(int))fn_00541da0)(self->field18);
 }

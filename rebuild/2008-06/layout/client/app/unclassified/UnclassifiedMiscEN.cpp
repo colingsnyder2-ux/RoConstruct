@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_0042baf0.cpp
+// TwinInst_00550a30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0042baf0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00550a30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,5 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "security/SecurityContext.h"
-typedef boost::detail::tss_adapter<RBX::Security::Context> F;
-template boost::thread_specific_ptr<RBX::Security::Context >::thread_specific_ptr();
+#include <map>
+template class std::map<int, int>;

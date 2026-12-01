@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_00408f50.cpp
+// Inferred_00637aa0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_00408f50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00637aa0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "CRenderSettings.h"
-#include "util/Object.h"
+// INFERRED: sub_00637aa0 (placeholder name for 00637aa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "util/Name.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+#include "G3D/Color3.h"
+#include "reflection/signal.h"
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
+void sub_00637aa0(void* function_obj_ptr, G3D::Color3 a0)
+{
+	typedef Reflection::SignalDescImpl<1, void(G3D::Color3)>::GenericSlotAdapter FunctionObj;
+	FunctionObj* f = reinterpret_cast<FunctionObj*>(function_obj_ptr);
+	(*f)(a0);
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;
+}

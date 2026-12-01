@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004711a0.cpp
+// AutoRecover_00544500.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004711a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00544500.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
+#include <stdlib.h>
 
-// INFERRED: callees are declared with the fn_ convention because no headers were visible.
-extern "C" const std::string* fn_004709a0(void);   // G3D::GLCaps::renderer()
-extern "C" char __fastcall fn_00470600(void* table, int unusedEdx, const std::string& key); // Table<string,int>::containsKey
-extern "C" bool fn_005120b0(const std::string& s, const std::string& prefix); // G3D::beginsWith
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: unknown globals: the extension table object and a result flag byte.
-extern "C" char g_009336b0[];
-extern "C" bool g_0096ee76;
-
-extern "C" void fn_004711a0(void)
+namespace std
 {
-    const std::string& renderer = *fn_004709a0();
+class _Iterator_base_aux { // INFERRED: exe name ?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z (class)
+public:
+    bool _Same_container(const _Iterator_base_aux&) const;
+};
+}
 
-    bool result;
-    if (fn_00470600((void*)g_009336b0, 0, std::string("GL_SGIS_generate_mipmap"))) {
-        result = fn_005120b0(renderer, std::string("MOBILITY RADEON 90"))
-              || fn_005120b0(renderer, std::string("MOBILITY RADEON 57"))
-              || fn_005120b0(renderer, std::string("Intel 845G"))
-              || fn_005120b0(renderer, std::string("Intel 854G"));
-    } else {
-        result = false;
+// INFERRED: callee takes no stack args (none pushed); returns bool in al (iterator has-container check)
+extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
+
+// INFERRED: checked vector iterator operator-: layout { proxy, ptr }
+struct VecIter {
+    int proxy;
+    int* ptr;
+};
+
+extern "C" int __fastcall fn_00544500(VecIter* self, int unusedEdx, VecIter* other)
+{
+    if (!fn_00402410(self, 0) ||
+        !reinterpret_cast<std::_Iterator_base_aux*>(self)->_Same_container(
+            *reinterpret_cast<std::_Iterator_base_aux*>(other))) {
+        _invalid_parameter_noinfo();
     }
-    g_0096ee76 = result;
+    do {
+    } while (0);
+    return (int)(self->ptr - other->ptr);
 }

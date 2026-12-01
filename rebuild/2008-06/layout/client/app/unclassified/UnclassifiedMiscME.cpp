@@ -1,10 +1,10 @@
 // =============================================================================
-// WF_range_0049f500_0049f500_0049f500.cpp
+// Renderable__AutoRecover_0069fd3e.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/WF_range_0049f500_0049f500_0049f500.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd3e.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void* (__cdecl *malloc)(unsigned int);
-void __cdecl operator delete(void*);
+// INFERRED: 0x0069fd3e is only an import thunk (jmp dword ptr [0x804160]) for
 
-// INFERRED: exe ??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z: both types are global (RakNet), not RBX::Network
-class RakPeerInterface;
-struct SystemAddress {
-    unsigned int address;
-    unsigned short port;
-};
-namespace RBX
+namespace Ogre
 {
-class Script;
-template<class T> class Creatable;
-namespace Network
-{
-class Replicator {
-    char storage[0x2d68];
-public:
-    Replicator(SystemAddress, RakPeerInterface*);
-    static void* operator new(unsigned int size) { return malloc(size); }
-    static void operator delete(void* p) { ::operator delete(p); }
-};
-}
-}
+	// INFERRED: stand-in for the imported implementation in the Ogre DLL.
+	class RenderableImport
+	{
+	public:
+		__declspec(dllimport) bool getPolygonModeOverrideableImpl(void) const;
+	};
 
-namespace boost
-{
-template<class T> class shared_ptr {
-    T* pointer;
-    void* count;
-public:
-    template<class Y, class D> shared_ptr(Y*, D);
-};
-}
+	class Renderable
+	{
+	public:
+		virtual bool getPolygonModeOverrideable(void) const;
+	};
 
-// NEEDS-DECL: boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress, RakPeerInterface*)
-boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress addr, RakPeerInterface* peer)
-{
-    int tag = 0;
-    *reinterpret_cast<volatile char*>(&tag) = 0;
-    return boost::shared_ptr<RBX::Script>(
-        reinterpret_cast<RBX::Script*>(new RBX::Network::Replicator(addr, peer)), tag);
+	bool Renderable::getPolygonModeOverrideable(void) const
+	{
+		return reinterpret_cast<const RenderableImport*>(this)->getPolygonModeOverrideableImpl();
+	}
 }

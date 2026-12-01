@@ -1,10 +1,10 @@
 // =============================================================================
-// BrowserView__Thunk_0046b740.cpp
+// DHTMLWindow__AutoRecover_004a4830.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/BrowserView__Thunk_0046b740.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__AutoRecover_004a4830.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,6 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../native-classes/CWorkspace.cpp"
-// declares ("INFERRED: 0046b740 tail-jumps to cleanup 0046b0e0") and no unit defined: the ATL FinalRelease hook a
-void CWorkspace::FinalRelease() { cleanup(); }
+#include "Network/Server2008.h"
+#include "reflection/reflection.h"
+#include <typeinfo>
+
+// INFERRED: mirrors BoundFuncDesc<RBX::Network::Server, void(int), 1>::execute (004a0780 analog);
+extern "C" void __fastcall fn_004a4830(
+    const char* self,
+    int unusedEdx,
+    RBX::Reflection::DescribedBase* instance,
+    RBX::Reflection::FunctionDescriptor::Arguments& arguments)
+{
+    typedef void (RBX::Network::Server::*FnSig)(int);
+    RBX::Reflection::Value arg1 = *reinterpret_cast<const RBX::Reflection::Value*>(self + 0x40);
+    arguments.get(1, arg1);
+
+    RBX::Network::Server* o = dynamic_cast<RBX::Network::Server*>(instance);
+    if (!o)
+        throw std::bad_cast();
+
+    (o->*(*reinterpret_cast<const FnSig*>(self + 0x38)))(arg1.convert<int>());
+}

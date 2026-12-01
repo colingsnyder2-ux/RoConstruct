@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00402220.cpp
+// AutoRecover_0068df50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00402220.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0068df50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: ATL CRegParser::SkipAssignment (thiscall member, ecx = this, ret 4).
-// INFERRED: fn_00402060 is CRegParser::NextToken; it is called with ecx = this
-// INFERRED: fn_00402000 is CRegParser::SkipWhiteSpace.
-extern "C" int __fastcall fn_00402060(void* self, int unusedEdx, char* token);
-extern "C" int __fastcall fn_00402000(void* self, int unusedEdx);
+// INFERRED: red-black tree left rotate (MSVC std::_Tree::_Lrotate); node layout left,parent,right,color,isnil
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    char color;
+    char isnil;
+};
 
-#define FAILED(hr) (((long)(hr)) < 0)
+struct TreeHead {
+    int pad[6];
+    TreeNode* head; // +0x18
+};
 
-extern "C" long __fastcall fn_00402220(void* self, int unusedEdx, char* szToken)
+extern "C" void __fastcall fn_0068df50(TreeHead* self, int unusedEdx, TreeNode* x)
 {
-    char szValue[4096];
-    long hr;
-
-    if (*szToken == '=')
-    {
-        if (FAILED(hr = fn_00402060(self, 0, szToken)))
-            return hr;
-        fn_00402000(self, 0);
-        if (FAILED(hr = fn_00402060(self, 0, szValue)))
-            return hr;
-        if (FAILED(hr = fn_00402060(self, 0, szToken)))
-            return hr;
-    }
-    return 0;
+    TreeNode* y = x->right;
+    x->right = y->left;
+    if (!y->left->isnil)
+        y->left->parent = x;
+    y->parent = x->parent;
+    if (x == self->head->parent)
+        self->head->parent = y;
+    else if (x == x->parent->left)
+        x->parent->left = y;
+    else
+        x->parent->right = y;
+    y->left = x;
+    x->parent = y;
 }

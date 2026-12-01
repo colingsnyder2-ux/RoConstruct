@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00501400.cpp
+// FunctorInst_004dbaa0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00501400.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004dbaa0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-
-namespace RBX { namespace Render {
-
-__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
-{
-    unsigned int startLo, startHi, endLo, endHi;
-    __try
-    {
-        // INFERRED: timestamps kept in try-local 64-bit temporaries and split
-        // into 32-bit halves only after the second rdtsc.
-        unsigned __int64 s = __rdtsc();
-        func(arg);
-        unsigned __int64 e = __rdtsc();
-        endHi = (unsigned int)(e >> 32);
-        endLo = (unsigned int)e;
-        startHi = (unsigned int)(s >> 32);
-        startLo = (unsigned int)s;
-    }
-    __except (1)
-    {
-        // INFERRED: fault in func yields 0.
-        return 0;
-    }
-    // INFERRED: the end-high term is a real multiply (__allmul); the start-high term is a shift.
-    return (__int64)endHi * 4294967296LL
-         - ((__int64)startHi << 32)
-         - (__int64)startLo
-         + (__int64)endLo;
-}
-
-} }
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewG3D2008/ViewG3D2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);

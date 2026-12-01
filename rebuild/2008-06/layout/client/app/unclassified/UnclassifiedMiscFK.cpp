@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6690.cpp
+// AutoRecover_00541ef0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6690.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541ef0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: this looks like std::set<int>::_Erase(_Nodeptr). Disassembly shows the
+// helpers 541d90/541da0/54c630 are called cdecl with one stack arg (no ecx setup),
+// so they are declared cdecl here rather than with the suggested __fastcall form.
+extern "C" char* fn_00541d90(int node);   // _Isnil(node) field address
+extern "C" int*  fn_00541da0(int node);   // _Right(node) field address
+extern "C" int*  fn_0054c630(int node);   // _Left(node) field address
+extern "C" int __fastcall fn_005442d0(void* self, int unusedEdx, int a1);   // destroy (this+0xc)
+extern "C" int __fastcall fn_00543610(void* self, int unusedEdx, int a1, int a2); // deallocate (this+0xc)
+extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1);
 
-// INFERRED: 12-byte by-value member-function-pointer-like struct {fn, this-adjust, vbtable-offset}
-struct MemFnPtr12 {
-    void* fn;
-    int adj;
-    int vb;
-};
-
-extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
-                                      const char* a1, const char* a2,
-                                      MemFnPtr12 a3, MemFnPtr12 a4, int a5);
-
-extern "C" void fn_005dc230();
-extern "C" void fn_005d7540();
-// INFERRED: global object constructed in place at 0x97a5c0
-extern "C" char g_0097a5c0[];
-// atexit destructor stub
-extern "C" void fn_007ff340();
-
-extern "C" void fn_007f6690()
+extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1)
 {
-    // INFERRED: edx is not set up for the call in the original; the adjust value is already in edx
-    int adj = -332;
-    MemFnPtr12 setter;
-    setter.fn = (void*)&fn_005dc230;
-    setter.adj = adj;
-    setter.vb = 0;
-    MemFnPtr12 getter;
-    getter.fn = (void*)&fn_005d7540;
-    getter.adj = adj;
-    getter.vb = 0;
-    fn_005da8b0(g_0097a5c0, adj, "Strafe", "Control", getter, setter, 4);
-    atexit((void (__cdecl *)(void))fn_007ff340);
+    int node = a1;
+    while (*fn_00541d90(node) == 0) {
+        fn_00541ef0(self, 0, *fn_00541da0(node));
+        int cur = node;
+        node = *fn_0054c630(node);
+        fn_005442d0((char*)self + 0xc, 0, cur);
+        fn_00543610((char*)self + 0xc, 0, cur, 1);
+    }
+    return 0;
 }

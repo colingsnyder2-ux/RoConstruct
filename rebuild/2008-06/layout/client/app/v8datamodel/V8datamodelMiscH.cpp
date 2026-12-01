@@ -1,57 +1,123 @@
-// 004b3750: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Backpack.h"
-#include "util/Name.h"
+// 005802b0 ?create@Creator@?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "v8datamodel/Feature.h"
+#include "util/Object.h"
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-
-// ErrorUploader (2008 ctor 0044d610, dtor 0044a830; header rebuild/2008-06/native-headers/CRobloxApp.h).
-// Body ported from the Dec 2007 client decomp (OpenRBX Client/win/ErrorUploader.{h,cpp}, ROBLOX 0x004520c0 /
-// 0x0041e020), same 0x1c object layout (shared state + worker_thread). The 2008 state is 72 bytes vs 0x3c in
-// 2007; the private fields below are the 2007 ones (behavioural, not byte-verified).
-#include "ErrorUploaderState.h"
-#include "util/Http.h"
-#include "util/standardout.h"
-#include <boost/bind.hpp>
-#include <boost/thread/recursive_mutex.hpp>
-#include <fstream>
-#include <queue>
-#include <sstream>
-
-ErrorUploader::ErrorUploader()
-    : state(new data()), thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
+namespace RBX
 {
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::Creator::create() const;
+
+// 005ef690: explicit instantiation of the class the body at 005ef690 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/FaceInstance.h"
+
+template class RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)() const, void (RBX::FaceInstance::*)(RBX::NormalId), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)() const, void (RBX::FaceInstance::*)(RBX::NormalId const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)(), void (RBX::FaceInstance::*)(RBX::NormalId), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)(), void (RBX::FaceInstance::*)(RBX::NormalId const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+#include "v8datamodel/Sky.h"
+
+// INFERRED: the function is the compiler-generated atexit destructor for this
+// static, so I define the static. The destructor body deletes a heap pointer
+// at offset 0x18 and resets the vtable to the base descriptor's. I did not
+// compile this or check the header names.
+namespace RBX {
+const char* const sSkyRt = "SkyboxRt";
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
 }
 
-ErrorUploader::~ErrorUploader()
-{
-}
+extern "C" char g_00846144[];   // INFERRED: unnamed global at 0x00846144 in the original
+extern "C" char g_00846264[];   // INFERRED: unnamed global at 0x00846264 in the original
+extern "C" char g_00846280[];   // INFERRED: unnamed global at 0x00846280 in the original
+extern "C" char g_00846288[];   // INFERRED: unnamed global at 0x00846288 in the original
+extern "C" char g_00846294[];   // INFERRED: unnamed global at 0x00846294 in the original
+extern "C" char g_008462ac[];   // INFERRED: unnamed global at 0x008462ac in the original
+extern "C" char g_008462b8[];   // INFERRED: unnamed global at 0x008462b8 in the original
+extern "C" char g_008462c8[];   // INFERRED: unnamed global at 0x008462c8 in the original
+extern "C" char g_008462d4[];   // INFERRED: unnamed global at 0x008462d4 in the original
+extern "C" char g_008462e4[];   // INFERRED: unnamed global at 0x008462e4 in the original
+extern "C" char g_008462f4[];   // INFERRED: unnamed global at 0x008462f4 in the original
+extern "C" char g_00846304[];   // INFERRED: unnamed global at 0x00846304 in the original
+extern "C" char g_00846314[];   // INFERRED: unnamed global at 0x00846314 in the original
+extern "C" char g_00846324[];   // INFERRED: unnamed global at 0x00846324 in the original
+extern "C" char g_00846334[];   // INFERRED: unnamed global at 0x00846334 in the original
+extern "C" char g_0084633c[];   // INFERRED: unnamed global at 0x0084633c in the original
+extern "C" char g_00846344[];   // INFERRED: unnamed global at 0x00846344 in the original
+extern "C" char g_00846354[];   // INFERRED: unnamed global at 0x00846354 in the original
+extern "C" char g_00849e6c[];   // INFERRED: unnamed global at 0x00849e6c in the original
+// INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
+extern "C" int __stdcall fn_0062bc80(int a1);
+extern "C" unsigned int __cdecl fn_005c38f0();
 
-// 2007: ErrorUploader::run (ROBLOX 0x0041e020)
-RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
+struct Local_0062c660
 {
+    unsigned int data[257];
+    ~Local_0062c660();
+};
+
+struct Local_0062c660_Cleanup
+{
+    Local_0062c660* object;
+    Local_0062c660_Cleanup(Local_0062c660* p, int initialize);
+    ~Local_0062c660_Cleanup();
+};
+
+inline Local_0062c660_Cleanup::Local_0062c660_Cleanup(Local_0062c660* p, int initialize) : object(p)
+{
+    volatile int state = 0;
+    if (initialize)
     {
-        std::string file;
-        {
-            boost::recursive_mutex::scoped_lock lock(state->sync);
-            if (state->files.empty())
-                return RBX::worker_thread::done;
-            file = state->files.front();
-        }
-        try
-        {
-            std::string url = state->url + "?filename=" + file;
-            std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
-            std::string response;
-            RBX::Http(url).post(data, true, response);
-        }
-        catch (std::exception& e)
-        {
-            RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
-        }
-        {
-            boost::recursive_mutex::scoped_lock lock(state->sync);
-            state->files.pop();
-        }
-        return RBX::worker_thread::more;
+        p->data[0x134 / 4] = ((int)&g_00849e6c);
+        p->data[0x400 / 4] = ((int)&g_00846144);
     }
+    fn_0062bc80(0);
+}
+
+inline Local_0062c660_Cleanup::~Local_0062c660_Cleanup()
+{
+    if (object)
+        object->~Local_0062c660();
+}
+
+extern "C" Local_0062c660* __fastcall fn_0062c660(Local_0062c660* self, int unusedEdx, int initialize)
+{
+    Local_0062c660_Cleanup cleanup(self, initialize);
+    self->data[0x1c / 4] = fn_005c38f0();
+    self->data[0] = ((int)&g_00846354);
+    self->data[0x10 / 4] = ((int)&g_00846344);
+    self->data[0x14 / 4] = ((int)&g_0084633c);
+    self->data[0x20 / 4] = ((int)&g_00846334);
+    self->data[0x24 / 4] = ((int)&g_00846324);
+    self->data[0x44 / 4] = ((int)&g_00846314);
+    self->data[0x64 / 4] = ((int)&g_00846304);
+    self->data[0x84 / 4] = ((int)&g_008462f4);
+    self->data[0xa4 / 4] = ((int)&g_008462e4);
+    self->data[0xc4 / 4] = ((int)&g_008462d4);
+    self->data[0x130 / 4] = ((int)&g_008462c8);
+    self->data[0x1a0 / 4] = ((int)&g_008462b8);
+    self->data[0x1c0 / 4] = ((int)&g_008462ac);
+    self->data[0x1cc / 4] = ((int)&g_00846294);
+
+    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[1]) = ((int)&g_00846288);
+    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[2]) = ((int)&g_00846280);
+    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[3]) = ((int)&g_00846264);
+
+    int offset = ((int*)self->data[0x134 / 4])[1];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
+    offset = ((int*)self->data[0x134 / 4])[2];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
+    offset = ((int*)self->data[0x134 / 4])[3];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
+
+    cleanup.object = 0;
+    return self;
 }

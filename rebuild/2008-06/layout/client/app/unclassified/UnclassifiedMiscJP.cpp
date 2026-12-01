@@ -1,10 +1,10 @@
 // =============================================================================
-// ConvexHull2__SceneManagerAggregating2008.cpp
+// AutoRecover_004e9890.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9890.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,116 +16,89 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "RenderLib/SceneManager2008.h"
-#include "RenderLib/Material2008.h"   // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004e8b80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e5e10(void* self, int unusedEdx, int newSize);
+extern "C" void* __cdecl fn_00508530(unsigned int size);
 
-namespace RBX
+// INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>> node, 0x1c bytes
+struct EdgeNode {
+    unsigned int hashCode;
+    unsigned int key;
+    char value[16];
+    EdgeNode* next;
+};
+
+// INFERRED: Array<int> copy source, 16 bytes with vtable (vtable 0x826c14)
+struct EdgeValue {
+    virtual ~EdgeValue() {}
+    int a, b, c;
+};
+
+struct EdgeTable {
+    int unused0;
+    int numElements;
+    EdgeNode** bucket;
+    unsigned int numBuckets;
+};
+
+extern "C" void __fastcall fn_004e9890(EdgeTable* self, int unusedEdx, unsigned int* key, EdgeValue* value)
 {
-	namespace RenderBase
-	{
-		AggregatingSceneManager::AggregatingSceneManager(RenderSceneBase* renderScene)
-			: SceneManager(renderScene)
-		{
-		}
+    unsigned int code = *key;
+    unsigned int b = code % self->numBuckets;
+    EdgeNode* n = self->bucket[b];
 
-		AggregatingSceneManager::~AggregatingSceneManager()
-		{
-		}
+    if (n == 0) {
+        EdgeNode* nn = (EdgeNode*)fn_00508530(0x1c);
+        if (nn) {
+            EdgeValue tmp(*value);
+            n = (EdgeNode*)(size_t)fn_004e8b80(nn, 0, *(int*)&tmp, ((int*)&tmp)[1], ((int*)&tmp)[2], ((int*)&tmp)[3], code, 0, *key);
+            self->bucket[b] = (EdgeNode*)(size_t)n;
+        } else {
+            self->bucket[b] = 0;
+        }
+        ++self->numElements;
+        return;
+    }
 
-		AggregatingSceneManager::BucketKey::BucketKey(const G3D::ReferenceCountedPointer<Chunk>& that)
-			: castsShadows(that->castsShadows()),
-			  cullable(that->cullable()),
-			  polygonOffset(that->polygonOffset),
-			  material(that->getMaterial())
-		{
-		}
+    int count = 1;
+    bool first = true;
+    do {
+        bool same = first && code == n->hashCode;
+        if (code == n->hashCode && n->key == code) {
+            EdgeValue* dst = (EdgeValue*)n->value;
+            if (dst != value) {
+                fn_004d7e30(dst, 0);
+                fn_004e7880(dst, 0, (int)value);
+            }
+            return;
+        }
+        first = same;
+        n = n->next;
+        ++count;
+    } while (n);
 
-		AggregatingSceneManager::Bucket::Bucket()
-		{
-		}
+    if (!first && count > 5 && (unsigned int)self->numBuckets < (unsigned int)(self->numElements * 4 * 5 / 4 * 1)) {
+        fn_004e5e10(self, 0, self->numBuckets * 2 + 1);
+    }
 
-		void AggregatingSceneManager::addModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
-		{
-			addToScene(chunk);
-		}
-
-		void AggregatingSceneManager::invalidateModel(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool isSleeping)
-		{
-			if (isSleeping)
-			{
-				invalidSleepingModels.insert(chunk);
-				do {} while (0); do {} while (0);
-			}
-			else
-			{
-				invalidMovingModels.insert(chunk);
-				do {} while (0); do {} while (0);
-			}
-		}
-
-		void AggregatingSceneManager::removeModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
-		{
-			invalidSleepingModels.erase(chunk);
-			invalidMovingModels.erase(chunk);
-
-			G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
-			if (aggregate.notNull())
-			{
-				deconstructAggregate(aggregate);
-				removeFromScene(chunk);
-			}
-			else
-				removeFromScene(chunk);
-
-			dequeueSleepingChunk(chunk);
-		}
-
-		void AggregatingSceneManager::clear()
-		{
-			invalidSleepingModels.clear();
-			invalidMovingModels.clear();
-
-			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator iter = buckets.begin();
-			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator end = buckets.end();
-
-			while (iter != end)
-			{
-				iter->second->clear();
-				++iter;
-			}
-
-			clearScene();
-		}
-
-		void AggregatingSceneManager::setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping)
-		{
-			if (sleeping)
-			{
-				if (invalidMovingModels.erase(chunk) == 1)
-					invalidSleepingModels.insert(chunk);
-
-				queueSleepingChunk(chunk);
-			}
-			else
-			{
-				if (invalidSleepingModels.erase(chunk) == 1)
-					invalidMovingModels.insert(chunk);
-
-				G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
-				if (aggregate.notNull())
-					deconstructAggregate(aggregate);
-
-				dequeueSleepingChunk(chunk);
-			}
-		}
-	}
+    b = code % self->numBuckets;
+    EdgeNode* nn = (EdgeNode*)fn_00508530(0x1c);
+    EdgeNode* result = 0;
+    if (nn) {
+        EdgeValue tmp(*value);
+        result = (EdgeNode*)(size_t)fn_004e8b80(
+            nn,
+            0,
+            *(int*)&tmp,
+            ((int*)&tmp)[1],
+            ((int*)&tmp)[2],
+            ((int*)&tmp)[3],
+            code,
+            (int)(size_t)self->bucket[b],
+            *key);
+    }
+    self->bucket[b] = result;
+    ++self->numElements;
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > > >;
-template class std::_Tree<std::_Tset_traits<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>,std::less<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,0> >;
-template class std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::RenderBase::AggregatingSceneManager::BucketKey,G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket>,std::less<RBX::RenderBase::AggregatingSceneManager::BucketKey>,std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>,std::less<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,0> >::_Node *>;

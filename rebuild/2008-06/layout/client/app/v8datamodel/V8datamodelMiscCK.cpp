@@ -1,10 +1,10 @@
 // =============================================================================
-// ModelInstance__Thunk_00590020.cpp
+// Stats__PeerRecovery_004b5700.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Stats__PeerRecovery_004b5700.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,64 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../native-classes/AppUnit57C_2008ModelInstance.cpp"
-// INFERRED: 00590020 is a 5-byte jump to RBX::ModelInstance::~ModelInstance: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_00590020 : RBX::ModelInstance { ~Thunk_00590020(); };
-Thunk_00590020::~Thunk_00590020() {}
+#include "Network/Peer2008.h"
+#include "stats/Stats.h"
+#include "util/Profiling.h"
+#include "v8tree/Service.h"
+#include "Network/NetworkSettings.h"
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Peer::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+		{
+			if (oldProvider)
+			{
+				if (Stats::StatsService* stats = oldProvider->find<Stats::StatsService>())
+				{
+					boost::shared_ptr<Instance> network = shared_from_polymorphic_downcast<Instance>(stats->findFirstChildByName("Network"));
+					if (network)
+						network->setParent(NULL);
+				}
+			}
+
+			Listener<RunService, Heartbeat>* listener = this;
+			if (oldProvider)
+			{
+				if (RunService* runService = oldProvider->find<RunService>())
+					runService->Notifier<RunService, Heartbeat>::removeListener(listener);
+			}
+
+			Listener<RunService, Heartbeat>* newListener = this;
+			if (newProvider)
+			{
+				if (RunService* runService = newProvider->find<RunService>())
+					runService->Notifier<RunService, Heartbeat>::addListener(newListener);
+
+				if (Stats::StatsService* stats = newProvider->find<Stats::StatsService>())
+				{
+					boost::shared_ptr<Stats::Item> item = Creatable<Instance>::create<Stats::Item>();
+					item->setName("Network");
+					item->setParent(stats);
+					item->createBoundChildItem(*profilePacketsThread);
+				}
+			}
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Peer::updateNetworkSimulator()
+		{
+			rakPeer->ApplyNetworkSimulator(
+				NetworkSettings::singleton().maxSendBPS,
+				NetworkSettings::singleton().minExtraPing,
+				NetworkSettings::singleton().extraPingVariance
+			);
+		}
+	}
+}

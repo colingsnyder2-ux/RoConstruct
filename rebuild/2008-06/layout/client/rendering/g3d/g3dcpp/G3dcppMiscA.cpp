@@ -1,26 +1,3 @@
-#include <new>
-
-namespace G3D {
-class GImage {
-public:
-    // Defined elsewhere (0x0050e230, ??1GImage@G3D@@UAE@XZ).
-    virtual ~GImage();
-};
-}
-
-// INFERRED: no class header was available, so the compiler-generated deleting
-// destructor cannot be emitted from a class definition. This is written
-// explicitly as a __thiscall-compatible __fastcall helper that follows the
-// disassembly: destroy the object, then delete it if bit 0 of the flag is set.
-extern "C" G3D::GImage* __fastcall fn_0045acc0(G3D::GImage* self, int unusedEdx, unsigned int flags)
-{
-    self->G3D::GImage::~GImage();
-    if (flags & 1) {
-        ::operator delete(self);
-    }
-    return self;
-}
-
 #include "G3D/Matrix3.h"
 
 namespace G3D {
@@ -42,6 +19,107 @@ Matrix3 Matrix3::transpose () const {
     }
 
     return kTranspose;
+}
+
+}
+
+// 2008-06 native GImage flip/convert rows at the 2008 binary's line numbers (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage.cpp bodies.
+#line 1 ".\\G3Dcpp\\GImage.cpp"
+/**
+  @file GImage.cpp
+  @author Morgan McGuire, morgan@graphics3d.com
+  @created 2002-05-27
+  @edited  2006-02-10
+ */
+#include "G3D/platform.h"
+#include "G3D/GImage.h"
+#include "G3D/debug.h"
+#include "G3D/stringutils.h"
+#include "G3D/TextInput.h"
+#include "G3D/TextOutput.h"
+#include "G3D/BinaryInput.h"
+#include "G3D/BinaryOutput.h"
+#include "G3D/Log.h"
+
+#include "../png/png.h"
+#include <sys/stat.h>
+#include <assert.h>
+#include <sys/types.h>
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+namespace G3D {
+
+void GImage::flipRGBAVertical(
+    const uint8*            in,
+    uint8*                  out,
+    int                     width,
+    int                     height) {
+
+    
+    // Allocate a temp row so the operation
+    // is still safe if in == out
+    uint8* temp = (uint8*)System::malloc(width * 4);
+#line 393
+    alwaysAssertM(temp != NULL, "Out of memory");
+
+    int oneRow = width * 4;
+
+    // if height is an odd value, don't swap odd middle row
+    for (int i = 0; i < height / 2; ++i) {
+        int topOff = i * oneRow;
+        int botOff = (height - i - 1) * oneRow;
+        System::memcpy(temp,         in + topOff, oneRow);
+        System::memcpy(out + topOff, in + botOff, oneRow);
+        System::memcpy(out + botOff, temp,        oneRow);
+    }
+
+    System::free(temp);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////
+
+void GImage::convertToRGB() {
+    switch(channels) {
+    case 1:
+        {            
+            // Spread
+            uint8* old = _byte;
+            _byte = NULL;
+            resize(width, height, 3);
+            for (int i = width * height - 1; i >= 0; --i) {
+                const uint8  s = old[i];
+                Color3uint8& d = ((Color3uint8*)_byte)[i]; 
+                d.r = d.g = d.b = s;
+            }
+            System::free(old);
+        }
+        break;
+
+    case 3:
+		return;
+
+    case 4:
+		// Strip alpha
+        {            
+            Color4uint8* old = (Color4uint8*)_byte;
+            _byte = NULL;
+            resize(width, height, 3);
+            for (int i = width * height - 1; i >= 0; --i) {
+                const Color4uint8   s = old[i];
+                Color3uint8&        d = ((Color3uint8*)_byte)[i]; 
+                d.r = s.r;
+                d.g = s.g;
+                d.b = s.b;
+            }
+            System::free(old);
+        }
+        break;
+
+    default:
+#line 3072
+        alwaysAssertM(false, "Bad number of channels in input image");
+    }
 }
 
 }
@@ -76,3 +154,34 @@ template class boost::function2<void,std::basic_string<char,std::char_traits<cha
 template class boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> >;
 template class boost::signal0<void,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(void),std::allocator<void> > >;
 template class boost::signal2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> > >;
+
+// Original 004db4f0 (destructor). suppressSkybox 004d9c90 is defined (exact) in RenderSceneViewRbxGfx2008.cpp.
+#include "RenderLib/ViewNew2008.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Lighting2008.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/BrickMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/TorsoMesh.h"
+
+namespace RBX { namespace ViewNew {
+ViewRbxGfx::~ViewRbxGfx()
+{
+    sceneManager->clear();
+    renderLibScene.reset();
+    materialFactory.reset();
+    textureManager.reset();
+    ServiceProvider::find<Lighting>(dataModel.get()); // 004db574..004db578: call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+    CylinderAlongXMesh::flushCache();
+    SphereMesh::flushCache();
+    PBBMesh::flushCache();
+    BrickMesh::flushCache();
+    WedgeMesh::flushCache();
+    HeadMesh::flushCache();
+    TorsoMesh::flushCache();
+}
+} }

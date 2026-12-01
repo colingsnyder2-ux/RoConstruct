@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ffad0.cpp
+// FunctorInst_0041a1d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffad0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0041a1d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layouts below are minimal stand-ins; member at +0x18 is a heap pointer deleted in ~BoundProp
-namespace RBX
-{
-struct TextureId { int a; };
-namespace Reflection
-{
-struct Descriptor {
-    Descriptor();            // INFERRED: out-of-line ctor so the static needs dynamic init
-    virtual ~Descriptor() {}
-    int base[5];             // INFERRED: fills +4..+0x18
-};
-struct Slot { int x; };
-template<class T, int N>
-struct BoundProp : Descriptor {
-    Slot* slot;              // INFERRED: owned pointer at +0x18
-    BoundProp() { slot = new Slot; }  // INFERRED: forces the dynamic atexit destructor
-    ~BoundProp() { delete slot; }
-};
-}
-struct Sky {
-    static Reflection::BoundProp<TextureId, 1> prop_SkyDn;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyDn;
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;

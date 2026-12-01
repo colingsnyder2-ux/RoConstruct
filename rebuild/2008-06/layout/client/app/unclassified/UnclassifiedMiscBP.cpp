@@ -1,107 +1,145 @@
-#include <new>
+// 0045eef0: explicit instantiation of the class the body at 0045eef0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "stats/Stats.h"
 
-// INFERRED: object layout unknown; allocator lives at self+0xc (ecx+0xc passed to allocate).
-extern "C" int __fastcall fn_00550e10(void* alloc, int unusedEdx, int count);
-extern "C" int __fastcall fn_00545a10(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+template class RBX::Stats::TypedStatsItem<int>;
 
-// INFERRED: target is unnamed; the disassembly shows 5 stack args read from [ebp+8..0x18] (last one a byte).
-extern "C" void* __fastcall fn_005441a0(char* self, int unusedEdx, int a1, int a2, int a3, int a4, unsigned char a5)
-{
-    void* where = (void*)fn_00550e10(self + 0xc, 0, 1);
-    void* mem = ::operator new(0x18, where);
-    void* node = 0;
-    if (mem)
-        node = (void*)fn_00545a10(mem, 0, a1, a2, a3, a4, a5);
-    return node;
-}
+// 005a4050: explicit instantiation of the class the body at 005a4050 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Stats::TypedStatsItem<float>;
 
-// INFERRED: this looks like std::allocator<ConvexClipper<float>::Face>::destroy(Face*),
-// a thiscall member that forwards its one argument to std::_Destroy.
-// The allocator class is unknown, so `self` is typed as void*.
+// 005a4190: explicit instantiation of the class the body at 005a4190 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Stats::TypedStatsItem<int>;
 
-namespace Wml {
-    template <class Real>
-    class ConvexClipper {
-    public:
-        class Face;
-    };
-}
+// 005bc860 ??0?$TypedStatsItem@I@Stats@RBX@@QAE@PBI@Z (registry name, 194 B): TypedStatsItem<unsigned int>(const unsigned*),
+// the stats item SoundService creates through Creatable<Instance>::create<TypedStatsItem<unsigned>, const unsigned*>
+// (AppUnit5B4SoundReflection.cpp). Same pattern and flags as TwinInst_004b5100.cpp (TypedStatsItem<bool>): the Boost
+// 1.35 pod-vtable profile inlines assign_to down to has_empty_target. update() 005bc930 (34 B) is the instance's
+// virtual update.
+template class RBX::Stats::TypedStatsItem<unsigned int>;
 
-namespace std {
-    // Implemented elsewhere (0x005460c0).
-    template <class T>
-    void _Destroy(T* p);
-}
+// INFERRED: raw offset writes; class layout for this Stats::Item subclass is unknown.
+extern "C" void __fastcall fn_0045ebe0(void* self, int unusedEdx);
+extern "C" bool fn_0060a2f0(void* args);
 
-typedef Wml::ConvexClipper<float>::Face ClipperFace;
-
-extern "C" void __fastcall fn_005442d0(void* self, int unusedEdx, ClipperFace* p)
-{
-    std::_Destroy(p);
-}
-
-extern "C" int __fastcall fn_005425f0(void* self, int unusedEdx, int a1);
-
-// INFERRED: object layout unknown; first dword is zeroed
-struct Obj {
-    int first;
+struct LocalArgs {
+    unsigned int a;
+    unsigned int b;
 };
 
-extern "C" Obj* __fastcall fn_00544320(Obj* self, int unusedEdx, int* arg)
-{
-    self->first = 0;
-    fn_005425f0(self, 0, *arg);
+static inline void setPtr(void* self, int off, unsigned int v) {
+    *(unsigned int*)((char*)self + off) = v;
+}
+
+extern "C" void* __fastcall fn_0045ecc0(void* self, int unusedEdx, unsigned int arg) {
+    fn_0045ebe0(self, 0);
+    LocalArgs local;
+    local.a = 0x5ec170;
+    setPtr(self, 0x00, 0x81a08c);
+    setPtr(self, 0x10, 0x81a07c);
+    setPtr(self, 0x14, 0x81a074);
+    setPtr(self, 0x20, 0x81a06c);
+    setPtr(self, 0x24, 0x81a05c);
+    setPtr(self, 0x44, 0x81a04c);
+    setPtr(self, 0x64, 0x81a03c);
+    setPtr(self, 0x84, 0x81a02c);
+    setPtr(self, 0xa4, 0x81a01c);
+    setPtr(self, 0xc4, 0x81a00c);
+    local.b = arg;
+    setPtr(self, 0x158, 0);
+    if (!fn_0060a2f0(&local)) {
+        unsigned int* dst = (unsigned int*)((char*)self + 0x160);
+        if (dst) {
+            dst[0] = local.a;
+            dst[1] = local.b;
+        }
+        setPtr(self, 0x158, 0x819cdc);
+        return self;
+    }
+    setPtr(self, 0x158, 0);
     return self;
 }
 
-// INFERRED: constructor-like wrapper; ecx passed through to fn_00545770, which takes 2 stack args per inferred convention but the disassembly pushes none, so declared with no extra args here.
-extern "C" int __fastcall fn_00545770(void* self, int unusedEdx);
+#include <stdlib.h>
 
-extern "C" void* __fastcall fn_005443a0(void* self, int unusedEdx)
+// INFERRED: func_0045eef0 is the RBX::Script ctor (object size 0x178), one stack arg.
+extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, void* arg);
+// INFERRED: func_0045c300 is boost::shared_ptr<Script>::shared_ptr<Script, Creatable<Instance>::Deleter>(p, d); the Deleter is an empty 4-byte value.
+extern "C" void* __fastcall fn_0045c300(void* self, int unusedEdx, void* p, int deleter);
+
+extern "C" void* fn_0045f0a0(void* out, void* arg)
 {
-    fn_00545770(self, 0);
-    return self;
+    int deleter = 0;
+    void* p = malloc(0x178);
+    void* obj = 0;
+    if (p)
+        obj = fn_0045eef0(p, 0, arg);
+    fn_0045c300(out, 0, obj, deleter);
+    return out;
 }
 
-// INFERRED: this looks like a checked std::map/set (_Tree) iterator operator++.
-// fn_00542e00 is _Isnil, fn_00541da0 is _Right, fn_0054c640 is _Parent, and
-// fn_005450f0 is _Min. The iterator keeps the node pointer at offset 4.
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+// INFERRED: std::map<SoundType, shared_ptr<SoundChannel>>::insert (unique-key _Tree::insert, MSVC 2008 layout)
 
-// INFERRED: the disassembly pushes no stack arg for this call, so the declared arg is dropped.
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" char* fn_00542e00(int node);
-extern "C" int* fn_00541da0(int node);
-extern "C" int fn_005450f0(int node);
-// INFERRED: the call site pushes one arg and the caller pops it, so this is cdecl rather than thiscall.
-extern "C" int* fn_0054c640(int node);
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    unsigned key;
+    char pad[9];
+    char color;
+    char isNil;
+};
 
 struct TreeIter {
-    int container;  // INFERRED: unused here
-    int ptr;
+    int proxy;
+    TreeNode* node;
 };
 
-extern "C" void __fastcall fn_005443c0(TreeIter* self, int unusedEdx)
+struct InsertResult {
+    int proxy;
+    TreeNode* node;
+    bool inserted;
+};
+
+struct SoundTree {
+    int proxy;
+    int pad[5];
+    TreeNode* head;
+};
+
+extern "C" TreeIter* __fastcall fn_004ae370(SoundTree* self, int unusedEdx, TreeIter* where, bool addLeft, TreeNode* y, const unsigned* val);
+extern "C" void fn_004abf40(TreeIter* it);
+
+extern "C" InsertResult* __fastcall fn_004af270(SoundTree* self, int unusedEdx, InsertResult* out, const unsigned* val)
 {
-    if (!(unsigned char)fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
-
-    if (*fn_00542e00(self->ptr) != 0) {
-        // incrementing end(): invalid
-        _invalid_parameter_noinfo();
-        return;
+    TreeNode* y = self->head;
+    TreeNode* x = y->parent;
+    bool addLeft = true;
+    while (!x->isNil) {
+        y = x;
+        addLeft = *val < x->key;
+        x = addLeft ? x->left : x->right;
     }
-
-    int right = *fn_00541da0(self->ptr);
-    if (*fn_00542e00(right) == 0) {
-        self->ptr = fn_005450f0(*fn_00541da0(self->ptr));
-        return;
+    TreeIter where;
+    where.proxy = self->proxy;
+    where.node = y;
+    if (addLeft) {
+        if (y == self->head->left) {
+            TreeIter* r = fn_004ae370(self, 0, &where, true, y, val);
+            out->node = r->node;
+            out->inserted = true;
+            out->proxy = r->proxy;
+            return out;
+        }
+        fn_004abf40(&where);
     }
-
-    int pnode = *fn_0054c640(self->ptr);
-    while (*fn_00542e00(pnode) == 0 && self->ptr == *fn_00541da0(pnode)) {
-        self->ptr = pnode;
-        pnode = *fn_0054c640(self->ptr);
+    if (where.node->key < *val) {
+        TreeIter* r = fn_004ae370(self, 0, &where, addLeft, y, val);
+        out->node = r->node;
+        out->inserted = true;
+        out->proxy = r->proxy;
+        return out;
     }
-    self->ptr = pnode;
+    out->node = where.node;
+    out->inserted = false;
+    out->proxy = where.proxy;
+    return out;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00509cc0.cpp
+// AutoRecover_00509f30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00509cc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00509f30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,44 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
 #include <stdio.h>
 #include <time.h>
+#include <string>
 
-// INFERRED: class layout from the constructor: vptr, FILE* at +4,
-// std::string at +8, int at +0x24.
-struct LogFile
-{
-    FILE*       file;
-    std::string name;
-    int         level;
-
-    LogFile(const std::string& fileName, int lvl)
-        : file(0), name(), level(0)
-    {
-        level = lvl;
-        name = fileName;
-        file = fopen(name.c_str(), "w"); // INFERRED: mode string
-        if (file)
-        {
-            setvbuf(file, 0, _IONBF, 0);
-            fprintf(file, "Roblox Log\n"); // INFERRED: header text
-            __time64_t t;
-            _time64(&t);
-            fprintf(file, "%s", _ctime64(&t)); // INFERRED: format
-            fflush(file);
-        }
-    }
-    virtual ~LogFile() {}
+// INFERRED: object layout; only the FILE* at +4 is used by this function.
+struct LogFile {
+    int unknown0;
+    FILE* file;
 };
 
-// INFERRED: global singleton pointer at 0x9735d4
-static LogFile* g_logFile;
+extern "C" int __fastcall fn_00509f30(void* self, int unusedEdx);
 
-extern "C" LogFile* __fastcall fn_00509cc0(LogFile* self, int unusedEdx, const std::string& fileName, int level)
+extern "C" int __fastcall fn_00509f30(void* self, int unusedEdx)
 {
-    new (self) LogFile(fileName, level);
-    if (!g_logFile)
-        g_logFile = self;
-    return self;
+    LogFile* me = (LogFile*)self;
+    __time64_t t;
+    if (_time64(&t) == (__time64_t)-1) {
+        std::string msg("[Error getting time]");
+        if (me->file != 0) {
+            // INFERRED: the disassembly calls the function's own address here.
+            fn_00509f30(me, 0);
+            // INFERRED: the format string at 0x827ab4 is assumed to be "%s".
+            fprintf(me->file, "%s", msg.c_str());
+        }
+    }
+    // INFERRED: return value is not used by the code; eax is left as is.
+    return 0;
 }

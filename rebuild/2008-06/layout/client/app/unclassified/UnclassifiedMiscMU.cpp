@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005aade0.cpp
+// FunctorInst_00578a20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005aade0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00578a20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+#include <string>
+#include <vector>
 #include <boost/shared_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "reflection/Metadata.h"
-#include "reflection/signal.h"
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>::getValue<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>::getPtr<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+typedef boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

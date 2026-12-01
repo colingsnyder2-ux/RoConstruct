@@ -1,157 +1,122 @@
-extern "C" char g_0080b716[];   // INFERRED: unnamed global at 0x0080b716 in the original
-// INFERRED: header path for RBX::Name; the global at 0x9739d0 is a pointer to the null Name.
+// INFERRED: sub_00415150 (placeholder name for 00415150 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "boost/shared_ptr.hpp"
 #include "util/Name.h"
 
-const RBX::Name* g_009739d0;
+namespace RBX {
 
-void initNullName()
+boost::shared_ptr<Object> __stdcall sub_00415150()
 {
-    // INFERRED: string literal at ((int)&g_0080b716) is the null name text (likely "")
-    g_009739d0 = &RBX::Name::declare((const char*)((int)&g_0080b716), 0);
+	return Creatable<Instance>::create<ChangeHistoryService>();
 }
 
-// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).
-// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.
-// Statement order follows the byte-exact mined analogs; all object access uses the native classes.
-#include "Network/PhysicsSenders2008.h"
-#include "Network/Replicator2008.h"
-#include "Network/NetworkSettings.h"
-#include "Network/Player.h"
-#include "AppUnit49C_2008/Streaming2008.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/PhysicsService.h"
-#include "v8tree/Service.h"
-#include "reflection/signal.h"
-#include <RakPeerInterface.h>
-#include <GetTime.h>
-#include <boost/bind.hpp>
-#include <algorithm>
-
-namespace
-{
-	// Mutable .data float 0093cc40 in the client.
-	float physicsResetValue = 2.0f;
-
-	// 004c9cf0: the modifier bound by sendPackets at 004cd02d.
-	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
-	{
-		item.lastFrame = item.part->getCoordinateFrame();
-		item.accumulated = physicsResetValue;
-		item.lastSendStep = 0;
-	}
 }
 
-namespace RBX
+// INFERRED: sub_0044d560 (placeholder name for 0044d560 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0044d560()
 {
-	namespace Network
-	{
-		int PhysicsSender::sendPackets(int maxPackets)
-		{
-			PartItems::nth_index<1>::type& index = items.get<1>();
-			PartItems::nth_index<1>::type::iterator& cursor = nextItem;
-			unsigned int maxBytes = this->replicator->peer->GetMTUSize(this->replicator->remotePlayerId);
-			maxBytes += NetworkSettings::singleton().physicsMtuAdjust;
-			RakNet::BitStream packet(maxBytes);
-			int packets = 0;
-			bool open = false;
+	return Creatable<Instance>::create<Team>();
+}
 
-			while (cursor != index.end())
-			{
-				if (!open)
-				{
-					if (packets >= maxPackets)
-						break;
-					packet.Reset();
-					++packets;
-					open = true;
-					packet << (unsigned char)24;
-					packet << (int)RakNet::GetTime();
-					packet << (unsigned char)80;
-				}
+}
 
-				PartItem snapshot(*cursor);
-				if (!writePhysicsSnapshot(packet, snapshot))
-				{
-					++cursor;
-					continue;
-				}
+// INFERRED: sub_0048eda0 (placeholder name for 0048eda0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/BodyMovers.h"
 
-				if (snapshot.part->getPrimitive()->getAssembly())
-				{
-					snapshot.accumulated = physicsResetValue;
-					snapshot.lastFrame = snapshot.part->getCoordinateFrame();
-					index.modify(cursor, boost::bind(&resetPhysicsItem, _1));
-					++cursor;
-				}
-				else
-				{
-					cursor = index.erase(cursor);
-				}
+namespace RBX {
 
-				if ((unsigned int)packet.GetNumberOfBytesUsed() > maxBytes)
-				{
-					this->replicator->serializeId(packet, 0);
-					this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
-						this->replicator->remotePlayerId, false);
-					open = false;
-				}
-			}
+boost::shared_ptr<Object> __stdcall sub_0048eda0()
+{
+	return Creatable<Instance>::create<BodyVelocity>();
+}
 
-			if (open)
-			{
-				this->replicator->serializeId(packet, 0);
-				this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
-					this->replicator->remotePlayerId, false);
-			}
-			return packets;
-		}
+}
 
-		void PhysicsSender::step()
-		{
-			if (!physicsService)
-			{
-				physicsService = shared_from(ServiceProvider::create<PhysicsService>(replicator));
-				std::for_each(physicsService->parts.begin(), physicsService->parts.end(),
-					boost::bind(&PhysicsSender::addPhysicsInstance, this,
-						boost::bind(&shared_from<Instance>, _1)));
-				partAddedConnection = PhysicsService::eventAdded.connect(physicsService.get(),
-					boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
-			}
+// INFERRED: sub_0049a260 (placeholder name for 0049a260 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/Feature.h"
 
-			++stepCount;
-			ModelInstance* character = 0;
-			G3D::CoordinateFrame playerFrame;
-			Player* player = this->replicator->findTargetPlayer();
-			if (player)
-			{
-				character = player->getCharacter();
-				if (character)
-				{
-					PartInstance* primary = character->getPrimaryPart();
-					if (primary)
-						playerFrame = primary->getCoordinateFrame();
-				}
-			}
+namespace RBX {
 
-			int budget = NetworkSettings::singleton().physicsReplicationUpdateRate / 30;
-			if (!budget)
-				budget = 1;
-			PartItems::nth_index<2>::type& index = items.get<2>();
-			while (budget > 0)
-			{
-				PartItems::nth_index<2>::type::iterator next = index.begin();
-				if (next == index.end())
-					break;
-				PartItem snapshot(*next);
-				if (snapshot.lastSendStep > 0)
-					--budget;
-				if (snapshot.update(playerFrame, character, stepCount))
-					index.replace(next, snapshot);
-				else
-					break;
-			}
-			nextItem = items.get<1>().begin();
-		}
-	}
+boost::shared_ptr<Object> __stdcall sub_0049a260()
+{
+	return Creatable<Instance>::create<Hole>();
+}
+
+}
+
+// INFERRED: sub_0049a4d0 (placeholder name for 0049a4d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "script/Script.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0049a4d0()
+{
+	return Creatable<Instance>::create<Script>();
+}
+
+}
+
+// INFERRED: sub_004b2df0 (placeholder name for 004b2df0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_004b2df0()
+{
+	return Creatable<Instance>::create<Glue>();
+}
+
+}
+
+// INFERRED: sub_004b3060 (placeholder name for 004b3060 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "V8DataModel/JointInstance.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_004b3060()
+{
+	return Creatable<Instance>::create<Glue>();
+}
+
+}
+
+// INFERRED: sub_005c0be0 (placeholder name for 005c0be0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/DebrisService.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c0be0()
+{
+	return Creatable<Instance>::create<DebrisService>();
+}
+
+}
+
+// INFERRED: sub_005c0e50 (placeholder name for 005c0e50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Explosion.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c0e50()
+{
+	return Creatable<Instance>::create<Explosion>();
+}
+
+}
+
+// INFERRED: sub_005c1330 (placeholder name for 005c1330 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c1330()
+{
+	return Creatable<Instance>::create<DebrisService>();
+}
+
 }

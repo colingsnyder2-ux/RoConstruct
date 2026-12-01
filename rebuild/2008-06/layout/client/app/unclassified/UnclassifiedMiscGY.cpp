@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0061f350.cpp
+// AutoRecover_007f8ff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0061f350.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f8ff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-// INFERRED: the header excerpt declares no ~WaitScriptSlot(), so the vendor
-// destructor is the implicit one. It cannot be defined out of line (C2600).
-// The implicit destructor destroys waitThread (ThreadRef at +8), then the
-// Slot base releases its shared count at +4 via the inlined atomic decrements.
-// INFERRED: to make the compiler emit that implicit destructor as the real
-// symbol ??1WaitScriptSlot@@QAE@XZ, I odr-use it from a helper while
-// auto-inlining is disabled. This forces an out-of-line copy.
-// The helper uses a C++ name (not fn_0061f350), so it does not clash with the
-// target's thiscall signature.
-#pragma auto_inline(off)
-void keep_WaitScriptSlot_dtor(WaitScriptSlot* p)
+// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
+extern std::string g_0097da68;
+
+// INFERRED: atexit destructor stub for g_0097da68 at 0x801470
+extern "C" void __cdecl fn_00801470(void);
+
+extern "C" void __cdecl fn_007f8ff0(void)
 {
-    p->WaitScriptSlot::~WaitScriptSlot();
+    new (&g_0097da68) std::string("q0adorn");
+    atexit(fn_00801470);
 }
-#pragma auto_inline(on)

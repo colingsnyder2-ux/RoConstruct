@@ -716,30 +716,6 @@ boost::shared_ptr<DescribedBase>& Value::convert<boost::shared_ptr<DescribedBase
 }
 }
 
-// 00597bd0 ?setStringValue@?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX@@UBE_NPAVDescribedBase@23@AB...
-// (registry identity-closure; flags/includes copied from Inferred_00597f30.cpp, the TextureId setVariant sibling).
-// Body: default TextureId (basic_string ctor + Name::getNullName 00554270), StringConverter<TextureId>::convertToValue
-// (00597480, COMDAT-folded with the SoundId converter), getset (+0x18) vtable slot 3 setValue, `ret 8`.
-
-namespace RBX {
-namespace Reflection {
-
-// 00597bd0
-template<>
-bool TypedPropertyDescriptor<TextureId>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-	TextureId value;
-	if (StringConverter<TextureId>::convertToValue(text, value))
-	{
-		setValue(instance, value);
-		return true;
-	}
-	return false;
-}
-
-}
-}
-
 // INFERRED: sub_005be8a0 (placeholder name for 005be8a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
 
 namespace RBX {

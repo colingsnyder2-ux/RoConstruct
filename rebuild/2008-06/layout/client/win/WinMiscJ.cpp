@@ -1,10 +1,10 @@
 // =============================================================================
-// DHTMLWindow__PXEnumTemplates2008.cpp
+// DxUserInput__Inferred_0046a100.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__PXEnumTemplates2008.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DxUserInput__Inferred_0046a100.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Common/XTPPropExchange.h"
-#include "Calendar/XTPCalendarDefines.h"
-#include "TaskPanel/XTPTaskPanelDefines.h"
+// INFERRED: sub_0046a100 (placeholder name for 0046a100 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "util/Name.h"
+#include <G3D/Vector2.h>
 
-template BOOL AFX_CDECL PX_Enum<XTPCalendarPatternEnd>(CXTPPropExchange*, LPCTSTR, XTPCalendarPatternEnd&, XTPCalendarPatternEnd);
-template BOOL AFX_CDECL PX_Enum<XTPTaskPanelItemLayout>(CXTPPropExchange*, LPCTSTR, XTPTaskPanelItemLayout&, XTPTaskPanelItemLayout);
-template BOOL AFX_CDECL PX_Enum<XTPTaskPanelItemType>(CXTPPropExchange*, LPCTSTR, XTPTaskPanelItemType&, XTPTaskPanelItemType);
+// INFERRED: signature spelled as DxUserInput.h declares it (callers 00467f10..: input, output, last, size); the four cdecl stack
+void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f); // 0046a010 (Inferred_0046a010.cpp)
+
+void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+{
+    sub_0046a010(a, b, c, d, 6, 0.0f);
+}

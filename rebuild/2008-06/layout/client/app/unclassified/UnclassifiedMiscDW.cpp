@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00551a30.cpp
+// AutoRecover_0061abe0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551a30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0061abe0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <exception>
-#include <string>
+#include "reflection/property.h"
 
-// INFERRED: opaque forward declarations; the function only forwards the two arguments.
-namespace G3D { class TextureManager; }
+extern "C" int __fastcall fn_004ad060(void*, int);
+extern "C" float __fastcall fn_004ad0c0(void*, int);
+extern "C" double __fastcall fn_004adc90(void*, int);
+extern "C" void fn_00612220(void*, int);
+extern "C" void fn_006123f0(void*, int);
+extern "C" void fn_00612200(void*, double);
 
-extern "C" void* fn_006a0920(unsigned int size); // operator new
-extern "C" void* __fastcall fn_007ae4b0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // RenderNew::MegaTextureProxy::MegaTextureProxy
-extern "C" void* __fastcall fn_007b8fb0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // Render::MegaTextureProxy::MegaTextureProxy
-
-// INFERRED: global render factory type selector at 0x942ec4 (0 = RenderNew, 1 = Render)
-extern int g_renderFactoryType;
-
-extern "C" void* fn_00551a30(G3D::TextureManager& mgr, const std::string& name)
+// INFERRED: Partial recovery; not byte-exact. The original uses ESI for
+// the Lua state, and the remaining branches are unresolved.
+extern "C" void fn_0061abe0(RBX::Reflection::ConstProperty p, void* state)
 {
-    if (g_renderFactoryType == 0) {
-        void* mem = fn_006a0920(0x64);
-        return mem ? fn_007ae4b0(mem, 0, mgr, name) : 0;
+    using RBX::Reflection::Type;
+
+    if (&p.getDescriptor().type == &Type::singleton<int>())
+    {
+        fn_00612220(state, fn_004ad060(&p, 0));
+        return;
     }
-    if (g_renderFactoryType == 1) {
-        void* mem = fn_006a0920(0x58);
-        return mem ? fn_007b8fb0(mem, 0, mgr, name) : 0;
+    if (&p.getDescriptor().type == &Type::singleton<bool>())
+    {
+        fn_006123f0(state, p.getValue<bool>());
+        return;
     }
-    const char* msg = "Invalid factory type";
-    throw std::exception(msg);
+    if (&p.getDescriptor().type == &Type::singleton<float>())
+    {
+        fn_00612200(state, fn_004ad0c0(&p, 0));
+        return;
+    }
+    if (&p.getDescriptor().type == &Type::singleton<double>())
+    {
+        fn_00612200(state, fn_004adc90(&p, 0));
+        return;
+    }
 }

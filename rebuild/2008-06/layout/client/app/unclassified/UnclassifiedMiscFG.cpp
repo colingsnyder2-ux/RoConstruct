@@ -1,10 +1,10 @@
 // =============================================================================
-// HttpRecovery_007bca0b.cpp
+// AutoRecover_005404d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/HttpRecovery_007bca0b.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005404d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body.
-#include <mbctype.h>
-struct Fn007bca0bModuleState {
-    char pad0[0x14];
-    unsigned char mbEnabled;
-    char pad1[0x44 - 0x15];
-    int codePage;
-};
-Fn007bca0bModuleState* __stdcall Fn007bca0bGetModuleState();   // 006a0926 AfxGetModuleState (static thunk, direct call)
-int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage)
+// INFERRED: object holds a std::set<int> at offset 8; the target is its (non-inlined) destructor wrapper.
+extern "C" void __fastcall fn_00540dc0(void* tree, int unusedEdx);
+extern "C" void __fastcall fn_005404d0(char* self, int unusedEdx)
 {
-    Fn007bca0bModuleState* state = Fn007bca0bGetModuleState();
-    state->mbEnabled = enabled;
-    state->codePage = codePage;
-    if (!enabled)
-        _setmbcp(_MB_CP_ANSI);
-    return 1;
+    fn_00540dc0(self + 8, 0);
 }

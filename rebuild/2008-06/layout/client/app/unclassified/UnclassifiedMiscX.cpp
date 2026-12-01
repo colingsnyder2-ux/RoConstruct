@@ -1,422 +1,194 @@
-// INFERRED: std::vector<Ogre::Vector3>::_Ufill(_Ptr, _Count, _Val); arg order from the push sequence.
-struct Vector3 { float x, y, z; };
-
-extern "C" void fn_004dca70(Vector3* first, unsigned count, const Vector3* val,
-                            void* alloc, const Vector3* valTypePtr, char scalarTag);
-
-extern "C" Vector3* __fastcall fn_004dcd90(char* self, int unusedEdx, Vector3* first,
-                                           unsigned count, const Vector3* val)
-{
-    fn_004dca70(first, count, val, self + 8, val, 0);
-    return first + count;
-}
-
-namespace Ogre {
-struct Vector3 {
-    float x, y, z;
-};
-}
-
-// INFERRED: empty tag struct passed by value (std::_Scalar_ptr_iterator_tag style)
-struct UninitCopyTag {};
-
-// INFERRED: std::_Uninit_copy<const Vector3*, Vector3*, allocator<Vector3>> argument layout from the push sequence
-extern "C" Ogre::Vector3* __cdecl fn_004dc670(const Ogre::Vector3* first,
-                                              const Ogre::Vector3* last,
-                                              Ogre::Vector3* dest,
-                                              void* alloc,
-                                              Ogre::Vector3* dest2,
-                                              UninitCopyTag tag);
-
-// INFERRED: object is a vector-like container with its allocator at offset 8
-extern "C" Ogre::Vector3* __fastcall fn_004dd7a0(void* self, int unusedEdx,
-                                                 const Ogre::Vector3* first,
-                                                 const Ogre::Vector3* last,
-                                                 Ogre::Vector3* dest)
-{
-    UninitCopyTag tag;
-    return fn_004dc670(first, last, dest, (char*)self + 8, dest, tag);
-}
-
+// 0042b950: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+#include <string>
 #include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
 
-// std::vector<Ogre::Vector3>::reserve(size_t) instance (MSVC 2008 layout: proxy at +4, first at +0xc)
-extern "C" void __fastcall fn_004dd7d0(std::vector<Ogre::Vector3>* self, int unusedEdx, unsigned int n)
+#include <new>
+
+extern "C" int __fastcall fn_0041a820(void* self, int unusedEdx, int a1);
+
+// INFERRED: holder<boost::function<void(shared_ptr<Instance>)>> is 0x28 bytes:
+// vtable at +0, 'held' (the boost::function) at +8. Its copy constructor is fn_0041a820,
+// a real __thiscall constructor that returns 'this'. It is declared but not defined here,
+// so the compiler emits a thiscall (no edx setup) and uses the returned this in eax.
+struct HolderFn {
+    char data[0x28];
+    HolderFn(const void* value);
+};
+
+// Alias the member-constructor symbol to the fixed-convention fn_ name.
+#pragma comment(linker, "/alternatename:??0HolderFn@@QAE@PBX@Z=@fn_0041a820@12")
+
+// INFERRED: the allocator call at 0x6a0920 is operator new(size_t).
+// virtual placeholder* clone() const { return new holder(held); }
+extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 {
-    self->reserve(n);
+    return new HolderFn((const char*)self + 8);
 }
 
-// INFERRED: the CRT header did not declare this, so declare the imported function directly.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+// 0041c3e0: explicit instantiation of the class the body at 0041c3e0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "reflection/reflection.h"
+#include "reflection/Metadata.h"
 
-// INFERRED: layout of a std::map node (MSVC 2008 _Tree_nod) and of the tree itself.
-struct TreeNode {
-    TreeNode* left;    // +0
-    TreeNode* parent;  // +4
-    TreeNode* right;   // +8
-    char key[0x28];    // +0xC  (value_type, key is first member)
-    char color;        // +0x34
-    char isnil;        // +0x35
+template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;
+
+// INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
+extern "C" void* fn_006a0920(unsigned size); // operator new, cdecl (only 1 arg is actually used)
+
+struct CountedBase {
+    int use;
+    int weak;
+    void* ptr;
+    virtual ~CountedBase() {}
+    virtual void dispose() {}
+    virtual void destroy() {}
 };
 
-// INFERRED: checked iterator = { proxy, node }
-struct TreeIter {
-    void* proxy;
-    TreeNode* node;
+struct SharedPtrHolder {
+    CountedBase* pn;
 };
 
-struct TreePair {
-    TreeIter first;
-    int second;
-};
-
-struct TreeObj {
-    void* proxy;       // +0
-    int pad4;          // +4
-    int comp;          // +8 (comparator, address used as 'this')
-    char pad[0x0C];
-    TreeNode* head;    // +0x18
-    unsigned size;     // +0x1C
-};
-
-extern "C" int __fastcall fn_004dcdd0(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" int __fastcall fn_004dc430(void* self, int unusedEdx, int a1, int a2);
-extern "C" TreePair* __fastcall fn_004dd610(void* self, int unusedEdx, TreePair* out, const void* val);
-extern "C" void __fastcall fn_0066ff20(TreeIter* self, int unusedEdx);               // _Dec
-extern "C" void __fastcall fn_00409f60(TreeIter* self, int unusedEdx);               // _Inc
-extern "C" char __fastcall fn_005ecca0(TreeIter* self, int unusedEdx, TreeIter* o);  // operator==
-
-static inline bool Less(TreeObj* t, const void* a, const void* b)
+extern "C" SharedPtrHolder* __fastcall fn_0041ae30(SharedPtrHolder* self, int unusedEdx, void* p)
 {
-    return fn_004dc430((char*)t + 8, 0, (int)a, (int)b) & 0xFF ? true : false;
-}
-
-extern "C" TreeIter* __fastcall fn_004dd9a0(TreeObj* self, int unusedEdx, TreeIter* ret,
-                                            void* wproxy, TreeNode* wnode, const void* val)
-{
-    if (self->size == 0) {
-        fn_004dcdd0(self, 0, (int)ret, 1, (int)self->head, (int)val);
-        return ret;
+    self->pn = 0;
+    CountedBase* c = (CountedBase*)fn_006a0920(0x10);
+    if (c) {
+        c->use = 1;
+        c->weak = 1;
+        c->ptr = p;
     }
-
-    TreeNode* begin = self->head->left;
-    if (wproxy == 0 || wproxy != self->proxy)
-        _invalid_parameter_noinfo();
-
-    if (wnode == begin) {
-        // try before begin
-        if (Less(self, val, &wnode->key)) {
-            fn_004dcdd0(self, 0, (int)ret, 1, (int)wnode, (int)val);
-            return ret;
-        }
-    } else {
-        TreeNode* head = self->head;
-        if (wproxy == 0 || wproxy != self->proxy)
-            _invalid_parameter_noinfo();
-
-        if (wnode == head) {
-            // append at end
-            TreeNode* rmost = self->head->right;
-            if (Less(self, &rmost->key, val)) {
-                fn_004dcdd0(self, 0, (int)ret, 0, (int)rmost, (int)val);
-                return ret;
-            }
-        } else {
-            if (Less(self, val, &wnode->key)) {
-                TreeIter before;
-                before.proxy = wproxy;
-                before.node = wnode;
-                fn_0066ff20(&before, 0);
-                if (Less(self, &before.node->key, val)) {
-                    if (before.node->right->isnil) {
-                        fn_004dcdd0(self, 0, (int)ret, 0, (int)before.node, (int)val);
-                        return ret;
-                    } else {
-                        fn_004dcdd0(self, 0, (int)ret, 1, (int)wnode, (int)val);
-                        return ret;
-                    }
-                }
-            }
-            // try after
-            if (Less(self, &wnode->key, val)) {
-                TreeIter after;
-                TreeIter endIt;
-                after.proxy = wproxy;
-                after.node = wnode;
-                endIt.node = self->head;
-                endIt.proxy = self->proxy;
-                fn_00409f60(&after, 0);
-                if ((fn_005ecca0(&after, 0, &endIt) & 0xFF) ||
-                    Less(self, val, &after.node->key)) {
-                    if (wnode->right->isnil) {
-                        fn_004dcdd0(self, 0, (int)ret, 0, (int)wnode, (int)val);
-                        return ret;
-                    } else {
-                        fn_004dcdd0(self, 0, (int)ret, 1, (int)after.node, (int)val);
-                        return ret;
-                    }
-                }
-            }
-        }
-    }
-
-    // fall back to plain insert(val).first
-    TreePair tmp;
-    TreePair* p = fn_004dd610(self, 0, &tmp, val);
-    ret->proxy = p->first.proxy;
-    ret->node = p->first.node;
-    return ret;
-}
-
-// INFERRED: std::vector<Ogre::Vector3>::insert(iterator, const Vector3&) with checked iterators.
-// Layout inferred from disassembly: [0]=proxy/container, [0xc]=_Myfirst, [0x10]=_Mylast.
-struct Vec3 { float x, y, z; };
-
-struct CheckedIter {
-    void* container;
-    Vec3* ptr;
-};
-
-struct Vec3Vector {
-    void* proxy;
-    int pad[2];
-    Vec3* first;
-    Vec3* last;
-};
-
-extern "C" void __fastcall fn_004ddbc0(Vec3Vector* self, int unusedEdx, void* a1, Vec3* a2, int count, const Vec3* val);
-
-extern "C" CheckedIter* __fastcall fn_004de100(Vec3Vector* self, int unusedEdx,
-                                               CheckedIter* ret, void* where0,
-                                               Vec3* where1, const Vec3* val)
-{
-    int off;
-    if (((self->last - self->first)) == 0)
-        off = 0;
-    else
-        off = (int)(where1 - self->first);
-    fn_004ddbc0(self, 0, where0, where1, 1, val);
-    Vec3* p = self->first + off;
-    ret->container = self->proxy;
-    ret->ptr = p;
-    return ret;
-}
-
-struct Local_00407ef0_Manager {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void release() = 0;
-};
-
-struct Local_00407ef0_Interface {
-    virtual void __stdcall slot0() = 0;
-    virtual void __stdcall slot1() = 0;
-    virtual unsigned long __stdcall release() = 0;
-};
-
-void __cdecl operator delete(void*);
-
-// INFERRED: layout from the disassembly; vtable addresses stored as raw dwords
-struct Local_00407ef0 {
-    unsigned long table0;
-    unsigned long table4;
-    unsigned long field8;
-    unsigned long table12;
-    Local_00407ef0_Interface* field16;
-    unsigned long table20;
-    unsigned long field24;
-};
-
-// INFERRED: global at 0x0096C268 is a pointer to a manager object
-extern Local_00407ef0_Manager* g_0096C268;
-
-extern "C" Local_00407ef0* __fastcall fn_00407ef0(Local_00407ef0* self, int unusedEdx, unsigned int flags)
-{
-    self->table0 = 0x0080B58C;
-    self->table4 = 0x0080B574;
-    self->table12 = 0x0080B558;
-    self->table20 = 0x0080B50C;
-    self->field24 = 0xC0000001;
-
-    g_0096C268->release();
-
-    if (self->field16)
-        self->field16->release();
-
-    if (flags & 1)
-        operator delete(self);
-
+    self->pn = c;
     return self;
 }
 
-struct _GUID;
+// INFERRED: this is a boost::signals connect() wrapper that forwards to
+// signal_base_impl::connect_slot(slot_any, name_any, shared_ptr<data_t>, at).
+// Boost types are modelled as opaque structs because no headers were available.
 
-namespace ATL {
-class CComTypeInfoHolder {
-public:
-    long GetIDsOfNames(const _GUID& riid, wchar_t** rgszNames, unsigned int cNames,
-                       unsigned long lcid, long* rgdispid);
-};
-}
-
-// INFERRED: unknown global CComTypeInfoHolder instance at 0x00928bd8
-extern "C" ATL::CComTypeInfoHolder g_00928bd8;
-
-// INFERRED: first argument is unused; the remaining five are forwarded to
-// the static CComTypeInfoHolder instance.
-extern "C" long __stdcall fn_00408150(void* unused,
-                                      const _GUID* riid,
-                                      wchar_t** rgszNames,
-                                      unsigned int cNames,
-                                      unsigned long lcid,
-                                      long* rgdispid)
-{
-    return g_00928bd8.GetIDsOfNames(*riid, rgszNames, cNames, lcid, rgdispid);
-}
-
-// INFERRED: layout and vtable constants taken from the server-verified analog; real class unknown.
-struct Local_0040f280_Iface
-{
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
+struct SigConnection {          // returned through the hidden pointer (arg1)
+    int pad0;
+    int body;
+    int count;
+    char controlling;
 };
 
-struct Local_0040f280
-{
-    unsigned int table0;
-    unsigned int table4;
-    volatile unsigned int table8;
-    unsigned int valueC;
-    unsigned int value10;
-    unsigned int table14;
-    unsigned int value18;
-    volatile unsigned short value1C;
+struct SlotData {
+    char pad[8];
+    int  func;                  // +8: function being wrapped
 };
 
-extern "C" Local_0040f280_Iface* g_0096c268;
+struct SlotBase {               // boost::signals::detail::slot_base
+    struct Data { char pad[0x1c]; } *dummy;
+};
 
-extern "C" Local_0040f280* __fastcall fn_0040f280(Local_0040f280* self, int unusedEdx, int arg)
+struct SlotObj {
+    char* data;                 // shared_ptr<data_t>::px, checked at +0x1c
+};
+
+struct SpCountBase {
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+};
+
+struct SharedPtrInt {
+    int*         px;
+    SpCountBase* pn;
+};
+
+struct AnyHolder {
+    struct Placeholder { virtual ~Placeholder() {} } *content;
+};
+
+struct SignalImpl;
+
+struct SignalOwner {
+    SignalImpl* impl;
+};
+
+extern "C" void* __cdecl fn_006a0920(unsigned size);
+extern "C" void  __fastcall fn_0042a800(void* sharedCount, int unusedEdx, int* p);
+extern "C" void  __cdecl fn_0047d410(void* sp, void* a, void* b);
+extern "C" void  __fastcall fn_0042b220(void* anyOut, int unusedEdx, void* func);
+extern "C" void  __fastcall fn_004915b0(void* slot, int unusedEdx, void* retSharedPtr);
+extern "C" void  __fastcall fn_0056a900(SignalImpl* self, int unusedEdx,
+                                        SigConnection* result, void* slotAny,
+                                        void* nameAny, void* dataPtr0, void* dataPtr1,
+                                        int at);
+
+extern "C" SigConnection* __fastcall fn_0042b400(SignalOwner* self, int unusedEdx,
+                                                 SigConnection* result, int* group,
+                                                 SlotObj* slot, int at)
 {
-    self->value18 = 0;
-    self->value10 = 0;
-    self->valueC = 0;
-    self->table8 = 0x80D388;
-    self->value1C = 0;
-    self->table0 = 0x80D638;
-    self->table4 = 0x80D620;
-    self->table8 = 0x80D5FC;
-    self->table14 = 0x80D5D4;
-    g_0096c268->slot1();
-    return self;
-}
-
-extern "C" long __cdecl _InterlockedDecrement(volatile long*);
-#pragma intrinsic(_InterlockedDecrement)
-
-// INFERRED: local stand-ins; layout from the disassembly and the server 100% analog.
-struct S;
-
-struct Ref {
-    virtual void reserved();
-    virtual void dispose();
-    virtual void destroy();
-
-    volatile long strong;
-    volatile long weak;
-
-    void release()
-    {
-        if (_InterlockedDecrement(&strong) == 0) {
-            dispose();
-            if (_InterlockedDecrement(&weak) == 0)
-                destroy();
-        }
+    char* d = slot->data;
+    if (d == 0 || *(int*)(d + 8) == 0) {
+        result->body = 0;
+        result->count = 0;
+        result->controlling = 0;
+        return result;
     }
-};
 
-struct RefSlot {
-    Ref* value;
-    RefSlot& operator=(const RefSlot&); // shared_count::operator=
-};
-
-struct Pair {
-    Ref* value;
-    RefSlot owner;
-    ~Pair()
-    {
-        if (owner.value)
-            owner.value->release();
+    int* raw = (int*)fn_006a0920(4);
+    if (raw) {
+        *raw = *group;
     }
-};
 
-struct Entry {
-    Ref* value;
-    RefSlot owner;
-};
+    SharedPtrInt nameSp;
+    nameSp.px = raw;
+    fn_0042a800(&nameSp.pn, 0, raw);
+    fn_0047d410(&nameSp, raw, raw);
 
-struct S {
-    char padding[0x19c];
-    Entry* first;
-    Entry* last;
+    AnyHolder slotAny;
+    fn_0042b220(&slotAny, 0, (char*)slot + 8);
 
-    Ref* existing(); // fn_0045dce0 (thiscall)
-};
+    struct { void* px; void* pn; } data;
+    fn_004915b0(slot, 0, &data);
 
-// C++ linkage on purpose: extern "C" callees are nothrow under /EHsc and the
-// original has an EH frame (state 0 while the shared_ptr temp lives).
-Pair __cdecl create_ff();                  // Creatable<Instance>::create<ForceField>
-void __cdecl setParent(Ref*, S*);          // placeholder, replaced below
-namespace boost {
-void call_once(void (*)(), long&);
-}
-extern "C" void fn_0045b820(void);
-extern "C" long g_0096de94;
-void* __cdecl slot_index_fn();             // fn_0045b2b0
-extern "C" void (__cdecl* invalid_parameter_noinfo)();
+    fn_0056a900(self->impl, 0, result, &slotAny, &nameSp, data.px, data.pn, at);
 
-struct RefAttach : Ref {
-    void attach(S*); // Instance::setParent (thiscall)
-};
+    if (slotAny.content) {
+        delete slotAny.content;
+    }
 
-extern "C" Ref* __fastcall fn_0045de20(S* self, int unusedEdx)
-{
-    Ref* result = self->existing();
-    if (!result) {
-        Pair p = create_ff();
-        result = p.value;
-        boost::call_once(fn_0045b820, g_0096de94);
-        unsigned index = (unsigned)slot_index_fn();
-        if (index >= (unsigned)(self->last - self->first))
-            invalid_parameter_noinfo();
-        Entry& entry = self->first[index];
-        entry.value = p.value;
-        entry.owner = p.owner;
-        ((RefAttach*)result)->attach(self);
+    if (nameSp.pn) {
+        nameSp.pn->dispose();
+        nameSp.pn->destroy();
     }
     return result;
 }
 
-// INFERRED: type descriptors at 0x92907c (source) and 0x949680 (target) are unnamed RTTI data.
-extern "C" char fn_005cbf50_srcType;
-extern "C" char fn_005cbf50_dstType;
-extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
-
-// INFERRED: object with a parent pointer at +0x104.
-struct Node {
-    char pad[0x104];
-    Node* parent;
+struct Flag
+{
+    bool value;
 };
 
-// Walks the parent chain and returns the first ancestor that dynamic_casts to the target type, else null.
-extern "C" void* __fastcall fn_005cbf50(Node* self, int unusedEdx)
+// INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
+extern "C" char g_0092e9b8[];
+
+// INFERRED: the call site pushes four stack args and the caller cleans up
+// (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
+// the suggested declaration says __thiscall/__fastcall.
+extern "C" int __cdecl fn_0042b550(const void* source, void* destination, int operation, Flag flag);
+
+// INFERRED: the target is a functor-manager style routine (source, destination, operation).
+extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int operation)
 {
-    Node* n = self->parent;
-    while (n) {
-        void* r = __RTDynamicCast(n, 0, &fn_005cbf50_srcType, &fn_005cbf50_dstType, 0);
-        if (r)
-            return r;
-        n = n->parent;
+    if (operation != 3)
+    {
+        Flag flag = { false };
+        fn_0042b550(source, destination, operation, flag);
     }
-    return 0;
+    else
+    {
+        *static_cast<const void**>(destination) = g_0092e9b8;
+    }
 }

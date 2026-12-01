@@ -1,10 +1,10 @@
 // =============================================================================
-// DxUserInput__Inferred_0046a100.cpp
+// logmanager__WF_std_list_004288f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DxUserInput__Inferred_0046a100.cpp
+//   Path    : rebuild/2008-06/layout/client/win/logmanager__WF_std_list_004288f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_0046a100 (placeholder name for 0046a100 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "util/Name.h"
-#include <G3D/Vector2.h>
+#include <list>
+#include <bitset>
 
-// INFERRED: signature spelled as DxUserInput.h declares it (callers 00467f10..: input, output, last, size); the four cdecl stack
-void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f); // 0046a010 (Inferred_0046a010.cpp)
+typedef std::bitset<2560> E;
 
-void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+void use_list(std::list<E>& l, const E& e)
 {
-    sub_0046a010(a, b, c, d, 6, 0.0f);
+  l.push_back(e);
+}
+
+void make_list()
+{
+  std::list<E> l;
+  E e;
+  l.push_back(e);
 }

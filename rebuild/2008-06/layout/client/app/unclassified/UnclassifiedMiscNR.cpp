@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0065b430.cpp
+// AutoRecover_007fe600.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0065b430.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fe600.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,48 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_0065af80(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" int __fastcall fn_0065aee0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-// INFERRED: _Vector_iterator::operator+ ; ecx = iterator, args = (result buffer, offset), returns pointer to iterator
-extern "C" int* __fastcall fn_0067c910(void* self, int unusedEdx, void* outBuf, unsigned n);
-
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: layout of a checked-iterator vector<shared_ptr<Instance>>: container ptr at 0, first/last at 0xc/0x10
-struct InstVec {
-    int* cont;
-    int pad[2];
-    int* first;
-    int* last;
-    int* end;
+// INFERRED: layout of the BoundProp object as seen by the atexit destructor:
+// vtable at +0x00, a heap-owned pointer at +0x18.
+struct BoundPropLayout {
+    void* vtable;
+    int pad[5];
+    void* owned;
 };
 
-// INFERRED: behaves like vector::resize(newSize, val) with val (8 bytes, shared_ptr) passed on the stack
-extern "C" void __fastcall fn_0065b430(InstVec* self, int unusedEdx, unsigned newSize, int v1, int v2)
+extern "C" BoundPropLayout g_00977734;
+// INFERRED: base-class vtable symbol written back during destruction
+extern "C" void* g_0080b730[];
+
+extern "C" void __cdecl fn_007fe600(void)
 {
-    int* last = self->last;
-    unsigned size = (unsigned)(last - self->first) >> 1;
-    if (newSize > size) {
-        if (self->first > last)
-            _invalid_parameter_noinfo();
-        fn_0065af80(self, 0, (int)self->cont, (int)self->last,
-                    (int)(newSize - (((unsigned)((char*)self->last - (char*)self->first)) >> 3)),
-                    (int)&v1);
-        return;
+    // INFERRED: the dynamic atexit destructor deletes the owned member, then resets the vtable
+    void* p = g_00977734.owned;
+    if (p) {
+        ::operator delete(p);
     }
-    if (newSize < size) {
-        if (self->first > last)
-            _invalid_parameter_noinfo();
-        int* cont = self->cont;
-        int* first = self->first;
-        if (first > self->last)
-            _invalid_parameter_noinfo();
-        struct { int* cont; int* ptr; } it;
-        it.cont = self->cont;
-        it.ptr = first;
-        int tmp[2];
-        int* r = fn_0067c910(&it, 0, tmp, newSize);
-        fn_0065aee0(self, 0, (int)tmp, r[0], r[1], (int)it.cont, (int)last);
-        (void)cont;
-    }
+    g_00977734.vtable = (void*)g_0080b730;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Instance__InstanceTreeSignals2008.cpp
+// enumproperty__AppUnit564_2008ValueConvert.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__InstanceTreeSignals2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/enumproperty__AppUnit564_2008ValueConvert.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,55 +16,120 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8tree/Instance.h"
+#include "reflection/type.h"
+#include "G3D/g3dmath.h"
+#include "G3D/Vector3.h"
+#include "G3D/Vector2int16.h"
+#include "G3D/Color3.h"
+#include "G3D/CoordinateFrame.h"
+#include "v8datamodel/BrickColor.h"
+#include "util/ContentProvider.h"
 
 namespace RBX
 {
-	bool Instance::isAncestorOf(const Instance* descendent) const
+	namespace Reflection
 	{
-		if (descendent)
+		template<>
+		int& Value::convert<int>()
 		{
-			do
+			if (isType<float>())
 			{
-				descendent = descendent->parent;
-				if (descendent == this)
-					return true;
-			} while (descendent);
-		}
-		return false;
-	}
-
-	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
-	{
-		for (Instance* p = beginParent; p != NULL; p = p->parent)
-		{
-			if (p == oldParent || p->isAncestorOf(oldParent))
-				break;
-			p->onDescendentAdded(instance);
-		}
-
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = instance->children.read();
-		if (c)
-		{
-			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); iter++)
-				signalDescendentAdded((*iter).get(), beginParent, oldParent);
-		}
-	}
-
-	void Instance::signalDescendentRemoving(const boost::shared_ptr<Instance>& instance, Instance* beginParent, Instance* newParent)
-	{
-		for (Instance* p = beginParent; p != NULL; p = p->parent)
-		{
-			if (p == newParent || p->isAncestorOf(newParent))
-				break;
-			p->onDescendentRemoving(instance);
+				value = G3D::iRound(boost::any_cast<float>(value));
+				_type = &Type::singleton<int>();
+			}
+			if (isType<double>())
+			{
+				value = G3D::iRound(boost::any_cast<double>(value));
+				_type = &Type::singleton<int>();
+			}
+			if (isType<bool>())
+			{
+				value = (int)(boost::any_cast<bool>(value) != 0);
+				_type = &Type::singleton<int>();
+			}
+			return genericConvert<int>();
 		}
 
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = instance->children.read();
-		if (c)
+		template<>
+		bool& Value::convert<bool>()
 		{
-			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); iter++)
-				signalDescendentRemoving(*iter, beginParent, newParent);
+			if (isType<int>())
+			{
+				value = boost::any_cast<int>(value) != 0;
+				_type = &Type::singleton<bool>();
+			}
+			if (isType<float>())
+			{
+				value = boost::any_cast<float>(value) != 0.0f;
+				_type = &Type::singleton<bool>();
+			}
+			if (isType<double>())
+			{
+				value = boost::any_cast<double>(value) != 0.0;
+				_type = &Type::singleton<bool>();
+			}
+			return genericConvert<bool>();
+		}
+
+		template<>
+		double& Value::convert<double>()
+		{
+			if (isType<int>())
+			{
+				value = (double)boost::any_cast<int>(value);
+				_type = &Type::singleton<double>();
+			}
+			if (isType<bool>())
+			{
+				value = (double)(int)(boost::any_cast<bool>(value) != 0);
+				_type = &Type::singleton<double>();
+			}
+			if (isType<float>())
+			{
+				value = (double)boost::any_cast<float>(value);
+				_type = &Type::singleton<double>();
+			}
+			return genericConvert<double>();
+		}
+		template<>
+		G3D::Vector3& Value::convert<G3D::Vector3>()
+		{
+			return genericConvert<G3D::Vector3>();
+		}
+
+		template<>
+		G3D::CoordinateFrame& Value::convert<G3D::CoordinateFrame>()
+		{
+			return genericConvert<G3D::CoordinateFrame>();
+		}
+
+		template<>
+		G3D::Vector2int16& Value::convert<G3D::Vector2int16>()
+		{
+			return genericConvert<G3D::Vector2int16>();
+		}
+
+		template<>
+		G3D::Color3& Value::convert<G3D::Color3>()
+		{
+			return genericConvert<G3D::Color3>();
+		}
+
+		template<>
+		BrickColor& Value::convert<BrickColor>()
+		{
+			return genericConvert<BrickColor>();
+		}
+
+		template<>
+		ContentId& Value::convert<ContentId>()
+		{
+			if (isType<std::string>())
+			{
+				value = ContentId(boost::any_cast<std::string>(value));
+				_type = &Type::singleton<ContentId>();
+			}
+			return genericConvert<ContentId>();
 		}
 	}
 }

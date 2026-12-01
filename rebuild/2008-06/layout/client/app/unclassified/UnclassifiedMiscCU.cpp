@@ -1,113 +1,59 @@
-// INFERRED: returns address of an unknown global data object (type unknown)
-extern "C" char g_00940d7c;
+// =============================================================================
+// AutoRecover_005d81d0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005d81d0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-extern "C" void* fn_004d7a70(void)
-{
-    return &g_00940d7c;
-}
+extern "C" void* fn_006a0920(unsigned int size);
 
-// INFERRED: fn_006a0920 is an allocator (operator new style); only the size is pushed.
-extern "C" void* fn_006a0920(int size);
-extern "C" void* __fastcall fn_004d7a10(void* self, int unusedEdx, int a1);
+struct Local_005d81d0_Base {};
+struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base {};
 
-// INFERRED: the code does `new T(this + 8)`, where T is a 0x28-byte object, and returns null if allocation fails.
-extern "C" void* __fastcall fn_004d7a80(char* self, int unusedEdx)
-{
-    void* mem = fn_006a0920(0x28);
-    if (mem)
-    {
-        return fn_004d7a10(mem, 0, (int)(self + 8));
-    }
-    return 0;
-}
+typedef int (Local_005d81d0_Obj::*Local_005d81d0_GetFn)() const;
+typedef void (Local_005d81d0_Obj::*Local_005d81d0_SetFn)(int);
 
-#include <intrin.h>
-
-// INFERRED: slot list layout from disassembly: {begin@+0, end@+0xc/+0x10 of data_t}; vector of 8-byte shared_ptr-like entries.
-struct SpCount { void** vtbl; long use; long weak; };
-struct SlotEntry { void* px; SpCount* pn; };
-struct SlotData { SlotEntry* begin; int pad[2]; SlotEntry* cur; SlotEntry* end; };
-
-extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2);
-extern "C" void __fastcall fn_004e6300(void* self, int unusedEdx, int arg);
-extern "C" void fn_004915b0(void* slot, SlotData** out);
-
-extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
-{
-    // INFERRED: signal member at +0x108; null means no slots connected
-    char* sig = (char*)self + 0x108;
-    if (*(int*)sig != 0) {
-        SlotData* d;
-        fn_004915b0(sig, &d);
-        for (SlotEntry* it = d->cur; it != d->end; ++it) {
-            SlotEntry tmp = *it;
-            if (tmp.pn)
-                _InterlockedIncrement(&tmp.pn->use);
-            fn_004e6300(&tmp, 0, a1);
-            fn_004d7c00(it->px, 0, a1, a2);
-        }
-    }
-    return 0;
-}
-
-struct SlotResult {
-    int a0;
-    int a4;
-    int a8;
-    char ac;
+struct Local_005d81d0_GetSet {
+    virtual bool isReadOnly() const = 0;
+    virtual bool isWriteOnly() const = 0;
+    virtual int getValue(const void*) const = 0;
+    virtual void setValue(void*, const int&) const = 0;
 };
 
-extern "C" void* __stdcall fn_005875e0(void* desc);
-extern "C" int __fastcall fn_004d81c0(void* self, int unusedEdx, SlotResult* out, int* a2, int a3, int a4);
+struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet {
+    Local_005d81d0_GetFn get;
+    Local_005d81d0_SetFn set;
 
-// INFERRED: arg1 is a hidden return struct, arg2 a signal desc pointer; ecx is unused.
-extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotResult* out, void* desc, int a3, int a4)
+    Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s)
+        : Local_005d81d0_GetSet(), get(g), set(s) {}
+
+    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
+    static void operator delete(void*) {}
+
+    virtual bool isReadOnly() const { return false; }
+    virtual bool isWriteOnly() const { return false; }
+    virtual int getValue(const void* o) const { return (((const Local_005d81d0_Obj*)o)->*get)(); }
+    virtual void setValue(void* o, const int& v) const { (((Local_005d81d0_Obj*)o)->*set)(v); }
+};
+
+struct Local_005d81d0_AutoPtr {
+    Local_005d81d0_GetSet* _Myptr;
+    Local_005d81d0_AutoPtr* set(Local_005d81d0_GetSet* p) { _Myptr = p; return this; }
+};
+
+extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(Local_005d81d0_AutoPtr* __restrict out, Local_005d81d0_GetFn get, Local_005d81d0_SetFn set)
 {
-    if (desc) {
-        void* sig = fn_005875e0(desc);
-        fn_004d81c0((char*)sig + 0x10, 0, out, &a4, a3, 0);
-        return out;
-    }
-    out->a4 = 0;
-    out->a8 = 0;
-    out->ac = 0;
-    return out;
+    int volatile dummy = 0;
+    return out->set(new Local_005d81d0_GetSetImpl(get, set));
 }
-
-//
-// Vendor code: boost::signal1<void, boost::shared_ptr<RBX::Instance> >::connect(
-//     const slot_type& in_slot, signals::connect_position at)
-// Instantiated in rbxgs v8datamodel/FlagStand.cpp.
-//
-// Boost 1.34 signal_template.hpp body:
-//   if (!in_slot.is_active()) {
-//     return signals::connection();
-//   }
-//   return impl->connect_slot(in_slot.get_slot_function(), any(),
-//                             in_slot.get_data(), at);
-//
-// connect_slot is reached through the out-of-line callee 0x56a900, and the
-// get_data call goes to 0x4915b0. The boost::any construction from the
-// boost::function goes to 0x556060. All three come from the boost headers
-// via the template body, so no fn_ externs are needed here.
-
-#include <boost/shared_ptr.hpp>
-#include <boost/signal.hpp>
-#include <boost/function.hpp>
-#include <functional>
-
-namespace RBX { class Instance; }
-
-// INFERRED: the target is the explicit instantiation of the vendor template member.
-// The template parameters come from the mangled name:
-// signal1<void, shared_ptr<Instance>, last_value<void>, int, std::less<int>,
-//         function<void (shared_ptr<Instance>)> >.
-template boost::signals::connection
-boost::signal1<
-    void,
-    boost::shared_ptr<RBX::Instance>,
-    boost::last_value<void>,
-    int,
-    std::less<int>,
-    boost::function<void (boost::shared_ptr<RBX::Instance>)>
->::connect(const slot_type& in_slot, boost::signals::connect_position at);

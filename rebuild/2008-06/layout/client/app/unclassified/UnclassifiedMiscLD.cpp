@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00684eb0.cpp
+// AutoRecover_005e1420.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00684eb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1420.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,44 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include "G3D/BinaryInput.h"
+// INFERRED: adjustor thunk, this -= 0x84 then tail jump to 0x5e1470; callee signature assumed (this only).
+extern "C" void __fastcall fn_005e1470(void* self, int unusedEdx);
 
-namespace G3D
+extern "C" void __fastcall fn_005e1420(void* self, int unusedEdx)
 {
-// INFERRED: not declared in the native headers; signature from mangled callee name
-bool fileExists(const std::string& filename);
-}
-
-// INFERRED: ref-counted pointer return type (vtable 0x84d1d4, ptr, shared count)
-struct RefPtrResult {
-    void* ptr;
-    int* count;
-    virtual ~RefPtrResult() {}
-};
-
-extern "C" int fn_006a0920(int size);
-extern "C" int __fastcall fn_00684b10(void* self, int unusedEdx, const std::string* name, G3D::BinaryInput* bi);
-
-extern "C" RefPtrResult fn_00684eb0(const std::string& filename)
-{
-    RefPtrResult r;
-    r.ptr = 0;
-    r.count = 0;
-    if (!G3D::fileExists(filename)) {
-        return r;
-    }
-    G3D::BinaryInput bi(filename, G3D::G3D_LITTLE_ENDIAN, true);
-    void* obj = (void*)fn_006a0920(0x218);
-    void* res = 0;
-    if (obj) {
-        res = (void*)fn_00684b10(obj, 0, &filename, &bi);
-    }
-    r.ptr = res;
-    int* c = (int*)fn_006a0920(4);
-    if (c) {
-        *c = 1;
-    }
-    r.count = c;
-    return r;
+    fn_005e1470((char*)self - 0x84, unusedEdx);
 }

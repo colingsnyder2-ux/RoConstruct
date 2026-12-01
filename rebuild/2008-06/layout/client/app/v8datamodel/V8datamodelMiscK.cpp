@@ -1,67 +1,97 @@
-// 005d2170: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/FlagStandService.h"
-#include "util/Name.h"
+// 005e3e60: explicit instantiation of the class the body at 005e3e60 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/reflection.h"
+#include "v8datamodel/JointInstance.h"
 
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+template class RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::DescribedCreatable(Joint*); }
 
-// 005d7c70: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+// 005e3f10: explicit instantiation of the class the body at 005e3f10 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::DescribedCreatable(Joint*); }
 
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+// 005e4010: explicit instantiation of the class the body at 005e4010 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::DescribedCreatable(Joint*); }
 
-// 005c10c0 ?create@Creator@?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/PartInstance.h"
-#include "util/Object.h"
+// 005e4100: explicit instantiation of the class the body at 005e4100 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>::DescribedCreatable(Joint*); }
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
+// 005e41d0: explicit instantiation of the class the body at 005e41d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::DescribedCreatable(Joint*); }
+
+// 005e42b0: explicit instantiation of the class the body at 005e42b0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::DescribedCreatable(Joint*); }
+
+// 005e43a0: explicit instantiation of the class the body at 005e43a0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::DescribedCreatable(Joint*); }
+
+// 005e4710: explicit instantiation of the class the body at 005e4710 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "v8world/WeldJoint.h"
+
+namespace RBX {
+Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint) { setName(sWeld); }
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::FlagStand, RBX::PartInstance, RBX::sFlagStand>::Creator::create() const;
+namespace RBX {
+Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint()) { setName(sWeld); }
+}
 
-// 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/UserController.h"
 
-template boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>();
+// 2008-06 native boost::function0 / boost::function constructors from bind_t (inactive), by value plus the SFINAE int:
+//   00618ec0 Flag (boost::bind(&Flag::member, shared_ptr<Flag>), no EH frame in the original, hence throw());
+//   004b44c0 Replicator property-changed slot (function<void(const PropertyDescriptor*)>);
+//   005c4b20 Visit::setPing and 00427720 (work_result workers): the original bodies carry an EH frame for the by-value
+//   std::string, which a member specialization with throw() cannot reproduce; both are plain explicit instantiations in
+//   FunctorInst_00427720.cpp instead (batch 32), so their specializations were removed from this unit.
+// Member specializations as in ContentProviderWorkerBinding.cpp. They are declared before any is defined: a definition
+// instantiates function0<R>, after which a further declaration is refused (C2770), and worker_thread (util/boost.hpp)
+// already instantiates function0<work_result>.
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include "util/Name.h"
+#include "util/boost.hpp"
+#include "v8datamodel/Visit.h"
+#include "Network/Replicator2008.h"
 
-#include "v8datamodel/Team.h"
+typedef std::allocator<boost::function_base> Fn0Alloc;
+typedef RBX::worker_thread::work_result WorkResult;
+typedef std::string Str;
+// Visit::setPing: boost::bind(&Visit::ping, url, interval)
+typedef boost::_bi::bind_t<WorkResult, WorkResult (*)(Str, int),
+	boost::_bi::list2<boost::_bi::value<Str>, boost::_bi::value<int> > > PingCall;
+// 00427720: boost::bind(&fn, string)
+typedef boost::_bi::bind_t<WorkResult, WorkResult (*)(Str), boost::_bi::list1<boost::_bi::value<Str> > > StrCall;
 
-// INFERRED: the disassembly names GameSettings::GameSettings and shared_ptr<Script>
-// constructors, which look like identical-code-folded twins of the Team ones.
-// The real vendor body is the Creatable<Instance>::create<T>() template:
-//     return boost::shared_ptr<T>(new T(), Deleter());
-// I assume Team.h declares Creatable<Instance> with that template body, so an
-// explicit instantiation produces this function.
-// The headers were not visible, so this was not compiled or checked against the bytes.
-template boost::shared_ptr<RBX::Team> RBX::Creatable<RBX::Instance>::create<RBX::Team>();
+// Replicator: boost::bind(&Replicator::member, this, instance, _1)
+typedef boost::_bi::bind_t<void,
+	boost::_mfi::mf2<void, RBX::Network::Replicator, boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*>,
+	boost::_bi::list3<boost::_bi::value<RBX::Network::Replicator*>, boost::_bi::value<boost::shared_ptr<RBX::Instance> >,
+		boost::arg<1> > > ReplCall;
 
-// 005685f0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Camera.h"
+namespace boost {
+#define FN0_DECL(R, B) template<> template<> function0<R, Fn0Alloc>::function0(B, int) throw();
+#define FN0_DEF(R, B) template<> template<> function0<R, Fn0Alloc>::function0(B target, int) throw() : function_base() { this->assign_to(target); }
+// 005c4b20 / 00427720: declared here only so that the specialization below still parses (removing these two
+// declarations gives C2770 / C2910 on it); their bodies are the explicit instantiations of FunctorInst_00427720.cpp.
+FN0_DECL(WorkResult, PingCall)
+FN0_DECL(WorkResult, StrCall)
+template<> template<>
+function<void(const RBX::Reflection::PropertyDescriptor*), std::allocator<void> >::function(ReplCall, int);
+template<> template<>
+function<void(const RBX::Reflection::PropertyDescriptor*), std::allocator<void> >::function(ReplCall target, int)
+	: function1<void, const RBX::Reflection::PropertyDescriptor*, std::allocator<void> >(target) {}
+}
 
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
+// Flag.h last: its includes instantiate function0<void>, which would refuse the earlier declarations.
+#include "v8datamodel/Flag.h"
 
-// 2008-06 native Creatable<Instance>::create<X, ...> instances of the GUI hud builders and ForceField (inactive):
-// create<ForceField> 0045c580, create<ImageButton, Adorn*, Verb*, const char*> 00601f00,
-// create<PercentPanel, Rect::Location, Rect::Location, Vector2> 006021e0, create<ArrowPanel, Adorn*, DataModel*,
-// Controller::ControllerType> 00602650, create<ArrowButton, Adorn*, std::string, SDLKey, ControllerType, DataModel*>
-// 00657190. The 3- and 5-parameter create forms come from the
-// creatable-n-params overlay of util/Object.h (the core header only has 0..2 parameters).
-#include "gui/ArrowPanel.h"
-#include "gui/WidgetButtons.h"
-#include "gui/Gui.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/DataModel.h"
-
-using namespace RBX;
-template boost::shared_ptr<ForceField> Creatable<Instance>::create<ForceField>();
-template boost::shared_ptr<ImageButton> Creatable<Instance>::create<ImageButton, Adorn*, Verb*, const char*>(Adorn*, Verb*, const char*);
-template boost::shared_ptr<PercentPanel> Creatable<Instance>::create<PercentPanel, Rect::Location, Rect::Location, G3D::Vector2>(Rect::Location, Rect::Location, G3D::Vector2);
-template boost::shared_ptr<ArrowPanel> Creatable<Instance>::create<ArrowPanel, Adorn*, DataModel*, Controller::ControllerType>(Adorn*, DataModel*, Controller::ControllerType);
-template boost::shared_ptr<ArrowButton> Creatable<Instance>::create<ArrowButton, Adorn*, std::string, SDLKey, Controller::ControllerType, DataModel*>(Adorn*, std::string, SDLKey, Controller::ControllerType, DataModel*);
-// Deleter::operator() 00405e30 (Instance::predelete(obj) 0055b770, then delete obj) waits on the core v8tree/Instance.h
-// declaring `static void predelete(Instance*)` (header proposal; not declared in the native header yet).
+typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::Flag>,
+	boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Flag> > > > FlagCall0;
+namespace boost {
+FN0_DECL(void, FlagCall0)
+FN0_DEF(void, FlagCall0)
+}

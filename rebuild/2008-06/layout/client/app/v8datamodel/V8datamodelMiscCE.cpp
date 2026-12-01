@@ -1,10 +1,10 @@
 // =============================================================================
-// partinstance__AnalogConv_00599f80.cpp
+// TmplInst_00494940.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/partinstance__AnalogConv_00599f80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_00494940.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/PartInstance.h"
-RBX::PartInstance * RBX::PartInstance::fromPrimitive(RBX::Primitive * p)
+#include "v8datamodel/Clothing.h"
+#include "util/Object.h"
+
+namespace RBX
 {
-    if (p != 0) {
-        char* q = *(char**)((char*)p + 0xa4);
-        if (q != 0)
-            return (PartInstance*)(q - 0x1c0);
-    }
-    return 0;
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
 }
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Pants, RBX::Clothing, RBX::sPants>::Creator::create() const;

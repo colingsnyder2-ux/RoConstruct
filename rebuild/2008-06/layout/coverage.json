@@ -1,13 +1,13 @@
 {
  "note": "code bytes whose native source is in this export; not a link or runtime claim",
  "executable_code_bytes": 3742156,
- "exported_bytes": 1245321,
- "exported_percent": 33.28,
+ "exported_bytes": 1244706,
+ "exported_percent": 33.26,
  "tiers": {
   "inferred path": {
-   "files": 3262,
-   "functions": 3329,
-   "bytes": 604062
+   "files": 2734,
+   "functions": 3321,
+   "bytes": 603447
   },
   "original path": {
    "files": 108,

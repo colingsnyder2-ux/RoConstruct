@@ -1,195 +1,241 @@
-// INFERRED: this looks like std::vector<T>::insert(iterator where, const T& val), returning
-// the new iterator through a hidden sret pointer (a1). The checked iterator is 8 bytes
-// (a2/a3). It calls _Insert_n(where, 1, val) and returns begin() + offset.
+// 005ac0d0: explicit instantiation of the class the body at 005ac0d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <G3D/CoordinateFrame.h>
+#include "lua/LuaBridge.h"
+#include <g3d/coordinateframe.h>
+#include "reflection/reflection.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include <boost/any.hpp>
 
-extern "C" int __fastcall fn_00546320(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00544500(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00542a50(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-// INFERRED: iterator operator+ with hidden return pointer, three stack args
-extern "C" int __fastcall fn_00546770(void* self, int unusedEdx, int a1, int a2, int a3);
+template class RBX::Lua::Bridge<G3D::CoordinateFrame, true>;
+template bool RBX::Lua::Bridge<G3D::CoordinateFrame, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<G3D::CoordinateFrame, true>::getValue<boost::any>(lua_State*, size_t, boost::any&);
+template bool RBX::Lua::Bridge<G3D::CoordinateFrame, true>::getValue<G3D::CoordinateFrame>(lua_State*, size_t, G3D::CoordinateFrame&);
 
-extern "C" int __fastcall fn_00541380(void* self, int unusedEdx, int a1, int a2, int a3, int a4)
+// 005ac1e0: explicit instantiation of the class the body at 005ac1e0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <G3D/Color3.h>
+#include <g3d/color3.h>
+
+template class RBX::Lua::Bridge<G3D::Color3, true>;
+template bool RBX::Lua::Bridge<G3D::Color3, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<G3D::Color3, true>::getValue<boost::any>(lua_State*, size_t, boost::any&);
+template bool RBX::Lua::Bridge<G3D::Color3, true>::getValue<G3D::Color3>(lua_State*, size_t, G3D::Color3&);
+
+// 005ac560: explicit instantiation of the class the body at 005ac560 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <boost/shared_ptr.hpp>
+#include "reflection/Metadata.h"
+
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<boost::any>(lua_State*, size_t, boost::any&);
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<boost::shared_ptr<RBX::Reflection::DescribedBase>>(lua_State*, size_t, boost::shared_ptr<RBX::Reflection::DescribedBase>&);
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<boost::any>(lua_State*, size_t, boost::any&);
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<boost::shared_ptr<RBX::Reflection::DescribedBase>>(lua_State*, size_t, boost::shared_ptr<RBX::Reflection::DescribedBase>&);
+
+// 0044ce20 (registry placeholder func_0044ce20, 69 B): identified in batch 49, no body here.
+// The earlier stub (an empty CRobloxModule::f(CTarget*) with a "MATCH" banner) never compiled and was not this
+// function, so it was removed.
+// Identity evidence:
+//   * CRobloxApp's message map holds AFX_MSGMAP_ENTRY {0x111 WM_COMMAND, 0xffffffff CN_UPDATE_COMMAND_UI, 0x80f1,
+//     0x80f1, 0x41 AfxSigCmdUI, 0044ce20} at 00816d48 (pfn at 00816d5c), and the next entry {0x111, 0 CN_COMMAND,
+//     0x8101, 0x8101, 0x39 AfxSigCmd_v, 0044ce70} (pfn at 00816d74).
+//   * OpenRBX Client/win/Roblox.cpp has the same pair: ON_UPDATE_COMMAND_UI(0x80f1, FUN_004510b0) and
+//     ON_COMMAND(0x8101, FUN_00451100), both CRobloxApp afx_msg members.
+//   * The bytes follow FUN_004510b0: switch (DebugSettings::singleton() [00407be0] .errorReporting [+0x134]) {
+//     case Prompt (1): if (CApp::hasErrorFiles() [004061e0]) pCmdUI->Enable(TRUE); break;
+//     case Report (2): pCmdUI->Enable(TRUE); break; }  (Enable is CCmdUI vtable slot 0, tail-called with 1).
+//   * 0044ce70 is FUN_00451100: if (CApp::hasErrorFiles()) switch (errorReporting) { Prompt: CRobloxDHtmlDialog
+//     (0x7c, base url + "/Error/ReportDialog.aspx" [00816c24]).DoModal(); Report: CApp::uploadErrorFiles(base url +
+//     "/Error/Dmp.ashx" [00816c40]) [00406a80] }.
+// Both are CRobloxApp members. CRobloxApp is maintainer-owned and its header does not declare them (their real
+// names are unknown), so no body is landed here; see the batch 49 proposals.
+
+extern "C" char g_008232b4[];
+extern "C" char g_008232c0[];
+extern "C" char g_008232f0[];
+extern "C" char g_00823300[];
+extern "C" char g_00823310[];
+extern "C" char g_00823320[];
+extern "C" char g_00823330[];
+extern "C" char g_00823340[];
+extern "C" char g_00823350[];
+extern "C" char g_00823358[];
+extern "C" char g_00823360[];
+extern "C" char g_0082336c[];
+// INFERRED: the object is a multiple-inheritance class whose vtable pointers are reset
+// before tail-jumping into the shared base cleanup (fn_004ac830).
+// INFERRED: the original takes the object in ecx (thiscall-like), but the ABI check
+// classifies it as __cdecl because it has no ret, so it is declared plain cdecl here.
+struct Local_004a1580 {
+    unsigned int data[78];
+};
+
+extern "C" void fn_004ac830(Local_004a1580* self);
+
+extern "C" void fn_004a1580(Local_004a1580* self)
 {
-    int tmp1[2];
-    int tmp2[2];
-    int offset;
-
-    if (fn_00546320(self, 0) == 0)
-        offset = 0;
-    else
-        offset = fn_00544500(&a2, 0, fn_00540630(self, 0, (int)tmp1));
-
-    fn_00542a50(self, 0, a2, a3, 1, a4);
-    fn_00546770((void*)fn_00540630(self, 0, (int)tmp2), 0, (int)tmp2, a1, offset);
-    return a1;
+    self->data[0]  = (unsigned)g_0082336c;
+    self->data[4]  = (unsigned)g_00823360;
+    self->data[5]  = (unsigned)g_00823358;
+    self->data[8]  = (unsigned)g_00823350;
+    self->data[9]  = (unsigned)g_00823340;
+    self->data[17] = (unsigned)g_00823330;
+    self->data[25] = (unsigned)g_00823320;
+    self->data[33] = (unsigned)g_00823310;
+    self->data[41] = (unsigned)g_00823300;
+    self->data[49] = (unsigned)g_008232f0;
+    self->data[76] = (unsigned)g_008232c0;
+    self->data[77] = (unsigned)g_008232b4;
+    fn_004ac830(self);
 }
 
-// INFERRED: this is std::vector<ConvexClipper<float>::Vertex>::_Ufill(dest, count, val),
-// returning dest + count. Vertex is 4 bytes (the return uses a *4 scale).
-// The allocator lives at this+8; the debug-iterator proxy is not modelled.
-struct Vertex
-{
-    int v;
+struct S {
+    char pad0[0x10];
+    char pad10[0x10];
+    char pad20[0x10];
+    char pad30[0x14];
+    char pad44[0x20];
+    char pad64[0x20];
+    char pad84[0x20];
+    char padA4[0x20];
+    char padC4[4];
 };
 
-struct VertexAllocator
-{
-    char dummy;
-};
+// INFERRED: Instance::Instance(const char*) is thiscall; modeled as stdcall with ecx (this) passed through.
+extern "C" void __stdcall fn_0055b960(const char*);
 
-struct VertexVector
-{
-    int pad0;
-    int pad1;
-    VertexAllocator alloc; // at +8
-};
+// INFERRED: the unknown vtable-like globals are declared as opaque symbols.
+extern "C" char g_008197fc[];
+extern "C" char g_008197f0[];
+extern "C" char g_008197e8[];
+extern "C" char g_008197e0[];
+extern "C" char g_008197d0[];
+extern "C" char g_008197c0[];
+extern "C" char g_008197b0[];
+extern "C" char g_008197a0[];
+extern "C" char g_00819790[];
+extern "C" char g_00819780[];
 
-// std::_Uninit / unchecked_uninitialized_fill_n<Vertex*, unsigned, Vertex, allocator<Vertex>>
-extern "C" void fn_00545f50(Vertex* first, unsigned int count, const Vertex* val, VertexAllocator* al);
-
-extern "C" Vertex* __fastcall fn_00541540(VertexVector* self, int unusedEdx, Vertex* first, unsigned int count, const Vertex* val)
-{
-    fn_00545f50(first, count, val, &self->alloc);
-    return first + count;
-}
-
-// INFERRED: no class headers were available. This is the scalar body of a
-// SceneManager-derived destructor. It sets the vtable, destroys three members
-// in reverse order (offsets 0x48, 0x28, 0x08), then runs the base destructor.
-// The disassembly shows the SEH unwind-state writes (2, 1, 0, -1), but plain
-// C helpers cannot generate those, so they are not reproduced here.
-
-struct SceneManagerDerived {
-    void** vtable;   // +0x00
-    // members live at +0x08, +0x28 and +0x48; accessed by offset below
-};
-
-// INFERRED: the derived class's vtable, referenced as an unknown global symbol.
-extern "C" void* g_0082ced0[];
-
-extern "C" void __fastcall fn_00540350(void* self, int unusedEdx); // Triangle dtor (ConvexHull3<float>)
-extern "C" void __fastcall fn_00540330(void* self, int unusedEdx); // Triangle dtor (ConvexHull3<float>)
-extern "C" void __fastcall fn_004d6f50(void* self, int unusedEdx); // RBX::RenderBase::SceneManager::~SceneManager
-
-extern "C" void __fastcall fn_0053f160(SceneManagerDerived* self, int unusedEdx)
-{
-    self->vtable = g_0082ced0;
-    fn_00540350(reinterpret_cast<char*>(self) + 0x48, 0);
-    fn_00540350(reinterpret_cast<char*>(self) + 0x28, 0);
-    fn_00540330(reinterpret_cast<char*>(self) + 0x08, 0);
-    fn_004d6f50(self, 0);
-}
-
-// INFERRED: this is std::set<int>::_Tidy() (erase(begin(), end()), destroy the
-// head node's pointer fields, deallocate the head, zero the head and size).
-
-struct Iter8 { int a; int b; };
-
-extern "C" Iter8* __fastcall fn_005409b0(void* self, int unusedEdx, Iter8* out);
-extern "C" Iter8* __fastcall fn_0054f140(void* self, int unusedEdx, Iter8* out);
-extern "C" int __fastcall fn_00542fe0(void* self, int unusedEdx, Iter8* ret, int a2, int a3, int a4, int a5);
-// INFERRED: the disassembly shows "add esp,4" after these two, so they are cdecl.
-extern "C" int fn_0054c630(int a1);
-extern "C" int fn_0054c640(int a1);
-extern "C" int fn_00541da0(int a1);
-extern "C" void __fastcall fn_0054f900(void* self, int unusedEdx, int ptr);
-extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
-
-extern "C" void __fastcall fn_00541ca0(void* self, int unusedEdx)
-{
-    char* p = (char*)self;
-    Iter8 tmpEnd;
-    Iter8 tmpBegin;
-    Iter8 tmpRet;
-
-    Iter8 endIt = *fn_005409b0(self, 0, &tmpEnd);
-    Iter8 beginIt = *fn_0054f140(self, 0, &tmpBegin);
-
-    fn_00542fe0(self, 0, &tmpRet, beginIt.a, beginIt.b, endIt.a, endIt.b);
-
-    fn_0054f900(p + 0x10, 0, fn_0054c630(*(int*)(p + 0x18)));
-    fn_0054f900(p + 0x10, 0, fn_0054c640(*(int*)(p + 0x18)));
-    fn_0054f900(p + 0x10, 0, fn_00541da0(*(int*)(p + 0x18)));
-    fn_00543610(p + 0xc, 0, *(int*)(p + 0x18), 1);
-
-    *(int*)(p + 0x18) = 0;
-    *(int*)(p + 0x1c) = 0;
-}
-
-// INFERRED: std::set<int> node pool-like container; fields +0xc begin, +0x10 size, +0x14 end, node size 0x28
-struct Holder {
-    int pad0;
-    int pad4;
-    int pad8;
-    int* first;
-    int* last;
-    int* end;
-    void clear();
-};
-
-extern "C" int __fastcall fn_005442f0(void* self, int unusedEdx, int a1, int a2);
-extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
-
-extern "C" void __fastcall fn_00542500(Holder* self, int unusedEdx)
-{
-    if (self->first) {
-        fn_005442f0(self, 0, (int)self->first, (int)self->last);
-        fn_00543610((char*)self + 8, 0, (int)self->first, ((int)self->end - (int)self->first) / 0x28);
-    }
-    self->first = 0;
-    self->last = 0;
-    self->end = 0;
-}
-
-// INFERRED: no headers were available, so the layout is reconstructed from the
-// disassembly. Each reference-counted object has a vtable at +0 and its atomic
-// refcount at +4. The slot-0 virtual is the deleting destructor, called with 1.
-struct RCObjectLocal {
-    virtual int deletingDtor(int flags);
-    int refCount; // G3D::AtomicInt32 at +4
-};
-
-struct RCPointerLocal {
-    RCObjectLocal* m_p;
-};
-
-// G3D::AtomicInt32::decrement (thiscall)
-extern "C" unsigned int __fastcall fn_0045ad80(int* atomic, int unusedEdx);
-// G3D::ReferenceCountedObject::zeroWeakPointers (thiscall)
-extern "C" void __fastcall fn_0045ad90(RCObjectLocal* obj, int unusedEdx);
-
-extern "C" void __fastcall fn_00542580(RCPointerLocal* self, int unusedEdx)
-{
-    if (self->m_p != 0) {
-        if (fn_0045ad80(&self->m_p->refCount, 0) == 0) {
-            fn_0045ad90(self->m_p, 0);
-            RCObjectLocal* obj = self->m_p;
-            if (obj != 0) {
-                obj->deletingDtor(1);
-            }
-        }
-        self->m_p = 0;
-    }
-}
-
-struct Obj542680;
-extern "C" int __fastcall fn_005429e0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00544320(void* self, int unusedEdx, int a1);
-// INFERRED: unwind state 0 after the first call means the base part is destroyed on exception.
-// Real base dtor is unknown, so the unwind funclet will not match exactly.
-extern "C" void __fastcall fn_unwind_542680(void* self);
-
-struct BaseGuard542680 {
-    void* p;
-    ~BaseGuard542680() { fn_unwind_542680(p); }
-};
-
-extern "C" Obj542680* __fastcall fn_00542680(Obj542680* self, int unusedEdx, int a1, int a2)
-{
-    fn_005429e0(self, 0, a1);
-    BaseGuard542680 g = { self };
-    fn_00544320((char*)self + 0xc, 0, a2);
-    g.p = 0;
+extern "C" S* __fastcall fn_005a8dd0(S* self, int unusedEdx, const char* name) {
+    fn_0055b960(name);
+    *(void**)((char*)self + 0x00) = g_008197fc;
+    *(void**)((char*)self + 0x10) = g_008197f0;
+    *(void**)((char*)self + 0x14) = g_008197e8;
+    *(void**)((char*)self + 0x20) = g_008197e0;
+    *(void**)((char*)self + 0x24) = g_008197d0;
+    *(void**)((char*)self + 0x44) = g_008197c0;
+    *(void**)((char*)self + 0x64) = g_008197b0;
+    *(void**)((char*)self + 0x84) = g_008197a0;
+    *(void**)((char*)self + 0xa4) = g_00819790;
+    *(void**)((char*)self + 0xc4) = g_00819780;
     return self;
+}
+
+extern "C" int fn_006115b0(int a1, int a2, int a3);
+extern "C" int fn_00612280(int a1, int a2);
+
+// INFERRED: global at 0x95b1d4 holds a type-name pointer; string at 0x834370 is 'Enums'
+extern int g_0095b1d4;
+extern const char g_00834370[];
+
+extern "C" int __cdecl fn_005a9e00(int state)
+{
+    fn_006115b0(state, 1, g_0095b1d4);
+    fn_00612280(state, (int)g_00834370);
+    return 1;
+}
+
+// INFERRED: the two MSVCR90 imports are called through function-pointer slots
+// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
+extern void (__thiscall *construct_bad_cast)(void *, const char *);
+extern bool (__thiscall *type_info_equal)(const void *, const void *);
+
+// INFERRED: the constants in the disassembly are relocated data addresses, so they are
+// declared as extern symbols instead of literal integers.
+// 0x929614: type_info of the empty any placeholder
+extern "C" char g_00929614[];
+// 0x92bef8: type_info of the requested type
+extern "C" char g_0092c2d0[];
+// 0x80ba2c: vtable of bad_any_cast
+extern "C" char g_0080ba2c[];
+
+// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+struct Holder
+{
+    virtual ~Holder();
+    virtual const void *type() const;
+};
+
+// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
+struct BadCast
+{
+    unsigned long storage[3];
+    BadCast();
+    ~BadCast();
+};
+
+inline BadCast::BadCast()
+{
+    construct_bad_cast(this, "bad cast");
+    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
+}
+
+extern "C" void *__cdecl fn_005ab090(Holder **operand)
+{
+    if (operand)
+    {
+        const void *type = *operand
+            ? (*operand)->type()
+            : static_cast<const void *>(g_00929614);
+
+        if (type_info_equal(type, static_cast<const void *>(g_0092c2d0)))
+        {
+            void *result = reinterpret_cast<char *>(*operand) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    BadCast error;
+    fn_0040a3f0(&error);
+}
+
+// INFERRED: the two MSVCR90 imports are called through function-pointer slots
+// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
+extern void (__thiscall *construct_bad_cast)(void *, const char *);
+extern bool (__thiscall *type_info_equal)(const void *, const void *);
+
+// INFERRED: the constants in the disassembly are relocated data addresses, so they are
+// declared as extern symbols instead of literal integers.
+// 0x929614: type_info of the empty any placeholder
+extern "C" char g_00929614[];
+// 0x92bef8: type_info of the requested type
+extern "C" char g_00935980[];
+// 0x80ba2c: vtable of bad_any_cast
+extern "C" char g_0080ba2c[];
+
+// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+extern "C" void *__cdecl fn_005ab120(Holder **operand)
+{
+    if (operand)
+    {
+        const void *type = *operand
+            ? (*operand)->type()
+            : static_cast<const void *>(g_00929614);
+
+        if (type_info_equal(type, static_cast<const void *>(g_00935980)))
+        {
+            void *result = reinterpret_cast<char *>(*operand) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    BadCast error;
+    fn_0040a3f0(&error);
 }

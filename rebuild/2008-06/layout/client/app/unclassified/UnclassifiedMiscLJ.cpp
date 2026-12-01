@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f9090.cpp
+// AutoRecover_005e1d40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9090.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <new>
-#include <stdlib.h>
+// INFERRED: this is a thiscall thunk that adjusts `this` by -0x44 (a
+// secondary-base-to-primary-base adjustment) and tail-jumps to func_005e1de0.
+// The callee's signature and return type are unknown; assumed no stack arguments.
+extern "C" void __fastcall fn_005e1de0(void* self, int unusedEdx);
 
-// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
-extern std::string g_0097daa0;
-
-// INFERRED: atexit destructor stub for g_0097daa0 at 0x801470
-extern "C" void __cdecl fn_008014c0(void);
-
-extern "C" void __cdecl fn_007f9090(void)
+extern "C" void __fastcall fn_005e1d40(void* self, int unusedEdx)
 {
-    new (&g_0097daa0) std::string("q0adorn");
-    atexit(fn_008014c0);
+    fn_005e1de0(static_cast<char*>(self) - 0x44, unusedEdx);
 }

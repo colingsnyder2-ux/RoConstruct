@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fc8e0.cpp
+// AutoRecover_004eaa40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fc8e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004eaa40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,43 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct FakeBoundProp {
-    void* vtable;       // 0x973d54
-    char pad[0x14];
-    void* heapMember;   // 0x973d6c
+// INFERRED: layout is a boost::signals slot: shared_ptr<slot_base::data_t> at +0/+4,
+// followed by the stored function object at +8 (built by fn_004ea380).
+struct SlotArg {
+    int first;
+    int second;
 };
 
-// INFERRED: layout of the static BoundProp<TextureId,1> object
-extern FakeBoundProp g_00973d54;
-// INFERRED: base vtable address 0x80b730
-extern char g_0080b730[];
+struct SlotData; // boost::signals::detail::slot_base::data_t
 
-extern "C" void fn_007fc8e0(void)
+struct SlotObject {
+    SlotData* px;   // shared_ptr::px
+    void*     pn;   // shared_ptr::pn
+    // function object starts at +8
+    char      func[1];
+};
+
+extern "C" int  __fastcall fn_004ea380(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int  fn_006a0920(int a1);
+extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
+// data_t::data_t()
+extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
+// shared_ptr<data_t>::reset(data_t*)
+extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+
+extern "C" SlotObject* __fastcall fn_004eaa40(SlotObject* self, int unusedEdx, SlotArg* arg)
 {
-    if (g_00973d54.heapMember)
-        ::operator delete(g_00973d54.heapMember);
-    g_00973d54.vtable = g_0080b730;
+    self->px = 0;
+    self->pn = 0;
+    fn_004ea380(self->func, 0, arg->first, arg->second, 0);
+
+    void* mem = (void*)fn_006a0920(0x28);
+    void* data = 0;
+    if (mem) {
+        fn_0041ad40(mem, 0);
+        data = mem;
+    }
+    fn_0041b0f0(self, 0, data);
+    fn_00595840(self, 0);
+    return self;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0042b680.cpp
+// AutoRecover_0054c640.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0042b680.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c640.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the callee at 0x5875e0 takes one stack argument (the instance) and
-// returns the signal object. The other four pushed dwords are consumed by
-// fn_0042b400, which has ret 0x10.
-extern "C" char* __stdcall fn_005875e0(int instance);
-extern "C" int __fastcall fn_0042b400(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-
-// INFERRED: ecx is unused by the target; arg1 is an output/result block that is also returned.
-extern "C" int* __fastcall fn_0042b680(void* self, int unusedEdx, int* out, int instance, int a3, int a4)
+// INFERRED: returns arg + 4 (pointer to a sub-object at offset 4); target is unnamed so fixed fn_ name is used.
+extern "C" char* fn_0054c640(char* self)
 {
-    if (instance != 0)
-    {
-        char* sig = fn_005875e0(instance);
-        fn_0042b400(sig + 0x10, 0, (int)out, (int)&a4, a3, 0);
-        return out;
-    }
-    out[1] = 0;
-    out[2] = 0;
-    *((char*)out + 0xc) = 0;
-    return out;
+    return self + 4;
 }

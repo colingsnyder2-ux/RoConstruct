@@ -1,10 +1,10 @@
 // =============================================================================
-// LDrawPart__LDrawPartWrite.cpp
+// Sound__SoundServiceEvent.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/LDrawPart__LDrawPartWrite.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Sound__SoundServiceEvent.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,67 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/LDrawEntities.h"
+#include "axis-vector-negation/G3D/Vector3.h"
+#include "util/Sound.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/PVInstance.h"
+#include <G3D/System.h>
+#include <fmod.hpp>
 
-namespace RBX { namespace LDraw2Lua {
-bool LDrawPart::writeLua(std::ostream& out, std::string parent) const
+namespace RBX
 {
-    if (type == 1) {
-        LDraw2RobloxPartMap* entry = output->findPartCaseInsensitive(name);
-        if (entry) {
-            NativeRobloxPart* part = entry->getPart();
-            if (part) {
-                writeShape(out, part);
-                writeColor(out);
-                writeTransform(out, part->offset);
-                writeParent(out, parent);
-                out << "\n";
-                return true;
-            }
-        }
-    }
-    return false;
+namespace Soundscape
+{
+
+void logFmodResult(FMOD_RESULT result);
+bool toFmodVector(const G3D::Vector3& value, FMOD_VECTOR& out);
+
+void SoundService::garbageCollectSounds()
+{
+	if (G3D::System::getTick() < nextGarbageCollectTime)
+		return;
+	gcSounds(loadedSounds);
+	gcSounds(loaded3DSounds);
+	nextGarbageCollectTime = G3D::System::getTick() + 5.0;
 }
-} }
+
+void SoundService::onEvent(const RunService*, Heartbeat)
+{
+	if (system)
+	{
+		if (Workspace* workspace = ServiceProvider::find<Workspace>(this))
+		{
+			if (Camera* camera = workspace->getCamera())
+			{
+				G3D::CoordinateFrame cf = camera->getCameraCoordinateFrame();
+				FMOD_VECTOR pos;
+				if (toFmodVector(cf.translation, pos))
+				{
+					FMOD_VECTOR forward;
+					if (toFmodVector(-cf.lookVector(), forward))
+					{
+						FMOD_VECTOR up;
+						if (toFmodVector(cf.upVector(), up))
+						{
+							FMOD_VECTOR vel;
+							vel.x = vel.y = vel.z = 0;
+							if (PVInstance* pv = dynamic_cast<PVInstance*>(camera->getCameraSubjectInstance()))
+							{
+								if (PartInstance* part = pv->getPrimaryPart())
+									toFmodVector(part->getLinearVelocity(), vel);
+							}
+							logFmodResult(system->set3DListenerAttributes(0, &pos, &vel, &forward, &up));
+						}
+					}
+				}
+			}
+		}
+
+		garbageCollectSounds();
+		logFmodResult(system->update());
+	}
+}
+
+}
+}

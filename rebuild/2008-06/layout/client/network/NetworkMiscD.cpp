@@ -1,10 +1,3 @@
-// 004a1d70: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "../../../native-classes/NetworkClientServer2008Server.cpp"
-
-// INFERRED: 004a1d70 is a 5-byte jump to RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer>::~FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_004a1d70 : RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer> { ~Thunk_004a1d70(); };
-Thunk_004a1d70::~Thunk_004a1d70() {}
-
 // 2008-06 native STL instances of the Network/Streaming.cpp unit on the element types of RBX::Network::IdSerializer
 // and StringSender (read-only native-headers/Network/IdSerializer.h), inside the application range 0049c000..004a8000
 // (inactive). The original emits them for IdSerializer::resolvePendingBindings / deserializeInstanceRef and
@@ -263,3 +256,14 @@ template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std
 template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::iterator>;
 template class std::reverse_iterator<std::_Vector_const_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
 template class std::reverse_iterator<std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
+
+// INFERRED: RBX::Network::IdSerializer::sub_004a8b60 (placeholder name for 004a8b60 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+struct Guid;
+bool lookup(const Guid&, unsigned int*);
+
+void RBX::Network::IdSerializer::sub_004a8b60(RakNet::BitStream& stream, unsigned int* out, RBX::Guid::Data& id)
+{
+    deserializeId(stream, id);
+    lookup(*reinterpret_cast<const ::Guid*>(&id), out);
+}

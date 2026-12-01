@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0048f2a0.cpp
+// Workspace__TmplInst_005a3230.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048f2a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Workspace__TmplInst_005a3230.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/Tool.h"
 #include "util/Object.h"
 
 namespace RBX
@@ -28,4 +29,4 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnerService, RBX::Instance, RBX::sSpawnerService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Flag, RBX::Tool, RBX::sFlag>::Creator::create() const;

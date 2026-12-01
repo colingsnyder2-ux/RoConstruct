@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00503ea0.cpp
+// renderscene__RenderBaseMeshMethods2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Inferred_00503ea0.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/renderscene__RenderBaseMeshMethods2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "RenderLib/RenderSceneRender2008.h"
-
-namespace G3D
+#include "ViewNew/RenderBaseMesh.h"
+namespace RBX { namespace RenderBase {
+Mesh::ShadowSurface::ShadowSurface() {}
+Mesh::ShadowSurface::~ShadowSurface() {}
+const G3D::ReferenceCountedPointer<Mesh::Level> Mesh::detailLevel(float detail) const
 {
-
-template void Array<RBX::Render::RenderSurface>::append(const RBX::Render::RenderSurface& value);
-
+	int index = detailIndex(detail);
+	return levels[index].getPointer();
 }
+} }

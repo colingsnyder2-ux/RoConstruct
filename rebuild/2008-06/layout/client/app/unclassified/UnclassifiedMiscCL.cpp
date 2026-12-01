@@ -1,50 +1,59 @@
-// INFERRED: no headers were available, so the layout is a local analog. Bases are
-// polymorphic subobjects at the offsets that the vtable stores in the disassembly write to.
-namespace RBX {
-extern char* sScript;
-class Script;
-class Instance;
+// =============================================================================
+// AutoRecover_007f6510.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6510.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace Stats {
-class Item {
-public:
-    Item();
-    virtual ~Item();
-    char pad[0x0c];
-};
-}
+#include <stdlib.h>
 
-struct B10 { virtual void f10(); };
-struct B14 { virtual void f14(); };
-struct B20 { virtual void f20(); };
-struct B24 { virtual void f24(); char p[0x1c]; };
-struct B44 { virtual void f44(); char p[0x1c]; };
-struct B64 { virtual void f64(); char p[0x1c]; };
-struct B84 { virtual void f84(); char p[0x1c]; };
-struct BA4 { virtual void fa4(); char p[0x1c]; };
-struct BC4 { virtual void fc4(); char p[0x1c]; };
-
-template<class T, class Base, char*& Name>
-class FactoryProduct : public Stats::Item {
-protected:
-    FactoryProduct();
-    B10 b10; B14 b14; B20 b20; B24 b24; B44 b44; B64 b64; B84 b84; BA4 ba4; BC4 bc4;
+// INFERRED: 12-byte by-value accessor, shaped like an MSVC member-function pointer
+// for a class with virtual inheritance: {address, this-adjust, vbtable offset}.
+struct MemberPtr12 {
+    void* fn;
+    int adj;
+    int vb;
 };
 
-template<class T, class Base, char*& Name>
-FactoryProduct<T, Base, Name>::FactoryProduct() : Stats::Item() {}
+extern "C" int __fastcall fn_005da7e0(
+    void* self,
+    int unusedEdx,
+    const char* name,
+    const char* category,
+    MemberPtr12 a,
+    MemberPtr12 b,
+    int flags);
 
-template class FactoryProduct<Script, Instance, sScript>;
-}
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
 
-// INFERRED: RBX::Reflection::Value::sub_00584750 (placeholder name for 00584750 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <G3D/CoordinateFrame.h>
-#include "reflection/type.h"
-#include "AppUnit49C_2008/Streaming2008.h"
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
 
-RBX::Reflection::Value& RBX::Reflection::Value::sub_00584750(const G3D::CoordinateFrame& cf)
+extern "C" void fn_007f6510()
 {
-	_type = &Type::singleton<G3D::CoordinateFrame>();
-	value = cf;
-	return *this;
+    MemberPtr12 a;
+    a.fn = (void*)&fn_005dc090;
+    a.adj = -332;
+    a.vb = 0;
+
+    MemberPtr12 b;
+    b.fn = (void*)&fn_005d7500;
+    b.adj = -332;
+    b.vb = 0;
+
+    fn_005da7e0(g_0097a2d8, -332, "WalkRotationalVelocity", "Control", b, a, 4);
+    atexit((void (__cdecl*)())fn_007ff3e0);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fbdd0.cpp
+// AutoRecover_007ffeb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fbdd0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffeb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: no headers given; layout reconstructed from disassembly only.
 namespace RBX
 {
-
-// INFERRED: base type owning a heap buffer at +0x18
-struct PropBase {
-    char pad[0x14];
-    char* owned;
-    virtual void f() {}
-    virtual ~PropBase() {
-        delete owned;
-    }
+struct TextureId {};
+namespace Reflection
+{
+struct DescriptorBase {
+    int pad[5]; // INFERRED: fills +4..+0x18
+    virtual ~DescriptorBase() {}
 };
-
-// INFERRED: derived type; its vptr is reset to the base vtable after the base body
-struct PropTest3 : public PropBase {
-    virtual ~PropTest3() {}
+struct OwnedPtr {
+    char* p;
+    ~OwnedPtr() { delete p; }
 };
-
-static PropTest3 prop_Test3;
-
-}
+template <class T, int N>
+struct BoundProp : DescriptorBase {
+    OwnedPtr owned; // INFERRED: member at +0x18 deleted in dtor
+    BoundProp() { owned.p = 0; }
+    ~BoundProp() {}
+};
+} // namespace Reflection
+struct Sky {
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+} // namespace RBX

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004c6980.cpp
+// AutoRecover_00569060.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c6980.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00569060.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,51 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: boost::multi_index::detail::ordered_index_node_impl::link with compressed parent/color word.
-struct Local_004c6980_Node;
+// INFERRED: fn_00568d40 is a __thiscall member (object in ecx); modelled as __fastcall
+// with the object pointer first and a dummy edx argument.
+extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
 
-struct Local_004c6980_ParentRef {
-    unsigned int* r;
-    Local_004c6980_ParentRef(unsigned int* r_) : r(r_) {}
-    operator Local_004c6980_Node*() const {
-        return (Local_004c6980_Node*)(*r & ~1u);
-    }
-    Local_004c6980_ParentRef& operator=(Local_004c6980_Node* p) {
-        *r = (unsigned int)p | (*r & 1u);
-        return *this;
-    }
-};
-
-struct Local_004c6980_Node {
-    unsigned int parentcolor_;
-    Local_004c6980_Node* left_;
-    Local_004c6980_Node* right_;
-
-    Local_004c6980_ParentRef parent() { return Local_004c6980_ParentRef(&parentcolor_); }
-    Local_004c6980_Node*& left() { return left_; }
-    Local_004c6980_Node*& right() { return right_; }
-};
-
-extern "C" void fn_004c6870(Local_004c6980_Node* x, Local_004c6980_ParentRef root);
-
-extern "C" void fn_004c6980(Local_004c6980_Node* x, int side, Local_004c6980_Node* position, Local_004c6980_Node* header)
+// INFERRED: the original is a this-adjustor thunk (sub ecx,0x24; jmp 0x568d40). Under the
+// required __cdecl convention the object pointer is taken from the stack and the adjusted
+// pointer is forwarded to the primary-base implementation.
+extern "C" int __cdecl fn_00569060(void* self)
 {
-    if (side == 0) {
-        position->left() = x;
-        if (position == header) {
-            header->parent() = x;
-            header->right() = x;
-        } else if (position == header->left()) {
-            header->left() = x;
-        }
-    } else {
-        position->right() = x;
-        if (position == header->right()) {
-            header->right() = x;
-        }
-    }
-    x->parent() = position;
-    x->left() = 0;
-    x->right() = 0;
-    fn_004c6870(x, header->parent());
+    return fn_00568d40((void*)((char*)self - 0x24), 0);
 }

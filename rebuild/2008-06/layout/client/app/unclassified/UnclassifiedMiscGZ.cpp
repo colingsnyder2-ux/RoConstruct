@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541140.cpp
+// AutoRecover_007f9070.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541140.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9070.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
-// it cannot be declared as a second SortedVertex constructor. It is declared here
-// as a C-linkage __fastcall helper, as the fixed naming convention requires.
-extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-namespace Wml
+// INFERRED: global std::string object at 0x97da84 being dynamically initialized
+extern "C" std::string g_0097da84;
+// INFERRED: string literal data at 0x84da30 used as the initializer
+extern "C" const char g_0084da30[];
+
+// INFERRED: atexit destructor thunk for g_0097da84
+extern "C" void __cdecl fn_008014b0(void);
+
+extern "C" void __cdecl fn_007f9070(void)
 {
-
-template <class Real>
-class ConvexHull2 {
-public:
-    // INFERRED: member layout is unknown, so only a placeholder is declared.
-    class SortedVertex {
-    public:
-        SortedVertex();
-        Real mData[3];
-    };
-};
-
-template <class Real>
-ConvexHull2<Real>::SortedVertex::SortedVertex()
-{
-    fn_005428f0(this, 0);
-}
-
-template class ConvexHull2<float>::SortedVertex;
-
+    new (&g_0097da84) std::string(g_0084da30);
+    atexit(fn_008014b0);
 }

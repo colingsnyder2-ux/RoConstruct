@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00571540.cpp
+// AutoRecover_005527f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00571540.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005527f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout from the disassembly. Offset 0 holds a pointer to a 4-byte
-// heap cell that stores the owner's `this`. A std::list-like container sits at
-// +0x10 (empty allocator slot, then head at +0x14, size at +0x18). The bytes in
-// +4..+0x10 are not touched by this function.
-struct Fn571540Obj {
-    void** owner_cell;   // +0x00
-    int    unused[3];    // +0x04..+0x0F
-    int    list_alloc;   // +0x10 (empty allocator slot)
-    void*  list_head;    // +0x14
-    unsigned list_size;  // +0x18
+// INFERRED: the target is the default constructor of G3D::Array<const void*>.
+// No header excerpt was available, so a minimal local declaration of the class is
+// used. It only exists to produce the mangled name of the private init(int,int)
+// callee, ?init@?$Array@PBX@G3D@@AAEXHH@Z. The real member layout is unknown and
+// not needed here.
+namespace G3D
+{
+
+template <class T>
+class Array {
+public:
+    Array* construct_() {
+        init(0, 0);
+        return this;
+    }
+
+private:
+    void init(int numElements, int maxElements);
 };
 
-// INFERRED: operator new-like allocator; the disassembly pushes one argument (4)
-// and pops 4 bytes, so it is declared with one parameter here.
-extern "C" void* fn_006a0920(int size);
+}
 
-// list<connection_slot_pair,...>::_Buynode (thiscall, no stack args)
-extern "C" void* __fastcall fn_00570d40(void* self, int unusedEdx);
-
-extern "C" Fn571540Obj* __fastcall fn_00571540(Fn571540Obj* self, int unusedEdx)
+extern "C" G3D::Array<const void*>* __fastcall fn_005527f0(G3D::Array<const void*>* self, int unusedEdx)
 {
-    void** cell = (void**)fn_006a0920(4);
-    if (cell)
-        *cell = self;
-    self->owner_cell = cell;
-
-    self->list_head = fn_00570d40(self, 0);
-    self->list_size = 0;
-    return self;
+    return self->construct_();
 }

@@ -1,279 +1,175 @@
-// INFERRED: this looks like boost::iostreams stream_buffer<basic_null_device<char,output>>
-// close-style code. The function calls vtable slot 15 (+0x3c) with 1, then with 2,
-// each inside try/catch(...) { }. It then clears a flag byte at +0x44 and zeroes the
-// dword at +0x58. The class layout below is a guess.
-struct NullStreamBuf
+// INFERRED: every callee is declared as an fn_<address> extern, because no native headers were shown.
+// INFERRED: the callee names in the disassembly comments are mislabeled by identical-code folding, so the real roles are guessed from usage.
+// INFERRED: 0x71f210 is a smart-pointer get(), 0x4dc3d0 is empty(), 0x502a70 is zeroPointer(), 0x540f20 is iterator operator!=.
+// INFERRED: exception-unwind state is not reproduced; the smart pointers are released by explicit calls.
+// INFERRED: g_009738f0 is a global object (list of vertices) used as a 'this' pointer.
+
+struct V3 { float x, y, z; };
+struct Iter { int a, b; };
+
+extern "C" char g_009738f0[];
+
+extern "C" const V3* fn_00510960();
+extern "C" V3* __fastcall fn_00514be0(V3* self, int unusedEdx, const V3* src);
+extern "C" V3* __fastcall fn_00483410(const V3* self, int unusedEdx, V3* ret);
+extern "C" int __fastcall fn_0054c1d0(void* self, int unusedEdx, void* out);
+extern "C" int __fastcall fn_00553850(void* self, int unusedEdx, void* out);
+extern "C" int __fastcall fn_00542710(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00542990(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00548f80(void* self, int unusedEdx, void* out, float t);
+extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, void* other);
+extern "C" void** __fastcall fn_0071f210(void* self, int unusedEdx);
+extern "C" bool __fastcall fn_004dc3d0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" unsigned __fastcall fn_00442cd0(void* self, int unusedEdx);
+extern "C" int* __fastcall fn_0047f7e0(void* self, int unusedEdx, int i);
+extern "C" V3* __fastcall fn_00518b80(void* self, int unusedEdx, int i);
+extern "C" V3* __fastcall fn_004766a0(void* self, int unusedEdx, V3* ret, const V3* p);
+extern "C" V3* __fastcall fn_00525e60(V3* self, int unusedEdx, V3* ret, const V3* o);
+extern "C" V3* __fastcall fn_00525e00(V3* self, int unusedEdx, V3* ret, const V3* o);
+
+typedef void* (__thiscall *VFn1)(void* self, void* out);
+typedef void* (__thiscall *VFn0)(void* self);
+
+extern "C" void fn_00547440(void* self, V3* lo, V3* hi)
 {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void close_impl(int which); // vtable + 0x3c
+    V3 negInf;
+    Iter end;
+    Iter it;
 
-    char pad[0x44 - sizeof(void*)];
-    volatile char flag;     // +0x44
-    char pad2[0x58 - 0x45];
-    int field58;            // +0x58
-};
+    fn_00514be0(lo, 0, fn_00510960());
+    fn_00514be0(hi, 0, fn_00483410(fn_00510960(), 0, &negInf));
 
-extern "C" void __fastcall fn_005f3d80(NullStreamBuf* self, int unusedEdx)
-{
-    // INFERRED: two independent try/catch(...) blocks, then state reset
-    try
+    fn_0054c1d0(self, 0, &end);
+    fn_00553850(self, 0, &it);
+
+    for (;; fn_00542710(&it, 0))
     {
-        self->close_impl(1);
-    }
-    catch (...)
-    {
-    }
-    try
-    {
-        self->close_impl(2);
-    }
-    catch (...)
-    {
-    }
-    if (self->flag)
-        self->flag = 0;
-    self->field58 = 0;
-}
+        if (!fn_00540f20(&it, 0, &end))
+            break;
 
-// INFERRED: the target appears to be a boost::iostreams streambuf close routine.
-// It calls virtual slot 15 (vtable +0x3c) with 1 and then with 2. Each call is in
-// its own try/catch(...) that swallows exceptions. It then resets an optional-like
-// member (storage at +0x40, "initialized" flag at +0x48 within it) and clears the
-// int at +0x9c.
+        void* elem = fn_00542990(&it, 0);
 
-// INFERRED: destructor of the value held in the optional at +0x40. Its real address
-// is unknown because the call target was masked. It is declared with only the
-// object pointer so that edx is not loaded at the call site, as in the original.
-extern "C" void __fastcall fn_005f7000(void* inner);
-
-struct OptionalLike {
-    char storage[0x48];   // 0x40..0x88
-    bool initialized;     // 0x88
-
-    void reset()
-    {
-        if (initialized) {
-            fn_005f7000(this);
-            initialized = false;
+        void* ref1[1];
+        void** o1 = fn_0071f210(elem, 0);
+        ((VFn1)((void**)*o1)[6])(o1, ref1);
+        if (fn_004dc3d0(ref1, 0)) {
+            fn_00502a70(ref1, 0);
+            continue;
         }
-    }
-};
 
-struct Obj15 {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
-    virtual void slot14() = 0;
-    virtual void slot15(int which) = 0;
+        void** o2 = fn_0071f210(elem, 0);
+        void* cframe = ((VFn0)((void**)*o2)[7])(o2);
 
-    char pad1[0x3c];      // 0x04..0x40
-    OptionalLike opt;     // 0x40..0x89
-    char pad2[0x13];      // 0x89..0x9c
-    int  state;           // 0x9c
-};
+        void* ref2[1];
+        fn_00548f80(fn_0071f210(ref1, 0), 0, ref2, 0.0f);
 
-extern "C" void __fastcall fn_005f7340(Obj15* self, int unusedEdx)
-{
-    try {
-        self->slot15(1);
-    } catch (...) {
-    }
-    try {
-        self->slot15(2);
-    } catch (...) {
-    }
-    self->opt.reset();
-    self->state = 0;
-}
-
-// INFERRED: Likely boost::iostreams indirect_streambuf::close() (from filtering_stream).
-// The visible code calls virtual slot 0x3c with argument 1 inside a try block.
-// Everything after that jump is not in the excerpt. It is reconstructed as close(out)
-// in a second try block, then a reset of an optional member and of a flags word.
-// The class layout is a guess.
-
-struct OptStorage005f7510 {
-    char data[0x58];
-    bool initialized; // object +0x98
-};
-
-struct FnObj005f7510 {
-    virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void slot03();
-    virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void closeSide(int which); // vtable offset 0x3c
-    char pad[0x40 - 4];
-    OptStorage005f7510 opt;            // +0x40
-    char pad2[0xb0 - 0x40 - sizeof(OptStorage005f7510)];
-    int flags;                         // +0xb0
-};
-
-extern "C" void __fastcall fn_005f7510(FnObj005f7510* self, int unusedEdx)
-{
-    try {
-        self->closeSide(1);
-    } catch (...) {
-    }
-    // INFERRED: the remainder of the function is not visible in the disassembly excerpt.
-    try {
-        self->closeSide(2);
-    } catch (...) {
-    }
-    // INFERRED: reset of the optional member (storage assumed trivially destructible).
-    if (self->opt.initialized) {
-        self->opt.initialized = false;
-    }
-    self->flags = 0;
-}
-
-#include <string>
-#include <algorithm>
-
-// INFERRED: original is std::transform(begin, end, begin, op) with a cdecl wrapper.
-extern "C" void fn_0064fd00(std::string* s, int (*op)(int))
-{
-    std::transform(s->begin(), s->end(), s->begin(), op);
-}
-
-// INFERRED: layout taken from the disassembly: vtable at +0, heap handle at +4, owns-heap flag at +8.
-struct HeapHolder {
-    void* m_vtable;
-    void* m_heap;
-    char  m_ownsHeap;
-};
-
-// INFERRED: unknown global at 0x00871f58 (a vtable) stored into the object's first dword.
-extern "C" char g_00871f58[];
-
-extern "C" __declspec(dllimport) int __stdcall HeapDestroy(void* hHeap);
-
-extern "C" void __fastcall fn_007a5d12(HeapHolder* self, int unusedEdx)
-{
-    self->m_vtable = g_00871f58;
-    if (self->m_ownsHeap != 0) {
-        void* h = self->m_heap;
-        if (h != 0) {
-            HeapDestroy(h);
+        char* list = (char*)fn_0071f210(ref2, 0) + 0xc;
+        for (int i = 0; i < (int)fn_00442cd0(list, 0); ++i)
+        {
+            int idx = *fn_0047f7e0(list, 0, i);
+            V3* vert = fn_00518b80((void*)g_009738f0, 0, idx);
+            V3 w;
+            V3 tmp;
+            fn_004766a0(cframe, 0, &w, vert);
+            fn_00514be0(hi, 0, fn_00525e60(hi, 0, &tmp, &w));
+            fn_00514be0(lo, 0, fn_00525e00(lo, 0, &tmp, &w));
         }
+
+        fn_00502a70(ref2, 0);
+        fn_00502a70(ref1, 0);
     }
 }
 
-#include <windows.h>
-#include <intrin.h>
+#include <stdlib.h>
 
-// INFERRED: ATL thunk pool init (atlthunk.obj, _InitThunkPool).
-extern "C" void* g_0097f308;
-extern "C" FARPROC g_0097f30c;
-extern "C" FARPROC g_0097f310;
-
-extern "C" BOOL fn_007a5f56(void)
-{
-    if (IsProcessorFeaturePresent(12) == FALSE)
-    {
-        g_0097f308 = (void*)1;
-        return TRUE;
-    }
-
-    HMODULE hKernel = LoadLibraryA("kernel32.dll");
-    if (hKernel != NULL)
-    {
-        g_0097f30c = GetProcAddress(hKernel, "InterlockedPushEntrySList");
-        g_0097f310 = GetProcAddress(hKernel, "InterlockedPopEntrySList");
-    }
-
-    if (g_0097f30c == NULL || g_0097f310 == NULL)
-        return FALSE;
-
-    // INFERRED: &NtCurrentTeb()->ProcessEnvironmentBlock->AtlThunkSListPtr32
-    void* volatile* pHeader = (void* volatile*)(*(char**)((char*)__readfsdword(0x18) + 0x30) + 0x34);
-    void* pool = *pHeader;
-    if (pool == NULL)
-    {
-        LONG* block = (LONG*)HeapAlloc(GetProcessHeap(), 0, 8);
-        if (block == NULL)
-            return FALSE;
-        block[0] = 0;
-        block[1] = 0;
-        if (InterlockedCompareExchange((volatile LONG*)pHeader, (LONG)block, 0) != 0)
-            HeapFree(GetProcessHeap(), 0, block);
-        pool = *pHeader;
-    }
-    g_0097f308 = pool;
-    return TRUE;
+namespace G3D {
+// INFERRED: minimal declaration; only the out-of-line default ctor is referenced
+// (??0CoordinateFrame@G3D@@QAE@XZ at 0x4782d0).
+class CoordinateFrame {
+public:
+    CoordinateFrame();
+private:
+    float storage[12];
+};
 }
 
-// INFERRED: the two 12-byte by-value arguments are virtual-inheritance style
-// member-function-pointer triples {code address, adjustment, index}.
-struct RbxMemberPtr
+// INFERRED: global G3D::CoordinateFrame object at 0x97386c
+extern G3D::CoordinateFrame g_0097386c;
+// INFERRED: exit-time destructor thunk for the global above (0x7fc640)
+extern "C" void __cdecl fn_007fc640(void);
+
+#pragma optimize("g", off)
+extern "C" void fn_007f26a0(void)
 {
-    void* fn;
-    int adj;
-    int idx;
-};
+    g_0097386c.G3D::CoordinateFrame::CoordinateFrame();
+    atexit(fn_007fc640);
+}
 
-// INFERRED: getter / setter thunks referenced by address only.
-extern "C" void fn_005dc480();
-extern "C" void fn_005d8c10();
+// INFERRED: static initializer: constructs a global at 0x9738f0, then registers its destructor via atexit.
+#pragma optimize("g", off)
+extern "C" int __fastcall fn_0054feb0(void* self);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
 
-// INFERRED: the callee takes (name, category, setter, getter, flag) after 'this'.
-extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      RbxMemberPtr setter, RbxMemberPtr getter,
-                                      int flag);
+extern "C" char g_009738f0[];
 
-namespace RBX {
+extern "C" void __cdecl fn_007fc650(void);
 
-// INFERRED: the property descriptor type is unknown; this stand-in has a non-trivial
-// destructor so the compiler emits the atexit registration.
-struct PropLeftLegType
+extern "C" void fn_007f26c0(void)
 {
-    char storage[0x40]; // INFERRED: size unknown
-    PropLeftLegType()
-    {
-        RbxMemberPtr getter = { (void*)&fn_005dc480, -332, 0 };
-        RbxMemberPtr setter = { (void*)&fn_005d8c10, -332, 0 };
-        fn_005da4e0(this, 0, "LeftLeg", "Data", setter, getter, 1);
-    }
-    ~PropLeftLegType(); // INFERRED: defined elsewhere (0x7ff2e0 stub calls it)
-};
+    fn_0054feb0(g_009738f0);
+    atexit(fn_007fc650);
+}
 
-PropLeftLegType propLeftLeg;
+#pragma optimize("g", off)
+extern "C" int __fastcall fn_00551600(void* self);
+extern "C" void __cdecl fn_007fc660(void);
+extern "C" int __cdecl _atexit(void (__cdecl *)(void));
+extern "C" char g_00973934[];
 
+extern "C" void fn_007f26e0(void)
+{
+    // INFERRED: callee is thiscall with no stack args actually pushed
+    fn_00551600((void*)g_00973934);
+    _atexit(fn_007fc660);
+}
+
+#pragma optimize("g", off)
+struct HuffmanEncodingTreeNode;
+namespace DataStructures {
+template <class T> struct CircularLinkedList { CircularLinkedList(); };
+}
+extern DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_00973928;
+extern "C" int __cdecl atexit(void (__cdecl *fn)(void));
+extern "C" void __cdecl fn_007fc670(void);
+
+// INFERRED: static-initializer for a global CircularLinkedList instance
+extern "C" void fn_007f2700(void)
+{
+    g_00973928.CircularLinkedList<HuffmanEncodingTreeNode*>::CircularLinkedList();
+    atexit(fn_007fc670);
+}
+
+namespace boost {
+    // ?call_once@boost@@YAXP6AXXZAAJ@Z
+    void call_once(void (*func)(), long& flag);
+}
+
+// INFERRED: one-time init routine at 0x54ab60
+extern "C" void fn_0054ab60();
+
+// INFERRED: once-flag guarding the init
+extern "C" long g_00973984;
+
+// INFERRED: singleton pointer filled in by the init routine
+extern "C" void* g_0097db44;
+
+#pragma optimize("", off)
+
+// INFERRED: singleton-style accessor: run one-time init guarded by the flag,
+// then return the stored pointer.
+extern "C" void* fn_0054ab40()
+{
+    boost::call_once(fn_0054ab60, g_00973984);
+    return g_0097db44;
 }

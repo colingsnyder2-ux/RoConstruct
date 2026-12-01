@@ -1,70 +1,49 @@
-// INFERRED: boost 1.34.1 signals connection; header supplies layout (con at +4, controlling_connection at +8 of shared_count).
-#include <boost/signals/connection.hpp>
-#include <cassert>
+// =============================================================================
+// AutoRecover_007f6630.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6630.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace boost {
-  namespace signals {
+#include <stdlib.h>
 
-    void connection::disconnect() const
-    {
-      if (this->connected()) {
-        // Hold a reference: 'this' may disappear during disconnect.
-        shared_ptr<detail::basic_connection> local_con = con;
+// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
+struct FnPtrRec {
+    int fn;
+    int adj;
+    int zero;
+};
 
-        void (*signal_disconnect)(void*, void*) = local_con->signal_disconnect;
+// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnPtrRec first, FnPtrRec second, int flags);
 
-        // Clear before calling to avoid infinite loop.
-        local_con->signal_disconnect = 0;
+// INFERRED: the two function targets stored in the records (unknown functions).
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
 
-        signal_disconnect(local_con->signal, local_con->signal_data);
+extern "C" void fn_007ff320(void);
 
-        typedef std::list<detail::bound_object>::iterator iterator;
-        for (iterator i = local_con->bound_objects.begin();
-             i != local_con->bound_objects.end(); ++i) {
-          assert(i->disconnect != 0);
-          i->disconnect(i->obj, i->data);
-        }
-      }
-    }
+// INFERRED: global object at 0x97a3ec constructed during static initialization.
+extern "C" char g_0097a3ec[];
 
-  }
+extern "C" void fn_007f6630(void)
+{
+    FnPtrRec getter = { (int)&fn_005dc2b0, -332, 0 };
+    FnPtrRec setter = { (int)&fn_005d7530, -332, 0 };
+    // INFERRED: dummy edx value chosen to equal the value already in edx (original is __thiscall, edx untouched)
+    fn_005da8b0(g_0097a3ec, -332, "Sit", "Control", setter, getter, 4);
+    atexit(fn_007ff320);
 }
-
-// INFERRED: standalone stand-in types. The static's atexit destructor deletes the
-// pointer at +0x18 (0x97ad8c - 0x97ad74) and then resets the vptr to the base vtable.
-// INFERRED: operator delete is throw() as in the MSVC 2008 <new> header, so no EH frame is emitted.
-void __cdecl operator delete(void*) throw();
-
-namespace RBX {
-namespace Reflection {
-
-class PropBase {
-public:
-    int fields[5]; // INFERRED: pads the layout so the owned pointer lands at +0x18
-    PropBase() {}
-    virtual ~PropBase() {}
-    virtual void anchor();
-};
-
-template <class T, int B>
-class BoundProp : public PropBase {
-public:
-    T* owned; // INFERRED: heap-owned member freed in the destructor (operator delete)
-    BoundProp() : owned(new T) {}
-    virtual ~BoundProp() { delete owned; }
-};
-
-} // namespace Reflection
-
-class Sky {
-public:
-    static Reflection::BoundProp<int, 1> prop_StarCount;
-};
-
-Reflection::BoundProp<int, 1> Sky::prop_StarCount;
-
-} // namespace RBX
-
-// SoundChannel::preloadSound 005bc610 and SoundChannel::setSoundId 005bd360 now live in SoundChannel.cpp, the original
-// util/Sound.cpp unit: setSoundId expands releaseChannel 005b97f0 inline, which needs the same translation unit.
-// The earlier draft here called raw addresses and did not compile into either target; nothing is defined here now.

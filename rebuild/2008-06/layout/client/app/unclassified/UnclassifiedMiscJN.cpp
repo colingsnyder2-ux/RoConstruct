@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00552a60.cpp
+// AutoRecover_004e9550.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552a60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9550.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,67 +16,80 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: iterator type is an 8-byte POD; element type is a node holding a deque-like
-// container at +0xc and an index at +0x24.
-struct Fn552a60Iter {
-    int a;
-    int b;
+// INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set; layouts taken from the disassembly.
+
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" char g_00826bfc[]; // Array<int> vtable
+
+// INFERRED: Array<int> as a 16-byte value (vtable + 3 dwords) copied via fn_004e7880
+struct Val {
+    void* vt;
+    int a, b, c;
+    Val(const Val& o) { vt = (void*)g_00826bfc; fn_004e7880(this, 0, (int)&o); }
 };
 
-extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00552e60(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_005529b0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00552ec0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005528e0(void* self, int unusedEdx, int a1, int a2);
+struct Node {
+    unsigned hash;   // +0
+    unsigned key;    // +4
+    Val value;       // +8
+    Node* next;      // +0x18
+};
 
-// INFERRED: iterator helpers (compare, increment, dereference), container size/back
-extern "C" int __fastcall fn_00540f20(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00541160(void* self, int unusedEdx);
-extern "C" int* __fastcall fn_005462c0(void* self, int unusedEdx);
-extern "C" char* __fastcall fn_00541180(void* self, int unusedEdx);
-extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);
-extern "C" int* __fastcall fn_00552e90(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e8a00(void* self, int unusedEdx, unsigned key, Val v, unsigned hash, Node* next);
 
-extern "C" int __fastcall fn_00552a60(char* self, int unusedEdx)
+// INFERRED: exe ?malloc@System@G3D@@SAPAXI@Z: System is a class with static members
+namespace G3D { class System { public: static void* malloc(unsigned n); }; }
+
+struct EdgeTable {
+    int unk0;
+    int count;         // +4
+    Node** bucket;     // +8
+    unsigned nBuckets; // +0xc
+    void resize(int n);
+    void set(const unsigned& key, const Val& value);
+};
+
+void EdgeTable::set(const unsigned& key, const Val& value)
 {
-    int total = 0;
-    Fn552a60Iter it;
-    Fn552a60Iter endIt;
-
-    fn_00540630(self + 8, 0, (int)&it);
-    for (;;) {
-        int e = fn_00540660(self + 8, 0, (int)&endIt);
-        if (!(unsigned char)fn_00540f20(&it, 0, e))
-            break;
-        int* p = fn_005462c0(&it, 0);
-        p[0x24 / 4] = 0;
-        fn_00541160(&it, 0);
-    }
-
-    Fn552a60Iter it2;
-    Fn552a60Iter endIt2;
-    fn_00540630(self + 8, 0, (int)&it2);
-    for (;;) {
-        int e = fn_00540660(self + 8, 0, (int)&endIt2);
-        if (!(unsigned char)fn_00540f20(&it2, 0, e))
-            break;
-        char* node = fn_00541180(&it2, 0);
-        while (*(unsigned*)(node + 0x24) < fn_00546320(node + 0xc, 0)) {
-            int* slot = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
-            int other = *slot;
-            char* found = (char*)fn_005529b0(self, 0, other);
-            if (found != node) {
-                int* last = fn_00552e90(node + 0xc, 0);
-                int* dst = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
-                *dst = *last;
-                fn_00552ec0(node + 0xc, 0);
-                total += fn_005528e0(self, 0, other, (int)found);
-            } else {
-                *(int*)(node + 0x24) += 1;
-            }
+    unsigned hash = key;
+    unsigned idx = hash % nBuckets;
+    Node* n = bucket[idx];
+    if (!n) {
+        Node* nn = (Node*)G3D::System::malloc(0x1c);
+        if (nn) {
+            fn_004e8a00(nn, 0, key, value, hash, 0);
+            bucket[idx] = nn;
+        } else {
+            bucket[idx] = 0;
         }
-        fn_00541160(&it2, 0);
+        ++count;
+        return;
     }
-    return total;
+    int len = 1;
+    bool found = true;
+    for (;;) {
+        found = found && hash == n->hash;
+        if (hash == n->hash && n->key == hash) {
+            Val* v = &n->value;
+            if ((const Val*)v != &value) {
+                fn_004d7e30(v, 0);
+                fn_004e7880(v, 0, (int)&value);
+            }
+            return;
+        }
+        n = n->next;
+        ++len;
+        if (!n) break;
+    }
+    if (!found && len > 5 && (int)nBuckets < count * 20) {
+        resize(nBuckets * 2 + 1);
+    }
+    idx = hash % nBuckets;
+    Node* nn = (Node*)G3D::System::malloc(0x1c);
+    if (nn) {
+        fn_004e8a00(nn, 0, key, value, hash, bucket[idx]);
+    }
+    bucket[idx] = nn;
+    ++count;
 }

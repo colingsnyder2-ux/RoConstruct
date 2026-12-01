@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_005802b0.cpp
+// Inferred_004b26a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_005802b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_004b26a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_005802b0 (placeholder name for 005802b0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sub_004b26a0 (placeholder name for 004b26a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
-#include "v8datamodel/Feature.h"
+#include "v8datamodel/JointInstance.h"
 
 namespace RBX
 {
 
-boost::shared_ptr<Object> __stdcall sub_005802b0()
+boost::shared_ptr<Object> __stdcall sub_004b26a0()
 {
-	return Creatable<Instance>::create<Hole>();
+	return Creatable<Instance>::create<Weld>();
 }
 
 }

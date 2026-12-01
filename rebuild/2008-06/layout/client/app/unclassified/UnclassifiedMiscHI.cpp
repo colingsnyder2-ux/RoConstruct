@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00550f60.cpp
+// AutoRecover_00548ec0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00550f60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00548ec0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <utility>
-
-typedef std::pair<int, std::string> Local_00550f60_Pair;
-
-extern "C" Local_00550f60_Pair* __fastcall fn_00550f60(Local_00550f60_Pair* self, int unusedEdx, const Local_00550f60_Pair* other)
+// INFERRED: minimal local G3D declarations; no native header include path known for G3D
+namespace G3D
 {
-    Local_00550f60_Pair* volatile p = self;
-    const Local_00550f60_Pair* volatile& q = *(const Local_00550f60_Pair* volatile*)&other;
-    p->first = q->first;
-    const std::string& s = q->second;
-    p->second.std::basic_string<char>::basic_string(s);
-    return p;
+class VAR {
+public:
+    bool valid() const;
+};
+class RenderDevice {
+public:
+    void beginIndexedPrimitives();
+    void setVertexArray(const VAR& v);
+    void setTexCoordArray(unsigned int unit, const VAR& v);
+};
+}
+
+extern "C" int fn_00548cb0();
+
+// INFERRED: globals at 0x9738a1 / 0x9738d0 / 0x973940 / 0x973960 / 0x973908, named by address
+extern unsigned char g_9738a1;
+extern G3D::VAR g_9738d0;
+extern G3D::VAR g_973940;
+extern G3D::VAR g_973960;
+extern G3D::VAR g_973908;
+
+extern "C" void fn_00548ec0(G3D::RenderDevice* rd, bool useTex0, bool useTex2)
+{
+    fn_00548cb0();
+    if (g_9738a1) {
+        return;
+    }
+    rd->beginIndexedPrimitives();
+    if (g_9738d0.valid()) {
+        rd->setVertexArray(g_9738d0);
+    }
+    if (g_973940.valid()) {
+        rd->setVertexArray(g_973940);
+    }
+    if (useTex0 && g_973960.valid()) {
+        rd->setTexCoordArray(0, g_973960);
+    }
+    if (useTex2 && g_973908.valid()) {
+        rd->setTexCoordArray(2, g_973908);
+    }
 }

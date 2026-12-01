@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005fc0a0.cpp
+// AutoRecover_00800150.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005fc0a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00800150.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_005fbff0(void* self, int unusedEdx, int a1);
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: layout from disassembly; vector-like container of 8-byte elements (begin +0xc, end +0x10).
-struct PairVec {
-    char pad[0xc];
-    struct Elem { int first; int second; } *begin;
-    Elem* end;
-};
-
-struct Target {
-    char pad[0x108];
-    PairVec* vec;
-};
-
-extern "C" bool __fastcall fn_005fc0a0(Target* self, int unusedEdx, unsigned int index)
+// INFERRED: headers not shown; minimal local layout. Member at +0x1c is a heap pointer freed in the dtor, then the base vtable is restored.
+namespace RBX
 {
-    PairVec* v = self->vec;
-    unsigned int size = v ? (unsigned int)(v->end - v->begin) : 0;
-    if (index > size)
-        return false;
-    unsigned int i = index - 1;
-    if (i >= (unsigned int)(v->end - v->begin))
-        _invalid_parameter_noinfo();
-    fn_005fbff0(self, 0, v->begin[i].first);
-    return true;
+class TextureId {};
+namespace Reflection
+{
+class PropDescriptorBase {
+public:
+    int pad[6]; // INFERRED: fills offsets 4..0x1b
+    virtual ~PropDescriptorBase() {}
+    virtual void anchor();
+};
+void PropDescriptorBase::anchor() {}
+template <class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    char* owned; // INFERRED: offset 0x1c, freed in dtor
+    ~BoundProp() { delete owned; }
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }

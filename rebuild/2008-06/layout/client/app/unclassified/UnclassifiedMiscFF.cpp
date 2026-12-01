@@ -1,10 +1,10 @@
 // =============================================================================
-// HttpRecovery_007a60ea.cpp
+// AutoRecover_00540370.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/HttpRecovery_007a60ea.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540370.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// util/http.cpp, but it is a statically linked ATL/XTP array helper (CXTIconHandle range). Names INFERRED from the body.
-#include <windows.h>
-struct Fn007a60eaArray16 {
-    short* data;
-    int count;
-    short* elementAt(int index);
+// INFERRED: object at +8 is a G3D::ReferenceCountedPointer<VertexAndPixelShader>; the callee is its private zeroPointer(), called directly on this+8.
+struct fn_00540370_Object {
+    char pad[8];
 };
-short* Fn007a60eaArray16::elementAt(int index)
+
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00540370(fn_00540370_Object* self, int unusedEdx)
 {
-    if (index >= 0 && index < count)
-        return &data[index];
-    RaiseException(0xC000008C, EXCEPTION_NONCONTINUABLE, 0, 0);
-    __assume(0);   // INFERRED: target ends right after the RaiseException call (no epilogue)
+    fn_00502a70((char*)self + 8, 0);
 }

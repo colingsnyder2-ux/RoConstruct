@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e0c20.cpp
+// AutoRecover_0049b160.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e0c20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049b160.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,78 +16,95 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: boost::date_time::str_from_delimited_time_duration for posix_time.
-#include <string>
-#include <boost/tokenizer.hpp>
-#include <boost/date_time/posix_time/posix_time_types.hpp>
-#include <boost/date_time/int_adapter.hpp>
+extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 
-extern "C" int fn_005be120(int a1);
-extern "C" int fn_005e01b0(int a1);
-extern "C" boost::int64_t fn_005e0020(int a1);
+extern "C" char g_009291fc;
+extern "C" char g_00937c18;
+extern "C" _ThrowInfo g_008d362c;
 
-#define ROC_LEX_INT(s)      fn_005be120((int)&(s))
-#define ROC_LEX_USHORT(s)   ((unsigned short)fn_005e01b0((int)&(s)))
-#define ROC_LEX_I64(s)      fn_005e0020((int)&(s))
-
-extern "C" boost::int64_t* fn_005e0c20(std::string& s)
+namespace std
 {
-    unsigned short min = 0, sec = 0;
-    int hour = 0;
-    bool is_neg = (s.at(0) == '-');
-    boost::int64_t fs = 0;
-    int pos = 0;
+    // INFERRED: Storage size follows the verified analog.
+    struct bad_cast {
+        char storage[12];
+        bad_cast(const char*);
+    };
+}
 
-    typedef std::basic_string<char>::traits_type traits_type;
-    typedef boost::char_separator<char, traits_type> char_separator_type;
-    typedef boost::tokenizer<char_separator_type,
-                             std::basic_string<char>::const_iterator,
-                             std::basic_string<char> > tokenizer;
-    typedef tokenizer::iterator tokenizer_iterator;
+extern "C" void (__thiscall *g_00802864)(std::bad_cast*, const char*);
 
-    char sep_chars[5] = {'-', ':', ',', '.'};
-    char_separator_type sep(sep_chars);
-    tokenizer tok(s, sep);
+__forceinline std::bad_cast::bad_cast(const char* message) {
+    g_00802864(this, message);
+}
 
-    for (tokenizer_iterator beg = tok.begin(); beg != tok.end(); ++beg) {
-        switch (pos) {
-        case 0: {
-            hour = ROC_LEX_INT(*beg);
-            break;
-        }
-        case 1: {
-            min = ROC_LEX_USHORT(*beg);
-            break;
-        }
-        case 2: {
-            sec = ROC_LEX_USHORT(*beg);
-            break;
-        }
-        case 3: {
-            int digits = static_cast<int>(beg->length());
-            if (digits >= 6) {
-                fs = ROC_LEX_I64(beg->substr(0, 6));
-            } else {
-                fs = ROC_LEX_I64(*beg);
-            }
-            if (digits < 6) {
-                int pad = 6 - digits;
-                boost::int64_t mul = 1;
-                while (pad-- > 0) mul *= 10;
-                fs *= mul;
-            }
-            break;
-        }
-        }
-        pos++;
+namespace {
+    // INFERRED: The destructor and clone occupy vtable slots 0 and 2.
+    struct Value {
+        virtual ~Value();
+        virtual void unused();
+        virtual Value* clone();
+    };
+
+    __forceinline Value* cloneValue(Value* value) {
+        if (value)
+            return value->clone();
+        return 0;
     }
 
-    typedef boost::posix_time::time_duration::traits_type traits;
-    boost::int64_t ticks = traits::to_tick_count(hour, min, sec, fs);
-    if (is_neg) {
-        boost::date_time::int_adapter<boost::int64_t> a(ticks);
-        ticks = (a * -1).as_number();
+    // INFERRED: The copied argument holds a pointer and its cloned owner.
+    struct Argument {
+        void* value;
+        Value* owner;
+
+        Argument(void*, Value*);
+        ~Argument();
+    };
+
+    __forceinline Argument::Argument(void* p, Value* q) : value(p) {
+        owner = cloneValue(q);
     }
-    (*(boost::int64_t*)&s) = ticks;
-    return (boost::int64_t*)&s;
+
+    __forceinline Argument::~Argument() {
+        if (owner)
+            delete owner;
+    }
+
+    // INFERRED: The input method occupies vtable slot 1.
+    struct Input {
+        virtual void unused();
+        virtual void get(int, Argument*);
+    };
+
+    // INFERRED: The object holds these fields at offsets 0x40 and 0x44.
+    struct S {
+        char padding[64];
+        void* value;
+        Value* owner;
+    };
+}
+
+extern "C" int __fastcall fn_0049b0b0(void* self, int unusedEdx, int a1, int a2, int a3);
+
+extern "C" void __fastcall fn_0049b160(S* self, int unusedEdx, void* object, Input* input) {
+    Argument argument(self->value, self->owner);
+    input->get(1, &argument);
+
+    void* result = __RTDynamicCast(
+        object, 0,
+        &g_009291fc,
+        &g_00937c18,
+        0);
+
+    if (!result) {
+        std::bad_cast error("bad cast");
+        _CxxThrowException(&error, &g_008d362c);
+        __assume(0);
+    }
+
+    fn_0049b0b0(
+        self,
+        reinterpret_cast<int>(&argument),
+        reinterpret_cast<int>(result),
+        reinterpret_cast<int>(reinterpret_cast<char*>(input) + 4),
+        reinterpret_cast<int>(&argument));
 }

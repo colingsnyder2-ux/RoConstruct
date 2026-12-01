@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005ac0d0.cpp
+// AutoRecover_007fce10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005ac0d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fce10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,30 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <G3D/CoordinateFrame.h>
-#include "lua/LuaBridge.h"
-#include <g3d/coordinateframe.h>
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include <boost/any.hpp>
-template class RBX::Lua::Bridge<G3D::CoordinateFrame, true>;
-template bool RBX::Lua::Bridge<G3D::CoordinateFrame, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-template bool RBX::Lua::Bridge<G3D::CoordinateFrame, true>::getValue<boost::any>(lua_State*, size_t, boost::any&);
-template bool RBX::Lua::Bridge<G3D::CoordinateFrame, true>::getValue<G3D::CoordinateFrame>(lua_State*, size_t, G3D::CoordinateFrame&);
+// INFERRED: the original headers were not available, so the types below are minimal
+namespace RBX
+{
+class TextureId {};
+namespace Reflection
+{
+struct DescriptorBase {
+    virtual __forceinline ~DescriptorBase() {}
+    char pad[0x18];
+};
+template <class T, bool B>
+class BoundProp : public DescriptorBase {
+public:
+    char* ptr;
+    BoundProp() : ptr(0) {}
+    __forceinline ~BoundProp() {
+        if (ptr)
+            delete ptr;
+    }
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, true> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, true> Sky::prop_SkyRt;
+}

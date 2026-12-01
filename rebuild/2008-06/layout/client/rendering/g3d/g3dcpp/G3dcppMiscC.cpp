@@ -1,10 +1,10 @@
 // =============================================================================
-// GImage__G3DGImageFlip2008.cpp
+// Vector3__ViewRbxGfxConstructor2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImage__G3DGImageFlip2008.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__ViewRbxGfxConstructor2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,102 +16,41 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#line 1 ".\\G3Dcpp\\GImage.cpp"
-/**
-  @file GImage.cpp
-  @author Morgan McGuire, morgan@graphics3d.com
-  @created 2002-05-27
-  @edited  2006-02-10
- */
-#include "G3D/platform.h"
-#include "G3D/GImage.h"
-#include "G3D/debug.h"
-#include "G3D/stringutils.h"
-#include "G3D/TextInput.h"
-#include "G3D/TextOutput.h"
-#include "G3D/BinaryInput.h"
-#include "G3D/BinaryOutput.h"
-#include "G3D/Log.h"
-
-#include "../png/png.h"
-#include <sys/stat.h>
-#include <assert.h>
-#include <sys/types.h>
-
-//////////////////////////////////////////////////////////////////////////////////////////////
-
-namespace G3D
-{
-
-void GImage::flipRGBAVertical(
-	const uint8*            in,
-	uint8*                  out,
-	int                     width,
-	int                     height) {
-
-	// Allocate a temp row so the operation
-	// is still safe if in == out
-	uint8* temp = (uint8*)System::malloc(width * 4);
-#line 393
-	alwaysAssertM(temp != NULL, "Out of memory");
-
-	int oneRow = width * 4;
-
-	// if height is an odd value, don't swap odd middle row
-	for (int i = 0; i < height / 2; ++i) {
-		int topOff = i * oneRow;
-		int botOff = (height - i - 1) * oneRow;
-		System::memcpy(temp,         in + topOff, oneRow);
-		System::memcpy(out + topOff, in + botOff, oneRow);
-		System::memcpy(out + botOff, temp,        oneRow);
-	}
-
-	System::free(temp);
+// INFERRED: constructor identity from unique exact candidate, RTTI vtable and original caller.
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+#include "RenderLib/ViewNew2008.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8tree/Service.h"
+#include <boost/bind.hpp>
+namespace RBX { namespace ViewNew {
+ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid(false) {
+ renderLibScene.reset(new RenderNew::RenderScene);
+ textureManager.reset(new G3D::TextureManager(0xa00000));
+ sceneManager.reset(new RenderBase::SimpleSceneManager(renderLibScene.get()));
+ materialFactory.reset(new MaterialFactory(textureManager.get()));
+ renderLibScene->setThrottle(0.f,0.f,false,0.f);
+ Lighting* lighting = ServiceProvider::find<Lighting>(dm.get());
+ lightingChangedConnection = Lighting::event_LightingChanged.connect(lighting, boost::bind(&ViewRbxGfx::invalidateLighting,this,_1),10);
+ dm->getWorkspace()->visitDescendents(boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded,this,_1));
+ workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
+     dm->getWorkspace(),
+     boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded,this,_1),
+     10);
 }
+}}
 
-////////////////////////////////////////////////////////////////////////////////////////
-
-void GImage::convertToRGB() {
-	switch(channels) {
-	case 1:
-		{
-			// Spread
-			uint8* old = _byte;
-			_byte = NULL;
-			resize(width, height, 3);
-			for (int i = width * height - 1; i >= 0; --i) {
-				const uint8  s = old[i];
-				Color3uint8& d = ((Color3uint8*)_byte)[i];
-				d.r = d.g = d.b = s;
-			}
-			System::free(old);
-		}
-		break;
-
-	case 3:
-		return;
-
-	case 4:
-		// Strip alpha
-		{
-			Color4uint8* old = (Color4uint8*)_byte;
-			_byte = NULL;
-			resize(width, height, 3);
-			for (int i = width * height - 1; i >= 0; --i) {
-				const Color4uint8   s = old[i];
-				Color3uint8&        d = ((Color3uint8*)_byte)[i];
-				d.r = s.r;
-				d.g = s.g;
-				d.b = s.b;
-			}
-			System::free(old);
-		}
-		break;
-
-	default:
-#line 3072
-		alwaysAssertM(false, "Bad number of channels in input image");
-	}
+// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
+extern std::string makeAssetPath(const char*);
+extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+extern RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
+namespace RBX { namespace ViewNew {
+MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager) {
+ surfacesTexture = createPartTexture(textureManager, makeAssetPath("textures\\surfaces.png"), true);
+ fileMeshTexture = createPartTexture(textureManager, makeAssetPath("textures\\JohnTex.png"), false);
+ megaTexture = createStripTexture(textureManager, makeAssetPath("textures\\SurfacesStrip.png"));
 }
-
-}
+}}

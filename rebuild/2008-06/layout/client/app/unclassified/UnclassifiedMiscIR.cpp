@@ -1,10 +1,10 @@
 // =============================================================================
-// MetadataRecovery_00443ab0.cpp
+// AutoRecover_00634410.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/MetadataRecovery_00443ab0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00634410.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/object.h"
-#include "reflection/property.h"
-#include "reflection/function.h"
-#include "reflection/signal.h"
+#include <new>
+// INFERRED: boost::any::holder<function<void(shared_ptr<Instance>)>>::clone() is `new holder(held)`.
+// fn_006a0920 is operator new(size); fn_006343a0 is the holder copy constructor (held = this+8).
+extern "C" void* __cdecl fn_006a0920(unsigned int size);
+extern "C" void* __fastcall fn_006343a0(void* self, int unusedEdx, void* heldSrc);
 
-namespace RBX { namespace Metadata {
-
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::PropertyDescriptor& descriptor) const
+extern "C" void* __fastcall fn_00634410(char* self, int unusedEdx)
 {
-    Instance* item = classes ? classes->findFirstChildByName(descriptor.owner.name.name) : NULL;
-    if (item) {
-        RBX::Reflection::Metadata::Properties* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Properties>();
-        if (members) return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.name));
-    }
-    return NULL;
+    void* mem = fn_006a0920(0x28);
+    if (!mem)
+        return 0;
+    return fn_006343a0(mem, 0, self + 8);
 }
-
-}}

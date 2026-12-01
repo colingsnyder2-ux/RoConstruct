@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00578c20.cpp
+// AutoRecover_0045b8c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00578c20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b8c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,47 +16,59 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header available; callees declared by address. Target is a
-// __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
+// INFERRED: this is boost::shared_count::shared_count(Instance* p, Creatable<Instance>::Deleter d).
+// It allocates an sp_counted_impl_pd block (0x14 bytes: vtable, use_count, weak_count, ptr, deleter).
+// On exception it runs the deleter on p and rethrows.
 
-struct ArrayAndFlags {
-    unsigned char array[0xc];   // G3D::Array<Vector4>
-    unsigned char flagA;        // +0xc
-    unsigned char flagB;        // +0xd
+namespace RBX
+{
+    class Instance;
+}
+
+struct DeleterStub {
+    // INFERRED: empty functor passed by value (occupies one stack dword)
+    char pad;
 };
 
-extern "C" int   fn_00574fe0(void* self);                                           // cdecl, returns mode 0..4
-extern "C" ArrayAndFlags* fn_00577690();                                            // cdecl, no args
-extern "C" void  __fastcall fn_00576f90(void* dst, int unusedEdx, const void* src); // G3D::Array<Vector4>::operator=
-extern "C" void* __fastcall fn_004125d0(void* self, int unusedEdx);                 // ServiceProvider::find<Players>
-extern "C" void  __fastcall fn_004995d0(void* players, int unusedEdx, ArrayAndFlags* arg);
-extern "C" void* fn_0049ac80(void* instance);                                       // Players::findLocalPlayer (static, cdecl)
-extern "C" void  __fastcall fn_004930d0(void* player, int unusedEdx, ArrayAndFlags* arg);
+struct SharedCountStub {
+    void* pi_;
+};
 
-extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags* arg)
+struct CountedImplStub {
+    const void* const* vtbl;
+    int use_count;
+    int weak_count;
+    RBX::Instance* ptr;
+    // deleter is empty; block size is 0x14 (padded by the allocator call)
+};
+
+// INFERRED: callee is operator new(0x14); the disassembly shows a single pushed argument.
+extern "C" void* fn_006a0920(int size);
+
+// vtable of sp_counted_impl_pd<Instance*, Creatable<Instance>::Deleter>
+// INFERRED: unknown global, declared as an array so its address is the vtable pointer.
+extern "C" const void* const g_0081987c[];
+
+// RBX::Creatable<RBX::Instance>::Deleter::operator()(Instance*)
+extern "C" void __fastcall fn_00405e30(DeleterStub* self, int unusedEdx, RBX::Instance* p);
+
+extern "C" SharedCountStub* __fastcall fn_0045b8c0(SharedCountStub* self, int unusedEdx,
+                                                   RBX::Instance* p, DeleterStub d)
 {
-    switch (fn_00574fe0(self)) {
-    case 0:
-        if (self) {
-            void* players = fn_004125d0(self, 0);
-            if (players)
-                fn_004995d0(players, 0, arg);
+    self->pi_ = 0;
+    try {
+        CountedImplStub* impl = (CountedImplStub*)fn_006a0920(0x14);
+        if (impl) {
+            impl->use_count = 1;
+            impl->weak_count = 1;
+            impl->vtbl = g_0081987c;
+            impl->ptr = p;
         }
-        break;
-    case 1:
-    case 2: {
-        void* player = fn_0049ac80(self);
-        if (player)
-            fn_004930d0(player, 0, arg);
-        break;
+        self->pi_ = impl;
     }
-    case 3:
-    case 4: {
-        ArrayAndFlags* src = fn_00577690();
-        fn_00576f90(arg, 0, src);
-        arg->flagA = src->flagA;
-        arg->flagB = src->flagB;
-        break;
+    catch (...) {
+        fn_00405e30(&d, 0, p);
+        throw;
     }
-    }
+    return self;
 }

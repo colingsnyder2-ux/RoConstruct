@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0042b080.cpp
+// AutoRecover_00541140.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0042b080.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541140.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,41 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stddef.h>
-#include <new>
+// INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
+// it cannot be declared as a second SortedVertex constructor. It is declared here
+// as a C-linkage __fastcall helper, as the fixed naming convention requires.
+extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
 
-// INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
-extern "C" void* fn_006a0920(int size);
-// INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
-// It returns "this" in eax, like any MSVC constructor.
-extern "C" int __fastcall fn_0042b010(void* self, int unusedEdx, int a1);
-
-// INFERRED: layout is vptr (4 bytes), padding to 8, then the boost::function 'held' member; 0x28 bytes total.
-struct HolderClone
+namespace Wml
 {
-    char data[0x28];
 
-    static void* operator new(size_t n)
-    {
-        return fn_006a0920((int)n);
-    }
-    static void operator delete(void* p)
-    {
-        ::operator delete(p);
-    }
-
-    // INFERRED: the constructor is not defined here. Its symbol is aliased to
-    // fn_0042b010, so the compiler sees a real, non-inlined constructor call
-    // whose return value (this) is used as the result of the new-expression.
-    explicit HolderClone(const void* heldSrc);
+template <class Real>
+class ConvexHull2 {
+public:
+    // INFERRED: member layout is unknown, so only a placeholder is declared.
+    class SortedVertex {
+    public:
+        SortedVertex();
+        Real mData[3];
+    };
 };
 
-// INFERRED: linker alias from the constructor's mangled name to the extern "C" fastcall helper.
-#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_0042b010@12")
-
-// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone() const
-extern "C" void* __fastcall fn_0042b080(void* self, int unusedEdx)
+template <class Real>
+ConvexHull2<Real>::SortedVertex::SortedVertex()
 {
-    // return new holder(held);
-    return new HolderClone((char*)self + 8);
+    fn_005428f0(this, 0);
+}
+
+template class ConvexHull2<float>::SortedVertex;
+
 }

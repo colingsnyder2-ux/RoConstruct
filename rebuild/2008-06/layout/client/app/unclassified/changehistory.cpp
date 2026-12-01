@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00587710.cpp
+// AutoRecover_00588240.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00587710.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00588240.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,48 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: all type shapes below are guessed from the disassembly alone.
-// The names Obj, Local, Callback and Self are invented for this file.
+#include <stdlib.h>
 
-struct Obj {
-    virtual ~Obj() {}                 // slot 0: scalar deleting dtor (push 1)
-    virtual void unused1() {}         // slot 1
-    virtual Obj* clone() { return 0; } // slot 2 (call [vtbl+8])
+// The disassembly calls this through an import slot ([0x802890]).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: checked (SECURE_SCL) tree const_iterator = { container*, node* }.
+struct TreeIter {
+    void* cont;
+    char* ptr;
 };
 
-struct Local {
+// INFERRED: destination output iterator passed and returned by value (two words).
+struct DestIter {
     int a;
     int b;
-    Obj* c;
-    ~Local() { if (c) delete c; }
 };
 
-struct Callback {
-    // INFERRED: first dword of *arg4 is a thiscall function pointer,
-    // invoked with ecx = self->first and one stack argument (&Local).
-    void (__thiscall *fn)(void* thisPtr, Local* arg);
-};
+extern "C" int __fastcall fn_00587710(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: _Tree::const_iterator::_Inc, __thiscall on the iterator
+extern "C" void __fastcall fn_005b7250(void* self, int unusedEdx);
 
-struct Self {
-    void* first;
-};
-
-extern "C" void __fastcall fn_00587710(Self* self, int unusedEdx, int arg1, int arg2,
-                                       Local** arg3, Callback* arg4)
+// INFERRED: checked std::copy / _Copy_opt over a map<InstanceHandle,int> range
+// into an insert-style output iterator; returns the output pointer in eax.
+extern "C" DestIter* fn_00588240(DestIter* out, TreeIter first, TreeIter last, DestIter dest)
 {
-    Local tmp;
-    Local* src = *arg3;
-    tmp.a = src->a;
-    tmp.b = src->b;
-    tmp.c = src->c ? src->c->clone() : 0;
-    arg4->fn(self->first, &tmp);
+    TreeIter it = first;
+    for (;;) {
+        if (!it.cont || it.cont != last.cont)
+            _invalid_parameter_noinfo();
+        if (it.ptr == last.ptr)
+            break;
+        if (!it.cont)
+            _invalid_parameter_noinfo();
+        char* head = *(char**)it.cont;
+        if (it.ptr == *(char**)(head + 0x18))
+            _invalid_parameter_noinfo();
+
+        void* valp = it.ptr + 0xc;
+        fn_00587710(&dest.b, 0, 0, (int)&dest.a, (int)&valp, 0);
+        fn_005b7250(&it, 0);
+    }
+    out->a = dest.a;
+    out->b = dest.b;
+    return out;
 }

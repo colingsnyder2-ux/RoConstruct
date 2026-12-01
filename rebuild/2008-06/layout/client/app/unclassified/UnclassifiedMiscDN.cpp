@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00576f90.cpp
+// AutoRecover_0045b830.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00576f90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b830.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "G3D/Array.h"
-#include "G3D/Vector4.h"
+extern "C" void* fn_006a0920(unsigned int size);
 
-namespace G3D
+// INFERRED: 0x14-byte refcount-style control block; vtable at 0x819868, two counts at +4/+8, payload at +0xc.
+struct CtrlBlock {
+    virtual ~CtrlBlock() {}
+    int uses;
+    int weak;
+    void* ptr;
+    int pad; // INFERRED: size 0x14 requires it
+};
+
+struct Holder {
+    CtrlBlock* block;
+};
+
+// INFERRED: unknown owner class, treated as a holder of one pointer
+extern "C" Holder* __fastcall fn_0045b830(Holder* self, int unusedEdx, void* arg)
 {
-
-// INFERRED: header path "G3D/Array.h" and resize(n, shrinkIfNecessary=true) as func_0048a7c0.
-template<>
-Array<Vector4>& Array<Vector4>::operator=(const Array<Vector4>& other) {
-    resize(other.num, true);
-    for (int i = 0; i < num; ++i) {
-        data[i] = other.data[i];
+    self->block = 0;
+    CtrlBlock* b = (CtrlBlock*)fn_006a0920(0x14);
+    if (b) {
+        b->uses = 1;
+        b->weak = 1;
+        b->ptr = arg;
     }
-    return *this;
-}
-
+    self->block = b;
+    return self;
 }

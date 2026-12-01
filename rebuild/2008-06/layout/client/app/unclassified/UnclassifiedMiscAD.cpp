@@ -1,240 +1,103 @@
-// INFERRED: no class headers were available, so the object is accessed through raw offsets.
-// INFERRED: this is the constructor of Reflection::EnumDesc<DebugSettings::ErrorReporting>.
-// INFERRED: the exception-unwind states (the fs:[0] frame) are not reproduced with explicit destructors.
-
-extern "C" int fn_006a0920(int a1);
-
-// EnumDescriptor::EnumDescriptor(const char* name, const type_info& ti)
-extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
-
-// std::_Tree constructor (comparator and allocator by reference)
-extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
-
-// EnumDesc<ErrorReporting>::addPair(value, name)
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
-
-extern "C" char g_00945270[];  // INFERRED: typeid(DebugSettings::ErrorReporting)
-extern "C" char g_0082e2f0[];  // INFERRED: EnumDesc vftable
-extern "C" char g_0082e32c[];  // 'ErrorReporting'
-extern "C" char g_0082e320[];  // 'DontReport'
-extern "C" char g_0082e318[];  // 'Prompt'
-extern "C" char g_0082e310[];  // 'Report'
-
-static inline void initListHead(unsigned char* base, int off)
-{
-    void** member = (void**)(base + off);
-    void** node = (void**)fn_006a0920(4);
-    if (node)
-        *node = member;
-    else
-        node = 0;
-    member[0] = node;
-    member[3] = 0;
-    member[4] = 0;
-    member[5] = 0;
-}
-
-extern "C" void* __fastcall fn_00564a60(void* self, int unusedEdx)
-{
-    unsigned char* p = (unsigned char*)self;
-    char tmpA;
-    char tmpB;
-
-    fn_0056c590(self, 0, g_0082e32c, g_00945270);
-    *(void**)p = (void*)g_0082e2f0;
-
-    fn_00446110(p + 0x30, 0, &tmpB, &tmpA);
-    fn_00446110(p + 0x50, 0, &tmpB, &tmpA);
-
-    initListHead(p, 0x70);
-    initListHead(p, 0x88);
-    initListHead(p, 0xa0);
-    initListHead(p, 0xb8);
-    initListHead(p, 0xd0);
-
-    fn_0064d530(self, 0, 0, g_0082e320);
-    fn_0064d530(self, 0, 1, g_0082e318);
-    fn_0064d530(self, 0, 2, g_0082e310);
-    return self;
-}
-
-// INFERRED: no class headers were available, so this is the EnumDesc<EnviromentalPhysicsThrottle>
-// constructor written against raw member offsets and fn_ externs.
-// It will not match the original's SEH unwind states, because no destructible members are declared.
-
-extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
-extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
-extern "C" int fn_006a0920(int a1);
-
-extern "C" char g_009452a0[];   // type_info of the enum (INFERRED)
-extern "C" char g_0082e2fc[];   // vtable (INFERRED)
-
-static void initList(char* base)
-{
-    // INFERRED: empty container with a freshly allocated sentinel node
-    int* head = (int*)fn_006a0920(4);
-    if (head)
-        *head = (int)base;
-    else
-        head = 0;
-    *(int**)base = head;
-    *(int*)(base + 0xc) = 0;
-    *(int*)(base + 0x10) = 0;
-    *(int*)(base + 0x14) = 0;
-}
-
-extern "C" void* __fastcall fn_00564be0(void* self, int unusedEdx)
-{
-    char* p = (char*)self;
-    char a[4];
-    char b[4];
-
-    fn_0056c590(self, 0, "EnviromentalPhysicsThrottle", g_009452a0);
-    *(void**)p = (void*)g_0082e2fc;
-    fn_00446110(p + 0x30, 0, b, a);
-    fn_00446110(p + 0x50, 0, b, a);
-    initList(p + 0x70);
-    initList(p + 0x88);
-    initList(p + 0xa0);
-    initList(p + 0xb8);
-    initList(p + 0xd0);
-
-    fn_0064d530(self, 0, 0, "DefaultAuto");
-    fn_0064d530(self, 0, 1, "Disabled");
-    fn_0064d530(self, 0, 2, "Random");
-    fn_0064d530(self, 0, 3, "Always");
-    return self;
-}
-
-// INFERRED: layout of the static; only the vtable slot and the deleted pointer matter.
-struct FakeProp {
-    void* vtbl;
-    char pad[0x14];
-    void* owned;
+// INFERRED: layout modeled locally; the real classes live in Reflection headers.
+namespace RBX {
+class TextureId {};
+namespace Reflection {
+struct DescriptorBase {
+    int a;
+    int b;
+    int c;
+    int d;
+    int e;
+    DescriptorBase() : a(0), b(0), c(0), d(0), e(0) {}
+    virtual ~DescriptorBase() {}
 };
 
-extern FakeProp g_prop_SkyRt;
-extern char g_vtbl_80b730[];
-
-// INFERRED: stands in for the compiler-generated atexit destructor.
-extern "C" void fn_007fcc90()
-{
-    if (g_prop_SkyRt.owned)
-        operator delete(g_prop_SkyRt.owned);
-    g_prop_SkyRt.vtbl = g_vtbl_80b730;
+template<class T, int N>
+struct BoundProp : DescriptorBase {
+    char* owned;
+    BoundProp() : owned(0) {}
+    ~BoundProp() { delete owned; }
+};
 }
 
-#include <stddef.h>
-
-// INFERRED: String stands in for the 28-byte std::string; its destructor is the
-// MSVCP90 import called through the pointer at 0x802468.
-struct String;
-typedef void (__thiscall *DestroyStringFunction)(String *);
-extern DestroyStringFunction destroyString;
-
-struct String
-{
-    char storage[28];
-    ~String();
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
 };
 
-inline String::~String()
-{
-    destroyString(this);
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }
+
+extern "C" void* fn_006a0920(unsigned int size);
+
+struct Local_005d8170_Base {};
+struct Local_005d8170_Obj : virtual public Local_005d8170_Base {};
+
+typedef int (Local_005d8170_Obj::*Local_005d8170_GetFn)() const;
+typedef void (Local_005d8170_Obj::*Local_005d8170_SetFn)(int);
+
+struct Local_005d8170_GetSet {
+    virtual bool isReadOnly() const = 0;
+    virtual bool isWriteOnly() const = 0;
+    virtual int getValue(const void*) const = 0;
+    virtual void setValue(void*, const int&) const = 0;
+};
+
+struct Local_005d8170_GetSetImpl : public Local_005d8170_GetSet {
+    Local_005d8170_GetFn get;
+    Local_005d8170_SetFn set;
+
+    Local_005d8170_GetSetImpl(Local_005d8170_GetFn g, Local_005d8170_SetFn s)
+        : Local_005d8170_GetSet(), get(g), set(s) {}
+
+    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
+    static void operator delete(void*) {}
+
+    virtual bool isReadOnly() const { return false; }
+    virtual bool isWriteOnly() const { return false; }
+    virtual int getValue(const void* o) const { return (((const Local_005d8170_Obj*)o)->*get)(); }
+    virtual void setValue(void* o, const int& v) const { (((Local_005d8170_Obj*)o)->*set)(v); }
+};
+
+struct Local_005d8170_AutoPtr {
+    Local_005d8170_GetSet* _Myptr;
+    Local_005d8170_AutoPtr* set(Local_005d8170_GetSet* p) { _Myptr = p; return this; }
+};
+
+extern "C" Local_005d8170_AutoPtr* fn_005d8170(Local_005d8170_AutoPtr* __restrict out, Local_005d8170_GetFn get, Local_005d8170_SetFn set)
+{
+    int volatile dummy = 0;
+    return out->set(new Local_005d8170_GetSetImpl(get, set));
+}
+
+// INFERRED: 12-byte pointer-to-member representation (fn, this-adjust, vbtable index)
+// passed by value for the getter and the setter.
+struct MemFnRep {
+    void* fn;
+    int adj;
+    int vbIndex;
+};
+
+// INFERRED: accessor code addresses in the original exe (never called here, only referenced).
+extern "C" void fn_005d8b10(void);
+extern "C" void fn_005dc600(void);
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
+                                      MemFnRep getter, MemFnRep setter, int flag);
 
 namespace RBX {
-namespace LDraw2Lua {
-    // INFERRED: parameter is const char* (the callee is passed a string literal).
-    String resolveMapPath(const char *);
-}
-}
 
-// INFERRED: argument types chosen from the call sites (context, path string, flag).
-extern "C" void *fn_00551920(void *a1, const String &a2, bool a3);
-extern "C" void *fn_00551a30(void *a1, const String &a2);
-
-struct Reference;
-
-namespace G3D {
-    class Texture;
-    template <class T>
-    class ReferenceCountedPointer
-    {
-    private:
-        T *m_pointer;
-        void setPointer(T *x);
-        friend struct ::Reference;
-    };
-}
-
-struct Reference
-{
-    G3D::ReferenceCountedPointer<G3D::Texture> ptr;
-    Reference() { ptr.m_pointer = 0; }
-    ~Reference();
-    void operator=(void *p)
-    {
-        ptr.setPointer(static_cast<G3D::Texture *>(p));
+// INFERRED: property descriptor object constructed in place; layout unknown.
+struct PropTorsoDesc {
+    char storage[64];
+    __forceinline PropTorsoDesc() {
+        MemFnRep getter = { (void*)&fn_005d8b10, (int)0xfffffeb4, 0 };
+        MemFnRep setter = { (void*)&fn_005dc600, (int)0xfffffeb4, 0 };
+        fn_005da4e0(this, (int)0xfffffeb4, "Torso", "Data", getter, setter, 1);
     }
+    ~PropTorsoDesc() {}
 };
 
-struct Material
-{
-    Reference strip;
-    Reference surfaces;
-    Reference john;
-    Reference extra;
+PropTorsoDesc propTorso;
 
-    __forceinline Material(void *context)
-    {
-        surfaces = fn_00551920(
-            context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
-        john = fn_00551920(
-            context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
-        strip = fn_00551a30(
-            context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
-    }
-};
-
-extern "C" Material * __fastcall fn_004f0920(Material *self, int unusedEdx, void *context)
-{
-    // INFERRED: explicit constructor call (MSVC extension) reproduces the in-place ctor body.
-    self->Material::Material(context);
-    return self;
-}
-
-extern "C" char g_00975f68[];
-// INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
-struct Local_00598710 {
-    char padding[0x16c];
-    float value;
-};
-
-extern "C" void __fastcall fn_0040db00(Local_00598710* self, int unusedEdx, const void* property);
-
-extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, float v)
-{
-    if (v != self->value && v > 0.0f) {
-        self->value = v;
-        fn_0040db00(self, unusedEdx, (const void*)(unsigned)g_00975f68);
-    }
-}
-
-extern "C" char g_0040db00[];
-extern "C" char g_00975f4c[];
-
-struct Local_00598750 {
-    char padding[0x170]; // INFERRED: class header not available, only the 0x170 offset is known
-    float value;
-    void changed(const void*); // INFERRED: (unsigned)g_0040db00 is a __thiscall member (tail call, no edx setup)
-};
-
-extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, float v)
-{
-    if (v != self->value && v > 0.0f) {
-        self->value = v;
-        self->changed(reinterpret_cast<const void*>(g_00975f4c));
-    }
-}
+} // namespace RBX

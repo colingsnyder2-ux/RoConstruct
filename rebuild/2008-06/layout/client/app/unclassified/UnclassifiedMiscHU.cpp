@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054bf90.cpp
+// AutoRecover_0045d650.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054bf90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045d650.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,75 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object has an int field at +4; unknown class, so a plain struct stands in.
-struct Obj54bf90 {
-    int unk0;
-    int field4;
+#include "CRobloxView.h"
+#include <string>
+
+// INFERRED: no G3D header was reachable, so the G3D types the target uses are
+// declared locally. Only the signatures needed for the mangled names to match
+// are given.
+namespace G3D
+{
+
+class Rect2D {
+public:
+    float x0, y0, x1, y1;
+    static Rect2D xywh(float x, float y, float w, float h);
 };
 
-extern "C" int __fastcall fn_0054d430(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_0054d660(void* self, int unusedEdx);
+class RenderDevice {
+public:
+    void notifyResize(int w, int h);
+    int height() const;
+    int width() const;
+    void setViewport(const Rect2D& r);
+};
 
-extern "C" void __fastcall fn_0054bf90(Obj54bf90* self, int unusedEdx)
+class GLCaps {
+public:
+    static const std::string& renderer();
+};
+
+bool beginsWith(const std::string& test, const std::string& pattern);
+
+}
+
+// INFERRED: global holding the currently-activated object (0x96eff4).
+extern void* g_currentActive;
+
+// INFERRED: CRobloxWnd members are reached by raw offsets because no class
+// header excerpt was available.
+#define WND_FIELD(self, off, T) (*(T*)((char*)(self) + (off)))
+
+extern "C" void __fastcall fn_0045d650(CRobloxWnd* self, int unusedEdx, int arg1, int width, int height)
 {
-    fn_0054d430(self, 0, self->field4 + 1, 0);
-    fn_0054d660(self, 0);
+    void* engine = WND_FIELD(self, 0xa4, void*);
+    G3D::RenderDevice* rd = WND_FIELD(self, 0xac, G3D::RenderDevice*);
+    if (engine == 0 || rd == 0)
+        return;
+
+    std::string renderer(G3D::GLCaps::renderer());
+    bool isRadeon7500 = G3D::beginsWith(renderer, std::string("MOBILITY RADEON 7500"));
+
+    if (isRadeon7500) {
+        self->releaseRenderer();
+        self->createRenderer(width, height);
+
+        void* eng = WND_FIELD(self, 0xa4, void*);
+        if (g_currentActive != eng) {
+            // INFERRED: virtual slot 0x98/4 is an "activate" style method
+            typedef void (__thiscall *VFn)(void*);
+            VFn fn = (VFn)(*(void***)eng)[0x98 / 4];
+            fn(eng);
+            g_currentActive = eng;
+        }
+    } else {
+        WND_FIELD(self, 0xac, G3D::RenderDevice*)->notifyResize(width, height);
+        G3D::RenderDevice* dev = WND_FIELD(self, 0xac, G3D::RenderDevice*);
+        float h = (float)dev->height();
+        float w = (float)dev->width();
+        G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, w, h);
+        WND_FIELD(self, 0xac, G3D::RenderDevice*)->setViewport(r);
+    }
+
+    WND_FIELD(self, 0x8b, unsigned char) = 1;
 }

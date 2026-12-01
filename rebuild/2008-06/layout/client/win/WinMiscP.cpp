@@ -1,10 +1,10 @@
 // =============================================================================
-// logmanager__WF_std_list_004288f0.cpp
+// RobloxDoc__CRobloxDocRecovery_0044f220.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/logmanager__WF_std_list_004288f0.cpp
+//   Path    : rebuild/2008-06/layout/client/win/RobloxDoc__CRobloxDocRecovery_0044f220.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <list>
-#include <bitset>
+// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports).
+#include <afxwin.h>
 
-typedef std::bitset<2560> E;
-
-void use_list(std::list<E>& l, const E& e)
+CString __cdecl sub_0044f220(const char* psz, const CString& str)
 {
-  l.push_back(e);
-}
-
-void make_list()
-{
-  std::list<E> l;
-  E e;
-  l.push_back(e);
+	return psz + str;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005d81d0.cpp
+// AutoRecover_005458a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005d81d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005458a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,44 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void* fn_006a0920(unsigned int size);
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-struct Local_005d81d0_Base {};
-struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base {};
+// INFERRED: func_00402410 takes no stack args in the disassembly (ret 0 style, only ecx is set).
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int fn_00541d90(int a1);
+extern "C" int fn_00541da0(int a1);
+// INFERRED: the caller pops the stack argument (add esp,4) and ecx is not set up,
+// so these two are plain cdecl rather than __thiscall.
+extern "C" int fn_0054c630(int a1);
+extern "C" int fn_0054c640(int a1);
+extern "C" int fn_005454d0(int a1);
 
-typedef int (Local_005d81d0_Obj::*Local_005d81d0_GetFn)() const;
-typedef void (Local_005d81d0_Obj::*Local_005d81d0_SetFn)(int);
-
-struct Local_005d81d0_GetSet {
-    virtual bool isReadOnly() const = 0;
-    virtual bool isWriteOnly() const = 0;
-    virtual int getValue(const void*) const = 0;
-    virtual void setValue(void*, const int&) const = 0;
+// INFERRED: a checked tree iterator, with the node pointer at offset 4 (after the container proxy pointer).
+struct TreeIter {
+    int proxy;
+    int ptr;
 };
 
-struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet {
-    Local_005d81d0_GetFn get;
-    Local_005d81d0_SetFn set;
-
-    Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s)
-        : Local_005d81d0_GetSet(), get(g), set(s) {}
-
-    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
-    static void operator delete(void*) {}
-
-    virtual bool isReadOnly() const { return false; }
-    virtual bool isWriteOnly() const { return false; }
-    virtual int getValue(const void* o) const { return (((const Local_005d81d0_Obj*)o)->*get)(); }
-    virtual void setValue(void* o, const int& v) const { (((Local_005d81d0_Obj*)o)->*set)(v); }
-};
-
-struct Local_005d81d0_AutoPtr {
-    Local_005d81d0_GetSet* _Myptr;
-    Local_005d81d0_AutoPtr* set(Local_005d81d0_GetSet* p) { _Myptr = p; return this; }
-};
-
-extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(Local_005d81d0_AutoPtr* __restrict out, Local_005d81d0_GetFn get, Local_005d81d0_SetFn set)
+extern "C" void __fastcall fn_005458a0(TreeIter* self, int unusedEdx)
 {
-    int volatile dummy = 0;
-    return out->set(new Local_005d81d0_GetSetImpl(get, set));
+    if (!(unsigned char)fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
+
+    if (*(char*)fn_00541d90(self->ptr) != 0) {
+        self->ptr = *(int*)fn_00541da0(self->ptr);
+        if (*(char*)fn_00541d90(self->ptr) != 0)
+            _invalid_parameter_noinfo();
+        return;
+    }
+
+    if (*(char*)fn_00541d90(*(int*)fn_0054c630(self->ptr)) == 0) {
+        self->ptr = fn_005454d0(*(int*)fn_0054c630(self->ptr));
+        return;
+    }
+
+    int node;
+    for (;;) {
+        node = *(int*)fn_0054c640(self->ptr);
+        if (*(char*)fn_00541d90(node) == 0 &&
+            self->ptr == *(int*)fn_0054c630(node)) {
+            self->ptr = node;
+            continue;
+        }
+        break;
+    }
+    if (*(char*)fn_00541d90(self->ptr) != 0) {
+        _invalid_parameter_noinfo();
+        return;
+    }
+    self->ptr = node;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0053f470.cpp
+// AutoRecover_004e5d30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0053f470.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e5d30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <set>
+struct fn_Vec3 { float x, y, z; };
 
-extern "C" int __fastcall fn_0053f4e0(void* self, int unusedEdx, int a1);
-
-// INFERRED: object owns a std::set<int> at offset 8; element values are used as object pointers.
-struct fn_0053f470_Owner {
-    char pad[8];
-    std::set<int> items;
+// INFERRED: G3D::Table<Vector3,T> node layout from disassembly offsets; value type unknown, int used
+struct fn_Node {
+    unsigned hash;      // +0
+    fn_Vec3 key;        // +4
+    int value;          // +0x10
+    fn_Node* next;      // +0x14
 };
 
-// INFERRED: the stack argument is passed through unchanged to fn_0053f4e0; the return value is unused.
-extern "C" void __fastcall fn_0053f470(fn_0053f470_Owner* self, int unusedEdx, int arg)
+// INFERRED: table layout from [this+8] buckets, [this+0xc] bucket count
+struct fn_Table {
+    int pad0[2];
+    fn_Node** buckets;  // +8
+    unsigned numBuckets; // +0xc
+};
+
+extern "C" unsigned __fastcall fn_005183a0(const fn_Vec3* self); // G3D::Vector3::hashCode
+
+extern "C" int* __fastcall fn_004e5d30(fn_Table* self, int unusedEdx, const fn_Vec3* key)
 {
-    std::set<int>::iterator it = self->items.begin();
-    std::set<int>::iterator last = self->items.end();
-    for (; it != last; ++it) {
-        if (fn_0053f4e0((void*)(*it), 0, arg))
+    unsigned h = fn_005183a0(key);
+    fn_Node* n = self->buckets[h % self->numBuckets];
+    while (n) {
+        if (n->hash == h && key->x == n->key.x && key->y == n->key.y && key->z == n->key.z)
             break;
+        n = n->next;
     }
+    // INFERRED: original returns &n->value unconditionally (lea eax,[edx+0x10])
+    return &n->value;
 }

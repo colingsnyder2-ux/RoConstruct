@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00552720.cpp
+// AutoRecover_00549030.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552720.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00549030.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: opaque G3D::ReferenceCountedPointer<Texture>; layout is one pointer.
-struct TexPtr { void* p; };
-struct TexOwner { char pad[0x2c]; TexPtr tex; };
-
-extern "C" TexPtr* __fastcall fn_004f0820(TexPtr* self, int unusedEdx, const TexPtr* src);
-
-// Returns a copy of the texture pointer at +0x2c through a hidden return slot.
-extern "C" TexPtr* __fastcall fn_00552720(TexOwner* self, int unusedEdx, TexPtr* out)
+namespace G3D
 {
-    fn_004f0820(out, 0, &self->tex);
-    return out;
+class RenderDevice {
+public:
+    void endIndexedPrimitives();
+};
+}
+
+// INFERRED: global byte flag at 0x009738a1, name invented
+extern "C" unsigned char g_flag_009738a1;
+
+extern "C" void fn_00549030(G3D::RenderDevice* device)
+{
+    if (g_flag_009738a1 == 0) {
+        device->endIndexedPrimitives();
+    }
 }

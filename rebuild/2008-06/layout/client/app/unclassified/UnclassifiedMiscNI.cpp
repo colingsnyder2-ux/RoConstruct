@@ -1,10 +1,10 @@
 // =============================================================================
-// _Tree__Inferred_005b7210.cpp
+// FunctorInst_0042b8b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/_Tree__Inferred_005b7210.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0042b8b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "SoundChannel/SoundChannel.h"
-
-typedef std::_Tmap_traits<
-	RBX::Soundscape::SoundId,
-	boost::shared_ptr<RBX::Soundscape::Sound>,
-	std::less<RBX::Soundscape::SoundId>,
-	std::allocator<std::pair<RBX::Soundscape::SoundId const, boost::shared_ptr<RBX::Soundscape::Sound> > >,
-	false> SoundMapTraits;
-
-template std::_Tree_nod<SoundMapTraits>::_Node *
-std::_Tree<SoundMapTraits>::_Lbound(const RBX::Soundscape::SoundId& _Keyval) const;
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
+template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6890.cpp
+// AutoRecover_00542910.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6890.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00542910.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local declarations; the real headers are not shown, so the types are reproduced here.
-#include <stdlib.h>
-
-namespace RBX
+// INFERRED: local minimal class declaration; real Wml header not available.
+namespace Wml
 {
-class Humanoid;
-namespace Reflection
-{
-template<class C, class Sig>
-class SignalDesc {
+template <class Real> class ConvexHull2 {
 public:
-    SignalDesc(const char* name, const char* arg);
-    ~SignalDesc();
-};
-}
-class Humanoid {
-public:
-    static Reflection::SignalDesc<Humanoid, void(float)> event_Climbing;
+    class SortedVertex {
+    public:
+        SortedVertex();
+    };
 };
 }
 
-// INFERRED: the original constructor is SignalDesc<RunService,...>; the matching address 0x5dac60 is shared.
-// The definition below constructs the static with the two string arguments.
-RBX::Reflection::SignalDesc<RBX::Humanoid, void(float)> RBX::Humanoid::event_Climbing("Climbing", "speed");
+extern "C" void __fastcall fn_005445b0(void* self, int unusedEdx);
+
+template <>
+Wml::ConvexHull2<float>::SortedVertex::SortedVertex()
+{
+    fn_005445b0(this, 0);
+}

@@ -1,10 +1,10 @@
 // =============================================================================
-// replicator__FunctorInst_004b5220.cpp
+// Replicator__FilePacketLoggerRecovery_004aae00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/replicator__FunctorInst_004b5220.cpp
+//   Path    : rebuild/2008-06/layout/client/network/Replicator__FilePacketLoggerRecovery_004aae00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<void> (signal path: caller 004b5db0) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-typedef RBX::Reflection::SignalDescImpl<2,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool)>::GenericSlotAdapter F;
-template boost::function2<void, std::basic_string<char,std::char_traits<char>,std::allocator<char> >, bool, std::allocator<void> >::function2(
-    F,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+#include <stdio.h>
+#include <Replicator.h>
+
+void FilePacketLogger::WriteLog(const char* str)
+{
+	if (packetLogFile)
+	{
+		fputs(str, packetLogFile);
+		fputs("\n", packetLogFile);
+	}
+}
+
+FilePacketLogger::~FilePacketLogger()
+{
+	if (packetLogFile)
+		fclose(packetLogFile);
+}
+
+char* FilePacketLogger::UserIDTOString(unsigned char id)
+{
+	switch (id)
+	{
+	case 0x4b: return "ID_SET_GLOBALS";
+	case 0x4c: return "ID_REQUEST_CHARACTER";
+	case 0x4e: return "ID_DATA";
+	case 0x4f: return "ID_REQUEST_MARKER";
+	case 0x50: return "ID_PHYSICS";
+	case 0x51: return "ID_CHAT_ALL";
+	case 0x52: return "ID_REPORT_ABUSE";
+	default: return "Unknown";
+	}
+}

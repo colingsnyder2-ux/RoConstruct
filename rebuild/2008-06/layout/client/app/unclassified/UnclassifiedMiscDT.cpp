@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_005641e0.cpp
+// AutoRecover_007f69b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Inferred_005641e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f69b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::Reflection::Value::sub_005641e0 (placeholder name for 005641e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "reflection/type.h"
+#include <stdlib.h>
 
-double RBX::Reflection::Value::sub_005641e0() const
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
+// Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
+struct SignalDescStub {
+    void ctor(const char* name, const char* arg);
+};
+
+// INFERRED: global object at 0x96ce90
+extern SignalDescStub g_0097a88c;
+
+// INFERRED: compiler-generated atexit destructor stub for the global above
+extern "C" void fn_007ff8c0();
+
+extern "C" void fn_007f69b0()
 {
-	if (isType<double>())
-		return boost::any_cast<double&>(const_cast<boost::any&>(value));
-
-	Value temporary(*this);
-	return temporary.convert<double>();
+    g_0097a88c.ctor("DocumentComplete", "url");
+    atexit(fn_007ff8c0);
 }

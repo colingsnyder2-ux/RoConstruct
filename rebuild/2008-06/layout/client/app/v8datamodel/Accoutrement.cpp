@@ -547,56 +547,6 @@ namespace RBX {
 
 } // namespace RBX
 
-// 005b0830 ?getAttachmentPoint@Accoutrement@RBX@@QBEABVCoordinateFrame@G3D@@XZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
-
-
-
-
-// INFERRED: the target is a compiler-generated vtordisp thunk for the vector deleting
-// destructor of RBX::Accoutrement. The disassembly reads the vtordisp at [this-4],
-// subtracts it, subtracts 0x1d0 to reach the most-derived object, and jumps to the
-// real `vector deleting destructor' at 0x5b15c0. There is no source-level way to
-// write that thunk, so the compiler emits it from the virtual destructor of a class
-// with a virtual base. The header path below is a guess, since no header excerpt
-// was provided.
-
-namespace RBX {
-
-
-}
-
-// INFERRED: The target is the compiler-generated adjustor{36} thunk for
-// Accoutrement's vector deleting destructor ("sub ecx,0x24; jmp
-// Accoutrement::`vector deleting destructor'"). It is emitted in the
-// translation unit that emits Accoutrement's vftable. Defining the destructor
-// out of line from the real header makes the compiler emit the vftables, the
-// vector deleting destructor and the adjustor thunk.
-
-namespace RBX {
-
-
-} // namespace RBX
-
-namespace RBX {
-
-
-}
-
-// INFERRED: the target is the compiler-generated vtordisp thunk
-// (sub ecx,[ecx-4]; jmp Accoutrement::getLocation @005b0b70). It is emitted
-// automatically for the ILocation virtual-base override, so the only source
-// to define is the real member below.
-
-
-// INFERRED: 0x005b1470 is the compiler-generated vtordisp{-4,0} thunk
-// (sub ecx,[ecx-4]; jmp 0x5b0fa0). It cannot be written in C++ source.
-// MSVC emits it automatically for the virtual override
-// Accoutrement::onCameraNear(float), which is the real body at 0x005b0fa0
-// that the thunk jumps to. So only that override is defined here.
-// INFERRED: ICameraSubject is assumed to be declared via Accoutrement.h (its base
-// class), so no separate ICameraSubject include is used (that path does not exist).
-
-
 // INFERRED: sub_004306c0 (placeholder name for 004306c0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "v8datamodel/DataModel.h"
 

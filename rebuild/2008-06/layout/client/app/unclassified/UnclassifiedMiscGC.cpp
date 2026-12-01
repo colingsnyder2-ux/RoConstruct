@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045b820.cpp
+// AutoRecover_00402220.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b820.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00402220.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: callee signature unknown; cdecl, no args touched by this thunk.
-extern "C" void fn_0045b2b0();
+// INFERRED: ATL CRegParser::SkipAssignment (thiscall member, ecx = this, ret 4).
+// INFERRED: fn_00402060 is CRegParser::NextToken; it is called with ecx = this
+// INFERRED: fn_00402000 is CRegParser::SkipWhiteSpace.
+extern "C" int __fastcall fn_00402060(void* self, int unusedEdx, char* token);
+extern "C" int __fastcall fn_00402000(void* self, int unusedEdx);
 
-extern "C" void fn_0045b820()
+#define FAILED(hr) (((long)(hr)) < 0)
+
+extern "C" long __fastcall fn_00402220(void* self, int unusedEdx, char* szToken)
 {
-    fn_0045b2b0();
+    char szValue[4096];
+    long hr;
+
+    if (*szToken == '=')
+    {
+        if (FAILED(hr = fn_00402060(self, 0, szToken)))
+            return hr;
+        fn_00402000(self, 0);
+        if (FAILED(hr = fn_00402060(self, 0, szValue)))
+            return hr;
+        if (FAILED(hr = fn_00402060(self, 0, szToken)))
+            return hr;
+    }
+    return 0;
 }

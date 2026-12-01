@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fde30.cpp
+// AutoRecover_004edeb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fde30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004edeb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,52 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: local stand-ins for the real headers; the compiler generates the
+// INFERRED: opaque types; singleton cache with mutex at +0x10 and map at +0x3c
+struct Vec3 { float x, y, z; };
+struct Vec2 { float x, y; };
+struct Key { Vec3 v; int normalId; Vec2 uv; };
 
-namespace RBX
+extern "C" void fn_004d9750();
+extern "C" void fn_00557330(void (*f)(), long* flag);
+extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
+extern "C" void* __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004f4b20(void* self, int unusedEdx, Vec3* v, int n, Vec2* uv);
+extern "C" void __fastcall fn_00563090(void* self);
+extern "C" void __fastcall fn_005630e0(void* self);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" void* fn_00972724_ptr;
+extern long g_once_flag_00972738;
+
+struct Cache { char pad[0x10]; char mutex[0x2c]; char map[1]; };
+extern Cache* g_cache_00972724;
+
+extern "C" void* fn_004edeb0(Vec3* v, int normalId, Vec2* uv)
 {
-    class TextureId {};
-    namespace Reflection
-    {
-        // INFERRED: base descriptor with a vtable (its pointer is reset in the destructor)
-        class PropDescriptorBase {
-        public:
-            PropDescriptorBase() {}
-            virtual __forceinline ~PropDescriptorBase() {}
-            int pad[5];
-        };
+    fn_00557330(fn_004d9750, &g_once_flag_00972738);
+    Cache* c = g_cache_00972724;
+    void* mtx = (char*)c + 0x10;
+    fn_00563090(mtx);
 
-        // INFERRED: owned heap buffer at offset 0x18
-        struct OwnedBuffer {
-            char* p;
-            OwnedBuffer() : p(0) {}
-            __forceinline ~OwnedBuffer() { if (p) delete p; }
-        };
+    Key key;
+    key.v = *v;
+    key.normalId = normalId;
+    key.uv.x = uv->x;
+    key.uv.y = uv->y;
 
-        template<class T, int B>
-        class BoundProp : public PropDescriptorBase {
-        public:
-            OwnedBuffer heapData;
-            BoundProp() {}
-            virtual __forceinline ~BoundProp() {}
-        };
+    char* map = (char*)c + 0x3c;
+    int it[2];
+    fn_004e8720(map, 0, (int)it, (int)&key);
+
+    void* result;
+    if (it[1] == *(int*)(map + 0x18)) {
+        void* mem = fn_006a0920(0, 0, 0x8c);
+        result = mem ? fn_004f4b20(mem, 0, v, normalId, uv) : 0;
+        void* slot = fn_004ea000(map, 0, (int)&key);
+        fn_00598fa0(slot, 0, result);
+    } else {
+        result = *(void**)(it[1] + 0x24);
     }
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-    };
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+    fn_005630e0(mtx);
+    return result;
 }

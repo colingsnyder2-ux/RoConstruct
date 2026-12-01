@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00551f30.cpp
+// AutoRecover_004e8e70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551f30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e8e70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,83 +16,102 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the symbol names in the disassembly comments do not match what the
+#include <intrin.h>
 
-extern "C" {
-void* __fastcall fn_0071f210(void* self, int unusedEdx);
-void* __fastcall fn_004e8160(void* self, int unusedEdx, float a1);
-void* __fastcall fn_004f0810(void* self, int unusedEdx);
-void* __fastcall fn_004782d0(void* self, int unusedEdx);
-void* __fastcall fn_00514390(void* self, int unusedEdx);
-void* __fastcall fn_00489470(void* self, int unusedEdx);
-void* __fastcall fn_00481520(void* self, int unusedEdx);
-int __fastcall fn_005527f0(void* self, int unusedEdx);
-int __fastcall fn_00540560(void* self, int unusedEdx);
-void* __fastcall fn_004d7560(void* self, int unusedEdx, void* other);
-void __fastcall fn_00502a70(void* self, int unusedEdx);
-void* fn_00551730();
-int __fastcall fn_004dc4e0(void* self, int unusedEdx, int a1);
+// INFERRED: layouts reconstructed from the disassembly only; no headers were provided.
+struct SpCounted {
+    virtual void dispose();
+    virtual void destroy();
+    long use;
+    long weak;
+};
 
-// INFERRED: unknown globals, named by address
-extern unsigned char g_009738a0;
-extern int g_00972894;
-extern int g_0097288c;
-// INFERRED: vtable of the derived class (unknown), named by address
-extern void* g_0082d258[];
-}
+struct SharedCount {
+    SpCounted* pi;
+};
 
-typedef int (__fastcall *VFn0)(void* self, int unusedEdx);
-typedef void* (__fastcall *VFn1)(void* self, int unusedEdx, void* out);
+struct SlotImpl {
+    char pad[0x1c];
+    struct SlotData* data;
+};
 
-static inline void** vtbl(void* o)
+struct SlotData {
+    int unk0;
+    int unk4;
+    int unk8; // non-zero when the slot is still valid
+};
+
+struct Slot {
+    SlotImpl* impl; // [0]
+    int unk4;
+    char function[1]; // +8: the boost::function held by the slot
+};
+
+struct Connection {
+    int unk0;
+    void* weakPtr; // +4
+    void* weakCnt; // +8
+    bool blocked;  // +0xc
+};
+
+struct AnyHolder {
+    virtual void destroyDeleting(int flags);
+};
+
+struct SignalOwner {
+    void* impl; // [0]
+};
+
+// Callees (INFERRED conventions; see notes)
+// INFERRED: 0x6a0920 is called as "push 4 ... add esp,4", i.e. cdecl operator new(4).
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
+extern "C" void fn_0047d410(SharedCount* sp, int* p, int* q);
+extern "C" void __fastcall fn_004b1aa0(void* self, int unusedEdx, const void* fn);
+extern "C" void __fastcall fn_004915b0(Slot* self, int unusedEdx, void* sretSharedPtr);
+extern "C" Connection* __fastcall fn_0056a900(void* self, int unusedEdx, Connection* ret, void* slotData, void* any, void* group);
+
+extern "C" Connection* __fastcall fn_004e8e70(SignalOwner* self, int unusedEdx,
+                                              Connection* ret, int* value,
+                                              Slot* slot, int unusedArg4)
 {
-    return *(void***)o;
-}
-
-extern "C" void* __fastcall fn_00551f30(void* self, int unusedEdx, void* arg1)
-{
-    char* p = (char*)self;
-
-    void* src = fn_0071f210(arg1, 0);
-    fn_004e8160(self, 0, *(float*)((char*)src + 0x18));
-
-    // INFERRED: derived-class vtable
-    *(void***)self = g_0082d258;
-
-    fn_004f0810(p + 0x28, 0);
-    fn_004f0810(p + 0x2c, 0);
-    fn_004782d0(p + 0x30, 0);
-
-    void* o = fn_0071f210(arg1, 0);
-    p[0x60] = (char)((VFn0)vtbl(o)[3])(o, 0);
-
-    o = fn_0071f210(arg1, 0);
-    p[0x61] = (char)((VFn0)vtbl(o)[4])(o, 0);
-
-    fn_00514390(p + 0x68, 0);
-    fn_00489470(p + 0xb8, 0);
-    fn_00481520(p + 0xd8, 0);
-    fn_005527f0(p + 0xe4, 0);
-    fn_00540560(p + 0xf0, 0);
-
-    if (g_009738a0 == 0) {
-        void* o2 = fn_0071f210(arg1, 0);
-        void* tmp = 0;
-        void* r = ((VFn1)vtbl(o2)[5])(o2, 0, &tmp);
-        void* held = r;
-        fn_004d7560(p + 0x28, 0, held);
-        fn_00502a70(&tmp, 0);
+    SlotData* sd = slot->impl->data;
+    if (sd == 0 || sd->unk8 == 0) {
+        ret->weakPtr = 0;
+        ret->weakCnt = 0;
+        ret->blocked = false;
+        return ret;
     }
 
-    g_00972894 = g_00972894 + 1;
-    g_0097288c = g_0097288c - 1;
+    int* p = (int*)fn_006a0920(4);
+    if (p)
+        *p = *value;
 
-    if (g_009738a0 != 0) {
-        void* mat = fn_00551730();
-        fn_004dc4e0(p + 0x28, 0, (int)mat);
-        void* o3 = fn_0071f210(p + 0x28, 0);
-        ((VFn0)vtbl(o3)[3])(o3, 0);
+    SharedCount sc;
+    fn_0042a800(&sc, 0, p);
+    SharedCount tmp;
+    fn_0047d410(&tmp, p, p);
+
+    struct { void* a; void* b; } anyStore;
+    fn_004b1aa0(&anyStore, 0, slot->function);
+
+    struct { void* p; void* c; } dataPtr;
+    fn_004915b0(slot, 0, &dataPtr);
+
+    char group[8];
+    Connection* r = fn_0056a900(self->impl, 0, ret, dataPtr.p, &anyStore, group);
+
+    AnyHolder* h = (AnyHolder*)anyStore.a;
+    if (h)
+        h->destroyDeleting(1);
+
+    SpCounted* pi = sc.pi;
+    if (pi) {
+        if (_InterlockedDecrement(&pi->use) == 0) {
+            pi->dispose();
+            if (_InterlockedDecrement(&pi->weak) == 0)
+                pi->destroy();
+        }
     }
-
-    return self;
+    return r;
 }

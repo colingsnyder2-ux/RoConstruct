@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f8ff0.cpp
+// AutoRecover_005e1d10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f8ff0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <new>
-#include <stdlib.h>
+// INFERRED: the original is a this-adjustor thunk: it subtracts 0x10 from ecx
+// and then jumps to fn_005e1de0, which is a __thiscall member on the outer
+// object. The required ABI for this target is __cdecl, and portable C++
+// cannot read ecx under __cdecl. So the object pointer is modelled here as an
+// explicit argument.
+// INFERRED: fn_005e1de0 is __thiscall with no stack arguments. It is declared
+// __fastcall (object in ecx, dummy edx), and its return type is a guess.
+extern "C" int __fastcall fn_005e1de0(char* self, int unusedEdx);
 
-// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
-extern std::string g_0097da68;
-
-// INFERRED: atexit destructor stub for g_0097da68 at 0x801470
-extern "C" void __cdecl fn_00801470(void);
-
-extern "C" void __cdecl fn_007f8ff0(void)
+extern "C" int __cdecl fn_005e1d10(char* self)
 {
-    new (&g_0097da68) std::string("q0adorn");
-    atexit(fn_00801470);
+    return fn_005e1de0(self - 0x10, 0);
 }

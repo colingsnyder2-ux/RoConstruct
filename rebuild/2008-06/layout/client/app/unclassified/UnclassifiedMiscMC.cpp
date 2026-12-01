@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ab7f0.cpp
+// Renderable__AutoRecover_0069fd32.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ab7f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd32.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdio.h>
-
-// INFERRED: 0x082450c is the FilePacketLogger vftable stored by the original
-// deleting destructor; the byte check masks relocation operands.
-extern "C" char g_082450c[];
-
-// INFERRED: base destructor func_004baa40, thiscall with no stack arguments.
-extern "C" void __fastcall fn_004baa40(void* self);
-
-// INFERRED: compiler-generated vector deleting destructor, written out by hand
-// so its body/flags match the original.
-extern "C" void* __fastcall fn_004ab7f0(void* self, int unusedEdx, unsigned int flags)
+// INFERRED: 0x0069fd32 is a linker import thunk (jmp [IAT]) for the rgmain.dll export.
+namespace Ogre
 {
-    void* stream = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x20c);
-    *reinterpret_cast<void**>(self) = g_082450c;
-    if (stream)
-        fclose((FILE*)stream);
-    fn_004baa40(self);
-    if (flags & 1)
-        ::operator delete(self);
-    return self;
+	class GpuProgramParameters
+	{
+	public:
+		class AutoConstantEntry;
+	};
+
+	// INFERRED: stand-in for the imported rgmain implementation (same signature).
+	struct RenderableImport
+	{
+		__declspec(dllimport) void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
+	};
+
+	class Renderable
+	{
+	public:
+		virtual void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
+	};
+
+	void Renderable::_updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const
+	{
+		reinterpret_cast<const RenderableImport*>(this)->_updateCustomGpuParameter(constantEntry, params);
+	}
 }

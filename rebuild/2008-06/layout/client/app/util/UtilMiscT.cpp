@@ -1,10 +1,10 @@
 // =============================================================================
-// irenderable__AppUnit5DC_2008IRenderable.cpp
+// Math__MathClosestRay.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/irenderable__AppUnit5DC_2008IRenderable.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Math__MathClosestRay.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,84 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT
-#include "util/IRenderable.h"
-#include "util/Debug.h"
-
+#include "util/Math.h"
 namespace RBX
 {
-	IRenderableBucket::~IRenderableBucket()                                             // 005dd2c0
-	{
-		RBXASSERT(renderable2ds.size() == 0);
-		RBXASSERT(renderable3ds.size() == 0);
-	}
-
-	void IRenderableBucket::render2dItems(Adorn* adorn)                                 // 005dd330
-	{
-		for (int i = 0; i < renderable2ds.size(); ++i)
-			renderable2ds[i]->render2d(adorn);
-	}
-
-	void IRenderableBucket::render3dAdornItems(Adorn* adorn)                            // 005dd360
-	{
-		for (int i = 0; i < renderable3ds.size(); ++i)
-			renderable3ds[i]->render3dAdorn(adorn);
-	}
-
-	void IRenderableBucket::recomputeShouldRender(IRenderable* iR)                      // 005dd400
-	{
-		RBXASSERT(iR->bucket == this);
-
-		if (iR->shouldRender2d())
-		{
-			if (iR->index2d < 0)
-				renderable2ds.fastAppend(iR);
-		}
-		else if (iR->index2d >= 0)
-		{
-			renderable2ds.fastRemove(iR);
-		}
-
-		if (iR->shouldRender3dAdorn())
-		{
-			if (iR->index3d < 0)
-				renderable3ds.fastAppend(iR);
-		}
-		else if (iR->index3d >= 0)
-		{
-			renderable3ds.fastRemove(iR);
-		}
-	}
-
-	void IRenderableBucket::onAdded(IRenderable* iR)                                    // 005dd4c0
-	{
-		RBXASSERT(iR->index2d == -1);
-		RBXASSERT(iR->index3d == -1);
-		RBXASSERT(iR->bucket == NULL);
-
-		iR->bucket = this;
-		recomputeShouldRender(iR);
-	}
-
-	void IRenderableBucket::onRemoving(IRenderable* iR)                                 // 005dd4d0
-	{
-		RBXASSERT(iR->bucket == this);
-
-		if (iR->index2d >= 0)
-			renderable2ds.fastRemove(iR);
-
-		if (iR->index3d >= 0)
-			renderable3ds.fastRemove(iR);
-
-		iR->bucket = NULL;
-
-		RBXASSERT(iR->index2d == -1);
-		RBXASSERT(iR->index3d == -1);
-	}
-
-	void IRenderable::shouldRenderSetDirty()                                            // 005dd540
-	{
-		if (bucket)
-			bucket->recomputeShouldRender(this);
-	}
+G3D::Vector3 Math::closestPointOnRay(const G3D::Ray& pointOnRay, const G3D::Ray& otherRay) {
+    G3D::Vector3 pa = pointOnRay.origin;
+    G3D::Vector3 pPlane = otherRay.origin;
+    G3D::Vector3 ua = pointOnRay.direction;
+    G3D::Vector3 ub = otherRay.direction;
+    G3D::Vector3 p = pPlane - pa;
+    float uaub = ua.dot(ub);
+    float q1 = ua.dot(p);
+    float q2 = -ub.dot(p);
+    float d = 1 - uaub * uaub;
+    if (d > 1e-5) {
+        float alpha = (q1 + uaub * q2) / d;
+        return pa + alpha * ua;
+    }
+    return pa;
+}
 }

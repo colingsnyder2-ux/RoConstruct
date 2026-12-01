@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_0048d200.cpp
+// Inferred_005b7940.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0048d200.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_005b7940.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/RunStateOwner.h"
-#include "v8datamodel/DataModel.h"
+#include "SoundChannel/SoundChannel.h"
 
-typedef boost::shared_ptr<RBX::RunService> SA;
-typedef boost::shared_ptr<RBX::DataModel> SB;
-typedef void (*Fn)(SA, SB, int, int);
+typedef std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound>, std::less<RBX::Soundscape::SoundId>, std::allocator<std::pair<const RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> > >, 0> >::iterator SoundIter;
+typedef void (__cdecl *SoundFn)(const std::pair<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >&);
 
-template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
-boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
+template SoundFn __cdecl std::for_each<SoundIter, SoundFn>(SoundIter, SoundIter, SoundFn);

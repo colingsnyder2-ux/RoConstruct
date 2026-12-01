@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054e6b0.cpp
+// AutoRecover_00503540.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054e6b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00503540.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,135 +16,57 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <stdexcept>
+// INFERRED: no class header was available, so the layouts below are
+// reconstructed from the disassembly's offsets only.
 
-// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
-struct Local_0054e6b0
-{
-    char pad[0x18];
-    void* _Myhead;
-    unsigned int _Mysize;
-    // INFERRED: member form to force __thiscall (ecx-only) entry and EH prologue
-    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
+struct IFloatSource {
+    // INFERRED: slots 0..8 are unknown virtuals; slots 9 (+0x24) and 10 (+0x28) return float.
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4() {}
+    virtual void v5() {}
+    virtual void v6() {}
+    virtual void v7() {}
+    virtual void v8() {}
+    virtual float f24();
+    virtual float f28();
 };
 
-// INFERRED: max_size()
-extern "C" unsigned int __fastcall fn_0054f980(Local_0054e6b0* self);
-// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
-extern "C" void* __fastcall fn_0054fb80(
-    Local_0054e6b0* self,
-    int unusedEdx,
-    void* larg,
-    void* parg,
-    void* rarg,
-    const void* val,
-    char carg);
-// INFERRED: _Root()
-extern "C" void** __fastcall fn_005423f0(Local_0054e6b0* self);
-// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
-extern "C" void** __fastcall fn_005508e0(Local_0054e6b0* self);
-// INFERRED: _Rmost()
-extern "C" void** __fastcall fn_0054cec0(Local_0054e6b0* self);
-// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
-extern "C" void** __cdecl fn_0054c630(void* node);
-extern "C" void** __cdecl fn_00541da0(void* node);
-extern "C" void** __cdecl fn_0054c640(void* node);
-extern "C" char* __cdecl fn_0054c5f0(void* node);
-// INFERRED: _Lrotate / _Rrotate
-extern "C" void __fastcall fn_0054cd10(Local_0054e6b0* self, int unusedEdx, void* node);
-extern "C" void __fastcall fn_0054cee0(Local_0054e6b0* self, int unusedEdx, void* node);
-// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
-extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054e6b0* tree);
+struct Entry {
+    char pad0[0x34];
+    IFloatSource* src;
+    char pad1[0x44 - 0x38];
+};
 
-// INFERRED: original vendor TU was built /Od; keep this function unoptimized
-#pragma optimize("", off)
+struct Owner {
+    char pad0[0x268];
+    Entry* entries;
+    int entryCount;
+    char pad1[0x274 - 0x270];
+    char arrA[0x280 - 0x274]; // G3D::Array<const void*> at +0x274
+    char arrB[0x28c - 0x280]; // G3D::Array<const void*> at +0x280
+    char arrC[12];            // G3D::Array<const void*> at +0x28c
+};
 
-// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
-void* Local_0054e6b0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
+// G3D::Array<const void*>::append(const void* const&)
+extern "C" void __fastcall fn_00503090(void* arr, int unusedEdx, const void* const* item);
+
+extern "C" void __fastcall fn_00503540(Owner* self, int unusedEdx)
 {
-    if (fn_0054f980(this) - 1 <= this->_Mysize)
-        throw std::length_error("map/set<T> too long");
-
-    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_0054fb80)(
-        this,
-        this->_Myhead,
-        _Wherenode,
-        this->_Myhead,
-        _Val,
-        0);
-
-    ++this->_Mysize;
-    if (_Wherenode == this->_Myhead)
-    {
-        *fn_005423f0(this) = _Newnode;
-        *fn_005508e0(this) = _Newnode;
-        *fn_0054cec0(this) = _Newnode;
-    }
-    else if (_Addleft)
-    {
-        *fn_0054c630(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_005508e0(this))
-            *fn_005508e0(this) = _Newnode;
-    }
-    else
-    {
-        *fn_00541da0(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_0054cec0(this))
-            *fn_0054cec0(this) = _Newnode;
-    }
-
-    for (void* _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
-    {
-        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
-        {
-            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_0054c5f0(_Wherenode) == 0)
-            {
-                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
-                *fn_0054c5f0(_Wherenode) = 1;
-                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_0054cd10)(this, _Pnode);
+    // INFERRED: comparison constant at 0x8135c4 is 0.0f
+    for (int i = 0; i < self->entryCount; ++i) {
+        const void* e = &self->entries[i];
+        if (self->entries[i].src) {
+            if (self->entries[i].src->f28() > 0.0f) {
+                fn_00503090(self->arrC, 0, &e);
+            } else {
+                fn_00503090(self->arrA, 0, &e);
+                if (self->entries[i].src->f24() > 0.0f) {
+                    fn_00503090(self->arrB, 0, &e);
                 }
-                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
-                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_0054cee0)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
-            }
-        }
-        else
-        {
-            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_0054c5f0(_Wherenode) == 0)
-            {
-                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
-                *fn_0054c5f0(_Wherenode) = 1;
-                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_0054cee0)(this, _Pnode);
-                }
-                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
-                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_0054cd10)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
             }
         }
     }
-
-    *fn_0054c5f0(*fn_005423f0(this)) = 1;
-    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
-    return result;
 }
-
-#pragma optimize("", on)

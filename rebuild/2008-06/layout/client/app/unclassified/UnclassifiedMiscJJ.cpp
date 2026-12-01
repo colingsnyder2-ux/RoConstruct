@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005458a0.cpp
+// AutoRecover_004e8ac0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005458a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e8ac0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,54 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, void* a1);
+namespace G3D { class System { // INFERRED: exe ?alignedMalloc@System@G3D@@SAPAXII@Z: System is a class with static members
+public:
+static void* alignedMalloc(unsigned, unsigned);
+static void memset(void*, unsigned char, unsigned);
+}; }
 
-// INFERRED: func_00402410 takes no stack args in the disassembly (ret 0 style, only ecx is set).
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
-extern "C" int fn_00541da0(int a1);
-// INFERRED: the caller pops the stack argument (add esp,4) and ecx is not set up,
-// so these two are plain cdecl rather than __thiscall.
-extern "C" int fn_0054c630(int a1);
-extern "C" int fn_0054c640(int a1);
-extern "C" int fn_005454d0(int a1);
+// INFERRED: 4-dword array object (vtable, size, data, capacity), passed by value
+struct Arr {
+    void** vt; int size; void* data; int cap;
+    ~Arr() { fn_004d7e30(this, 0); }
+};
+extern void* g_arrVt[]; // INFERRED: vtable at 0x826c04
 
-// INFERRED: a checked tree iterator, with the node pointer at offset 4 (after the container proxy pointer).
-struct TreeIter {
-    int proxy;
-    int ptr;
+struct Obj {
+    int a; int b; Arr arr; int c;
 };
 
-extern "C" void __fastcall fn_005458a0(TreeIter* self, int unusedEdx)
+extern "C" Obj* __fastcall fn_004e8ac0(Obj* self, int unusedEdx, int a1, Arr src, int a6, int a7)
 {
-    if (!(unsigned char)fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
-
-    if (*(char*)fn_00541d90(self->ptr) != 0) {
-        self->ptr = *(int*)fn_00541da0(self->ptr);
-        if (*(char*)fn_00541d90(self->ptr) != 0)
-            _invalid_parameter_noinfo();
-        return;
+    self->b = 0;
+    self->arr.vt = g_arrVt;
+    self->arr.cap = 10;
+    self->arr.size = 0;
+    self->arr.data = G3D::System::alignedMalloc(0x28, 0x10);
+    G3D::System::memset(self->arr.data, 0, self->arr.cap * 4);
+    self->b = a1;
+    if (&self->arr != &src) {
+        fn_004d7e30(&self->arr, 0);
+        fn_004e7880(&self->arr, 0, &src);
     }
-
-    if (*(char*)fn_00541d90(*(int*)fn_0054c630(self->ptr)) == 0) {
-        self->ptr = fn_005454d0(*(int*)fn_0054c630(self->ptr));
-        return;
-    }
-
-    int node;
-    for (;;) {
-        node = *(int*)fn_0054c640(self->ptr);
-        if (*(char*)fn_00541d90(node) == 0 &&
-            self->ptr == *(int*)fn_0054c630(node)) {
-            self->ptr = node;
-            continue;
-        }
-        break;
-    }
-    if (*(char*)fn_00541d90(self->ptr) != 0) {
-        _invalid_parameter_noinfo();
-        return;
-    }
-    self->ptr = node;
+    self->a = a6;
+    self->c = a7;
+    return self;
 }

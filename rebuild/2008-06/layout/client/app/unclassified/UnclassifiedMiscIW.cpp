@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00540410.cpp
+// FunctorInst_00638dd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540410.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00638dd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,37 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-
-// INFERRED: the original unit was compiled without optimization (ebp frame,
-// "this" spilled to [ebp-4]), so optimization is turned off for this code.
-#pragma optimize("", off)
-
-namespace RBX
-{
-namespace RenderNew
-{
-// INFERRED: minimal class declaration; the real header was not provided.
-// The destructor is only declared, not defined, so the compiler emits a
-// call to ??1TextureProxy@RenderNew@RBX@@UAE@XZ (0x7ae3b0) from the
-// compiler-generated deleting destructor (the target function).
-class TextureProxy {
-public:
-    TextureProxy() {}
-    virtual ~TextureProxy();
-};
-}
-}
-
-namespace {
-// INFERRED: file-local helper that odr-uses the inline constructor, forcing the
-// compiler to emit TextureProxy's vtable and with it the compiler-generated
-// __thiscall deleting destructor (this function). Not a definition of the target.
-RBX::RenderNew::TextureProxy* emitTextureProxyVtable(void* mem)
-{
-    return new (mem) RBX::RenderNew::TextureProxy();
-}
-
-// Keep the helper referenced so it (and the vtable) is not discarded.
-RBX::RenderNew::TextureProxy* (* volatile s_keepTextureProxyVtable)(void*) = &emitTextureProxyVtable;
-}
+// INFERRED: std::allocator<void> (signal path: caller 00639bb0) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (double)>::GenericSlotAdapter F;
+template boost::function1<void, double, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

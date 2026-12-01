@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005445d0.cpp
+// AutoRecover_004e6cf0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005445d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e6cf0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,50 +16,43 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is the std::_Tree iterator increment (_Inc) with a checked-iterator
-// validity test in front. The node accessors are helpers (_Isnil, _Right, _Min, _Parent).
-
-// The call goes through an import-table slot, so declare it dllimport.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct TreeIter {
-    int _unused0;
-    int _Ptr; // node pointer at +4
+// INFERRED: hash-table iterator (bucket index, node, bucket count, bucket array, end flag); postfix ++ returns old state in *out.
+struct HashNode {
+    int pad[5];
+    HashNode* next; // 0x14
 };
 
-// INFERRED: no stack argument is pushed at the call site, so the a1 parameter is dropped.
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
-extern "C" int fn_00541da0(int a1);
-extern "C" int fn_00545510(int a1);
-// INFERRED: the call site pushes one arg and the caller cleans up (cdecl), despite the
-// thiscall guess in the hint.
-extern "C" int fn_0054c640(int a1);
+struct HashIter {
+    int bucket;         // 0x00
+    HashNode* node;     // 0x04
+    int f8;             // 0x08
+    int bucketCount;    // 0x0c
+    HashNode** buckets; // 0x10
+    union {
+        int f14;
+        char done;      // 0x14
+    };
+};
 
-extern "C" void __fastcall fn_005445d0(TreeIter* self, int unusedEdx)
+extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashIter* out, int unusedPostfix)
 {
-    if (!fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
+    out->bucket = self->bucket;
+    out->node = self->node;
+    out->f8 = self->f8;
+    out->bucketCount = self->bucketCount;
+    out->buckets = self->buckets;
+    out->f14 = self->f14;
 
-    if (*(char*)fn_00541d90(self->_Ptr) != 0) {
-        _invalid_parameter_noinfo();
-        return;
+    self->node = self->node->next;
+    if (!self->node) {
+        do {
+            ++self->bucket;
+            if (self->bucket >= self->bucketCount) {
+                self->done = 1;
+                return out;
+            }
+            self->node = self->buckets[self->bucket];
+        } while (!self->node);
     }
-
-    int right = *(int*)fn_00541da0(self->_Ptr);
-    if (*(char*)fn_00541d90(right) == 0) {
-        self->_Ptr = fn_00545510(*(int*)fn_00541da0(self->_Ptr));
-        return;
-    }
-
-    int node;
-    for (;;) {
-        node = *(int*)fn_0054c640(self->_Ptr);
-        if (*(char*)fn_00541d90(node) != 0)
-            break;
-        if (self->_Ptr != *(int*)fn_00541da0(node))
-            break;
-        self->_Ptr = node;
-    }
-    self->_Ptr = node;
+    return out;
 }

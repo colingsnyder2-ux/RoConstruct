@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045b790.cpp
+// AutoRecover_007fdcb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b790.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fdcb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,48 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#pragma optimize("y", off)
+#include <new>
 
-void* __cdecl operator new(unsigned int);
-
-// INFERRED: control block vtable at 0x819854, from `mov [eax], 0x819854`
-extern void* g_00819854[];
-
-// INFERRED: file-local types; real names unknown
-struct Local_0045b790_Deleter {
-    void operator()(void*) const;
-};
-
-struct Local_0045b790_Control {
-    void** vtable;
-    int strong;
-    int weak;
-    void* object;
-    Local_0045b790_Deleter deleter;
-
-    Local_0045b790_Control(void*, const Local_0045b790_Deleter&);
-};
-
-inline Local_0045b790_Control::Local_0045b790_Control(void* p, const Local_0045b790_Deleter& d)
-    : strong(1), weak(1), deleter(d)
+namespace RBX
 {
-    vtable = g_00819854;
-    object = p;
-}
 
-struct Local_0045b790_Holder {
-    Local_0045b790_Control* control;
+// INFERRED: minimal stand-in for RBX::TextureId (only used as template argument here)
+class TextureId {};
+
+namespace Reflection
+{
+
+// INFERRED: base descriptor class; its vtable (0x80b730) is restored at the end
+// of the inlined destructor chain. Layout: vptr at +0, 0x18 bytes of state.
+class PropertyDescriptor
+{
+public:
+    PropertyDescriptor();                 // INFERRED: defined elsewhere
+    virtual ~PropertyDescriptor() {}
+    char pad[0x18];
 };
 
-extern "C" Local_0045b790_Holder* __fastcall fn_0045b790(Local_0045b790_Holder* self, int unusedEdx, void* p, Local_0045b790_Deleter d)
+// INFERRED: BoundProp owns a heap buffer at +0x1c which is freed on destruction.
+template<class V, int replicate>
+class BoundProp : public PropertyDescriptor
 {
-    self->control = 0;
-    try {
-        self->control = new Local_0045b790_Control(p, d);
+public:
+    BoundProp();                          // INFERRED: defined elsewhere
+    ~BoundProp()
+    {
+        if (owned)
+            operator delete(owned);
     }
-    catch (...) {
-        d(p);
-        throw;
-    }
-    return self;
-}
+    void* owned;
+};
+
+} // namespace Reflection
+
+class Sky
+{
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+
+} // namespace RBX

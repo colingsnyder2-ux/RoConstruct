@@ -1,139 +1,148 @@
-#undef _RELEASEASSERT
-// NATIVE_PRIMITIVE_NATIVE_BODY (batch 14): the part-embedded Primitive.h reaches native-headers/v8kernel/Body2008.h
-// (0xdc, pv +0x94) instead of the donor v8kernel/Body.h (pv +0x88); Contact / Joint come from the native
-// v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
-// v8kernel/Constants.h (formerly reached through the donor kernel headers).
+// 2008-06 native SpatialHash grid lookups 0065a6f0 and 0065a7d0 (inactive).
+// INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of
+// line; its recursive inner call is the separate instance 0059a190). Forcing the inline expansion reproduces 0065a6f0.
+#define inline __forceinline
+#include <G3D/Array.h>
+#undef inline
+#include "v8world/SpatialHash2008.h"
+#include "v8world/Primitive2008.h"
+
+namespace RBX
+{
+	// 0065a6f0
+	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	{
+		int hash = getHash(level, grid);
+
+		for (SpatialNode* node = levels[level][hash].nodes; node != NULL; node = node->nextHashLink)
+		{
+			if (node->gridId.x == grid.x && node->gridId.y == grid.y && node->gridId.z == grid.z)
+				found.append(node->primitive);
+		}
+	}
+
+	// 0065a7d0
+	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	{
+		Vector3int32 g = grid;
+
+		for (int level = 0; level < spatialHashLevels; level++)
+		{
+			getPrimitivesAtGrid(level, g, found);
+			g.x >>= 1;
+			g.y >>= 1;
+			g.z >>= 1;
+		}
+	}
+
+	// 00659920 (`ret 8`; caller destroyNode 0065a080): clears the child bit (x + 2y + 4z of the original grid at each depth) in
+	// the tree node of every level above `level` and releases tree nodes that end up unreferenced and childless, stopping at
+	// the first one that is still in use. INFERRED name (the 2007 SpatialHash has no tree levels).
+	// PARKED: 231 B vs 231 B, 96.1%: only the scheduling of the hash xor chain vs the pushes of the &parentGrid argument differs
+	// (target pushes &parentGrid before finishing the hash). Rejected: hash in a local before the call, member-wise
+	// parentGrid assignment.
+	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
+	{
+		for (int i = level + 1; i < spatialHashLevels; i++)
+		{
+			int shift = i - level;
+			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
+			SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
+
+			int child = ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
+			tree->childMask &= ~(1 << child);
+			tree->children[child] = 0xffff;
+
+			if (tree->refCount != 0 || tree->childMask != 0)
+				break;
+
+			releaseTreeNode(tree);
+		}
+	}
+}
+
+// 2008-06 native RBX::BlockBlockContact loadGeoPairEdgeEdge 00607ea0 / loadGeoPairEdgeEdgePlane 00608030.
+// Statement order from the byte-exact mined analogs src/2008-06/00607ea0.cpp and src/2008-06/00608030.cpp.
+// Real declarations: native-headers/leaves2008/BlockBlockContact2008.h and its included 2008 engine headers.
+// Both functions proved byte-exact (238 B / 296 B) with identity by agent_prove.py 2026-11-19.
+//
+// GEO_BLOCK(i) loads Primitive::geometry (Primitive +0x9c, documented in Primitive2008.h) from the Edge's
+// prim0/prim1 array (Edge +0xc, documented in Edge.h). The byte-exact analogs use the direct field chain
+// `bodies[i]->faces`; the public inline accessors getPrimitive(i)->getGeometry() carry an inline-call
+// boundary that makes MSVC evaluate the getEdgeVertex argument before the object pointer, changing the
+// register/spill plan. The direct field access reproduces the original schedule. No struct is defined here.
+//
+// The std::pair<int,float> scratch reproduces the analog's `struct Saved { int value; float extent; }`
+// stack layout (int in the lower slot +0x10, float in +0x14) without defining a type in this unit.
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive.h"
+#include <utility>
+#include <G3D/CoordinateFrame.h>
+#include <G3D/Vector2.h>
+#include <G3D/Vector3int16.h>
+#include "AppUnit658/Edge.h"
+#include "v8kernel/KernelIndex.h"
+#include "v8world/Geometry2008.h"
+#include "util/Guid.h"
+#include "util/Vector3int32.h"
+#include "util/Extents.h"
+#include "util/SurfaceType.h"
+#include "util/ComputeProp.h"
+#include "util/NormalId.h"
+#include "v8kernel/Connector2008.h"
 #include "v8world/Contact2008.h"
-#include "v8world/Joints2008.h"
-#include "v8kernel/Constants.h"
-#include "v8world/Controller.h"
+#include "v8world/Block2008.h"
+#include "leaves2008/BlockBlockContact2008.h"
 
-namespace RBX {
-void newTouch(Primitive* touch, Primitive* touchOther);
-
-// 0097abc1 (.bss byte, zero-initialised): donor Primitive::disableSleep; readers SleepStage::computeAssemblyState 0064a795
-// and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.
-bool Primitive::disableSleep = false;
-
-// 005e8770 (new Body: 0xdc and Body() 006149c0 with the 2008 Body of Body2008.h).
-Primitive::Primitive(Geometry::GeometryType geometryType)
-    : guidSetExternally(false), edgeVersion(1), contacts(this), joints(this),
-      worldIndex(-1), traverseId(-1), world(NULL), clump(NULL), clumpDepth(-1),
-      spatialNodes(NULL), fuzzyExtentsStateId(-2), geometry(newGeometry(geometryType)),
-      body(new Body), myOwner(NULL), dragging(false), anchored(false),
-      jointAnchored(false), canSleep(false), canCollide(true), friction(0.0f),
-      elasticity(0.75f), controller(NullController::getStaticNullController()),
-      JointK(this, &Primitive::computeJointK)
+namespace RBX
 {
-    for (int i = 0; i < 6; i++) {
-        surfaceType[i] = NO_SURFACE;
-        surfaceData[i] = NULL;
-    }
+	// donor v8world/Contact.h inline (declared in BlockBlockContact2008.h); needs the complete 2008 Block.
+	inline Block* BlockBlockContact::block(int i)
+	{
+		return static_cast<Block*>(getPrimitive(i)->getGeometry());
+	}
+
+	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
+	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
+
+	// 00607ea0: the analog loads the two bodies (second/b1 then first/b0) into locals before create, then
+	// computes mappedSecond (b1) before mappedFirst (b0). Match that statement order with real classes.
+	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
+	{
+		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
+		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
+
+		Body* body1 = getPrimitive(b1)->getBody();
+		Body* body0 = getPrimitive(b0)->getBody();
+		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PAIR, edgeNormal0, edgeNormal1);
+
+		const G3D::Vector3* offset1 = GEO_BLOCK(b1)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = GEO_BLOCK(b0)->getEdgeVertex(edge0);
+		matched->setEdgeEdge(offset0, offset1, edgeNormal0, edgeNormal1);
+	}
+
+	// 00608030: analog loads primitive1 (b1) / primitive0 (b0) bodies before create, computes saved.extent
+	// from geometry0 (b0) first, then id1 (b1) before id0 (b0), then stores in setEdgeEdgePlane order.
+	void BlockBlockContact::loadGeoPairEdgeEdgePlane(int edgeBody, int planeBody, int edge0, int edge1)
+	{
+		NormalId edgeNormal0 = block(edgeBody)->getEdgeNormal(edge0);
+		NormalId edgeNormal1 = block(planeBody)->getEdgeNormal(edge1);
+
+		Body* body1 = getPrimitive(planeBody)->getBody();
+		Body* body0 = getPrimitive(edgeBody)->getBody();
+		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PLANE_PAIR, edgeNormal0, edgeNormal1);
+
+		Block* geometry0 = GEO_BLOCK(edgeBody);
+		std::pair<int, float> saved;
+		saved.second = geometry0->getGridSize()[edgeNormal0 % 3];
+		saved.first = planeID;
+
+		const G3D::Vector3* offset1 = GEO_BLOCK(planeBody)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = geometry0->getEdgeVertex(edge0);
+		matched->setEdgeEdgePlane(offset0, offset1, edgeNormal0, edgeNormal1, (NormalId)saved.first, saved.second);
+	}
 }
-
-Primitive::~Primitive()
-{
-    Geometry::GeometryType type = geometry->getGeometryType();
-    if (type != Geometry::GEOMETRY_NONE) {
-        delete geometry;
-        delete body;
-    }
-    for (int i = 0; i < 6; i++)
-        delete surfaceData[i];
-}
-
-Contact* Primitive::getFirstContact()
-{
-    return contacts.edges.size() > 0 ? rbx_static_cast<Contact*>(contacts.edges[0]) : NULL;
-}
-
-Joint* Primitive::getFirstJoint() const
-{
-    return joints.edges.size() > 0 ? rbx_static_cast<Joint*>(joints.edges[0]) : NULL;
-}
-
-Edge* Primitive::getFirstEdge() const
-{
-    return joints.edges.size() > 0 ? joints.edges[0] : (contacts.edges.size() > 0 ? contacts.edges[0] : NULL);
-}
-
-// 005e82c0: body +0xa0, Body::updatePV 00599360 through the getPV inline, lea eax,[body+pv] with the 2008 pv +0x94
-// (Body2008.h: updatePV 00599360 / setCoordinateFrame 00614400), reached through NATIVE_PRIMITIVE_NATIVE_BODY.
-const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
-{
-    return body->getPV().position;
-}
-
-// 005e7980 (registry func_005e7980; openrbx Primitive::computeFuzzyExtents, only caller getFastFuzzyExtents 005e7a50):
-// two getCoordinateFrame inlines (updatePV 00599360 twice), geometry (+0x9c) slot 5 getCenterToCorner, expand(0.01f
-// 0082748c). NEAR MISS (197 B, same size): only the x87 operand order of the three c + r adds differs (target x: r + c,
-// y/z: c + r); writing r + c, a named corner local, or a file-local helper did not change it (batch 43, parked).
-Extents Primitive::computeFuzzyExtents() const
-{
-    const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;
-    const G3D::Vector3& translation = body->getCoordinateFrame().translation;
-
-    Extents extents = Extents::fromCenterCorner(translation, geometry->getCenterToCorner(rotation));
-    extents.expand(0.01f);
-
-    return extents;
-}
-
-// 005e7a50 (registry func_005e7a50; openrbx Primitive::getFastFuzzyExtents): fuzzyExtents +0x80, stateId +0x98.
-const Extents& Primitive::getFastFuzzyExtents() const
-{
-    if (fuzzyExtentsStateId != body->getStateIndex()) {
-        fuzzyExtents = computeFuzzyExtents();
-        fuzzyExtentsStateId = body->getStateIndex();
-    }
-
-    return fuzzyExtents;
-}
-
-// 005e7f20 (registry func_005e7f20; openrbx Primitive::hitTest, caller ContactManager::getSlowHit 0060ced0):
-// CoordinateFrame::toObjectSpace(Ray) 00518970, geometry slot 8 hitTest, pointToWorldSpace 004766a0.
-bool Primitive::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint, bool& inside)
-{
-    G3D::Ray localRay = body->getCoordinateFrame().toObjectSpace(worldRay);
-    G3D::Vector3 localHitPoint;
-
-    if (geometry->hitTest(localRay, localHitPoint, inside)) {
-        worldHitPoint = body->getCoordinateFrame().pointToWorldSpace(localHitPoint);
-        return true;
-    }
-
-    return false;
-}
-
-void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
-{
-    newTouch(p0, p1);
-    newTouch(p1, p0);
-}
-
-void Primitive::setController(Controller* _controller)
-{
-    if (!_controller)
-        _controller = NullController::getStaticNullController();
-
-    if (controller != _controller)
-        controller = _controller;
-}
-
-float Primitive::computeJointK() const
-{
-    Geometry::GeometryType type = geometry->getGeometryType();
-    return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
-}
-}
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class G3D::Array<RBX::Edge *>;
 
 // 00659330: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
-#include "util/Vector3int32.h"
 
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 {
@@ -147,28 +156,22 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
     return false;
 }
 
-// INFERRED: sub_00659370 (placeholder name for 00659370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <v8world/SpatialHash.h>
-#include <utility>
-#include "util/Name.h"
+// INFERRED: free helper next to Inferred_00659460.cpp (cell index of a point at a hash level): 006594b0 (94 B, cdecl,
+// hidden result pointer, shift, point) writes six floats. Name and AABox result type inferred from the +0..0x14 store layout.
+// NEAR MISS (92 of 94 B): target prefix through the (value + 1) sums matches; the target multiplies the three sums by one
+// shared `fld st(0)`-duplicated cell (fld st0, fld st0, fmulp st5, fld st0, fmulp st3, fmulp st3) where this form emits
+// two fewer dups. Rejected: AABox result (zero-inits the output), named cell float, per-component multiplies.
+#include <G3D/Vector3.h>
 
 namespace RBX {
 
-std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source)
+struct CellBounds { G3D::Vector3 lo, hi; CellBounds(const G3D::Vector3& l, const G3D::Vector3& h) : lo(l), hi(h) {} };   // INFERRED: six floats at +0..0x14
+
+CellBounds sub_006594b0(int shift, const G3D::Vector3& value)
 {
-	int shift = toLevel - fromLevel;
-
-	Vector3int32 second;
-	second.x = source.second.x >> shift;
-	second.y = source.second.y >> shift;
-	second.z = source.second.z >> shift;
-
-	Vector3int32 first;
-	first.x = source.first.x >> shift;
-	first.y = source.first.y >> shift;
-	first.z = source.first.z >> shift;
-
-	return std::pair<Vector3int32, Vector3int32>(first, second);
+	G3D::Vector3 hiScaled = (value + G3D::Vector3(1.0f, 1.0f, 1.0f)) * (float)(SpatialHash::gridSize << shift);
+	G3D::Vector3 loScaled = value * (float)(SpatialHash::gridSize << shift);
+	return CellBounds(loScaled, hiScaled);
 }
 
 }

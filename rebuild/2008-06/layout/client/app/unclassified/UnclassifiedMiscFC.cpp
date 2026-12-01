@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_008006d0.cpp
+// CMemberTreeViewRecovery_004352a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_008006d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CMemberTreeViewRecovery_004352a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Sky.h / BoundProp header available; header-free analog.
-// INFERRED: the target frees a heap pointer at +0x18 with operator delete, then stores the base vtable (0x80b730). That matches an inlined member dtor followed by an inlined base dtor.
-// INFERRED: the owned pointer is a member object with its own inline dtor. The derived class has no explicit dtor, so the compiler inlines the whole chain into the atexit stub.
-namespace RBX
+#include "CMemberTreeView.h"
+#include "reflection/property.h"
+#include "reflection/function.h"
+#include "reflection/signal.h"
+#include "reflection/enumconverter.h"
+#include "reflection/Metadata.h"
+#include "AuthoringSettings.h"
+#include <boost/bind.hpp>
+#include <boost/ref.hpp>
+#include <algorithm>
+
+// INFERRED: inline bit test to match binary codegen.
+void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* descriptor)
 {
-class TextureId {};
-namespace Reflection
-{
-class PropDescriptorBase {
-public:
-    int f04, f08, f0c, f10, f14;
-    PropDescriptorBase();
-    virtual ~PropDescriptorBase() {}
-};
-struct OwnedPtr {
-    void* p;
-    ~OwnedPtr() { if (p) delete (char*)p; }
-};
-template <class T, int N>
-class BoundProp : public PropDescriptorBase {
-public:
-    OwnedPtr owned;
-    BoundProp();
-};
-}
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+    if (!showInherited && &descriptor->owner != current)
+        return;
+    RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
+    if (metadata) {
+        AuthoringSettings& settings = AuthoringSettings::singleton();
+        if (metadata->unknown_131 && !settings.showDepricatedObjects)
+            return;
+        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+            return;
+        if (!metadata->unknown_130)
+            return;
+    }
+    // INFERRED: original tests bIsPublic bit inline at descriptor+0x10 (bit 0)
+    // PropertyDescriptor layout: MemberDescriptor base + bitfields (bIsPublic at bit 0 of byte at offset 0x10)
+    const unsigned char* descriptorBytes = reinterpret_cast<const unsigned char*>(descriptor);
+    if (!(descriptorBytes[0x10] & 1))
+        return;
+    HTREEITEM item = GetTreeCtrl().InsertItem(
+        TVIF_TEXT | TVIF_IMAGE | TVIF_SELECTEDIMAGE,
+        descriptor->name.c_str(),
+        6,
+        6,
+        0,
+        0,
+        0,
+        TVI_ROOT,
+        TVI_LAST);
+    GetTreeCtrl().SetItem(item, TVIF_PARAM, NULL, 0, 0, 0, 0, (LPARAM)descriptor);
+    setItemStyle(item, metadata);
 }

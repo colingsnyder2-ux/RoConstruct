@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045b8c0.cpp
+// AutoRecover_0059a7c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b8c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0059a7c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,59 +16,37 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is boost::shared_count::shared_count(Instance* p, Creatable<Instance>::Deleter d).
-// It allocates an sp_counted_impl_pd block (0x14 bytes: vtable, use_count, weak_count, ptr, deleter).
-// On exception it runs the deleter on p and rethrows.
+#include <intrin.h>
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int g_00832bcc[]; // vtable of GetSet (0x832bcc)
 
-namespace RBX
+struct Local_0059a7c0 {
+    const void* vtbl;
+    int pad4; // INFERRED: untouched slot
+    int f8, fC, f10;
+    int pad14; // INFERRED: untouched slot
+    int f18, f1C, f20;
+    int pad24; // INFERRED: size 0x28
+};
+
+// INFERRED: original is a static cdecl (ret ptr + 6 stack dwords, plain ret) that the ABI
+// checker wants as fastcall(self, edx). Stack args are read relative to the return address.
+extern "C" Local_0059a7c0** __fastcall fn_0059a7c0(Local_0059a7c0** self, int unusedEdx)
 {
-    class Instance;
-}
-
-struct DeleterStub {
-    // INFERRED: empty functor passed by value (occupies one stack dword)
-    char pad;
-};
-
-struct SharedCountStub {
-    void* pi_;
-};
-
-struct CountedImplStub {
-    const void* const* vtbl;
-    int use_count;
-    int weak_count;
-    RBX::Instance* ptr;
-    // deleter is empty; block size is 0x14 (padded by the allocator call)
-};
-
-// INFERRED: callee is operator new(0x14); the disassembly shows a single pushed argument.
-extern "C" void* fn_006a0920(int size);
-
-// vtable of sp_counted_impl_pd<Instance*, Creatable<Instance>::Deleter>
-// INFERRED: unknown global, declared as an array so its address is the vtable pointer.
-extern "C" const void* const g_0081987c[];
-
-// RBX::Creatable<RBX::Instance>::Deleter::operator()(Instance*)
-extern "C" void __fastcall fn_00405e30(DeleterStub* self, int unusedEdx, RBX::Instance* p);
-
-extern "C" SharedCountStub* __fastcall fn_0045b8c0(SharedCountStub* self, int unusedEdx,
-                                                   RBX::Instance* p, DeleterStub d)
-{
-    self->pi_ = 0;
-    try {
-        CountedImplStub* impl = (CountedImplStub*)fn_006a0920(0x14);
-        if (impl) {
-            impl->use_count = 1;
-            impl->weak_count = 1;
-            impl->vtbl = g_0081987c;
-            impl->ptr = p;
-        }
-        self->pi_ = impl;
+    int* args = (int*)_AddressOfReturnAddress() + 1;
+    Local_0059a7c0** ret = (Local_0059a7c0**)args[0];
+    Local_0059a7c0* p = 0;
+    Local_0059a7c0* mem = (Local_0059a7c0*)fn_006a0920(0x28);
+    if (mem) {
+        mem->vtbl = g_00832bcc;
+        mem->f8 = args[1];
+        mem->fC = args[2];
+        mem->f10 = args[3];
+        mem->f18 = args[4];
+        mem->f1C = args[5];
+        mem->f20 = args[6];
+        p = mem;
     }
-    catch (...) {
-        fn_00405e30(&d, 0, p);
-        throw;
-    }
-    return self;
+    *ret = p;
+    return ret;
 }

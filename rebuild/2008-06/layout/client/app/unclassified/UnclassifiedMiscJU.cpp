@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fdcb0.cpp
+// AutoRecover_004ed2c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fdcb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ed2c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,49 +16,87 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
+// INFERRED: structure is a loose analog; the real types are nested hash tables of
+#include <windows.h>
 
-namespace RBX
-{
+extern "C" void fn_00557330(void (*init)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+extern "C" void fn_004d9810();
+extern "C" long g_00972744;
+extern "C" void* g_0097272c;
 
-// INFERRED: minimal stand-in for RBX::TextureId (only used as template argument here)
-class TextureId {};
-
-namespace Reflection
-{
-
-// INFERRED: base descriptor class; its vtable (0x80b730) is restored at the end
-// of the inlined destructor chain. Layout: vptr at +0, 0x18 bytes of state.
-class PropertyDescriptor
-{
-public:
-    PropertyDescriptor();                 // INFERRED: defined elsewhere
-    virtual ~PropertyDescriptor() {}
-    char pad[0x18];
+struct RefCountBase {
+    virtual void destroy();
+    virtual void dispose(int del);
+};
+struct RefNode { RefNode* next; };
+struct RefCounted {
+    void* vtbl;
+    long count;
+    RefNode* head;
 };
 
-// INFERRED: BoundProp owns a heap buffer at +0x1c which is freed on destruction.
-template<class V, int replicate>
-class BoundProp : public PropertyDescriptor
+// INFERRED: release one shared slot (InterlockedDecrement on count, free node list, delete)
+static void releaseSlot(RefCounted** slot)
 {
-public:
-    BoundProp();                          // INFERRED: defined elsewhere
-    ~BoundProp()
-    {
-        if (owned)
-            operator delete(owned);
+    RefCounted* rc = *slot;
+    if (rc && rc->count == 1) {
+        if (InterlockedDecrement(&rc->count) == 0) {
+            RefNode* n = rc->head;
+            while (n) {
+                RefNode* next = n->next;
+                operator delete(n);
+                n = next;
+            }
+            if (*slot)
+                (*(void (__fastcall **)(void*, int))(*(void***)*slot))(*slot, 1);
+        }
+        *slot = 0;
     }
-    void* owned;
+}
+
+struct Registry {
+    char pad0[8];
+    void** buckets;
+    int bucketCount;
+    char mutex[1];
 };
 
-} // namespace Reflection
+struct TreeNode {
+    char pad[0x10];
+    RefCounted* a;
+};
 
-class Sky
+extern "C" void fn_004ed2c0()
 {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
+    fn_00557330(fn_004d9810, &g_00972744);
+    Registry* reg = (Registry*)g_0097272c;
+    void* mutex = (char*)reg + 0x10;
+    fn_00563090(mutex, 0);
 
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+    // INFERRED: walk outer hash buckets, then each entry's inner buckets, releasing slots
+    for (int i = 0; i < reg->bucketCount; ++i) {
+        char* outer = (char*)reg->buckets[i];
+        if (!outer)
+            continue;
+        void** inner = *(void***)(outer + 0x10);
+        int innerCount = *(int*)(outer + 0x14);
+        for (int j = 0; j < innerCount; ++j) {
+            char* node = (char*)inner[j];
+            if (node)
+                releaseSlot((RefCounted**)(node + 0x10));
+        }
+    }
 
-} // namespace RBX
+    // INFERRED: two trees at +0x34 / +0x54, iterate and release slot at +0x1c / +0x24
+    char* base = (char*)reg;
+    for (char* n = **(char***)(base + 0x34); n != *(char**)(base + 0x34);
+         n = *(char**)n)
+        releaseSlot((RefCounted**)(n + 0x1c));
+    for (char* n = **(char***)(base + 0x54); n != *(char**)(base + 0x54);
+         n = *(char**)n)
+        releaseSlot((RefCounted**)(n + 0x24));
+
+    fn_005630e0(mutex, 0);
+}

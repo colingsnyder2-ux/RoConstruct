@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f1a30.cpp
+// FunctorInst_004db9e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f1a30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004db9e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local declarations; the real headers are not shown.
-namespace RBX
-{
-class RunService;
-namespace Reflection
-{
-template<class C, class Sig>
-class SignalDesc {
-public:
-    SignalDesc(const char* name, const char* arg);
-    ~SignalDesc();
-};
-}
-}
-
-// INFERRED: the global's real type is SignalDesc<RunService, void(float)>, as the mangled ctor name shows.
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void (__cdecl*)(float)> PlayerRemovingDesc;
-
-PlayerRemovingDesc event_PlayerRemoving("PlayerRemoving", "player");
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewG3D2008/ViewG3D2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);

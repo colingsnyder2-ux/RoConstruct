@@ -1,5 +1,5 @@
-// 0048e5d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+// 00493210: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>
@@ -7,12 +7,15 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
-#include "Network/Player.h"
+#include "util/NativeContentProvider.h"
+#include "util/RunStateOwner.h"
+#include "v8datamodel/ModelInstance.h"
 
-typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::Network::Player>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Network::Player> > > > F;
-template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<RBX::RunService>,RBX::ContentProvider::RequestResult,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,boost::_bi::value<boost::shared_ptr<RBX::RunService> >,boost::arg<1>,boost::arg<2> > > F;
+template boost::slot<boost::function<void (RBX::ContentProvider::RequestResult, boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >), std::allocator<void> > >::slot(const F&);      // emits the function constructor at 00493210 as its callee
 
 // 00492a90: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "Network/Player.h"
 
 namespace boost {
 
@@ -30,15 +33,24 @@ RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::D
 
 }
 
-// 00496eb0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 00496f50: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "Network/Players.h"
 
-template std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Nodeptr
-std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Buynode();
-
-// 00496f50: real name from the identity registry; body byte-proved against the native headers (named lane)
-
 template void std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
+
+// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)
+
+class XmlElement;
+
+typedef boost::_bi::bind_t<void, void (__cdecl*)(const RBX::Network::AbuseReport::Message&, XmlElement*),
+	boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > AbuseVisitFn;
+
+typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
+
+template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
+	AbuseMsgList::_Iterator<1> first,
+	AbuseMsgList::_Iterator<1> last,
+	AbuseVisitFn f);
 
 // 00496c20: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
 

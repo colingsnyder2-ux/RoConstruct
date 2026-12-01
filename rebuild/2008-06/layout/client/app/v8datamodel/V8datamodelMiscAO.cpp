@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0048fff0.cpp
+// datamodel__DataModelCtor2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048fff0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__DataModelCtor2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/BodyColors.h"
-#include "v8datamodel/Clothing.h"
+// INFERRED: member names/order follow native-headers/v8datamodel/DataModel.h.
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "gui/Gui.h"
 #include "util/Object.h"
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	DataModel::DataModel()
+		: VerbContainer(NULL),
+		  workspace(Creatable<Instance>::create<Workspace>(this)),
+		  guiRoot(Creatable<Instance>::create<GuiRoot>()),
+		  guiHooks(Creatable<Instance>::create<GuiRoot>()),
+		  guiTarget(NULL),
+		  forceArrowCursor(true),
+		  drawId(0),   // 0057bb3a stores 0 at +0x250 (drawId; tempMetric is +0x254, see 0057a1fa); 2007 donor DataModel.cpp:715
+		  dirty(false),
+		  renderEnabled(false),
+		  mutex(new boost::recursive_mutex)
 	{
-		return Creatable<Instance>::create<Class>();
+		setName("Level");
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyColors, RBX::CharacterAppearance, RBX::sBodyColors>::Creator::create() const;
+
+template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();

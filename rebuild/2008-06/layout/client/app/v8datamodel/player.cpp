@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0044f3c0.cpp
+// Inferred_004914f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_0044f3c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Inferred_004914f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: v8tree/ServiceProvider.h and v8datamodel/ServiceProvider.h are both missing,
-#include "v8datamodel/DataModel.h"
+#include "v8datamodel/ModelInstance.h"
 
-namespace RBX
+namespace boost
 {
 
-// RunService is only used as a template argument, so a forward declaration is enough.
-class RunService;
-
-// INFERRED: explicit specialization of the static member template, with a function-local static caching newIndex()
-template<>
-unsigned int ServiceProvider::doGetClassIndex<RunService>()
+template<class Target, class Source>
+Target polymorphic_cast(Source* x)
 {
-    static unsigned int index = ServiceProvider::newIndex();
-    return index;
+	Target tmp = dynamic_cast<Target>(x);
+	if (tmp == 0)
+		throw std::bad_cast("bad cast");
+	return tmp;
 }
+
+template RBX::ModelInstance* polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 
 }

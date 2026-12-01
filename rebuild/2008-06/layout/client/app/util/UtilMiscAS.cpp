@@ -1,10 +1,10 @@
 // =============================================================================
-// Name__AppUnit55CContentTemplates.cpp
+// TmplInst_00408f50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Name__AppUnit55CContentTemplates.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_00408f50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "content-cache-inline/util/NativeContentProvider.h"
+#include "CRenderSettings.h"
+#include "util/Object.h"
 
 namespace RBX
 {
-	template const Name& Name::declare<sContentProvider>();
-	template NonFactoryProduct<Instance, sContentProvider>::NonFactoryProduct();
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
 }
-
-template class std::map<RBX::ContentId, RBX::ContentProvider::CachedContent>;
-template class std::_Tree<std::_Tmap_traits<RBX::ContentId, RBX::ContentProvider::CachedContent,
-	std::less<RBX::ContentId>,
-	std::allocator<std::pair<const RBX::ContentId, RBX::ContentProvider::CachedContent> >, false> >;
-
-template std::list<RBX::ContentProvider::FailedUrl>::list();
-template void std::list<RBX::ContentProvider::FailedUrl>::push_front(const RBX::ContentProvider::FailedUrl&);
-template std::list<RBX::ContentProvider::FailedUrl>::iterator std::list<RBX::ContentProvider::FailedUrl>::erase(
-	std::list<RBX::ContentProvider::FailedUrl>::const_iterator, std::list<RBX::ContentProvider::FailedUrl>::const_iterator);
-template void std::list<RBX::ContentProvider::FailedUrl>::clear();
-template std::list<RBX::ContentProvider::FailedUrl>::~list();
-
-template std::list<RBX::ContentRequest>::list();
-template void std::list<RBX::ContentRequest>::push_back(const RBX::ContentRequest&);
-template std::list<RBX::ContentRequest>::iterator std::list<RBX::ContentRequest>::erase(
-	std::list<RBX::ContentRequest>::const_iterator);
-template void std::list<RBX::ContentRequest>::clear();
-template std::list<RBX::ContentRequest>::~list();
-
-template class std::vector<RBX::RequestCallback>;
-
-template class boost::detail::sp_counted_impl_p<std::string>;
-template boost::shared_ptr<const std::string>::shared_ptr(std::string*);
-template void boost::shared_ptr<const std::string>::reset(std::string*);
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;

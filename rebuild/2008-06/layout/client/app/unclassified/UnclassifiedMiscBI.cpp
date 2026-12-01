@@ -1,193 +1,390 @@
-// INFERRED: no headers were available, so these are opaque local stand-ins for the Ogre types.
-struct OgreQuaternion;
-struct OgreRadian;
-struct OgreVector3;
-
-// Ogre::Quaternion::Quaternion(const Radian&, const Vector3&), at 0x5426f0.
-// INFERRED: the callee is thiscall (ecx = quaternion) with two stack args, so it is declared fastcall with a dummy edx.
-extern "C" OgreQuaternion* __fastcall fn_005426f0(OgreQuaternion* self, int unusedEdx,
-                                                  const OgreRadian* angle,
-                                                  const OgreVector3* axis);
-
-// INFERRED: the target is thiscall with ecx = a Vector3* (the axis).
-// It forwards (this = arg1, angle = arg3, axis = ecx) to the Quaternion constructor and returns arg1.
-// arg2 is unused.
-extern "C" OgreQuaternion* __fastcall fn_00541360(OgreVector3* self, int unusedEdx,
-                                                  OgreQuaternion* out, int arg2,
-                                                  const OgreRadian* angle)
-{
-    fn_005426f0(out, 0, angle, self);
-    return out;
+// INFERRED: Ogre headers not locatable by include path; minimal dllimport declarations
+// give the same import symbol ?setBackgroundColour@Viewport@Ogre@@QAEXABVColourValue@2@@Z.
+namespace Ogre {
+class ColourValue {
+public:
+    float r, g, b, a;
+    ColourValue(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}
+};
+class __declspec(dllimport) Viewport {
+public:
+    void setBackgroundColour(const ColourValue& colour);
+};
 }
 
-// INFERRED: Face type opaque; only pointers passed through to the callee.
-struct ConvexClipperFace;
+// INFERRED: arg types are opaque; only the offsets used by the disassembly are modelled.
+struct FnColorSrc { char pad[0xc]; float r, g, b; };
+struct FnViewTarget { char pad[0x10]; Ogre::Viewport* viewport; };
+struct FnSelf { char pad[0xb8]; char enabled; };
 
-// Callee: std::_Destroy_range<Wml::ConvexClipper<float>::Face, std::allocator<Face>>(first, last, alloc&)
-// Third arg is pointer to allocator (this+8), cdecl.
-extern "C" void fn_00545f10(ConvexClipperFace* first, ConvexClipperFace* last, void* alloc);
+extern "C" int __fastcall fn_0067f230(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_0067f550(void* self, int unusedEdx, int a1, int a2);
 
-// INFERRED: thiscall member of a std::vector-like container; self+8 is the embedded allocator.
-extern "C" void __fastcall fn_005414a0(void* self, int unusedEdx, ConvexClipperFace* first, ConvexClipperFace* last)
+extern "C" void __fastcall fn_0067f7f0(FnSelf* self, int unusedEdx, FnViewTarget* target, FnColorSrc* src)
 {
-    fn_00545f10(first, last, (char*)self + 8);
+    Ogre::ColourValue c(src->r, src->g, src->b, 1.0f);
+    target->viewport->setBackgroundColour(c);
+    if (self->enabled) {
+        fn_0067f230(self, 0, (int)target, (int)src);
+        fn_0067f550(self, 0, (int)target, (int)src);
+    }
 }
 
-// INFERRED: checked-iterator style increment (+4 stride, _SCL_SECURE validate pattern); layout guessed.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct Iter {
-    int unk0;
-    unsigned int pos; // +4
+namespace Ogre {
+class Vector3 {
+public:
+    float x, y, z;
 };
 
-// INFERRED: disassembly pushes no args for either callee, so declared with 0 stack args.
-extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" unsigned int* __fastcall fn_00402400(void* self, int unusedEdx);
+class Camera {
+public:
+    __declspec(dllimport) const Vector3& getDerivedPosition() const;
+};
 
-extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
+class RenderQueueGroup {
+public:
+    char pad[0x28];
+    bool mShadowsEnabled;
+};
+
+class RenderQueue {
+public:
+    __declspec(dllimport) RenderQueueGroup* getQueueGroup(unsigned char group);
+};
+}
+
+// INFERRED: polymorphic bases used only so dynamic_cast emits RTDynamicCast.
+class NodeBase {
+public:
+    virtual ~NodeBase() {}
+};
+class RenderableObj : public NodeBase {
+public:
+};
+
+// INFERRED: std::list node of a hash_map<string, Node*> (next, prev, key[0x1c], value)
+struct ChildListNode {
+    ChildListNode* next;
+    ChildListNode* prev;
+    char key[0x1c];
+    NodeBase* value;
+};
+
+// INFERRED: checked iterator pair returned by the child-iterator virtual.
+struct ChildIterRange {
+    void* proxyBegin;
+    ChildListNode* cur;
+    void* proxyEnd;
+    ChildListNode* end;
+};
+
+struct CamAttachObj {
+    char pad0[0x34];
+    void* obj34;
+    void* obj38;
+    void* obj3c;
+    void* obj40;
+    void* obj44;
+    void* obj48;
+    char pad4c[0x84 - 0x4c];
+    bool flag84;
+    bool flag85;
+    char pad86[0xbc - 0x86];
+    Ogre::Vector3 off40;
+    Ogre::Vector3 off44;
+};
+
+typedef void (__thiscall *PFn1)(void*, void*);
+typedef void (__thiscall *PFnI)(void*, int);
+
+static inline void* vslot(void* obj, int off)
 {
-    if (!fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
-    if (!(self->pos < fn_00402400(self, 0)[4]))
-        _invalid_parameter_noinfo();
-    self->pos += 4;
+    return *(void**)(*(char**)obj + off);
+}
+
+extern "C" void __fastcall fn_0067f850(CamAttachObj* self, int unusedEdx,
+                                       Ogre::Camera* cam, Ogre::RenderQueue* queue, int arg3)
+{
+    const Ogre::Vector3& p = cam->getDerivedPosition();
+    Ogre::Vector3 pos = p;
+
+    Ogre::Vector3 v44;
+    v44.x = pos.x + self->off44.x;
+    v44.y = pos.y + self->off44.y;
+    v44.z = pos.z + self->off44.z;
+    ((PFn1)vslot(self->obj44, 0x6c))(self->obj44, &v44);
+
+    Ogre::Vector3 v40;
+    v40.x = self->off40.x + pos.x;
+    v40.y = self->off40.y + pos.y;
+    v40.z = self->off40.z + pos.z;
+    ((PFn1)vslot(self->obj40, 0x6c))(self->obj40, &v40);
+
+    ((PFn1)vslot(self->obj48, 0x6c))(self->obj48, &pos);
+
+    queue->getQueueGroup(0xa)->mShadowsEnabled = false;
+    queue->getQueueGroup(0x14)->mShadowsEnabled = false;
+
+    ((PFnI)vslot(self->obj38, 0x98))(self->obj38, 0xa);
+    ((PFn1)vslot(self->obj38, 0x60))(self->obj38, cam);
+    ((PFn1)vslot(self->obj38, 0x70))(self->obj38, queue);
+
+    ((PFnI)vslot(self->obj34, 0x98))(self->obj34, 0x14);
+    ((PFn1)vslot(self->obj34, 0x60))(self->obj34, cam);
+    ((PFn1)vslot(self->obj34, 0x70))(self->obj34, queue);
+
+    if (self->flag84) {
+        ((PFnI)vslot(self->obj3c, 0x98))(self->obj3c, 0x14);
+        ((PFn1)vslot(self->obj3c, 0x60))(self->obj3c, cam);
+        ((PFn1)vslot(self->obj3c, 0x70))(self->obj3c, queue);
+    }
+
+    if (self->flag85) {
+        void* node = self->obj48;
+        ChildIterRange it;
+        ((PFn1)vslot(node, 0x168))(node, &it);
+        while (it.cur != it.end) {
+            NodeBase* child = it.cur->value;
+            it.cur = it.cur->next;
+            // INFERRED: child is dynamically cast to a movable-object type
+            RenderableObj* r = dynamic_cast<RenderableObj*>(child);
+            ((PFnI)vslot(r, 0x98))(r, 0xa);
+            ((PFn1)vslot(r, 0x60))(r, cam);
+            ((PFn1)vslot(r, 0x70))(r, queue);
+        }
+    }
+}
+
+// INFERRED: this is std::vector<Ogre::Vector3>::resize(size_type, Vector3) (checked-iterator layout).
+// The three trailing stack dwords are a by-value 12-byte Vector3.
+struct Vector3Local {
+    float x, y, z;
+};
+
+struct Vec3Iter {
+    void* cont;
+    Vector3Local* ptr;
+};
+
+struct Vec3Vector {
+    void* cont;              // +0x00 (checked iterator container / proxy)
+    int pad[2];              // +0x04, +0x08
+    Vector3Local* first;     // +0x0c
+    Vector3Local* last;      // +0x10
+    Vector3Local* end;       // +0x14
+};
+
+extern "C" int __fastcall fn_0067fa80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" void __fastcall fn_004ddbc0(void* self, int unusedEdx, void* cont, Vector3Local* where,
+                                        unsigned count, const Vector3Local* val);
+
+extern "C" void __fastcall fn_0067fc70(Vec3Vector* self, int unusedEdx, unsigned newSize, Vector3Local val)
+{
+    unsigned size = (unsigned)(self->last - self->first);
+    if (newSize > size) {
+        fn_004ddbc0(self, 0, self->cont, self->last, newSize - size, &val);
+    } else if (newSize < size) {
+        Vec3Iter first;
+        first.cont = self->cont;
+        first.ptr = self->first + newSize;
+        int ret[2];
+        fn_0067fa80(self, 0, (int)&ret, (int)first.cont, (int)first.ptr, (int)self->cont, (int)self->last);
+    }
+}
+
+// INFERRED: partial draft. The disassembly is truncated at 0x68065b, so this covers
+// only the constructor prologue and the first part of the body. It is unverified.
+// INFERRED: the Ogre headers are not on the include path (OgreTexture.h failed to
+// open). The Ogre pointer types are therefore local 12-byte opaque stand-ins.
+// INFERRED: the target looks like a sky-object constructor (vtable 0x84e56c).
+#include <string>
+
+extern "C" int fn_006a0920(int a1);
+
+// INFERRED: Ogre::TexturePtr and Ogre::MaterialPtr are 12 bytes each (stride 0xc in the binary).
+struct OgrePtr12 { void* vtbl; void* pRep; int* pUseCount; };
+
+struct SkyList { void* head; int a, b, c; }; // INFERRED: 0x14-byte list header at +0x88 and +0xa0
+
+struct SkyObj {
+    void* vtbl;                 // +0x00
+    OgrePtr12 tex0;             // +0x04, sun.jpg
+    OgrePtr12 tex1;             // +0x10, moon.jpg
+    OgrePtr12 tex2;             // +0x1c
+    OgrePtr12 tex3;             // +0x28, sun-rays.jpg
+    char pad0[0x54 - 0x34];
+    OgrePtr12 matl0;            // +0x54 sunMatl
+    OgrePtr12 matl1;            // +0x60 sunRaysMatl
+    OgrePtr12 matl2;            // +0x6c moonMatl
+    OgrePtr12 matl3;            // +0x78
+    bool flag84;                // +0x84
+    char pad1[3];
+    SkyList listA;              // +0x88
+    SkyList listB;              // +0xa0
+    bool flagB8;                // +0xb8
+};
+
+extern "C" SkyObj* __fastcall fn_0067fd60(SkyObj* self, int unusedEdx, int ctx, bool flag, void* sm)
+{
+    // INFERRED: the three stack args are (ctx, flag, scene manager); their types are guesses.
+    // The Ogre pointer ctors (TexturePtr/MaterialPtr default ctors) are not callable without headers.
+    self->flag84 = false;
+
+    SkyList* l = &self->listA;
+    void* n = (void*)fn_006a0920(4);
+    l->head = n ? (*(void**)n = l, n) : 0;
+    l->a = 0; l->b = 0; l->c = 0;
+
+    l = &self->listB;
+    n = (void*)fn_006a0920(4);
+    l->head = n ? (*(void**)n = l, n) : 0;
+    l->a = 0; l->b = 0; l->c = 0;
+
+    self->flagB8 = flag;
+    // INFERRED: the remainder (moon.jpg/sun.jpg/sun-rays.jpg loads, the sunMatl/sunRaysMatl/
+    // moonMatl materials, the billboard sets and the skyNode/sunNode scene nodes) is unrecovered.
     return self;
 }
 
-// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
-// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines
-// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
-// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
-// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
-// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "gui/Widget.h"
-#include "gui/Gui.h"
+// INFERRED: no native headers available for these classes; the types below are local stand-ins and the callees use the fn_ convention.
+struct V3 { float x, y, z; };
+struct V2 { float x, y; };
 
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
-	{
-		return Name::declare<ClassName>();
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
-	{
-		getCreators()[&className()] = this;
-		isConstructed = 666;
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
-	{
-		getCreators().erase(&className());
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
-}
-
-// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
-template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::getCreator();
-
-// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
-extern "C" char g_0092907c[];
-extern "C" char g_0092ac4c[];
-
-extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
-
-extern "C" int __stdcall fn_00442fc0(void* value)
-{
-    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac4c, 0) != 0;
-}
-
-// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
-extern "C" char g_0092907c[];
-extern "C" char g_0092ac78[];
-
-extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
-
-extern "C" int __stdcall fn_00443020(void* value)
-{
-    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac78, 0) != 0;
-}
-
-// INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
-// so it is declared __cdecl here even though it was listed as a thiscall-style helper.
-extern "C" int __cdecl fn_004ca360(int a1, int a2, int a3, int a4);
-
-// INFERRED: unknown global (likely a vtable or static table) whose address is stored into *b.
-extern "C" char g_0093cd10[];
-
-// INFERRED: the target name is unknown, so it uses the fn_<address> convention.
-extern "C" void __cdecl fn_004cb170(int a, int b, int c)
-{
-    if (c != 3)
-    {
-        char zero = 0;
-        fn_004ca360(a, b, c, *(int*)&zero);
-        return;
-    }
-    *(int*)b = (int)g_0093cd10;
-}
-
-#include <map>
-#include <string>
-
-namespace RBX { class Name; }
-
-struct Mutex;
-
-// INFERRED: callee signatures from the disassembly; lookup key is a std::string passed by reference.
-extern "C" void fn_00557330(void (*once)(), long& flag);
-extern "C" void fn_00553970();
-extern "C" void fn_00554160();
-extern "C" std::map<std::string, const RBX::Name*>& fn_00553f20();
-extern "C" Mutex& fn_00553910();
-extern "C" void __fastcall fn_00594ce0(Mutex* m, int unusedEdx);
-extern "C" void __fastcall fn_00594d00(Mutex* m, int unusedEdx);
-
-extern long g_00973a2c;
-extern long g_009739d4;
-extern const RBX::Name* g_009739d0;
-
-// INFERRED: scoped lock over the boost::mutex returned by moo2()
-struct ScopedLock {
-    Mutex* m;
-    ScopedLock(Mutex& mm) : m(&mm) { fn_00594ce0(m, 0); }
-    ~ScopedLock() { fn_00594d00(m, 0); }
+struct RC {
+    void** vtbl;
+    long refs;
 };
 
-extern "C" const RBX::Name* fn_00554180(const std::string& key)
-{
-    fn_00557330(fn_00553970, g_009739d4);
-    ScopedLock lock(fn_00553910());
+extern "C" {
+    __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+    __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+    extern char vtbl_00827184[];
+    void __fastcall fn_00548570(void* self, int unusedEdx);
+    int fn_006a0920(int a1);
+    void __fastcall fn_004dd2e0(void* self, int unusedEdx, int prim);
+    void __fastcall fn_004dcbb0(void* arr, int unusedEdx, RC** p);
+    void __fastcall fn_004fd430(void* self, int unusedEdx, RC** level, V3 size, int a, int b);
+    V3* fn_005ec9d0(V3* out, const V3* in, int face, RC** level);
+    const V2* __fastcall fn_005185d0(const V3* self, int unusedEdx);
+    void __fastcall fn_00500ca0(void* builder, int unusedEdx, int face, int purpose);
+    void __fastcall fn_0045ad90(RC* self, int unusedEdx);
+}
+extern "C" const float g_const_0081c434;
 
-    typedef std::map<std::string, const RBX::Name*> Map;
-    Map::iterator it = fn_00553f20().find(key);
-    if (it == fn_00553f20().end()) {
-        fn_00557330(fn_00554160, g_00973a2c);
-        return g_009739d0;
+static void release(RC* p)
+{
+    if (p && InterlockedDecrement(&p->refs) == 0) {
+        fn_0045ad90(p, 0);
+        if (p)
+            ((void* (__thiscall*)(RC*, int))p->vtbl[0])(p, 1);
     }
-    return it->second;
+}
+
+extern "C" void* __fastcall fn_004fd960(char* self, int unusedEdx, const V3* size, int face, const V2* scale)
+{
+    fn_00548570(self, 0);
+    *(void**)self = vtbl_00827184;
+    *(int*)(self + 0x84) = 3;
+
+    RC* level = (RC*)fn_006a0920(0x28);
+    if (level)
+        fn_004dd2e0(level, 0, 5);
+
+    RC* ref = 0;
+    if (level) {
+        ref = level;
+        InterlockedIncrement(&level->refs);
+    }
+    fn_004dcbb0(self + 0xc, 0, &ref);
+
+    char builder[0x10];
+    V3 sz = *size;
+    fn_004fd430(builder, 0, (RC**)&level, sz, 0, 0xc);
+
+    V3 uvw;
+    fn_005ec9d0(&uvw, size, face, (RC**)&level);
+    const V2* o = fn_005185d0(&uvw, 0);
+    float c = g_const_0081c434;
+    float u = (o->x * c) / scale->x;
+    float v = (c * o->y) / scale->y;
+    *(float*)(builder + 0x18) = u; // INFERRED: builder uv scale slots
+    *(float*)(builder + 0x1c) = v;
+    fn_00500ca0(builder, 0, face, 1);
+
+    release(*(RC**)(builder + 0xc)); // INFERRED: builder-held level ref
+    release(ref);
+    return self;
 }
 
 #include <stdlib.h>
 
-// INFERRED: opaque storage for the SignalDesc global at 0x97abec
-struct SignalDescObj {
-    void ctor(const char* name, const char* part);
-};
-extern SignalDescObj g_0097abec;
+// INFERRED: this is G3D RenderDevice::setDrawBuffer(Buffer b); RenderDevice layout is not
+// available, so members are accessed by raw offset.
+class RenderDevice;
 
-extern "C" void fn_007ffa30(void);
+namespace G3D {
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+}
 
-extern "C" void fn_007f6e40(void)
+extern "C" void __stdcall glDrawBuffer(unsigned int mode);
+
+// INFERRED: G3D assertion hook (function pointer at 0x94278c), 6 cdecl args
+extern "C" bool (*G3D_assertionHook)(const char* expr, const std::string& msg,
+                                     const char* file, int line,
+                                     bool& ignoreAlways, bool useGuiPrompt);
+
+// INFERRED: per-assertion "ignore always" flags (0x96f055 / 0x96f054)
+static bool s_ignoreNoFb = false;
+static bool s_ignoreFb = false;
+
+static inline int& intAt(RenderDevice* self, int off)
 {
-    g_0097abec.ctor("AssemblyAdded", "part");
-    atexit(fn_007ffa30);
+    return *(int*)((char*)self + off);
+}
+
+extern "C" void __fastcall fn_00478690(RenderDevice* self, int unusedEdx, int b)
+{
+    intAt(self, 0x78)++;
+
+    if (b == 10)
+        return;
+
+    if (intAt(self, 0x3e8) == 0) {
+        if (!s_ignoreNoFb && (b < 0 || b > 10)) {
+            G3D::_internal::_releaseInputGrab_();
+            bool doExit = false;
+            if (G3D_assertionHook) {
+                std::string msg("Drawing to a color buffer is only supported by application-created framebuffers!");
+                doExit = G3D_assertionHook("(b >= BUFFER_NONE) && (b <= BUFFER_CURRENT)", msg,
+                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a1,
+                                           s_ignoreNoFb, true);
+            }
+            if (doExit)
+                exit(-1);
+            G3D::_internal::_restoreInputGrab_();
+        }
+    } else {
+        if (!s_ignoreFb && (b < 10 || b > 0x1a)) {
+            G3D::_internal::_releaseInputGrab_();
+            bool doExit = false;
+            if (G3D_assertionHook) {
+                std::string msg("Visible buffers cannot be specified for application-created framebuffers!");
+                doExit = G3D_assertionHook("(b >= BUFFER_CURRENT) && (b <= BUFFER_COLOR15)", msg,
+                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a4,
+                                           s_ignoreFb, true);
+            }
+            if (doExit)
+                exit(-1);
+            G3D::_internal::_restoreInputGrab_();
+        }
+    }
+
+    if (b != intAt(self, 0x3e4)) {
+        intAt(self, 0x70)++;
+        intAt(self, 0x3e4) = b;
+        glDrawBuffer((unsigned int)intAt(self, 0x80 + b * 4));
+    }
 }

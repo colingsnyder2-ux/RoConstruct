@@ -1,159 +1,116 @@
-// 0060b7d0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/GlobalSettings.h"
-#include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
-
-// 0060b840: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/JointInstance.h"
-
-template void RBX::Name::callDoDeclare<RBX::sGlue>();
-
-// 0060b8b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-
-template void RBX::Name::callDoDeclare<RBX::sGlue>();
-
-// 004528d0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "v8datamodel/Feature.h"
-#include "v8tree/Instance.h"
-
-namespace RBX {
-
-template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
-
-}
-
-// 0040de10 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 2008-06 native rows of the Creatable / FactoryProduct block 0048e6e0..004907ff and 00494940..00494a9f inside the
+// application range 0048c000..00498000 (Network/Player.cpp unit, inactive). Verified by
+// tests/record_native_app_unit48c_2008.py. All headers are read-only here.
+//
+// The block is one run of compiler-emitted template instances. Each class has up to four bodies:
+//   * FactoryProduct<C, D, N>::Creator::create() const (175 B, slot 0 of the Creator vtable 00821768..00821b30):
+//     calls Creatable<Instance>::create<C>() and returns it as shared_ptr<Object>;
+//   * boost::detail::shared_count(C*, Creatable<Instance>::Deleter) (131 B; counted by creatable-shared-count);
+//   * boost::shared_ptr<C>(C*, Creatable<Instance>::Deleter) (171 B, the enable_shared_from_this hook-up);
+//   * Creatable<Instance>::create<C>() (120 / 122 B: malloc(sizeof(C)), C(), shared_ptr<C>(p, Deleter())).
+// Classes in link order: HopperBin, StarterPackService, LegacyHopperService, Backpack (Creator only; create<Backpack>
+// 0048bc20 is counted by app-unit480), SpawnLocation, SpawnerService, ShirtGraphic, Clothing, Pants / Shirt (shared_ptr ctors here,
+// create / Creator at 004941d0..004949ff), BodyColors, Skin, Teams, TimerService (Creator only; create<TimerService>
+// 0048bcf0 is counted by app-unit480). Humanoid is in AppUnit48C_2008CreatorsHumanoid.cpp (humanoid/Humanoid2008.h).
+// sizeof(C) comes from the native headers and is checked by the malloc size each create<C> passes.
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/SpawnLocation.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/Clothing.h"
+#include "v8datamodel/BodyColors.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/TimerService.h"
 #include "util/Object.h"
-
-template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
-
-// 004528d0 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-
-template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
-
-// 00580040 ?create@Creator@?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@: explicit template instantiation (template_instances.py, byte-proved standalone)
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::Creator::create() const;
 
-#include <boost/shared_ptr.hpp>
-#include <boost/enable_shared_from_this.hpp>
+template boost::shared_ptr<RBX::HopperBin> RBX::Creatable<RBX::Instance>::create<RBX::HopperBin>();
+template boost::shared_ptr<RBX::StarterPackService> RBX::Creatable<RBX::Instance>::create<RBX::StarterPackService>();
+template boost::shared_ptr<RBX::LegacyHopperService> RBX::Creatable<RBX::Instance>::create<RBX::LegacyHopperService>();
+template boost::shared_ptr<RBX::SpawnLocation> RBX::Creatable<RBX::Instance>::create<RBX::SpawnLocation>();
+template boost::shared_ptr<RBX::SpawnerService> RBX::Creatable<RBX::Instance>::create<RBX::SpawnerService>();
+template boost::shared_ptr<RBX::ShirtGraphic> RBX::Creatable<RBX::Instance>::create<RBX::ShirtGraphic>();
+template boost::shared_ptr<RBX::Clothing> RBX::Creatable<RBX::Instance>::create<RBX::Clothing>();
+// create<Pants> 004941d0 / create<Shirt> 00494250: explicitly instantiated in AppUnit48C_2008ClothingThunks.cpp.
+template boost::shared_ptr<RBX::BodyColors> RBX::Creatable<RBX::Instance>::create<RBX::BodyColors>();
+template boost::shared_ptr<RBX::Skin> RBX::Creatable<RBX::Instance>::create<RBX::Skin>();
+template boost::shared_ptr<RBX::Teams> RBX::Creatable<RBX::Instance>::create<RBX::Teams>();
 
-// INFERRED: header path for PartInstance (and through it Instance) is a guess
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::HopperBin, RBX::BackpackItem, RBX::sHopperBin>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::StarterPackService, RBX::Hopper, RBX::sStarterPackService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LegacyHopperService, RBX::Hopper, RBX::sLegacyHopperService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Backpack, RBX::Hopper, RBX::sBackpack>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance, RBX::sSpawnLocation>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnerService, RBX::Instance, RBX::sSpawnerService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ShirtGraphic, RBX::CharacterAppearance, RBX::sShirtGraphic>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Clothing, RBX::CharacterAppearance, RBX::sClothing>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Pants, RBX::Clothing, RBX::sPants>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Shirt, RBX::Clothing, RBX::sShirt>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyColors, RBX::CharacterAppearance, RBX::sBodyColors>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Skin, RBX::CharacterAppearance, RBX::sSkin>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Teams, RBX::Instance, RBX::sTeams>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::TimerService, RBX::Instance, RBX::sTimerService>::Creator::create() const;
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::shared_ptr<RBX::BodyColors>;
+template class boost::shared_ptr<RBX::Clothing>;
+template class boost::shared_ptr<RBX::HopperBin>;
+template class boost::shared_ptr<RBX::LegacyHopperService>;
+template class boost::shared_ptr<RBX::Pants>;
+template class boost::shared_ptr<RBX::Shirt>;
+template class boost::shared_ptr<RBX::ShirtGraphic>;
+template class boost::shared_ptr<RBX::Skin>;
+template class boost::shared_ptr<RBX::SpawnLocation>;
+template class boost::shared_ptr<RBX::SpawnerService>;
+template class boost::shared_ptr<RBX::StarterPackService>;
+template class boost::shared_ptr<RBX::Teams>;
+
+// 005d0360: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/FlagStand.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
+
+// 005d18b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/FlagStandService.h"
+
+template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+
+// 0048e810 ?create@Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+
+// 006cbb90: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
+
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
+
+// 006d4470: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
+
+// 005d8740: explicit instantiation of the class the body at 005d8740 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
 
-namespace RBX {
+template class RBX::FilteredSelection<class RBX::PartInstance>;
 
-// The generic template RBX::shared_from<Class>(Class*) is already defined by the
-// native headers (the previous attempt's redefinition caused C2995).
-// INFERRED: explicit instantiation emits the target symbol from the header's template.
-template boost::shared_ptr<PartInstance> shared_from<PartInstance>(PartInstance*);
+// 005d88d0: explicit instantiation of the class the body at 005d88d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::FilteredSelection<class RBX::PartInstance>;
 
-}
+// 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService (thunk_lane.py, no model)
+#include "../../../../native-classes/ServiceProvider.cpp"
+#include "v8datamodel/UserController.h"
 
-#include "v8datamodel/Sky.h"
+template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ControllerService>();
 
-// INFERRED: the function is the compiler-generated atexit destructor for this
-// static, so I define the static. The destructor body deletes a heap pointer
-// at offset 0x18 and resets the vtable to the base descriptor's. I did not
-// compile this or check the header names.
-namespace RBX {
-const char* const sSkyRt = "SkyboxRt";
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
-}
-
-extern "C" char g_00846144[];   // INFERRED: unnamed global at 0x00846144 in the original
-extern "C" char g_00846264[];   // INFERRED: unnamed global at 0x00846264 in the original
-extern "C" char g_00846280[];   // INFERRED: unnamed global at 0x00846280 in the original
-extern "C" char g_00846288[];   // INFERRED: unnamed global at 0x00846288 in the original
-extern "C" char g_00846294[];   // INFERRED: unnamed global at 0x00846294 in the original
-extern "C" char g_008462ac[];   // INFERRED: unnamed global at 0x008462ac in the original
-extern "C" char g_008462b8[];   // INFERRED: unnamed global at 0x008462b8 in the original
-extern "C" char g_008462c8[];   // INFERRED: unnamed global at 0x008462c8 in the original
-extern "C" char g_008462d4[];   // INFERRED: unnamed global at 0x008462d4 in the original
-extern "C" char g_008462e4[];   // INFERRED: unnamed global at 0x008462e4 in the original
-extern "C" char g_008462f4[];   // INFERRED: unnamed global at 0x008462f4 in the original
-extern "C" char g_00846304[];   // INFERRED: unnamed global at 0x00846304 in the original
-extern "C" char g_00846314[];   // INFERRED: unnamed global at 0x00846314 in the original
-extern "C" char g_00846324[];   // INFERRED: unnamed global at 0x00846324 in the original
-extern "C" char g_00846334[];   // INFERRED: unnamed global at 0x00846334 in the original
-extern "C" char g_0084633c[];   // INFERRED: unnamed global at 0x0084633c in the original
-extern "C" char g_00846344[];   // INFERRED: unnamed global at 0x00846344 in the original
-extern "C" char g_00846354[];   // INFERRED: unnamed global at 0x00846354 in the original
-extern "C" char g_00849e6c[];   // INFERRED: unnamed global at 0x00849e6c in the original
-// INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
-extern "C" int __stdcall fn_0062bc80(int a1);
-extern "C" unsigned int __cdecl fn_005c38f0();
-
-struct Local_0062c660
-{
-    unsigned int data[257];
-    ~Local_0062c660();
-};
-
-struct Local_0062c660_Cleanup
-{
-    Local_0062c660* object;
-    Local_0062c660_Cleanup(Local_0062c660* p, int initialize);
-    ~Local_0062c660_Cleanup();
-};
-
-inline Local_0062c660_Cleanup::Local_0062c660_Cleanup(Local_0062c660* p, int initialize) : object(p)
-{
-    volatile int state = 0;
-    if (initialize)
-    {
-        p->data[0x134 / 4] = ((int)&g_00849e6c);
-        p->data[0x400 / 4] = ((int)&g_00846144);
-    }
-    fn_0062bc80(0);
-}
-
-inline Local_0062c660_Cleanup::~Local_0062c660_Cleanup()
-{
-    if (object)
-        object->~Local_0062c660();
-}
-
-extern "C" Local_0062c660* __fastcall fn_0062c660(Local_0062c660* self, int unusedEdx, int initialize)
-{
-    Local_0062c660_Cleanup cleanup(self, initialize);
-    self->data[0x1c / 4] = fn_005c38f0();
-    self->data[0] = ((int)&g_00846354);
-    self->data[0x10 / 4] = ((int)&g_00846344);
-    self->data[0x14 / 4] = ((int)&g_0084633c);
-    self->data[0x20 / 4] = ((int)&g_00846334);
-    self->data[0x24 / 4] = ((int)&g_00846324);
-    self->data[0x44 / 4] = ((int)&g_00846314);
-    self->data[0x64 / 4] = ((int)&g_00846304);
-    self->data[0x84 / 4] = ((int)&g_008462f4);
-    self->data[0xa4 / 4] = ((int)&g_008462e4);
-    self->data[0xc4 / 4] = ((int)&g_008462d4);
-    self->data[0x130 / 4] = ((int)&g_008462c8);
-    self->data[0x1a0 / 4] = ((int)&g_008462b8);
-    self->data[0x1c0 / 4] = ((int)&g_008462ac);
-    self->data[0x1cc / 4] = ((int)&g_00846294);
-
-    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[1]) = ((int)&g_00846288);
-    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[2]) = ((int)&g_00846280);
-    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[3]) = ((int)&g_00846264);
-
-    int offset = ((int*)self->data[0x134 / 4])[1];
-    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
-    offset = ((int*)self->data[0x134 / 4])[2];
-    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
-    offset = ((int*)self->data[0x134 / 4])[3];
-    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
-
-    cleanup.object = 0;
-    return self;
-}
+// 004969f0: ServiceProvider::callDoGetClassIndex<RBX::Teams>, a 5-byte jump to 004962f0. The functions that pass this thunk to call_once then declare the class name "Teams", the name of RBX::Teams (thunk_lane.py, no model)
+template void RBX::ServiceProvider::callDoGetClassIndex<RBX::Teams>();

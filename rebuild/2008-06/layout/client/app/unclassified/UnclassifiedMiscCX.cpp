@@ -1,150 +1,57 @@
-// INFERRED: the singleton layout and the class types below are guesses from the disassembly (offsets only).
-#include <stddef.h>
+// =============================================================================
+// AutoRecover_007f6330.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6330.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace boost {
-    void call_once(void (*f)(), long& flag);
-}
+// INFERRED: the two 12-byte by-value arguments are virtual-inheritance style
+// member-function-pointer triples {code address, adjustment, index}.
+struct RbxMemberPtr
+{
+    void* fn;
+    int adj;
+    int idx;
+};
 
-namespace RBX {
-    class GuidRegistryMutex {
-    public:
-        void lock();
-        void unlock();
-    };
-}
+// INFERRED: getter / setter thunks referenced by address only.
+extern "C" void fn_005dc480();
+extern "C" void fn_005d8c10();
 
-namespace G3D {
-    class System {
-    public:
-        static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-        static void memset(void* dst, unsigned char value, unsigned int n);
-    };
-}
+// INFERRED: the callee takes (name, category, setter, getter, flag) after 'this'.
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      RbxMemberPtr setter, RbxMemberPtr getter,
+                                      int flag);
 
-extern "C" void fn_004d9750();
-extern "C" int __fastcall fn_004d8dc0(void* self, int unusedEdx);
-extern "C" void __fastcall fn_004d83e0(void* self, int unusedEdx, void* node);
-extern "C" void __fastcall fn_004d8470(void* self, int unusedEdx, void* node);
+namespace RBX
+{
 
-// INFERRED: globals at 0x972724 (instance pointer) and 0x97273c (call_once flag)
-extern char* g_registryInstance;
-extern long  g_registryOnceFlag;
-
-namespace {
-    struct TreeNode {
-        TreeNode* left;
-        TreeNode* parent;
-        TreeNode* right;
-    };
-
-    struct MutexLock {
-        RBX::GuidRegistryMutex* m;
-        explicit MutexLock(RBX::GuidRegistryMutex* mm) : m(mm) { m->lock(); }
-        ~MutexLock() { m->unlock(); }
-    };
-
-    inline void clearTree(char* map, void (__fastcall *erase)(void*, int, void*))
+// INFERRED: the property descriptor type is unknown; this stand-in has a non-trivial
+// destructor so the compiler emits the atexit registration.
+struct PropLeftLegType
+{
+    char storage[0x40]; // INFERRED: size unknown
+    PropLeftLegType()
     {
-        TreeNode* head = *(TreeNode**)(map + 0x18);
-        erase(map, 0, head->parent);
-        head = *(TreeNode**)(map + 0x18);
-        head->parent = head;
-        head = *(TreeNode**)(map + 0x18);
-        *(int*)(map + 0x1c) = 0;
-        head->left = head;
-        head = *(TreeNode**)(map + 0x18);
-        head->right = head;
+        RbxMemberPtr getter = { (void*)&fn_005dc480, -332, 0 };
+        RbxMemberPtr setter = { (void*)&fn_005d8c10, -332, 0 };
+        fn_005da4e0(this, 0, "LeftLeg", "Data", setter, getter, 1);
     }
-}
-
-extern "C" void fn_004daf50()
-{
-    boost::call_once(fn_004d9750, g_registryOnceFlag);
-    char* self = g_registryInstance;
-
-    MutexLock guard((RBX::GuidRegistryMutex*)(self + 0x10));
-
-    fn_004d8dc0(self, 0);
-    *(int*)(self + 0xc) = 0x14;
-    *(int*)(self + 4) = 0;
-    void* buf = G3D::System::alignedMalloc(0x50, 0x10);
-    *(void**)(self + 8) = buf;
-    G3D::System::memset(buf, 0, *(int*)(self + 0xc) * 4);
-
-    clearTree(self + 0x1c, fn_004d83e0);
-    clearTree(self + 0x3c, fn_004d8470);
-}
-
-#include <typeinfo>
-
-// INFERRED: boost::function-style functor manager; 8-byte small buffer, typeid at 0x941238 is the stored functor type.
-struct FunctorBuf {
-    const void* a;
-    const void* b;
+    ~PropLeftLegType(); // INFERRED: defined elsewhere (0x7ff2e0 stub calls it)
 };
 
-struct StoredFunctor {
-    const void* a;
-    const void* b;
-};
+PropLeftLegType propLeftLeg;
 
-extern "C" void fn_004db700(const FunctorBuf* in, FunctorBuf* out, int op)
-{
-    if (op == 3) {
-        out->a = &typeid(StoredFunctor);
-        return;
-    }
-    if (op == 0) {
-        if (out) {
-            out->a = in->a;
-            out->b = in->b;
-        }
-        return;
-    }
-    if (op == 1)
-        return;
-    const std::type_info* t = (const std::type_info*)out->a;
-    out->a = (*t == typeid(StoredFunctor)) ? (const void*)in : 0;
-}
-
-// INFERRED: small boost::function-style functor manager for an 8-byte trivially
-// copyable functor stored in the function buffer. The real functor type is unknown,
-// so a placeholder type stands in for the type_info at 0x9412d8.
-struct fn_004db760_Functor {
-    int a;
-    int b;
-};
-
-struct fn_004db760_Buffer {
-    union {
-        const std::type_info* type;
-        void* obj_ptr;
-        int words[2];
-    };
-};
-
-extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op)
-{
-    if (op == 3) {
-        // get_functor_type_tag
-        out->type = &typeid(fn_004db760_Functor);
-        return;
-    }
-    if (op == 0) {
-        // clone
-        if (out) {
-            out->words[0] = in->words[0];
-            out->words[1] = in->words[1];
-        }
-        return;
-    }
-    if (op == 1) {
-        // destroy: trivial
-        return;
-    }
-    // check_functor_type
-    if (*out->type == typeid(fn_004db760_Functor))
-        out->obj_ptr = (void*)in;
-    else
-        out->obj_ptr = 0;
 }

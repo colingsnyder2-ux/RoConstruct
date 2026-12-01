@@ -1,112 +1,162 @@
-// INFERRED: the call site pushes one argument and cleans it with "add esp, 4",
-// so the callee behaves as a cdecl function taking one argument. This differs
-// from the 3-stack-arg __thiscall declaration given in the prompt.
-extern "C" int fn_0054c640(void* a1);
+// 00448220: explicit instantiation of the class the body at 00448220 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
 
-extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx)
-{
-    // INFERRED: the field at +0x18 is a pointer; its real type is unknown.
-    void* field = *(void**)((char*)self + 0x18);
-    return fn_0054c640(field);
-}
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::GraphicsMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::GraphicsMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::GraphicsMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::GraphicsMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::GraphicsMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::GraphicsMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 004484d0: explicit instantiation of the class the body at 004484d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00448660: explicit instantiation of the class the body at 00448660 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::BevelMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::BevelMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00448950: explicit instantiation of the class the body at 00448950 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00448a30: explicit instantiation of the class the body at 00448a30 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00448b40: explicit instantiation of the class the body at 00448b40 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
 #include <stdlib.h>
 
-// INFERRED: the CRT header did not declare this, so declare it as a dllimport (the call goes through an IAT slot).
+// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: this is a checked-iterator operator++ (element size 0x28).
-// Layout: [0] = container pointer, [4] = current element pointer.
-struct FnCont_00542930 {
-    int pad[4];
-    char* endPtr; // +0x10
+// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
+// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
+struct VecIter {
+    void* proxy;
+    int*  ptr;
 };
 
-struct FnIter_00542930 {
-    void* cont;
-    char* ptr;
+struct PtrVector {
+    void* proxy;      // +0
+    int   pad[2];     // +4, +8
+    int*  first;      // +0xc
+    int*  last;       // +0x10
 };
 
-// INFERRED: the call-site pushes no stack args, so the declared stack params are dropped.
-extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" FnCont_00542930* __fastcall fn_00402400(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: iterator operator+(ptrdiff_t)
+extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
+// INFERRED: vector::erase(first, last)
+extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
 
-extern "C" FnIter_00542930* __fastcall fn_00542930(FnIter_00542930* self, int unusedEdx)
+extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
 {
-    if (!fn_00402410(self, 0)) {
-        _invalid_parameter_noinfo();
+    int* first = self->first;
+    int* last = self->last;
+    unsigned int size = (unsigned int)(last - first);
+
+    if (newSize > size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        fn_004c7a90(self, 0, (int)self->proxy, (int)last,
+                    (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
+        return;
     }
-    if (!(self->ptr < fn_00402400(self, 0)->endPtr)) {
-        _invalid_parameter_noinfo();
+    if (newSize < size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        void* proxy = self->proxy;
+        int* b = self->first;
+        if (b > self->last)
+            _invalid_parameter_noinfo();
+        VecIter it;
+        it.proxy = self->proxy;
+        it.ptr = b;
+        VecIter tmp;
+        VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
+        VecIter lastIt;
+        lastIt.proxy = proxy;
+        lastIt.ptr = last;
+        VecIter out;
+        fn_00445dc0(self, 0, &out, *r, lastIt);
     }
-    self->ptr += 0x28;
-    return self;
 }
 
-// INFERRED: the function takes one int-sized argument and returns it plus 0x1d (cdecl).
-extern "C" int fn_00542e00(int value)
-{
-    return value + 0x1d;
-}
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
+struct Local_004c9930_Node;
 
-// INFERRED: takes a pointer argument and returns it offset by 0x14 bytes (cdecl).
-extern "C" char* fn_00543630(char* base)
-{
-    return base + 0x14;
-}
-
-// INFERRED: the target takes one pointer argument and returns the address
-// of the member at offset 0xc. The real types are unknown, so it is typed
-// as a byte pointer.
-extern "C" char* fn_00543640(char* self)
-{
-    return self + 0xc;
-}
-
-// INFERRED: 8-byte value returned via out pointer (arg1); arg2 unused. Callee is SortedVertex ctor (reset of *this).
-extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
-
-extern "C" int* __fastcall fn_00544570(int* self, int unusedEdx, int* out, int unused)
-{
-    int a = self[0];
-    int b = self[1];
-    fn_005428f0(self, 0);
-    out[0] = a;
-    out[1] = b;
-    return out;
-}
-
-// INFERRED: no class header was provided, so a minimal local declaration of
-// Wml::ConvexHull2<float>::SortedVertex stands in for it. The real layout is
-// unknown. The callee at 0x5446d0 carries the same mangled name as the target
-// in the disassembly comment; it is probably a member sub-object constructor
-// (for example Vector2<float>), so it is declared as a plain extern "C" helper.
-
-extern "C" void __fastcall fn_005446d0(void* self, int unusedEdx);
-
-namespace Wml {
-
-template <class Real>
-class ConvexHull2;
-
-template <>
-class ConvexHull2<float>
-{
-public:
-    class SortedVertex
-    {
-    public:
-        SortedVertex();
-
-        // INFERRED: member layout
-        float m_fPoint[2];
-        int   m_iIndex;
-    };
+struct Local_004c9930_ParentRef {
+    unsigned int* r;
+    operator Local_004c9930_Node*() const {
+        return (Local_004c9930_Node*)(*r & ~1u);
+    }
+    Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p) {
+        *r = (unsigned int)p | (*r & 1u);
+        return *this;
+    }
 };
 
-ConvexHull2<float>::SortedVertex::SortedVertex()
+struct Local_004c9930_Node {
+    unsigned int parentcolor_;
+    Local_004c9930_Node* left_;
+    Local_004c9930_Node* right_;
+
+    Local_004c9930_ParentRef parent() { Local_004c9930_ParentRef p; p.r = &parentcolor_; return p; }
+    Local_004c9930_Node*& left() { return left_; }
+    Local_004c9930_Node*& right() { return right_; }
+};
+
+extern "C" void fn_004c6710(Local_004c9930_Node*& x);
+extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
+
+static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-    fn_005446d0(this, 0);
+    if (!to_right) {
+        position->left() = x;
+        if (position == header) {
+            header->parent() = x;
+            header->right() = x;
+        } else if (position == header->left()) {
+            header->left() = x;
+        }
+    } else {
+        position->right() = x;
+        if (position == header->right()) {
+            header->right() = x;
+        }
+    }
+    x->parent() = position;
+    x->left() = 0;
+    x->right() = 0;
+    fn_004c6870(x, header->parent());
 }
 
-} // namespace Wml
+extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
+{
+    if (position->left() == 0 || position->left() == header) {
+        link_node(x, false, position, header);
+    } else {
+        fn_004c6710(position);
+        link_node(x, true, position, header);
+    }
+}

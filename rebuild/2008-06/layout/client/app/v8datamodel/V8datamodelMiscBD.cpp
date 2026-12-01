@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00565870.cpp
+// TmplInst_0045c580.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_00565870.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0045c580.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/DebugSettings.h"
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+#include "v8datamodel/UserController.h"
+#include "util/Object.h"
+
+template boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>();

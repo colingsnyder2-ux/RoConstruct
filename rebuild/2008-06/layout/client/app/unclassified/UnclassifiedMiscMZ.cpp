@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004a1580.cpp
+// AutoRecover_007fccd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004a1580.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fccd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,41 +16,44 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_008232b4[];
-extern "C" char g_008232c0[];
-extern "C" char g_008232f0[];
-extern "C" char g_00823300[];
-extern "C" char g_00823310[];
-extern "C" char g_00823320[];
-extern "C" char g_00823330[];
-extern "C" char g_00823340[];
-extern "C" char g_00823350[];
-extern "C" char g_00823358[];
-extern "C" char g_00823360[];
-extern "C" char g_0082336c[];
-// INFERRED: the object is a multiple-inheritance class whose vtable pointers are reset
-// before tail-jumping into the shared base cleanup (fn_004ac830).
-// INFERRED: the original takes the object in ecx (thiscall-like), but the ABI check
-// classifies it as __cdecl because it has no ret, so it is declared plain cdecl here.
-struct Local_004a1580 {
-    unsigned int data[78];
+#include <cstddef>
+
+namespace RBX
+{
+
+class TextureId {};
+
+namespace Reflection
+{
+
+// INFERRED: base descriptor class; its inline virtual dtor resets the vptr to the base vtable
+class PropertyDescriptor {
+public:
+    PropertyDescriptor() {}
+    virtual ~PropertyDescriptor() {}
+    int pad[5];
 };
 
-extern "C" void fn_004ac830(Local_004a1580* self);
+// INFERRED: BoundProp<TextureId,1> owns a buffer pointer at offset 0x18
+template<class T, int N>
+class BoundProp : public PropertyDescriptor {
+public:
+    void* owned;
+    BoundProp() : owned(0) {}
+    virtual ~BoundProp()
+    {
+        if (owned)
+            ::operator delete(owned);
+    }
+};
 
-extern "C" void fn_004a1580(Local_004a1580* self)
-{
-    self->data[0]  = (unsigned)g_0082336c;
-    self->data[4]  = (unsigned)g_00823360;
-    self->data[5]  = (unsigned)g_00823358;
-    self->data[8]  = (unsigned)g_00823350;
-    self->data[9]  = (unsigned)g_00823340;
-    self->data[17] = (unsigned)g_00823330;
-    self->data[25] = (unsigned)g_00823320;
-    self->data[33] = (unsigned)g_00823310;
-    self->data[41] = (unsigned)g_00823300;
-    self->data[49] = (unsigned)g_008232f0;
-    self->data[76] = (unsigned)g_008232c0;
-    self->data[77] = (unsigned)g_008232b4;
-    fn_004ac830(self);
-}
+} // namespace Reflection
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+
+} // namespace RBX

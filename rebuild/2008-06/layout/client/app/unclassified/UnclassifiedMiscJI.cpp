@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00545550.cpp
+// AutoRecover_004e8940.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00545550.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e8940.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::set<int> _Buyheadnode-style init; only the code up to the jmp at 0x54562a is shown.
-// INFERRED: allocators sit at this+0xc (node alloc) and this+0x10 (pointer alloc).
-extern "C" int __fastcall fn_00550e10(void* alloc, int unusedEdx, int count);
-extern "C" void __fastcall fn_00550e30(void* alloc, int unusedEdx, int* where, int* value);
-// disasm shows "add esp, 4" after each call, so these are cdecl; the inferred __thiscall convention does not match.
-extern "C" int fn_0054c630(int node);
-extern "C" int fn_0054c640(int node);
-extern "C" int fn_00541da0(int node);
-
-struct SetImpl {
-    char pad[0xc];
-    char nodeAlloc;   // +0xc
-    char pad2[3];
-    char ptrAlloc;    // +0x10
+// INFERRED: the by-value 16-byte argument and the embedded member at +8 are the same
+// container type (vptr, count, buffer, capacity). Its real name is unknown.
+struct Table16 {
+    void* vptr;
+    int   count;
+    void* buffer;
+    int   capacity;
 };
 
-extern "C" void __fastcall fn_00545550(SetImpl* self, int unusedEdx)
+// INFERRED: the owning class is unknown. Layout is taken from the disassembly.
+struct Obj {
+    int     field0;   // +0x00
+    int     field4;   // +0x04
+    Table16 table;    // +0x08
+    int     field18;  // +0x18
+};
+
+extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);          // G3D::System::alignedMalloc
+extern "C" void  __cdecl fn_00508a30(void* p, int value, unsigned count);     // G3D::System::memset
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
+
+// INFERRED: vtable of the table type (unknown global at the original address 0x826c0c).
+extern "C" char g_00826c0c[];
+
+extern "C" Obj* __fastcall fn_004e8940(Obj* self, int unusedEdx, int arg1, Table16 src, int arg6, int arg7)
 {
-    int node = fn_00550e10(&self->nodeAlloc, 0, 1);
-    int count = 0;
-    int nullPtr = 0;
+    self->field4 = 0;
+    self->table.vptr = (void*)g_00826c0c;
+    self->table.capacity = 10;
+    self->table.count = 0;
+    self->table.buffer = fn_00508580(0x28, 0x10);
+    fn_00508a30(self->table.buffer, 0, (unsigned)self->table.capacity * 4);
 
-    int left = fn_0054c630(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)left, &nullPtr);
-    ++count;
+    self->field4 = arg1;
+    if (&self->table != &src) {
+        fn_004d7e30(&self->table, 0);
+        fn_004e7880(&self->table, 0, (int)&src);
+    }
+    self->field0 = arg6;
+    self->field18 = arg7;
 
-    int nullPtr2 = 0;
-    int parent = fn_0054c640(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)parent, &nullPtr2);
-    ++count;
-
-    int nullPtr3 = 0;
-    int right = fn_00541da0(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)right, &nullPtr3);
+    src.vptr = (void*)g_00826c0c;
+    fn_004d7e30(&src, 0);
+    return self;
 }

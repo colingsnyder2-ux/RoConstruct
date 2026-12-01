@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_005c26b0.cpp
+// TwinInst_005e3c10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_005c26b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_005e3c10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_005c26b0 (placeholder name for 005c26b0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/BodyMovers.h"
-#include "v8tree/Instance.h"
 #include "util/Object.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
-
-namespace RBX
-{
-
-boost::shared_ptr<Object> __stdcall sub_005c26b0()
-{
-	return Creatable<Instance>::create<BodyPosition>();
-}
-
-}
+#include "v8datamodel/JointInstance.h"
+template class RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
+namespace RBX { template RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::FactoryProduct(Joint*); }

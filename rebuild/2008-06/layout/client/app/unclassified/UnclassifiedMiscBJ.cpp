@@ -1,147 +1,165 @@
-#include <stdlib.h>
+// INFERRED: this is G3D::RenderDevice::setLight(int i, const GLight* light).
+// The RenderDevice header is not available, so the object is accessed through
+// raw byte offsets. Minimal G3D types are declared locally with the layouts
+// the disassembly implies.
 
-// INFERRED: SignalDesc constructor modeled as a thiscall member on an opaque struct
-struct SignalDescOpaque {
-    void ctor(const char* name, const char* argName);
+namespace G3D {
+
+class Color3 { // INFERRED: exe mangles Color3/GLight as class (V): ?AV01@M, QAEAAV01@ABV01@
+public:
+    float r, g, b;
+    Color3 operator*(float s) const;
 };
-extern SignalDescOpaque g_0097ac20;
 
-extern "C" void fn_007ff9f0(void);
+struct CoordinateFrame;
 
-extern "C" void fn_007f6e60()
+class GLight {
+public:
+    float  position[4];      // 0x00
+    float  spotDirection[3]; // 0x10
+    double spotCutoff;       // 0x20
+    double attenuation[3];   // 0x28, 0x30, 0x38
+    Color3 color;            // 0x40
+    bool   enabled;          // 0x4c
+    bool   specular;         // 0x4d
+    bool   diffuse;          // 0x4e
+    // sizeof == 0x50
+
+    bool operator!=(const GLight& other) const;
+    GLight& operator=(const GLight& other);
+};
+
+int  glGetInteger(unsigned int which);
+void glLoadMatrix(const CoordinateFrame& cf);
+
+} // namespace G3D
+
+extern "C" {
+__declspec(dllimport) void __stdcall glEnable(unsigned int cap);
+__declspec(dllimport) void __stdcall glDisable(unsigned int cap);
+__declspec(dllimport) void __stdcall glMatrixMode(unsigned int mode);
+__declspec(dllimport) void __stdcall glPushMatrix(void);
+__declspec(dllimport) void __stdcall glPopMatrix(void);
+__declspec(dllimport) void __stdcall glLoadIdentity(void);
+__declspec(dllimport) void __stdcall glLightfv(unsigned int light, unsigned int pname, const float* params);
+__declspec(dllimport) void __stdcall glLightf(unsigned int light, unsigned int pname, float param);
+}
+
+using namespace G3D;
+
+extern "C" void __fastcall fn_00478a00(void* selfv, int unusedEdx, int i, const GLight* light)
 {
-    g_0097ac20.ctor("AssemblyRemoved", "part");
-    atexit(fn_007ff9f0);
-}
+    char* self = (char*)selfv;
 
-#include <typeinfo>
+    ++*(int*)(self + 0x78);
+    unsigned int gi = 0x4000 + i;
 
-// INFERRED: no native headers were provided, so every type here is a local
-// stand-in that follows the disassembly offsets. The members have non-trivial
-// destructors so that the compiler emits the same EH state numbers
-// (0, 1, 2, 4, 6, 8, 0xa, 0xc) as the original constructor.
-
-namespace RBX {
-namespace Reflection {
-class EnumDescriptor {
-protected:
-    EnumDescriptor(const char* name, const type_info& ti);   // 0x56c590
-    virtual ~EnumDescriptor();
-    char base[0x2c];
-};
-}
-}
-
-extern "C" int fn_006a0920(int a1);
-extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
-
-extern "C" const type_info g_0093a8e0;   // INFERRED: type_info of the enum type
-
-struct MapMember {                       // 0x20 bytes
-    char data[0x20];
-    __forceinline MapMember()
-    {
-        char a, b;
-        fn_00446110(this, 0, &a, &b);
-    }
-    ~MapMember() { *(volatile int*)this = 0; }
-};
-
-struct ListBase {
-    ~ListBase() { *(volatile int*)this = 0; }
-};
-
-struct ListMember : ListBase {           // 0x18 bytes
-    ListMember** node;                   // +0x00
-    int pad[2];
-    int a;                               // +0x0c
-    int b;                               // +0x10
-    int c;                               // +0x14
-    __forceinline ListMember()
-    {
-        ListMember** p = (ListMember**)fn_006a0920(4);
-        if (p) {
-            *p = this;
-        } else {
-            p = 0;
+    if (light == 0) {
+        if (self[i + 0x3a0]) {
+            self[i + 0x3a0] = 0;
+            self[0x3bd] = 1;
+            glDisable(gi);
         }
-        node = p;
-        a = 0;
-        b = 0;
-        c = 0;
+        ++*(int*)(self + 0x70);
+        return;
     }
-    ~ListMember() { *(volatile int*)this = 0; }
-};
 
-#pragma warning(disable: 4291)
-struct PhysicsSendMethodDesc : RBX::Reflection::EnumDescriptor {
-    MapMember map1;     // +0x30
-    MapMember map2;     // +0x50
-    ListMember l0;      // +0x70
-    ListMember l1;      // +0x88
-    ListMember l2;      // +0xa0
-    ListMember l3;      // +0xb8
-    ListMember l4;      // +0xd0
-
-    // INFERRED: non-throw placement new so no null check is emitted
-    static __forceinline void* operator new(unsigned int, void* p) { return p; }
-
-    __forceinline PhysicsSendMethodDesc()
-        : EnumDescriptor("PhysicsSendMethod", g_0093a8e0)
-    {
-        fn_0064d530(this, 0, 0, "ErrorComputation");
-        fn_0064d530(this, 0, 1, "RoundRobin");
+    if (!self[i + 0x3a0]) {
+        glEnable(gi);
+        self[i + 0x3a0] = 1;
+        self[0x3bd] = 1;
     }
-    ~PhysicsSendMethodDesc() {}
-};
 
-extern "C" PhysicsSendMethodDesc* __fastcall fn_004aa150(PhysicsSendMethodDesc* self, int unusedEdx)
-{
-    return new (self) PhysicsSendMethodDesc();
+    GLight* stored = (GLight*)(self + 0x120 + i * 0x50);
+    if (*stored != *light) {
+        self[0x3bd] = 1;
+        *stored = *light;
+
+        ++*(int*)(self + 0x70);
+
+        float black[4];
+        black[0] = 0.0f;
+        black[1] = 0.0f;
+        black[2] = 0.0f;
+        black[3] = 1.0f;
+
+        float scale = (float)*(double*)(self + 0x10);
+        Color3 c = light->color * scale;
+        float col[4];
+        col[0] = c.r;
+        col[1] = c.g;
+        col[2] = c.b;
+        col[3] = 1.0f;
+
+        int oldMode = glGetInteger(0xBA0);
+        glMatrixMode(0x1700);
+        glPushMatrix();
+        glLoadIdentity();
+        glLoadMatrix(*(const CoordinateFrame*)(self + 0x808));
+
+        glLightfv(gi, 0x1203, light->position);
+        glLightfv(gi, 0x1204, light->spotDirection);
+        glLightf(gi, 0x1206, (float)light->spotCutoff);
+        glLightfv(gi, 0x1200, black);
+        glLightfv(gi, 0x1201, light->diffuse ? col : black);
+        glLightfv(gi, 0x1202, light->specular ? col : black);
+        glLightf(gi, 0x1207, (float)light->attenuation[0]);
+        glLightf(gi, 0x1208, (float)light->attenuation[1]);
+        glLightf(gi, 0x1209, (float)light->attenuation[2]);
+
+        glPopMatrix();
+        glMatrixMode((unsigned int)oldMode);
+    }
 }
 
-extern "C" char g_004aa700[];   // INFERRED: unnamed global at 0x004aa700 in the original
-extern "C" char g_00971204[];   // INFERRED: unnamed global at 0x00971204 in the original
-
-// INFERRED: callees keep the fn_<addr> convention.
-extern "C" void __cdecl fn_00557330(void *, void *);   // boost::call_once
-extern "C" void * __cdecl fn_004aa6a0();               // getter
-extern "C" void * __cdecl fn_0049ec80();               // classDescriptor
-
-extern void *g_0082422c[];                             // INFERRED: vtable at 0x82422c
-
-struct Local_004aa9a0_Owner {
-    int *pointer;
-    Local_004aa9a0_Owner(int *p) : pointer(p) {}
-    ~Local_004aa9a0_Owner() { if (pointer) delete pointer; }
-    int *release() { int *p = pointer; pointer = 0; return p; }
+#pragma optimize("g", off)
+struct VAR {
+    void m();
 };
+extern VAR g_00973960; // INFERRED: global VAR instance at 0x973960
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" void fn_007fc6a0(void); // INFERRED: atexit destructor stub
 
-// INFERRED: getset helper at 0x4a9c50
-extern Local_004aa9a0_Owner __cdecl fn_004a9c50(int, int, int, int);
-
-struct Local_004aa9a0_S {
-    unsigned char data[24];
-    void *descriptor;
-    int *owned;
-    void *secondary;
-};
-
-// INFERRED: PropertyDescriptor ctor at 0x56c650
-extern "C" void __fastcall fn_0056c650(void *self, int unusedEdx, void *creator, void *d, int a, int b, int g);
-
-extern "C" Local_004aa9a0_S * __fastcall fn_004aa9a0(Local_004aa9a0_S *self, int unusedEdx,
-                                                     int a, int b, int c, int d, int e, int f, int g)
+extern "C" void fn_007f2760()
 {
-    fn_00557330((void *)g_004aa700, (void *)g_00971204);
-    void *desc = fn_004aa6a0();
-    void *creator = fn_0049ec80();
-    fn_0056c650(self, 0, creator, desc, a, b, g);
-    self->descriptor = desc;
-    *reinterpret_cast<void ***>(self) = g_0082422c;
-    self->owned = fn_004a9c50(c, d, e, f).release();
-    fn_00557330((void *)g_004aa700, (void *)g_00971204);
-    self->secondary = fn_004aa6a0();
-    return self;
+    g_00973960.m(); // INFERRED: stands in for G3D::VAR::VAR() on the global
+    atexit(fn_007fc6a0);
+}
+
+#pragma optimize("g", off)
+
+// INFERRED: Member declaration aliases the native VAR constructor.
+namespace G3D {
+struct VARCtor {
+    void construct();
+};
+}
+
+#pragma comment(linker, "/alternatename:?construct@VARCtor@G3D@@QAEXXZ=??0VAR@G3D@@QAE@XZ")
+
+extern "C" G3D::VARCtor g_009738d0;
+extern "C" void __cdecl fn_007fc680();
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f2720()
+{
+    g_009738d0.construct();
+    atexit(fn_007fc680);
+}
+
+#pragma optimize("g", off)
+
+namespace G3D {
+struct VAR { VAR(); char pad[1]; };
+}
+
+// INFERRED: global static VAR object constructed at startup, destructor registered via atexit
+G3D::VAR g_00973940;
+extern "C" void fn_007fc690(void);
+extern "C" int __cdecl atexit(void (__cdecl *f)(void));
+
+extern "C" void fn_007f2740(void)
+{
+    g_00973940.VAR::VAR();
+    atexit(fn_007fc690);
 }

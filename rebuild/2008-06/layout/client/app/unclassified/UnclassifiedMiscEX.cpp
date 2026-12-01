@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0050f2e0.cpp
+// AutoRecover_005444a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0050f2e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005444a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,37 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: odd cases pass BinaryOutput& both in EDX (thiscall-style register
+extern "C" void __fastcall fn_005446b0(void* self);
+extern "C" int __fastcall fn_004023f0(void* self, int unusedEdx, int a1);
+extern "C" void (__stdcall *__imp__invalid_parameter_noinfo)(void);
 
-extern "C" void __fastcall fn_0050eaf0(void* self, int unusedEdx, void* out);
-extern "C" void __fastcall fn_0050ba30(void* self, void* outReg, void* outStack);
-extern "C" void __fastcall fn_0050b700(void* self, int unusedEdx, void* out);
-extern "C" void __fastcall fn_0050e8a0(void* self, void* outReg, void* outStack);
-extern "C" void __fastcall fn_0050aef0(void* self, int unusedEdx, void* out);
-extern "C" void __fastcall fn_0050b1a0(void* self, void* outReg, void* outStack);
+// INFERRED: checked-iterator ctor (_SECURE_SCL): range [begin+0xc, +0x10] validates position
+struct CheckedIter {
+    int field0;
+    unsigned pos;
+    int pad8;
+    unsigned lo;
+    unsigned hi;
+};
 
-extern "C" void __fastcall fn_0050f2e0(void* self, int unusedEdx, int format, void* out)
+struct CheckedIterOwner {
+    int field0;
+    unsigned pos;
+};
+
+extern "C" void* __fastcall fn_005444a0(CheckedIterOwner* self, int unusedEdx, unsigned pos, CheckedIter* cont)
 {
-    switch (format) {
-    case 6:
-        fn_0050eaf0(self, unusedEdx, out);
-        break;
-    case 7:
-        fn_0050ba30(self, out, out);
-        break;
-    case 5:
-        fn_0050b700(self, unusedEdx, out);
-        break;
-    case 0:
-        fn_0050e8a0(self, out, out);
-        break;
-    case 1:
-        fn_0050aef0(self, unusedEdx, out);
-        break;
-    case 2:
-        fn_0050b1a0(self, out, out);
-        break;
-    default:
-        break;
-    }
+    fn_005446b0(self);
+    if (!cont || cont->lo > pos || pos > cont->hi)
+        __imp__invalid_parameter_noinfo();
+    while (0) {}
+    fn_004023f0(self, 0, (int)cont);
+    self->pos = pos;
+    return self;
 }

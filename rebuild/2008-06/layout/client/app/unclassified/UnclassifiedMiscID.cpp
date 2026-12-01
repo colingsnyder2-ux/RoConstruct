@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054bec0.cpp
+// TwinInst_005ab840.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054bec0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005ab840.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_0054d390(void* self, int unusedEdx, int a1, int a2);
-
-// INFERRED: constructor-like wrapper (returns this) that forwards two zero args to fn_0054d390
-extern "C" void* __fastcall fn_0054bec0(void* self, int unusedEdx)
-{
-    fn_0054d390(self, 0, 0, 0);
-    return self;
-}
+#include <boost/shared_ptr.hpp>
+#include "lua/LuaBridge.h"
+#include "reflection/reflection.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include "reflection/Metadata.h"
+#include "reflection/signal.h"
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>::getValue<RBX::Reflection::Value>(
+    lua_State*,
+    size_t,
+    RBX::Reflection::Value&);
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>::getPtr<RBX::Reflection::Value>(
+    lua_State*,
+    size_t,
+    RBX::Reflection::Value&);

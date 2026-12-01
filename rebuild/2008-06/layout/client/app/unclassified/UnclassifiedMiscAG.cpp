@@ -1,265 +1,229 @@
-extern "C" char g_00810618[];
+// INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
+// true when no slot is still connected. The iterator is a checked-iterator
+// wrapper (0x1c bytes), laid out from the disassembly.
+struct SlotConnection { char pad[8]; int connected; };
+struct SlotNode { char pad[0xc]; SlotConnection* con; };
 
-// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
-// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
-// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
-struct Triple {
-    unsigned int a, b, c;
+struct NamedSlotMapIterator {
+    void* container;   // +0x00
+    void* node;        // +0x04
+    void* pad[2];
+    void* slotsCont;   // +0x10
+    void* slotsNode;   // +0x14
+    void* pad2[2];
 };
 
-// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue
-// INFERRED: takes one stack pointer argument and returns bool.
-extern "C" bool __cdecl fn_0060a2f0(Triple* value);
+extern "C" NamedSlotMapIterator* __fastcall fn_00571380(void* map, int unusedEdx, NamedSlotMapIterator* out);
+extern "C" NamedSlotMapIterator* __fastcall fn_005713b0(void* map, int unusedEdx, NamedSlotMapIterator* out);
+extern "C" void __fastcall fn_0040aaa0(NamedSlotMapIterator* it, int unusedEdx);
 
-struct EventHandler {
-    void* state;
-    unsigned int reserved;
-    Triple payload;
-
-    EventHandler* attach(Triple value, unsigned int unused);
-};
-
-EventHandler* EventHandler::attach(Triple value, unsigned int unused)
+extern "C" bool __fastcall fn_0056ab90(char* self, int unusedEdx)
 {
-    Triple local = value;
-    state = 0;
-
-    if (!fn_0060a2f0(&local)) {
-        Triple* destination = &payload;
-        if (destination)
-            *destination = local;
-        state = reinterpret_cast<void*>(g_00810618);
-        return this;
+    void* map = self + 8;
+    NamedSlotMapIterator it;
+    NamedSlotMapIterator endIt;
+    fn_00571380(map, 0, &it);
+    for (;;) {
+        NamedSlotMapIterator* e = fn_005713b0(map, 0, &endIt);
+        if (it.node == e->node)
+            return true;
+        SlotNode* n = (SlotNode*)it.slotsNode;
+        if (n->con && n->con->connected != 0)
+            return false;
+        fn_0040aaa0(&it, 0);
     }
-
-    state = 0;
-    return this;
-}
-
-struct Flag
-{
-    bool value;
-};
-
-// INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
-extern "C" char g_0092e9b8[];
-
-// INFERRED: the call site pushes four stack args and the caller cleans up
-// (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
-// the suggested declaration says __thiscall/__fastcall.
-extern "C" int __cdecl fn_0042b550(const void* source, void* destination, int operation, Flag flag);
-
-// INFERRED: the target is a functor-manager style routine (source, destination, operation).
-extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int operation)
-{
-    if (operation != 3)
-    {
-        Flag flag = { false };
-        fn_0042b550(source, destination, operation, flag);
-    }
-    else
-    {
-        *static_cast<const void**>(destination) = g_0092e9b8;
-    }
-}
-
-// INFERRED: no headers were supplied, so the boost::function / boost::any layouts below are
-// reconstructed from the disassembly. The holder vptr is at +0, the function object at +8
-// (8-byte aligned), its vtable pointer at held+0 and its functor buffer at held+8.
-// INFERRED: the target is reached through an extern "C" fn_ wrapper that placement-news the
-// holder into 'self'. The holder constructor is expected to be inlined into it.
-
-namespace RBX { class Instance; }
-
-namespace boost {
-
-template <class T> class shared_ptr { T* px; void* pn; };
-
-namespace detail { namespace function {
-
-enum functor_manager_operation_type { clone_functor_tag };
-
-union __declspec(align(8)) function_buffer {
-    void* obj_ptr;
-    char data[16];
-};
-
-struct vtable_base {
-    void (*manager)(const function_buffer& in, function_buffer& out,
-                    functor_manager_operation_type op);
-    // INFERRED: invoker lives in the vtable (not touched by the copy)
-    void* invoker;
-};
-
-}}
-
-template <class Sig, class Alloc> class function;
-
-template <class Alloc>
-class function<void(shared_ptr<RBX::Instance>), Alloc> {
-public:
-    __forceinline function(const function& f) : vtable(0)
-    {
-        if (f.vtable) {
-            vtable = f.vtable;
-            f.vtable->manager(f.functor, functor, detail::function::clone_functor_tag);
-        }
-    }
-    ~function()
-    {
-        if (vtable) {
-            vtable->manager(functor, functor, (detail::function::functor_manager_operation_type)0);
-            vtable = 0;
-        }
-    }
-    detail::function::vtable_base* vtable;
-    detail::function::function_buffer functor;
-};
-
-}
-
-namespace std { template <class T> class allocator; template <> class allocator<void> {}; }
-
-void* operator new(unsigned int);
-
-// local placement form without a null check (no throw() spec)
-inline void* operator new(unsigned int, void* p, int) { return p; }
-
-namespace boost {
-
-class any {
-public:
-    class placeholder {
-    public:
-        virtual ~placeholder() {}
-        virtual placeholder* clone() const = 0;
-    };
-
-    template <class ValueType>
-    class holder : public placeholder {
-    public:
-        __forceinline holder(const ValueType& value) : held(value) {}
-        virtual placeholder* clone() const { return new holder(held); }
-        ValueType held;
-    };
-};
-
-}
-
-typedef boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > FlagStandFunction;
-typedef boost::any::holder<FlagStandFunction> FlagStandHolder;
-
-extern "C" FlagStandHolder* __fastcall fn_0048dc30(FlagStandHolder* self, int unusedEdx, const FlagStandFunction* f)
-{
-    return new (self, 0) FlagStandHolder(*f);
 }
 
 #include <new>
-#include <cstddef>
 
-// INFERRED: the callee at 0x6a0920 is the CRT operator new, called with a single size argument.
-extern "C" void* fn_006a0920(unsigned size);
+struct SlotList; // INFERRED: boost::signals connection_slot_pair std::list, sentinel head at +0, extra node pointer at +0x14
 
-// INFERRED: holder<boost::function<...>> is a 0x28-byte object. Its out-of-line copy
-// constructor lives at 0x49f5b0 and is called thiscall (ecx only, no edx) and returns this.
-// It is declared as a real constructor and left undefined here, so the call site compiles to
-// a plain thiscall that returns this. The linker alias below binds it to fn_0049f5b0.
-struct FuncHolder
-{
-    char data[0x28];
+extern "C" void __fastcall fn_0056a870(SlotList* self, int unusedEdx); // list::clear
 
-    FuncHolder(const void* srcHeld);
-
-    static void* operator new(size_t n)
-    {
-        return fn_006a0920((unsigned)n);
-    }
-    static void operator delete(void* p)
-    {
-        ::operator delete(p);
-    }
+struct SlotList {
+    void* head;      // +0x00 sentinel node
+    int pad[4];
+    void* extra;     // +0x14
+    ~SlotList();
 };
 
-// INFERRED: alias the undefined constructor symbol to the shared fn_0049f5b0 symbol (fastcall decoration).
-#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0049f5b0@12")
-
-extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
+// INFERRED: std::list destructor; the SEH frame (state 0) in the original is not reproduced here
+SlotList::~SlotList()
 {
-    // clone(): return new holder(held);  held lives at this+8
-    return new FuncHolder((const char*)self + 8);
+    fn_0056a870(this, 0);
+    ::operator delete(extra);
+    extra = 0;
+    ::operator delete(head);
 }
 
-// INFERRED: file-local mimic of boost::function<void(shared_ptr<Instance>)>
-// (vtable pointer at +0, functor buffer at +8) and of boost::any::holder<>,
-// because the vendor boost headers are not available here.
-struct FnVTable {
-    void (__cdecl *manager)(const void* in, void* out, int op);
-};
-
-union FnBuffer {
-    double align;
-    char data[8];
-};
-
-struct FnBase {
-    FnVTable* vtable;
-    FnBuffer functor;
-
-    __forceinline FnBase(const FnBase& f) : vtable(0)
-    {
-        if (f.vtable) {
-            vtable = f.vtable;
-            f.vtable->manager(&f.functor, &functor, 0);
-        }
-    }
-    ~FnBase()
-    {
-        if (vtable)
-            vtable->manager(&functor, &functor, 2);
-    }
-};
-
-struct AnyPlaceholder {
-    virtual ~AnyPlaceholder() {}
-};
-
-struct AnyHolder : AnyPlaceholder {
-    FnBase held;
-    __forceinline AnyHolder(const FnBase& value) : held(value) {}
-
-    // INFERRED: placement new without throw() so no null test is emitted.
-    static __forceinline void* operator new(size_t, void* p) { return p; }
-    static __forceinline void operator delete(void*, void*) {}
-};
-
-extern "C" AnyHolder* __fastcall fn_004b1dc0(AnyHolder* self, int unusedEdx, const FnBase* value)
+extern "C" void __fastcall fn_0056ac60(SlotList* self, int unusedEdx)
 {
-    return new (self) AnyHolder(*value);
+    self->~SlotList();
 }
 
-#include <stddef.h>
-
-// INFERRED: fn_006a0920 is the CRT allocator (operator new); the disassembly pushes one
-// argument (0x28) and pops 4 bytes afterwards, so it is declared with a single parameter.
-extern "C" void* fn_006a0920(size_t size);
-
-// INFERRED: layout stand-in for any::holder<boost::function<void(shared_ptr<Instance>)>>,
-// size 0x28. Its copy constructor is the real __thiscall helper at 0x004b1dc0
-// (sets the vptr and copies the function). It is declared as a constructor so the
-// compiler emits a true __thiscall call (no edx setup).
-// NOTE: the constructor's symbol is not fn_004b1dc0; it is declared here only so the
-// call is a real __thiscall.
-struct HolderFn
-{
-    char data[0x28];
-    static void* operator new(size_t) { return fn_006a0920(0x28); }
-    // INFERRED: the unwind path of the new-expression frees through the normal operator delete.
-    static void operator delete(void* p) { ::operator delete(p); }
-    HolderFn(const void* value);
+// INFERRED: layout from the disassembly. Offset 0 holds a pointer to a 4-byte
+// heap cell that stores the owner's `this`. A std::list-like container sits at
+// +0x10 (empty allocator slot, then head at +0x14, size at +0x18). The bytes in
+// +4..+0x10 are not touched by this function.
+struct Fn571540Obj {
+    void** owner_cell;   // +0x00
+    int    unused[3];    // +0x04..+0x0F
+    int    list_alloc;   // +0x10 (empty allocator slot)
+    void*  list_head;    // +0x14
+    unsigned list_size;  // +0x18
 };
 
-// any::holder<function<...>>::clone() const  { return new holder(held); }
-extern "C" HolderFn* __fastcall fn_004b1e30(HolderFn* self, int unusedEdx)
+// INFERRED: operator new-like allocator; the disassembly pushes one argument (4)
+// and pops 4 bytes, so it is declared with one parameter here.
+extern "C" void* fn_006a0920(int size);
+
+// list<connection_slot_pair,...>::_Buynode (thiscall, no stack args)
+extern "C" void* __fastcall fn_00570d40(void* self, int unusedEdx);
+
+extern "C" Fn571540Obj* __fastcall fn_00571540(Fn571540Obj* self, int unusedEdx)
 {
-    return new HolderFn((const char*)self + 8);
+    void** cell = (void**)fn_006a0920(4);
+    if (cell)
+        *cell = self;
+    self->owner_cell = cell;
+
+    self->list_head = fn_00570d40(self, 0);
+    self->list_size = 0;
+    return self;
+}
+
+// INFERRED: the disassembly pushes four stack args and the caller cleans up
+// (add esp,0x10) without loading ecx for the call, so fn_005a09d0 is declared
+// __cdecl here rather than the __fastcall form suggested in the task.
+extern "C" int __cdecl fn_005a09d0(int a1, int a2, int a3, int a4);
+
+// INFERRED: unknown global at 0x94b7c8 (probably a vtable); the target stores its address.
+extern "C" char g_0094b7c8[];
+
+// INFERRED: this target's own name is unknown, so it uses the fn_<address> convention.
+extern "C" void __cdecl fn_005a1220(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_005a09d0(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = (int)g_0094b7c8;
+}
+
+#include <string>
+
+extern "C" int __fastcall fn_004490c0(void* self, int unusedEdx, float a1);
+extern "C" int __fastcall fn_00449060(void* self, int unusedEdx, float a1);
+extern "C" int __fastcall fn_00448fd0(void* self, int unusedEdx, float a1);
+extern "C" int __fastcall fn_00448f40(void* self, int unusedEdx, float a1);
+
+// INFERRED: globals at fixed addresses
+extern const char* g_defaultString;   // 0x9317fc
+extern const float g_floatConst;      // 0x8163a4
+
+// INFERRED: interface object with virtual at slot 3 (+0xc)
+struct IDispatcher {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3(void* obj, const std::string& s);
+};
+extern IDispatcher* g_dispatcher;     // 0x96d52c
+
+extern "C" void __fastcall fn_004492d0(void* self, int unusedEdx, bool force)
+{
+    if (!force) {
+        const std::string& cur = *reinterpret_cast<std::string*>(reinterpret_cast<char*>(self) + 0x158);
+        if (!(cur != g_defaultString))
+            return;
+    }
+
+    fn_004490c0(self, 0, g_floatConst);
+    fn_00449060(self, 0, g_floatConst);
+    fn_004490c0(self, 0, g_floatConst);
+    fn_00448fd0(self, 0, g_floatConst);
+    fn_00448f40(self, 0, g_floatConst);
+    fn_00448fd0(self, 0, g_floatConst);
+
+    std::string s(g_defaultString);
+    void* sub = self ? reinterpret_cast<char*>(self) + 0x14 : 0;
+    g_dispatcher->slot3(sub, s);
+}
+
+#include <stdlib.h>
+
+// INFERRED: this is boost::shared_ptr<Script>::create-style code (Creatable<Instance>::create<Script>(arg)).
+// It returns its hidden result pointer in eax.
+extern "C" int __fastcall fn_0045f340(void* self, int unusedEdx, int a1);
+// INFERRED: shared_ptr<Script>(Script*, Creatable<Instance>::Deleter) ctor; the Deleter is passed as one dword.
+extern "C" void* __fastcall fn_0045c0f0(void* self, int unusedEdx, void* p, int deleter);
+
+extern "C" void* fn_0045f730(void* result, int arg)
+{
+    // INFERRED: Deleter holds a bool flag, initially false
+    int deleter = 0;
+    void* mem = malloc(0x178);
+    void* obj = 0;
+    if (mem)
+    {
+        fn_0045f340(mem, 0, arg);
+        obj = mem;
+    }
+    fn_0045c0f0(result, 0, obj, deleter);
+    return result;
+}
+
+#include "CRobloxView.h"
+
+extern "C" void __fastcall fn_006a107c(CRobloxWnd* self, int unusedEdx);
+
+// INFERRED: protected members exposed through a derived accessor so the free function can call them
+struct CRobloxWndAccess : CRobloxWnd {
+    using CRobloxWnd::sub_0045beb0;
+    using CRobloxWnd::shutdownGraphics;
+};
+
+// INFERRED: objects at +0xb4/+0xb8 have a virtual deleting destructor (vtable slot 0, push 1)
+struct Fn45fd80Owned {
+    virtual ~Fn45fd80Owned() {}
+};
+
+extern "C" void __fastcall fn_0045fd80(CRobloxWnd* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    CRobloxWndAccess* acc = static_cast<CRobloxWndAccess*>(self);
+    acc->sub_0045beb0();
+    self->setDataModel(0);
+    if (*(int*)(p + 0x5c) == 2) {
+        acc->shutdownGraphics();
+        fn_006a107c(self, 0);
+        return;
+    }
+    if (*(int*)(p + 0xb8) != 0) {
+        Fn45fd80Owned* a = *(Fn45fd80Owned**)(p + 0xb4);
+        if (a)
+            delete a;
+        *(int*)(p + 0xb4) = 0;
+        Fn45fd80Owned* b = *(Fn45fd80Owned**)(p + 0xb8);
+        if (b)
+            delete b;
+    }
+    fn_006a107c(self, 0);
+}
+
+// INFERRED: Script ctor (0x5c9f70) is thiscall with one stack arg; shared_ptr<Script,Deleter> ctor (0x5c92e0) is thiscall (ptr, deleter).
+extern "C" void __fastcall fn_005c9f70(void* self, int unusedEdx, void* arg);
+extern "C" void __fastcall fn_005c92e0(void* self, int unusedEdx, void* ptr, int deleter);
+
+// INFERRED: sret-style factory returning boost::shared_ptr<RBX::Script> via hidden first arg
+extern "C" void* fn_005ca1c0(void* ret, void* arg)
+{
+    int deleter = 0;
+    void* p = malloc(0x160);
+    if (p)
+        fn_005c9f70(p, 0, arg);
+    fn_005c92e0(ret, 0, p, deleter);
+    return ret;
 }

@@ -1,139 +1,53 @@
-// 005a4190: explicit instantiation of the class the body at 005a4190 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "stats/Stats.h"
-
-template class RBX::Stats::TypedStatsItem<int>;
-
-// 005bc860 ??0?$TypedStatsItem@I@Stats@RBX@@QAE@PBI@Z (registry name, 194 B): TypedStatsItem<unsigned int>(const unsigned*),
-// the stats item SoundService creates through Creatable<Instance>::create<TypedStatsItem<unsigned>, const unsigned*>
-// (AppUnit5B4SoundReflection.cpp). Same pattern and flags as TwinInst_004b5100.cpp (TypedStatsItem<bool>): the Boost
-// 1.35 pod-vtable profile inlines assign_to down to has_empty_target. update() 005bc930 (34 B) is the instance's
-// virtual update.
-template class RBX::Stats::TypedStatsItem<unsigned int>;
-
-// INFERRED: raw offset writes; class layout for this Stats::Item subclass is unknown.
-extern "C" void __fastcall fn_0045ebe0(void* self, int unusedEdx);
-extern "C" bool fn_0060a2f0(void* args);
-
-struct LocalArgs {
-    unsigned int a;
-    unsigned int b;
-};
-
-static inline void setPtr(void* self, int off, unsigned int v) {
-    *(unsigned int*)((char*)self + off) = v;
-}
-
-extern "C" void* __fastcall fn_0045ecc0(void* self, int unusedEdx, unsigned int arg) {
-    fn_0045ebe0(self, 0);
-    LocalArgs local;
-    local.a = 0x5ec170;
-    setPtr(self, 0x00, 0x81a08c);
-    setPtr(self, 0x10, 0x81a07c);
-    setPtr(self, 0x14, 0x81a074);
-    setPtr(self, 0x20, 0x81a06c);
-    setPtr(self, 0x24, 0x81a05c);
-    setPtr(self, 0x44, 0x81a04c);
-    setPtr(self, 0x64, 0x81a03c);
-    setPtr(self, 0x84, 0x81a02c);
-    setPtr(self, 0xa4, 0x81a01c);
-    setPtr(self, 0xc4, 0x81a00c);
-    local.b = arg;
-    setPtr(self, 0x158, 0);
-    if (!fn_0060a2f0(&local)) {
-        unsigned int* dst = (unsigned int*)((char*)self + 0x160);
-        if (dst) {
-            dst[0] = local.a;
-            dst[1] = local.b;
-        }
-        setPtr(self, 0x158, 0x819cdc);
-        return self;
-    }
-    setPtr(self, 0x158, 0);
-    return self;
-}
+// =============================================================================
+// AutoRecover_007f6690.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6690.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
 #include <stdlib.h>
 
-// INFERRED: func_0045eef0 is the RBX::Script ctor (object size 0x178), one stack arg.
-extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, void* arg);
-// INFERRED: func_0045c300 is boost::shared_ptr<Script>::shared_ptr<Script, Creatable<Instance>::Deleter>(p, d); the Deleter is an empty 4-byte value.
-extern "C" void* __fastcall fn_0045c300(void* self, int unusedEdx, void* p, int deleter);
+// INFERRED: 12-byte by-value member-function-pointer-like struct {fn, this-adjust, vbtable-offset}
+struct MemFnPtr12 {
+    void* fn;
+    int adj;
+    int vb;
+};
 
-extern "C" void* fn_0045f0a0(void* out, void* arg)
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* a1, const char* a2,
+                                      MemFnPtr12 a3, MemFnPtr12 a4, int a5);
+
+extern "C" void fn_005dc230();
+extern "C" void fn_005d7540();
+// INFERRED: global object constructed in place at 0x97a5c0
+extern "C" char g_0097a5c0[];
+// atexit destructor stub
+extern "C" void fn_007ff340();
+
+extern "C" void fn_007f6690()
 {
-    int deleter = 0;
-    void* p = malloc(0x178);
-    void* obj = 0;
-    if (p)
-        obj = fn_0045eef0(p, 0, arg);
-    fn_0045c300(out, 0, obj, deleter);
-    return out;
-}
-
-// INFERRED: std::map<SoundType, shared_ptr<SoundChannel>>::insert (unique-key _Tree::insert, MSVC 2008 layout)
-
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    unsigned key;
-    char pad[9];
-    char color;
-    char isNil;
-};
-
-struct TreeIter {
-    int proxy;
-    TreeNode* node;
-};
-
-struct InsertResult {
-    int proxy;
-    TreeNode* node;
-    bool inserted;
-};
-
-struct SoundTree {
-    int proxy;
-    int pad[5];
-    TreeNode* head;
-};
-
-extern "C" TreeIter* __fastcall fn_004ae370(SoundTree* self, int unusedEdx, TreeIter* where, bool addLeft, TreeNode* y, const unsigned* val);
-extern "C" void fn_004abf40(TreeIter* it);
-
-extern "C" InsertResult* __fastcall fn_004af270(SoundTree* self, int unusedEdx, InsertResult* out, const unsigned* val)
-{
-    TreeNode* y = self->head;
-    TreeNode* x = y->parent;
-    bool addLeft = true;
-    while (!x->isNil) {
-        y = x;
-        addLeft = *val < x->key;
-        x = addLeft ? x->left : x->right;
-    }
-    TreeIter where;
-    where.proxy = self->proxy;
-    where.node = y;
-    if (addLeft) {
-        if (y == self->head->left) {
-            TreeIter* r = fn_004ae370(self, 0, &where, true, y, val);
-            out->node = r->node;
-            out->inserted = true;
-            out->proxy = r->proxy;
-            return out;
-        }
-        fn_004abf40(&where);
-    }
-    if (where.node->key < *val) {
-        TreeIter* r = fn_004ae370(self, 0, &where, addLeft, y, val);
-        out->node = r->node;
-        out->inserted = true;
-        out->proxy = r->proxy;
-        return out;
-    }
-    out->node = where.node;
-    out->inserted = false;
-    out->proxy = where.proxy;
-    return out;
+    // INFERRED: edx is not set up for the call in the original; the adjust value is already in edx
+    int adj = -332;
+    MemFnPtr12 setter;
+    setter.fn = (void*)&fn_005dc230;
+    setter.adj = adj;
+    setter.vb = 0;
+    MemFnPtr12 getter;
+    getter.fn = (void*)&fn_005d7540;
+    getter.adj = adj;
+    getter.vb = 0;
+    fn_005da8b0(g_0097a5c0, adj, "Strafe", "Control", getter, setter, 4);
+    atexit((void (__cdecl *)(void))fn_007ff340);
 }

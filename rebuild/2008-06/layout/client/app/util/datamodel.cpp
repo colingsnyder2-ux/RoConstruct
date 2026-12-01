@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00440a00.cpp
+// Inferred_00440c70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00440a00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00440c70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_00440a00 (placeholder name for 00440a00 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "SoundChannel/SoundChannel.h"
+// INFERRED: sub_00440c70 (placeholder name for 00440c70 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/BodyMovers.h"
 #include "v8tree/Instance.h"
 #include "util/Object.h"
 #include "boost/shared_ptr.hpp"
@@ -26,9 +26,9 @@
 namespace RBX
 {
 
-boost::shared_ptr<Object> __stdcall sub_00440a00()
+boost::shared_ptr<Object> __stdcall sub_00440c70()
 {
-	return Creatable<Instance>::create<Soundscape::SoundService>();
+	return Creatable<Instance>::create<BodyPosition>();
 }
 
 }

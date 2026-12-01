@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_0042b8b0.cpp
+// _Tree__ClientProxyRecovery_004a1570.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0042b8b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/_Tree__ClientProxyRecovery_004a1570.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
-template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);
+#include "Network/ClientProxy2008.h"
+#include "script/Script.h"
+#include "v8datamodel/Message.h"
+
+namespace RBX
+{
+	namespace Network
+	{
+		bool Server::ClientProxy::replicates(const Instance* instance) const
+		{
+			if (const Script* script = dynamic_cast<const Script*>(instance))
+			{
+				if (script->getScriptId().isNull())
+					return server->names.find(script->getEmbeddedCode()) != server->names.end();
+				else
+					return server->names.find(script->getScriptId().toString()) != server->names.end();
+			}
+			if (dynamic_cast<const Message*>(instance))
+				return false;
+			return true;
+		}
+
+		// INFERRED: name from the slot; the body returns remotePlayer's stored pointer.
+		Player* Server::ClientProxy::findTargetPlayer()
+		{
+			return remotePlayer.get();
+		}
+
+		// INFERRED: name from the slot; the inherited Replicator::sendPhysicsEnabled flag is set.
+		void Server::ClientProxy::onSentMarker(long id)
+		{
+			sendPhysicsEnabled = true;
+		}
+	}
+}

@@ -1,302 +1,279 @@
-#include <string>
-#include <G3D/RegistryUtil.h>
+extern "C" char g_00826ea8[];   // INFERRED: unnamed global at 0x00826ea8 in the original
 
-namespace RBX { namespace Render {
-
-static __declspec(noinline) std::string getCPUMake()
-{
-	std::string cpuName;
-	if (G3D::RegistryUtil::readString(
-		"HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
-		cpuName))
-	{
-		return cpuName;
-	}
-	else
-	{
-		// INFERRED: fallback literal at 0x819e10 is not shown in the disassembly; "Unknown" is a guess.
-		return "Unknown";
-	}
-}
-
-} }
-
-// INFERRED: thin caller so MSVC compiles static getCPUMake with internal-linkage IPA matching RenderSpecData.cpp.
-std::string Local_00501590_keep()
-{
-	return RBX::Render::getCPUMake();
-}
-
-extern "C" void fn_005014b0(unsigned int n);
-extern "C" void fn_00501520(unsigned int n);
-
-namespace RBX { namespace Render {
-
-// 0x00501400
-__int64 GetCyclesDifference(void (*fn)(unsigned int), unsigned int n);
-
-int getCPUSpeed()
-{
-    int speed;
-    bool ok;
-    {
-        std::string key("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\~MHz");
-        ok = G3D::RegistryUtil::readInt32(key, speed);
-    }
-
-    if (ok && speed > 300)
-        return speed;
-
-    // INFERRED: fallback measurement of cycle count difference between two delay loops
-    __int64 a = 0;
-    __int64 b = 0;
-    for (int i = 0; i < 2; ++i)
-    {
-        a += GetCyclesDifference(fn_005014b0, 50);
-        b += GetCyclesDifference(fn_00501520, 50);
-    }
-
-    // INFERRED: result kept as a 64-bit value (explains the dead high-word store in the original)
-    __int64 mhz = (a - b) / 2;
-    mhz = mhz / 50;
-    mhz = mhz / 1000;
-
-    if (mhz < 100 || mhz > 50000)
-    {
-        // INFERRED: default of 1400 MHz when the measurement is out of range
-        mhz = 1400;
-    }
-    return (int)mhz;
-}
-
-} }
-
-// INFERRED: the two MSVCR90 imports are called through function-pointer slots
-// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
-extern void (__thiscall *construct_bad_cast)(void *, const char *);
-extern bool (__thiscall *type_info_equal)(const void *, const void *);
-
-// INFERRED: the constants in the disassembly are relocated data addresses, so they are
-// declared as extern symbols instead of literal integers.
-// 0x929614: type_info of the empty any placeholder
-extern "C" char g_00929614[];
-// 0x92bef8: type_info of the requested type
-extern "C" char g_00946364[];
-// 0x80ba2c: vtable of bad_any_cast
-extern "C" char g_0080ba2c[];
-
-// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
-extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
-
-struct Holder
-{
-    virtual ~Holder();
-    virtual const void *type() const;
+// INFERRED: object layout is a vptr at +0 and a two-dword payload at +8.
+struct Local_004e9e80 {
+    int dummy;
 };
 
-// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
-struct BadCast
-{
-    unsigned long storage[3];
-    BadCast();
-    ~BadCast();
-};
+// INFERRED: callee is RBX::StringConverter<G3D::CoordinateFrame>::convertToValue; its real signature is unknown, so it is declared as taking one pointer.
+extern "C" bool __cdecl fn_0060a2f0(int* p);
 
-inline BadCast::BadCast()
+extern "C" Local_004e9e80* __fastcall fn_004e9e80(Local_004e9e80* self, int unusedEdx, int a, int b, int c)
 {
-    construct_bad_cast(this, "bad cast");
-    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
-}
-
-extern "C" void *__cdecl fn_0059a910(Holder **operand)
-{
-    if (operand)
-    {
-        const void *type = *operand
-            ? (*operand)->type()
-            : static_cast<const void *>(g_00929614);
-
-        if (type_info_equal(type, static_cast<const void *>(g_00946364)))
-        {
-            void *result = reinterpret_cast<char *>(*operand) + 4;
-            if (result)
-                return result;
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
         }
+        *(int*)self = ((int)&g_00826ea8);
+        return self;
     }
-
-    BadCast error;
-    fn_0040a3f0(&error);
+    *(int*)self = 0;
+    return self;
 }
 
-// INFERRED: layout from the disassembly only; field names are guesses.
-struct Vec4f { float x, y, z, w; };
+extern "C" char g_00826eb0[];   // INFERRED: unnamed global at 0x00826eb0 in the original
+#include <string>
 
-struct Func685e30Obj {
-    int   f0;
-    char  b4;
-    int   f8;
-    int   fC;
-    Vec4f v;
-    float p0, p1, p2;
+// INFERRED: the callee takes the std::string by const reference plus the output
+// pointer; the disassembly pushes one stack arg (&local) with the string
+// reference carried in the stack slot as the 3rd argument.
+struct Local_004e9ee0 {
+    int vtbl;
+    int pad;
+    int val[2];
 };
 
-// INFERRED: float constant at 0x0081c3b8, name is a guess.
-extern "C" float g_float_0081c3b8;
+extern "C" bool __cdecl fn_0060a2f0(int* out);
 
-extern "C" void __fastcall fn_00685e30(Func685e30Obj* self, int unusedEdx)
+extern "C" Local_004e9ee0* __fastcall fn_004e9ee0(Local_004e9ee0* self, int unusedEdx, int a, int b, int c)
 {
-    self->v.x = 1.0f; self->v.y = 1.0f; self->v.z = 1.0f; self->v.w = 1.0f;
-    self->f0 = 0;
-    self->b4 = 0;
-    self->f8 = 0;
-    Vec4f t = { g_float_0081c3b8, g_float_0081c3b8, g_float_0081c3b8, g_float_0081c3b8 };
-    self->v = t;
-    self->fC = 2;
-    self->p0 = 0.0f;
-    self->p1 = 0.0f;
-    self->p2 = 0.0f;
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    self->vtbl = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        self->vtbl = ((int)&g_00826eb0);
+        return self;
+    }
+    self->vtbl = 0;
+    return self;
 }
 
-// INFERRED: the disassembly is truncated after 0x6868c2, so this is a partial draft.
-// It covers the setup, the sin/cos tables and the first ring loop only.
-#include <math.h>
-
-extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
-
-// INFERRED: the render context is a vtable-only object; slots come from the disassembly offsets.
-struct RenderCtx {
-    virtual void pad() {}
+struct S {
+    int f(int a, int b, int c);
 };
 
-struct ShapeDesc {
-    int   kind;        // 0x00
-    char  flag;        // 0x04
-    int   mirror;      // 0x08
-    int   capKind;     // 0x0c
-    float lineWidth;   // 0x10
-    int   pad14[3];
-    float ox, oy, oz;  // 0x20..0x28
-};
+// StringConverter<CoordinateFrame>::convertToValue
+extern "C" bool __cdecl fn_0060a2f0(int* p);
 
-static const float kTwoPi = 6.2831853f; // INFERRED: stands in for the Ogre Math::PI global used by the original
+// INFERRED: the value stored at offset 0 is the address of an unknown global (likely a vtable)
+extern "C" char g_00826eb8;
 
-extern "C" void __stdcall fn_00685ea0_impl(ShapeDesc* d, RenderCtx* ctx, void* provider,
-                                           float a, float b, float c,
-                                           int segs, int rings, int extra)
+// INFERRED: unnamed target, so it is defined as the fixed-name extern "C" __fastcall function
+extern "C" int __fastcall fn_004e9f40(S* self, int unusedEdx, int a, int b, int c)
 {
-    float sinT[240], cosT[240];
-    if (segs >= 240) segs = 239;
-    else if (segs < 2) return;
-    if (rings < 1) return;
-    if (a == 0.0f || b == 0.0f || c == 0.0f) return;
-
-    float dx = a - b;
-    float len = sqrtf(dx * dx + c * c);
-    if (len == 0.0f) return;
-
-    for (int i = 0; i < segs; ++i) {
-        float ang = (float)i * kTwoPi * (float)rings / (float)segs;
-        sinT[i + 1] = sinf(ang);
-        cosT[i + 1] = cosf(ang);
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = (int)&g_00826eb8;
+        return (int)self;
     }
-    sinT[segs] = sinT[0];
-    cosT[segs] = cosT[0];
-    // INFERRED: the remainder (ring/cap emission via vtable +0xe0/+0xf0/+0xfc/+0x10c/+0x118/+0x11c) is not visible.
-    (void)d; (void)ctx; (void)provider; (void)extra;
+    *(int*)self = 0;
+    return (int)self;
 }
 
-// INFERRED: disassembly is truncated at 0x6882fe. This draft covers the prologue, the sin/cos tables and the first (mode 0) arc outline only.
+// INFERRED: the singleton layout and the class types below are guesses from the disassembly (offsets only).
+#include <stddef.h>
 
-struct Canvas {
-    virtual void v00() {}
-};
-
-struct ArcStyle {
-    unsigned int segments;   // +0
-    bool outline;            // +4
-    int flip;                // +8
-    int mode;                // +0xc
-    float lineWidth;         // +0x10
-    float pad[3];
-    float color[3];          // +0x20..+0x28
-};
-
-extern "C" Canvas* __fastcall fn_00687860_getCanvas(void* self, int unusedEdx, void* a);
-extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
-
-extern "C" void __fastcall fn_00687860(ArcStyle* self, int unusedEdx, void* host, Canvas* canvas,
-                                       int a3, float startAngle, float sweep, int steps,
-                                       int rings, float a8, float radiusScale)
-{
-    float sinT[0x1e1];
-    float cosT[0x1e1];
-
-    if (!canvas)
-        canvas = fn_00687860_getCanvas(host, 0, canvas);
-
-    if (steps >= 0xf0)
-        steps = 0xef;
-    else if (steps < 2)
-        return;
-    if (rings < 1)
-        return;
-    if (sweep == 0.0f || startAngle == 0.0f)
-        return;
-
-    const float step = (sweep * 3.14159265f * a8) / (float)steps;
-    for (int i = 0; i <= steps; ++i) {
-        float a = startAngle + step * (float)i;
-        sinT[i] = (float)sin((double)a);
-        cosT[i] = (float)cos((double)a);
-    }
-    (void)sinT; (void)cosT; (void)self; (void)radiusScale; (void)a3;
+namespace boost {
+    void call_once(void (*f)(), long& flag);
 }
 
-// INFERRED: partial draft. The disassembly was truncated at 0x689e8x, so only the
-// prologue, the sin/cos table setup and the first switch case are recovered.
+namespace RBX {
+    class GuidRegistryMutex {
+    public:
+        void lock();
+        void unlock();
+    };
+}
 
-struct Painter {
-    virtual void v00(); // INFERRED: slots up to 0xdc unnamed
-    int pad[0];
-};
+namespace G3D {
+    class System {
+    public:
+        static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+        static void memset(void* dst, unsigned char value, unsigned int n);
+    };
+}
 
-struct ShapeParams {
-    int mode;     // 0x00
-    char flag4;   // 0x04
-    int flag8;    // 0x08
-    int kind;     // 0x0c
-    float f10;    // 0x10
-    float pad14[3];
-    float ox, oy, oz; // 0x20,0x24,0x28
-};
+extern "C" void fn_004d9750();
+extern "C" int __fastcall fn_004d8dc0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d83e0(void* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_004d8470(void* self, int unusedEdx, void* node);
 
-extern "C" int fn_006a0920(int a1);
+// INFERRED: globals at 0x972724 (instance pointer) and 0x97273c (call_once flag)
+extern char* g_registryInstance;
+extern long  g_registryOnceFlag;
 
-extern "C" void fn_006892d0(ShapeParams* self, int unusedEdx, void* ctx, void* dev,
-                            float scale, int cols, int rows, int a5, int a6, int a7, int a8)
+namespace {
+    struct TreeNode {
+        TreeNode* left;
+        TreeNode* parent;
+        TreeNode* right;
+    };
+
+    struct MutexLock {
+        RBX::GuidRegistryMutex* m;
+        explicit MutexLock(RBX::GuidRegistryMutex* mm) : m(mm) { m->lock(); }
+        ~MutexLock() { m->unlock(); }
+    };
+
+    inline void clearTree(char* map, void (__fastcall *erase)(void*, int, void*))
+    {
+        TreeNode* head = *(TreeNode**)(map + 0x18);
+        erase(map, 0, head->parent);
+        head = *(TreeNode**)(map + 0x18);
+        head->parent = head;
+        head = *(TreeNode**)(map + 0x18);
+        *(int*)(map + 0x1c) = 0;
+        head->left = head;
+        head = *(TreeNode**)(map + 0x18);
+        head->right = head;
+    }
+}
+
+extern "C" void fn_004daf50()
 {
-    // INFERRED: names guessed. Full body is not recoverable from the truncated listing.
-    static const float PI_ = 3.14159265f; // INFERRED: really Ogre::Math::PI via import
-    float sinX[0xf0], cosX[0xf0], sinY[0xf0], cosY[0xf0];
-    float sinX2[0xf0], cosX2[0xf0];
-    float sinY2[0xf0], cosY2[0xf0];
-    if (cols >= 0xf0) cols = 0xef;
-    if (rows >= 0xf0) rows = 0xef;
-    if (cols < 2 || rows < 1 || scale == 0.0f)
-        return;
-    bool wide = (self->mode == 0);
-    bool b2f = false;
-    if (self->mode == 1) {
-        b2f = (self->kind != 0);
-        if (self->kind == 1)
-            wide = true;
+    boost::call_once(fn_004d9750, g_registryOnceFlag);
+    char* self = g_registryInstance;
+
+    MutexLock guard((RBX::GuidRegistryMutex*)(self + 0x10));
+
+    fn_004d8dc0(self, 0);
+    *(int*)(self + 0xc) = 0x14;
+    *(int*)(self + 4) = 0;
+    void* buf = G3D::System::alignedMalloc(0x50, 0x10);
+    *(void**)(self + 8) = buf;
+    G3D::System::memset(buf, 0, *(int*)(self + 0xc) * 4);
+
+    clearTree(self + 0x1c, fn_004d83e0);
+    clearTree(self + 0x3c, fn_004d8470);
+}
+
+extern "C" char g_00826f64[];   // INFERRED: unnamed global at 0x00826f64 in the original
+struct Local_004ea260 {
+    int f(int a, int b, int c);
+};
+
+// INFERRED: convertToValue(const std::string&, CoordinateFrame&) analog; first stack arg is passed through a local 2-dword block
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" int __fastcall fn_004ea260(Local_004ea260* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826f64);
+        return (int)self;
     }
-    for (int i = 0; i < cols; ++i) {
-        float a = (float)i * PI_ * scale / (float)rows;
-        sinX[i] = 0; cosX[i] = 0;
-        (void)a;
+    *(int*)self = 0;
+    return (int)self;
+}
+
+extern "C" char g_00826f6c[];   // INFERRED: unnamed global at 0x00826f6c in the original
+struct Local_004ea2c0 {
+    int f(int a, int b, int c);
+};
+
+// INFERRED: callee takes a pointer to an 8-byte output and (by stack) the string reference pair
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" Local_004ea2c0* __fastcall fn_004ea2c0(Local_004ea2c0* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826f6c);
+        return self;
     }
-    (void)sinY; (void)cosY; (void)sinX2; (void)cosX2; (void)sinY2; (void)cosY2;
-    (void)wide; (void)b2f; (void)ctx; (void)dev;
-    (void)a5; (void)a6; (void)a7; (void)a8;
+    *(int*)self = 0;
+    return self;
+}
+
+extern "C" char g_00826f74[];   // INFERRED: unnamed global at 0x00826f74 in the original
+// INFERRED: the convertToValue callee takes a pointer to a local 8-byte buffer (the first two args are stored there); its real signature is StringConverter<CoordinateFrame>::convertToValue(const std::string&, CoordinateFrame&), but only the stack layout matters here.
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+struct Local_004ea320 {
+    int f(int a, int b, int c);
+};
+
+extern "C" int __fastcall fn_004ea320(Local_004ea320* self, int unusedEdx, int a, int b, int c);
+
+extern "C" int __fastcall fn_004ea320(Local_004ea320* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826f74);
+        return (int)self;
+    }
+    *(int*)self = 0;
+    return (int)self;
+}
+
+extern "C" char g_00826f7c[];   // INFERRED: unnamed global at 0x00826f7c in the original
+// INFERRED: callee is StringConverter<CoordinateFrame>::convertToValue(const std::string&, CoordinateFrame&) per the mangled comment; the real signature is unknown here, so it is declared as an extern "C" fn_ taking the output pointer (the std::string argument is passed by the caller frame).
+extern "C" bool __cdecl fn_0060a2f0(int* out);
+
+// INFERRED: unnamed target, class unknown; declared as a fastcall member helper.
+struct Local_004ea380 {
+    int vtbl;
+};
+
+extern "C" Local_004ea380* __fastcall fn_004ea380(Local_004ea380* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826f7c);
+        return self;
+    }
+    *(int*)self = 0;
+    return self;
 }

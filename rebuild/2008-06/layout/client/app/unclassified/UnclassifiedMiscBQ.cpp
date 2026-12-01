@@ -1,196 +1,414 @@
-extern "C" int __fastcall fn_00545bd0(void* self, int unusedEdx, int a1);
+// INFERRED: std::map<unsigned, T> hint insert (iterator insert(const_iterator where, const value_type& v)),
+// compiled with checked iterators; node layout: left +0, parent +4, right +8, key +0xc, isnil +0x19.
+// INFERRED: tree layout: proxy +0, head +0x18, size +0x1c.
 
-// INFERRED: layout from the disassembly: three dwords, a sub-object at +0xc, two bytes at +0x14/+0x15.
-struct Fn00545a10Obj {
-    int f0;
-    int f4;
-    int f8;
-    int sub;
-    unsigned char b14;
-    unsigned char b15;
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    unsigned key;
+    unsigned pad;
+    unsigned pad2;
+    char color;
+    char isnil;
 };
 
-extern "C" Fn00545a10Obj* __fastcall fn_00545a10(Fn00545a10Obj* self, int unusedEdx, int a1, int a2, int a3, int a4, unsigned char a5)
-{
-    self->f0 = a1;
-    self->f4 = a2;
-    self->f8 = a3;
-    fn_00545bd0(&self->sub, 0, a4);
-    self->b14 = a5;
-    self->b15 = 0;
-    return self;
-}
-
-// INFERRED: the target is a free cdecl function that takes two checked vector
-// iterators and a third value by value, and returns an iterator by value
-// (hidden return pointer at [ebp+8]). It looks like an STL algorithm wrapper
-// of the form "first = _Checked_assign_from_base(first, f(_Checked_base(first),
-// _Checked_base(last), val))".
-// The mangled callee names are truncated in the disassembly, so they use the
-// fn_<address> convention.
-// The disassembly's "add esp, 4" after each _Checked_base call suggests a
-// calling convention this declaration does not reproduce exactly.
-
-struct VecIter {
-    int proxy;
-    int ptr;
+struct TreeIter {
+    void* proxy;
+    TreeNode* node;
 };
 
-extern "C" int fn_005534c0(VecIter* it, int extra);
-extern "C" int fn_005468c0(VecIter* dst, int* src);
-extern "C" int fn_00546880(int a1);
-
-extern "C" VecIter fn_00545d40(VecIter first, VecIter last, int val)
-{
-    int base = fn_005534c0(&last, val);
-    int base2 = fn_005534c0(&first, base);
-    int res = fn_00546880(base2);
-    fn_005468c0(&first, &res);
-
-    VecIter out;
-    out.proxy = first.proxy;
-    out.ptr = first.ptr;
-    return out;
-}
-
-// INFERRED: args are two 8-byte by-value iterator structs (ebp+8, ebp+0x10); real types unknown.
-struct Iter { int a; int b; };
-
-struct Self545da0 {
-    unsigned int count;   // [0]
-    unsigned int modulo;  // [4]
+struct Tree {
+    void* proxy;
+    unsigned pad[5];
+    TreeNode* head;
+    unsigned size;
 };
 
-extern "C" void __fastcall fn_00540f50(Iter* self, int unusedEdx);
-extern "C" bool __fastcall fn_00540f20(Iter* self, int unusedEdx, Iter* other);
-extern "C" void* __fastcall fn_005462c0(Iter* self, int unusedEdx);
-extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00546290(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00546210(void* self, int unusedEdx, int* a1);
+extern "C" int __fastcall fn_004af270(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_004ae370(Tree* self, int unusedEdx, TreeIter* ret, int addLeft, TreeNode* where, const unsigned* val);
+extern "C" void __fastcall fn_004abf40(TreeIter* self);
+extern "C" void __fastcall fn_005b7250(TreeIter* self);
+extern "C" bool __fastcall fn_005ecca0(TreeIter* self, int unusedEdx, TreeIter* other);
+extern "C" void __cdecl _invalid_parameter_noinfo();
 
-extern "C" void __fastcall fn_00545da0(Self545da0* self, int unusedEdx, Iter cur, Iter end)
+extern "C" TreeIter* __fastcall fn_00592350(Tree* self, int unusedEdx, TreeIter* ret,
+                                            void* whereProxy, TreeNode* whereNode, const unsigned* val)
 {
-    unsigned int i = 0;
-    for (;; fn_00540f50(&cur, 0)) {
-        if (!fn_00540f20(&cur, 0, &end))
-            break;
-        int q = fn_00540e80(fn_005462c0(&cur, 0), 0);
-        int* p = &q;
-        char* e = (char*)fn_00546290((char*)self + 8, 0, (int)i);
-        fn_00546210(e + 0xc, 0, p);
-        i = (i + 1) % self->modulo;
-        self->count++;
+    if (self->size == 0) {
+        fn_004ae370(self, 0, ret, 1, self->head, val);
+        return ret;
     }
-}
+    if (!whereProxy || whereProxy != self->proxy)
+        _invalid_parameter_noinfo();
 
-// INFERRED: callee names are mislabeled analogs; real types unknown. Treat as
-// "ctor(self, other): self->field0 = 0; self->setPointer(other->count())".
-struct Obj545e30 {
-    int field0;
-};
-
-extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" void __fastcall fn_00598fa0(Obj545e30* self, int unusedEdx, int value);
-
-extern "C" Obj545e30* __fastcall fn_00545e30(Obj545e30* self, int unusedEdx, void* arg1)
-{
-    self->field0 = 0;
-    fn_00598fa0(self, 0, fn_00540e80(arg1, 0));
-    return self;
-}
-
-// INFERRED: layout and helper signatures taken from the disassembly only; not compiled or diffed.
-extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00541030(void* self);
-extern "C" int __fastcall fn_0071f210(int self, int unusedEdx, void* out);
-extern "C" void __fastcall fn_004e6c00(int self);
-extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00502a70(void* self);
-
-struct Tmp8 { int a, b; };
-
-extern "C" void __fastcall fn_0053f580(char* self, int unusedEdx, int arg)
-{
-    {
-        Tmp8 t;
-        fn_00540fb0(&t, 0, arg);
-        fn_00540ce0(self + 0x28, 0, (int)&t);
-        fn_00541030(&t);
-    }
-    {
-        Tmp8 t;
-        fn_00540fb0(&t, 0, arg);
-        fn_00540ce0(self + 0x48, 0, (int)&t);
-        fn_00541030(&t);
-    }
-    int ptr[4];
-    int r = fn_0071f210(arg, 0, ptr);
-    fn_004e6c00(r + 0x20);
-    if ((unsigned char)fn_00402410(ptr, 0)) {
-        int tmp;
-        int copy = fn_005410d0(&tmp, 0, (int)ptr);
-        fn_005400f0(self, 0, copy);
-        fn_004d8320(self, 0, arg);
+    if (whereNode == self->head->left) {
+        if (*val < whereNode->key) {
+            fn_004ae370(self, 0, ret, 1, whereNode, val);
+            return ret;
+        }
     } else {
-        fn_004d8320(self, 0, arg);
+        if (!whereProxy || whereProxy != self->proxy)
+            _invalid_parameter_noinfo();
+        if (whereNode == self->head) {
+            TreeNode* last = self->head->right;
+            if (last->key < *val) {
+                fn_004ae370(self, 0, ret, 0, last, val);
+                return ret;
+            }
+        } else if (*val < whereNode->key) {
+            TreeIter prev = { whereProxy, whereNode };
+            fn_004abf40(&prev);
+            if (prev.node->key < *val) {
+                if (prev.node->right->isnil)
+                    fn_004ae370(self, 0, ret, 0, prev.node, val);
+                else
+                    fn_004ae370(self, 0, ret, 1, whereNode, val);
+                return ret;
+            }
+        } else if (whereNode->key < *val) {
+            TreeIter next = { whereProxy, whereNode };
+            TreeIter endIt = { self->proxy, self->head };
+            fn_005b7250(&next);
+            if (fn_005ecca0(&next, 0, &endIt) || *val < next.node->key) {
+                if (whereNode->right->isnil)
+                    fn_004ae370(self, 0, ret, 0, whereNode, val);
+                else
+                    fn_004ae370(self, 0, ret, 1, next.node, val);
+                return ret;
+            }
+        }
     }
-    fn_0053f470(self, 0, arg);
-    fn_00502a70(ptr);
+
+    TreeIter tmp;
+    TreeIter* r = (TreeIter*)(long)fn_004af270(self, 0, (int)&tmp, (int)val);
+    ret->proxy = r->proxy;
+    ret->node = r->node;
+    return ret;
 }
 
-// INFERRED: std::allocator<T>::max_size() for 4-byte T (0x1fffffff = UINT_MAX/8 style bound), max(1, n) form.
-struct Allocator550de0 {};
+#include <new>
 
-extern "C" unsigned int __fastcall fn_00550de0(Allocator550de0* self, int unusedEdx)
+namespace RBX {
+    class TextureId {};
+    namespace Reflection {
+        // INFERRED: base descriptor with a vtable and padding up to offset 0x18.
+        class PropDescriptor {
+        public:
+            int pad[5];
+            virtual ~PropDescriptor() {}
+        };
+        // INFERRED: derived vtable store absent in original destructor.
+        template<class T, int B>
+        class __declspec(novtable) BoundProp : public PropDescriptor {
+        public:
+            // INFERRED: heap pointer owned by the property object.
+            void* owned;
+            BoundProp() : owned(0) {}
+            ~BoundProp() { if (owned) operator delete(owned); }
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+
+// INFERRED: this is std::vector<pod8>::_Ufill(E* dest, size_t count, const E& val),
+// which returns dest + count. The class name is not known, so self is a void*.
+// INFERRED: the disassembly pushes only 6 args (add esp,0x18), so this
+// declaration has 6 params. The convention and name are unchanged.
+// INFERRED: the 5th argument is a pointer-sized struct passed by value, and the
+// 6th is an empty tag struct passed by value.
+
+struct E { int v[2]; };
+struct Tag { };
+struct PtrWrap { const E* p; };
+
+extern "C" int fn_0067ca20(E* dest, unsigned int count, const E* val, void* alloc, PtrWrap val2, Tag tag);
+
+extern "C" E* __fastcall fn_0065ac20(void* self, int unusedEdx, E* dest, unsigned int count, const E& val)
 {
-    unsigned int count = 0x1fffffff;
-    return count > 0 ? count : 1;
+    PtrWrap w;
+    w.p = &val;
+    fn_0067ca20(dest, count, &val, (char*)self + 8, w, Tag());
+    return dest + count;
 }
 
-// INFERRED: the target is the default constructor of G3D::Array<const void*>.
-// No header excerpt was available, so a minimal local declaration of the class is
-// used. It only exists to produce the mangled name of the private init(int,int)
-// callee, ?init@?$Array@PBX@G3D@@AAEXHH@Z. The real member layout is unknown and
-// not needed here.
-namespace G3D {
+extern "C" int __fastcall fn_0065af80(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+extern "C" int __fastcall fn_0065aee0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+// INFERRED: _Vector_iterator::operator+ ; ecx = iterator, args = (result buffer, offset), returns pointer to iterator
+extern "C" int* __fastcall fn_0067c910(void* self, int unusedEdx, void* outBuf, unsigned n);
 
-template <class T>
-class Array {
-public:
-    Array* construct_() {
-        init(0, 0);
-        return this;
-    }
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-private:
-    void init(int numElements, int maxElements);
+// INFERRED: layout of a checked-iterator vector<shared_ptr<Instance>>: container ptr at 0, first/last at 0xc/0x10
+struct InstVec {
+    int* cont;
+    int pad[2];
+    int* first;
+    int* last;
+    int* end;
 };
 
-}
-
-extern "C" G3D::Array<const void*>* __fastcall fn_005527f0(G3D::Array<const void*>* self, int unusedEdx)
+// INFERRED: behaves like vector::resize(newSize, val) with val (8 bytes, shared_ptr) passed on the stack
+extern "C" void __fastcall fn_0065b430(InstVec* self, int unusedEdx, unsigned newSize, int v1, int v2)
 {
-    return self->construct_();
+    int* last = self->last;
+    unsigned size = (unsigned)(last - self->first) >> 1;
+    if (newSize > size) {
+        if (self->first > last)
+            _invalid_parameter_noinfo();
+        fn_0065af80(self, 0, (int)self->cont, (int)self->last,
+                    (int)(newSize - (((unsigned)((char*)self->last - (char*)self->first)) >> 3)),
+                    (int)&v1);
+        return;
+    }
+    if (newSize < size) {
+        if (self->first > last)
+            _invalid_parameter_noinfo();
+        int* cont = self->cont;
+        int* first = self->first;
+        if (first > self->last)
+            _invalid_parameter_noinfo();
+        struct { int* cont; int* ptr; } it;
+        it.cont = self->cont;
+        it.ptr = first;
+        int tmp[2];
+        int* r = fn_0067c910(&it, 0, tmp, newSize);
+        fn_0065aee0(self, 0, (int)tmp, r[0], r[1], (int)it.cont, (int)last);
+        (void)cont;
+    }
 }
 
-// INFERRED: unknown class layout; first dword zeroed, second holds arg, subobject at +8.
-struct Fn005528a0Obj {
-    int field0;
-    int field4;
-    int sub[1];
-};
+// Byte match unverified.
+extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 
-extern "C" int __fastcall fn_00552f10(void* self, int unusedEdx, int a1);
+// INFERRED: Source and destination RTTI descriptors and bad_cast throw metadata.
+extern "C" char g_009291fc;
+extern "C" char g_00950f1c;
+extern "C" _ThrowInfo g_008d362c;
 
-extern "C" Fn005528a0Obj* __fastcall fn_005528a0(Fn005528a0Obj* self, int unusedEdx, int arg1)
+namespace std {
+    // INFERRED: MSVC 2008 x86 storage for the imported bad_cast constructor.
+    struct bad_cast {
+        char storage[12];
+        bad_cast(const char*);
+    };
+}
+
+extern "C" void (__thiscall *g_00802864)(std::bad_cast*, const char*);
+
+__forceinline std::bad_cast::bad_cast(const char* message) {
+    g_00802864(this, message);
+}
+
+namespace {
+    // INFERRED: Layouts and virtual slots follow the observed offsets.
+    struct Value {
+        virtual ~Value();
+        virtual void unused();
+        virtual Value* clone();
+    };
+
+    __forceinline Value* cloneValue(Value* value) {
+        if (value)
+            return value->clone();
+        return 0;
+    }
+
+    struct Argument {
+        void* value;
+        Value* owner;
+
+        Argument(void*, Value*);
+        ~Argument();
+    };
+
+    __forceinline Argument::Argument(void* p, Value* q) : value(p) {
+        owner = cloneValue(q);
+    }
+
+    __forceinline Argument::~Argument() {
+        if (owner)
+            delete owner;
+    }
+
+    struct Input {
+        virtual void unused();
+        virtual void get(int, Argument*);
+    };
+
+    struct S {
+        char padding[64];
+        void* value;
+        Value* owner;
+    };
+}
+
+extern "C" int __fastcall fn_005c9950(void* self, int unusedEdx, int a1, int a2, int a3);
+
+extern "C" void __fastcall fn_005c99f0(S* self, int unusedEdx, void* object, Input* input) {
+    Argument argument(self->value, self->owner);
+    input->get(1, &argument);
+
+    void* result = __RTDynamicCast(
+        object, 0,
+        &g_009291fc,
+        &g_00950f1c,
+        0);
+
+    if (!result) {
+        std::bad_cast error("bad cast");
+        _CxxThrowException(&error, &g_008d362c);
+        __assume(0);
+    }
+
+    fn_005c9950(
+        self,
+        reinterpret_cast<int>(&argument),
+        reinterpret_cast<int>(result),
+        reinterpret_cast<int>(reinterpret_cast<char*>(input) + 4),
+        reinterpret_cast<int>(&argument));
+}
+
+// ProfilingItem (global namespace, RTTI 00839f0c) is recovered in native-classes/StatsService.cpp, the unit that owns
+// the original range 005c8e50..005ca365: constructor 005c9f70, update 005c9fe0, getTimes 005c9440 (not exact yet),
+// Creatable<Instance>::create<ProfilingItem> 005ca1c0, Item::createBoundChildItem 005ca240 and the GetTimes
+// descriptor initializer 007f5cb0. This file held an earlier, non-compiling duplicate of that class (undeclared
+// Bucket / Reflection names, placement-new into Tuple) together with duplicate template instantiations; it no longer
+// defines anything, so the bodies have a single provider.
+
+// Self-contained test for 004a8b60 (IdSerializer::deserializeInstanceRef)
+// thiscall member function with 3 stack args
+
+namespace RBX
 {
-    self->field0 = 0;
-    self->field4 = arg1;
-    fn_00552f10(&self->sub, 0, arg1);
-    return self;
+    class Instance
+    {
+    public:
+        Instance() {}
+        virtual ~Instance() {}
+    };
+
+    namespace RakNet
+    {
+        class BitStream
+        {
+        public:
+            BitStream() {}
+        };
+    }
+
+    namespace Guid
+    {
+        struct Data
+        {
+            unsigned int data1;
+            unsigned short data2;
+            unsigned short data3;
+            unsigned char data4[8];
+        };
+    }
+
+    namespace Reflection
+    {
+        class RefPropertyDescriptor;
+        class ConstProperty;
+    }
+
+    class Instance;
+
+    // Forward declarations for template types
+    template<typename T> class FactoryProduct;
+    template<typename T> class BoundFuncDesc;
+
+    // VHint namespace for FactoryProduct
+    namespace VHint
+    {
+        template<typename T>
+        class FactoryProduct
+        {
+        public:
+            // Creator method - thiscall, ret 8 (2 stack args)
+            // Matches 0x4a70b0
+            __declspec(noinline) void Creator(RakNet::BitStream& stream, void* context)
+            {
+                // Dummy implementation - just needs to exist
+            }
+        };
+    }
+
+    // Network namespace for BoundFuncDesc
+    namespace Network
+    {
+        namespace VPlayers
+        {
+            template<typename T>
+            class BoundFuncDesc
+            {
+            public:
+                // Constructor or static method - cdecl, takes 2 args
+                // Matches 0x49ba80
+                __declspec(noinline) BoundFuncDesc(void* context, const Guid::Data& guid)
+                {
+                    // Dummy implementation
+                }
+            };
+        }
+    }
+
+    namespace Network
+    {
+        class IdSerializer : public Instance
+        {
+        public:
+            // FactoryProduct creator at offset 0xF54 (from 0x4a70b0: add ecx, 0xF54)
+            char factory_padding[0xF54];
+            VHint::FactoryProduct<void> factoryProduct; // Simplified
+
+            // IdSerializer method at 004a8b60
+            // thiscall: ecx = this, ret 0xC (3 stack args)
+            // Assembly:
+            //   mov eax, [esp+4]     ; arg1 (BitStream&)
+            //   push esi
+            //   mov esi, [esp+0x10]  ; arg3 (context)
+            //   push esi             ; push context
+            //   push eax             ; push stream
+            //   call FactoryProduct::Creator  ; ecx = this (IdSerializer*), calls Creator(stream, context)
+            //   mov ecx, [esp+0xC]   ; arg2 (Guid::Data&)
+            //   push ecx             ; push guid
+            //   push esi             ; push context
+            //   call BoundFuncDesc   ; BoundFuncDesc(context, guid)
+            //   add esp, 8
+            //   pop esi
+            //   ret 0xC
+
+            __declspec(noinline) void deserializeInstanceRef(
+                RakNet::BitStream& stream,
+                Guid::Data& guid,
+                void* context)
+            {
+                // Call FactoryProduct::Creator(stream, context)
+                // ecx = this (IdSerializer*), Creator is at this+0xF54
+                VHint::FactoryProduct<void>* factory = 
+                    reinterpret_cast<VHint::FactoryProduct<void>*>(reinterpret_cast<char*>(this) + 0xF54);
+                factory->Creator(stream, context);
+
+                // Call BoundFuncDesc(context, guid)
+                Network::VPlayers::BoundFuncDesc<void> boundFunc(context, guid);
+            }
+        };
+    }
 }
+
+// Force template instantiation
+namespace RBX { namespace VHint { template class FactoryProduct<void>; } }
+namespace RBX { namespace Network { namespace VPlayers { template class BoundFuncDesc<void>; } } }
+
+// Force emission
+void (RBX::Network::IdSerializer::*force_deserializeInstanceRef)(
+    RBX::RakNet::BitStream&,
+    RBX::Guid::Data&,
+    void*) = &RBX::Network::IdSerializer::deserializeInstanceRef;

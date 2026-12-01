@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005e3dd0.cpp
+// Log__WF_range_00455d70_00455d70_00455d70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_005e3dd0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Log__WF_range_00455d70_00455d70_00455d70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Object.h"
-#include "v8datamodel/JointInstance.h"
-template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
-namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }
+#include <windows.h>
+
+double sub_00455d70()
+{
+    SYSTEMTIME time;
+    GetLocalTime(&time);
+    return (time.wHour * 60 + time.wMinute) * 60
+         + time.wMilliseconds * 0.001f;
+}

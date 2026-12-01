@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_0044d560.cpp
+// Inferred_005c2920.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0044d560.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_005c2920.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_0044d560 (placeholder name for 0044d560 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sub_005c2920 (placeholder name for 005c2920 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
-#include "v8datamodel/Team.h"
+#include "v8datamodel/Rocket.h"
 
 namespace RBX
 {
 
-boost::shared_ptr<Object> __stdcall sub_0044d560()
+boost::shared_ptr<Object> __stdcall sub_005c2920()
 {
-	return Creatable<Instance>::create<Team>();
+	return Creatable<Instance>::create<Rocket>();
 }
 
 }

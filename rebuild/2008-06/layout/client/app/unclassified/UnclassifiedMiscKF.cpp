@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00499430.cpp
+// AutoRecover_004eea30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00499430.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004eea30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,91 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: header paths, struct shapes and the signature are reconstructed from the disassembly alone.
-// INFERRED: unverified against the headers or the compiler. Call order and copies follow the asm.
-#include "G3D/Array.h"
-#include "G3D/Vector4.h"
+// INFERRED: best-effort reconstruction, not compiled or diffed. Locals, lock guard and temp type are guesses from the disassembly.
+#include <windows.h>
 
-// INFERRED: 0x10-byte by-value argument, Array<Vector4> (12 bytes) plus two flag bytes at +0xc/+0xd
-struct Vec4Block {
-    G3D::Array<G3D::Vector4> data;
-    bool flagA;
-    bool flagB;
+namespace boost { void call_once(void (*f)(), long& flag); }
+
+extern "C" {
+int __fastcall fn_004e9550(void* self, int unusedEdx, int a1, int a2);
+int __fastcall fn_004d7e30(void* self, int unusedEdx);
+int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
+int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
+int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
+int fn_006a0920(int a1);
+int __fastcall fn_004fcfb0(void* self, int unusedEdx, int a1, int a2);
+int fn_004ece90(void);
+void __fastcall fn_00563090(void* self, int unusedEdx);
+void __fastcall fn_005630e0(void* self, int unusedEdx);
+void fn_004d97b0(void);
+void* fn_00508580(unsigned size, unsigned align);
+void fn_00508a30(void* p, unsigned char v, unsigned n);
+extern long g_00972740;
+}
+
+struct Local_004eea30_Node {
+    unsigned key;
+    unsigned key2;
+    int value[4];
+    Local_004eea30_Node* next;
 };
 
-// INFERRED: 0x1c-byte result, three words followed by a Vec4Block at +0xc
-struct Vec4Result {
-    int a;
-    int b;
-    int c;
-    Vec4Block block;
+struct Local_004eea30_Registry {
+    int pad0[2];
+    Local_004eea30_Node** buckets;
+    unsigned bucketCount;
+    char mutex[0x4c];
+    int insertCount;
 };
 
-// INFERRED: thiscall helper (ecx = temp result buffer), takes the Vec4Block copy plus two words
-extern "C" Vec4Result* __fastcall fn_00498e80(Vec4Result* tmp, int unusedEdx, Vec4Block blockCopy, int p0, int p1);
+extern Local_004eea30_Registry* g_00972728;
 
-extern "C" Vec4Result* fn_00499430(Vec4Result* out, int p0, int p1, Vec4Block block)
+struct Local_004eea30_Lock {
+    void* m;
+    explicit Local_004eea30_Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~Local_004eea30_Lock() { fn_005630e0(m, 0); }
+};
+
+static Local_004eea30_Node* Local_004eea30_find(Local_004eea30_Registry* r, unsigned k)
 {
-    Vec4Block localCopy = block;                                  // 0x496ef0 _copy, then flag bytes
-    Vec4Result tmp;
-    Vec4Result* r = fn_00498e80(&tmp, 0, localCopy, p0, p1);      // 0x498e80
+    Local_004eea30_Node* n = r->buckets[k % r->bucketCount];
+    while (n) {
+        if (n->key == k && n->key2 == k)
+            break;
+        n = n->next;
+    }
+    return n;
+}
 
-    out->a = tmp.a;
-    out->b = tmp.b;
-    out->c = tmp.c;
-    out->block = r->block;                                        // second _copy, then flag bytes
-    return out;                                                   // temps freed via alignedFree
+extern "C" int fn_004eea30(unsigned guid)
+{
+    boost::call_once(fn_004d97b0, g_00972740);
+    Local_004eea30_Registry* r = g_00972728;
+    Local_004eea30_Lock lock(r->mutex);
+
+    int result = 0;
+    if (!Local_004eea30_find(r, guid)) {
+        struct Tmp { int vt; int size; int data; } tmp;
+        tmp.size = 10;
+        tmp.data = (int)fn_00508580(0x28, 0x10);
+        fn_00508a30((void*)tmp.data, 0, 0x28);
+        fn_004e9550(r, 0, (int)&guid, (int)&tmp);
+        fn_004d7e30(&tmp, 0);
+    }
+    Local_004eea30_Node* n = Local_004eea30_find(r, guid);
+    if (!fn_004e5cd0(&n->value, 0, guid)) {
+        fn_004e7630(&n->value, 0, guid, 0);
+    }
+    int* slot = (int*)fn_004e5d30(&n->value, 0, guid);
+    result = *slot;
+    if (!result) {
+        int obj = fn_006a0920(0x8c);
+        if (obj)
+            obj = fn_004fcfb0((void*)obj, 0, guid, guid);
+        result = obj;
+        *slot = obj;
+        if (++r->insertCount % 100 == 0)
+            fn_004ece90();
+    }
+    return result;
 }

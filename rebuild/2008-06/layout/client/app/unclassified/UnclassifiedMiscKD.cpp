@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004930d0.cpp
+// AutoRecover_004ee750.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004930d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ee750.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,100 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local declarations; the native headers are not included
-// because the previous include path did not exist. Mangled names match the
-// disassembly comments.
-namespace G3D
-{
-class Vector2 {
-public:
-    float x, y;
-    Vector2() {}
-};
-class Vector3 {
-public:
-    float x, y, z;
-    Vector2 xz() const;
-};
-class CoordinateFrame {
-public:
-    float rotation[9];
-    Vector3 translation;
-};
-}
-
+// INFERRED: static cache lookup (map find-or-insert keyed by Vector3+NormalId) creating TorsoMesh
+namespace boost { void __cdecl call_once(void (__cdecl *)(), long&); }
 namespace RBX
 {
-class ModelInstance;
-class PartInstance {
-public:
-    const G3D::CoordinateFrame& getCoordinateFrame() const;
-};
-class Humanoid {
-public:
-    static PartInstance* getHeadFromCharacter(const ModelInstance* character);
-};
+struct GuidRegistryMutex { void lock(); void unlock(); };
+namespace ViewNew { struct TorsoMesh; }
 }
+namespace G3D { struct Vector3 { float x, y, z; }; }
 
-// INFERRED: owner object type unknown; accessed by offset, as in the disassembly.
-struct MapView;
-struct MapScale;
+extern "C" void __cdecl fn_004d9870();
+extern "C" long g_00972748;
+extern "C" char* g_00972730;
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __cdecl operator_new_006a0920(unsigned);
+extern "C" RBX::ViewNew::TorsoMesh* __fastcall fn_004fa700(void* self, int unusedEdx, const G3D::Vector3* v, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
 
-extern "C" MapScale* fn_00492e00(MapView* self);
-extern "C" void __fastcall fn_00489910(MapView* self, int unusedEdx, float* outRect);
-extern "C" void __fastcall fn_0048b8a0(MapView* self, int unusedEdx, float* rect, const void* a, const void* b);
-extern "C" void __fastcall fn_0048ae50(void* target, int unusedEdx, float* rect);
+struct MapNode { MapNode* left; MapNode* parent; MapNode* right; float key[4]; void* pad; void* value; };
 
-extern "C" const double kScaleLimitHi; // 0x00821e00 INFERRED name
-extern "C" const double kScaleLimitLo; // 0x00821df8 INFERRED name
-extern "C" const float kFloatOne;      // 0x00819bac INFERRED name
-extern "C" const float kFloatBias;     // 0x0081c434 INFERRED name
-
-// INFERRED: __thiscall, one stack arg (ret 4); the arg is the thiscall target of fn_0048ae50.
-extern "C" void __fastcall fn_004930d0(MapView* self, int unusedEdx, void* target)
+extern "C" void* __cdecl fn_004ee750(const G3D::Vector3* v, int normalId)
 {
-    char* base = reinterpret_cast<char*>(self);
-    MapScale* scaleObj = fn_00492e00(self);
-    RBX::ModelInstance* character = *reinterpret_cast<RBX::ModelInstance**>(base + 0x170);
-    if (!scaleObj || !character)
-        return;
-
-    RBX::PartInstance* head = RBX::Humanoid::getHeadFromCharacter(character);
-    if (!head)
-        return;
-
-    // INFERRED: out buffer layout from stack offsets (+0, +8, +0x10 read).
-    float view[6];
-    fn_00489910(self, 0, view);
-    float w = view[2] - view[0];
-    float h = view[4] - view[2];
-
-    G3D::Vector2 pos = head->getCoordinateFrame().translation.xz();
-
-    char* so = reinterpret_cast<char*>(scaleObj);
-    double scale = (double)(1.0f / *reinterpret_cast<float*>(so + 0x1c0)) * *reinterpret_cast<double*>(so + 0x1c8);
-
-    // INFERRED: clamp branches reconstructed from the x87 flow; exact operand order is a guess.
-    float a, b;
-    if (kScaleLimitHi > scale) {
-        a = w * kFloatOne;
-        b = h * kFloatOne;
-    } else if (kScaleLimitLo > scale) {
-        a = w;
-        b = h;
+    boost::call_once(fn_004d9870, g_00972748);
+    char* reg = g_00972730;
+    RBX::GuidRegistryMutex* mtx = (RBX::GuidRegistryMutex*)(reg + 0x10);
+    mtx->lock();
+    G3D::Vector3 key = *v;
+    char* map = reg + 0x1c;
+    int it = 0;
+    int dummyKey[1];
+    (void)dummyKey;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+    void* result;
+    MapNode* head = *(MapNode**)map;
+    MapNode* found = (MapNode*)it;
+    if (found == *(MapNode**)(map + 0x18)) {
+        void* mem = (void*)(unsigned)fn_006a0920(0, 0, 0x8c);
+        RBX::ViewNew::TorsoMesh* mesh = 0;
+        if (mem)
+            mesh = fn_004fa700(mem, 0, v, normalId);
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, mesh);
+        result = mesh;
     } else {
-        a = w + kFloatBias;
-        b = h + kFloatBias;
+        result = ((MapNode*)found)->value;
     }
-    float fa = (float)scale * a;
-    float fb = (float)scale * b;
-
-    float rect[4];
-    rect[0] = pos.x - fa;
-    rect[1] = pos.y - fb;
-    rect[2] = pos.x + fa;
-    rect[3] = pos.y + fb;
-
-    fn_0048b8a0(self, 0, rect, reinterpret_cast<const void*>(0x96fdd0), reinterpret_cast<const void*>(0x96fcf0));
-    fn_0048ae50(target, 0, rect);
+    (void)head;
+    mtx->unlock();
+    return result;
 }

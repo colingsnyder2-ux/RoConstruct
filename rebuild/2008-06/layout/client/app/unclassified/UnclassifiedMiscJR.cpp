@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ea860.cpp
+// AutoRecover_004e9fa0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea860.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9fa0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was available, so the object layout and types below are guesses.
-// INFERRED: the unwind funclets (EH states 0..2) are not reproduced; the body is written straight-line.
-
-struct fn_004ea860_Self {
-    void* px;          // +0  shared_ptr<data_t>::px
-    void* pn;          // +4  shared_ptr<data_t>::pn
-    char  member8[1];  // +8  sub-object constructed by fn_004ea260
+// INFERRED: object layout: [0]=vptr/flag, [8..0x18) = 16-byte payload. Callee takes only a pointer to the first stack args.
+struct Fn4e9fa0Obj {
+    const void* vptr;
+    int pad4;
+    int v[4];
 };
 
-struct fn_004ea860_Arg {
-    int a;   // +0
-    int b;   // +4
-};
+// INFERRED: unknown global/vtable at the stored address
+extern "C" char g_00826f5c[];
 
-extern "C" int  __fastcall fn_004ea260(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  fn_006a0920(int a1);
-extern "C" int  __fastcall fn_0041ad40(void* self, int unusedEdx);               // data_t::data_t()
-extern "C" int  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);      // shared_ptr::reset(data_t*)
-extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
+extern "C" int fn_0060a2f0(int* out);
 
-extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int unusedEdx, fn_004ea860_Arg* arg)
+extern "C" Fn4e9fa0Obj* __fastcall fn_004e9fa0(Fn4e9fa0Obj* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5)
 {
-    self->px = 0;
-    self->pn = 0;
-    fn_004ea260(&self->member8, 0, arg->a, arg->b, 0);
-
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = 0;
-    if (mem) {
-        fn_0041ad40(mem, 0);
-        data = mem;
+    int buf[4];
+    buf[0] = a1; buf[1] = a2; buf[2] = a3; buf[3] = a4;
+    self->vptr = 0;
+    if ((char)fn_0060a2f0(buf) != 0) {
+        self->vptr = 0;
+        return self;
     }
-    fn_0041b0f0(self, 0, data);
-    fn_00595840(self, 0);
+    int* p = self->v;
+    if (p) {
+        p[0] = buf[0];
+        p[1] = buf[1];
+        p[2] = buf[2];
+        p[3] = buf[3];
+    }
+    self->vptr = g_00826f5c;
     return self;
 }

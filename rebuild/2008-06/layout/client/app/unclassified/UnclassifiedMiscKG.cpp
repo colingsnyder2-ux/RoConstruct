@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0049acd0.cpp
+// AutoRecover_004eedb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049acd0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004eedb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,48 +16,63 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/shared_ptr.hpp>
+// INFERRED: guid-registry style cache: lookup by 6-dword key, create on miss. Types approximate.
+#include <stddef.h>
 
-// INFERRED: no class headers were provided, so these are minimal local
-// declarations. The template statics are declared but not defined, so they
-// link to the mangled symbols named in the disassembly comments.
+namespace boost { void call_once(void (*f)(), long& flag); }
 namespace RBX
 {
-    class Instance;
-    class PartInstance;
-    namespace Network { class Players; }
-
-    class ServiceProvider {
-    public:
-        template<class T> static T* find(const Instance* context);
-    };
-
-    template<class T> boost::shared_ptr<T> shared_from(T* p);
+struct GuidRegistryMutex {
+    void lock();
+    void unlock();
+};
 }
 
-// INFERRED: thiscall on Players with hidden result pointer and a
-// shared_ptr<PartInstance> by value (3 stack dwords).
-extern "C" void __fastcall fn_00498030(void* self, int unusedEdx,
-                                       void* result,
-                                       boost::shared_ptr<RBX::PartInstance> part);
+extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004fd270(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
+extern "C" void fn_004d97b0();
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int p);
+extern long g_00972740;
+extern char* g_00972728;
 
-#pragma warning(disable: 4700)
+struct Key {
+    float x, y, z;
+    int id;
+    float u, v;
+};
 
-extern "C" RBX::Instance* fn_0049acd0(RBX::PartInstance* part)
+struct Iter {
+    void* node;
+    void* cont;
+};
+
+extern "C" int fn_004eedb0(const float* a, int id, const float* b)
 {
-    RBX::Network::Players* players =
-        RBX::ServiceProvider::find<RBX::Network::Players>(
-            reinterpret_cast<const RBX::Instance*>(part));
-    if (players)
-    {
-        int edxDummy; // INFERRED: edx is not set by the original (thiscall)
-        struct Raw { void* a; void* b; } buf;
-        fn_00498030(players, edxDummy, &buf, RBX::shared_from<RBX::PartInstance>(part));
-        boost::shared_ptr<RBX::Instance>& r =
-            *reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&buf);
-        RBX::Instance* p = r.get();
-        r.~shared_ptr();
-        return p;
+    boost::call_once(fn_004d97b0, g_00972740);
+    char* reg = g_00972728;
+    RBX::GuidRegistryMutex* m = (RBX::GuidRegistryMutex*)(reg + 0x10);
+    m->lock();
+    Key key;
+    key.x = a[0];
+    key.y = a[1];
+    key.z = a[2];
+    key.id = id;
+    key.u = b[0];
+    key.v = b[1];
+    char* map = reg + 0x3c;
+    Iter it;
+    fn_004e8720(map, 0, (int)&it, (int)&key);
+    int result;
+    if (it.node == *(void**)(map + 0x18) /* end */) {
+        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        result = mem ? fn_004fd270(mem, 0, (int)a, id, (int)b) : 0;
+        int slot = fn_004ea000(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, result);
+    } else {
+        result = *(int*)((char*)it.node + 0x24);
     }
-    return 0;
+    m->unlock();
+    return result;
 }
