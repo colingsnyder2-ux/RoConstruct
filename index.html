@@ -128,57 +128,59 @@
 .card:hover { border-color: var(--link); background: #233147; }
 .game-thumb {
   position: relative; aspect-ratio: 16 / 10; margin-bottom: 10px;
-  border: 1px solid #496e9c; border-radius: 2px; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding-top: 22px;
+  border: 1px solid #4c73a3; border-left: 4px solid #4b86d4;
+  border-radius: 3px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), inset 0 -16px 22px rgba(6, 13, 24, .50);
   background:
-    linear-gradient(180deg, rgba(75, 134, 212, .06) 0%, rgba(75, 134, 212, .22) 72%, #0c1726 72.5%, #13243b 100%),
-    linear-gradient(180deg, #101d30 0%, #172c4a 100%);
-}
-.game-thumb::before {
-  content: attr(data-build);
-  position: absolute; top: 0; left: 0; right: 0; height: 22px;
-  padding: 0 8px;
-  display: flex; align-items: center;
-  font: 700 10px/22px var(--mono); color: #dcebf9;
-  background: linear-gradient(180deg, #4b78b0 0%, #315685 100%);
-  border-bottom: 1px solid #244063;
-  text-shadow: 0 1px 1px rgba(0, 15, 35, .6);
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .02) 48%, transparent 52%),
+    radial-gradient(90% 70% at 85% 90%, rgba(86, 160, 245, .30), transparent 72%),
+    linear-gradient(180deg, #1b3b68 0%, #1d4070 55%, #102038 100%);
 }
 .game-thumb.native-tile {
-  border-color: #7b5ec2;
+  border-color: #7c5fc4; border-left-color: #e5a83b;
   background:
-    linear-gradient(180deg, rgba(168, 85, 247, .06) 0%, rgba(168, 85, 247, .24) 72%, #141226 72.5%, #1e1938 100%),
-    linear-gradient(180deg, #17152e 0%, #241e47 100%);
-}
-.game-thumb.native-tile::before {
-  background: linear-gradient(180deg, #7d59bf 0%, #553691 100%);
-  border-bottom-color: #3f2670;
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .02) 48%, transparent 52%),
+    radial-gradient(90% 70% at 85% 90%, rgba(168, 118, 245, .34), transparent 72%),
+    linear-gradient(180deg, #272352 0%, #322a66 55%, #15162d 100%);
 }
 .game-thumb.queued {
-  border-color: #3a4a60;
-  background: linear-gradient(180deg, #161d29 0%, #10151f 100%);
+  border-color: #3a4a60; border-left-color: #55667d;
+  background:
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 255, 255, .07) 0%, transparent 50%),
+    linear-gradient(180deg, #202a3a 0%, #141b27 100%);
 }
-.game-thumb.queued::before {
-  background: linear-gradient(180deg, #425066 0%, #2e394a 100%);
-  border-bottom-color: #232b38;
+.game-thumb::after {
+  content: attr(data-year);
+  position: absolute; right: 8px; bottom: -4px;
+  font: 900 46px/1 "Arial Black", Verdana, sans-serif;
+  color: rgba(255, 255, 255, .07);
+  pointer-events: none; user-select: none;
 }
 .game-thumb .yr {
-  font: 700 28px/1 var(--head);
+  position: relative; z-index: 1;
+  font: 900 26px/1 "Arial Black", "Segoe UI", Verdana, sans-serif;
   color: #ffffff;
-  letter-spacing: .04em;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
+  letter-spacing: .02em;
+  text-shadow: 0 2px 0 #0b1c36, 0 3px 8px rgba(0, 0, 0, .55);
 }
-.game-thumb .build-id { display: none; }
+.game-thumb .build-id {
+  position: relative; z-index: 1;
+  margin-top: 4px; font: 700 10px/1 var(--mono); color: rgba(210, 232, 255, .85);
+  letter-spacing: .10em; text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+}
+.game-thumb.native-tile .build-id { color: #f3ce7e; }
 .game-thumb .badge {
-  position: absolute; top: 3px; right: 5px; z-index: 1;
-  font: 700 9px/14px var(--sans); text-transform: uppercase; letter-spacing: .05em;
-  padding: 0 5px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .35);
-  color: #ffffff;
+  position: absolute; top: 6px; right: 6px; z-index: 1;
+  font: 700 9px var(--sans); text-transform: uppercase; letter-spacing: .05em;
+  padding: 2px 6px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); color: #ffffff;
 }
-.game-thumb .badge.native { background: #c2851a; }
-.game-thumb .badge.active { background: #2c7a1f; }
-.game-thumb .badge.queued { background: #2d3847; color: #c7d4e6; }
+.game-thumb .badge.native { background: linear-gradient(180deg, #875ee0, #5d38ab); }
+.game-thumb .badge.active { background: linear-gradient(180deg, #49ad2a, #2c7816); }
+.game-thumb .badge.queued { background: linear-gradient(180deg, #4b5c73, #334052); color: #d1dceb; }
 .card h3 {
   margin: 0 0 3px; padding: 0; background: none; border: 0;
   font: 700 13px/1.25 var(--head);
@@ -816,7 +818,7 @@ function overview() {
            <div class="count">${fmt(c.matched)} / ${fmt(c.functions)} matched</div>`
         : `<div class="count">not started</div>`);
       return `<div class="card">
-        <div class="game-thumb${intBar ? " native-tile" : c.started ? "" : " queued"}" data-build="${esc(c.name)}">${badge}<span class="yr">${esc(title(c))}</span><span class="build-id">${esc(c.name)}</span></div>
+        <div class="game-thumb${intBar ? " native-tile" : c.started ? "" : " queued"}" data-year="${esc(title(c))}">${badge}<span class="yr">${esc(title(c))}</span><span class="build-id">${esc(c.name)}</span></div>
         <h3><a href="#${esc(c.name)}">Roblox ${esc(title(c))}</a><span class="chev">›</span></h3>
         <div class="meta">${esc(builtOn(c))}${esc(c.compiler)}</div>
         ${progressBlock}
