@@ -7,303 +7,345 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roblox2010.css?v=20261201-3">
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #0a0e15; --panel: #0f1520; --panel2: #121a27; --line: #1b2a45; --line2: #2a4372;
-  --text: #e8eef6; --dim: #8a97a8; --accent: #2f6bff; --accent2: #38c8ff; --glow: rgba(47, 107, 255, .35); --cyan: #33d6ea;
-  --green: #3fb950; --blue: #3b8eea; --grey: #3a3d45;
-  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --head: "Chakra Petch", "Segoe UI", sans-serif;
+/* Stat boxes (2010 Roblox Stats style, Dark) */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.stat {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  border: 1px solid var(--line2); background: linear-gradient(180deg, var(--panel2) 0%, var(--panel) 100%);
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; color: var(--text); font: 15px/1.6 Inter, system-ui, "Segoe UI", sans-serif;
-  background: var(--bg) radial-gradient(1200px 600px at 50% -10%, rgba(47, 107, 255, .22), transparent 60%) no-repeat;
-  min-height: 100vh;
+.stat .ico {
+  width: 40px; height: 40px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(180deg, #4b78b0 0%, #325787 100%);
+  border: 1px solid #244063; color: #ffffff; border-radius: 3px;
 }
-a { color: var(--accent2); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
-code { color: var(--accent2); font-family: var(--mono); font-size: .92em; }
-
-/* top bar */
-.top { box-shadow: 0 0 27px rgba(47, 107, 255, 0.10), inset 0 0 10px rgba(56, 200, 255, 0.02); display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; margin: 8px auto 0; padding: 10px 18px; border: 1px solid var(--line);
-  border-radius: 12px; background: rgba(15, 21, 32, .85); backdrop-filter: blur(6px); position: sticky; top: 8px; z-index: 5; }
-.top .brand img { height: 26px; display: block; }
-.top nav { display: flex; gap: 5px; flex: 1 1 auto; justify-content: flex-end; min-width: 0; white-space: nowrap; }
-.top nav a { color: var(--dim); padding: 6px 8px; font-size: 13px; border-bottom: 2px solid transparent; }
-.top nav a:hover { color: var(--text); text-decoration: none; }
-.top nav a.on { color: var(--text); border-bottom-color: var(--accent2); text-shadow: 0 0 9px rgba(56, 200, 255, 0.20); box-shadow: 0 6px 12px -8px var(--accent2); }
-.top .actions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 8px;
-  padding: 8px 12px; color: var(--text); font-weight: 600; font-size: 13px; background: var(--panel); }
-.btn { box-shadow: 0 0 12px rgba(47, 107, 255, 0.09); }
-.btn:hover { border-color: var(--accent2); box-shadow: 0 0 20px rgba(56, 200, 255, 0.17); text-decoration: none; }
-.btn svg { width: 18px; height: 18px; flex: none; }
-.btn.discord svg { color: #8c9eff; }
-.top .btn + .btn { margin-left: 0; }
-.top .btn { padding: 8px 12px; font-size: 13px; gap: 8px; }
-.top .btn svg { width: 16px; height: 16px; }
-
-/* hero */
-.hero { text-align: center; padding: 40px 0 8px; }
-.hero img { width: min(100%, 600px); height: auto; filter: drop-shadow(0 0 24px rgba(40, 110, 255, 0.17)); }
-.tag { font: 700 clamp(13px, 2.4vw, 17px) var(--head); letter-spacing: .32em; text-transform: uppercase; margin: 10px 0 8px; }
-.lede { color: #b7c2d0; max-width: 460px; margin: 0 auto 28px; }
-
-/* stat cards */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.stat { box-shadow: 0 0 28px rgba(47, 107, 255, 0.10), inset 0 0 16px rgba(56, 200, 255, 0.03); display: flex; align-items: center; gap: 18px; padding: 20px 22px; border: 1px solid var(--line2); border-radius: 12px;
-  background: linear-gradient(180deg, rgba(51, 214, 234, .06), rgba(15, 21, 32, .9)); }
-.stat .ico { box-shadow: 0 0 14px rgba(56, 200, 255, 0.10); width: 56px; height: 56px; border-radius: 10px; display: grid; place-items: center; flex: none;
-  background: rgba(51, 214, 234, .1); border: 1px solid rgba(51, 214, 234, .25); color: var(--cyan); }
-.stat.red .ico { background: rgba(47, 107, 255, .16); border-color: rgba(47, 107, 255, .45); color: #7aa5ff; }
-.stat .ico svg { width: 26px; height: 26px; }
-.stat b { text-shadow: 0 0 12px rgba(56, 200, 255, 0.10); display: block; font: 700 clamp(26px, 4vw, 32px)/1.1 var(--mono); font-variant-numeric: tabular-nums; }
-.stat span { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
-.stat.red span { color: var(--dim); }
-.coverage-panel { margin-top: 18px; }
-.coverage-panel .stats { margin-bottom: 22px; }
-.integration-panel .stat { border-color: #a855f744; background: linear-gradient(180deg, #a855f70f, rgba(15,21,32,.9)); box-shadow: 0 0 28px #a855f71a, inset 0 0 16px #a855f708; }
-.integration-panel .stat .ico { color: #c084fc; border-color: #a855f744; background: #a855f714; box-shadow: 0 0 14px #a855f71a; }
-.integration-panel .stat b { text-shadow: 0 0 12px #a855f729; }
-.integration-panel .stat span { color: #c084fc; }
-.coverage-panel .legend { font-size: 12px; gap: 14px; }
-.coverage-panel .label { margin-top: 18px; }
-.overall { display: flex; align-items: center; gap: 16px; margin: 18px 0 24px; font: 500 15px var(--mono); }
+.stat.red .ico {
+  background: linear-gradient(180deg, #b84a4a 0%, #872b2b 100%);
+  border-color: #631c1c; color: #ffffff;
+}
+.stat .ico svg { width: 20px; height: 20px; }
+.stat b { display: block; font: 700 21px/1.15 var(--sans); color: #ffffff; font-variant-numeric: tabular-nums; }
+.stat span { font: 700 10px var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--link); }
+.stat.red span { color: var(--maroon); }
+.coverage-panel { margin-top: 12px; }
+.coverage-panel .stats { margin-bottom: 14px; }
+.integration-panel .stat { border-color: #6b529e; background: linear-gradient(180deg, #251f38 0%, var(--panel) 100%); }
+.integration-panel .stat .ico { background: linear-gradient(180deg, #8360c4 0%, #5a3c94 100%); border-color: #442b73; color: #ffffff; }
+.integration-panel .stat b { color: #f0e6ff; }
+.integration-panel .stat span { color: #c4a3ff; }
+.coverage-panel .legend { font-size: 11px; gap: 12px; }
+.coverage-panel .label { margin-top: 12px; }
+.overall { display: flex; align-items: center; gap: 12px; margin: 12px 0 14px; font: 700 13px var(--sans); color: #ffffff; }
 .overall .bar { flex: 1; }
 
-.bar { height: 12px; background: #172131; border-radius: 99px; overflow: hidden; display: flex; }
+/* Progress bars */
+.bar { height: 13px; background: #0f1520; border: 1px solid var(--line2); border-radius: 2px; overflow: hidden; display: flex; }
 .bar i { display: block; height: 100%; min-width: 0; }
-.bar .m { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; box-shadow: 0 0 8px rgba(56, 200, 255, 0.20); }
-.bar.g .m { background: var(--green); }
-.bar.b .m { background: #f0883e; }
-.bar .p { background: color-mix(in srgb, var(--green) 35%, var(--panel)); }
+.bar .m { background: linear-gradient(180deg, #5da0e6 0%, #2f6fc0 100%); }
+.bar.g .m { background: linear-gradient(180deg, #5cc242 0%, #2e8b22 100%); }
+.bar.b .m { background: linear-gradient(180deg, #f3a642 0%, #d97706 100%); }
+.bar .p { background: #3b7539; }
 .bar.code .s { background: var(--blue); }
-.bar.code .m { background: var(--green); box-shadow: none; }
-.bar.code .s, .bar.code .m, .bar.code .p { border-radius: 0; }
-.bar.code .p { background: repeating-linear-gradient(135deg, #216841 0 5px, #193d2a 5px 10px); background-size: 14px 14px; animation: progress-stripes .8s linear infinite; }
+.bar.code .m { background: var(--green); }
+.bar.code .p { background: repeating-linear-gradient(135deg, #2b7a38 0 5px, #1e4f28 5px 10px); background-size: 14px 14px; animation: progress-stripes .8s linear infinite; }
 @keyframes progress-stripes { to { background-position: 14px 0; } }
 @media (prefers-reduced-motion: reduce) { .bar.code .p { animation: none; } }
-.bar.native i { border-radius: 0; }
 .bar.native .a { background: var(--nc-authentic); } .bar.native .o { background: var(--nc-organized); } .bar.native .n { background: var(--nc-integrated); } .bar.native .e { background: var(--nc-exact); }
 .bar.native .i { background: var(--nc-inactive); } .bar.native .d { background: var(--nc-draft); }
 .bar.native .y { background: linear-gradient(90deg, var(--nc-inactive), var(--nc-draft)); } .bar.native .u { background: var(--nc-none); }
-.integration-summary { margin-top: 12px; }
-.integration-summary .label { color: #c084fc; font-size: 12px; margin: 0 0 6px; }
-.integration-summary .bar { height: 8px; }
-.view-switch { display: flex; width: fit-content; gap: 4px; padding: 5px; border: 1px solid var(--line2); border-radius: 12px; background: var(--panel2); margin: 20px 0; }
-.view-switch button { cursor: pointer; color: var(--dim); border: 0; border-radius: 8px; padding: 10px 20px; background: transparent; font: 600 13px Inter, sans-serif; }
-.view-switch button[aria-pressed="true"] { background: #7c3aed; color: white; box-shadow: 0 3px 16px #7c3aed44; }
-.chart-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.integration-summary { margin-top: 8px; }
+.integration-summary .label { color: #c4a3ff; font-size: 11px; margin: 0 0 4px; }
+.integration-summary .bar { height: 9px; }
+
+/* Classic tab switches */
+.view-switch, .section-mode {
+  display: inline-flex; width: fit-content; gap: 3px; padding: 3px;
+  border: 1px solid var(--line2); background: #101722; margin: 12px 0;
+}
+.section-mode { margin: 8px 0 12px; }
+.view-switch button, .section-mode button {
+  cursor: pointer; color: var(--dim); border: 1px solid transparent; padding: 5px 12px;
+  background: transparent; font: 700 11px var(--sans);
+}
+.view-switch button:hover, .section-mode button:hover { background: var(--panel2); color: #ffffff; }
+.view-switch button[aria-pressed="true"],
+.section-mode button[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--hdr-top) 0%, var(--hdr-bot) 100%);
+  border-color: var(--line2); color: #ffffff;
+}
+.section-mode button[data-mode="integration"][aria-pressed="true"] {
+  background: linear-gradient(180deg, #7d59bf 0%, #593994 100%);
+  border-color: #9370d8; color: #ffffff;
+}
+.section-mode button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 1px; }
+.chart-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
 .chart-toolbar .view-switch { margin: 0; }
-.chart-toolbar strong { color: #d8b4fe; font: 600 20px var(--mono); }
-.section-mode { display: flex; width: fit-content; gap: 3px; padding: 4px; margin: -8px 0 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
-.section-mode button { border: 0; border-radius: 6px; padding: 7px 16px; color: var(--dim); background: transparent; font: 500 13px Inter, sans-serif; cursor: pointer; }
-.section-mode button:hover { color: var(--text); background: var(--panel2); }
-.section-mode button[aria-pressed="true"] { color: white; background: #2463d4; }
-.section-mode button[data-mode="integration"][aria-pressed="true"] { background: #7540b7; }
-.section-mode button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
-.function-card .function-status { display:inline-block; color:#d8b4fe; background:#a855f71c; border:1px solid #a855f744; padding:3px 10px; border-radius:99px; margin:8px 0; }
-.function-card .function-meta { color:var(--dim); font:12px var(--mono); margin:5px 0 12px; }
-.function-card details { margin-top:12px; }
-.source-links { display: inline-flex; gap: 12px; flex-wrap: wrap; }
-.function-card details code { overflow-wrap:anywhere; white-space:normal; }
+.chart-toolbar strong { color: #c4a3ff; font: 700 16px var(--sans); }
 
-/* panels and sections */
-.panel { box-shadow: 0 0 28px rgba(47, 107, 255, 0.09), inset 0 0 14px rgba(56, 200, 255, 0.02); border: 1px solid var(--line2); border-radius: 14px; background: rgba(15, 21, 32, .7); padding: 14px; }
-.commit { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--panel2); border-radius: 10px; padding: 12px 16px; }
-.commit .ico { color: var(--accent); width: 32px; height: 32px; flex: none; }
-.commit .who b { display: block; font-weight: 600; }
-.commit .who small { color: var(--dim); }
-.commit .msg { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--line2);
-  border-radius: 8px; padding: 8px 12px; font: 13px var(--mono); color: #c3cdd9; overflow: hidden; }
+.function-card .function-status {
+  display: inline-block; color: #d8b4fe; background: rgba(139, 92, 246, .16); border: 1px solid #6b529e;
+  padding: 2px 8px; margin: 6px 0; font-weight: 700; font-size: 11px;
+}
+.function-card .function-meta { color: var(--dim); font: 11px var(--mono); margin: 4px 0 8px; }
+.function-card details { margin-top: 8px; }
+.source-links { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+.function-card details code { overflow-wrap: anywhere; white-space: normal; }
+
+/* Panels & commit history bar */
+.panel { border: 1px solid var(--line2); background: var(--panel); padding: 16px 18px; }
+.head + .panel, .head + .cards, .head + .table, .head + .remaining-card { margin-top: 0; }
+.head + .cards { border: 1px solid var(--line2); border-top: 0; padding: 16px; background: var(--panel); }
+.commit {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--panel2); border: 1px solid var(--line); padding: 8px 12px;
+}
+.commit .ico { color: var(--link); width: 22px; height: 22px; flex: none; }
+.commit .who b { display: block; font-weight: 700; color: #ffffff; }
+.commit .who small { color: var(--dim); font-size: 11px; }
+.commit .msg {
+  flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); background: #101722;
+  padding: 5px 8px; font: 11px var(--mono); color: var(--text); overflow: hidden;
+}
 .commit .msg span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hash { background: rgba(47, 107, 255, .2); color: #8fb3ff; border-radius: 6px; padding: 2px 10px; flex: none; }
-.step { background: none; border: 1px solid var(--line2); color: var(--text); border-radius: 8px; width: 34px; height: 34px;
-  cursor: pointer; font-size: 16px; }
-.step { box-shadow: 0 0 9px rgba(47, 107, 255, 0.10); }
-.step:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.hash { background: #223857; color: #99ceff; border: 1px solid var(--line2); padding: 1px 6px; flex: none; font-weight: 700; }
+.step {
+  background: linear-gradient(180deg, #334866 0%, #24344c 100%);
+  border: 1px solid #4c6c96; color: #ffffff; border-radius: 2px;
+  width: 28px; height: 28px; cursor: pointer; font-size: 13px; font-weight: 700;
+}
+.step:hover:not(:disabled) { background: linear-gradient(180deg, #3e587c 0%, #2c405e 100%); }
+.step:disabled { opacity: .4; cursor: default; }
 
-.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 48px 0 18px; }
-.head h2 { margin: 0; padding-left: 20px; border-left: 4px solid var(--accent2); text-shadow: 0 0 14px rgba(56, 200, 255, 0.10); font: 700 clamp(26px, 5vw, 34px)/1 var(--head);
-  text-transform: uppercase; letter-spacing: .02em; }
-.head h2 small { display: block; font: 500 12px var(--mono); letter-spacing: .2em; color: var(--dim); margin-bottom: 6px; }
-.head p { margin: 0; max-width: 560px; color: #b7c2d0; font-size: 14px; }
-.warn { margin-top: 8px !important; color: #9fd8ff !important; }
-
-/* client cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.card { box-shadow: 0 0 24px rgba(47, 107, 255, 0.09), inset 0 0 12px rgba(56, 200, 255, 0.01); position: relative; border: 1px solid var(--line2); border-radius: 12px; padding: 18px 20px 20px;
-  background: linear-gradient(180deg, var(--panel2), var(--panel)); transition: border-color .15s, box-shadow .15s; }
-.card:hover { border-color: rgba(56, 200, 255, .7); box-shadow: 0 0 40px rgba(56, 160, 255, 0.17), inset 0 0 18px rgba(56, 200, 255, 0.05); }
-.card h3 { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line2); font: 700 28px/1.1 var(--head);
-  display: flex; justify-content: space-between; align-items: center; }
-.card h3 a { color: var(--text); }
-.card h3 a::after { content: ""; position: absolute; inset: 0; }  /* whole card opens the client page */
-.card h3 .chev { color: var(--dim); font-size: 22px; }
-.card .meta { color: var(--dim); font: 12px/1.6 var(--mono); min-height: 3.2em; }
-.card .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; font: 12px var(--mono); color: var(--dim); }
+/* Client cards (classic 2008-2010 Roblox Games grid tiles) */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 16px; }
+.card {
+  position: relative; border: 1px solid var(--line2); padding: 10px;
+  background: var(--panel2); transition: border-color .12s, background-color .12s;
+  display: flex; flex-direction: column;
+}
+.card:hover { border-color: var(--link); background: #233147; }
+.game-thumb {
+  position: relative; aspect-ratio: 16 / 10; margin-bottom: 8px;
+  border: 1px solid var(--line); overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background-color: #162842;
+  background-image:
+    radial-gradient(circle at 8px 8px, rgba(130, 185, 255, .18) 2px, transparent 2.5px),
+    linear-gradient(180deg, #274a78 0%, #15263f 100%);
+  background-size: 16px 16px, 100% 100%;
+}
+.game-thumb.queued {
+  background-image:
+    radial-gradient(circle at 8px 8px, rgba(160, 175, 195, .12) 2px, transparent 2.5px),
+    linear-gradient(180deg, #242e3d 0%, #161d28 100%);
+}
+.game-thumb .yr {
+  font: 700 28px/1 var(--head); color: #ffffff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .55), 0 0 10px rgba(75, 134, 212, .45);
+  letter-spacing: .04em;
+}
+.game-thumb .build-id {
+  margin-top: 4px; font: 700 10px var(--mono); color: #b9d7f7;
+  background: rgba(12, 18, 28, .65); padding: 1px 6px; border: 1px solid rgba(107, 181, 255, .3);
+}
+.game-thumb .badge {
+  position: absolute; top: 5px; right: 5px;
+  font: 700 9px var(--sans); text-transform: uppercase; letter-spacing: .05em;
+  padding: 2px 5px; border: 1px solid rgba(0, 0, 0, .45); color: #ffffff;
+}
+.game-thumb .badge.native { background: #6b46c1; }
+.game-thumb .badge.active { background: #2e8b22; }
+.game-thumb .badge.queued { background: #3f4e63; color: #c7d4e6; }
+.card h3 {
+  margin: 0 0 3px; padding: 0; background: none; border: 0;
+  font: 700 13px/1.25 var(--head);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card h3 a { color: var(--link); }
+.card h3 a:hover { text-decoration: underline; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card h3 .chev { color: #8cbef2; font-size: 14px; }
+.card .meta { color: var(--dim); font: 10px/1.45 var(--sans); margin-bottom: 6px; }
+.card .row { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font: 700 10px var(--sans); color: var(--text); }
 .card .row .bar { flex: 1; height: 8px; }
-.card .count { font: 13px var(--mono); color: #c3cdd9; margin-top: 4px; }
-.join { position: relative; z-index: 1; display: flex; justify-content: center; gap: 8px; margin-top: 16px; padding: 9px 14px;
-  border: 1px solid var(--accent); border-radius: 8px; color: #fff; font-weight: 600;
-  background: linear-gradient(90deg, rgba(47, 107, 255, .18), rgba(56, 200, 255, .08)); }
-.join:hover { background: linear-gradient(90deg, rgba(47, 107, 255, .4), rgba(56, 200, 255, .2)); text-decoration: none; }
-.join { box-shadow: 0 0 16px rgba(56, 200, 255, 0.14), inset 0 0 9px rgba(56, 200, 255, 0.06); border-color: var(--accent2) !important;
-  text-shadow: 0 0 8px rgba(56, 200, 255, 0.22); }
-.join:hover { box-shadow: 0 0 26px rgba(56, 200, 255, 0.22), inset 0 0 12px rgba(56, 200, 255, 0.09); }
-.join.solid { display: inline-flex; background: linear-gradient(90deg, var(--accent), var(--accent2)); border: 0; padding: 10px 20px; box-shadow: 0 0 27px rgba(56, 200, 255, 0.20); }
-a.join { font: inherit; cursor: pointer; }
+.card .count { font: 10px var(--mono); color: var(--dim); margin-top: 3px; }
+.card .integration-summary { margin-top: auto; padding-top: 4px; }
+.card .integration-summary .label { font-size: 10px; margin: 0 0 3px; }
+.card .integration-summary .bar { height: 8px; }
 
-/* tables */
-.table { box-shadow: 0 0 27px rgba(47, 107, 255, 0.09); overflow-x: auto; border: 1px solid var(--line2); border-radius: 12px; background: rgba(15, 21, 32, .7); }
-table { width: 100%; border-collapse: collapse; font: 13px var(--mono); }
-td, th { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* Tables (classic alternating dark slate rows + steel-blue headers) */
+.table { overflow-x: auto; border: 1px solid var(--line2); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font: 11px var(--mono); }
+td, th { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
-th { color: var(--dim); font: 500 13px Inter, sans-serif; }
+th {
+  background: linear-gradient(180deg, var(--hdr-top) 0%, var(--hdr-bot) 100%);
+  color: #ffffff; font: 700 11px var(--sans); border-bottom: 1px solid var(--line-dark);
+}
+tbody tr:nth-child(even) td { background: var(--panel2); }
 #libs tr.lib { cursor: pointer; }
-#libs tr.lib:hover td { background: rgba(56, 200, 255, 0.04); }
-#libs tr.part td { color: var(--dim); font-size: 12px; padding-top: 7px; padding-bottom: 7px; }
-#libs tr.part td:first-child { padding-left: 40px; }
-.mapbtn { margin-left: 8px; padding: 2px 9px; font: 500 11px Inter, sans-serif; color: var(--cyan); background: transparent;
-  border: 1px solid var(--line2); border-radius: 6px; cursor: pointer; }
-.mapbtn:hover { border-color: var(--cyan); }
-.mapgroup { margin: 0 0 10px; font: 13px Inter, sans-serif; color: var(--dim); }
+#libs tr.lib:hover td { background: var(--panel3); }
+#libs tr.part td { color: var(--dim); font-size: 11px; padding-top: 5px; padding-bottom: 5px; }
+#libs tr.part td:first-child { padding-left: 30px; }
+.mapbtn {
+  margin-left: 6px; padding: 2px 7px; font: 700 10px var(--sans); color: #e3ecf7;
+  background: linear-gradient(180deg, #334866 0%, #24344c 100%);
+  border: 1px solid #4c6c96; border-radius: 2px; cursor: pointer;
+}
+.mapbtn:hover { background: linear-gradient(180deg, #3e587c 0%, #2c405e 100%); }
+.mapgroup { margin: 0 0 8px; font: 12px var(--sans); color: var(--dim); }
 .mapgroup b { color: var(--text); }
-.caret { display: inline-block; width: 18px; color: var(--dim); }
-td.user { font: 600 15px Inter, sans-serif; color: var(--cyan); }
-.medal { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 700;
-  font-size: 12px; color: #2b1d00; background: #3a4558; color: var(--text); }
-.medal.m1 { background: radial-gradient(circle at 35% 30%, #ffe27a, #e0a800); color: #3b2a00; }
-.medal.m2 { background: radial-gradient(circle at 35% 30%, #f2f4f7, #9aa5b4); color: #1d2430; }
-.medal.m3 { background: radial-gradient(circle at 35% 30%, #f3b37c, #b5652a); color: #2e1606; }
+.caret { display: inline-block; width: 16px; color: var(--link); }
+td.user { font: 700 12px var(--sans); color: var(--link); }
+.medal {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font-weight: 700; font-size: 11px; background: var(--panel3); color: var(--text); border: 1px solid var(--line2);
+}
+.medal.m1 { background: linear-gradient(180deg, #ffe885, #d49b00); color: #2b1d00; border-color: #9e7300; }
+.medal.m2 { background: linear-gradient(180deg, #e8edf2, #9aa6b5); color: #1a212b; border-color: #6f7b8a; }
+.medal.m3 { background: linear-gradient(180deg, #f0ae76, #b56125); color: #2b1405; border-color: #824315; }
 
-/* class tree */
-.tree-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-.tree-legend button { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); color: var(--text); border: 1px solid var(--line2); border-radius: 999px; padding: 4px 10px; font: 12px var(--mono); cursor: pointer; }
-.tree-legend button[aria-pressed="true"] { border-color: var(--text); }
-.tree-legend button b { font-weight: 600; }
-.tree-legend .hint { flex-basis: 100%; color: var(--dim); font-size: 12px; }
+/* Class tree */
+.tree-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.tree-legend button {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line2); border-radius: 2px;
+  padding: 3px 8px; font: 11px var(--sans); cursor: pointer;
+}
+.tree-legend button[aria-pressed="true"] { border-color: var(--link); background: var(--panel3); font-weight: 700; }
+.tree-legend button b { font-weight: 700; }
+.tree-legend .hint { flex-basis: 100%; color: var(--dim); font-size: 11px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--c); flex: none; }
-.tree { display: grid; gap: 8px; }
-.tree-ns { background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; }
-.tree-ns > summary, .tree-cls > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 140px minmax(0, auto); gap: 12px; align-items: center; padding: 10px 14px; }
+.tree { display: grid; gap: 6px; }
+.tree-ns { background: var(--panel); border: 1px solid var(--line2); overflow: hidden; }
+.tree-ns > summary, .tree-cls > summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) 130px minmax(0, auto);
+  gap: 10px; align-items: center; padding: 7px 10px;
+}
 .tree-ns > summary::-webkit-details-marker, .tree-cls > summary::-webkit-details-marker { display: none; }
-.tree-ns > summary { font-weight: 600; }
-.tree-cls { border-top: 1px solid var(--line2); }
-.tree-cls > summary { padding: 8px 14px 8px 30px; font: 13px var(--mono); }
-.tree-ns > summary:hover, .tree-cls > summary:hover { background: rgba(255,255,255,.03); }
+.tree-ns > summary { font-weight: 700; background: var(--panel2); color: #ffffff; }
+.tree-cls { border-top: 1px solid var(--line); }
+.tree-cls > summary { padding: 6px 10px 6px 24px; font: 11px var(--mono); background: var(--panel); }
+.tree-ns > summary:hover, .tree-cls > summary:hover { background: var(--panel3); }
 .tree .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tree .name::before { content: "▸"; color: var(--dim); display: inline-block; width: 16px; }
+.tree .name::before { content: "▸"; color: var(--link); display: inline-block; width: 14px; }
 .tree details[open] > summary .name::before { content: "▾"; }
 .tree .name small { color: var(--dim); font-weight: 400; margin-left: 6px; }
-.sbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--grey); }
+.sbar { display: flex; height: 8px; border: 1px solid var(--line); overflow: hidden; background: #0f1520; }
 .sbar i { background: var(--c); }
-.chips { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: flex-end; font: 12px var(--mono); color: var(--dim); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: flex-end; font: 11px var(--mono); color: var(--dim); }
 .chips span { display: inline-flex; align-items: center; gap: 4px; }
-.chip-err { color: #f85149; } .chip-live { color: #3fb950; }
-.tree-body { padding: 4px 14px 14px 46px; }
-.tree-group { margin-top: 10px; }
-.tree-group h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
-.tree-fn { display: grid; grid-template-columns: 76px minmax(0, 1fr) 64px minmax(0, 220px); gap: 12px; font: 12px/1.9 var(--mono); border-bottom: 1px solid rgba(255,255,255,.04); }
+.chip-err { color: #ff7a7a; } .chip-live { color: #5cd65c; }
+.tree-body { padding: 4px 10px 10px 36px; background: var(--panel); }
+.tree-group { margin-top: 8px; }
+.tree-group h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font: 700 10px var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+.tree-fn { display: grid; grid-template-columns: 74px minmax(0, 1fr) 60px minmax(0, 220px); gap: 10px; font: 11px/1.8 var(--mono); border-bottom: 1px solid rgba(255,255,255,.05); }
 .tree-fn > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree-fn .addr, .tree-fn .size, .tree-fn .src { color: var(--dim); } .tree-fn .size { text-align: right; }
 .tree-fn .anon { color: var(--dim); font-style: italic; }
-.tree-more { display: block; width: calc(100% - 28px); margin: 8px 14px 12px 30px; padding: 6px; background: none; border: 1px dashed var(--line2); border-radius: 8px; color: var(--dim); font: 12px var(--mono); cursor: pointer; }
-.tree-more:hover { color: var(--text); }
-.tree-note { color: var(--dim); font-size: 12px; margin: 8px 0 0; }
-.tree-err { border: 1px solid rgba(248,81,73,.35); background: rgba(248,81,73,.06); border-radius: 8px; padding: 8px 12px; margin-top: 8px; font: 12px var(--mono); }
-.tree-err summary { cursor: pointer; color: #f85149; }
+.tree-more { display: block; width: calc(100% - 24px); margin: 6px 10px 10px 24px; padding: 5px; background: var(--panel2); border: 1px dashed var(--line2); color: var(--link); font: 700 11px var(--sans); cursor: pointer; }
+.tree-more:hover { background: var(--panel3); }
+.tree-note { color: var(--dim); font-size: 11px; margin: 6px 0 0; }
+.tree-err { border: 1px solid rgba(229,91,91,.45); background: rgba(229,91,91,.1); padding: 6px 10px; margin-top: 6px; font: 11px var(--mono); }
+.tree-err summary { cursor: pointer; color: #ff8080; font-weight: 700; }
 .tree-err .tree-err { background: none; }
-.tree-err ul { margin: 6px 0 0; padding-left: 18px; color: var(--dim); }
-.tree-agent { margin-top: 8px; font: 12px var(--mono); color: var(--dim); }
-@media (max-width: 640px) {
-  .tree-ns > summary, .tree-cls > summary { grid-template-columns: minmax(0, 1fr) 80px; }
-  .tree .chips { grid-column: 1 / -1; justify-content: flex-start; }
-  .tree-body { padding-left: 14px; }
-  .tree-fn { grid-template-columns: 70px minmax(0, 1fr) 56px; } .tree-fn .src { display: none; }
+.tree-err ul { margin: 5px 0 0; padding-left: 16px; color: var(--dim); }
+.tree-agent { margin-top: 6px; font: 11px var(--mono); color: var(--dim); }
+
+/* Client page bits */
+.client-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px; margin-bottom: 12px;
+  border: 1px solid var(--line2); background: linear-gradient(180deg, #1c2a3e 0%, var(--panel) 100%);
 }
-/* client page bits */
-.back { font: 14px var(--mono); display: inline-block; margin-top: 28px; }
-.sub { font: 14px var(--mono); color: var(--dim); text-align: center; margin: 6px 0 16px; }
-.page-title { font: 700 clamp(40px, 9vw, 64px)/1 var(--head); text-align: center; margin: 16px 0 0; }
-.center { text-align: center; margin-bottom: 24px; }
-.label { font-weight: 600; margin: 20px 0 6px; }
+.client-top .back { font: 700 11px var(--sans); margin: 0; }
+.client-top .title-wrap { flex: 1; text-align: center; min-width: 200px; }
+.page-title { font: 700 22px/1.15 var(--head); color: #ffffff; margin: 0; }
+.sub { font: 11px var(--sans); color: var(--dim); margin: 3px 0 0; }
+.bars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
+.note-fold { margin-top: 8px; font-size: 11px; color: var(--dim); }
+.note-fold summary { cursor: pointer; color: var(--link); font-weight: 700; }
+.working-client {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 10px 0 6px; padding: 7px 10px; border: 1px solid var(--line); background: var(--panel2); font-size: 11px;
+}
+.working-client .label { margin: 0; font-size: 11px; }
+.working-client .legend { margin: 0; gap: 10px; }
+.back { font: 700 12px var(--sans); display: inline-block; margin-top: 4px; }
+.center { text-align: center; margin-bottom: 12px; }
+.label { font-weight: 700; color: #dbe9f8; margin: 10px 0 4px; font-size: 11px; }
 .label small { color: var(--dim); font-weight: 400; }
-.controls { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-select, input { background: var(--panel); color: var(--text); border: 1px solid var(--line2); border-radius: 8px; padding: 10px 12px; font: inherit; min-width: 0; }
-select { flex: 1 1 200px; }
-input { flex: 2 1 240px; }
-.map { position: relative; }
-canvas { display: block; width: 100%; height: min(70vh, 560px); background: var(--grey); border-radius: 8px; cursor: pointer; }
-.tip { position: absolute; pointer-events: none; background: #f2f3f5; color: #111; font: 12px var(--mono); padding: 3px 8px; border-radius: 4px; white-space: nowrap; display: none; }
-.detail { border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); padding: 12px 16px; margin-top: 12px; font: 13px var(--mono); overflow-wrap: anywhere; }
-.detail a { display: inline-block; margin-top: 8px; font-family: var(--sans); }
-.legend { display: flex; gap: 16px; color: var(--dim); font-size: 13px; margin-top: 8px; flex-wrap: wrap; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-.note { color: var(--dim); font: 12px var(--mono); margin-top: 12px; }
-.mining-chart { overflow-x: auto; }
-.mining-chart svg { display: block; width: 100%; min-width: 560px; }
+.controls { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+select, input {
+  background: #0f1520; color: var(--text); border: 1px solid var(--line2);
+  padding: 5px 8px; font: 12px var(--sans); min-width: 0;
+}
+select { flex: 1 1 180px; }
+input { flex: 2 1 220px; }
+.map { position: relative; border: 1px solid var(--line2); }
+canvas { display: block; width: 100%; height: min(65vh, 520px); background: #121822; cursor: pointer; }
+.tip { position: absolute; pointer-events: none; background: #1c2a3e; color: #ffffff; border: 1px solid var(--link); font: 11px var(--mono); padding: 3px 7px; white-space: nowrap; display: none; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.detail { border: 1px solid var(--line2); background: var(--panel2); padding: 10px 12px; margin-top: 10px; font: 11px var(--mono); overflow-wrap: anywhere; }
+.detail a { display: inline-block; margin-top: 6px; font-family: var(--sans); }
+.legend { display: flex; gap: 12px; color: var(--dim); font-size: 11px; margin-top: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border: 1px solid rgba(255,255,255,.15); margin-right: 5px; vertical-align: -1px; }
+.note { color: var(--dim); font: 11px var(--sans); margin-top: 8px; }
+
+/* Charts & Remaining table */
+.mining-chart { overflow: hidden; }
+.mining-chart svg { display: block; width: 100%; min-width: 0; height: auto; }
 .mining-stack { outline: none; }
-.mining-stack:hover rect, .mining-stack:focus rect { stroke: var(--text); stroke-width: 1.5; }
-.mining-chart text { fill: var(--dim); font: 12px var(--mono); }
-.mining-days { margin-top: 12px; }
-.mining-days summary { cursor: pointer; color: var(--accent2); }
-.remaining-card { border: 1px solid var(--line2); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.mining-stack:hover rect, .mining-stack:focus rect { stroke: #ffffff; stroke-width: 1.5; }
+.mining-chart text { fill: var(--dim); font: 11px var(--mono); }
+.mining-days { margin-top: 10px; }
+.mining-days summary { cursor: pointer; color: var(--link); font-weight: 700; }
+.remaining-card { border: 1px solid var(--line2); background: var(--panel); overflow: hidden; }
 .remaining-table { table-layout: fixed; }
-.remaining-table th { background: var(--panel2); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-.remaining-table th button { display: flex; gap: 6px; align-items: center; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
-.remaining-table th button::after { content: "↕"; opacity: .45; }
-.remaining-table th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--accent2); }
-.remaining-table th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--accent2); }
-.remaining-table th button:hover { color: var(--accent2); }
-.remaining-table th:nth-child(1) { width: 116px; }
-.remaining-table th:nth-child(2) { width: 94px; }
-.remaining-table th:nth-child(3) { width: 116px; }
-.remaining-table th:nth-child(5) { width: 158px; }
-.remaining-table td { padding-top: 17px; padding-bottom: 17px; white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
-.remaining-table td:first-child { color: var(--accent2); }
-.remaining-table td:nth-child(2) { color: var(--dim); font-size: 12px; }
-.remaining-table td:nth-child(4) { line-height: 1.6; font-size: 12px; }
-.remaining-table tbody tr:hover { background: rgba(88, 166, 255, .035); }
-.remaining-table td:last-child a { display: inline-block; font: 500 11px Inter, sans-serif; padding: 6px 9px; border: 1px solid var(--line2); border-radius: 6px; }
-.remaining-table td:last-child a:hover { background: var(--panel2); border-color: var(--accent2); }
-.remaining-score { display: flex; align-items: center; gap: 9px; font-size: 12px; font-variant-numeric: tabular-nums; }
-.remaining-score i { display: block; width: 42px; height: 4px; border-radius: 4px; background: var(--line2); overflow: hidden; flex: none; }
-.remaining-score b { display: block; height: 100%; background: #d4ad55; border-radius: inherit; }
-.remaining-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px; border-top: 1px solid var(--line2); background: var(--panel2); }
-.remaining-pagination span { color: var(--dim); font: 12px Inter, sans-serif; }
-.remaining-pagination nav { display: flex; gap: 8px; }
-.remaining-pagination button { width: auto; padding: 0 12px; font: 500 12px Inter, sans-serif; }
+.remaining-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.remaining-table th button { display: flex; gap: 5px; align-items: center; border: 0; padding: 0; background: none; color: #ffffff; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+.remaining-table th button::after { content: "↕"; opacity: .7; }
+.remaining-table th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: #ffe885; }
+.remaining-table th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: #ffe885; }
+.remaining-table th button:hover { text-decoration: underline; }
+.remaining-table th:nth-child(1) { width: 110px; }
+.remaining-table th:nth-child(2) { width: 88px; }
+.remaining-table th:nth-child(3) { width: 112px; }
+.remaining-table th:nth-child(5) { width: 150px; }
+.remaining-table td { padding-top: 9px; padding-bottom: 9px; white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
+.remaining-table td:first-child { color: var(--link); font-weight: 700; }
+.remaining-table td:nth-child(2) { color: var(--dim); font-size: 11px; }
+.remaining-table td:nth-child(4) { line-height: 1.45; font-size: 11px; }
+.remaining-table tbody tr:hover td { background: var(--panel3); }
+.remaining-table td:last-child a {
+  display: inline-block; font: 700 10px var(--sans); padding: 3px 7px;
+  border: 1px solid #4c6c96; background: linear-gradient(180deg, #334866, #24344c); color: #ffffff; border-radius: 2px;
+}
+.remaining-table td:last-child a:hover { background: linear-gradient(180deg, #3e587c, #2c405e); text-decoration: none; }
+.remaining-score { display: flex; align-items: center; gap: 7px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.remaining-score i { display: block; width: 40px; height: 6px; border: 1px solid var(--line); background: #0f1520; overflow: hidden; flex: none; }
+.remaining-score b { display: block; height: 100%; background: #e2a73b; }
+.remaining-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-top: 1px solid var(--line2); background: var(--panel2); }
+.remaining-pagination span { color: var(--dim); font: 11px var(--sans); }
+.remaining-pagination nav { display: flex; gap: 6px; }
+.remaining-pagination button { width: auto; padding: 0 10px; font: 700 11px var(--sans); }
 .remaining-pagination-top { border-top: 0; border-bottom: 1px solid var(--line2); }
 
-/* footer */
-
-/* footer */
-footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0; }
-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-footer .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-footer img { height: 30px; }
-
 @media (max-width: 640px) {
-  .top { flex-wrap: wrap; gap: 10px; justify-content: space-between; }
-  .top nav { order: 3; flex-basis: 100%; justify-content: center; white-space: normal; }
-  .top nav a { padding: 4px 8px; }
-  .stat { padding: 16px; }
-  .remaining-table thead { display: block; background: var(--panel2); }
-  .remaining-table thead tr { display: flex; flex-wrap: wrap; gap: 16px; }
-  .remaining-table thead th:nth-child(n) { width: auto; padding: 0; border: 0; }
+  .stat { padding: 10px; }
+  .tree-ns > summary, .tree-cls > summary { grid-template-columns: minmax(0, 1fr) 80px; }
+  .tree .chips { grid-column: 1 / -1; justify-content: flex-start; }
+  .tree-body { padding-left: 10px; }
+  .tree-fn { grid-template-columns: 70px minmax(0, 1fr) 54px; } .tree-fn .src { display: none; }
+  .remaining-table thead { display: block; }
+  .remaining-table thead tr { display: flex; flex-wrap: wrap; gap: 10px; }
+  .remaining-table thead th:nth-child(n) { width: auto; padding: 4px 6px; border: 0; }
   .remaining-table thead th:last-child { display: none; }
   .remaining-table, .remaining-table tbody { display: block; }
-  .remaining-table tr { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 16px; gap: 10px; border-bottom: 1px solid var(--line); }
-  .remaining-table td { display: block; padding: 0; border: 0; }
+  .remaining-table tr { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 10px; gap: 8px; border-bottom: 1px solid var(--line); }
+  .remaining-table td { display: block; padding: 0; border: 0; background: transparent !important; }
   .remaining-table td:nth-child(4), .remaining-table td:nth-child(5) { grid-column: 1 / -1; }
   .remaining-table td:nth-child(2) { text-align: center; }
   .remaining-score { justify-content: end; }
@@ -314,7 +356,15 @@ footer img { height: 30px; }
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#"><img src="logo.png" alt="RoConstruct"></a>
+    <div class="top-banner">
+      <div class="top-left">
+        <a class="btn discord" href="https://discord.gg/Tayg763nrG"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.4 2.85a.07.07 0 00-.08.04c-.21.38-.45.87-.61 1.26a18.3 18.3 0 00-5.48 0 12.6 12.6 0 00-.62-1.26.08.08 0 00-.08-.04 19.7 19.7 0 00-4.92 1.52.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13l.37-.29a.07.07 0 01.08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 01.08.01l.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 00.08.03 19.8 19.8 0 006-3.03.08.08 0 00.03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>Discord</a>
+      </div>
+      <a class="brand" href="#"><img src="logo.png" alt="RoConstruct"></a>
+      <div class="top-right">
+        <a class="btn play" href="https://github.com/colingsnyder2-ux/RoConstruct"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
     <nav>
       <a href="#" data-nav="home">Home</a>
       <a href="#clients" data-nav="clients">Clients</a>
@@ -323,24 +373,25 @@ footer img { height: 30px; }
       <a href="sources.html" data-nav="sources">Sources</a>
       <a href="findings.html" data-nav="findings">Findings</a>
     </nav>
-    <a class="btn discord" href="https://discord.gg/Tayg763nrG"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.4 2.85a.07.07 0 00-.08.04c-.21.38-.45.87-.61 1.26a18.3 18.3 0 00-5.48 0 12.6 12.6 0 00-.62-1.26.08.08 0 00-.08-.04 19.7 19.7 0 00-4.92 1.52.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13l.37-.29a.07.07 0 01.08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 01.08.01l.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 00.08.03 19.8 19.8 0 006-3.03.08.08 0 00.03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>
-      Discord</a>
-    <a class="btn" href="https://github.com/colingsnyder2-ux/RoConstruct">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      GitHub</a>
   </header>
   <main id="app">Loading…</main>
 </div>
 <footer>
-  <div class="wrap">
-    <img src="logo.png" alt="RoConstruct">
-    <div class="actions">
-      <a class="btn discord" href="https://discord.gg/Tayg763nrG"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.4 2.85a.07.07 0 00-.08.04c-.21.38-.45.87-.61 1.26a18.3 18.3 0 00-5.48 0 12.6 12.6 0 00-.62-1.26.08.08 0 00-.08-.04 19.7 19.7 0 00-4.92 1.52.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13l.37-.29a.07.07 0 01.08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 01.08.01l.37.29a.07.07 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 00.08.03 19.8 19.8 0 006-3.03.08.08 0 00.03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg> Discord</a>
-      <a class="btn" href="https://github.com/colingsnyder2-ux/RoConstruct">GitHub</a>
-    </div>
+  <div class="foot-links">
+    <a href="#">Home</a> |
+    <a href="#clients">Clients</a> |
+    <a href="#contributors">Contributors</a> |
+    <a href="sources.html">Sources</a> |
+    <a href="findings.html">Findings</a>
   </div>
+  <div class="foot-sub">
+    <a href="https://discord.gg/Tayg763nrG">Discord</a> |
+    <a href="https://github.com/colingsnyder2-ux/RoConstruct">GitHub Repository</a> |
+    <a href="https://github.com/colingsnyder2-ux/RoConstruct/tree/work">Work Branch</a>
+  </div>
+  <p class="foot-copy">RoConstruct — Classic Roblox client source recovery &amp; native reconstruction research project.</p>
 </footer>
-<script src="library-coverage.js?v=20261119-merged" defer></script>
+<script src="library-coverage.js?v=20261201-3" defer></script>
 <script>
 // Native status colors: the one place to change them. CSS reads the same values as --nc-* variables.
 // No 2008 PDB exists, so no path is proven for 2008: "authentic" is folded into "organized" everywhere it is shown.
@@ -350,7 +401,7 @@ const foldNC = nc => {
   const a = nc.authentic, o = nc.organized || ZERO_NC, sum = k => (a[k] || 0) + (o[k] || 0);
   return {...nc, organized: Object.fromEntries(Object.keys(ZERO_NC).map(k => [k, sum(k)])), authentic: ZERO_NC};
 };
-const NC = {authentic: "#fef08a", organized: "#e5a83b", integrated: "#a855f7", inactive: "#6366f1", draft: "#ec4899", exact: "#3a3d45", none: "#3a3d45"};
+const NC = {authentic: "#fef08a", organized: "#e5a83b", integrated: "#a855f7", inactive: "#6366f1", draft: "#ec4899", exact: "#314158", none: "#253142"};
 for (const [k, v] of Object.entries(NC)) document.documentElement.style.setProperty("--nc-" + k, v);
 const REPO = "https://github.com/colingsnyder2-ux/RoConstruct";
 const FINDINGS = "https://github.com/colingsnyder2-ux/RoConstruct";
@@ -492,38 +543,39 @@ function dailyGraph(days, integration = false, switcher = false) {
   if (!days.length) return "";
   const chartDays = days.filter((d, i) =>
     !i || d.percent < 100 || days[i - 1].percent < 100);
-  const width = Math.max(900, chartDays.length * 28 + 96), step = (width - 96) / chartDays.length;
-  const barWidth = Math.min(40, step - Math.min(6, step * 0.15));
-  const x = i => 60 + i * step + (step - barWidth) / 2;
-  const y = percent => 284 - percent * 2.4;
+  const width = 880, padL = 52, padR = 20, plotW = width - padL - padR;
+  const step = plotW / chartDays.length;
+  const barWidth = Math.max(3, Math.min(18, step * 0.65));
+  const x = i => padL + i * step + (step - barWidth) / 2;
+  const plotH = 190, yTop = 20, y = percent => yTop + plotH - percent * (plotH / 100);
+  const labelEvery = Math.max(1, Math.ceil(chartDays.length / 22));
   const last = days.at(-1);
   const gain = d => d.gain === null ? "—" : `${d.gain > 0 ? "+" : ""}${fmt(d.gain)}`;
   const remaining = d => Math.max(0, d.functions - d.matched - (d.partial || 0) - (integration ? d.waiting + (d.nearly || 0) : 0));
   const series = integration ? [["organized", "Organized", NC.organized], ["integrated", "Integrated", NC.integrated], ["inactive", "Inactive native", NC.inactive], ["draft", "Draft native", NC.draft], ["rest", "Source analogs / not exact", NC.none]] : [["source", "Original source", "#58a6ff"],
     ["mined", "Mined", "#3fb950"], ["partial", "Partial", "#b6a04c"]];
   const count = n => n == null ? "—" : fmt(n);
-  return `<div class="head"><h2><small>Daily progress</small>${integration ? "Integration" : "Mining"}</h2>
-    <p>${fmt(last.matched)} / ${fmt(last.functions)} functions ${integration ? "integrated" : "matched"} · ${last.percent.toFixed(2)}% ${integration ? "of target bytes (integrated + inactive exact)" : "complete"}.
-    One stack per day (US Eastern), toward 100%. Repeated completed days hidden from chart and table. History since ${days[0].day}.</p></div>
+  return `<div class="head"><h2>Daily progress</h2>
+    <p>${last.percent.toFixed(1)}% · since ${days[0].day}</p></div>
     ${switcher ? sectionMode("daily", "Daily progress view") : ""}
-    <div class="panel mining-chart"><svg viewBox="0 0 ${width} 364" style="min-width:${Math.max(560, chartDays.length * 28 + 96)}px" role="img" aria-label="Daily stacked function counts: ${integration ? "authentic, integrated, inactive / draft native, source analogs and not exact" : "original source, mined, partial and remaining"}, zero to one hundred percent">
-      ${[0, 20, 40, 60, 80, 100].map(p => `<line x1="56" x2="${width - 32}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line2)"/>
-        <text x="46" y="${y(p) + 4}" text-anchor="end">${p}%</text>`).join("")}
+    <div class="panel mining-chart"><svg viewBox="0 0 ${width} 280" role="img" aria-label="Daily stacked function counts: ${integration ? "authentic, integrated, inactive / draft native, source analogs and not exact" : "original source, mined, partial and remaining"}, zero to one hundred percent">
+      ${[0, 20, 40, 60, 80, 100].map(p => `<line x1="${padL - 4}" x2="${width - padR}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/>
+        <text x="${padL - 8}" y="${y(p) + 4}" text-anchor="end">${p}%</text>`).join("")}
       ${chartDays.map((d, i) => {
         const split = integration || d.source != null && d.mined != null;
         const segments = split ? series : [["matched", "Matched (source/mined split unavailable)", "#8a97a8"], series[2]];
         let bottom = 0;
         return `<g class="mining-stack" tabindex="0" role="img" aria-label="${d.day}: ${d.percent.toFixed(2)}% ${integration ? "of target bytes integrated" : "matched"}">
           <title>${d.day}: ${fmt(d.matched)} ${integration ? "integrated" : "matched"} total / ${fmt(d.functions)} (${d.percent.toFixed(2)}%); daily change ${gain(d)}. ${integration ? `Authentic: ${count(d.authentic)}; organized: ${count(d.organized)}; inactive / draft native: ${count(d.nearly)}; source analogs / not exact: ${count(d.rest)};` : `Original source: ${count(d.source)}; mined: ${count(d.mined)}${d.estimated ? " (source/mined split estimated)" : ""}; partial: ${count(d.partial)};`} remaining: ${fmt(remaining(d))}</title>
-          <rect x="${x(i)}" y="${y(100)}" width="${barWidth}" height="240" rx="3" fill="var(--panel2)"/>
+          <rect x="${x(i)}" y="${yTop}" width="${barWidth}" height="${plotH}" rx="2" fill="var(--panel2)"/>
           ${segments.map(([key, label, color]) => {
             const value = d[key] || 0, fraction = integration ? 100 * (d.byteGroups[key] || 0) / (d.bytes || 1) : 100 * value / d.functions, height = Math.min(100 - bottom, fraction);
             bottom += height;
-            return `<rect data-series="${key}" x="${x(i)}" y="${y(bottom)}" width="${barWidth}" height="${height * 2.4}" fill="${color}"><title>${d.day}: ${fmt(value)} ${label.toLowerCase()} / ${fmt(d.functions)} (${fraction.toFixed(2)}%${integration ? " of target bytes" : ""})${d.estimated && key !== "partial" ? " (estimated)" : ""}</title></rect>`;
+            return `<rect data-series="${key}" x="${x(i)}" y="${y(bottom)}" width="${barWidth}" height="${height * (plotH / 100)}" fill="${color}"><title>${d.day}: ${fmt(value)} ${label.toLowerCase()} / ${fmt(d.functions)} (${fraction.toFixed(2)}%${integration ? " of target bytes" : ""})${d.estimated && key !== "partial" ? " (estimated)" : ""}</title></rect>`;
           }).join("")}</g>`;
       }).join("")}
-      ${chartDays.map((d, i) => `<text x="${x(i) + barWidth / 2}" y="306" transform="rotate(-40 ${x(i) + barWidth / 2} 306)" text-anchor="end">${d.day.slice(5).replace("-", "/")}${d.estimated ? "*" : ""}</text>`).join("")}
-      <text x="${width - 32}" y="354" text-anchor="end">${days[0].day.slice(0, 4)} · US Eastern</text>
+      ${chartDays.map((d, i) => (i % labelEvery === 0 || i === chartDays.length - 1) ? `<text x="${x(i) + barWidth / 2}" y="${yTop + plotH + 18}" transform="rotate(-40 ${x(i) + barWidth / 2} ${yTop + plotH + 18})" text-anchor="end">${d.day.slice(5).replace("-", "/")}${d.estimated ? "*" : ""}</text>` : "").join("")}
+      <text x="${width - padR}" y="272" text-anchor="end">${days[0].day.slice(0, 4)} · US Eastern</text>
     </svg><div class="legend">${series.map(([key, label, color]) => `<span><i style="background:${color}"></i>${label} · ${count(last[key])}</span>`).join("")}${integration ? "" : `<span><i style="background:var(--panel2);border:1px solid var(--line2)"></i>Remaining · ${fmt(remaining(last))}</span>`}</div></div>
     ${days.some(d => d.estimated) ? '<p class="note">* Source/mined split estimated from nearby days. Recorded matched and partial totals unchanged.</p>' : ""}
     <details class="mining-days"><summary>Daily function counts</summary><p class="note">${integration ? "Recorded native snapshots only; earlier unrecorded totals are not reconstructed." : "Last snapshot each day; days without snapshots carry the previous total. Historical source/mined counts recovered from archived function data; * marks estimated splits, unavailable counts show —."} Changes include inventory corrections. First recorded total has no daily change.</p>
@@ -555,11 +607,11 @@ function workingClientPanel(w) {
   if (!w) return "";
   const n = x => (x ?? "?").toLocaleString("en-US");
   const c = w.compiles || {}, l = w.links || {}, r = w.runs || {};
-  return `<div class="working-client" style="margin:.6em 0;padding:.6em .8em;border:1px solid #3a3d45;border-radius:6px">
+  return `<div class="working-client">
     <div class="label"><b>Working client</b> <small>${w.timestamp || ""}${w.snapshot ? " · " + w.snapshot : ""}</small></div>
-    <div class="legend"><span><b>Compiles</b> ${n(c.ok)} / ${n(c.total)} files</span>
-      <span><b>Links</b> ${n(l.unresolved)} unresolved · ${n(l.duplicates)} duplicates${l.linked_exe ? (l.forced ? " · exe forced (/FORCE)" : " · exe linked") : ""}</span>
-      <span><b>Runs</b> ${r.featladder ? "feature ladder " + r.featladder : "not run"}</span></div></div>`;
+    <div class="legend"><span><b>Compiles</b> ${n(c.ok)} / ${n(c.total)}</span>
+      <span><b>Links</b> ${n(l.unresolved)} unresolved · ${n(l.duplicates)} dupes${l.linked_exe ? (l.forced ? " · /FORCE" : " · linked") : ""}</span>
+      <span><b>Runs</b> ${r.featladder ? r.featladder : "not run"}</span></div></div>`;
 }
 
 function integrationBar(i, name) {
@@ -570,15 +622,12 @@ function integrationBar(i, name) {
   const og = i.native_code?.organized || {bytes: 0, integrated_bytes: 0, inactive_bytes: 0};
   const w = n => (100 * n / total).toFixed(3) + "%";
   return `
-    <div class="label">Native code coverage <small>(${mb(recovered)} of ${mb(total)}) — ${pct(recovered, total)}</small></div>
+    <div class="label">Native code coverage <small>(${mb(recovered)} / ${mb(total)} — ${pct(recovered, total)} · Organized ${pct(au.bytes + og.bytes, total)})</small></div>
     <div class="bar native" role="progressbar" aria-label="Native code coverage bytes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${(100 * recovered / total).toFixed(2)}"><i class="a" style="width:${w(au.bytes)}"></i><i class="o" style="width:${w(og.bytes)}"></i><i class="n" style="width:${w(g.integrated.bytes - au.integrated_bytes - og.integrated_bytes)}"></i><i class="i" style="width:${w(inactiveB - au.inactive_bytes - og.inactive_bytes)}"></i><i class="d" style="width:${w(Math.max(0, nearly.bytes - inactiveB))}"></i><i class="e" style="width:${w(g.exact_waiting.bytes)}"></i>
       <i class="u" style="width:${w(g.partial.bytes + g.unmined.bytes)}"></i></div>
-    <div class="label"><b>Authentic + Organized</b> <small>(${mb(au.bytes + og.bytes)} of ${mb(total)}) — ${pct(au.bytes + og.bytes, total)}</small></div>
-    <div class="legend"><small>Breakdown:</small> ${au.bytes ? `<span><i style="background:${NC.authentic}"></i>Authentic <small>${pct(au.bytes, total)}</small></span>` : ""}${Object.entries(i.native_code?.organized_parts || {}).map(([k, v]) => `<span><i style="background:${NC.organized}"></i>${k} <small>${pct(v.bytes, total)}</small></span>`).join("")}${!Object.keys(i.native_code?.organized_parts || {}).length && og.bytes ? `<span><i style="background:${NC.organized}"></i>Organized <small>${pct(og.bytes, total)}</small></span>` : ""}</div>
+    <div class="legend">${au.bytes ? `<span><i style="background:${NC.authentic}"></i>Authentic ${pct(au.bytes, total)}</span>` : ""}${Object.entries(i.native_code?.organized_parts || {}).map(([k, v]) => `<span><i style="background:${NC.organized}"></i>${k} ${pct(v.bytes, total)}</span>`).join("")}${!Object.keys(i.native_code?.organized_parts || {}).length && og.bytes ? `<span><i style="background:${NC.organized}"></i>Organized ${pct(og.bytes, total)}</span>` : ""}<span><i style="background:${NC.integrated}"></i>Integrated</span><span><i style="background:${NC.inactive}"></i>Inactive</span><span><i style="background:${NC.draft}"></i>Draft</span><span><i style="background:${NC.none}"></i>Unmined / analogs</span></div>
     ${workingClientPanel(i.working_client)}
-    <div class="legend"><span><i style="background:${NC.integrated}"></i>Integrated</span>
-      <span><i style="background:${NC.inactive}"></i>Inactive native</span><span><i style="background:${NC.draft}"></i>Draft native</span><span><i style="background:${NC.none}"></i>Source analogs / not exact</span></div>
-    <p class="note">Organized: native code published on the layout branch with a best-guess original file path (merged units are proven symbol by symbol, single files are object identical to the live source). No path is proven for 2008, because there is no 2008 PDB; each file lists the evidence behind its path. It is part of the integrated and inactive bytes. Coverage combines published integration and inactive receipt-exact native bodies without overlap. Drafts are separate and excluded from this percentage. Inactive exactness does not establish runtime safety, executable selection or server credit.</p>
+    <details class="note-fold"><summary>Coverage notes</summary><p class="note">Organized: native code published on the layout branch with a best-guess original file path (merged units are proven symbol by symbol, single files are object identical to the live source). No path is proven for 2008, because there is no 2008 PDB; each file lists the evidence behind its path. Coverage combines published integration and inactive receipt-exact native bodies without overlap. Drafts are separate and excluded from this percentage. Inactive exactness does not establish runtime safety, executable selection or server credit.</p></details>
 `;
 }
 
@@ -591,7 +640,7 @@ function integrationSection(i, name) {
       <div class="stat"><div class="ico">${ICON.code}</div><div><b>${fmt(g.integrated.functions)}</b><span>Integrated</span></div></div>
       <div class="stat"><div class="ico">${ICON.chart}</div><div><b>${fmt(nearly.functions)}</b><span>Inactive / draft native</span></div></div>
       <div class="stat red"><div class="ico">${ICON.file}</div><div><b>${fmt(funcs - g.integrated.functions - nearly.functions)}</b><span>Other remaining</span></div></div>
-    </div><p class="note">Inactive / draft: native code exists (receipt-exact or draft) but is not integrated yet.</p>`;
+    </div>`;
 }
 
 function integrationSummary(i, name, compact = false) {
@@ -722,19 +771,12 @@ function overview() {
   const sum = k => started.reduce((a, c) => a + (c[k] || 0), 0);
   const funcs = sum("functions"), matched = sum("matched"), bytes = sum("bytes"), mbytes = sum("matched_bytes");
   const sourceBytes = sum("source_bytes"), minedBytes = sum("mined_bytes"), partialBytes = sum("partial_bytes");
-  const years = progress.clients.map(title).sort();
   app.innerHTML = `
-    <section class="hero">
-      <img src="logo.png" alt="RoConstruct">
-      <div class="tag">Old Roblox Client Decompilation</div>
-      <p class="lede">A community-driven project to decompile and rebuild classic Roblox clients from
-        ${esc(years[0])}–${esc(years[years.length - 1])}, preserving a piece of history.</p>
-    </section>
-    <section class="panel" id="demos" style="margin:0 0 28px">
-      <a href="castle/"><img src="castle/preview.png" alt="Floating studded castle island" width="1100" height="729" style="width:100%;height:240px;object-fit:cover;border-radius:8px;display:block"></a>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 6px 4px">
-        <div><h2 style="margin:0;font-family:var(--head)">Castle Island demo</h2><p style="margin:4px 0;color:var(--dim)">Explore a classic Roblox-style floating castle, right in your browser.</p></div>
-        <a class="btn" href="castle/">Play demo →</a>
+    <section class="panel" id="demos" style="margin:0 0 22px">
+      <a href="castle/"><img src="castle/preview.png" alt="Floating studded castle island" width="1100" height="729" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--line);display:block;margin-bottom:12px"></a>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <h2 style="margin:0;font:700 15px var(--head);color:#ffffff">Castle Island</h2>
+        <a class="btn play" href="castle/">Play demo →</a>
       </div>
     </section>
     <div class="stats">
@@ -744,20 +786,24 @@ function overview() {
     </div>
     <div class="overall">${codeBar(sourceBytes, minedBytes, partialBytes, bytes)}<span>${pct(mbytes, bytes)}</span></div>
     ${commitPanel()}
-    <div class="head" id="clients"><h2><small>Explore</small>Clients</h2>${joinHelp()}</div>
-    <div class="cards">${progress.clients.map(statsFor).map(c => `
-      <div class="card">
-        <h3><a href="#${esc(c.name)}">${esc(title(c))}</a><span class="chev">›</span></h3>
+    <div class="head" id="clients"><h2>Clients</h2></div>
+    <div class="cards">${progress.clients.map(statsFor).map(c => {
+      const intBar = integrationSummary(integrationData, c.name);
+      const badge = intBar ? `<span class="badge native">Native</span>` : c.started ? `<span class="badge active">Mining</span>` : `<span class="badge queued">Queued</span>`;
+      const progressBlock = intBar ? intBar : (c.started
+        ? `<div class="row">${codeBar(c.source_bytes || 0, c.mined_bytes ?? c.matched_bytes, c.partial_bytes || 0, c.bytes)}<span>${pct(c.matched_bytes, c.bytes)}</span></div>
+           <div class="count">${fmt(c.matched)} / ${fmt(c.functions)} matched</div>`
+        : `<div class="count">not started</div>`);
+      return `<div class="card">
+        <div class="game-thumb${c.started ? "" : " queued"}">${badge}<span class="yr">${esc(title(c))}</span><span class="build-id">${esc(c.name)}</span></div>
+        <h3><a href="#${esc(c.name)}">Roblox ${esc(title(c))}</a><span class="chev">›</span></h3>
         <div class="meta">${esc(builtOn(c))}${esc(c.compiler)}</div>
-        ${c.started ? `<div class="row">${codeBar(c.source_bytes || 0, c.mined_bytes ?? c.matched_bytes, c.partial_bytes || 0, c.bytes)}<span>${pct(c.matched_bytes, c.bytes)}</span></div>
-          <div class="count">${fmt(c.matched)} / ${fmt(c.functions)}</div>` : `<div class="count">not started</div>`}
-        ${integrationSummary(integrationData, c.name)}
-        ${c.started ? joinLink(c.name, true) : ""}
-      </div>`).join("")}
+        ${progressBlock}
+      </div>`;
+    }).join("")}
     </div>
     ${leaderboard(progress.leaderboard, "contributors")}
-    <p class="note">Matched = compiles byte-identical with the original MSVC. Compiler-generated stubs and identified data tables are not counted.
-      Last updated: ${esc(progress.updated)}</p>`;
+    <p class="note">Updated ${esc(progress.updated)}</p>`;
   wireNav();
 }
 
@@ -771,9 +817,7 @@ function leaderboard(all, id = "", clientName = null) {
   all.sort((a,b)=>b.points-a.points);
   const bot = all.find(r => r.user === "auto");
   const people = all.filter(r => r.user !== "auto");
-  return `<div class="head" ${id ? `id="${id}"` : ""}><h2><small>Community</small>Top contributors</h2>
-      <p>Points combine verified mining score gains + one point per distinct native function integrated.
-      ${bot ? `${fmt(bot.matched)} trivial functions were matched automatically by pattern (not ranked).` : ""}</p></div>
+  return `<div class="head" ${id ? `id="${id}"` : ""}><h2>Top contributors</h2></div>
     <div class="table"><table><thead><tr><th>#</th><th>User</th><th>Matched</th><th>Native integrated</th><th>Points</th><th>Submissions</th></tr></thead>
     <tbody>${people.length ? people.slice(0, 20).map((r, i) => `<tr>
       <td><span class="medal ${i < 3 ? "m" + (i + 1) : ""}">${i + 1}</span></td><td class="user">${esc(r.user)}</td>
@@ -827,22 +871,22 @@ function parseFilter(text, units) {
   return f => tests.every(t => t(f));
 }
 
-const MINING_LEGEND = `<span><i style="background:#58a6ff"></i>original source</span><span><i style="background:#3fb950"></i>mined match</span>
-      <span><i style="background:#216841"></i>partial source</span><span><i style="background:#3a3d45"></i>source pending</span>`;
+const MINING_LEGEND = `<span><i style="background:#4a90e2"></i>original source</span><span><i style="background:#46b949"></i>mined match</span>
+      <span><i style="background:#2b7a38"></i>partial source</span><span><i style="background:#253142"></i>source pending</span>`;
 const NATIVE_LEGEND = `<span><i style="background:${NC.organized}"></i>organized</span><span><i style="background:${NC.integrated}"></i>integrated</span><span><i style="background:${NC.inactive}"></i>inactive native</span><span><i style="background:${NC.draft}"></i>draft native</span><span><i style="background:${NC.none}"></i>source analogs / unmined</span>`;
 
-const FILE_COLOR = {a: NC.organized, i: NC.organized, m: NC.none, g: "#3fb950", u: "#2b3a31", x: "#6b3a3a"};
+const FILE_COLOR = {a: NC.organized, i: NC.organized, m: NC.none, g: "#46b949", u: "#253b2d", x: "#6b3a3a"};
 // Organized files are drawn in the Organized colour, darker the less of their code has native exact code (completion %).
 const mixHex = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
-const fileTileColor = p => (p[1] === "a" || p[1] === "i") ? mixHex("#161a24", NC.organized, 0.18 + 0.82 * ((p[7] ?? 0) / 100)) : FILE_COLOR[p[1]];
-const FILE_LEGEND = `<span><i style="background:linear-gradient(90deg,${mixHex("#161a24", NC.organized, 0.28)},${NC.organized})"></i>organized · native source exported; brighter = more of the file's code has native exact code (completion %)</span><span><i style="background:${FILE_COLOR.m}"></i>missing · no native source exported</span><span><i style="background:${FILE_COLOR.x}"></i>code with no file guess yet</span>`;
+const fileTileColor = p => (p[1] === "a" || p[1] === "i") ? mixHex("#161f2e", NC.organized, 0.22 + 0.78 * ((p[7] ?? 0) / 100)) : FILE_COLOR[p[1]];
+const FILE_LEGEND = `<span><i style="background:linear-gradient(90deg,${mixHex("#161f2e", NC.organized, 0.28)},${NC.organized})"></i>organized · native source exported; brighter = more of the file's code has native exact code (completion %)</span><span><i style="background:${FILE_COLOR.m}"></i>missing · no native source exported</span><span><i style="background:${FILE_COLOR.x}"></i>code with no file guess yet</span>`;
 function color(score, original, harness) {
-  if (score === 100 && !original && !harness) return "#3a3d45";
-  if (score === 100 && original) return "#58a6ff";
-  if (!score) return "#3a3d45";
-  if (score === 100) return "#3fb950";
-  const t = score / 100;  // partial: grey -> dark green
-  return `rgb(${58 + (25 - 58) * t | 0},${61 + (104 - 61) * t | 0},${69 + (65 - 69) * t | 0})`;
+  if (score === 100 && !original && !harness) return "#253142";
+  if (score === 100 && original) return "#4a90e2";
+  if (!score) return "#253142";
+  if (score === 100) return "#46b949";
+  const t = score / 100;  // partial: slate -> green
+  return `rgb(${37 + (43 - 37) * t | 0},${49 + (122 - 49) * t | 0},${66 + (56 - 66) * t | 0})`;
 }
 
 // Library of a unit label (RTTI class nearest the function). First rule wins;
@@ -970,7 +1014,7 @@ function libraryTable(data, integration = false, switcher = false) {
   const bySize = m => [...m].sort((a, b) => b[1].b - a[1].b);
   const cells = r => `<td>${fmt(r.m)} / ${fmt(r.n)}</td><td>${pct(r.m, r.n)}</td>
       <td>${pct(r.mb, r.b)} <small>of ${mb(r.b)}</small></td><td>${integration ? integrationCoverageBar({bytes:r.b,integratedBytes:r.mb,nearlyBytes:r.nb,waitingBytes:r.pb}) : codeBar(r.sb, r.mb-r.sb,r.pb,r.b)}</td>`;
-  return `<div class="head"><h2><small>Breakdown</small>Libraries</h2><p>Code rebuilt from source is labelled by that source; the rest by unit label (nearest RTTI class) or matched neighbours, so membership is approximate. Click a library to break it down; <b>Map</b> shows a subsection's functions on the unit map.</p></div>
+  return `<div class="head"><h2><small>Breakdown</small>Libraries</h2><p>Click a row to expand source origins.</p></div>
     ${switcher ? sectionMode("libraries", "Library coverage view") : ""}
     <div class="table"><table id="libs"><thead><tr><th>Library</th><th>Functions</th><th>${integration ? "Integrated" : "Matched"}</th><th>Code</th><th style="width:30%">Bytes ${integration ? "integrated" : "matched"}</th></tr></thead><tbody>
     ${bySize(rows).map(([lib, r], i) => `<tr class="lib" data-lib="${i}"><td><span class="caret">▸</span>${esc(lib)}</td>${cells(r)}</tr>` +
@@ -1141,29 +1185,31 @@ async function client(name) {
   const unitSize = u => byUnit.get(u).reduce((a, f) => a + f[1], 0);
   const unitOrder = [...byUnit.keys()].sort((a, b) => unitSize(b) - unitSize(a));
   app.innerHTML = `
-    <a class="back" href="#">← all clients</a>
-    <h1 class="page-title">${esc(title(latest))}</h1>
-    <p class="sub">${esc(builtOn(latest))}${esc(latest.compiler)} · ${fmt(latest.classes || 0)} classes · ${fmt(latest.generated || 0)} compiler stubs skipped</p>
-    <div class="center">${joinLink(name)}</div>
-    ${native ? `<section class="coverage-panel integration-panel" id="live-integration" aria-label="Integration coverage">${integrationSection(native,name)}${integrationBar(native,name)}</section>` : ""}
-    <section class="coverage-panel" aria-label="Mining coverage">
+    <div class="client-top" style="margin-bottom:18px">
+      <a class="back" href="#">← all clients</a>
+      <div class="title-wrap">
+        <h1 class="page-title">Roblox ${esc(title(latest))}</h1>
+        <p class="sub">${esc(builtOn(latest))}${esc(latest.compiler)}</p>
+      </div>
+    </div>
+    ${native ? `<div class="head" style="margin-top:0"><h2>Native Integration</h2></div>
+      <section class="panel coverage-panel integration-panel" id="live-integration" aria-label="Integration coverage" style="margin-top:0">${integrationSection(native,name)}${integrationBar(native,name)}</section>` : ""}
+    <div class="head"><h2>Mining</h2></div>
+    <section class="panel coverage-panel" aria-label="Mining coverage" style="margin-top:0">
     <div class="stats">
       <div class="stat"><div class="ico">${ICON.code}</div><div><b id="live-matched">${fmt(c.matched)}</b><span>Matched</span></div></div>
       <div class="stat"><div class="ico">${ICON.chart}</div><div><b id="live-partial">${fmt(c.partial)}</b><span>Partial</span></div></div>
       <div class="stat red"><div class="ico">${ICON.file}</div><div><b id="live-remaining">${fmt(c.functions - c.matched)}</b><span>Remaining</span></div></div>
     </div>
-    <div><div id="live-code"><div class="label">Code <small>(${mb(c.bytes)}) — ${pct(c.matched_bytes, c.bytes)}</small></div>
-    ${codeBar(c.source_bytes || 0, c.mined_bytes ?? c.matched_bytes, c.partial_bytes || 0, c.bytes)}</div>
-    <div class="legend" id="code-legend"><span><i style="background:#58a6ff"></i>original source</span><span><i style="background:#3fb950"></i>mined</span><span><i style="background:repeating-linear-gradient(135deg,#216841 0 5px,#193d2a 5px 10px)"></i>partial source</span></div>
+    <div style="margin-top:14px"><div id="live-code"><div class="label" style="margin-top:0">Code <small>(${mb(c.bytes)}) — ${pct(c.matched_bytes, c.bytes)}</small></div>
+      ${codeBar(c.source_bytes || 0, c.mined_bytes ?? c.matched_bytes, c.partial_bytes || 0, c.bytes)}</div>
+      <div class="legend" id="code-legend"><span><i style="background:#58a6ff"></i>original source</span><span><i style="background:#3fb950"></i>mined</span><span><i style="background:repeating-linear-gradient(135deg,#216841 0 5px,#193d2a 5px 10px)"></i>partial</span></div>
     </div>
-    <div class="label">Data <small>(${mb(latest.data_bytes || 0)}) — ${pct(latest.data_matched_bytes || 0, latest.data_bytes)}
-      verified (strings and constants used by matched functions)</small></div>
-    ${bar(latest.data_matched_bytes || 0, 0, latest.data_bytes || 1, "b")}
     </section>
-    <p class="note" id="live-status">${progress.live_updated ? `Published snapshot · ${esc(progress.live_updated)} · checks every 30s` : `Published snapshot · ${esc(progress.updated)}`}</p>
-    <div style="margin-top:20px">${commitPanel()}</div>
+    <p class="note" id="live-status">${progress.live_updated ? `Snapshot ${esc(progress.live_updated)}` : `Snapshot ${esc(progress.updated)}`}</p>
+    <div style="margin-top:22px">${commitPanel()}</div>
     <div id="library-content">${libraryTable(data, native && views.libraries==="integration", !!native)}</div>
-    <div class="head"><h2><small>Map</small>Units</h2><p>${fmt(units.length)} units (classes from RTTI). The map always shows the latest state.</p></div>
+    <div class="head"><h2>Units</h2><p>${fmt(units.length)} classes</p></div>
     <div id="mapgroup" class="mapgroup" hidden></div>
     <div class="controls">
       ${native ? `<select id="mapmode" aria-label="Map mode" autocomplete="off"><option value="files" selected>Source files</option><option value="native">Integration</option><option value="mining">Mining</option></select>` : ""}
@@ -1174,29 +1220,11 @@ async function client(name) {
     <div id="filesummary" class="mapgroup" hidden></div>
     <div class="map"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
     <div class="legend" id="maplegend">${native ? FILE_LEGEND : MINING_LEGEND}</div>
-    <div class="detail" id="detail">Click a tile to see its function address, match score, and recovered source.</div>
+    <div class="detail" id="detail">Click a tile to inspect.</div>
     <div id="live-mining">${native && views.daily==="integration" ? integrationDaily(native, true) : miningGraph({...latest,
       source_matched: latest.source_matched ?? data.funcs.filter(f => f[2] === 100 && f[5]).length,
       mined_matched: latest.mined_matched ?? data.funcs.filter(f => f[2] === 100 && !f[5]).length}, !!native)}</div>
     ${leaderboard(latest.leaderboard, "", name)}
-    <div class="head"><h2 id="remaining-title">${native && views.remaining==="integration" ? "Functions not integrated" : "Functions Remaining"}</h2><p>Click a column to sort · 25 per page.</p></div>
-    ${native ? sectionMode("remaining", "Remaining functions view") : ""}<div class="remaining-card">
-    <div class="remaining-pagination remaining-pagination-top">
-      <span id="remaining-top-page" role="status"></span>
-      <nav aria-label="Functions remaining top pagination">
-        <button class="step" id="remaining-top-prev" aria-label="Previous page">← Previous</button>
-        <button class="step" id="remaining-top-next" aria-label="Next page">Next →</button>
-      </nav>
-    </div>
-    <table class="remaining-table"><thead><tr>${["Address", "Size", "Match", "Function / unit"].map((label, i) => `<th aria-sort="${i === 1 ? "descending" : "none"}"><button data-remaining-sort="${i}">${label}</button></th>`).join("")}<th>Source</th></tr></thead>
-      <tbody id="remaining"></tbody></table>
-    <div class="remaining-pagination">
-      <span id="remaining-page" role="status"></span>
-      <nav aria-label="Functions remaining pagination">
-        <button class="step" id="remaining-prev" aria-label="Previous page">← Previous</button>
-        <button class="step" id="remaining-next" aria-label="Next page">Next →</button>
-      </nav>
-    </div></div>
     <p class="note">Last updated: ${esc(progress.updated)}</p>`;
   wireNav();
   const onLibraryMap = key => {
@@ -1267,25 +1295,25 @@ async function client(name) {
   function draw() {
     const g = cv.getContext("2d"), dpr = devicePixelRatio || 1;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#1d1f24"; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = "#121822"; g.fillRect(0, 0, cv.width, cv.height);
     for (const b of boxes) {
       g.globalAlpha = (b.p ? keepFile(b.p) : keep(b.f)) ? 1 : 0.2;
       g.fillStyle = b.p ? fileTileColor(b.p) : mapMode === "native" ? nativeColor(b.f) : color(b.f[2], b.f[5], b.f[4]);
       g.fillRect(b.x, b.y, b.w, b.h);
-      if (b.w > 4 && b.h > 4) { g.strokeStyle = "#2a2c33"; g.lineWidth = 0.5; g.strokeRect(b.x, b.y, b.w, b.h); }
+      if (b.w > 4 && b.h > 4) { g.strokeStyle = "#1a2332"; g.lineWidth = 0.5; g.strokeRect(b.x, b.y, b.w, b.h); }
     }
     g.globalAlpha = 1;
-    for (const fr of frames) { g.strokeStyle = "#16181d"; g.lineWidth = 2; g.strokeRect(fr.x, fr.y, fr.w, fr.h); }
+    for (const fr of frames) { g.strokeStyle = "#0b1018"; g.lineWidth = 2; g.strokeRect(fr.x, fr.y, fr.w, fr.h); }
     // group labels: folder in Source files mode, class unit otherwise; only where the group is big enough to read
-    g.font = "600 11px Inter, sans-serif"; g.textBaseline = "top";
+    g.font = "700 11px Verdana, Arial, sans-serif"; g.textBaseline = "top";
     for (const fr of frames) {
       if (!fr.folder || fr.w < 70 || fr.h < 28) continue;
       let text = fr.folder.replace(/^client\//, "");
       const room = fr.w - 10;
       while (text.length > 3 && g.measureText(text).width > room) text = text.slice(0, -2);
       const w = g.measureText(text).width + 8;
-      g.globalAlpha = 0.75; g.fillStyle = "#16181d"; g.fillRect(fr.x + 2, fr.y + 2, w, 15);
-      g.globalAlpha = 1; g.fillStyle = "#e6e8ee"; g.fillText(text, fr.x + 6, fr.y + 5);
+      g.globalAlpha = 0.85; g.fillStyle = "#0e1520"; g.fillRect(fr.x + 2, fr.y + 2, w, 15);
+      g.globalAlpha = 1; g.fillStyle = "#e3ecf7"; g.fillText(text, fr.x + 6, fr.y + 4);
     }
   }
 
@@ -1356,46 +1384,8 @@ async function client(name) {
   }
 
 
-  const remaining = data.funcs.filter(f => native && views.remaining==="integration" ? !nativeSet.has(hex(f[0])) : f[2]<100).sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[0] - b[0]);
-  let remainingPage = 0, remainingSort = 1, remainingDescending = true;
-  function sortRemaining() {
-    remaining.sort((a, b) => (remainingDescending ? -1 : 1) * (remainingSort === 3 ?
-      units[a[3]].localeCompare(units[b[3]]) : a[remainingSort] - b[remainingSort]) || a[0] - b[0]);
-  }
-  function renderRemaining() {
-    const pages = Math.max(1, Math.ceil(remaining.length / 25));
-    remainingPage = Math.min(remainingPage, pages - 1);
-    const start = remainingPage * 25;
-    document.getElementById("remaining").innerHTML = remaining.slice(start, start + 25).map(f =>
-      `<tr><td>${hex(f[0])}</td><td>${fmt(f[1])} B</td><td>${native && views.remaining==="integration" ? (f[2]===100 ? "Source analog" : "Not exact") : `<span class="remaining-score"><i aria-hidden="true"><b style="width:${f[2]}%"></b></i>${f[2]}%</span>`}</td><td>${esc(units[f[3]])}</td>` +
-      `<td>${sourceLinks(name, f, true) || '<span class="note">No source yet</span>'}</td></tr>`).join("") ||
-      '<tr><td colspan="5">All functions matched.</td></tr>';
-    for (const prefix of ["remaining", "remaining-top"]) {
-      document.getElementById(prefix + "-page").textContent =
-        `Page ${remainingPage + 1} of ${fmt(pages)} · ${remaining.length ? fmt(start + 1) : 0}–${fmt(Math.min(start + 25, remaining.length))} of ${fmt(remaining.length)} functions`;
-      document.getElementById(prefix + "-prev").disabled = remainingPage === 0;
-      document.getElementById(prefix + "-next").disabled = remainingPage === pages - 1;
-    }
-    document.querySelectorAll("[data-remaining-sort]").forEach(button =>
-      button.parentElement.setAttribute("aria-sort", +button.dataset.remainingSort === remainingSort ?
-        (remainingDescending ? "descending" : "ascending") : "none"));
-  }
-  for (const prefix of ["remaining", "remaining-top"]) {
-    document.getElementById(prefix + "-prev").onclick = () => { remainingPage--; renderRemaining(); };
-    document.getElementById(prefix + "-next").onclick = () => { remainingPage++; renderRemaining(); };
-  }
-  document.querySelectorAll("[data-remaining-sort]").forEach(button => {
-    button.onclick = () => {
-      const column = +button.dataset.remainingSort;
-      remainingDescending = column === remainingSort ? !remainingDescending : column === 1 || column === 2;
-      remainingSort = column;
-      sortRemaining();
-      remainingPage = 0;
-      renderRemaining();
-    };
-  });
   function renderCode() {
-    document.getElementById("live-code").innerHTML = `<div class="label">Code <small>(${mb(latest.bytes)}) — ${pct(latest.matched_bytes,latest.bytes)}</small></div>`+codeBar(latest.source_bytes,latest.mined_bytes,latest.partial_bytes,latest.bytes);
+    document.getElementById("live-code").innerHTML = `<div class="label" style="margin-top:0">Code <small>(${mb(latest.bytes)}) — ${pct(latest.matched_bytes,latest.bytes)}</small></div>`+codeBar(latest.source_bytes,latest.mined_bytes,latest.partial_bytes,latest.bytes);
   }
   app.onclick = event => {
     const button = event.target.closest("button[data-view]");
@@ -1405,10 +1395,8 @@ async function client(name) {
     document.querySelectorAll(`#${key}-mode button`).forEach(item => item.setAttribute("aria-pressed", item === button));
     if(key==="libraries") {document.getElementById("library-content").innerHTML=libraryTable(data,views.libraries==="integration",true);wireLibraries(onLibraryMap);}
     if(key==="daily") document.getElementById("live-mining").innerHTML=views.daily==="integration" ? integrationDaily(native,true) : miningGraph(latest,true);
-    if(key==="remaining") {remaining.splice(0,remaining.length,...data.funcs.filter(f=>views.remaining==="integration" ? !nativeSet.has(hex(f[0])) : f[2]<100));sortRemaining();remainingPage=0;document.getElementById("remaining-title").textContent=views.remaining==="integration" ? "Functions not integrated" : "Functions Remaining";renderRemaining();}
   };
   renderCode();
-  renderRemaining();
   liveView = {name, update() {
     if (hIdx !== history.length - 1) return;
     if (applyScores()) { client(name); return; }
@@ -1418,9 +1406,6 @@ async function client(name) {
     document.getElementById("live-status").textContent = `Published snapshot · ${progress.live_updated} · checks every 30s`;
     renderCode();
     document.getElementById("live-mining").innerHTML = native && views.daily==="integration" ? integrationDaily(native,true) : miningGraph(latest,!!native);
-    remaining.splice(0, remaining.length, ...data.funcs.filter(f => native && views.remaining==="integration" ? !nativeSet.has(hex(f[0])) : f[2]<100));
-    sortRemaining();
-    renderRemaining();
     draw();
   }};
 }

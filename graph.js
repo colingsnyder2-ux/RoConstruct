@@ -146,14 +146,14 @@ if (typeof document !== 'undefined') {
   async function init() {
     if(typeof cytoscape==='undefined')throw new Error('Graph library unavailable. Check vendor/cytoscape.min.js.');
     cy=cytoscape({container:$('canvas'),elements:[],style:[
-      {selector:'node',style:{'background-color':'data(color)',label:'data(label)',color:'#dce8fa','font-size':12,'text-wrap':'wrap','text-valign':'bottom','text-margin-y':7,width:25,height:25,'text-background-color':'#0a0e15','text-background-opacity':0.8}},
-      {selector:'edge',style:{width:1.3,'line-color':'#45648e','target-arrow-color':'#45648e','target-arrow-shape':'triangle','curve-style':'bezier'}},
-      {selector:'.dependency',style:{'line-style':'dashed','line-color':'#ff6666','target-arrow-color':'#ff6666'}},
+      {selector:'node',style:{'background-color':'data(color)',label:'data(label)',color:'#e3ecf7','font-size':11,'text-wrap':'wrap','text-valign':'bottom','text-margin-y':6,width:24,height:24,'text-background-color':'#0e1520','text-background-opacity':0.85}},
+      {selector:'edge',style:{width:1.4,'line-color':'#5782b5','target-arrow-color':'#5782b5','target-arrow-shape':'triangle','curve-style':'bezier'}},
+      {selector:'.dependency',style:{'line-style':'dashed','line-color':'#ff7a7a','target-arrow-color':'#ff7a7a'}},
       {selector:'.external',style:{'line-style':'dotted'}},
-      {selector:'.unresolved',style:{'border-width':4,'border-color':'#d8a63a'}},
-      {selector:'.critical',style:{'border-width':5,'border-color':'#ff6666'}},
-      {selector:'.path',style:{'border-width':5,'border-color':'#fff'}},
-      {selector:':selected',style:{'border-width':4,'border-color':'#fff','font-size':16,'font-weight':'bold','text-background-opacity':1}}
+      {selector:'.unresolved',style:{'border-width':4,'border-color':'#e2a73b'}},
+      {selector:'.critical',style:{'border-width':5,'border-color':'#ff7a7a'}},
+      {selector:'.path',style:{'border-width':5,'border-color':'#ffffff'}},
+      {selector:':selected',style:{'border-width':4,'border-color':'#ffffff','font-size':14,'font-weight':'bold','text-background-opacity':1}}
     ]});
     cy.on('tap','node',event=>select(event.target.id()).catch(fail));
     const clients=await json('graph-data/clients.json');for(const c of clients)$('client').append(new Option(c,c));

@@ -1,0 +1,304 @@
+/* Classic Roblox 2008–2010 Dark Theme for RoConstruct */
+:root {
+  color-scheme: dark;
+  --bg: #0c121c;
+  --shell: #141c28;
+  --panel: #192231;
+  --panel2: #1f2a3c;
+  --panel3: #253349;
+  --line: #2d425f;
+  --line2: #41618a;
+  --line-dark: #253b59;
+  --nav-top: #4b78b0;
+  --nav-bot: #355d8f;
+  --hdr-top: #446fa6;
+  --hdr-bot: #2f5482;
+  --text: #e3ecf7;
+  --dim: #95aac4;
+  --link: #6bb5ff;
+  --link-hover: #99ceff;
+  --maroon: #f0b35a;
+  --accent: #4b86d4;
+  --accent2: #6bb5ff;
+  --cyan: #6bb5ff;
+  --green: #46b949;
+  --blue: #4a90e2;
+  --amber: #e2a73b;
+  --red: #e55b5b;
+  --grey: #2a3547;
+  --sans: Verdana, Arial, Tahoma, sans-serif;
+  --head: Verdana, Arial, Tahoma, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 12px/1.55 var(--sans);
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: linear-gradient(180deg, #132845 0%, #0e1a2c 240px, #0c121c 520px);
+  background-repeat: no-repeat;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+code {
+  color: #8cc8ff;
+  background: #101722;
+  border: 1px solid var(--line);
+  padding: 1px 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* Centered classic 940px Roblox #Container shell (Dark) */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--shell);
+  border-left: 1px solid var(--line2);
+  border-right: 1px solid var(--line2);
+  box-shadow: 0 0 22px rgba(0, 0, 0, .55);
+  padding: 0 22px 28px;
+}
+
+/* Classic 2010 Site Banner (Night Cityscape) + Steel-Blue Primary Nav Bar */
+.top {
+  margin: 0 -22px 22px;
+  border-bottom: 1px solid var(--line-dark);
+  background: var(--shell);
+}
+
+.top-banner {
+  position: relative;
+  min-height: 76px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  border-bottom: 1px solid #223b5c;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 36' preserveAspectRatio='none'%3E%3Cg fill='%23102036' stroke='%23335680' stroke-width='1'%3E%3Crect x='10' y='14' width='24' height='22'/%3E%3Crect x='38' y='6' width='22' height='30'/%3E%3Crect x='64' y='18' width='28' height='18'/%3E%3Crect x='108' y='10' width='20' height='26'/%3E%3Crect x='134' y='20' width='32' height='16'/%3E%3Crect x='184' y='12' width='24' height='24'/%3E%3Crect x='710' y='16' width='28' height='20'/%3E%3Crect x='744' y='8' width='22' height='28'/%3E%3Crect x='772' y='14' width='30' height='22'/%3E%3Crect x='810' y='10' width='22' height='26'/%3E%3Crect x='838' y='18' width='32' height='18'/%3E%3Crect x='876' y='5' width='24' height='31'/%3E%3Crect x='906' y='15' width='26' height='21'/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 36px no-repeat,
+    linear-gradient(180deg, #1f3c63 0%, #162b47 62%, #112036 100%);
+}
+
+.top .brand {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+.top .brand img {
+  height: 40px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55));
+}
+
+.top-left, .top-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 130px;
+}
+.top-right { justify-content: flex-end; }
+
+/* Classic 2010 #Header .Navigation steel-blue bar with 1px white dividers */
+.top nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0 8px;
+  min-height: 34px;
+  background: linear-gradient(180deg, var(--nav-top) 0%, var(--nav-bot) 100%);
+  border-top: 1px solid #6b96cc;
+}
+
+.top nav a {
+  color: #ffffff;
+  font: 14px/32px Arial, Helvetica, sans-serif;
+  padding: 0 12px;
+  text-decoration: none;
+  position: relative;
+  text-shadow: 0 1px 1px rgba(0, 15, 35, .55);
+}
+.top nav a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1px solid rgba(255, 255, 255, .4);
+}
+.top nav a:hover {
+  background: rgba(255, 255, 255, .14);
+  text-decoration: underline;
+  color: #ffffff;
+}
+.top nav a.on,
+.top nav a[aria-current="page"] {
+  font-weight: 700;
+  background: #274873;
+  color: #ffffff;
+}
+
+/* Classic Web 2.0 Dark Buttons */
+.btn, button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font: 700 11px/1.2 var(--sans);
+  color: #e6effa;
+  background: linear-gradient(180deg, #334866 0%, #24344c 100%);
+  border: 1px solid #4c6c96;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover, button.btn:hover {
+  background: linear-gradient(180deg, #3e587c 0%, #2c405e 100%);
+  border-color: #6b96cc;
+  text-decoration: none;
+  color: #ffffff;
+}
+.btn svg { width: 14px; height: 14px; flex: none; }
+
+/* Glossy steel-blue Login-style button */
+.btn.blue, .btn.discord {
+  color: #ffffff;
+  background: linear-gradient(180deg, #4f7db5 0%, #355d8f 100%);
+  border: 1px solid #244063;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .5);
+}
+.btn.blue:hover, .btn.discord:hover {
+  background: linear-gradient(180deg, #5d8ec9 0%, #3f6ba3 100%);
+  color: #ffffff;
+}
+.btn.discord svg { color: #ffffff; }
+
+/* Iconic 2010 glossy green PLAY NOW pill CTA */
+.btn.play, .join, .join.solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff !important;
+  font: 700 11px/1.2 var(--sans);
+  padding: 6px 14px;
+  border-radius: 13px;
+  border: 1px solid #1d540d;
+  background: linear-gradient(180deg, #5ec435 0%, #37911a 52%, #277010 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 3px rgba(0, 0, 0, .4);
+  text-shadow: 0 1px 1px rgba(0, 35, 0, .7);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.play:hover, .join:hover, .join.solid:hover {
+  background: linear-gradient(180deg, #6ed444 0%, #41a621 52%, #2f8214 100%);
+  text-decoration: none;
+  color: #ffffff !important;
+}
+
+/* Classic 2010 Module Header Bars */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 28px 0 0;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, var(--hdr-top) 0%, var(--hdr-bot) 100%);
+  border: 1px solid var(--line2);
+  border-bottom: 0;
+  color: #ffffff;
+}
+.head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 700 13px/1.25 var(--head);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 15, 35, .55);
+}
+.head h2 small {
+  display: inline;
+  font: 400 10px var(--sans);
+  color: #c8def7;
+  margin-right: 6px;
+  text-transform: uppercase;
+}
+.head p {
+  margin: 0;
+  color: #dbe9f8;
+  font-size: 11px;
+  max-width: 580px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.warn {
+  margin: 4px 0 0 !important;
+  color: #ffe08a !important;
+  font-weight: 700;
+}
+
+/* Classic 2010 Dark #Footer */
+footer {
+  max-width: 960px;
+  margin: 0 auto 28px;
+  background: var(--shell);
+  border-left: 1px solid var(--line2);
+  border-right: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+  padding: 14px 22px 18px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--dim);
+}
+footer .foot-links {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 7px;
+}
+footer .foot-links a {
+  color: var(--link);
+  margin: 0 4px;
+  font-weight: 700;
+}
+footer .foot-sub {
+  margin: 4px 0 6px;
+  color: var(--line2);
+  font-size: 10px;
+}
+footer .foot-sub a { color: #8cbef2; margin: 0 3px; }
+footer .foot-copy {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: var(--dim);
+}
+
+@media (max-width: 680px) {
+  .top-banner { flex-wrap: wrap; justify-content: center; min-height: auto; padding: 8px 10px; }
+  .top-left, .top-right { min-width: 0; }
+  .top .brand { order: -1; width: 100%; justify-content: center; margin-bottom: 4px; }
+  .top .brand img { height: 32px; }
+  .top nav a { padding: 0 8px; font-size: 12px; line-height: 28px; }
+}

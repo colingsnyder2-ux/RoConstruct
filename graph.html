@@ -1,10 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoConstruct Dependency Graph</title><link rel="icon" href="favicon.ico"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="graph.css"></head>
-<body><header><a href="index.html"><img src="logo.png" alt="RoConstruct" height="28"></a><nav><a href="index.html">Home</a><a href="sources.html">Sources</a><a href="findings.html">Findings</a><a href="graph.html" aria-current="page">Dependency Graph</a></nav></header>
-<main><h1>Function dependency explorer</h1><p class="muted">Original addresses. Observed calls. Separate mining and integration evidence.</p>
-<section class="toolbar"><label>Client <select id="client"></select></label><label class="search">Find address, function, class <input id="search" placeholder="0067d9b0 or updateGeometry" autocomplete="off"></label><label>Depth <select id="depth"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><button id="p2">Focus P2 Rendering</button><button id="fit">Fit graph</button></section>
-<div id="results" aria-live="polite"></div>
-<section class="toolbar"><label>Mining <select id="mining"><option value="">All</option><option>MINED</option><option>PARTIAL</option><option>UNMINED</option></select></label><label>Integration <select id="integration"><option value="">All</option><option>COMPILED</option><option>LINKED</option><option>RUNTIME_VERIFIED</option><option>BLOCKED</option><option value="NOT_LINKED">Not linked</option></select></label><label><input type="checkbox" id="unresolved"> Highlight unresolved</label><label><input type="checkbox" id="critical"> Highlight critical blockers</label></section>
-<div class="workspace"><section class="network"><div id="canvas" role="img" aria-label="Interactive function dependency network"></div><p id="message" role="status">Loading graph index…</p><div class="legend"><span class="unmined">● Unmined</span><span class="partial">● Partial</span><span class="mined">● Mined</span><span class="linked">● Linked</span><span class="runtime">● Runtime verified</span><span class="blocked">● Blocked</span><span>→ call · dashed → dependency · dotted → import</span></div></section><aside><h2>Function details</h2><div id="details">Select a function.</div><h2>Recommended next</h2><p class="muted">Heuristic integration queue. Refresh server claim before work.</p><div id="queue"></div></aside></div>
-<p class="muted">Only bounded neighborhoods drawn (maximum 150 nodes). Unresolved virtual slots retain unknown targets. Call edges do not imply integration blockers. P2 preset seeds identify requested rendering entry points; edges come from inventory evidence.</p></main>
-<script src="vendor/cytoscape.min.js"></script><script src="graph.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoConstruct Dependency Graph</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="roblox2010.css">
+<link rel="stylesheet" href="graph.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-banner">
+      <div class="top-left">
+        <a class="btn discord" href="https://discord.gg/Tayg763nrG"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.4 2.85a.07.07 0 00-.08.04c-.21.38-.45.87-.61 1.26a18.3 18.3 0 00-5.48 0 12.6 12.6 0 00-.62-1.26.08.08 0 00-.08-.04 19.7 19.7 0 00-4.92 1.52.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13l.37-.29a.07.07 0 01.08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 01.08.01l.37.29a.07.07 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 00.08.03 19.8 19.8 0 006-3.03.08.08 0 00.03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>Discord</a>
+      </div>
+      <a class="brand" href="index.html"><img src="logo.png" alt="RoConstruct"></a>
+      <div class="top-right">
+        <a class="btn play" href="https://github.com/colingsnyder2-ux/RoConstruct"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#clients">Clients</a>
+      <a href="index.html#contributors">Contributors</a>
+      <a href="castle/">Demo</a>
+      <a href="sources.html">Sources</a>
+      <a href="findings.html">Findings</a>
+      <a href="graph.html" aria-current="page">Graph</a>
+    </nav>
+  </header>
+  <main>
+    <div class="graph-hero">
+      <h1>Function dependency explorer</h1>
+      <p class="muted">Original addresses. Observed calls. Separate mining and integration evidence.</p>
+    </div>
+    <section class="toolbar"><label>Client <select id="client"></select></label><label class="search">Find address, function, class <input id="search" placeholder="0067d9b0 or updateGeometry" autocomplete="off"></label><label>Depth <select id="depth"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><button id="p2">Focus P2 Rendering</button><button id="fit">Fit graph</button></section>
+    <div id="results" aria-live="polite"></div>
+    <section class="toolbar"><label>Mining <select id="mining"><option value="">All</option><option>MINED</option><option>PARTIAL</option><option>UNMINED</option></select></label><label>Integration <select id="integration"><option value="">All</option><option>COMPILED</option><option>LINKED</option><option>RUNTIME_VERIFIED</option><option>BLOCKED</option><option value="NOT_LINKED">Not linked</option></select></label><label><input type="checkbox" id="unresolved"> Highlight unresolved</label><label><input type="checkbox" id="critical"> Highlight critical blockers</label></section>
+    <div class="workspace"><section class="network"><div id="canvas" role="img" aria-label="Interactive function dependency network"></div><p id="message" role="status">Loading graph index…</p><div class="legend"><span class="unmined">● Unmined</span><span class="partial">● Partial</span><span class="mined">● Mined</span><span class="linked">● Linked</span><span class="runtime">● Runtime verified</span><span class="blocked">● Blocked</span><span>→ call · dashed → dependency · dotted → import</span></div></section><aside><h2>Function details</h2><div id="details">Select a function.</div><h2>Recommended next</h2><p class="muted">Heuristic integration queue. Refresh server claim before work.</p><div id="queue"></div></aside></div>
+    <p class="muted">Only bounded neighborhoods drawn (maximum 150 nodes). Unresolved virtual slots retain unknown targets. Call edges do not imply integration blockers. P2 preset seeds identify requested rendering entry points; edges come from inventory evidence.</p>
+  </main>
+</div>
+<footer>
+  <div class="foot-links"><a href="index.html">Home</a> | <a href="index.html#clients">Clients</a> | <a href="index.html#contributors">Contributors</a> | <a href="sources.html">Sources</a> | <a href="findings.html">Findings</a> | <a href="graph.html">Dependency Graph</a></div>
+  <div class="foot-sub"><a href="https://discord.gg/Tayg763nrG">Discord</a> | <a href="https://github.com/colingsnyder2-ux/RoConstruct">GitHub Repository</a> | <a href="https://github.com/colingsnyder2-ux/RoConstruct/tree/work">Work Branch</a></div>
+  <p class="foot-copy">RoConstruct — Classic Roblox client source recovery &amp; native reconstruction research project.</p>
+</footer>
+<script src="vendor/cytoscape.min.js"></script>
+<script src="graph.js"></script>
+</body>
+</html>
