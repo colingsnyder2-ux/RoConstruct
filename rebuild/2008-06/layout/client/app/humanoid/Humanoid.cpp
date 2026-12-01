@@ -448,16 +448,6 @@ bool HumanoidState::canTransition(int event)
 }
 }
 
-// INFERRED: the disassembly pushes only one argument to fn_00543640, so it is declared
-// with one parameter here instead of the two in the supplied declaration.
-extern "C" int fn_00543640(int a1);
-extern "C" int fn_0054c630(int a1);
-
-extern "C" int fn_0054c610(int a1)
-{
-    return fn_0054c630(fn_00543640(a1));
-}
-
 // INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used
 // so the compiler emits a ___RTDynamicCast(obj, 0, src, dst, 0) call.
 struct FnBase005d9db0 {
@@ -491,13 +481,4 @@ extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int 
             fn_005d8540(d, cb);
         }
     }
-}
-
-// 2008-06 native RBX::Humanoid statics: modelIsCharacter 005d9a20 (null test, dynamic_cast<ModelInstance*>, tail-jump to
-// ModelInstance::getHumanoid 005d8690) and getLocalHumanoidFromContext 005d9bb0 (findLocalCharacter 0049aca0 first).
-#include "Network/Players.h"
-
-namespace RBX
-{
-
 }

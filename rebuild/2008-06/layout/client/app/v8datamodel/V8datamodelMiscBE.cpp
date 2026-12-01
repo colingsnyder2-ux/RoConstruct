@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0044bdc0.cpp
+// TmplInst_0045c580.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_0044bdc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0045c580.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Team.h"
+#include "v8datamodel/UserController.h"
+#include "util/Object.h"
 
-// INFERRED: the disassembly names GameSettings::GameSettings and shared_ptr<Script>
-// constructors, which look like identical-code-folded twins of the Team ones.
-// The real vendor body is the Creatable<Instance>::create<T>() template:
-//     return boost::shared_ptr<T>(new T(), Deleter());
-// I assume Team.h declares Creatable<Instance> with that template body, so an
-// explicit instantiation produces this function.
-// The headers were not visible, so this was not compiled or checked against the bytes.
-template boost::shared_ptr<RBX::Team> RBX::Creatable<RBX::Instance>::create<RBX::Team>();
+template boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>();

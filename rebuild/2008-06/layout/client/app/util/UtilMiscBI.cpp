@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00639fd0.cpp
+// Inferred_0063a080.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00639fd0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0063a080.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_00639fd0 (placeholder name for 00639fd0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Clothing.h"
-#include "v8tree/Instance.h"
+// INFERRED: sub_0063a080 (placeholder name for 0063a080 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Object.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
+#include "util/Object.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/Teams.h"
 
 namespace RBX
 {
 
-boost::shared_ptr<Object> __stdcall sub_00639fd0()
+boost::shared_ptr<RBX::Object> __stdcall sub_0063a080()
 {
-	return Creatable<Instance>::create<Skin>();
+	return RBX::Creatable<RBX::Instance>::create<RBX::Teams>();
 }
 
 }

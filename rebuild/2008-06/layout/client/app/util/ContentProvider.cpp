@@ -296,62 +296,26 @@ template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIn
 }
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ContentProvider>();
 
-#include "util/ContentRequest.h"
-#include "util/StandardOut.h"
+// NOT BYTE-EXACT (478 B vs 417 B: exception-state layout differs; 3 spelling variants tried), same behaviour as the donor, never census.
+// 2008-06 native RBX::ContentProvider::requestContentString(ContentId) 00562730 (417 B; hidden shared_ptr result, ret 8). Body after the
+// donor tools/openrbx ContentProvider::requestContentString: loadContent(id, 1, 0) 00561980 (mode 1 pushed before the null callback,
+// `push 0 / push 1` at 00562755), NULL -> empty result; else under contentCacheMutex (+0x170) a missing `data` is filled by reading
+// the cached file (ifstream, binary) into an ostringstream through boost::iostreams::copy (copy_impl 0055f4f0) and `new std::string`.
+#include <boost/iostreams/copy.hpp>
 
 namespace RBX {
-void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
-{
-    try {
-        std::istringstream input(*text);
-        callback(result, input);
-    } catch (std::exception& error) {
-        StandardOut::singleton()->print(MESSAGE_ERROR, "ContentProvider callback exception: %s", error.what());
+boost::shared_ptr<const std::string> ContentProvider::requestContentString(ContentId id) {
+    CachedContent* content = loadContent(id, 1, NULL);
+    if (!content)
+        return boost::shared_ptr<const std::string>();
+
+    boost::mutex::scoped_lock lock(contentCacheMutex);
+    if (!content->data) {
+        std::ifstream stream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary);
+        std::ostringstream data;
+        boost::iostreams::copy(stream, data);
+        content->data.reset(new std::string(data.str()));
     }
+    return content->data;
 }
-}
-
-// INFERRED: sub_0049fa40 (placeholder name for 0049fa40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <boost/any.hpp>
-#include "AppLeaves2008/DHTMLWindowService2008.h"
-
-namespace RBX
-{
-	struct SignalArgsReceiver
-	{
-		virtual ~SignalArgsReceiver();
-		virtual void raise(const std::vector<boost::any>& arguments);
-	};
-
-	struct SignalArgsOwner
-	{
-		SignalArgsReceiver* receiver;
-	};
-
-	void __fastcall sub_0049fa40(SignalArgsOwner* self, int /*edx*/, std::string a, int b, std::string c)
-	{
-		std::vector<boost::any> arguments(3);
-		arguments[0] = a;
-		arguments[1] = b;
-		arguments[2] = c;
-		self->receiver->raise(arguments);
-	}
-}
-
-// INFERRED: RBX::ContentProvider::sub_00562530 (placeholder name for 00562530 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
-{
-	CachedContent* content = loadContent(id, 1, &callback);
-	if (content)
-	{
-		if (content->data)
-		{
-			callback((::RBX::RequestResult)1, static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
-		}
-		else
-		{
-			callback((::RBX::RequestResult)1, static_cast<std::istream&>(std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
-		}
-	}
 }

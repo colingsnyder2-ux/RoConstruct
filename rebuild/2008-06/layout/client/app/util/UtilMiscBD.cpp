@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00597740.cpp
+// TwinInst_006154e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_00597740.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_006154e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,11 +17,10 @@
 // =============================================================================
 
 #include "reflection/type.h"
-#include "util/Sound.h"
-#include "util/TextureId.h"
+#include "util/MeshId.h"
 #include "util/Utilities.h"
 #include "G3D/format.h"
-#include "AppUnit594_2008/TextureIdType2008.h"
+#include "util/MeshIdType.h"
 #include <stdexcept>
 
 namespace RBX
@@ -29,22 +28,22 @@ namespace RBX
 	namespace Reflection
 	{
 		template<>
-		TextureId& Value::genericConvert<TextureId>()
+		MeshId& Value::genericConvert<MeshId>()
 		{
-			TextureId* id = boost::any_cast<TextureId>(&value);
+			MeshId* id = boost::any_cast<MeshId>(&value);
 			if (id)
 				return *id;
 			if (isType<std::string>())
 			{
-				Soundscape::SoundId v;
-				if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value), v))
+				MeshId v;
+				if (StringConverter<MeshId>::convertToValue(*boost::any_cast<std::string>(&value), v))
 				{
 					value = v;
-					_type = &Type::singleton<ContentId>();
-					return *boost::any_cast<TextureId>(&value);
+					_type = &Type::singleton<MeshId>();
+					return *boost::any_cast<MeshId>(&value);
 				}
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
 		}
 	}
 }

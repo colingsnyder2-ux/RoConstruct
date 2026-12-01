@@ -1,10 +1,10 @@
 // =============================================================================
-// Pair__AggregatingSceneManagerBucket2008.cpp
+// Pair__MaterialFactoryAttributes2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8kernel/Pair__AggregatingSceneManagerBucket2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8kernel/Pair__MaterialFactoryAttributes2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,66 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "RenderLib/SceneManager2008.h"
-#include <G3D/g3dmath.h>
-#include <algorithm>
-namespace RBX { namespace RenderBase {
-static bool isFinite(const G3D::Matrix3& m)
-{
-	for (int i = 0; i < 3; ++i) {
-		for (int j = 0; j < 3; ++j) {
-			if (!G3D::isFinite(m[i][j])) {
-				return false;
-			}
-		}
-	}
+#include "ViewNew/MaterialFactory2008.h"
 
-	return true;
+bool RBX::ViewNew::MaterialFactory::Attributes::operator<(const Attributes& other) const
+{
+    if (color < other.color) return true;
+    if (color > other.color) return false;
+    if (transparency < other.transparency) return true;
+    if (transparency > other.transparency) return false;
+    return reflectance < other.reflectance;
 }
 
-static bool isReasonable(const G3D::Vector3& v)
-{
-	if (!v.isFinite()) {
-		return false;
-	}
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+#include "RenderLib/Material2008.h"
+#include <map>
 
-	for (int i = 0; i < 3; ++i) {
-		if (G3D::abs(v[i]) > 1e10) {
-			return false;
-		}
-	}
-
-	return true;
-}
-
-static bool isReasonable(const G3D::CoordinateFrame& cframe)
-{
-	return isReasonable(cframe.translation) && isFinite(cframe.rotation);
-}
-
-void AggregatingSceneManager::Bucket::addToQueue(const G3D::ReferenceCountedPointer<Chunk>& chunk)
-{
-	if (chunk->aggregate.createStrongPtr().notNull()) {
-		return;
-	}
-
-	if (chunk->getMesh().isNull()) {
-		return;
-	}
-
-	if (chunk->getMesh()->detailLevel(1.0f)->primitive != G3D::RenderDevice::QUADS) {
-		return;
-	}
-
-	if (!isReasonable(chunk->cframe())) {
-		return;
-	}
-
-	if (std::find(queue.begin(), queue.end(), chunk) != queue.end()) {
-		return;
-	}
-
-	queue.push_back(chunk);
-}
-
-} }
+template class std::map<RBX::ViewNew::MaterialFactory::Attributes, G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase> >;
+template G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase>::WeakReferenceCountedPointer(const G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase>&);
+template G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase>& G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase>::operator=(const G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase>&);

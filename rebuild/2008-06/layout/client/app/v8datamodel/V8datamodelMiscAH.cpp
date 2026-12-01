@@ -1,10 +1,10 @@
 // =============================================================================
-// CharacterAppearance__TmplInst_004949f0.cpp
+// TmplInst_00490260.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CharacterAppearance__TmplInst_004949f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_00490260.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -28,4 +28,4 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Shirt, RBX::Clothing, RBX::sShirt>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Skin, RBX::CharacterAppearance, RBX::sSkin>::Creator::create() const;

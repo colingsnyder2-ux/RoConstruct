@@ -1,10 +1,10 @@
 // =============================================================================
-// CloneProp_004b3750.cpp
+// datamodel__BoostStringBindInvoker_00577630.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CloneProp_004b3750.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__BoostStringBindInvoker_00577630.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Backpack.h"
-#include "util/Name.h"
+#include <string>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+std::string rbxStringFnA(std::string s);
+std::string rbxStringFnB(std::string s);
+
+void assignStringBindA(boost::function0<void>& f, const std::string& s)
+{
+	f = boost::bind(&rbxStringFnA, s);
+}
+
+void assignStringBindB(boost::function0<void>& f, const std::string& s)
+{
+	f = boost::bind(&rbxStringFnB, s);
+}

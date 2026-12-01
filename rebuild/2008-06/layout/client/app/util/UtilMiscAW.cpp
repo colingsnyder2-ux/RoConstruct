@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0040de90.cpp
+// Sound__AutoRecover_005b87a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0040de90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Sound__AutoRecover_005b87a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
 #include "util/Object.h"
+#include "util/StandardOut.h"
 
-namespace RBX
+#include <fmod.h>
+#include <fmod_errors.h>   // static FMOD_ErrorString: the original passes errcode in eax (file-local copy)
+
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "FMOD %d: %s", result, buf);
+        }
+    }
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Member, RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sMember>::Creator::create() const;

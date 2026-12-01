@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005ab6c0.cpp
+// FunctorInst_005acee0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/TwinInst_005ab6c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/FunctorInst_005acee0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]
+#include <string>
+#include <vector>
 #include <boost/shared_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "script/ThreadRef.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
-// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "script/ScriptContext.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ScriptContext>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > > F;
+template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);

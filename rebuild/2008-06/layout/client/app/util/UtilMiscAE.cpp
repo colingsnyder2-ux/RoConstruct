@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_004b32d0.cpp
+// TwinInst_005e3b30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_004b32d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_005e3b30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_004b32d0 (placeholder name for 004b32d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Object.h"
-#include "util/Object.h"
-#include "v8tree/Instance.h"
 #include "v8datamodel/JointInstance.h"
-#include "V8DataModel/JointInstance.h"
-
-namespace RBX
-{
-
-boost::shared_ptr<RBX::Object> __stdcall sub_004b32d0()
-{
-    return RBX::Creatable<RBX::Instance>::create<RBX::Motor>();
-}
-
-}
+template class RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
+namespace RBX { template RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::FactoryProduct(Joint*); }

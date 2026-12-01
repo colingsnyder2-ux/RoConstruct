@@ -1,10 +1,10 @@
 // =============================================================================
-// Workspace__ResizeToolCore.cpp
+// PartInstance__PartInstanceTouchThisStep.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Workspace__ResizeToolCore.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__PartInstanceTouchThisStep.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ResizeTool.h"
-#include "StandardVerbs.h"
+#include "v8datamodel/PartInstance.h"
+
 namespace RBX
 {
-char sResizeTool[] = "Resize";
-ResizeTool::ResizeTool(Workspace* w) : Named<ArrowToolBase, sResizeTool>(w), overHandle(false), moveAxis(0), movePerp(0) {}
-
-template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
-    return new ResizeTool(dataModel->getWorkspace());
-}
-
-template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
-    return NativeToolName<ResizeTool>::get();
-}
+	void PartInstance::onTouchThisStep(boost::shared_ptr<PartInstance> other)
+	{
+		event_Touched.fire(this, other);
+	}
 }

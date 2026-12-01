@@ -1,10 +1,10 @@
 // =============================================================================
-// Name__AppUnit400_2008Creators.cpp
+// Name__Exact_PhysicsSenderRecovery_004cce00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Name__AppUnit400_2008Creators.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Name__Exact_PhysicsSenderRecovery_004cce00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,40 +16,143 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/RunStateOwner.h"
-#include "v8datamodel/DebugSettings.h"
-#include "CRenderSettings.h"
-#include "v8datamodel/Team.h"
+#include "Network/PhysicsSenders2008.h"
+#include "Network/Replicator2008.h"
+#include "Network/NetworkSettings.h"
 #include "Network/Player.h"
-#include "v8datamodel/Selection.h"
-#include "util/Object.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/PhysicsService.h"
+#include "v8tree/Service.h"
+#include "reflection/signal.h"
+#include <RakPeerInterface.h>
+#include <GetTime.h>
+#include <boost/bind.hpp>
+#include <algorithm>
 
-namespace RBX
+namespace
 {
-	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	float physicsResetValue = 2.0f;
+
+	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
 	{
-		return Creatable<Instance>::create<Class>();
+		item.lastFrame = item.part->getCoordinateFrame();
+		item.accumulated = physicsResetValue;
+		item.lastSendStep = 0;
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::RunService> RBX::Creatable<RBX::Instance>::create<RBX::RunService>();
-template boost::shared_ptr<RBX::DebugSettings> RBX::Creatable<RBX::Instance>::create<RBX::DebugSettings>();
-template boost::shared_ptr<CRenderSettings> RBX::Creatable<RBX::Instance>::create<CRenderSettings>();
-template boost::shared_ptr<RBX::Team> RBX::Creatable<RBX::Instance>::create<RBX::Team>();
-template boost::shared_ptr<RBX::Network::Player> RBX::Creatable<RBX::Instance>::create<RBX::Network::Player>();
-template boost::shared_ptr<RBX::Selection> RBX::Creatable<RBX::Instance>::create<RBX::Selection>();
+namespace RBX
+{
+	namespace Network
+	{
+		int PhysicsSender::sendPackets(int maxPackets)
+		{
+			PartItems::nth_index<1>::type& index = items.get<1>();
+			PartItems::nth_index<1>::type::iterator& cursor = nextItem;
+			unsigned int maxBytes = this->replicator->peer->GetMTUSize(this->replicator->remotePlayerId);
+			maxBytes += NetworkSettings::singleton().physicsMtuAdjust;
+			RakNet::BitStream packet(maxBytes);
+			int packets = 0;
+			bool open = false;
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RunService, RBX::Instance, RBX::sRunService>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item, RBX::sDebugSettings>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Team, RBX::Instance, RBX::sTeam>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance, RBX::sSelection>::Creator::create() const;
+			while (cursor != index.end())
+			{
+				if (!open)
+				{
+					if (packets >= maxPackets)
+						break;
+					packet.Reset();
+					++packets;
+					open = true;
+					packet << (unsigned char)24;
+					packet << (int)RakNet::GetTime();
+					packet << (unsigned char)80;
+				}
 
-template class boost::shared_ptr<CRenderSettings>;
-template class boost::shared_ptr<RBX::DebugSettings>;
-template class boost::shared_ptr<RBX::Network::Player>;
+				PartItem snapshot(*cursor);
+				if (!writePhysicsSnapshot(packet, snapshot))
+				{
+					++cursor;
+					continue;
+				}
+
+				if (snapshot.part->getPrimitive()->getAssembly())
+				{
+					snapshot.accumulated = physicsResetValue;
+					snapshot.lastFrame = snapshot.part->getCoordinateFrame();
+					index.modify(cursor, boost::bind(&resetPhysicsItem, _1));
+					++cursor;
+				}
+				else
+				{
+					cursor = index.erase(cursor);
+				}
+
+				if ((unsigned int)packet.GetNumberOfBytesUsed() > maxBytes)
+				{
+					this->replicator->serializeId(packet, 0);
+					this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
+						this->replicator->remotePlayerId, false);
+					open = false;
+				}
+			}
+
+			if (open)
+			{
+				this->replicator->serializeId(packet, 0);
+				this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
+					this->replicator->remotePlayerId, false);
+			}
+			return packets;
+		}
+
+		void PhysicsSender::step()
+		{
+			if (!physicsService)
+			{
+				physicsService = shared_from(ServiceProvider::create<PhysicsService>(replicator));
+				std::for_each(physicsService->parts.begin(), physicsService->parts.end(),
+					boost::bind(&PhysicsSender::addPhysicsInstance, this,
+						boost::bind(&shared_from<Instance>, _1)));
+				partAddedConnection = PhysicsService::eventAdded.connect(physicsService.get(),
+					boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
+			}
+
+			++stepCount;
+			ModelInstance* character = 0;
+			G3D::CoordinateFrame playerFrame;
+			Player* player = this->replicator->findTargetPlayer();
+			if (player)
+			{
+				character = player->getCharacter();
+				if (character)
+				{
+					PartInstance* primary = character->getPrimaryPart();
+					if (primary)
+						playerFrame = primary->getCoordinateFrame();
+				}
+			}
+
+			int budget = NetworkSettings::singleton().physicsReplicationUpdateRate / 30;
+			if (!budget)
+				budget = 1;
+			PartItems::nth_index<2>::type& index = items.get<2>();
+			while (budget > 0)
+			{
+				PartItems::nth_index<2>::type::iterator next = index.begin();
+				if (next == index.end())
+					break;
+				PartItem snapshot(*next);
+				if (snapshot.lastSendStep > 0)
+					--budget;
+				if (snapshot.update(playerFrame, character, stepCount))
+					index.replace(next, snapshot);
+				else
+					break;
+			}
+			nextItem = items.get<1>().begin();
+		}
+	}
+}

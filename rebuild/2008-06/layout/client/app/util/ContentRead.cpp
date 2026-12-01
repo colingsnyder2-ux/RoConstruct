@@ -1,10 +1,10 @@
 // =============================================================================
-// Thunk_0042d180.cpp
+// ContentProvider__ContentRead.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/Thunk_0042d180.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__ContentRead.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,6 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../native-classes/ServiceProvider.cpp"
-#include "script/ScriptContext.h"
-template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ScriptContext>();
+#include "util/ContentRequest.h"
+#include "util/StandardOut.h"
+#include <sstream>
+
+namespace RBX
+{
+void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
+{
+    try {
+        std::istringstream input(*text);
+        callback(result, input);
+    } catch (std::exception& error) {
+        StandardOut::singleton()->print(MESSAGE_ERROR, "ContentProvider callback exception: %s", error.what());
+    }
+}
+}

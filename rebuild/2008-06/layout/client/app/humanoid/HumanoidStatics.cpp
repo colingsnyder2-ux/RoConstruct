@@ -1,10 +1,10 @@
 // =============================================================================
-// ThreadRef__Inferred_005947f0.cpp
+// Humanoid__HumanoidStatics2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/ThreadRef__Inferred_005947f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/humanoid/Humanoid__HumanoidStatics2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/type.h"
-#include "luafunction-threadref/script/ThreadRef.h"
+#include "humanoid/Humanoid2008.h"
+#include "util/Object.h"
+#include "v8datamodel/ModelInstance.h"
+#include "Network/Players.h"
 
-namespace RBX { namespace Reflection {
-
-template<>
-Lua::FunctionRef& Value::convert<Lua::FunctionRef>()
+namespace RBX
 {
-	if (isType<void>())
+	Humanoid* Humanoid::modelIsCharacter(const Instance* testModel)
 	{
-		value = Lua::FunctionRef();
-		_type = &Type::singleton<Lua::FunctionRef>();
+		if (testModel)
+			if (const ModelInstance* model = dynamic_cast<const ModelInstance*>(testModel))
+				return model->findModifierOfType<Humanoid>();
+		return NULL;
 	}
-	Lua::FunctionRef* result = boost::any_cast<Lua::FunctionRef>(&value);
-	if (!result)
-		throw std::runtime_error("Unable to cast value to RBX::Lua::FunctionRef");
-	return *result;
-}
 
-}}
+	Humanoid* Humanoid::getLocalHumanoidFromContext(const Instance* context)
+	{
+		if (ModelInstance* character = Network::Players::findLocalCharacter(context))
+			if (ModelInstance* model = dynamic_cast<ModelInstance*>(static_cast<Instance*>(character)))
+				return model->findModifierOfType<Humanoid>();
+		return NULL;
+	}
+}

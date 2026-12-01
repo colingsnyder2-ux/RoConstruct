@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_00580040.cpp
+// AutoRecover_00629ac0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_00580040.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00629ac0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Feature.h"
-#include "util/Object.h"
+#include "v8datamodel/ClickDetector.h"
+#include "Network/Players.h"
 
-namespace RBX
+// INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
+
+extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
+    float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
+    bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
+    if (distance < maxActivationDistance) {
+        frontendMouseClick = !frontendMouseClick;
+        self->raisePropertyChanged(
+            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
+        if (RBX::Network::Players::backendProcessing(self, true)) {
+            reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
+        }
+    }
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::Creator::create() const;

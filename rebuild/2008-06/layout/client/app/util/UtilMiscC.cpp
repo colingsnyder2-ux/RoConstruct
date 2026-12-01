@@ -45,6 +45,33 @@ boost::shared_ptr<Object> __stdcall sub_00490260()
 
 }
 
+// INFERRED: sub_0049fa40 (placeholder name for 0049fa40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include <boost/any.hpp>
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+
+namespace RBX
+{
+	struct SignalArgsReceiver
+	{
+		virtual ~SignalArgsReceiver();
+		virtual void raise(const std::vector<boost::any>& arguments);
+	};
+
+	struct SignalArgsOwner
+	{
+		SignalArgsReceiver* receiver;
+	};
+
+	void __fastcall sub_0049fa40(SignalArgsOwner* self, int /*edx*/, std::string a, int b, std::string c)
+	{
+		std::vector<boost::any> arguments(3);
+		arguments[0] = a;
+		arguments[1] = b;
+		arguments[2] = c;
+		self->receiver->raise(arguments);
+	}
+}
+
 // INFERRED: sub_00578160 (placeholder name for 00578160 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
 #include "v8tree/Instance.h"
 #include "v8datamodel/BodyMovers.h"
@@ -68,7 +95,6 @@ boost::shared_ptr<Object> __stdcall sub_00578160()
 #include <functional>
 #include <memory>
 #include <boost/weak_ptr.hpp>
-#include <boost/any.hpp>
 #include "util/Object.h"
 
 template class boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
