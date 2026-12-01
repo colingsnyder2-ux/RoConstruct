@@ -82,7 +82,7 @@ code {
 
 .top-banner {
   position: relative;
-  min-height: 82px;
+  min-height: 84px;
   padding: 12px 18px;
   display: flex;
   align-items: center;
@@ -90,15 +90,11 @@ code {
   gap: 12px;
   overflow: hidden;
   border-bottom: 1px solid #223b5c;
-  background-color: #162e52;
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .03) 47%, rgba(0, 0, 0, .08) 50%, transparent 100%),
-    radial-gradient(440px 95px at 50% 50%, rgba(88, 158, 240, .38), transparent 72%),
-    radial-gradient(circle at 10px 10px, rgba(160, 208, 255, .14) 2px, transparent 2.5px),
-    linear-gradient(180deg, #1b3b68 0%, #13294a 100%);
-  background-size: 100% 100%, 100% 100%, 20px 20px, 100% 100%;
-  background-position: 0 0, center, center, 0 0;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 45%, transparent 50%),
+    radial-gradient(420px 85px at 50% 95%, rgba(78, 150, 235, .36), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 84' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='far' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23294d7c' stop-opacity='.65'/%3E%3Cstop offset='1' stop-color='%23122540' stop-opacity='.9'/%3E%3C/linearGradient%3E%3ClinearGradient id='near' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23183357'/%3E%3Cstop offset='1' stop-color='%230c1a2e'/%3E%3C/linearGradient%3E%3Cg id='half'%3E%3Cg fill='%23cde4ff' opacity='.55'%3E%3Ccircle cx='44' cy='14' r='1.1'/%3E%3Ccircle cx='118' cy='10' r='.9'/%3E%3Ccircle cx='186' cy='21' r='1.2'/%3E%3Ccircle cx='252' cy='13' r='1'/%3E%3Ccircle cx='318' cy='18' r='.9'/%3E%3Ccircle cx='388' cy='11' r='1.1'/%3E%3C/g%3E%3Cpath d='M0 84V44h26V28h24v16h18V20h28v24h22V34h26v14h24V40h28v16h24V50h26v34z' fill='url(%23far)'/%3E%3Cpath d='M0 84V56h22V38h28v18h14V30h24v8h8v18h26V44h28v14h22V52h26v12h24V62h22v22z' fill='url(%23near)'/%3E%3Cg fill='%23ffe08a' opacity='.65'%3E%3Crect x='28' y='44' width='3' height='4'/%3E%3Crect x='35' y='44' width='3' height='4'/%3E%3Crect x='42' y='44' width='3' height='4'/%3E%3Crect x='28' y='52' width='3' height='4'/%3E%3Crect x='42' y='52' width='3' height='4'/%3E%3Crect x='70' y='36' width='3' height='4'/%3E%3Crect x='77' y='36' width='3' height='4'/%3E%3Crect x='70' y='44' width='3' height='4'/%3E%3Crect x='77' y='44' width='3' height='4'/%3E%3Crect x='70' y='52' width='3' height='4'/%3E%3Crect x='128' y='50' width='3' height='4'/%3E%3Crect x='135' y='50' width='3' height='4'/%3E%3Crect x='142' y='50' width='3' height='4'/%3E%3Crect x='128' y='58' width='3' height='4'/%3E%3Crect x='135' y='58' width='3' height='4'/%3E%3Crect x='178' y='58' width='3' height='4'/%3E%3Crect x='185' y='58' width='3' height='4'/%3E%3Crect x='228' y='68' width='3' height='4'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23half'/%3E%3Cuse href='%23half' transform='translate(960,0) scale(-1,1)'/%3E%3Crect y='81' width='960' height='3' fill='%234b86d4' opacity='.38'/%3E%3C/svg%3E") bottom center / 100% 84px no-repeat,
+    linear-gradient(180deg, #0e203b 0%, #18365e 56%, #23497c 100%);
 }
 
 .top .brand {
