@@ -52,27 +52,6 @@ extern "C" void __fastcall fn_00557150(RunService* self, int unusedEdx, float st
         r->listener.emit(&step, step);
 }
 
-#include "util/RunStateOwner.h"
-#include "util/StandardOut.h"
-#include <exception>
-
-namespace RBX {
-// 00556b00: constructor fields recovered from native initialization.
-
-
-
-
-
-// 00554da0: enforce native state transitions and notify listeners.
-}
-
-
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::map<RBX::IRunView *,bool,std::less<RBX::IRunView *>,std::allocator<std::pair<RBX::IRunView * const,bool> > >;
-
-
-
 // 004b40a0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
 #include <map>
 #include <set>
@@ -88,6 +67,7 @@ template class std::map<RBX::IRunView *,bool,std::less<RBX::IRunView *>,std::all
 #include <boost/bind.hpp>
 #include <boost/any.hpp>
 #include "reflection/reflection.h"
+#include "util/RunStateOwner.h"
 #include "reflection/function.h"
 #include "util/Object.h"
 

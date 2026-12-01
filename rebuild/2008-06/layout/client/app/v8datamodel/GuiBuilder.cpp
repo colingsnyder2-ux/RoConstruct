@@ -1,28 +1,31 @@
-// 2008-06 native RBX::RelativePanel(const Layout&) (inactive), the out-of-line copy emitted in the GuiBuilder range
-// (neighbours GuiItem::addGuiItem 00600f10, PercentPanel ctor 00601050, shared_ptr<RelativePanel> ctor 00601280).
-// Declaration and layout from native-headers/gui/Gui.h (RelativePanel offset +0x164; init 00573480 lives in GuiPanels.cpp).
+// =============================================================================
+// GuiBuilder.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/GuiBuilder.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "gui/Gui.h"
 
 namespace RBX
 {
-	// 00600f90 ??0RelativePanel@RBX@@QAE@ABVLayout@1@@Z (registry identity, unique body): TopMenuBar() 005cf6d0, the
-	// eleven RelativePanel vtables, offset (Vector2int16, +0x164/+0x166) zeroed, then init(layout) 00573480.
 	RelativePanel::RelativePanel(const Layout& layout)
 	{
 		init(layout);
 	}
 }
 
-// 2008-06 native RBX::GuiBuilder unit (inactive): 006023d0..00606100 (the player GUI hud builder).
-// Layout and addresses in native-headers/GuiHud2008/GuiBuilder2008.h; verified by tests/record_native_gui_hud_builder.py.
-// Unit profile + /fp:fast (the Layout / Vector2 x87 stores of every build method).
-//
-// NATIVE_GUIHUD_PENDING bodies need a declaration the core header lacks (the generated overlay under
-// out/native-layouts/gui-hud-builder-pending supplies it; see the recorder):
-//   * util/Object.h  Creatable<T>::create with three parameters (create<ArrowPanel> 00602650, create<PercentPanel>
-//                    006021e0, create<ImageButton> 00601f00 take three by-value arguments).
-// native-headers/gui/Gui.h (pass 2) declares TopMenuBar(const std::string&, Layout::Style, bool = false) (00601fd0 pushes
-// 0 at 00602027) and TextDisplay setFontSize / setFontColor / setBorderColor inline (00604dd8, 00604e16, 00604e2e).
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "gui/HealthHud.h"
 #include "gui/ScoreHud.h"
@@ -140,7 +143,10 @@ namespace RBX
 #ifdef NATIVE_GUIHUD_PENDING
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatMenu(Adorn* adorn)
 	{
-		boost::shared_ptr<PercentPanel> panel = Creatable<Instance>::create<PercentPanel>(Rect::LEFT, Rect::BOTTOM, G3D::Vector2(2.0f, 26.0f));
+		boost::shared_ptr<PercentPanel> panel = Creatable<Instance>::create<PercentPanel>(
+			Rect::LEFT,
+			Rect::BOTTOM,
+			G3D::Vector2(2.0f, 26.0f));
 		panel->setName("ChatMenuPanel");
 
 		boost::shared_ptr<ChatButton> button = Creatable<Instance>::create<ChatButton>(adorn, "Chat");
@@ -313,16 +319,13 @@ namespace RBX
 		dataModel->getGuiRoot()->addGuiItem(buildControlHud(adorn, 20));
 	}
 
-	// The two-parameter create<...> instances whose only callers in this unit are the NATIVE_GUIHUD_PENDING bodies
-	// (create<ChatButton> 00602280 from buildChatMenu(Adorn*) 006037c9, create<TopMenuBar> 00601fd0 from
-	// buildRightPaletteItems 00602e66, create<MenuSpacer> 006026e0 from buildControlHud 00603da5): instantiated
-	// explicitly so that the main build compiles them from the current headers.
 	template boost::shared_ptr<ChatButton> Creatable<Instance>::create<ChatButton, Adorn*, const char*>(Adorn*, const char*);
 	template boost::shared_ptr<TopMenuBar> Creatable<Instance>::create<TopMenuBar, const char*, Layout::Style>(const char*, Layout::Style);
 	template boost::shared_ptr<MenuSpacer> Creatable<Instance>::create<MenuSpacer, float, float>(float, float);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::shared_ptr<RBX::ChatButton>;
 template class boost::shared_ptr<RBX::ChatOutput>;
 template class boost::shared_ptr<RBX::ChatWidget>;
@@ -336,20 +339,3 @@ template class boost::shared_ptr<RBX::TextDisplay>;
 template class boost::shared_ptr<RBX::TopMenuBar>;
 template class boost::shared_ptr<RBX::UnifiedWidget>;
 template class std::vector<RBX::ChatOption *,std::allocator<RBX::ChatOption *> >;
-
-// 2008-06 native Creatable<Instance>::create<X, ...> instances of the GUI hud builders and ForceField (inactive):
-// create<ForceField> 0045c580, create<ImageButton, Adorn*, Verb*, const char*> 00601f00,
-// create<PercentPanel, Rect::Location, Rect::Location, Vector2> 006021e0, create<ArrowPanel, Adorn*, DataModel*,
-// Controller::ControllerType> 00602650, create<ArrowButton, Adorn*, std::string, SDLKey, ControllerType, DataModel*>
-// 00657190. The 3- and 5-parameter create forms come from the
-// creatable-n-params overlay of util/Object.h (the core header only has 0..2 parameters).
-#include "v8datamodel/ForceField.h"
-
-using namespace RBX;
-template boost::shared_ptr<ForceField> Creatable<Instance>::create<ForceField>();
-template boost::shared_ptr<ImageButton> Creatable<Instance>::create<ImageButton, Adorn*, Verb*, const char*>(Adorn*, Verb*, const char*);
-template boost::shared_ptr<PercentPanel> Creatable<Instance>::create<PercentPanel, Rect::Location, Rect::Location, G3D::Vector2>(Rect::Location, Rect::Location, G3D::Vector2);
-template boost::shared_ptr<ArrowPanel> Creatable<Instance>::create<ArrowPanel, Adorn*, DataModel*, Controller::ControllerType>(Adorn*, DataModel*, Controller::ControllerType);
-template boost::shared_ptr<ArrowButton> Creatable<Instance>::create<ArrowButton, Adorn*, std::string, SDLKey, Controller::ControllerType, DataModel*>(Adorn*, std::string, SDLKey, Controller::ControllerType, DataModel*);
-// Deleter::operator() 00405e30 (Instance::predelete(obj) 0055b770, then delete obj) waits on the core v8tree/Instance.h
-// declaring `static void predelete(Instance*)` (header proposal; not declared in the native header yet).

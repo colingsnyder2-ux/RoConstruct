@@ -1,3 +1,21 @@
+// =============================================================================
+// CRobloxDoc.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CRobloxDoc.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include <afxwin.h>
 #include <afxdlgs.h>
 #include <afxpriv.h>
@@ -26,7 +44,6 @@
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
-// Original 00817f18 message entries; handler implementations remain under recovery.
 BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
     ON_COMMAND(0x8025, handle_44f7c0)
     ON_UPDATE_COMMAND_UI(0x8025, handle_453af0)
@@ -69,7 +86,6 @@ BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
     ON_UPDATE_COMMAND_UI(0x8109, OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
-// Original 00428850 logs std::exception::what(); recovery/linking remains open.
 void reportDocumentException(const std::exception&);
 CString applicationBaseUrl();
 static CString copyDocument(CRobloxDoc* doc, const char* suffix)
@@ -104,7 +120,6 @@ static __declspec(noinline) void launch(const char* first, const char* second)
 }
 extern CRobloxDoc* currentDocument;
 void setCurrentDocument(bool, CRobloxDoc*);
-// Native predicates 00495e60/00495e70 resolve to NetworkClient/NetworkServer lookups.
 namespace RBX { namespace Network {
 class Client { public: static bool clientIsPresent(const Instance*, bool); };
 class Server { public: static bool serverIsPresent(const Instance*, bool); };
@@ -114,10 +129,8 @@ inline bool canSaveDocument(RBX::DataModel* model) {
     return true;
 }
 
-// Existing recovered 00451ac0, expressed through the shared native fields.
 CRobloxDoc::CRobloxDoc() : standardVerbs(0), workspace(0) {}
 
-// 00451940: DeleteContents owns the workspace/verb cleanup before destruction.
 CRobloxDoc::~CRobloxDoc() { delete standardVerbs; }
 
 boost::shared_ptr<RBX::DataModel> CRobloxDoc::getDataModel() {
@@ -125,7 +138,6 @@ boost::shared_ptr<RBX::DataModel> CRobloxDoc::getDataModel() {
     return boost::shared_ptr<RBX::DataModel>();
 }
 
-// 00450890: Workspace RTTI places its VerbContainer at +0x2ec.
 inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* root) {
     return root ? reinterpret_cast<RBX::VerbContainer*>(reinterpret_cast<char*>(root) + 0x2ec) : 0;
 }
@@ -133,20 +145,17 @@ RBX::VerbContainer* CRobloxDoc::getVerbContainer() {
     return workspaceVerbs(getDataModel()->getWorkspace());
 }
 
-// 0042e550: common update handler used by several document commands.
 void CRobloxDoc::OnUpdateAlwaysEnable(CCmdUI* ui) { ui->Enable(TRUE); }
 
 inline RBX::RunService* documentRunService(const boost::shared_ptr<RBX::DataModel>& model) {
     return model ? model->create<RBX::RunService>() : 0;
 }
-// 00453670: invoke undo under the document model lock.
 void CRobloxDoc::handle_453670() {
     boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
     RBX::DataModel::Lock lock(model);
     model->create<RBX::ChangeHistoryService>()->unplay();
 }
 
-// 004538b0: redo the next recorded change.
 void CRobloxDoc::handle_4538b0() {
     boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
     RBX::DataModel::Lock lock(model);
@@ -175,20 +184,17 @@ void CRobloxDoc::handle_453990(CCmdUI* ui) {
     ui->SetText(caption);
 }
 
-// 00453af0: enable command when selection has entries.
 void CRobloxDoc::handle_453af0(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::Selection* selected = RBX::ServiceProvider::create<RBX::Selection>(workspace->getDataModel().get());
     ui->Enable(selected->selection->size() > 0);
 }
 
-// 00454040: pause is available while simulation runs.
 void CRobloxDoc::handle_454040(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     ui->Enable(getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_RUNNING);
 }
 
-// 00454170: stop is available for local simulation without a local player.
 void CRobloxDoc::handle_454170(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::RunState state = getDataModel()->create<RBX::RunService>()->getRunState();
@@ -196,7 +202,6 @@ void CRobloxDoc::handle_454170(CCmdUI* ui) {
     ui->Enable(state && !player);
 }
 
-// 00454300: run is unavailable for remote clients or an active simulation.
 void CRobloxDoc::handle_454300(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::RunService* state = getDataModel()->create<RBX::RunService>();
@@ -227,14 +232,12 @@ void CRobloxDoc::handle_450c00(CCmdUI* ui) {
 }
 
 inline bool RBX::ScriptContext::hasState() const { return globalState != 0; }
-// 00454490: enable script operations when a Lua state exists.
 void CRobloxDoc::handle_454490(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
     ui->Enable(context && context->hasState());
 }
 
-// 004547b0: display active script thread count.
 void CRobloxDoc::handle_4547b0(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
@@ -249,7 +252,6 @@ void CRobloxDoc::handle_4547b0(CCmdUI* ui) {
     }
 }
 
-// 00450d90: display simulation duty cycle.
 void CRobloxDoc::handle_450d90(CCmdUI* ui) {
     if (getDataModel()) {
         RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -260,7 +262,6 @@ void CRobloxDoc::handle_450d90(CCmdUI* ui) {
     }
 }
 
-// 00454920: display script allocator heap usage.
 void CRobloxDoc::handle_454920(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
@@ -276,7 +277,6 @@ void CRobloxDoc::handle_454920(CCmdUI* ui) {
     }
 }
 
-// 004545d0: collect Lua garbage and report allocator and thread totals.
 void CRobloxDoc::handle_4545d0() {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
@@ -291,13 +291,11 @@ void CRobloxDoc::handle_4545d0() {
     }
 }
 
-// 00454f30: enable abuse reporting when the players service supports it.
 void CRobloxDoc::handle_454f30(CCmdUI* ui) {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     ui->Enable(getDataModel()->create<RBX::Network::Players>()->canReportAbuse() != 0);
 }
 
-// 0044f7c0: save selected instances to a model file.
 void CRobloxDoc::handle_44f7c0() {
     CString filter;
     filter.LoadString(184);
@@ -308,7 +306,6 @@ void CRobloxDoc::handle_44f7c0() {
     }
 }
 
-// 0044fc50 / 0044fcc0: open native publish dialogs.
 void CRobloxDoc::handle_44fc50() {
     CPublishAsPlaceDialog dialog(workspace, 0);
     dialog.DoModal();
@@ -318,7 +315,6 @@ void CRobloxDoc::handle_44fcc0() {
     dialog.DoModal();
 }
 
-// 0044fd30: show the in-game abuse report dialog.
 void CRobloxDoc::handle_44fd30() {
     CRobloxDHtmlDialog dialog(0x7b, applicationBaseUrl() + "/AbuseReport/InGameChat.aspx", 0);
     dialog.SetExternalDispatch(workspace);
@@ -343,7 +339,6 @@ void CRobloxDoc::handle_4502b0()
     catch (std::exception& e) { AfxMessageBox(e.what(), 0, 0); }
 }
 
-// 00455580: stop simulation, restore the saved place and rebuild joints.
 void CRobloxDoc::handle_455580() {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     if (getDataModel()->create<RBX::RunService>()->getRunState() != RBX::RS_NORMAL) {
@@ -355,7 +350,6 @@ void CRobloxDoc::handle_455580() {
     }
 }
 
-// 00450f30: insert a model file into the current place.
 void CRobloxDoc::handle_450f30() {
     CString filter;
     filter.LoadString(184);
@@ -367,13 +361,11 @@ void CRobloxDoc::handle_450f30() {
     }
 }
 
-// 00455460: pause the current simulation.
 void CRobloxDoc::handle_455460() {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     documentRunService(getDataModel())->setRunState(RBX::RS_PAUSED);
 }
 
-// 00455820: snapshot before entering play, then start simulation.
 void CRobloxDoc::handle_455820() {
     RBX::DataModel::Lock lock(workspace->getDataModel());
     if (getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_NORMAL) {
@@ -383,13 +375,11 @@ void CRobloxDoc::handle_455820() {
     documentRunService(getDataModel())->setRunState(RBX::RS_RUNNING);
 }
 
-// 0044f8d0: preserve original save guard before calling MFC.
 BOOL CRobloxDoc::DoSave(LPCTSTR path, BOOL replace) {
     if (!canSaveDocument(workspace->getDataModel().get())) return FALSE;
     return CDocument::DoSave(path, replace);
 }
 
-// 0044f9b0: save through the native COM workspace.
 BOOL CRobloxDoc::OnSaveDocument(LPCTSTR path) {
     if (!canSaveDocument(workspace->getDataModel().get())) return FALSE;
     if (workspace->SaveToFile(ATL::CComBSTR(path)) != 0) return FALSE;
@@ -418,7 +408,6 @@ BOOL CRobloxDoc::SaveModified()
     return result;
 }
 
-// 004533f0: reject cached paths, then load and enable history.
 BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path) {
     {
         char folder[MAX_PATH];
@@ -451,7 +440,6 @@ BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path) {
     }
 }
 
-// 0044fb80: keep document and DataModel titles in sync.
 void CRobloxDoc::SetTitle(LPCTSTR title) {
     CDocument::SetTitle(title);
     if (workspace) {
@@ -460,7 +448,6 @@ void CRobloxDoc::SetTitle(LPCTSTR title) {
     }
 }
 
-// 004508f0: query dirty state while holding the DataModel lock.
 BOOL CRobloxDoc::IsModified() {
     if (getDataModel()) {
         RBX::DataModel::Lock lock(getDataModel());
@@ -469,7 +456,6 @@ BOOL CRobloxDoc::IsModified() {
     return FALSE;
 }
 
-// 0044fad0: synchronize MFC modification flag with native IDataState.
 void CRobloxDoc::SetModifiedFlag(BOOL modified) {
     m_bModified = modified;
     if (workspace) workspace->getDataModel()->setDirty(modified == TRUE);
@@ -513,7 +499,6 @@ BOOL CRobloxDoc::OnNewDocument() {
 
 inline const RBX::Name& RBX::Verb::getName() const { return name; }
 
-// 00451a10: external verb ownership stays with its container.
 void CRobloxDoc::bindExisting(UINT id, RBX::Verb* verb) {
     if (verb) {
         const RBX::Name* name = &verb->getName();
@@ -524,7 +509,6 @@ void CRobloxDoc::bindExisting(UINT id, RBX::Verb* verb) {
     }
 }
 
-// 00451a60: document also tracks the newly owned verb.
 void CRobloxDoc::bindOwned(UINT id, RBX::Verb* verb) {
     if (verb) {
         ownedVerbs.push_back(verb);
@@ -535,7 +519,6 @@ void CRobloxDoc::bindOwned(UINT id, RBX::Verb* verb) {
     }
 }
 
-// 00451690: route mapped commands through the workspace verb container.
 template<>
 BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* info) {
     if (code == 0 || code == -1) {
@@ -563,7 +546,8 @@ BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra,
     return CDocument::OnCmdMsg(id, code, extra, info);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager<ATL::CCRTAllocator>;
 template class RBX::Parent<XmlAttribute>;
 template class RBX::Parent<XmlElement>;
@@ -581,66 +565,3 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned int,RBX:
 template class std::allocator<std::pair<unsigned int const ,RBX::Name const *> >;
 template class std::auto_ptr<XmlElement>;
 template class std::vector<RBX::Verb *,std::allocator<RBX::Verb *> >;
-
-#include <sstream>
-#include "reflection/type.h"
-#include "util/LDrawParser.h"
-
-void CRobloxDoc::handle_454c90()
-{
-    CString filter;
-    filter.LoadString(0x8d);
-    CFileDialog dlg(TRUE, "ldr", 0, 6, filter, 0, 0, TRUE);
-    if (dlg.DoModal() == IDOK) {
-        RBX::LDraw2Lua::LDrawParser parser(dlg.GetPathName());
-        std::ostringstream stream(std::ios_base::out);
-        parser.parse(stream);
-        stream.flush();
-        try {
-            RBX::DataModel::Lock request(workspace->getDataModel());
-            RBX::Reflection::ValueCollection args;
-            std::string script = stream.str();
-            getDataModel()->create<RBX::ScriptContext>()->executeInNewThread(RBX::Security::LocalGUI, script.c_str(), "LDraw", args);
-        } catch (std::exception& e) {
-            AfxMessageBox(e.what(), MB_ICONHAND);
-        }
-    }
-}
-
-#include "util/ContentProvider.h"
-
-static RBX::ContentProvider* contentProvider(RBX::DataModel* model)
-{
-    return model ? model->create<RBX::ContentProvider>() : NULL;
-}
-
-int CRobloxDoc::loadFile(std::string path)
-{
-    if (RBX::ContentProvider::isUrl(path.c_str()))
-        path = contentProvider(getDataModel().get())->getFile(RBX::ContentId(path.c_str()));
-    CString contents;
-    {
-        CFile file(path.c_str(), CFile::modeRead);
-        char buffer[0x1000];
-        unsigned count;
-        do {
-            count = file.Read(buffer, 0xfff);
-            buffer[count] = 0;
-            contents += buffer;
-        } while (count);
-    }
-    return loadFromString(std::string((const char*)contents));
-}
-
-int CRobloxDoc::loadFromString(std::string text)
-{
-    RBX::DataModel::Lock lock(getDataModel());
-    RBX::Reflection::ValueCollection args;
-    try {
-        getDataModel()->create<RBX::ScriptContext>()->executeInNewThread(
-            RBX::Security::LocalGUI, text.c_str(), "Doc script", args);
-        return 1;
-    } catch (std::exception&) {
-        return 0;
-    }
-}

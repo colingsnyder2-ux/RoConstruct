@@ -654,4 +654,3 @@ void Tool::dropAll(ModelInstance* character)
 }
 }
 
-

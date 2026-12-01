@@ -55,14 +55,6 @@ template<> const Name& Named<PartTool, sDropperTool>::getName() const { return N
 template<> const Name& Named<PartTool, sModelSetPrimaryPartTool>::getName() const { return NativeToolName<ModelSetPrimaryPartTool>::get(); }
 }
 
-namespace RBX {
-FillToolColor::FillToolColor() {}
-FillToolColor FillTool::color;
-}
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
-
 // 2008-06 util/Sound.cpp reflection statics: dynamic initializers 007f5220, 007f5250, 007f5280 (SoundService),
 // 007f5450, 007f5480, 007f54b0, 007f54e0 (SoundChannel).  Object names from the 2007 donor util/Sound.cpp; name
 // strings, members, callbacks and flags read from the 2008 initializers (all three SoundService props push 5).
