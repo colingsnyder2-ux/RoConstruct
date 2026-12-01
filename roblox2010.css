@@ -113,9 +113,6 @@ code {
   0% { opacity: .18; }
   100% { opacity: .78; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .top-banner::before { animation: none; opacity: .35; }
-}
 
 .top .brand {
   position: relative;
