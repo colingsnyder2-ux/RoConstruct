@@ -1,121 +1,86 @@
-// 005ed690: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+// 0040d390 ??$create@VEvents@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VEvents@Metadata@Reflecti: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "reflection/Metadata.h"
+#include "util/Object.h"
+
+template boost::shared_ptr<RBX::Reflection::Metadata::Events> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Events>();
+
+// 0040d690 ?create@Creator@?$FactoryProduct@VProperties@Metadata@Reflection@RBX@@VMembers@234@$1?sProperties@234@3PADA@RBX@@UBE?AV?: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Properties, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sProperties>::Creator::create() const;
+
+// 0040d290: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "boost/shared_ptr.hpp"
 #include "util/Name.h"
 
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
-
-// INFERRED: sub_0063a340 (placeholder name for 0063a340 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Team.h"
-
 namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_0063a340()
+template<> template<>
+boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
 {
-	return Creatable<Instance>::create<Team>();
+	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
 }
 
 }
 
-// INFERRED: sub_0063a3f0 (placeholder name for 0063a3f0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Clothing.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-#include "boost/shared_ptr.hpp"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0063a3f0()
-{
-	return Creatable<Instance>::create<Skin>();
-}
-
-}
-
-// 00597740: Value::genericConvert<TextureId> (inactive, draft)
+// 005863e0: RBX::Reflection::Value::get<RBX::ContentId>() const (registry placeholder func_005863e0).
+// Identity: thiscall ret 4 with a hidden ContentId result (std::string copy + the +0x1c word); type_info compare
+// against 0092bf44 (??_R0?AVContentId@RBX@@@8), any_cast<ContentId> 00586140 on the held any (+4); otherwise a Value
+// copy (any clone, slot 2) and convert<ContentId> 0056eff0 (AppUnit564_2008ValueConvert.cpp). Same template body as
+// ValueGetTextureId_00597e40.cpp / ValueGetMeshId.cpp.
 #include "reflection/type.h"
-#include "util/Sound.h"
-#include "util/TextureId.h"
-#include "util/Utilities.h"
-#include "G3D/format.h"
-#include "AppUnit594_2008/TextureIdType2008.h"
-#include <stdexcept>
+#include "util/ContentProvider.h"
+#include <boost/any.hpp>
 
-namespace RBX
+namespace RBX { namespace Reflection {
+// 005863e0
+template<class T> T Value::get() const
 {
-	namespace Reflection
-	{
-		template<>
-		TextureId& Value::genericConvert<TextureId>()
-		{
-			TextureId* id = boost::any_cast<TextureId>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				Soundscape::SoundId v;
-				if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<ContentId>();
-					return *boost::any_cast<TextureId>(&value);
-				}
-			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
-		}
-	}
+	if (isType<T>()) return boost::any_cast<const T&>(value);
+	Value copy(*this);
+	return copy.convert<T>();
 }
+template ContentId Value::get<ContentId>() const;
+}}
 
-// 006154e0: Value::genericConvert<MeshId> (inactive, draft)
-#include "util/MeshId.h"
-#include "util/MeshIdType.h"
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<>
-		MeshId& Value::genericConvert<MeshId>()
-		{
-			MeshId* id = boost::any_cast<MeshId>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				MeshId v;
-				if (StringConverter<MeshId>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<MeshId>();
-					return *boost::any_cast<MeshId>(&value);
-				}
-			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
-		}
-	}
-}
-
-// INFERRED: sub_005c2920 (placeholder name for 005c2920 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Rocket.h"
+// 0040d390: real name from the identity registry; body byte-proved against the native headers (named lane)
 
 namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_005c2920()
-{
-	return Creatable<Instance>::create<Rocket>();
-}
+template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::create<Reflection::Metadata::Events>();
 
 }
 
-// INFERRED: sub_00637aa0 (placeholder name for 00637aa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "AppUnit49C_2008/Streaming2008.h"
-#include "G3D/Color3.h"
-#include "reflection/signal.h"
+// INFERRED: sub_0040d690 (placeholder name for 0040d690 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8tree/Instance.h"
 
 namespace RBX {
-void sub_00637aa0(void* function_obj_ptr, G3D::Color3 a0)
+
+boost::shared_ptr<Object> __stdcall sub_0040d690()
 {
-	typedef Reflection::SignalDescImpl<1, void(G3D::Color3)>::GenericSlotAdapter FunctionObj;
-	FunctionObj* f = reinterpret_cast<FunctionObj*>(function_obj_ptr);
-	(*f)(a0);
+	return Creatable<Instance>::create<DHTMLWindowService>();
 }
+
+}
+
+// INFERRED: sub_0040d740 (placeholder name for 0040d740 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#define NATIVE_DEBUGSETTINGS_PENDING
+#include "v8datamodel/DebugSettings.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0040d740()
+{
+	return Creatable<Instance>::create<DebugSettings>();
+}
+
 }

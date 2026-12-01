@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005429e0.cpp
+// AutoRecover_007fe600.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005429e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fe600.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was available. The layout is a guess from the disassembly:
-// two bytes, a float at +4, and a G3D::ReferenceCountedPointer<Texture> at +8.
-struct TexturePtrOpaque {
-    void* ptr;
+// INFERRED: layout of the BoundProp object as seen by the atexit destructor:
+// vtable at +0x00, a heap-owned pointer at +0x18.
+struct BoundPropLayout {
+    void* vtable;
+    int pad[5];
+    void* owned;
 };
 
-struct TextureSlot {
-    char  b0;
-    char  b1;
-    float f;
-    TexturePtrOpaque tex;
-};
+extern "C" BoundPropLayout g_00977734;
+// INFERRED: base-class vtable symbol written back during destruction
+extern "C" void* g_0080b730[];
 
-// ??0?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@ABV01@@Z
-extern "C" void __fastcall fn_004f0820(TexturePtrOpaque* self, int unusedEdx, const TexturePtrOpaque* other);
-
-// INFERRED: this is a copy constructor of an unnamed class, so it takes the
-// source object by pointer and returns the destination.
-extern "C" TextureSlot* __fastcall fn_005429e0(TextureSlot* self, int unusedEdx, const TextureSlot* other)
+extern "C" void __cdecl fn_007fe600(void)
 {
-    self->b0 = other->b0;
-    self->b1 = other->b1;
-    self->f  = other->f;
-    fn_004f0820(&self->tex, 0, &other->tex);
-    return self;
+    // INFERRED: the dynamic atexit destructor deletes the owned member, then resets the vtable
+    void* p = g_00977734.owned;
+    if (p) {
+        ::operator delete(p);
+    }
+    g_00977734.vtable = (void*)g_0080b730;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00564d70.cpp
+// AutoRecover_00458610.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00564d70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00458610.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,70 +16,96 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no native headers were available for this class, so the layout and the
-// callee signatures below are reconstructed from the disassembly alone.
-// The disassembly has SEH states 0..0xc, so the original has member destructors that
-// this version does not reproduce.
+#include <intrin.h>
+#include <stdlib.h>
 
-struct TreeHead {
-    void* head;      // +0x00 sentinel node pointer
-    int   pad[2];    // +0x04, +0x08
-    int   f0c;       // +0x0c
-    int   f10;       // +0x10
-    int   f14;       // +0x14
-};
+// INFERRED: the CRT header does not declare this here, so declare it locally as an imported function.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-struct ErrorReportingEnumDesc {
-    void*    vtable;          // +0x00
-    char     base[0x2c];      // +0x04 .. +0x2f (base EnumDescriptor data)
-    char     mapA[0x20];      // +0x30
-    char     mapB[0x20];      // +0x50
-    TreeHead t0;              // +0x70
-    TreeHead t1;              // +0x88
-    TreeHead t2;              // +0xa0
-    TreeHead t3;              // +0xb8
-    TreeHead t4;              // +0xd0
-};
-
-extern "C" int fn_006a0920(int a1);
-extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
-extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
-
-extern char g_009452c4[];
-extern char g_0082e308[];
-extern char g_0082e3a0[];
-extern char g_0082e390[];
-extern char g_0082e380[];
-
-static inline void initTree(TreeHead* t)
+// INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
+namespace RBX
 {
-    void** node = (void**)fn_006a0920(4);
-    if (node)
-        *node = t;
-    else
-        node = 0;
-    t->head = node;
-    t->f0c = 0;
-    t->f10 = 0;
-    t->f14 = 0;
+    class Instance {
+    public:
+        void setParent(Instance* parent);
+    };
 }
 
-extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc* self, int unusedEdx)
+namespace boost
 {
-    char tmpA;
-    char tmpB;
+    void call_once(void (*f)(), long& flag);
+}
 
-    fn_0056c590(self, 0, g_0082e3a0, g_009452c4);
-    self->vtable = g_0082e308;
-    fn_00446110(self->mapA, 0, &tmpA, &tmpB);
-    fn_00446110(self->mapB, 0, &tmpA, &tmpB);
-    initTree(&self->t0);
-    initTree(&self->t1);
-    initTree(&self->t2);
-    initTree(&self->t3);
-    initTree(&self->t4);
-    fn_0064d530(self, 0, 0, g_0082e390);
-    fn_0064d530(self, 0, 1, g_0082e380);
-    return self;
+extern "C" int __fastcall fn_00457b60(void* self, int unusedEdx);
+extern "C" int fn_00458590(void* outPtr);
+extern "C" int fn_00455ea0(void);
+extern "C" void fn_00456400(void);
+
+namespace {
+
+struct CountBase {
+    virtual void dispose() = 0;   // slot 0
+    virtual void destroy() = 0;   // slot 1
+    long use_count_;
+    long weak_count_;
+};
+
+// boost::detail::shared_count
+struct SharedCount {
+    CountBase* pi_;
+    SharedCount& assign(const SharedCount& o);
+    ~SharedCount()
+    {
+        if (pi_) {
+            if (_InterlockedDecrement(&pi_->use_count_) == 0) {
+                pi_->dispose();
+                if (_InterlockedDecrement(&pi_->weak_count_) == 0)
+                    pi_->destroy();
+            }
+        }
+    }
+};
+
+struct SharedHolder {
+    RBX::Instance* px;
+    SharedCount pn;
+};
+
+struct Elem {
+    RBX::Instance* px;
+    SharedCount pn;
+};
+
+long g_onceFlag;
+
+}
+
+// boost::detail::shared_count::operator=
+extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, const SharedCount* o);
+
+extern "C" RBX::Instance* __fastcall fn_00458610(char* self, int unusedEdx)
+{
+    int r = fn_00457b60(self, 0);
+    if (r != 0)
+        return (RBX::Instance*)r;
+
+    SharedHolder h;
+    h.pn.pi_ = 0;
+    fn_00458590(&h);
+    RBX::Instance* inst = h.px;
+
+    boost::call_once(fn_00456400, g_onceFlag);
+
+    unsigned idx = (unsigned)fn_00455ea0();
+    Elem* begin = *(Elem**)(self + 0x19c);
+    Elem* end   = *(Elem**)(self + 0x1a0);
+    if (idx >= (unsigned)(end - begin))
+        _invalid_parameter_noinfo();
+
+    Elem* e = *(Elem**)(self + 0x19c) + idx;
+    e->px = h.px;
+    fn_004025b0(&e->pn, 0, &h.pn);
+
+    inst->setParent((RBX::Instance*)self);
+    return inst;
 }

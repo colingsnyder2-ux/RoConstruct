@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004dcd90.cpp
+// AutoRecover_005708f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004dcd90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005708f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,46 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::vector<Ogre::Vector3>::_Ufill(_Ptr, _Count, _Val); arg order from the push sequence.
-struct Vector3 { float x, y, z; };
+#include "reflection/reflection.h"
+#include "reflection/object.h"
+#include <vector>
+#include <algorithm>
 
-extern "C" void fn_004dca70(Vector3* first, unsigned count, const Vector3* val,
-                            void* alloc, const Vector3* valTypePtr, char scalarTag);
+// INFERRED: 0x0056b500 is the ClassDescriptor* ordering predicate used for derivedClasses (by name).
+extern "C" bool fn_0056b500(const RBX::Reflection::ClassDescriptor* a, const RBX::Reflection::ClassDescriptor* b);
+// INFERRED: 0x0056fef0 returns the global (call_once-guarded static) list of all class descriptors.
+extern "C" std::vector<RBX::Reflection::ClassDescriptor*>& fn_0056fef0();
 
-extern "C" Vector3* __fastcall fn_004dcd90(char* self, int unusedEdx, Vector3* first,
-                                           unsigned count, const Vector3* val)
+namespace RBX
 {
-    fn_004dca70(first, count, val, self + 8, val, 0);
-    return first + count;
+	namespace Reflection
+	{
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+			: Descriptor(name),
+			  PropertyContainer(&base),
+			  SignalContainer(&base),
+			  FunctionContainer(&base),
+			  derivedClasses(),
+			  base(&base)
+		{
+			boost::recursive_mutex::scoped_lock lock(sync());
+
+			// sorted insertion into base's derived class list
+			{
+				std::vector<ClassDescriptor*>::iterator it =
+					std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, fn_0056b500);
+				base.derivedClasses.insert(it, this);
+			}
+
+			// INFERRED: sorted insertion into the global list of all classes, ordered by name
+			std::vector<ClassDescriptor*>::iterator iter = fn_0056fef0().begin();
+			while (iter != fn_0056fef0().end())
+			{
+				if (Name::compare(const_cast<Name&>(this->name), const_cast<Name&>((*iter)->name)) < 0)
+					break;
+				++iter;
+			}
+			fn_0056fef0().insert(iter, this);
+		}
+	}
 }

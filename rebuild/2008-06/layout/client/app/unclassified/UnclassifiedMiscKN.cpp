@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0069ff66.cpp
+// AutoRecover_00501400.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff66.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00501400.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Ogre headers were shown, so minimal declarations stand in for them.
-// The original is an import thunk: jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ].
-// INFERRED: the target ABI is reported as __cdecl, so the object pointer is taken as a
-// normal stack argument and forwarded via a qualified (non-virtual) call through the
-// dllimport, which compiles to mov ecx,[esp+4]; jmp [__imp_...].
-namespace Ogre
-{
-    struct SceneManagerMetaData;
+#include <intrin.h>
 
-    class __declspec(dllimport) SceneManagerFactory {
-    public:
-        virtual const SceneManagerMetaData& getMetaData() const;
-    };
+namespace RBX { namespace Render {
+
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
+{
+    unsigned int startLo, startHi, endLo, endHi;
+    __try
+    {
+        // INFERRED: timestamps kept in try-local 64-bit temporaries and split
+        // into 32-bit halves only after the second rdtsc.
+        unsigned __int64 s = __rdtsc();
+        func(arg);
+        unsigned __int64 e = __rdtsc();
+        endHi = (unsigned int)(e >> 32);
+        endLo = (unsigned int)e;
+        startHi = (unsigned int)(s >> 32);
+        startLo = (unsigned int)s;
+    }
+    __except (1)
+    {
+        // INFERRED: fault in func yields 0.
+        return 0;
+    }
+    // INFERRED: the end-high term is a real multiply (__allmul); the start-high term is a shift.
+    return (__int64)endHi * 4294967296LL
+         - ((__int64)startHi << 32)
+         - (__int64)startLo
+         + (__int64)endLo;
 }
 
-extern "C" const Ogre::SceneManagerMetaData& __cdecl fn_0069ff66(const Ogre::SceneManagerFactory* self)
-{
-    return self->Ogre::SceneManagerFactory::getMetaData();
-}
+} }

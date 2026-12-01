@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_005c2440.cpp
+// TmplInst_004b2430.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_005c2440.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_004b2430.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/JointInstance.h"
 #include "util/Object.h"
 
 namespace RBX
@@ -28,4 +28,4 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyVelocity, RBX::BodyMover, RBX::sBodyVelocity>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance, RBX::sSnap>::Creator::create() const;

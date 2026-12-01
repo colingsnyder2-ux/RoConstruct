@@ -274,3 +274,17 @@ namespace RBX
 		numJoints--;
 	}
 }
+
+#undef _RELEASEASSERT
+#define NATIVE_WORLD_LAYOUT
+#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
+
+namespace RBX
+{
+	void World::ticklePrimitive(Primitive* p, bool value)
+	{
+		Assembly* assembly = p->getAssembly();
+		if (assembly)
+			static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, value);
+	}
+}

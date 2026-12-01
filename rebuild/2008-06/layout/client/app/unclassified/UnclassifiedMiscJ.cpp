@@ -1,162 +1,197 @@
-#include "CRobloxView.h"
-#include "CRobloxDoc.h"
-#include "CWorkspace.h"
-#include "Network/Players.h"
-
-void CRobloxView::showToolbox(bool show, bool notify)
-{
-    bool shown = slot_1d8 != 0;   // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
-    if (show == shown) return;
-    if (show) {
-        slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
-        slot_1d8->external = RobloxDocument()->workspace;
-        slot_1d8->owner = &window;
-        CRect rect(0, 0, 0, 0);
-        if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0)) {
-            slot_1d8 = 0;
-            return;
-        }
-        if (notify) ::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
-    } else {
-        slot_1d8->DestroyWindow();
-        slot_1d8 = 0;
-    }
-    layout();
-}
-
-void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
-{
-    if (event.service->getClassName() == "NetworkClient")
-        ::PostMessageA(m_hWnd, 0x46c, 0, 0);
-    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
-    if (event.service->getClassName() == "Players") {
-        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
-        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
-        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
-    }
-}
-
-typedef unsigned long DWORD;
-
-class CXTPDockingPanePaintManager {
-public:
-    char pad[0x2c];
-    int m_bShowCaption; // INFERRED: offset 0x2c tested by the target
-};
-
-class CXTPDockingPane {
-public:
-    DWORD GetOptions() const;
-};
-
-class CXTPDockingPaneBase {
-public:
-    CXTPDockingPanePaintManager* GetPaintManager() const;
-    char pad[0x144]; // INFERRED: fills to 0x198 in the container
-};
-
-// INFERRED: layout stub; the real header is not available. Base subobject sits at 0x54.
-struct TabbedContainerPrefix { char pad[0x54]; };
-
-class CXTPDockingPaneTabbedContainer : public TabbedContainerPrefix, public CXTPDockingPaneBase {
-public:
-    int IsTitleVisible() const;
-    int m_198;
-    char pad2[8];
-    CXTPDockingPane* m_pSelectedPane; // 0x1a4
-};
-
-int CXTPDockingPaneTabbedContainer::IsTitleVisible() const
-{
-    if (m_198 && m_pSelectedPane &&
-        !(m_pSelectedPane->GetOptions() & 8) &&
-        GetPaintManager()->m_bShowCaption)
-        return 1;
-    return 0;
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8world/CleanStage2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/JointStage2008.h"
-
+// No class header was provided, so this file uses a minimal local stand-in class.
+// INFERRED: BallBlockContact is the root of its own vtable chain. The
+// disassembly stores only its own vtable (0x8436e8) and calls no base
+// destructor before the conditional operator delete.
+// INFERRED: the original body has the scalar-deleting shape: it tests only
+// bit 0 and has no vector-delete branch. The ??_E name probably comes from
+// identical-COMDAT folding of ??_G and ??_E in the original link.
 namespace RBX {
 
-void CleanStage::sub_0064a3e0(Primitive* p)
-{
-	p->putInStage(this);
-	reinterpret_cast<JointStage*>(getDownstream())->onPrimitiveAdded(p);
-}
-
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
-{
-	((RBX::JointStage*)getDownstream())->onPrimitiveRemoving(p);
-	p->removeFromPipeline(this);
-}
-
-// 0064a4d0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "AppUnit658/Edge.h"
-#include "util/Name.h"
-
-namespace RBX {
-
-void CleanStage::onEdgeAdded(Edge* edge)
-{
-	edge->putInStage(this);
-	if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
-		static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
-}
-
-}
-
-// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
-// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
-// INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
-// polymorphic base is taken from the thunk.
-
-namespace RBX {
-
-struct JointsServicePrimaryBase {
-    virtual ~JointsServicePrimaryBase() {}
-    int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
-};
-
-struct JointsServiceSecondaryBase {
-    virtual ~JointsServiceSecondaryBase() {}
-};
-
-class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
+class BallBlockContact {
 public:
-    JointsService();
-    virtual ~JointsService();
+    virtual ~BallBlockContact();
 };
 
-// Defining the constructor forces emission of the vtable, and with it the
-// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
-JointsService::JointsService() {}
-
-JointsService::~JointsService() {}
+// INFERRED: an empty out-of-line virtual destructor acts as the key function.
+// It forces the vtable and its deleting destructor to be emitted in this TU,
+// and /Ob2 inlines it so only the vtable-pointer reset remains.
+BallBlockContact::~BallBlockContact()
+{
+}
 
 } // namespace RBX
 
-#include "reflection/reflection.h"
-#include "reflection/property.h"
+#include <new>
+#include "reflection/signal.h"
 
-namespace RBX { namespace Reflection {
-template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
-template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
-template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
-template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
-}}
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class PropertyDescriptor;
+    }
+}
 
-// 2008-06 native Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51 (inactive): mined exact source openrbx-client-dll roc_espeon_globalpair_31391fc200652c51.cpp, verbatim.
-#include <boost/shared_ptr.hpp>
+// INFERRED: The target is a scalar deleting destructor for this signal instance.
+struct Local_006347a0 : RBX::Reflection::TSignalDesc<
+    void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>
+{
+    typedef TSignalInstance SignalInstance;
+};
 
-typedef boost::shared_ptr<void> Pair;
-extern Pair global_pair;
-Pair __cdecl func_004306c0() { return global_pair; }
+typedef Local_006347a0::SignalInstance Local_006347a0_Signal;
+
+#pragma inline_depth(0)
+extern "C" Local_006347a0_Signal* __fastcall fn_006347a0(
+    Local_006347a0_Signal* self, int unusedEdx, unsigned int flags)
+{
+    self->Local_006347a0_Signal::~Local_006347a0_Signal();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+
+namespace Ogre {
+// INFERRED: no class header was provided, so this is a minimal stand-in.
+// The destructor is imported from rgmain, matching the call through [0x804c20].
+class FileStreamDataStream {
+public:
+    __declspec(dllimport) virtual ~FileStreamDataStream();
+};
+}
+
+// INFERRED: the compiler-generated deleting destructor can't be written as a
+// class member, so it is defined here as an extern "C" __fastcall helper using
+// the fn_<address> convention. Only the delete flag (bit 0) is handled, as in
+// the disassembly.
+extern "C" void* __fastcall fn_006700c0(Ogre::FileStreamDataStream* self, int unusedEdx, unsigned int flags)
+{
+    self->Ogre::FileStreamDataStream::~FileStreamDataStream();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+
+// INFERRED: the Ogre headers pulled in by OgreRbx/VisualEngine2008.h are not on
+// the include path (OgrePrerequisites.h is missing), so the real header cannot
+// be included. The VisualEngine destructor at 0x0067a130 is declared as an
+// extern "C" __thiscall helper instead.
+// INFERRED: the target is the compiler-generated scalar deleting destructor of
+// VisualEngine (or a subclass with an empty destructor). It calls
+// ~VisualEngine, then the global operator delete when bit 0 of the flags is set.
+
+extern "C" void __fastcall fn_0067a130(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_0067c4b0(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_0067a130(self, unusedEdx);
+    if (flags & 1)
+    {
+        ::operator delete(self);
+    }
+    return self;
+}
+
+// INFERRED: no Ogre header path is known to exist in the native-headers tree,
+// so Ogre::MaterialPtr is declared minimally here. That is just enough for the
+// imported member operator= to link under its mangled name
+// ?4MaterialPtr@Ogre@@QAEAAV01@ABV01@@Z. The class is only used by reference,
+// so its layout is not needed.
+namespace Ogre {
+    class MaterialPtr {
+    public:
+        __declspec(dllimport) MaterialPtr& operator=(const MaterialPtr& r);
+    };
+}
+
+// INFERRED: the original adds 0x48 to the incoming object pointer and
+// tail-jumps into Ogre::MaterialPtr::operator=. Because it is a tail jump, the
+// function has no ret of its own, so the ABI is classified as __cdecl. The
+// enclosing object type is unknown, so it is taken as an opaque byte pointer.
+extern "C" Ogre::MaterialPtr& __cdecl fn_006850a0(char* self, const Ogre::MaterialPtr& other)
+{
+    // INFERRED: the member at offset 0x48 is an Ogre::MaterialPtr.
+    Ogre::MaterialPtr* dst = reinterpret_cast<Ogre::MaterialPtr*>(self + 0x48);
+    return *dst = other;
+}
+
+// INFERRED: no Ogre header excerpt was provided, so this is a minimal RenderQueue.
+// Its real destructor is imported from rgmain, which matches the
+// `call dword ptr [0x8047a0]` (??1RenderQueue@Ogre@@UAE@XZ) in the disassembly.
+namespace Ogre {
+
+class RenderQueue {
+public:
+    __declspec(dllimport) virtual ~RenderQueue();
+};
+
+} // namespace Ogre
+
+// The vector deleting destructor is compiler-generated and cannot be written in
+// source. Instead I write its body by hand under the fn_<addr> convention, as the
+// task instructions require for this function. It runs the non-virtual destructor,
+// calls operator delete if (flags & 1), and returns this.
+extern "C" void* __fastcall fn_0068b780(Ogre::RenderQueue* self, int unusedEdx, unsigned int flags)
+{
+    self->Ogre::RenderQueue::~RenderQueue();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+
+namespace Ogre {
+class __declspec(dllimport) DefaultAxisAlignedBoxSceneQuery {
+public:
+    // INFERRED: imported from rgmain.dll (call [0x804848]); virtual dtor
+    virtual ~DefaultAxisAlignedBoxSceneQuery();
+};
+}
+
+void __cdecl operator delete(void*);
+
+// Hand-written equivalent of the compiler's vector deleting destructor:
+// qualified (non-virtual) dtor call through the import, then optional delete.
+extern "C" Ogre::DefaultAxisAlignedBoxSceneQuery* __fastcall fn_0068cb60(
+    Ogre::DefaultAxisAlignedBoxSceneQuery* self, int unusedEdx, unsigned int flags)
+{
+    self->Ogre::DefaultAxisAlignedBoxSceneQuery::~DefaultAxisAlignedBoxSceneQuery();
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}
+
+// INFERRED: class body unknown; only the vector deleting destructor is defined.
+namespace Ogre {
+class __declspec(dllimport) DefaultSphereSceneQuery {
+public:
+    virtual ~DefaultSphereSceneQuery();
+};
+}
+
+void operator delete(void*);
+
+extern "C" void* __fastcall fn_0068cc10(Ogre::DefaultSphereSceneQuery* self, int unusedEdx, unsigned int flags)
+{
+    // Qualified call is non-virtual: matches the direct import call in the original.
+    self->Ogre::DefaultSphereSceneQuery::~DefaultSphereSceneQuery();
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}
+
+// INFERRED: no native header supplied; class declared locally. Dtor imported from rgmain.
+// INFERRED: the compiler-generated vector deleting dtor is written out by hand with the __thiscall ABI.
+
+namespace Ogre {
+    class __declspec(dllimport) DefaultPlaneBoundedVolumeListSceneQuery {
+    public:
+        virtual ~DefaultPlaneBoundedVolumeListSceneQuery();
+    };
+}
+
+extern "C" Ogre::DefaultPlaneBoundedVolumeListSceneQuery* __fastcall fn_0068ccc0(
+    Ogre::DefaultPlaneBoundedVolumeListSceneQuery* self, int unusedEdx, unsigned int flags) {
+    self->Ogre::DefaultPlaneBoundedVolumeListSceneQuery::~DefaultPlaneBoundedVolumeListSceneQuery();
+    if (flags & 1)
+        operator delete(self);
+    return self;
+}

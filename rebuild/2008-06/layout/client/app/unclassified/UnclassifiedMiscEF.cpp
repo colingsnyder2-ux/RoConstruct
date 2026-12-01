@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054bf90.cpp
+// AutoRecover_0048de50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054bf90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048de50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object has an int field at +4; unknown class, so a plain struct stands in.
-struct Obj54bf90 {
-    int unk0;
-    int field4;
-};
+#include <boost/shared_ptr.hpp>
+#include <boost/signal.hpp>
 
-extern "C" int __fastcall fn_0054d430(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_0054d660(void* self, int unusedEdx);
+namespace RBX { class Instance; }
 
-extern "C" void __fastcall fn_0054bf90(Obj54bf90* self, int unusedEdx)
-{
-    fn_0054d430(self, 0, self->field4 + 1, 0);
-    fn_0054d660(self, 0);
-}
+// This target is the vendor boost::signal1<...>::connect(const slot_type&, connect_position).
+// The vendor template body is:
+//   if (!in_slot.is_active()) return signals::connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), stored_group(),
+//                             in_slot.get_data(), at);
+// The template arguments below are the defaults spelled out in the mangled name:
+// last_value<void>, int, std::less<int>, function<void(shared_ptr<Instance>)>.
+// INFERRED: emitting it through an explicit instantiation of the boost template
+// reproduces the vendor statements and inlining.
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal1;
+
+template boost::signals::connection
+InstanceSignal1::connect(const InstanceSignal1::slot_type& in_slot,
+                         boost::signals::connect_position at);

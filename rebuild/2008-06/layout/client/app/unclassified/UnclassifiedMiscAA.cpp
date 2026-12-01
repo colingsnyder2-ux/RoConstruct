@@ -1,282 +1,334 @@
-// Original 004db7c0: real Workspace descendant -> native render chunk registration.
-#include "RenderLib/ViewNew2008.h"
-#include "ViewG3D2008/ViewG3D2008.h"
-#include "ViewNew/PartChunk.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Decal.h"
+// INFERRED: no class headers were available, so the object is accessed by raw offsets
+// and the callees are declared as fn_ externs.
 
-namespace RBX { namespace ViewNew {
-void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
-{
-    if (PartInstance* part=dynamic_cast<PartInstance*>(descendent.get())) {
-        new Part(shared_from(part),this);
-        return;
-    }
-    PartInstance* parent=dynamic_cast<PartInstance*>(descendent->getParent());
-    if (parent) {
-        if (RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get())) {
-            new Texture(texture,parent,this);
-            return;
-        }
-    }
-    if (RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get()))
-        new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
-}
-} }
+struct Adorn;
 
-// 004db7c0: ViewG3D vtable 00826e04 slot 8. The identity registry names the folded (ICF) body
-// ?onWorkspaceDescendentAdded@ViewG3D@ViewNew@RBX@@EAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z; the ViewRbxGfx copy above
-// is the byte-identical sibling in vtable 00826c70 slot 8 (same `ret 8`, new 0xf0 Part 004ebcc0 / Texture 004eafd0 /
-// Decal 004eae10 with `this` as the ViewBase*).
-// Batch 36: follows the 2007 client's shape (openrbx RenderLibNew/View.cpp View::onWorkspaceDescendentAdded 0050b7e0:
-// `if (part) .. else { .. Texture: return; .. Decal: return; }`, 2008 moves the Decal test out of the parent branch and
-// passes pointers), 536 B against 541 B. The Part branch (inlined ~shared_ptr, private `ret 8`) now matches. Remaining:
-// the shared out-of-line ~shared_ptr tail (00600660) is laid out after the Texture branch (target: after the Decal ctor
-// call, 004db9b8, with Texture `jmp`ing forward) and the Decal-null test jumps to the inline Part-path exit (target: to the
-// out-of-line tail). Rejected batch 36: the same shape without the Decal `return` (548 B, the original layout) and with a
-// trailing `return;` at the end of the else block (548 B).
-// Earlier NEAR MISS (parked after 3 trials): the previous shape compiled to 548 B against 541 B. The target gives the Part branch its own
-// epilogue (inlined ~shared_ptr of the shared_from temporary and of `descendent`, `ret 8` at 004db8e3) while the Texture
-// branch `jmp`s to the shared tail 004db9b8 (out-of-line ~shared_ptr 00600660); this spelling puts the private epilogue on
-// the Texture branch instead. Rejected: if/else nesting with no returns (513 B, all branches share the tail); early Part
-// return followed by an `if (parent && texture) .. else if (decal)` chain (513 B).
-namespace RBX { namespace ViewNew {
-void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+struct IAdornSink {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void render(Adorn* a); // vtable slot 3
+};
+
+extern "C" void* __fastcall fn_004b34c0(void* self, int unusedEdx);                 // ServiceProvider::find<JointsService>
+extern "C" void  __fastcall fn_005dd360(void* self, int unusedEdx, Adorn* a);       // IRenderableBucket::render3dAdornItems
+extern "C" int   __fastcall fn_00578c20(void* self, int unusedEdx, int a1);
+extern "C" int   __fastcall fn_00608890(void* self, int unusedEdx, int a1);
+extern "C" void  __cdecl    fn_00507d20(void* p);                                   // G3D::System::alignedFree
+
+extern bool g_flag_00974e61; // INFERRED: global flags
+extern bool g_flag_00974e62;
+
+// INFERRED: G3D-array-like local with a destructor that frees its buffer
+struct LocalArray {
+    void* data;
+    int   size;
+    int   alloc;
+    bool  b0;
+    bool  b1;
+    LocalArray() : data(0), size(0), alloc(0), b0(false), b1(true) {}
+    ~LocalArray() { fn_00507d20(data); }
+};
+
+struct RenderSelf;
+
+extern "C" void __fastcall fn_0057a6c0(RenderSelf* self, int unusedEdx, Adorn* adorn)
 {
-    PartInstance* part=dynamic_cast<PartInstance*>(descendent.get());
-    if (part) {
-        new Part(shared_from(part),this);
-    }
-    else {
-        if (PartInstance* parentPart=dynamic_cast<PartInstance*>(descendent->getParent())) {
-            RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get());
-            if (texture) {
-                new Texture(texture,parentPart,this);
-                return;
+    char* base = reinterpret_cast<char*>(self);
+    if (*(bool*)(base + 0x259)) {
+        ++*(int*)(base + 0x250);
+        if (adorn) {
+            char* p204 = *(char**)(base + 0x204);
+            IAdornSink* sink = (IAdornSink*)(p204 + 0x1a0);
+            sink->render(adorn);
+
+            void* joints = fn_004b34c0(self, 0);
+            if (joints)
+                fn_005dd360((char*)joints + 0x138, 0, adorn);
+
+            if (!*(bool*)(base + 0x230)) {
+                char* o = *(char**)(*(char**)(base + 0x204) + 0x3b0);
+                IAdornSink* s2 = (IAdornSink*)(o + 4);
+                s2->render(adorn);
+            }
+
+            if (g_flag_00974e61 && g_flag_00974e62) {
+                LocalArray arr;
+                fn_00578c20(self, 0, (int)&arr);
+                fn_00608890(&arr, 0, (int)adorn);
             }
         }
-        RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get());
-        if (decal) {
-            new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
-            return;
+    }
+}
+
+#include <string>
+#include <intrin.h>
+
+#pragma intrinsic(_InterlockedDecrement)
+
+namespace RBX {
+
+class ServiceProvider;
+struct ServiceAdded;
+
+template<class Owner, class Event> class Listener;
+
+// INFERRED: minimal declaration of the Notifier template used for removeListener
+template<class Owner, class Event>
+class Notifier
+{
+public:
+    void removeListener(Listener<Owner, Event>* listener) const;
+};
+
+// INFERRED: minimal declarations for the base-class destructors
+class VerbContainer
+{
+public:
+    virtual ~VerbContainer();
+};
+
+class ServiceProvider
+{
+public:
+    virtual ~ServiceProvider();
+};
+
+} // namespace RBX
+
+// INFERRED: boost::detail::sp_counted_base layout (vtbl: dtor, dispose, destroy; use_count, weak_count)
+struct roc_sp_counted_base
+{
+    virtual ~roc_sp_counted_base() {}
+    virtual void dispose() = 0;
+    virtual void destroy() { delete this; }
+    long use_count_;
+    long weak_count_;
+};
+
+static __forceinline void roc_release(roc_sp_counted_base* pi)
+{
+    if (pi != 0)
+    {
+        if (_InterlockedDecrement(&pi->use_count_) == 0)
+        {
+            pi->dispose();
+            if (_InterlockedDecrement(&pi->weak_count_) == 0)
+                pi->destroy();
         }
     }
 }
-} }
 
-// INFERRED: static BoundProp<TextureId,1> RBX::Sky::prop_SkyRt atexit destructor.
-// Frees heap pointer at 0x97c818 (operator delete), then stores vtable 0x80b730 at 0x97c800.
-extern "C" void __cdecl fn_006a067a(void* p);
+// vtables written during destruction
+extern "C" void* g_008303cc[];
+extern "C" void* g_008303c0[];
+extern "C" void* g_008303b8[];
+extern "C" void* g_008303b0[];
+extern "C" void* g_008303a0[];
+extern "C" void* g_00830390[];
+extern "C" void* g_00830380[];
+extern "C" void* g_00830370[];
+extern "C" void* g_00830360[];
+extern "C" void* g_00830350[];
+extern "C" void* g_00830340[];
+extern "C" void* g_00830330[];
+extern "C" void* g_00830320[];
+extern "C" void* g_00830318[];
+extern "C" void* g_0083030c[];
+extern "C" void* g_00830304[];
+extern "C" void* g_008302f8[];
 
-struct BoundPropTextureIdSkyRt {
-    void* vtable;
-    char pad[0x18 - 4];
-    void* heapPtr;
+// INFERRED: DataModel-like object; only offsets used here matter
+struct DataModelObj
+{
+    char raw[0x268];
 };
 
-extern "C" BoundPropTextureIdSkyRt g_0097c800;
-extern "C" char g_0080b730[];
+#define AT(T, off) (*(T*)((char*)self + (off)))
 
-extern "C" void fn_008005b0(void)
+extern "C" void __fastcall fn_0057ad70(DataModelObj* self, int unusedEdx)
 {
-    if (g_0097c800.heapPtr)
-        fn_006a067a(g_0097c800.heapPtr);
-    g_0097c800.vtable = g_0080b730;
+    AT(void*, 0x000) = g_008303cc;
+    AT(void*, 0x010) = g_008303c0;
+    AT(void*, 0x014) = g_008303b8;
+    AT(void*, 0x020) = g_008303b0;
+    AT(void*, 0x024) = g_008303a0;
+    AT(void*, 0x044) = g_00830390;
+    AT(void*, 0x064) = g_00830380;
+    AT(void*, 0x084) = g_00830370;
+    AT(void*, 0x0a4) = g_00830360;
+    AT(void*, 0x0c4) = g_00830350;
+    AT(void*, 0x130) = g_00830340;
+    AT(void*, 0x150) = g_00830330;
+    AT(void*, 0x170) = g_00830320;
+    AT(void*, 0x1c8) = g_00830318;
+    AT(void*, 0x1f0) = g_0083030c;
+    AT(void*, 0x1f4) = g_00830304;
+    AT(void*, 0x1f8) = g_008302f8;
+
+    // Listener<ServiceProvider,ServiceAdded> sub-object at +0x1f8: unregister from provider
+    char* provider = AT(char*, 0x20c);
+    if (provider != 0)
+    {
+        ((RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>*)(provider + 0x170))
+            ->removeListener((RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*)((char*)self + 0x1f8));
+    }
+
+    roc_release(AT(roc_sp_counted_base*, 0x260));
+
+    ((std::string*)((char*)self + 0x234))->~basic_string();
+
+    roc_release(AT(roc_sp_counted_base*, 0x228));
+    roc_release(AT(roc_sp_counted_base*, 0x220));
+    roc_release(AT(roc_sp_counted_base*, 0x218));
+    roc_release(AT(roc_sp_counted_base*, 0x210));
+    roc_release(AT(roc_sp_counted_base*, 0x208));
+    roc_release(AT(roc_sp_counted_base*, 0x200));
+
+    ((RBX::VerbContainer*)((char*)self + 0x1c8))->RBX::VerbContainer::~VerbContainer();
+    ((RBX::ServiceProvider*)self)->RBX::ServiceProvider::~ServiceProvider();
 }
 
-// INFERRED: no class headers were available, so the layout is described only by raw offsets.
+// INFERRED: tail-call thunk; loads member at this+0x2e4 into ecx and jumps to 0x5e9520 (thiscall on that member).
+extern "C" void __fastcall fn_005e9520(void* member, int unusedEdx);
 
-extern "C" int fn_006a0920(int a1);
-extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
-extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+struct Fn005a0e30Self {
+    char pad[0x2e4];
+    void* member;
+};
 
-// INFERRED: type_info of the enum type lives at 0x95203c
-extern "C" char g_0095203c[];
-// INFERRED: vtable of the BinType enum descriptor
-extern "C" char g_0083aeb4[];
-
-// INFERRED: 0x18-byte container (head node pointer at +0, size-like fields at +0xc..+0x14)
-static inline void initContainer(char* base)
+extern "C" void __fastcall fn_005a0e30(Fn005a0e30Self* self, int unusedEdx)
 {
-    int* node = (int*)fn_006a0920(4);
-    int head;
-    if (node != 0) {
-        *node = (int)base;
-        head = (int)node;
+    fn_005e9520(self->member, 0);
+}
+
+// INFERRED: Each three-word argument is a member-function pointer.
+struct MemberPointer {
+    void (*function)();
+    int adjustment;
+    int virtualOffset;
+};
+
+extern "C" void fn_005a05c0();
+extern "C" void fn_005a5200();
+extern "C" void __cdecl fn_007fe0b0();
+extern "C" int __cdecl atexit(void (__cdecl*)());
+extern "C" char g_009769d8;
+
+extern "C" int __fastcall fn_005a3be0(
+    void* self, int unusedEdx, const char* name, const char* category,
+    MemberPointer getter, MemberPointer setter, int flags);
+
+extern "C" void __cdecl fn_007f4ea0()
+{
+    MemberPointer setter = {fn_005a5200, 0, 0};
+    MemberPointer getter = {fn_005a05c0, 0, 0};
+    fn_005a3be0(&g_009769d8, 0, "CurrentCamera", "Data", getter, setter, 5);
+    atexit(fn_007fe0b0);
+}
+
+// 005772b0 / 005772e0: boost::bind nullary call operators instantiated by DataModel.cpp
+// (bound std::string(*)(std::string) and std::string(*)(std::string, std::string)).
+#include <boost/bind.hpp>
+
+template std::string boost::_bi::bind_t<
+    std::string,
+    std::string (__cdecl*)(std::string),
+    boost::_bi::list1<boost::_bi::value<std::string> > >::operator()();
+
+// INFERRED: 005772e0 calls list2<value<string>,value<string>>::operator() at 00576e50 (registry decorated name)
+template std::string boost::_bi::bind_t<
+    std::string,
+    std::string (__cdecl*)(std::string, std::string),
+    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >::operator()();
+
+// 2008-06 00578ca0 (428 B, ret 4): the DataModel's per-frame step. Picks whether the simulation steps (mode 0/3/4:
+// the run object's +0x1b4 == 1; mode 1/2: debug global 00974e61), copies the shared render state (00577690), and runs
+// the profiled sub-steps: workspace 005a2580 + run service 005571b0 or the idle 005a0e30, then 00557150.
+// All class and member names are INFERRED from call shapes only (no header owns this function yet).
+namespace RBX {
+    namespace Profiling {
+        class CodeProfiler;
+        class Mark {
+        public:
+            Mark(CodeProfiler& profiler, bool enable);   // 005c3f80
+            ~Mark();                                      // 005c42d0
+        private:
+            char storage[24];   // INFERRED: same Mark footprint as 00578e50
+        };
+    }
+    struct RenderArrayState {   // see DataModelRecovery_00578c20.cpp
+        char array[0xc];
+        bool flagA;
+        bool flagB;
+    };
+}
+extern "C" int fn_00574fe0(void* self);                                    // run mode 0..4
+extern "C" RBX::RenderArrayState* fn_00577690();                           // shared state static
+extern "C" void __cdecl fn_00507d20(void* p);                              // G3D::System::alignedFree
+extern bool g_flag_00974e61;                                               // INFERRED: debug global
+
+struct Fn00578ca0State {   // local copy of the shared state; copy constructor is 00496ef0 (array copy)
+    void* data;
+    char rest[0x8];
+    bool flagA;
+    bool flagB;
+    Fn00578ca0State(const RBX::RenderArrayState* src);   // 00496ef0
+    ~Fn00578ca0State() { fn_00507d20(data); }
+};
+struct Fn00578ca0Run { char pad[0x1b4]; int mode; void step(float dt); void idleStep(float dt); };   // 005571b0 / 00557150 (INFERRED)
+struct Fn00578ca0Owner {   // object at Self+0x204
+    char pad[0x42c];
+    RBX::Profiling::CodeProfiler* profilerStep;       // +0x42c
+    RBX::Profiling::CodeProfiler* profilerIdle;       // +0x430
+    RBX::Profiling::CodeProfiler* profilerRun;        // +0x434
+    RBX::Profiling::CodeProfiler* profilerAfter;      // +0x438
+    void idle();                                      // 005a0e30
+};
+extern double __stdcall fn_005a2580(float dt, Fn00578ca0Owner* owner, Fn00578ca0State* state);   // INFERRED: stdcall, double result dropped
+struct Fn00578ca0Self {
+    char pad0[0x204];
+    Fn00578ca0Owner* owner;
+    char pad1[0x20c - 0x208];
+    Fn00578ca0Run* run;
+    void applyRenderState(Fn00578ca0State* s);   // 00578c20
+    void frame(float dt);                         // 00578ca0
+};
+void Fn00578ca0Self::frame(float dt)
+{
+    bool simulate = false;
+    switch (fn_00574fe0(this)) {
+    case 0:
+    case 3:
+    case 4:
+        simulate = run->mode == 1;
+        break;
+    case 1:
+    case 2:
+        simulate = g_flag_00974e61;
+        break;
+    }
+    RBX::RenderArrayState* shared = fn_00577690();
+    Fn00578ca0State state(shared);
+    state.flagA = shared->flagA;
+    state.flagB = shared->flagB;
+    if (g_flag_00974e61)
+        applyRenderState(&state);
+    if (simulate) {
+        {
+            RBX::Profiling::Mark mark(*owner->profilerStep, true);
+            fn_005a2580(dt, owner, &state);
+        }
+        {
+            RBX::Profiling::Mark mark(*owner->profilerRun, true);
+            run->step(dt);
+        }
     } else {
-        head = 0;
+        RBX::Profiling::Mark mark(*owner->profilerIdle, true);
+        owner->idle();
     }
-    *(int*)base = head;
-    *(int*)(base + 0x0c) = 0;
-    *(int*)(base + 0x10) = 0;
-    *(int*)(base + 0x14) = 0;
-}
-
-extern "C" void* __fastcall fn_005d0140(void* self, int unusedEdx)
-{
-    char* p = (char*)self;
-    char a, b;
-
-    fn_0056c590(self, 0, "BinType", (const void*)g_0095203c);
-    *(void**)p = (void*)g_0083aeb4; // INFERRED: vtable of the BinType descriptor
-    fn_00446110(p + 0x30, 0, &b, &a);
-    fn_00446110(p + 0x50, 0, &b, &a);
-    initContainer(p + 0x70);
-    initContainer(p + 0x88);
-    initContainer(p + 0xa0);
-    initContainer(p + 0xb8);
-    initContainer(p + 0xd0);
-
-    fn_0064d530(self, 0, 0, "Script");
-    fn_0064d530(self, 0, 1, "GameTool");
-    fn_0064d530(self, 0, 2, "Grab");
-    fn_0064d530(self, 0, 3, "Clone");
-    fn_0064d530(self, 0, 4, "Hammer");
-    fn_0064d530(self, 0, 5, "Slingshot");
-    fn_0064d530(self, 0, 6, "Rocket");
-    fn_0064d530(self, 0, 7, "Laser");
-    return self;
-}
-
-#include <stdlib.h>
-
-#pragma pointers_to_members(full_generality, multiple_inheritance)
-
-// INFERRED: multiple-inheritance class so &C::m is an 8-byte member pointer (ptr, adj),
-// which gives the push order name, "Data", ptr, adj, 0, 5 seen in the original.
-struct B1 { virtual void a(); };
-struct B2 { virtual void b(); };
-struct C : B1, B2 { void m(); };
-
-// INFERRED: thiscall member helper standing in for fn_0049aa60 (object at 0x970388).
-// A member call leaves edx untouched, as the original does.
-struct Obj { void run(const char* name, const char* type, void (C::*fn)(), int a, int b); };
-
-extern Obj g_00970388; // INFERRED: global object at 0x970388
-extern "C" void fn_007fb7c0();
-
-extern "C" void fn_007f1830()
-{
-    g_00970388.run("LocalPlayer", "Data", &C::m, 0, 5); // INFERRED: &C::m is the function at 0x48a660
-    atexit(fn_007fb7c0);
-}
-
-// INFERRED: static BoundProp layout: vptr at +0, heap-owned pointer at +0x18
-extern "C" void* g_00979cd4;
-extern "C" void* g_00979cbc;
-
-// INFERRED: vtable address of the base class (0x80b730) written back by the dtor
-extern "C" char g_0080b730[];
-
-extern "C" void fn_007feef0(void)
-{
-    void* p = g_00979cd4;
-    if (p) {
-        operator delete(p);
-    }
-    g_00979cbc = (void*)g_0080b730;
-}
-
-// INFERRED: this looks like boost::iostreams stream_buffer<basic_null_device<char,output>>
-// close-style code. The function calls vtable slot 15 (+0x3c) with 1, then with 2,
-// each inside try/catch(...) { }. It then clears a flag byte at +0x44 and zeroes the
-// dword at +0x58. The class layout below is a guess.
-struct NullStreamBuf
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void close_impl(int which); // vtable + 0x3c
-
-    char pad[0x44 - sizeof(void*)];
-    volatile char flag;     // +0x44
-    char pad2[0x58 - 0x45];
-    int field58;            // +0x58
-};
-
-extern "C" void __fastcall fn_005f3d80(NullStreamBuf* self, int unusedEdx)
-{
-    // INFERRED: two independent try/catch(...) blocks, then state reset
-    try
     {
-        self->close_impl(1);
+        RBX::Profiling::Mark mark(*owner->profilerAfter, true);
+        run->idleStep(dt);
     }
-    catch (...)
-    {
-    }
-    try
-    {
-        self->close_impl(2);
-    }
-    catch (...)
-    {
-    }
-    if (self->flag)
-        self->flag = 0;
-    self->field58 = 0;
-}
-
-// INFERRED: Likely boost::iostreams indirect_streambuf::close() (from filtering_stream).
-// The visible code calls virtual slot 0x3c with argument 1 inside a try block.
-// Everything after that jump is not in the excerpt. It is reconstructed as close(out)
-// in a second try block, then a reset of an optional member and of a flags word.
-// The class layout is a guess.
-
-struct OptStorage005f7510 {
-    char data[0x58];
-    bool initialized; // object +0x98
-};
-
-struct FnObj005f7510 {
-    virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void slot03();
-    virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void closeSide(int which); // vtable offset 0x3c
-    char pad[0x40 - 4];
-    OptStorage005f7510 opt;            // +0x40
-    char pad2[0xb0 - 0x40 - sizeof(OptStorage005f7510)];
-    int flags;                         // +0xb0
-};
-
-extern "C" void __fastcall fn_005f7510(FnObj005f7510* self, int unusedEdx)
-{
-    try {
-        self->closeSide(1);
-    } catch (...) {
-    }
-    // INFERRED: the remainder of the function is not visible in the disassembly excerpt.
-    try {
-        self->closeSide(2);
-    } catch (...) {
-    }
-    // INFERRED: reset of the optional member (storage assumed trivially destructible).
-    if (self->opt.initialized) {
-        self->opt.initialized = false;
-    }
-    self->flags = 0;
 }

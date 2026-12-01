@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005aa860.cpp
+// AutoRecover_005409b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005aa860.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005409b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,36 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <G3D/Color3.h>
-#include "lua/LuaBridge.h"
-#include <g3d/color3.h>
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-template class RBX::Lua::Bridge<G3D::Color3, true>;
-template bool RBX::Lua::Bridge<G3D::Color3, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+#include <new>
+
+// INFERRED: minimal local declarations of the Ogre types, since no header was shown.
+// The constructor is declared only, so it links to
+// ??0Quaternion@Ogre@@QAE@ABVRadian@1@ABVVector3@1@@Z.
+namespace Ogre
+{
+    class Radian {
+    public:
+        float mRad;
+    };
+    class Vector3 {
+    public:
+        float x, y, z;
+    };
+    class Quaternion {
+    public:
+        Quaternion(const Radian& rfAngle, const Vector3& rkAxis);
+        float w, x, y, z;
+    };
+}
+
+// INFERRED: the object has a Vector3 at offset 0 and a pointer to a Radian at offset 0x18.
+struct AxisAngleHolder {
+    Ogre::Vector3 axis;
+    char pad[0x0C];
+    Ogre::Radian* angle;
+};
+
+extern "C" Ogre::Quaternion* __fastcall fn_005409b0(AxisAngleHolder* self, int unusedEdx, Ogre::Quaternion* out)
+{
+    return new (out) Ogre::Quaternion(*self->angle, self->axis);
+}

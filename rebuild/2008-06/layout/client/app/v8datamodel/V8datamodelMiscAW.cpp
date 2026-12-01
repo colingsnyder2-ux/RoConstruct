@@ -1,10 +1,10 @@
 // =============================================================================
-// datamodel__CreatableServiceTemplates2008.cpp
+// AutoRecover_005773c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__CreatableServiceTemplates2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005773c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/UserController.h"
+#include "v8datamodel/DataModel.h"
 
-using namespace RBX;
-template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
+namespace RBX
+{
+	// INFERRED: layout from the disassembly: mutex shared_ptr at +0 (px) / +4 (pn), lock at +8.
+	// delete lock runs scoped_lock::~scoped_lock inline (if locked: mutex->unlock(), the call to 0x5630e0
+	// is the folded recursive_mutex::unlock), then operator delete. The shared_ptr member destructor
+	// (interlocked use/weak count decrements, dispose/destroy virtual calls) is emitted inline after it.
+	DataModel::Lock::~Lock()
+	{
+		delete lock;
+	}
+}

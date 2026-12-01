@@ -1,10 +1,10 @@
 // =============================================================================
-// Math__MathClosestRay.cpp
+// ContentProvider__ContentProviderReadContent.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Math__MathClosestRay.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__ContentProviderReadContent.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,52 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Math.h"
+#include <windows.h>
+#include <atlbase.h>
+#include <atlstr.h>
+#include <atlpath.h>
+#include <atlutil.h>
+#include <fstream>
+#include <boost/scoped_ptr.hpp>
+#include "util/FileSystem.h"
+#include "util/ContentProvider.h"
+
 namespace RBX
 {
-G3D::Vector3 Math::closestPointOnRay(const G3D::Ray& pointOnRay, const G3D::Ray& otherRay) {
-    G3D::Vector3 pa = pointOnRay.origin;
-    G3D::Vector3 pPlane = otherRay.origin;
-    G3D::Vector3 ua = pointOnRay.direction;
-    G3D::Vector3 ub = otherRay.direction;
-    G3D::Vector3 p = pPlane - pa;
-    float uaub = ua.dot(ub);
-    float q1 = ua.dot(p);
-    float q2 = -ub.dot(p);
-    float d = 1 - uaub * uaub;
-    if (d > 1e-5) {
-        float alpha = (q1 + uaub * q2) / d;
-        return pa + alpha * ua;
+static ATL::CPath getLocalCachePath(bool createPath)
+{
+    ATL::CPath path;
+    if (createPath) {
+        static std::string cached = FileSystem::getCacheDirectory(true);
+        path.m_strPath = cached.c_str();
+    } else {
+        static std::string cached = FileSystem::getCacheDirectory(false);
+        path.m_strPath = cached.c_str();
     }
-    return pa;
+    return path;
+}
+
+ContentId ContentProvider::readContent(const char* id, std::istream& stream, unsigned long dataLength)
+{
+    ContentId result(id);
+
+    if (hasContent(result)) {
+        stream.clear();
+        stream.seekg(dataLength, std::ios_base::cur);
+    } else {
+        ATL::CPath filePath = getLocalCachePath(true);
+        filePath.Append(result.c_str());
+
+        std::ofstream content;
+        content.open(filePath, std::ios_base::out | std::ios_base::binary);
+
+        for (; dataLength > 0; --dataLength) {
+            char data;
+            stream.get(data);
+            content << data;
+        }
+    }
+
+    return result;
 }
 }

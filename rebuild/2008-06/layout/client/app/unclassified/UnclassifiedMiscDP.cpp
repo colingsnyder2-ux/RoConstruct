@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054f3f0.cpp
+// AutoRecover_007fcd70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054f3f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fcd70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,134 +16,61 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <stdexcept>
+#include <new>
 
-// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
-struct Local_0054f3f0
+// INFERRED: minimal stand-ins reproducing the mangled names and layout of
+// RBX::Sky::prop_SkyRt (BoundProp<TextureId,1>). The class layout is inferred
+// from the disassembly: vptr at +0, a heap pointer at +0x18 that is deleted,
+// then the vptr is reset to the base vtable.
+
+namespace RBX
 {
-    char pad[0x18];
-    void* _Myhead;
-    unsigned int _Mysize;
-    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
+
+class TextureId
+{
 };
 
-// INFERRED: max_size()
-extern "C" unsigned int __fastcall fn_00543650(Local_0054f3f0* self);
-// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
-extern "C" void* __fastcall fn_00550a30(
-    Local_0054f3f0* self,
-    int unusedEdx,
-    void* larg,
-    void* parg,
-    void* rarg,
-    const void* val,
-    char carg);
-// INFERRED: _Root()
-extern "C" void** __fastcall fn_005423f0(Local_0054f3f0* self);
-// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
-extern "C" void** __fastcall fn_005508e0(Local_0054f3f0* self);
-// INFERRED: _Rmost()
-extern "C" void** __fastcall fn_0054cec0(Local_0054f3f0* self);
-// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
-extern "C" void** __cdecl fn_0054c630(void* node);
-extern "C" void** __cdecl fn_00541da0(void* node);
-extern "C" void** __cdecl fn_0054c640(void* node);
-extern "C" char* __cdecl fn_00543630(void* node);
-// INFERRED: _Lrotate / _Rrotate
-extern "C" void __fastcall fn_00550900(Local_0054f3f0* self, int unusedEdx, void* node);
-extern "C" void __fastcall fn_00544070(Local_0054f3f0* self, int unusedEdx, void* node);
-// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
-extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054f3f0* tree);
-
-// INFERRED: original vendor TU was built /Od; keep this function unoptimized
-#pragma optimize("", off)
-
-// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
-void* Local_0054f3f0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
+namespace Reflection
 {
-    if (fn_00543650(this) - 1 <= this->_Mysize)
-        throw std::length_error("map/set<T> too long");
 
-    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_00550a30)(
-        this,
-        this->_Myhead,
-        _Wherenode,
-        this->_Myhead,
-        _Val,
-        0);
+// INFERRED: base descriptor class; its inline destructor only resets the vptr.
+class PropertyDescriptor
+{
+public:
+    PropertyDescriptor() {}
+    virtual ~PropertyDescriptor() {}
+    char pad[0x14];
+};
 
-    ++this->_Mysize;
-    if (_Wherenode == this->_Myhead)
+// INFERRED: member at +0x18 whose destructor frees a heap buffer.
+struct HeapHolder
+{
+    void* p;
+    HeapHolder() : p(0) {}
+    ~HeapHolder()
     {
-        *fn_005423f0(this) = _Newnode;
-        *fn_005508e0(this) = _Newnode;
-        *fn_0054cec0(this) = _Newnode;
+        if (p)
+            ::operator delete(p);
     }
-    else if (_Addleft)
-    {
-        *fn_0054c630(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_005508e0(this))
-            *fn_005508e0(this) = _Newnode;
-    }
-    else
-    {
-        *fn_00541da0(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_0054cec0(this))
-            *fn_0054cec0(this) = _Newnode;
-    }
+};
 
-    for (void* _Pnode = _Newnode; *fn_00543630(*fn_0054c640(_Pnode)) == 0; )
-    {
-        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
-        {
-            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_00543630(_Wherenode) == 0)
-            {
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(_Wherenode) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_00550900)(this, _Pnode);
-                }
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_00544070)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
-            }
-        }
-        else
-        {
-            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_00543630(_Wherenode) == 0)
-            {
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(_Wherenode) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_00544070)(this, _Pnode);
-                }
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_00550900)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
-            }
-        }
-    }
+template<class T, int N>
+class BoundProp : public PropertyDescriptor
+{
+public:
+    HeapHolder holder; // +0x18
+    BoundProp() {}
+    virtual ~BoundProp() {}
+};
 
-    *fn_00543630(*fn_005423f0(this)) = 1;
-    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
-    return result;
-}
+} // namespace Reflection
 
-#pragma optimize("", on)
+class Sky
+{
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+
+} // namespace RBX

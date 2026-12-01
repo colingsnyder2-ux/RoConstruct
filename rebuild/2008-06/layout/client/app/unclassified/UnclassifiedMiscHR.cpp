@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005ab840.cpp
+// AutoRecover_00540660.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005ab840.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540660.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/shared_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "reflection/Metadata.h"
-#include "reflection/signal.h"
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>::getValue<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>::getPtr<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
+// INFERRED: no Ogre header is visible, so the types are declared opaquely here.
+namespace Ogre
+{
+    class Radian;
+    class Vector3;
+    class Quaternion;
+}
+
+// INFERRED: the callee is Ogre::Quaternion::Quaternion(const Radian&, const Vector3&),
+// a __thiscall constructor that returns nothing the target uses. It is declared with the
+// fn_<addr> C-linkage convention.
+extern "C" void __fastcall fn_005426f0(Ogre::Quaternion* self, int unusedEdx,
+                                       const Ogre::Radian& angle, const Ogre::Vector3& axis);
+
+// INFERRED: the layout of the object is a guess. The Radian is taken as the object itself
+// (its address is passed). A pointer to a Vector3 sits at offset 0x10, and the code pushes
+// that pointer value as the reference argument.
+struct AxisAngleHolder {
+    char pad[0x10];
+    const Ogre::Vector3* axis;
+};
+
+extern "C" Ogre::Quaternion* __fastcall fn_00540660(AxisAngleHolder* self, int unusedEdx,
+                                                    Ogre::Quaternion* out)
+{
+    fn_005426f0(out, 0,
+                *reinterpret_cast<const Ogre::Radian*>(self),
+                *self->axis);
+    return out;
+}

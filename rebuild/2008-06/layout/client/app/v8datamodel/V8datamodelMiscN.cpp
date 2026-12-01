@@ -1,42 +1,11 @@
-// 004b1690: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Backpack.h"
-#include "util/Name.h"
+// 004969f0: ServiceProvider::callDoGetClassIndex<RBX::Teams>, a 5-byte jump to 004962f0. The functions that pass this thunk to call_once then declare the class name "Teams", the name of RBX::Teams (thunk_lane.py, no model)
+#include "../../../../native-classes/ServiceProvider.cpp"
+#include "v8datamodel/Teams.h"
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+template void RBX::ServiceProvider::callDoGetClassIndex<RBX::Teams>();
 
-// Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
-#include "v8datamodel/Hopper.h"
-#include "v8datamodel/Camera.h"
-#include "reflection/Metadata.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/Feature.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/GameSettings.h"
-#include "v8datamodel/GlobalSettings.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Value.h"
+// 004b32d0 ?create@Creator@?$FactoryProduct@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@bo: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "v8datamodel/JointInstance.h"
-
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
-template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
-template void RBX::Name::callDoDeclare<RBX::sFeature>();
-template void RBX::Name::callDoDeclare<RBX::sFlag>();
-template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-template void RBX::Name::callDoDeclare<RBX::sGameSettings>();
-template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
-template void RBX::Name::callDoDeclare<RBX::sHat>();
-template void RBX::Name::callDoDeclare<RBX::sHole>();
-template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
-template void RBX::Name::callDoDeclare<RBX::sIntValue>();
-template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
-
-// 004b2430 ?create@Creator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "util/Object.h"
 
 namespace RBX
@@ -48,37 +17,44 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance, RBX::sSnap>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance, RBX::sMotor>::Creator::create() const;
 
-#include "v8datamodel/Sky.h"
-
-// INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
-
-// INFERRED: sub_004d6fb0 (placeholder name for 004d6fb0 from the identity tier): returns the translation of the camera focus frame; body byte-proved
-namespace RBX {
-G3D::Vector3 Camera::sub_004d6fb0() const
-{
-	return G3D::Vector3(cameraFocus.translation.x, cameraFocus.translation.y, cameraFocus.translation.z);
-}
-}
-
-// 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity, twin_lane.py, no model)
+// 005e3e60: explicit instantiation of the class the body at 005e3e60 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "reflection/reflection.h"
-#include "v8datamodel/Lighting2008.h"
 
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,float __cdecl(void),0>;
+template class RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::DescribedCreatable(Joint*); }
 
-// 005e1690: explicit instantiation of the class the body at 005e1690 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <G3D/Vector3.h>
+// 005e3f10: explicit instantiation of the class the body at 005e3f10 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::DescribedCreatable(Joint*); }
 
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vector3 __cdecl(void),0>;
+// 005e4010: explicit instantiation of the class the body at 005e4010 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::DescribedCreatable(Joint*); }
 
-// 005e1780: explicit instantiation of the class the body at 005e1780 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
+// 005e4100: explicit instantiation of the class the body at 005e4100 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>::DescribedCreatable(Joint*); }
 
-// 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 005e41d0: explicit instantiation of the class the body at 005e41d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::DescribedCreatable(Joint*); }
 
-template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
+// 005e42b0: explicit instantiation of the class the body at 005e42b0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::DescribedCreatable(Joint*); }
+
+// 005e43a0: explicit instantiation of the class the body at 005e43a0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::DescribedCreatable(Joint*); }
+
+// 005e4710: explicit instantiation of the class the body at 005e4710 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "v8world/WeldJoint.h"
+
+namespace RBX {
+Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint) { setName(sWeld); }
+}
+namespace RBX {
+Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint()) { setName(sWeld); }
+}

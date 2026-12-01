@@ -1,373 +1,257 @@
-#include <stddef.h>
-
-namespace G3D {
-class System {
-public:
-    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-    static void memset(void* dst, unsigned char value, unsigned int n);
+// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
+// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
+struct Dst;
+struct Src {
+    virtual ~Src() {}
+    char pad[0x100];
+    Src* parent; // +0x104
 };
+struct Dst : Src {
+};
+
+extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
+
+// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
+extern "C" void* fn_00492e00(Src* node)
+{
+    for (; node; node = node->parent) {
+        Dst* d = dynamic_cast<Dst*>(node);
+        if (d)
+            return fn_004530f0(d, 0);
+    }
+    return 0;
 }
 
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
+#include <new>
 
-// INFERRED: the unknown global at 0x826bfc is the vtable of the array-like sub-object.
-extern "C" char g_00826bfc[];
+extern "C" long __cdecl _InterlockedIncrement(volatile long*);
+#pragma intrinsic(_InterlockedIncrement)
 
-// INFERRED: the 16-byte by-value argument (args 2..5) is a small array-like
-// object with a vtable pointer, a count, a data pointer and a capacity.
-struct SubArr {
-    void* vtbl;
-    int count;
-    void* data;
-    int capacity;
-
-    // INFERRED: destructor resets the vtable and releases storage via fn_004d7e30.
-    ~SubArr()
-    {
-        vtbl = (void*)g_00826bfc;
-        fn_004d7e30(this, 0);
-    }
+struct RefCount {
+    long unused;
+    volatile long count;
 };
 
-// INFERRED: owner object layout from the offsets used in the constructor.
-struct Owner {
-    int v0;           // +0x00
-    int v4;           // +0x04
-    SubArr arr;       // +0x08 .. +0x17
-    int v18;          // +0x18
+struct Argument {
+    unsigned long value1;
+    RefCount* ref1;
+    unsigned long value2;
+    RefCount* ref2;
+    unsigned long unused;
 };
 
-extern "C" Owner* __fastcall fn_004e8a00(Owner* self, int unusedEdx,
-                                         int arg1, SubArr src,
-                                         int arg6, int arg7)
-{
-    self->v4 = 0;
-    self->arr.vtbl = (void*)g_00826bfc;
-    self->arr.capacity = 10;
-    self->arr.count = 0;
-    self->arr.data = G3D::System::alignedMalloc(0x28, 0x10);
-    G3D::System::memset(self->arr.data, 0, self->arr.capacity * 4);
-    self->v4 = arg1;
-    if (&self->arr != &src) {
-        fn_004d7e30(&self->arr, 0);
-        fn_004e7880(&self->arr, 0, (int)&src);
+// StringConverter<CoordinateFrame>::convertToValue (cdecl, returns bool)
+extern "C" bool __cdecl fn_0060a2f0(void*);
+// ContentProvider::CachedContent::~CachedContent (thiscall, ecx = &arg)
+extern "C" void __fastcall fn_00422c60(Argument* self);
+
+// INFERRED: unknown global at 0x00821ca0 (likely a vtable / type tag); only its address is stored
+extern "C" void* g_00821ca0;
+
+struct Payload {
+    unsigned long first;
+    unsigned long value1;
+    RefCount* ref1;
+    unsigned long value2;
+    RefCount* ref2;
+
+    __forceinline Payload(unsigned long, const Argument&);
+};
+
+__forceinline Payload::Payload(unsigned long value, const Argument& arg) {
+    first = value;
+    value1 = arg.value1;
+    ref1 = arg.ref1;
+    if (ref1)
+        _InterlockedIncrement(&ref1->count);
+    value2 = arg.value2;
+    ref2 = arg.ref2;
+    if (ref2)
+        _InterlockedIncrement(&ref2->count);
+}
+
+// INFERRED: object layout (tag at +0, payload at +8)
+struct S {
+    void* tag;
+    unsigned long unused;
+    Payload payload;
+};
+
+// INFERRED: the five dwords after 'first' on the stack form a by-value Argument
+extern "C" S* __fastcall fn_00492ea0(S* self, int unusedEdx, unsigned long first, Argument arg) {
+    self->tag = 0;
+    if (!fn_0060a2f0(&first)) {
+        new (&self->payload) Payload(first, arg);
+        self->tag = &g_00821ca0;
+        fn_00422c60(&arg);
+        return self;
     }
-    self->v0 = arg6;
-    self->v18 = arg7;
+    self->tag = 0;
+    fn_00422c60(&arg);
     return self;
 }
 
-// INFERRED: object = {int a; int b; Table t (vptr,count,data,cap); int c}; ctor takes a Table by value (4 dwords) + 3 ints.
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
+#include <set>
 
+extern "C" int fn_00492110(int a1);
+extern "C" int __fastcall fn_004950a0(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_0048d7a0(void* self, int unusedEdx);
 
-struct Table {
-    virtual ~Table() {}
-    int count;
-    void* data;
-    int cap;
+// INFERRED: 0x24-byte scratch object handed to fn_00492110.
+struct Fn4952f0Buf {
+    unsigned char bytes[0x24];
 };
 
-struct Obj {
-    int a;
-    int b;
-    Table t;
-    int c;
-    Obj(Table src, int x, int y, int z, int w);
+// INFERRED: the real code reads its inputs from the caller's stack frame
+// (the declared ABI has no stack arguments). That cannot be expressed in
+// C++, so the inputs are modelled as members of the object passed in ecx.
+struct Fn4952f0Self {
+    std::set<unsigned char> keys; // INFERRED
+    int a;                        // INFERRED
+    int b;                        // INFERRED
 };
 
-Obj::Obj(Table src, int x, int y, int z, int w)
+extern "C" int __fastcall fn_004952f0(Fn4952f0Self* self, int unusedEdx)
 {
-    b = 0;
-    t.count = 0;
-    t.cap = 10;
-    t.data = G3D::System::alignedMalloc(0x28, 0x10);
-    G3D::System::memset(t.data, 0, t.cap * 4);
-    b = src.count;
-    if (&t != &src) {
-        fn_004d7e30(&t, 0);
-        fn_004e7880(&t, 0, (int)&src);
+    Fn4952f0Buf buf;
+    int r;
+    {
+        // copy of the set is made (std::_Tree copy ctor) and handed on
+        std::set<unsigned char> copy(self->keys);
+        fn_00492110((int)&buf);
+        r = fn_004950a0((void*)&buf, 0, self->a, self->b);
     }
-    a = z;
-    c = w;
-}
-
-#include <intrin.h>
-
-// INFERRED: layouts reconstructed from the disassembly only; no headers were provided.
-struct SpCounted {
-    virtual void dispose();
-    virtual void destroy();
-    long use;
-    long weak;
-};
-
-struct SharedCount {
-    SpCounted* pi;
-};
-
-struct SlotImpl {
-    char pad[0x1c];
-    struct SlotData* data;
-};
-
-struct SlotData {
-    int unk0;
-    int unk4;
-    int unk8; // non-zero when the slot is still valid
-};
-
-struct Slot {
-    SlotImpl* impl; // [0]
-    int unk4;
-    char function[1]; // +8: the boost::function held by the slot
-};
-
-struct Connection {
-    int unk0;
-    void* weakPtr; // +4
-    void* weakCnt; // +8
-    bool blocked;  // +0xc
-};
-
-struct AnyHolder {
-    virtual void destroyDeleting(int flags);
-};
-
-struct SignalOwner {
-    void* impl; // [0]
-};
-
-// Callees (INFERRED conventions; see notes)
-// INFERRED: 0x6a0920 is called as "push 4 ... add esp,4", i.e. cdecl operator new(4).
-extern "C" void* fn_006a0920(unsigned size);
-extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
-extern "C" void fn_0047d410(SharedCount* sp, int* p, int* q);
-extern "C" void __fastcall fn_004b1aa0(void* self, int unusedEdx, const void* fn);
-extern "C" void __fastcall fn_004915b0(Slot* self, int unusedEdx, void* sretSharedPtr);
-extern "C" Connection* __fastcall fn_0056a900(void* self, int unusedEdx, Connection* ret, void* slotData, void* any, void* group);
-
-extern "C" Connection* __fastcall fn_004e8e70(SignalOwner* self, int unusedEdx,
-                                              Connection* ret, int* value,
-                                              Slot* slot, int unusedArg4)
-{
-    SlotData* sd = slot->impl->data;
-    if (sd == 0 || sd->unk8 == 0) {
-        ret->weakPtr = 0;
-        ret->weakCnt = 0;
-        ret->blocked = false;
-        return ret;
-    }
-
-    int* p = (int*)fn_006a0920(4);
-    if (p)
-        *p = *value;
-
-    SharedCount sc;
-    fn_0042a800(&sc, 0, p);
-    SharedCount tmp;
-    fn_0047d410(&tmp, p, p);
-
-    struct { void* a; void* b; } anyStore;
-    fn_004b1aa0(&anyStore, 0, slot->function);
-
-    struct { void* p; void* c; } dataPtr;
-    fn_004915b0(slot, 0, &dataPtr);
-
-    char group[8];
-    Connection* r = fn_0056a900(self->impl, 0, ret, dataPtr.p, &anyStore, group);
-
-    AnyHolder* h = (AnyHolder*)anyStore.a;
-    if (h)
-        h->destroyDeleting(1);
-
-    SpCounted* pi = sc.pi;
-    if (pi) {
-        if (_InterlockedDecrement(&pi->use) == 0) {
-            pi->dispose();
-            if (_InterlockedDecrement(&pi->weak) == 0)
-                pi->destroy();
-        }
-    }
+    fn_0048d7a0((void*)&buf, 0);
     return r;
 }
 
-extern "C" int __fastcall fn_004e7810(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004e87c0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_004d7dc0(void* self, int unusedEdx);
-extern "C" void* __cdecl fn_00508530(unsigned n);
-extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int n);
+// INFERRED: boost::signal emission loop over slot list at this+0x108, then G3D alignedFree of arg3.
+// INFERRED: __thiscall with 8 stack args (ret 0x20) can only be a member function, so the target is a member of a stand-in class.
+#include <windows.h>
 
-// INFERRED: vtable of G3D Array<int>; unknown global, address-taken
-extern "C" char g_00826bf4[];
-
-// INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set; 16-byte Array<int> value copied via fn_004e7810
-struct Arr {
-    void* vt;
-    int d[3];
-    Arr(const Arr& o) {
-        vt = (void*)g_00826bf4;
-        fn_004e7810(this, 0, (int)&o);
-    }
+struct SlotData {
+    struct Item { void* fn; long* refcount; };
+    Item* begin;   // +0x00
+    int pad[2];
+    Item* cur;     // +0x0c
+    Item* end;     // +0x10
 };
 
-struct Node {
-    unsigned hash;
-    unsigned key;
-    Arr value;
-    Node* next;
+extern "C" void __fastcall fn_004915b0(void* slot, int unusedEdx, void** out);
+extern "C" void __fastcall fn_00496910(void* fn, int unusedEdx, void* a);
+extern "C" void __cdecl fn_00507d20(void* p);
+
+struct fn_004984d0_Holder {
+    char pad[0x108];
+    void* slot;
+    void run(int a0, int a1, void* a2, void* a3, int a4, int a5, int a6, int a7);
 };
 
-struct Tbl {
-    int pad;
-    int size;
-    Node** bucket;
-    unsigned numBuckets;
-    void set(const unsigned* key, const Arr& value);
-};
-
-extern "C" void __fastcall fn_004e9070(Tbl* self, int unusedEdx, const unsigned* key, const Arr* value) {
-    self->set(key, *value);
-}
-
-void Tbl::set(const unsigned* key, const Arr& value) {
-    unsigned h = *key;
-    unsigned b = h % numBuckets;
-    Node* n = bucket[b];
-    if (!n) {
-        Node* m = (Node*)fn_00508530(0x1c);
-        Node* r = 0;
-        if (m) {
-            Arr tmp(value);
-            r = (Node*)(void*)fn_004e87c0(m, 0, (int)*key, ((int*)&tmp)[0], ((int*)&tmp)[1], ((int*)&tmp)[2], ((int*)&tmp)[3], (int)h, 0);
-        }
-        bucket[b] = r;
-        ++size;
-        return;
-    }
-    int count = 1;
-    bool conflict = true;
-    while (n) {
-        conflict = conflict && n->hash == h;
-        if (h == n->hash && n->key == h) {
-            Arr* v = &n->value;
-            if (v != &value) {
-                fn_004d7dc0(v, 0);
-                fn_004e7810(v, 0, (int)&value);
-            }
-            return;
-        }
-        n = n->next;
-        ++count;
-    }
-    if (!conflict && count > 5 && numBuckets < (unsigned)(size * 4)) {
-        fn_004e5e10(this, 0, numBuckets * 2 + 1);
-    }
-    b = h % numBuckets;
-    Node* m = (Node*)fn_00508530(0x1c);
-    Node* r = 0;
-    if (m) {
-        Arr tmp(value);
-        r = (Node*)(void*)fn_004e87c0(m, 0, (int)*key, ((int*)&tmp)[0], ((int*)&tmp)[1], ((int*)&tmp)[2], ((int*)&tmp)[3], (int)h, (int)bucket[b]);
-    }
-    bucket[b] = r;
-    ++size;
-}
-
-// INFERRED: partial draft. The disassembly was truncated at 0x4da584, so the tail after the '.raw' append is guessed.
-#include <string>
-
-// INFERRED: ContentId = string followed by a Name pointer at +0x1c.
-struct ContentIdLike : std::string {
-    const void* name;
-};
-
-struct SkyFace {
-    std::string path;
-    const void* name;
-};
-
-struct ServiceProviderLike;
-struct ContentProviderLike;
-struct SkyOwner {
-    char pad[0x14];
-    ServiceProviderLike* serviceProvider; // +0x14
-};
-
-extern "C" int __fastcall fn_004b3870(void* self, int unusedEdx);
-extern "C" const void* fn_00554270();                 // Name::getNullName
-extern "C" ContentIdLike* fn_0055bd80(ContentIdLike* out, const char* s); // ContentId::fromAssets
-extern "C" ContentProviderLike* __fastcall fn_0041eea0(ServiceProviderLike* sp, int unusedEdx); // create<ContentProvider>
-extern "C" std::string* __fastcall fn_00561e30(ContentProviderLike* cp, int unusedEdx, std::string* out, const SkyFace* id); // getFile
-extern "C" int fn_0050edb0(const std::string& path); // GImage::resolveFormat
-extern "C" void fn_0055d0b0(std::string* out, const char* s); // LDraw2Lua::resolveMapPath
-
-static const char* const kFormatExt[8] = { ".raw", ".raw", ".raw", ".raw", ".raw", ".raw", ".raw", ".raw" }; // INFERRED
-
-static ContentProviderLike* getCP(SkyOwner* self)
+void fn_004984d0_Holder::run(int a0, int a1, void* a2, void* a3, int a4, int a5, int a6, int a7)
 {
-    return self->serviceProvider ? fn_0041eea0(self->serviceProvider, 0) : 0;
+    if (slot) {
+        void* data = 0;
+        fn_004915b0(&slot, 0, &data);
+        SlotData* d = (SlotData*)data;
+        for (SlotData::Item* it = d->cur; it != d->end; ++it) {
+            if (it->refcount)
+                InterlockedIncrement(it->refcount + 1);
+            fn_00496910(it->fn, 0, a2);
+        }
+    }
+    fn_00507d20(a3);
 }
 
-extern "C" void __fastcall fn_004d9e00(SkyOwner* self, int unusedEdx, int arg1)
+// INFERRED: layouts from disassembly only; G3D Array<Vector4> is 3 dwords with data pointer first.
+extern "C" void __fastcall fn_00507d20_unused();
+namespace G3D { struct System { static void alignedFree(void* p); }; }
+
+struct Vec4Array {
+    void* data;
+    int   a;
+    int   b;
+    ~Vec4Array() { G3D::System::alignedFree(data); }
+};
+
+extern "C" void __fastcall fn_00496ef0(Vec4Array* self, int unusedEdx, const Vec4Array* src);
+
+struct Obj498610 {
+    int       id;
+    Vec4Array arr;
+    bool      f1;
+    bool      f2;
+};
+
+extern "C" Obj498610* __fastcall fn_00498610(Obj498610* self, int unusedEdx, int id,
+                                             int unusedArg2, Vec4Array src,
+                                             bool f1, bool f2)
 {
-    std::string files[6];
-    char* sky = 0;
-    if (self->serviceProvider)
-        sky = (char*)(size_t)fn_004b3870(self->serviceProvider, 0);
+    self->id = id;
+    fn_00496ef0(&self->arr, 0, &src);
+    self->f1 = f1;
+    self->f2 = f2;
+    return self;
+}
 
-    SkyFace faces[6];
-    for (int i = 0; i < 6; ++i)
-        faces[i].name = fn_00554270();
+// INFERRED: no native headers were provided, so minimal local declarations stand in for them.
+#include <vector>
+#include <cstddef>
+#include <boost/shared_ptr.hpp>
 
-    static const char* const names[6] = {
-        "Sky\\null_plainsky512_up.jpg", "Sky\\null_plainsky512_lf.jpg",
-        "Sky\\null_plainsky512_rt.jpg", "Sky\\null_plainsky512_bk.jpg",
-        "Sky\\null_plainsky512_ft.jpg", "Sky\\null_plainsky512_dn.jpg"
-    };
-    static const int offs[6] = { 0x130, 0x150, 0x170, 0x190, 0x1b0, 0x1d0 };
+namespace RBX {
 
-    char* skyObj = sky ? *(char**)(sky + 0x2d4) : 0;
-    if (!skyObj) {
-        for (int i = 0; i < 6; ++i) {
-            ContentIdLike tmp;
-            ContentIdLike* c = fn_0055bd80(&tmp, names[i]);
-            faces[i].path = *c;
-            faces[i].name = c->name;
-        }
-    } else {
-        for (int i = 0; i < 6; ++i) {
-            ContentIdLike* c = (ContentIdLike*)(skyObj + offs[i]);
-            faces[i].path = *c;
-            faces[i].name = c->name;
-        }
-    }
+class ServiceProvider;
 
-    // INFERRED: order of getFile calls follows the disassembly (dn, bk... pairs by face).
-    static const int order[6] = { 5, 3, 1, 2, 4, 0 };
-    for (int i = 0; i < 6; ++i) {
-        SkyFace id = faces[order[i]];
-        std::string tmp;
-        files[i] = *fn_00561e30(getCP(self), 0, &tmp, &id);
-    }
+class Instance {
+public:
+    void setParent(Instance* parent);
+};
 
-    std::string dir, base;
-    // Ogre::StringUtil::splitFilename(files[0], dir, base) is an rgmain import; omitted here.
-    if (dir.find(".raw", 0, 1) == std::string::npos) {
-        int fmt = fn_0050edb0(files[0]);
-        std::string ext;
-        if (fmt >= 0 && fmt < 8)
-            ext = std::string(".raw") + kFormatExt[fmt];
-        else
-            ext = ".raw";
-        // INFERRED: remaining tail (map path resolution) not visible in the truncated disassembly.
-        static const int rorder[6] = { 4, 5, 3, 2, 0, 1 };
-        for (int i = 0; i < 6; ++i) {
-            std::string tmp;
-            fn_0055d0b0(&tmp, names[rorder[i]]);
-            files[i] = tmp;
-        }
-    }
+class RunService : public Instance {
+};
+
+template<class T>
+class Creatable {
+public:
+    template<class U>
+    static boost::shared_ptr<U> create();
+};
+
+class ServiceProvider : public Instance {
+public:
+    // INFERRED: vector of shared_ptr<Instance> at +0x19c, filled by create<>
+    mutable std::vector< boost::shared_ptr<Instance> > services;
+
+    template<class T> static unsigned int doGetClassIndex();
+    template<class T> T* create() const;
+};
+
+} // namespace RBX
+
+// INFERRED: callee 0x452c80 is a thiscall lookup (ServiceProvider::find<RunService>) taking this in ecx
+extern "C" RBX::RunService* __fastcall fn_00452c80(const RBX::ServiceProvider* self, int unusedEdx);
+// INFERRED: once-init routine and flag used with boost::call_once
+extern "C" void fn_00450860();
+extern long g_runServiceClassIndexFlag;
+
+namespace boost {
+void call_once(void (*f)(), long& flag);
+}
+
+template<>
+RBX::RunService* RBX::ServiceProvider::create<RBX::RunService>() const
+{
+    RBX::RunService* existing = fn_00452c80(this, 0);
+    if (existing)
+        return existing;
+
+    boost::shared_ptr<RBX::RunService> result = RBX::Creatable<RBX::Instance>::create<RBX::RunService>();
+
+    boost::call_once(&fn_00450860, g_runServiceClassIndexFlag);
+    unsigned int index = doGetClassIndex<RBX::RunService>();
+
+    services[index] = result;
+
+    result->setParent(const_cast<RBX::ServiceProvider*>(this));
+    return result.get();
 }

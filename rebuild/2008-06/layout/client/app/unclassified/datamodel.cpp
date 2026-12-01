@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004b3870.cpp
+// AutoRecover_004b1b00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004b3870.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004b1b00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,63 +16,36 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout of the 8-byte (Instance*, shared_count) vector element and the call_once flag/init names come from the disassembly only.
-#include <stdlib.h>
+// INFERRED: no class header was provided, so this relies on the boost headers being on the include path.
+// INFERRED: this is boost::signal1<void, shared_ptr<Instance>>::connect(slot, at), called through a C-linkage wrapper.
+// INFERRED: the stack args are (hidden connection return pointer, in_slot, at), which gives ret 12.
+#include <new>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include <functional>
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+namespace RBX { class Instance; }
 
-namespace boost
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal;
+
+extern "C" boost::signals::connection* __fastcall fn_004b1b00(
+    InstanceSignal* self,
+    int unusedEdx,
+    boost::signals::connection* ret,
+    const InstanceSignal::slot_type& in_slot,
+    boost::signals::connect_position at)
 {
-namespace detail
-{
-class shared_count {
-public:
-    shared_count& operator=(const shared_count& r);
-    ~shared_count();
-    void* pi_;
-};
-}
-void call_once(void (*f)(), long& flag);
-}
-
-namespace RBX
-{
-class Instance {
-public:
-    void setParent(Instance* parent);
-};
-}
-
-struct InstPtr {
-    RBX::Instance* px;
-    boost::detail::shared_count pn;
-};
-
-extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
-extern "C" void *fn_004adb60(void* ret);
-extern "C" void fn_004ac600();
-extern "C" int fn_004ab470();
-extern long g_00971490;
-
-extern "C" RBX::Instance* __fastcall fn_004b3870(char* self, int unusedEdx)
-{
-    int r = fn_004b3380(self, 0);
-    if (r)
-        return (RBX::Instance*)r;
-
-    InstPtr p;
-    p.px = 0;
-    fn_004adb60(&p);
-    boost::call_once(fn_004ac600, g_00971490);
-    unsigned idx = (unsigned)fn_004ab470();
-
-    InstPtr* begin = *(InstPtr**)(self + 0x19c);
-    InstPtr* end = *(InstPtr**)(self + 0x1a0);
-    if (idx >= (unsigned)(end - begin))
-        _invalid_parameter_noinfo();
-    InstPtr* slot = (*(InstPtr**)(self + 0x19c)) + idx;
-    slot->px = p.px;
-    slot->pn = p.pn;
-    p.px->setParent((RBX::Instance*)self);
-    return p.px;
+    // INFERRED: the vendor body (is_active check, then impl->connect_slot(get_slot_function(), group,
+    // get_data(), at)) is reached through the public connect overload because impl is private.
+    // The result is constructed into the caller-supplied hidden return slot.
+    new (ret) boost::signals::connection(self->connect(in_slot, at));
+    return ret;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_008001d0.cpp
+// FunctorInst_0055a4b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_008001d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0055a4b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local types; layout from disassembly (member pointer at +0x1c deleted, then base vtable restored).
-namespace RBX
-{
-class TextureId {};
-namespace Reflection
-{
-struct PropDescriptor {
-    virtual ~PropDescriptor() {}
-    int pad[6]; // INFERRED: fields up to +0x1c
-};
-template <class T, int B>
-struct BoundProp : PropDescriptor {
-    void* p; // INFERRED: owned pointer at +0x1c
-    BoundProp() : p(0) {}
-    ~BoundProp() { delete (char*)p; }
-};
-}
-struct Sky {
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
+// INFERRED: std::allocator<void> (signal path: caller 0055a780) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "reflection/property.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (RBX::Reflection::PropertyDescriptor const *)>::GenericSlotAdapter F;
+template boost::function1<void, RBX::Reflection::PropertyDescriptor const *, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

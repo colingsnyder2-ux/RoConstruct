@@ -1,222 +1,193 @@
+// INFERRED: no headers were available, so these are opaque local stand-ins for the Ogre types.
+struct OgreQuaternion;
+struct OgreRadian;
+struct OgreVector3;
+
+// Ogre::Quaternion::Quaternion(const Radian&, const Vector3&), at 0x5426f0.
+// INFERRED: the callee is thiscall (ecx = quaternion) with two stack args, so it is declared fastcall with a dummy edx.
+extern "C" OgreQuaternion* __fastcall fn_005426f0(OgreQuaternion* self, int unusedEdx,
+                                                  const OgreRadian* angle,
+                                                  const OgreVector3* axis);
+
+// INFERRED: the target is thiscall with ecx = a Vector3* (the axis).
+// It forwards (this = arg1, angle = arg3, axis = ecx) to the Quaternion constructor and returns arg1.
+// arg2 is unused.
+extern "C" OgreQuaternion* __fastcall fn_00541360(OgreVector3* self, int unusedEdx,
+                                                  OgreQuaternion* out, int arg2,
+                                                  const OgreRadian* angle)
+{
+    fn_005426f0(out, 0, angle, self);
+    return out;
+}
+
+// INFERRED: Face type opaque; only pointers passed through to the callee.
+struct ConvexClipperFace;
+
+// Callee: std::_Destroy_range<Wml::ConvexClipper<float>::Face, std::allocator<Face>>(first, last, alloc&)
+// Third arg is pointer to allocator (this+8), cdecl.
+extern "C" void fn_00545f10(ConvexClipperFace* first, ConvexClipperFace* last, void* alloc);
+
+// INFERRED: thiscall member of a std::vector-like container; self+8 is the embedded allocator.
+extern "C" void __fastcall fn_005414a0(void* self, int unusedEdx, ConvexClipperFace* first, ConvexClipperFace* last)
+{
+    fn_00545f10(first, last, (char*)self + 8);
+}
+
+// INFERRED: checked-iterator style increment (+4 stride, _SCL_SECURE validate pattern); layout guessed.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+struct Iter {
+    int unk0;
+    unsigned int pos; // +4
+};
+
+// INFERRED: disassembly pushes no args for either callee, so declared with 0 stack args.
+extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" unsigned int* __fastcall fn_00402400(void* self, int unusedEdx);
+
+extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
+{
+    if (!fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
+    if (!(self->pos < fn_00402400(self, 0)[4]))
+        _invalid_parameter_noinfo();
+    self->pos += 4;
+    return self;
+}
+
+// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
+// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines
+// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
+// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
+// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
+// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "gui/Widget.h"
+#include "gui/Gui.h"
+
+namespace RBX
+{
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
+	{
+		return Name::declare<ClassName>();
+	}
+
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
+	{
+		getCreators()[&className()] = this;
+		isConstructed = 666;
+	}
+
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
+	{
+		getCreators().erase(&className());
+	}
+
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
+}
+
+// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
+template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::getCreator();
+template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::getCreator();
+
+// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
+extern "C" char g_0092907c[];
+extern "C" char g_0092ac4c[];
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" int __stdcall fn_00442fc0(void* value)
+{
+    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac4c, 0) != 0;
+}
+
+// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
+extern "C" char g_0092907c[];
+extern "C" char g_0092ac78[];
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" int __stdcall fn_00443020(void* value)
+{
+    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac78, 0) != 0;
+}
+
+// INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
+// so it is declared __cdecl here even though it was listed as a thiscall-style helper.
+extern "C" int __cdecl fn_004ca360(int a1, int a2, int a3, int a4);
+
+// INFERRED: unknown global (likely a vtable or static table) whose address is stored into *b.
+extern "C" char g_0093cd10[];
+
+// INFERRED: the target name is unknown, so it uses the fn_<address> convention.
+extern "C" void __cdecl fn_004cb170(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_004ca360(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = (int)g_0093cd10;
+}
+
+#include <map>
 #include <string>
+
+namespace RBX { class Name; }
+
+struct Mutex;
+
+// INFERRED: callee signatures from the disassembly; lookup key is a std::string passed by reference.
+extern "C" void fn_00557330(void (*once)(), long& flag);
+extern "C" void fn_00553970();
+extern "C" void fn_00554160();
+extern "C" std::map<std::string, const RBX::Name*>& fn_00553f20();
+extern "C" Mutex& fn_00553910();
+extern "C" void __fastcall fn_00594ce0(Mutex* m, int unusedEdx);
+extern "C" void __fastcall fn_00594d00(Mutex* m, int unusedEdx);
+
+extern long g_00973a2c;
+extern long g_009739d4;
+extern const RBX::Name* g_009739d0;
+
+// INFERRED: scoped lock over the boost::mutex returned by moo2()
+struct ScopedLock {
+    Mutex* m;
+    ScopedLock(Mutex& mm) : m(&mm) { fn_00594ce0(m, 0); }
+    ~ScopedLock() { fn_00594d00(m, 0); }
+};
+
+extern "C" const RBX::Name* fn_00554180(const std::string& key)
+{
+    fn_00557330(fn_00553970, g_009739d4);
+    ScopedLock lock(fn_00553910());
+
+    typedef std::map<std::string, const RBX::Name*> Map;
+    Map::iterator it = fn_00553f20().find(key);
+    if (it == fn_00553f20().end()) {
+        fn_00557330(fn_00554160, g_00973a2c);
+        return g_009739d0;
+    }
+    return it->second;
+}
+
 #include <stdlib.h>
 
-// INFERRED: this is G3D RenderDevice::setDrawBuffer(Buffer b); RenderDevice layout is not
-// available, so members are accessed by raw offset.
-class RenderDevice;
-
-namespace G3D {
-namespace _internal {
-void _releaseInputGrab_();
-void _restoreInputGrab_();
-}
-}
-
-extern "C" void __stdcall glDrawBuffer(unsigned int mode);
-
-// INFERRED: G3D assertion hook (function pointer at 0x94278c), 6 cdecl args
-extern "C" bool (*G3D_assertionHook)(const char* expr, const std::string& msg,
-                                     const char* file, int line,
-                                     bool& ignoreAlways, bool useGuiPrompt);
-
-// INFERRED: per-assertion "ignore always" flags (0x96f055 / 0x96f054)
-static bool s_ignoreNoFb = false;
-static bool s_ignoreFb = false;
-
-static inline int& intAt(RenderDevice* self, int off)
-{
-    return *(int*)((char*)self + off);
-}
-
-extern "C" void __fastcall fn_00478690(RenderDevice* self, int unusedEdx, int b)
-{
-    intAt(self, 0x78)++;
-
-    if (b == 10)
-        return;
-
-    if (intAt(self, 0x3e8) == 0) {
-        if (!s_ignoreNoFb && (b < 0 || b > 10)) {
-            G3D::_internal::_releaseInputGrab_();
-            bool doExit = false;
-            if (G3D_assertionHook) {
-                std::string msg("Drawing to a color buffer is only supported by application-created framebuffers!");
-                doExit = G3D_assertionHook("(b >= BUFFER_NONE) && (b <= BUFFER_CURRENT)", msg,
-                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a1,
-                                           s_ignoreNoFb, true);
-            }
-            if (doExit)
-                exit(-1);
-            G3D::_internal::_restoreInputGrab_();
-        }
-    } else {
-        if (!s_ignoreFb && (b < 10 || b > 0x1a)) {
-            G3D::_internal::_releaseInputGrab_();
-            bool doExit = false;
-            if (G3D_assertionHook) {
-                std::string msg("Visible buffers cannot be specified for application-created framebuffers!");
-                doExit = G3D_assertionHook("(b >= BUFFER_CURRENT) && (b <= BUFFER_COLOR15)", msg,
-                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a4,
-                                           s_ignoreFb, true);
-            }
-            if (doExit)
-                exit(-1);
-            G3D::_internal::_restoreInputGrab_();
-        }
-    }
-
-    if (b != intAt(self, 0x3e4)) {
-        intAt(self, 0x70)++;
-        intAt(self, 0x3e4) = b;
-        glDrawBuffer((unsigned int)intAt(self, 0x80 + b * 4));
-    }
-}
-
-// INFERRED: this is G3D::RenderDevice::setLight(int i, const GLight* light).
-// The RenderDevice header is not available, so the object is accessed through
-// raw byte offsets. Minimal G3D types are declared locally with the layouts
-// the disassembly implies.
-
-namespace G3D {
-
-class Color3 { // INFERRED: exe mangles Color3/GLight as class (V): ?AV01@M, QAEAAV01@ABV01@
-public:
-    float r, g, b;
-    Color3 operator*(float s) const;
+// INFERRED: opaque storage for the SignalDesc global at 0x97abec
+struct SignalDescObj {
+    void ctor(const char* name, const char* part);
 };
+extern SignalDescObj g_0097abec;
 
-struct CoordinateFrame;
+extern "C" void fn_007ffa30(void);
 
-class GLight {
-public:
-    float  position[4];      // 0x00
-    float  spotDirection[3]; // 0x10
-    double spotCutoff;       // 0x20
-    double attenuation[3];   // 0x28, 0x30, 0x38
-    Color3 color;            // 0x40
-    bool   enabled;          // 0x4c
-    bool   specular;         // 0x4d
-    bool   diffuse;          // 0x4e
-    // sizeof == 0x50
-
-    bool operator!=(const GLight& other) const;
-    GLight& operator=(const GLight& other);
-};
-
-int  glGetInteger(unsigned int which);
-void glLoadMatrix(const CoordinateFrame& cf);
-
-} // namespace G3D
-
-extern "C" {
-__declspec(dllimport) void __stdcall glEnable(unsigned int cap);
-__declspec(dllimport) void __stdcall glDisable(unsigned int cap);
-__declspec(dllimport) void __stdcall glMatrixMode(unsigned int mode);
-__declspec(dllimport) void __stdcall glPushMatrix(void);
-__declspec(dllimport) void __stdcall glPopMatrix(void);
-__declspec(dllimport) void __stdcall glLoadIdentity(void);
-__declspec(dllimport) void __stdcall glLightfv(unsigned int light, unsigned int pname, const float* params);
-__declspec(dllimport) void __stdcall glLightf(unsigned int light, unsigned int pname, float param);
-}
-
-using namespace G3D;
-
-extern "C" void __fastcall fn_00478a00(void* selfv, int unusedEdx, int i, const GLight* light)
+extern "C" void fn_007f6e40(void)
 {
-    char* self = (char*)selfv;
-
-    ++*(int*)(self + 0x78);
-    unsigned int gi = 0x4000 + i;
-
-    if (light == 0) {
-        if (self[i + 0x3a0]) {
-            self[i + 0x3a0] = 0;
-            self[0x3bd] = 1;
-            glDisable(gi);
-        }
-        ++*(int*)(self + 0x70);
-        return;
-    }
-
-    if (!self[i + 0x3a0]) {
-        glEnable(gi);
-        self[i + 0x3a0] = 1;
-        self[0x3bd] = 1;
-    }
-
-    GLight* stored = (GLight*)(self + 0x120 + i * 0x50);
-    if (*stored != *light) {
-        self[0x3bd] = 1;
-        *stored = *light;
-
-        ++*(int*)(self + 0x70);
-
-        float black[4];
-        black[0] = 0.0f;
-        black[1] = 0.0f;
-        black[2] = 0.0f;
-        black[3] = 1.0f;
-
-        float scale = (float)*(double*)(self + 0x10);
-        Color3 c = light->color * scale;
-        float col[4];
-        col[0] = c.r;
-        col[1] = c.g;
-        col[2] = c.b;
-        col[3] = 1.0f;
-
-        int oldMode = glGetInteger(0xBA0);
-        glMatrixMode(0x1700);
-        glPushMatrix();
-        glLoadIdentity();
-        glLoadMatrix(*(const CoordinateFrame*)(self + 0x808));
-
-        glLightfv(gi, 0x1203, light->position);
-        glLightfv(gi, 0x1204, light->spotDirection);
-        glLightf(gi, 0x1206, (float)light->spotCutoff);
-        glLightfv(gi, 0x1200, black);
-        glLightfv(gi, 0x1201, light->diffuse ? col : black);
-        glLightfv(gi, 0x1202, light->specular ? col : black);
-        glLightf(gi, 0x1207, (float)light->attenuation[0]);
-        glLightf(gi, 0x1208, (float)light->attenuation[1]);
-        glLightf(gi, 0x1209, (float)light->attenuation[2]);
-
-        glPopMatrix();
-        glMatrixMode((unsigned int)oldMode);
-    }
-}
-
-#pragma optimize("g", off)
-struct VAR {
-    void m();
-};
-extern VAR g_00973960; // INFERRED: global VAR instance at 0x973960
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-extern "C" void fn_007fc6a0(void); // INFERRED: atexit destructor stub
-
-extern "C" void fn_007f2760()
-{
-    g_00973960.m(); // INFERRED: stands in for G3D::VAR::VAR() on the global
-    atexit(fn_007fc6a0);
-}
-
-#pragma optimize("g", off)
-
-// INFERRED: Member declaration aliases the native VAR constructor.
-namespace G3D {
-struct VARCtor {
-    void construct();
-};
-}
-
-#pragma comment(linker, "/alternatename:?construct@VARCtor@G3D@@QAEXXZ=??0VAR@G3D@@QAE@XZ")
-
-extern "C" G3D::VARCtor g_009738d0;
-extern "C" void __cdecl fn_007fc680();
-extern "C" int __cdecl atexit(void (__cdecl*)());
-
-extern "C" void __cdecl fn_007f2720()
-{
-    g_009738d0.construct();
-    atexit(fn_007fc680);
+    g_0097abec.ctor("AssemblyAdded", "part");
+    atexit(fn_007ffa30);
 }

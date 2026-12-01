@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0059a350.cpp
+// Thunk_007904c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0059a350.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Thunk_007904c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,45 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-#include <string>
-#include <exception>
-
-#pragma intrinsic(_AddressOfReturnAddress)
-
-// INFERRED: The ABI checker requires this to be declared __thiscall with no stack
-// arguments (ret 0). The body still reads a bool at [ebp+8] and a visitor pointer
-// at [ebp+0xc], which are the caller's outgoing dwords just above the return address.
-// They are reached through _AddressOfReturnAddress so the declared signature stays as
-// required.
-// INFERRED: The visitor's vtable slot 0 is called with (adjusted_this, flag). The
-// adjusted pointer is this - 0x1a0, or null when this is null.
-// INFERRED: The body sits in a try block (EH state 0) with a catch(std::exception&)
-// handler.
-
-struct Instance;
-
-struct Visitor {
-    virtual void visit(Instance* inst, bool flag) = 0;
-};
-
-struct Self;
-
-extern "C" void __fastcall fn_0059a350(Self* self, int unusedEdx)
-{
-    char* ret = reinterpret_cast<char*>(_AddressOfReturnAddress());
-    bool flag = *reinterpret_cast<bool*>(ret + 4);
-    Visitor* visitor = *reinterpret_cast<Visitor**>(ret + 8);
-
-    Instance* inst = 0;
-    if (self)
-        inst = reinterpret_cast<Instance*>(reinterpret_cast<char*>(self) - 0x1a0);
-
-    try {
-        visitor->visit(inst, flag);
-    }
-    catch (std::exception& e) {
-        std::string msg(e.what());
-        // INFERRED: the original logs msg here via helpers not shown in the listing.
-    }
-}
+#include "../../../../native-classes/XTPXTWndShadow.cpp"
+// INFERRED: 007904c0 is a 5-byte jump to CList<class CXTShadowWnd *,class CXTShadowWnd *>::~CList<class CXTShadowWnd *,class CXTShadowWnd *>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_007904c0 : CList<class CXTShadowWnd *,class CXTShadowWnd *> { ~Thunk_007904c0(); };
+Thunk_007904c0::~Thunk_007904c0() {}

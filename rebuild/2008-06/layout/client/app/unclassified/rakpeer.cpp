@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004c6710.cpp
+// AutoRecover_004c0420.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c6710.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c0420.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,92 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: boost::multi_index::detail::ordered_index_node_impl::decrement over nodes whose
+#include <malloc.h>
+#define alloca _malloca
+#define RakPeer ProfiledRakPeer
+#include "RakNetDefines.h"
+#include "RakPeer.h"
+#include "DS_HuffmanEncodingTree.h"
 
-extern "C" void fn_004c6710(unsigned int*& x)
+bool ProfiledRakPeer::SendImmediate(
+    char *data, int numberOfBitsToSend, PacketPriority priority,
+    PacketReliability reliability, char orderingChannel,
+    SystemAddress systemAddress, bool broadcast,
+    bool useCallerDataAllocation, RakNetTimeNS currentTime)
 {
-    if ((x[0] & 1u) == 0 && (unsigned int*)(((unsigned int*)(x[0] & ~1u))[0] & ~1u) == x) {
-        x = (unsigned int*)x[2];
-    } else if (x[1]) {
-        unsigned int* y = (unsigned int*)x[1];
-        while (y[2]) y = (unsigned int*)y[2];
-        x = y;
-    } else {
-        unsigned int* y = (unsigned int*)(x[0] & ~1u);
-        while (x == (unsigned int*)y[1]) {
-            x = y;
-            y = (unsigned int*)(y[0] & ~1u);
+    unsigned *sendList;
+    unsigned sendListSize;
+    bool callerDataAllocationUsed;
+    unsigned remoteSystemIndex, sendListIndex;
+    unsigned numberOfBytesUsed = BITS_TO_BYTES(numberOfBitsToSend);
+    callerDataAllocationUsed = false;
+
+    sendListSize = 0;
+
+    if (broadcast == false)
+    {
+        sendList = (unsigned *)alloca(sizeof(unsigned));
+        remoteSystemIndex = GetIndexFromSystemAddress(systemAddress, true);
+        if (remoteSystemIndex != (unsigned)-1 &&
+            remoteSystemList[remoteSystemIndex].isActive &&
+            remoteSystemList[remoteSystemIndex].connectMode != RemoteSystemStruct::DISCONNECT_ASAP &&
+            remoteSystemList[remoteSystemIndex].connectMode != RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY &&
+            remoteSystemList[remoteSystemIndex].connectMode != RemoteSystemStruct::DISCONNECT_ON_NO_ACK)
+        {
+            sendList[0] = remoteSystemIndex;
+            sendListSize = 1;
         }
-        x = y;
     }
+    else
+    {
+        sendList = (unsigned *)alloca(sizeof(unsigned) * maximumNumberOfPeers);
+
+        for (remoteSystemIndex = 0; remoteSystemIndex < maximumNumberOfPeers; remoteSystemIndex++)
+        {
+            if (remoteSystemList[remoteSystemIndex].isActive &&
+                remoteSystemList[remoteSystemIndex].systemAddress != systemAddress &&
+                remoteSystemList[remoteSystemIndex].systemAddress != UNASSIGNED_SYSTEM_ADDRESS)
+                sendList[sendListSize++] = remoteSystemIndex;
+        }
+    }
+
+    if (sendListSize == 0)
+        return false;
+
+    for (sendListIndex = 0; sendListIndex < sendListSize; sendListIndex++)
+    {
+        if (trackFrequencyTable)
+        {
+            unsigned i;
+            for (i = 0; i < numberOfBytesUsed; i++)
+                frequencyTable[(unsigned char)(data[i])]++;
+            rawBytesSent += numberOfBytesUsed;
+        }
+
+        if (outputTree)
+        {
+            RakNet::BitStream bitStreamCopy(numberOfBytesUsed);
+            outputTree->EncodeArray((unsigned char*)data, numberOfBytesUsed, &bitStreamCopy);
+            compressedBytesSent += bitStreamCopy.GetNumberOfBytesUsed();
+            remoteSystemList[sendList[sendListIndex]].reliabilityLayer.Send(
+                (char*)bitStreamCopy.GetData(), bitStreamCopy.GetNumberOfBitsUsed(),
+                priority, reliability, orderingChannel, true,
+                remoteSystemList[sendList[sendListIndex]].MTUSize, currentTime);
+        }
+        else
+        {
+            bool useData = useCallerDataAllocation && callerDataAllocationUsed == false &&
+                           sendListIndex + 1 == sendListSize;
+            remoteSystemList[sendList[sendListIndex]].reliabilityLayer.Send(
+                data, numberOfBitsToSend, priority, reliability, orderingChannel,
+                useData == false, remoteSystemList[sendList[sendListIndex]].MTUSize, currentTime);
+            if (useData)
+                callerDataAllocationUsed = true;
+        }
+
+        if (reliability == RELIABLE || reliability == RELIABLE_ORDERED || reliability == RELIABLE_SEQUENCED)
+            remoteSystemList[sendList[sendListIndex]].lastReliableSend = (RakNetTime)(currentTime / (RakNetTimeNS)1000);
+    }
+
+    return callerDataAllocationUsed;
 }

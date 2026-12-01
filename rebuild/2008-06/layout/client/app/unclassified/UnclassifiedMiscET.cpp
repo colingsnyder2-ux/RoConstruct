@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005425f0.cpp
+// AutoRecover_00800210.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005425f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00800210.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,37 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace G3D
-{
-    // INFERRED: minimal local stand-in for G3D::AtomicInt32 (real header not shown)
-    class AtomicInt32 {
-    public:
-        int value;
-        void increment();
-    };
-}
-
-// INFERRED: referenced object has a G3D::AtomicInt32 refcount at offset 4
-struct RefCountedObj {
-    int vtableOrPad;
-    G3D::AtomicInt32 refCount;
+// INFERRED: no Sky.h / BoundProp header shown, so layout is local: vptr, 0x18 bytes of base fields, owned pointer at +0x1c.
+// INFERRED: the dtor deletes the owned pointer, then resets the vptr to the base vtable (inlined base dtor).
+struct PropDescriptorBase {
+    int pad[6];
+    virtual ~PropDescriptorBase() {}
 };
 
-// INFERRED: intrusive smart-pointer-like holder; pointer stored at offset 0
-struct RefHolder {
-    RefCountedObj* ptr;
-};
-
-// INFERRED: the disassembly pushes no stack args for this call (release of current pointer)
-extern "C" int __fastcall fn_00542580(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_005425f0(RefHolder* self, int unusedEdx, RefCountedObj* p)
-{
-    if (p != self->ptr) {
-        fn_00542580(self, 0);
-        if (p) {
-            self->ptr = p;
-            self->ptr->refCount.increment();
-        }
+struct BoundPropTextureId : PropDescriptorBase {
+    void* owned;
+    virtual ~BoundPropTextureId() {
+        if (owned)
+            operator delete(owned);
     }
+};
+
+static BoundPropTextureId prop_SkyRt;
+
+extern "C" void fn_00800210()
+{
+    prop_SkyRt.~BoundPropTextureId();
 }

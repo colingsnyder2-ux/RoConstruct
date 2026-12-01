@@ -1,211 +1,249 @@
-// INFERRED: raw offset writes; class layout for this Stats::Item subclass is unknown.
-extern "C" void __fastcall fn_0045ebe0(void* self, int unusedEdx);
-extern "C" bool fn_0060a2f0(void* args);
+extern "C" int __fastcall fn_00540f70(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005407e0(void* self, int unusedEdx);
+// ReferenceCountedPointer<...>::zeroPointer
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
 
-struct LocalArgs {
-    unsigned int a;
-    unsigned int b;
+// INFERRED: layout of the owner object and its singly linked list of back-pointers
+struct ListObj;
+struct ListNode {
+    ListObj* value;
+    ListNode* next;
+};
+struct ListParent {
+    int pad0;
+    int pad1;
+    ListNode* head; // at +8
+};
+struct ListObj {
+    int pad0;
+    ListParent* parent; // at +4
 };
 
-static inline void setPtr(void* self, int off, unsigned int v) {
-    *(unsigned int*)((char*)self + off) = v;
+// INFERRED: 4-byte smart pointer temporary whose destructor calls zeroPointer
+struct TempPtr {
+    void* p;
+    ~TempPtr() { fn_00502a70(this, 0); }
+};
+
+extern "C" void __fastcall fn_00542820(ListObj* self, int unusedEdx)
+{
+    TempPtr tmp;
+    fn_00540f70(self, 0, (int)&tmp);
+    if ((unsigned char)fn_005407e0(&tmp, 0)) {
+        ListNode** pp = &self->parent->head;
+        while ((*pp)->value != self) {
+            pp = &(*pp)->next;
+        }
+        ListNode* node = *pp;
+        *pp = node->next;
+        operator delete(node);
+    }
+    self->parent = 0;
 }
 
-extern "C" void* __fastcall fn_0045ecc0(void* self, int unusedEdx, unsigned int arg) {
-    fn_0045ebe0(self, 0);
-    LocalArgs local;
-    local.a = 0x5ec170;
-    setPtr(self, 0x00, 0x81a08c);
-    setPtr(self, 0x10, 0x81a07c);
-    setPtr(self, 0x14, 0x81a074);
-    setPtr(self, 0x20, 0x81a06c);
-    setPtr(self, 0x24, 0x81a05c);
-    setPtr(self, 0x44, 0x81a04c);
-    setPtr(self, 0x64, 0x81a03c);
-    setPtr(self, 0x84, 0x81a02c);
-    setPtr(self, 0xa4, 0x81a01c);
-    setPtr(self, 0xc4, 0x81a00c);
-    local.b = arg;
-    setPtr(self, 0x158, 0);
-    if (!fn_0060a2f0(&local)) {
-        unsigned int* dst = (unsigned int*)((char*)self + 0x160);
-        if (dst) {
-            dst[0] = local.a;
-            dst[1] = local.b;
-        }
-        setPtr(self, 0x158, 0x819cdc);
-        return self;
+// INFERRED: the disassembly pushes no stack arguments, so the helper is declared
+// with no extra arguments, which differs from the inferred 2-arg signature. It is
+// probably the default constructor of a Vector2<float> member.
+extern "C" int __fastcall fn_005445d0(void* self, int unusedEdx);
+
+namespace Wml {
+
+template <class Real>
+class ConvexHull2 {
+public:
+    class SortedVertex {
+    public:
+        SortedVertex();
+        // INFERRED: member layout (point plus index); only the first member is initialised by the helper.
+        Real m_afTuple[2];
+        int m_iIndex;
+    };
+};
+
+template <class Real>
+ConvexHull2<Real>::SortedVertex::SortedVertex()
+{
+    fn_005445d0(this, 0);
+}
+
+template ConvexHull2<float>::SortedVertex::SortedVertex();
+
+} // namespace Wml
+
+// INFERRED: all types are opaque; layout of locals guessed from the frame offsets.
+extern "C" {
+void __fastcall fn_005410b0(void* self, int unusedEdx);
+void __fastcall fn_0053f200(void* self, int unusedEdx, int key);
+int __fastcall fn_005409e0(void* self, int unusedEdx, void* out, void* key);
+int __fastcall fn_005409b0(void* self, int unusedEdx, void* a1);
+int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
+int fn_006a0920(int a1);
+int __fastcall fn_00540390(void* self, int unusedEdx);
+void __fastcall fn_00540e60(void* self, int unusedEdx, int src);
+int __fastcall fn_00540830(void* self, int unusedEdx, void* key, void* val);
+int __fastcall fn_00540e40(void* self, int unusedEdx, int a1);
+int __fastcall fn_00540370(void* self, int unusedEdx);
+int __fastcall fn_00540e80(void* self, int unusedEdx);
+int __fastcall fn_00540e90(void* self, int unusedEdx);
+void __fastcall fn_00540e20(void* self, int unusedEdx);
+int __fastcall fn_0053f720(void* self, int unusedEdx, int a1);
+
+int __fastcall fn_0053f340(char* self, int unusedEdx, int arg)
+{
+    int set10[3];
+    int it18[3];
+    int end2c[3];
+    int key24[5];
+
+    fn_005410b0(set10, 0);
+    fn_0053f200(key24, 0, arg);
+    fn_005409e0(self + 8, 0, it18, key24);
+    int endIt = fn_005409b0(self + 8, 0, end2c);
+    if ((unsigned char)fn_00540ed0(it18, 0, endIt)) {
+        int mem = fn_006a0920(0x24);
+        int made = mem ? fn_00540390((void*)mem, 0) : 0;
+        fn_00540e60(set10, 0, made);
+        int slot = fn_00540830(self + 8, 0, key24, set10);
+        fn_00540e40((void*)slot, 0, 0);
+    } else {
+        int p = fn_00540e90(it18, 0);
+        fn_00540e40(set10, 0, p + 0xc);
     }
-    setPtr(self, 0x158, 0);
+    fn_00540370(key24, 0);
+    int q = fn_00540e80(set10, 0);
+    int r = fn_0053f720((void*)q, 0, arg);
+    fn_00540e20(set10, 0);
+    return r;
+}
+}
+
+// INFERRED: no class header was available. The layout is a guess from the disassembly:
+// two bytes, a float at +4, and a G3D::ReferenceCountedPointer<Texture> at +8.
+struct TexturePtrOpaque {
+    void* ptr;
+};
+
+struct TextureSlot {
+    char  b0;
+    char  b1;
+    float f;
+    TexturePtrOpaque tex;
+};
+
+// ??0?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@ABV01@@Z
+extern "C" void __fastcall fn_004f0820(TexturePtrOpaque* self, int unusedEdx, const TexturePtrOpaque* other);
+
+// INFERRED: this is a copy constructor of an unnamed class, so it takes the
+// source object by pointer and returns the destination.
+extern "C" TextureSlot* __fastcall fn_005429e0(TextureSlot* self, int unusedEdx, const TextureSlot* other)
+{
+    self->b0 = other->b0;
+    self->b1 = other->b1;
+    self->f  = other->f;
+    fn_004f0820(&self->tex, 0, &other->tex);
     return self;
 }
 
-#include <stdlib.h>
+#include <string>
+#include <stdexcept>
 
-// INFERRED: func_0045eef0 is the RBX::Script ctor (object size 0x178), one stack arg.
-extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, void* arg);
-// INFERRED: func_0045c300 is boost::shared_ptr<Script>::shared_ptr<Script, Creatable<Instance>::Deleter>(p, d); the Deleter is an empty 4-byte value.
-extern "C" void* __fastcall fn_0045c300(void* self, int unusedEdx, void* p, int deleter);
+// INFERRED: this is std::_Tree<set<int>>::_Insert(bool addleft, _Nodeptr where, const int& val),
+// returning an iterator through a hidden return pointer.
+struct TreeNode;
+struct TreeImpl {
+    char pad[0x18];
+    TreeNode* head;   // +0x18
+    unsigned size;    // +0x1c
+};
 
-extern "C" void* fn_0045f0a0(void* out, void* arg)
+extern "C" int __fastcall fn_00544760(void* self, int unusedEdx);                  // max_size()
+extern "C" TreeNode* __fastcall fn_005453e0(void* self, int unusedEdx, TreeNode* a1, TreeNode* a2, TreeNode* a3, int a4, int a5); // _Buynode
+extern "C" TreeNode** __fastcall fn_005423f0(void* self, int unusedEdx);           // _Root
+extern "C" TreeNode** __fastcall fn_005508e0(void* self, int unusedEdx);           // _Lmost
+extern "C" TreeNode** __fastcall fn_0054cec0(void* self, int unusedEdx);           // _Rmost
+extern "C" TreeNode** fn_0054c630(TreeNode* n);                                    // _Left
+extern "C" TreeNode** fn_0054c640(TreeNode* n);                                    // _Parent
+extern "C" TreeNode** fn_00541da0(TreeNode* n);                                    // _Right
+extern "C" char* fn_00544720(TreeNode* n);                                         // _Color
+extern "C" void __fastcall fn_00544fc0(void* self, int unusedEdx, TreeNode* n);    // _Lrotate
+extern "C" void __fastcall fn_00545130(void* self, int unusedEdx, TreeNode* n);    // _Rrotate
+extern "C" void __fastcall fn_0054e320(void* self, int unusedEdx, TreeNode* node, void* tree); // iterator ctor
+
+extern "C" void* __fastcall fn_00543100(TreeImpl* self, int unusedEdx, void* ret, bool addLeft, TreeNode* where, int val)
 {
-    int deleter = 0;
-    void* p = malloc(0x178);
-    void* obj = 0;
-    if (p)
-        obj = fn_0045eef0(p, 0, arg);
-    fn_0045c300(out, 0, obj, deleter);
-    return out;
-}
-
-// INFERRED: std::map<SoundType, shared_ptr<SoundChannel>>::insert (unique-key _Tree::insert, MSVC 2008 layout)
-
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    unsigned key;
-    char pad[9];
-    char color;
-    char isNil;
-};
-
-struct TreeIter {
-    int proxy;
-    TreeNode* node;
-};
-
-struct InsertResult {
-    int proxy;
-    TreeNode* node;
-    bool inserted;
-};
-
-struct SoundTree {
-    int proxy;
-    int pad[5];
-    TreeNode* head;
-};
-
-extern "C" TreeIter* __fastcall fn_004ae370(SoundTree* self, int unusedEdx, TreeIter* where, bool addLeft, TreeNode* y, const unsigned* val);
-extern "C" void fn_004abf40(TreeIter* it);
-
-extern "C" InsertResult* __fastcall fn_004af270(SoundTree* self, int unusedEdx, InsertResult* out, const unsigned* val)
-{
-    TreeNode* y = self->head;
-    TreeNode* x = y->parent;
-    bool addLeft = true;
-    while (!x->isNil) {
-        y = x;
-        addLeft = *val < x->key;
-        x = addLeft ? x->left : x->right;
+    if ((unsigned)(fn_00544760(self, 0) - 1) <= self->size) {
+        // INFERRED: original builds a std::string and a length_error through fn_00402480
+        throw std::length_error("map/set<T> too long");
     }
-    TreeIter where;
-    where.proxy = self->proxy;
-    where.node = y;
-    if (addLeft) {
-        if (y == self->head->left) {
-            TreeIter* r = fn_004ae370(self, 0, &where, true, y, val);
-            out->node = r->node;
-            out->inserted = true;
-            out->proxy = r->proxy;
-            return out;
+
+    TreeNode* newnode = fn_005453e0(self, 0, self->head, where, self->head, val, 0);
+    ++self->size;
+
+    if (where == self->head) {
+        *fn_005423f0(self, 0) = newnode;
+        *fn_005508e0(self, 0) = newnode;
+        *fn_0054cec0(self, 0) = newnode;
+    } else if (addLeft) {
+        *fn_0054c630(where) = newnode;
+        if (where == *fn_005508e0(self, 0))
+            *fn_005508e0(self, 0) = newnode;
+    } else {
+        *fn_00541da0(where) = newnode;
+        if (where == *fn_0054cec0(self, 0))
+            *fn_0054cec0(self, 0) = newnode;
+    }
+
+    TreeNode* p = newnode;
+    while (*fn_00544720(*fn_0054c640(p)) == 0) {
+        if (*fn_0054c640(p) == *fn_0054c630(*fn_0054c640(*fn_0054c640(p)))) {
+            TreeNode* y = *fn_00541da0(*fn_0054c640(*fn_0054c640(p)));
+            if (*fn_00544720(y) == 0) {
+                *fn_00544720(*fn_0054c640(p)) = 1;
+                *fn_00544720(y) = 1;
+                *fn_00544720(*fn_0054c640(*fn_0054c640(p))) = 0;
+                p = *fn_0054c640(*fn_0054c640(p));
+            } else {
+                if (p == *fn_00541da0(*fn_0054c640(p))) {
+                    p = *fn_0054c640(p);
+                    fn_00544fc0(self, 0, p);
+                }
+                *fn_00544720(*fn_0054c640(p)) = 1;
+                *fn_00544720(*fn_0054c640(*fn_0054c640(p))) = 0;
+                fn_00545130(self, 0, *fn_0054c640(*fn_0054c640(p)));
+            }
+        } else {
+            TreeNode* y = *fn_0054c630(*fn_0054c640(*fn_0054c640(p)));
+            if (*fn_00544720(y) == 0) {
+                *fn_00544720(*fn_0054c640(p)) = 1;
+                *fn_00544720(y) = 1;
+                *fn_00544720(*fn_0054c640(*fn_0054c640(p))) = 0;
+                p = *fn_0054c640(*fn_0054c640(p));
+            } else {
+                if (p == *fn_0054c630(*fn_0054c640(p))) {
+                    p = *fn_0054c640(p);
+                    fn_00545130(self, 0, p);
+                }
+                *fn_00544720(*fn_0054c640(p)) = 1;
+                *fn_00544720(*fn_0054c640(*fn_0054c640(p))) = 0;
+                fn_00544fc0(self, 0, *fn_0054c640(*fn_0054c640(p)));
+            }
         }
-        fn_004abf40(&where);
     }
-    if (where.node->key < *val) {
-        TreeIter* r = fn_004ae370(self, 0, &where, addLeft, y, val);
-        out->node = r->node;
-        out->inserted = true;
-        out->proxy = r->proxy;
-        return out;
-    }
-    out->node = where.node;
-    out->inserted = false;
-    out->proxy = where.proxy;
-    return out;
+
+    *fn_00544720(*fn_005423f0(self, 0)) = 1;
+    fn_0054e320(ret, 0, newnode, self);
+    return ret;
 }
 
-#include <new>
+// INFERRED: the disassembly pushes no stack arguments before the call, so the
+// callee is declared with none, despite the "2 stack args" hint.
+extern "C" int __fastcall fn_00550de0(void* self, int unusedEdx);
 
-namespace RBX {
-    class TextureId {};
-    namespace Reflection {
-        // INFERRED: base descriptor with a vtable and padding up to offset 0x18.
-        class PropDescriptor {
-        public:
-            int pad[5];
-            virtual ~PropDescriptor() {}
-        };
-        // INFERRED: derived vtable store absent in original destructor.
-        template<class T, int B>
-        class __declspec(novtable) BoundProp : public PropDescriptor {
-        public:
-            // INFERRED: heap pointer owned by the property object.
-            void* owned;
-            BoundProp() : owned(0) {}
-            ~BoundProp() { if (owned) operator delete(owned); }
-        };
-    }
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-    };
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
+// INFERRED: the class is unknown, so the object is treated as an opaque struct.
+struct Unknown543650;
 
-// INFERRED: this is std::vector<pod8>::_Ufill(E* dest, size_t count, const E& val),
-// which returns dest + count. The class name is not known, so self is a void*.
-// INFERRED: the disassembly pushes only 6 args (add esp,0x18), so this
-// declaration has 6 params. The convention and name are unchanged.
-// INFERRED: the 5th argument is a pointer-sized struct passed by value, and the
-// 6th is an empty tag struct passed by value.
-
-struct E { int v[2]; };
-struct Tag { };
-struct PtrWrap { const E* p; };
-
-extern "C" int fn_0067ca20(E* dest, unsigned int count, const E* val, void* alloc, PtrWrap val2, Tag tag);
-
-extern "C" E* __fastcall fn_0065ac20(void* self, int unusedEdx, E* dest, unsigned int count, const E& val)
+extern "C" int __fastcall fn_00543650(Unknown543650* self, int unusedEdx)
 {
-    PtrWrap w;
-    w.p = &val;
-    fn_0067ca20(dest, count, &val, (char*)self + 8, w, Tag());
-    return dest + count;
-}
-
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: checked-iterator vector<8-byte element>::erase(first, last); layout from disassembly.
-struct Elem { unsigned a, b; };
-struct Iter { void* cont; Elem* ptr; };
-struct Vec8 {
-    void* proxy;
-    unsigned pad[2];
-    Elem* first;
-    Elem* last;
-};
-
-extern "C" Iter* __fastcall fn_0065aee0(Vec8* self, int unusedEdx, Iter* out,
-                                        void* firstCont, Elem* firstPtr,
-                                        void* lastCont, Elem* lastPtr)
-{
-    out->cont = 0;
-    if (!self || firstPtr < self->first || firstPtr > self->last)
-        _invalid_parameter_noinfo();
-    out->cont = self->proxy;
-    out->ptr = firstPtr;
-    if (self->first > lastPtr || lastPtr > self->last)
-        _invalid_parameter_noinfo();
-    if (!out->cont || out->cont != self->proxy)
-        _invalid_parameter_noinfo();
-    if (out->ptr != lastPtr) {
-        Elem* end = self->last;
-        Elem* newEnd = out->ptr + (end - lastPtr);
-        for (Elem* p = lastPtr; p != end; ++p)
-            p[out->ptr - lastPtr] = *p;
-        self->last = newEnd;
-    }
-    return out;
+    // INFERRED: forwards the sub-object at this+0x14 and returns the callee's eax.
+    return fn_00550de0(reinterpret_cast<char*>(self) + 0x14, unusedEdx);
 }

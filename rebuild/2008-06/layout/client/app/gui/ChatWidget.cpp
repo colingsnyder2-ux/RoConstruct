@@ -73,7 +73,7 @@ namespace RBX
 #ifdef NATIVE_GUIWIDGETS_PENDING
 	std::string EquationDisplay::getLabel() const
 	{
-		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(Instance::getRootAncestor(this)))
+		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
 		{
 			std::string value = evaluator->evaluate(equation);   // a named local (EH state 0 at 006569cc)
 			return label + " " + value;

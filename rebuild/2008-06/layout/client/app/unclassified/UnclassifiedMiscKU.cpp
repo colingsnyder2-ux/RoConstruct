@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0069ffba.cpp
+// AutoRecover_004c6770.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffba.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c6770.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the target is only an import thunk (jmp [__imp_...]) into rgmain's
+// INFERRED: boost multi_index ordered_index_node_impl style rotate_left
+// with compressed parent/colour word (low bit = colour).
+struct OINode;
 
-namespace Ogre
-{
+struct OIParentRef {
+    unsigned int* pc;
 
-class SceneManager;
+    OINode* pointer() const { return (OINode*)(*pc & 0xfffffffeu); }
 
-struct NotifyManagerImport
-{
-    __declspec(dllimport) void notifyManagerImpl(SceneManager* man);
+    OIParentRef& operator=(OINode* p) {
+        *pc = (unsigned int)p | (*pc & 1u);
+        return *this;
+    }
+    OIParentRef& operator=(const OIParentRef& r) {
+        // INFERRED: keep own colour bit, take other's pointer bits
+        *pc = (*pc & 1u) | (*r.pc & 0xfffffffeu);
+        return *this;
+    }
 };
 
-class MovableObject
-{
-public:
-    virtual void _notifyManager(SceneManager* man);
+struct OINode {
+    unsigned int parentcolor;
+    OINode* leftp;
+    OINode* rightp;
 
-protected:
-    SceneManager* mManager;
+    OIParentRef parent() { OIParentRef r; r.pc = &parentcolor; return r; }
+    OINode*& left() { return leftp; }
+    OINode*& right() { return rightp; }
 };
 
-void MovableObject::_notifyManager(SceneManager* man)
+extern "C" void fn_004c6770(OINode* x, unsigned int* rootpc)
 {
-    reinterpret_cast<NotifyManagerImport*>(this)->notifyManagerImpl(man);
+    OIParentRef root;
+    root.pc = rootpc;
+
+    OINode* y = x->right();
+    x->right() = y->left();
+    if (y->left() != 0) {
+        y->left()->parent() = x;
+    }
+    y->parent() = x->parent();
+    if (x == root.pointer()) {
+        root = y;
+    } else if (x == x->parent().pointer()->left()) {
+        x->parent().pointer()->left() = y;
+    } else {
+        x->parent().pointer()->right() = y;
+    }
+    y->left() = x;
+    x->parent() = y;
 }
-
-} // namespace Ogre

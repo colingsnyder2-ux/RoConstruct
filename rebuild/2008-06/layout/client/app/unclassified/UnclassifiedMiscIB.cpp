@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fd030.cpp
+// AutoRecover_0054ae90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fd030.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054ae90.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,40 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace RBX
+// INFERRED: the class is unknown. The code reads a pointer at offset 0 of
+// `this` and returns the address of the dword at that index, like an
+// element accessor.
+struct DwordArrayHolder {
+    unsigned int* data;
+};
+
+// INFERRED: the dead `xor eax,eax / jne` loops in the disassembly are no-op
+// compiler artifacts, so there is nothing to write for them.
+extern "C" unsigned int* __fastcall fn_0054ae90(DwordArrayHolder* self, int unusedEdx, int index)
 {
-class TextureId {};
-
-namespace Reflection
-{
-
-// INFERRED: polymorphic base descriptor; its destructor resets the vtable pointer at offset 0
-class PropertyDescriptorBase {
-public:
-    virtual void describe() {}
-    int pad[5];
-    ~PropertyDescriptorBase() {}
-};
-
-// INFERRED: owns a heap pointer at offset 0x18, deleted in the destructor
-template<class T, int N>
-class BoundProp : public PropertyDescriptorBase {
-public:
-    void* owned;
-    BoundProp() : owned(0) {}
-    ~BoundProp() {
-        if (owned)
-            operator delete(owned);
-    }
-};
-
-}
-
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-
+    return self->data + index;
 }

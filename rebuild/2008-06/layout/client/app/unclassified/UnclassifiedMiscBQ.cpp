@@ -1,188 +1,196 @@
-// INFERRED: no headers available for BoundProp<TextureId,1>; layout from disassembly only.
-// Target is a dynamic atexit destructor with no linkable class-member name, so use the fn_ convention.
-#include <new>
+extern "C" int __fastcall fn_00545bd0(void* self, int unusedEdx, int a1);
 
-struct PropObj {
-    const void* vtbl;   // +0x00
-    char pad[0x1c - 4];
-    void* owned;        // +0x1c, deleted in dtor
+// INFERRED: layout from the disassembly: three dwords, a sub-object at +0xc, two bytes at +0x14/+0x15.
+struct Fn00545a10Obj {
+    int f0;
+    int f4;
+    int f8;
+    int sub;
+    unsigned char b14;
+    unsigned char b15;
 };
 
-extern PropObj g_0097b128;          // RBX::Sky::prop_SkyRt
-extern const char g_0080b730[];     // base descriptor vtable
-
-extern "C" void fn_007ffe90(void)
+extern "C" Fn00545a10Obj* __fastcall fn_00545a10(Fn00545a10Obj* self, int unusedEdx, int a1, int a2, int a3, int a4, unsigned char a5)
 {
-    if (g_0097b128.owned)
-        operator delete(g_0097b128.owned);
-    g_0097b128.vtbl = g_0080b730;
+    self->f0 = a1;
+    self->f4 = a2;
+    self->f8 = a3;
+    fn_00545bd0(&self->sub, 0, a4);
+    self->b14 = a5;
+    self->b15 = 0;
+    return self;
 }
 
-// INFERRED: this is a deleting-less destructor body of an RBX render Chunk
-// subclass. The original code has an MSVC SEH frame for member-by-member
-// unwinding, which is not reproduced here. The frame comes from member
-// destructors that may throw, and these helpers are declared as C functions.
+// INFERRED: the target is a free cdecl function that takes two checked vector
+// iterators and a third value by value, and returns an iterator by value
+// (hidden return pointer at [ebp+8]). It looks like an STL algorithm wrapper
+// of the form "first = _Checked_assign_from_base(first, f(_Checked_base(first),
+// _Checked_base(last), val))".
+// The mangled callee names are truncated in the disassembly, so they use the
+// fn_<address> convention.
+// The disassembly's "add esp, 4" after each _Checked_base call suggests a
+// calling convention this declaration does not reproduce exactly.
 
-extern "C" {
-    // INFERRED: global counters (instance count, etc.) at fixed addresses
-    extern int g_counter_0097288c;
-    extern int g_polygonTotal_00972890;
-    extern int g_counter_00972894;
+struct VecIter {
+    int proxy;
+    int ptr;
+};
 
-    // INFERRED: vtable symbol at 0x82d258
-    extern char g_vtbl_0082d258[];
+extern "C" int fn_005534c0(VecIter* it, int extra);
+extern "C" int fn_005468c0(VecIter* dst, int* src);
+extern "C" int fn_00546880(int a1);
 
-    unsigned int __fastcall fn_00546320(void* self, int unusedEdx); // ConvexBody::getPolygonCount
-    int __fastcall fn_005405d0(void* self, int unusedEdx);
-    void __fastcall fn_006433e0(void* self, int unusedEdx);         // G3D::Array<Edge*>::~Array
-    void __fastcall fn_00502a70(void* self, int unusedEdx);         // ReferenceCountedPointer::zeroPointer
-    void __fastcall fn_0047d410(void* self, int unusedEdx);         // IRenderable::~IRenderable
-    void __fastcall fn_004e81d0(void* self, int unusedEdx);         // RenderBase::Chunk::~Chunk
-}
-
-extern "C" void __fastcall fn_00552160(void* self, int unusedEdx)
+extern "C" VecIter fn_00545d40(VecIter first, VecIter last, int val)
 {
-    char* p = (char*)self;
+    int base = fn_005534c0(&last, val);
+    int base2 = fn_005534c0(&first, base);
+    int res = fn_00546880(base2);
+    fn_005468c0(&first, &res);
 
-    *(void**)p = (void*)g_vtbl_0082d258;
-
-    g_counter_0097288c += 1;
-    g_counter_00972894 -= 1;
-
-    g_polygonTotal_00972890 -= (int)fn_00546320(p + 0xf0, 0);
-    fn_005405d0(p + 0xf0, 0);
-
-    fn_006433e0(p + 0xe4, 0);
-    fn_006433e0(p + 0xd8, 0);
-    fn_00502a70(p + 0xb8, 0);
-    fn_0047d410(p + 0x30, 0);
-    fn_00502a70(p + 0x2c, 0);
-    fn_00502a70(p + 0x28, 0);
-
-    fn_004e81d0(self, 0);
+    VecIter out;
+    out.proxy = first.proxy;
+    out.ptr = first.ptr;
+    return out;
 }
 
-// Ownerless candidate: func_007f9f0c
-// 40 bytes, symbol: func_007f9f0c
-// Lease: ownerless:007f9f0c (RBX::unknown, colin, expires ~2026-11-19 08:45)
-// Status: investigated but not matched - nearest byte-exact matches are inactive
-//
-// Assembly:
-//   call dword ptr [0x8022b8]  ; KERNEL32.dll!GetProcessHeap
-//   push 0x801954  ; fn_00801954 [unit? seg_00800000]
-//   mov dword ptr [0x97f2e0], 0x871f58
-//   mov dword ptr [0x97f2e4], eax
-//   mov byte ptr [0x97f2e8], 0
-//   call 0x6a17af  ; fn_006a17af [unit? ActiveDocView]
-//   pop ecx
-//   ret
-//
-// Investigation status:
-//   - No RTTI descriptors referenced
-//   - No recorded failures in the matching system
-//   - 87% assembly shape match with 007f51f0 (XTP struct-related, already has source)
-//   - 3 nearest byte-exact matched functions (sim=0.09, size=43):
-//       * 007f8190: RBX::Rocket (inactive) - evidence in native-headers/v8datamodel/Rocket.h
-//       * 007f7990: RBX::Tool (inactive) - evidence in native-headers/v8datamodel/Tool.h
-//       * 007f7960: RBX::Tool (inactive) - evidence in native-headers/v8datamodel/Tool.h
-//   - Data segment writes to absolute addresses 0x97f2e0, 0x97f2e4, 0x97f2e8
-//   - Function calls GetProcessHeap and ActiveDocView unit function
-//
-// Conclusion:
-//   This function cannot be matched with byte-exact proof based on currently
-//   available evidence. The nearest candidates are all marked inactive,
-//   and no structural facts or RTTI can be used to recover ownership.
-//   Case parked with evidence. Do not invent class/fields/ABI.
-//
-// Lease: ownerless:007f9f0c -- RBX::unknown -- expires when lease released.
+// INFERRED: args are two 8-byte by-value iterator structs (ebp+8, ebp+0x10); real types unknown.
+struct Iter { int a; int b; };
 
-// INFERRED: the layout is guessed. The object at 0x97b7fc has a vtable at +0, and a heap pointer at +0x18 (0x97b814) that the base destructor frees. 0x80b730 is the base-class vtable that the derived destructor stores during teardown.
-
-namespace RBX {
-class TextureId {};
-
-namespace Reflection {
-class PropDescriptorBase {
-public:
-    PropDescriptorBase() : owned(0) {}
-    virtual ~PropDescriptorBase() { if (owned) operator delete(owned); }
-    int pad[5]; // INFERRED: fills the gap between the vtable and the pointer at +0x18
-    void* owned;
+struct Self545da0 {
+    unsigned int count;   // [0]
+    unsigned int modulo;  // [4]
 };
 
-template<class T, int N>
-class BoundProp : public PropDescriptorBase {
-public:
-    BoundProp() {}
-    virtual ~BoundProp() {}
-};
-}
+extern "C" void __fastcall fn_00540f50(Iter* self, int unusedEdx);
+extern "C" bool __fastcall fn_00540f20(Iter* self, int unusedEdx, Iter* other);
+extern "C" void* __fastcall fn_005462c0(Iter* self, int unusedEdx);
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00546290(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00546210(void* self, int unusedEdx, int* a1);
 
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
-
-// INFERRED: CWnd::Default is protected, and the flag at +0xa8 is a byte member of the
-// CWnd-derived class. The class is unknown, so the target is a fixed-name extern "C" helper.
-extern "C" long __fastcall fn_006a0c68(void* self);
-
-struct Fn0045aff0Self {
-    char pad[0xa8];
-    unsigned char flag; // INFERRED: byte tested at +0xa8
-};
-
-extern "C" int __fastcall fn_0045aff0(Fn0045aff0Self* self, int unusedEdx, int arg1)
+extern "C" void __fastcall fn_00545da0(Self545da0* self, int unusedEdx, Iter cur, Iter end)
 {
-    if (self->flag != 0) {
-        return fn_006a0c68(self);
+    unsigned int i = 0;
+    for (;; fn_00540f50(&cur, 0)) {
+        if (!fn_00540f20(&cur, 0, &end))
+            break;
+        int q = fn_00540e80(fn_005462c0(&cur, 0), 0);
+        int* p = &q;
+        char* e = (char*)fn_00546290((char*)self + 8, 0, (int)i);
+        fn_00546210(e + 0xc, 0, p);
+        i = (i + 1) % self->modulo;
+        self->count++;
     }
-    return 1;
 }
 
-// INFERRED: operator new is really a 1-arg cdecl (only 0x28 is pushed).
-extern "C" void* fn_006a0920(unsigned size);
-extern "C" int __fastcall fn_00555f00(void* self, int unusedEdx, int a1);
+// INFERRED: callee names are mislabeled analogs; real types unknown. Treat as
+// "ctor(self, other): self->field0 = 0; self->setPointer(other->count())".
+struct Obj545e30 {
+    int field0;
+};
 
-// INFERRED: the real copy-constructor (fn_00555f00) is a true __thiscall member
-// returning 'this'. It is declared here as a member so the compiler emits a
-// plain thiscall (no edx setup) and reuses the returned eax as the result of
-// the new-expression. The linker alias below ties it to the fn_ symbol.
-#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_00555f00@12")
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00598fa0(Obj545e30* self, int unusedEdx, int value);
 
-// INFERRED: layout of holder<boost::function<void(shared_ptr<Instance>)>>:
-// vptr at 0, 'held' at +8, total size 0x28.
-struct HolderClone
+extern "C" Obj545e30* __fastcall fn_00545e30(Obj545e30* self, int unusedEdx, void* arg1)
 {
-    char data[0x28];
+    self->field0 = 0;
+    fn_00598fa0(self, 0, fn_00540e80(arg1, 0));
+    return self;
+}
 
-    static void* operator new(unsigned size)
+// INFERRED: layout and helper signatures taken from the disassembly only; not compiled or diffed.
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00541030(void* self);
+extern "C" int __fastcall fn_0071f210(int self, int unusedEdx, void* out);
+extern "C" void __fastcall fn_004e6c00(int self);
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00502a70(void* self);
+
+struct Tmp8 { int a, b; };
+
+extern "C" void __fastcall fn_0053f580(char* self, int unusedEdx, int arg)
+{
     {
-        return fn_006a0920(size);
+        Tmp8 t;
+        fn_00540fb0(&t, 0, arg);
+        fn_00540ce0(self + 0x28, 0, (int)&t);
+        fn_00541030(&t);
     }
-    static void operator delete(void*) {}
-
-    HolderClone(const void* heldSrc);   // defined elsewhere (fn_00555f00)
-};
-
-// holder::clone() const  ->  return new holder(held);
-extern "C" HolderClone* __fastcall fn_00555f70(HolderClone* self, int unusedEdx)
-{
-    return new HolderClone((const char*)self + 8);
+    {
+        Tmp8 t;
+        fn_00540fb0(&t, 0, arg);
+        fn_00540ce0(self + 0x48, 0, (int)&t);
+        fn_00541030(&t);
+    }
+    int ptr[4];
+    int r = fn_0071f210(arg, 0, ptr);
+    fn_004e6c00(r + 0x20);
+    if ((unsigned char)fn_00402410(ptr, 0)) {
+        int tmp;
+        int copy = fn_005410d0(&tmp, 0, (int)ptr);
+        fn_005400f0(self, 0, copy);
+        fn_004d8320(self, 0, arg);
+    } else {
+        fn_004d8320(self, 0, arg);
+    }
+    fn_0053f470(self, 0, arg);
+    fn_00502a70(ptr);
 }
 
-// INFERRED: boost::any::holder<function<void(shared_ptr<Instance>)>>::clone() is `new holder(held)`.
-// fn_006a0920 is operator new(size); fn_006343a0 is the holder copy constructor (held = this+8).
-extern "C" void* __cdecl fn_006a0920(unsigned int size);
-extern "C" void* __fastcall fn_006343a0(void* self, int unusedEdx, void* heldSrc);
+// INFERRED: std::allocator<T>::max_size() for 4-byte T (0x1fffffff = UINT_MAX/8 style bound), max(1, n) form.
+struct Allocator550de0 {};
 
-extern "C" void* __fastcall fn_00634410(char* self, int unusedEdx)
+extern "C" unsigned int __fastcall fn_00550de0(Allocator550de0* self, int unusedEdx)
 {
-    void* mem = fn_006a0920(0x28);
-    if (!mem)
-        return 0;
-    return fn_006343a0(mem, 0, self + 8);
+    unsigned int count = 0x1fffffff;
+    return count > 0 ? count : 1;
+}
+
+// INFERRED: the target is the default constructor of G3D::Array<const void*>.
+// No header excerpt was available, so a minimal local declaration of the class is
+// used. It only exists to produce the mangled name of the private init(int,int)
+// callee, ?init@?$Array@PBX@G3D@@AAEXHH@Z. The real member layout is unknown and
+// not needed here.
+namespace G3D {
+
+template <class T>
+class Array {
+public:
+    Array* construct_() {
+        init(0, 0);
+        return this;
+    }
+
+private:
+    void init(int numElements, int maxElements);
+};
+
+}
+
+extern "C" G3D::Array<const void*>* __fastcall fn_005527f0(G3D::Array<const void*>* self, int unusedEdx)
+{
+    return self->construct_();
+}
+
+// INFERRED: unknown class layout; first dword zeroed, second holds arg, subobject at +8.
+struct Fn005528a0Obj {
+    int field0;
+    int field4;
+    int sub[1];
+};
+
+extern "C" int __fastcall fn_00552f10(void* self, int unusedEdx, int a1);
+
+extern "C" Fn005528a0Obj* __fastcall fn_005528a0(Fn005528a0Obj* self, int unusedEdx, int arg1)
+{
+    self->field0 = 0;
+    self->field4 = arg1;
+    fn_00552f10(&self->sub, 0, arg1);
+    return self;
 }

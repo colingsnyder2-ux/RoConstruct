@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00402220.cpp
+// AutoRecover_005594c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00402220.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005594c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: ATL CRegParser::SkipAssignment (thiscall member, ecx = this, ret 4).
-// INFERRED: fn_00402060 is CRegParser::NextToken; it is called with ecx = this
-// INFERRED: fn_00402000 is CRegParser::SkipWhiteSpace.
-extern "C" int __fastcall fn_00402060(void* self, int unusedEdx, char* token);
-extern "C" int __fastcall fn_00402000(void* self, int unusedEdx);
+#include <new>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
 
-#define FAILED(hr) (((long)(hr)) < 0)
+namespace RBX { class Instance; }
 
-extern "C" long __fastcall fn_00402220(void* self, int unusedEdx, char* szToken)
+// INFERRED: this is the boost::signal1<void, shared_ptr<Instance>>::connect(slot, at)
+// instantiation. The 3 stack dwords are: hidden connection return slot, slot, at.
+// The hidden return pointer is made explicit so the ABI matches (ret 12, eax = result).
+// Vendor body (inlined by /Ob2):
+//   if (!in_slot.is_active()) return connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), group, in_slot.get_data(), at);
+typedef boost::signal1<void, boost::shared_ptr<RBX::Instance> > InstanceSignal;
+
+extern "C" boost::signals::connection* __fastcall fn_005594c0(
+    InstanceSignal* self,
+    int unusedEdx,
+    boost::signals::connection* result,
+    const InstanceSignal::slot_type& inSlot,
+    boost::signals::connect_position at)
 {
-    char szValue[4096];
-    long hr;
-
-    if (*szToken == '=')
-    {
-        if (FAILED(hr = fn_00402060(self, 0, szToken)))
-            return hr;
-        fn_00402000(self, 0);
-        if (FAILED(hr = fn_00402060(self, 0, szValue)))
-            return hr;
-        if (FAILED(hr = fn_00402060(self, 0, szToken)))
-            return hr;
-    }
-    return 0;
+    (void)unusedEdx;
+    new (result) boost::signals::connection(self->connect(inSlot, at));
+    return result;
 }

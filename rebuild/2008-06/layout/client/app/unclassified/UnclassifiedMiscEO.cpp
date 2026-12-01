@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00540240.cpp
+// AutoRecover_0041ad40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540240.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0041ad40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,86 +16,52 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <locale>
+#include <new>
 
-#pragma optimize("g", off)
-#pragma strict_gs_check(on)
+// INFERRED: func_006a0920 is called with one argument (push 4 / add esp,4) and behaves like operator new.
+extern "C" void* fn_006a0920(unsigned int size);
 
-// INFERRED: Local layouts follow the supplied codegen analog.
-struct Local_00540240_Node;
+namespace boost { namespace signals { namespace detail {
 
-extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, Local_00540240_Node* node);
-extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, void* result, void* value);
+struct slot_base {
+    struct data_t {
+        // INFERRED: heap block of 4 bytes holding a back-pointer to the owning data_t.
+        struct Holder {
+            void* owner;
+            Holder(void* o) : owner(o) {}
+            static void* operator new(unsigned int sz) {
+                return fn_006a0920(sz);
+            }
+            static void operator delete(void* p) {
+                ::operator delete(p);
+            }
+        };
 
-struct Local_00540240_Ctype : std::ctype<char>
-{
-    static __forceinline void destroy(void* value)
-    {
-        static_cast<Local_00540240_Ctype*>(value)->std::ctype<char>::~ctype();
-    }
+        // INFERRED: stand-in for std::vector<const trackable*> bound_objects (0xc..0x14).
+        struct Vec {
+            void* first;
+            void* last;
+            void* end;
+            Vec() : first(0), last(0), end(0) {}
+        };
+
+        Holder* holder;      // 0x00
+        int     pad4;        // 0x04
+        int     pad8;        // 0x08
+        Vec     bound;       // 0x0c
+        int     pad18;       // 0x18
+        int     f1c;         // 0x1c
+        int     f20;         // 0x20
+        bool    f24;         // 0x24
+
+        data_t();
+    };
 };
 
-struct Local_00540240_Handle
+// INFERRED: the new-expression is evaluated first (member 0), then the remaining members are cleared.
+slot_base::data_t::data_t()
+    : holder(new Holder(this)), bound(), f1c(0), f20(0), f24(false)
 {
-    Local_00540240_Node* pointer;
-    void* control;
-
-    __forceinline Local_00540240_Handle(Local_00540240_Node* node)
-    {
-        fn_00540fb0(this, 0, node);
-    }
-
-    __forceinline ~Local_00540240_Handle()
-    {
-        Local_00540240_Ctype::destroy(this);
-    }
-};
-
-struct Local_00540240_Iterator
-{
-    Local_00540240_Node* node;
-    void* owner;
-};
-
-struct Local_00540240_InsertResult
-{
-    Local_00540240_Iterator position;
-    bool inserted;
-};
-
-struct Local_00540240_Bucket
-{
-    unsigned char storage[32];
-};
-
-struct Local_00540240
-{
-    unsigned char padding[40];
-    Local_00540240_Bucket first;
-    Local_00540240_Bucket second;
-};
-
-extern "C" void __fastcall fn_00540240(
-    Local_00540240* self, int unusedEdx, Local_00540240_Node* node, bool flag)
-{
-    if (flag)
-    {
-        {
-            Local_00540240_Handle value(node);
-            Local_00540240_InsertResult result;
-            fn_00540b10(&self->first, 0, &result, &value);
-        }
-        do {} while (0);
-        do {} while (0);
-    }
-    else
-    {
-        {
-            Local_00540240_Handle value(node);
-            Local_00540240_InsertResult result;
-            fn_00540b10(&self->second, 0, &result, &value);
-        }
-        do {} while (0);
-        do {} while (0);
-    }
 }
+
+}}} // namespace boost::signals::detail

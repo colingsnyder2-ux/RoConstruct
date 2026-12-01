@@ -1,10 +1,10 @@
 // =============================================================================
-// Math__MathRadWrap.cpp
+// Http__HttpScriptCheck.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Math__MathRadWrap.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Http__HttpScriptCheck.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT
-#include "util/Math.h"
-#include <cmath>
+#include <shlwapi.h>
+#include <atlutil.h>
+#include <atlstr.h>
+#include "util/Http.h"
 
-namespace RBX
+bool RBX::Http::isScript(const char* url)
 {
-	float Math::radWrap(float rad)
-	{
-		if (rad >= -pi() && rad < pi())
-			return rad;
-
-		float rot = 1 / twoPi();
-		float f = floor((rad + pi()) * rot);
-		return rad - Math::iRound(f) * twoPi();
-	}
+    ATL::CUrl parsed;
+    parsed.CrackUrl(url);
+    ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
+    if (scheme == ATL::ATL_URL_SCHEME_FTP || (scheme > ATL::ATL_URL_SCHEME_GOPHER && scheme <= ATL::ATL_URL_SCHEME_HTTPS))
+        return false;
+    ATL::CString text(url);
+    if (text.Find("javascript:") == 0)
+        return true;
+    if (text.Find("jscript:") == 0)
+        return true;
+    return false;
 }

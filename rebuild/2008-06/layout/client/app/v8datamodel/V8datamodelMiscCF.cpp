@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_0059d390.cpp
+// AutoRecover_00450860.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_0059d390.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00450860.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/PartInstance.h"
-template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+#include "v8datamodel/DataModel.h"
+
+namespace RBX { class RunService; }
+
+// INFERRED: the target is a single tail jmp to 0x0044f3c0, a void(void) cdecl function.
+extern "C" void fn_0044f3c0();
+
+// INFERRED: DataModel.h pulls in ServiceProvider.h (v8datamodel/ServiceProvider.h does not exist
+// as a standalone path), which declares this static member template.
+template<>
+void RBX::ServiceProvider::callDoGetClassIndex<RBX::RunService>()
+{
+    fn_0044f3c0();
+}

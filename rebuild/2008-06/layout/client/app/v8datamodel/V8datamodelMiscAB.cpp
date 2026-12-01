@@ -1,10 +1,10 @@
 // =============================================================================
-// Decal__ViewNewSurfaceMaterial2008.cpp
+// DebugSettings__DebugSettingsSpecData.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Decal__ViewNewSurfaceMaterial2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__DebugSettingsSpecData.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,63 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-#include <winsock2.h>
-#include "util/NativeContentProvider.h"
-#include "ViewNew/PartChunk.h"
-#include "v8tree/Service.h"
-#include "RenderLib/ViewBase2008.h"
-#include "RenderLib/Material2008.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Decal.h"
-#include "RbxGraphics/TextureProxyBase2008.h"
-// INFERRED: descriptive helper/global names, target calls 00551730/00551920 and float relocation.
-extern RBX::RenderBase::MaterialBase* createPartMaterial();
-extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
-extern const float decalTextureScale;
-namespace RBX { namespace ViewNew {
-G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Decal::getMaterial() {
- ContentProvider::Status status;
- try {
-  if (materialInvalid && partInstance) {
-   std::string filename;
-   ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename);
-   if (status == 1) {
-    material = createPartMaterial();
-    TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, false);
-    // INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
-    float transparency = partInstance->getAlphaModifier();
-    material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
-     decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
-    texture->setFloatProperty(decalTextureScale);
-    materialInvalid = false;
-   } else if (status == 2) {
-    material = NULL;
-    materialInvalid = false;
-   }
-  }
- } catch (...) {}
- return material;
-}
-G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial() {
- ContentProvider::Status status;
- try {
-  if (materialInvalid) {
-   std::string filename;
-   if ((ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename), status == 1)) {
-    material = createPartMaterial();
-    TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, true);
-    // INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
-    float transparency = partInstance->getAlphaModifier();
-    material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
-     decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
-    texture->setFloatProperty(decalTextureScale);
-    materialInvalid = false;
-   }
-  }
- } catch (...) {}
- return material;
-}
+#include "v8datamodel/DebugSettings.h"
+#include "RenderLib/Profiler.h"
 
-}}
+namespace RBX
+{
+int DebugSettings::videoMemory() const { return Render::SpecData().videoMemory; }
+int DebugSettings::cpuSpeed() const { return Render::SpecData().CPUSpeed; }
+int DebugSettings::cpuCount() const { return Render::SpecData().CPUCount; }
+int DebugSettings::ram() const { return Render::SpecData().ram; }
+float DebugSettings::shaderModel() const { return Render::SpecData().shaderModel; }
+std::string DebugSettings::glVendor() const { return Render::SpecData().glVendor; }
+std::string DebugSettings::cpu() const { return Render::SpecData().cpu; }
+std::string DebugSettings::resolution() const { return Render::SpecData().resolution; }
+}

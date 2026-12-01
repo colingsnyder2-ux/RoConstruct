@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0067c780.cpp
+// AutoRecover_0045b8c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0067c780.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b8c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,59 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: element is an 8-byte pair whose second dword is a float sort key.
-struct HeapElem {
-    int   first;
-    float key;
+// INFERRED: this is boost::shared_count::shared_count(Instance* p, Creatable<Instance>::Deleter d).
+// It allocates an sp_counted_impl_pd block (0x14 bytes: vtable, use_count, weak_count, ptr, deleter).
+// On exception it runs the deleter on p and rethrows.
+
+namespace RBX
+{
+    class Instance;
+}
+
+struct DeleterStub {
+    // INFERRED: empty functor passed by value (occupies one stack dword)
+    char pad;
 };
 
-// INFERRED: the disassembly shows a plain cdecl call with 5 stack args
-// (base, hole, top, value by value as 2 dwords), caller pops 0x14.
-// This is the push_heap step.
-extern "C" void fn_0067c640(HeapElem* base, int hole, int top, HeapElem value);
+struct SharedCountStub {
+    void* pi_;
+};
 
-// INFERRED: std::__adjust_heap on 8-byte elements, compared by the float key.
-extern "C" void fn_0067c780(HeapElem* first, int holeIndex, int len, HeapElem value)
+struct CountedImplStub {
+    const void* const* vtbl;
+    int use_count;
+    int weak_count;
+    RBX::Instance* ptr;
+    // deleter is empty; block size is 0x14 (padded by the allocator call)
+};
+
+// INFERRED: callee is operator new(0x14); the disassembly shows a single pushed argument.
+extern "C" void* fn_006a0920(int size);
+
+// vtable of sp_counted_impl_pd<Instance*, Creatable<Instance>::Deleter>
+// INFERRED: unknown global, declared as an array so its address is the vtable pointer.
+extern "C" const void* const g_0081987c[];
+
+// RBX::Creatable<RBX::Instance>::Deleter::operator()(Instance*)
+extern "C" void __fastcall fn_00405e30(DeleterStub* self, int unusedEdx, RBX::Instance* p);
+
+extern "C" SharedCountStub* __fastcall fn_0045b8c0(SharedCountStub* self, int unusedEdx,
+                                                   RBX::Instance* p, DeleterStub d)
 {
-    int topIndex = holeIndex;
-    int child = 2 * holeIndex + 2;
-    while (child < len) {
-        // INFERRED: comparator written as greater-than on [child-1] vs [child]
-        if (first[child - 1].key > first[child].key)
-            --child;
-        first[holeIndex] = first[child];
-        holeIndex = child;
-        child = 2 * (child + 1);
+    self->pi_ = 0;
+    try {
+        CountedImplStub* impl = (CountedImplStub*)fn_006a0920(0x14);
+        if (impl) {
+            impl->use_count = 1;
+            impl->weak_count = 1;
+            impl->vtbl = g_0081987c;
+            impl->ptr = p;
+        }
+        self->pi_ = impl;
     }
-    if (child == len) {
-        first[holeIndex] = first[len - 1];
-        holeIndex = len - 1;
+    catch (...) {
+        fn_00405e30(&d, 0, p);
+        throw;
     }
-    fn_0067c640(first, holeIndex, topIndex, value);
+    return self;
 }

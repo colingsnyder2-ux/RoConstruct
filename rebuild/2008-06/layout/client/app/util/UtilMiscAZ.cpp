@@ -1,10 +1,10 @@
 // =============================================================================
-// Sound__AutoRecover_005bd250.cpp
+// TmplInst_0048c1c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Sound__AutoRecover_005bd250.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0048c1c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Sound.h"
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "util/Object.h"
 
-// INFERRED: the vtable stores come from the compiler. The trailing call through the
-// global at 0x973e8c (vtable slot 3, args this+0x14 and &bool) is read here as
-// propArchivable.setValue(this, false), following the 2007 analog.
-StockSound::StockSound()
-{
-	propArchivable.setValue(this, false);
-}
+template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;

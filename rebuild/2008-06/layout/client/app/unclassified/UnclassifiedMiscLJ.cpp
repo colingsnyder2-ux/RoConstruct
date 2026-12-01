@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff4e.cpp
+// AutoRecover_007f9090.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff4e.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9090.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: forward to a __thiscall dllimport member with the same `this`
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-namespace Ogre
+// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
+extern std::string g_0097daa0;
+
+// INFERRED: atexit destructor stub for g_0097daa0 at 0x801470
+extern "C" void __cdecl fn_008014c0(void);
+
+extern "C" void __cdecl fn_007f9090(void)
 {
-	class Vector3;
-
-	// INFERRED: stand-in for the OgreMain export; only used to produce the
-	// indirect jump through the import slot.
-	class SceneNodeImport
-	{
-	public:
-		__declspec(dllimport) const Vector3& getAutoTrackOffsetImpl(void);
-	};
-
-	class SceneNode
-	{
-	public:
-		virtual const Vector3& getAutoTrackOffset(void);
-	};
-}
-
-const Ogre::Vector3& Ogre::SceneNode::getAutoTrackOffset(void)
-{
-	return reinterpret_cast<SceneNodeImport*>(this)->getAutoTrackOffsetImpl();
+    new (&g_0097daa0) std::string("q0adorn");
+    atexit(fn_008014c0);
 }

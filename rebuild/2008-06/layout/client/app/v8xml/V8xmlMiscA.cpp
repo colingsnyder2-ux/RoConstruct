@@ -1,10 +1,10 @@
 // =============================================================================
-// SerializerV2__XmlBinders.cpp
+// XmlSerializer__WF_range_0055bf20_0055bf20_0055bf20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8xml/SerializerV2__XmlBinders.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8xml/XmlSerializer__WF_range_0055bf20_0055bf20_0055bf20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "metadata-load/v8xml/SerializerV2.h"
+#include <string>
 
-bool ArchiveBinder::processIDREF(const XmlNameValuePair* valueIDREF, RBX::Reflection::DescribedBase* propertyOwner, const RBX::IIDREF* idref)
-{
-	if (!MergeBinder::processIDREF(valueIDREF, propertyOwner, idref))
-	{
-		IDREFBinding binding = {valueIDREF, propertyOwner, idref};
-		idrefBindings.push_back(binding);
-	}
-
-	return true;
+std::string __cdecl transform(std::string input) {
+    std::string result;
+    for (int i = 0; i < 32; i += 2) {
+        if (input[i] != '0')
+            result += input[i];
+        result += input[i + 1];
+    }
+    return result;
 }

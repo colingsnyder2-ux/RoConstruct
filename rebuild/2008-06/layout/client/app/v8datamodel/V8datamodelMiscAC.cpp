@@ -1,10 +1,10 @@
 // =============================================================================
-// JointInstance__JointInstanceAdorn.cpp
+// Decal__ViewNewSurfaceMaterial2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/JointInstance__JointInstanceAdorn.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Decal__ViewNewSurfaceMaterial2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,135 +16,63 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/Workspace.h"
-#include "v8world/World.h"
-
-namespace RBX
-{
-	bool JointInstance::shouldRender3dAdorn() const
-	{
-		return PartInstance::showSpanningTree;
-	}
-
-	PartInstance* JointInstance::getPart0() const
-	{
-		return part[0].lock().get();
-	}
-
-	PartInstance* JointInstance::getPart1() const
-	{
-		return part[1].lock().get();
-	}
-
-	bool JointInstance::askSetParent(const Instance* instance) const
-	{
-		return instance->getDescriptor() == Instance::classDescriptor()
-			|| instance->getDescriptor() == PartInstance::classDescriptor();
-	}
-
-	void JointInstance::render3dAdorn(Adorn* adorn)
-	{
-		if (Joint::getJointType(joint) >= Joint::ANCHOR_JOINT)
-		{
-			G3D::Color3 color3;
-
-			Primitive* prim0 = getPart0() ? getPart0()->getPrimitive() : NULL;
-			Primitive* prim1 = getPart1() ? getPart1()->getPrimitive() : NULL;
-
-			G3D::Vector3 vec0 = prim0
-				? prim0->getCoordinateFrame().translation
-				: G3D::Vector3::zero();
-
-			G3D::Vector3 vec1 = prim1
-				? prim1->getCoordinateFrame().translation
-				: G3D::Vector3::zero();
-
-			if (joint->getActive())
-				color3 = G3D::Color3::green();
-			else
-				color3 = G3D::Color3::red();
-
-			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
-
-			G3D::Color4 color4(color3);
-			adorn->lineSegment(
-				G3D::LineSegment::fromTwoPoints(vec0, vec1),
-				color4,
-				20.0);
-		}
-	}
-
-	JointInstance::JointInstance(Joint* joint)
-		: joint(joint)
-	{
-		joint->setJointOwner(this);
-
-		PartInstance* part0 = PartInstance::fromPrimitive(joint->getPrimitive(0));
-		PartInstance* part1 = PartInstance::fromPrimitive(joint->getPrimitive(1));
-
-		part[0] = shared_from(part0);
-		part[1] = shared_from(part1);
-	}
-
-	JointInstance::~JointInstance()
-	{
-		setPart(0, NULL);
-		setPart(1, NULL);
-
-		joint->setJointOwner(NULL);
-		delete joint;
-		joint = NULL;
-	}
-
-	void JointInstance::setPart(int i, PartInstance* value)
-	{
-		if (part[i].lock().get() != value)
-		{
-			Primitive* ptr;
-
-			part[i] = shared_from(value);
-
-			if (value)
-				ptr = value->getPrimitive();
-			else
-				ptr = NULL;
-
-			joint->setPrimitive(i, ptr);
-		}
-	}
-
-	void JointInstance::onAncestorChanged(const AncestorChanged& event)
-	{
-		Instance::onAncestorChanged(event);
-
-		World* oldWorld = joint->getWorld();
-		World* wsWorld;
-
-		Instance* parent = getParent();
-
-		if (parent && parent->getDescriptor() == Instance::classDescriptor())
-		{
-			Workspace* workspace = ServiceProvider::find<Workspace>(this);
-
-			if (workspace)
-				wsWorld = workspace->getWorld();
-			else
-				wsWorld = NULL;
-		}
-		else
-		{
-			wsWorld = Workspace::getWorldIfInWorkspace(this);
-		}
-
-		if (oldWorld != wsWorld)
-		{
-			if (oldWorld)
-				oldWorld->removeJoint(joint);
-
-			if (wsWorld)
-				wsWorld->insertJoint(joint);
-		}
-	}
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+#include <winsock2.h>
+#include "util/NativeContentProvider.h"
+#include "ViewNew/PartChunk.h"
+#include "v8tree/Service.h"
+#include "RenderLib/ViewBase2008.h"
+#include "RenderLib/Material2008.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Decal.h"
+#include "RbxGraphics/TextureProxyBase2008.h"
+// INFERRED: descriptive helper/global names, target calls 00551730/00551920 and float relocation.
+extern RBX::RenderBase::MaterialBase* createPartMaterial();
+extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+extern const float decalTextureScale;
+namespace RBX { namespace ViewNew {
+G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Decal::getMaterial() {
+ ContentProvider::Status status;
+ try {
+  if (materialInvalid && partInstance) {
+   std::string filename;
+   ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename);
+   if (status == 1) {
+    material = createPartMaterial();
+    TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, false);
+    // INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
+    float transparency = partInstance->getAlphaModifier();
+    material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
+     decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
+    texture->setFloatProperty(decalTextureScale);
+    materialInvalid = false;
+   } else if (status == 2) {
+    material = NULL;
+    materialInvalid = false;
+   }
+  }
+ } catch (...) {}
+ return material;
 }
+G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial() {
+ ContentProvider::Status status;
+ try {
+  if (materialInvalid) {
+   std::string filename;
+   if ((ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename), status == 1)) {
+    material = createPartMaterial();
+    TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, true);
+    // INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
+    float transparency = partInstance->getAlphaModifier();
+    material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
+     decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
+    texture->setFloatProperty(decalTextureScale);
+    materialInvalid = false;
+   }
+  }
+ } catch (...) {}
+ return material;
+}
+
+}}

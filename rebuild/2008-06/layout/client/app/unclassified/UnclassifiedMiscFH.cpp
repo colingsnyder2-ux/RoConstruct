@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ea9a0.cpp
+// AutoRecover_007f6390.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea9a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6390.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct SlotBase {
-    void* px;       // shared_ptr<data_t>::px
-    void* pn;       // shared_ptr<data_t>::pn
-    char  member[1];  // INFERRED: sub-object at +8 built by fn_004ea320, real type/size unknown
+// INFERRED: the two 12-byte by-value arguments are accessor descriptors
+// (member-function-pointer-like: code ptr, this-adjust, 0).
+struct FnDesc {
+    int fn;
+    int adj;
+    int extra;
 };
 
-extern "C" int __fastcall fn_004ea320(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-// boost::signals::detail::slot_base::data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
-// boost::shared_ptr<data_t>::reset(data_t*)
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+// INFERRED: unknown accessor functions referenced by the descriptors.
+extern "C" void fn_005dc540(void);
+extern "C" void fn_005d8d10(void);
 
-// INFERRED: __thiscall ctor taking a pointer to a 2-dword argument; returns this
-extern "C" SlotBase* __fastcall fn_004ea9a0(SlotBase* self, int unusedEdx, const int* arg)
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flag);
+
+namespace RBX
 {
-    self->px = 0;
-    self->pn = 0;
-    // INFERRED: EH unwind of the +8 member omitted (type unknown)
-    fn_004ea320(self->member, 0, arg[0], arg[1], 0);
 
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = mem ? fn_0041ad40(mem, 0) : 0;
-    fn_0041b0f0(self, 0, data);
-    fn_00595840(self, 0);
-    return self;
+// INFERRED: property descriptor object; its constructor forwards to fn_005da4e0.
+// The non-trivial destructor makes the compiler register an atexit stub.
+struct PropDescriptor {
+    char data[1];
+
+    PropDescriptor(const char* name, const char* category)
+    {
+        FnDesc a = { (int)&fn_005d8d10, (int)0xfffffeb4, 0 };
+        FnDesc b = { (int)&fn_005dc540, (int)0xfffffeb4, 0 };
+        fn_005da4e0(this, 0, name, category, a, b, 1);
+    }
+    ~PropDescriptor() {}
+};
+
+static PropDescriptor propRightLeg("RightLeg", "Data");
+
 }

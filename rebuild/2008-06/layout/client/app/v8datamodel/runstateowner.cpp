@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_0058b020.cpp
+// AutoRecover_00554880.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_0058b020.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00554880.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/ChangeHistoryService.h"
-template class RBX::Reflection::BoundFuncDesc<class RBX::ChangeHistoryService,void __cdecl(void),0>;
+#include "v8datamodel/DataModel.h"
+
+namespace RBX { double getRealTime(); }
+
+// INFERRED: owner class unknown; only the float at +0x1c0 and double at +0x1c8 are touched.
+struct Fn554880Self {
+    char pad[0x1c0];
+    float step;
+    int pad2;
+    double elapsed;
+};
+
+extern "C" int __fastcall fn_00578e50(const RBX::DataModel* self, int unusedEdx, float a1);
+
+extern "C" void __fastcall fn_00554880(Fn554880Self* self, int unusedEdx, boost::shared_ptr<const RBX::DataModel> dm)
+{
+    double start = RBX::getRealTime();
+    {
+        RBX::DataModel::Lock lock(dm);
+        fn_00578e50(dm.get(), 0, self->step);
+        self->elapsed = RBX::getRealTime() - start;
+    }
+}

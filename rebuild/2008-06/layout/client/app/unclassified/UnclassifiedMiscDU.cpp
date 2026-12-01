@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004471e0.cpp
+// AutoRecover_00564d70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004471e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00564d70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,57 +16,70 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
+// INFERRED: no native headers were available for this class, so the layout and the
+// callee signatures below are reconstructed from the disassembly alone.
+// The disassembly has SEH states 0..0xc, so the original has member destructors that
+// this version does not reproduce.
 
-struct type_info;
+struct TreeHead {
+    void* head;      // +0x00 sentinel node pointer
+    int   pad[2];    // +0x04, +0x08
+    int   f0c;       // +0x0c
+    int   f10;       // +0x10
+    int   f14;       // +0x14
+};
 
-struct GraphicsModeDesc {
-    void* vtbl;          // 0x00 (set after the EnumDescriptor base ctor)
-    char  base[0x2c];    // EnumDescriptor base remainder
-    char  mapA[0x20];    // 0x30 std::map-like tree
-    char  mapB[0x20];    // 0x50 std::map-like tree
-    char  lists[5][0x18];// 0x70, 0x88, 0xa0, 0xb8, 0xd0
+struct ErrorReportingEnumDesc {
+    void*    vtable;          // +0x00
+    char     base[0x2c];      // +0x04 .. +0x2f (base EnumDescriptor data)
+    char     mapA[0x20];      // +0x30
+    char     mapB[0x20];      // +0x50
+    TreeHead t0;              // +0x70
+    TreeHead t1;              // +0x88
+    TreeHead t2;              // +0xa0
+    TreeHead t3;              // +0xb8
+    TreeHead t4;              // +0xd0
 };
 
 extern "C" int fn_006a0920(int a1);
-extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info* ti);
-extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
 extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
 
-extern "C" char g_00815ed4[];     // vtable
-extern "C" const type_info g_00931434; // INFERRED: typeid(GraphicsMode)
+extern char g_009452c4[];
+extern char g_0082e308[];
+extern char g_0082e3a0[];
+extern char g_0082e390[];
+extern char g_0082e380[];
 
-// INFERRED: 5 small list-like members, each with a 4-byte sentinel node pointing back at the owner
-static inline void initList(char* p)
+static inline void initTree(TreeHead* t)
 {
-    int* node = (int*)fn_006a0920(4);
-    int* head;
-    if (node != 0) {
-        *node = (int)p;
-        head = node;
-    } else {
-        head = 0;
-    }
-    int* L = (int*)p;
-    L[0]  = (int)head;
-    L[3]  = 0;
-    L[4]  = 0;
-    L[5]  = 0;
+    void** node = (void**)fn_006a0920(4);
+    if (node)
+        *node = t;
+    else
+        node = 0;
+    t->head = node;
+    t->f0c = 0;
+    t->f10 = 0;
+    t->f14 = 0;
 }
 
-extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int unusedEdx)
+extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc* self, int unusedEdx)
 {
-    char t1, t2;
-    fn_0056c590(self, 0, "GraphicsMode", &g_00931434);
-    self->vtbl = g_00815ed4;
-    fn_00446110(self->mapA, 0, &t2, &t1);
-    fn_00446110(self->mapB, 0, &t2, &t1);
-    for (int i = 0; i < 5; ++i)
-        initList(self->lists[i]);
-    fn_0064d530(self, 0, 1, "Automatic");
-    fn_0064d530(self, 0, 2, "OpenGL stable");
-    fn_0064d530(self, 0, 3, "Direct3D experimental");
-    fn_0064d530(self, 0, 4, "OpenGL experimental");
-    fn_0064d530(self, 0, 5, "No Graphics");
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, g_0082e3a0, g_009452c4);
+    self->vtable = g_0082e308;
+    fn_00446110(self->mapA, 0, &tmpA, &tmpB);
+    fn_00446110(self->mapB, 0, &tmpA, &tmpB);
+    initTree(&self->t0);
+    initTree(&self->t1);
+    initTree(&self->t2);
+    initTree(&self->t3);
+    initTree(&self->t4);
+    fn_0064d530(self, 0, 0, g_0082e390);
+    fn_0064d530(self, 0, 1, g_0082e380);
     return self;
 }

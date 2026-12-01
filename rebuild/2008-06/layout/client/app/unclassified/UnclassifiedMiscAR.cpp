@@ -1,261 +1,283 @@
-#include "CMemberTreeView.h"
-#include "reflection/property.h"
-#include "reflection/function.h"
-#include "reflection/signal.h"
-#include "reflection/enumconverter.h"
-#include "reflection/Metadata.h"
-#include "AuthoringSettings.h"
-#include <boost/bind.hpp>
-#include <boost/ref.hpp>
-#include <algorithm>
+extern "C" char g_0083d4c0[];   // INFERRED: unnamed global at 0x0083d4c0 in the original
+extern "C" char g_0083d4c8[];   // INFERRED: unnamed global at 0x0083d4c8 in the original
+extern "C" char g_0083d4d8[];   // INFERRED: unnamed global at 0x0083d4d8 in the original
+extern "C" char g_0083d4e8[];   // INFERRED: unnamed global at 0x0083d4e8 in the original
+extern "C" char g_0083d4f8[];   // INFERRED: unnamed global at 0x0083d4f8 in the original
+extern "C" char g_0083d508[];   // INFERRED: unnamed global at 0x0083d508 in the original
+extern "C" char g_0083d518[];   // INFERRED: unnamed global at 0x0083d518 in the original
+extern "C" char g_0083d528[];   // INFERRED: unnamed global at 0x0083d528 in the original
+extern "C" char g_0083d530[];   // INFERRED: unnamed global at 0x0083d530 in the original
+extern "C" char g_0083d538[];   // INFERRED: unnamed global at 0x0083d538 in the original
+extern "C" char g_0083d544[];   // INFERRED: unnamed global at 0x0083d544 in the original
+#include <string>
 
-// 004352a0: CMemberTreeView::addProperty
-// The original tests the bIsPublic bit inline (test byte ptr [ebp + 0x10], 1 at 0043536d).
-// PropertyDescriptor has bIsPublic at offset 0x10 (bit 0 of a byte).
-// INFERRED: inline bit test to match binary codegen.
-void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* descriptor)
-{
-    if (!showInherited && &descriptor->owner != current)
-        return;
-    RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
-    if (metadata) {
-        AuthoringSettings& settings = AuthoringSettings::singleton();
-        if (metadata->unknown_131 && !settings.showDepricatedObjects)
-            return;
-        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
-            return;
-        if (!metadata->unknown_130)
-            return;
-    }
-    // INFERRED: original tests bIsPublic bit inline at descriptor+0x10 (bit 0)
-    // PropertyDescriptor layout: MemberDescriptor base + bitfields (bIsPublic at bit 0 of byte at offset 0x10)
-    const unsigned char* descriptorBytes = reinterpret_cast<const unsigned char*>(descriptor);
-    if (!(descriptorBytes[0x10] & 1))
-        return;
-    HTREEITEM item = GetTreeCtrl().InsertItem(TVIF_TEXT | TVIF_IMAGE | TVIF_SELECTEDIMAGE, descriptor->name.c_str(), 6, 6, 0, 0, 0, TVI_ROOT, TVI_LAST);
-    GetTreeCtrl().SetItem(item, TVIF_PARAM, NULL, 0, 0, 0, 0, (LPARAM)descriptor);
-    setItemStyle(item, metadata);
-}
-
-// 00435860: PARKED - Binary evidence shows this is CDeclarationView::showDescriptor, not a CMemberTreeView member.
-// Evidence:
-// - RTTI at 00435860 references FunctionDescriptor, PropertyDescriptor, SignalDescriptor, EnumDescriptor::Item, ClassDescriptor (dynamic_cast targets)
-// - CMemberTreeView::OnSelChanged (00435e70) loads declarationView from +0xb0 and calls 00435860 on it
-// - CDeclarationView.h declares showDescriptor at 00435860
-// - CDeclarationView.cpp implementation at 00435860 is byte-exact matched (47 exact in prove.py)
-// - CMemberTreeView.h has no member at 00435860; gap between addFunction (00435680) and showClass (00435c80)
-// 
-// Per task assignment, a provisional CMemberTreeView member was attempted but cannot match the binary
-// because the binary function belongs to CDeclarationView. Parked after 1 variant (class membership mismatch).
-//
-// void CMemberTreeView::sub_00435860(const RBX::Reflection::Descriptor* descriptor)
-// {
-//     // Implementation would mirror CDeclarationView::showDescriptor but as CMemberTreeView member
-//     // calling declarationView->setContent(...). However, the binary function at 00435860 IS
-//     // CDeclarationView::showDescriptor, so no CMemberTreeView variant can match its bytes.
-// }
-
-// 0070df10 (5 bytes): `jmp ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ`.
-// Original assembly (roc native-asm 2008-06 0070df10):
-//     0070df10  jmp 0x7bc814  ; MFC ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ
-// This is the MFC base-getter pattern already documented for CChildFrame.h:8
-// ("base getter 00412ae0 = jmp CMDIChildWnd::GetThisClass"): a GetRuntimeClass
-// override whose whole body tail-jumps to the base class's static GetThisClass.
-// The wrapper's destructor name (??1CControlCustomization@CXTPStatusBar@@UAE@XZ)
-// is an INFERRED label and is inconsistent with a jmp to a static getter; it is
-// not claimed. INFERRED: function name sub_0070df10; identity is carried by the
-// jump relocation to the proven MFC target. No class/struct/union/extern is
-// defined here (owner rule).
-#include <afxwin.h>
-#include <afxext.h>
-
-CRuntimeClass* sub_0070df10()
-{
-    return CControlBar::GetThisClass();
-}
-
-// INFERRED: RenderLib/Material2008.h pulls in OgreMaterial.h, which is not available here.
-// To avoid including it I declare a minimal local AggregateChunk with the real
-// member name; makeMesh is defined elsewhere (AggregateChunkBuild2008.cpp).
-// Assumes makeMesh is non-virtual and not in a namespace.
-class AggregateChunk {
-public:
-    void makeMesh();
+// INFERRED: no class header was found for this type, so a file-local layout type is used.
+struct Local_005d8740 {
+    char pad[0x13c + 0x18];
 };
 
-// INFERRED: all the opaque helper types below are guesses; the symbol names in the
-// disassembly comments do not match the real callees.
-struct Pair2 { int a; int b; };
+extern "C" void __fastcall fn_00409960(void* self, int unusedEdx); // NonFactoryProduct<Instance> ctor
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0055af90(void* self, int unusedEdx, const std::string* name); // Instance::setName
 
-extern "C" unsigned dat_00942df8;
-extern "C" int dat_00972890;
-
-extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);
-extern "C" const unsigned* fn_004fd410(const unsigned* a, const unsigned* b);
-
-extern "C" int __fastcall fn_005528a0(void* self, int unusedEdx, int a1);
-extern "C" Pair2* __fastcall fn_00540660(void* self, int unusedEdx, void* a1);
-extern "C" Pair2* __fastcall fn_00540630(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00545da0(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_00552bb0(void* self, int unusedEdx, int a1);
-extern "C" char __fastcall fn_00541120(void* self, int unusedEdx);
-extern "C" void* fn_006a0920(int a1);
-extern "C" void* __fastcall fn_00551f30(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00540690(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00540530(void* self, int unusedEdx, void* a1);
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
-
-extern "C" int __fastcall fn_00541160(void* self, int unusedEdx);
-extern "C" char __fastcall fn_00540f20(void* self, int unusedEdx, void* other);
-extern "C" void* __fastcall fn_005462c0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005411a0(void* self, int unusedEdx, void* other);
-extern "C" int __fastcall fn_005410b0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00540f50(void* self, int unusedEdx);
-extern "C" int* __fastcall fn_00541180(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e6030(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00541100(void* self, int unusedEdx, void* a1);
-extern "C" char* __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00502a70(void* self, int unusedEdx);
-extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004d8320(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_004d7db0(void* self, int unusedEdx, void* a1);
-
-extern "C" void __fastcall fn_0053fe10(char* self, int unusedEdx, void* sceneMgr, int a2, int a3)
-{
-    void* body = self + 0xc;
-
-    if (fn_00546320(body, 0) * 4 < dat_00942df8)
-        return;
-
-    unsigned q = fn_00546320(body, 0) / dat_00942df8;
-    unsigned one = 1;
-    unsigned v = *fn_004fd410(&one, &q);
-
-    char grid[0x30];
-    fn_005528a0(grid, 0, (int)v);
-
-    Pair2 tmpA, tmpB;
-    Pair2* pMax = fn_00540660(body, 0, &tmpA);
-    Pair2* pMin = fn_00540630(body, 0, &tmpB);
-    fn_00545da0(grid, 0, pMin->a, pMin->b, pMax->a, pMax->b);
-    fn_00540780(body, 0);
-
-    void* cell = fn_00552bb0(grid, 0, 5);
-
-    Pair2 cur, end;
-    fn_00540630(cell, 0, &cur);
-    fn_00540660(cell, 0, &end);
-
-    for (;; fn_00541160(&cur, 0))
-    {
-        if (!fn_00540f20(&cur, 0, &end))
-            break;
-
-        Pair2 ib, ie;
-        char* inner = (char*)fn_005462c0(&cur, 0) + 0xc;
-        fn_00540630(inner, 0, &ib);
-        inner = (char*)fn_005462c0(&cur, 0) + 0xc;
-        fn_00540660(inner, 0, &ie);
-
-        if (fn_005411a0(&ie, 0, &ib) < 4)
-            continue;
-
-        char chunkPtr[4];
-        fn_005410b0(chunkPtr, 0);
-
-        for (;; fn_00540f50(&ib, 0))
-        {
-            if (!fn_00540f20(&ib, 0, &ie))
-                break;
-
-            char item[4];
-            fn_004e6030(item, 0, *fn_00541180(&ib, 0));
-
-            if (!fn_00541120(chunkPtr, 0))
-            {
-                void* mem = fn_006a0920(0x108);
-                void* obj = 0;
-                if (mem)
-                    obj = fn_00551f30(mem, 0, item);
-                fn_00541100(chunkPtr, 0, obj);
-            }
-
-            fn_00540690(fn_00540e80(chunkPtr, 0) + 0xf0, 0, item);
-            fn_00540530((char*)fn_0071f210(item, 0) + 0x20, 0, chunkPtr);
-            dat_00972890 = dat_00972890 + 1;
-            fn_004d8320(sceneMgr, 0, item);
-            fn_00502a70(item, 0);
-        }
-
-        if (fn_00402410(chunkPtr, 0))
-        {
-            // INFERRED: AggregateChunk is the object held by the pointer.
-            ((AggregateChunk*)fn_00540e80(chunkPtr, 0))->makeMesh();
-            char copy[4];
-            fn_00545e30(copy, 0, chunkPtr);
-            fn_004d7db0(sceneMgr, 0, copy);
-            fn_00502a70(copy, 0);
-        }
-        fn_00502a70(chunkPtr, 0);
-    }
-
-    fn_005404d0(grid, 0);
-}
-
-// INFERRED: no class header was provided. The object is a G3D::ReferenceCountedObject
-// subclass with a DataStructures::RangeNode<unsigned int> member at +0xC.
-// The base and member constructors are called through fn_ externs.
-
-struct Fn00540390Object;
-
-extern "C" void __fastcall fn_00472990(void* self, int unusedEdx); // G3D::ReferenceCountedObject::ReferenceCountedObject
-extern "C" void __fastcall fn_007188c0(void* self, int unusedEdx); // DataStructures::RangeNode<unsigned int>::RangeNode
-extern "C" int __fastcall fn_00540560(void* self, int unusedEdx);
-
-// INFERRED: vtable of the derived class (unknown symbol), declared as an unknown global.
-extern "C" void* g_0082cef0[];
-
-extern "C" Fn00540390Object* __fastcall fn_00540390(Fn00540390Object* self, int unusedEdx)
+extern "C" Local_005d8740* __fastcall fn_005d8740(Local_005d8740* self, int unusedEdx)
 {
     char* p = reinterpret_cast<char*>(self);
-    fn_00472990(p, 0);
-    fn_007188c0(p + 0xc, 0);
-    *reinterpret_cast<void***>(p) = g_0082cef0;
-    fn_00540560(p + 0xc, 0);
+    fn_00409960(self, 0);
+    *(unsigned*)(p + 0x00) = ((int)&g_0083d544);
+    *(unsigned*)(p + 0x10) = ((int)&g_0083d538);
+    *(unsigned*)(p + 0x14) = ((int)&g_0083d530);
+    *(unsigned*)(p + 0x20) = ((int)&g_0083d528);
+    *(unsigned*)(p + 0x24) = ((int)&g_0083d518);
+    *(unsigned*)(p + 0x44) = ((int)&g_0083d508);
+    *(unsigned*)(p + 0x64) = ((int)&g_0083d4f8);
+    *(unsigned*)(p + 0x84) = ((int)&g_0083d4e8);
+    *(unsigned*)(p + 0xa4) = ((int)&g_0083d4d8);
+    *(unsigned*)(p + 0xc4) = ((int)&g_0083d4c8);
+    *(unsigned*)(p + 0x130) = ((int)&g_0083d4c0);
+    *(unsigned*)(p + 0x134) = 0;
+    *(unsigned*)(p + 0x138) = 0;
+
+    unsigned* list = (unsigned*)(p + 0x13c);
+    unsigned* node = (unsigned*)fn_006a0920(4);
+    if (node)
+        *node = (unsigned)list;
+    else
+        node = 0;
+    list[0] = (unsigned)node;
+    list[3] = 0;
+    list[4] = 0;
+    list[5] = 0;
+
+    {
+        std::string name("FilteredSelection");
+        fn_0055af90(self, 0, &name);
+    }
     return self;
 }
 
-// INFERRED: no class headers were provided, so the object is treated as an opaque
-// pointer. It is a deleting-less destructor body for a class deriving from
-// G3D::ReferenceCountedObject (primary base at +0) and RBX::IRenderable (at +0xc).
-// INFERRED: fn_005405d0 is called with no stack args, unlike the 6-arg declaration
-// given; the disassembly pushes nothing before the call.
-extern "C" void __fastcall fn_005405d0(void* self, int unusedEdx);
-// RBX::IRenderable::~IRenderable
-extern "C" void __fastcall fn_0047d410(void* self, int unusedEdx);
-// G3D::ReferenceCountedObject::~ReferenceCountedObject
-extern "C" void __fastcall fn_007accf0(void* self, int unusedEdx);
+// INFERRED: PropDescriptor constructor (12-byte MFPs, auto_ptr<GetSet> return from getset);
+// no real header is included to avoid inlining TypedPropertyDescriptor<T> ctor.
+void __cdecl operator delete(void*) throw();
+extern "C" char g_0083d654[];
+extern "C" void* __cdecl fn_005c0860(void);
 
-extern "C" void __fastcall fn_00540440(void* self, int unusedEdx)
+struct Local_005da7e0_Mfp {
+    int a, b, c;
+};
+
+struct Local_005da7e0_Ref {
+    int* _Ref;
+    explicit Local_005da7e0_Ref(int* p) : _Ref(p) {}
+};
+
+struct Local_005da7e0_AutoPtr {
+    int* _Myptr;
+    explicit Local_005da7e0_AutoPtr(int* p = 0) throw() : _Myptr(p) {}
+    Local_005da7e0_AutoPtr(Local_005da7e0_AutoPtr& r) throw() : _Myptr(r._Myptr) { r._Myptr = 0; }
+    Local_005da7e0_AutoPtr(Local_005da7e0_Ref r) throw() : _Myptr(r._Ref) {}
+    operator Local_005da7e0_Ref() throw() {
+        int* p = _Myptr;
+        _Myptr = 0;
+        return Local_005da7e0_Ref(p);
+    }
+    ~Local_005da7e0_AutoPtr() {
+        if (_Myptr != 0)
+            delete _Myptr;
+    }
+};
+
+// INFERRED: non-POD return prevents extern "C" in MSVC (C2526); C++ __cdecl matches hidden-ret ABI.
+Local_005da7e0_AutoPtr __cdecl fn_005d8230(Local_005da7e0_Mfp getter, Local_005da7e0_Mfp setter);
+
+struct Local_005da7e0_Base {
+    void init(void* cd, const char* name, const char* category,
+        Local_005da7e0_AutoPtr gs, int flags);
+};
+
+extern "C" void* __fastcall fn_005da7e0(
+    Local_005da7e0_Base* self, int unusedEdx,
+    const char* name, const char* category,
+    Local_005da7e0_Mfp getter, Local_005da7e0_Mfp setter,
+    int flags)
 {
-    // INFERRED: the SEH/unwind state machine (1 -> 0 -> -1) from the original
-    // is produced by the compiler from the nested destructor sequence; the
-    // /EHsc frame itself is not reproduced explicitly here.
-    char* p = static_cast<char*>(self);
-    fn_005405d0(p + 0xc, 0);
-    fn_0047d410(p + 0xc, 0);
-    fn_007accf0(self, 0);
+    self->init(fn_005c0860(), name, category, fn_005d8230(getter, setter), flags);
+    *(void**)self = g_0083d654;
+    return self;
 }
 
-// INFERRED: the disassembly pushes no stack arguments before the call, so the callee is declared
-// here with no stack args instead of the two the header hint lists. The return value is passed
-// through, since eax is untouched after the call.
-extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
+extern "C" char g_0080ad94[];   // INFERRED: unnamed global at 0x0080ad94 in the original
+extern "C" char g_0080f0d0[];   // INFERRED: unnamed global at 0x0080f0d0 in the original
+extern "C" char g_008135d0[];   // INFERRED: unnamed global at 0x008135d0 in the original
+extern "C" char g_0081cbd8[];   // INFERRED: unnamed global at 0x0081cbd8 in the original
+extern "C" char g_00844994[];   // INFERRED: unnamed global at 0x00844994 in the original
+extern "C" char g_00853cc0[];   // INFERRED: unnamed global at 0x00853cc0 in the original
+extern "C" char g_00853cc4[];   // INFERRED: unnamed global at 0x00853cc4 in the original
+extern "C" char g_00853cc8[];   // INFERRED: unnamed global at 0x00853cc8 in the original
+extern "C" char g_00853ccc[];   // INFERRED: unnamed global at 0x00853ccc in the original
+extern "C" char g_00853cd0[];   // INFERRED: unnamed global at 0x00853cd0 in the original
+extern "C" char g_00853cd4[];   // INFERRED: unnamed global at 0x00853cd4 in the original
+extern "C" char g_00853cd8[];   // INFERRED: unnamed global at 0x00853cd8 in the original
+extern "C" char g_00853cdc[];   // INFERRED: unnamed global at 0x00853cdc in the original
+extern "C" char g_00853ce0[];   // INFERRED: unnamed global at 0x00853ce0 in the original
+extern "C" char g_00853ce4[];   // INFERRED: unnamed global at 0x00853ce4 in the original
+extern "C" char g_00853ce8[];   // INFERRED: unnamed global at 0x00853ce8 in the original
+extern "C" char g_00853cec[];   // INFERRED: unnamed global at 0x00853cec in the original
+extern "C" char g_00853cf0[];   // INFERRED: unnamed global at 0x00853cf0 in the original
+extern "C" char g_00853cf4[];   // INFERRED: unnamed global at 0x00853cf4 in the original
+extern "C" char g_00853cf8[];   // INFERRED: unnamed global at 0x00853cf8 in the original
+extern "C" char g_00853cfc[];   // INFERRED: unnamed global at 0x00853cfc in the original
+extern "C" char g_00853d00[];   // INFERRED: unnamed global at 0x00853d00 in the original
+extern "C" char g_00853d04[];   // INFERRED: unnamed global at 0x00853d04 in the original
+extern "C" char g_00853d0c[];   // INFERRED: unnamed global at 0x00853d0c in the original
+extern "C" char g_00853d10[];   // INFERRED: unnamed global at 0x00853d10 in the original
+extern "C" char g_00853d14[];   // INFERRED: unnamed global at 0x00853d14 in the original
+extern "C" char g_00853d18[];   // INFERRED: unnamed global at 0x00853d18 in the original
+extern "C" char g_00853d1c[];   // INFERRED: unnamed global at 0x00853d1c in the original
+extern "C" char g_00853d20[];   // INFERRED: unnamed global at 0x00853d20 in the original
+extern "C" char g_00853d24[];   // INFERRED: unnamed global at 0x00853d24 in the original
+extern "C" char g_00853d28[];   // INFERRED: unnamed global at 0x00853d28 in the original
+extern "C" char g_00853d2c[];   // INFERRED: unnamed global at 0x00853d2c in the original
+extern "C" char g_00853d30[];   // INFERRED: unnamed global at 0x00853d30 in the original
+extern "C" char g_00853d34[];   // INFERRED: unnamed global at 0x00853d34 in the original
+extern "C" char g_00853d3c[];   // INFERRED: unnamed global at 0x00853d3c in the original
+extern "C" char g_00853d40[];   // INFERRED: unnamed global at 0x00853d40 in the original
+extern "C" char g_00853d44[];   // INFERRED: unnamed global at 0x00853d44 in the original
+extern "C" char g_00853d48[];   // INFERRED: unnamed global at 0x00853d48 in the original
+extern "C" char g_00853d50[];   // INFERRED: unnamed global at 0x00853d50 in the original
+extern "C" char g_00853d54[];   // INFERRED: unnamed global at 0x00853d54 in the original
 
-extern "C" int __fastcall fn_005404b0(void* self, int unusedEdx)
+extern "C" int fn_006cf860(int a1, int a2, int a3);
+
+// INFERRED: global flag at ((int)&g_0097e174) guards one-time initialization
+extern "C" int g_0097e174;
+
+extern "C" void fn_006d0740(void)
 {
-    return fn_00540780((char*)self + 0xc, 0);
+    if (*(int*)((int)&g_0097e174) != 0)
+        return;
+
+    fn_006cf860(((int)&g_00853d50), ((int)&g_00853d54), 0);
+    fn_006cf860(((int)&g_00853d44), ((int)&g_00853d48), 0);
+    fn_006cf860(((int)&g_00853d3c), ((int)&g_00853d40), 0);
+    fn_006cf860(((int)&g_00853d30), ((int)&g_00853d34), 0);
+    fn_006cf860(((int)&g_008135d0), ((int)&g_00853d2c), 0);
+    fn_006cf860(((int)&g_00853d24), ((int)&g_00853d28), 0);
+    fn_006cf860(((int)&g_00853d1c), ((int)&g_00853d20), 0);
+    fn_006cf860(((int)&g_00853d18), ((int)&g_0080ad94), 0);
+    fn_006cf860(((int)&g_00853d10), ((int)&g_00853d14), 0);
+    fn_006cf860(((int)&g_00853d0c), ((int)&g_0080f0d0), 0);
+    fn_006cf860(((int)&g_00853d00), ((int)&g_00853d04), 0);
+    fn_006cf860(((int)&g_00853cf8), ((int)&g_00853cfc), 1);
+    fn_006cf860(((int)&g_00853cf0), ((int)&g_00853cf4), 1);
+    fn_006cf860(((int)&g_00853ce8), ((int)&g_00853cec), 1);
+    fn_006cf860(((int)&g_00853ce0), ((int)&g_00853ce4), 1);
+    fn_006cf860(((int)&g_00853cd8), ((int)&g_00853cdc), 1);
+    fn_006cf860(((int)&g_00853cd4), ((int)&g_0081cbd8), 1);
+    fn_006cf860(((int)&g_00853ccc), ((int)&g_00853cd0), 1);
+    fn_006cf860(((int)&g_00853cc4), ((int)&g_00853cc8), 1);
+    fn_006cf860(((int)&g_00844994), ((int)&g_00853cc0), 1);
+}
+
+// INFERRED: 12-byte pointer-to-member representation (fn, this-adjust, vbtable index)
+// passed by value for the getter and the setter.
+struct MemFnRep {
+    void* fn;
+    int adj;
+    int vbIndex;
+};
+
+// INFERRED: accessor code addresses in the original exe (never called here, only referenced).
+extern "C" void fn_005d8b10(void);
+extern "C" void fn_005dc600(void);
+
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
+                                      MemFnRep getter, MemFnRep setter, int flag);
+
+namespace RBX {
+
+// INFERRED: property descriptor object constructed in place; layout unknown.
+struct PropTorsoDesc {
+    char storage[64];
+    __forceinline PropTorsoDesc() {
+        MemFnRep getter = { (void*)&fn_005d8b10, (int)0xfffffeb4, 0 };
+        MemFnRep setter = { (void*)&fn_005dc600, (int)0xfffffeb4, 0 };
+        fn_005da4e0(this, (int)0xfffffeb4, "Torso", "Data", getter, setter, 1);
+    }
+    ~PropTorsoDesc() {}
+};
+
+PropTorsoDesc propTorso;
+
+} // namespace RBX
+
+// 00793d50 ?getHumanoid@HumanoidState@HUMAN@RBX@@QBEPAVHumanoid@3@XZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
+#include "humanoid/HumanoidState.h"
+
+RBX::Humanoid * RBX::HUMAN::HumanoidState::getHumanoid() const
+{
+    return humanoid;
+}
+
+// INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
+// true when no slot is still connected. The iterator is a checked-iterator
+// wrapper (0x1c bytes), laid out from the disassembly.
+struct SlotConnection { char pad[8]; int connected; };
+struct SlotNode { char pad[0xc]; SlotConnection* con; };
+
+struct NamedSlotMapIterator {
+    void* container;   // +0x00
+    void* node;        // +0x04
+    void* pad[2];
+    void* slotsCont;   // +0x10
+    void* slotsNode;   // +0x14
+    void* pad2[2];
+};
+
+extern "C" NamedSlotMapIterator* __fastcall fn_00571380(void* map, int unusedEdx, NamedSlotMapIterator* out);
+extern "C" NamedSlotMapIterator* __fastcall fn_005713b0(void* map, int unusedEdx, NamedSlotMapIterator* out);
+extern "C" void __fastcall fn_0040aaa0(NamedSlotMapIterator* it, int unusedEdx);
+
+extern "C" bool __fastcall fn_0056ab90(char* self, int unusedEdx)
+{
+    void* map = self + 8;
+    NamedSlotMapIterator it;
+    NamedSlotMapIterator endIt;
+    fn_00571380(map, 0, &it);
+    for (;;) {
+        NamedSlotMapIterator* e = fn_005713b0(map, 0, &endIt);
+        if (it.node == e->node)
+            return true;
+        SlotNode* n = (SlotNode*)it.slotsNode;
+        if (n->con && n->con->connected != 0)
+            return false;
+        fn_0040aaa0(&it, 0);
+    }
+}
+
+#include <new>
+
+struct SlotList; // INFERRED: boost::signals connection_slot_pair std::list, sentinel head at +0, extra node pointer at +0x14
+
+extern "C" void __fastcall fn_0056a870(SlotList* self, int unusedEdx); // list::clear
+
+struct SlotList {
+    void* head;      // +0x00 sentinel node
+    int pad[4];
+    void* extra;     // +0x14
+    ~SlotList();
+};
+
+// INFERRED: std::list destructor; the SEH frame (state 0) in the original is not reproduced here
+SlotList::~SlotList()
+{
+    fn_0056a870(this, 0);
+    ::operator delete(extra);
+    extra = 0;
+    ::operator delete(head);
+}
+
+extern "C" void __fastcall fn_0056ac60(SlotList* self, int unusedEdx)
+{
+    self->~SlotList();
 }

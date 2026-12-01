@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e9210.cpp
+// CMemberTreeViewRecovery_004352a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9210.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CMemberTreeViewRecovery_004352a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,91 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stddef.h>
+#include "CMemberTreeView.h"
+#include "reflection/property.h"
+#include "reflection/function.h"
+#include "reflection/signal.h"
+#include "reflection/enumconverter.h"
+#include "reflection/Metadata.h"
+#include "AuthoringSettings.h"
+#include <boost/bind.hpp>
+#include <boost/ref.hpp>
+#include <algorithm>
 
-namespace G3D
+// INFERRED: inline bit test to match binary codegen.
+void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* descriptor)
 {
-class System {
-public:
-    static void* malloc(size_t n);
-};
-}
-
-// INFERRED: 16-byte value with a vptr, copy-constructed by fn_004e7880 and destroyed by fn_004d7e30.
-struct TblValue;
-extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-
-struct TblValue {
-    int d[3];
-    virtual void anchor() {}
-    TblValue(const TblValue& o) { fn_004e7880(this, 0, (int)&o); }
-};
-
-// INFERRED: hash node of G3D::Table: hash, key, value, next (0x1c bytes)
-struct TblNode {
-    unsigned hashCode;
-    unsigned key;
-    TblValue value;
-    TblNode* next;
-};
-
-// INFERRED: G3D::Table layout
-struct TblTable {
-    int pad0;
-    int _size;
-    TblNode** bucket;
-    unsigned numBuckets;
-};
-
-// node constructor: (key, value by value, hash, next)
-extern "C" int __fastcall fn_004e8880(void* self, int unusedEdx, unsigned key, TblValue value, unsigned hash, TblNode* next);
-extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int newSize);
-
-extern "C" void __fastcall fn_004e9210(TblTable* self, int unusedEdx, const unsigned* key, const TblValue* value)
-{
-    unsigned code = *key;
-    unsigned b = code % self->numBuckets;
-    TblNode* node = self->bucket[b];
-
-    if (node == 0) {
-        TblNode* n = (TblNode*)G3D::System::malloc(sizeof(TblNode));
-        if (n) {
-            fn_004e8880(n, 0, *key, *value, code, (TblNode*)0);
-            self->bucket[b] = n;
-        } else {
-            self->bucket[b] = 0;
-        }
-        ++self->_size;
+    if (!showInherited && &descriptor->owner != current)
         return;
-    }
-
-    int len = 1;
-    bool allSame = true;
-    do {
-        allSame = allSame && (code == node->hashCode);
-        if (code == node->hashCode && node->key == code) {
-            if (&node->value != value) {
-                fn_004d7e30(&node->value, 0);
-                fn_004e7880(&node->value, 0, (int)value);
-            }
+    RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
+    if (metadata) {
+        AuthoringSettings& settings = AuthoringSettings::singleton();
+        if (metadata->unknown_131 && !settings.showDepricatedObjects)
             return;
-        }
-        node = node->next;
-        ++len;
-    } while (node);
-
-    if (!allSame && len > 5 && (int)self->numBuckets < self->_size * 20) {
-        fn_004e5e10(self, 0, (int)(self->numBuckets * 2 + 1));
+        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+            return;
+        if (!metadata->unknown_130)
+            return;
     }
-
-    b = code % self->numBuckets;
-    TblNode* n = (TblNode*)G3D::System::malloc(sizeof(TblNode));
-    if (n) {
-        fn_004e8880(n, 0, *key, *value, code, self->bucket[b]);
-        self->bucket[b] = n;
-    } else {
-        self->bucket[b] = 0;
-    }
-    ++self->_size;
+    // INFERRED: original tests bIsPublic bit inline at descriptor+0x10 (bit 0)
+    // PropertyDescriptor layout: MemberDescriptor base + bitfields (bIsPublic at bit 0 of byte at offset 0x10)
+    const unsigned char* descriptorBytes = reinterpret_cast<const unsigned char*>(descriptor);
+    if (!(descriptorBytes[0x10] & 1))
+        return;
+    HTREEITEM item = GetTreeCtrl().InsertItem(
+        TVIF_TEXT | TVIF_IMAGE | TVIF_SELECTEDIMAGE,
+        descriptor->name.c_str(),
+        6,
+        6,
+        0,
+        0,
+        0,
+        TVI_ROOT,
+        TVI_LAST);
+    GetTreeCtrl().SetItem(item, TVIF_PARAM, NULL, 0, 0, 0, 0, (LPARAM)descriptor);
+    setItemStyle(item, metadata);
 }

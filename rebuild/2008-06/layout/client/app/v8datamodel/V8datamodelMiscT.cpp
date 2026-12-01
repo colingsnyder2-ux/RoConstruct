@@ -1,124 +1,108 @@
-// INFERRED: RBX::Stats::Item::sub_005ca3e0 (placeholder name for 005ca3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "Replicator.h"
-
-namespace RBX {
-
-float __fastcall sub_005ca3e0(const void* self)
-{
-    const unsigned char* p = (const unsigned char*)self;
-    if (p[2] != 0)
-        return 1.0f;
-    if (p[3] != 0)
-        return -1.0f;
-    return 0.0f;
-}
-
-}
-
-// INFERRED: RBX::Stats::Item::sub_005ca400 (placeholder name for 005ca400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-float __fastcall sub_005ca400(void* self)
-{
-    const unsigned char* p = (const unsigned char*)self;
-    if (p[4] != 0)
-        return 1.0f;
-    if (p[5] != 0)
-        return -1.0f;
-    return 0.0f;
-}
-
-// 2008-06 native Value::genericConvert<T> instances of the reflection unit in 00564000..00570000 (inactive).
-// Same body as the committed SoundValueGenericFloat.cpp (genericConvert<float> 0056d650, counted there): any_cast
-// to T, else a string parsed through StringConverter<T>, else runtime_error("Unable to cast %s to %s").
-#include "reflection/type.h"
-#include "util/Utilities.h"
-#include "util/ContentProvider.h"
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
-#include "G3D/CoordinateFrame.h"
-#include "G3D/Vector2int16.h"
-#include "v8datamodel/BrickColor.h"
-#include "v8tree/Instance.h"
-#include <stdexcept>
+// 005c3e20 ?create@Creator@?$FactoryProduct@VObjectValue@RBX@@VInstance@2@$1?sObjectValue@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "v8datamodel/Value.h"
+#include "util/Object.h"
 
 namespace RBX
 {
-	namespace Reflection
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
-		template<class T>
-		T& Value::genericConvert()
-		{
-			T* id = boost::any_cast<T>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				T v;
-				if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<T>();
-					return *boost::any_cast<T>(&value);
-				}
-			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
-		}
-
-		template int& Value::genericConvert<int>();
-		template bool& Value::genericConvert<bool>();
-		template double& Value::genericConvert<double>();
-		template G3D::Vector3& Value::genericConvert<G3D::Vector3>();
-		template G3D::Color3& Value::genericConvert<G3D::Color3>();
-		template BrickColor& Value::genericConvert<BrickColor>();
-		template ContentId& Value::genericConvert<ContentId>();
-		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
-		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
-
-		// 0056d090 (inline any_cast, so /Ob2; the /Ob1 build calls an out-of-line any_cast and is 103 B): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
-		template<>
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
-		{
-			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >* result =
-				boost::any_cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >(&value);
-			if (!result)
-			{
-				std::string message("Unable to cast value to Objects");
-				throw std::runtime_error(message);
-			}
-			return *result;
-		}
+		return Creatable<Instance>::create<Class>();
 	}
 }
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance, RBX::sObjectValue>::Creator::create() const;
 
 #include "v8datamodel/Sky.h"
 
-namespace RBX
+// INFERRED: This definition generates the dynamic atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+
+extern "C" char g_00846144[];   // INFERRED: unnamed global at 0x00846144 in the original
+extern "C" char g_00849d14[];   // INFERRED: unnamed global at 0x00849d14 in the original
+extern "C" char g_00849d30[];   // INFERRED: unnamed global at 0x00849d30 in the original
+extern "C" char g_00849d38[];   // INFERRED: unnamed global at 0x00849d38 in the original
+extern "C" char g_00849d44[];   // INFERRED: unnamed global at 0x00849d44 in the original
+extern "C" char g_00849d5c[];   // INFERRED: unnamed global at 0x00849d5c in the original
+extern "C" char g_00849d68[];   // INFERRED: unnamed global at 0x00849d68 in the original
+extern "C" char g_00849d78[];   // INFERRED: unnamed global at 0x00849d78 in the original
+extern "C" char g_00849d84[];   // INFERRED: unnamed global at 0x00849d84 in the original
+extern "C" char g_00849d94[];   // INFERRED: unnamed global at 0x00849d94 in the original
+extern "C" char g_00849da4[];   // INFERRED: unnamed global at 0x00849da4 in the original
+extern "C" char g_00849db4[];   // INFERRED: unnamed global at 0x00849db4 in the original
+extern "C" char g_00849dc4[];   // INFERRED: unnamed global at 0x00849dc4 in the original
+extern "C" char g_00849dd4[];   // INFERRED: unnamed global at 0x00849dd4 in the original
+extern "C" char g_00849de4[];   // INFERRED: unnamed global at 0x00849de4 in the original
+extern "C" char g_00849dec[];   // INFERRED: unnamed global at 0x00849dec in the original
+extern "C" char g_00849df4[];   // INFERRED: unnamed global at 0x00849df4 in the original
+extern "C" char g_00849e04[];   // INFERRED: unnamed global at 0x00849e04 in the original
+extern "C" char g_00849e6c[];   // INFERRED: unnamed global at 0x00849e6c in the original
+// INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
+extern "C" int __stdcall fn_0063c650(int a1);
+extern "C" unsigned int __cdecl fn_005c3a40();
+
+struct Local_0063d1b0
 {
-    // MSVC generates the __cdecl atexit destructor from this definition.
-    // INFERRED: Byte match at 0x00800b00 is unverified.
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt(
-        "SkyboxRt", "Appearance", &Sky::skyRt,
-        Reflection::PropertyDescriptor::STANDARD);
+    unsigned int data[257];
+    ~Local_0063d1b0();
+};
+
+struct Local_0063d1b0_Cleanup
+{
+    Local_0063d1b0* object;
+    Local_0063d1b0_Cleanup(Local_0063d1b0* p, int initialize);
+    ~Local_0063d1b0_Cleanup();
+};
+
+inline Local_0063d1b0_Cleanup::Local_0063d1b0_Cleanup(Local_0063d1b0* p, int initialize) : object(p)
+{
+    volatile int state = 0;
+    if (initialize)
+    {
+        p->data[0x134 / 4] = ((int)&g_00849e6c);
+        p->data[0x400 / 4] = ((int)&g_00846144);
+    }
+    fn_0063c650(0);
 }
 
+inline Local_0063d1b0_Cleanup::~Local_0063d1b0_Cleanup()
+{
+    if (object)
+        object->~Local_0063d1b0();
+}
 
-// 00635ad0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Feature.h"
-#include "util/Name.h"
+extern "C" Local_0063d1b0* __fastcall fn_0063d1b0(Local_0063d1b0* self, int unusedEdx, int initialize)
+{
+    Local_0063d1b0_Cleanup cleanup(self, initialize);
+    self->data[0x1c / 4] = fn_005c3a40();
+    self->data[0] = ((int)&g_00849e04);
+    self->data[0x10 / 4] = ((int)&g_00849df4);
+    self->data[0x14 / 4] = ((int)&g_00849dec);
+    self->data[0x20 / 4] = ((int)&g_00849de4);
+    self->data[0x24 / 4] = ((int)&g_00849dd4);
+    self->data[0x44 / 4] = ((int)&g_00849dc4);
+    self->data[0x64 / 4] = ((int)&g_00849db4);
+    self->data[0x84 / 4] = ((int)&g_00849da4);
+    self->data[0xa4 / 4] = ((int)&g_00849d94);
+    self->data[0xc4 / 4] = ((int)&g_00849d84);
+    self->data[0x130 / 4] = ((int)&g_00849d78);
+    self->data[0x1a0 / 4] = ((int)&g_00849d68);
+    self->data[0x1c0 / 4] = ((int)&g_00849d5c);
+    self->data[0x1cc / 4] = ((int)&g_00849d44);
 
-template void RBX::Name::callDoDeclare<RBX::sHole>();
+    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[1]) = ((int)&g_00849d38);
+    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[2]) = ((int)&g_00849d30);
+    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[3]) = ((int)&g_00849d14);
 
-// 00493620: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-// INFERRED: std::allocator<void> (signal path: caller 00493b40) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
+    int offset = ((int*)self->data[0x134 / 4])[1];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
+    offset = ((int*)self->data[0x134 / 4])[2];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
+    offset = ((int*)self->data[0x134 / 4])[3];
+    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
 
-typedef RBX::Reflection::SignalDescImpl<1,void (float)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void (float), std::allocator<void> > >::slot(const F&);      // emits the functionN constructor at 00493620 as its callee
+    cleanup.object = 0;
+    return self;
+}

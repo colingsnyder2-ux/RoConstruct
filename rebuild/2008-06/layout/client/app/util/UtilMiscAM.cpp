@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_0048d200.cpp
+// Inferred_004b32d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0048d200.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_004b32d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/RunStateOwner.h"
-#include "v8datamodel/DataModel.h"
+// INFERRED: sub_004b32d0 (placeholder name for 004b32d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/Object.h"
+#include "util/Object.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/JointInstance.h"
+#include "V8DataModel/JointInstance.h"
 
-typedef boost::shared_ptr<RBX::RunService> SA;
-typedef boost::shared_ptr<RBX::DataModel> SB;
-typedef void (*Fn)(SA, SB, int, int);
+namespace RBX
+{
 
-template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
-boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
+boost::shared_ptr<RBX::Object> __stdcall sub_004b32d0()
+{
+    return RBX::Creatable<RBX::Instance>::create<RBX::Motor>();
+}
+
+}

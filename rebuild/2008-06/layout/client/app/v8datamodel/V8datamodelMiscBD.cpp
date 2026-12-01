@@ -1,10 +1,10 @@
 // =============================================================================
-// datamodel__007f3530_httpgetinit.cpp
+// TwinInst_00565870.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__007f3530_httpgetinit.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_00565870.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,42 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#ifdef RBX_NATIVE_DATAMODEL_HTTPGET
+#include "reflection/Metadata.h"
 #include "reflection/reflection.h"
-#include "v8datamodel/DataModel.h"
-#include <string>
-
-namespace RBX
-{
-	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> httpGetFunction(
-		&DataModel::httpGet,
-		"HttpGet",
-		"url",
-		"synchronous",
-		false,
-		static_cast<Reflection::FunctionDescriptor::Security>(4));
-}
-#endif
-
-#ifdef RBX_NATIVE_DATAMODEL_DOHTTP
-#include "util/Http.h"
-#include "v8datamodel/DataModel.h"
-#include <sstream>
-
-namespace RBX
-{
-	std::string DataModel::doHttpGet(std::string url)
-	{
-		std::string result;
-		Http(url.c_str()).get(result);
-		return result;
-	}
-
-	std::string DataModel::doHttpPost(std::string url, std::string data)
-	{
-		std::string result;
-		Http(url).post(std::istringstream(data), true, result);
-		return result;
-	}
-}
-#endif
+#include "v8datamodel/DebugSettings.h"
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const,
+    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const,
+    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(),
+    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(),
+    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

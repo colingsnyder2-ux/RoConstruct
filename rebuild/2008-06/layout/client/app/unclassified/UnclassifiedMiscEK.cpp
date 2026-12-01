@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00546880.cpp
+// FunctorInst_0041ce20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00546880.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0041ce20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: callee is std::_Iterator_base_aux::_Same_container (thiscall, 1 stack arg, bool return);
-// declared with the fn_ convention. The element pointer is passed as "this" and the third
-// argument is passed as the single stack argument.
-extern "C" bool __fastcall fn_004d71d0(void* self, int unusedEdx, int arg);
-
-// INFERRED: a find-if style loop over 4-byte elements; returns the first element for which the
-// callee returns true, or `last`.
-extern "C" int* fn_00546880(int* first, int* last, int val)
-{
-    while (first != last)
-    {
-        if (fn_004d71d0(first, 0, val))
-            break;
-        ++first;
-    }
-    return first;
-}
+// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >)>::GenericSlotAdapter F;
+template boost::function1<void, std::basic_string<char,std::char_traits<char>,std::allocator<char> >, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

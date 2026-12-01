@@ -1,10 +1,10 @@
 // =============================================================================
-// ScriptContext__ScriptContext2008State.cpp
+// ScriptContext__AppUnit480_2008Player.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext__ScriptContext2008State.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext__AppUnit480_2008Player.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,325 +16,109 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "script/Script.h"
-#include "script/ScriptContext.h"
-#include "script/ThreadRef.h"
-#include "util/StandardOut.h"
-#include "v8datamodel/DebugSettings.h"
-#include "lobject.h"
-#include "LuaBridge2008/LuaArguments2008.h"
-#include "v8datamodel/Stats.h"
-#include "boost/bind.hpp"
-#include "script/LuaMemory.h"
-#include <algorithm>
-#include "AppUnit4BC_2008/AssociationTimeStamp.h"
-#include "lua/lua.hpp"
-#include "lauxlib.h"
-
-using namespace RBX;
+#include "Network/Player.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Clothing.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/TimerService.h"
+#include "reflection/reflection.h"
+#include <stdexcept>
 
 namespace RBX
 {
-	// INFERRED: the per-type item index of Association<Associated>. openrbx util/Association.h has a private member
-	template<typename Associated, typename U>
-	struct AssociationItemIndex
-	{
-		static const size_t& get(size_t& counter)
-		{
-			static const size_t index = counter++;
-			return index;
-		}
-	};
+	// Template members the shared headers only declare (the same definitions NetworkPlayer.cpp / Team.cpp use).
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
 
-	template<typename Associated>
-	template<typename U>
-	bool Association<Associated>::contains() const
-	{
-		return items.size() > AssociationItemIndex<Associated, U>::get(count()) && items[AssociationItemIndex<Associated, U>::get(count())] != NULL;
-	}
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	template<typename Associated>
-	template<typename U>
-	void Association<Associated>::remove()
+	const ServiceProvider* ServiceProvider::findServiceProvider(const Instance* context)
 	{
-		if (items.size() > AssociationItemIndex<Associated, U>::get(count()))
+		while (context)
 		{
-			delete items[AssociationItemIndex<Associated, U>::get(count())];
-			items[AssociationItemIndex<Associated, U>::get(count())] = NULL;
+			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
+				return provider;
+			context = context->getParent();
 		}
+		return NULL;
 	}
 }
 
-void ScriptContext::disassociateState(Script* script)
+void addChild(const boost::shared_ptr<RBX::ModelInstance>& parent, const boost::shared_ptr<RBX::Instance>& child)
 {
-	Association<Instance>& assoc = script->assoc;
-
-	if (assoc.contains<Lua::ThreadRef::NodePtr>())
-	{
-		assoc.get<Lua::ThreadRef::NodePtr>()->eraseAllRefs();
-		assoc.remove<Lua::ThreadRef::NodePtr>();
-	}
+	child->setParent(parent.get());
 }
 
-// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by
-static int contextCount = 0;
-
-void ScriptContext::closeState()
+void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance)
 {
-	if (globalState)
+	if (dynamic_cast<RBX::CharacterAppearance*>(instance.get()))
 	{
-		commandLineSandbox.reset();
-
-		try
-		{
-			Lua::ThreadRef::Node::get(globalState)->eraseAllRefs();
-
-			std::set<Script*> copy = scripts;
-			std::for_each(copy.begin(), copy.end(), boost::bind(&ScriptContext::disassociateState, this, _1));
-
-			yieldEvent.reset(NULL);
-		}
-		catch (std::exception& e)
-		{
-			StandardOut::singleton()->print(MESSAGE_ERROR, "Exception thrown while cleaning up Lua: %s", e.what());
-		}
-
-		lua_close(globalState);
-		contextCount--;
-
-		{
-			size_t heapSize, heapCount, maxHeapSize, maxHeapCount;
-			allocator->getHeapStats(heapSize, heapCount, maxHeapSize, maxHeapCount);
-			allocator->clearHeapMax();
-
-			if (contextCount == 0 && (heapSize > 0 || heapCount > 0))
-				StandardOut::singleton()->print(MESSAGE_ERROR, "Script memory leaks: %d bytes, %d blocks", heapSize, heapCount);
-		}
-
-		globalState = NULL;
+		instance->setParent(parent.get());
 	}
-}
-
-void ScriptContext::removeScript(Script* script)
-{
-	if (scripts.erase(script))
+	else if (dynamic_cast<RBX::Accoutrement*>(instance.get()))
 	{
-		disassociateState(script);
-
-		std::vector<boost::shared_ptr<Script> >::iterator it = std::find(pendingScripts.begin(), pendingScripts.end(), shared_from(script));
-		if (it != pendingScripts.end())
-			pendingScripts.erase(it);
-	}
-}
-
-void ScriptContext::reportError(lua_State* thread)
-{
-	lua_Debug ar;
-
-	StandardOut::singleton()->print(MESSAGE_ERROR, "%s", lua_tostring(thread, -1));
-
-	if (DebugSettings::singleton().stackTracingEnabled)
-	{
-		if (lua_getstack(thread, 0, &ar))
-		{
-			bool hasStack = false;
-			int level = 0;
-			do
-			{
-				if (!lua_getstack(thread, level++, &ar))
-					break;
-
-				if (lua_getinfo(thread, "nSlu", &ar) && ar.currentline >= 0)
-				{
-					hasStack = true;
-					char source[0x40];
-					luaO_chunkid(source, ar.source, 0x40);
-					if (ar.name)
-						StandardOut::singleton()->print(MESSAGE_INFO, "%s, line %d - %s %s", source, ar.currentline, ar.namewhat, ar.name);
-					else
-						StandardOut::singleton()->print(MESSAGE_INFO, "%s, line %d", source, ar.currentline);
-				}
-			} while (level < 12);
-
-			if (hasStack && level < 12)
-				StandardOut::singleton()->print(MESSAGE_INFO, "   stack end");
-		}
+		instance->setParent(parent.get());
 	}
 	else
 	{
-		StandardOut::singleton()->print(MESSAGE_ERROR, "%s", lua_tostring(thread, -1));
+		throw std::runtime_error("Attempt to add a non-CharacterAppearance/Accoutrement object to a character");
 	}
 }
 
-void ScriptContext::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+void setAppearanceParentNull(RBX::Instance* instance)
 {
-	Notifier<RunService, RunTransition>::disconnect(runService, this);
-	Notifier<RunService, Heartbeat>::disconnect(runService, this);
-
-	if (oldProvider && !newProvider)
-		closeState();
-
-	if (statsItem)
-	{
-		statsItem->setParent(NULL);
-		statsItem.reset();
-	}
-
-	RunService* newRunService;
-
-	if (newProvider)
-	{
-		Stats::StatsService* statsService = newProvider->create<Stats::StatsService>();
-		if (statsService)
-		{
-			statsItem = Creatable<Instance>::create<Stats::Item>("Lua");
-			statsItem->setParent(statsService);
-			statsItem->createBoundChildItem("disabled", scriptsDisabled);
-			statsItem->createChildItem<int>("threads", boost::bind(&ScriptContext::getThreadCount, this));
-		}
-
-		newRunService = newProvider->create<RunService>();
-	}
-	else
-	{
-		newRunService = NULL;
-	}
-
-	runService = shared_from(newRunService);
-	Notifier<RunService, RunTransition>::connect(runService, this);
-	Notifier<RunService, Heartbeat>::connect(runService, this);
+	if (dynamic_cast<RBX::CharacterAppearance*>(instance))
+		instance->setParent(NULL);
 }
 
-static size_t pushArguments(const Reflection::ValueCollection& arguments, lua_State* thread)
+// Out-of-line copies of the header inlines (address taken so this build emits the COMDAT bodies).
+size_t (RBX::Instance::*const numChildrenOutOfLine)() const = &RBX::Instance::numChildren;
+void (RBX::Network::Player::*const setUnder13OutOfLine)(bool) = &RBX::Network::Player::setUnder13;
+void (RBX::Network::Player::*const setSuperSafeChatOutOfLine)(bool) = &RBX::Network::Player::setSuperSafeChat;
+
+template<>
+inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValues(
+	const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
 {
-	size_t result = 0;
-	for (Reflection::ValueCollection::const_iterator it = arguments.begin(), end = arguments.end(); it != end; ++it)
-		result += Lua::LuaArguments2008::push(*it, thread);
-
-	return result;
+	return getValue(a) == getValue(b);
 }
 
-namespace RBX
-{
-	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
-}
+template class boost::any::holder<RBX::BrickColor>;
+template bool RBX::Reflection::Value::isType<RBX::BrickColor>() const;
+template RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::TypedPropertyDescriptor(
+	RBX::Reflection::ClassDescriptor&, const char*, const char*,
+	std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>,
+	RBX::Reflection::PropertyDescriptor::Functionality);
+template boost::shared_ptr<RBX::ModelInstance> boost::shared_dynamic_cast<RBX::ModelInstance, RBX::Instance>(
+	const boost::shared_ptr<RBX::Instance>&);
 
-std::auto_ptr<Reflection::ValueCollection> ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name, const Reflection::ValueCollection& arguments)
-{
-	std::auto_ptr<Reflection::ValueCollection> result;
-	executeInNewThread(
-		identity,
-		script,
-		name,
-		boost::bind(&pushArguments, boost::cref(arguments), _1),
-		boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2)
-	);
-	return result;
-}
+template boost::any& boost::any::operator=<RBX::BrickColor>(const RBX::BrickColor&);
+template const RBX::BrickColor& boost::any_cast<const RBX::BrickColor&>(const boost::any&);
+template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::BrickColor>(const RBX::BrickColor&);
 
-// INFERRED: 005b03b0 binds two trivial free functions, identical-code folded in the client: readResults 0047d410
-static size_t pushNoArguments(lua_State*)
-{
-	return 0;
-}
+template RBX::Backpack* RBX::Instance::findFirstChildOfType<RBX::Backpack>() const;
+template boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>();
+template boost::shared_ptr<RBX::TimerService> RBX::Creatable<RBX::Instance>::create<RBX::TimerService>();
 
-static void readNoResults(lua_State*, size_t)
-{
-}
+template class RBX::DescribedCreatable<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>;
 
-void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name)
-{
-	executeInNewThread(identity, script, name, boost::bind(&pushNoArguments, _1), boost::bind(&readNoResults, _1, _2));
-}
+template class RBX::Reflection::PropDescriptor<RBX::Network::Player, std::string>::GetSetImpl<
+	std::string (RBX::Network::Player::*)() const, void (RBX::Network::Player::*)(const std::string&)>;
 
-void ScriptContext::resume(lua_State* thread, PushArgumentsClosure pushArguments, ReadResultsClosure readResults)
-{
-	int top = lua_gettop(thread);
-
-	int narg = pushArguments(thread);
-
-	if (resume(thread, narg) != Error)
-	{
-		const int returnCount = lua_gettop(thread) - top + 1;
-
-		try
-		{
-			readResults(thread, returnCount);
-		}
-		catch (...)
-		{
-			lua_pop(thread, returnCount);
-			throw;
-		}
-
-		lua_pop(thread, returnCount);
-	}
-	else
-	{
-		std::string err = Lua::LuaArguments(thread, -1);
-		lua_settop(thread, 0);
-		throw std::runtime_error(err);
-	}
-}
-
-void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name, PushArgumentsClosure pushArguments, ReadResultsClosure readResults)
-{
-	openState();
-
-	lua_State* L;
-	lua_State* newThread;
-
-	if (identity == Security::CmdLine)
-	{
-		if (commandLineSandbox.empty())
-		{
-			{
-				Lua::ThreadRef threadRef(lua_newthread(globalState));
-				commandLineSandbox = threadRef;
-			}
-
-			if (commandLineSandbox.empty())
-				throw std::runtime_error("Unable to create trusted sandbox thread");
-
-			sandboxThread(commandLineSandbox.thread());
-			setThreadIdentity(commandLineSandbox.thread(), Security::CmdLine);
-			lua_pop(globalState, 1);
-		}
-
-		L = commandLineSandbox.thread();
-		newThread = lua_newthread(L);
-	}
-	else
-	{
-		L = globalState;
-		newThread = lua_newthread(L);
-		sandboxThread(newThread);
-		setThreadIdentity(newThread, identity);
-	}
-
-	if (!newThread)
-	{
-		StandardOut::singleton()->print(MESSAGE_ERROR, "ScriptContext::execute: Unable to create a new thread");
-		throw std::runtime_error("Unable to create a new thread");
-	}
-
-	Lua::ScopedPopper popper(L, 1);
-
-	std::string sName("=");
-
-	if (name)
-		sName += name;
-	else
-		sName += "Script";
-
-	if (luaL_loadbuffer(newThread, script, strlen(script), sName.c_str()))
-	{
-		std::string err = Lua::LuaArguments(newThread, -1);
-		lua_pop(newThread, 1);
-
-		StandardOut::singleton()->print(MESSAGE_ERROR, err.c_str());
-		throw std::runtime_error(err);
-	}
-
-	resume(newThread, pushArguments, readResults);
-}
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class RBX::Reflection::TypedPropertyDescriptor<bool>;
+template class RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
+template class boost::function0<void,std::allocator<boost::function_base> >;
+template class boost::function0<void,std::allocator<void> >;
+template class boost::shared_ptr<RBX::Backpack>;
+template class boost::shared_ptr<RBX::ModelInstance>;
+template class boost::shared_ptr<RBX::TimerService>;
+template class boost::weak_ptr<RBX::Instance>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<bool>::GetSet>;
+template class std::deque<boost::function<void __cdecl(void),std::allocator<void> >,std::allocator<boost::function<void __cdecl(void),std::allocator<void> > > >;

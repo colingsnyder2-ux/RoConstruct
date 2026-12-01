@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_00491da0.cpp
+// TmplInst_0056e080.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/FunctorInst_00491da0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/TmplInst_0056e080.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
-#include <string>
+#include <map>
+#include <set>
+#include <list>
 #include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
 #include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
+#include <boost/weak_ptr.hpp>
 #include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "reflection/Metadata.h"
 #include "v8tree/Instance.h"
-typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
-template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);
+#include "util/Object.h"
+
+template boost::shared_ptr<RBX::Reflection::DescribedBase> boost::static_pointer_cast<RBX::Reflection::DescribedBase,RBX::Instance>(boost::shared_ptr<RBX::Instance> const &);

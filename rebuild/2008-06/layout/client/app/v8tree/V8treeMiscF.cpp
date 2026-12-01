@@ -1,10 +1,10 @@
 // =============================================================================
-// Instance__ClientRecovery_004a0a70.cpp
+// enumproperty__AppUnit564_2008ValueConvert.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__ClientRecovery_004a0a70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/enumproperty__AppUnit564_2008ValueConvert.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,120 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Client2008.h"
-#include "Network/API.h"
-#include "security/SecurityContext.h"
-#include "util/standardout.h"
-#include <stdexcept>
+#include "reflection/type.h"
+#include "G3D/g3dmath.h"
+#include "G3D/Vector3.h"
+#include "G3D/Vector2int16.h"
+#include "G3D/Color3.h"
+#include "G3D/CoordinateFrame.h"
+#include "v8datamodel/BrickColor.h"
+#include "util/ContentProvider.h"
 
 namespace RBX
 {
-	namespace Network
+	namespace Reflection
 	{
-		void Client::connect(std::string server, int serverPort, int clientPort, int threadSleepTime)
+		template<>
+		int& Value::convert<int>()
 		{
-			if (server != "localhost" && server.find_first_of("192.168", 0, 7) != 0)
+			if (isType<float>())
 			{
-				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of
-				Security::Context::current().requirePermission((Security::Permissions)4, " connect to an extranet game");
+				value = G3D::iRound(boost::any_cast<float>(value));
+				_type = &Type::singleton<int>();
 			}
+			if (isType<double>())
+			{
+				value = G3D::iRound(boost::any_cast<double>(value));
+				_type = &Type::singleton<int>();
+			}
+			if (isType<bool>())
+			{
+				value = (int)(boost::any_cast<bool>(value) != 0);
+				_type = &Type::singleton<int>();
+			}
+			return genericConvert<int>();
+		}
 
-			SocketDescriptor socketDescriptor(clientPort, "");
-			if (!rakPeer->Startup(1, threadSleepTime, &socketDescriptor, 1))
-				throw std::runtime_error("Failed to start network client");
+		template<>
+		bool& Value::convert<bool>()
+		{
+			if (isType<int>())
+			{
+				value = boost::any_cast<int>(value) != 0;
+				_type = &Type::singleton<bool>();
+			}
+			if (isType<float>())
+			{
+				value = boost::any_cast<float>(value) != 0.0f;
+				_type = &Type::singleton<bool>();
+			}
+			if (isType<double>())
+			{
+				value = boost::any_cast<double>(value) != 0.0;
+				_type = &Type::singleton<bool>();
+			}
+			return genericConvert<bool>();
+		}
 
-			if (!rakPeer->Connect(server.c_str(), serverPort, API::version.c_str(), (int)API::version.size(), 0))
-				throw std::runtime_error("Failed to connect to server");
+		template<>
+		double& Value::convert<double>()
+		{
+			if (isType<int>())
+			{
+				value = (double)boost::any_cast<int>(value);
+				_type = &Type::singleton<double>();
+			}
+			if (isType<bool>())
+			{
+				value = (double)(int)(boost::any_cast<bool>(value) != 0);
+				_type = &Type::singleton<double>();
+			}
+			if (isType<float>())
+			{
+				value = (double)boost::any_cast<float>(value);
+				_type = &Type::singleton<double>();
+			}
+			return genericConvert<double>();
+		}
+		template<>
+		G3D::Vector3& Value::convert<G3D::Vector3>()
+		{
+			return genericConvert<G3D::Vector3>();
+		}
 
-			StandardOut::singleton()->print(MESSAGE_INFO, "Connecting to %s:%d", server.c_str(), serverPort);
+		template<>
+		G3D::CoordinateFrame& Value::convert<G3D::CoordinateFrame>()
+		{
+			return genericConvert<G3D::CoordinateFrame>();
+		}
 
-			updateNetworkSimulator();
+		template<>
+		G3D::Vector2int16& Value::convert<G3D::Vector2int16>()
+		{
+			return genericConvert<G3D::Vector2int16>();
+		}
+
+		template<>
+		G3D::Color3& Value::convert<G3D::Color3>()
+		{
+			return genericConvert<G3D::Color3>();
+		}
+
+		template<>
+		BrickColor& Value::convert<BrickColor>()
+		{
+			return genericConvert<BrickColor>();
+		}
+
+		template<>
+		ContentId& Value::convert<ContentId>()
+		{
+			if (isType<std::string>())
+			{
+				value = ContentId(boost::any_cast<std::string>(value));
+				_type = &Type::singleton<ContentId>();
+			}
+			return genericConvert<ContentId>();
 		}
 	}
 }

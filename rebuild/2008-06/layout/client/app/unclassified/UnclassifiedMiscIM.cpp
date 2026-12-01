@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e85f0.cpp
+// AutoRecover_004aa2c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e85f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004aa2c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,42 +16,55 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
+// INFERRED: no class header was provided, so this is a self-contained layout
+// built from the offsets used in the disassembly.
+struct PhysicsReceiveMethodEnumDesc;
 
-// INFERRED: layout from the disassembly. Only the touched offsets are modeled.
-struct SpCountedBase {
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
-    long useCount;
-    long weakCount;
-};
+extern "C" int fn_006a0920(int a1);
+extern "C" void* g_008240c4[];  // vtable
+extern "C" char g_0093a918;     // type_info for the enum type
 
-struct ViewNewDerived {
-    void* vtbl;
-    char pad0[0xdc - 4];
-    SpCountedBase* pn;
-    char connB[0x14];
-    char connA[0x14];
-};
+// EnumDescriptor::EnumDescriptor(const char*, const type_info&)
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+// std::map tree constructors
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+// EnumDesc::addPair(value, name)
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
 
-extern "C" void __fastcall fn_005954b0(void* self, int unusedEdx); // boost::signals::scoped_connection::~scoped_connection
-extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // RBX::ViewNew::PartChunk::~PartChunk
-extern "C" char g_00826f2c[]; // INFERRED: derived-class vtable
-
-extern "C" void __fastcall fn_004e85f0(ViewNewDerived* self, int unusedEdx)
+// INFERRED: each of the five containers at 0x70..0xd0 is a 0x18-byte list/map
+// whose sentinel node is allocated with a 4-byte operator new.
+static inline void initContainer(int* c)
 {
-    // INFERRED: SEH unwind (states 2..0) comes from member dtors in the original; modeled as plain calls.
-    self->vtbl = g_00826f2c;
-    fn_005954b0(self->connA, 0);
-    fn_005954b0(self->connB, 0);
+    int* node = (int*)fn_006a0920(4);
+    if (node)
+        *node = (int)c;
+    else
+        node = 0;
+    c[0] = (int)node;
+    c[3] = 0;
+    c[4] = 0;
+    c[5] = 0;
+}
 
-    SpCountedBase* p = self->pn;
-    if (p) {
-        if (_InterlockedDecrement(&p->useCount) == 0) {
-            p->dispose();
-            if (_InterlockedDecrement(&p->weakCount) == 0)
-                p->destroy();
-        }
-    }
-    fn_004e8250(self, 0);
+extern "C" PhysicsReceiveMethodEnumDesc* __fastcall fn_004aa2c0(PhysicsReceiveMethodEnumDesc* self, int unusedEdx)
+{
+    char* base = (char*)self;
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, "PhysicsReceiveMethod", &g_0093a918);
+    *(void***)base = g_008240c4;
+
+    fn_00446110(base + 0x30, 0, &tmpA, &tmpB);
+    fn_00446110(base + 0x50, 0, &tmpA, &tmpB);
+
+    initContainer((int*)(base + 0x70));
+    initContainer((int*)(base + 0x88));
+    initContainer((int*)(base + 0xa0));
+    initContainer((int*)(base + 0xb8));
+    initContainer((int*)(base + 0xd0));
+
+    fn_0064d530(self, 0, 0, "Direct");
+    fn_0064d530(self, 0, 1, "Interpolation");
+    return self;
 }

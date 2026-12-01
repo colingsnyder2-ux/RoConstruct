@@ -1,73 +1,236 @@
-// 2008-06 native Codejock PX_Enum<TEnum> instances (inactive): vendor Common/XTPPropExchange.h template (read-only,
-// xtp-11.2.2), a tail call into PX_Int(pPX, name, (int&)value, (int)default); the exe keeps one 5-byte jmp thunk each.
-//   XTPCalendarPatternEnd 00417b30, XTPTaskPanelItemLayout 00445b50, XTPTaskPanelItemType 00447e00
-// Batch 51 (evidence against the two later addresses): 00447e00 jumps to 00447da0, the function-local-static singleton
-// whose constructor is 00447060 ("AASamples", vftable 00815ec8), i.e. EnumDesc<CRenderSettings::AASamples>::
-// callDoSingleton (Thunk_00447e70.cpp); 00445b50 jumps to ~FactoryProduct<CRenderSettings, GlobalSettings::Item,
-// sRenderSettings> 00445410 and is called only by the unwind funclet 007c0f60 of GlobalSettingsItem<CRenderSettings>()
-// 00448120 (state 0, the base at ebp-0x54), i.e. a CRenderSettings Described/DescribedCreatable base destructor. The
-// XTPTaskPanelItemLayout / XTPTaskPanelItemType instances below therefore have no confirmed address.
-#include "Common/XTPPropExchange.h"
-#include "Calendar/XTPCalendarDefines.h"
-#include "TaskPanel/XTPTaskPanelDefines.h"
+// 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/Name.h"
 
-template BOOL AFX_CDECL PX_Enum<XTPCalendarPatternEnd>(CXTPPropExchange*, LPCTSTR, XTPCalendarPatternEnd&, XTPCalendarPatternEnd);
-template BOOL AFX_CDECL PX_Enum<XTPTaskPanelItemLayout>(CXTPPropExchange*, LPCTSTR, XTPTaskPanelItemLayout&, XTPTaskPanelItemLayout);
-template BOOL AFX_CDECL PX_Enum<XTPTaskPanelItemType>(CXTPPropExchange*, LPCTSTR, XTPTaskPanelItemType&, XTPTaskPanelItemType);
-
-// 2008-06 native rows of the reflection-metadata unit inside the application range 00440000..00444000 (inactive).
-// Verified by tests/record_native_app_unit440.py. Every header is read-only here: reflection/Metadata.h (Reflection
-// 0x134 with the Classes child at +0x130), v8tree/Instance.h (findFirstChildOfType, findFirstChildByName 00557950)
-// and reflection/reflection.h (MemberDescriptor: name +4, owner +0xc).
-//
-// The original unit runs 00442f90..0044521f: askAddChild bodies, the FactoryProduct<Reflection> constructor and
-// destructor, Classes::lookup 00443140, Reflection::lookup 00443210, the reflection descriptor instances of the
-// metadata properties, findFirstChildOfType<C> 004436e0 / 00443780 / 00443820 / 004438c0 and the member lookups
-// 00443ab0 / 00443b00 / 00443b50, then the MergeBinder rows and Reflection::load / singleton.
-//
-// This file adds what the committed Metadata*.cpp sources do not define:
-//   * the member lookups Reflection::lookup(const PropertyDescriptor& / FunctionDescriptor& / SignalDescriptor&),
-//     which reflection/Metadata.h declares: the owner class (descriptor.owner.name, +0xc then +4) is looked up in the
-//     Classes child (+0x130), then its Properties / Functions / Events child (findFirstChildOfType), then the member
-//     by its own name (+4). Each body is 73 bytes and ends in a tail call;
-//   * the explicit instantiations of Instance::findFirstChildOfType<Classes / Properties / Functions / Events>, which
-//     the original emits in this unit (the RTTI each one dynamic_casts to names the class).
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-
-namespace RBX { namespace Metadata {
-
-// The class lookup is Reflection::lookup(owner, false) 00443210 with Classes::lookup 00443140 inlined (the recorder
-// compiles this file after the committed MetadataClassesLookup.cpp / MetadataReflectionLookup.cpp in one generated
-// unit, as in the original): the classes == NULL branch materializes NULL before the shared test (xor eax, eax;
-// test eax, eax), which a direct `classes ? classes->findFirstChildByName(...) : NULL` does not reproduce.
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::PropertyDescriptor& descriptor) const
+void __cdecl f(void *a, void *b)
 {
-    if (RBX::Reflection::Metadata::Class* item = lookup(descriptor.owner, false))
-        if (RBX::Reflection::Metadata::Properties* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Properties>())
-            return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.toString()));
-    return NULL;
+	typedef void (__cdecl *Fn)(void *, void *, void *);
+	void **p = (void **)a;
+	Fn fn = (Fn)p[0];
+	fn(b, p[1], p[2]);
 }
 
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::FunctionDescriptor& descriptor) const
+// INFERRED: sub_00449d20 (placeholder name for 00449d20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "CAboutRobloxDialog.h"
+
+void sub_00449d20()
 {
-    if (RBX::Reflection::Metadata::Class* item = lookup(descriptor.owner, false))
-        if (RBX::Reflection::Metadata::Functions* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Functions>())
-            return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.toString()));
-    return NULL;
+    CAboutRobloxDialog dlg(NULL);
+    dlg.DoModal();
 }
 
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::SignalDescriptor& descriptor) const
+// Inactive native 2008-06 CLuaHtmlView::Binder / PropBinding (native-headers/LuaHtmlBinder2008/LuaHtmlBinder2008.h).
+// Profile (tests/record_native_luahtml_binder2008.py): document-swap flags with native-headers/mfc-noinline-pcxstr,
+// std-noinline-string and boost-function-pod-vtable put first. The NATIVE_LUAHTMLBINDER2008_PENDING connect in the
+// PropBinding constructor needs Instance::event_propertyChanged (00973f48), which the core v8tree/Instance.h does not
+// declare (proposal: 'static Reflection::SignalDesc<Instance, void(const Reflection::PropertyDescriptor*)>
+// event_propertyChanged;' after event_childRemoved). Batch 44: measured against a scratch Instance.h with only that
+// line, PropBinding::PropBinding 0042c630 is exact and the unit goes 162 -> 209 exact, no loss.
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "security/SecurityContext.h"
+#include <algorithm>
+#include <stdexcept>
+#include <boost/bind.hpp>
+#include <G3D/format.h>
+#include "v8datamodel/DataModel.h"
+
+namespace {
+// 00565950 (ICF-shared): what the event handler calls once the binder is gone.
+bool ignoreChange()
 {
-    if (RBX::Reflection::Metadata::Class* item = lookup(descriptor.owner, false))
-        if (RBX::Reflection::Metadata::Events* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Events>())
-            return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.toString()));
-    return NULL;
+    return true;
+}
 }
 
-}} // namespace RBX::Metadata
+CLuaHtmlView::Binder::PropBinding::PropBinding(boost::shared_ptr<RBX::Instance> instance,
+                                               const RBX::Reflection::PropertyDescriptor& descriptor, Binder* binder)
+    : instance(instance), descriptor(&descriptor)
+{
+    // 0042c630 (registry placeholder func_0042c630): slot 0042b9a0, SignalDesc connect 0042b680 with group 10,
+    // scoped_connection assignment 00595540.
+#ifdef NATIVE_LUAHTMLBINDER2008_PENDING
+    connection = RBX::Instance::event_propertyChanged.connect(
+        instance.get(), boost::bind(&Binder::onPropertyChanged, _1, boost::cref(descriptor), binder), 10);
+#endif
+}
 
-template RBX::Reflection::Metadata::Classes* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Classes>() const;
-template RBX::Reflection::Metadata::Properties* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Properties>() const;
-template RBX::Reflection::Metadata::Functions* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Functions>() const;
-template RBX::Reflection::Metadata::Events* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Events>() const;
+std::string CLuaHtmlView::Binder::PropBinding::getValue() const
+{
+    RBX::Security::Impersonator impersonate(RBX::Security::GameScript);
+    return descriptor->getStringValue(instance.get());
+}
+
+void CLuaHtmlView::Binder::PropBinding::setValue(const std::string* value)
+{
+    RBX::Security::Impersonator impersonate(RBX::Security::GameScript);
+    descriptor->setStringValue(instance.get(), *value);
+}
+
+CLuaHtmlView::Binder::Binder(IHTMLInputElement* element) : updatePending(false), element(element)
+{
+    handler = new EventHandler(boost::bind(&Binder::onChange, this));
+    CComQIPtr<IHTMLElement2> element2(element);
+    VARIANT_BOOL result;
+    HRESULT hr = element2->attachEvent(CComBSTR("onchange"), handler, &result);
+    if (hr != S_OK)
+        throw std::runtime_error("attachEvent failed");
+    if (!result)
+        throw std::runtime_error("attachEvent failed");
+}
+
+CLuaHtmlView::Binder::~Binder()
+{
+    handler->handler = &ignoreChange;
+    CComQIPtr<IHTMLElement2> element2(element);
+    element2->detachEvent(CComBSTR("onchange"), handler);
+}
+
+void CLuaHtmlView::Binder::bind(boost::shared_ptr<RBX::Instance> instance,
+                                const RBX::Reflection::PropertyDescriptor& descriptor)
+{
+    bindings.push_back(boost::shared_ptr<PropBinding>(new PropBinding(instance, descriptor, this)));
+    updateElement();
+}
+
+bool CLuaHtmlView::Binder::onChange()
+{
+    CComBSTR value;
+    element->get_value(&value);
+    std::string text((LPCSTR)CStringA(value));
+    std::for_each(bindings.begin(), bindings.end(), boost::bind(&PropBinding::setValue, _1, &text));
+    return true;
+}
+
+void CLuaHtmlView::Binder::requestUpdate()
+{
+    if (!updatePending)
+    {
+        htmlMarshaller->post(boost::bind(&Binder::updateElement, shared_from_this()));
+        updatePending = true;
+    }
+}
+
+void CLuaHtmlView::Binder::updateElement()
+{
+    updatePending = false;
+    std::string text;
+    std::list<boost::shared_ptr<PropBinding> >::const_iterator it = bindings.begin(), end = bindings.end();
+    if (it != end)
+    {
+        text = (*it)->getValue();
+        ++it;
+    }
+    for (; it != end; ++it)
+    {
+        if (text != (*it)->getValue())
+        {
+            text.clear();
+            break;
+        }
+    }
+    element->put_value(CComBSTR(text.c_str()));
+}
+
+void CLuaHtmlView::Binder::onPropertyChanged(const RBX::Reflection::PropertyDescriptor* changed,
+                                             const RBX::Reflection::PropertyDescriptor& descriptor, Binder* binder)
+{
+    if (changed == &descriptor)
+        binder->requestUpdate();
+}
+
+// 0042ae50
+void CLuaHtmlView::setBody(const char* html)
+{
+    CComQIPtr<IHTMLDocument2> document(GetHtmlDocument());
+    if (!document)
+        throw std::runtime_error("The HtmlDocument is not loaded");
+    CComPtr<IHTMLElement> body;
+    document->get_body(&body);
+    if (!body)
+        throw std::runtime_error("The HtmlDocument does not contain a body");
+    body->put_innerHTML(CComBSTR(html));
+}
+
+// 0042b5f0
+void CLuaHtmlView::unbindAll()
+{
+    RBX::DataModel::Lock lock(dataModel);
+    binders.clear();
+}
+
+// 0042a930. Batch 36: exact with the nested form of the openrbx Client/win/LuaHtmlView.cpp FUN_0042dd20 body (one
+// shared `return false` tail, HRESULT hr locals). Rejected earlier (batch 26): early-return chain (540 B), `!= S_OK`
+// return false / return true (547 B), one combined && condition (467 B).
+bool CLuaHtmlView::isSameObject(IUnknown* first, IUnknown* second)
+{
+    CComPtr<IUnknown> firstUnknown;
+    CComPtr<IUnknown> secondUnknown;
+    CComPtr<IObjectIdentity> identity;
+    if (first == second)
+        return true;
+    if (first != NULL && second != NULL)
+    {
+        first->QueryInterface(IID_IUnknown, (void**)&firstUnknown);
+        second->QueryInterface(IID_IUnknown, (void**)&secondUnknown);
+        if (firstUnknown == secondUnknown)
+            return true;
+        if (firstUnknown != NULL && secondUnknown != NULL)
+        {
+            HRESULT hr = firstUnknown->QueryInterface(IID_IObjectIdentity, (void**)&identity);
+            if (SUCCEEDED(hr) && identity != NULL)
+            {
+                hr = identity->IsEqualObject(secondUnknown);
+                if (hr == S_OK)
+                    return true;
+            }
+        }
+    }
+    return false;
+}
+
+// 0042c8c0. Batch 36: exact (1026 B) with the statement form of the openrbx Client/win/LuaHtmlView.cpp
+// FUN_00430c90 body: copy-initialized document, separate iter/end locals and a while loop, raw `.p` interface
+// pointers passed to isSameObject 0042a930 and `(*iter).get()`; the list iterator's operator* 0042a8f0 and the
+// shared_ptr copy for DataModel::Lock 004116f0 are then called out of line as in the target. Rejected earlier:
+// for loop with it->get() (1180 B), (*it).get() (same), break + ternary after the loop (1202 B).
+void CLuaHtmlView::bindElement(boost::shared_ptr<RBX::Instance> object,
+                               const RBX::Reflection::PropertyDescriptor& property, const char* htmlElementId)
+{
+    CComQIPtr<IHTMLDocument2> document = GetHtmlDocument();
+    if (!document)
+        throw std::runtime_error("The HtmlDocument is not loaded");
+
+    CComPtr<IHTMLElementCollection> all;
+    document->get_all(&all);
+
+    CComPtr<IDispatch> dispatch;
+    all->item(CComVariant(htmlElementId), CComVariant(), &dispatch);
+    if (!dispatch)
+        throw std::runtime_error(G3D::format("%s not found", htmlElementId));
+
+    CComQIPtr<IHTMLInputElement> input(dispatch);
+    if (!input)
+        throw std::runtime_error(G3D::format("%s is not an input element", htmlElementId));
+
+    Binder* binder = NULL;
+    std::list<boost::shared_ptr<Binder> >::iterator iter = binders.begin();
+    std::list<boost::shared_ptr<Binder> >::iterator end = binders.end();
+    while (iter != end)
+    {
+        if (isSameObject((*iter)->element.p, input.p))
+        {
+            binder = (*iter).get();
+            break;
+        }
+        ++iter;
+    }
+
+    if (binder == NULL)
+    {
+        RBX::DataModel::Lock lock(dataModel);
+        binder = new Binder(input);
+        binders.push_back(boost::shared_ptr<Binder>(binder));
+    }
+
+    binder->bind(object, property);
+}

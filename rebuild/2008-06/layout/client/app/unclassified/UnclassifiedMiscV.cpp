@@ -1,125 +1,34 @@
-#include <typeinfo>
-
-// INFERRED: 8-byte functor payload; the binary copies two dwords. The real type_info lives at 0x941b50.
-struct Functor8 {
-    int a;
-    int b;
+// INFERRED: the object layout is minimal. It has a vptr at +0 and an owned pointer at +0x1c (0x97d7a0 - 0x97d784).
+// INFERRED: 0x80b730 is the base-class vtable that the inlined ~BoundProp/~PropDescriptor chain stores.
+// INFERRED: a dynamic atexit destructor can't be written under its mangled name here, so it uses the fn_ convention.
+struct PropObj {
+    void** vtbl;
+    char pad[0x18];
+    void* owned;
 };
 
-// INFERRED: boost::function-style manager. op 0 = clone, 1 = destroy, 2 = check type, 3 = get type.
-extern "C" void fn_004e7340(Functor8* in, void* out, int op)
+extern PropObj g_prop_SkyRt;        // 0x97d784 (Sky::prop_SkyRt)
+extern void* g_vtbl_0080b730[];
+
+extern "C" void fn_008010c0()
 {
-    if (op == 3) {
-        *(const std::type_info**)out = &typeid(Functor8);
-        return;
-    }
-    if (op == 0) {
-        Functor8* dst = (Functor8*)out;
-        if (dst) {
-            dst->a = in->a;
-            dst->b = in->b;
-        }
-        return;
-    }
-    if (op == 1)
-        return;
-    const std::type_info** slot = (const std::type_info**)out;
-    *slot = (**slot == typeid(Functor8)) ? (const std::type_info*)in : 0;
+    if (g_prop_SkyRt.owned)
+        operator delete(g_prop_SkyRt.owned);
+    g_prop_SkyRt.vtbl = g_vtbl_0080b730;
 }
 
+// 00596bd0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 #include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
 
-// INFERRED: minimal local layouts; no class header was available for this unit.
-struct TexRef { void* p; };
+typedef boost::detail::tss_adapter<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > F;
+template boost::thread_specific_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >::thread_specific_ptr();
 
-struct TexObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(...);
-};
-
-struct Part;
-struct Decal;
-
-struct DecalView {
-    char pad[0xbc];
-    Part* part;
-    TexRef tex;
-    bool pending;
-    char pad2[3];
-    char* obj;
-    char pad3[4];
-    Decal* decal;
-};
-
-extern "C" {
-    extern const float g_00942904, g_00942908, g_0094290c, g_009326f8;
-    void* __fastcall fn_004e5bb0(Decal* self, int unusedEdx, std::string* out);
-    void* fn_00465210(Part* p);
-    void __fastcall fn_00598fa0(TexRef* self, int unusedEdx, void* p);
-    void* fn_00551730();
-    int __fastcall fn_00562670(void* self, int unusedEdx, int a1, int a2, int a3);
-    int __fastcall fn_00551920(void* self, int unusedEdx, int a1, int a2, int a3);
-
-    TexRef* __fastcall fn_004ec070(DecalView* self, int unusedEdx, TexRef* out)
-    {
-        if (self->pending) {
-            std::string s;
-            int status = 0;
-            bool ok;
-            {
-                std::string tid;
-                void* t = fn_004e5bb0(self->decal, 0, &tid);
-                void* cp = fn_00465210(self->part);
-                fn_00562670(cp, 0, (int)t, (int)&status, (int)&s);
-                ok = (status == 1);
-            }
-            if (ok) {
-                fn_00598fa0(&self->tex, 0, fn_00551730());
-                int a = *(int*)(*(char**)&self->obj + 0xc);
-                TexObj* newTex = (TexObj*)(void*)fn_00551920(&s, 0, a, (int)&s, 1);
-                TexObj* cur = (TexObj*)self->tex.p;
-                float back = 1.0f - *(float*)((char*)self->part + 0x328);
-                TexRef r;
-                r.p = 0;
-                fn_00598fa0(&r, 0, newTex);
-                char* d = (char*)self->decal;
-                cur->v3(r, g_00942904, g_00942908, g_0094290c,
-                        *(float*)(d + 0x164), *(float*)(d + 0x168), 0.0f, back);
-                newTex->v3(g_009326f8);
-                self->pending = false;
-            }
-        }
-        out->p = 0;
-        fn_00598fa0(out, 0, self->tex.p);
-        return out;
-    }
-}
-
-// INFERRED: no header was available, so RBX::Name is declared minimally here.
-// Only the static declare(const char*, int) member is needed for this initializer.
-namespace RBX {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
-}
-
-// INFERRED: the global is a const reference to a Name, which gives the dynamic initializer
-// ??__Etag_schema_version@@YAXXZ. It stores the pointer returned by declare into 0x96ee1c.
-const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);
-
-
-// INFERRED: the global is a reference, so the initializer stores the returned pointer.
-static const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
-
-
-// INFERRED: the global is a reference to a Name; the initializer stores the address returned by declare("color", -1).
-const RBX::Name& tag_color = RBX::Name::declare("color", -1);
-
-
-// INFERRED: tag_ldraw_code is a global const RBX::Name& (the mangled name has no namespace).
-// The compiler generates its dynamic initializer, which calls declare("ldraw_code", -1)
-// and stores the returned reference.
-const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);
+// 00596b30: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+typedef boost::detail::tss_adapter<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > F;
+template boost::function1<void, void *, std::allocator<boost::function_base> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

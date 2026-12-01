@@ -38,6 +38,29 @@ void __cdecl sub_005e6e90(PosedModel2DRef_t* _First, PosedModel2DRef_t* _Last, i
 	}
 }
 
+#include "util/Object.h"
+#include "v8tree/Instance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FactoryProduct<ControllerService,Instance,&sControllerService>::
+// `vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the primary vector deleting destructor.
+// INFERRED: the include paths and the forward declaration below are guesses,
+// because the real ControllerService header was not shown.
+// INFERRED: the compiler reported that the template's name parameter is a
+// plain `const char*`, so the argument is passed as a char array that decays
+// to a pointer, not as the address of a char* variable.
+
+class ControllerService;
+extern char sControllerService[];
+
+// Explicit instantiation emits the vftable and the adjustor{20} thunk.
+template class FactoryProduct<ControllerService, Instance, sControllerService>;
+
+}
+
 // 00793b20: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "reflection/Metadata.h"
 
@@ -47,71 +70,24 @@ template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
 
-// INFERRED: RBX::ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)
-#include "util/NativeContentProvider.h"
-#include <fstream>
-#include <sstream>
-
-namespace RBX {
-void ContentProvider::sub_00562670(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
-{
-    CachedContent* content = loadContent(id, 1, NULL);
-    if (!content) {
-        if (id.isHttp() && !isUrlBad(id.c_str())) {
-            result = (::RBX::RequestResult)0;
-            return;
-        }
-        result = (::RBX::RequestResult)2;
-        return;
-    }
-    if (!registerFile(content)) {
-        result = (::RBX::RequestResult)2;
-        return;
-    }
-    filename = *content->filename;
-    result = (::RBX::RequestResult)1;
-}
-}
-
-#include "util/ContentProvider.h"
-
-bool RBX::ContentProvider::isUrl(const std::string& value)
-{
-    if (value.find("http://") == 0) return true;
-    if (value.find("https://") == 0) return true;
-    return false;
-}
-
-// 005624b0: real name from the identity registry; body byte-proved against the native headers (named lane)
-
-namespace RBX {
-
-bool ContentProvider::hasContent(ContentId id)
-{
-	return loadContent(id, 0, 0) != 0;
-}
-
-}
-
 #include "util/LDrawEntities.h"
+#include <cstdlib>
 
 namespace RBX { namespace LDraw2Lua {
-bool LDrawPart::writeLua(std::ostream& out, std::string parent) const
+bool LDrawPart::writeTransform(std::ostream& out, std::string offset) const
 {
-    if (type == 1) {
-        LDraw2RobloxPartMap* entry = output->findPartCaseInsensitive(name);
-        if (entry) {
-            NativeRobloxPart* part = entry->getPart();
-            if (part) {
-                writeShape(out, part);
-                writeColor(out);
-                writeTransform(out, part->offset);
-                writeParent(out, parent);
-                out << "\n";
-                return true;
-            }
-        }
-    }
+    double value = atof(offset.c_str());
+    double px = values[0] * 0.05;
+    double py = values[1] * -0.05 - value;
+    double pz = values[2] * -0.05;
+    double r00 = values[3], r01 = values[4], r02 = values[5];
+    double r10 = values[6], r11 = values[7], r12 = values[8];
+    double r20 = values[9], r21 = values[10], r22 = values[11];
+    out << "part.CFrame = CFrame.new("
+        << px << "," << py << "," << pz << ","
+        << r00 << "," << r01 << "," << r02 << "," << r10 << "," << r11 << ","
+        << r12 << "," << r20 << "," << r21 << "," << r22 << ")";
+    out << "\n";
     return false;
 }
 } }

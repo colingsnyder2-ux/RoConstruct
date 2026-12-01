@@ -1,10 +1,10 @@
 // =============================================================================
-// PartInstance__NotifierRaiseTemplatesB2008.cpp
+// partinstance__AnalogConv_00599f80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__NotifierRaiseTemplatesB2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/partinstance__AnalogConv_00599f80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8tree/Instance.h"
-#include "v8tree/PropertyChanged.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/ToolsPart.h"
-
-namespace RBX
+RBX::PartInstance * RBX::PartInstance::fromPrimitive(RBX::Primitive * p)
 {
-	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
-	inline PropertyChanged::PropertyChanged(const PropertyChanged& other) : property(other.property) {}
-	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
-
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged, Listener<Instance, PropertyChanged>*) const;
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged) const throw();
-	template void Notifier<PartInstance, CanAggregateChanged>::raise(CanAggregateChanged) const throw();
-	template void Notifier<Selection, SelectionChanged>::raise(SelectionChanged, Listener<Selection, SelectionChanged>*) const;
+    if (p != 0) {
+        char* q = *(char**)((char*)p + 0xa4);
+        if (q != 0)
+            return (PartInstance*)(q - 0x1c0);
+    }
+    return 0;
 }

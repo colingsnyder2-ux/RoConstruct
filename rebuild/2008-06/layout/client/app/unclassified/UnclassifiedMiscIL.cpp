@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e5d30.cpp
+// AutoRecover_00541400.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e5d30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541400.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,43 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct fn_Vec3 { float x, y, z; };
-
-// INFERRED: G3D::Table<Vector3,T> node layout from disassembly offsets; value type unknown, int used
-struct fn_Node {
-    unsigned hash;      // +0
-    fn_Vec3 key;        // +4
-    int value;          // +0x10
-    fn_Node* next;      // +0x14
+// INFERRED: layout of the clipper object and the 8-byte sort pair; only the field at +0x10 is used here.
+struct ClipperSelf {
+    int pad0;
+    int pad1;
+    int pad2;
+    int pad3;
+    int endPtr; // +0x10: end of vertex array
 };
 
-// INFERRED: table layout from [this+8] buckets, [this+0xc] bucket count
-struct fn_Table {
-    int pad0[2];
-    fn_Node** buckets;  // +8
-    unsigned numBuckets; // +0xc
+struct SortedPair {
+    int a;
+    int b;
 };
 
-extern "C" unsigned __fastcall fn_005183a0(const fn_Vec3* self); // G3D::Vector3::hashCode
+extern "C" int __fastcall fn_00541360(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_005414a0(void* self, int unusedEdx, int a1, int a2);
+// ConvexHull2<float>::SortedVertex::operator!=
+extern "C" bool __fastcall fn_00540f20(SortedPair* self, int unusedEdx, SortedPair* other);
+// stdext::unchecked_copy<Vertex*,Vertex*>
+extern "C" int __cdecl fn_00545e60(int first, int last, int dest);
 
-extern "C" int* __fastcall fn_004e5d30(fn_Table* self, int unusedEdx, const fn_Vec3* key)
+extern "C" SortedPair* __fastcall fn_00541400(ClipperSelf* self, int unusedEdx, SortedPair* ret,
+                                              int a1, int a2, int a3, int a4)
 {
-    unsigned h = fn_005183a0(key);
-    fn_Node* n = self->buckets[h % self->numBuckets];
-    while (n) {
-        if (n->hash == h && key->x == n->key.x && key->y == n->key.y && key->z == n->key.z)
-            break;
-        n = n->next;
+    SortedPair first;
+    SortedPair second;
+
+    fn_00541360(self, 0, (int)&first, a1, a2);
+    fn_00541360(self, 0, (int)&second, a3, a4);
+
+    if (fn_00540f20(&first, 0, &second)) {
+        int newEnd = fn_00545e60(second.b, self->endPtr, first.b);
+        fn_005414a0(self, 0, newEnd, self->endPtr);
+        self->endPtr = newEnd;
     }
-    // INFERRED: original returns &n->value unconditionally (lea eax,[edx+0x10])
-    return &n->value;
+
+    ret->a = first.a;
+    ret->b = first.b;
+    return ret;
 }

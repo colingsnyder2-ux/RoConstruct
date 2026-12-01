@@ -1,10 +1,10 @@
 // =============================================================================
-// JointInstance__AutoJoint.cpp
+// JointInstance__AutoJointFrames.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/JointInstance__AutoJoint.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/JointInstance__AutoJointFrames.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -18,30 +18,40 @@
 
 #include "v8datamodel/JointInstance.h"
 
-static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part0(
-	"Part0",
+static RBX::Reflection::PropDescriptor<RBX::AutoJoint, G3D::CoordinateFrame> prop_C1(
+	"C1",
 	"Data",
-	&RBX::AutoJoint::getPart0,
-	&RBX::AutoJoint::setPart0,
+	&RBX::AutoJoint::getC1,
+	&RBX::AutoJoint::setC1,
 	RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part1(
-	"Part1",
+static RBX::Reflection::PropDescriptor<RBX::AutoJoint, G3D::CoordinateFrame> prop_C0(
+	"C0",
 	"Data",
-	&RBX::AutoJoint::getPart1,
-	&RBX::AutoJoint::setPart1,
+	&RBX::AutoJoint::getC0,
+	&RBX::AutoJoint::setC0,
 	RBX::Reflection::PropertyDescriptor::STANDARD);
 
 namespace RBX
 {
-void AutoJoint::setPart0(PartInstance* value)
+	void AutoJoint::setC0(const G3D::CoordinateFrame& value)
 	{
-		setPart(0, value);
-		raisePropertyChanged(prop_Part0);
+		joint->setJointCoord(0, value);
+		raisePropertyChanged(prop_C0);
 	}
 
-void AutoJoint::setPart1(PartInstance* value)
+	void AutoJoint::setC1(const G3D::CoordinateFrame& value)
 	{
-		setPart(1, value);
-		raisePropertyChanged(prop_Part1);
+		joint->setJointCoord(1, value);
+		raisePropertyChanged(prop_C1);
+	}
+
+	const G3D::CoordinateFrame& AutoJoint::getC0() const
+	{
+		return joint->getJointCoord(0);
+	}
+
+	const G3D::CoordinateFrame& AutoJoint::getC1() const
+	{
+		return joint->getJointCoord(1);
 	}
 }

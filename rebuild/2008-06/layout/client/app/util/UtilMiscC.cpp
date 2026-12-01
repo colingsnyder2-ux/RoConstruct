@@ -1,12 +1,3 @@
-#include "../../../../../../tools/rbxgs/Client/App/include/util/Units.h"
-
-namespace RBX {
-G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel)
-{
-	return kmsAccel * 20.0f;
-}
-}
-
 // INFERRED: RBX::UserInputBase::sub_004674a0 (placeholder name for 004674a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/UserInputBase.h"
 
@@ -76,29 +67,32 @@ boost::shared_ptr<Object> __stdcall sub_00490260()
 
 }
 
-// INFERRED: sub_0049fa40 (placeholder name for 0049fa40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// 005772b0 ??R?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A?AV12@V12@@ZV?$list1@V?$value@V?$: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
 #include <boost/any.hpp>
-#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "util/Object.h"
 
-namespace RBX
-{
-	struct SignalArgsReceiver
-	{
-		virtual ~SignalArgsReceiver();
-		virtual void raise(const std::vector<boost::any>& arguments);
-	};
+template class boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
 
-	struct SignalArgsOwner
-	{
-		SignalArgsReceiver* receiver;
-	};
+// 005772e0 ??R?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A?AV12@V12@@ZV?$list1@V?$value@V?$: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
 
-	void __fastcall sub_0049fa40(SignalArgsOwner* self, int /*edx*/, std::string a, int b, std::string c)
-	{
-		std::vector<boost::any> arguments(3);
-		arguments[0] = a;
-		arguments[1] = b;
-		arguments[2] = c;
-		self->receiver->raise(arguments);
-	}
-}
+template class boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
+
+// 00577630 ?invoke@?$void_function_obj_invoker0@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+
+template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,void>;
+
+// 00579920 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+#include "reflection/reflection.h"
+#include "util/RunStateOwner.h"
+#include "reflection/function.h"
+
+template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;

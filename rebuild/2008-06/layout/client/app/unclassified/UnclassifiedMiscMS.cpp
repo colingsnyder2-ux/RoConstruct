@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00800310.cpp
+// TwinInst_005aabf0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00800310.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005aabf0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: BoundProp<TextureId,1> object at 0x97bf20 (vptr at +0, owned pointer at +0x18);
-// INFERRED: globals are modelled as raw extern slots because no native header declares the object.
-#include <new>
-
-extern void* g_0097bf20;
-extern void* g_0097bf38;
-extern char g_0080b730[];
-
-extern "C" void fn_00800310(void)
-{
-    if (g_0097bf38)
-        ::operator delete(g_0097bf38);
-    g_0097bf20 = g_0080b730;
-}
+#include "lua/LuaBridge.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "reflection/reflection.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+template class RBX::Lua::Bridge<RBX::Lua::AllEnumDescriptorsPtr, true>;
+template bool RBX::Lua::Bridge<RBX::Lua::AllEnumDescriptorsPtr, true>::getValue<RBX::Reflection::Value>(
+    lua_State*,
+    size_t,
+    RBX::Reflection::Value&);

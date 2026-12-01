@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0069ffc0.cpp
+// AutoRecover_004c67f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c67f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,53 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the target is a linker import thunk (jmp [0x8044d8]) into rgmain.dll's Ogre.
-namespace Ogre
-{
-class SceneManager;
-class MovableObject {
-public:
-    virtual SceneManager* _getManager() const;
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::rotate_right
+// with compressed parent/colour word (low bit = colour).
+struct Local_004c67f0_Node;
+
+struct Local_004c67f0_ParentRef {
+    unsigned int* pc;
+
+    Local_004c67f0_Node* pointer() const { return (Local_004c67f0_Node*)(*pc & 0xfffffffeu); }
+
+    Local_004c67f0_ParentRef& operator=(Local_004c67f0_Node* p) {
+        *pc = (unsigned int)p | (*pc & 1u);
+        return *this;
+    }
+    Local_004c67f0_ParentRef& operator=(const Local_004c67f0_ParentRef& r) {
+        *pc = (*pc & 1u) | (*r.pc & 0xfffffffeu);
+        return *this;
+    }
 };
-}
 
-// INFERRED: one-arg __fastcall puts this in ecx only (edx untouched), so the tail call is a bare jmp.
-extern "C" __declspec(dllimport) Ogre::SceneManager* __fastcall
-    fn_0069ffc0(const Ogre::MovableObject* self);
+struct Local_004c67f0_Node {
+    unsigned int parentcolor;
+    Local_004c67f0_Node* leftp;
+    Local_004c67f0_Node* rightp;
 
-Ogre::SceneManager* Ogre::MovableObject::_getManager() const
+    Local_004c67f0_ParentRef parent() { Local_004c67f0_ParentRef r; r.pc = &parentcolor; return r; }
+    Local_004c67f0_Node*& left() { return leftp; }
+    Local_004c67f0_Node*& right() { return rightp; }
+};
+
+extern "C" void fn_004c67f0(Local_004c67f0_Node* x, unsigned int* rootpc)
 {
-    return fn_0069ffc0(this);
+    Local_004c67f0_ParentRef root;
+    root.pc = rootpc;
+
+    Local_004c67f0_Node* y = x->left();
+    x->left() = y->right();
+    if (y->right() != 0) {
+        y->right()->parent() = x;
+    }
+    y->parent() = x->parent();
+    if (x == root.pointer()) {
+        root = y;
+    } else if (x == x->parent().pointer()->right()) {
+        x->parent().pointer()->right() = y;
+    } else {
+        x->parent().pointer()->left() = y;
+    }
+    y->right() = x;
+    x->parent() = y;
 }

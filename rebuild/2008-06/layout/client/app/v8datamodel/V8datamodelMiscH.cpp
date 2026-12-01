@@ -1,83 +1,57 @@
-// 005654a0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Camera.h"
+// 004b3750: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Backpack.h"
 #include "util/Name.h"
 
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 
-// INFERRED: RBX::Reflection::TypedPropertyDescriptor::sub_00564290 (placeholder name for 00564290 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "reflection/property.h"
+// ErrorUploader (2008 ctor 0044d610, dtor 0044a830; header rebuild/2008-06/native-headers/CRobloxApp.h).
+// Body ported from the Dec 2007 client decomp (OpenRBX Client/win/ErrorUploader.{h,cpp}, ROBLOX 0x004520c0 /
+// 0x0041e020), same 0x1c object layout (shared state + worker_thread). The 2008 state is 72 bytes vs 0x3c in
+// 2007; the private fields below are the 2007 ones (behavioural, not byte-verified).
+#include "ErrorUploaderState.h"
+#include "util/Http.h"
+#include "util/standardout.h"
+#include <boost/bind.hpp>
+#include <boost/thread/recursive_mutex.hpp>
+#include <fstream>
+#include <queue>
+#include <sstream>
 
-template<>
-void RBX::Reflection::TypedPropertyDescriptor<double>::sub_00564290(DescribedBase* instance, const Value& value) const
+ErrorUploader::ErrorUploader()
+    : state(new data()), thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
 {
-	double converted = value.get<double>();
-	getset->setValue(instance, converted);
 }
 
-// 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "reflection/reflection.h"
-
-namespace RBX {
-namespace Reflection {
-
-template<>
-std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase* instance) const
+ErrorUploader::~ErrorUploader()
 {
-	return StringConverter<double>::convertToString(getValue(instance));
 }
 
-}
-}
-
-// 0056e240: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "reflection/Property.h"
-
-namespace RBX {
-namespace Reflection {
-
-template<>
-bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
+// 2007: ErrorUploader::run (ROBLOX 0x0041e020)
+RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
 {
-	double value;
-	if (StringConverter<double>::convertToValue(text, value))
-	{
-		setValue(instance, value);
-		return true;
-	}
-	return false;
-}
-
-}
-}
-
-// 005656b0: explicit instantiation of the class the body at 005656b0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8world/World2008.h"
-
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::World::EThrottle), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::World::EThrottle const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::World::EThrottle), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::World::EThrottle const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-#include "v8datamodel/ClickDetector.h"
-#include "Network/Players.h"
-
-// INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
-extern "C" char g_0097bf64[];
-extern "C" char g_0097bf80[];
-
-extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
-{
-    float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
-    bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
-    if (distance < maxActivationDistance) {
-        frontendMouseClick = !frontendMouseClick;
-        self->raisePropertyChanged(
-            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
-        if (RBX::Network::Players::backendProcessing(self, true)) {
-            reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
+    {
+        std::string file;
+        {
+            boost::recursive_mutex::scoped_lock lock(state->sync);
+            if (state->files.empty())
+                return RBX::worker_thread::done;
+            file = state->files.front();
         }
+        try
+        {
+            std::string url = state->url + "?filename=" + file;
+            std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
+            std::string response;
+            RBX::Http(url).post(data, true, response);
+        }
+        catch (std::exception& e)
+        {
+            RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
+        }
+        {
+            boost::recursive_mutex::scoped_lock lock(state->sync);
+            state->files.pop();
+        }
+        return RBX::worker_thread::more;
     }
 }

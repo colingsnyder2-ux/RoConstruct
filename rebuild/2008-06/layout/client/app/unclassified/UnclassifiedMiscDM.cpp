@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054c1d0.cpp
+// FunctorInst_00578a20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c1d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00578a20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_005444a0(void* self, int unusedEdx, int a1, int a2);
-
-// INFERRED: __thiscall, ecx = this; passes (this->field10, this) to helper with ecx = arg1, returns arg1.
-extern "C" int __fastcall fn_0054c1d0(void* self, int unusedEdx, int arg1)
-{
-    int field10 = *(int*)((char*)self + 0x10);
-    fn_005444a0((void*)arg1, 0, field10, (int)self);
-    return arg1;
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+typedef boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

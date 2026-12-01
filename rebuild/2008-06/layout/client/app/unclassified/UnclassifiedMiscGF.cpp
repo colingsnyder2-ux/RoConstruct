@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00684730.cpp
+// AutoRecover_0045fd80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00684730.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045fd80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,78 +16,40 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <stdlib.h>
+#include "CRobloxView.h"
 
-// INFERRED: draft only. Arg roles come from the disassembly and nothing was compiled.
-// Arguments are guessed as: out vec2, owner (+0x14 = TwoDManager*), text string,
-// pos vec2, scale, color, alignX, alignY, flags, quad count, extra.
-extern "C" int __fastcall fn_00684640(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-extern "C" int __fastcall fn_006843f0(
-    void* self,
-    int unusedEdx,
-    int a1,
-    int a2,
-    int a3,
-    int a4,
-    int a5,
-    int a6,
-    int a7,
-    int a8,
-    int a9,
-    int a10,
-    int a11,
-    int a12);
-extern "C" void __fastcall fn_00682d60(
-    void* twoD,
-    int unusedEdx,
-    std::string name,
-    float a,
-    float b,
-    float c,
-    float d,
-    float e,
-    float f,
-    float g,
-    float h,
-    int color);
+extern "C" void __fastcall fn_006a107c(CRobloxWnd* self, int unusedEdx);
 
-struct Vec2f { float x, y; };
-struct Surface { virtual void v0(); };
-struct TextOwner { char pad[0x14]; void* twoD; };
-
-struct TextDrawer {
-    char pad0[0x200];
-    int width;
-    int height;
-    int pad208;
-    int unk20c;
-    struct Dev {
-        char pad[0x24];
-        std::string material;
-    }* dev;
+// INFERRED: protected members exposed through a derived accessor so the free function can call them
+struct CRobloxWndAccess : CRobloxWnd {
+    using CRobloxWnd::sub_0045beb0;
+    using CRobloxWnd::shutdownGraphics;
 };
 
-extern "C" void __fastcall fn_00684730(TextDrawer* self, int unusedEdx, Vec2f* out, TextOwner* owner,
-                                       std::string* text, Vec2f* pos, float a5, float a6, float a7,
-                                       float a8, int alignX, int alignY, int a11)
+// INFERRED: objects at +0xb4/+0xb8 have a virtual deleting destructor (vtable slot 0, push 1)
+struct Fn45fd80Owned {
+    virtual ~Fn45fd80Owned() {}
+};
+
+extern "C" void __fastcall fn_0045fd80(CRobloxWnd* self, int unusedEdx)
 {
-    float x = pos->x;
-    float y = pos->y;
-    int count = 0;
-    for (unsigned i = 0; i < text->size(); ++i)
-        if ((*text)[i] != ' ')
-            ++count;
-    if (!count) {
-        out->x = 0;
-        out->y = 0;
+    char* p = (char*)self;
+    CRobloxWndAccess* acc = static_cast<CRobloxWndAccess*>(self);
+    acc->sub_0045beb0();
+    self->setDataModel(0);
+    if (*(int*)(p + 0x5c) == 2) {
+        acc->shutdownGraphics();
+        fn_006a107c(self, 0);
         return;
     }
-    void* glyphs = malloc(count << 6);
-    // The real code lays out quads via fn_006843f0 / fn_00684640 and emits them with addQuad.
-    (void)x; (void)y; (void)owner; (void)alignX; (void)alignY; (void)a11;
-    (void)a5; (void)a6; (void)a7; (void)a8; (void)self;
-    free(glyphs);
-    out->x = 0;
-    out->y = 0;
+    if (*(int*)(p + 0xb8) != 0) {
+        Fn45fd80Owned* a = *(Fn45fd80Owned**)(p + 0xb4);
+        if (a)
+            delete a;
+        *(int*)(p + 0xb4) = 0;
+        Fn45fd80Owned* b = *(Fn45fd80Owned**)(p + 0xb8);
+        if (b)
+            delete b;
+    }
+    fn_006a107c(self, 0);
 }

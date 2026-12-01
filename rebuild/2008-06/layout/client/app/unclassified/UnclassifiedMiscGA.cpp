@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00685ea0.cpp
+// AutoRecover_0045b790.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00685ea0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b790.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,50 +16,48 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly is truncated after 0x6868c2, so this is a partial draft.
-#include <math.h>
-#include <string>
+#pragma optimize("y", off)
 
-extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
+void* __cdecl operator new(unsigned int);
 
-// INFERRED: the render context is a vtable-only object; slots come from the disassembly offsets.
-struct RenderCtx {
-    virtual void pad() {}
+// INFERRED: control block vtable at 0x819854, from `mov [eax], 0x819854`
+extern void* g_00819854[];
+
+// INFERRED: file-local types; real names unknown
+struct Local_0045b790_Deleter {
+    void operator()(void*) const;
 };
 
-struct ShapeDesc {
-    int   kind;        // 0x00
-    char  flag;        // 0x04
-    int   mirror;      // 0x08
-    int   capKind;     // 0x0c
-    float lineWidth;   // 0x10
-    int   pad14[3];
-    float ox, oy, oz;  // 0x20..0x28
+struct Local_0045b790_Control {
+    void** vtable;
+    int strong;
+    int weak;
+    void* object;
+    Local_0045b790_Deleter deleter;
+
+    Local_0045b790_Control(void*, const Local_0045b790_Deleter&);
 };
 
-static const float kTwoPi = 6.2831853f; // INFERRED: stands in for the Ogre Math::PI global used by the original
-
-extern "C" void __stdcall fn_00685ea0_impl(ShapeDesc* d, RenderCtx* ctx, void* provider,
-                                           float a, float b, float c,
-                                           int segs, int rings, int extra)
+inline Local_0045b790_Control::Local_0045b790_Control(void* p, const Local_0045b790_Deleter& d)
+    : strong(1), weak(1), deleter(d)
 {
-    float sinT[240], cosT[240];
-    if (segs >= 240) segs = 239;
-    else if (segs < 2) return;
-    if (rings < 1) return;
-    if (a == 0.0f || b == 0.0f || c == 0.0f) return;
+    vtable = g_00819854;
+    object = p;
+}
 
-    float dx = a - b;
-    float len = sqrtf(dx * dx + c * c);
-    if (len == 0.0f) return;
+struct Local_0045b790_Holder {
+    Local_0045b790_Control* control;
+};
 
-    for (int i = 0; i < segs; ++i) {
-        float ang = (float)i * kTwoPi * (float)rings / (float)segs;
-        sinT[i + 1] = sinf(ang);
-        cosT[i + 1] = cosf(ang);
+extern "C" Local_0045b790_Holder* __fastcall fn_0045b790(Local_0045b790_Holder* self, int unusedEdx, void* p, Local_0045b790_Deleter d)
+{
+    self->control = 0;
+    try {
+        self->control = new Local_0045b790_Control(p, d);
     }
-    sinT[segs] = sinT[0];
-    cosT[segs] = cosT[0];
-    // INFERRED: the remainder (ring/cap emission via vtable +0xe0/+0xf0/+0xfc/+0x10c/+0x118/+0x11c) is not visible.
-    (void)d; (void)ctx; (void)provider; (void)extra;
+    catch (...) {
+        d(p);
+        throw;
+    }
+    return self;
 }

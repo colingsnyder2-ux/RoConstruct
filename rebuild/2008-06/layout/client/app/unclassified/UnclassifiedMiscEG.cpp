@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054bfc0.cpp
+// AutoRecover_0049f800.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054bfc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049f800.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object's first dword is a base pointer to an array of 16-byte elements; returns &base[index].
-// The two dead "xor/jne" loops in the original look like a stripped assert/debug macro; not reproduced.
-struct Array16 {
-    char* base;
-};
+#include <functional>
+#include <boost/shared_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/signal.hpp>
 
-extern "C" char* __fastcall fn_0054bfc0(Array16* self, int unusedEdx, int index)
-{
-    return (char*)(index << 4) + (int)self->base;
-}
+namespace RBX { class Instance; }
+
+// INFERRED: the template arguments are taken from the mangled name
+// ?connect@?$signal1@XV?$shared_ptr@VInstance@RBX@@@boost@@U?$last_value@X@2@HU?$less@H@std@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@boost@@...
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function1<void, boost::shared_ptr<RBX::Instance>, std::allocator<void> >
+> InstanceSignal1;
+
+// Explicit instantiation of only the connect(slot, at) member (ret 0xc: hidden return, slot, at).
+template boost::signals::connection
+InstanceSignal1::connect(const InstanceSignal1::slot_type& in_slot,
+                         boost::signals::connect_position at);

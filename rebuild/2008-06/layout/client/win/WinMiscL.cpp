@@ -1,10 +1,10 @@
 // =============================================================================
-// logmanager__WF_std_list_004288f0.cpp
+// DxUserInput__00467ad0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/logmanager__WF_std_list_004288f0.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DxUserInput__00467ad0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <list>
-#include <bitset>
+#include "util/DxUserInput.h"
 
-typedef std::bitset<2560> E;
-
-void use_list(std::list<E>& l, const E& e)
+namespace RBX
 {
-  l.push_back(e);
+
+G3D::Vector2 DxUserInput::getCenteredPosition()
+{
+    mutex.Lock();
+    RECT rect;
+    this->window->GetClientRect(&rect);
+    int width = rect.right - rect.left;
+    int height = rect.bottom - rect.top;
+    G3D::Vector2 result(
+        (float)(width * 0.5f) + lastPosition.x,
+        (float)(height * 0.5f) + lastPosition.y
+    );
+    mutex.Unlock();
+    return result;
 }
 
-void make_list()
-{
-  std::list<E> l;
-  E e;
-  l.push_back(e);
-}
+} // namespace RBX

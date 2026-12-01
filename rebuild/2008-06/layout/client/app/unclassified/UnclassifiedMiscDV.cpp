@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00540630.cpp
+// AutoRecover_00551920.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540630.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551920.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: callee is Ogre::Quaternion(const Radian&, const Vector3&); no native def, declared as fn_ extern.
-// INFERRED: self+0xc holds a pointer to the Radian; self itself is the axis Vector3.
-struct Fn540630Self {
-    int pad[3];
-    void* radian; // +0xc
-};
+#include <exception>
+#include <new>
+#include <string>
 
-extern "C" void* __fastcall fn_005426f0(void* out, int unusedEdx, void* radian, void* axis);
+namespace G3D { class TextureManager; }
 
-extern "C" void* __fastcall fn_00540630(Fn540630Self* self, int unusedEdx, void* out)
+// INFERRED: global selecting the render factory (0 = RenderNew, 1 = Render); name guessed.
+extern int g_renderFactoryType; // 0x00942ec4
+
+// RBX::RenderNew::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
+extern "C" void* __fastcall fn_00551e30(void* self, int unusedEdx, G3D::TextureManager& tm, const std::string& name, bool flag);
+// RBX::Render::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
+extern "C" void* __fastcall fn_00551b30(void* self, int unusedEdx, G3D::TextureManager& tm, const std::string& name, bool flag);
+
+// INFERRED: target is an unnamed TextureProxy factory; returns the new proxy (base pointer).
+extern "C" void* fn_00551920(G3D::TextureManager& tm, const std::string& name, bool flag)
 {
-    fn_005426f0(out, 0, self->radian, self);
-    return out;
+    if (g_renderFactoryType == 0)
+    {
+        void* p = ::operator new(0x60);
+        return p ? fn_00551e30(p, 0, tm, name, flag) : 0;
+    }
+    if (g_renderFactoryType == 1)
+    {
+        void* p = ::operator new(0x54);
+        return p ? fn_00551b30(p, 0, tm, name, flag) : 0;
+    }
+    const char* msg = "Invalid factory type";
+    throw std::exception(msg);
 }

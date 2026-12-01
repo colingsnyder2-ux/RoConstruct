@@ -168,17 +168,28 @@ template class std::_Tree<std::_Tset_traits<RBX::Primitive *,std::less<RBX::Prim
 template class std::allocator<RBX::Primitive *>;
 template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Primitive *,std::less<RBX::Primitive *>,std::allocator<RBX::Primitive *>,0> >::_Node *>;
 
-// 00659330: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
-#include "util/Vector3int32.h"
+// 2008-06 native ContactManager::getPrimitivesTouchingExtents 0060d140 (skeleton: mined analog src/2008-06/0060d140.cpp).
+// ContactManager2008.h / SpatialHash2008.h are read-only; the copies under native-headers/_scratch_cm / _scratch_spatial add
+// the `candidates` member (+0x8, the 0x14-byte object's G3D::Array) and the SpatialHash query (0065ac60) declarations.
+#include "util/Extents.h"
 
-bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
+namespace RBX
 {
-    if (a[0].x <= b[1].x &&
-        a[0].y <= b[1].y &&
-        a[0].z <= b[1].z &&
-        a[1].y >= b[0].y &&
-        a[1].x >= b[0].x &&
-        a[1].z >= b[0].z)
-        return true;
-    return false;
+	void ContactManager::getPrimitivesTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
+	{
+		candidates.resize(0, false);
+		spatialHash->getPrimitivesTouchingExtents(extents, ignore, candidates);
+
+		for (int i = 0; i < candidates.size(); ++i)
+		{
+			const Extents& bounds = candidates[i]->getFastFuzzyExtents();
+			if (!(extents.min().x > bounds.max().x) &&
+				!(extents.min().y > bounds.max().y) &&
+				!(extents.min().z > bounds.max().z) &&
+				!(extents.max().y < bounds.min().y) &&
+				!(extents.max().x < bounds.min().x) &&
+				!(extents.max().z < bounds.min().z))
+				found.append(candidates[i]);
+		}
+	}
 }

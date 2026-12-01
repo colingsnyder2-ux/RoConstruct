@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007efcc0.cpp
+// DataModelRecovery_00578e50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efcc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/DataModelRecovery_00578e50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,50 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Name.h excerpt was provided, so a minimal local RBX::Name declaration is used.
+// onHeartbeat, backpack update 005fbd80. Layout and names are INFERRED from this body only (no donor header):
+// INFERRED: +0x259 "running" flag, +0x204 owner struct (profiler at +0x428, CameraHolder at +0x288), +0x1fc backpack.
 namespace RBX
 {
-    class Name {
-    public:
-        static const Name& declare(const char* name, int index);
-    };
+    namespace Profiling
+    {
+        class CodeProfiler;
+        class Mark {
+        public:
+            Mark(CodeProfiler& profiler, bool enable);   // 005c3f80
+            ~Mark();                                      // 005c42d0
+        private:
+            char storage[24];   // INFERRED: frame size of 00578e50 leaves 0x18 bytes
+        };
+    }
+    class Camera { public: void onHeartbeat(); };         // 005cd100
 }
-
-// INFERRED: global at 0x96ee48 is a reference to the declared Name. extern keeps external linkage
-// so the dynamic initializer is emitted as ??__Etag_roblox_part@@YAXXZ.
-extern const RBX::Name& tag_roblox_part;
-const RBX::Name& tag_roblox_part = RBX::Name::declare("roblox_part", -1);
+struct CameraHolder {
+    virtual void* slot0();
+    virtual RBX::Camera* getCamera();   // vtable slot 1
+};
+struct Fn00578e50Owner {   // INFERRED: object at Self+0x204
+    char pad0[0x288];
+    CameraHolder cameraHolder;
+    char pad1[0x428 - 0x288 - sizeof(CameraHolder)];
+    RBX::Profiling::CodeProfiler* profiler;
+};
+struct Fn00578e50Backpack { void update(); };             // 005fbd80
+struct Fn00578e50Self {
+    char pad0[0x1fc];
+    Fn00578e50Backpack* backpack;
+    char pad1[0x204 - 0x200];
+    Fn00578e50Owner* owner;
+    char pad2[0x259 - 0x208];
+    bool running;
+    void step(float dt);                                  // 00578ca0
+    void heartbeat(float dt);                             // 00578e50
+};
+void Fn00578e50Self::heartbeat(float dt)
+{
+    if (running) {
+        RBX::Profiling::Mark mark(*owner->profiler, true);
+        step(dt);
+        owner->cameraHolder.getCamera()->onHeartbeat();
+        backpack->update();
+    }
+}

@@ -1,224 +1,175 @@
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+#include <stdlib.h>
 
-// INFERRED: no class header was found. The object has a data pointer at +0xC,
-// and 0x546320 (labelled ConvexBody::getPolygonCount) is likely an identical
-// size() routine folded together with it.
-struct ElemContainer {
-    int pad0;
-    int pad1;
-    int pad2;
-    unsigned* first; // +0xC
-};
-
-extern "C" unsigned __fastcall fn_00546320(ElemContainer* self, int unusedEdx);
-
-// INFERRED: this looks like a checked vector<T>::operator[] returning &first[index] for a 4-byte element.
-extern "C" unsigned* __fastcall fn_00552e60(ElemContainer* self, int unusedEdx, unsigned index)
-{
-    if (!(index < fn_00546320(self, 0)))
-        _invalid_parameter_noinfo();
-    return self->first + index;
-}
-
-// INFERRED: layout from disassembly only; +8 is an embedded allocator-like sub-object, +0xc/+0x10/+0x14 are begin/cur/end of a dword buffer.
-// INFERRED: fn_00542a30 is called with no pushed args in the disassembly, so it is declared with none (max-size query).
-extern "C" unsigned __fastcall fn_00542a30(void* self, int unusedEdx);
-extern "C" int fn_00553270(void);
-extern "C" unsigned* __fastcall fn_00542de0(void* self, int unusedEdx, unsigned a1);
-
-struct Buf553 {
-    char pad[8];
-    char sub[4];      // +8
-    unsigned* begin;  // +0xc
-    unsigned* cur;    // +0x10
-    unsigned* end;    // +0x14
-};
-
-extern "C" bool __fastcall fn_005530e0(Buf553* self, int unusedEdx, unsigned count)
-{
-    self->begin = 0;
-    self->cur = 0;
-    self->end = 0;
-    if (count == 0)
-        return false;
-    if (fn_00542a30(self, 0) < count) {
-        fn_00553270();
-    } else {
-        self->begin = fn_00542de0(self->sub, 0, count);
-        self->cur = self->begin;
-        self->end = self->begin + count;
-    }
-    return true;
-}
-
-// INFERRED: unnamed class; self+0xc is forwarded as arg1, self as arg2, result is the stack arg returned.
-extern "C" int __fastcall fn_005444a0(void* self, int unusedEdx, int a1, int a2);
-
-extern "C" void* __fastcall fn_00553850(void* self, int unusedEdx, void* out)
-{
-    fn_005444a0(out, 0, *(int*)((char*)self + 0xc), (int)self);
-    return out;
-}
-
-// INFERRED: the two MSVCR90 imports are called through function-pointer slots
-// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
-extern void (__thiscall *construct_bad_cast)(void *, const char *);
-extern bool (__thiscall *type_info_equal)(const void *, const void *);
-
-// INFERRED: the constants in the disassembly are relocated data addresses, so they are
-// declared as extern symbols instead of literal integers.
-// 0x929614: type_info of the empty any placeholder
-extern "C" char g_00929614[];
-// 0x92bef8: type_info of the requested type
-extern "C" char g_00946380[];
-// 0x80ba2c: vtable of bad_any_cast
-extern "C" char g_0080ba2c[];
-
-// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
-extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
-
-struct Holder
-{
-    virtual ~Holder();
-    virtual const void *type() const;
-};
-
-// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
-struct BadCast
-{
-    unsigned long storage[3];
-    BadCast();
-    ~BadCast();
-};
-
-inline BadCast::BadCast()
-{
-    construct_bad_cast(this, "bad cast");
-    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
-}
-
-extern "C" void *__cdecl fn_00584590(Holder **operand)
-{
-    if (operand)
-    {
-        const void *type = *operand
-            ? (*operand)->type()
-            : static_cast<const void *>(g_00929614);
-
-        if (type_info_equal(type, static_cast<const void *>(g_00946380)))
-        {
-            void *result = reinterpret_cast<char *>(*operand) + 4;
-            if (result)
-                return result;
-        }
-    }
-
-    BadCast error;
-    fn_0040a3f0(&error);
-}
-
-// INFERRED: the 8-byte values are small pair structs (e.g. points/sizes), copied as two dwords.
-struct Pair8 {
+// INFERRED: the two 12-byte by-value stack arguments look like member-function-pointer-style
+// descriptors (code address, adjustor, 0), so they are modelled as a plain 3-dword struct.
+struct Desc12 {
     int a;
     int b;
+    int c;
 };
 
-extern "C" Pair8* __fastcall fn_00540660(void* self, int unusedEdx, void* a1);
-extern "C" Pair8* __fastcall fn_00540630(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00541400(void* self, int unusedEdx, void* a1, int a2, int a3, int a4, int a5);
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
+                                      Desc12 d1, Desc12 d2, int flags);
 
-extern "C" int __fastcall fn_00540780(void* self, int unusedEdx)
+// INFERRED: the two descriptor code addresses are unknown functions in the original exe.
+extern "C" void fn_005d7980(void);
+extern "C" void fn_005dc150(void);
+
+// INFERRED: the object at 0x97a328 is a global whose destructor is 0x7ff2c0 (registered via atexit).
+extern "C" char g_0097a328[];
+extern "C" void fn_007ff2c0(void);
+
+extern "C" void fn_007f63f0(void)
 {
-    Pair8 tmp1;
-    Pair8 tmp2;
-    Pair8 out;
-
-    Pair8 first = *fn_00540660(self, 0, &tmp1);
-    Pair8 second = *fn_00540630(self, 0, &tmp2);
-
-    return fn_00541400(self, 0, &out, second.a, second.b, first.a, first.b);
+    Desc12 d1 = { (int)&fn_005dc150, (int)0xfffffeb4, 0 };
+    Desc12 d2 = { (int)&fn_005d7980, (int)0xfffffeb4, 0 };
+    // INFERRED: the original was a __thiscall call, so edx is left holding whatever the
+    // compiler had in it (the adjustor constant); pass that value as the dummy edx.
+    fn_005da4e0(g_0097a328, (int)0xfffffeb4, "WalkToPart", "Control", d2, d1, 4);
+    atexit(fn_007ff2c0);
 }
 
-// INFERRED: the function returns whether the first dword of the object is non-null.
-struct Fn_005407e0_Obj {
-    void* ptr;
+// INFERRED: Three-word values represent member-function pointers.
+struct MemberPointer {
+    void (*function)();
+    int adjustment;
+    int virtualOffset;
 };
 
-extern "C" bool __fastcall fn_005407e0(Fn_005407e0_Obj* self, int unusedEdx)
+extern "C" void fn_005dc0c0();
+extern "C" void fn_005d7510();
+extern "C" void __cdecl fn_007ff420();
+extern "C" char g_0097a4cc;
+
+extern "C" void __fastcall fn_005da640(
+    void* self, int unusedEdx, const char* name, const char* category,
+    MemberPointer first, MemberPointer second, int flags);
+
+extern "C" void __cdecl fn_007f6450()
 {
-    return self->ptr != 0;
+    // INFERRED: Member-pointer roles and object type are unknown.
+    MemberPointer second = { fn_005dc0c0, -332, 0 };
+    MemberPointer first = { fn_005d7510, -332, 0 };
+
+    fn_005da640(&g_0097a4cc, -332, "WalkToPoint", "Control", first, second, 4);
+    atexit(fn_007ff420);
 }
 
-// INFERRED: the CRT header in this toolchain does not declare this, so declare it here.
-// The call goes through an import-table slot, hence dllimport.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: this is a checked-iterator operator== (iterator base at +0, pointer at +4).
-struct CheckedIter {
-    void* _Container;   // +0 (iterator base / proxy)
-    void* _Ptr;         // +4
+// INFERRED: Three-word values represent member function pointers.
+struct MemberFunction {
+    void (__cdecl *function)();
+    int adjustment;
+    int virtualBase;
 };
 
-// INFERRED: the disassembly pushes no stack args to this callee, so it is declared with none
-// instead of the two stack args suggested; it returns a bool in al.
-extern "C" bool __fastcall fn_00402410(void* self, int unusedEdx);
-// std::_Iterator_base_aux::_Same_container(const _Iterator_base_aux&) const
-extern "C" bool __fastcall fn_004d71d0(void* self, int unusedEdx, const void* other);
+extern "C" char g_0097a4e8;
+extern "C" void __cdecl fn_005d74d0();
+extern "C" void __cdecl fn_005dbf80();
+extern "C" void __cdecl fn_007ff400();
 
-extern "C" bool __fastcall fn_00540ed0(CheckedIter* self, int unusedEdx, const CheckedIter* right)
+extern "C" int __fastcall fn_005da710(
+    void* self, int unusedEdx, const char* name, const char* category,
+    MemberFunction getter, MemberFunction setter, int flags);
+
+extern "C" void __cdecl fn_007f64b0()
 {
-    if (!fn_00402410(self, 0) || !fn_004d71d0(self, 0, right)) {
-        _invalid_parameter_noinfo();
-    }
-    return self->_Ptr == right->_Ptr;
+    MemberFunction getter = { fn_005d74d0, -332, 0 };
+    MemberFunction setter = { fn_005dbf80, -332, 0 };
+    fn_005da710(&g_0097a4e8, -332, "WalkDirection", "Control", setter, getter, 4);
+    atexit(fn_007ff400);
 }
 
-// INFERRED: layout from disassembly; field +4 is a pointer to an object whose +8 slot holds a freshly built 8-byte node.
-extern "C" void* __cdecl fn_006a0920(unsigned size);  // cdecl: push 8 / add esp,4 (really operator new)
-extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);  // zeroPointer
-
-struct Node;
-extern "C" Node* __fastcall fn_005f1270(Node* self, int unusedEdx, int a, int b);  // CSize(int,int)
-
-struct Node {
-    int a, b;
-    static void* operator new(unsigned size) { return fn_006a0920(size); }
+// INFERRED: 12-byte by-value accessor, shaped like an MSVC member-function pointer
+// for a class with virtual inheritance: {address, this-adjust, vbtable offset}.
+struct MemberPtr12 {
+    void* fn;
+    int adj;
+    int vb;
 };
 
-struct Target {
-    int unk0;
-    struct Obj { int pad0, pad4; Node* slot; }* ptr;
-};
+extern "C" int __fastcall fn_005da7e0(void* self, int unusedEdx, const char* name, const char* category, MemberPtr12 a, MemberPtr12 b, int flags);
 
-extern "C" void __fastcall fn_005412b0(Target* self, int unusedEdx, Target::Obj* arg)
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
+
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
+
+extern "C" void fn_007f6510()
 {
-    fn_004f0840(self, 0);
-    self->ptr = arg;
-    if (self->ptr) {
-        Node* n = new Node;
-        Node* r = n ? fn_005f1270(n, 0, (int)self, (int)(self->ptr->slot)) : 0;
-        self->ptr->slot = r;
-    }
+    MemberPtr12 a;
+    a.fn = (void*)&fn_005dc090;
+    a.adj = -332;
+    a.vb = 0;
+
+    MemberPtr12 b;
+    b.fn = (void*)&fn_005d7500;
+    b.adj = -332;
+    b.vb = 0;
+
+    fn_005da7e0(g_0097a2d8, -332, "WalkRotationalVelocity", "Control", b, a, 4);
+    atexit((void (__cdecl*)())fn_007ff3e0);
 }
 
-// INFERRED: no headers were available, so these are opaque local stand-ins for the Ogre types.
-struct OgreQuaternion;
-struct OgreRadian;
-struct OgreVector3;
+// INFERRED: 12-byte by-value descriptor (function pointer, this-adjust, zero), passed on the stack
+struct Local_007f6570 {
+    void* fn;
+    int adj;
+    int zero;
+};
 
-// Ogre::Quaternion::Quaternion(const Radian&, const Vector3&), at 0x5426f0.
-// INFERRED: the callee is thiscall (ecx = quaternion) with two stack args, so it is declared fastcall with a dummy edx.
-extern "C" OgreQuaternion* __fastcall fn_005426f0(OgreQuaternion* self, int unusedEdx,
-                                                  const OgreRadian* angle,
-                                                  const OgreVector3* axis);
+extern "C" void fn_005dc270();
+extern "C" void fn_005d7520();
+extern "C" void fn_007ff3c0();
+extern "C" char g_0097a26c[];
 
-// INFERRED: the target is thiscall with ecx = a Vector3* (the axis).
-// It forwards (this = arg1, angle = arg3, axis = ecx) to the Quaternion constructor and returns arg1.
-// arg2 is unused.
-extern "C" OgreQuaternion* __fastcall fn_00541360(OgreVector3* self, int unusedEdx,
-                                                  OgreQuaternion* out, int arg2,
-                                                  const OgreRadian* angle)
+// INFERRED: the 9 stack arguments are two strings, two 12-byte structs and the int 4
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* group,
+                                      Local_007f6570 b, Local_007f6570 a, int flags);
+
+extern "C" void fn_007f6570()
 {
-    fn_005426f0(out, 0, angle, self);
-    return out;
+    // INFERRED: edx still holds the adjust value (-332) at the call, so it is passed as the dummy edx
+    const int adj = -332;
+
+    Local_007f6570 a;
+    a.fn = (void*)fn_005dc270;
+    a.adj = adj;
+    a.zero = 0;
+
+    Local_007f6570 b;
+    b.fn = (void*)fn_005d7520;
+    b.adj = adj;
+    b.zero = 0;
+
+    fn_005da8b0(g_0097a26c, adj, "Jump", "Control", b, a, 4);
+    atexit(fn_007ff3c0);
+}
+
+#include <string>
+
+namespace RBX {
+class Instance {
+public:
+    Instance* findFirstChildByName(const std::string& name) const;
+};
+}
+
+// INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
+struct Fn5d7a90Owner {
+    char pad[0x104];
+    RBX::Instance* instance;
+};
+
+extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
+{
+    // INFERRED: the original loads the pointer into a register for the null test and
+    // reloads it from the member after the string temporary is built. A local copy used
+    // only for the test reproduces that load pattern.
+    RBX::Instance* p = self->instance;
+    return p
+        ? self->instance->findFirstChildByName(std::string("Right Arm"))
+        : 0;
 }

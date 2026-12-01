@@ -1,104 +1,161 @@
-// INFERRED: the second stack argument is used both as a RakNet::BitStream (GetWriteOffset)
-// and as a DataStructures::List<RegisteredCommand> (Size). This is probably COMDAT-folded
-// code, so the argument is treated as an opaque pointer.
-extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);   // BitStream::GetWriteOffset
-extern "C" unsigned int __fastcall fn_00442cd0(void* self, int unusedEdx); // List<RegisteredCommand>::Size
-extern "C" int __fastcall fn_00552860(void* self, int unusedEdx, int a1, int a2, int a3);
-
-extern "C" int __fastcall fn_00552830(void* self, int unusedEdx, int arg1, void* arg2)
-{
-    int writeOffset = fn_0071f210(arg2, 0);
-    unsigned int size = fn_00442cd0(arg2, 0);
-    return fn_00552860(self, 0, arg1, (int)size, writeOffset);
+// INFERRED: minimal local BoundProp layout. Binary shows the dtor deleting a pointer at +0x18, then resetting the vptr to the base vtable.
+namespace RBX {
+namespace Reflection {
+struct PropDescriptorBase {
+    virtual ~PropDescriptorBase() {}
+    int pad[5];  // INFERRED: fills +0x04..+0x17
+};
+template<typename T, int N>
+struct BoundProp : PropDescriptorBase {
+    void* owned;  // INFERRED: +0x18, deleted in dtor
+    virtual ~BoundProp() { if (owned) operator delete(owned); }
+};
+}
+struct Rocket {
+    static Reflection::BoundProp<float, 1> prop_TurnP;
+};
+Reflection::BoundProp<float, 1> Rocket::prop_TurnP;
 }
 
-struct Obj552f10 { int pad; };
-// INFERRED: local temp is ~0x28 bytes (ebp-0x38 .. ebp-0x10); layout unknown
-struct Tmp552f10 { int v[10]; };
+// INFERRED: static BoundProp<TextureId,1> RBX::Sky::prop_SkyRt atexit destructor.
+// Frees heap pointer at 0x97c818 (operator delete), then stores vtable 0x80b730 at 0x97c800.
+extern "C" void __cdecl fn_006a067a(void* p);
 
-extern "C" int __fastcall fn_0054e310(void* self, int unusedEdx);
-extern "C" int __fastcall fn_0054da40(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00552fa0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00552ff0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_00547020(void* self, int unusedEdx);
+struct BoundPropTextureIdSkyRt {
+    void* vtable;
+    char pad[0x18 - 4];
+    void* heapPtr;
+};
 
-extern "C" Obj552f10* __fastcall fn_00552f10(Obj552f10* self, int unusedEdx, int arg1)
+extern "C" BoundPropTextureIdSkyRt g_0097c800;
+extern "C" char g_0080b730[];
+
+extern "C" void fn_008005b0(void)
 {
-    // INFERRED: by-value temp passed via stack slot, built by XMin call
-    Tmp552f10 tmp;
-    fn_0054e310(self, 0);
-    fn_0054da40(self, 0);
-    int r = fn_00552fa0(&tmp, 0);
-    fn_00552ff0(self, 0, arg1, r);
-    fn_00547020(&tmp, 0);
+    if (g_0097c800.heapPtr)
+        fn_006a067a(g_0097c800.heapPtr);
+    g_0097c800.vtable = g_0080b730;
+}
+
+// INFERRED: no class headers were available, so the layout is described only by raw offsets.
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+// INFERRED: type_info of the enum type lives at 0x95203c
+extern "C" char g_0095203c[];
+// INFERRED: vtable of the BinType enum descriptor
+extern "C" char g_0083aeb4[];
+
+// INFERRED: 0x18-byte container (head node pointer at +0, size-like fields at +0xc..+0x14)
+static inline void initContainer(char* base)
+{
+    int* node = (int*)fn_006a0920(4);
+    int head;
+    if (node != 0) {
+        *node = (int)base;
+        head = (int)node;
+    } else {
+        head = 0;
+    }
+    *(int*)base = head;
+    *(int*)(base + 0x0c) = 0;
+    *(int*)(base + 0x10) = 0;
+    *(int*)(base + 0x14) = 0;
+}
+
+extern "C" void* __fastcall fn_005d0140(void* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    char a, b;
+
+    fn_0056c590(self, 0, "BinType", (const void*)g_0095203c);
+    *(void**)p = (void*)g_0083aeb4; // INFERRED: vtable of the BinType descriptor
+    fn_00446110(p + 0x30, 0, &b, &a);
+    fn_00446110(p + 0x50, 0, &b, &a);
+    initContainer(p + 0x70);
+    initContainer(p + 0x88);
+    initContainer(p + 0xa0);
+    initContainer(p + 0xb8);
+    initContainer(p + 0xd0);
+
+    fn_0064d530(self, 0, 0, "Script");
+    fn_0064d530(self, 0, 1, "GameTool");
+    fn_0064d530(self, 0, 2, "Grab");
+    fn_0064d530(self, 0, 3, "Clone");
+    fn_0064d530(self, 0, 4, "Hammer");
+    fn_0064d530(self, 0, 5, "Slingshot");
+    fn_0064d530(self, 0, 6, "Rocket");
+    fn_0064d530(self, 0, 7, "Laser");
     return self;
 }
 
 #include <stdlib.h>
 
-namespace G3D {
-// INFERRED: minimal declaration; only the out-of-line default ctor is referenced
-// (??0CoordinateFrame@G3D@@QAE@XZ at 0x4782d0).
-class CoordinateFrame {
+#pragma pointers_to_members(full_generality, multiple_inheritance)
+
+// INFERRED: multiple-inheritance class so &C::m is an 8-byte member pointer (ptr, adj),
+// which gives the push order name, "Data", ptr, adj, 0, 5 seen in the original.
+struct B1 { virtual void a(); };
+struct B2 { virtual void b(); };
+struct C : B1, B2 { void m(); };
+
+// INFERRED: thiscall member helper standing in for fn_0049aa60 (object at 0x970388).
+// A member call leaves edx untouched, as the original does.
+struct Obj { void run(const char* name, const char* type, void (C::*fn)(), int a, int b); };
+
+extern Obj g_00970388; // INFERRED: global object at 0x970388
+extern "C" void fn_007fb7c0();
+
+extern "C" void fn_007f1830()
+{
+    g_00970388.run("LocalPlayer", "Data", &C::m, 0, 5); // INFERRED: &C::m is the function at 0x48a660
+    atexit(fn_007fb7c0);
+}
+
+// INFERRED: Hopper.cpp defines a static SignalDesc for RunService with signature void(float);
+// the vendor headers are not available here, so a minimal local declaration is used.
+// The constructor symbol and the global address come from the disassembly.
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class Sig>
+class SignalDesc {
 public:
-    CoordinateFrame();
-private:
-    float storage[12];
+    SignalDesc(const char* name, const char* arg);
+    ~SignalDesc();
 };
 }
-
-// INFERRED: global G3D::CoordinateFrame object at 0x97386c
-extern G3D::CoordinateFrame g_0097386c;
-// INFERRED: exit-time destructor thunk for the global above (0x7fc640)
-extern "C" void __cdecl fn_007fc640(void);
-
-#pragma optimize("g", off)
-extern "C" void fn_007f26a0(void)
-{
-    g_0097386c.G3D::CoordinateFrame::CoordinateFrame();
-    atexit(fn_007fc640);
 }
 
-// INFERRED: static initializer: constructs a global at 0x9738f0, then registers its destructor via atexit.
-#pragma optimize("g", off)
-extern "C" int __fastcall fn_0054feb0(void* self);
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
+// INFERRED: the constructor is defined elsewhere, so only the template declaration is given.
+// The destructor registered through atexit is the function at 0x7fefb0.
 
-extern "C" char g_009738f0[];
-
-extern "C" void __cdecl fn_007fc650(void);
-
-extern "C" void fn_007f26c0(void)
-{
-    fn_0054feb0(g_009738f0);
-    atexit(fn_007fc650);
+namespace RBX {
+namespace Reflection {
+template<> SignalDesc<RunService, void(float)>::SignalDesc(const char* name, const char* arg);
+}
 }
 
-#pragma optimize("g", off)
-extern "C" int __fastcall fn_00551600(void* self);
-extern "C" void __cdecl fn_007fc660(void);
-extern "C" int __cdecl _atexit(void (__cdecl *)(void));
-extern "C" char g_00973934[];
-
-extern "C" void fn_007f26e0(void)
-{
-    // INFERRED: callee is thiscall with no stack args actually pushed
-    fn_00551600((void*)g_00973934);
-    _atexit(fn_007fc660);
+namespace RBX {
+static Reflection::SignalDesc<RunService, void(float)> desc_Selected("Selected", "mouse");
 }
 
-#pragma optimize("g", off)
-struct HuffmanEncodingTreeNode;
-namespace DataStructures {
-template <class T> struct CircularLinkedList { CircularLinkedList(); };
-}
-extern DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_00973928;
-extern "C" int __cdecl atexit(void (__cdecl *fn)(void));
-extern "C" void __cdecl fn_007fc670(void);
+// INFERRED: static BoundProp layout: vptr at +0, heap-owned pointer at +0x18
+extern "C" void* g_00979cd4;
+extern "C" void* g_00979cbc;
 
-// INFERRED: static-initializer for a global CircularLinkedList instance
-extern "C" void fn_007f2700(void)
+// INFERRED: vtable address of the base class (0x80b730) written back by the dtor
+extern "C" char g_0080b730[];
+
+extern "C" void fn_007feef0(void)
 {
-    g_00973928.CircularLinkedList<HuffmanEncodingTreeNode*>::CircularLinkedList();
-    atexit(fn_007fc670);
+    void* p = g_00979cd4;
+    if (p) {
+        operator delete(p);
+    }
+    g_00979cbc = (void*)g_0080b730;
 }

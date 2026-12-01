@@ -1,10 +1,10 @@
 // =============================================================================
-// CloneProp_005d2170.cpp
+// TmplInst_0048ea00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CloneProp_005d2170.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048ea00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/FlagStandService.h"
-#include "util/Name.h"
+#include "v8datamodel/Hopper.h"
+#include "util/Object.h"
 
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+template boost::shared_ptr<RBX::LegacyHopperService> RBX::Creatable<RBX::Instance>::create<RBX::LegacyHopperService>();

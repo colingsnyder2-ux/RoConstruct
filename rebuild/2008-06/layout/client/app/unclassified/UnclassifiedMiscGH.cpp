@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_006999f0.cpp
+// AutoRecover_004b19b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_006999f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004b19b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,48 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: map<unsigned, V>::operator[] where V holds an Ogre AxisAlignedBox; V is modelled as an opaque blob.
-extern "C" int __fastcall fn_006976f0(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+#include <stddef.h>
 
-struct Node {
-    Node* left;
-    Node* parent;
-    Node* right;
-    unsigned key;
-    char value[0x2c];
-    char pad[1];
-    char isnil;
-};
+// INFERRED: fn_006a0920 is operator new (cdecl, one size argument), so it is declared
+// with a single parameter. The 6-arg declaration in the prompt would not match the
+// single push 0x28 in the disassembly.
+extern "C" void* fn_006a0920(unsigned size);
 
-struct Map {
-    void* proxy;
-    Node* head;
-};
-
-struct Pair {
-    unsigned key;
-    char value[0x2c];
-};
-
-extern "C" void* __fastcall fn_006999f0(Map* self, int unusedEdx, unsigned* keyp)
+// INFERRED: stand-in for boost::any::holder<boost::function<void(shared_ptr<Instance>)>>.
+// The real constructor is fn_004b1940 (thiscall, returns this), which sets the vtable
+// and copies `held` (at +8). It is bound to the real address via /alternatename.
+struct HolderClone
 {
-    Node* head = self->head;
-    Node* bound = head;
-    Node* n = head->parent;
-    while (!n->isnil) {
-        if (n->key < *keyp) {
-            n = n->right;
-        } else {
-            bound = n;
-            n = n->left;
-        }
-    }
-    if (bound == self->head || *keyp < bound->key) {
-        Pair p;
-        char ret[8];
-        p.key = *keyp;
-        int* r = (int*)(void*)fn_006976f0(self, 0, (int)ret, (int)self->proxy, (int)bound, (int)&p);
-        bound = (Node*)r[1];
-    }
-    return (char*)bound + 0x10;
+    static void* operator new(size_t n) { return fn_006a0920((unsigned)n); }
+    explicit HolderClone(const void* value); // out-of-line thiscall ctor = fn_004b1940
+    char pad[0x28];
+};
+
+// INFERRED: map the out-of-line constructor symbol onto the extern "C" helper's symbol.
+#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_004b1940@8")
+
+extern "C" void* __fastcall fn_004b19b0(void* self, int unusedEdx)
+{
+    // virtual placeholder* clone() const { return new holder(held); }
+    return new HolderClone((char*)self + 8);
 }

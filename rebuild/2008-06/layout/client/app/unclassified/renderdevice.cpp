@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00476a70.cpp
+// AutoRecover_00420950.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00476a70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00420950.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: class layout unknown; only touched fields declared via offsets.
-struct GLState {
-    char pad0[0x70];
-    int counterA;          // 0x70
-    char pad1[0x04];
-    int counterB;          // 0x78
-    char pad2[0x45c - 0x7c];
-    float color[3];        // 0x45c..0x464
+// INFERRED: unnamed getter returning the dword at offset 0x6c of the object.
+struct Obj_00420950 {
+    char pad[0x6c];
+    int field_6c;
 };
 
-// INFERRED: global GL material cache (ambient-ish vec4) at 0x96f024
-extern float g_materialCache[4];
-
-extern "C" void __stdcall glMaterialfv(unsigned int face, unsigned int pname, const float* params);
-
-extern "C" void __fastcall fn_00476a70(GLState* self, int unusedEdx, const float* v)
+extern "C" int __fastcall fn_00420950(Obj_00420950* self, int unusedEdx)
 {
-    self->counterB++;
-    if (v[0] != self->color[0] || v[1] != self->color[1] || v[2] != self->color[2]) {
-        self->color[0] = v[0];
-        self->color[1] = v[1];
-        self->color[2] = v[2];
-        g_materialCache[0] = v[0];
-        g_materialCache[1] = v[1];
-        g_materialCache[2] = v[2];
-        g_materialCache[3] = 1.0f;
-        glMaterialfv(0x408, 0x1202, g_materialCache);
-        self->counterA++;
-    }
+    return self->field_6c;
 }

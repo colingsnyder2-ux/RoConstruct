@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004a0900.cpp
+// AutoRecover_004a0780.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004a0900.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004a0780.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,68 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<void> (signal path: caller 004a0e50) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-typedef RBX::Reflection::SignalDescImpl<3,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >, int, std::basic_string<char,std::char_traits<char>,std::allocator<char> >), std::allocator<void> > >::slot(const F&);      // emits the functionN constructor at 004a0900 as its callee
+// INFERRED: all types below are local reconstructions; the real headers were not provided.
+#include <typeinfo>
+
+namespace RBX
+{
+namespace Reflection
+{
+
+struct ValueHolder {
+    virtual ~ValueHolder() {}                 // slot 0: deleting destructor
+    virtual void slot1() {}
+    virtual ValueHolder* clone() const = 0;   // slot 2
+};
+
+class Value {
+public:
+    const void* type;
+    ValueHolder* holder;
+    Value(const Value& o)
+        : type(o.type), holder(o.holder ? o.holder->clone() : 0)
+    {
+    }
+    ~Value() { if (holder) delete holder; }
+
+    template<class T> T& convert();
+};
+
+} // namespace Reflection
+} // namespace RBX
+
+struct Instance {
+    virtual ~Instance() {}
+};
+
+struct OtherBase {
+    virtual void ob() {}
+};
+
+// INFERRED: multiple inheritance so the member function pointer is {fn, adjustor}
+struct Target : public Instance, public OtherBase {
+    void set(int);
+};
+
+// INFERRED: argument source object; vtable slot 1 fills a Value
+struct ArgSource {
+    virtual void slot0() {}
+    virtual void get(int index, RBX::Reflection::Value* out) = 0;
+};
+
+// INFERRED: bound property setter: member function pointer plus a stored default Value
+struct BoundSetter {
+    char pad[0x38];
+    void (Target::*setter)(int);              // +0x38 fn, +0x3c adjustor
+    RBX::Reflection::Value value;             // +0x40
+};
+
+extern "C" void __fastcall fn_004a0780(BoundSetter* self, int unusedEdx, Instance* arg1, ArgSource* arg2)
+{
+    RBX::Reflection::Value v(self->value);
+    arg2->get(1, &v);
+    Target* t = dynamic_cast<Target*>(arg1);
+    if (!t)
+        throw std::bad_cast("bad cast");
+    (t->*(self->setter))(v.convert<int>());
+}

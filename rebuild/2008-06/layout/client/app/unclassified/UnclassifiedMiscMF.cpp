@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007efbe0.cpp
+// AutoRecover_0044a320.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efbe0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0044a320.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local declaration of RBX::Name; no header was provided for it.
-namespace RBX
-{
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
-}
+#include <ostream>
+#include <new>
 
-// INFERRED: the global is a reference to a declared Name (stored as a pointer at 0x96ee2c).
-const RBX::Name& tag_roblox_code = RBX::Name::declare("roblox_code", -1);
+// INFERRED: this is the out-of-line copy of std::basic_ostream<char>::sentry::sentry(ostream&).
+// Layout: [0] = _Myostr reference, [4] = _Ok.
+extern "C" std::ostream::sentry* __fastcall fn_0044a320(std::ostream::sentry* self, int unusedEdx, std::ostream* os)
+{
+    return new (self) std::ostream::sentry(*os);
+}

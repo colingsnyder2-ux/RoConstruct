@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ee530.cpp
+// AutoRecover_00543670.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ee530.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00543670.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,82 +16,180 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: unknown callees declared via fn_ externs; the structure is guessed from the disassembly and has not been compiled or diffed.
-extern "C" {
-void fn_00557330(void (*fn)(), long* flag);                       // boost::call_once, cdecl
-int __fastcall fn_00563090(void* self, int unusedEdx);            // GuidRegistryMutex::lock
-int __fastcall fn_005630e0(void* self, int unusedEdx);            // GuidRegistryMutex::unlock
-void* fn_00508580(unsigned size, unsigned align);                 // G3D::System::alignedMalloc
-void fn_00508a30(void* p, unsigned char v, unsigned n);           // G3D::System::memset
-int __fastcall fn_004e93b0(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004d7e30(void* self, int unusedEdx);
-int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-int fn_006a0920(int a1);
-int fn_004eca60(void);
-int __fastcall fn_004fa590(void* self, int unusedEdx, int a1, int a2);  // TorsoMesh ctor
-void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);        // setPointer
-void __fastcall fn_0045ad90(void* self, int unusedEdx);                 // zeroWeakPointers
-void fn_006a1598(void* p, unsigned size, int count, void (__stdcall* ctor)(void*), void (__stdcall* dtor)(void*));
-void fn_006a165b(void* p, unsigned size, int count, void (__stdcall* dtor)(void*));
-extern long __stdcall InterlockedIncrement(long volatile*);
-extern long __stdcall InterlockedDecrement(long volatile*);
-extern char g_onceFlag_00972748;
-void init_004d9870();
-extern unsigned char* g_registry_00972730;
-}
+#include <string>
+#include <stdexcept>
 
-extern "C" void* fn_004ee530(int pos, unsigned key)
+// INFERRED: this is the checked std::set<int>::erase(iterator) tree-removal
+// routine (VC9 _Tree::erase), with one proxy dword and one node dword per
+// iterator.
+
+struct Local_00543670Iter {
+    int proxy;
+    int node;
+};
+
+struct Local_00543670Tree {
+    char pad[0xc];
+    char alloc[0x10];   // allocator subobject at +0xc
+    unsigned size;      // +0x1c
+};
+
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);          // iterator::_Mynode
+extern "C" int __fastcall fn_005428f0(void* self, int unusedEdx);          // iterator::operator++
+extern "C" int fn_00541d90(int a1);                                        // _Isnil
+extern "C" int fn_00541da0(int a1);                                        // _Right
+extern "C" int fn_0054c630(int a1);                                        // _Left
+extern "C" int fn_0054c640(int a1);                                        // _Parent
+extern "C" int fn_00543630(int a1);                                        // _Color
+extern "C" int fn_00545510(int a1);                                        // _Min
+extern "C" int fn_005454d0(int a1);                                        // _Max
+extern "C" int __fastcall fn_004024a0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx);          // _Root
+extern "C" int __fastcall fn_005508e0(void* self, int unusedEdx);          // _Lmost
+extern "C" int __fastcall fn_0054cec0(void* self, int unusedEdx);          // _Rmost
+extern "C" int __fastcall fn_00550900(void* self, int unusedEdx, int a1);  // _Lrotate
+extern "C" int __fastcall fn_00544070(void* self, int unusedEdx, int a1);  // _Rrotate
+extern "C" int __fastcall fn_005442d0(void* self, int unusedEdx, int a1);  // destroy
+extern "C" int __fastcall fn_00543610(void* self, int unusedEdx, int a1, int a2); // deallocate
+extern "C" int __fastcall fn_00544730(void* self, int unusedEdx, int a1, int a2, int a3); // _Make_iter
+extern "C" void* __fastcall fn_00543670(Local_00543670Tree* self, int unusedEdx, int retSlot, int proxy, int node);
+
+#define ISNIL(n)   (*(char*)fn_00541d90(n))
+#define RIGHT(n)   (*(int*)fn_00541da0(n))
+#define LEFT(n)    (*(int*)fn_0054c630(n))
+#define PARENT(n)  (*(int*)fn_0054c640(n))
+#define COLOR(n)   (*(char*)fn_00543630(n))
+
+extern "C" void* __fastcall fn_00543670(Local_00543670Tree* self, int unusedEdx, int retSlot, int proxy, int node)
 {
-    unsigned char* reg = g_registry_00972730;
-    fn_00557330(init_004d9870, (long*)&g_onceFlag_00972748);
-    void* mtx = reg + 0x10;
-    fn_00563090(mtx, 0);
+    Local_00543670Iter where;
+    where.proxy = proxy;
+    where.node = node;
 
-    unsigned char** buckets = *(unsigned char***)(reg + 8);
-    unsigned nb = *(unsigned*)(reg + 0xc);
-    unsigned char* n = buckets[key % nb];
-    while (n && !(*(unsigned*)n == key && *(unsigned*)(n + 4) == key))
-        n = *(unsigned char**)(n + 0x18);
+    if (ISNIL(fn_0054bf70(&where, 0)))
+        throw std::out_of_range(std::string("invalid map/set<T> iterator"));
 
-    if (!n) {
-        void* tmp = fn_00508580(0x28, 0x10);
-        fn_00508a30(tmp, 0, 0x28);
-        fn_004e93b0(reg, 0, (int)&key, (int)&tmp);
-        fn_004d7e30(&tmp, 0);
-        buckets = *(unsigned char***)(reg + 8);
-        nb = *(unsigned*)(reg + 0xc);
-        n = buckets[key % nb];
-        while (n && !(*(unsigned*)n == key && *(unsigned*)(n + 4) == key))
-            n = *(unsigned char**)(n + 0x18);
+    int erased = fn_0054bf70(&where, 0);
+    fn_005428f0(&where, 0);
+
+    int pnode = erased;
+    int fixnode;
+    int fixnodeparent;
+
+    if (ISNIL(LEFT(pnode)))
+        fixnode = RIGHT(pnode);
+    else if (ISNIL(RIGHT(pnode)))
+        fixnode = LEFT(pnode);
+    else {
+        pnode = fn_0054bf70(&where, 0);
+        fixnode = RIGHT(pnode);
     }
 
-    void* entry = n + 8;
-    if (!fn_004e5cd0(entry, 0, pos)) {
-        char tmp2[4];
-        fn_004e7630(entry, 0, pos, (int)tmp2);
+    if (pnode == erased) {
+        fixnodeparent = PARENT(erased);
+        if (!ISNIL(fixnode))
+            PARENT(fixnode) = fixnodeparent;
+        if (*(int*)fn_005423f0(self, 0) == erased)
+            *(int*)fn_005423f0(self, 0) = fixnode;
+        else if (LEFT(fixnodeparent) == erased)
+            LEFT(fixnodeparent) = fixnode;
+        else
+            RIGHT(fixnodeparent) = fixnode;
+
+        if (*(int*)fn_005508e0(self, 0) == erased)
+            *(int*)fn_005508e0(self, 0) = ISNIL(fixnode) ? fixnodeparent : fn_00545510(fixnode);
+        if (*(int*)fn_0054cec0(self, 0) == erased)
+            *(int*)fn_0054cec0(self, 0) = ISNIL(fixnode) ? fixnodeparent : fn_005454d0(fixnode);
+    } else {
+        PARENT(LEFT(erased)) = pnode;
+        LEFT(pnode) = LEFT(erased);
+        if (pnode == RIGHT(erased))
+            fixnodeparent = pnode;
+        else {
+            fixnodeparent = PARENT(pnode);
+            if (!ISNIL(fixnode))
+                PARENT(fixnode) = fixnodeparent;
+            LEFT(fixnodeparent) = fixnode;
+            RIGHT(pnode) = RIGHT(erased);
+            PARENT(RIGHT(erased)) = pnode;
+        }
+        if (*(int*)fn_005423f0(self, 0) == erased)
+            *(int*)fn_005423f0(self, 0) = pnode;
+        else if (LEFT(PARENT(erased)) == erased)
+            LEFT(PARENT(erased)) = pnode;
+        else
+            RIGHT(PARENT(erased)) = pnode;
+        PARENT(pnode) = PARENT(erased);
+        char t = COLOR(pnode);
+        COLOR(pnode) = COLOR(erased);
+        COLOR(erased) = t;
     }
-    int* slot = (int*)fn_004e5d30(entry, 0, pos);
-    int* obj = (int*)*slot;
-    if (!obj) {
-        void* mem = (void*)fn_006a0920(0x8c);
-        obj = 0;
-        if (mem)
-            obj = (int*)fn_004fa590(mem, 0, pos, key);
-        fn_00598fa0(slot, 0, obj);
-        int cnt = ++*(int*)(reg + 0x5c);
-        if (cnt % 100 == 0) {
-            int* held = (int*)*slot;
-            if (held)
-                InterlockedIncrement((long*)(held + 1));
-            fn_004eca60();
-            if (held && InterlockedDecrement((long*)(held + 1)) == 0) {
-                fn_0045ad90(held, 0);
-                ((void (__thiscall*)(void*, int))(*(void***)held)[0])(held, 1);
+
+    if (COLOR(erased) == 1) {
+        for (; fixnode != *(int*)fn_005423f0(self, 0) && COLOR(fixnode) == 1;
+             fixnodeparent = PARENT(fixnode)) {
+            if (fixnode == LEFT(fixnodeparent)) {
+                pnode = RIGHT(fixnodeparent);
+                if (COLOR(pnode) == 0) {
+                    COLOR(pnode) = 1;
+                    COLOR(fixnodeparent) = 0;
+                    fn_00550900(self, 0, fixnodeparent);
+                    pnode = RIGHT(fixnodeparent);
+                }
+                if (ISNIL(pnode))
+                    fixnode = fixnodeparent;
+                else if (COLOR(LEFT(pnode)) == 1 && COLOR(RIGHT(pnode)) == 1) {
+                    COLOR(pnode) = 0;
+                    fixnode = fixnodeparent;
+                } else {
+                    if (COLOR(RIGHT(pnode)) == 1) {
+                        COLOR(LEFT(pnode)) = 1;
+                        COLOR(pnode) = 0;
+                        fn_00544070(self, 0, pnode);
+                        pnode = RIGHT(fixnodeparent);
+                    }
+                    COLOR(pnode) = COLOR(fixnodeparent);
+                    COLOR(fixnodeparent) = 1;
+                    COLOR(RIGHT(pnode)) = 1;
+                    fn_00550900(self, 0, fixnodeparent);
+                    break;
+                }
+            } else {
+                pnode = LEFT(fixnodeparent);
+                if (COLOR(pnode) == 0) {
+                    COLOR(pnode) = 1;
+                    COLOR(fixnodeparent) = 0;
+                    fn_00544070(self, 0, fixnodeparent);
+                    pnode = LEFT(fixnodeparent);
+                }
+                if (ISNIL(pnode))
+                    fixnode = fixnodeparent;
+                else if (COLOR(RIGHT(pnode)) == 1 && COLOR(LEFT(pnode)) == 1) {
+                    COLOR(pnode) = 0;
+                    fixnode = fixnodeparent;
+                } else {
+                    if (COLOR(LEFT(pnode)) == 1) {
+                        COLOR(RIGHT(pnode)) = 1;
+                        COLOR(pnode) = 0;
+                        fn_00550900(self, 0, pnode);
+                        pnode = LEFT(fixnodeparent);
+                    }
+                    COLOR(pnode) = COLOR(fixnodeparent);
+                    COLOR(fixnodeparent) = 1;
+                    COLOR(LEFT(pnode)) = 1;
+                    fn_00544070(self, 0, fixnodeparent);
+                    break;
+                }
             }
         }
+        COLOR(fixnode) = 1;
     }
-    fn_005630e0(mtx, 0);
-    return obj;
+
+    fn_005442d0(self->alloc, 0, erased);
+    fn_00543610(self->alloc, 0, erased, 1);
+    if (self->size > 0)
+        --self->size;
+
+    fn_00544730(self, 0, retSlot, where.proxy, where.node);
+    return (void*)retSlot;
 }

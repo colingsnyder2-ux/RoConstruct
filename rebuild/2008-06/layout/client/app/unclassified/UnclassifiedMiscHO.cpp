@@ -1,10 +1,10 @@
 // =============================================================================
-// TypedPropertyDescriptor__Inferred_00597f30.cpp
+// AutoRecover_00414510.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TypedPropertyDescriptor__Inferred_00597f30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00414510.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,56 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/TextureId.h"
-#include "reflection/reflection.h"
-#include "util/Name.h"
+// INFERRED: MSVCR90 import, called through [0x802890]; not declared by the headers available here
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-namespace RBX
-{
-namespace Reflection
-{
+// INFERRED: checked-iterator layout {container proxy, node}; std::map<InstanceHandle,int> with _SECURE_SCL
+struct Node { Node* left; Node* parent; Node* right; };
+struct Iter { void* cont; Node* ptr; };
+struct Tree {
+    void* proxy;       // +0
+    int pad[5];        // +4..+17
+    Node* head;        // +0x18
+    int size;          // +0x1c
+};
 
-template<>
-void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const
-{
-	getset->setValue(instance, value.get<TextureId>());
-}
+extern "C" void __fastcall fn_00414370(Tree* self, int unusedEdx, Node* where);
+extern "C" void __fastcall fn_005b7250(Iter* self);
+extern "C" Iter* __fastcall fn_00413d70(Tree* self, int unusedEdx, Iter* ret, void* cont, Node* node);
 
-}
+extern "C" Iter* __fastcall fn_00414510(Tree* self, int unusedEdx, Iter* ret,
+                                        void* fcont, Node* fnode, void* lcont, Node* lnode)
+{
+    Iter first = { fcont, fnode };
+    Node* head = self->head->left;
+    if (!first.cont || first.cont != self->proxy)
+        _invalid_parameter_noinfo();
+    if (first.ptr == head) {
+        Node* h = self->head;
+        if (!lcont || lcont != self->proxy)
+            _invalid_parameter_noinfo();
+        if (lnode == h) {
+            fn_00414370(self, 0, self->head->parent);
+            self->head->parent = self->head;
+            self->size = 0;
+            self->head->left = self->head;
+            self->head->right = self->head;
+            ret->ptr = self->head->left;
+            ret->cont = self->proxy;
+            return ret;
+        }
+    }
+    for (;;) {
+        if (!first.cont || first.cont != lcont)
+            _invalid_parameter_noinfo();
+        if (first.ptr == lnode)
+            break;
+        Iter where = first;
+        fn_005b7250(&first);
+        Iter tmp;
+        fn_00413d70(self, 0, &tmp, where.cont, where.ptr);
+    }
+    ret->cont = self->proxy;
+    ret->ptr = lnode;
+    return ret;
 }

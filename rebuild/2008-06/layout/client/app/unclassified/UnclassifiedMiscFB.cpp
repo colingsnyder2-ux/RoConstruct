@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005527f0.cpp
+// AutoRecover_008006b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005527f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_008006b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the target is the default constructor of G3D::Array<const void*>.
-// No header excerpt was available, so a minimal local declaration of the class is
-// used. It only exists to produce the mangled name of the private init(int,int)
-// callee, ?init@?$Array@PBX@G3D@@AAEXHH@Z. The real member layout is unknown and
-// not needed here.
-namespace G3D
+// INFERRED: BoundProp<TextureId,1> derives from a polymorphic base; dtor frees owned ptr at +0x18,
+namespace RBX
 {
-
-template <class T>
-class Array {
+class TextureId;
+namespace Reflection
+{
+class PropBase {
 public:
-    Array* construct_() {
-        init(0, 0);
-        return this;
-    }
-
-private:
-    void init(int numElements, int maxElements);
+    virtual ~PropBase() {}
+    int pad[5]; // INFERRED: +4..+0x14, untouched by dtor
 };
-
+template <class T, int N>
+class BoundProp : public PropBase {
+public:
+    virtual ~BoundProp() { if (owned) ::operator delete(owned); }
+    void* owned; // +0x18
+};
 }
-
-extern "C" G3D::Array<const void*>* __fastcall fn_005527f0(G3D::Array<const void*>* self, int unusedEdx)
-{
-    return self->construct_();
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00542910.cpp
+// AutoRecover_00800310.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00542910.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00800310.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: local minimal class declaration; real Wml header not available.
-namespace Wml
-{
-template <class Real> class ConvexHull2 {
-public:
-    class SortedVertex {
-    public:
-        SortedVertex();
-    };
-};
-}
+// INFERRED: BoundProp<TextureId,1> object at 0x97bf20 (vptr at +0, owned pointer at +0x18);
+// INFERRED: globals are modelled as raw extern slots because no native header declares the object.
+#include <new>
 
-extern "C" void __fastcall fn_005445b0(void* self, int unusedEdx);
+extern void* g_0097bf20;
+extern void* g_0097bf38;
+extern char g_0080b730[];
 
-template <>
-Wml::ConvexHull2<float>::SortedVertex::SortedVertex()
+extern "C" void fn_00800310(void)
 {
-    fn_005445b0(this, 0);
+    if (g_0097bf38)
+        ::operator delete(g_0097bf38);
+    g_0097bf20 = g_0080b730;
 }

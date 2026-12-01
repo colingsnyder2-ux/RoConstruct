@@ -1,154 +1,175 @@
-// 004ac370: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "tool/ToolsArrow.h"
-#include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sArrowTool>();
-
-// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).
-// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.
-// Statement order follows the byte-exact mined analogs; all object access uses the native classes.
-#include "Network/PhysicsSenders2008.h"
+// 2008-06 native RBX::Network::Replicator constructor 004b9bd0 and destructor 004b96b0 (inactive). Declarations and member
+// layout in native-headers/Network/Replicator2008.h. Constructor statement order after the server-verified mined analog
+// src/2008-06/004b9bd0.cpp. Destructor after the server-verified mined analog src/2008-06/004b96b0.cpp:
+// the only user statement is peer->DetachPlugin(this) (RakPeerInterface slot 59, +0xec, PluginInterface subobject
+// +0x2b74) behind a NULL test; the members are then destroyed in reverse declaration order (+0x2d48 .. +0x2b80).
 #include "Network/Replicator2008.h"
+#include "Network/ReplicatorMarker.h"
+#include "util/Profiling.h"
+#include "RakPeerInterface.h"
 #include "Network/NetworkSettings.h"
-#include "Network/Player.h"
-#include "AppUnit49C_2008/Streaming2008.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/PhysicsService.h"
-#include "v8tree/Service.h"
+#include "Network/PhysicsSenders2008.h"
+#include <G3D/System.h>
 #include "reflection/signal.h"
-#include <RakPeerInterface.h>
-#include <GetTime.h>
-#include <boost/bind.hpp>
-#include <algorithm>
-
-namespace
-{
-	// Mutable .data float 0093cc40 in the client.
-	float physicsResetValue = 2.0f;
-
-	// 004c9cf0: the modifier bound by sendPackets at 004cd02d.
-	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
-	{
-		item.lastFrame = item.part->getCoordinateFrame();
-		item.accumulated = physicsResetValue;
-		item.lastSendStep = 0;
-	}
-}
 
 namespace RBX
 {
 	namespace Network
 	{
-		int PhysicsSender::sendPackets(int maxPackets)
+		// Dynamic initializer 007f2170 (registry placeholder func_007f2170; atexit 007fc320): SignalDesc<Replicator,
+		// void(std::string, bool)> constructor 004b3e00 (vtable 00824c98, RTTI .?AV?$SignalDesc@VReplicator@...) on
+		// 009717d0 with "Disconnection" 008256a8, "peer" 00823258, "lostConnection" 008256b8 (donor Replicator.h
+		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
+		// declare the static member; the descriptor object and its constructor are the same.
+		static Reflection::SignalDesc<Replicator, void(std::string, bool)> event_Disconnection("Disconnection", "peer", "lostConnection");
+
+		// 004b9bd0 (ret 0xc): DescribedNonCreatable 004b9ad0, PluginInterface 0049ed30, G3D::System::time 00508410,
+		// DescriptorDictionary constructors 004b1570 / 004b1620, CodeProfiler(const char*) 005c43a0 ("Replication" ..
+		// "Write"), CountProfiler(const char*) 005c43d0 ("Bits Received" .. "Split Messages Sent"), NetworkSettings
+		// physicsSendMethod (+0x134: PhysicsSender 004ccb10 / RoundRobinPhysicsSender 004c99c0) and physicsReceiveMethod
+		// (+0x138: inline DirectPhysicsReceiver / InterpolatingPhysicsReceiver 004b5e80), AttachPlugin (slot 58, +0xe8),
+		// SystemAddress::ToString 004a98b0 on the argument, Instance::setName 0055af90, profiler parents (+0xc040).
+		Replicator::Replicator(SystemAddress remotePlayerId, RakPeerInterface* peer)
+			: lastSendTime(G3D::System::time()),
+			  players(NULL),
+			  sendPhysicsEnabled(false),
+			  deserializeProperty(NULL),
+			  removingInstance(NULL),
+			  profileReplication(new Profiling::CodeProfiler("Replication")),
+			  profileDataListening(new Profiling::CodeProfiler("Data Listening")),
+			  profileDataIn(new Profiling::CodeProfiler("Data In")),
+			  profileDataOut(new Profiling::CodeProfiler("Data Out")),
+			  profilePhysicsIn(new Profiling::CodeProfiler("Physics In")),
+			  profilePhysicsOut(new Profiling::CodeProfiler("Physics Out")),
+			  profileStep(new Profiling::CodeProfiler("Step")),
+			  profileWrite(new Profiling::CodeProfiler("Write")),
+			  profileBitsReceived(new Profiling::CountProfiler("Bits Received")),
+			  profileBitsSent(new Profiling::CountProfiler("Bits Sent")),
+			  profileUnsplitMessagesSent(new Profiling::CountProfiler("Unsplit Messages Sent")),
+			  profileSplitMessagesSent(new Profiling::CountProfiler("Split Messages Sent")),
+			  receivedGlobals(false),
+			  disconnected(false),
+			  peer(peer),
+			  remotePlayerId(remotePlayerId),
+			  counter0(0),
+			  lastReceivedName(NULL)
 		{
-			PartItems::nth_index<1>::type& index = items.get<1>();
-			PartItems::nth_index<1>::type::iterator& cursor = nextItem;
-			unsigned int maxBytes = this->replicator->peer->GetMTUSize(this->replicator->remotePlayerId);
-			maxBytes += NetworkSettings::singleton().physicsMtuAdjust;
-			RakNet::BitStream packet(maxBytes);
-			int packets = 0;
-			bool open = false;
-
-			while (cursor != index.end())
+			switch (NetworkSettings::singleton().physicsSendMethod)
 			{
-				if (!open)
-				{
-					if (packets >= maxPackets)
-						break;
-					packet.Reset();
-					++packets;
-					open = true;
-					packet << (unsigned char)24;
-					packet << (int)RakNet::GetTime();
-					packet << (unsigned char)80;
-				}
-
-				PartItem snapshot(*cursor);
-				if (!writePhysicsSnapshot(packet, snapshot))
-				{
-					++cursor;
-					continue;
-				}
-
-				if (snapshot.part->getPrimitive()->getAssembly())
-				{
-					snapshot.accumulated = physicsResetValue;
-					snapshot.lastFrame = snapshot.part->getCoordinateFrame();
-					index.modify(cursor, boost::bind(&resetPhysicsItem, _1));
-					++cursor;
-				}
-				else
-				{
-					cursor = index.erase(cursor);
-				}
-
-				if ((unsigned int)packet.GetNumberOfBytesUsed() > maxBytes)
-				{
-					this->replicator->serializeId(packet, 0);
-					this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
-						this->replicator->remotePlayerId, false);
-					open = false;
-				}
+			case NetworkSettings::ErrorComputation:
+				physicsSender.reset(new PhysicsSender(this));
+				break;
+			case NetworkSettings::RoundRobin:
+				physicsSender.reset(new RoundRobinPhysicsSender(this));
+				break;
 			}
 
-			if (open)
+			switch (NetworkSettings::singleton().physicsReceiveMethod)
 			{
-				this->replicator->serializeId(packet, 0);
-				this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
-					this->replicator->remotePlayerId, false);
+			case NetworkSettings::Direct:
+				physicsReceiver.reset(new DirectPhysicsReceiver(this));
+				break;
+			case NetworkSettings::Interpolation:
+				physicsReceiver.reset(new InterpolatingPhysicsReceiver(this));
+				break;
 			}
-			return packets;
+
+			if (peer)
+				peer->AttachPlugin(this);
+
+			Instance::setName(remotePlayerId.ToString(true));
+
+			profileDataListening->parent = profileReplication.get();
+			profileDataIn->parent = profileReplication.get();
+			profileDataOut->parent = profileReplication.get();
+			profilePhysicsIn->parent = profileReplication.get();
+			profilePhysicsOut->parent = profileReplication.get();
+			profileStep->parent = profilePhysicsOut.get();
+			profileWrite->parent = profilePhysicsOut.get();
 		}
 
-		void PhysicsSender::step()
+		// 004b96b0
+		Replicator::~Replicator()
 		{
-			if (!physicsService)
-			{
-				physicsService = shared_from(ServiceProvider::create<PhysicsService>(replicator));
-				std::for_each(physicsService->parts.begin(), physicsService->parts.end(),
-					boost::bind(&PhysicsSender::addPhysicsInstance, this,
-						boost::bind(&shared_from<Instance>, _1)));
-				partAddedConnection = PhysicsService::eventAdded.connect(physicsService.get(),
-					boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
-			}
-
-			++stepCount;
-			ModelInstance* character = 0;
-			G3D::CoordinateFrame playerFrame;
-			Player* player = this->replicator->findTargetPlayer();
-			if (player)
-			{
-				character = player->getCharacter();
-				if (character)
-				{
-					PartInstance* primary = character->getPrimaryPart();
-					if (primary)
-						playerFrame = primary->getCoordinateFrame();
-				}
-			}
-
-			int budget = NetworkSettings::singleton().physicsReplicationUpdateRate / 30;
-			if (!budget)
-				budget = 1;
-			PartItems::nth_index<2>::type& index = items.get<2>();
-			while (budget > 0)
-			{
-				PartItems::nth_index<2>::type::iterator next = index.begin();
-				if (next == index.end())
-					break;
-				PartItem snapshot(*next);
-				if (snapshot.lastSendStep > 0)
-					--budget;
-				if (snapshot.update(playerFrame, character, stepCount))
-					index.replace(next, snapshot);
-				else
-					break;
-			}
-			nextItem = items.get<1>().begin();
+			if (peer)
+				peer->DetachPlugin(this);
 		}
 	}
 }
+
+// 004b4110 (registry placeholder func_004b4110, ret 8): dynamic_cast<Replicator&> (__RTDynamicCast with the
+// DescribedBase 009291fc / Replicator 00938db4 type descriptors, std::bad_cast on failure), then the bound void()
+// member through the descriptor's pointer-to-member at +0x38 / +0x3c: BoundFuncDesc<Replicator, void(void), 0>::execute.
+template class RBX::Reflection::BoundFuncDesc<RBX::Network::Replicator, void(void), 0>;
+
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX
+{
+	template const Name& Name::declare<sSnap>();
+	template const Name& Name::declare<sWeld>();
+	template const Name& Name::declare<sGlue>();
+	template const Name& Name::declare<sRotate>();
+	template const Name& Name::declare<sRotateP>();
+	template const Name& Name::declare<sRotateV>();
+	template const Name& Name::declare<sMotor>();
+}
+
+// 2008-06 native rows of the joint-creator block 004b21c0..004b337f inside the application range 004b0000..004bc000
+// (inactive). Verified by tests/record_native_app_unit4b0_2008.py. All headers are read-only here.
+//
+// The block is one run of compiler-emitted template instances, in the order Lighting, Snap, Weld, Glue, Rotate,
+// RotateP, RotateV, Motor. Each class has four bodies:
+//   * FactoryProduct<C, D, N>::Creator::create() const (175 B, slot 0 of the Creator vtable): calls
+//     Creatable<Instance>::create<C>() and returns it as shared_ptr<Object>;
+//   * boost::detail::shared_count(C*, Creatable<Instance>::Deleter) (131 B; counted by creatable-shared-count);
+//   * boost::shared_ptr<C>(C*, Creatable<Instance>::Deleter) (171 B, the enable_shared_from_this hook-up);
+//   * Creatable<Instance>::create<C>() (120 B: malloc(sizeof(C)), C(), shared_ptr<C>(p, Deleter())).
+// Lighting's create<Lighting> 004adb60 and its shared_ptr / shared_count sit below the range (lighting2008).
+// sizeof(C) comes from the native v8datamodel/JointInstance.h: malloc 0x154 in create<Weld> 004b2620 and the
+// other create<C> rows.
+#include "v8datamodel/Lighting2008.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+
+template boost::shared_ptr<RBX::Weld> RBX::Creatable<RBX::Instance>::create<RBX::Weld>();
+template boost::shared_ptr<RBX::Glue> RBX::Creatable<RBX::Instance>::create<RBX::Glue>();
+template boost::shared_ptr<RBX::Rotate> RBX::Creatable<RBX::Instance>::create<RBX::Rotate>();
+template boost::shared_ptr<RBX::RotateP> RBX::Creatable<RBX::Instance>::create<RBX::RotateP>();
+template boost::shared_ptr<RBX::RotateV> RBX::Creatable<RBX::Instance>::create<RBX::RotateV>();
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Lighting, RBX::Instance, RBX::sLighting>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::AutoJoint, RBX::sSnap>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::AutoJoint, RBX::sWeld>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::AutoJoint, RBX::sGlue>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::AutoJoint, RBX::sRotate>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::AutoJoint, RBX::sRotateP>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::AutoJoint, RBX::sRotateV>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::AutoJoint, RBX::sMotor>::Creator::create() const;
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::shared_ptr<RBX::Glue>;
+template class boost::shared_ptr<RBX::Lighting>;
+template class boost::shared_ptr<RBX::Motor>;
+template class boost::shared_ptr<RBX::Rotate>;
+template class boost::shared_ptr<RBX::RotateP>;
+template class boost::shared_ptr<RBX::RotateV>;
+template class boost::shared_ptr<RBX::Snap>;
+
+// 004ac370: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "tool/ToolsArrow.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sArrowTool>();
 
 #include "Network/Players.h"
 
@@ -156,6 +177,19 @@ namespace RBX { namespace Network {
 bool Replicator::canSendItems() { return receivedGlobals; }
 Player* Replicator::findTargetPlayer() { return players ? players->getLocalPlayer() : 0; }
 } }
+
+// INFERRED: RBX::GuidItem::sub_004b3dd0 (placeholder name for 004b3dd0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/GuidItem.h"
+
+namespace RBX { class Instance; }
+
+void RBX::GuidItem<RBX::Instance>::sub_004b3dd0(const RBX::Guid::Data& data)
+{
+    this->~GuidItem();
+    guid.assign(data);
+    registerGuid();
+    onGuidChanged();
+}
 
 // 2008-06 native RBX::Network::Server (inactive); evidence in native-headers/Network/Server2008.h.
 // Verified by tests/record_native_network_client_server2008.py. Original bodies: constructor 004a4b30,
@@ -167,6 +201,7 @@ Player* Replicator::findTargetPlayer() { return players ? players->getLocalPlaye
 #include "script/Script.h"
 #include "util/standardout.h"
 #include "MessageIdentifiers.h"
+#include <boost/bind.hpp>
 
 namespace RBX
 {

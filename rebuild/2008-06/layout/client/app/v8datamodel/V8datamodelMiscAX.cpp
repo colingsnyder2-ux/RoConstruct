@@ -1,10 +1,10 @@
 // =============================================================================
-// datamodel__DataModelCtor2008.cpp
+// DataModel__AutoRecover_005be120.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__DataModelCtor2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel__AutoRecover_005be120.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: member names/order follow native-headers/v8datamodel/DataModel.h.
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "gui/Gui.h"
-#include "util/Object.h"
+#include <sstream>
+#include <string>
+#include <boost/lexical_cast.hpp>
+#include <boost/throw_exception.hpp>
 
-namespace RBX
+// INFERRED: this is boost::lexical_cast<int>(const std::string&) inlined as a standalone function.
+extern "C" int fn_005be120(const std::string& arg)
 {
-	DataModel::DataModel()
-		: VerbContainer(NULL),
-		  workspace(Creatable<Instance>::create<Workspace>(this)),
-		  guiRoot(Creatable<Instance>::create<GuiRoot>()),
-		  guiHooks(Creatable<Instance>::create<GuiRoot>()),
-		  guiTarget(NULL),
-		  forceArrowCursor(true),
-		  drawId(0),   // 0057bb3a stores 0 at +0x250 (drawId; tempMetric is +0x254, see 0057a1fa); 2007 donor DataModel.cpp:715
-		  dirty(false),
-		  renderEnabled(false),
-		  mutex(new boost::recursive_mutex)
-	{
-		setName("Level");
-	}
-}
+    std::stringstream ss;
+    ss.unsetf(std::ios_base::skipws);
+    ss.precision(10);
 
-template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();
+    int result;
+    if (!(ss << arg).fail() && !(ss >> result).fail() && ss.get() == EOF)
+        return result;
+
+    boost::throw_exception(boost::bad_lexical_cast());
+    return 0;
+}

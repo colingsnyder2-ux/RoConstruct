@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00448950.cpp
+// AutoRecover_007ff380.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448950.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ff380.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::ShadowMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::ShadowMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::ShadowMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::ShadowMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::ShadowMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::ShadowMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::ShadowMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::ShadowMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+#include <new>
+
+// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
+namespace RBX
+{
+    class TextureId {};
+    namespace Reflection
+    {
+        struct PropBase {
+            virtual ~PropBase() {}
+        };
+        // INFERRED: owning member destroyed after the BoundProp body, before the base vptr reset
+        struct Owned {
+            void* p;
+            ~Owned() {
+                if (p)
+                    ::operator delete(p);
+            }
+        };
+        template<class T, int N>
+        class BoundProp : public PropBase {
+        public:
+            int pad[5];
+            Owned owned;
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}

@@ -1,55 +1,87 @@
-extern "C" int __fastcall fn_005fbff0(void* self, int unusedEdx, int a1);
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+#include <functional>
+#include <boost/shared_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/signal.hpp>
 
-// INFERRED: layout from disassembly; vector-like container of 8-byte elements (begin +0xc, end +0x10).
-struct PairVec {
-    char pad[0xc];
-    struct Elem { int first; int second; } *begin;
-    Elem* end;
+namespace RBX { class Instance; }
+
+// INFERRED: this target is the vendor (boost.signals) template member
+//   signal1<void, shared_ptr<Instance>, last_value<void>, int, std::less<int>,
+//           function<void(shared_ptr<Instance>)> >::connect(const slot_type&, connect_position)
+// as instantiated from v8datamodel/FlagStand.cpp. Its body is:
+//
+//   if (!in_slot.is_active()) return signals::connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), stored_group(),
+//                             in_slot.get_data(), at);
+//
+// We reproduce it by explicitly instantiating that exact member, so the
+// compiler emits the vendor implementation with its real mangled name.
+
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal1;
+
+template boost::signals::connection
+InstanceSignal1::connect(const InstanceSignal1::slot_type& in_slot,
+                         boost::signals::connect_position at);
+
+#include <stdlib.h>
+
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
+// Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
+struct SignalDescStub {
+    // ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z (0x0041bd20)
+    void ctor(const char* name, const char* arg);
 };
 
-struct Target {
-    char pad[0x108];
-    PairVec* vec;
-};
+// INFERRED: global object at 0x96ce90
+extern SignalDescStub g_0096ce90;
 
-extern "C" bool __fastcall fn_005fc0a0(Target* self, int unusedEdx, unsigned int index)
+// INFERRED: compiler-generated atexit destructor stub for the global above
+extern "C" void fn_007fa760();
+
+extern "C" void fn_007eef20()
 {
-    PairVec* v = self->vec;
-    unsigned int size = v ? (unsigned int)(v->end - v->begin) : 0;
-    if (index > size)
-        return false;
-    unsigned int i = index - 1;
-    if (i >= (unsigned int)(v->end - v->begin))
-        _invalid_parameter_noinfo();
-    fn_005fbff0(self, 0, v->begin[i].first);
-    return true;
+    g_0096ce90.ctor("DocumentComplete", "url");
+    atexit(fn_007fa760);
 }
 
-namespace RBX {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
+// 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+#include <string>
+#include <vector>
+#include <boost/bind.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
+
+#include <new>
+
+extern "C" int __fastcall fn_0041a820(void* self, int unusedEdx, int a1);
+
+// INFERRED: holder<boost::function<void(shared_ptr<Instance>)>> is 0x28 bytes:
+// vtable at +0, 'held' (the boost::function) at +8. Its copy constructor is fn_0041a820,
+// a real __thiscall constructor that returns 'this'. It is declared but not defined here,
+// so the compiler emits a thiscall (no edx setup) and uses the returned this in eax.
+struct HolderFn {
+    char data[0x28];
+    HolderFn(const void* value);
 };
+
+// Alias the member-constructor symbol to the fixed-convention fn_ name.
+#pragma comment(linker, "/alternatename:??0HolderFn@@QAE@PBX@Z=@fn_0041a820@12")
+
+// INFERRED: the allocator call at 0x6a0920 is operator new(size_t).
+// virtual placeholder* clone() const { return new holder(held); }
+extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
+{
+    return new HolderFn((const char*)self + 8);
 }
-
-// INFERRED: global reference to the declared Name at 0x96ee54
-const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
-
-// INFERRED: global is a const Name& stored as a pointer
-static const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
-
-
-// INFERRED: tag_name is a namespace-scope reference initialised from Name::declare("name", -1).
-// The compiler emits this dynamic initializer, which stores the returned address in the global.
-const RBX::Name& tag_name = RBX::Name::declare("name", -1);
-
-
-// INFERRED: a file-static reference, which is what produces a plain dynamic initializer
-// that stores the returned address into a global (0x96ee3c).
-static const RBX::Name& tag_description = RBX::Name::declare("description", -1);
-
-
-// INFERRED: the global at 0x96ee40 holds the returned reference, so it is a reference to Name.
-// Its initializer is the dynamic initializer this file defines.
-const RBX::Name& tag_ldraw_filename = RBX::Name::declare("ldraw_filename", -1);

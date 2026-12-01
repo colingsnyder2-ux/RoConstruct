@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568d30.cpp
+// AutoRecover_007fde30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568d30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fde30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is a this-adjusting thunk ("sub ecx,0x14; jmp 0x568d40").
-// The target ABI is required to be __cdecl, and ecx cannot be read from C++
-// without inline asm, so the object pointer is taken as the (only) stack
-// argument and forwarded, adjusted by -0x14, in ecx to the real implementation.
-// INFERRED: callee is a __thiscall-style member (modelled as __fastcall with dummy edx);
-// its return type and any further stack arguments are unknown, so int/none is used.
-extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
+// INFERRED: local stand-ins for the real headers; the compiler generates the
 
-extern "C" int __cdecl fn_00568d30(void* self)
+namespace RBX
 {
-    return fn_00568d40((void*)((char*)self - 0x14), 0);
+    class TextureId {};
+    namespace Reflection
+    {
+        // INFERRED: base descriptor with a vtable (its pointer is reset in the destructor)
+        class PropDescriptorBase {
+        public:
+            PropDescriptorBase() {}
+            virtual __forceinline ~PropDescriptorBase() {}
+            int pad[5];
+        };
+
+        // INFERRED: owned heap buffer at offset 0x18
+        struct OwnedBuffer {
+            char* p;
+            OwnedBuffer() : p(0) {}
+            __forceinline ~OwnedBuffer() { if (p) delete p; }
+        };
+
+        template<class T, int B>
+        class BoundProp : public PropDescriptorBase {
+        public:
+            OwnedBuffer heapData;
+            BoundProp() {}
+            virtual __forceinline ~BoundProp() {}
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }

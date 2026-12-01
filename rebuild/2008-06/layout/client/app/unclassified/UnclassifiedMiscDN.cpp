@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054c610.cpp
+// AutoRecover_00576f90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c610.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00576f90.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly pushes only one argument to fn_00543640, so it is declared
-// with one parameter here instead of the two in the supplied declaration.
-extern "C" int fn_00543640(int a1);
-extern "C" int fn_0054c630(int a1);
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
 
-extern "C" int fn_0054c610(int a1)
+namespace G3D
 {
-    return fn_0054c630(fn_00543640(a1));
+
+// INFERRED: header path "G3D/Array.h" and resize(n, shrinkIfNecessary=true) as func_0048a7c0.
+template<>
+Array<Vector4>& Array<Vector4>::operator=(const Array<Vector4>& other) {
+    resize(other.num, true);
+    for (int i = 0; i < num; ++i) {
+        data[i] = other.data[i];
+    }
+    return *this;
+}
+
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0068df50.cpp
+// AutoRecover_007f69b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0068df50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f69b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: red-black tree left rotate (MSVC std::_Tree::_Lrotate); node layout left,parent,right,color,isnil
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isnil;
+#include <stdlib.h>
+
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
+// Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
+struct SignalDescStub {
+    void ctor(const char* name, const char* arg);
 };
 
-struct TreeHead {
-    int pad[6];
-    TreeNode* head; // +0x18
-};
+// INFERRED: global object at 0x96ce90
+extern SignalDescStub g_0097a88c;
 
-extern "C" void __fastcall fn_0068df50(TreeHead* self, int unusedEdx, TreeNode* x)
+// INFERRED: compiler-generated atexit destructor stub for the global above
+extern "C" void fn_007ff8c0();
+
+extern "C" void fn_007f69b0()
 {
-    TreeNode* y = x->right;
-    x->right = y->left;
-    if (!y->left->isnil)
-        y->left->parent = x;
-    y->parent = x->parent;
-    if (x == self->head->parent)
-        self->head->parent = y;
-    else if (x == x->parent->left)
-        x->parent->left = y;
-    else
-        x->parent->right = y;
-    y->left = x;
-    x->parent = y;
+    g_0097a88c.ctor("DocumentComplete", "url");
+    atexit(fn_007ff8c0);
 }

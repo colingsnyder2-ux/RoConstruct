@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ef7b0.cpp
+// AutoRecover_00551f30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ef7b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551f30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,74 +16,83 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the target is a cached factory. It looks up a 24-byte key
-// (Vector3, int, Vector2) in a map guarded by a mutex. On a miss it creates
-// a new 0x8c-byte object and stores it in the map. On a hit it returns the
-// cached pointer.
+// INFERRED: the symbol names in the disassembly comments do not match what the
 
 extern "C" {
-void fn_00557330(void (*once)(), long* flag);                       // boost::call_once
-void fn_004d98d0();                                                 // once-init routine
-extern long g_once_flag_0097274c;
-extern char* g_registry_00972734;                                   // singleton registry
+void* __fastcall fn_0071f210(void* self, int unusedEdx);
+void* __fastcall fn_004e8160(void* self, int unusedEdx, float a1);
+void* __fastcall fn_004f0810(void* self, int unusedEdx);
+void* __fastcall fn_004782d0(void* self, int unusedEdx);
+void* __fastcall fn_00514390(void* self, int unusedEdx);
+void* __fastcall fn_00489470(void* self, int unusedEdx);
+void* __fastcall fn_00481520(void* self, int unusedEdx);
+int __fastcall fn_005527f0(void* self, int unusedEdx);
+int __fastcall fn_00540560(void* self, int unusedEdx);
+void* __fastcall fn_004d7560(void* self, int unusedEdx, void* other);
+void __fastcall fn_00502a70(void* self, int unusedEdx);
+void* fn_00551730();
+int __fastcall fn_004dc4e0(void* self, int unusedEdx, int a1);
 
-void __fastcall fn_00563090(void* mutex, int unusedEdx);            // GuidRegistryMutex::lock
-void __fastcall fn_005630e0(void* mutex, int unusedEdx);            // GuidRegistryMutex::unlock
-int  __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
-int  __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
-int  __fastcall fn_005004d0(void* self, int unusedEdx, int a1, int a2, int a3);
-int  __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
-void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr);    // ReferenceCountedPointer<Texture>::setPointer
+// INFERRED: unknown globals, named by address
+extern unsigned char g_009738a0;
+extern int g_00972894;
+extern int g_0097288c;
+// INFERRED: vtable of the derived class (unknown), named by address
+extern void* g_0082d258[];
 }
 
-namespace {
-struct LockGuard {
-    void* m;
-    explicit LockGuard(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~LockGuard() { fn_005630e0(m, 0); }
-};
+typedef int (__fastcall *VFn0)(void* self, int unusedEdx);
+typedef void* (__fastcall *VFn1)(void* self, int unusedEdx, void* out);
 
-struct Key {
-    float x, y, z;
-    int   i;
-    float u, v;
-};
-}
-
-extern "C" int fn_004ef7b0(const float* a, int b, const float* c)
+static inline void** vtbl(void* o)
 {
-    fn_00557330(fn_004d98d0, &g_once_flag_0097274c);
+    return *(void***)o;
+}
 
-    char* reg = g_registry_00972734;
-    LockGuard guard(reg + 0x10);
+extern "C" void* __fastcall fn_00551f30(void* self, int unusedEdx, void* arg1)
+{
+    char* p = (char*)self;
 
-    Key key;
-    key.x = a[0];
-    key.y = a[1];
-    key.z = a[2];
-    key.i = b;
-    key.u = c[0];
-    key.v = c[1];
+    void* src = fn_0071f210(arg1, 0);
+    fn_004e8160(self, 0, *(float*)((char*)src + 0x18));
 
-    char* map = reg + 0x3c;
+    // INFERRED: derived-class vtable
+    *(void***)self = g_0082d258;
 
-    // equal_range-style lookup: range[0] = lower bound, range[1] = upper bound
-    int range[2];
-    fn_004e8720(map, 0, (int)range, (int)&key);
+    fn_004f0810(p + 0x28, 0);
+    fn_004f0810(p + 0x2c, 0);
+    fn_004782d0(p + 0x30, 0);
 
-    int endMarker = *(int*)(map + 0x18);
+    void* o = fn_0071f210(arg1, 0);
+    p[0x60] = (char)((VFn0)vtbl(o)[3])(o, 0);
 
-    if (range[1] == endMarker) {
-        // not found: create and insert
-        int mem = fn_006a0920(0, 0, 0x8c);
-        int obj = 0;
-        if (mem)
-            obj = fn_005004d0((void*)mem, 0, (int)a, b, (int)c);
-        int slot = fn_004ea000(map, 0, (int)&key);
-        fn_00598fa0((void*)slot, 0, obj);
-        return obj;
+    o = fn_0071f210(arg1, 0);
+    p[0x61] = (char)((VFn0)vtbl(o)[4])(o, 0);
+
+    fn_00514390(p + 0x68, 0);
+    fn_00489470(p + 0xb8, 0);
+    fn_00481520(p + 0xd8, 0);
+    fn_005527f0(p + 0xe4, 0);
+    fn_00540560(p + 0xf0, 0);
+
+    if (g_009738a0 == 0) {
+        void* o2 = fn_0071f210(arg1, 0);
+        void* tmp = 0;
+        void* r = ((VFn1)vtbl(o2)[5])(o2, 0, &tmp);
+        void* held = r;
+        fn_004d7560(p + 0x28, 0, held);
+        fn_00502a70(&tmp, 0);
     }
 
-    // found: return cached value stored in the node
-    return *(int*)((char*)range[1] + 0x24);
+    g_00972894 = g_00972894 + 1;
+    g_0097288c = g_0097288c - 1;
+
+    if (g_009738a0 != 0) {
+        void* mat = fn_00551730();
+        fn_004dc4e0(p + 0x28, 0, (int)mat);
+        void* o3 = fn_0071f210(p + 0x28, 0);
+        ((VFn0)vtbl(o3)[3])(o3, 0);
+    }
+
+    return self;
 }

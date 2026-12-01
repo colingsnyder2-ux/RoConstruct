@@ -1,10 +1,10 @@
 // =============================================================================
-// Exact_PrimitiveGetJoint_005e7ce0.cpp
+// Contact__RenderBaseMeshShadowVolume2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/Exact_PrimitiveGetJoint_005e7ce0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Contact__RenderBaseMeshShadowVolume2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,74 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT
-#include "v8world/Primitive2008.h"
-#include "v8world/Joints2008.h"
-
-namespace RBX
+#include "ViewNew/RenderBaseMesh.h"
+namespace RBX { namespace RenderBase {
+void Mesh::computeDirectionalShadowVolume(
+	const G3D::CoordinateFrame& cframe,
+	const G3D::Vector3& wsLightVector,
+	G3D::Array<int>& indexArray,
+	G3D::Array<G3D::Vector3>& shadowVertex,
+	bool generateLightCap
+) const
 {
-	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
-	{
-		Primitive* smaller = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
-		Primitive* other = smaller == p0 ? p1 : p0;
-		for (int i = 0; i < smaller->joints.edges.size(); ++i)
-		{
-			if (smaller->joints.otherPrimitives[i] == other)
-				return static_cast<Joint*>(smaller->joints.edges[i]);
+	G3D::Vector3 objectLight = cframe.vectorToObjectSpace(wsLightVector);
+
+	static G3D::Array<bool> backface;
+	backface.resize(shadowSurface.faceNormalArray.size(), false);
+
+	for (int f = 0; f < shadowSurface.faceNormalArray.size(); f++) {
+		backface[f] = shadowSurface.faceNormalArray[f].dot(objectLight) < 0;
+	}
+
+	if (generateLightCap) {
+		for (int f = 0; f < backface.size(); f++) {
+			if (!backface[f]) {
+				unsigned int n = shadowVertex.size(); // 00549050 copies n into a conversion temporary before append
+				indexArray.append(n, n + 1, n + 2);
+
+				const G3D::MeshAlg::Face& face = shadowSurface.faceArray[f];
+				const G3D::Vector3& v0 = shadowSurface.geometry[face.vertexIndex[0]];
+				const G3D::Vector3& v1 = shadowSurface.geometry[face.vertexIndex[1]];
+				const G3D::Vector3& v2 = shadowSurface.geometry[face.vertexIndex[2]];
+
+				shadowVertex.append(
+					cframe.pointToWorldSpace(v0), cframe.pointToWorldSpace(v1), cframe.pointToWorldSpace(v2)
+				);
+			}
 		}
-		return NULL;
+	}
+
+	for (int e = 0; e < shadowSurface.edgeArray.size(); e++) {
+		const G3D::MeshAlg::Edge& edge = shadowSurface.edgeArray[e];
+		debugAssert(edge.faceIndex[0] >= 0); // inferred disabled invariant
+		debugAssert(edge.faceIndex[1] >= 0); // inferred disabled invariant
+		bool b0 = backface[edge.faceIndex[0]];
+		bool b1 = backface[edge.faceIndex[1]];
+
+		if (b0 != b1) {
+			const G3D::Vector3& first = shadowSurface.geometry[edge.vertexIndex[0]];
+			const G3D::Vector3& v0 = shadowSurface.geometry[edge.vertexIndex[1]]; // second edge vertex
+
+			G3D::Vector3 wvertex0 = cframe.pointToWorldSpace(first), wvertex1 = cframe.pointToWorldSpace(v0);
+
+			int v1 = shadowVertex.size(); // first new vertex index
+			shadowVertex.append(wvertex0, wvertex1);
+
+			int A; // int with the Array<int> index type: no conversion temporaries at 00549050
+			int B;
+
+			if (b0) {
+				A = v1;
+				B = v1 + 1;
+			}
+			else {
+				A = v1 + 1;
+				B = v1;
+			}
+
+			indexArray.append(A, B, 0);
+		}
 	}
 }
+
+} }

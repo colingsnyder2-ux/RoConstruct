@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00545550.cpp
+// AutoRecover_0050f2e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00545550.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0050f2e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,37 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::set<int> _Buyheadnode-style init; only the code up to the jmp at 0x54562a is shown.
-// INFERRED: allocators sit at this+0xc (node alloc) and this+0x10 (pointer alloc).
-extern "C" int __fastcall fn_00550e10(void* alloc, int unusedEdx, int count);
-extern "C" void __fastcall fn_00550e30(void* alloc, int unusedEdx, int* where, int* value);
-// disasm shows "add esp, 4" after each call, so these are cdecl; the inferred __thiscall convention does not match.
-extern "C" int fn_0054c630(int node);
-extern "C" int fn_0054c640(int node);
-extern "C" int fn_00541da0(int node);
+// INFERRED: odd cases pass BinaryOutput& both in EDX (thiscall-style register
 
-struct SetImpl {
-    char pad[0xc];
-    char nodeAlloc;   // +0xc
-    char pad2[3];
-    char ptrAlloc;    // +0x10
-};
+extern "C" void __fastcall fn_0050eaf0(void* self, int unusedEdx, void* out);
+extern "C" void __fastcall fn_0050ba30(void* self, void* outReg, void* outStack);
+extern "C" void __fastcall fn_0050b700(void* self, int unusedEdx, void* out);
+extern "C" void __fastcall fn_0050e8a0(void* self, void* outReg, void* outStack);
+extern "C" void __fastcall fn_0050aef0(void* self, int unusedEdx, void* out);
+extern "C" void __fastcall fn_0050b1a0(void* self, void* outReg, void* outStack);
 
-extern "C" void __fastcall fn_00545550(SetImpl* self, int unusedEdx)
+extern "C" void __fastcall fn_0050f2e0(void* self, int unusedEdx, int format, void* out)
 {
-    int node = fn_00550e10(&self->nodeAlloc, 0, 1);
-    int count = 0;
-    int nullPtr = 0;
-
-    int left = fn_0054c630(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)left, &nullPtr);
-    ++count;
-
-    int nullPtr2 = 0;
-    int parent = fn_0054c640(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)parent, &nullPtr2);
-    ++count;
-
-    int nullPtr3 = 0;
-    int right = fn_00541da0(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)right, &nullPtr3);
+    switch (format) {
+    case 6:
+        fn_0050eaf0(self, unusedEdx, out);
+        break;
+    case 7:
+        fn_0050ba30(self, out, out);
+        break;
+    case 5:
+        fn_0050b700(self, unusedEdx, out);
+        break;
+    case 0:
+        fn_0050e8a0(self, out, out);
+        break;
+    case 1:
+        fn_0050aef0(self, unusedEdx, out);
+        break;
+    case 2:
+        fn_0050b1a0(self, out, out);
+        break;
+    default:
+        break;
+    }
 }

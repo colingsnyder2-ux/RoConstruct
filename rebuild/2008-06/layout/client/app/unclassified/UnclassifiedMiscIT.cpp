@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e9890.cpp
+// AutoRecover_005400f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9890.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005400f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,89 +16,62 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004e8b80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e5e10(void* self, int unusedEdx, int newSize);
-extern "C" void* __cdecl fn_00508530(unsigned int size);
+// INFERRED: iterator/pointer types are opaque; shapes come from the disassembly only.
+struct It { int a, b; };
 
-// INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>> node, 0x1c bytes
-struct EdgeNode {
-    unsigned int hashCode;
-    unsigned int key;
-    char value[16];
-    EdgeNode* next;
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
+extern "C" bool __fastcall fn_00540f20(It* self, int unusedEdx, It* other);
+extern "C" void* __fastcall fn_00541180(It* self, int unusedEdx);
+extern "C" void __fastcall fn_00540f50(It* self, int unusedEdx);
+extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540530(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_004e6030(void* self, int unusedEdx, void* p);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* model);
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);
+extern int g_00972890;
+
+struct Ref {
+    void* p;
+    ~Ref() { fn_00502a70(this, 0); }
 };
 
-// INFERRED: Array<int> copy source, 16 bytes with vtable (vtable 0x826c14)
-struct EdgeValue {
-    virtual ~EdgeValue() {}
-    int a, b, c;
+struct Scene {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(void* model, int flag);
 };
 
-struct EdgeTable {
-    int unused0;
-    int numElements;
-    EdgeNode** bucket;
-    unsigned int numBuckets;
-};
-
-extern "C" void __fastcall fn_004e9890(EdgeTable* self, int unusedEdx, unsigned int* key, EdgeValue* value)
+extern "C" void __fastcall fn_005400f0(Scene* self, int unusedEdx, Ref arg)
 {
-    unsigned int code = *key;
-    unsigned int b = code % self->numBuckets;
-    EdgeNode* n = self->bucket[b];
-
-    if (n == 0) {
-        EdgeNode* nn = (EdgeNode*)fn_00508530(0x1c);
-        if (nn) {
-            EdgeValue tmp(*value);
-            n = (EdgeNode*)(size_t)fn_004e8b80(nn, 0, *(int*)&tmp, ((int*)&tmp)[1], ((int*)&tmp)[2], ((int*)&tmp)[3], code, 0, *key);
-            self->bucket[b] = (EdgeNode*)(size_t)n;
-        } else {
-            self->bucket[b] = 0;
+    It it, end;
+    int base = fn_00540e80(&arg, 0) + 0xf0;
+    fn_00540630((void*)base, 0, (int)&it);
+    for (;;) {
+        fn_00540660((void*)(fn_00540e80(&arg, 0) + 0xf0), 0, (int)&end);
+        if (!fn_00540f20(&it, 0, &end))
+            break;
+        void* elem = fn_00541180(&it, 0);
+        {
+            Ref tmp;
+            fn_004e6030(&tmp, 0, 0);
+            fn_00540530((void*)(fn_0071f210(elem, 0) + 0x20), 0, (int)&tmp);
         }
-        ++self->numElements;
-        return;
+        g_00972890 -= 1;
+        fn_004d7db0(self, 0, elem);
+        self->v4(elem, 1);
+        fn_00540f50(&it, 0);
     }
-
-    int count = 1;
-    bool first = true;
-    do {
-        bool same = first && code == n->hashCode;
-        if (code == n->hashCode && n->key == code) {
-            EdgeValue* dst = (EdgeValue*)n->value;
-            if (dst != value) {
-                fn_004d7e30(dst, 0);
-                fn_004e7880(dst, 0, (int)value);
-            }
-            return;
-        }
-        first = same;
-        n = n->next;
-        ++count;
-    } while (n);
-
-    if (!first && count > 5 && (unsigned int)self->numBuckets < (unsigned int)(self->numElements * 4 * 5 / 4 * 1)) {
-        fn_004e5e10(self, 0, self->numBuckets * 2 + 1);
+    {
+        Ref tmp2;
+        fn_00545e30(&tmp2, 0, (int)&arg);
+        fn_004d8320(self, 0, &tmp2);
     }
-
-    b = code % self->numBuckets;
-    EdgeNode* nn = (EdgeNode*)fn_00508530(0x1c);
-    EdgeNode* result = 0;
-    if (nn) {
-        EdgeValue tmp(*value);
-        result = (EdgeNode*)(size_t)fn_004e8b80(
-            nn,
-            0,
-            *(int*)&tmp,
-            ((int*)&tmp)[1],
-            ((int*)&tmp)[2],
-            ((int*)&tmp)[3],
-            code,
-            (int)(size_t)self->bucket[b],
-            *key);
-    }
-    self->bucket[b] = result;
-    ++self->numElements;
+    fn_00540780((void*)(fn_00540e80(&arg, 0) + 0xf0), 0);
 }

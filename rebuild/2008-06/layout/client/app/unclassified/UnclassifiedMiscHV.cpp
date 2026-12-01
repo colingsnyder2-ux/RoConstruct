@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045f020.cpp
+// AutoRecover_0054bfc0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045f020.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054bfc0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: object's first dword is a base pointer to an array of 16-byte elements; returns &base[index].
+// The two dead "xor/jne" loops in the original look like a stripped assert/debug macro; not reproduced.
+struct Array16 {
+    char* base;
+};
 
-// INFERRED: func_0045ecc0 is the Script ctor (thiscall, one stack arg); returns this.
-extern "C" void* __fastcall fn_0045ecc0(void* self, int unusedEdx, int arg);
-
-// INFERRED: boost::shared_ptr<Script>::shared_ptr(Script*, Creatable<Instance>::Deleter)
-// at 0x45c250; thiscall, ecx = shared_ptr out, stack = (ptr, empty-deleter dword).
-extern "C" void* __fastcall fn_0045c250(void* self, int unusedEdx, void* ptr, int deleter);
-
-// INFERRED: cdecl; arg0 = shared_ptr<Script>* out (returned), arg1 = Script ctor arg.
-// Equivalent to Creatable<Instance>::create<Script>(arg).
-extern "C" void* fn_0045f020(void* out, int arg)
+extern "C" char* __fastcall fn_0054bfc0(Array16* self, int unusedEdx, int index)
 {
-    void* mem = malloc(0x178);
-    void* s = 0;
-    if (mem)
-        s = fn_0045ecc0(mem, 0, arg);
-    fn_0045c250(out, 0, s, 0);
-    return out;
+    return (char*)(index << 4) + (int)self->base;
 }

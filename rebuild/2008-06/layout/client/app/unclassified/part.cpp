@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ea490.cpp
+// AutoRecover_004e7ff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea490.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e7ff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,41 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the object is a boost::signals slot-like wrapper: [0]/[4] hold a
-// shared_ptr<data_t>, and the 16-byte functor lives at +8.
+#include <vector>
 
-struct Func16 {
-    int a, b, c, d;
+// INFERRED: RTTI types at 0x936908 (source) and 0x936980 (target) unknown; placeholder polymorphic classes.
+struct SrcBase { virtual ~SrcBase() {} };
+struct DstDerived : SrcBase {};
+
+// INFERRED: object layout from offsets only; vector at 0x1f4 (first 0x1f8, last 0x1fc), unknown field at 0x1ec.
+struct Owner {
+    char pad[0x1f4];
+    std::vector<SrcBase*> items;
 };
 
-struct SlotObj {
-    void* px;          // shared_ptr<data_t>::px
-    void* pn;          // shared_ptr<data_t>::pn
-    int   functor[4];  // function object at +8
-};
-
-extern "C" int  __fastcall fn_004e9fa0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-extern "C" int  fn_006a0920(int a1);
-extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
-// data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
-// shared_ptr<data_t>::reset(data_t*)
-extern "C" void  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
-
-extern "C" SlotObj* __fastcall fn_004ea490(SlotObj* self, int unusedEdx, const Func16* arg)
+extern "C" DstDerived* __fastcall fn_004e7ff0(Owner* self, int unusedEdx)
 {
-    self->px = 0;
-    self->pn = 0;
-
-    Func16 f = *arg;
-    fn_004e9fa0(&self->functor[0], 0, f.a, f.b, f.c, f.d, 0);
-
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = 0;
-    if (mem)
-        data = fn_0041ad40(mem, 0);
-    fn_0041b0f0(self, 0, data);
-
-    fn_00595840(self, 0);
-    return self;
+    std::vector<SrcBase*>::iterator it = self->items.begin();
+    std::vector<SrcBase*>::iterator end = self->items.end();
+    for (; it != end; ++it) {
+        DstDerived* r = dynamic_cast<DstDerived*>(*it);
+        if (r)
+            return r;
+    }
+    return 0;
 }

@@ -1,219 +1,220 @@
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with none, despite the "2 stack args" hint.
-extern "C" int __fastcall fn_00550de0(void* self, int unusedEdx);
+//
+// Vendor code: boost::signal1<void, shared_ptr<RBX::Instance>, ...>::connect
+// (instantiated in rbxgs v8datamodel/FlagStand.cpp).
+//
+// The body is boost's own template implementation:
+//
+//   if (!in_slot.is_active())
+//     return signals::connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), any(),
+//                             in_slot.get_data(), at);
+//
+// The function is emitted by explicitly instantiating that member
+// rather than re-implementing it by hand.
 
-// INFERRED: the class is unknown, so the object is treated as an opaque struct.
-struct Unknown543650;
+#include <functional>
+#include <boost/shared_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/signal.hpp>
 
-extern "C" int __fastcall fn_00543650(Unknown543650* self, int unusedEdx)
+namespace RBX { class Instance; }
+
+// INFERRED: the template arguments are recovered from the mangled name
+// ?connect@?$signal1@XV?$shared_ptr@VInstance@RBX@@@boost@@U?$last_value@X@2@HU?$less@H@std@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@boost@@
+// i.e. R = void, T1 = shared_ptr<Instance>, Combiner = last_value<void>,
+//      Group = int, GroupCompare = std::less<int>,
+//      SlotFunction = boost::function<void(shared_ptr<Instance>)>.
+template boost::signals::connection
+boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void(boost::shared_ptr<RBX::Instance>)>
+>::connect(const slot_type& in_slot, boost::signals::connect_position at);
+
+// INFERRED: no native headers shown; minimal local declarations below.
+namespace RBX {
+class Instance;
+extern const char* const sInstance;
+namespace Reflection {
+class DescribedBase;
+class ClassDescriptor {
+public:
+    ClassDescriptor(ClassDescriptor& base, const char* name);
+    virtual ~ClassDescriptor(); // exe ??1ClassDescriptor@Reflection@RBX@@UAE@XZ is virtual; INFERRED: atexit dtor stub at 0x7fba80
+    char data[1];       // INFERRED: real size unknown
+};
+template <class T, const char* const* Name, class B>
+struct Described {
+    static ClassDescriptor& classDescriptor();
+};
+} // namespace Reflection
+} // namespace RBX
+
+// INFERRED: 0x40ad80 is the parent Described<> classDescriptor (base class descriptor)
+extern "C" RBX::Reflection::ClassDescriptor& fn_0040ad80();
+
+namespace RBX {
+namespace Reflection {
+template <>
+ClassDescriptor& Described<Instance, &sInstance, DescribedBase>::classDescriptor()
 {
-    // INFERRED: forwards the sub-object at this+0x14 and returns the callee's eax.
-    return fn_00550de0(reinterpret_cast<char*>(self) + 0x14, unusedEdx);
+    static ClassDescriptor descriptor(fn_0040ad80(), "ServiceProvider");
+    return descriptor;
 }
+} // namespace Reflection
+} // namespace RBX
 
-// INFERRED: this is std::_Tree<...>::equal_range(const key_type&), the MSVC 2008 form,
-// returning pair<iterator, iterator> through a hidden return pointer (arg 1).
-// The names of the callees are guesses from how they are used.
+#include <string>
 
-// _Root(): ecx = tree, returns pointer to the node pointer (head->_Parent)
-extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);
-// _Isnil(node), _Key(node), _Right(node), _Left(node): plain cdecl, one argument
-extern "C" char* __cdecl fn_00541d90(int node);
-extern "C" int   __cdecl fn_0054c610(int node);
-extern "C" int*  __cdecl fn_00541da0(int node);
-extern "C" int*  __cdecl fn_0054c630(int node);
-// comparator at this+8: bool compare(a, b), thiscall with two stack args
-extern "C" unsigned char __fastcall fn_005424e0(void* self, int unusedEdx, int a, int b);
-// iterator(node, container)
-extern "C" void __fastcall fn_0054e320(void* self, int unusedEdx, int node, int container);
-// pair(const iterator&, const iterator&)
-extern "C" void __fastcall fn_005459d0(void* self, int unusedEdx, void* first, void* second);
+extern "C" int __fastcall fn_004490c0(void* self, int unusedEdx, float a1);
+extern "C" int __fastcall fn_00449060(void* self, int unusedEdx, float a1);
+extern "C" int __fastcall fn_00448fd0(void* self, int unusedEdx, float a1);
+extern "C" int __fastcall fn_00448f40(void* self, int unusedEdx, float a1);
 
-extern "C" void* __fastcall fn_00543e50(void* self, int unusedEdx, void* retPair, int keyval)
+// INFERRED: globals at fixed addresses
+extern const char* g_defaultString;   // 0x9317fc
+extern const float g_floatConst;      // 0x8163a4
+
+// INFERRED: interface object with virtual at slot 3 (+0xc)
+struct IDispatcher {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3(void* obj, const std::string& s);
+};
+extern IDispatcher* g_dispatcher;     // 0x96d52c
+
+extern "C" void __fastcall fn_004492d0(void* self, int unusedEdx, bool force)
 {
-    char* tree = (char*)self;
-    int pnode = *fn_005423f0(self, 0);
-    int lbound = *(int*)(tree + 0x18);
-    int ubound = *(int*)(tree + 0x18);
-
-    while (*fn_00541d90(pnode) == 0)
-    {
-        if (fn_005424e0(tree + 8, 0, fn_0054c610(pnode), keyval))
-        {
-            pnode = *fn_00541da0(pnode);
-        }
-        else
-        {
-            if (*fn_00541d90(ubound) != 0)
-            {
-                if (fn_005424e0(tree + 8, 0, keyval, fn_0054c610(pnode)))
-                    ubound = pnode;
-            }
-            lbound = pnode;
-            pnode = *fn_0054c630(pnode);
-        }
+    if (!force) {
+        const std::string& cur = *reinterpret_cast<std::string*>(reinterpret_cast<char*>(self) + 0x158);
+        if (!(cur != g_defaultString))
+            return;
     }
 
-    if (*fn_00541d90(ubound) != 0)
-        pnode = *fn_005423f0(self, 0);
-    else
-        pnode = *fn_0054c630(ubound);
+    fn_004490c0(self, 0, g_floatConst);
+    fn_00449060(self, 0, g_floatConst);
+    fn_004490c0(self, 0, g_floatConst);
+    fn_00448fd0(self, 0, g_floatConst);
+    fn_00448f40(self, 0, g_floatConst);
+    fn_00448fd0(self, 0, g_floatConst);
 
-    while (*fn_00541d90(pnode) == 0)
-    {
-        if (fn_005424e0(tree + 8, 0, keyval, fn_0054c610(pnode)))
-        {
-            ubound = pnode;
-            pnode = *fn_0054c630(pnode);
-        }
-        else
-        {
-            pnode = *fn_00541da0(pnode);
-        }
-    }
-
-    int itLower[2];
-    int itUpper[2];
-    fn_0054e320(itLower, 0, lbound, (int)self);
-    fn_0054e320(itUpper, 0, ubound, (int)self);
-    fn_005459d0(retPair, 0, itLower, itUpper);
-    return retPair;
+    std::string s(g_defaultString);
+    void* sub = self ? reinterpret_cast<char*>(self) + 0x14 : 0;
+    g_dispatcher->slot3(sub, s);
 }
 
-// INFERRED: this looks like std::allocator<ConvexClipper<float>::Face>::destroy(Face*),
-// a thiscall member that forwards its one argument to std::_Destroy.
-// The allocator class is unknown, so `self` is typed as void*.
+#include <stdlib.h>
 
-namespace Wml {
-    template <class Real>
-    class ConvexClipper {
-    public:
-        class Face;
-    };
-}
+// INFERRED: this is boost::shared_ptr<Script>::create-style code (Creatable<Instance>::create<Script>(arg)).
+// It returns its hidden result pointer in eax.
+extern "C" int __fastcall fn_0045f340(void* self, int unusedEdx, int a1);
+// INFERRED: shared_ptr<Script>(Script*, Creatable<Instance>::Deleter) ctor; the Deleter is passed as one dword.
+extern "C" void* __fastcall fn_0045c0f0(void* self, int unusedEdx, void* p, int deleter);
 
-namespace std {
-    // Implemented elsewhere (0x005460c0).
-    template <class T>
-    void _Destroy(T* p);
-}
-
-typedef Wml::ConvexClipper<float>::Face ClipperFace;
-
-extern "C" void __fastcall fn_005442d0(void* self, int unusedEdx, ClipperFace* p)
+extern "C" void* fn_0045f730(void* result, int arg)
 {
-    std::_Destroy(p);
+    // INFERRED: Deleter holds a bool flag, initially false
+    int deleter = 0;
+    void* mem = malloc(0x178);
+    void* obj = 0;
+    if (mem)
+    {
+        fn_0045f340(mem, 0, arg);
+        obj = mem;
+    }
+    fn_0045c0f0(result, 0, obj, deleter);
+    return result;
 }
 
-extern "C" int __fastcall fn_005425f0(void* self, int unusedEdx, int a1);
+// INFERRED: Script ctor (0x5c9f70) is thiscall with one stack arg; shared_ptr<Script,Deleter> ctor (0x5c92e0) is thiscall (ptr, deleter).
+extern "C" void __fastcall fn_005c9f70(void* self, int unusedEdx, void* arg);
+extern "C" void __fastcall fn_005c92e0(void* self, int unusedEdx, void* ptr, int deleter);
 
-// INFERRED: object layout unknown; first dword is zeroed
-struct Obj {
-    int first;
+// INFERRED: sret-style factory returning boost::shared_ptr<RBX::Script> via hidden first arg
+extern "C" void* fn_005ca1c0(void* ret, void* arg)
+{
+    int deleter = 0;
+    void* p = malloc(0x160);
+    if (p)
+        fn_005c9f70(p, 0, arg);
+    fn_005c92e0(ret, 0, p, deleter);
+    return ret;
+}
+
+#include <new>
+
+// INFERRED: the layout below is reconstructed from the disassembly only.
+// The source object starts with a pointer to a manager whose first dword is a
+// cdecl function pointer. The clone op is guessed to be 0.
+struct FnManager {
+    void (__cdecl *manage)(void* in, void* out, int op);
 };
 
-extern "C" Obj* __fastcall fn_00544320(Obj* self, int unusedEdx, int* arg)
-{
-    self->first = 0;
-    fn_005425f0(self, 0, *arg);
-    return self;
-}
-
-// INFERRED: constructor-like wrapper; ecx passed through to fn_00545770, which takes 2 stack args per inferred convention but the disassembly pushes none, so declared with no extra args here.
-extern "C" int __fastcall fn_00545770(void* self, int unusedEdx);
-
-extern "C" void* __fastcall fn_005443a0(void* self, int unusedEdx)
-{
-    fn_00545770(self, 0);
-    return self;
-}
-
-// INFERRED: this looks like a checked std::map/set (_Tree) iterator operator++.
-// fn_00542e00 is _Isnil, fn_00541da0 is _Right, fn_0054c640 is _Parent, and
-// fn_005450f0 is _Min. The iterator keeps the node pointer at offset 4.
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: the disassembly pushes no stack arg for this call, so the declared arg is dropped.
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" char* fn_00542e00(int node);
-extern "C" int* fn_00541da0(int node);
-extern "C" int fn_005450f0(int node);
-// INFERRED: the call site pushes one arg and the caller pops it, so this is cdecl rather than thiscall.
-extern "C" int* fn_0054c640(int node);
-
-struct TreeIter {
-    int container;  // INFERRED: unused here
-    int ptr;
+struct FnSource {
+    FnManager* mgr;   // +0
+    int pad;          // +4
+    char buf[1];      // +8 (inline functor storage)
 };
 
-extern "C" void __fastcall fn_005443c0(TreeIter* self, int unusedEdx)
+// INFERRED: a boost::function-like copy constructor with a vtable at +0.
+struct FnHolder {
+    virtual ~FnHolder() {}
+    int unused;          // +4 (left uninitialised)
+    FnManager* mgr;      // +8
+    int pad;             // +0xc
+    char buf[16];        // +0x10
+
+    explicit FnHolder(FnSource* src) {
+        mgr = 0;
+        if (src->mgr != 0) {
+            mgr = src->mgr;
+            src->mgr->manage(src->buf, buf, 0);
+        }
+    }
+};
+
+extern "C" FnHolder* __fastcall fn_004b1940(FnHolder* self, int unusedEdx, FnSource* src)
 {
-    if (!(unsigned char)fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
-
-    if (*fn_00542e00(self->ptr) != 0) {
-        // incrementing end(): invalid
-        _invalid_parameter_noinfo();
-        return;
-    }
-
-    int right = *fn_00541da0(self->ptr);
-    if (*fn_00542e00(right) == 0) {
-        self->ptr = fn_005450f0(*fn_00541da0(self->ptr));
-        return;
-    }
-
-    int pnode = *fn_0054c640(self->ptr);
-    while (*fn_00542e00(pnode) == 0 && self->ptr == *fn_00541da0(pnode)) {
-        self->ptr = pnode;
-        pnode = *fn_0054c640(self->ptr);
-    }
-    self->ptr = pnode;
+    return new (self) FnHolder(src);
 }
 
-// INFERRED: all types are opaque; layout of locals guessed from the frame offsets.
-extern "C" {
-void __fastcall fn_005410b0(void* self, int unusedEdx);
-void __fastcall fn_0053f200(void* self, int unusedEdx, int key);
-int __fastcall fn_005409e0(void* self, int unusedEdx, void* out, void* key);
-int __fastcall fn_005409b0(void* self, int unusedEdx, void* a1);
-int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
-int fn_006a0920(int a1);
-int __fastcall fn_00540390(void* self, int unusedEdx);
-void __fastcall fn_00540e60(void* self, int unusedEdx, int src);
-int __fastcall fn_00540830(void* self, int unusedEdx, void* key, void* val);
-int __fastcall fn_00540e40(void* self, int unusedEdx, int a1);
-int __fastcall fn_00540370(void* self, int unusedEdx);
-int __fastcall fn_00540e80(void* self, int unusedEdx);
-int __fastcall fn_00540e90(void* self, int unusedEdx);
-void __fastcall fn_00540e20(void* self, int unusedEdx);
-int __fastcall fn_0053f720(void* self, int unusedEdx, int a1);
+#include <vector>
 
-int __fastcall fn_0053f340(char* self, int unusedEdx, int arg)
-{
-    int set10[3];
-    int it18[3];
-    int end2c[3];
-    int key24[5];
-
-    fn_005410b0(set10, 0);
-    fn_0053f200(key24, 0, arg);
-    fn_005409e0(self + 8, 0, it18, key24);
-    int endIt = fn_005409b0(self + 8, 0, end2c);
-    if ((unsigned char)fn_00540ed0(it18, 0, endIt)) {
-        int mem = fn_006a0920(0x24);
-        int made = mem ? fn_00540390((void*)mem, 0) : 0;
-        fn_00540e60(set10, 0, made);
-        int slot = fn_00540830(self + 8, 0, key24, set10);
-        fn_00540e40((void*)slot, 0, 0);
-    } else {
-        int p = fn_00540e90(it18, 0);
-        fn_00540e40(set10, 0, p + 0xc);
-    }
-    fn_00540370(key24, 0);
-    int q = fn_00540e80(set10, 0);
-    int r = fn_0053f720((void*)q, 0, arg);
-    fn_00540e20(set10, 0);
-    return r;
+namespace RBX {
+class Instance;
+class Name;
 }
+
+// INFERRED: 0x4b3380 is the cached lookup of the Decal service in ServiceProvider
+// (index from doGetClassIndex, slot filled via findServiceByClassName(Name::sDecal)).
+extern "C" int fn_004ab470();                      // doGetClassIndex<Decal>
+extern "C" const RBX::Name& fn_004ab0f0();         // Name::doDeclare<sDecal>
+extern "C" void __fastcall fn_00572a90(void* self, int unusedEdx,
+                                       boost::shared_ptr<RBX::Instance>* out,
+                                       const RBX::Name& className); // findServiceByClassName
+
+struct ServiceProviderLike {
+    char pad[0x190];
+    std::vector<boost::shared_ptr<RBX::Instance> > services; // INFERRED: at +0x190
+};
+
+extern "C" RBX::Instance* __fastcall fn_004b3380(ServiceProviderLike* self, int unusedEdx)
+{
+    unsigned index = (unsigned)fn_004ab470();
+    if (index + 1 > self->services.size())
+        self->services.resize(index + 1);
+    else if (self->services[index])
+        return self->services[index].get();
+
+    boost::shared_ptr<RBX::Instance> found;
+    fn_00572a90(self, 0, &found, fn_004ab0f0());
+    RBX::Instance* raw = found.get();
+    if (!raw)
+        return 0;
+    self->services[index] = found;
+    return raw;
 }

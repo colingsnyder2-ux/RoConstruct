@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0048b250.cpp
+// AutoRecover_004ea720.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048b250.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea720.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,41 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: placeholder has a virtual destructor and no fields accessed here.
-namespace boost
-{
-class any {
-public:
-    class placeholder {
-    public:
-        virtual ~placeholder() {}
-    };
+// INFERRED: layout of a boost::signals slot: shared_ptr<data_t> at +0 (px, pn),
+// followed by the stored function object at +8.
+struct SlotFunctionArg {
+    int first;   // [arg + 0]
+    int second;  // [arg + 4]
 };
-}
 
-// INFERRED: The compiler-generated deleting destructor cannot be named directly.
-extern "C" void* __fastcall fn_0048b250(boost::any::placeholder* self, int unusedEdx, unsigned int flags)
+struct SlotObject {
+    void* px;   // +0
+    void* pn;   // +4
+    // +8: function object, constructed by fn_004e9e80
+};
+
+extern "C" int __fastcall fn_004e9e80(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int fn_006a0920(int a1);
+// data_t::data_t()  (boost::signals::detail::slot_base::data_t)
+extern "C" int __fastcall fn_0041ad40(void* self, int unusedEdx);
+// shared_ptr<data_t>::reset(data_t*)
+extern "C" int __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
+
+extern "C" SlotObject* __fastcall fn_004ea720(SlotObject* self, int unusedEdx, SlotFunctionArg* arg)
 {
-    self->boost::any::placeholder::~placeholder();
-    if (flags & 1)
-        ::operator delete((void*)self);
+    self->px = 0;
+    self->pn = 0;
+
+    fn_004e9e80((char*)self + 8, 0, arg->first, arg->second, 0);
+
+    void* mem = (void*)fn_006a0920(0x28);
+    void* data = 0;
+    if (mem) {
+        fn_0041ad40(mem, 0);
+        data = mem;
+    }
+    fn_0041b0f0(self, 0, data);
+    fn_00595840(self, 0);
     return self;
 }

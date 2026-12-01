@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054bec0.cpp
+// AutoRecover_0048dca0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054bec0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048dca0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_0054d390(void* self, int unusedEdx, int a1, int a2);
+#include <new>
 
-// INFERRED: constructor-like wrapper (returns this) that forwards two zero args to fn_0054d390
-extern "C" void* __fastcall fn_0054bec0(void* self, int unusedEdx)
+extern "C" int __fastcall fn_0048dc30(void* self, int unusedEdx, int a1);
+
+struct Local_0048dca0 {
+    char pad[0x28];
+    // INFERRED: holder copy-ctor, 0x28-byte object; 0x6a0920 is the global operator new
+    __forceinline Local_0048dca0(const void* held) { fn_0048dc30(this, 0, (int)held); }
+};
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone
+extern "C" Local_0048dca0* __fastcall fn_0048dca0(char* self, int unusedEdx)
 {
-    fn_0054d390(self, 0, 0, 0);
-    return self;
+    return new Local_0048dca0(self + 8);
 }

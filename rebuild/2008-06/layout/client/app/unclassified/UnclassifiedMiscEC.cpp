@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f27a0.cpp
+// AutoRecover_007efc20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f27a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efc20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#pragma optimize("g", off)
-struct HuffmanEncodingTreeNode;
-namespace DataStructures
+// INFERRED: Name is declared locally because no header was shown; the real one is in the RBX headers.
+namespace RBX
 {
-template <class T>
-class CircularLinkedList {
+class Name {
 public:
-    CircularLinkedList();
-    char pad[12];
+    static const Name& declare(const char* name, int index);
 };
 }
 
-// INFERRED: tag type for an in-place construction helper (no matching delete -> no EH cleanup)
-struct InPlaceTag {};
-inline void* operator new(unsigned int, InPlaceTag* p) { return p; }
-
-// INFERRED: global list instance at 0x009738c4
-extern DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_009738c4;
-extern "C" void __cdecl fn_007fc6c0(void);
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-
-// INFERRED: static-initializer; the global is constructed in place by a direct call
-extern "C" void fn_007f27a0(void)
-{
-    new ((InPlaceTag*)&g_009738c4) DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*>();
-    atexit(fn_007fc6c0);
-}
+// INFERRED: tag_part is a global reference to the interned Name "part" (stored as a pointer at 0x96ee34).
+extern const RBX::Name& tag_part;
+const RBX::Name& tag_part = RBX::Name::declare("part", -1);

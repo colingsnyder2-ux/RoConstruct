@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005458a0.cpp
+// AutoRecover_004711a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005458a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004711a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,54 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+#include <string>
 
-// INFERRED: func_00402410 takes no stack args in the disassembly (ret 0 style, only ecx is set).
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
-extern "C" int fn_00541da0(int a1);
-// INFERRED: the caller pops the stack argument (add esp,4) and ecx is not set up,
-// so these two are plain cdecl rather than __thiscall.
-extern "C" int fn_0054c630(int a1);
-extern "C" int fn_0054c640(int a1);
-extern "C" int fn_005454d0(int a1);
+// INFERRED: callees are declared with the fn_ convention because no headers were visible.
+extern "C" const std::string* fn_004709a0(void);   // G3D::GLCaps::renderer()
+extern "C" char __fastcall fn_00470600(void* table, int unusedEdx, const std::string& key); // Table<string,int>::containsKey
+extern "C" bool fn_005120b0(const std::string& s, const std::string& prefix); // G3D::beginsWith
 
-// INFERRED: a checked tree iterator, with the node pointer at offset 4 (after the container proxy pointer).
-struct TreeIter {
-    int proxy;
-    int ptr;
-};
+// INFERRED: unknown globals: the extension table object and a result flag byte.
+extern "C" char g_009336b0[];
+extern "C" bool g_0096ee76;
 
-extern "C" void __fastcall fn_005458a0(TreeIter* self, int unusedEdx)
+extern "C" void fn_004711a0(void)
 {
-    if (!(unsigned char)fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
+    const std::string& renderer = *fn_004709a0();
 
-    if (*(char*)fn_00541d90(self->ptr) != 0) {
-        self->ptr = *(int*)fn_00541da0(self->ptr);
-        if (*(char*)fn_00541d90(self->ptr) != 0)
-            _invalid_parameter_noinfo();
-        return;
+    bool result;
+    if (fn_00470600((void*)g_009336b0, 0, std::string("GL_SGIS_generate_mipmap"))) {
+        result = fn_005120b0(renderer, std::string("MOBILITY RADEON 90"))
+              || fn_005120b0(renderer, std::string("MOBILITY RADEON 57"))
+              || fn_005120b0(renderer, std::string("Intel 845G"))
+              || fn_005120b0(renderer, std::string("Intel 854G"));
+    } else {
+        result = false;
     }
-
-    if (*(char*)fn_00541d90(*(int*)fn_0054c630(self->ptr)) == 0) {
-        self->ptr = fn_005454d0(*(int*)fn_0054c630(self->ptr));
-        return;
-    }
-
-    int node;
-    for (;;) {
-        node = *(int*)fn_0054c640(self->ptr);
-        if (*(char*)fn_00541d90(node) == 0 &&
-            self->ptr == *(int*)fn_0054c630(node)) {
-            self->ptr = node;
-            continue;
-        }
-        break;
-    }
-    if (*(char*)fn_00541d90(self->ptr) != 0) {
-        _invalid_parameter_noinfo();
-        return;
-    }
-    self->ptr = node;
+    g_0096ee76 = result;
 }

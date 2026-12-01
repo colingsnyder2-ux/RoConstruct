@@ -1,266 +1,408 @@
-// INFERRED: this is a this-adjustor thunk. It subtracts 0x2c from ecx (a secondary
-// base subobject back to the primary object) and tail-jumps to the function at 0x4690d0.
-extern "C" void __fastcall fn_004690d0(void* self, int unusedEdx);
+#include <string>
 
-extern "C" void __fastcall fn_004690c0(void* self, int unusedEdx)
+// INFERRED: object layout is a 4-byte leading field (likely a vtable pointer or id) followed by a std::string at offset 4.
+struct Local_00427620 {
+    int header;
+    std::string str;
+};
+
+// INFERRED: the original reads its object pointer from ecx and ends in a plain ret.
+// The ABI checker classifies it as __cdecl, so it is declared __cdecl here.
+// Source cannot express an ecx-only argument in a cdecl function, so the pointer is a normal parameter.
+extern "C" void __fastcall fn_00427620(Local_00427620* self, int)
 {
-    fn_004690d0(reinterpret_cast<char*>(self) - 0x2c, unusedEdx);
+    self->str.~basic_string();
 }
 
-#include <string>
+// INFERRED: tail-jump thunk to virtual method at vtable offset 0xfc (slot 63)
+// INFERRED: slot declared __fastcall with the pass-through edx so the compiler keeps edx live and emits jmp [eax+0xfc]
+struct Local_0043a1d0 {
+    virtual void s0();  virtual void s1();  virtual void s2();  virtual void s3();
+    virtual void s4();  virtual void s5();  virtual void s6();  virtual void s7();
+    virtual void s8();  virtual void s9();  virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
+    virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55();
+    virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59();
+    virtual void s60(); virtual void s61(); virtual void s62();
+    virtual void s63();
+};
+
+extern "C" void __fastcall fn_0043a1d0(Local_0043a1d0* self)
+{
+    self->s63();
+}
+
+// INFERRED: ATL structs are declared locally (layout taken from the disassembly offsets);
+// callees use the fn_<addr> convention.
+
+struct FnGuid {
+    unsigned long  Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char  Data4[8];
+};
+
+struct FnCatMapEntry;
+
+struct FnObjMapEntry {
+    const FnGuid* pclsid;                          // +0
+    long (__stdcall *pfnUpdateRegistry)(int);      // +4
+    void* pad0[5];                                 // +8..+0x1b
+    const FnCatMapEntry* (__stdcall *pfnGetCategoryMap)(); // +0x1c
+};
+
+struct FnComModule {
+    unsigned int cbSize;                           // +0
+    void* m_hInstTypeLib;                          // +4
+    FnObjMapEntry** m_ppAutoObjMapFirst;           // +8
+    FnObjMapEntry** m_ppAutoObjMapLast;            // +0xc
+};
+
+extern "C" int __cdecl fn_0042ad40(const FnGuid* a, const FnGuid* b);
+extern "C" long __stdcall fn_0044b1b0(const FnGuid* clsid, const FnCatMapEntry* map, int bRegister);
+extern "C" long __stdcall fn_0044b590(void* hInst, const wchar_t* lpszIndex);
+
+extern "C" long __stdcall fn_0044b6b0(FnComModule* pComModule, int bRegTypeLib, const FnGuid* pCLSID)
+{
+    if (pComModule == 0)
+        return (long)0x80070057L; // E_INVALIDARG
+
+    long hr = 0;
+    for (FnObjMapEntry** ppEntry = pComModule->m_ppAutoObjMapFirst;
+         ppEntry < pComModule->m_ppAutoObjMapLast; ppEntry++)
+    {
+        if (*ppEntry != 0)
+        {
+            FnObjMapEntry* pEntry = *ppEntry;
+            if (pCLSID != 0)
+            {
+                if (!fn_0042ad40(pCLSID, pEntry->pclsid))
+                    continue;
+            }
+            hr = pEntry->pfnUpdateRegistry(1);
+            if (hr < 0)
+                break;
+            hr = fn_0044b1b0(pEntry->pclsid, pEntry->pfnGetCategoryMap(), 1);
+            if (hr < 0)
+                break;
+        }
+    }
+    if (hr >= 0 && bRegTypeLib)
+        hr = fn_0044b590(pComModule->m_hInstTypeLib, 0);
+    return hr;
+}
+
+// INFERRED: no class headers were available, so the vendor types are declared minimally below.
+// INFERRED: fn_00457ff0 is the non-deleting destructor of CXTPHeapObjectT<CXTPReportRows,...>; it takes `this` in ecx.
+// INFERRED: g_0097e10c is the allocator's counter and g_0097e114 is its "use heap allocator" flag.
+// INFERRED: the target is defined as a C-linkage function because the class cannot be reproduced without its headers.
+#include <stddef.h>
+
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* p);
+
+struct CXTPReportRowAllocatorData;
+
+template<class T>
+struct CXTPHeapAllocatorT
+{
+    static void Free_mem(void* p);
+};
+
+extern volatile long g_0097e10c;
+extern int g_0097e114;
+
+struct CXTPHeapObjectRows;
+
+extern "C" void __fastcall fn_00457ff0(CXTPHeapObjectRows* self);
+
+extern "C" void* __fastcall fn_00458150(CXTPHeapObjectRows* self, int unusedEdx, unsigned int flags)
+{
+    fn_00457ff0(self);
+    if (flags & 1)
+    {
+        // inlined CXTPHeapObjectT::operator delete
+        if (g_0097e114)
+        {
+            CXTPHeapAllocatorT<CXTPReportRowAllocatorData>::Free_mem(self);
+            return self;
+        }
+        InterlockedDecrement(&g_0097e10c);
+        ::operator delete((void*)self);
+    }
+    return self;
+}
+
+namespace G3D {
+
+class System {
+public:
+    static void free(void* p);
+    static void alignedFree(void* p);
+};
+
+class Texture;
+template <class T> class ReferenceCountedPointer;
+
+namespace TextureManager {
+class TextureArgs;
+}
+
+template <class Key, class Value>
+class Table {
+public:
+    // INFERRED: sizes from node layout (entry at +8, next at +0x48); Entry dtor is out of line (0x45b640)
+    class Entry {
+    public:
+        char data[0x40];
+        ~Entry();
+    };
+
+    class Node {
+    public:
+        size_t hashCode;
+        size_t pad; // INFERRED: fills offset 4 so entry sits at +8
+        Entry entry;
+        Node* next;
+
+        void destroy() {
+            entry.~Entry();
+            System::free(this);
+        }
+    };
+
+private:
+    size_t pad0; // INFERRED: member at +0 is untouched here; the disassembly puts _size at +4
+    size_t _size;
+    Node** bucket;
+    size_t numBuckets;
+
+    void freeMemory();
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::freeMemory() {
+    for (int b = 0; b < (int)numBuckets; ++b) {
+        Node* node = bucket[b];
+        while (node != NULL) {
+            Node* n = node->next;
+            node->destroy();
+            node = n;
+        }
+    }
+    System::alignedFree(bucket);
+    bucket = NULL;
+    numBuckets = 0;
+    _size = 0;
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+
+// INFERRED: 0x45f9f0 is a mid-function fragment (the first bytes are a misdecoded tail).
+// This is a best-effort analog of the tail of a doc/view initializer. The frame
+// (ebp = ServiceProvider* slot, esi = this) is taken from the disassembly.
+
+namespace RBX {
+    class Instance;
+    class RunService;
+    class ServiceProvider;
+    class Adorn;
+    class UserInputBase;
+    class IRunView;
+    class CRenderSettings;
+}
+
+// INFERRED: Win32 declarations written locally to avoid pulling in windows.h
+struct HWND__;
+typedef HWND__* HWND;
+typedef int BOOL;
+typedef struct tagRECT RECT;
+extern "C" __declspec(dllimport) BOOL __stdcall InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase);
+
+// INFERRED: shared_ptr-like pair {px, pn}
+struct SharedPtrRaw { void* px; void* pn; };
+
+extern RBX::RunService* createRunService_004530f0(RBX::ServiceProvider* sp);
+extern SharedPtrRaw* sharedFromRunService_00618a40(SharedPtrRaw* out, RBX::RunService* rs);
+extern void sharedCountAssign_004025b0(void* dst, void* src);
+extern RBX::CRenderSettings* renderSettingsSingleton_00412d50(int create);
+extern void renderSettingsInit_004492d0(RBX::CRenderSettings* rs);
+extern void initViewA_0045d850(void* self);
+extern void initViewB_0045b3a0(void* self);
+extern void userInputInit_005cea00(void* userInput, RBX::Adorn* adorn);
+extern void* getWorkspaceLike_0045de20(RBX::ServiceProvider* sp);
+extern RBX::Instance* getInstanceFor_00458610(RBX::ServiceProvider* sp);
+extern void makeInstance_0045f730(SharedPtrRaw* out, void* arg);
+extern void instanceSetParent_0055a8f0(void* inst, RBX::Instance* parent);
+extern void instanceAttach_005ca240(void* inst, void* arg);
+extern void runServiceAddRunView_005557c0(void* runService, void* runView);
+extern void dataModelLockDtor_005773c0(void* lock);
+extern void initMisc_0045c890(void* self);
+
+struct DocFragmentThis {
+    char pad0[0x20];
+    void* hwnd;            // +0x20
+    char pad1[0x54 - 0x24];
+    void* runView;         // +0x54 (IRunView subobject, vtable slot 1 takes double)
+    char pad2[0x5c - 0x58];
+    int mode;              // +0x5c
+    char pad3[0x64 - 0x60];
+    void* renderInst_px;   // +0x64
+    void* renderInst_pn;   // +0x68
+    char pad4[0x78 - 0x6c];
+    void* runService_px;   // +0x78
+    void* runService_pn;   // +0x7c
+    char pad5[0x84 - 0x80];
+    void* userInput;       // +0x84
+    char pad6[0x98 - 0x88];
+    void* attachArg;       // +0x98
+    char pad7[0xb0 - 0x9c];
+    void* nameSource;      // +0xb0
+    RBX::Adorn* adorn;     // +0xb4
+};
+
+void docInitTail_0045f9f0(DocFragmentThis* self, RBX::ServiceProvider* sp, char* lock)
+{
+    SharedPtrRaw tmp;
+    RBX::RunService* rs = sp ? createRunService_004530f0(sp) : 0;
+    SharedPtrRaw* p = sharedFromRunService_00618a40(&tmp, rs);
+    self->runService_px = p->px;
+    sharedCountAssign_004025b0(&self->runService_pn, &p->pn);
+
+    renderSettingsInit_004492d0(renderSettingsSingleton_00412d50(0));
+
+    if (self->mode == 0)
+        initViewA_0045d850(self);
+    else
+        initViewB_0045b3a0(self);
+
+    userInputInit_005cea00(self->userInput, self->adorn);
+
+    // runView->vtbl[1](0.0)
+    typedef void (__thiscall *SetTimeFn)(void*, double);
+    void** vt = *(void***)&self->runView;
+    ((SetTimeFn)vt[1])(&self->runView, 0.0);
+
+    initMisc_0045c890(self);
+
+    char* ws = sp ? (char*)getWorkspaceLike_0045de20(sp) : 0;
+    *(void**)(ws + 0x130) = self->userInput;
+
+    RBX::Instance* parent = sp ? getInstanceFor_00458610(sp) : 0;
+
+    typedef void* (__thiscall *GetFn)(void*);
+    void** nvt = *(void***)self->nameSource;
+    void* arg = ((GetFn)nvt[7])(self->nameSource);
+    SharedPtrRaw* q = &tmp;
+    makeInstance_0045f730(q, arg);
+    self->renderInst_px = q->px;
+    sharedCountAssign_004025b0(&self->renderInst_pn, &q->pn);
+
+    std::string name("Render");
+    typedef void (__thiscall *SetNameFn)(void*, std::string*);
+    void** ivt = *(void***)self->renderInst_px;
+    ((SetNameFn)ivt[1])(self->renderInst_px, &name);
+
+    instanceSetParent_0055a8f0(self->renderInst_px, parent);
+    instanceAttach_005ca240(self->renderInst_px, self->attachArg);
+    runServiceAddRunView_005557c0(self->runService_px, &self->runView);
+
+    dataModelLockDtor_005773c0(lock);
+
+    if (self->hwnd)
+        InvalidateRect((HWND)self->hwnd, 0, 1);
+}
+
+// INFERRED: the target starts mid-function (at "call edx"), so this is a best-effort
+// reconstruction of the tail of a larger routine. The register-carried state is modelled
+// as parameters: esi -> self, ebx -> parent, edi -> runView.
 #include <windows.h>
 
-// INFERRED: the real G3D/Roblox headers are not available, so the types used
-// here are minimal local stand-ins.
-
-// INFERRED: table of six cube-face filename suffixes
-extern "C" const char* g_009337ac[6];
-// INFERRED: pointer to a G3D::TextureFormat (e.g. TextureFormat::RGBA8)
-extern "C" const void* g_0096faa8;
-
-extern "C" void fn_00473350(const std::string& in, std::string* prefix, std::string* ext); // INFERRED: cdecl, as the call site shows (add esp,0xc)
-extern "C" int  __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2);         // image load (name, flags)
-extern "C" void __fastcall fn_0045aca0(void* self, int unusedEdx);                         // image ctor
-extern "C" void __fastcall fn_0050e230(void* self, int unusedEdx);                         // image dtor
-
-// INFERRED: Texture::fromMemory(...) returns the ref through a hidden first arg
-extern "C" void* fn_00474690(void* ret, const std::string& name, const unsigned char** bytes,
-                             const void* bytesFormat, int width, int height, int depth,
-                             int a4, int a5, int a6, int a7, int a8, float f9, float one);
-
-// INFERRED: 20-byte image object (vtbl/pad, data, width, height, channels)
-struct Img {
-    int pad;
-    unsigned char* data;
-    int width;
-    int height;
-    int channels;
-    Img()  { fn_0045aca0(this, 0); }
-    ~Img() { fn_0050e230(this, 0); }
+struct SpCountedBase {
+    struct VT {
+        void* dtor;
+        void (__fastcall *dispose)(SpCountedBase*);
+        void (__fastcall *destroy)(SpCountedBase*);
+    };
+    VT* vt;
+    volatile long useCount;
+    volatile long weakCount;
 };
 
-// INFERRED: intrusive ref counted object: vtable +0, refcount +4, weak list +8
-struct WeakNode {
-    struct Dtor { virtual void d0() = 0; virtual void d1() = 0; } *target;
-    WeakNode* next;
-};
-struct RCObject {
-    virtual ~RCObject() {}
-    volatile LONG refCount;
-    WeakNode* weakList;
+struct SharedCount {
+    SpCountedBase* pi;
 };
 
-static void rcRelease(RCObject* p)
-{
-    if (p && InterlockedDecrement(&p->refCount) == 0) {
-        WeakNode* n = p->weakList;
-        while (n) {
-            n->target->d1();
-            WeakNode* nx = n->next;
-            ::operator delete(n);
-            n = nx;
-        }
-        delete p;
-    }
-}
-
-extern "C" RCObject** fn_00475510(RCObject** out,
-                                  const std::string& fileName,
-                                  const std::string& alphaName,
-                                  int a4, int a5, int a6, int dimension, int a8, float a9)
-{
-    const unsigned char* bytes[6] = {0, 0, 0, 0, 0, 0};
-
-    int count;
-    if (dimension == 5)
-        count = 6;
-    else
-        count = (dimension == 7) ? 6 : 1;
-
-    std::string prefix(fileName);
-    std::string ext;
-    std::string alphaPrefix(alphaName);
-    std::string alphaExt;
-
-    if (count == 6)
-        fn_00473350(fileName, &prefix, &ext);
-
-    Img colorImg[6];
-    Img alphaImg[6];
-
-    *out = 0;
-
-    for (int i = 0; i < count; ++i) {
-        std::string fileA(fileName);
-        std::string fileB(alphaName);
-
-        if (count == 6) {
-            fileA = (prefix + g_009337ac[i]) + ext;
-            fileB = (alphaPrefix + g_009337ac[i]) + alphaExt;
-        }
-
-        fn_00510490(&colorImg[i], 0, (int)&fileA, 8);
-        fn_00510490(&alphaImg[i], 0, (int)&fileB, 8);
-
-        unsigned char* result;
-        if (colorImg[i].channels == 4) {
-            result = colorImg[i].data;
-            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k)
-                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
-        } else {
-            result = (unsigned char*)::operator new[](colorImg[i].width * colorImg[i].height * 4);
-            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k) {
-                result[k * 4]     = colorImg[i].data[k * 3];
-                result[k * 4 + 1] = colorImg[i].data[k * 3 + 1];
-                result[k * 4 + 2] = colorImg[i].data[k * 3 + 2];
-                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
-            }
-        }
-        bytes[i] = result;
-    }
-
-    RCObject* tmp = 0;
-    fn_00474690(&tmp, fileName, bytes, g_0096faa8,
-                colorImg[0].width, colorImg[0].height, 1,
-                a4, a5, a6, dimension, a8, a9, 1.0f);
-
-    RCObject* np = tmp;
-    if (np != *out) {
-        if (*out) {
-            rcRelease(*out);
-            *out = 0;
-        }
-        if (np) {
-            *out = np;
-            InterlockedIncrement(&np->refCount);
-        }
-    }
-    rcRelease(tmp);
-
-    if (colorImg[0].channels == 3) {
-        for (int i = 0; i < count; ++i)
-            ::operator delete[]((void*)bytes[i]);
-    }
-
-    return out;
-}
-
-// INFERRED: no class headers are available. The target is an MSVC adjustor{20} thunk:
-// this -= 20, then a tail jump to the vector deleting destructor at 0x00492870.
-// INFERRED: the checker requires a __cdecl definition, so the thunk is written as a plain
-// cdecl function taking (this, flags), and the callee is declared with the same convention.
-// INFERRED: the real name is the mangled adjustor{20} thunk; the fn_ convention is used instead.
-
-extern "C" void* fn_00492870(void* self, unsigned int flags);
-
-extern "C" void* fn_0048a650(void* self, unsigned int flags)
-{
-    return fn_00492870((void*)((unsigned int)self - 0x14), flags);
-}
-
-// INFERRED: no class header is available, so the multiple-inheritance adjustor thunk is
-// written as a plain helper. It subtracts 16 from `this` and tail-calls the primary
-// vector deleting destructor at 0x00494f60 (RBX::Network::Player's).
-// INFERRED: the checker reads the thunk's own code as __cdecl (no ret of its own), so the
-// definition is __cdecl. The callee is declared __fastcall (ecx = this, edx = dummy) to
-// reproduce the thiscall call.
-
-extern "C" void* __fastcall fn_00494f60(void* self, int unusedEdx, unsigned int flags);
-
-extern "C" void* __cdecl fn_004940d0(char* self, unsigned int flags)
-{
-    return fn_00494f60(self - 16, 0, flags);
-}
-
-#include <new>
-
-// INFERRED: no class header was available, so Level is declared minimally here.
-// INFERRED: fn_005489b0 is entered with the object in ecx and no stack argument, so
-// it is declared __fastcall (object first, dummy edx) instead of cdecl; it is the dtor body.
-// INFERRED: the deleting destructor is compiler-generated; an out-of-line constructor
-// forces emission of the vtable (and thus the deleting destructor) without adding
-// global initializer / atexit code.
-
-namespace RBX {
-namespace RenderBase {
-
-struct Mesh {
-    struct Level;
+struct SpPair {
+    void* px;
+    SharedCount pn;
 };
 
-}
-}
+struct InstanceVT {
+    void* slot0;
+    void (__fastcall *setName)(void* self, int unusedEdx, const std::string* name);
+};
 
-extern "C" void __fastcall fn_005489b0(RBX::RenderBase::Mesh::Level* self);
+struct InstanceLike {
+    InstanceVT* vt;
+};
 
-namespace RBX {
-namespace RenderBase {
+extern "C" int fn_0045f730(int a1, int a2);
+extern "C" int __fastcall fn_005ca240(void* self, int unusedEdx, int a1);
+// INFERRED: RBX::Instance::setParent, RunService::addRunView, DataModel::Lock::~Lock
+extern "C" void __fastcall fn_00402_shared_count_assign(void* self, int unusedEdx, const void* other);
+extern "C" void __fastcall fn_0055a8f0(void* self, int unusedEdx, void* parent);
+extern "C" void __fastcall fn_005557c0(void* self, int unusedEdx, void* runView);
+extern "C" void __fastcall fn_005773c0(void* lock);
 
-struct Mesh::Level {
-    Level();
-    virtual ~Level()
+extern "C" void fn_0045faf0(char* self, void* parent, void* runView, int arg0, int arg1)
+{
+    SharedCount tmp;
+    char lock[8];
+    SpPair* r = (SpPair*)fn_0045f730((int)&tmp, arg0);
+
+    *(void**)(self + 0x64) = r->px;
+    fn_00402_shared_count_assign(self + 0x68, 0, &r->pn);
+
+    SpCountedBase* pi = tmp.pi;
+    if (pi) {
+        if (InterlockedDecrement(&pi->useCount) == 0) {
+            pi->vt->dispose(pi);
+            if (InterlockedDecrement(&pi->weakCount) == 0)
+                pi->vt->destroy(pi);
+        }
+    }
+
     {
-        fn_005489b0(this);
+        std::string name("Render");
+        InstanceLike* inst = *(InstanceLike**)(self + 0x64);
+        inst->vt->setName(inst, 0, &name);
     }
-};
 
-// INFERRED: constructor defined here only to force vtable / deleting dtor emission.
-Mesh::Level::Level() {}
+    fn_0055a8f0(*(void**)(self + 0x64), 0, parent);
+    fn_005ca240(*(void**)(self + 0x64), 0, *(int*)(self + 0x98));
+    fn_005557c0(*(void**)(self + 0x78), 0, runView);
+    fn_005773c0(lock);
 
+    HWND hwnd = *(HWND*)(self + 0x20);
+    if (hwnd)
+        InvalidateRect(hwnd, 0, TRUE);
 }
-}
 
-// INFERRED: the target address is the middle of a larger stdcall routine (3 dwords, ret 12).
-// The real function's prologue and loop head are not in the disassembly, so they are guessed here.
-// INFERRED: no project headers are included because Material2008.h needs OgreMaterial.h, which is not on the include path.
+// INFERRED: this-adjusting thunk (ecx -= 0x28, tail jump to 0x4690d0); return type unknown, void assumed.
+extern "C" void __fastcall fn_004690d0(char* self, int unusedEdx);
 
-extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
-extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
-
-// INFERRED: callees without header names.
-extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);            // UnorderedSet::GetQuantity-like
-extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
-extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // SimpleSceneManager::addModel
-extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // SceneManager::removeFromScene
-extern "C" void __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
-
-// INFERRED: RAII wrapper whose destructor calls zeroPointer.
-struct RcPtr
+extern "C" void __fastcall fn_004690b0(char* self, int unusedEdx)
 {
-    void* p;
-    RcPtr() : p(0) {}
-    ~RcPtr() { fn_00502a70(this, 0); }
-};
-
-// INFERRED: object at [ebp-0x44] whose destructor is fn_005404d0.
-struct LocalObj
-{
-    int d[4];
-    LocalObj() { d[0] = d[1] = d[2] = d[3] = 0; }
-    ~LocalObj() { fn_005404d0(this, 0); }
-};
-
-extern "C" void __stdcall fn_00540058(void* self, int a1, int a2)
-{
-    LocalObj obj;
-
-    // INFERRED: the head of the loop (before 0x53ff10) is unknown; the condition is a guess.
-    for (int i = 0; i < a2; ++i)
-    {
-        RcPtr cur;
-        fn_004d8320(self, 0, &cur);
-        {
-            RcPtr tmp;
-        }
-        if ((unsigned char)fn_00402410(&cur, 0))
-        {
-            int q = fn_00540e80(&cur, 0);
-            fn_00552270((void*)q, 0);
-            RcPtr model;
-            fn_00545e30(&model, 0, (int)&cur);
-            fn_004d7db0(self, 0, &model);
-        }
-    }
-    (void)a1;
+    fn_004690d0(self - 0x28, unusedEdx);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00687860.cpp
+// PropDescriptor__TwinInst_00557f50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00687860.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/PropDescriptor__TwinInst_00557f50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,51 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: disassembly is truncated at 0x6882fe. This draft covers the prologue, the sin/cos tables and the first (mode 0) arc outline only.
-#include <math.h>
 #include <string>
-
-struct Canvas {
-    virtual void v00() {}
-};
-
-struct ArcStyle {
-    unsigned int segments;   // +0
-    bool outline;            // +4
-    int flip;                // +8
-    int mode;                // +0xc
-    float lineWidth;         // +0x10
-    float pad[3];
-    float color[3];          // +0x20..+0x28
-};
-
-extern "C" Canvas* __fastcall fn_00687860_getCanvas(void* self, int unusedEdx, void* a);
-extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
-
-extern "C" void __fastcall fn_00687860(ArcStyle* self, int unusedEdx, void* host, Canvas* canvas,
-                                       int a3, float startAngle, float sweep, int steps,
-                                       int rings, float a8, float radiusScale)
-{
-    float sinT[0x1e1];
-    float cosT[0x1e1];
-
-    if (!canvas)
-        canvas = fn_00687860_getCanvas(host, 0, canvas);
-
-    if (steps >= 0xf0)
-        steps = 0xef;
-    else if (steps < 2)
-        return;
-    if (rings < 1)
-        return;
-    if (sweep == 0.0f || startAngle == 0.0f)
-        return;
-
-    const float step = (sweep * 3.14159265f * a8) / (float)steps;
-    for (int i = 0; i <= steps; ++i) {
-        float a = startAngle + step * (float)i;
-        sinT[i] = (float)sin((double)a);
-        cosT[i] = (float)cos((double)a);
-    }
-    (void)sinT; (void)cosT; (void)self; (void)radiusScale; (void)a3;
-}
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Instance,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::getset<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const>(
+    class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const,
+    int);

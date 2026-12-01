@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1d40.cpp
+// AutoRecover_007f1a30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f1a30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is a thiscall thunk that adjusts `this` by -0x44 (a
-// secondary-base-to-primary-base adjustment) and tail-jumps to func_005e1de0.
-// The callee's signature and return type are unknown; assumed no stack arguments.
-extern "C" void __fastcall fn_005e1de0(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_005e1d40(void* self, int unusedEdx)
+// INFERRED: minimal local declarations; the real headers are not shown.
+namespace RBX
 {
-    fn_005e1de0(static_cast<char*>(self) - 0x44, unusedEdx);
+class RunService;
+namespace Reflection
+{
+template<class C, class Sig>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    ~SignalDesc();
+};
 }
+}
+
+// INFERRED: the global's real type is SignalDesc<RunService, void(float)>, as the mangled ctor name shows.
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void (__cdecl*)(float)> PlayerRemovingDesc;
+
+PlayerRemovingDesc event_PlayerRemoving("PlayerRemoving", "player");

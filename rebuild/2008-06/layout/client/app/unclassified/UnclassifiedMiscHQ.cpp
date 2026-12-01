@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005ab790.cpp
+// AutoRecover_00540630.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005ab790.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540630.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/shared_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "reflection/Metadata.h"
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
+// INFERRED: callee is Ogre::Quaternion(const Radian&, const Vector3&); no native def, declared as fn_ extern.
+// INFERRED: self+0xc holds a pointer to the Radian; self itself is the axis Vector3.
+struct Fn540630Self {
+    int pad[3];
+    void* radian; // +0xc
+};
+
+extern "C" void* __fastcall fn_005426f0(void* out, int unusedEdx, void* radian, void* axis);
+
+extern "C" void* __fastcall fn_00540630(Fn540630Self* self, int unusedEdx, void* out)
+{
+    fn_005426f0(out, 0, self->radian, self);
+    return out;
+}

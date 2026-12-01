@@ -1,10 +1,10 @@
 // =============================================================================
-// renderscene__RenderBaseMeshUpdate2008.cpp
+// Inferred_00503ea0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/renderscene__RenderBaseMeshUpdate2008.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Inferred_00503ea0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "ViewNew/RenderBaseMesh.h"
-#include "OgreRbx/GeometryCreate2008.h"
-#include <OgreLogManager.h>
-namespace RBX { namespace RenderBase {
-extern int levelsDestroyed; // original 009738a8; shared with Level destructor
-void Mesh::updateGeometry(Ogre::GeometryBuilder* engine)
+#include "RenderLib/RenderSceneRender2008.h"
+
+namespace G3D
 {
-    if (!varDirty) return;
-    if (visibleGeometry.vertexArray.size() == 0) return;
-    if (!sharedMesh.isNull()) {
-        engine->update(sharedMesh, &visibleGeometry.vertexArray[0].x,
-            visibleGeometry.vertexArray.size(), &visibleGeometry.normalArray[0].x, NULL,
-            &texCoordArray[0].x, NULL, NULL);
-        varDirty = false;
-    } else if (sharedMesh.isNull()) {
-        sharedMesh = engine->create("rbxvb", "General", &visibleGeometry.vertexArray[0].x,
-            visibleGeometry.vertexArray.size(), &visibleGeometry.normalArray[0].x, NULL,
-            &texCoordArray[0].x, NULL, NULL);
-        Ogre::LogManager::getSingleton().logMessage(
-            std::string("create mesh=") + sharedMesh->getName() + "\n");
-        varDirty = false;
-        levelsDestroyed = 0;
-    }
+
+template void Array<RBX::Render::RenderSurface>::append(const RBX::Render::RenderSurface& value);
+
 }
-} }

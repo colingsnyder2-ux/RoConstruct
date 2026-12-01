@@ -1,10 +1,10 @@
 // =============================================================================
-// WF_range_0049f500_0049f500_0049f500.cpp
+// AutoRecover_00544070.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/WF_range_0049f500_0049f500_0049f500.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00544070.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,37 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void* (__cdecl *malloc)(unsigned int);
-void __cdecl operator delete(void*);
+// INFERRED: this is std::_Tree::_Lrotate (red-black tree left rotation) from the MSVC 2008 STL.
+// INFERRED: fn_0054c630 is _Right, fn_00541da0 is _Left, fn_0054c640 is _Parent,
+// INFERRED: fn_00541d90 is _Isnil, and fn_005423f0 is _Root.
+// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they
+// are declared with one argument each, as static cdecl accessors. This differs from the
+// 3-argument and thiscall declarations suggested in the task.
 
-// INFERRED: exe ??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z: both types are global (RakNet), not RBX::Network
-class RakPeerInterface;
-struct SystemAddress {
-    unsigned int address;
-    unsigned short port;
-};
-namespace RBX
-{
-class Script;
-template<class T> class Creatable;
-namespace Network
-{
-class Replicator {
-    char storage[0x2d68];
-public:
-    Replicator(SystemAddress, RakPeerInterface*);
-    static void* operator new(unsigned int size) { return malloc(size); }
-    static void operator delete(void* p) { ::operator delete(p); }
-};
-}
-}
+extern "C" int* fn_0054c630(int node);
+extern "C" int* fn_00541da0(int node);
+extern "C" char* fn_00541d90(int node);
+extern "C" int* fn_0054c640(int node);
+extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);
 
-namespace boost
+extern "C" void __fastcall fn_00544070(void* self, int unusedEdx, int wherenode)
 {
-template<class T> class shared_ptr {
-    T* pointer;
-    void* count;
-public:
-    template<class Y, class D> shared_ptr(Y*, D);
-};
-}
+    int pnode = *fn_0054c630(wherenode);
 
-// NEEDS-DECL: boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress, RakPeerInterface*)
-boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress addr, RakPeerInterface* peer)
-{
-    int tag = 0;
-    *reinterpret_cast<volatile char*>(&tag) = 0;
-    return boost::shared_ptr<RBX::Script>(
-        reinterpret_cast<RBX::Script*>(new RBX::Network::Replicator(addr, peer)), tag);
+    *fn_0054c630(wherenode) = *fn_00541da0(pnode);
+
+    if (*fn_00541d90(*fn_00541da0(pnode)) == 0)
+        *fn_0054c640(*fn_00541da0(pnode)) = wherenode;
+
+    *fn_0054c640(pnode) = *fn_0054c640(wherenode);
+
+    if (wherenode == *fn_005423f0(self, 0))
+        *fn_005423f0(self, 0) = pnode;
+    else if (wherenode == *fn_00541da0(*fn_0054c640(wherenode)))
+        *fn_00541da0(*fn_0054c640(wherenode)) = pnode;
+    else
+        *fn_0054c630(*fn_0054c640(wherenode)) = pnode;
+
+    *fn_00541da0(pnode) = wherenode;
+    *fn_0054c640(wherenode) = pnode;
 }

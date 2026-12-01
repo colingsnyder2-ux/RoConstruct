@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00540660.cpp
+// AutoRecover_00551a30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540660.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551a30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Ogre header is visible, so the types are declared opaquely here.
-namespace Ogre
+#include <exception>
+#include <string>
+
+// INFERRED: opaque forward declarations; the function only forwards the two arguments.
+namespace G3D { class TextureManager; }
+
+extern "C" void* fn_006a0920(unsigned int size); // operator new
+extern "C" void* __fastcall fn_007ae4b0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // RenderNew::MegaTextureProxy::MegaTextureProxy
+extern "C" void* __fastcall fn_007b8fb0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // Render::MegaTextureProxy::MegaTextureProxy
+
+// INFERRED: global render factory type selector at 0x942ec4 (0 = RenderNew, 1 = Render)
+extern int g_renderFactoryType;
+
+extern "C" void* fn_00551a30(G3D::TextureManager& mgr, const std::string& name)
 {
-    class Radian;
-    class Vector3;
-    class Quaternion;
-}
-
-// INFERRED: the callee is Ogre::Quaternion::Quaternion(const Radian&, const Vector3&),
-// a __thiscall constructor that returns nothing the target uses. It is declared with the
-// fn_<addr> C-linkage convention.
-extern "C" void __fastcall fn_005426f0(Ogre::Quaternion* self, int unusedEdx,
-                                       const Ogre::Radian& angle, const Ogre::Vector3& axis);
-
-// INFERRED: the layout of the object is a guess. The Radian is taken as the object itself
-// (its address is passed). A pointer to a Vector3 sits at offset 0x10, and the code pushes
-// that pointer value as the reference argument.
-struct AxisAngleHolder {
-    char pad[0x10];
-    const Ogre::Vector3* axis;
-};
-
-extern "C" Ogre::Quaternion* __fastcall fn_00540660(AxisAngleHolder* self, int unusedEdx,
-                                                    Ogre::Quaternion* out)
-{
-    fn_005426f0(out, 0,
-                *reinterpret_cast<const Ogre::Radian*>(self),
-                *self->axis);
-    return out;
+    if (g_renderFactoryType == 0) {
+        void* mem = fn_006a0920(0x64);
+        return mem ? fn_007ae4b0(mem, 0, mgr, name) : 0;
+    }
+    if (g_renderFactoryType == 1) {
+        void* mem = fn_006a0920(0x58);
+        return mem ? fn_007b8fb0(mem, 0, mgr, name) : 0;
+    }
+    const char* msg = "Invalid factory type";
+    throw std::exception(msg);
 }

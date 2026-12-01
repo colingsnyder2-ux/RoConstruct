@@ -1,153 +1,88 @@
 #include <new>
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
 
-namespace RBX {
-    class TextureId {};
+// INFERRED: boost::any_cast<shared_ptr<T> >(any&) returning by value through a hidden
+// first argument.  C linkage cannot return a C++ class, so the hidden out pointer is explicit.
+struct InferredHeld;
+typedef boost::shared_ptr<InferredHeld> Shared_0061f730;
 
-    namespace Reflection {
-        // INFERRED: base descriptor with a virtual destructor, 0x18 bytes (vptr + 5 ints).
-        class PropDescriptorBase {
-        public:
-            int pad[5];
-            PropDescriptorBase() {}
-            virtual ~PropDescriptorBase() throw() {}
-        };
+extern "C" void fn_0061f730(Shared_0061f730* out, boost::any* operand)
+{
+    Shared_0061f730* held = boost::any_cast<Shared_0061f730>(operand);
+    if (!held)
+        boost::throw_exception(boost::bad_any_cast());
+    new (out) Shared_0061f730(*held);
+}
 
-        // INFERRED: owning buffer member (string/vector-like) at offset 0x18.
-        struct OwnedBuffer {
-            void* p;
-            OwnedBuffer() : p(0) {}
-            ~OwnedBuffer() throw() { if (p) ::operator delete(p); }
-        };
+// 005aa660: explicit instantiation of the class the body at 005aa660 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "lua/LuaBridge.h"
+#include <boost/signals/connection.hpp>
+#include "reflection/reflection.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
 
-        template<class T, int N>
-        class BoundProp : public PropDescriptorBase {
-        public:
-            OwnedBuffer owned;
-            BoundProp() {}
-        };
-    }
+template class RBX::Lua::Bridge<boost::signals::connection, true>;
+template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
 
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+// 005aad90: explicit instantiation of the class the body at 005aad90 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
+
+namespace Wml {
+template <class Real> class ConvexHull2 {
+public:
+    struct SortedVertex {
+        bool operator!=(const SortedVertex& rhs) const;
     };
+};
 
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+// INFERRED: operator!= is !(*this == rhs); fn_00540ed0 is operator==.
+template <>
+bool ConvexHull2<float>::SortedVertex::operator!=(const SortedVertex& rhs) const
+{
+    return !(fn_00540ed0((void*)this, 0, (int)&rhs) & 0xFF);
+}
 }
 
-#include <stdlib.h>
-
-// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
-// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
-struct VecIter {
-    void* proxy;
-    int*  ptr;
+struct Fn541090Self {
+    int field0;
+    int field4; // INFERRED: only member touched, cleared at +4
 };
 
-struct PtrVector {
-    void* proxy;      // +0
-    int   pad[2];     // +4, +8
-    int*  first;      // +0xc
-    int*  last;       // +0x10
-};
-
-extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-// INFERRED: iterator operator+(ptrdiff_t)
-extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
-// INFERRED: vector::erase(first, last)
-extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
-
-extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
+extern "C" void __fastcall fn_00541090(Fn541090Self* self, int unusedEdx)
 {
-    int* first = self->first;
-    int* last = self->last;
-    unsigned int size = (unsigned int)(last - first);
-
-    if (newSize > size) {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        fn_004c7a90(self, 0, (int)self->proxy, (int)last,
-                    (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
-        return;
-    }
-    if (newSize < size) {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        void* proxy = self->proxy;
-        int* b = self->first;
-        if (b > self->last)
-            _invalid_parameter_noinfo();
-        VecIter it;
-        it.proxy = self->proxy;
-        it.ptr = b;
-        VecIter tmp;
-        VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
-        VecIter lastIt;
-        lastIt.proxy = proxy;
-        lastIt.ptr = last;
-        VecIter out;
-        fn_00445dc0(self, 0, &out, *r, lastIt);
-    }
+    // INFERRED: the original has a never-taken `xor eax,eax; jne self` loop
+    // (likely an assert/debug stub). Not reproduced here.
+    self->field4 = 0;
 }
 
-// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
-struct Local_004c9930_Node;
+struct TreeSelf;
+struct TreeOut;
 
-struct Local_004c9930_ParentRef {
-    unsigned int* r;
-    operator Local_004c9930_Node*() const {
-        return (Local_004c9930_Node*)(*r & ~1u);
-    }
-    Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p) {
-        *r = (unsigned int)p | (*r & 1u);
-        return *this;
-    }
-};
+// INFERRED: types opaque; names from callee conventions in the disassembly.
+extern "C" void* __fastcall fn_00543580(TreeSelf* self, int unusedEdx, TreeSelf* arg1, int arg2);
+extern "C" void __fastcall fn_0054e320(TreeOut* self, int unusedEdx, void* arg1);
 
-struct Local_004c9930_Node {
-    unsigned int parentcolor_;
-    Local_004c9930_Node* left_;
-    Local_004c9930_Node* right_;
-
-    Local_004c9930_ParentRef parent() { Local_004c9930_ParentRef p; p.r = &parentcolor_; return p; }
-    Local_004c9930_Node*& left() { return left_; }
-    Local_004c9930_Node*& right() { return right_; }
-};
-
-extern "C" void fn_004c6710(Local_004c9930_Node*& x);
-extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
-
-static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
+extern "C" TreeOut* __fastcall fn_00541c70(TreeSelf* self, int unusedEdx, TreeOut* out, int key)
 {
-    if (!to_right) {
-        position->left() = x;
-        if (position == header) {
-            header->parent() = x;
-            header->right() = x;
-        } else if (position == header->left()) {
-            header->left() = x;
-        }
-    } else {
-        position->right() = x;
-        if (position == header->right()) {
-            header->right() = x;
-        }
-    }
-    x->parent() = position;
-    x->left() = 0;
-    x->right() = 0;
-    fn_004c6870(x, header->parent());
+    fn_0054e320(out, 0, fn_00543580(self, 0, self, key));
+    return out;
 }
 
-extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
+// INFERRED: takes one int argument and returns it plus 0x15 (cdecl)
+extern "C" int fn_00541d90(int value)
 {
-    if (position->left() == 0 || position->left() == header) {
-        link_node(x, false, position, header);
-    } else {
-        fn_004c6710(position);
-        link_node(x, true, position, header);
-    }
+    return value + 0x15;
+}
+
+// INFERRED: returns arg + 8 (cdecl, pointer-offset accessor); argument type unknown.
+extern "C" char* fn_00541da0(char* self)
+{
+    return self + 8;
 }

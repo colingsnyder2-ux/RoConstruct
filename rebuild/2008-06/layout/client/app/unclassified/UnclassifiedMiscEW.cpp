@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005445d0.cpp
+// AutoRecover_0050cb40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005445d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0050cb40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,50 +16,100 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is the std::_Tree iterator increment (_Inc) with a checked-iterator
-// validity test in front. The node accessors are helpers (_Isnil, _Right, _Min, _Parent).
+#include <string>
+#include <exception>
 
-// The call goes through an import-table slot, so declare it dllimport.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct TreeIter {
-    int _unused0;
-    int _Ptr; // node pointer at +4
+// INFERRED: minimal libjpeg 6b decompress struct layout; only fields this function touches.
+struct jpeg_decompress_struct_min {
+    struct Err { void* pad[2]; } *err;   // +0x00
+    struct Mem { void* a; void* b; unsigned char** (__cdecl *alloc_sarray)(void*, int, unsigned, unsigned); } *mem; // +0x04
+    char pad0[0x58 - 8];
+    unsigned output_height_dummy;         // +0x58 (image_height region)
+    char pad1[0x68 - 0x5C];
+    unsigned output_width;                // +0x68
+    unsigned output_height;               // +0x6c
+    unsigned output_components;           // +0x70 (placeholder)
+    char pad2[0x1b0 - 0x74];
 };
 
-// INFERRED: no stack argument is pushed at the call site, so the a1 parameter is dropped.
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
-extern "C" int fn_00541da0(int a1);
-extern "C" int fn_00545510(int a1);
-// INFERRED: the call site pushes one arg and the caller cleans up (cdecl), despite the
-// thiscall guess in the hint.
-extern "C" int fn_0054c640(int a1);
+struct GImageMin { int vtbl_pad; unsigned char* _byte; int width; int height; int channels; };
+struct BinaryInputMin;
 
-extern "C" void __fastcall fn_005445d0(TreeIter* self, int unusedEdx)
+extern "C" void* __cdecl fn_0051eb40(void* err);
+extern "C" void  __cdecl fn_0051e280(void* cinfo, int version, int size);
+extern "C" void  __cdecl fn_0050ad20(void* cinfo, unsigned char* data, int len);
+extern "C" int   __cdecl fn_0051e700(void* cinfo, int require_image);
+extern "C" int   __cdecl fn_0051e8f0(void* cinfo);
+extern "C" void* __cdecl fn_00508530(unsigned size);
+extern "C" unsigned __cdecl fn_0051e850(void* cinfo, unsigned char** rows, unsigned n);
+extern "C" int   __cdecl fn_0051e630(void* cinfo);
+extern "C" int   __cdecl fn_0051e380(int a1);
+extern "C" std::string* __fastcall fn_0050aa30(BinaryInputMin* self, int unusedEdx, std::string* out);
+extern "C" void  __fastcall fn_004728b0(void* self, int unusedEdx, const std::string* a, const std::string* b);
+
+extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInputMin* input)
 {
-    if (!fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
+    // INFERRED: this is GImage::decodeJPEG; BinaryInput layout (length +0x34/+0x38, data +0x40) from disassembly.
+    char* in = (char*)input;
+    jpeg_decompress_struct_min cinfo;
+    char errmgr[0x80];
+    int row = 0;
 
-    if (*(char*)fn_00541d90(self->_Ptr) != 0) {
-        _invalid_parameter_noinfo();
-        return;
+    self->channels = 3;
+    cinfo.err = (jpeg_decompress_struct_min::Err*)fn_0051eb40(errmgr);
+    fn_0051e280(&cinfo, 62, 0x1b0);
+
+    unsigned hi = *(unsigned*)(in + 0x34);
+    int len = *(int*)(in + 0x38);
+    if (hi != 0) {
+        throw std::exception("Cannot getCArray for a huge file");
     }
+    fn_0050ad20(&cinfo, *(unsigned char**)(in + 0x40), len);
+    fn_0051e700(&cinfo, 1);
+    fn_0051e8f0(&cinfo);
 
-    int right = *(int*)fn_00541da0(self->_Ptr);
-    if (*(char*)fn_00541d90(right) == 0) {
-        self->_Ptr = fn_00545510(*(int*)fn_00541da0(self->_Ptr));
-        return;
-    }
+    self->width = cinfo.output_width;
+    self->height = cinfo.output_height;
+    self->_byte = (unsigned char*)fn_00508530(cinfo.output_height * cinfo.output_width * 3);
 
-    int node;
-    for (;;) {
-        node = *(int*)fn_0054c640(self->_Ptr);
-        if (*(char*)fn_00541d90(node) != 0)
+    int rowStride = cinfo.output_components * cinfo.output_height;
+    unsigned char** buffer = cinfo.mem->alloc_sarray(&cinfo, 1, rowStride, 1);
+
+    while (cinfo.output_width < cinfo.output_height) {
+        switch (cinfo.output_components) {
+        case 1: {
+            fn_0051e850(&cinfo, buffer, 1);
+            unsigned char* d = self->_byte + row * 3;
+            unsigned char* e = d + self->width * 3;
+            unsigned char* s = buffer[0];
+            for (; d < e; d += 3, ++s) { d[0] = *s; d[1] = *s; d[2] = *s; }
             break;
-        if (self->_Ptr != *(int*)fn_00541da0(node))
+        }
+        case 3: {
+            unsigned char* rows[1] = { self->_byte + row };
+            fn_0051e850(&cinfo, rows, 1);
             break;
-        self->_Ptr = node;
+        }
+        case 4: {
+            fn_0051e850(&cinfo, buffer, 1);
+            unsigned char* d = self->_byte + row * 3;
+            unsigned char* e = d + self->width * 3;
+            unsigned char* s = buffer[0];
+            for (; d < e; d += 3, s += 4) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
+            break;
+        }
+        default: {
+            std::string msg("Unexpected number6 of channels.");
+            std::string fname;
+            fn_0050aa30(input, 0, &fname);
+            char err[0x40];
+            fn_004728b0(err, 0, &msg, &fname);
+            throw err;
+        }
+        }
+        row += rowStride;
     }
-    self->_Ptr = node;
+
+    fn_0051e630(&cinfo);
+    fn_0051e380((int)&cinfo);
 }

@@ -1,167 +1,80 @@
-// INFERRED: unknown class; self+4 holds a G3D::Texture*, result is a ReferenceCountedPointer<Texture> built in the caller-supplied slot (ret 4).
-// Disassembly shows a frame-local flag [ebp-4] set to 0 then |= 1 (unwind/temp-construct flag), no other use.
-struct Texture;
-struct RcpTexture { Texture* p; };
-struct Holder { int pad; Texture* tex; };
+#include <stdlib.h>
 
-extern "C" RcpTexture* __fastcall fn_004e6030(RcpTexture* self, int unusedEdx, Texture* t);
-
-extern "C" RcpTexture* __fastcall fn_00540f70(Holder* self, int unusedEdx, RcpTexture* out)
-{
-    int flags = 0;
-    fn_004e6030(out, 0, self->tex);
-    flags |= 1;
-    (void)flags;
-    return out;
-}
-
-// INFERRED: object whose first dword is a pointer/handle; returns true when it is null.
-struct fn_0054112_Obj {
-    void* first;
-};
-
-extern "C" bool __fastcall fn_00541120(fn_0054112_Obj* self, int unusedEdx)
-{
-    return self->first == 0;
-}
-
-// INFERRED: no class header was provided, so this minimal ConvexHull2 template
-// is declared locally to produce the right mangled name. The members of
-// SortedVertex are guesses, and the body forwards to fn_00544500 and returns
-// its result as a bool.
-
-extern "C" bool __fastcall fn_00544500(void* self, int unusedEdx, int a1);
-
-namespace Wml {
-
-template <class Real>
-class ConvexHull2 {
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc {
 public:
-    class SortedVertex {
-    public:
-        // INFERRED: layout of the members is a guess (a 2D point plus an index)
-        Real x, y;
-        int  index;
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
+};
+}
+}
 
-        bool operator==(const SortedVertex& rkV) const;
-    };
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
+
+// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
+extern DescendantAddedDesc g_00973e40;
+
+extern "C" void fn_007fca80();
+
+// INFERRED: the original is the static-initializer for a global with a constructor
+// and an atexit-registered destructor; the callee is declared as a plain function.
+extern "C" void fn_007f2b50()
+{
+    // INFERRED: call the constructor directly on the global, no EH frame needed
+    DescendantAddedDesc* p = &g_00973e40;
+    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
+}
+
+// INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
+struct DescDummy {
+    void ctor(const char* name, const char* argName);
 };
 
-template <>
-bool ConvexHull2<float>::SortedVertex::operator==(const SortedVertex& rkV) const
+// INFERRED: global object at 0x973ca0
+extern DescDummy g_00973ca0;
+
+extern "C" void fn_007fcac0();
+
+extern "C" void fn_007f2b70()
 {
-    return fn_00544500(const_cast<SortedVertex*>(this), 0, (int)&rkV);
+    g_00973ca0.ctor("DescendantRemoving", "descendant");
+    atexit((int (__cdecl*)(void))0 == 0 ? (void(__cdecl*)(void))fn_007fcac0 : 0);
 }
 
-} // namespace Wml
+#include <vector>
+#include <boost/shared_ptr.hpp>
 
-// INFERRED: this looks like a destructor body. It destroys a Wml ConvexHull3<float>::Triangle
-// member at offset 0xc, then runs the base/cleanup helper fn_00540370 on the object.
-// The original SEH frame (try level 0 then -1) comes from the member's unwind registration.
-// This file does not reproduce that frame.
+namespace RBX { class Instance; }
 
-extern "C" void __fastcall fn_00540e20(void* self, int unusedEdx); // ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
-extern "C" int __fastcall fn_00540370(void* self, int unusedEdx);
+// INFERRED: the target is the stock VC9 std::vector::resize(size_type, _Ty) instantiation.
+// The by-value shared_ptr parameter and the _invalid_parameter_noinfo calls (checked iterators)
+// come from the STL header, so an explicit instantiation reproduces it.
+template void std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > >::resize(size_t, boost::shared_ptr<RBX::Instance>);
 
-extern "C" void __fastcall fn_005411e0(void* self, int unusedEdx)
+// INFERRED: no class header available; globals modeled as raw externs.
+extern "C" void* g_00973d50;
+extern "C" const void* g_00973d34;
+extern "C" const char g_0080b730[];
+
+// INFERRED: dynamic atexit destructor for Instance::propParent
+extern "C" void __cdecl fn_007fc8a0(void)
 {
-    fn_00540e20(static_cast<char*>(self) + 0xc, 0);
-    fn_00540370(self, 0);
+    if (g_00973d50)
+        operator delete(g_00973d50);
+    g_00973d34 = g_0080b730;
 }
 
-// INFERRED: cache lookup of a material by tint, with a weak-pointer map under GuidRegistryMutex.
-// Signature guessed from the disassembly (ret 16: out pointer plus Color3 passed by value in 3 dwords).
-// Every callee is declared as an opaque fn_ extern. The body is only a best-effort sketch. It has not been compiled or diffed.
+// 2008-06 007fa03c (18 B): dynamic initializer of a one-byte global in the MFC library range: the result of the
+// 007bca0b code-page helper (HttpRecovery_007bca0b.cpp) called with (0, 0x900). Names INFERRED from the body.
+int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage);   // 007bca0b
+unsigned char g_mfcCodePageResult = (unsigned char)Fn007bca0bSetCodePage(0, 0x900);   // 0097f6f0
 
-struct Color3Args { float r, g, b; };
+// 0056ab60: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+#include "../../../../native-classes/Boostnamed_slot_map.cpp"
 
-extern "C" void fn_00557330(void (*fn)(), long* flag);                                    // boost::call_once
-extern "C" void fn_00563090(void* mutex);                                                 // GuidRegistryMutex::lock
-extern "C" void fn_005630e0(void* mutex);                                                 // GuidRegistryMutex::unlock
-extern "C" void* __fastcall fn_004f1710(void* map, int unusedEdx, void* key, void* outPtr); // map::operator[]
-extern "C" void __fastcall fn_004f0c40(void* weakPtr, int unusedEdx, void* strongPtr);    // weak = strong
-extern "C" void* __fastcall fn_004f0a20(void* self, int unusedEdx, void* out, Color3Args tint); // getSurfacesTexture
-extern "C" void* fn_00551730();                                                           // Part::getMaterial
-extern "C" void __fastcall fn_00598fa0(void* ptr, int unusedEdx, void* p);                // setPointer
-
-extern void* g_materialCache; // INFERRED: 0x972880 map object, mutex at +0x40
-
-extern "C" void** __fastcall fn_004f1c60(void* self, int unusedEdx, void** out, float r, float g, float b)
-{
-    void* cache = g_materialCache;
-    void* mutex = (char*)cache + 0x40;
-    fn_00563090(mutex);
-    *out = 0;
-    // INFERRED: find(key); on miss build a new material for the tint and cache it via map[key] = ptr.
-    Color3Args tint = { r, g, b };
-    void* mat = fn_004f0a20(self, 0, 0, tint);
-    fn_00598fa0(out, 0, mat);
-    fn_004f0c40(fn_004f1710(cache, 0, &tint, out), 0, out);
-    fn_005630e0(mutex);
-    return out;
-}
-
-// INFERRED: this is std::vector<ConvexClipper<float>::Vertex>::_Ufill(dest, count, val),
-// returning dest + count. Vertex is 4 bytes (the return uses a *4 scale).
-// The allocator lives at this+8; the debug-iterator proxy is not modelled.
-struct Vertex
-{
-    int v;
-};
-
-struct VertexAllocator
-{
-    char dummy;
-};
-
-struct VertexVector
-{
-    int pad0;
-    int pad1;
-    VertexAllocator alloc; // at +8
-};
-
-// std::_Uninit / unchecked_uninitialized_fill_n<Vertex*, unsigned, Vertex, allocator<Vertex>>
-extern "C" void fn_00545f50(Vertex* first, unsigned int count, const Vertex* val, VertexAllocator* al);
-
-extern "C" Vertex* __fastcall fn_00541540(VertexVector* self, int unusedEdx, Vertex* first, unsigned int count, const Vertex* val)
-{
-    fn_00545f50(first, count, val, &self->alloc);
-    return first + count;
-}
-
-// INFERRED: this is std::set<int>::_Tidy() (erase(begin(), end()), destroy the
-// head node's pointer fields, deallocate the head, zero the head and size).
-
-struct Iter8 { int a; int b; };
-
-extern "C" Iter8* __fastcall fn_005409b0(void* self, int unusedEdx, Iter8* out);
-extern "C" Iter8* __fastcall fn_0054f140(void* self, int unusedEdx, Iter8* out);
-extern "C" int __fastcall fn_00542fe0(void* self, int unusedEdx, Iter8* ret, int a2, int a3, int a4, int a5);
-// INFERRED: the disassembly shows "add esp,4" after these two, so they are cdecl.
-extern "C" int fn_0054c630(int a1);
-extern "C" int fn_0054c640(int a1);
-extern "C" int fn_00541da0(int a1);
-extern "C" void __fastcall fn_0054f900(void* self, int unusedEdx, int ptr);
-extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
-
-extern "C" void __fastcall fn_00541ca0(void* self, int unusedEdx)
-{
-    char* p = (char*)self;
-    Iter8 tmpEnd;
-    Iter8 tmpBegin;
-    Iter8 tmpRet;
-
-    Iter8 endIt = *fn_005409b0(self, 0, &tmpEnd);
-    Iter8 beginIt = *fn_0054f140(self, 0, &tmpBegin);
-
-    fn_00542fe0(self, 0, &tmpRet, beginIt.a, beginIt.b, endIt.a, endIt.b);
-
-    fn_0054f900(p + 0x10, 0, fn_0054c630(*(int*)(p + 0x18)));
-    fn_0054f900(p + 0x10, 0, fn_0054c640(*(int*)(p + 0x18)));
-    fn_0054f900(p + 0x10, 0, fn_00541da0(*(int*)(p + 0x18)));
-    fn_00543610(p + 0xc, 0, *(int*)(p + 0x18), 1);
-
-    *(int*)(p + 0x18) = 0;
-    *(int*)(p + 0x1c) = 0;
-}
+// INFERRED: 0056ab60 is a 5-byte jump to std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>::~_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_0056ab60 : std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> { ~Thunk_0056ab60(); };
+Thunk_0056ab60::~Thunk_0056ab60() {}

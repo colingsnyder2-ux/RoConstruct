@@ -1,10 +1,10 @@
 // =============================================================================
-// ContentProvider__Inferred_00562530.cpp
+// TmplInst_00440c70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__Inferred_00562530.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_00440c70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::ContentProvider::sub_00562530 (placeholder name for 00562530 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/NativeContentProvider.h"
+#include "SoundChannel/SoundChannel.h"
+#include "util/Object.h"
 
-void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
+namespace RBX
 {
-	CachedContent* content = loadContent(id, 1, &callback);
-	if (content)
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
-		if (content->data)
-		{
-			callback((::RBX::RequestResult)1, static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
-		}
-		else
-		{
-			callback(
-				(::RBX::RequestResult)1,
-				static_cast<std::istream&>(std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
-		}
+		return Creatable<Instance>::create<Class>();
 	}
 }
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance, RBX::Soundscape::sSoundChannel>::Creator::create() const;

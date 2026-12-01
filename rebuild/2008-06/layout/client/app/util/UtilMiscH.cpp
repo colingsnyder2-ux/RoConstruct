@@ -1,5 +1,27 @@
-// INFERRED: sub_005c3370 (placeholder name for 005c3370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// 0076baf0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "LocalBackpack2008/LocalBackpack2008.h"
 #include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
+
+// 00767690: real name from the identity registry; body byte-proved against the native headers (named lane)
+
+namespace RBX {
+
+template void Name::callDoDeclare<sLocalBackpackItem>();
+
+}
+
+// 0040d210: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/Metadata.h"
+
+namespace RBX {
+
+template boost::shared_ptr<Reflection::Metadata::Classes> __cdecl Creatable<Instance>::create<Reflection::Metadata::Classes>();
+
+}
+
+// INFERRED: sub_005c3370 (placeholder name for 005c3370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "v8datamodel/BodyColors.h"
 
 namespace RBX {

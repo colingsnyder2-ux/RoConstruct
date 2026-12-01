@@ -94,6 +94,21 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::NetworkSettings,enum RBX
 template RBX::Reflection::EnumPropDescriptor<class RBX::NetworkSettings,enum RBX::NetworkSettings::PhysicsReceiveMethod>::EnumPropDescriptor(char const*, char const*, RBX::NetworkSettings::PhysicsReceiveMethod (RBX::NetworkSettings::*)(), void (RBX::NetworkSettings::*)(RBX::NetworkSettings::PhysicsReceiveMethod), RBX::Reflection::PropertyDescriptor::Functionality);
 template RBX::Reflection::EnumPropDescriptor<class RBX::NetworkSettings,enum RBX::NetworkSettings::PhysicsReceiveMethod>::EnumPropDescriptor(char const*, char const*, RBX::NetworkSettings::PhysicsReceiveMethod (RBX::NetworkSettings::*)(), void (RBX::NetworkSettings::*)(RBX::NetworkSettings::PhysicsReceiveMethod const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
+// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "Network/Players.h"
+
+class XmlElement;
+
+typedef boost::_bi::bind_t<void, void (__cdecl*)(const RBX::Network::AbuseReport::Message&, XmlElement*),
+	boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > AbuseVisitFn;
+
+typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
+
+template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
+	AbuseMsgList::_Iterator<1> first,
+	AbuseMsgList::_Iterator<1> last,
+	AbuseVisitFn f);
+
 // std::list<RBX::Network::AbuseReport::Message> members emitted by the RBX::Network::Players unit (00496eb0..00498270):
 //   00496eb0 ?_Buynode@...@IAEPAU_Node@...@XZ        (26 B, head node: new(0x44))
 //   00496f50 ?_Incsize@...@IAEXI@Z                    (154 B, length_error when size > max_size 0x4444444)
@@ -107,7 +122,6 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::NetworkSettings,enum RBX
 // Message copy ctor 00496110, ~Message 00495ee0, ehhandlers 007c6a9c / 007c6cf0 / 007c6d01 / 007de842 / 007ce811.
 // Enable (drop the guard) once the Players.h owner lands that field.
 #ifdef NATIVE_ABUSEREPORT_MESSAGE_GUID_DECLARED
-#include "Network/Players.h"
 
 template std::_List_nod<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Node *
 	std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Buynode(); // 00496eb0
@@ -119,21 +133,3 @@ template std::_List_nod<RBX::Network::AbuseReport::Message, std::allocator<RBX::
 		const RBX::Network::AbuseReport::Message &); // 004977c0
 template void std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::clear(); // 00498270
 #endif
-
-// 00492a90: real name from the identity registry; body byte-proved against the native headers (named lane)
-
-namespace boost {
-
-template<class Target, class Source>
-Target polymorphic_cast(Source* x);
-
-template<>
-RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase* x)
-{
-	RBX::Network::Player* tmp = dynamic_cast<RBX::Network::Player*>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
-
-}

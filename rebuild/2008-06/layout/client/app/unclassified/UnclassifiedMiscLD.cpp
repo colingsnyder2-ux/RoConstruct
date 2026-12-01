@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd1a.cpp
+// AutoRecover_00684eb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd1a.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00684eb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,44 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.
-namespace Ogre
+#include <string>
+#include "G3D/BinaryInput.h"
+
+namespace G3D
 {
-	class Renderable;
+// INFERRED: not declared in the native headers; signature from mangled callee name
+bool fileExists(const std::string& filename);
 }
 
-extern "C" __declspec(dllimport) bool __fastcall rgmain_Renderable_getNormaliseNormals(const Ogre::Renderable* self);
+// INFERRED: ref-counted pointer return type (vtable 0x84d1d4, ptr, shared count)
+struct RefPtrResult {
+    void* ptr;
+    int* count;
+    virtual ~RefPtrResult() {}
+};
 
-namespace Ogre
+extern "C" int fn_006a0920(int size);
+extern "C" int __fastcall fn_00684b10(void* self, int unusedEdx, const std::string* name, G3D::BinaryInput* bi);
+
+extern "C" RefPtrResult fn_00684eb0(const std::string& filename)
 {
-	class Renderable
-	{
-	public:
-		virtual bool getNormaliseNormals(void) const;
-	};
-
-	bool Renderable::getNormaliseNormals(void) const
-	{
-		return rgmain_Renderable_getNormaliseNormals(this);
-	}
+    RefPtrResult r;
+    r.ptr = 0;
+    r.count = 0;
+    if (!G3D::fileExists(filename)) {
+        return r;
+    }
+    G3D::BinaryInput bi(filename, G3D::G3D_LITTLE_ENDIAN, true);
+    void* obj = (void*)fn_006a0920(0x218);
+    void* res = 0;
+    if (obj) {
+        res = (void*)fn_00684b10(obj, 0, &filename, &bi);
+    }
+    r.ptr = res;
+    int* c = (int*)fn_006a0920(4);
+    if (c) {
+        *c = 1;
+    }
+    r.count = c;
+    return r;
 }

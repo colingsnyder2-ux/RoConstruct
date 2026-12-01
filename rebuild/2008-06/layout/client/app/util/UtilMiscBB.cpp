@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_005bda60.cpp
+// Inferred_0049ea80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_005bda60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0049ea80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_005bda60 (placeholder name for 005bda60 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/BodyMovers.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-#include "boost/shared_ptr.hpp"
+// INFERRED: sub_0049ea80 (placeholder name for 0049ea80 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
+#include "script/Script.h"
 
 namespace RBX
 {
 
-boost::shared_ptr<Object> __stdcall sub_005bda60()
+boost::shared_ptr<Object> __stdcall sub_0049ea80()
 {
-	return Creatable<Instance>::create<BodyPosition>();
+	return Creatable<Instance>::create<Script>();
 }
 
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// MovableObject__AutoRecover_0069ffb4.cpp
+// AutoRecover_004c6710.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/MovableObject__AutoRecover_0069ffb4.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c6710.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: The target at 0x0069ffb4 is only an import thunk (jmp dword ptr [__imp_...]).
-namespace Ogre
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::decrement over nodes whose
+
+extern "C" void fn_004c6710(unsigned int*& x)
 {
-
-class MovableObjectFactory;
-
-// INFERRED: helper standing in for the real import target; the layout is unknown.
-struct MovableObjectImport {
-    __declspec(dllimport) MovableObjectFactory* _getCreatorImp(void) const;
-};
-
-class MovableObject {
-public:
-    virtual ~MovableObject() {}
-    virtual MovableObjectFactory* _getCreator(void) const;
-};
-
-MovableObjectFactory* MovableObject::_getCreator(void) const
-{
-    return reinterpret_cast<const MovableObjectImport*>(this)->_getCreatorImp();
+    if ((x[0] & 1u) == 0 && (unsigned int*)(((unsigned int*)(x[0] & ~1u))[0] & ~1u) == x) {
+        x = (unsigned int*)x[2];
+    } else if (x[1]) {
+        unsigned int* y = (unsigned int*)x[1];
+        while (y[2]) y = (unsigned int*)y[2];
+        x = y;
+    } else {
+        unsigned int* y = (unsigned int*)(x[0] & ~1u);
+        while (x == (unsigned int*)y[1]) {
+            x = y;
+            y = (unsigned int*)(y[0] & ~1u);
+        }
+        x = y;
+    }
 }
-
-} // namespace Ogre

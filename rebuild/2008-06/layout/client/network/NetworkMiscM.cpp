@@ -1,10 +1,10 @@
 // =============================================================================
-// Replicator__NetworkClientServer2008Peer.cpp
+// ReplicatorReadItems_004b8970.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/Replicator__NetworkClientServer2008Peer.cpp
+//   Path    : rebuild/2008-06/layout/client/network/ReplicatorReadItems_004b8970.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,97 +16,37 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Peer2008.h"
-#include "util/Log.h"
-#include "util/standardout.h"
-#include "GetTime.h"
-#include <stdio.h>
+// 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the mined analog of the
+#include "Network/Replicator2008.h"
+#include "security/SecurityContext.h"
+#include "BitStream.h"
 
 namespace RBX
 {
 	namespace Network
 	{
-		const char sPeer[] = "NetworkPeer"; // 008244d8 (classDescriptor 0049ea10)
-
-		Peer::Peer()
-			: profilePacketsThread(new Profiling::CodeProfiler("Packets Thread"))
+		void Replicator::readItems(RakNet::BitStream& stream)
 		{
-			rakPeer.reset(new ProfiledRakPeer(profilePacketsThread.get()));
-			rakPeer->AttachPlugin(this);
-		}
+			Security::Impersonator impersonate(Security::Replicator);
 
-		Peer::~Peer()
-		{
-			rakPeer->DetachPlugin(this);
-		}
-
-		RakPeerInterface* Peer::peerInterface()
-		{
-			return rakPeer.get();
-		}
-	}
-}
-
-// 004ac9e0 Peer::logPackets (INFERRED name; registry placeholder func_004ac9e0): the setter of the reflected function
-class FilePacketLogger : public PacketLogger
-{
-private:
-	FILE* packetLogFile;
-
-public:
-	FilePacketLogger(RBX::Network::Peer*);
-	virtual ~FilePacketLogger();
-	virtual void OnAttach(RakPeerInterface* peer);
-	virtual void WriteLog(const char*);
-	// INFERRED: 004aae00 is the UserIDTOString vftable override identified by class RTTI and link order.
-	virtual char* UserIDTOString(unsigned char id);
-};
-
-FilePacketLogger::FilePacketLogger(RBX::Network::Peer* peer)
-	: packetLogFile(NULL)
-{
-	char filename[256];
-
-	std::string pathName = RBX::Log::current()->logFile;
-	pathName.erase(pathName.rfind('\\') + 1);
-
-	sprintf(filename, "PacketLog%i.csv", RakNet::GetTime());
-	pathName += filename;
-
-	packetLogFile = fopen(pathName.c_str(), "wt");
-
-	if (packetLogFile)
-	{
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "Logging packets to %s", pathName.c_str());
-	}
-	else
-	{
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "Failed to create log file %s", pathName.c_str());
-	}
-}
-
-namespace RBX
-{
-	namespace Network
-	{
-		void Peer::logPackets(bool value)
-		{
-			if (!value)
+			bool done = false;
+			do
 			{
-				if (logger)
+				int value = 0;
+				stream.ReadBits((unsigned char*)&value, 2, true);
+				if (value < 1 || value > 3)
+					stream.ReadBits((unsigned char*)&value, 32, true);
+
+				switch (value)
 				{
-					rakPeer->DetachPlugin(logger.get());
-					logger.reset();
+				case 1: readInstanceDelete(stream); break;
+				case 2: readInstanceNew(stream); break;
+				case 3: readChangedProperty(stream); break;
+				case 4: readMarker(stream); break;
+				case 0: done = true; break;
 				}
-			}
-			else
-			{
-				logger.reset(new FilePacketLogger(this));
-				rakPeer->AttachPlugin(logger.get());
-			}
+				counter0 = value;
+			} while (!done);
 		}
 	}
 }
-
-template class boost::scoped_ptr<PacketLogger>;
-template class boost::scoped_ptr<RBX::Profiling::CodeProfiler>;

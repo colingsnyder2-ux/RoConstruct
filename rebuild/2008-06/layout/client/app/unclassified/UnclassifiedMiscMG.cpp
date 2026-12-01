@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007efc20.cpp
+// AutoRecover_00456410.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efc20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00456410.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,46 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: Name is declared locally because no header was shown; the real one is in the RBX headers.
-namespace RBX
-{
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
-}
+#include <new>
 
-// INFERRED: tag_part is a global reference to the interned Name "part" (stored as a pointer at 0x96ee34).
-extern const RBX::Name& tag_part;
-const RBX::Name& tag_part = RBX::Name::declare("part", -1);
+// INFERRED: shared_count ctor from (pointer, deleter), as boost sp_counted_impl_pd; the catch calls deleter(p) and rethrows.
+struct Instance;
+struct Deleter {
+    void operator()(Instance* p) const;
+};
+
+struct sp_counted_base {
+    virtual ~sp_counted_base() {}
+    virtual void dispose() = 0;
+    int use_count;
+    int weak_count;
+};
+
+// INFERRED: vtable comes from this real class instead of a hardcoded address.
+struct sp_counted_impl : sp_counted_base {
+    Instance* ptr;
+    sp_counted_impl(Instance* p) : ptr(p) { use_count = 1; weak_count = 1; }
+    virtual void dispose() { Deleter()(ptr); }
+};
+
+extern "C" void* fn_006a0920(int size);
+
+struct shared_count {
+    sp_counted_base* pi;
+};
+
+extern "C" shared_count* __fastcall fn_00456410(shared_count* self, int unusedEdx, Instance* p, Deleter d)
+{
+    self->pi = 0;
+    try {
+        void* mem = fn_006a0920(0x14);
+        sp_counted_base* b = 0;
+        if (mem)
+            b = new (mem) sp_counted_impl(p);
+        self->pi = b;
+    } catch (...) {
+        d(p);
+        throw;
+    }
+    return self;
+}

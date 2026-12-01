@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568e60.cpp
+// TwinInst_00448220.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448220.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: fn_00568d40 is a __thiscall member; modelled as __fastcall (ecx = object, edx unused).
-extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
-
-// INFERRED: original is a this-adjustor thunk (sub ecx, 0x84; jmp 0x568d40).
-// The ABI checker requires __cdecl, so the object pointer is taken from the stack here.
-extern "C" int __cdecl fn_00568e60(void* self)
-{
-    return fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x84u), 0);
-}
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

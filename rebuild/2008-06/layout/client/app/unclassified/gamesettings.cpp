@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005bf1f0.cpp
+// AutoRecover_0044bee0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005bf1f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0044bee0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,87 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_00838578[];   // INFERRED: unnamed global at 0x00838578 in the original
-extern "C" char g_00838588[];   // INFERRED: unnamed global at 0x00838588 in the original
-extern "C" char g_00838598[];   // INFERRED: unnamed global at 0x00838598 in the original
-extern "C" char g_008385a8[];   // INFERRED: unnamed global at 0x008385a8 in the original
-extern "C" char g_008385b8[];   // INFERRED: unnamed global at 0x008385b8 in the original
-extern "C" char g_008385c8[];   // INFERRED: unnamed global at 0x008385c8 in the original
-extern "C" char g_008385d8[];   // INFERRED: unnamed global at 0x008385d8 in the original
-extern "C" char g_008385e0[];   // INFERRED: unnamed global at 0x008385e0 in the original
-extern "C" char g_008385e8[];   // INFERRED: unnamed global at 0x008385e8 in the original
-extern "C" char g_008385f4[];   // INFERRED: unnamed global at 0x008385f4 in the original
-// INFERRED: object is a multi-vtable class (vtables at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4); this is a destructor-style vtable reset followed by a tail call to the base-class routine.
-extern "C" void fn_005bf0d0(void* self);
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
 
-struct Local_005bf1f0
-{
-    unsigned long data[0x31];
+// INFERRED: minimal local types; layout from the disassembly (vtable +4 dispose, +8 destroy, counts at +4/+8)
+struct Control {
+    virtual ~Control();
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+    void release();
 };
 
-extern "C" unsigned long g_0096dd10;
+struct Team {
+    void setParent(void* parent);
+};
 
-extern "C" void fn_005bf1f0(Local_005bf1f0* self)
+struct SharedTeam {
+    Team* pointer;
+    Control* control;
+    ~SharedTeam()
+    {
+        if (control)
+            control->release();
+    }
+};
+
+struct SharedSettings {
+    void* pointer;
+    Control* control;
+    ~SharedSettings()
+    {
+        if (control)
+            control->release();
+    }
+    void* get() const { return pointer; }
+};
+
+inline void Control::release()
 {
-    self->data[0] = ((int)&g_008385f4);
-    self->data[4] = ((int)&g_008385e8);
-    self->data[5] = ((int)&g_008385e0);
-    self->data[8] = ((int)&g_008385d8);
-    self->data[9] = ((int)&g_008385c8);
-    self->data[17] = ((int)&g_008385b8);
-    self->data[25] = ((int)&g_008385a8);
-    self->data[33] = ((int)&g_00838598);
-    self->data[41] = ((int)&g_00838588);
-    self->data[49] = ((int)&g_00838578);
-    g_0096dd10 = 0;
-    fn_005bf0d0(self);
+    if (_InterlockedDecrement(&strong) == 0) {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+struct GuidRegistryMutex {
+    void lock();
+    void unlock();
+};
+
+struct GuardLock {
+    GuidRegistryMutex* m;
+    bool acquired;
+    GuardLock(GuidRegistryMutex* p) : m(p)
+    {
+        m->lock();
+        acquired = true;
+    }
+    ~GuardLock()
+    {
+        if (acquired)
+            m->unlock();
+    }
+};
+
+// callees
+extern "C" SharedTeam __cdecl fn_0044bdc0();
+extern "C" SharedSettings __cdecl fn_005690f0();
+
+// INFERRED: globals at fixed addresses
+extern GuidRegistryMutex g_00974aa0;
+extern void* g_0096dd10;
+
+extern "C" void* __cdecl fn_0044bee0()
+{
+    GuardLock guard(&g_00974aa0);
+    if (g_0096dd10 == 0) {
+        SharedTeam team = fn_0044bdc0();
+        team.pointer->setParent(fn_005690f0().get());
+    }
+    return g_0096dd10;
 }

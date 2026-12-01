@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004fdaf0.cpp
+// FunctorInst_0042a3d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004fdaf0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0042a3d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,59 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <windows.h>
-
-// INFERRED: minimal local stand-ins for the types involved (no headers were provided).
-struct RcObject {
-    virtual void* deleting_dtor(unsigned flags) = 0;
-    volatile LONG refCount;
-};
-
-struct LevelPtr {
-    RcObject* p;
-    ~LevelPtr();
-};
-
-struct DerivedBuilder {
-    void* vtbl;
-    char  base[0x1c];
-    float f20;
-    int   i24;
-};
-
-// INFERRED: vtable of the derived builder class (unknown global at 0x00827194)
-extern "C" void* g_00827194[];
-
-// ReferenceCountedObject::zeroWeakPointers
-extern "C" void __fastcall fn_0045ad90(RcObject* self, int unusedEdx);
-
-// LevelBuilder::LevelBuilder(ReferenceCountedPointer<Level>&, 3 floats by value, int)
-extern "C" DerivedBuilder* __fastcall fn_00500d80(DerivedBuilder* self, int unusedEdx,
-                                                  LevelPtr& level,
-                                                  float x, float y, float z,
-                                                  int arg);
-
-inline LevelPtr::~LevelPtr()
-{
-    if (p) {
-        if (InterlockedDecrement(&p->refCount) == 0) {
-            fn_0045ad90(p, 0);
-            if (p)
-                p->deleting_dtor(1);
-        }
-    }
-}
-
-extern "C" DerivedBuilder* __fastcall fn_004fdaf0(DerivedBuilder* self, int unusedEdx,
-                                                  LevelPtr level,
-                                                  float a, float y, float b,
-                                                  int arg5, int arg6, float arg7)
-{
-    const float* p1 = (b < a) ? &b : &a;
-    const float* p2 = (b < a) ? &b : &a;
-    fn_00500d80(self, 0, level, *p2, y, *p1, arg5);
-    self->f20 = arg7;
-    self->vtbl = g_00827194; // INFERRED: vtable of derived class
-    self->i24 = arg6;
-    return self;
-}
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "LogManager.h"
+typedef boost::detail::tss_adapter<ThreadLogManager> F;
+template boost::thread_specific_ptr<ThreadLogManager >::thread_specific_ptr();

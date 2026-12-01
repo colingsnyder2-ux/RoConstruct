@@ -1,34 +1,3 @@
-#include "v8datamodel/PartInstance.h"
-#include "util/Math.h"
-
-namespace RBX {
-inline const G3D::Vector3& PartInstance::getPartSizeXml() const { return primitive.getGeometry()->getGridSize(); }
-inline const G3D::CoordinateFrame& PartInstance::getCoordinateFrame() const { return primitive.getCoordinateFrame(); }
-// 0059e150
-bool PartInstance::resize(NormalId normal,int amount) {
- if(amount==0)return false;
- G3D::Vector3 oldSize=getPartSizeXml();
- const G3D::CoordinateFrame& current=getCoordinateFrame();
- G3D::CoordinateFrame oldFrame=current;
- G3D::Vector3 ui;
- G3D::Vector3 delta;
- float sign=normal<3?1.0f:-1.0f;
- if(partType==Part::BLOCK_PART)delta[normal%3]=static_cast<float>(amount);
- else delta=G3D::Vector3(static_cast<float>(amount),static_cast<float>(amount),static_cast<float>(amount));
- ui=oldSize; switch(formFactor) {case BRICK:ui.y*=5.0f/6.0f;break;case PLATE:ui.y*=2.5f;break;}
- G3D::Vector3 newUiSize=ui+delta;
- G3D::Vector3 convertedSize=uiToXmlSize(newUiSize);
- G3D::Vector3 t;
- {G3D::Vector3 xmlDelta=convertedSize-oldSize; t=oldFrame.vectorToWorldSpace(xmlDelta)*0.5f*sign; t+=oldFrame.translation;}
- G3D::CoordinateFrame desired(oldFrame.rotation,t);
- setCoordinateFrame(desired);
- {G3D::Vector3 finalSize=uiToXmlSize(newUiSize); setPartSizeXml(finalSize);}
- safeMove(); // 0059e33e calls 0059b4f0 ?safeMove@PartInstance@RBX@@AAEXXZ (not join 00598c90)
- if(Math::fuzzyEq(getCoordinateFrame(),desired,0.00001f,0.00001f))return true;
- setCoordinateFrame(oldFrame); setPartSizeXml(oldSize); return false;
-}
-}
-
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/ResizeTool.h"
@@ -45,6 +14,73 @@ template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() 
 template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
     return NativeToolName<ResizeTool>::get();
 }
+}
+
+// ownerless:005ee970 - SurfaceEnumPropDescriptor setIndexValue implementation
+// draft for identity-session function at 005ee970
+// Related to: RBX::Controller::$00W4InputType::?$SurfaceEnumPropDescriptor
+// Uses call_once with EnumDesc singleton at 0x5ed690, flag at 0x97b120
+#undef _RELEASEASSERT
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Surfaces.h"
+#include "reflection/reflection.h"
+
+namespace RBX
+{
+	template<NormalId face, typename Enum>
+	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
+	{
+	private:
+		template<typename GetFunction, typename SetFunction>
+		class GetSetImpl : public Reflection::TypedPropertyDescriptor<Enum>::GetSet
+		{
+		private:
+			GetFunction get;
+			SetFunction set;
+		public:
+			GetSetImpl(GetFunction get, SetFunction set) : get(get), set(set) {}
+			virtual bool isReadOnly() const { return false; }
+			virtual bool isWriteOnly() const { return false; }
+			virtual Enum getValue(const Reflection::DescribedBase* object) const
+			{
+				PartInstance* o = (PartInstance*)object;
+				return (o->getSurfaces()[face].*get)();
+			}
+			virtual void setValue(Reflection::DescribedBase* object, const Enum& value) const
+			{
+				PartInstance* o = (PartInstance*)object;
+				(o->getSurfaces()[face].*set)(value);
+			}
+		};
+		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
+	public:
+		template<typename GetFunction, typename SetFunction>
+		SurfaceEnumPropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
+			Reflection::PropertyDescriptor::Functionality flags)
+			: Reflection::EnumPropertyDescriptor(PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
+			  getset(new GetSetImpl<GetFunction, SetFunction>(get, set))
+		{
+		}
+		virtual bool isReadOnly() const { return getset->isReadOnly(); }
+		virtual bool isWriteOnly() const { return getset->isWriteOnly(); }
+		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
+		{
+			value = getset->getValue(instance);
+		}
+		virtual bool setIndexValue(Reflection::DescribedBase* instance, unsigned index) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(index, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+	};
+
+	template SurfaceEnumPropDescriptor<NORM_Y, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
 }
 
 // 2008-06 native RBX::Tool (inactive): state-walk members of the original Tool unit 005fd3a0..006004d0.
@@ -123,8 +159,69 @@ namespace RBX
 	}
 }
 
-// 00432790: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "v8datamodel/Accoutrement.h"
+
+namespace RBX
+{
+	const char sHat[] = "Hat";
+
+	// INFERRED: same local template member definitions as native-classes/Accoutrement.cpp (generic ones are not in shared headers).
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+
+	template<> Reflection::ClassDescriptor& Reflection::Described<Hat, sHat,
+		FactoryProduct<Hat, Accoutrement, sHat> >::classDescriptor() {
+		static Reflection::ClassDescriptor descriptor(Accoutrement::classDescriptor(), sHat);
+		return descriptor;
+	}
+
+	template class FactoryProduct<Hat, Accoutrement, sHat>;
+	template DescribedCreatable<Hat, Accoutrement, sHat>::DescribedCreatable();
+}
+
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX
+{
+	extern Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint;
+
+	void Accoutrement::setAttachmentPoint(const G3D::CoordinateFrame& value)
+	{
+		if (value != attachmentPoint)
+		{
+			attachmentPoint = value;
+
+			if (Workspace* workspace = ServiceProvider::find<Workspace>(this))
+				workspace->raiseDrawChanged();
+
+			raisePropertyChanged(prop_AttachmentPoint);
+
+			// INFERRED: weld member at +0x134 is an AutoJoint*
+			if (weld)
+				weld->setC1(attachmentPoint);
+		}
+	}
+}
+
+namespace RBX
+{
+
+	template class FactoryProduct<Hat, Accoutrement, sHat>;
+	template DescribedCreatable<Hat, Accoutrement, sHat>::DescribedCreatable();
+}
+
+// 00432790: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "boost/shared_ptr.hpp"
 #include "util/Name.h"
 

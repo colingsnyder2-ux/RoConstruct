@@ -1,10 +1,10 @@
 // =============================================================================
-// DHTMLWindow__AppUnit428BinderTemplates.cpp
+// BrowserView__AppUnit410BrowserExternal.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__AppUnit428BinderTemplates.cpp
+//   Path    : rebuild/2008-06/layout/client/win/BrowserView__AppUnit410BrowserExternal.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,36 +16,46 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
+#define _ATL_APARTMENT_THREADED
+#include <afxwin.h>
+#include "CBrowserViewExternal.h"
+#include "AppUnit410/BrowserViewExternalApp.h"
 
-namespace {
-typedef CLuaHtmlView::Binder Binder;
-typedef CLuaHtmlView::Binder::PropBinding PropBinding;
-typedef RBX::Reflection::PropertyDescriptor PropertyDescriptor;
-
-typedef boost::_bi::bind_t<bool, boost::_mfi::mf0<bool, Binder>, boost::_bi::list1<boost::_bi::value<Binder*> > >
-    OnChangeCall;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, Binder>,
-                           boost::_bi::list1<boost::_bi::value<boost::shared_ptr<Binder> > > > UpdateCall;
-typedef boost::_bi::bind_t<void, void (*)(const PropertyDescriptor*, const PropertyDescriptor&, Binder*),
-                           boost::_bi::list3<boost::arg<1>, boost::reference_wrapper<const PropertyDescriptor>,
-                                             boost::_bi::value<Binder*> > > PropertyChangedCall;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, PropBinding, const std::string*>,
-                           boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > > SetValueCall;
-typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
+STDMETHODIMP CBrowserViewExternal::get_IsIDE(VARIANT_BOOL* result)
+{
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    *result = isIDE;
+    return S_OK;
 }
 
-template boost::function0<bool, std::allocator<boost::function_base> >::function0(
-    OnChangeCall,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<OnChangeCall>::value)>::value), int>::type);
-template boost::function0<void, std::allocator<boost::function_base> >::function0(
-    UpdateCall,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<UpdateCall>::value)>::value), int>::type);
-template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
-template SetValueCall std::for_each(Bindings::iterator, Bindings::iterator, SetValueCall);
-template boost::detail::shared_count::shared_count(PropBinding*);
-template boost::shared_ptr<Binder>::shared_ptr(Binder*);
+STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
+{
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    ATL::CComPtr<IDispatch> app;
+    HRESULT hr = ::CoCreateInstance(CLSID_App, NULL, CLSCTX_ALL, IID_IApp, (void**)&app);
+    if (hr != S_OK)
+    {
+        CString message;
+        message.Format("IBrowserViewExternal::GetApp-0x%X", hr);
+        return reportWorkspaceSiteError(CLSID_BrowserViewExternal, message, hr);
+    }
+    ATL::CComPtr<IDispatch> dispatch(app);
+    return dispatch.CopyTo(result);
+}
+
+template class ATL::IConnectionPointContainerImpl<CBrowserViewExternal>;
+template class ATL::IConnectionPointImpl<CBrowserViewExternal, &__uuidof(_IBrowserViewExternalEvents),
+                                         ATL::CComDynamicUnkArray>;
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class ATL::IDispatchImpl<IBrowserViewExternal, &IID_IBrowserViewExternal, &LIBID_RobloxLib, 1, 0>;
+template class ATL::CComObjectNoLock<CBrowserViewExternal>;
+template class ATL::CComObject<CBrowserViewExternal>;
+template class ATL::CComAggObject<CBrowserViewExternal>;
+template class ATL::CComContainedObject<CBrowserViewExternal>;
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CBrowserViewExternal> >::CreateInstance(void*, REFIID, LPVOID*);
+template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CBrowserViewExternal> >::CreateInstance(void*, REFIID,
+                                                                                                  LPVOID*);
+template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CBrowserViewExternal> >,
+                                          ATL::CComCreator<ATL::CComAggObject<CBrowserViewExternal> > >::CreateInstance(
+    void*, REFIID, LPVOID*);

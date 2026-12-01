@@ -1,13 +1,13 @@
 {
  "note": "code bytes whose native source is in this export; not a link or runtime claim",
  "executable_code_bytes": 3742156,
- "exported_bytes": 1217795,
- "exported_percent": 32.54,
+ "exported_bytes": 1245321,
+ "exported_percent": 33.28,
  "tiers": {
   "inferred path": {
-   "files": 2693,
-   "functions": 3452,
-   "bytes": 622765
+   "files": 3262,
+   "functions": 3329,
+   "bytes": 604062
   },
   "original path": {
    "files": 108,
@@ -15,14 +15,14 @@
    "bytes": 200295
   },
   "merged unit, partial": {
-   "files": 106,
-   "functions": 1661,
-   "bytes": 279289
+   "files": 116,
+   "functions": 1919,
+   "bytes": 324307
   },
   "merged unit, complete": {
    "files": 44,
-   "functions": 432,
-   "bytes": 115446
+   "functions": 448,
+   "bytes": 116657
   }
  }
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ea900.cpp
+// HttpRecovery_007bca0b.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea900.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/HttpRecovery_007bca0b.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_004ea2c0(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-// INFERRED: data_t ctor (0x41ad40) and shared_ptr<data_t>::reset (0x41b0f0) named by their mangled symbols
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
-
-struct Pair2 { int a; int b; };
-
-// INFERRED: layout: shared_ptr<data_t> at +0 (px, pn), function object at +8
-struct SlotObj { void* px; int pn; };
-
-extern "C" SlotObj* __fastcall fn_004ea900(SlotObj* self, int unusedEdx, Pair2* arg)
+// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body.
+#include <mbctype.h>
+struct Fn007bca0bModuleState {
+    char pad0[0x14];
+    unsigned char mbEnabled;
+    char pad1[0x44 - 0x15];
+    int codePage;
+};
+Fn007bca0bModuleState* __stdcall Fn007bca0bGetModuleState();   // 006a0926 AfxGetModuleState (static thunk, direct call)
+int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage)
 {
-    self->px = 0;
-    self->pn = 0;
-    fn_004ea2c0((char*)self + 8, 0, arg->a, arg->b, 0);
-    void* mem = (void*)fn_006a0920(0x28);
-    void* d = mem ? fn_0041ad40(mem, 0) : 0;
-    fn_0041b0f0(self, 0, d);
-    fn_00595840(self, 0);
-    return self;
+    Fn007bca0bModuleState* state = Fn007bca0bGetModuleState();
+    state->mbEnabled = enabled;
+    state->codePage = codePage;
+    if (!enabled)
+        _setmbcp(_MB_CP_ANSI);
+    return 1;
 }

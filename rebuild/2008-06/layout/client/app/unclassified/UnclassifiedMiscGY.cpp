@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00458590.cpp
+// AutoRecover_0061f350.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00458590.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0061f350.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
 
-// INFERRED: no native headers were provided, so the types below are minimal local stand-ins.
-// The shared_ptr is modelled as a plain {px, pn} pair.
-struct SharedPtrStats {
-    void* px;
-    void* pn;
-};
-
-// INFERRED: Creatable<Instance>::Deleter is passed by value as one 4-byte stack argument, initialised to 0.
-struct CreatableDeleter {
-    int flag;
-};
-
-extern "C" void __fastcall fn_00458520(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_00456f10(SharedPtrStats* self, int unusedEdx, void* p, CreatableDeleter d);
-
-// INFERRED: the target is unnamed, so it uses the fn_ convention. It returns the shared_ptr
-// through a hidden return pointer, which matches the disassembly (esi = arg, eax = esi).
-extern "C" SharedPtrStats fn_00458590()
+// INFERRED: the header excerpt declares no ~WaitScriptSlot(), so the vendor
+// destructor is the implicit one. It cannot be defined out of line (C2600).
+// The implicit destructor destroys waitThread (ThreadRef at +8), then the
+// Slot base releases its shared count at +4 via the inlined atomic decrements.
+// INFERRED: to make the compiler emit that implicit destructor as the real
+// symbol ??1WaitScriptSlot@@QAE@XZ, I odr-use it from a helper while
+// auto-inlining is disabled. This forces an out-of-line copy.
+// The helper uses a C++ name (not fn_0061f350), so it does not clash with the
+// target's thiscall signature.
+#pragma auto_inline(off)
+void keep_WaitScriptSlot_dtor(WaitScriptSlot* p)
 {
-    SharedPtrStats result;
-    CreatableDeleter deleter;
-    deleter.flag = 0;
-
-    void* mem = malloc(0x130);
-    void* obj = 0;
-    if (mem) {
-        fn_00458520(mem, 0);
-        obj = mem;
-    }
-    fn_00456f10(&result, 0, obj, deleter);
-    return result;
+    p->WaitScriptSlot::~WaitScriptSlot();
 }
+#pragma auto_inline(on)

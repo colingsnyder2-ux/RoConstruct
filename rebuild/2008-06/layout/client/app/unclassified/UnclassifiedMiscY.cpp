@@ -1,325 +1,434 @@
-// INFERRED: cdecl with 4 stack args; ecx at the call is leftover arg3, not a real this.
-extern "C" int __fastcall fn_0046a010(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, float a6);
+#include <math.h>
 
-extern "C" int fn_0046a100(int a1, int a2, int a3, int a4)
-{
-    return fn_0046a010((void*)a3, 0, a1, a2, a3, a4, 6, 0.0f);
+namespace G3D { class CoordinateFrame; }
+namespace RBX {
+class Math {
+public:
+    static void getHeadingElevation(const G3D::CoordinateFrame& cf, float& heading, float& elevation);
+};
 }
 
-// INFERRED: the two MSVCR90 imports are called through function-pointer slots
-// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
-extern void (__thiscall *construct_bad_cast)(void *, const char *);
-extern bool (__thiscall *type_info_equal)(const void *, const void *);
-
-// INFERRED: the constants in the disassembly are relocated data addresses, so they are
-// declared as extern symbols instead of literal integers.
-// 0x929614: type_info of the empty any placeholder
-extern "C" char g_00929614[];
-// 0x92bef8: type_info of the requested type
-extern "C" char g_00937010[];
-// 0x80ba2c: vtable of bad_any_cast
-extern "C" char g_0080ba2c[];
-
-// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
-extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
-
-struct Holder
-{
-    virtual ~Holder();
-    virtual const void *type() const;
+// INFERRED: layout from offsets only; object type unknown.
+struct CamLike {
+    char pad0[0x174];
+    char frame[0x24];   // CoordinateFrame at +0x174
+    float pos[3];       // +0x198
+    char pad1[0x1c8 - 0x1a4];
+    float focus[3];     // +0x1c8
 };
 
-// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
-struct BadCast
+extern "C" void __fastcall fn_005cc0c0(CamLike* self, int unusedEdx, float* heading, float* elevation, float* outDistance)
 {
-    unsigned long storage[3];
-    BadCast();
-    ~BadCast();
-};
-
-inline BadCast::BadCast()
-{
-    construct_bad_cast(this, "bad cast");
-    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
+    RBX::Math::getHeadingElevation(*(const G3D::CoordinateFrame*)self->frame, *heading, *elevation);
+    float dx = self->pos[0] - self->focus[0];
+    float dy = self->pos[1] - self->focus[1];
+    float dz = self->pos[2] - self->focus[2];
+    *outDistance = (float)sqrt((double)(dx * dx + dy * dy + dz * dz));
 }
 
-extern "C" void *__cdecl fn_00491690(Holder **operand)
-{
-    if (operand)
+extern "C" char g_0083a5d8[];   // INFERRED: unnamed global at 0x0083a5d8 in the original
+extern "C" char g_0083a5e8[];   // INFERRED: unnamed global at 0x0083a5e8 in the original
+extern "C" char g_0083a5f8[];   // INFERRED: unnamed global at 0x0083a5f8 in the original
+extern "C" char g_0083a608[];   // INFERRED: unnamed global at 0x0083a608 in the original
+extern "C" char g_0083a618[];   // INFERRED: unnamed global at 0x0083a618 in the original
+extern "C" char g_0083a628[];   // INFERRED: unnamed global at 0x0083a628 in the original
+extern "C" char g_0083a638[];   // INFERRED: unnamed global at 0x0083a638 in the original
+extern "C" char g_0083a640[];   // INFERRED: unnamed global at 0x0083a640 in the original
+extern "C" char g_0083a648[];   // INFERRED: unnamed global at 0x0083a648 in the original
+extern "C" char g_0083a654[];   // INFERRED: unnamed global at 0x0083a654 in the original
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_005cdbf0_Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+};
+
+struct Local_005cdbf0_Shared {
+    void* object;
+    Local_005cdbf0_Control* volatile control;
+    __forceinline ~Local_005cdbf0_Shared()
     {
-        const void *type = *operand
-            ? (*operand)->type()
-            : static_cast<const void *>(g_00929614);
-
-        if (type_info_equal(type, static_cast<const void *>(g_00937010)))
-        {
-            void *result = reinterpret_cast<char *>(*operand) + 4;
-            if (result)
-                return result;
+        Local_005cdbf0_Control* p = control;
+        if (p) {
+            if (_InterlockedDecrement(&p->strong) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak) == 0)
+                    p->destroy();
+            }
         }
     }
-
-    BadCast error;
-    fn_0040a3f0(&error);
-}
-
-// INFERRED: type_info object at 0x946340 for the Tuple type.
-extern "C" const char g_00946340[];
-
-// INFERRED: file-local stand-in for RBX::Reflection::Type; ctor (0x56bd90) and dtor
-// (reached through the atexit stub at 0x7fd2e0) are external.
-struct Local_0056d020
-{
-    unsigned char data[16];
-    Local_0056d020(const char* name, const void* typeInfo);
-    ~Local_0056d020();
 };
 
-extern "C" const Local_0056d020* fn_0056d020()
-{
-    static Local_0056d020 instance("Tuple", g_00946340);
-    return &instance;
-}
-
-extern "C" char g_0080b730[];   // INFERRED: unnamed global at 0x0080b730 in the original
-// INFERRED: static BoundProp<TextureId,1> destructor frees a heap pointer member
-// (global at 0x97be78), then resets a vtable pointer (global at 0x97be5c = ((int)&g_0080b730)).
-// Modeled as raw globals since the BoundProp layout is not available here.
-extern "C" void fn_006a067a(void* p);
-
-struct BoundPropTexLayout {
-    void* vtbl;                 // at 0x97be5c
-    char pad[0x18 - 4];
-    void* heapPtr;              // at 0x97be78
+struct Local_005cdbf0_Member {
+    char pad[0xac];
+    void Destroy();   // INFERRED: thiscall helper corresponding to fn_005107a0
 };
 
-extern BoundPropTexLayout g_prop_SkyRt;
-
-static void __cdecl dtor_prop_SkyRt()
-{
-    if (g_prop_SkyRt.heapPtr)
-        fn_006a067a(g_prop_SkyRt.heapPtr);
-    g_prop_SkyRt.vtbl = (void*)((int)&g_0080b730);
-}
-
-#include <windows.h>
-
-// INFERRED: RBX::VistaAPIs::~VistaAPIs (util/FileSystem.cpp); HMODULE handle at offset +4.
-extern "C" void __fastcall fn_005a7770(void* self, int unusedEdx)
-{
-    HMODULE hModule = *reinterpret_cast<HMODULE*>(static_cast<char*>(self) + 4);
-    if (hModule)
-        FreeLibrary(hModule);
-}
-
-extern "C" void* fn_006a0920(unsigned int size);
-
-struct Local_006188e0_Base {};
-struct Local_006188e0_Obj : virtual public Local_006188e0_Base {};
-
-typedef int (Local_006188e0_Obj::*Local_006188e0_GetFn)() const;
-typedef void (Local_006188e0_Obj::*Local_006188e0_SetFn)(int);
-
-struct Local_006188e0_GetSet {
-    virtual bool isReadOnly() const = 0;
-    virtual bool isWriteOnly() const = 0;
-    virtual int getValue(const void*) const = 0;
-    virtual void setValue(void*, const int&) const = 0;
+struct Local_005cdbf0_Base {
+    volatile unsigned long table0;
+    char pad04[0x0c];
+    volatile unsigned long table10;
+    volatile unsigned long table14;
+    char pad18[8];
+    volatile unsigned long table20;
+    volatile unsigned long table24;
+    char pad28[0x1c];
+    volatile unsigned long table44;
+    char pad48[0x1c];
+    volatile unsigned long table64;
+    char pad68[0x1c];
+    volatile unsigned long table84;
+    char pad88[0x1c];
+    volatile unsigned long tableA4;
+    char padA8[0x1c];
+    volatile unsigned long tableC4;
+    char padC8[0x68];
+    int Destroy();   // INFERRED: thiscall helper corresponding to fn_005cc120
 };
 
-struct Local_006188e0_GetSetImpl : public Local_006188e0_GetSet {
-    Local_006188e0_GetFn get;
-    Local_006188e0_SetFn set;
-
-    Local_006188e0_GetSetImpl(Local_006188e0_GetFn g, Local_006188e0_SetFn s)
-        : Local_006188e0_GetSet(), get(g), set(s) {}
-
-    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
-    static void operator delete(void*) {}
-
-    virtual bool isReadOnly() const { return false; }
-    virtual bool isWriteOnly() const { return false; }
-    virtual int getValue(const void* o) const { return (((const Local_006188e0_Obj*)o)->*get)(); }
-    virtual void setValue(void* o, const int& v) const { (((Local_006188e0_Obj*)o)->*set)(v); }
+struct Local_005cdbf0 {
+    Local_005cdbf0_Base base;
+    Local_005cdbf0_Member member;
+    Local_005cdbf0_Shared shared;
 };
 
-struct Local_006188e0_AutoPtr {
-    Local_006188e0_GetSet* _Myptr;
-    Local_006188e0_AutoPtr* set(Local_006188e0_GetSet* p) { _Myptr = p; return this; }
-};
-
-extern "C" Local_006188e0_AutoPtr* fn_006188e0(Local_006188e0_AutoPtr* __restrict out, Local_006188e0_GetFn get, Local_006188e0_SetFn set)
+__forceinline void Local_005cdbf0_body(Local_005cdbf0* self)
 {
-    int volatile dummy = 0;
-    return out->set(new Local_006188e0_GetSetImpl(get, set));
-}
-
-#include <typeinfo>
-
-// INFERRED: 0x009329e0 is the type_info object of the stored functor type
-// (boost::function-style functor manager for a trivially copyable 8-byte functor).
-extern "C" const std::type_info g_typeinfo_009329e0;
-
-// INFERRED: arguments are (in, out, op) with op: 0 = clone, 1 = move/no-op,
-// 2 = check type (in holds a type_info*), 3 = get type.
-extern "C" void fn_0045c410(void** in, void** out, int op)
-{
-    if (op == 3)
-    {
-        *(const std::type_info**)out = &g_typeinfo_009329e0;
-        return;
-    }
-    if (op == 0)
-    {
-        if (out)
-        {
-            out[0] = in[0];
-            out[1] = in[1];
+    self->base.table0 = (unsigned long)&g_0083a654;
+    self->base.table10 = (unsigned long)&g_0083a648;
+    self->base.table14 = (unsigned long)&g_0083a640;
+    self->base.table20 = (unsigned long)&g_0083a638;
+    self->base.table24 = (unsigned long)&g_0083a628;
+    self->base.table44 = (unsigned long)&g_0083a618;
+    self->base.table64 = (unsigned long)&g_0083a608;
+    self->base.table84 = (unsigned long)&g_0083a5f8;
+    self->base.tableA4 = (unsigned long)&g_0083a5e8;
+    self->base.tableC4 = (unsigned long)&g_0083a5d8;
+    Local_005cdbf0_Control* p = self->shared.control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
         }
-        return;
     }
-    if (op == 1)
-        return;
-
-    const std::type_info* t = (const std::type_info*)in[0];
-    if (*t == g_typeinfo_009329e0)
-        in[0] = out;
-    else
-        in[0] = 0;
+    self->member.Destroy();
+    volatile int sink = self->base.Destroy();
+    (void)sink;
 }
 
-// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
-// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines
-// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
-// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
-// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
-// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
-#include "v8datamodel/Accoutrement.h"
-#include "v8tree/Instance.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/Hopper.h"
-#include "v8datamodel/BodyMovers.h"
-#include "v8datamodel/BodyColors.h"
-#include "v8datamodel/Clothing.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "reflection/Metadata.h"
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/UserController.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/Tool.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/GameSettings.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/Feature.h"
-#include "humanoid/Humanoid.h"
-#include "v8datamodel/Lighting2008.h"
-#include "script/Script.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/PVInstance.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/Value.h"
-#include "v8datamodel/Rocket.h"
-#include "script/ScriptContext.h"
-#include "v8datamodel/Seat.h"
-#include "v8datamodel/Sky.h"
-#include "v8datamodel/SpawnLocation.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/Team.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/TimerService.h"
-#include "v8datamodel/Visit.h"
+extern "C" void __fastcall fn_005cdbf0(Local_005cdbf0* self, int unusedEdx)
+{
+    Local_005cdbf0_body(self);
+}
+
+extern "C" char g_0084b2f0[];   // INFERRED: unnamed global at 0x0084b2f0 in the original
+extern "C" char g_0084b2f8[];   // INFERRED: unnamed global at 0x0084b2f8 in the original
+#include <new>
+
+extern "C" int __cdecl fn_00583f40();
+extern "C" int __cdecl fn_005fe7f0();
+extern "C" void __cdecl fn_006a067a(void *);
+
+// INFERRED: local types, real class names unknown
+struct Local_0064e390_Owner
+{
+    void *p;
+    ~Local_0064e390_Owner()
+    {
+        if (p)
+            fn_006a067a(p);
+    }
+    void *release()
+    {
+        void *q = p;
+        p = 0;
+        return q;
+    }
+};
+
+extern "C" Local_0064e390_Owner __cdecl fn_0064e220(int, int, int);
+
+struct Local_0064e390_Base;
+extern "C" void __fastcall fn_0056c650(Local_0064e390_Base *self, int unusedEdx, int, int, int, int, int);
+
+struct Local_0064e390_Base
+{
+    unsigned long words[7];
+    Local_0064e390_Base(int a, int b, int f)
+    {
+        int first = fn_00583f40();
+        int second = fn_005fe7f0();
+        fn_0056c650(this, 0, second, first, a, b, f);
+    }
+    ~Local_0064e390_Base();
+};
+
+struct Local_0064e390_S : Local_0064e390_Base
+{
+    void *value;
+    // INFERRED: class-specific placement new without null check
+    static void *operator new(unsigned int, void *p) { return p; }
+    Local_0064e390_S(int a, int b, int c, int d, int e, int f)
+        : Local_0064e390_Base(a, b, f)
+    {
+        words[0] = ((int)&g_0084b2f8);
+        words[6] = ((int)&g_0084b2f0);
+        value = fn_0064e220(c, d, e).release();
+    }
+};
+
+extern "C" Local_0064e390_S * __fastcall fn_0064e390(Local_0064e390_S *self, int unusedEdx,
+                                                     int a, int b, int c, int d, int e, int f)
+{
+    return new (self) Local_0064e390_S(a, b, c, d, e, f);
+}
+
+#include <stdlib.h>
+
+// The disassembly calls this through an import slot ([0x802890]).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: checked (SECURE_SCL) tree const_iterator = { container*, node* }.
+struct TreeIter {
+    void* cont;
+    char* ptr;
+};
+
+// INFERRED: destination output iterator passed and returned by value (two words).
+struct DestIter {
+    int a;
+    int b;
+};
+
+extern "C" int __fastcall fn_00587710(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: _Tree::const_iterator::_Inc, __thiscall on the iterator
+extern "C" void __fastcall fn_005b7250(void* self, int unusedEdx);
+
+// INFERRED: checked std::copy / _Copy_opt over a map<InstanceHandle,int> range
+// into an insert-style output iterator; returns the output pointer in eax.
+extern "C" DestIter* fn_00588240(DestIter* out, TreeIter first, TreeIter last, DestIter dest)
+{
+    TreeIter it = first;
+    for (;;) {
+        if (!it.cont || it.cont != last.cont)
+            _invalid_parameter_noinfo();
+        if (it.ptr == last.ptr)
+            break;
+        if (!it.cont)
+            _invalid_parameter_noinfo();
+        char* head = *(char**)it.cont;
+        if (it.ptr == *(char**)(head + 0x18))
+            _invalid_parameter_noinfo();
+
+        void* valp = it.ptr + 0xc;
+        fn_00587710(&dest.b, 0, 0, (int)&dest.a, (int)&valp, 0);
+        fn_005b7250(&it, 0);
+    }
+    out->a = dest.a;
+    out->b = dest.b;
+    return out;
+}
+
+// INFERRED: arg6 is a by-value ownership-transfer object (copy steals the
+// pointer). The SEH frame and the zeroing of the incoming arg slot suggest it.
+struct MoveArg {
+    int p;
+    MoveArg(const MoveArg& o) : p(o.p) { const_cast<MoveArg&>(o).p = 0; }
+    ~MoveArg() {}
+};
+
+// INFERRED: 8-byte by-value argument to the base ctor ({0, stolen arg6}).
+struct BaseArg {
+    int a;
+    int b;
+    BaseArg(MoveArg& s) : a(0), b(s.p) { s.p = 0; }
+    ~BaseArg() {}
+};
+
+// INFERRED: 8-byte by-value argument to classDescriptor (arg1, arg2) with a
+// non-trivial destructor, which accounts for the second EH state.
+struct PairArg {
+    int a;
+    int b;
+    PairArg(int x, int y) : a(x), b(y) {}
+    ~PairArg() {}
+};
+
+// INFERRED: the property descriptor is a plain object here. Its vptr is at +0
+// and the owned getter/setter functor pointer is at +0x18.
+struct SkinBrickColorDescriptor {
+    void* vptr;
+    char  base[0x14];
+    void* functor;   // +0x18
+};
+
+// INFERRED: the functor is a 0x18-byte object. +0 vptr, +4 owner, +8 arg3,
+// +0x10 arg4, +0x14 arg5. +0xC is left uninitialized by the original.
+struct FunctorObj {
+    void* vptr;
+    SkinBrickColorDescriptor* owner;
+    int   a3;
+    int   pad;
+    int   a4;
+    int   a5;
+};
+
+extern "C" char g_0083c520[]; // vtable of the descriptor
+extern "C" char g_0083c494[]; // vtable of the functor
+
+// INFERRED: throw(...) keeps these callees "may throw" under /EHsc so the
+// SEH frame is emitted as in the original.
+extern "C" int fn_006a0920(int a1) throw(...);
+// INFERRED: classDescriptor static is stdcall (callee pops its two args).
+extern "C" void* __stdcall fn_005d4cb0(PairArg a) throw(...);
+// INFERRED: base TypedPropertyDescriptor ctor, thiscall, class descriptor plus a by-value arg.
+extern "C" void* __fastcall fn_0048b180(void* self, int unusedEdx, void* classDesc, BaseArg arg) throw(...);
+
+extern "C" SkinBrickColorDescriptor* __fastcall fn_005d4ec0(SkinBrickColorDescriptor* self, int unusedEdx,
+                                                            int a1, int a2, int a3, int a4, int a5, MoveArg a6)
+{
+    fn_0048b180(self, 0, fn_005d4cb0(PairArg(a1, a2)), BaseArg(a6));
+    self->vptr = g_0083c520;
+
+    FunctorObj* f = (FunctorObj*)fn_006a0920(sizeof(FunctorObj));
+    FunctorObj* n;
+    if (f) {
+        f->vptr = g_0083c494;
+        f->owner = self;
+        f->a3 = a3;
+        f->a4 = a4;
+        f->a5 = a5;
+        n = f;
+    } else {
+        n = 0;
+    }
+
+    void* old = self->functor;
+    if (n != old && old)
+        operator delete(old);
+    self->functor = n;
+    return self;
+}
+
+#include <string>
+
+extern "C" void __fastcall fn_005d3bc0(void* self);
+
+// INFERRED: base dtor is fn_005d3bc0 (FactoryProduct<Hole,Feature,...>), string member at +0x134
+struct Local_005d5690_Base {
+    char pad[0x134];
+    __forceinline ~Local_005d5690_Base() { fn_005d3bc0(this); }
+};
+
+struct Local_005d5690 : Local_005d5690_Base {
+    std::string s;
+    __forceinline ~Local_005d5690() {}
+};
+
+extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
+{
+    self->~Local_005d5690();
+}
+
+// INFERRED: BoundProp<BrickColor,1> modelled minimally; member at +0x18 is a heap pointer, vtable at +0.
+struct PropBase {
+    virtual ~PropBase() {}
+};
+
+struct HeapHolder {
+    char* p;
+    ~HeapHolder() throw() {
+        if (p)
+            ::operator delete(p);
+    }
+};
+
+struct BoundPropModel : PropBase {
+    int pad[5];
+    HeapHolder heapMember;
+    virtual ~BoundPropModel() throw() {}
+};
+
+extern BoundPropModel g_prop_RightArmColor;
+
+extern "C" void __cdecl fn_007ff100(void)
+{
+    g_prop_RightArmColor.~BoundPropModel();
+}
+
+// INFERRED: minimal stand-ins; real headers not available.
+
+namespace RBX {
+struct TextureId {};
+namespace Reflection {
+    struct DescriptorBase {
+        virtual ~DescriptorBase() {}
+        virtual void f1() {}
+    };
+    struct StringHolder : DescriptorBase {
+        char pad[0x14];
+        void* buffer; // INFERRED: offset 0x18
+        StringHolder() : buffer(0) {}
+        virtual ~StringHolder() {
+            if (buffer)
+                operator delete(buffer);
+        }
+    };
+    template<class T, int N>
+    struct BoundProp : StringHolder {
+        BoundProp() {}
+        virtual ~BoundProp() {}
+    };
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+
+// 2008-06 native RBX::CleanStage recovery, addresses 0064a420 / 0064a460 / 0064a510 (inactive draft).
+// Statement order from the byte-exact analogs src/2008-06/0064a420.cpp, 0064a460.cpp, 0064a510.cpp.
+// The 2008 bodies have no rbx_static_cast assertion, so the downstream stage is reached with a plain
+// static_cast<IWorldStage*> rather than the donor IWorldStage::getDownstreamWS() inline.
+#include "v8world/CleanStage2008.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/Joints2008.h"
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
+	// 0064a420
+	void CleanStage::sub_0064a420(Joint* j, Primitive* nulling)
 	{
-		return Name::declare<ClassName>();
+		if (j->downstreamOfStage(this))
+			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
 	}
 
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
+	// 0064a460
+	void CleanStage::sub_0064a460(Joint* j, Primitive* p)
 	{
-		getCreators()[&className()] = this;
-		isConstructed = 666;
+		if (j->getPrimitive(0) && j->getPrimitive(1) && j->getPrimitive(0) != j->getPrimitive(1))
+		{
+			if (!j->downstreamOfStage(this))
+				static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(j);
+		}
+		else
+		{
+			if (j->downstreamOfStage(this))
+				static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
+		}
 	}
 
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
+	// 0064a510
+	void CleanStage::sub_0064a510(Edge* e)
 	{
-		getCreators().erase(&className());
+		if (e->downstreamOfStage(this))
+			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(e);
+		e->removeFromPipeline(this);
 	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
-
-// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Backpack, RBX::Hopper, RBX::sBackpack>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyAngularVelocity, RBX::BodyMover, RBX::sBodyAngularVelocity>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyColors, RBX::CharacterAppearance, RBX::sBodyColors>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyForce, RBX::BodyMover, RBX::sBodyForce>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover, RBX::sBodyGyro>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover, RBX::sBodyPosition>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyThrust, RBX::BodyMover, RBX::sBodyThrust>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::BodyVelocity, RBX::BodyMover, RBX::sBodyVelocity>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Camera, RBX::Instance, RBX::sCamera>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Reflection::Metadata::Class, RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sClass>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ClickDetector, RBX::Instance, RBX::sClickDetector>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Clothing, RBX::CharacterAppearance, RBX::sClothing>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ControllerService, RBX::Instance, RBX::sControllerService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::DebrisService, RBX::Instance, RBX::sDebrisService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item, RBX::sDebugSettings>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Reflection::Metadata::Events, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sEvents>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Explosion, RBX::Instance, RBX::sExplosion>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::FlagStandService, RBX::Instance, RBX::sFlagStandService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::FlagStand, RBX::PartInstance, RBX::sFlagStand>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Flag, RBX::Tool, RBX::sFlag>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ForceField, RBX::Instance, RBX::sForceField>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Reflection::Metadata::Functions, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sFunctions>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item, RBX::sGameSettings>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::GeometryService, RBX::Instance, RBX::sGeometryService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, RBX::sHat>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::HopperBin, RBX::BackpackItem, RBX::sHopperBin>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Humanoid, RBX::Instance, RBX::sHumanoid>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::LegacyHopperService, RBX::Hopper, RBX::sLegacyHopperService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Lighting, RBX::Instance, RBX::sLighting>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalScript, RBX::Script, RBX::sLocalScript>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Reflection::Metadata::Member, RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sMember>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance, RBX::sModel>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Motor, RBX::JointInstance, RBX::sMotor>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance, RBX::sObjectValue>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Pants, RBX::Clothing, RBX::sPants>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::PartInstance, RBX::PVInstance, RBX::sPart>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Reflection::Metadata::Properties, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sProperties>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Rocket, RBX::BodyMover, RBX::sRocket>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Seat, RBX::PartInstance, RBX::sSeat>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ShirtGraphic, RBX::CharacterAppearance, RBX::sShirtGraphic>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Shirt, RBX::Clothing, RBX::sShirt>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Skin, RBX::CharacterAppearance, RBX::sSkin>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Sky, RBX::Instance, RBX::sSky>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance, RBX::sSpawnLocation>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::SpawnerService, RBX::Instance, RBX::sSpawnerService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::SpecialShape, RBX::Instance, RBX::sSpecialShape>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::StarterPackService, RBX::Hopper, RBX::sStarterPackService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Team, RBX::Instance, RBX::sTeam>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Teams, RBX::Instance, RBX::sTeams>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::TimerService, RBX::Instance, RBX::sTimerService>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Tool, RBX::BackpackItem, RBX::sTool>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::VelocityMotor, RBX::JointInstance, RBX::sVelocityMotor>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Visit, RBX::Instance, RBX::sVisit>::getCreator();

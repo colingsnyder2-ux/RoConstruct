@@ -1,13 +1,64 @@
-// 005ef690: explicit instantiation of the class the body at 005ef690 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/FaceInstance.h"
+// 0060b7d0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/GlobalSettings.h"
+#include "util/Name.h"
 
-template class RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)() const, void (RBX::FaceInstance::*)(RBX::NormalId), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)() const, void (RBX::FaceInstance::*)(RBX::NormalId const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)(), void (RBX::FaceInstance::*)(RBX::NormalId), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::NormalId>::EnumPropDescriptor(char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)(), void (RBX::FaceInstance::*)(RBX::NormalId const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
+
+// 0060b840: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
+
+template void RBX::Name::callDoDeclare<RBX::sGlue>();
+
+// 0060b8b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+
+template void RBX::Name::callDoDeclare<RBX::sGlue>();
+
+// 004528d0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "v8datamodel/Feature.h"
+#include "v8tree/Instance.h"
+
+namespace RBX {
+
+template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
+
+}
+
+// 0040de10 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "util/Object.h"
+
+template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
+
+// 004528d0 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
+
+// 00580040 ?create@Creator@?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::Creator::create() const;
+
+#include <boost/shared_ptr.hpp>
+#include <boost/enable_shared_from_this.hpp>
+
+// INFERRED: header path for PartInstance (and through it Instance) is a guess
+#include "v8datamodel/PartInstance.h"
+
+namespace RBX {
+
+// The generic template RBX::shared_from<Class>(Class*) is already defined by the
+// native headers (the previous attempt's redefinition caused C2995).
+// INFERRED: explicit instantiation emits the target symbol from the header's template.
+template boost::shared_ptr<PartInstance> shared_from<PartInstance>(PartInstance*);
+
+}
 
 #include "v8datamodel/Sky.h"
 
@@ -105,37 +156,4 @@ extern "C" Local_0062c660* __fastcall fn_0062c660(Local_0062c660* self, int unus
 
     cleanup.object = 0;
     return self;
-}
-
-#include "v8datamodel/BodyMovers.h"
-#include "v8datamodel/PartInstance.h"
-
-// INFERRED: SimBody::update is private; declared as an extern "C" fastcall helper (0x00658d20).
-extern "C" void __fastcall fn_00658d20(void* self);
-
-namespace RBX {
-
-// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
-// The adjusted 'this' of this override sits 0x130 bytes into the object, so 'force' is at +0x18 and the
-// weak_ptr is at +0x10 relative to it. Both are therefore derived from &force.
-void BodyForce::computeForce(const float dt, bool throttling)
-{
-	boost::weak_ptr<Instance>* wp = (boost::weak_ptr<Instance>*)((char*)&force - 8);
-
-	// INFERRED: Instance(+0x2c8) -> primitive, (+0x10) -> world/owner node
-	char* node = *(char**)(*(char**)((char*)wp->lock().get() + 0x2c8) + 0x10);
-
-	char* simBody = *(char**)(*(char**)(node + 0x10) + 0x2c);
-	if (simBody)
-	{
-		if (*(char*)(simBody + 8))
-			fn_00658d20(simBody);
-
-		float* acc = (float*)(simBody + 0x84);
-		acc[0] = force.x + acc[0];
-		acc[1] = force.y + acc[1];
-		acc[2] = force.z + acc[2];
-	}
-}
-
 }

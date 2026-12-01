@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00448b40.cpp
+// AutoRecover_005d81d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448b40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005d81d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,44 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AASamples (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::AASamples),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AASamples (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::AASamples const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AASamples (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::AASamples),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AASamples (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::AASamples const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+extern "C" void* fn_006a0920(unsigned int size);
+
+struct Local_005d81d0_Base {};
+struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base {};
+
+typedef int (Local_005d81d0_Obj::*Local_005d81d0_GetFn)() const;
+typedef void (Local_005d81d0_Obj::*Local_005d81d0_SetFn)(int);
+
+struct Local_005d81d0_GetSet {
+    virtual bool isReadOnly() const = 0;
+    virtual bool isWriteOnly() const = 0;
+    virtual int getValue(const void*) const = 0;
+    virtual void setValue(void*, const int&) const = 0;
+};
+
+struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet {
+    Local_005d81d0_GetFn get;
+    Local_005d81d0_SetFn set;
+
+    Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s)
+        : Local_005d81d0_GetSet(), get(g), set(s) {}
+
+    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
+    static void operator delete(void*) {}
+
+    virtual bool isReadOnly() const { return false; }
+    virtual bool isWriteOnly() const { return false; }
+    virtual int getValue(const void* o) const { return (((const Local_005d81d0_Obj*)o)->*get)(); }
+    virtual void setValue(void* o, const int& v) const { (((Local_005d81d0_Obj*)o)->*set)(v); }
+};
+
+struct Local_005d81d0_AutoPtr {
+    Local_005d81d0_GetSet* _Myptr;
+    Local_005d81d0_AutoPtr* set(Local_005d81d0_GetSet* p) { _Myptr = p; return this; }
+};
+
+extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(Local_005d81d0_AutoPtr* __restrict out, Local_005d81d0_GetFn get, Local_005d81d0_SetFn set)
+{
+    int volatile dummy = 0;
+    return out->set(new Local_005d81d0_GetSetImpl(get, set));
+}

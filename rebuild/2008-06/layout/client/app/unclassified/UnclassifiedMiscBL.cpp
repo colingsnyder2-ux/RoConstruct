@@ -1,113 +1,285 @@
-// INFERRED: the target is the stock boost 1.34 signal2<void,float,float>::operator().
-// Explicit instantiation emits it. The disassembly shows the usual call_notification,
-// slot_call_iterator begin/end construction and combiner (last_value<void>) call.
-#include <functional>
-#include <memory>
-#include <boost/function.hpp>
-#include <boost/signal.hpp>
+// INFERRED: no class headers were visible, so every type below is a file-local stand-in
+// and every callee is declared with the fn_<addr> convention. The result is a best-effort
+// reconstruction, not a verified byte match.
 
-typedef boost::function<void (float, float), std::allocator<void> > RbxFloat2Slot;
+struct RcPtr { void* p; };                 // G3D::ReferenceCountedPointer<T> stand-in
+struct Color3 { float r, g, b; };
 
-template class boost::signal2<void, float, float, boost::last_value<void>, int,
-                              std::less<int>, RbxFloat2Slot>;
-
-// INFERRED: no class header was supplied, so the function is declared on a raw `self` pointer
-// with the member offsets taken from the disassembly. Callees use the fn_<addr> convention.
-
-struct Heartbeat {
-    float time; // INFERRED: first pushed-last value = accumulated time
-    float step; // INFERRED: second value = the incoming step argument
+struct MaterialKey {                       // PlayerNativeMaterial::Attributes (INFERRED layout)
+    int   kind;
+    float a;
+    float b;
 };
 
-// Notifier<RunService, Heartbeat>::raise (this = self + 0x150)
-extern "C" void __fastcall fn_005549e0(void* notifier, int unusedEdx, Heartbeat hb);
-// SignalDescriptor::findSignalInstance (this = descriptor at 0x973bb8, arg = signal source at self + 0x14)
-extern "C" void* __fastcall fn_0056b620(void* descriptor, int unusedEdx, const void* source);
-// signal2<void, float, float>::operator() (this = signalInstance + 0x10)
-// INFERRED: the first stack argument is a pointer to the caller's step argument (edx also holds it).
-extern "C" void __fastcall fn_00556eb0(void* signal, int unusedEdx, const float* p, float a, float b);
+struct WeakRcPtr { void* p; };
 
-extern "C" void __fastcall fn_005571b0(char* self, int unusedEdx, float step)
-{
-    double& total = *(double*)(self + 0x1b8);
-    total += step;
+struct MapNode {
+    char      pad[0x18];
+    MaterialKey key;                       // INFERRED
+    WeakRcPtr   value;
+};
 
-    Heartbeat hb;
-    hb.time = (float)total;
-    hb.step = step;
-    fn_005549e0(self + 0x150, 0, hb);
+struct RegistryMutex { int dummy; };
 
-    void* inst = fn_0056b620((void*)0x973bb8, 0, self + 0x14);
-    if (inst)
-        fn_00556eb0((char*)inst + 0x10, 0, &step, step, step);
+struct Registry {
+    char pad0[0x20];
+    char mapStorage[0x20];                 // std::map<Attributes, WeakRcPtr> lives at +0x20
+    RegistryMutex mutex;                   // +0x40
+};
+
+struct MaterialObj {                       // INFERRED vtable usage
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(RcPtr tex, Color3 white, float g0, float g1, float x, float a);
+};
+
+extern Registry* g_registry;               // [0x972880]
+extern long      g_onceFlag;               // [0x972884]
+extern float     g_const0;                 // [0x941d5c]
+extern float     g_const1;                 // [0x941d60]
+
+extern "C" {
+void  fn_00557330(void (*fn)(), long* flag);                      // boost::call_once
+void  __fastcall fn_00563090(RegistryMutex* m, int);              // lock
+void  __fastcall fn_005630e0(RegistryMutex* m, int);              // unlock
+void  __fastcall fn_004f0d40(void* map, int, MapNode** itOut, MaterialKey* key);        // find
+RcPtr* __fastcall fn_004e6c00(WeakRcPtr* w, int, RcPtr* out);                           // createStrongPtr
+void  __fastcall fn_00598fa0(RcPtr* self, int, void* p);                                // setPointer
+void* fn_00551730();                                                                    // new material
+const Color3* fn_00514a60();                                                            // Color3::white
+WeakRcPtr* __fastcall fn_004f1710(void* map, int, MaterialKey* key);                    // map::operator[]
+void  __fastcall fn_004f0c40(WeakRcPtr* self, int, RcPtr* src);                         // weak = strong
+void  fn_004f1a00();                                                                    // once init
 }
 
-// 00557330 boost::call_once (boost 1.34 win32 once, named-mutex variant)
-#include <windows.h>
-#include <sstream>
+struct GuidLock {
+    RegistryMutex* m;
+    explicit GuidLock(RegistryMutex* mm) : m(mm) { fn_00563090(m, 0); }
+    ~GuidLock() { fn_005630e0(m, 0); }
+};
 
-namespace boost {
-
-// INFERRED: signature from mangled name ?call_once@boost@@YAXP6AXXZAAJ@Z
-void call_once(void (__cdecl* func)(void), long& flag)
+extern "C" RcPtr* __fastcall fn_004f1a60(void* self, int unusedEdx, RcPtr* out, float arg2, float a, float b)
 {
-    if (InterlockedCompareExchange(&flag, 1, 1) == 0) {
-        std::ostringstream strm;
-        strm << "2AC1A572DB6944B0A65C38C4140AF2F4" << std::hex << GetCurrentProcessId() << (const void*)&flag;
-        HANDLE mutex = CreateMutexA(0, 0, strm.str().c_str());
-        WaitForSingleObject(mutex, INFINITE);
-        try {
-            if (InterlockedCompareExchange(&flag, 1, 1) == 0) {
-                func();
-                InterlockedExchange(&flag, 1);
-            }
-        } catch (...) {
-            ReleaseMutex(mutex);
-            CloseHandle(mutex);
-            throw;
+    fn_00557330(fn_004f1a00, &g_onceFlag);
+    Registry* reg = g_registry;
+    GuidLock lock(&reg->mutex);
+
+    MaterialKey key;
+    key.kind = 0xc2;
+    key.a = a;
+    key.b = b;
+
+    out->p = 0;
+    void* map = reg->mapStorage;
+
+    MapNode* found = 0;
+    fn_004f0d40(map, 0, &found, &key);
+    MapNode* endNode = *(MapNode**)((char*)map + 0x18);
+
+    if (found != endNode) {
+        RcPtr tmp;
+        RcPtr* strong = fn_004e6c00(&found->value, 0, &tmp);
+        fn_00598fa0(out, 0, strong->p);
+        // tmp released by its destructor (InterlockedDecrement / zeroWeakPointers / delete)
+    }
+
+    if (out->p == 0) {
+        fn_00598fa0(out, 0, fn_00551730());
+        MaterialObj* m = (MaterialObj*)out->p;
+        if (a == 1.0f) {
+            m->v1();
+        } else {
+            Color3 white = *fn_00514a60();
+            RcPtr copy;
+            copy.p = 0;
+            fn_00598fa0(&copy, 0, out->p);
+            m->v3(copy, white, g_const0, g_const1, arg2, a);
         }
-        ReleaseMutex(mutex);
-        CloseHandle(mutex);
+        WeakRcPtr* slot = fn_004f1710(map, 0, &key);
+        fn_004f0c40(slot, 0, out);
+    }
+    return out;
+}
+
+// INFERRED: no class headers were provided, so the object is treated as an opaque
+// pointer. It is a deleting-less destructor body for a class deriving from
+// G3D::ReferenceCountedObject (primary base at +0) and RBX::IRenderable (at +0xc).
+// INFERRED: fn_005405d0 is called with no stack args, unlike the 6-arg declaration
+// given; the disassembly pushes nothing before the call.
+extern "C" void __fastcall fn_005405d0(void* self, int unusedEdx);
+// RBX::IRenderable::~IRenderable
+extern "C" void __fastcall fn_0047d410(void* self, int unusedEdx);
+// G3D::ReferenceCountedObject::~ReferenceCountedObject
+extern "C" void __fastcall fn_007accf0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00540440(void* self, int unusedEdx)
+{
+    // INFERRED: the SEH/unwind state machine (1 -> 0 -> -1) from the original
+    // is produced by the compiler from the nested destructor sequence; the
+    // /EHsc frame itself is not reproduced explicitly here.
+    char* p = static_cast<char*>(self);
+    fn_005405d0(p + 0xc, 0);
+    fn_0047d410(p + 0xc, 0);
+    fn_007accf0(self, 0);
+}
+
+// INFERRED: the disassembly pushes no stack arguments before the call, so the callee is declared
+// here with no stack args instead of the two the header hint lists. The return value is passed
+// through, since eax is untouched after the call.
+extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005404b0(void* self, int unusedEdx)
+{
+    return fn_00540780((char*)self + 0xc, 0);
+}
+
+// INFERRED: object holds a std::set<int> at offset 8; the target is its (non-inlined) destructor wrapper.
+extern "C" void __fastcall fn_00540dc0(void* tree, int unusedEdx);
+extern "C" void __fastcall fn_005404d0(char* self, int unusedEdx)
+{
+    fn_00540dc0(self + 8, 0);
+}
+
+// INFERRED: the object is a std::vector<int>-like container (size()/capacity() helpers
+// are mis-named in the symbol comments); the field at +0x10 is the "last" iterator used
+// by the in-place fill path.
+struct IntVecLike {
+    int pad0[4];
+    int last;   // +0x10
+};
+
+extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);   // size()
+extern "C" unsigned __fastcall fn_005462e0(void* self, int unusedEdx);   // capacity()
+extern "C" int __fastcall fn_00541540(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00541380(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+extern "C" void __fastcall fn_00540690(IntVecLike* self, int unusedEdx, int value)
+{
+    if (fn_00546320(self, 0) < fn_005462e0(self, 0)) {
+        self->last = fn_00541540(self, 0, self->last, 1, value);
+    } else {
+        int tmp[2];
+        int out[2];
+        int* p = (int*)fn_00540660(self, 0, (int)tmp);
+        int pair[2];
+        pair[0] = p[0];
+        pair[1] = p[1];
+        fn_00541380(self, 0, (int)out, pair[0], pair[1], value);
     }
 }
 
-}
-
-// INFERRED: no headers were available, so the layout is a local analog. Bases are
-// polymorphic subobjects at the offsets that the vtable stores in the disassembly write to.
-namespace RBX {
-extern char* sScript;
-class Script;
-class Instance;
-
-namespace Stats {
-class Item {
-public:
-    Item();
-    virtual ~Item();
-    char pad[0x0c];
-};
-}
-
-struct B10 { virtual void f10(); };
-struct B14 { virtual void f14(); };
-struct B20 { virtual void f20(); };
-struct B24 { virtual void f24(); char p[0x1c]; };
-struct B44 { virtual void f44(); char p[0x1c]; };
-struct B64 { virtual void f64(); char p[0x1c]; };
-struct B84 { virtual void f84(); char p[0x1c]; };
-struct BA4 { virtual void fa4(); char p[0x1c]; };
-struct BC4 { virtual void fc4(); char p[0x1c]; };
-
-template<class T, class Base, char*& Name>
-class FactoryProduct : public Stats::Item {
-protected:
-    FactoryProduct();
-    B10 b10; B14 b14; B20 b20; B24 b24; B44 b44; B64 b64; B84 b84; BA4 ba4; BC4 bc4;
+// INFERRED: vector-like container erase(); layout and arg types from disassembly only.
+struct Obj40710 {
+    int pad[4];
+    char* last; // +0x10
 };
 
-template<class T, class Base, char*& Name>
-FactoryProduct<T, Base, Name>::FactoryProduct() : Stats::Item() {}
+extern "C" char* fn_00545e60(char* first, char* last, char* dest);
+extern "C" int __fastcall fn_005414a0(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_00541360(void* self, int unusedEdx, int a1, int a2, int a3);
 
-template class FactoryProduct<Script, Instance, sScript>;
+extern "C" int __fastcall fn_00540710(Obj40710* self, int unusedEdx, int a1, int a2, int a3)
+{
+    fn_00545e60((char*)a3 + 4, self->last, (char*)a3);
+    fn_005414a0(self, 0, (int)(self->last - 4), (int)self->last);
+    self->last = self->last - 4;
+    fn_00541360(self, 0, a1, a2, a3);
+    return a1;
+}
+
+// INFERRED: types are guesses from the disassembly. The names in the callee comments are mislabeled symbols.
+struct Iter { int a; int b; };
+struct Holder { int v; };
+
+extern "C" int __fastcall fn_00541c70(void* self, int unusedEdx, Iter* out, int key);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, Iter* out);
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
+extern "C" int fn_0054c610(int a1);
+extern "C" int __fastcall fn_00542680(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_005411e0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00541d70(void* self, int unusedEdx, int key, int val);
+extern "C" int __fastcall fn_005410b0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540e20(void* self, int unusedEdx);
+extern "C" Iter* __fastcall fn_00541650(void* self, int unusedEdx, Iter* out, int a, int b, int c);
+extern "C" int __fastcall fn_00541e00(void* self, int unusedEdx, int key);
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00542640(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00540830(char* self, int unusedEdx, int key)
+{
+    Iter it;
+    Iter tmp;
+    Holder h;
+    Holder g;
+    fn_00541c70(self, 0, &it, key);
+    if (!(fn_00540ed0(&it, 0, fn_005409b0(self, 0, &tmp)) & 0xff)) {
+        int t = fn_0054c610(fn_0054bf70(&it, 0));
+        if (!(fn_00541d70(self + 8, 0, key, t) & 0xff))
+            goto done;
+    }
+    {
+        Iter saved = it;
+        int r1 = fn_005410b0(&h, 0);
+        int r2 = fn_00542680(&g, 0, key, r1);
+        Iter* res = fn_00541650(self, 0, &tmp, saved.a, saved.b, r2);
+        it = *res;
+        fn_005411e0(&g, 0);
+        fn_00540e20(&h, 0);
+    }
+done:
+    fn_00542640(&it, 0);
+}
+
+extern "C" int __fastcall fn_00541ca0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00541240(void* self, int unusedEdx);
+
+// INFERRED: models the base-class destructor call (unwind state 0 around the body).
+struct BaseDtorGuard {
+    void* p;
+    explicit BaseDtorGuard(void* s) : p(s) {}
+    ~BaseDtorGuard() { fn_00541240(p, 0); }
+};
+
+extern "C" void __fastcall fn_00540950(void* self, int unusedEdx)
+{
+    BaseDtorGuard guard(self);
+    fn_00541ca0(self, 0);
+}
+
+// INFERRED: this is a std::set<int> default constructor wrapper. It calls
+// _Tree(const less<int>&, const allocator<int>&) with two empty-object
+// temporaries. The allocator reference comes from an identical-COMDAT-folded
+// stub (named XMin in the symbol table) called on a one-byte local.
+
+extern "C" void* __fastcall fn_0054e310(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00541db0(void* self, int unusedEdx, void* lessRef, void* allocRef);
+
+extern "C" void* __fastcall fn_00540a80(void* self, int unusedEdx)
+{
+    char allocObj;
+    char lessObj;
+    void* allocRef = fn_0054e310(&allocObj, 0);
+    fn_00541db0(self, 0, &lessObj, allocRef);
+    return self;
+}
+
+// INFERRED: iterator = 2 dwords (checked iterator), result of fn_00541ed0 is a 16-byte iterator range
+struct FnRange { int f0, f1, l0, l1; };
+
+extern "C" FnRange* __fastcall fn_00541ed0(void* self, int unusedEdx, FnRange* out, int arg);
+extern "C" void fn_00545ed0(int f0, int f1, int l0, int l1, int* n);
+extern "C" int __fastcall fn_00541e20(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+
+extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int arg)
+{
+    FnRange r;
+    int buf[2];
+    int n;
+    fn_00541ed0(self, 0, &r, arg);
+    n = 0;
+    fn_00545ed0(r.f0, r.f1, r.l0, r.l1, &n);
+    fn_00541e20(self, 0, (int)buf, r.f0, r.f1, r.l0, r.l1);
+    return n;
 }

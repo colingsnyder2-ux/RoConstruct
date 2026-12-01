@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004def80.cpp
+// AutoRecover_0056c170.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004def80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0056c170.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,53 +16,97 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: partial draft. The disassembly was truncated after 0x4dfacd, so the tail is not recovered.
-// INFERRED: all callees are declared as fn_ externs, because no native headers were provided.
-#include <stdlib.h>
-#include <math.h>
+#include <vector>
+#include <algorithm>
 
-struct V3 { float x, y, z; };
-struct V2 { float x, y; };
-struct UIntArray { char pad[0xc]; };
-struct MeshHolder { UIntArray* arr; };
-
-extern "C" V3* __cdecl fn_005ec1c0(V3* out, const V3* in);
-extern "C" unsigned __cdecl fn_00548000(const V3* pos, const V3* normal, const V2* uv, bool flag);
-extern "C" V2* __fastcall fn_005185d0(void* rect, int unusedEdx, V2* out);
-extern "C" void __fastcall fn_004dc6a0(void* arr, int unusedEdx, const unsigned* a,
-                                       const unsigned* b, const unsigned* c, const unsigned* d);
-
-static float g_lastA, g_lastB, g_lastC, g_lastD;
-static bool g_haveRand;
-
-extern "C" void fn_004def80(const V3* size, float extent, unsigned flags, float offset,
-                            MeshHolder** mesh, unsigned* outIndices)
+namespace RBX
 {
-    unsigned face = (flags >> 3) & 7;
-    V3 obj;
-    fn_005ec1c0(&obj, size);
+    class Name {
+    public:
+        static int __cdecl compare(Name& a, Name& b);
+    };
+}
 
-    float ax = fabsf(obj.x), ay = fabsf(obj.y), az = fabsf(obj.z);
-    float hx = extent - az, hy = extent - ay, hz = extent - ax;
-    (void)hx; (void)hy; (void)hz; (void)face;
+namespace boost
+{
+    void __cdecl call_once(void (__cdecl *func)(), long& flag);
+}
 
-    float r0 = (float)rand();
-    float r1 = (float)rand();
-    g_lastA = r0; g_lastB = r1;
-    g_lastC = r0; g_lastD = r1;
+// INFERRED: descriptor layout (name at +4, category descriptor at +0xc whose name is at +4)
+struct Descriptor {
+    void* vtbl;
+    RBX::Name* name;
+    int pad8;
+    Descriptor* category;
+};
 
-    // INFERRED: quad emit path (face 0), remaining face/ring path unrecovered.
-    V3 p[4], n = { 0, 0, 1 };
-    V2 uv = { 0, 0 };
-    V3 t;
-    unsigned idx[4];
-    for (int i = 0; i < 4; ++i) {
-        fn_005ec1c0(&t, &p[i]);
-        idx[i] = fn_00548000(&t, &n, &uv, true);
+// INFERRED: container layout: descriptors vector at +0, derived containers vector at +0x18
+struct DescriptorContainer {
+    std::vector<Descriptor*> descriptors;            // +0x00
+    std::vector<DescriptorContainer*> derived;       // +0x18
+};
+
+struct ContainerMutex;
+
+// INFERRED: mutex getter (ICF-folded with G3D::Shape::axes)
+extern "C" ContainerMutex* __fastcall fn_0056be10(DescriptorContainer* self, int unusedEdx);
+// INFERRED: lock/unlock (ICF-folded with GuidRegistryMutex::lock/unlock)
+extern "C" void __fastcall fn_00563090(ContainerMutex* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(ContainerMutex* self, int unusedEdx);
+// INFERRED: descriptor comparison predicate passed to lower_bound
+extern "C" bool __cdecl fn_0056b500(const Descriptor* a, const Descriptor* b);
+// INFERRED: once-init function for the static mutex
+extern "C" void __cdecl fn_004a7d00();
+extern "C" long g_00971004;
+
+extern "C" int __fastcall fn_0056c170(DescriptorContainer* self, int unusedEdx, Descriptor* d);
+
+namespace {
+
+struct ScopedLock {
+    ContainerMutex* m;
+    explicit ScopedLock(ContainerMutex* mm) : m(mm) { fn_00563090(m, 0); }
+    ~ScopedLock() { fn_005630e0(m, 0); }
+};
+
+// INFERRED: global list of all descriptors (function static guarded by call_once)
+static std::vector<Descriptor*>& allDescriptors()
+{
+    boost::call_once(&fn_004a7d00, g_00971004);
+    static std::vector<Descriptor*> all;
+    return all;
+}
+
+}
+
+extern "C" int __fastcall fn_0056c170(DescriptorContainer* self, int unusedEdx, Descriptor* d)
+{
+    ScopedLock lock(fn_0056be10(self, 0));
+
+    std::vector<Descriptor*>::iterator it =
+        std::lower_bound(self->descriptors.begin(), self->descriptors.end(), d, fn_0056b500);
+    if (it == self->descriptors.end() || *it != d)
+        self->descriptors.insert(it, d);
+
+    for (std::vector<DescriptorContainer*>::iterator c = self->derived.begin();
+         c != self->derived.end(); ++c)
+        fn_0056c170(*c, 0, d);
+
+    std::vector<Descriptor*>::iterator iter = allDescriptors().begin();
+    for (; iter != allDescriptors().end(); ++iter)
+    {
+        Descriptor* other = *iter;
+        if (other == d)
+            return 0;
+        int cmp = RBX::Name::compare(*d->name, *other->name);
+        if (cmp < 0)
+            break;
+        if (cmp == 0)
+        {
+            if (RBX::Name::compare(*d->category->name, *other->category->name) < 0)
+                break;
+        }
     }
-    fn_004dc6a0((char*)(*mesh) + 0xc, 0, &idx[0], &idx[1], &idx[2], &idx[3]);
-    outIndices[0] = idx[0];
-    outIndices[1] = idx[1];
-    outIndices[2] = idx[2];
-    outIndices[3] = idx[3];
+    allDescriptors().insert(iter, d);
+    return 0;
 }

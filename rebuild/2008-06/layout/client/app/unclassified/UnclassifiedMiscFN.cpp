@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00448660.cpp
+// AutoRecover_007f6910.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448660.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6910.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::BevelMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::BevelMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::BevelMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::BevelMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::BevelMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::BevelMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+#include <new>
+#include <stdlib.h>
+
+namespace RBX
+{
+class RunService;
+namespace Reflection
+{
+template<class C, class S>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    char pad[64]; // INFERRED: size unknown
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> StrafingDesc;
+
+// INFERRED: global signal descriptor at 0x97a348
+extern StrafingDesc g_0097a348;
+
+// INFERRED: atexit destructor thunk for g_0097a348 at 0x7ff500
+extern "C" void __cdecl fn_007ff500(void);
+
+extern "C" void __cdecl fn_007f6910(void)
+{
+    new (&g_0097a348) StrafingDesc("Strafing", "active");
+    atexit(fn_007ff500);
+}

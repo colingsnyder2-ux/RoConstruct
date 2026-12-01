@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007efb40.cpp
+// AutoRecover_005071d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efb40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005071d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local declaration of RBX::Name; no header path was shown.
+#include "AppUnit504/RenderEffects.h"
+#include <GLG3D/Draw.h>
+#include <GLG3D/GLCaps.h>
+
 namespace RBX
 {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
+namespace Render
+{
+
+void DepthBlur::allocateTextures(const G3D::Rect2D& screenRect)
+{
+	if (!depth.isNull() && depth->vector2Bounds() == screenRect.wh()) {
+		return;
+	}
+
+	depth = G3D::Texture::createEmpty(
+		"Depth Buffer",
+		(int) screenRect.width(),
+		(int) screenRect.height(),
+		G3D::TextureFormat::depth(0),
+		G3D::Texture::DIM_2D_NPOT,
+		G3D::Texture::Settings::video()
+	);
+
+	color = G3D::Texture::createEmpty(
+		"Color Buffer",
+		(int) screenRect.width(),
+		(int) screenRect.height(),
+		G3D::TextureFormat::RGB8,
+		G3D::Texture::DIM_2D_NPOT,
+		G3D::Texture::Settings::video()
+	);
+
+	shader->args.set("depth", depth);
+	shader->args.set("color", color);
 }
 
-// INFERRED: global at 0x96ee18 holds the pointer to the declared Name (LDraw2RobloxMap).
-extern const RBX::Name* g_0096ee18;
-
-extern "C" void fn_007efb40()
-{
-    g_0096ee18 = &RBX::Name::declare("LDraw2RobloxMap", -1);
+}
 }

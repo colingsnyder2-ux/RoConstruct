@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fdcb0.cpp
+// AutoRecover_007f6690.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fdcb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6690.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,49 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
+#include <stdlib.h>
 
-namespace RBX
-{
-
-// INFERRED: minimal stand-in for RBX::TextureId (only used as template argument here)
-class TextureId {};
-
-namespace Reflection
-{
-
-// INFERRED: base descriptor class; its vtable (0x80b730) is restored at the end
-// of the inlined destructor chain. Layout: vptr at +0, 0x18 bytes of state.
-class PropertyDescriptor
-{
-public:
-    PropertyDescriptor();                 // INFERRED: defined elsewhere
-    virtual ~PropertyDescriptor() {}
-    char pad[0x18];
+// INFERRED: 12-byte by-value member-function-pointer-like struct {fn, this-adjust, vbtable-offset}
+struct MemFnPtr12 {
+    void* fn;
+    int adj;
+    int vb;
 };
 
-// INFERRED: BoundProp owns a heap buffer at +0x1c which is freed on destruction.
-template<class V, int replicate>
-class BoundProp : public PropertyDescriptor
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* a1, const char* a2,
+                                      MemFnPtr12 a3, MemFnPtr12 a4, int a5);
+
+extern "C" void fn_005dc230();
+extern "C" void fn_005d7540();
+// INFERRED: global object constructed in place at 0x97a5c0
+extern "C" char g_0097a5c0[];
+// atexit destructor stub
+extern "C" void fn_007ff340();
+
+extern "C" void fn_007f6690()
 {
-public:
-    BoundProp();                          // INFERRED: defined elsewhere
-    ~BoundProp()
-    {
-        if (owned)
-            operator delete(owned);
-    }
-    void* owned;
-};
-
-} // namespace Reflection
-
-class Sky
-{
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-
-} // namespace RBX
+    // INFERRED: edx is not set up for the call in the original; the adjust value is already in edx
+    int adj = -332;
+    MemFnPtr12 setter;
+    setter.fn = (void*)&fn_005dc230;
+    setter.adj = adj;
+    setter.vb = 0;
+    MemFnPtr12 getter;
+    getter.fn = (void*)&fn_005d7540;
+    getter.adj = adj;
+    getter.vb = 0;
+    fn_005da8b0(g_0097a5c0, adj, "Strafe", "Control", getter, setter, 4);
+    atexit((void (__cdecl *)(void))fn_007ff340);
+}

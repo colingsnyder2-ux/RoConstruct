@@ -1,10 +1,10 @@
 // =============================================================================
-// Node__AutoRecover_0069fe70.cpp
+// AutoRecover_0067c780.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0067c780.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.
+// INFERRED: element is an 8-byte pair whose second dword is a float sort key.
+struct HeapElem {
+    int   first;
+    float key;
+};
 
-namespace Ogre
+// INFERRED: the disassembly shows a plain cdecl call with 5 stack args
+// (base, hole, top, value by value as 2 dwords), caller pops 0x14.
+// This is the push_heap step.
+extern "C" void fn_0067c640(HeapElem* base, int hole, int top, HeapElem value);
+
+// INFERRED: std::__adjust_heap on 8-byte elements, compared by the float key.
+extern "C" void fn_0067c780(HeapElem* first, int holeIndex, int len, HeapElem value)
 {
-	class Node
-	{
-	public:
-		virtual void setInitialState();
-	};
-}
-
-// INFERRED: stand-in for the imported rgmain export, which takes this in ecx.
-extern "C" __declspec(dllimport) void __fastcall rgmain_Ogre_Node_setInitialState(Ogre::Node* self);
-
-void Ogre::Node::setInitialState()
-{
-	rgmain_Ogre_Node_setInitialState(this);
+    int topIndex = holeIndex;
+    int child = 2 * holeIndex + 2;
+    while (child < len) {
+        // INFERRED: comparator written as greater-than on [child-1] vs [child]
+        if (first[child - 1].key > first[child].key)
+            --child;
+        first[holeIndex] = first[child];
+        holeIndex = child;
+        child = 2 * (child + 1);
+    }
+    if (child == len) {
+        first[holeIndex] = first[len - 1];
+        holeIndex = len - 1;
+    }
+    fn_0067c640(first, holeIndex, topIndex, value);
 }

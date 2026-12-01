@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00657c40.cpp
+// Inferred_00657c10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00657c40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00657c10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_00657c40 (placeholder name for 00657c40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "boost/algorithm/string/detail/classification.hpp"
 #include "util/Name.h"
 
-namespace RBX
+namespace boost
 {
-namespace LDraw2Lua
+namespace algorithm
 {
-std::string resolveMapPath(const char* path);
+
+detail::is_classifiedF __cdecl is_space(const std::locale& Loc)
+{
+	return detail::is_classifiedF(std::ctype_base::space, Loc);
 }
 
-static __declspec(noinline) std::string sub_00657c40()
-{
-    return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
-}
-
-void use(const char* path);
-
-void loadSafeChat()
-{
-    std::string path = sub_00657c40();
-    use(path.c_str());
 }
 }

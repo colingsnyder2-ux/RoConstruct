@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0044a3d0.cpp
+// AutoRecover_005450f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0044a3d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005450f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <ostream>
+// INFERRED: both callees pop one stack arg at the call site (add esp,4), so they are declared with one cdecl arg.
+extern "C" int* fn_0054c630(int a1);
+extern "C" char* fn_00542e00(int a1);
 
-// INFERRED: standalone instance of std::basic_ostream<char>::sentry::~sentry (MSVC 2008 STL).
-extern "C" void __fastcall fn_0044a3d0(std::ostream::sentry* self, int unusedEdx)
+// INFERRED: node is a pointer-sized handle. fn_0054c630 returns a pointer to its next link.
+extern "C" int fn_005450f0(int node)
 {
-    self->~sentry();
+    while (*fn_00542e00(*fn_0054c630(node)) == 0)
+        node = *fn_0054c630(node);
+    return node;
 }

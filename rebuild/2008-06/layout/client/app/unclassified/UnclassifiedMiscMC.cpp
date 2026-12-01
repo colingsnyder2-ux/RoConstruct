@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00551a30.cpp
+// AutoRecover_004ab7f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551a30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ab7f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <exception>
-#include <string>
+#include <stdio.h>
 
-// INFERRED: opaque forward declarations; the function only forwards the two arguments.
-namespace G3D { class TextureManager; }
+// INFERRED: 0x082450c is the FilePacketLogger vftable stored by the original
+// deleting destructor; the byte check masks relocation operands.
+extern "C" char g_082450c[];
 
-extern "C" void* fn_006a0920(unsigned int size); // operator new
-extern "C" void* __fastcall fn_007ae4b0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // RenderNew::MegaTextureProxy::MegaTextureProxy
-extern "C" void* __fastcall fn_007b8fb0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // Render::MegaTextureProxy::MegaTextureProxy
+// INFERRED: base destructor func_004baa40, thiscall with no stack arguments.
+extern "C" void __fastcall fn_004baa40(void* self);
 
-// INFERRED: global render factory type selector at 0x942ec4 (0 = RenderNew, 1 = Render)
-extern int g_renderFactoryType;
-
-extern "C" void* fn_00551a30(G3D::TextureManager& mgr, const std::string& name)
+// INFERRED: compiler-generated vector deleting destructor, written out by hand
+// so its body/flags match the original.
+extern "C" void* __fastcall fn_004ab7f0(void* self, int unusedEdx, unsigned int flags)
 {
-    if (g_renderFactoryType == 0) {
-        void* mem = fn_006a0920(0x64);
-        return mem ? fn_007ae4b0(mem, 0, mgr, name) : 0;
-    }
-    if (g_renderFactoryType == 1) {
-        void* mem = fn_006a0920(0x58);
-        return mem ? fn_007b8fb0(mem, 0, mgr, name) : 0;
-    }
-    const char* msg = "Invalid factory type";
-    throw std::exception(msg);
+    void* stream = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x20c);
+    *reinterpret_cast<void**>(self) = g_082450c;
+    if (stream)
+        fclose((FILE*)stream);
+    fn_004baa40(self);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
 }

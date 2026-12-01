@@ -1,10 +1,10 @@
 // =============================================================================
-// enumproperty__ValueGetVector3_0059b650.cpp
+// FunctorInst_004dbb40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/enumproperty__ValueGetVector3_0059b650.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/FunctorInst_004dbb40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Utilities.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
-#include "reflection/type.h"
-
-namespace RBX
-{
-namespace Reflection
-{
-
-template<>
-G3D::Color3 Value::get<G3D::Color3>() const
-{
-	if (isType<G3D::Color3>())
-		return boost::any_cast<const G3D::Color3&>(value);
-
-	Value copy(*this);
-	return copy.convert<G3D::Color3>();
-}
-
-}
-}
-
-template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
-template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewG3D2008/ViewG3D2008.h"
+#include "v8tree/Instance.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);

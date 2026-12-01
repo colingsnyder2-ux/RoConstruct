@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff54.cpp
+// AutoRecover_007f90e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff54.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f90e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
-namespace Ogre
-{
-	class Vector3
-	{
-	public:
-		float x, y, z;
-	};
+#include <new>
+#include <cstdlib>
 
-	class SceneNode;
+// INFERRED: Minimal declarations for the imported string constructor.
+namespace std
+{
+    template<class T> struct char_traits;
+    template<class T> class allocator;
+
+    template<class T, class Traits, class Allocator>
+    class basic_string {
+    public:
+        __declspec(dllimport) basic_string(const T*);
+    };
 }
 
-// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
-extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
+extern char g_0097dba8;
+extern "C" void __cdecl fn_00801570();
 
-namespace Ogre
+extern "C" void __cdecl fn_007f90e0()
 {
-	class SceneNode
-	{
-	public:
-		virtual const Vector3& getAutoTrackLocalDirection(void);
-	};
-
-	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
-	{
-		return fn_008042e8(this);
-	}
+    new (&g_0097dba8) std::basic_string<char, std::char_traits<char>, std::allocator<char> >("Entity");
+    atexit(fn_00801570);
 }

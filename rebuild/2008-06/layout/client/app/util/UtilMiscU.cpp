@@ -1,10 +1,10 @@
 // =============================================================================
-// Name__NameCompare.cpp
+// LDrawPart__LDrawPartWrite.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Name__NameCompare.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/LDrawPart__LDrawPartWrite.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Name.h"
+#include "util/LDrawEntities.h"
 
-static inline bool isNullName(const RBX::Name* name)
+namespace RBX { namespace LDraw2Lua {
+bool LDrawPart::writeLua(std::ostream& out, std::string parent) const
 {
-    return !name || name == &RBX::Name::getNullName();
+    if (type == 1) {
+        LDraw2RobloxPartMap* entry = output->findPartCaseInsensitive(name);
+        if (entry) {
+            NativeRobloxPart* part = entry->getPart();
+            if (part) {
+                writeShape(out, part);
+                writeColor(out);
+                writeTransform(out, part->offset);
+                writeParent(out, parent);
+                out << "\n";
+                return true;
+            }
+        }
+    }
+    return false;
 }
-
-int RBX::Name::compare(Name& first, Name& second)
-{
-    if (isNullName(&first)) return isNullName(&second) ? 0 : -1;
-    if (isNullName(&second)) return isNullName(&first) ? 0 : 1;
-    if (&first == &second) return 0;
-    return first.toString().compare(second.toString());
-}
+} }

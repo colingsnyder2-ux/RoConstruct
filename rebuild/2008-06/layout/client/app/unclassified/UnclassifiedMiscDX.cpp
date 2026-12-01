@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00540f20.cpp
+// AutoRecover_00597a00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540f20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00597a00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,58 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
+// INFERRED: the two MSVCR90 imports are called through function-pointer slots
+// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
+extern void (__thiscall *construct_bad_cast)(void *, const char *);
+extern bool (__thiscall *type_info_equal)(const void *, const void *);
 
-namespace Wml
+// INFERRED: the constants in the disassembly are relocated data addresses, so they are
+// declared as extern symbols instead of literal integers.
+// 0x929614: type_info of the empty any placeholder
+extern "C" char g_00929614[];
+// 0x92bef8: type_info of the requested type
+extern "C" char g_00949c78[];
+// 0x80ba2c: vtable of bad_any_cast
+extern "C" char g_0080ba2c[];
+
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+struct Holder
 {
-template <class Real> class ConvexHull2 {
-public:
-    struct SortedVertex {
-        bool operator!=(const SortedVertex& rhs) const;
-    };
+    virtual ~Holder();
+    virtual const void *type() const;
 };
 
-// INFERRED: operator!= is !(*this == rhs); fn_00540ed0 is operator==.
-template <>
-bool ConvexHull2<float>::SortedVertex::operator!=(const SortedVertex& rhs) const
+// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
+struct BadCast
 {
-    return !(fn_00540ed0((void*)this, 0, (int)&rhs) & 0xFF);
+    unsigned long storage[3];
+    BadCast();
+    ~BadCast();
+};
+
+inline BadCast::BadCast()
+{
+    construct_bad_cast(this, "bad cast");
+    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
 }
+
+extern "C" void *__cdecl fn_00597a00(Holder **operand)
+{
+    if (operand)
+    {
+        const void *type = *operand
+            ? (*operand)->type()
+            : static_cast<const void *>(g_00929614);
+
+        if (type_info_equal(type, static_cast<const void *>(g_00949c78)))
+        {
+            void *result = reinterpret_cast<char *>(*operand) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    BadCast error;
+    fn_0040a3f0(&error);
 }

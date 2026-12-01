@@ -1,10 +1,10 @@
 // =============================================================================
-// TreeStageRecovery_00669c70.cpp
+// World__AppUnit5E8_2008World.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/TreeStageRecovery_00669c70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/World__AppUnit5E8_2008World.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,178 +16,169 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "AppUnit668/TreeStage.h"
-#include "AppUnit658/Edge.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8kernel/IPipelined2008.h"
-
-// INFERRED: 005e86a0 - Global function that removes edge from primitive's lists
-extern "C" void __cdecl removeEdgeFromPrimitiveLists(RBX::Edge* e);
+#undef _RELEASEASSERT
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8world/Contact.h"
+#include "v8world/IWorldStage.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/CleanStage2008.h"
 
 namespace RBX
 {
+	Kernel& World::getKernel()
+	{
+		return *jointStage->getKernel();
+	}
 
-#ifdef TREE_STAGE_RECOVERY_SUPERSEDED
-void TreeStage::onEdgeRemoving(Edge* e)
-{
-    // ESI = e, EDI = this
-    // Call e->getEdgeType() (vtable slot 3, offset 0xC)
-    Edge::EdgeType edgeType = e->getEdgeType();
+	int World::getMetric(IWorldStage::MetricType metricType) const
+	{
+		return jointStage->getMetric(metricType);
+	}
 
-    Joint* joint = 0;
-    Primitive* topPrimitive = 0;
-    Primitive* lightestPrimitive = 0;
-    Joint* lightestJoint = 0;
-    bool callHelper = false;
-    bool skipHelper = false;
+	void World::onPrimitiveContactParametersChanged(Primitive* p)
+	{
+		for (Contact* curContact = p->getFirstContact(); curContact != NULL; curContact = p->getNextContact(curContact))
+		{
+			curContact->onPrimitiveContactParametersChanged();
+		}
+	}
 
-    if (edgeType != Edge::JOINT)  // JOINT = 0
-    {
-        callHelper = true;
-    }
-    else
-    {
-        // Is a JOINT - cast to Joint to access Joint-specific virtual functions
-        joint = static_cast<Joint*>(e);
+	void World::onPrimitiveExtentsChanged(Primitive* p)
+	{
+		contactManager->onPrimitiveExtentsChanged(p);
+	}
 
-        // Call joint->getJointType() (vtable slot 5, offset 0x14)
-        Joint::JointType jointType = joint->getJointType();
+	void World::onPrimitiveGeometryTypeChanged(Primitive* p)
+	{
+		contactManager->onPrimitiveGeometryTypeChanged(p);
+	}
 
-        if (jointType < Joint::ANCHOR_JOINT)  // 5 = ANCHOR_JOINT
-        {
-            callHelper = true;
-        }
-        else
-        {
-            // Joint type >= ANCHOR_JOINT - check active flag
-            if (!joint->getActive())  // byte at [esi + 0x24]
-            {
-                skipHelper = true;
-            }
-            else
-            {
-                topPrimitive = getTopPrimitive(joint);
-
-                lightestPrimitive = 0;
-                lightestJoint = findLightestDownstream(topPrimitive, lightestPrimitive);
-
-                replaceLightest(joint, lightestJoint, lightestPrimitive);
-
-                // Set dirty flag at this + 0x14
-                dirty = true;
-
-                skipHelper = true;
-            }
-        }
-    }
-
-    if (callHelper)
-    {
-        onEdgeRemovingNonJoint(e);
-    }
-
-    e->removeFromStage(this);
-
-    // INFERRED: Global function that removes edge from primitive's lists
-    removeEdgeFromPrimitiveLists(e);
+	void World::onPrimitiveTouched(Primitive* touchP, Primitive* touchOtherP)
+	{
+		touch.append(touchP);
+		touchOther.append(touchOtherP);
+	}
 }
 
-void TreeStage::onEdgeRemovingNonJoint(Edge* e)
+#include "v8world/SpatialHash2008.h"
+#include "v8world/Assembly.h"
+namespace RBX
 {
-    // INFERRED: 00669710 - cleanup for edges that don't meet the joint criteria
-    (void)e;  // Suppress unused parameter warning
+	int World::getNumHashNodes() const
+	{
+		return contactManager->getSpatialHash().getNodesOut();
+	}
+
+	int World::getMaxBucketSize() const
+	{
+		return contactManager->getSpatialHash().getMaxBucket();
+	}
+
+	void World::createJoints(Primitive *p)
+	{
+		createJoints(p, NULL);
+	}
+
+	void World::destroyJoints(Primitive *p)
+	{
+		destroyJoints(p, NULL);
+	}
+
+	void World::createJointsToWorld(const G3D::Array<Primitive*>& primitives)
+	{
+		std::set<Primitive*> ignore;
+		for (int i = 0; i < primitives.size(); i++)
+			ignore.insert(primitives[i]);
+
+		for (int i = 0; i < primitives.size(); i++)
+			createJoints(primitives[i], &ignore);
+	}
+
+	void World::destroyJointsToWorld(const G3D::Array<Primitive*>& primitives)
+	{
+		std::set<Primitive*> ignore;
+		for (int i = 0; i < primitives.size(); i++)
+			ignore.insert(primitives[i]);
+
+		for (int i = 0; i < primitives.size(); i++)
+			destroyJoints(primitives[i], &ignore);
+	}
+
+	void World::joinAll()
+	{
+		for (int i = 0; i < primitives.size(); i++)
+			createJoints(primitives[i]);
+	}
+
+	template void Notifier<World, AutoJoin>::raise(AutoJoin) const;
+	template void Notifier<World, AutoDestroy>::raise(AutoDestroy) const;
+	template void Notifier<World, AssemblyPhysicsOn>::raise(AssemblyPhysicsOn) const;
+	template void Notifier<World, AssemblyPhysicsOff>::raise(AssemblyPhysicsOff) const;
 }
 
-void TreeStage::process()
+#include "v8world/SimJobStage2008.h"
+#include "v8world/SleepStage.h"
+#include "v8world/ClumpStage.h"
+namespace RBX
 {
-    // Check dirty flag at +0x14
-    if (!dirty)
-        return;
+	void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
+	{
+		jointStage->onJointPrimitiveNulling(j, p);
+	}
 
-    for (std::set<Assembly*>::iterator it = assemblies.begin(); it != assemblies.end(); )
-    {
-        Assembly* assembly = *it;
-        cleanAssembly(assembly);
-        // Erase and advance iterator (cleanAssembly removes from set)
-        it = assemblies.erase(it);
-    }
+	void World::onJointPrimitiveSet(Joint* j, Primitive* p)
+	{
+		jointStage->onJointPrimitiveSet(j, p);
+	}
 
-    while (!edges.empty())
-    {
-        std::set<Edge*>::iterator it = edges.begin();
-        Edge* edge = *it;
-        cleanEdge(edge);
-        // Erase the edge (cleanEdge removes from set)
-        edges.erase(it);
-    }
+	void World::insertContact(Contact* c)
+	{
+		jointStage->onEdgeAdded(c);
+		numContacts++;
+	}
 
-    // Clear dirty flag
-    dirty = false;
+	void World::destroyContact(Contact* c)
+	{
+		jointStage->onEdgeRemoving(c);
+		delete c;
+		numContacts--;
+	}
+
+	SimJobStage& World::getSimJobStage()
+	{
+		return *rbx_static_cast<SimJobStage*>(jointStage->findStage(IStage::SIMJOB_STAGE));
+	}
+
+	SleepStage* World::getSleepStage()
+	{
+		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
+	}
+
+	void World::onPrimitiveCanSleepChanged(Primitive* p)
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
+	}
+
+	void World::onPrimitiveAddedAnchor(Primitive* p)
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveAddedAnchor(p);
+	}
+
+	void World::onPrimitiveRemovingAnchor(Primitive* p)
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveRemovingAnchor(p);
+	}
+
+	void World::update()
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
+	}
+
+	void World::destroyJoint(Joint* j)
+	{
+		inJointNotification = true;
+		Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
+		inJointNotification = false;
+	}
 }
-
-#endif
-
-Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& outLightestPrimitive)
-{
-    // Create local std::set<Primitive*> on stack for collecting top joints
-    // Target allocates this at [esp+0x40] with 0x50 byte stack frame including SEH
-    std::set<Primitive*> topJoints;
-
-    collectTopJoints(p, &topJoints);
-
-    Joint* lightestJoint = 0;
-    Primitive* lightestPrimitive = 0;
-    int lightestDepth = -1;  // INFERRED: tracks the "lightest" by some metric
-
-    // Iterate through collected top joints
-    for (std::set<Primitive*>::iterator it = topJoints.begin(); it != topJoints.end(); ++it)
-    {
-        Primitive* currentPrimitive = *it;
-
-        Joint* joint = currentPrimitive->getFirstJoint();
-        while (joint)
-        {
-            // Check if joint is active at +0x24
-            if (joint->getActive())
-            {
-                // Call getEdgeType() - should return JOINT (0)
-                // getEdgeType is protected in Joint, but virtual - call through Edge interface
-                Edge* edgePtr = joint;
-                Edge::EdgeType edgeType = edgePtr->getEdgeType();
-                if (edgeType == Edge::JOINT)
-                {
-                    // Call getJointType() (vtable slot 5)
-                    Joint::JointType jointType = joint->getJointType();
-
-                    // INFERRED: Complex logic to determine "lightest" joint
-                    // The assembly compares joint's primitive's assembly/clump depth
-                    // and selects based on some criteria
-
-                    // Get the other primitive from this joint
-                    Primitive* otherPrim = joint->otherPrimitive(currentPrimitive);
-
-                    // Get assembly of the other primitive
-                    Assembly* assembly = otherPrim->getAssembly();
-                    if (assembly)
-                    {
-                        // INFERRED: Compare some metric (depth, mass, etc.)
-                        // For now, pick the first valid one
-                        if (!lightestJoint)
-                        {
-                            lightestJoint = joint;
-                            lightestPrimitive = otherPrim;
-                        }
-                    }
-                }
-            }
-
-            joint = currentPrimitive->getNextJoint(joint);
-        }
-    }
-
-    outLightestPrimitive = lightestPrimitive;
-    return lightestJoint;
-}
-
-} // namespace RBX

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568e80.cpp
+// TwinInst_004484d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_004484d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is a this-adjusting thunk (sub ecx, 0x170; jmp 0x00568d40).
-extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
-
-extern "C" void __cdecl fn_00568e80(void* self)
-{
-    // INFERRED: unsigned subtraction so that the compiler emits `sub ecx, 0x170`.
-    fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x170u), 0);
-}
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

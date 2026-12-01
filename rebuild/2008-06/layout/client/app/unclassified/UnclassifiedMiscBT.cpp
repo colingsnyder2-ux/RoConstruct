@@ -1,239 +1,155 @@
-extern "C" char g_00826df8[];   // INFERRED: unnamed global at 0x00826df8 in the original
+#include <stdlib.h>
 
-// INFERRED: layout of the target object; only the first dword (vtable-like tag) and the pair at +8 are touched.
-struct Local_004dba40 {
-    int tag;
-    int pad;
-    int v[2];
-};
+namespace G3D { class Color3; }
 
-// INFERRED: real callee is RBX::StringConverter<G3D::CoordinateFrame>::convertToValue; one stack arg per the disassembly.
-extern "C" bool __cdecl fn_0060a2f0(int* p);
-
-extern "C" Local_004dba40* __fastcall fn_004dba40(Local_004dba40* self, int unusedEdx, int a, int b, int c)
+namespace RBX
 {
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    *(int*)self = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        *(int*)self = ((int)&g_00826df8);
-        return self;
-    }
-    *(int*)self = 0;
-    return self;
+    // INFERRED: a virtual base makes PartInstance pointer-to-members 12 bytes
+    // {code, this-adjust, vbtable index}, matching the three-dword argument blocks.
+    class PartInstanceVBase {};
+
+    class PartInstance : public virtual PartInstanceVBase
+    {
+    public:
+        // INFERRED: getter at 0x00598bf0, setter at 0x0059e3d0
+        const G3D::Color3& getColor() const;
+        void setColor3(const G3D::Color3& c); // exe name ?setColor3@PartInstance@RBX@@QAEXABVColor3@G3D@@@Z (0059e3d0)
+    };
 }
 
-// INFERRED: boost::signals slot-like object: shared_ptr<data_t> at +0, sub-object at +8.
-struct SlotObj {
-    void* px;
-    void* pn;
-};
+typedef const G3D::Color3& (RBX::PartInstance::*ColorGetter)() const;
+typedef void (RBX::PartInstance::*ColorSetter)(const G3D::Color3&);
 
-extern "C" int __fastcall fn_004db9e0(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+// PropDescriptor<PartInstance,Color3> constructor (thiscall)
+extern "C" int __fastcall fn_0059ca00(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      ColorGetter getter, ColorSetter setter,
+                                      int flags);
 
-extern "C" SlotObj* __fastcall fn_004dbaa0(SlotObj* self, int unusedEdx, int* arg)
+// INFERRED: the static prop_Color object lives at 0x0097610c
+extern "C" char g_0097610c[];
+
+// INFERRED: atexit destructor stub for prop_Color
+extern "C" void fn_007fde10(void);
+
+// INFERRED: the mangled dynamic-initializer name cannot be written in C++; using fn_<addr> convention
+extern "C" void fn_007f4630(void)
 {
-    self->px = 0;
-    self->pn = 0;
-    fn_004db9e0((char*)self + 8, 0, arg[0], arg[1], 0);
-    void* d = (void*)fn_006a0920(0x28);
-    if (d)
-        fn_0041ad40(d, 0);
-    fn_0041b0f0(self, 0, d);
-    fn_00595840(self, 0);
-    return self;
+    fn_0059ca00(g_0097610c, 0,
+                "Color", "Appearance",
+                &RBX::PartInstance::getColor, &RBX::PartInstance::setColor3,
+                0);
+    atexit(fn_007fde10);
 }
 
-// INFERRED: no headers were provided, so G3D::Vector3 and the table layout are declared locally.
-namespace G3D {
-struct Vector3 {
-    float x, y, z;
-    unsigned int hashCode() const;   // resolves to ?hashCode@Vector3@G3D@@QBEIXZ
-};
-}
-
-// INFERRED: value payload is 16 bytes (node +0x10..+0x20), contents unknown.
-struct Fn4e5c10Value {
-    unsigned int data[4];
+// INFERRED: SignalDesc<RunService, void(float)> modeled as a struct with a thiscall constructor-like member
+struct SignalDescObj {
+    void init(const char* name, const char* arg);
 };
 
-// INFERRED: chained hash node layout from the offsets used in the disassembly.
-struct Fn4e5c10Node {
-    unsigned int hash;          // +0x00
-    G3D::Vector3 key;           // +0x04
-    Fn4e5c10Value value;        // +0x10
-    Fn4e5c10Node* next;         // +0x20
-};
+// INFERRED: global SignalDesc object
+extern SignalDescObj g_00976164;
 
-// INFERRED: table has buckets pointer at +8 and bucket count at +0xc.
-struct Fn4e5c10Table {
-    unsigned int pad0;
-    unsigned int pad1;
-    Fn4e5c10Node** buckets;     // +0x08
-    unsigned int numBuckets;    // +0x0c
-};
+// INFERRED: atexit destructor stub for the global descriptor
+extern "C" void __cdecl fn_007fdfa0();
 
-extern "C" Fn4e5c10Value* __fastcall fn_004e5c10(Fn4e5c10Table* self, int unusedEdx, const G3D::Vector3* key)
+extern "C" void fn_007f4b70()
 {
-    unsigned int h = key->hashCode();
-    Fn4e5c10Node* n = self->buckets[h % self->numBuckets];
-    while (n) {
-        if (n->hash == h &&
-            key->x == n->key.x &&
-            key->y == n->key.y &&
-            key->z == n->key.z)
-            break;
-        n = n->next;
-    }
-    // Note: when not found, n is null and the original returns &n->value (offset 0x10) without a check.
-    return &n->value;
+    // INFERRED: string literals "Touched" and "part"
+    g_00976164.init("Touched", "part");
+    atexit(fn_007fdfa0);
 }
 
-struct Vec3Node {
-    unsigned hash;
-    float x, y, z;
-    int pad[4]; // INFERRED: layout gap up to next pointer at 0x20
-    Vec3Node* next;
-};
+#include <new>
 
-struct Vec3Table {
-    int unk0;
-    int unk4;
-    Vec3Node** buckets;
-    unsigned numBuckets;
-    bool contains(const float* v);
-};
+namespace RBX {
+class TextureId {};
 
-// G3D::Vector3::hashCode() const
-extern "C" unsigned __fastcall fn_005183a0(const float* v, int unusedEdx);
-
-extern "C" bool __fastcall fn_004e5c70(Vec3Table* self, int unusedEdx, const float* v)
-{
-    unsigned h = fn_005183a0(v, 0);
-    Vec3Node* n = self->buckets[h % self->numBuckets];
-    while (n) {
-        if (n->hash == h && v[0] == n->x && v[1] == n->y && v[2] == n->z)
-            return true;
-        n = n->next;
-    }
-    return false;
-}
-
-// INFERRED: this is a boost::signals slot-style constructor. Layout is a
-// shared_ptr<slot_base::data_t> at +0/+4, followed by a function-like member at +8.
-struct SlotLike {
-    void* px;   // +0
-    void* pn;   // +4
-    int   fn[4]; // +8 ... (INFERRED: boost::function-like member, size unknown)
-};
-
-extern "C" int __fastcall fn_004d8760(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-// data_t::data_t()
-extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
-// shared_ptr<data_t>::reset(data_t*)
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
-
-extern "C" SlotLike* __fastcall fn_004d96b0(SlotLike* self, int unusedEdx, const int* arg)
-{
-    self->px = 0;
-    self->pn = 0;
-    fn_004d8760(&self->fn[0], 0, arg[0], arg[1], 0);
-
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = 0;
-    if (mem) {
-        fn_0041ad40(mem, 0);
-        data = mem;
-    }
-    fn_0041b0f0(self, 0, data);
-    fn_00595840(self, 0);
-    return self;
-}
-
-namespace G3D {
-class System {
+namespace Reflection {
+// INFERRED: minimal layout; real header unavailable.
+class PropDescriptorBase {
 public:
-    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-    static void memset(void* dst, unsigned char value, unsigned int numBytes);
-    static void alignedFree(void* ptr);
+    virtual ~PropDescriptorBase() {}
+    char pad[0x18 - sizeof(void*)];
+};
+
+// INFERRED: member at offset 0x18 owns a heap pointer, freed in its destructor without nulling.
+struct OwnedPtr {
+    void* p;
+    OwnedPtr() : p(0) {}
+    ~OwnedPtr() {
+        if (p)
+            operator delete(p);
+    }
+};
+
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    OwnedPtr owned;
 };
 }
 
-// INFERRED: node layout of a G3D-style hash table node (hash code first, chain link at +0x20)
-struct HashNode {
-    unsigned int hashCode;      // +0x00
-    unsigned char payload[0x1c];// +0x04..+0x1f
-    HashNode* next;             // +0x20
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
 };
 
-// INFERRED: hash table layout: bucket array at +8, bucket count at +0xc
-struct HashTable {
-    int unknown0;
-    int unknown4;
-    HashNode** buckets;
-    int numBuckets;
-};
-
-extern "C" void __fastcall fn_004e5d90(HashTable* self, int unusedEdx, unsigned int newCount)
-{
-    HashNode** oldBuckets = self->buckets;
-
-    self->buckets = (HashNode**)G3D::System::alignedMalloc(newCount * 4, 0x10);
-    G3D::System::memset(self->buckets, 0, newCount * 4);
-
-    for (int i = 0; i < self->numBuckets; ++i) {
-        HashNode* node = oldBuckets[i];
-        while (node) {
-            unsigned int idx = node->hashCode % newCount;
-            HashNode* next = node->next;
-            node->next = self->buckets[idx];
-            self->buckets[idx] = node;
-            node = next;
-        }
-    }
-
-    G3D::System::alignedFree(oldBuckets);
-    self->numBuckets = (int)newCount;
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }
 
-// INFERRED: layout from disassembly only: MSVC std::map-style red-black tree, lower_bound with (int at +0x18, then address) ordering.
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char value[12];
-    int key;
-    char pad[5];
-    char isnil;
-};
-struct TreeHead { int unused; TreeNode* head; };
-struct TreeKey { char pad[0xc]; int key; };
-struct TreeOwner { char pad[0x18]; TreeHead* tree; };
+// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" TreeNode* __fastcall fn_004e61e0(TreeOwner* self, int unusedEdx, TreeKey* arg)
+// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
+// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
+struct VecIter {
+    void* proxy;
+    int*  ptr;
+};
+
+struct PtrVector {
+    void* proxy;      // +0
+    int   pad[2];     // +4, +8
+    int*  first;      // +0xc
+    int*  last;       // +0x10
+};
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: iterator operator+(ptrdiff_t)
+extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
+// INFERRED: vector::erase(first, last)
+extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
+
+extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
 {
-    TreeNode* result = (TreeNode*)self->tree;
-    TreeNode* node = result->parent;
-    while (!node->isnil) {
-        if (node->key < arg->key ||
-            (node->key == arg->key && (void*)node->value < (void*)arg)) {
-            node = node->right;
-        } else {
-            result = node;
-            node = node->left;
-        }
+    int* first = self->first;
+    int* last = self->last;
+    unsigned int size = (unsigned int)(last - first);
+
+    if (newSize > size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        fn_004c7a90(self, 0, (int)self->proxy, (int)last,
+                    (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
+        return;
     }
-    return result;
+    if (newSize < size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        void* proxy = self->proxy;
+        int* b = self->first;
+        if (b > self->last)
+            _invalid_parameter_noinfo();
+        VecIter it;
+        it.proxy = self->proxy;
+        it.ptr = b;
+        VecIter tmp;
+        VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
+        VecIter lastIt;
+        lastIt.proxy = proxy;
+        lastIt.ptr = last;
+        VecIter out;
+        fn_00445dc0(self, 0, &out, *r, lastIt);
+    }
 }

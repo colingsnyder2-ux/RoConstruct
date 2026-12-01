@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ed2c0.cpp
+// AutoRecover_00541e20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ed2c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541e20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,87 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: structure is a loose analog; the real types are nested hash tables of
-#include <windows.h>
+// INFERRED: std::set<int>::erase(first, last) with 8-byte iterators; begin/end/clear/==/!=/++/erase/_Make_iter are extern helpers.
+struct It8 { int a, b; };
 
-extern "C" void fn_00557330(void (*init)(), long* flag);
-extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
-extern "C" void fn_004d9810();
-extern "C" long g_00972744;
-extern "C" void* g_0097272c;
+extern "C" It8* __fastcall fn_0054f140(void* self, int unusedEdx, It8* ret);
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, It8* a1);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, It8* a1);
+extern "C" int __fastcall fn_00540d60(void* self, int unusedEdx);
+extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, It8* a1);
+extern "C" It8* __fastcall fn_00544570(void* self, int unusedEdx, It8* ret, int a2);
+extern "C" int __fastcall fn_00543670(void* self, int unusedEdx, It8* ret, int a, int b);
+extern "C" It8* __fastcall fn_00544730(void* self, int unusedEdx, It8* ret, int a, int b);
 
-struct RefCountBase {
-    virtual void destroy();
-    virtual void dispose(int del);
-};
-struct RefNode { RefNode* next; };
-struct RefCounted {
-    void* vtbl;
-    long count;
-    RefNode* head;
-};
-
-// INFERRED: release one shared slot (InterlockedDecrement on count, free node list, delete)
-static void releaseSlot(RefCounted** slot)
+extern "C" It8* __fastcall fn_00541e20(void* self, int unusedEdx, It8* ret, It8 first, It8 last)
 {
-    RefCounted* rc = *slot;
-    if (rc && rc->count == 1) {
-        if (InterlockedDecrement(&rc->count) == 0) {
-            RefNode* n = rc->head;
-            while (n) {
-                RefNode* next = n->next;
-                operator delete(n);
-                n = next;
-            }
-            if (*slot)
-                (*(void (__fastcall **)(void*, int))(*(void***)*slot))(*slot, 1);
-        }
-        *slot = 0;
+    It8 t8, t10, t18, t20;
+    if ((unsigned char)fn_00540ed0(&first, 0, fn_0054f140(self, 0, &t8))
+        && (unsigned char)fn_00540ed0(&last, 0, (It8*)fn_005409b0(self, 0, &t10)))
+    {
+        fn_00540d60(self, 0);
+        fn_0054f140(self, 0, ret);
+        return ret;
     }
-}
-
-struct Registry {
-    char pad0[8];
-    void** buckets;
-    int bucketCount;
-    char mutex[1];
-};
-
-struct TreeNode {
-    char pad[0x10];
-    RefCounted* a;
-};
-
-extern "C" void fn_004ed2c0()
-{
-    fn_00557330(fn_004d9810, &g_00972744);
-    Registry* reg = (Registry*)g_0097272c;
-    void* mutex = (char*)reg + 0x10;
-    fn_00563090(mutex, 0);
-
-    // INFERRED: walk outer hash buckets, then each entry's inner buckets, releasing slots
-    for (int i = 0; i < reg->bucketCount; ++i) {
-        char* outer = (char*)reg->buckets[i];
-        if (!outer)
-            continue;
-        void** inner = *(void***)(outer + 0x10);
-        int innerCount = *(int*)(outer + 0x14);
-        for (int j = 0; j < innerCount; ++j) {
-            char* node = (char*)inner[j];
-            if (node)
-                releaseSlot((RefCounted**)(node + 0x10));
-        }
+    while ((unsigned char)fn_00540f20(&first, 0, &last)) {
+        It8* p = fn_00544570(&first, 0, &t18, 0);
+        fn_00543670(self, 0, &t20, p->a, p->b);
     }
-
-    // INFERRED: two trees at +0x34 / +0x54, iterate and release slot at +0x1c / +0x24
-    char* base = (char*)reg;
-    for (char* n = **(char***)(base + 0x34); n != *(char**)(base + 0x34);
-         n = *(char**)n)
-        releaseSlot((RefCounted**)(n + 0x1c));
-    for (char* n = **(char***)(base + 0x54); n != *(char**)(base + 0x54);
-         n = *(char**)n)
-        releaseSlot((RefCounted**)(n + 0x24));
-
-    fn_005630e0(mutex, 0);
+    fn_00544730(self, 0, ret, first.a, first.b);
+    return ret;
 }

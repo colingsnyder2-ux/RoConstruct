@@ -186,6 +186,33 @@ void RevoluteLink::computeChildInParent(G3D::CoordinateFrame& answer) const
 
 #pragma float_control(pop)
 
+namespace RBX
+{
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty() inlined once; only the recursive parent call stays a call.
+		// INFERRED: Cofm dirty flag is the byte at +4, SimBody dirty flag is the byte at +8
+		// (raw byte offsets, since those members are not visible in the headers).
+		if (!cofm || !((char*)cofm)[4])
+		{
+			if (parent)
+				parent->makeCofmDirty();
+			else if (simBody)
+				((char*)simBody)[8] = 1;
+			if (cofm)
+				((char*)cofm)[4] = 1;
+		}
+
+		// INFERRED: IndexArray::fastAppend stores the index in the child (+0x18) then appends to the G3D::Array.
+		children.fastAppend(child);
+
+		if (cofm == NULL)
+		{
+			cofm = new Cofm(this);
+		}
+	}
+}
+
 // INFERRED: Cache member names; member types evidenced by the constructor 004f1990
 // (two std::map<BrickColor::Number, Color4> at +0/+0x20, GuidRegistryMutex at +0x40) and operator new(0x4c).
 // INFERRED: free function name initialize (registry identity-unlock); stores the Cache at 00972880.

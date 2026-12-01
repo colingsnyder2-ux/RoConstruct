@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541160.cpp
+// AutoRecover_004e7280.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541160.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e7280.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,40 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with zero stack args here, unlike the 2-arg prototype in
-// the task text. It is probably the default constructor of a member (e.g. a
-// vertex or point sub-object).
-extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
+#include <typeinfo>
 
-namespace Wml
-{
+// INFERRED: this is a boost::function functor manager for an 8-byte functor stored in the buffer.
+extern "C" const std::type_info g_typeinfo_009419d8;
 
-// INFERRED: no class header was available, so this is a minimal layout.
-template <class Real>
-class ConvexHull2 {
-public:
-    class SortedVertex {
-    public:
-        SortedVertex();
-        // INFERRED: members are unknown; the constructor only forwards to fn_00542930.
-        Real m_afData[3];
+struct FunctionBuffer {
+    union {
+        struct {
+            void* a;
+            void* b;
+        } words;
+        const std::type_info* type;
+        void* obj_ptr;
     };
 };
 
-template <>
-ConvexHull2<float>::SortedVertex::SortedVertex()
+extern "C" void fn_004e7280(const FunctionBuffer* in, FunctionBuffer* out, int op)
 {
-    fn_00542930(this, 0);
+    if (op == 3) {
+        out->type = &g_typeinfo_009419d8;
+        return;
+    }
+    if (op == 0) {
+        if (out) {
+            out->words.a = in->words.a;
+            out->words.b = in->words.b;
+        }
+        return;
+    }
+    if (op == 1)
+        return;
+    // check_functor_type
+    if (*out->type == g_typeinfo_009419d8)
+        out->obj_ptr = (void*)in;
+    else
+        out->obj_ptr = 0;
 }
-
-} // namespace Wml

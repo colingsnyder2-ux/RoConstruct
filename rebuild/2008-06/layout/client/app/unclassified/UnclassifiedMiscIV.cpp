@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e9fa0.cpp
+// AutoRecover_00540390.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9fa0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540390.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object layout: [0]=vptr/flag, [8..0x18) = 16-byte payload. Callee takes only a pointer to the first stack args.
-struct Fn4e9fa0Obj {
-    const void* vptr;
-    int pad4;
-    int v[4];
-};
+// INFERRED: no class header was provided. The object is a G3D::ReferenceCountedObject
+// subclass with a DataStructures::RangeNode<unsigned int> member at +0xC.
+// The base and member constructors are called through fn_ externs.
 
-// INFERRED: unknown global/vtable at the stored address
-extern "C" char g_00826f5c[];
+struct Fn00540390Object;
 
-extern "C" int fn_0060a2f0(int* out);
+extern "C" void __fastcall fn_00472990(void* self, int unusedEdx); // G3D::ReferenceCountedObject::ReferenceCountedObject
+extern "C" void __fastcall fn_007188c0(void* self, int unusedEdx); // DataStructures::RangeNode<unsigned int>::RangeNode
+extern "C" int __fastcall fn_00540560(void* self, int unusedEdx);
 
-extern "C" Fn4e9fa0Obj* __fastcall fn_004e9fa0(Fn4e9fa0Obj* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5)
+// INFERRED: vtable of the derived class (unknown symbol), declared as an unknown global.
+extern "C" void* g_0082cef0[];
+
+extern "C" Fn00540390Object* __fastcall fn_00540390(Fn00540390Object* self, int unusedEdx)
 {
-    int buf[4];
-    buf[0] = a1; buf[1] = a2; buf[2] = a3; buf[3] = a4;
-    self->vptr = 0;
-    if ((char)fn_0060a2f0(buf) != 0) {
-        self->vptr = 0;
-        return self;
-    }
-    int* p = self->v;
-    if (p) {
-        p[0] = buf[0];
-        p[1] = buf[1];
-        p[2] = buf[2];
-        p[3] = buf[3];
-    }
-    self->vptr = g_00826f5c;
+    char* p = reinterpret_cast<char*>(self);
+    fn_00472990(p, 0);
+    fn_007188c0(p + 0xc, 0);
+    *reinterpret_cast<void***>(p) = g_0082cef0;
+    fn_00540560(p + 0xc, 0);
     return self;
 }

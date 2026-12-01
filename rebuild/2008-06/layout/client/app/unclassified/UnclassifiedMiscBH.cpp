@@ -1,348 +1,191 @@
-// INFERRED: best-effort draft, not compiled or diffed. Types, field names and the
-// constants K1..K5 are guesses from the disassembly.
-struct Vec3f { float x, y, z; };
-struct ColourValue { float r, g, b, a; };
+// INFERRED: layout from disassembly only; +8 is an embedded allocator-like sub-object, +0xc/+0x10/+0x14 are begin/cur/end of a dword buffer.
+// INFERRED: fn_00542a30 is called with no pushed args in the disassembly, so it is declared with none (max-size query).
+extern "C" unsigned __fastcall fn_00542a30(void* self, int unusedEdx);
+extern "C" int fn_00553270(void);
+extern "C" unsigned* __fastcall fn_00542de0(void* self, int unusedEdx, unsigned a1);
 
-struct LightArg {
-    Vec3f dir;            // +0x00
-    char pad[0x40];
-    char useAlt;          // +0x4c
-    Vec3f colA;           // +0x50
-    Vec3f colB;           // +0x5c
+struct Buf553 {
+    char pad[8];
+    char sub[4];      // +8
+    unsigned* begin;  // +0xc
+    unsigned* cur;    // +0x10
+    unsigned* end;    // +0x14
 };
 
-struct IBillboardSet {
-    virtual void v0();
-};
-
-// INFERRED: Ogre::Billboard::setColour imported from rgmain
-extern "C" void __fastcall fn_setColour(void* self, int unusedEdx, const ColourValue* c);
-
-extern const float K_scale;   // 0x819b48
-extern const float K_bias;    // 0x81e704
-extern const float K_mul;     // 0x827490
-extern const float K_amb;     // 0x826cb4
-extern const double K_d0;     // 0x84ae00
-extern const double K_d1;     // 0x826fd0
-extern const double K_d2;     // 0x84e560
-
-struct LightOwner {
-    char pad0[0x34];
-    void** billboards;    // +0x34 (vtable slot 0xf8: get billboard by index)
-    char pad1[4];
-    void** billboards2;   // +0x3c
-    void** sink;          // +0x40 (vtable slot 0x68: take 3 floats)
-    char pad2[0x7c - 0x44];
-    float pad3;
-    char pad4[0xbc - 0x80];
-    Vec3f lastColour;     // +0xbc
-    char pad5[0x84 - 0xc8 + 0x44];
-    // INFERRED: flag at +0x84 written separately below
-};
-
-extern "C" void __fastcall fn_0067f550(LightOwner* self, int unusedEdx, int unusedArg, LightArg* a)
+extern "C" bool __fastcall fn_005530e0(Buf553* self, int unusedEdx, unsigned count)
 {
-    const Vec3f* c = a->useAlt ? &a->colA : &a->colB;
-    float r = c->x, g = c->y, b = c->z;
-    float vx = a->dir.x * K_scale;
-    float vy = a->dir.y * K_scale;
-    float vz = a->dir.z * K_scale;
-
-    if (!(0.0f <= r)) {
-        float t = (r + K_bias) * K_mul;
-        float m = (r < t) ? t : r;
-        vx *= m; vy *= m; vz *= m;
+    self->begin = 0;
+    self->cur = 0;
+    self->end = 0;
+    if (count == 0)
+        return false;
+    if (fn_00542a30(self, 0) < count) {
+        fn_00553270();
+    } else {
+        self->begin = fn_00542de0(self->sub, 0, count);
+        self->cur = self->begin;
+        self->end = self->begin + count;
     }
-    (void)g; (void)b; (void)K_amb; (void)K_d0; (void)K_d1; (void)K_d2;
-    // INFERRED: remaining body (billboard colour updates through vtable +0xf8,
-    // flag store at +0x84) not reconstructed.
-    self->lastColour.x = vx;
-    self->lastColour.y = vy;
-    self->lastColour.z = vz;
+    return true;
 }
 
-namespace Ogre {
-class Vector3 {
-public:
-    float x, y, z;
+// INFERRED: simple constructor-like function storing its argument at offset 0 and returning this
+struct Fn_005534a0_Obj {
+    int value;
 };
 
-class Camera {
-public:
-    __declspec(dllimport) const Vector3& getDerivedPosition() const;
-};
-
-class RenderQueueGroup {
-public:
-    char pad[0x28];
-    bool mShadowsEnabled;
-};
-
-class RenderQueue {
-public:
-    __declspec(dllimport) RenderQueueGroup* getQueueGroup(unsigned char group);
-};
-}
-
-// INFERRED: polymorphic bases used only so dynamic_cast emits RTDynamicCast.
-class NodeBase {
-public:
-    virtual ~NodeBase() {}
-};
-class RenderableObj : public NodeBase {
-public:
-};
-
-// INFERRED: std::list node of a hash_map<string, Node*> (next, prev, key[0x1c], value)
-struct ChildListNode {
-    ChildListNode* next;
-    ChildListNode* prev;
-    char key[0x1c];
-    NodeBase* value;
-};
-
-// INFERRED: checked iterator pair returned by the child-iterator virtual.
-struct ChildIterRange {
-    void* proxyBegin;
-    ChildListNode* cur;
-    void* proxyEnd;
-    ChildListNode* end;
-};
-
-struct CamAttachObj {
-    char pad0[0x34];
-    void* obj34;
-    void* obj38;
-    void* obj3c;
-    void* obj40;
-    void* obj44;
-    void* obj48;
-    char pad4c[0x84 - 0x4c];
-    bool flag84;
-    bool flag85;
-    char pad86[0xbc - 0x86];
-    Ogre::Vector3 off40;
-    Ogre::Vector3 off44;
-};
-
-typedef void (__thiscall *PFn1)(void*, void*);
-typedef void (__thiscall *PFnI)(void*, int);
-
-static inline void* vslot(void* obj, int off)
+extern "C" Fn_005534a0_Obj* __fastcall fn_005534a0(Fn_005534a0_Obj* self, int unusedEdx, int arg1)
 {
-    return *(void**)(*(char**)obj + off);
+    self->value = arg1;
+    return self;
 }
 
-extern "C" void __fastcall fn_0067f850(CamAttachObj* self, int unusedEdx,
-                                       Ogre::Camera* cam, Ogre::RenderQueue* queue, int arg3)
+// INFERRED: unnamed class; self+0xc is forwarded as arg1, self as arg2, result is the stack arg returned.
+extern "C" int __fastcall fn_005444a0(void* self, int unusedEdx, int a1, int a2);
+
+extern "C" void* __fastcall fn_00553850(void* self, int unusedEdx, void* out)
 {
-    const Ogre::Vector3& p = cam->getDerivedPosition();
-    Ogre::Vector3 pos = p;
+    fn_005444a0(out, 0, *(int*)((char*)self + 0xc), (int)self);
+    return out;
+}
 
-    Ogre::Vector3 v44;
-    v44.x = pos.x + self->off44.x;
-    v44.y = pos.y + self->off44.y;
-    v44.z = pos.z + self->off44.z;
-    ((PFn1)vslot(self->obj44, 0x6c))(self->obj44, &v44);
+// INFERRED: the two MSVCR90 imports are called through function-pointer slots
+// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
+extern void (__thiscall *construct_bad_cast)(void *, const char *);
+extern bool (__thiscall *type_info_equal)(const void *, const void *);
 
-    Ogre::Vector3 v40;
-    v40.x = self->off40.x + pos.x;
-    v40.y = self->off40.y + pos.y;
-    v40.z = self->off40.z + pos.z;
-    ((PFn1)vslot(self->obj40, 0x6c))(self->obj40, &v40);
+// INFERRED: the constants in the disassembly are relocated data addresses, so they are
+// declared as extern symbols instead of literal integers.
+// 0x929614: type_info of the empty any placeholder
+extern "C" char g_00929614[];
+// 0x92bef8: type_info of the requested type
+extern "C" char g_00946380[];
+// 0x80ba2c: vtable of bad_any_cast
+extern "C" char g_0080ba2c[];
 
-    ((PFn1)vslot(self->obj48, 0x6c))(self->obj48, &pos);
+// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
 
-    queue->getQueueGroup(0xa)->mShadowsEnabled = false;
-    queue->getQueueGroup(0x14)->mShadowsEnabled = false;
+struct Holder
+{
+    virtual ~Holder();
+    virtual const void *type() const;
+};
 
-    ((PFnI)vslot(self->obj38, 0x98))(self->obj38, 0xa);
-    ((PFn1)vslot(self->obj38, 0x60))(self->obj38, cam);
-    ((PFn1)vslot(self->obj38, 0x70))(self->obj38, queue);
+// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
+struct BadCast
+{
+    unsigned long storage[3];
+    BadCast();
+    ~BadCast();
+};
 
-    ((PFnI)vslot(self->obj34, 0x98))(self->obj34, 0x14);
-    ((PFn1)vslot(self->obj34, 0x60))(self->obj34, cam);
-    ((PFn1)vslot(self->obj34, 0x70))(self->obj34, queue);
+inline BadCast::BadCast()
+{
+    construct_bad_cast(this, "bad cast");
+    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
+}
 
-    if (self->flag84) {
-        ((PFnI)vslot(self->obj3c, 0x98))(self->obj3c, 0x14);
-        ((PFn1)vslot(self->obj3c, 0x60))(self->obj3c, cam);
-        ((PFn1)vslot(self->obj3c, 0x70))(self->obj3c, queue);
-    }
+extern "C" void *__cdecl fn_00584590(Holder **operand)
+{
+    if (operand)
+    {
+        const void *type = *operand
+            ? (*operand)->type()
+            : static_cast<const void *>(g_00929614);
 
-    if (self->flag85) {
-        void* node = self->obj48;
-        ChildIterRange it;
-        ((PFn1)vslot(node, 0x168))(node, &it);
-        while (it.cur != it.end) {
-            NodeBase* child = it.cur->value;
-            it.cur = it.cur->next;
-            // INFERRED: child is dynamically cast to a movable-object type
-            RenderableObj* r = dynamic_cast<RenderableObj*>(child);
-            ((PFnI)vslot(r, 0x98))(r, 0xa);
-            ((PFn1)vslot(r, 0x60))(r, cam);
-            ((PFn1)vslot(r, 0x70))(r, queue);
+        if (type_info_equal(type, static_cast<const void *>(g_00946380)))
+        {
+            void *result = reinterpret_cast<char *>(*operand) + 4;
+            if (result)
+                return result;
         }
     }
+
+    BadCast error;
+    fn_0040a3f0(&error);
 }
 
-// INFERRED: this is std::vector<Ogre::Vector3>::resize(size_type, Vector3) (checked-iterator layout).
-// The three trailing stack dwords are a by-value 12-byte Vector3.
-struct Vector3Local {
-    float x, y, z;
+// INFERRED: the 8-byte values are small pair structs (e.g. points/sizes), copied as two dwords.
+struct Pair8 {
+    int a;
+    int b;
 };
 
-struct Vec3Iter {
-    void* cont;
-    Vector3Local* ptr;
-};
+extern "C" Pair8* __fastcall fn_00540660(void* self, int unusedEdx, void* a1);
+extern "C" Pair8* __fastcall fn_00540630(void* self, int unusedEdx, void* a1);
+extern "C" int __fastcall fn_00541400(void* self, int unusedEdx, void* a1, int a2, int a3, int a4, int a5);
 
-struct Vec3Vector {
-    void* cont;              // +0x00 (checked iterator container / proxy)
-    int pad[2];              // +0x04, +0x08
-    Vector3Local* first;     // +0x0c
-    Vector3Local* last;      // +0x10
-    Vector3Local* end;       // +0x14
-};
-
-extern "C" int __fastcall fn_0067fa80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-extern "C" void __fastcall fn_004ddbc0(void* self, int unusedEdx, void* cont, Vector3Local* where,
-                                        unsigned count, const Vector3Local* val);
-
-extern "C" void __fastcall fn_0067fc70(Vec3Vector* self, int unusedEdx, unsigned newSize, Vector3Local val)
+extern "C" int __fastcall fn_00540780(void* self, int unusedEdx)
 {
-    unsigned size = (unsigned)(self->last - self->first);
-    if (newSize > size) {
-        fn_004ddbc0(self, 0, self->cont, self->last, newSize - size, &val);
-    } else if (newSize < size) {
-        Vec3Iter first;
-        first.cont = self->cont;
-        first.ptr = self->first + newSize;
-        int ret[2];
-        fn_0067fa80(self, 0, (int)&ret, (int)first.cont, (int)first.ptr, (int)self->cont, (int)self->last);
+    Pair8 tmp1;
+    Pair8 tmp2;
+    Pair8 out;
+
+    Pair8 first = *fn_00540660(self, 0, &tmp1);
+    Pair8 second = *fn_00540630(self, 0, &tmp2);
+
+    return fn_00541400(self, 0, &out, second.a, second.b, first.a, first.b);
+}
+
+// INFERRED: the function returns whether the first dword of the object is non-null.
+struct Fn_005407e0_Obj {
+    void* ptr;
+};
+
+extern "C" bool __fastcall fn_005407e0(Fn_005407e0_Obj* self, int unusedEdx)
+{
+    return self->ptr != 0;
+}
+
+// INFERRED: the CRT header in this toolchain does not declare this, so declare it here.
+// The call goes through an import-table slot, hence dllimport.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: this is a checked-iterator operator== (iterator base at +0, pointer at +4).
+struct CheckedIter {
+    void* _Container;   // +0 (iterator base / proxy)
+    void* _Ptr;         // +4
+};
+
+// INFERRED: the disassembly pushes no stack args to this callee, so it is declared with none
+// instead of the two stack args suggested; it returns a bool in al.
+extern "C" bool __fastcall fn_00402410(void* self, int unusedEdx);
+// std::_Iterator_base_aux::_Same_container(const _Iterator_base_aux&) const
+extern "C" bool __fastcall fn_004d71d0(void* self, int unusedEdx, const void* other);
+
+extern "C" bool __fastcall fn_00540ed0(CheckedIter* self, int unusedEdx, const CheckedIter* right)
+{
+    if (!fn_00402410(self, 0) || !fn_004d71d0(self, 0, right)) {
+        _invalid_parameter_noinfo();
     }
+    return self->_Ptr == right->_Ptr;
 }
 
-// INFERRED: partial draft. The disassembly is truncated at 0x68065b, so this covers
-// only the constructor prologue and the first part of the body. It is unverified.
-// INFERRED: the Ogre headers are not on the include path (OgreTexture.h failed to
-// open). The Ogre pointer types are therefore local 12-byte opaque stand-ins.
-// INFERRED: the target looks like a sky-object constructor (vtable 0x84e56c).
-#include <string>
+// INFERRED: layout from disassembly; field +4 is a pointer to an object whose +8 slot holds a freshly built 8-byte node.
+extern "C" void* __cdecl fn_006a0920(unsigned size);  // cdecl: push 8 / add esp,4 (really operator new)
+extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);  // zeroPointer
 
-extern "C" int fn_006a0920(int a1);
+struct Node;
+extern "C" Node* __fastcall fn_005f1270(Node* self, int unusedEdx, int a, int b);  // CSize(int,int)
 
-// INFERRED: Ogre::TexturePtr and Ogre::MaterialPtr are 12 bytes each (stride 0xc in the binary).
-struct OgrePtr12 { void* vtbl; void* pRep; int* pUseCount; };
-
-struct SkyList { void* head; int a, b, c; }; // INFERRED: 0x14-byte list header at +0x88 and +0xa0
-
-struct SkyObj {
-    void* vtbl;                 // +0x00
-    OgrePtr12 tex0;             // +0x04, sun.jpg
-    OgrePtr12 tex1;             // +0x10, moon.jpg
-    OgrePtr12 tex2;             // +0x1c
-    OgrePtr12 tex3;             // +0x28, sun-rays.jpg
-    char pad0[0x54 - 0x34];
-    OgrePtr12 matl0;            // +0x54 sunMatl
-    OgrePtr12 matl1;            // +0x60 sunRaysMatl
-    OgrePtr12 matl2;            // +0x6c moonMatl
-    OgrePtr12 matl3;            // +0x78
-    bool flag84;                // +0x84
-    char pad1[3];
-    SkyList listA;              // +0x88
-    SkyList listB;              // +0xa0
-    bool flagB8;                // +0xb8
+struct Node {
+    int a, b;
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
 };
 
-extern "C" SkyObj* __fastcall fn_0067fd60(SkyObj* self, int unusedEdx, int ctx, bool flag, void* sm)
-{
-    // INFERRED: the three stack args are (ctx, flag, scene manager); their types are guesses.
-    // The Ogre pointer ctors (TexturePtr/MaterialPtr default ctors) are not callable without headers.
-    self->flag84 = false;
-
-    SkyList* l = &self->listA;
-    void* n = (void*)fn_006a0920(4);
-    l->head = n ? (*(void**)n = l, n) : 0;
-    l->a = 0; l->b = 0; l->c = 0;
-
-    l = &self->listB;
-    n = (void*)fn_006a0920(4);
-    l->head = n ? (*(void**)n = l, n) : 0;
-    l->a = 0; l->b = 0; l->c = 0;
-
-    self->flagB8 = flag;
-    // INFERRED: the remainder (moon.jpg/sun.jpg/sun-rays.jpg loads, the sunMatl/sunRaysMatl/
-    // moonMatl materials, the billboard sets and the skyNode/sunNode scene nodes) is unrecovered.
-    return self;
-}
-
-// INFERRED: no native headers available for these classes; the types below are local stand-ins and the callees use the fn_ convention.
-struct V3 { float x, y, z; };
-struct V2 { float x, y; };
-
-struct RC {
-    void** vtbl;
-    long refs;
+struct Target {
+    int unk0;
+    struct Obj { int pad0, pad4; Node* slot; }* ptr;
 };
 
-extern "C" {
-    __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-    __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-    extern char vtbl_00827184[];
-    void __fastcall fn_00548570(void* self, int unusedEdx);
-    int fn_006a0920(int a1);
-    void __fastcall fn_004dd2e0(void* self, int unusedEdx, int prim);
-    void __fastcall fn_004dcbb0(void* arr, int unusedEdx, RC** p);
-    void __fastcall fn_004fd430(void* self, int unusedEdx, RC** level, V3 size, int a, int b);
-    V3* fn_005ec9d0(V3* out, const V3* in, int face, RC** level);
-    const V2* __fastcall fn_005185d0(const V3* self, int unusedEdx);
-    void __fastcall fn_00500ca0(void* builder, int unusedEdx, int face, int purpose);
-    void __fastcall fn_0045ad90(RC* self, int unusedEdx);
-}
-extern "C" const float g_const_0081c434;
-
-static void release(RC* p)
+extern "C" void __fastcall fn_005412b0(Target* self, int unusedEdx, Target::Obj* arg)
 {
-    if (p && InterlockedDecrement(&p->refs) == 0) {
-        fn_0045ad90(p, 0);
-        if (p)
-            ((void* (__thiscall*)(RC*, int))p->vtbl[0])(p, 1);
+    fn_004f0840(self, 0);
+    self->ptr = arg;
+    if (self->ptr) {
+        Node* n = new Node;
+        Node* r = n ? fn_005f1270(n, 0, (int)self, (int)(self->ptr->slot)) : 0;
+        self->ptr->slot = r;
     }
-}
-
-extern "C" void* __fastcall fn_004fd960(char* self, int unusedEdx, const V3* size, int face, const V2* scale)
-{
-    fn_00548570(self, 0);
-    *(void**)self = vtbl_00827184;
-    *(int*)(self + 0x84) = 3;
-
-    RC* level = (RC*)fn_006a0920(0x28);
-    if (level)
-        fn_004dd2e0(level, 0, 5);
-
-    RC* ref = 0;
-    if (level) {
-        ref = level;
-        InterlockedIncrement(&level->refs);
-    }
-    fn_004dcbb0(self + 0xc, 0, &ref);
-
-    char builder[0x10];
-    V3 sz = *size;
-    fn_004fd430(builder, 0, (RC**)&level, sz, 0, 0xc);
-
-    V3 uvw;
-    fn_005ec9d0(&uvw, size, face, (RC**)&level);
-    const V2* o = fn_005185d0(&uvw, 0);
-    float c = g_const_0081c434;
-    float u = (o->x * c) / scale->x;
-    float v = (c * o->y) / scale->y;
-    *(float*)(builder + 0x18) = u; // INFERRED: builder uv scale slots
-    *(float*)(builder + 0x1c) = v;
-    fn_00500ca0(builder, 0, face, 1);
-
-    release(*(RC**)(builder + 0xc)); // INFERRED: builder-held level ref
-    release(ref);
-    return self;
 }

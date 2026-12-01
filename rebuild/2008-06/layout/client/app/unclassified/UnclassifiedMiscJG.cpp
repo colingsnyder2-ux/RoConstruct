@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004eea30.cpp
+// AutoRecover_005445d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004eea30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005445d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,91 +16,50 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: best-effort reconstruction, not compiled or diffed. Locals, lock guard and temp type are guesses from the disassembly.
-#include <windows.h>
+// INFERRED: this is the std::_Tree iterator increment (_Inc) with a checked-iterator
+// validity test in front. The node accessors are helpers (_Isnil, _Right, _Min, _Parent).
 
-namespace boost { void call_once(void (*f)(), long& flag); }
+// The call goes through an import-table slot, so declare it dllimport.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" {
-int __fastcall fn_004e9550(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004d7e30(void* self, int unusedEdx);
-int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-int fn_006a0920(int a1);
-int __fastcall fn_004fcfb0(void* self, int unusedEdx, int a1, int a2);
-int fn_004ece90(void);
-void __fastcall fn_00563090(void* self, int unusedEdx);
-void __fastcall fn_005630e0(void* self, int unusedEdx);
-void fn_004d97b0(void);
-void* fn_00508580(unsigned size, unsigned align);
-void fn_00508a30(void* p, unsigned char v, unsigned n);
-extern long g_00972740;
-}
-
-struct Local_004eea30_Node {
-    unsigned key;
-    unsigned key2;
-    int value[4];
-    Local_004eea30_Node* next;
+struct TreeIter {
+    int _unused0;
+    int _Ptr; // node pointer at +4
 };
 
-struct Local_004eea30_Registry {
-    int pad0[2];
-    Local_004eea30_Node** buckets;
-    unsigned bucketCount;
-    char mutex[0x4c];
-    int insertCount;
-};
+// INFERRED: no stack argument is pushed at the call site, so the a1 parameter is dropped.
+extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int fn_00541d90(int a1);
+extern "C" int fn_00541da0(int a1);
+extern "C" int fn_00545510(int a1);
+// INFERRED: the call site pushes one arg and the caller cleans up (cdecl), despite the
+// thiscall guess in the hint.
+extern "C" int fn_0054c640(int a1);
 
-extern Local_004eea30_Registry* g_00972728;
-
-struct Local_004eea30_Lock {
-    void* m;
-    explicit Local_004eea30_Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~Local_004eea30_Lock() { fn_005630e0(m, 0); }
-};
-
-static Local_004eea30_Node* Local_004eea30_find(Local_004eea30_Registry* r, unsigned k)
+extern "C" void __fastcall fn_005445d0(TreeIter* self, int unusedEdx)
 {
-    Local_004eea30_Node* n = r->buckets[k % r->bucketCount];
-    while (n) {
-        if (n->key == k && n->key2 == k)
+    if (!fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
+
+    if (*(char*)fn_00541d90(self->_Ptr) != 0) {
+        _invalid_parameter_noinfo();
+        return;
+    }
+
+    int right = *(int*)fn_00541da0(self->_Ptr);
+    if (*(char*)fn_00541d90(right) == 0) {
+        self->_Ptr = fn_00545510(*(int*)fn_00541da0(self->_Ptr));
+        return;
+    }
+
+    int node;
+    for (;;) {
+        node = *(int*)fn_0054c640(self->_Ptr);
+        if (*(char*)fn_00541d90(node) != 0)
             break;
-        n = n->next;
+        if (self->_Ptr != *(int*)fn_00541da0(node))
+            break;
+        self->_Ptr = node;
     }
-    return n;
-}
-
-extern "C" int fn_004eea30(unsigned guid)
-{
-    boost::call_once(fn_004d97b0, g_00972740);
-    Local_004eea30_Registry* r = g_00972728;
-    Local_004eea30_Lock lock(r->mutex);
-
-    int result = 0;
-    if (!Local_004eea30_find(r, guid)) {
-        struct Tmp { int vt; int size; int data; } tmp;
-        tmp.size = 10;
-        tmp.data = (int)fn_00508580(0x28, 0x10);
-        fn_00508a30((void*)tmp.data, 0, 0x28);
-        fn_004e9550(r, 0, (int)&guid, (int)&tmp);
-        fn_004d7e30(&tmp, 0);
-    }
-    Local_004eea30_Node* n = Local_004eea30_find(r, guid);
-    if (!fn_004e5cd0(&n->value, 0, guid)) {
-        fn_004e7630(&n->value, 0, guid, 0);
-    }
-    int* slot = (int*)fn_004e5d30(&n->value, 0, guid);
-    result = *slot;
-    if (!result) {
-        int obj = fn_006a0920(0x8c);
-        if (obj)
-            obj = fn_004fcfb0((void*)obj, 0, guid, guid);
-        result = obj;
-        *slot = obj;
-        if (++r->insertCount % 100 == 0)
-            fn_004ece90();
-    }
-    return result;
+    self->_Ptr = node;
 }

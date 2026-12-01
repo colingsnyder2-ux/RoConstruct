@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_004b3f30.cpp
+// AutoRecover_00402400.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_004b3f30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00402400.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/shared_ptr.hpp>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "Replicator.h"
-template class RBX::Reflection::BoundFuncDesc<class RBX::Network::Replicator,class boost::shared_ptr<class RBX::Reflection::DescribedBase> __cdecl(void),0>;
+// INFERRED: self is a pointer-to-pointer holder; returns first dword of pointee or 0.
+extern "C" int __fastcall fn_00402400(int** self, int unusedEdx)
+{
+    int* p = *self;
+    if (p)
+        return *p;
+    return 0;
+}

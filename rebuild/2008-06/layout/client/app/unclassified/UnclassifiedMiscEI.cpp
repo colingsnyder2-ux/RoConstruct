@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005444a0.cpp
+// FunctorInst_00419fe0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005444a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00419fe0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void __fastcall fn_005446b0(void* self);
-extern "C" int __fastcall fn_004023f0(void* self, int unusedEdx, int a1);
-extern "C" void (__stdcall *__imp__invalid_parameter_noinfo)(void);
-
-// INFERRED: checked-iterator ctor (_SECURE_SCL): range [begin+0xc, +0x10] validates position
-struct CheckedIter {
-    int field0;
-    unsigned pos;
-    int pad8;
-    unsigned lo;
-    unsigned hi;
-};
-
-struct CheckedIterOwner {
-    int field0;
-    unsigned pos;
-};
-
-extern "C" void* __fastcall fn_005444a0(CheckedIterOwner* self, int unusedEdx, unsigned pos, CheckedIter* cont)
-{
-    fn_005446b0(self);
-    if (!cont || cont->lo > pos || pos > cont->hi)
-        __imp__invalid_parameter_noinfo();
-    while (0) {}
-    fn_004023f0(self, 0, (int)cont);
-    self->pos = pos;
-    return self;
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,DHTMLWindow>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<DHTMLWindow> > > > F;
+template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);

@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd3e.cpp
+// AutoRecover_007f8ff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd3e.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f8ff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0x0069fd3e is only an import thunk (jmp dword ptr [0x804160]) for
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-namespace Ogre
+// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
+extern std::string g_0097da68;
+
+// INFERRED: atexit destructor stub for g_0097da68 at 0x801470
+extern "C" void __cdecl fn_00801470(void);
+
+extern "C" void __cdecl fn_007f8ff0(void)
 {
-	// INFERRED: stand-in for the imported implementation in the Ogre DLL.
-	class RenderableImport
-	{
-	public:
-		__declspec(dllimport) bool getPolygonModeOverrideableImpl(void) const;
-	};
-
-	class Renderable
-	{
-	public:
-		virtual bool getPolygonModeOverrideable(void) const;
-	};
-
-	bool Renderable::getPolygonModeOverrideable(void) const
-	{
-		return reinterpret_cast<const RenderableImport*>(this)->getPolygonModeOverrideableImpl();
-	}
+    new (&g_0097da68) std::string("q0adorn");
+    atexit(fn_00801470);
 }

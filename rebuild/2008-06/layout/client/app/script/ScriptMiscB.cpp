@@ -1,3 +1,25 @@
+// 005aa650: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+#include "../../../../native-classes/ScriptContextLifetime.cpp"
+
+// INFERRED: 005aa650 is a 5-byte jump to RBX::FactoryProduct<class RBX::ScriptContext,class RBX::Instance,RBX::sScriptContext>::~FactoryProduct<class RBX::ScriptContext,class RBX::Instance,RBX::sScriptContext>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_005aa650 : RBX::FactoryProduct<class RBX::ScriptContext,class RBX::Instance,RBX::sScriptContext> { ~Thunk_005aa650(); };
+Thunk_005aa650::~Thunk_005aa650() {}
+
+// 0042dde0 ?create@Creator@?$FactoryProduct@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObje: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "script/ScriptContext.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::Creator::create() const;
+
 // 005a9c70: explicit instantiation of the class the body at 005a9c70 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "lua/LuaBridge.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
@@ -198,65 +220,14 @@ namespace RBX
 	}
 }
 
-#include "script/Script.h"
-#include "v8datamodel/Value.h"
+// 005aaa30: explicit instantiation of the class the body at 005aaa30 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <boost/shared_ptr.hpp>
 
-extern "C" const unsigned int g_0084978c[];
-extern "C" const unsigned int g_00849780[];
-extern "C" const unsigned int g_00849778[];
-extern "C" const unsigned int g_00849770[];
-extern "C" const unsigned int g_00849760[];
-extern "C" const unsigned int g_00849750[];
-extern "C" const unsigned int g_00849740[];
-extern "C" const unsigned int g_00849730[];
-extern "C" const unsigned int g_00849720[];
-extern "C" const unsigned int g_00849710[];
-extern "C" const float g_0097d320;
-extern "C" const float g_0097d324;
-extern "C" const float g_0097d328;
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
 
-namespace
-{
-    typedef RBX::DescribedCreatable<RBX::Script, RBX::Instance,
-        RBX::sScript> ValueConstructorBase;
-
-    // INFERRED: The three floats begin at +0x130.
-    struct __declspec(novtable) Color3ValueLayout : ValueConstructorBase
-    {
-        float x;
-        float y;
-        float z;
-
-        __forceinline Color3ValueLayout()
-        {
-            unsigned int* p = reinterpret_cast<unsigned int*>(this);
-            p[0x00 / 4] = reinterpret_cast<unsigned int>(g_0084978c);
-            p[0x10 / 4] = reinterpret_cast<unsigned int>(g_00849780);
-            p[0x14 / 4] = reinterpret_cast<unsigned int>(g_00849778);
-            p[0x20 / 4] = reinterpret_cast<unsigned int>(g_00849770);
-            p[0x24 / 4] = reinterpret_cast<unsigned int>(g_00849760);
-            p[0x44 / 4] = reinterpret_cast<unsigned int>(g_00849750);
-            p[0x64 / 4] = reinterpret_cast<unsigned int>(g_00849740);
-            p[0x84 / 4] = reinterpret_cast<unsigned int>(g_00849730);
-            p[0xa4 / 4] = reinterpret_cast<unsigned int>(g_00849720);
-            p[0xc4 / 4] = reinterpret_cast<unsigned int>(g_00849710);
-
-            x = g_0097d320;
-            y = g_0097d324;
-            z = g_0097d328;
-
-            std::string name("Value");
-            RBX::Instance::setName(name);
-        }
-    };
-}
-
-extern "C" RBX::Color3Value* __fastcall fn_006388b0(
-    RBX::Color3Value* self, int unusedEdx)
-{
-    // INFERRED: Direct construction removes the allocation null branch.
-    // MSVC 2008 byte match remains unverified.
-    Color3ValueLayout* value = reinterpret_cast<Color3ValueLayout*>(self);
-    value->Color3ValueLayout::Color3ValueLayout();
-    return self;
-}
+// 005ab6c0: explicit instantiation of the class the body at 005ab6c0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.

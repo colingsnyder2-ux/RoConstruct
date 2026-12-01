@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00554ed0.cpp
+// AutoRecover_00552720.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00554ed0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552720.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,90 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no headers were provided, so the boost/RBX types are declared locally.
-// They are minimal and only match the mangled names and offsets seen in the disassembly.
-namespace RBX
+// INFERRED: opaque G3D::ReferenceCountedPointer<Texture>; layout is one pointer.
+struct TexPtr { void* p; };
+struct TexOwner { char pad[0x2c]; TexPtr tex; };
+
+extern "C" TexPtr* __fastcall fn_004f0820(TexPtr* self, int unusedEdx, const TexPtr* src);
+
+// Returns a copy of the texture pointer at +0x2c through a hidden return slot.
+extern "C" TexPtr* __fastcall fn_00552720(TexOwner* self, int unusedEdx, TexPtr* out)
 {
-    double getRealTime();
-}
-
-namespace boost
-{
-    struct xtime {
-        long long sec;
-        int nsec;
-    };
-    int xtime_get(xtime* t, int base);
-
-    namespace detail { namespace thread {
-        template <class M> class scoped_lock;
-    } }
-
-    class mutex {
-    public:
-        char data[12];
-    private:
-        template <class M> friend class detail::thread::scoped_lock;
-        void do_lock();
-        void do_unlock();
-    };
-
-    namespace detail { namespace thread {
-        template <class M>
-        class scoped_lock {
-        public:
-            explicit scoped_lock(M& m) : m_mutex(m), m_locked(false) {
-                m_mutex.do_lock();
-                m_locked = true;
-            }
-            ~scoped_lock() {
-                if (m_locked)
-                    m_mutex.do_unlock();
-            }
-        private:
-            M& m_mutex;
-            bool m_locked;
-        };
-    } }
-
-    class condition {
-    public:
-        template <class L>
-        bool timed_wait(L& lock, const xtime& xt);
-        char data[92];
-    };
-}
-
-// INFERRED: layout reconstructed from offsets only; the real class is unknown.
-struct WaitOwner {
-    char pad0[0x1d0];
-    double lastWaitTime;                 // +0x1d0
-    char pad1[0x240 - 0x1d8];
-    boost::mutex mtx;                    // +0x240
-    boost::condition cond;               // +0x24c
-    int pendingFlag;                     // +0x2a8
-};
-
-extern "C" bool __fastcall fn_00554ed0(WaitOwner* self, int unusedEdx)
-{
-    double start = RBX::getRealTime();
-
-    boost::xtime xt;
-    boost::xtime_get(&xt, 1);
-    xt.sec += 1;
-
-    bool result = false;
-    {
-        boost::detail::thread::scoped_lock<boost::mutex> lock(self->mtx);
-
-        if (self->pendingFlag == 0) {
-            result = true;
-        } else {
-            if (self->cond.timed_wait(lock, xt))
-                result = true;
-        }
-
-        self->lastWaitTime = RBX::getRealTime() - start;
-    }
-    return result;
+    fn_004f0820(out, 0, &self->tex);
+    return out;
 }

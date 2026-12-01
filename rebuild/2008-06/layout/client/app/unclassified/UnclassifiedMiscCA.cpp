@@ -1,279 +1,220 @@
-// INFERRED: no headers were provided for this function, so every type below is a local
-// reconstruction from the offsets in the disassembly.
+#include <vector>
 
-namespace boost {
-    void call_once(void (*func)(), long& flag);
-}
+namespace RBX { namespace LDraw2Lua { class LDrawItem; } }
 
-namespace G3D {
-    class System {
-    public:
-        static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-        static void memset(void* dst, unsigned char value, unsigned int n);
-    };
-}
-
-namespace RBX {
-    // INFERRED: 12-byte mutex object located at registry + 0x10
-    class GuidRegistryMutex {
-        int pad[3];
-    public:
-        void lock();
-        void unlock();
-    };
-}
-
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-};
-
-// INFERRED: std::map-like tree: 0x18 bytes of unknown fields, then head and size
-struct TreeMap {
-    int pad[6];
-    TreeNode* head;
-    int size;
-};
-
-struct GuidRegistry {
-    int unk0;
-    int f4;
-    void* f8;
-    int fC;
-    RBX::GuidRegistryMutex mutex; // 0x10
-    TreeMap map1;                 // 0x1c
-    TreeMap map2;                 // 0x3c
-};
-
-extern "C" int __fastcall fn_004d8f80(void* self, int unusedEdx);
-extern "C" void __fastcall fn_004d83e0(TreeMap* self, int unusedEdx, TreeNode* where);
-extern "C" void __fastcall fn_004d8470(TreeMap* self, int unusedEdx, TreeNode* where);
-extern "C" void fn_004d98d0();
-
-// INFERRED: call_once flag at 0x97274c and singleton pointer at 0x972734
-extern "C" long g_registryOnceFlag;
-extern GuidRegistry* g_registry;
-
-namespace {
-struct ScopedGuidLock {
-    RBX::GuidRegistryMutex* m;
-    explicit ScopedGuidLock(RBX::GuidRegistryMutex* mm) : m(mm) { m->lock(); }
-    ~ScopedGuidLock() { m->unlock(); }
-};
-}
-
-extern "C" void fn_004db310()
-{
-    boost::call_once(fn_004d98d0, g_registryOnceFlag);
-
-    GuidRegistry* r = g_registry;
-    ScopedGuidLock lock(&r->mutex);
-
-    fn_004d8f80(r, 0);
-
-    r->fC = 0x14;
-    r->f4 = 0;
-    r->f8 = G3D::System::alignedMalloc(0x50, 0x10);
-    G3D::System::memset(r->f8, 0, r->fC * 4);
-
-    // clear map1
-    fn_004d83e0(&r->map1, 0, r->map1.head->parent);
-    r->map1.head->parent = r->map1.head;
-    r->map1.size = 0;
-    r->map1.head->left = r->map1.head;
-    r->map1.head->right = r->map1.head;
-
-    // clear map2
-    fn_004d8470(&r->map2, 0, r->map2.head->parent);
-    r->map2.head->parent = r->map2.head;
-    r->map2.size = 0;
-    r->map2.head->left = r->map2.head;
-    r->map2.head->right = r->map2.head;
-}
-
-extern "C" char g_00826be0[];   // INFERRED: unnamed global at 0x00826be0 in the original
-struct Local_004d8700 {
-    int f(int a, int b, int c);
-};
-
-// INFERRED: convertToValue(const std::string&, CoordinateFrame&) takes a single stack arg here (pointer to the 2-dword local)
-extern "C" bool __cdecl fn_0060a2f0(int* p);
-
-extern "C" Local_004d8700* __fastcall fn_004d8700(Local_004d8700* self, int unusedEdx, int a, int b, int c)
-{
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    *(int*)self = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        *(int*)self = ((int)&g_00826be0);
-        return self;
-    }
-    *(int*)self = 0;
-    return self;
-}
-
-extern "C" char g_00826be8[];   // INFERRED: unnamed global at 0x00826be8 in the original
-// INFERRED: the callee takes (const std::string&, CoordinateFrame&) style args; modeled as the analog's
-// pointer-to-local with the two string-ish dwords stored in the local, matching the verified analog.
-struct Local_004d8760 {
-    int f(int a, int b, int c);
-};
-
-extern "C" bool __cdecl fn_0060a2f0(int* p);
-
-extern "C" Local_004d8760* __fastcall fn_004d8760(Local_004d8760* self, int unusedEdx, int a, int b, int c)
-{
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    *(int*)self = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        *(int*)self = ((int)&g_00826be8);
-        return self;
-    }
-    *(int*)self = 0;
-    return self;
-}
-
-// INFERRED: the original defines a static SignalDesc in RunStateOwner.cpp.
-// A header for this template is not available, so a minimal local declaration is used.
-// Its constructor is emitted at 0x556960 and the destructor at 0x7fc810 (the atexit handler).
-
-namespace RBX {
-class RunService;
-namespace Reflection {
-template<class C, class Sig>
-class SignalDesc {
+// INFERRED: no class header was provided, so Resource is declared locally.
+// The vector<LDrawItem*> sits at +0xd8 (its end pointer at +0xe8), and the
+// disassembly is a checked-iterator erase(begin(), end()), i.e. clear().
+class Resource {
 public:
-    SignalDesc(const char* name, const char* arg0);
-    ~SignalDesc();
-};
-}
-
-// INFERRED: the object lives at 0x973b40 as a static of type SignalDesc<RunService, void(float)>
-static Reflection::SignalDesc<RunService, void(float)> event_Heartbeat("Heartbeat", "interval");
-}
-
-extern "C" int __fastcall fn_00679120(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-
-// INFERRED: std::vector<float>-like with a dword at 0 (proxy/allocator) and begin/last/end at +0xc/+0x10/+0x14
-struct FloatVec {
-    int proxy;
-    int pad[2];
-    float* first;
-    float* last;
-    float* end;
+    void release();
+private:
+    char pad[0xd8];
+    std::vector<RBX::LDraw2Lua::LDrawItem*> drawItems;
 };
 
-extern "C" void __fastcall fn_00679920(FloatVec* self, int unusedEdx, const float* val)
+void Resource::release()
 {
-    int cap = self->first ? (int)(self->end - self->first) : 0;
-    if ((int)(self->last - self->first) < cap) {
-        *self->last++ = *val;
-        return;
-    }
-    int out[2];
-    fn_00679120(self, 0, (int)out, self->proxy, (int)self->last, (int)val);
+    drawItems.erase(drawItems.begin(), drawItems.end());
 }
 
-#include <windows.h>
-#include <objbase.h>
+// INFERRED: the callee is cdecl with six pushed arguments (the caller's
+// `add esp, 0x1c` covers the six pushes plus the 4-byte local slot), so it is
+// declared as plain cdecl. Its real signature is unknown.
+extern "C" int fn_00659f60(int a1, int a2, int a3, void* p, int a5, int a6);
 
-// INFERRED: globals at 0x97db4c (result) / 0x97db50 (initialized flag); GUIDs at 0x81e448 / 0x81e458.
-extern void* g_cachedResult;
-extern bool g_cachedInit;
-extern const CLSID g_clsid;
-extern const IID g_iid;
+// INFERRED: the object type is unknown; the code only uses (this + 8).
+extern "C" int __fastcall fn_0067d5b0(void* self, int unusedEdx, int arg1, int arg2, int arg3)
+{
+    // INFERRED: a byte is zeroed and then passed as a whole dword (upper bytes
+    // uninitialised), matching `mov byte [esp],0` / `mov eax,[esp]`.
+    int flag;
+    *(char*)&flag = 0;
+    // INFERRED: volatile forces arg3 to be loaded twice, as the original does.
+    // This is a guess and has not been checked against the original bytes.
+    volatile int& v = arg3;
+    return fn_00659f60(arg1, arg2, v, (char*)self + 8, v, flag);
+}
 
-// INFERRED: COM interface, only vtable slots 0x48, 0x5c and Release(2) are used.
-struct IUnknownLike {
+// INFERRED: callee is vector<Listener<Players,SuperSafeChanged>*, alloc>::push_back
+// (thiscall: ecx = vector, one stack arg = const T&). Declared per the fixed naming convention.
+extern "C" void __fastcall fn_004213a0(void* vec, int unusedEdx, void* const* value);
+
+// INFERRED: target is a thiscall member (uses ecx, ret 4). It pushes its argument onto
+// the listener vector stored at this+0xD8.
+extern "C" void __fastcall fn_0067da50(char* self, int unusedEdx, void* listener)
+{
+    void* local = listener;
+    fn_004213a0(self + 0xd8, 0, &local);
+}
+
+// INFERRED: best-effort draft. Class and header layouts are unknown, so everything is declared locally with extern "C" fn_ names.
+// Fix for the earlier C2148: the pad array after the vector had a negative size. The vectors at 0x2a4 and 0x2b0 are one std::vector<unsigned char> (first at 0x2b0, last at 0x2b4), so there is now a single member and no trailing pad.
+#include <algorithm>
+#include <string.h>
+#include <math.h>
+
+struct Obj;
+struct Vec3 { float x, y, z; };
+
+// INFERRED: 0x278 flag selects the visibility query, 0x27a flag selects the "mark selected" output.
+struct Self {
     void** vtbl;
+    char pad0[0xe0];
+    Obj** itemsBegin;                       // 0xe4
+    Obj** itemsEnd;                         // 0xe8
+    char pad1[0x274 - 0xec];
+    void* history;                          // 0x274 FrameHistory*
+    bool flag278;
+    char pad2;
+    bool flag27a;
+    char pad3[0x29c - 0x27b];
+    float ratio;                            // 0x29c
+    int minCount;                           // 0x2a0
+    std::vector<unsigned char> state;       // 0x2a4 (first at 0x2b0, last at 0x2b4)
 };
 
-extern "C" void* fn_00678510()
+struct Frame { float a, b, c; };
+
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_0065b430(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_0065aee0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" Frame* __fastcall fn_00678630(void* self, int unusedEdx, int ago);
+extern "C" float __fastcall fn_00679990(void* self, int unusedEdx, int n);
+extern "C" void __fastcall fn_006785f0(void* self, int unusedEdx, const void* frame);
+
+extern bool g_enabled;  // 0x962f64
+extern float g_k0;      // 0x962f6c
+extern float g_k1;      // 0x962f70
+
+extern "C" void __fastcall fn_0067daf0(Self* self, int unusedEdx, void* arg1)
 {
-    if (!g_cachedInit) {
-        IUnknownLike* obj = 0;
-        void* out = 0;
-        CoInitialize(0);
-        if (CoCreateInstance(g_clsid, 0, CLSCTX_INPROC_SERVER, g_iid, (void**)&obj) >= 0) {
-            ((HRESULT (__stdcall*)(IUnknownLike*, int))obj->vtbl[0x48 / 4])(obj, 0);
-            DWORD flags = 0x10004000;
-            if (((HRESULT (__stdcall*)(IUnknownLike*, DWORD*, void**, void**))obj->vtbl[0x5c / 4])(obj, &flags, &g_cachedResult, &out) < 0) {
-                g_cachedResult = 0;
-                out = 0;
+    std::vector<double> dists;
+    bool enabled = g_enabled && self->history;
+    size_t n = self->itemsEnd - self->itemsBegin;
+
+    if (enabled) {
+        dists.resize(n);
+    }
+    if (n) {
+        self->state.resize(n, 0);
+        memset(&self->state[0], 0, self->state.size());
+    }
+    // INFERRED: per-item visibility pass; decompiled control flow incomplete.
+    for (size_t i = 0; i < n; ++i) {
+        self->state[i] = 2;
+    }
+    if (enabled) {
+        int count = (int)dists.size();
+        std::sort(dists.begin(), dists.end());
+        for (int i = 0; i < count; ++i) {
+            self->state[i] = 3;
+        }
+    }
+}
+
+// INFERRED: no Ogre header path is known to resolve, so MeshPtr is declared locally.
+// Layout is vtable + pRep + pUseCount = 12 bytes, which matches "ret 12" for a by-value argument.
+// The imports are rgmain's operator= and virtual ~MeshPtr.
+namespace Ogre {
+class __declspec(dllimport) MeshPtr {
+public:
+    virtual ~MeshPtr();
+    MeshPtr& operator=(const MeshPtr& r);
+private:
+    void* pRep;
+    unsigned* pUseCount;
+};
+}
+
+// INFERRED: __thiscall setter taking MeshPtr by value, which stores it at this+0xcc.
+// The callee destroys the by-value argument, which explains the SEH frame and the ~MeshPtr call.
+struct fn_0067c520_Obj {
+    char pad[0xcc];
+    Ogre::MeshPtr mesh;
+};
+
+extern "C" void __fastcall fn_0067c520(fn_0067c520_Obj* self, int unusedEdx, Ogre::MeshPtr m)
+{
+    self->mesh = m;
+}
+
+// INFERRED: this is std::__push_heap on 8-byte {int, float} elements, ordered by the float member.
+struct HeapPair {
+    int   first;
+    float second;
+};
+
+extern "C" void fn_0067c640(HeapPair* heap, int hole, int top, HeapPair value)
+{
+    int parent = (hole - 1) / 2;
+    while (top < hole && heap[parent].second < value.second) {
+        heap[hole] = heap[parent];
+        hole = parent;
+        parent = (hole - 1) / 2;
+    }
+    heap[hole] = value;
+}
+
+// INFERRED: 8-byte element {payload, float sort key at +4}; 3-element sorting network, cdecl.
+struct KeyedPair {
+    int value;
+    float key;
+};
+
+static inline void swapPair(KeyedPair* a, KeyedPair* b)
+{
+    if (a != b) {
+        KeyedPair t = *a;
+        *a = *b;
+        *b = t;
+    }
+}
+
+extern "C" void fn_0067c800(KeyedPair* a, KeyedPair* b, KeyedPair* c)
+{
+    if (a->key > b->key)
+        swapPair(b, a);
+    if (b->key > c->key)
+        swapPair(c, b);
+    if (a->key > b->key)
+        swapPair(b, a);
+}
+
+// INFERRED: 8-byte POD element, copy-constructed via placement new in a fill_n loop
+struct Elem8 {
+    unsigned int a;
+    unsigned int b;
+};
+
+extern "C" void fn_0067ca20(Elem8* dest, unsigned int count, const Elem8* value)
+{
+    if (count > 0) {
+        do {
+            if (dest) {
+                dest->a = value->a;
+                dest->b = value->b;
             }
-            ((ULONG (__stdcall*)(IUnknownLike*))obj->vtbl[8 / 4])(obj);
-        }
-        CoUninitialize();
-        g_cachedInit = true;
+            --count;
+            ++dest;
+        } while (count > 0);
     }
-    return g_cachedResult;
 }
 
-// INFERRED: std::__adjust_heap shape (sift down to leaf, then push-heap via fn_00678660)
-extern "C" void fn_00678660(float* first, int hole, int top, float value);
+// INFERRED: std::make_heap loop over 8-byte elements; callee is the adjust-heap helper, cdecl with 5 stack args (add esp,0x14).
+struct HeapElem { int a; int b; };
 
-extern "C" void fn_00678780(float* first, int hole, int len, float value)
+extern "C" void fn_0067c780(HeapElem* first, int hole, int len, int a, int b);
+
+extern "C" void fn_0067cae0(HeapElem* first, HeapElem* last)
 {
-    int top = hole;
-    int child = 2 * hole + 2;
-    while (child < len) {
-        if (first[child - 1] > first[child])
-            --child;
-        first[hole] = first[child];
-        hole = child;
-        child = 2 * child + 2;
+    int len = (int)(last - first);
+    int parent = len / 2;
+    if (parent > 0) {
+        do {
+            --parent;
+            fn_0067c780(first, parent, len, first[parent].a, first[parent].b);
+        } while (parent > 0);
     }
-    if (child == len) {
-        first[hole] = first[len - 1];
-        hole = len - 1;
-    }
-    fn_00678660(first, hole, top, value);
-}
-
-#include <string>
-
-// INFERRED: red-black tree node layout of a std::map<std::string, T> (MSVC 2008 release).
-struct MapNode {
-    MapNode*    left;      // +0x00
-    MapNode*    parent;    // +0x04
-    MapNode*    right;     // +0x08
-    std::string key;       // +0x0c
-    char        pad[0x7d - 0x0c - sizeof(std::string)];
-    char        isnil;     // +0x7d
-};
-
-// INFERRED: owner class holds the map's head node pointer at +0x18
-struct MapOwner {
-    char     pad[0x18];
-    MapNode* head;
-};
-
-// lower_bound on a string-keyed map; returns head node if not found
-extern "C" MapNode* __fastcall fn_00678830(MapOwner* self, int unusedEdx, const std::string& key)
-{
-    MapNode* result = self->head;
-    MapNode* node = result->parent;
-    while (!node->isnil) {
-        if (node->key < key) {
-            node = node->right;
-        } else {
-            result = node;
-            node = node->left;
-        }
-    }
-    return result;
 }

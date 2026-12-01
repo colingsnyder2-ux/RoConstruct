@@ -1,335 +1,211 @@
-// INFERRED: layout of the BoundProp object as seen by the atexit destructor:
-// vtable at +0x00, a heap-owned pointer at +0x18.
-struct BoundPropLayout {
-    void* vtable;
-    int pad[5];
-    void* owned;
+// INFERRED: RBX::Reflection::EnumPropertyDescriptor::sub_00448b10 (placeholder name for 00448b10 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "reflection/property.h"
+
+void RBX::Reflection::EnumPropertyDescriptor::sub_00448b10(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
+{
+    setEnumValue(instance, value.get<int>());
+}
+
+// INFERRED: all type layouts are local; the originals are not in the headers.
+struct Local_00607f90_Vec3 {
+    float x, y, z;
 };
 
-extern "C" BoundPropLayout g_00977734;
-// INFERRED: base-class vtable symbol written back during destruction
-extern "C" void* g_0080b730[];
+struct Local_00607f90_Geom {
+    char pad[0x10];
+    Local_00607f90_Vec3* vertices;
+};
 
-extern "C" void __cdecl fn_007fe600(void)
+struct Local_00607f90_Obj {
+    char pad[0x9c];
+    Local_00607f90_Geom* geometry;
+    void* data;
+};
+
+struct Local_00607f90_Contact {
+    char pad0[8];
+    int type;
+    Local_00607f90_Vec3* first;
+    Local_00607f90_Vec3* second;
+    char pad1[0x10];
+    int secondIndex;
+    int firstIndex;
+};
+
+struct Local_00607f90_Self {
+    char pad[0x0c];
+    Local_00607f90_Obj* objects[2];
+};
+
+extern int g_0084aec8[][4];
+
+extern "C" Local_00607f90_Contact* __fastcall fn_00607cc0(Local_00607f90_Self* self, int unusedEdx,
+                                                          void* a, void* b, int type, int c, int d);
+
+extern "C" Local_00607f90_Contact* __fastcall fn_00607f90(Local_00607f90_Self* self, int unusedEdx,
+                                                          int firstObject, int secondObject,
+                                                          int firstIndex, int faceIndex, int secondIndex)
 {
-    // INFERRED: the dynamic atexit destructor deletes the owned member, then resets the vtable
-    void* p = g_00977734.owned;
-    if (p) {
-        ::operator delete(p);
+    Local_00607f90_Obj* secondObjectPtr = self->objects[secondObject];
+    Local_00607f90_Obj* firstObjectPtr = self->objects[firstObject];
+    void* secondData = secondObjectPtr->data;
+    void* firstData = firstObjectPtr->data;
+    Local_00607f90_Contact* result = fn_00607cc0(self, 0, firstData, secondData, 4, firstIndex, secondIndex);
+
+    int offset = g_0084aec8[secondIndex][0] * 3;
+    Local_00607f90_Vec3* second = reinterpret_cast<Local_00607f90_Vec3*>(
+        reinterpret_cast<float*>(self->objects[secondObject]->geometry->vertices) + offset);
+    Local_00607f90_Vec3* first = self->objects[firstObject]->geometry->vertices
+                               + g_0084aec8[faceIndex][firstIndex];
+
+    result->secondIndex = secondIndex;
+    result->firstIndex = firstIndex;
+    result->first = first;
+    result->second = second;
+    result->type = 4;
+    return result;
+}
+
+extern "C" char g_00944328[];   // INFERRED: unnamed global at 0x00944328 in the original
+// INFERRED: the disassembly pushes four stack args and the caller pops them (add esp, 0x10), so the helper is plain cdecl here.
+extern "C" void __cdecl fn_0055cfa0(int a1, int a2, int a3, int a4);
+
+// INFERRED: signature (a, b, c), cdecl
+extern "C" void __cdecl fn_0055d670(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_0055cfa0(a, b, c, *(int*)&zero);
+        return;
     }
-    g_00977734.vtable = (void*)g_0080b730;
+    // INFERRED: ((int)&g_00944328) is an address in the original, written as a plain immediate.
+    *(int*)b = ((int)&g_00944328);
+}
+
+// INFERRED: the target looks like a bound-functor invoker. The argument is a
+// pointer to a record whose first field is a call function pointer, whose
+// +8 field is a polymorphic helper object, and whose +0x10 field is inline
+// data. The call function takes (a1, a2, 32-byte struct by value).
+
+struct FunctorHelper;
+typedef void (*HelperOp)(void* src, void* dst, int op);
+
+struct FunctorHelperVtbl {
+    HelperOp op;
+};
+
+struct FunctorHelper {
+    FunctorHelperVtbl* vt;
+};
+
+struct BoundArg {
+    FunctorHelper* helper;
+    int pad4;
+    char rest[24];
+};
+
+struct BoundFunctor {
+    void (*call)(int a1, int a2, BoundArg arg);
+    int pad4;
+    FunctorHelper* helper;
+    int padC;
+    char data[16];
+};
+
+extern "C" void fn_0055edd0(BoundFunctor** self, int a1, int a2)
+{
+    BoundFunctor* f = *self;
+    BoundArg arg;
+    arg.helper = 0;
+    if (f->helper) {
+        arg.helper = f->helper;
+        f->helper->vt->op(f->data, arg.rest, 0);
+    }
+    f->call(a1, a2, arg);
+}
+
+#include <new>
+
+// INFERRED: boost::function-style object; vtable-like struct whose first slot is the clone/manager call.
+struct FnVtable {
+    void (*manager)(const void* in, void* out, int op);
+};
+
+struct FnObj {
+    int tag;
+    int pad4;
+    const FnVtable* vtable;
+    int padC;
+    char buf[16];
+
+    FnObj(const FnObj& o) {
+        tag = o.tag;
+        vtable = 0;
+        if (o.vtable) {
+            vtable = o.vtable;
+            o.vtable->manager(o.buf, buf, 0);
+        }
+    }
+};
+
+extern "C" void fn_0055f6a0(void* dest, const FnObj* src)
+{
+    // INFERRED: placement-new copy construct (SEH state saves dest for unwinding)
+    ::new (dest) FnObj(*src);
+}
+
+extern "C" char g_00944430[];   // INFERRED: unnamed global at 0x00944430 in the original
+// INFERRED: signature of boost-style functor manager (a, b, op); callee is manage(const void* const*, void**, int)
+extern "C" void __cdecl fn_00560f00(int, int, int, int);
+
+extern "C" void __cdecl fn_005613b0(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_00560f00(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = ((int)&g_00944430);
 }
 
 #include <string>
-#include <exception>
 
-// INFERRED: minimal libjpeg 6b decompress struct layout; only fields this function touches.
-struct jpeg_decompress_struct_min {
-    struct Err { void* pad[2]; } *err;   // +0x00
-    struct Mem { void* a; void* b; unsigned char** (__cdecl *alloc_sarray)(void*, int, unsigned, unsigned); } *mem; // +0x04
-    char pad0[0x58 - 8];
-    unsigned output_height_dummy;         // +0x58 (image_height region)
-    char pad1[0x68 - 0x5C];
-    unsigned output_width;                // +0x68
-    unsigned output_height;               // +0x6c
-    unsigned output_components;           // +0x70 (placeholder)
-    char pad2[0x1b0 - 0x74];
+// INFERRED: layout from disassembly (string at 0, int at 0x1c).
+struct ContentId {
+    std::string id;
+    int type;
 };
 
-struct GImageMin { int vtbl_pad; unsigned char* _byte; int width; int height; int channels; };
-struct BinaryInputMin;
-
-extern "C" void* __cdecl fn_0051eb40(void* err);
-extern "C" void  __cdecl fn_0051e280(void* cinfo, int version, int size);
-extern "C" void  __cdecl fn_0050ad20(void* cinfo, unsigned char* data, int len);
-extern "C" int   __cdecl fn_0051e700(void* cinfo, int require_image);
-extern "C" int   __cdecl fn_0051e8f0(void* cinfo);
-extern "C" void* __cdecl fn_00508530(unsigned size);
-extern "C" unsigned __cdecl fn_0051e850(void* cinfo, unsigned char** rows, unsigned n);
-extern "C" int   __cdecl fn_0051e630(void* cinfo);
-extern "C" int   __cdecl fn_0051e380(int a1);
-extern "C" std::string* __fastcall fn_0050aa30(BinaryInputMin* self, int unusedEdx, std::string* out);
-extern "C" void  __fastcall fn_004728b0(void* self, int unusedEdx, const std::string* a, const std::string* b);
-
-extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInputMin* input)
-{
-    // INFERRED: this is GImage::decodeJPEG; BinaryInput layout (length +0x34/+0x38, data +0x40) from disassembly.
-    char* in = (char*)input;
-    jpeg_decompress_struct_min cinfo;
-    char errmgr[0x80];
-    int row = 0;
-
-    self->channels = 3;
-    cinfo.err = (jpeg_decompress_struct_min::Err*)fn_0051eb40(errmgr);
-    fn_0051e280(&cinfo, 62, 0x1b0);
-
-    unsigned hi = *(unsigned*)(in + 0x34);
-    int len = *(int*)(in + 0x38);
-    if (hi != 0) {
-        throw std::exception("Cannot getCArray for a huge file");
-    }
-    fn_0050ad20(&cinfo, *(unsigned char**)(in + 0x40), len);
-    fn_0051e700(&cinfo, 1);
-    fn_0051e8f0(&cinfo);
-
-    self->width = cinfo.output_width;
-    self->height = cinfo.output_height;
-    self->_byte = (unsigned char*)fn_00508530(cinfo.output_height * cinfo.output_width * 3);
-
-    int rowStride = cinfo.output_components * cinfo.output_height;
-    unsigned char** buffer = cinfo.mem->alloc_sarray(&cinfo, 1, rowStride, 1);
-
-    while (cinfo.output_width < cinfo.output_height) {
-        switch (cinfo.output_components) {
-        case 1: {
-            fn_0051e850(&cinfo, buffer, 1);
-            unsigned char* d = self->_byte + row * 3;
-            unsigned char* e = d + self->width * 3;
-            unsigned char* s = buffer[0];
-            for (; d < e; d += 3, ++s) { d[0] = *s; d[1] = *s; d[2] = *s; }
-            break;
-        }
-        case 3: {
-            unsigned char* rows[1] = { self->_byte + row };
-            fn_0051e850(&cinfo, rows, 1);
-            break;
-        }
-        case 4: {
-            fn_0051e850(&cinfo, buffer, 1);
-            unsigned char* d = self->_byte + row * 3;
-            unsigned char* e = d + self->width * 3;
-            unsigned char* s = buffer[0];
-            for (; d < e; d += 3, s += 4) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
-            break;
-        }
-        default: {
-            std::string msg("Unexpected number6 of channels.");
-            std::string fname;
-            fn_0050aa30(input, 0, &fname);
-            char err[0x40];
-            fn_004728b0(err, 0, &msg, &fname);
-            throw err;
-        }
-        }
-        row += rowStride;
-    }
-
-    fn_0051e630(&cinfo);
-    fn_0051e380((int)&cinfo);
-}
-
-// INFERRED: layout from the disassembly; [+4] is a 32-bit element buffer and [+8] is the row stride.
-struct Grid2D {
+struct CachedContent {
     int pad0;
-    int* data;
-    int stride;
+    int pad1;
+    std::string data; // +8
 };
 
-extern "C" void fn_0050d3a0(Grid2D* g, int x, int y, int value)
+struct ContentProvider;
+
+extern "C" CachedContent* __fastcall fn_00561980(ContentProvider* self, int unusedEdx, ContentId id, int a, const void* b);
+extern "C" bool __fastcall fn_0055bb50(const ContentId* self, int unusedEdx);
+extern "C" bool __fastcall fn_0055f7b0(ContentProvider* self, int unusedEdx, const char* url);
+extern "C" bool __fastcall fn_00560200(ContentProvider* self, int unusedEdx, CachedContent* c);
+
+extern "C" void __fastcall fn_00562670(ContentProvider* self, int unusedEdx, const ContentId* id, int* result, std::string* out)
 {
-    g->data[g->stride * y + x] = value;
-}
-
-// INFERRED: color lerp, out[i] = (int)(a[i]*(1-t)) + b[i]*t per byte; signature from stack usage.
-extern "C" void fn_0050d3c0(unsigned char* out, unsigned int a, unsigned int b, float t)
-{
-    float s = 1.0f - t;
-    out[0] = (unsigned char)((float)(int)((a & 0xff) * s) + (b & 0xff) * t);
-    out[1] = (unsigned char)((float)(int)(((a >> 8) & 0xff) * s) + ((b >> 8) & 0xff) * t);
-    out[2] = (unsigned char)((float)(int)(((a >> 16) & 0xff) * s) + ((b >> 16) & 0xff) * t);
-    out[3] = (unsigned char)((float)(int)((a >> 24) * s) + (b >> 24) * t);
-}
-
-// INFERRED: G3D GImage::resolveFormat; enum values from return constants.
-// Arg order inferred from stack offsets (arg3 unused, length is arg5).
-extern std::string toUpper_G3D(const std::string& s);
-extern "C" int fn_0050d600(const std::string* ext); // GImage::stringToFormat
-extern "C" int fn_0051dbf0(const unsigned char* sig, int start, int num); // png_sig_cmp
-
-extern "C" int fn_0050ddc0(const std::string* filename, const unsigned char* data,
-                           int unused, int maybeFormat, int length)
-{
-    if (maybeFormat != 8)
-        return maybeFormat;
-
-    std::string ext;
-    int size = (int)filename->size();
-    if (size >= 5) {
-        int n = size - 1;
-        if (n < 5) n = 5;
-        for (int i = 1; i <= n; ++i) {
-            if ((*filename)[size - i] == '.') {
-                ext = toUpper_G3D(filename->substr(size - i + 1));
-                break;
-            }
+    CachedContent* c = fn_00561980(self, 0, *id, 1, 0);
+    if (!c) {
+        if (fn_0055bb50(id, 0) && !fn_0055f7b0(self, 0, id->id.c_str())) {
+            *result = 0;
+            return;
         }
-    }
-
-    if (ext == "PPM" && length > 3) {
-        if (data[0] == 'P' && data[1] == '6')
-            return 7;
-        return 6;
-    }
-
-    int f = fn_0050d600(&ext);
-    if (f != 8 && f != 9)
-        return f;
-
-    if (length > 3 && data[0] == 'P') {
-        if (data[1] == '3' || data[1] == '2' || data[1] == '1')
-            return 6;
-        if (data[1] == '6')
-            return 7;
-    }
-    if (length > 8 && fn_0051dbf0(data, 0, 8) == 0)
-        return 5;
-    if (length > 0 && data[0] == 'B')
-        return 1;
-    if (length > 10 && length > 11 && data[0] == 0xff && data[1] == 0xd8 && data[2] == 0xff)
-        return 0;
-    if (length > 0x28 && memcmp(data + length - 0x12, "TRUEVISION-XFILE", 16) == 0)
-        return 2;
-    if (length > 4 && data[0] == 0 && data[1] == 0 && data[2] == 0 && data[3] == 1)
-        return 4;
-    if (length > 0 && data[0] == 10)
-        return 3;
-    return 9;
-}
-
-// INFERRED: no GImage header was provided, so GImage is forward-declared and the
-// private GImage::_copy is reached through the fn_0050e1b0 extern.
-// INFERRED: the target looks like GImage::operator=(const GImage&), i.e. { _copy(other); return *this; }.
-namespace G3D {
-class GImage;
-}
-
-// ?_copy@GImage@G3D@@AAEXABV12@@Z
-extern "C" void __fastcall fn_0050e1b0(G3D::GImage* self, int unusedEdx, const G3D::GImage& other);
-
-extern "C" G3D::GImage* __fastcall fn_0050e260(G3D::GImage* self, int unusedEdx, const G3D::GImage& other)
-{
-    fn_0050e1b0(self, 0, other);
-    return self;
-}
-
-// INFERRED: global G3D::Table<std::string,int> instance at 0x9336b0; symbol name is a placeholder.
-extern "C" char dat_009336b0[];
-
-// G3D::Table<std::string,int>::containsKey (__thiscall, one stack arg, callee pops)
-extern "C" bool __fastcall fn_00470600(void* self, int unusedEdx, const void* key);
-
-extern "C" bool fn_00471060(const void* key)
-{
-    return fn_00470600(dat_009336b0, 0, key);
-}
-
-#include <stdlib.h>
-
-namespace G3D {
-namespace _internal {
-void _releaseInputGrab_();
-void _restoreInputGrab_();
-}
-
-// INFERRED: local declaration of the GLCaps static bug checks; real header not available.
-class GLCaps {
-public:
-    static void checkBug_cubeMapBugs();
-    static void checkBug_redBlueMipmapSwap();
-    static void checkBug_slowVBO();
-};
-}
-
-extern "C" int fn_004711a0(void);
-
-// INFERRED: 0x94278c is the G3D assertion hook function pointer; 0x96ee64 is GLCaps::_loadedExtensions;
-// 0x96ef41 is the static ignoreAlways flag of the alwaysAssertM; 0x96ee66 is the checkAllBugs "initialized" flag.
-extern "C" bool (*fn_var_assertionHook)(const char* expression, const std::string& message,
-                                        const char* filename, int line, bool* ignoreAlways,
-                                        bool useGuiPrompt);
-extern "C" bool fn_var_loadedExtensions;
-extern "C" bool fn_var_ignoreAlways;
-extern "C" bool fn_var_bugsInitialized;
-
-extern "C" void fn_00471590(void) {
-    if (fn_var_bugsInitialized) {
+        *result = 2;
         return;
     }
-    fn_var_bugsInitialized = true;
-
-    if (!fn_var_ignoreAlways && !fn_var_loadedExtensions) {
-        G3D::_internal::_releaseInputGrab_();
-        if (fn_var_assertionHook) {
-            if (fn_var_assertionHook("_loadedExtensions",
-                                     std::string("Cannot check for OpenGL bugs before extensions are loaded."),
-                                     ".\\glg3dcpp\\GLCaps.cpp", 0x21c, &fn_var_ignoreAlways, true)) {
-                exit(-1);
-            }
-        }
-        G3D::_internal::_restoreInputGrab_();
+    if (!fn_00560200(self, 0, c)) {
+        *result = 2;
+        return;
     }
-
-    G3D::GLCaps::checkBug_cubeMapBugs();
-    G3D::GLCaps::checkBug_redBlueMipmapSwap();
-    fn_004711a0();
-    G3D::GLCaps::checkBug_slowVBO();
+    *out = c->data;
+    *result = 1;
 }
-
-// INFERRED: no native headers were shown, so the minimal class layout below is
-// a local reconstruction. The real hierarchy has several interface bases,
-// which is where the extra vtable stores at +0x10..+0x170 come from.
-
-namespace RBX {
-
-extern const char* const sGlobalSettings;
-extern const char* const sInstance;
-
-namespace Reflection {
-    class DescribedBase;
-    class ClassDescriptor;
-}
-
-class Instance;
-class GlobalSettings;
-
-// INFERRED: Instance-level base that holds the class descriptor pointer at +0x1c.
-class ServiceProvider {
-public:
-    virtual ~ServiceProvider() {}
-    int pad04[3];
-    void* iface10;
-    void* iface14;
-    int pad18;
-    const Reflection::ClassDescriptor* descriptor; // +0x1c
-};
-
-template<class T, const char* const* Name>
-class NonFactoryProduct : public T {
-public:
-    NonFactoryProduct();
-};
-
-template<class T, const char* const* Name>
-class Described {
-public:
-    static const Reflection::ClassDescriptor& classDescriptor();
-};
-
-template<class T, class Base, const char* const* Name>
-class DescribedNonCreatable : public NonFactoryProduct<Base, Name> {
-public:
-    DescribedNonCreatable();
-};
-
-// INFERRED: the descriptor stored is Described<Instance,&sInstance>::classDescriptor()
-template<class T, class Base, const char* const* Name>
-DescribedNonCreatable<T, Base, Name>::DescribedNonCreatable()
-    : NonFactoryProduct<Base, Name>()
-{
-    this->descriptor = &Described<Instance, &sInstance>::classDescriptor();
-}
-
-// explicit instantiation of the target constructor
-template class DescribedNonCreatable<GlobalSettings, ServiceProvider, &sGlobalSettings>;
-
-} // namespace RBX

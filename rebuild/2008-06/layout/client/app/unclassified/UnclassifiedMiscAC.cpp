@@ -1,167 +1,128 @@
-#include <stdlib.h>
-
-// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
-struct FnPtrRec {
-    int fn;
-    int adj;
-    int zero;
-};
-
-// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
-extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      FnPtrRec first, FnPtrRec second, int flags);
-
-// INFERRED: the two function targets stored in the records (unknown functions).
-extern "C" void fn_005d7530(void);
-extern "C" void fn_005dc2b0(void);
-
-extern "C" void fn_007ff320(void);
-
-// INFERRED: global object at 0x97a3ec constructed during static initialization.
-extern "C" char g_0097a3ec[];
-
-extern "C" void fn_007f6630(void)
-{
-    FnPtrRec getter = { (int)&fn_005dc2b0, -332, 0 };
-    FnPtrRec setter = { (int)&fn_005d7530, -332, 0 };
-    // INFERRED: dummy edx value chosen to equal the value already in edx (original is __thiscall, edx untouched)
-    fn_005da8b0(g_0097a3ec, -332, "Sit", "Control", setter, getter, 4);
-    atexit(fn_007ff320);
-}
-
-// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
-// descriptors (code pointer, adjustor, 0). Their real types are unknown.
-struct FnDesc {
-    void* fn;
-    int   adj;
-    int   zero;
-};
-
-extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      FnDesc a, FnDesc b, int flags);
-
-// INFERRED: the code addresses stored in the descriptors (unknown accessor thunks)
-extern "C" void fn_005dbf10(void);
-extern "C" void fn_005d74c0(void);
+#include <cstddef>
 
 namespace RBX {
 
-// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
-// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
-struct PropMaxHealthT {
-    char storage[64];
-    PropMaxHealthT()
-    {
-        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
-        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
-        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
-    }
-    // INFERRED: non-trivial destructor defined elsewhere; the compiler-generated
-    // atexit stub (0x7ff360) calls it.
-    ~PropMaxHealthT();
-};
+class TextureId {};
 
-PropMaxHealthT propMaxHealth;
-
-}
-
-#include <new>
-
-namespace RBX {
-class RunService;
 namespace Reflection {
-template<class C, class S>
-class SignalDesc {
+
+// INFERRED: base descriptor class; its inline virtual dtor resets the vptr to the base vtable
+class PropertyDescriptor {
 public:
-    SignalDesc(const char* name, const char* arg);
-    char pad[64]; // INFERRED: size unknown
-};
-}
-}
-
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> StrafingDesc;
-
-// INFERRED: global signal descriptor at 0x97a348
-extern StrafingDesc g_0097a348;
-
-// INFERRED: atexit destructor thunk for g_0097a348 at 0x7ff500
-extern "C" void __cdecl fn_007ff500(void);
-
-extern "C" void __cdecl fn_007f6910(void)
-{
-    new (&g_0097a348) StrafingDesc("Strafing", "active");
-    atexit(fn_007ff500);
-}
-
-extern "C" void* fn_006a0920(unsigned int size);
-
-struct Local_005d8170_Base {};
-struct Local_005d8170_Obj : virtual public Local_005d8170_Base {};
-
-typedef int (Local_005d8170_Obj::*Local_005d8170_GetFn)() const;
-typedef void (Local_005d8170_Obj::*Local_005d8170_SetFn)(int);
-
-struct Local_005d8170_GetSet {
-    virtual bool isReadOnly() const = 0;
-    virtual bool isWriteOnly() const = 0;
-    virtual int getValue(const void*) const = 0;
-    virtual void setValue(void*, const int&) const = 0;
+    PropertyDescriptor() {}
+    virtual ~PropertyDescriptor() {}
+    int pad[5];
 };
 
-struct Local_005d8170_GetSetImpl : public Local_005d8170_GetSet {
-    Local_005d8170_GetFn get;
-    Local_005d8170_SetFn set;
-
-    Local_005d8170_GetSetImpl(Local_005d8170_GetFn g, Local_005d8170_SetFn s)
-        : Local_005d8170_GetSet(), get(g), set(s) {}
-
-    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
-    static void operator delete(void*) {}
-
-    virtual bool isReadOnly() const { return false; }
-    virtual bool isWriteOnly() const { return false; }
-    virtual int getValue(const void* o) const { return (((const Local_005d8170_Obj*)o)->*get)(); }
-    virtual void setValue(void* o, const int& v) const { (((Local_005d8170_Obj*)o)->*set)(v); }
-};
-
-struct Local_005d8170_AutoPtr {
-    Local_005d8170_GetSet* _Myptr;
-    Local_005d8170_AutoPtr* set(Local_005d8170_GetSet* p) { _Myptr = p; return this; }
-};
-
-extern "C" Local_005d8170_AutoPtr* fn_005d8170(Local_005d8170_AutoPtr* __restrict out, Local_005d8170_GetFn get, Local_005d8170_SetFn set)
-{
-    int volatile dummy = 0;
-    return out->set(new Local_005d8170_GetSetImpl(get, set));
-}
-
-// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
-namespace RBX {
-    class TextureId {};
-    namespace Reflection {
-        struct PropBase {
-            virtual ~PropBase() {}
-        };
-        // INFERRED: owning member destroyed after the BoundProp body, before the base vptr reset
-        struct Owned {
-            void* p;
-            ~Owned() {
-                if (p)
-                    ::operator delete(p);
-            }
-        };
-        template<class T, int N>
-        class BoundProp : public PropBase {
-        public:
-            int pad[5];
-            Owned owned;
-        };
+// INFERRED: BoundProp<TextureId,1> owns a buffer pointer at offset 0x18
+template<class T, int N>
+class BoundProp : public PropertyDescriptor {
+public:
+    void* owned;
+    BoundProp() : owned(0) {}
+    virtual ~BoundProp()
+    {
+        if (owned)
+            ::operator delete(owned);
     }
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-    };
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+};
+
+} // namespace Reflection
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+
+} // namespace RBX
+
+// INFERRED: layout of BoundProp modeled as a file-local struct; object at 0x9746e0,
+// pointer member at +0x18 (0x9746f8), vtable pointer at +0.
+struct FakeBoundProp {
+    const void* vtable;
+    char pad[0x14];
+    void* ptr;
+};
+
+extern FakeBoundProp prop_SkyRt_obj;
+extern const char g_vtable_0080b730[];
+
+extern "C" void fn_007fcd10(void);
+
+#pragma comment(linker, "/alternatename:fn_007fcd10=??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ")
+
+extern "C" void fn_007fcd10(void)
+{
+    if (prop_SkyRt_obj.ptr)
+        operator delete(prop_SkyRt_obj.ptr);
+    prop_SkyRt_obj.vtable = g_vtable_0080b730;
+}
+
+// INFERRED: stand-in for the static BoundProp<TextureId,1> object layout.
+extern "C" {
+    extern void* g_009745f4;   // heap pointer member (e.g. owned string buffer)
+    extern void* g_009745dc;   // vtable slot of the static prop object
+    extern char  g_0080b730[]; // vtable of base descriptor class
+}
+
+// INFERRED: atexit destructor for RBX::Sky::prop_SkyRt
+extern "C" void __cdecl fn_007fcdd0(void)
+{
+    if (g_009745f4)
+        operator delete(g_009745f4);
+    g_009745dc = (void*)g_0080b730;
+}
+
+// INFERRED: object layout; only the two floats at +0x14c (lower bound) and +0x150 (value) are used.
+struct ClampedFloatObject {
+    char  pad[0x14c];
+    float minValue;   // +0x14c
+    float value;      // +0x150
+};
+
+// INFERRED: global float upper bound at 0x8163a4
+extern "C" float g_float_008163a4;
+// INFERRED: property descriptor at 0x96d49c, passed to the change notifier
+extern "C" char g_desc_0096d49c[];
+
+// INFERRED: tail-called thiscall helper (property-changed raise) taking a descriptor pointer
+extern "C" void __fastcall fn_0040db00(ClampedFloatObject* self, int unusedEdx, const void* desc);
+
+extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, float v)
+{
+    float upper = g_float_008163a4;
+    const float* p = (v > self->minValue) ? &v : &self->minValue;
+    if (!(upper > *p))
+        p = &upper;
+    float result = *p;
+    if (self->value != result) {
+        self->value = result;
+        fn_0040db00(self, 0, g_desc_0096d49c);
+    }
+}
+
+// INFERRED: vtable-slots-only object (0xc8 bytes). Target is __thiscall (ecx) and tail-jumps to 0x563b40, so the "cdecl" ABI guess comes from the jmp. A member function matches the server-verified analog.
+struct Local_005640a0
+{
+    unsigned long data[50];
+    void fn_005640a0();
+    void fn_00563b40();
+};
+
+void Local_005640a0::fn_005640a0()
+{
+    data[0] = 0x82e2ac;
+    data[4] = 0x82e29c;
+    data[5] = 0x82e294;
+    data[8] = 0x82e28c;
+    data[9] = 0x82e27c;
+    data[17] = 0x82e26c;
+    data[25] = 0x82e25c;
+    data[33] = 0x82e24c;
+    data[41] = 0x82e23c;
+    data[49] = 0x82e22c;
+    *(unsigned long*)0x96c318 = 0;
+    fn_00563b40();
 }

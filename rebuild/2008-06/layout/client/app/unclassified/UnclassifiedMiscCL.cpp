@@ -1,54 +1,50 @@
-// =============================================================================
-// AutoRecover_007f65d0.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f65d0.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// INFERRED: no headers were available, so the layout is a local analog. Bases are
+// polymorphic subobjects at the offsets that the vtable stores in the disassembly write to.
+namespace RBX {
+extern char* sScript;
+class Script;
+class Instance;
 
-#include <stdlib.h>
+namespace Stats {
+class Item {
+public:
+    Item();
+    virtual ~Item();
+    char pad[0x0c];
+};
+}
 
-extern "C" void fn_005dc2f0();
-extern "C" void fn_005d7550();
-extern "C" void fn_007ff3a0();
+struct B10 { virtual void f10(); };
+struct B14 { virtual void f14(); };
+struct B20 { virtual void f20(); };
+struct B24 { virtual void f24(); char p[0x1c]; };
+struct B44 { virtual void f44(); char p[0x1c]; };
+struct B64 { virtual void f64(); char p[0x1c]; };
+struct B84 { virtual void f84(); char p[0x1c]; };
+struct BA4 { virtual void fa4(); char p[0x1c]; };
+struct BC4 { virtual void fc4(); char p[0x1c]; };
 
-// INFERRED: 12-byte by-value record {function, adjustor, 0} (member-pointer-like).
-struct MemberFnRec {
-    void* fn;
-    int adj;
-    int zero;
+template<class T, class Base, char*& Name>
+class FactoryProduct : public Stats::Item {
+protected:
+    FactoryProduct();
+    B10 b10; B14 b14; B20 b20; B24 b24; B44 b44; B64 b64; B84 b84; BA4 ba4; BC4 bc4;
 };
 
-extern "C" int __fastcall fn_005da640(void* self, int unusedEdx,
-                                      const char* a1, const char* a2,
-                                      MemberFnRec a3, MemberFnRec a4, int a5);
+template<class T, class Base, char*& Name>
+FactoryProduct<T, Base, Name>::FactoryProduct() : Stats::Item() {}
 
-// INFERRED: global object constructed at 0x0097a4b0 (static property descriptor)
-extern char g_0097a4b0[];
+template class FactoryProduct<Script, Instance, sScript>;
+}
 
-extern "C" void fn_007f65d0()
+// INFERRED: RBX::Reflection::Value::sub_00584750 (placeholder name for 00584750 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include <G3D/CoordinateFrame.h>
+#include "reflection/type.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+
+RBX::Reflection::Value& RBX::Reflection::Value::sub_00584750(const G3D::CoordinateFrame& cf)
 {
-    MemberFnRec getter;
-    getter.fn = (void*)&fn_005dc2f0;
-    getter.adj = -332;
-    getter.zero = 0;
-
-    MemberFnRec setter;
-    setter.fn = (void*)&fn_005d7550;
-    setter.adj = -332;
-    setter.zero = 0;
-
-    // INFERRED: edx is left holding -332 by the original (thiscall); reuse it as the dummy.
-    fn_005da640(g_0097a4b0, -332, "TargetPoint", "Control", setter, getter, 4);
-    atexit((void (__cdecl *)())fn_007ff3a0);
+	_type = &Type::singleton<G3D::CoordinateFrame>();
+	value = cf;
+	return *this;
 }

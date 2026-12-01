@@ -1,10 +1,10 @@
 // =============================================================================
-// logmanager__TextureCollect2008.cpp
+// DHTMLWindow__TmplInst_0041a1d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/logmanager__TextureCollect2008.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__TmplInst_0041a1d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef OGRE_NONCLIENT_BUILD
-#include <OgreTextureManager.h>
-#include <OgreLogManager.h>
-#include <OgreStringConverter.h>
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "util/Object.h"
 
-namespace Ogre
-{
-void releaseUnusedResources(ResourceManager&, const String&, const StringVector&);
-}
-namespace PlayerNativeMaterial
-{
-void collectUnusedTextures() {
-    static int count = 0;
-    if (++count % 32 == 0) {
-        int before = Ogre::TextureManager::getSingleton().getMemoryUsage();
-        Ogre::StringVector keep;
-        keep.push_back("*\\content\\*");
-        Ogre::releaseUnusedResources(Ogre::TextureManager::getSingleton(), "Texture", keep);
-        int after = Ogre::TextureManager::getSingleton().getMemoryUsage();
-        Ogre::LogManager::getSingleton().logMessage("Tex usage: "
-            + Ogre::StringConverter::toString(before) + " => " + Ogre::StringConverter::toString(after));
-    }
-}
-}
+template class boost::detail::function::functor_manager<boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,std::allocator<boost::function_base> >;

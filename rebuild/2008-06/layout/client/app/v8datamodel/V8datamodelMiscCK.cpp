@@ -1,10 +1,10 @@
 // =============================================================================
-// Thunk_004ac330.cpp
+// ModelInstance__Thunk_00590020.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Thunk_004ac330.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance__Thunk_00590020.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/JointInstance.h"
-// INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX { const char sWeld[] = "Weld"; }
-template void RBX::Name::callDoDeclare<RBX::sWeld>();
+#include "../../../../native-classes/AppUnit57C_2008ModelInstance.cpp"
+// INFERRED: 00590020 is a 5-byte jump to RBX::ModelInstance::~ModelInstance: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_00590020 : RBX::ModelInstance { ~Thunk_00590020(); };
+Thunk_00590020::~Thunk_00590020() {}

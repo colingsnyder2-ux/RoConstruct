@@ -1,10 +1,10 @@
 // =============================================================================
-// DxUserInput__00467ad0.cpp
+// DHTMLWindow__CComAggObjectRecovery_00403410.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DxUserInput__00467ad0.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__CComAggObjectRecovery_00403410.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/DxUserInput.h"
+#include <afxwin.h>
+#include "CWorkspace.h"
+#include "LuaFunctionCom2008.h"
 
-namespace RBX
-{
-
-G3D::Vector2 DxUserInput::getCenteredPosition()
-{
-    mutex.Lock();
-    RECT rect;
-    this->window->GetClientRect(&rect);
-    int width = rect.right - rect.left;
-    int height = rect.bottom - rect.top;
-    G3D::Vector2 result(
-        (float)(width * 0.5f) + lastPosition.x,
-        (float)(height * 0.5f) + lastPosition.y
-    );
-    mutex.Unlock();
-    return result;
-}
-
-} // namespace RBX
+template class ATL::CComAggObject<CWorkspace>;
+template class ATL::CComAggObject<CLuaFunction>;

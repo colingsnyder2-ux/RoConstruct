@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00448a30.cpp
+// FunctorInst_005dbc70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448a30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_005dbc70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (bool)>::GenericSlotAdapter F;
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);      // 005dbdb0 -> 005dbd00 -> 005dbc70

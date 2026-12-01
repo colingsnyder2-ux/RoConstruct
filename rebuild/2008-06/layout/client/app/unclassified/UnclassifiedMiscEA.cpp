@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00552ff0.cpp
+// AutoRecover_007efbc0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552ff0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efbc0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout from offsets only (+0xc input, +0x10 result)
-struct Fn552ff0Obj {
-    int pad0[3];
-    int f0c;
-    int f10;
-};
-
-extern "C" unsigned char __fastcall fn_00553160(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_005531e0(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int __fastcall fn_00542500(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_00552ff0(Fn552ff0Obj* self, int unusedEdx, int a1, int a2)
+// INFERRED: no Name header was shown, so RBX::Name is declared locally with only the static declare() the initializer calls.
+namespace RBX
 {
-    if (fn_00553160(self, 0, a1)) {
-        try {
-            self->f10 = fn_005531e0(self, 0, self->f0c, a1, a2);
-        } catch (...) {
-            fn_00542500(self, 0);
-            throw;
-        }
-    }
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
 }
+
+// INFERRED: tag_ldraw_code is a global const RBX::Name& (the mangled name has no namespace).
+// The compiler generates its dynamic initializer, which calls declare("ldraw_code", -1)
+// and stores the returned reference.
+const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);

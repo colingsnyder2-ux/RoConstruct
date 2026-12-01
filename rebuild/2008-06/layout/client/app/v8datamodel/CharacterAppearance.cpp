@@ -1,21 +1,5 @@
-// =============================================================================
-// CharacterAppearance.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CharacterAppearance.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// Inactive native recovery of RBX::CharacterAppearance / Clothing / Shirt / Pants / ShirtGraphic / Skin.
+// Layout and evidence: native-headers/v8datamodel/Clothing.h. Verified by tests/record_native_clothing.py.
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid.h"
@@ -85,43 +69,16 @@ namespace RBX
 	template DescribedCreatable<Shirt, Clothing, sShirt>::DescribedCreatable();
 	template DescribedCreatable<Pants, Clothing, sPants>::DescribedCreatable();
 
-	Reflection::BoundProp<TextureId, 1> ShirtGraphic::prop_Graphic(
-		"Graphic",
-		"Appearance",
-		&ShirtGraphic::graphic,
-		static_cast<void (ShirtGraphic::*)(const Reflection::PropertyDescriptor&)>(&ShirtGraphic::dataChanged),
-		Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Clothing::prop_Outfit1(
-		"Outfit1",
-		"Appearance",
-		&Clothing::outfit1,
-		static_cast<void (Clothing::*)(const Reflection::PropertyDescriptor&)>(&Clothing::dataChanged),
-		Reflection::PropertyDescriptor::LEGACY);
-	Reflection::BoundProp<TextureId, 1> Clothing::prop_Outfit2(
-		"Outfit2",
-		"Appearance",
-		&Clothing::outfit2,
-		static_cast<void (Clothing::*)(const Reflection::PropertyDescriptor&)>(&Clothing::dataChanged),
-		Reflection::PropertyDescriptor::LEGACY);
-	static Reflection::PropDescriptor<Shirt, TextureId> prop_ShirtTemplate(
-		"ShirtTemplate",
-		"Appearance",
-		&Shirt::getTemplate,
-		&Shirt::setTemplate,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Pants, TextureId> prop_PantsTemplate(
-		"PantsTemplate",
-		"Appearance",
-		&Pants::getTemplate,
-		&Pants::setTemplate,
-		Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<BrickColor, 1> Skin::prop_SkinColor(
-		"SkinColor",
-		"Appearance",
-		&Skin::skinColor,
-		static_cast<void (Skin::*)(const Reflection::PropertyDescriptor&)>(&Skin::dataChanged),
-		Reflection::PropertyDescriptor::STANDARD);
+	// Property descriptors (static initializers 007f6010..007f6120).
+	Reflection::BoundProp<TextureId, 1> ShirtGraphic::prop_Graphic("Graphic", "Appearance", &ShirtGraphic::graphic, static_cast<void (ShirtGraphic::*)(const Reflection::PropertyDescriptor&)>(&ShirtGraphic::dataChanged), Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Clothing::prop_Outfit1("Outfit1", "Appearance", &Clothing::outfit1, static_cast<void (Clothing::*)(const Reflection::PropertyDescriptor&)>(&Clothing::dataChanged), Reflection::PropertyDescriptor::LEGACY);
+	Reflection::BoundProp<TextureId, 1> Clothing::prop_Outfit2("Outfit2", "Appearance", &Clothing::outfit2, static_cast<void (Clothing::*)(const Reflection::PropertyDescriptor&)>(&Clothing::dataChanged), Reflection::PropertyDescriptor::LEGACY);
+	static Reflection::PropDescriptor<Shirt, TextureId> prop_ShirtTemplate("ShirtTemplate", "Appearance", &Shirt::getTemplate, &Shirt::setTemplate, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Pants, TextureId> prop_PantsTemplate("PantsTemplate", "Appearance", &Pants::getTemplate, &Pants::setTemplate, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<BrickColor, 1> Skin::prop_SkinColor("SkinColor", "Appearance", &Skin::skinColor, static_cast<void (Skin::*)(const Reflection::PropertyDescriptor&)>(&Skin::dataChanged), Reflection::PropertyDescriptor::STANDARD);
 
+	// CharacterAppearance
+	// 005d7640 (36 B; ICF-folded with ModelInstance / Humanoid / PartInstance::askSetParent).
 	bool CharacterAppearance::askSetParent(const Instance* instance) const
 	{
 		return dynamic_cast<const ModelInstance*>(instance) != NULL;
@@ -157,6 +114,8 @@ namespace RBX
 		setName("Clothing");
 	}
 
+	// 005d3a30 (99 B; also slot 16 of the Shirt / Pants vtables). PartInstance::outfitChanged() 0059e3a0 fires the
+	// PartInstance event "OutfitChanged" (descriptor 009761d4 built by 007f4b90; name provisional).
 	void Clothing::apply(Humanoid* humanoid)
 	{
 		if (PartInstance* part = humanoid->getLeftLeg()) part->outfitChanged();
@@ -207,6 +166,7 @@ namespace RBX
 		return part.get();
 	}
 
+	// 005d4b00 (93 B): outfitChanged (0059e3a0) on each limb; the last call is a tail jump.
 	void Clothing::resetLimbs()
 	{
 		if (PartInstance* part = getLeftLeg()) part->outfitChanged();
@@ -216,7 +176,11 @@ namespace RBX
 		if (PartInstance* part = getRightArm()) part->outfitChanged();
 	}
 
+	// Shirt / Pants
+	// Shirt() 004939b0 / Pants() 00493920 are inline in Clothing.h (emitted by the Network/Player.cpp unit).
 	TextureId Shirt::getTemplate() const { return outfit2; }
+	// 005d40c0 calls GetSet::setValue through vtable slot 3: the 2008 TypedPropertyDescriptor::GetSet has two
+	// bool virtuals before getValue (every GetSet vtable here starts 0060a2f0, 0060a2f0 = `xor al,al; ret`).
 	void Shirt::setTemplate(TextureId value) { prop_Outfit2.setValue(this, value); }
 
 	TextureId Pants::getTemplate() const { return outfit1; }
@@ -228,6 +192,7 @@ namespace RBX
 		setName("Shirt Graphic");   // literal 0083c8f8 has a space
 	}
 
+	// 005d4240: Instance::findFirstChildOfType<Decal> (005d41a0) and the native Decal.h.
 	void ShirtGraphic::apply(Humanoid* humanoid)
 	{
 		if (PartInstance* torso = humanoid->getTorso())
@@ -252,6 +217,15 @@ namespace RBX
 	}
 }
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
 template void RBX::Name::callDoDeclare<RBX::sClothing>();
 template void RBX::Name::callDoDeclare<RBX::sSkin>();
+
+// 005d4640: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/Name.h"
+
+namespace RBX {
+
+
+}

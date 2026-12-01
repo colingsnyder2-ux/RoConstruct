@@ -1,35 +1,71 @@
-// 004ac320: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "v8datamodel/JointInstance.h"
+#include "v8datamodel/Lighting2008.h"
+#include "util/RunStateOwner.h"
 
-// INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX { const char sSnap[] = "Snap"; }
-template void RBX::Name::callDoDeclare<RBX::sSnap>();
+extern "C" char g_0097a99c[];
+extern "C" int fn_004651c0(int a1);
 
-// 00590020: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "../../../../native-classes/AppUnit57C_2008ModelInstance.cpp"
+namespace RBX {
 
-// INFERRED: 00590020 is a 5-byte jump to RBX::ModelInstance::~ModelInstance: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_00590020 : RBX::ModelInstance { ~Thunk_00590020(); };
-Thunk_00590020::~Thunk_00590020() {}
-
-// 0058b0f0: explicit instantiation of the class the body at 0058b0f0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/ChangeHistoryService.h"
-
-template class RBX::Reflection::BoundFuncDesc<class RBX::ChangeHistoryService,struct RBX::Reflection::Tuple __cdecl(void),0>;
-
-// 005c0be0 ?create@Creator@?$FactoryProduct@VClickDetector@RBX@@VInstance@2@$1?sClickDetector@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObje: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/ClickDetector.h"
-#include "util/Object.h"
-
-namespace RBX
+// INFERRED: the stored field is colorShiftBottom, despite the function name.
+void Lighting::setAmbientBottom(G3D::Color3 value)
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	if (value != colorShiftBottom)
 	{
-		return Creatable<Instance>::create<Class>();
+		colorShiftBottom = value;
+		raisePropertyChanged(*reinterpret_cast<const Reflection::PropertyDescriptor*>(g_0097a99c));
+		fireLightingChanged(false);
+		RunService* runService = reinterpret_cast<RunService*>(fn_004651c0(reinterpret_cast<int>(this)));
+		if (runService)
+			runService->invalidateRunViews();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ClickDetector, RBX::Instance, RBX::sClickDetector>::Creator::create() const;
+
+}
+
+#include "v8datamodel/Sky.h"
+
+// INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+
+// INFERRED: sub_004d6fb0 (placeholder name for 004d6fb0 from the identity tier): returns the translation of the camera focus frame; body byte-proved
+#include "v8datamodel/Camera.h"
+
+namespace RBX {
+G3D::Vector3 Camera::sub_004d6fb0() const
+{
+	return G3D::Vector3(cameraFocus.translation.x, cameraFocus.translation.y, cameraFocus.translation.z);
+}
+}
+
+// 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,float __cdecl(void),0>;
+
+// 005e1690: explicit instantiation of the class the body at 005e1690 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <G3D/Vector3.h>
+
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vector3 __cdecl(void),0>;
+
+// 005e1780: explicit instantiation of the class the body at 005e1780 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
+
+// 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "v8datamodel/Accoutrement.h"
+#include "util/Object.h"
+
+template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
+
+// INFERRED: RBX::ToolMouseCommand::sub_0064df30 (placeholder name for 0064df30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/ToolMouseCommand.h"
+#include "v8datamodel/Tool.h"
+
+RBX::MouseCommand* RBX::ToolMouseCommand::sub_0064df30(const UIEvent& uiEvent)
+{
+    updateTargetPoint(uiEvent);
+    tool->deactivate();
+    return ScriptMouseCommand::onMouseUp(uiEvent);
+}

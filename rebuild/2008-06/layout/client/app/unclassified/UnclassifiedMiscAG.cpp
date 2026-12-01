@@ -1,193 +1,265 @@
-#include "CRobloxView.h"
+extern "C" char g_00810618[];
 
-extern "C" void __fastcall fn_006a107c(CRobloxWnd* self, int unusedEdx);
-
-// INFERRED: protected members exposed through a derived accessor so the free function can call them
-struct CRobloxWndAccess : CRobloxWnd {
-    using CRobloxWnd::sub_0045beb0;
-    using CRobloxWnd::shutdownGraphics;
+// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
+// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
+// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
+struct Triple {
+    unsigned int a, b, c;
 };
 
-// INFERRED: objects at +0xb4/+0xb8 have a virtual deleting destructor (vtable slot 0, push 1)
-struct Fn45fd80Owned {
-    virtual ~Fn45fd80Owned() {}
+// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue
+// INFERRED: takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Triple* value);
+
+struct EventHandler {
+    void* state;
+    unsigned int reserved;
+    Triple payload;
+
+    EventHandler* attach(Triple value, unsigned int unused);
 };
 
-extern "C" void __fastcall fn_0045fd80(CRobloxWnd* self, int unusedEdx)
+EventHandler* EventHandler::attach(Triple value, unsigned int unused)
 {
-    char* p = (char*)self;
-    CRobloxWndAccess* acc = static_cast<CRobloxWndAccess*>(self);
-    acc->sub_0045beb0();
-    self->setDataModel(0);
-    if (*(int*)(p + 0x5c) == 2) {
-        acc->shutdownGraphics();
-        fn_006a107c(self, 0);
-        return;
+    Triple local = value;
+    state = 0;
+
+    if (!fn_0060a2f0(&local)) {
+        Triple* destination = &payload;
+        if (destination)
+            *destination = local;
+        state = reinterpret_cast<void*>(g_00810618);
+        return this;
     }
-    if (*(int*)(p + 0xb8) != 0) {
-        Fn45fd80Owned* a = *(Fn45fd80Owned**)(p + 0xb4);
-        if (a)
-            delete a;
-        *(int*)(p + 0xb4) = 0;
-        Fn45fd80Owned* b = *(Fn45fd80Owned**)(p + 0xb8);
-        if (b)
-            delete b;
+
+    state = 0;
+    return this;
+}
+
+struct Flag
+{
+    bool value;
+};
+
+// INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
+extern "C" char g_0092e9b8[];
+
+// INFERRED: the call site pushes four stack args and the caller cleans up
+// (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
+// the suggested declaration says __thiscall/__fastcall.
+extern "C" int __cdecl fn_0042b550(const void* source, void* destination, int operation, Flag flag);
+
+// INFERRED: the target is a functor-manager style routine (source, destination, operation).
+extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int operation)
+{
+    if (operation != 3)
+    {
+        Flag flag = { false };
+        fn_0042b550(source, destination, operation, flag);
     }
-    fn_006a107c(self, 0);
-}
-
-#include <stdlib.h>
-
-// INFERRED: Script ctor (0x5c9f70) is thiscall with one stack arg; shared_ptr<Script,Deleter> ctor (0x5c92e0) is thiscall (ptr, deleter).
-extern "C" void __fastcall fn_005c9f70(void* self, int unusedEdx, void* arg);
-extern "C" void __fastcall fn_005c92e0(void* self, int unusedEdx, void* ptr, int deleter);
-
-// INFERRED: sret-style factory returning boost::shared_ptr<RBX::Script> via hidden first arg
-extern "C" void* fn_005ca1c0(void* ret, void* arg)
-{
-    int deleter = 0;
-    void* p = malloc(0x160);
-    if (p)
-        fn_005c9f70(p, 0, arg);
-    fn_005c92e0(ret, 0, p, deleter);
-    return ret;
-}
-
-extern "C" void* fn_006a0920(unsigned int size);
-extern "C" int __fastcall fn_005e41d0(void* self, int unusedEdx, void* a1);
-void __cdecl operator delete(void*);
-
-// INFERRED: unknown globals are vtable addresses; declared as opaque externs
-extern "C" char g_0083e13c[];
-extern "C" char g_0083f4dc[];
-extern "C" char g_0083f4d0[];
-extern "C" char g_0083f4c8[];
-extern "C" char g_0083f4c0[];
-extern "C" char g_0083f4b0[];
-extern "C" char g_0083f4a0[];
-extern "C" char g_0083f490[];
-extern "C" char g_0083f480[];
-extern "C" char g_0083f470[];
-extern "C" char g_0083f460[];
-extern "C" char g_0083f448[];
-
-namespace RBX {
-struct RotateJoint {
-    unsigned int words[49];
-    RotateJoint();
-};
-}
-
-struct Connector : RBX::RotateJoint {
-    float value;
-    // INFERRED: class-level allocation routes to the original allocator func_006a0920
-    static void* operator new(unsigned int n) { return fn_006a0920(n); }
-    Connector() : RBX::RotateJoint(), value(0.0f) {
-        words[0] = (unsigned int)g_0083e13c;
+    else
+    {
+        *static_cast<const void**>(destination) = g_0092e9b8;
     }
-};
-
-struct Factory {
-    unsigned int words[77];
-    // INFERRED: base-constructor helper func_005e41d0 called as a true __thiscall
-    // (no edx setup); bound at link time to the fastcall C-linkage symbol.
-    int fn_005e41d0(void* a1);
-};
-
-// INFERRED: thiscall(ecx, 1 stack arg) is ABI-compatible with fastcall(ecx, dummy edx, 1 stack arg)
-#pragma comment(linker, "/alternatename:?fn_005e41d0@Factory@@QAEHPAX@Z=@fn_005e41d0@12")
-
-extern "C" Factory* __fastcall fn_005e4c60(Factory* self, int unusedEdx)
-{
-    Connector* c = new Connector;
-    self->fn_005e41d0(c);
-    self->words[0]  = (unsigned int)g_0083f4dc;
-    self->words[4]  = (unsigned int)g_0083f4d0;
-    self->words[5]  = (unsigned int)g_0083f4c8;
-    self->words[8]  = (unsigned int)g_0083f4c0;
-    self->words[9]  = (unsigned int)g_0083f4b0;
-    self->words[17] = (unsigned int)g_0083f4a0;
-    self->words[25] = (unsigned int)g_0083f490;
-    self->words[33] = (unsigned int)g_0083f480;
-    self->words[41] = (unsigned int)g_0083f470;
-    self->words[49] = (unsigned int)g_0083f460;
-    self->words[76] = (unsigned int)g_0083f448;
-    return self;
 }
 
-#include <string>
-#include <sstream>
-#include <typeinfo>
+// INFERRED: no headers were supplied, so the boost::function / boost::any layouts below are
+// reconstructed from the disassembly. The holder vptr is at +0, the function object at +8
+// (8-byte aligned), its vtable pointer at held+0 and its functor buffer at held+8.
+// INFERRED: the target is reached through an extern "C" fn_ wrapper that placement-news the
+// holder into 'self'. The holder constructor is expected to be inlined into it.
 
-// INFERRED: boost::lexical_cast<__int64>(const std::string&) instance, written without boost headers.
-struct bad_lexical_cast_local : std::bad_cast {
-    bad_lexical_cast_local() : std::bad_cast("bad cast") {}
+namespace RBX { class Instance; }
+
+namespace boost {
+
+template <class T> class shared_ptr { T* px; void* pn; };
+
+namespace detail { namespace function {
+
+enum functor_manager_operation_type { clone_functor_tag };
+
+union __declspec(align(8)) function_buffer {
+    void* obj_ptr;
+    char data[16];
 };
 
-extern "C" void fn_00501890(const bad_lexical_cast_local& e);
-
-extern "C" __int64 fn_005e0020(const std::string& s)
-{
-    std::stringstream ss;
-    ss.unsetf(std::ios_base::skipws);
-    ss.precision(19);
-
-    __int64 value;
-    if (!(ss << s).fail() && !(ss >> value).fail() && ss.get() == EOF)
-        return value;
-
-    fn_00501890(bad_lexical_cast_local());
-    return 0;
-}
-
-// INFERRED: no class header is available, so the object is modelled as a
-// struct with a first base of 0x14 bytes, a SignalSource sub-object at 0x14,
-// and four floats at 0x254..0x260.
-struct BaseA {
-    int pad[5];
-};
-struct SignalSource {
-    int x;
-};
-struct Self : BaseA, SignalSource {
-    char pad1[0x254 - 0x18];
-    float v0;
-    float v1;
-    float v2;
-    float v3;
+struct vtable_base {
+    void (*manager)(const function_buffer& in, function_buffer& out,
+                    functor_manager_operation_type op);
+    // INFERRED: invoker lives in the vtable (not touched by the copy)
+    void* invoker;
 };
 
-// INFERRED: unknown globals (a PropertyDescriptor and a SignalDescriptor), declared by address.
-extern "C" char g_0097aa58[];
-extern "C" char g_0097a88c[];
+}}
 
-// INFERRED: callees are __thiscall in the original code; modelled as __fastcall with dummy edx.
-extern "C" void __fastcall fn_0040db00(Self* self, int unusedEdx, void* propertyDescriptor);       // Instance::raisePropertyChanged
-extern "C" void* __fastcall fn_0056b620(void* sigDesc, int unusedEdx, SignalSource* signalSource); // SignalDescriptor::findSignalInstance
-extern "C" void __fastcall fn_005e1f00(void* sig, int unusedEdx, bool* arg, int extra);            // signal1<void,bool>::operator()
-extern "C" int fn_004651c0(int a1);
-extern "C" void __fastcall fn_00555350(int runService, int unusedEdx);                             // RunService::invalidateRunViews
+template <class Sig, class Alloc> class function;
 
-extern "C" void __fastcall fn_005e2030(Self* self, int unusedEdx, float a, float b, float c, float d)
-{
-    if (self->v0 != a || self->v1 != b || self->v2 != c || self->v3 != d) {
-        self->v0 = a;
-        self->v1 = b;
-        self->v2 = c;
-        self->v3 = d;
-
-        fn_0040db00(self, 0, g_0097aa58);
-
-        SignalSource* src = self;
-        void* sig = fn_0056b620(g_0097a88c, 0, src);
-        if (sig) {
-            // INFERRED: the disassembly passes the address of an uninitialised bool local.
-            bool flag;
-            fn_005e1f00((char*)sig + 0x10, 0, &flag, 0);
+template <class Alloc>
+class function<void(shared_ptr<RBX::Instance>), Alloc> {
+public:
+    __forceinline function(const function& f) : vtable(0)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(f.functor, functor, detail::function::clone_functor_tag);
         }
-
-        int rs = fn_004651c0((int)self);
-        if (rs)
-            fn_00555350(rs, 0);
     }
+    ~function()
+    {
+        if (vtable) {
+            vtable->manager(functor, functor, (detail::function::functor_manager_operation_type)0);
+            vtable = 0;
+        }
+    }
+    detail::function::vtable_base* vtable;
+    detail::function::function_buffer functor;
+};
+
+}
+
+namespace std { template <class T> class allocator; template <> class allocator<void> {}; }
+
+void* operator new(unsigned int);
+
+// local placement form without a null check (no throw() spec)
+inline void* operator new(unsigned int, void* p, int) { return p; }
+
+namespace boost {
+
+class any {
+public:
+    class placeholder {
+    public:
+        virtual ~placeholder() {}
+        virtual placeholder* clone() const = 0;
+    };
+
+    template <class ValueType>
+    class holder : public placeholder {
+    public:
+        __forceinline holder(const ValueType& value) : held(value) {}
+        virtual placeholder* clone() const { return new holder(held); }
+        ValueType held;
+    };
+};
+
+}
+
+typedef boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > FlagStandFunction;
+typedef boost::any::holder<FlagStandFunction> FlagStandHolder;
+
+extern "C" FlagStandHolder* __fastcall fn_0048dc30(FlagStandHolder* self, int unusedEdx, const FlagStandFunction* f)
+{
+    return new (self, 0) FlagStandHolder(*f);
+}
+
+#include <new>
+#include <cstddef>
+
+// INFERRED: the callee at 0x6a0920 is the CRT operator new, called with a single size argument.
+extern "C" void* fn_006a0920(unsigned size);
+
+// INFERRED: holder<boost::function<...>> is a 0x28-byte object. Its out-of-line copy
+// constructor lives at 0x49f5b0 and is called thiscall (ecx only, no edx) and returns this.
+// It is declared as a real constructor and left undefined here, so the call site compiles to
+// a plain thiscall that returns this. The linker alias below binds it to fn_0049f5b0.
+struct FuncHolder
+{
+    char data[0x28];
+
+    FuncHolder(const void* srcHeld);
+
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((unsigned)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
+    }
+};
+
+// INFERRED: alias the undefined constructor symbol to the shared fn_0049f5b0 symbol (fastcall decoration).
+#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0049f5b0@12")
+
+extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
+{
+    // clone(): return new holder(held);  held lives at this+8
+    return new FuncHolder((const char*)self + 8);
+}
+
+// INFERRED: file-local mimic of boost::function<void(shared_ptr<Instance>)>
+// (vtable pointer at +0, functor buffer at +8) and of boost::any::holder<>,
+// because the vendor boost headers are not available here.
+struct FnVTable {
+    void (__cdecl *manager)(const void* in, void* out, int op);
+};
+
+union FnBuffer {
+    double align;
+    char data[8];
+};
+
+struct FnBase {
+    FnVTable* vtable;
+    FnBuffer functor;
+
+    __forceinline FnBase(const FnBase& f) : vtable(0)
+    {
+        if (f.vtable) {
+            vtable = f.vtable;
+            f.vtable->manager(&f.functor, &functor, 0);
+        }
+    }
+    ~FnBase()
+    {
+        if (vtable)
+            vtable->manager(&functor, &functor, 2);
+    }
+};
+
+struct AnyPlaceholder {
+    virtual ~AnyPlaceholder() {}
+};
+
+struct AnyHolder : AnyPlaceholder {
+    FnBase held;
+    __forceinline AnyHolder(const FnBase& value) : held(value) {}
+
+    // INFERRED: placement new without throw() so no null test is emitted.
+    static __forceinline void* operator new(size_t, void* p) { return p; }
+    static __forceinline void operator delete(void*, void*) {}
+};
+
+extern "C" AnyHolder* __fastcall fn_004b1dc0(AnyHolder* self, int unusedEdx, const FnBase* value)
+{
+    return new (self) AnyHolder(*value);
+}
+
+#include <stddef.h>
+
+// INFERRED: fn_006a0920 is the CRT allocator (operator new); the disassembly pushes one
+// argument (0x28) and pops 4 bytes afterwards, so it is declared with a single parameter.
+extern "C" void* fn_006a0920(size_t size);
+
+// INFERRED: layout stand-in for any::holder<boost::function<void(shared_ptr<Instance>)>>,
+// size 0x28. Its copy constructor is the real __thiscall helper at 0x004b1dc0
+// (sets the vptr and copies the function). It is declared as a constructor so the
+// compiler emits a true __thiscall call (no edx setup).
+// NOTE: the constructor's symbol is not fn_004b1dc0; it is declared here only so the
+// call is a real __thiscall.
+struct HolderFn
+{
+    char data[0x28];
+    static void* operator new(size_t) { return fn_006a0920(0x28); }
+    // INFERRED: the unwind path of the new-expression frees through the normal operator delete.
+    static void operator delete(void* p) { ::operator delete(p); }
+    HolderFn(const void* value);
+};
+
+// any::holder<function<...>>::clone() const  { return new holder(held); }
+extern "C" HolderFn* __fastcall fn_004b1e30(HolderFn* self, int unusedEdx)
+{
+    return new HolderFn((const char*)self + 8);
 }

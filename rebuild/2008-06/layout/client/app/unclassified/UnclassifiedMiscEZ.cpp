@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00546290.cpp
+// ViewG3D__ViewRbxGfxDescendant2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00546290.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/ViewG3D__ViewRbxGfxDescendant2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,50 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::vector<Vertex>::operator[] with checked-iterator debug-less assert (_invalid_parameter_noinfo); element size 0x28, begin pointer at +0xc.
-struct ClipVertex { char data[0x28]; };
-
-struct ClipVertexVector {
-    int pad0;
-    int pad1;
-    int pad2;
-    ClipVertex* first;
-    ClipVertex* last;
-    ClipVertex* end;
-    unsigned size() const;
-    ClipVertex& operator[](unsigned i) const;
-};
-
-extern "C" unsigned __fastcall fn_00546400(ClipVertexVector* self, int unusedEdx);
-extern "C" void __stdcall _invalid_parameter_noinfo_stub(void);
-extern "C" void (__cdecl *__imp__invalid_parameter_noinfo)(void);
-
-extern "C" ClipVertex* __fastcall fn_00546290(ClipVertexVector* self, int unusedEdx, unsigned index)
+#include "RenderLib/ViewNew2008.h"
+#include "ViewG3D2008/ViewG3D2008.h"
+#include "ViewNew/PartChunk.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Decal.h"
+namespace RBX { namespace ViewNew {
+void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
 {
-    if (!(index < fn_00546400(self, 0)))
-        __imp__invalid_parameter_noinfo();
-    while (0) {}
-    return &self->first[index];
+    if (PartInstance* part=dynamic_cast<PartInstance*>(descendent.get())) {
+        new Part(shared_from(part),this);
+        return;
+    }
+    PartInstance* parent=dynamic_cast<PartInstance*>(descendent->getParent());
+    if (parent) {
+        if (RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get())) {
+            new Texture(texture,parent,this);
+            return;
+        }
+    }
+    if (RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get()))
+        new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
 }
+} }
+
+namespace RBX { namespace ViewNew {
+void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+{
+    PartInstance* part=dynamic_cast<PartInstance*>(descendent.get());
+    if (part) {
+        new Part(shared_from(part),this);
+    }
+    else {
+        if (PartInstance* parentPart=dynamic_cast<PartInstance*>(descendent->getParent())) {
+            RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get());
+            if (texture) {
+                new Texture(texture,parentPart,this);
+                return;
+            }
+        }
+        RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get());
+        if (decal) {
+            new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
+            return;
+        }
+    }
+}
+} }

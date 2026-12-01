@@ -1,532 +1,274 @@
-// INFERRED: std::map-style lower_bound over an RB tree; layouts from the disassembly only.
-struct Fn4e6220Key {
-    char pad[0xc];
-    int a;            // +0xc, signed compare
-    unsigned int b;   // +0x10, unsigned compare
-};
-struct Fn4e6220Node {
-    Fn4e6220Node* left;
-    Fn4e6220Node* parent;
-    Fn4e6220Node* right;
-    Fn4e6220Key key;  // +0xc, 0x14 bytes
-    char pad[0x29 - 0x20];
-    char isNil;       // +0x29
-};
-struct Fn4e6220Tree {
-    int pad;
-    Fn4e6220Node* root; // +4
-};
-struct Fn4e6220Self {
-    char pad[0x18];
-    Fn4e6220Tree* tree;
+// 00448950: explicit instantiation of the class the body at 00448950 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00448a30: explicit instantiation of the class the body at 00448a30 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00448b40: explicit instantiation of the class the body at 00448b40 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
+struct Local_004c9930_Node;
+
+struct Local_004c9930_ParentRef {
+    unsigned int* r;
+    operator Local_004c9930_Node*() const {
+        return (Local_004c9930_Node*)(*r & ~1u);
+    }
+    Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p) {
+        *r = (unsigned int)p | (*r & 1u);
+        return *this;
+    }
 };
 
-extern "C" Fn4e6220Node* __fastcall fn_004e6220(Fn4e6220Self* self, int unusedEdx, Fn4e6220Key* k)
+struct Local_004c9930_Node {
+    unsigned int parentcolor_;
+    Local_004c9930_Node* left_;
+    Local_004c9930_Node* right_;
+
+    Local_004c9930_ParentRef parent() { Local_004c9930_ParentRef p; p.r = &parentcolor_; return p; }
+    Local_004c9930_Node*& left() { return left_; }
+    Local_004c9930_Node*& right() { return right_; }
+};
+
+extern "C" void fn_004c6710(Local_004c9930_Node*& x);
+extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
+
+static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-    Fn4e6220Node* result = (Fn4e6220Node*)self->tree;
-    Fn4e6220Node* n = self->tree->root;
-    while (!n->isNil) {
-        const Fn4e6220Key* nk = &n->key;
-        bool less;
-        if (nk->b != k->b)
-            less = nk->b < k->b;
-        else if (nk->a != k->a)
-            less = nk->a < k->a;
-        else
-            less = (const void*)nk < (const void*)k;
-        if (less) {
-            n = n->right;
-        } else {
-            result = n;
-            n = n->left;
+    if (!to_right) {
+        position->left() = x;
+        if (position == header) {
+            header->parent() = x;
+            header->right() = x;
+        } else if (position == header->left()) {
+            header->left() = x;
+        }
+    } else {
+        position->right() = x;
+        if (position == header->right()) {
+            header->right() = x;
         }
     }
-    return result;
+    x->parent() = position;
+    x->left() = 0;
+    x->right() = 0;
+    fn_004c6870(x, header->parent());
 }
 
-// INFERRED: this looks like a post-increment iterator over a chained hash table.
-// It copies the old state to the return slot, then advances to the next node
-// (offset 0x20) or to the next non-empty bucket.
-struct HashNodeE6C30 {
-    char pad[0x20];
-    HashNodeE6C30* next;
-};
-
-struct HashIterE6C30 {
-    int index;                 // 0x00 current bucket
-    HashNodeE6C30* node;       // 0x04 current node
-    int field8;                // 0x08
-    int bucketCount;           // 0x0c
-    HashNodeE6C30** buckets;   // 0x10
-    int endFlag;               // 0x14 (low byte set to 1 at end)
-};
-
-extern "C" HashIterE6C30* __fastcall fn_004e6c30(HashIterE6C30* self, int unusedEdx, HashIterE6C30* out, int unusedPostfix)
+extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-    out->index = self->index;
-    out->node = self->node;
-    out->field8 = self->field8;
-    out->bucketCount = self->bucketCount;
-    out->buckets = self->buckets;
-    out->endFlag = self->endFlag;
-
-    HashNodeE6C30* n = self->node->next;
-    self->node = n;
-    if (n == 0) {
-        int count = self->bucketCount;
-        for (;;) {
-            ++self->index;
-            if (self->index >= count) {
-                *(unsigned char*)&self->endFlag = 1;
-                break;
-            }
-            n = self->buckets[self->index];
-            self->node = n;
-            if (n != 0)
-                break;
-        }
+    if (position->left() == 0 || position->left() == header) {
+        link_node(x, false, position, header);
+    } else {
+        fn_004c6710(position);
+        link_node(x, true, position, header);
     }
-    return out;
 }
 
-// INFERRED: hash-table style iterator, post-increment returning the old value
-// via a hidden return pointer. Layout deduced from field offsets.
-struct HNode {
-    char pad[0x18];
-    HNode* next;
+// INFERRED: no class headers were provided, so every layout and callee below is reconstructed
+// from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
+// INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.
+
+struct HeadNode { void* owner; };
+
+struct NodeContainer {
+    HeadNode* head;   // +0x00
+    int       pad[2]; // +0x04, +0x08 left untouched
+    int       a;      // +0x0c
+    int       b;      // +0x10
+    int       c;      // +0x14
 };
 
-struct HIter {
-    int bucket;          // +0
-    HNode* node;         // +4
-    int f8;              // +8
-    int bucketCount;     // +0xc
-    HNode** buckets;     // +0x10
-    union {
-        int raw;
-        unsigned char atEnd;
-    } flag;              // +0x14
+struct FormFactorEnumDesc {
+    const void*   vtable;      // +0x00
+    char          base[0x2c];  // EnumDescriptor base data up to +0x30
+    char          mapA[0x20];  // +0x30
+    char          mapB[0x20];  // +0x50
+    NodeContainer c0;          // +0x70
+    NodeContainer c1;          // +0x88
+    NodeContainer c2;          // +0xa0
+    NodeContainer c3;          // +0xb8
+    NodeContainer c4;          // +0xd0
 };
 
-extern "C" HIter* __fastcall fn_004e6c90(HIter* self, int unusedEdx, HIter* ret, int dummy)
+extern "C" int g_0094ab60;     // type_info for the enum type
+extern "C" char g_00832db8[];  // INFERRED: vtable of the FormFactor enum descriptor
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+extern "C" const void* fn_00553f90(const char* name, int n);
+extern "C" int* __fastcall fn_005644a0(void* self, int unusedEdx, const void** key);
+
+static inline void initContainer(NodeContainer* c)
 {
-    ret->bucket = self->bucket;
-    ret->node = (HNode*)self->node;
-    ret->f8 = self->f8;
-    ret->bucketCount = self->bucketCount;
-    ret->buckets = self->buckets;
-    ret->flag.raw = self->flag.raw;
-
-    self->node = self->node->next;
-    if (self->node == 0) {
-        int count = self->bucketCount;
-        for (;;) {
-            ++self->bucket;
-            if (self->bucket >= count) {
-                self->flag.atEnd = 1;
-                break;
-            }
-            self->node = self->buckets[self->bucket];
-            if (self->node != 0)
-                break;
-        }
-    }
-    return ret;
+    HeadNode* n = (HeadNode*)fn_006a0920(4);
+    if (n)
+        n->owner = c;
+    else
+        n = 0;
+    c->head = n;
+    c->a = 0;
+    c->b = 0;
+    c->c = 0;
 }
 
-// INFERRED: hash-table iterator (bucket index, node, bucket count, bucket array, end flag); postfix ++ returns old state in *out.
-struct HashNode {
-    int pad[5];
-    HashNode* next; // 0x14
-};
-
-struct HashIter {
-    int bucket;         // 0x00
-    HashNode* node;     // 0x04
-    int f8;             // 0x08
-    int bucketCount;    // 0x0c
-    HashNode** buckets; // 0x10
-    union {
-        int f14;
-        char done;      // 0x14
-    };
-};
-
-extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashIter* out, int unusedPostfix)
+extern "C" FormFactorEnumDesc* __fastcall fn_0059c4a0(FormFactorEnumDesc* self, int unusedEdx)
 {
-    out->bucket = self->bucket;
-    out->node = self->node;
-    out->f8 = self->f8;
-    out->bucketCount = self->bucketCount;
-    out->buckets = self->buckets;
-    out->f14 = self->f14;
-
-    self->node = self->node->next;
-    if (!self->node) {
-        do {
-            ++self->bucket;
-            if (self->bucket >= self->bucketCount) {
-                self->done = 1;
-                return out;
-            }
-            self->node = self->buckets[self->bucket];
-        } while (!self->node);
-    }
-    return out;
-}
-
-// INFERRED: this is G3D::Table<Vector3, Array<int>>::set(const Vector3& key, const Array<int>& value).
-// Node layout: +0 hash, +4 Vector3 key, +0x10 value (Array<int>), +0x14 next.
-// Table layout: +4 numElements, +8 bucket array, +0xc numBuckets.
-// Simplifications: the vector-copy-constructor call (??__C...) used to copy the
-// Array<int> value is replaced by a plain 12-byte copy, and the EH registration is omitted.
-
-struct V3Node {
-    unsigned hash;
-    float x, y, z;
-    int value[3];
-    V3Node* next;
-};
-
-struct V3Table {
-    int pad0;
-    int numElements;
-    V3Node** bucket;
-    int numBuckets;
-};
-
-extern "C" unsigned __fastcall fn_005183a0(const void* vec, int unusedEdx); // Vector3::hashCode
-extern "C" void* __cdecl fn_00508530(unsigned size);                        // G3D::System::malloc
-extern "C" int __fastcall fn_004e6e00(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
-extern "C" int __fastcall fn_004e60f0(void* self, int unusedEdx, const void* a1);
-extern "C" void __fastcall fn_004e5e90(void* self, int unusedEdx, int newSize);
-
-static inline int fbits(float f)
-{
-    union { float f; int i; } u;
-    u.f = f;
-    return u.i;
-}
-
-extern "C" void __fastcall fn_004e7630(V3Table* self, int unusedEdx, const float* key, const int* value)
-{
-    unsigned h = fn_005183a0(key, 0);
-    unsigned idx = h % (unsigned)self->numBuckets;
-    V3Node* head = self->bucket[idx];
-
-    if (head == 0) {
-        V3Node* node = (V3Node*)fn_00508530(0x18);
-        if (node) {
-            int tmp[3];
-            tmp[0] = value[0];
-            tmp[1] = value[1];
-            tmp[2] = value[2];
-            fn_004e6e00(node, 0, fbits(key[0]), fbits(key[1]), fbits(key[2]), tmp[0], (int)h, 0);
-        }
-        self->bucket[idx] = node;
-        self->numElements++;
-        return;
-    }
-
-    int count = 1;
-    bool allSame = true;
-    V3Node* n = head;
-    do {
-        allSame = allSame && (h == n->hash);
-        if (h == n->hash && key[0] == n->x && key[1] == n->y && key[2] == n->z) {
-            fn_004e60f0(&n->value, 0, value);
-            return;
-        }
-        n = n->next;
-        count++;
-    } while (n);
-
-    if (count > 5 && !allSame) {
-        if (self->numBuckets < self->numElements * 10) {
-            fn_004e5e90(self, 0, self->numBuckets * 2 + 1);
-        }
-    }
-
-    idx = h % (unsigned)self->numBuckets;
-    V3Node* node = (V3Node*)fn_00508530(0x18);
-    if (node) {
-        V3Node* nextNode = self->bucket[idx];
-        int tmp[3];
-        tmp[0] = value[0];
-        tmp[1] = value[1];
-        tmp[2] = value[2];
-        fn_004e6e00(node, 0, fbits(key[0]), fbits(key[1]), fbits(key[2]), tmp[0], (int)h, (int)nextNode);
-    }
-    self->bucket[idx] = node;
-    self->numElements++;
-}
-
-#include <intrin.h>
-
-// INFERRED: layout from disassembly offsets only; no native header found.
-extern "C" void __fastcall fn_005954b0(void* self, int unusedEdx); // scoped_connection::~scoped_connection
-extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // PartChunk::~PartChunk
-
-struct ScopedConn {
-    char pad[0x14];
-    ~ScopedConn() { fn_005954b0(this, 0); }
-};
-
-// INFERRED: boost sp_counted_base (use count +4, weak count +8, vtbl[1]=dispose, vtbl[2]=destroy)
-struct CountedBase {
-    virtual void unused() {}
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
-    long use;
-    long weak;
-};
-
-struct SpPtr {
-    void* px;
-    CountedBase* pn;
-    ~SpPtr() {
-        if (pn && _InterlockedDecrement(&pn->use) == 0) {
-            pn->dispose();
-            if (_InterlockedDecrement(&pn->weak) == 0)
-                pn->destroy();
-        }
-    }
-};
-
-struct PartChunkBase {
-    virtual ~PartChunkBase() { fn_004e8250(this, 0); }
-    char pad[0xdc - 4];
-};
-
-struct PartChunkDerived : PartChunkBase {
-    SpPtr ptr;        // +0xdc
-    ScopedConn connA; // +0xe0
-    ScopedConn connB; // +0xf4
-    virtual ~PartChunkDerived() {}
-};
-
-// Target body is the destructor above (vtable 0x826ef8); this extern "C" entry
-// forwards for the fn_ naming convention.
-extern "C" void __fastcall fn_004e8550(PartChunkDerived* self, int unusedEdx)
-{
-    self->~PartChunkDerived();
-}
-
-// INFERRED: no class header was available, so this is the constructor of a ViewBase-derived
-// class. Types are minimal local stand-ins and unknown callees use the fn_<addr> convention.
-
-struct SpCountedBase {
-    virtual void dispose() = 0;   // vtbl[0]
-    virtual void destroy() = 0;   // vtbl[1]
-    int use_count;                // +4
-    int weak_count;               // +8
-};
-
-struct IDeletable {
-    virtual void* scalarDelete(int flags) = 0;
-};
-
-typedef void (__fastcall *SceneInitFn)(void* self, int edx, float a, float b, int c, float d);
-
-struct NativeView {
-    void* vtbl;                   // +0x00
-    char* obj4;                   // +0x04
-    void** scene;                 // +0x08
-    void** textureMgr;            // +0x0c
-    void* materialFactory;        // +0x10
-    char pad14[0x1c - 0x14];
-    char conn1[0x14];             // +0x1c scoped_connection
-    char conn2[0x14];             // +0x30 scoped_connection
-    char pad44[4];
-    unsigned char flag48;         // +0x48
-};
-
-extern "C" {
-    extern char vtbl_00826c70[];
-    extern char vtbl_00826b64[];
-    extern char vtbl_00819cd8[];
-    extern char signalDesc_0097a88c[];
-    extern char signalDesc_00973e40[];
-
-    int  fn_006a0920(int size);                      // operator new
-    void fn_006a067a(void* p);                       // operator delete
-    void* __fastcall fn_004d8a20(void* self, int edx, void* px, SpCountedBase* pn);   // ViewBase ctor
-    void* __fastcall fn_007aae40(void* self, int edx);                                // RenderScene ctor
-    void* __fastcall fn_0047e400(void* self, int edx, unsigned size);                 // TextureManager ctor
-    void  __fastcall fn_0045c680(void* self, int edx);                                // Table::freeMemory
-    int   __fastcall fn_004f0920(void* self, int edx, int a1);
-    void  __fastcall fn_004d7460(void* self, int edx);                                // ~MaterialFactory
-    int   __fastcall fn_004b3870(void* self, int edx);
-    int   __fastcall fn_004d9610(void* self, int edx, int a1);
-    int   __fastcall fn_004d8390(void* self, int edx, int a1, int a2, int a3, int a4);
-    int   __fastcall fn_004d7c00(void* self, int edx, int a1, int a2);
-    int   __fastcall fn_004d96b0(void* self, int edx, int a1);
-    void* __fastcall fn_00595540(void* self, int edx, void* conn);                    // scoped_connection::operator=
-    void  __fastcall fn_00595370(void* self, int edx);                                // ~connection
-    void  __fastcall fn_0049f710(void* self, int edx);                                // ~slot
-    int   __fastcall fn_004a3340(void* self, int edx, int a1, int a2, int a3, int a4);// TSignalDesc::connect
-
-    void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* dmPx, SpCountedBase* dmPn);
-}
-
-struct SlotBinder {
-    int target;
-    void* owner;
-};
-
-extern "C" void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* dmPx, SpCountedBase* dmPn)
-{
-    if (dmPn)
-        _InterlockedExchangeAdd((volatile long*)&dmPn->use_count, 1);
-    fn_004d8a20(self, 0, dmPx, dmPn);
-
-    self->vtbl = vtbl_00826c70;
-    self->flag48 = 0;
-
-    // render scene
-    {
-        void* mem = (void*)fn_006a0920(0x590);
-        void** scene = mem ? (void**)fn_007aae40(mem, 0) : 0;
-        void** old = self->scene;
-        if (scene != old && old) {
-            typedef void (__fastcall *DelFn)(void*, int, int);
-            ((DelFn)(*(void***)old)[0])(old, 0, 1);
-        }
-        self->scene = scene;
-    }
-
-    // texture manager
-    {
-        void* mem = (void*)fn_006a0920(0x18);
-        void** tm = mem ? (void**)fn_0047e400(mem, 0, 0xa00000) : 0;
-        void** old = self->textureMgr;
-        if (tm != old && old) {
-            *(void**)old = vtbl_00819cd8;
-            fn_0045c680(old, 0);
-            fn_006a067a(old);
-        }
-        self->textureMgr = tm;
-    }
-
-    // small object referencing the scene
-    {
-        void** mem = (void**)fn_006a0920(8);
-        void** obj = 0;
-        if (mem) {
-            mem[1] = self->scene;
-            mem[0] = vtbl_00826b64;
-            obj = mem;
-        }
-        char* old = self->obj4;
-        if ((char*)obj != old && old) {
-            typedef void (__fastcall *DelFn)(void*, int, int);
-            ((DelFn)(*(void***)old)[6])(old, 0, 1);
-        }
-        self->obj4 = (char*)obj;
-    }
-
-    // material factory
-    {
-        void* mem = (void*)fn_006a0920(0x10);
-        void* mf = mem ? (void*)fn_004f0920(mem, 0, (int)self->textureMgr) : 0;
-        void* old = self->materialFactory;
-        if (mf != old && old) {
-            fn_004d7460(old, 0);
-            fn_006a067a(old);
-        }
-        self->materialFactory = mf;
-    }
-
-    // scene init (virtual slot 2)
-    {
-        void** scene = self->scene;
-        SceneInitFn fn = (SceneInitFn)(*(void***)scene)[2];
-        fn(scene, 0, 0.0f, 0.0f, 0, 0.0f);
-    }
-
-    // first connection
-    int edi = dmPx ? fn_004b3870(dmPx, 0) : 0;
-    {
-        SlotBinder binder;
-        char slot[0x14];
-        char conn[0x10];
-        binder.target = 0x4db600;
-        binder.owner = self;
-        fn_004d9610(slot, 0, (int)&binder);
-        int sigObj = edi ? edi + 0x14 : 0;
-        int c = fn_004d8390(signalDesc_0097a88c, 0, (int)conn, sigObj, (int)slot, 10);
-        fn_00595540(self->conn1, 0, (void*)c);
-        fn_00595370(conn, 0);
-        fn_0049f710(slot, 0);
-    }
-
-    // second connection
-    {
-        int dm204 = *(int*)((char*)dmPx + 0x204);
-        fn_004d7c00((void*)dm204, 0, 0x4db5f0, (int)self);
-
-        SlotBinder binder;
-        char slot[0x14];
-        char conn[0x10];
-        binder.target = 0x4db5f0;
-        binder.owner = self;
-        fn_004d96b0(slot, 0, (int)&binder);
-        int p = *(int*)((char*)dmPx + 0x204);
-        int sigObj = p ? p + 0x14 : 0;
-        int c = fn_004a3340(signalDesc_00973e40, 0, (int)conn, sigObj, (int)slot, 10);
-        fn_00595540(self->conn2, 0, (void*)c);
-        fn_00595370(conn, 0);
-        fn_0049f710(slot, 0);
-    }
-
-    // release the by-value shared_ptr argument
-    if (dmPn) {
-        if (_InterlockedExchangeAdd((volatile long*)&dmPn->use_count, -1) == 1) {
-            dmPn->dispose();
-            if (_InterlockedExchangeAdd((volatile long*)&dmPn->weak_count, -1) == 1)
-                dmPn->destroy();
-        }
-    }
+    char t1, t2;
+    fn_0056c590(self, 0, "FormFactor", &g_0094ab60);
+    self->vtable = g_00832db8;
+    fn_00446110(self->mapA, 0, &t2, &t1);
+    fn_00446110(self->mapB, 0, &t2, &t1);
+    initContainer(&self->c0);
+    initContainer(&self->c1);
+    initContainer(&self->c2);
+    initContainer(&self->c3);
+    initContainer(&self->c4);
+    fn_0064d530(self, 0, 0, "Symmetric");
+    fn_0064d530(self, 0, 1, "Brick");
+    fn_0064d530(self, 0, 2, "Plate");
+    const void* key = fn_00553f90("Block", -1);
+    *fn_005644a0(self->mapB, 0, &key) = 1;
     return self;
 }
 
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);
-extern "C" void __cdecl fn_00508a30(void* p, unsigned char v, unsigned n);
-// INFERRED: vtable of the G3D-style array type
-extern "C" char g_00826c1c[];
+extern "C" char g_0059c490[];   // INFERRED: unnamed global at 0x0059c490 in the original
+extern "C" char g_00832f74[];   // INFERRED: unnamed global at 0x00832f74 in the original
+extern "C" char g_0097648c[];   // INFERRED: unnamed global at 0x0097648c in the original
+#include <new>
 
-// INFERRED: G3D-style array member (vtable, size, data, capacity) passed by value
-struct Arr {
-    void* vt;
-    int a;
-    void* data;
-    int cap;
-    ~Arr() { vt = g_00826c1c; fn_004d7e30(this, 0); }
-};
+typedef unsigned Word;
 
-struct Obj {
-    int first;
-    int f4;
-    Arr arr;
-    int f18;
-    Obj(int a1, Arr src, int a6, int a7);
-};
-
-Obj::Obj(int a1, Arr src, int a6, int a7)
+struct Triple
 {
-    f4 = 0;
-    arr.vt = g_00826c1c;
-    arr.a = 0;
-    arr.cap = 10;
-    arr.data = fn_00508580(0x28, 0x10);
-    fn_00508a30(arr.data, 0, arr.cap * 4);
-    f4 = a1;
-    if (&arr != &src) {
-        fn_004d7e30(&arr, 0);
-        fn_004e7880(&arr, 0, (int)&src);
+    Word a, b, c;
+};
+
+// boost::call_once(void(*)(), long&)
+extern "C" void __cdecl fn_00557330(void*, void*);
+// INFERRED: these two return descriptors (0059c430 first, 0059c7f0 second)
+extern "C" Word __cdecl fn_0059c430();
+extern "C" Word __cdecl fn_0059c7f0();
+// operator delete
+extern "C" void __cdecl fn_006a067a(void*);
+
+struct Owner
+{
+    void* p;
+
+    Owner(Owner&);
+    ~Owner();
+};
+
+__forceinline Owner::Owner(Owner& other)
+{
+    void* value = other.p;
+    other.p = 0;
+    p = value;
+}
+
+__forceinline Owner::~Owner()
+{
+    if (p)
+        fn_006a067a(p);
+}
+
+// INFERRED: struct return via hidden pointer, caller-cleaned stack args
+extern "C" Owner __cdecl fn_0059a5e0(Triple, Triple);
+
+struct Base
+{
+    Word table;
+    Word data[5];
+    Word descriptor;
+
+    Base(Word, Word, Word);
+    // INFERRED: real thiscall member (0056c650, PropertyDescriptor ctor)
+    void initialize(Word, Word, Word, Word, Word);
+    ~Base();
+};
+
+__forceinline Base::Base(Word name, Word attributes, Word flags)
+{
+    fn_00557330(reinterpret_cast<void*>(((int)&g_0059c490)),
+                reinterpret_cast<void*>(((int)&g_0097648c)));
+    Word classDescriptor = fn_0059c430();
+    Word typeDescriptor = fn_0059c7f0();
+    initialize(typeDescriptor, classDescriptor, name, attributes, flags);
+    descriptor = classDescriptor;
+}
+
+struct Local_0059d130 : Base
+{
+    Owner binding;
+    Word finalDescriptor;
+
+    Local_0059d130(Word, Word, Triple, Triple, Word);
+};
+
+Local_0059d130::Local_0059d130(Word name, Word attributes, Triple first, Triple second, Word flags)
+    : Base(name, attributes, flags),
+      binding((table = ((int)&g_00832f74), fn_0059a5e0(first, second)))
+{
+    fn_00557330(reinterpret_cast<void*>(((int)&g_0059c490)),
+                reinterpret_cast<void*>(((int)&g_0097648c)));
+    finalDescriptor = fn_0059c430();
+}
+
+extern "C" Local_0059d130* __fastcall fn_0059d130(Local_0059d130* self, int unusedEdx,
+                                                  Word name, Word attributes,
+                                                  Word f0, Word f1, Word f2,
+                                                  Word s0, Word s1, Word s2,
+                                                  Word flags)
+{
+    Triple first = { f0, f1, f2 };
+    Triple second = { s0, s1, s2 };
+    return new (self) Local_0059d130(name, attributes, first, second, flags);
+}
+
+// INFERRED: class names and layouts are unknown; these file-local types only
+// reproduce the member offsets and the RTTI dynamic_cast used by the target.
+struct RbxBaseObj {
+    virtual void anchor() = 0;
+};
+
+struct RbxDerivedObj : public RbxBaseObj {
+    char pad0[0x1e8 - 4];
+    float valueA;           // +0x1e8
+    char pad1[0x328 - 0x1ec];
+    float valueB;           // +0x328
+};
+
+struct RbxOwner {
+    char pad[0x104];
+    RbxBaseObj* target;     // +0x104
+};
+
+extern "C" float __fastcall fn_0059eca0(RbxOwner* self, int unusedEdx)
+{
+    if (self->target) {
+        RbxDerivedObj* d = dynamic_cast<RbxDerivedObj*>(self->target);
+        if (d) {
+            return 1.0f - (1.0f - d->valueA) * d->valueB;
+        }
     }
-    first = a6;
-    f18 = a7;
+    return 0.0f;
 }
