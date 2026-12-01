@@ -1,120 +1,53 @@
-// 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
-// then vtables are set, then the members, then setName("Diagnostics") (0055af90).
-#include "v8datamodel/DebugSettings.h"
-#include <string>
+// 006cbb90: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
+
+// 006d4470: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
+
+// 005d8740: explicit instantiation of the class the body at 005d8740 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/PartInstance.h"
+
+template class RBX::FilteredSelection<class RBX::PartInstance>;
+
+// 005d88d0: explicit instantiation of the class the body at 005d88d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::FilteredSelection<class RBX::PartInstance>;
+
+// 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService (thunk_lane.py, no model)
+#include "../../../../native-classes/ServiceProvider.cpp"
+#include "v8datamodel/UserController.h"
+
+template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ControllerService>();
+
+// 004969f0: ServiceProvider::callDoGetClassIndex<RBX::Teams>, a 5-byte jump to 004962f0. The functions that pass this thunk to call_once then declare the class name "Teams", the name of RBX::Teams (thunk_lane.py, no model)
+#include "v8datamodel/Teams.h"
+
+template void RBX::ServiceProvider::callDoGetClassIndex<RBX::Teams>();
+
+// 004b2910 ?create@Creator@?$FactoryProduct@VGlue@RBX@@VJointInstance@2@$1?sGlue@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "util/Object.h"
 
 namespace RBX
 {
-	DebugSettings::DebugSettings()
-		: stackTracingEnabled(true), ioEnabled(false), soundWarnings(false), errorReporting(Prompt) // +0x130/+0x131/+0x133/+0x134
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
-		setName("Diagnostics");
+		return Creatable<Instance>::create<Class>();
 	}
 }
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance, RBX::sGlue>::Creator::create() const;
 
-// 00565430: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "tool/ToolsArrow.h"
-#include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
-
-// 005654a0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Camera.h"
-
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-
-// INFERRED: RBX::Reflection::TypedPropertyDescriptor::sub_00564290 (placeholder name for 00564290 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "reflection/property.h"
-
-template<>
-void RBX::Reflection::TypedPropertyDescriptor<double>::sub_00564290(DescribedBase* instance, const Value& value) const
-{
-	double converted = value.get<double>();
-	getset->setValue(instance, converted);
-}
-
-// 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005e3e60: explicit instantiation of the class the body at 005e3e60 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "reflection/reflection.h"
 
-namespace RBX {
-namespace Reflection {
+template class RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::DescribedCreatable(Joint*); }
 
-template<>
-std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase* instance) const
-{
-	return StringConverter<double>::convertToString(getValue(instance));
-}
-
-}
-}
-
-// INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-#include "ViewNew/PartChunk.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/Decal.h"
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include <cmath>
-
-namespace RBX { namespace ViewNew {
-static inline float maxf(float a, float b) { return a > b ? a : b; }
-void Decal::updateMesh() {
- if (!partInstance) return;
- G3D::Vector3 size = partInstance->getPartSizeXml();
- if (specialShape) { const G3D::Vector3& scale = specialShape->getScale(); size.x = scale.x * size.x; size.y = scale.y * size.y; size.z = scale.z * size.z; }
- if (!specialShape) {
-  switch (partInstance->getPartType()) {
-   case 0: mesh = SphereMesh::createDecal(size, decal->getFace()); break;
-   case 1: mesh = PBBMesh::createDecal(size, decal->getFace()); break;
-   case 2: mesh = CylinderAlongXMesh::createDecal(size, decal->getFace()); break;
-  }
- } else {
-  switch (specialShape->getMeshType()) {
-   case 2: mesh = WedgeMesh::createDecal(size, decal->getFace()); break;
-   case 0: mesh = HeadMesh::createDecal(size, decal->getFace()); break;
-   case 1: mesh = TorsoMesh::createDecal(size, decal->getFace()); break;
-   case 3: mesh = SphereMesh::createDecal(size, decal->getFace()); break;
-   case 4: mesh = CylinderAlongXMesh::createDecal(size, decal->getFace()); break;
-   case 6: mesh = PBBMesh::createDecal(size, decal->getFace()); break;
-  }
- }
- float s2 = (float)sqrt(2.0);
- float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
- float d = s2 * maxf(maxf(ax, ay), az);
- radius = d * 0.5f;
- if (mesh.getPointer()) mesh->meshKind = 4;
-}
-void Texture::updateMesh() {
- if (!partInstance) return;
- G3D::Vector3 size = partInstance->getPartSizeXml();
- if (specialShape) { const G3D::Vector3& scale = specialShape->getScale(); size.x = scale.x * size.x; size.y = scale.y * size.y; size.z = scale.z * size.z; }
- if (!specialShape) {
-  switch (partInstance->getPartType()) {
-   case 0: mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 1: mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 2: mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-  }
- } else {
-  switch (specialShape->getMeshType()) {
-   case 2: mesh = WedgeMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 0: mesh = HeadMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 1: mesh = TorsoMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 3: mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 4: mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 6: mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-  }
- }
- float s2 = (float)sqrt(2.0);
- float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
- float d = s2 * maxf(maxf(ax, ay), az);
- radius = d * 0.5f;
-}
-
-}}
+// 005e3f10: explicit instantiation of the class the body at 005e3f10 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
+namespace RBX { template RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::DescribedCreatable(Joint*); }

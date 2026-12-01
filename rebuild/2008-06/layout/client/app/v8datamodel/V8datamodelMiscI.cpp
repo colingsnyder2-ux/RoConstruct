@@ -1,186 +1,142 @@
-// 2008-06 DataModel "HttpGet" function descriptor of the v8datamodel/DataModel.cpp object (inactive).
-//
-// 007f3530 ??__EhttpGetFunction@RBX@@YAXXZ (49 B): dynamic initializer of the static descriptor object 00974e68.
-//   push 4 (security) / push 0 (default2 = false) / push "synchronous" 00830470 / push "url" 0080f08c /
-//   push "HttpGet" 00830468 / push 0, push 0057bc00 (8-byte member pointer: DataModel has multiple bases) /
-//   mov ecx, 00974e68 / call 00579360 (BoundFuncDesc<DataModel, std::string(std::string, bool), 2> ctor with
-//   default2, 177 B, ret 0x1c) / atexit(007fd4e0 ??__FhttpGetFunction@RBX@@YAXXZ).
-// Donor tools/rbxgs/Client/App/v8datamodel/DataModel.cpp line 23 declares the same static (httpGetFunction,
-// &DataModel::httpGet, "HttpGet", "url", "synchronous"); the 2008-06 binary also passes default2 = false and
-// security 4 (the Visit/Players units cast the same value), so it uses the default2 constructor.
-// 0057bc00 is DataModel::httpGet(std::string url, bool synchronous) (donor DataModel.cpp line 137: it tests
-// synchronous first, then copies url for doHttpGet 00575060).
-//
-// BLOCKED: the core native v8datamodel/DataModel.h does not declare DataModel::httpGet (proposal:
-//   std::string httpGet(std::string url, bool synchronous);   // 0057bc00
-// ). Measured against a scratch DataModel.h with only that line added: 007f3530 and 007fd4e0 are exact, and the
-// reference 007f3530 -> 00579360 establishes the DataModel identity of the 00579360 BoundFuncDesc constructor.
-// Define RBX_NATIVE_DATAMODEL_HTTPGET (or drop the guard) once the core header declares it.
-#ifdef RBX_NATIVE_DATAMODEL_HTTPGET
+// 0060c040: explicit instantiation of the class the body at 0060c040 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
 #include "reflection/reflection.h"
-#include "v8datamodel/DataModel.h"
-#include <string>
+#include "v8datamodel/Feature.h"
 
-namespace RBX
-{
-	// 007f3530 (initializer) / 007fd4e0 (atexit destructor): object 00974e68
-	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> httpGetFunction(&DataModel::httpGet, "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4));
-}
-#endif
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::Feature::TopBottom), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::Feature::TopBottom const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::TopBottom), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::TopBottom const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
-// 00575060 ?doHttpGet@DataModel@RBX@@CA?AV?$basic_string@...@std@@V34@@Z and 00575120 ?doHttpPost@DataModel@RBX@@CA...V34@0@Z
-// (registry; private statics, the httpGet / httpPost workers of the same DataModel.cpp object). Donor
-// tools/rbxgs/Client/App/v8datamodel/DataModel.cpp doHttpGet / doHttpPost. 2008 shape: the result string, a
-// temporary Http(url.c_str()) (url +0, additionalHeaders +0x1c, both destroyed inline: /I{headers}/http-native has
-// the implicit inline ctor/dtor) and Http::get 00569ae0; doHttpPost builds Http(url), an istringstream of data and
-// Http::post(istream&, true, result).
-// BLOCKED: the core v8datamodel/DataModel.h does not declare them. Proposal, in its private section:
-//     static std::string doHttpGet(std::string url);                     // 00575060
-//     static std::string doHttpPost(std::string url, std::string data);  // 00575120
-// Measured batch 32 against a scratch DataModel.h with those two lines: 00575060 (180 B) and 00575120 (281 B)
-// IDENTICAL (relocs masked). Define RBX_NATIVE_DATAMODEL_DOHTTP once the header declares them.
-#ifdef RBX_NATIVE_DATAMODEL_DOHTTP
-#include "util/Http.h"
-#include <sstream>
+// 0060c180: explicit instantiation of the class the body at 0060c180 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::Feature::LeftRight), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::Feature::LeftRight const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::LeftRight), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::LeftRight const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
-namespace RBX
-{
-	// 00575060
-	std::string DataModel::doHttpGet(std::string url)
-	{
-		std::string result;
-		Http(url.c_str()).get(result);
-		return result;
-	}
+// 0060c260: explicit instantiation of the class the body at 0060c260 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::Feature::InOut), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::Feature::InOut const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::InOut), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::InOut const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
-	// 00575120
-	std::string DataModel::doHttpPost(std::string url, std::string data)
-	{
-		std::string result;
-		Http(url).post(std::istringstream(data), true, result);
-		return result;
-	}
-}
-#endif
-
-// 2008-06 native rows of the Creatable / ServiceProvider template instances that the DataModel translation unit
-// (v8datamodel/DataModel.cpp, 00574f10..0057c1af) emits inside the application range 00574000..00578000, inactive.
-// Verified by tests/record_native_app_unit574.py. Every header is a committed native header, read-only here.
+// 2008-06 native rows of the reflection-metadata template block 0040c000..0040df5f inside the application range
+// 0040c000..00418000 (inactive). Verified by tests/record_native_app_unit40c_2008.py. All headers are read-only here:
+// reflection/Metadata.h (Item 0x150, Class 0x158, Member 0x150, Classes / Properties / Functions / Events 0x130) and
+// AuthoringSettings.h (0x134).
 //
-// The rows lie in the COMDAT run of the DataModel unit (link order, evidence names):
-//   * boost::shared_ptr<C>(C*, Creatable<Instance>::Deleter) for Workspace 00576b20, GuiRoot 00576bd0 and
-//     LocalBackpack 00576d10 (171 B each, the enable_shared_from_this hook-up; each calls the shared_count instance
-//     005766c0 / 00576750 / 00576810 that creatable-shared-count counts). shared_ptr<DataModel> 00576a70 is not built:
-//     it needs create<DataModel>, i.e. a declared DataModel() (DataModel.h proposal);
-//   * Creatable<Instance>::create<Workspace, DataModel*>(DataModel*) 00576ff0 (malloc 0x45c, Workspace(IDataState*)
-//     005a4d90 with the DataModel -> IDataState conversion), create<GuiRoot>() 00577090 (malloc 0x144, GuiRoot()
-//     00573b10) and create<LocalBackpack>() 005771b0 (malloc 0x1ac, LocalBackpack() 005fceb0);
-//   * ServiceProvider::doGetClassIndex<LocalBackpack>() 00575630 and callDoGetClassIndex<LocalBackpack>() 00576800.
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Workspace.h"
-#include "gui/Gui.h"
+// The block is the run of compiler-emitted template instances of the unit that holds the AuthoringSettings item
+// (constructor 0040d140, destructor 0040a990). The class bodies themselves (Item(), Class(), Members(), the container
+// destructors, AuthoringSettings, GlobalSettingsItem<AuthoringSettings>) come from the committed native-classes
+// Metadata*Lifetime.cpp / MetadataClassesRegister.cpp / AuthoringSettings.cpp, which the recorder compiles unchanged.
+// This file adds the template members the shared headers only declare, and instantiates them for the metadata classes:
+//   * FactoryProduct<C, D, N>::FactoryProduct()            (Events 0040c200, Class 0040d1b0, Member 0040d490);
+//   * DescribedCreatable<C, D, N>::DescribedCreatable()    (Classes 0040c8f0, Properties 0040c990, Functions 0040ca70,
+//                                                           Events 0040cb60, Class 0040d950, Member 0040da00);
+//   * FactoryProduct<C, D, N>::getClassName() const        (Functions 0040c0b0, Events 0040c3a0, Member 0040c600);
+//   * Creatable<Instance>::create<C>()                     (Classes 0040d210, Properties 0040d290, Functions 0040d310,
+//                                                           Events 0040d390, Member 0040de10; malloc(sizeof(C)));
+//   * FactoryProduct<C, D, N>::Creator::create() const     (slot 0 of the Creator vtables 0080bc68 Classes,
+//     0080bee8 Properties, 0080c088 Functions, 0080c168 Events, 0080c328 AuthoringSettings, 0080bd44 Class,
+//     0080c248 Member): calls create<C>() and returns it as shared_ptr<Object>.
+// shared_ptr<C>(C*, Creatable<Instance>::Deleter) (Functions 0040c000, Events 0040c2f0, Member 0040c550) and
+// Described<C>::classDescriptor() (Functions 0040c0d0, Events 0040c3c0, Member 0040c760) are implicit instances.
+#include "AuthoringSettings.h"
 #include "util/Object.h"
 
 namespace RBX
 {
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
 
-	template size_t ServiceProvider::doGetClassIndex<LocalBackpack>();
-	template void ServiceProvider::callDoGetClassIndex<LocalBackpack>();
-}
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
 
-template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(RBX::DataModel*);
-template boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>();
-template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpack>();
-
-// Batch 51: 00574f80 (18 B, registry placeholder func_00574f80) is DataModel::setUiMessageBrickCount, the inline
-// v8datamodel/DataModel.h body `uiMessage = "[[[progress]]]"` (std::string::operator=(const char*) import on
-// this +0x234 with the literal 0082fd64). The DataModel.cpp object emits it out of line because its address is the
-// member pointer of the "SetMessageBrickCount" function descriptor: the dynamic initializer 007f3670 pushes
-// security 1 / "SetMessageBrickCount" 008304b4 / the 8-byte member pointer {00574f80, 0} and calls the
-// BoundFuncDesc<DataModel, void(), 0> constructor 00579920 on the static object 00974eb8 (donor openrbx
-// v8datamodel/DataModel.cpp func_SetUIMessageBrickCount; the target binary passes security 1).
-// BLOCKED: the core v8datamodel/DataModel.h does not declare it. Proposal, public section next to getGuiRoot:
-//     void setUiMessageBrickCount() { uiMessage = "[[[progress]]]"; }   // 00574f80
-// Define DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT (or drop the guard) once the core header declares it.
-#ifdef DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT
-namespace RBX
-{
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetUIMessageBrickCount(&DataModel::setUiMessageBrickCount, "SetMessageBrickCount", static_cast<Reflection::FunctionDescriptor::Security>(1));
-}
-#endif
-
-namespace RBX
-{
-	// INFERRED: layout from the disassembly: mutex shared_ptr at +0 (px) / +4 (pn), lock at +8.
-	// delete lock runs scoped_lock::~scoped_lock inline (if locked: mutex->unlock(), the call to 0x5630e0
-	// is the folded recursive_mutex::unlock), then operator delete. The shared_ptr member destructor
-	// (interlocked use/weak count decrements, dispose/destroy virtual calls) is emitted inline after it.
-	DataModel::Lock::~Lock()
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const Name& FactoryProduct<Class, DerivedClass, ClassName>::getClassName() const
 	{
-		delete lock;
+		return Name::declare<ClassName>();
+	}
+
+	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
 	}
 }
 
-// 00577630 / 00577670: boost::function invokers for bound string(*)(string) and string(*)(string,string),
-// instantiated by DataModel.cpp (library rbxgs v8datamodel/DataModel.cpp).
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
+namespace M = RBX::Reflection::Metadata;
 
-typedef boost::_bi::bind_t<
-    std::string,
-    std::string (__cdecl*)(std::string),
-    boost::_bi::list1<boost::_bi::value<std::string> > > RbxBindStr1;
-typedef boost::_bi::bind_t<
-    std::string,
-    std::string (__cdecl*)(std::string, std::string),
-    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > > RbxBindStr2;
+template RBX::FactoryProduct<M::Events, M::Members, M::sEvents>::FactoryProduct();
+template RBX::FactoryProduct<M::Class, M::Item, M::sClass>::FactoryProduct();
+template RBX::FactoryProduct<M::Member, M::Item, M::sMember>::FactoryProduct();
 
-template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
-template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
+template RBX::DescribedCreatable<M::Classes, RBX::Instance, M::sClasses>::DescribedCreatable();
+template RBX::DescribedCreatable<M::Properties, M::Members, M::sProperties>::DescribedCreatable();
+template RBX::DescribedCreatable<M::Functions, M::Members, M::sFunctions>::DescribedCreatable();
+template RBX::DescribedCreatable<M::Events, M::Members, M::sEvents>::DescribedCreatable();
+template RBX::DescribedCreatable<M::Class, M::Item, M::sClass>::DescribedCreatable();
+template RBX::DescribedCreatable<M::Member, M::Item, M::sMember>::DescribedCreatable();
 
-// 004b3750: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Backpack.h"
+template const RBX::Name& RBX::FactoryProduct<M::Functions, M::Members, M::sFunctions>::getClassName() const;
+template const RBX::Name& RBX::FactoryProduct<M::Events, M::Members, M::sEvents>::getClassName() const;
+template const RBX::Name& RBX::FactoryProduct<M::Member, M::Item, M::sMember>::getClassName() const;
+
+template boost::shared_ptr<M::Classes> RBX::Creatable<RBX::Instance>::create<M::Classes>();
+template boost::shared_ptr<M::Properties> RBX::Creatable<RBX::Instance>::create<M::Properties>();
+template boost::shared_ptr<M::Functions> RBX::Creatable<RBX::Instance>::create<M::Functions>();
+template boost::shared_ptr<M::Events> RBX::Creatable<RBX::Instance>::create<M::Events>();
+template boost::shared_ptr<M::Member> RBX::Creatable<RBX::Instance>::create<M::Member>();
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Classes, RBX::Instance, M::sClasses>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Properties, M::Members, M::sProperties>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Functions, M::Members, M::sFunctions>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Events, M::Members, M::sEvents>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item, sAuthoringSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Class, M::Item, M::sClass>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Member, M::Item, M::sMember>::Creator::create() const;
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::shared_ptr<AuthoringSettings>;
+template class boost::shared_ptr<RBX::Object>;
+template class boost::shared_ptr<RBX::Reflection::Metadata::Class>;
+template class boost::shared_ptr<RBX::Reflection::Metadata::Classes>;
+template class boost::shared_ptr<RBX::Reflection::Metadata::Events>;
+template class boost::shared_ptr<RBX::Reflection::Metadata::Functions>;
+template class boost::shared_ptr<RBX::Reflection::Metadata::Member>;
+template class boost::shared_ptr<RBX::Reflection::Metadata::Properties>;
+
+// PARKED: RBX::Instance::raisePropertyChanged 0040db00 (?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@
+// Reflection@2@@Z, 160 bytes). It is a COMDAT of this metadata unit: the donor v8tree/Instance.h (tools/rbxgs App/include
+// v8tree/Instance.h:359) defines it inline. Body (exact in the isolated worker
+// rebuild/2008-06/tests/NativeInstancePropertyChangedWorker.cpp / record_native_instance_property_worker.py):
+//   PropertyChanged event(Reflection::Property(descriptor, this));
+//   Notifier<Instance, PropertyChanged>::raise(event);                         // 0040a530, Event by value
+//   if (!event_propertyChanged.empty(this)) event_propertyChanged.fire(this, &descriptor); // 00973f48
+//   Instance* p = parent; if (p) p->onChildChanged(this, event);              // +0x104, slot 0x3c
+// Blocked by read-only headers: v8tree/Instance.h has no 'static Reflection::SignalDesc<Instance,
+// void(const Reflection::PropertyDescriptor*)> event_propertyChanged;' and reflection/property.h /
+// v8tree/PropertyChanged.h declare the Property / PropertyChanged copy constructors without the inline bodies the
+// by-value raise needs (target: two stores, no call).
+// Rejected trial 1: /I{headers}/partchunk-profile (its Instance.h declares event_propertyChanged) - MSVC resolves
+// AuthoringSettings.h -> v8datamodel/GlobalSettings.h -> "v8tree/Instance.h" through the includer directory
+// (native-headers/), so both Instance.h copies are included: C2011 'RBX::Instance' redefinition.
+
+// 0060b7d0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/GlobalSettings.h"
 #include "util/Name.h"
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
 
-// 2008-06 native Creatable<Instance>::create<ControllerService>() instance (inactive): malloc 0x144, constructor
-// ControllerService::ControllerService 005cb9e0. The registry names this address create<ForceField> (0045c580), but
-// create<ForceField> is 005c1520 (malloc 0x148, constructor 0062d6b0, v8datamodel/ForceField.h sizeof 0x148), so the
-// original ForceField size was right and the address is the ControllerService factory.
-#include "v8datamodel/UserController.h"
+// 0060b840: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
 
-using namespace RBX;
-template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
+template void RBX::Name::callDoDeclare<RBX::sGlue>();
 
-// 2008-06 native DataModel::DataModel() 0057b9f0 (inactive) and Creatable<Instance>::create<DataModel> 0057c080.
-// Evidence (2008 disassembly; the 2007 donor DataModel.cpp:40 is the same shape): VerbContainer(NULL) at +0x1c8, the
-// workspace member (+0x204) created from `this` (create<Workspace> 00576ff0), two GuiRoot creates (0057 7090, +0x21c/+0x224,
-// folded with other create<> bodies), guiTarget 0 (+0x22c), forceArrowCursor = 1 (+0x230), uiMessage string (+0x234),
-// dirty/renderEnabled 0 (+0x258/+0x259), mutex = shared_ptr(new boost::recursive_mutex) (+0x25c/+0x260), then setName("Level").
-// INFERRED: member names/order follow native-headers/v8datamodel/DataModel.h.
+// 0060b8b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 
-namespace RBX
-{
-	DataModel::DataModel()
-		: VerbContainer(NULL),
-		  workspace(Creatable<Instance>::create<Workspace>(this)),
-		  guiRoot(Creatable<Instance>::create<GuiRoot>()),
-		  guiHooks(Creatable<Instance>::create<GuiRoot>()),
-		  guiTarget(NULL),
-		  forceArrowCursor(true),
-		  drawId(0),   // 0057bb3a stores 0 at +0x250 (drawId; tempMetric is +0x254, see 0057a1fa); 2007 donor DataModel.cpp:715
-		  dirty(false),
-		  renderEnabled(false),
-		  mutex(new boost::recursive_mutex)
-	{
-		setName("Level");
-	}
-}
-
-// 0057c080: Creatable<Instance>::create<DataModel>() (malloc(0x264), DataModel(), shared_ptr with the Creatable deleter)
-template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();
+template void RBX::Name::callDoDeclare<RBX::sGlue>();

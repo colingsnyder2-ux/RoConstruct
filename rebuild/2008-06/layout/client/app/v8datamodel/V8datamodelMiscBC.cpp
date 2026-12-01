@@ -1,10 +1,10 @@
 // =============================================================================
-// ChangeHistoryService__Inferred_0058c540.cpp
+// Inferred_005a0e30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryService__Inferred_0058c540.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Inferred_005a0e30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::ChangeHistoryService::sub_0058c540 (placeholder name for 0058c540 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/ChangeHistoryService.h"
+// INFERRED: RBX::Workspace::sub_005a0e30 (placeholder name for 005a0e30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Workspace.h"
+#include "v8world/World.h"
 
-void RBX::ChangeHistoryService::sub_0058c540(std::string name)
+void RBX::Workspace::sub_005a0e30()
 {
-	commit(name.c_str());
+    world->update();
 }

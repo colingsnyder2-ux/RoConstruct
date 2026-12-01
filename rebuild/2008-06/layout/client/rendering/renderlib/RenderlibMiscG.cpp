@@ -1,10 +1,10 @@
 // =============================================================================
-// Mesh__RenderBaseMeshConstruction2008.cpp
+// Mesh__RenderBaseMeshLevelLifetime2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshConstruction2008.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshLevelLifetime2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,16 +17,51 @@
 // =============================================================================
 
 #include "ViewNew/RenderBaseMesh.h"
+#include <OgreMesh.h>
+#include <OgreLogManager.h>
+#include <OgreStringConverter.h>
+#include "OgreRbx/GeometryCreate2008.h"
+#include "OgreRbx/RbxSubMesh2008.h"
+namespace Ogre { bool eraseSphere(const void*); } // original 00682150
 namespace RBX { namespace RenderBase {
-static bool init; // Original 00973980; donor file-static flag.
-Mesh::Mesh()
+int levelsDestroyed; // inferred name; original 009738a8
+Ogre::MeshPtr Mesh::sharedMesh;
+static Ogre::GeometryContext* geometryContextForLevel()
 {
-	if (!init) {
-		initStatics();
-		init = true;
-	}
-	debugBoundingRadius = 0.0f;
-	subMesh = NULL;
-	meshKind = 0;
+    boost::call_once(Ogre::initializeGeometryContext, Ogre::geometryOnce);
+    return Ogre::geometryContext;
+}
+void Mesh::Level::invalidate()
+{
+    dirty = true;
+    if (subMesh) {
+        delete subMesh;
+        Ogre::eraseSphere(subMesh);
+        Ogre::GeometryContext* context = geometryContextForLevel();
+        boost::recursive_mutex::scoped_lock lock(context->mutex);
+        debugAssert(context->names.find(subMesh) != context->names.end());
+        Ogre::LogManager::getSingleton().logMessage("RBX rm " + context->names[subMesh]);
+        context->names.erase(context->names.find(subMesh));
+        subMesh = NULL;
+    }
+    if (vertexStart > 0) {
+        debugAssert(!sharedMesh.isNull());
+        unsigned int count = sharedMesh->getNumSubMeshes();
+        debugAssert(vertexStart < (int)count);
+        Ogre::IndexData*& data = sharedMesh->getSubMesh(vertexStart)->indexData;
+        delete data;
+        data = NULL;
+        Ogre::LogManager::getSingleton().logMessage("RBX rm sm" + Ogre::StringConverter::toString(vertexStart));
+        Ogre::eraseSphere(sharedMesh->getSubMesh(vertexStart));
+    }
+}
+Mesh::Level::~Level()
+{
+    for (int i = 0; i < indexArray.size(); ++i)
+        Mesh::freeVertex(indexArray[i]);
+    invalidate();
+    ++levelsDestroyed;
+    if (!sharedMesh.isNull())
+        sharedMesh->getNumSubMeshes();
 }
 } }

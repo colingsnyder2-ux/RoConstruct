@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00496f50.cpp
+// Server__Thunk_004a1d70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/Inferred_00496f50.cpp
+//   Path    : rebuild/2008-06/layout/client/network/Server__Thunk_004a1d70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Players.h"
-
-template void std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
+#include "../../../native-classes/NetworkClientServer2008Server.cpp"
+// INFERRED: 004a1d70 is a 5-byte jump to RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer>::~FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_004a1d70 : RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer> { ~Thunk_004a1d70(); };
+Thunk_004a1d70::~Thunk_004a1d70() {}

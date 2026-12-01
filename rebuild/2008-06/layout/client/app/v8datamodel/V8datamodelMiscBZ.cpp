@@ -1,10 +1,10 @@
 // =============================================================================
-// DebugSettings__Inferred_0056e240.cpp
+// CloneProp_004ac600.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__Inferred_0056e240.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CloneProp_004ac600.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "v8datamodel/JointInstance.h"
 #include "util/Name.h"
-#include "reflection/Property.h"
 
-namespace RBX
-{
-namespace Reflection
-{
-
-template<>
-bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-	double value;
-	if (StringConverter<double>::convertToValue(text, value))
-	{
-		setValue(instance, value);
-		return true;
-	}
-	return false;
-}
-
-}
-}
+template void RBX::Name::callDoDeclare<RBX::sAutoJoint>();

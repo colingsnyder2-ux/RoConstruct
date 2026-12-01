@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6630.cpp
+// AutoRecover_00499430.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6630.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00499430.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: header paths, struct shapes and the signature are reconstructed from the disassembly alone.
+// INFERRED: unverified against the headers or the compiler. Call order and copies follow the asm.
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
 
-// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
-struct FnPtrRec {
-    int fn;
-    int adj;
-    int zero;
+// INFERRED: 0x10-byte by-value argument, Array<Vector4> (12 bytes) plus two flag bytes at +0xc/+0xd
+struct Vec4Block {
+    G3D::Array<G3D::Vector4> data;
+    bool flagA;
+    bool flagB;
 };
 
-// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
-extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      FnPtrRec first, FnPtrRec second, int flags);
+// INFERRED: 0x1c-byte result, three words followed by a Vec4Block at +0xc
+struct Vec4Result {
+    int a;
+    int b;
+    int c;
+    Vec4Block block;
+};
 
-// INFERRED: the two function targets stored in the records (unknown functions).
-extern "C" void fn_005d7530(void);
-extern "C" void fn_005dc2b0(void);
+// INFERRED: thiscall helper (ecx = temp result buffer), takes the Vec4Block copy plus two words
+extern "C" Vec4Result* __fastcall fn_00498e80(Vec4Result* tmp, int unusedEdx, Vec4Block blockCopy, int p0, int p1);
 
-extern "C" void fn_007ff320(void);
-
-// INFERRED: global object at 0x97a3ec constructed during static initialization.
-extern "C" char g_0097a3ec[];
-
-extern "C" void fn_007f6630(void)
+extern "C" Vec4Result* fn_00499430(Vec4Result* out, int p0, int p1, Vec4Block block)
 {
-    FnPtrRec getter = { (int)&fn_005dc2b0, -332, 0 };
-    FnPtrRec setter = { (int)&fn_005d7530, -332, 0 };
-    // INFERRED: dummy edx value chosen to equal the value already in edx (original is __thiscall, edx untouched)
-    fn_005da8b0(g_0097a3ec, -332, "Sit", "Control", setter, getter, 4);
-    atexit(fn_007ff320);
+    Vec4Block localCopy = block;                                  // 0x496ef0 _copy, then flag bytes
+    Vec4Result tmp;
+    Vec4Result* r = fn_00498e80(&tmp, 0, localCopy, p0, p1);      // 0x498e80
+
+    out->a = tmp.a;
+    out->b = tmp.b;
+    out->c = tmp.c;
+    out->block = r->block;                                        // second _copy, then flag bytes
+    return out;                                                   // temps freed via alignedFree
 }

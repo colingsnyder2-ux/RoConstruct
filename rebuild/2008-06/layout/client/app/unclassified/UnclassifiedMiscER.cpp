@@ -1,167 +1,47 @@
-#include "CRobloxView.h"
-#include "CRobloxDoc.h"
-#include "CWorkspace.h"
-#include "Network/Players.h"
+// =============================================================================
+// AutoRecover_00541e20.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541e20.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-void CRobloxView::showToolbox(bool show, bool notify)
+// INFERRED: std::set<int>::erase(first, last) with 8-byte iterators; begin/end/clear/==/!=/++/erase/_Make_iter are extern helpers.
+struct It8 { int a, b; };
+
+extern "C" It8* __fastcall fn_0054f140(void* self, int unusedEdx, It8* ret);
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, It8* a1);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, It8* a1);
+extern "C" int __fastcall fn_00540d60(void* self, int unusedEdx);
+extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, It8* a1);
+extern "C" It8* __fastcall fn_00544570(void* self, int unusedEdx, It8* ret, int a2);
+extern "C" int __fastcall fn_00543670(void* self, int unusedEdx, It8* ret, int a, int b);
+extern "C" It8* __fastcall fn_00544730(void* self, int unusedEdx, It8* ret, int a, int b);
+
+extern "C" It8* __fastcall fn_00541e20(void* self, int unusedEdx, It8* ret, It8 first, It8 last)
 {
-    bool shown = slot_1d8 != 0;   // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
-    if (show == shown) return;
-    if (show) {
-        slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
-        slot_1d8->external = RobloxDocument()->workspace;
-        slot_1d8->owner = &window;
-        CRect rect(0, 0, 0, 0);
-        if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0)) {
-            slot_1d8 = 0;
-            return;
-        }
-        if (notify) ::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
-    } else {
-        slot_1d8->DestroyWindow();
-        slot_1d8 = 0;
-    }
-    layout();
-}
-
-void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
-{
-    if (event.service->getClassName() == "NetworkClient")
-        ::PostMessageA(m_hWnd, 0x46c, 0, 0);
-    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
-    if (event.service->getClassName() == "Players") {
-        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
-        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
-        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
-    }
-}
-
-typedef unsigned long DWORD;
-
-class CXTPDockingPanePaintManager {
-public:
-    char pad[0x2c];
-    int m_bShowCaption; // INFERRED: offset 0x2c tested by the target
-};
-
-class CXTPDockingPane {
-public:
-    DWORD GetOptions() const;
-};
-
-class CXTPDockingPaneBase {
-public:
-    CXTPDockingPanePaintManager* GetPaintManager() const;
-    char pad[0x144]; // INFERRED: fills to 0x198 in the container
-};
-
-// INFERRED: layout stub; the real header is not available. Base subobject sits at 0x54.
-struct TabbedContainerPrefix { char pad[0x54]; };
-
-class CXTPDockingPaneTabbedContainer : public TabbedContainerPrefix, public CXTPDockingPaneBase {
-public:
-    int IsTitleVisible() const;
-    int m_198;
-    char pad2[8];
-    CXTPDockingPane* m_pSelectedPane; // 0x1a4
-};
-
-int CXTPDockingPaneTabbedContainer::IsTitleVisible() const
-{
-    if (m_198 && m_pSelectedPane &&
-        !(m_pSelectedPane->GetOptions() & 8) &&
-        GetPaintManager()->m_bShowCaption)
-        return 1;
-    return 0;
-}
-
-// 2008-06 native ChatEnter::process (inactive), the GuiTarget::process override of the chat widget (ChatEnter.h).
-// It sits with CChatPrompt in the application range 00411000 (ChatEnter ctor / dtor in ChatEnter.cpp).
-#include "CChatPrompt.h"
-#include "ChatEnter.h"
-
-// 00411300: thiscall on the GuiTarget subobject (owner at +0x14 = GuiTarget vptr +4, GuiItem focus +8, guiSize +0x10,
-// ChatEnter::owner after them), hidden GuiResponse return, `ret 8`. A KEY_DOWN (10) of SDLK_SLASH (0x2f) posts
-// WM_USER + 0x68 (0x468, CChatPrompt::OnFocusMessage in its message map) to the prompt window (m_hWnd +0x20) and
-// returns GuiResponse::used() {USED, NULL}; anything else returns notUsed() {NOT_USED, NULL}.
-RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
-{
-	if (event.eventType == RBX::UIEvent::KEY_DOWN && event.key == SDLK_SLASH)
-	{
-		owner->PostMessage(WM_USER + 0x68, 0, 0);
-		return RBX::GuiResponse::used();
-	}
-	return RBX::GuiResponse::notUsed();
-}
-
-// INFERRED: no class headers were provided. The target is a compiler-generated
-// adjustor thunk (sub ecx,16 / jmp to the real vector deleting destructor).
-// The layout below is a stand-in: a 16-byte primary base plus a polymorphic
-// secondary base at offset 16, which produces the adjustor{16} thunk.
-namespace RBX {
-
-    class VDebugSettings;
-
-    // INFERRED: stand-in for the primary base chain (vptr + 12 bytes of data = 16 bytes).
-    struct DebugSettingsPrimaryBase {
-        int pad[3];
-        virtual ~DebugSettingsPrimaryBase() {}
-    };
-
-    // INFERRED: secondary base located at offset 16 (unit name hints GlobalSettingsItem<VDebugSettings>).
-    template<class T>
-    struct GlobalSettingsItem {
-        virtual ~GlobalSettingsItem() {}
-    };
-
-    class DebugSettings : public DebugSettingsPrimaryBase, public GlobalSettingsItem<VDebugSettings> {
-    public:
-        DebugSettings() {}
-        virtual ~DebugSettings() {}
-    };
-
-    // Forces instantiation of the vftable and the compiler-generated
-    // deleting destructors and adjustor thunks.
-    DebugSettings* CreateDebugSettings_forceEmit()
+    It8 t8, t10, t18, t20;
+    if ((unsigned char)fn_00540ed0(&first, 0, fn_0054f140(self, 0, &t8))
+        && (unsigned char)fn_00540ed0(&last, 0, (It8*)fn_005409b0(self, 0, &t10)))
     {
-        return new DebugSettings();
+        fn_00540d60(self, 0);
+        fn_0054f140(self, 0, ret);
+        return ret;
     }
+    while ((unsigned char)fn_00540f20(&first, 0, &last)) {
+        It8* p = fn_00544570(&first, 0, &t18, 0);
+        fn_00543670(self, 0, &t20, p->a, p->b);
+    }
+    fn_00544730(self, 0, ret, first.a, first.b);
+    return ret;
 }
-
-#include "reflection/reflection.h"
-#include "reflection/property.h"
-
-namespace RBX { namespace Reflection {
-template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
-template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
-template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
-template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
-}}
-
-// INFERRED: The target at 0x0069ffb4 is only an import thunk (jmp dword ptr [__imp_...]).
-// The original symbol is the import library's stub for the rgmain export. A plain
-// source file cannot define that stub directly, so I tail-call a dllimport member
-// of a helper type. This should compile to the same "jmp dword ptr [imp]" with
-// ecx (this) passed through unchanged. I have not compiled it to check the bytes.
-namespace Ogre {
-
-class MovableObjectFactory;
-
-// INFERRED: helper standing in for the real import target; the layout is unknown.
-struct MovableObjectImport {
-    __declspec(dllimport) MovableObjectFactory* _getCreatorImp(void) const;
-};
-
-class MovableObject {
-public:
-    virtual ~MovableObject() {}
-    virtual MovableObjectFactory* _getCreator(void) const;
-};
-
-MovableObjectFactory* MovableObject::_getCreator(void) const
-{
-    return reinterpret_cast<const MovableObjectImport*>(this)->_getCreatorImp();
-}
-
-} // namespace Ogre

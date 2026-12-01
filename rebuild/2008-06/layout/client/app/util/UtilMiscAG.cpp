@@ -1,10 +1,10 @@
 // =============================================================================
-// ContentProvider__CloneProp_0041e220.cpp
+// TwinInst_005e3dd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__CloneProp_0041e220.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_005e3dd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/thread/once.hpp>
-#include "util/NativeContentProvider.h"
-#include "v8tree/Service.h"
-
-namespace RBX
-{
-template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-}
-template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ContentProvider>();
+#include "util/Object.h"
+#include "v8datamodel/JointInstance.h"
+template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
+namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }

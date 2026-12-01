@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd26.cpp
+// SceneNode__AutoRecover_0069ff5a.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd26.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff5a.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Ogre headers were provided, so the declarations below are guesses.
-#include <vector>
+// INFERRED: 0x0069ff5a is a linker import thunk (jmp [0x8042ec]) for the
 
 namespace Ogre
 {
-	// INFERRED: minimal Plane, only needed to be a complete type for the vector.
-	class Plane
+	class SceneNode
 	{
 	public:
-		float normal[3];
-		float d;
+		virtual void setVisible(bool visible, bool cascade);
 	};
 
-	// INFERRED: stand-in for the import-library entry of Renderable::getClipPlanes.
-	class __declspec(dllimport) RenderableClipPlanesImport
-	{
-	public:
-		const std::vector<Plane>& getClipPlanesImported() const;
-	};
+	// INFERRED: import address slot of rgmain's exported setVisible.
+	// The slot name is local because the real __imp_ symbol cannot be named here.
+	extern "C" void (__thiscall * const rgmain_imp_SceneNode_setVisible)(SceneNode* self, bool visible, bool cascade);
 
-	class Renderable
+	void SceneNode::setVisible(bool visible, bool cascade)
 	{
-	public:
-		virtual const std::vector<Plane>& getClipPlanes() const;
-	};
-
-	const std::vector<Plane>& Renderable::getClipPlanes() const
-	{
-		return reinterpret_cast<const RenderableClipPlanesImport*>(this)->getClipPlanesImported();
+		rgmain_imp_SceneNode_setVisible(this, visible, cascade);
 	}
 }

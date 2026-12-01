@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005c45c0.cpp
+// datamodel__DataModelCtor2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005c45c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__DataModelCtor2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Visit.h"
-#include "util/Http.h"
-#include <boost/thread.hpp>
+// INFERRED: member names/order follow native-headers/v8datamodel/DataModel.h.
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "gui/Gui.h"
+#include "util/Object.h"
 
 namespace RBX
 {
-	namespace
+	DataModel::DataModel()
+		: VerbContainer(NULL),
+		  workspace(Creatable<Instance>::create<Workspace>(this)),
+		  guiRoot(Creatable<Instance>::create<GuiRoot>()),
+		  guiHooks(Creatable<Instance>::create<GuiRoot>()),
+		  guiTarget(NULL),
+		  forceArrowCursor(true),
+		  drawId(0),   // 0057bb3a stores 0 at +0x250 (drawId; tempMetric is +0x254, see 0057a1fa); 2007 donor DataModel.cpp:715
+		  dirty(false),
+		  renderEnabled(false),
+		  mutex(new boost::recursive_mutex)
 	{
-		// INFERRED: the original inlines Http's constructor and destructor; the destructor is out of line in
-		// the header, so this file-local mirror of the Http layout (two std::string members at offsets 0 and
-		// 0x1c, no vtable) is used instead, and Http::get is called through a cast.
-		struct PingHttp
-		{
-			std::string url;
-			std::string extra;
-
-			PingHttp(const std::string& u) : url(u), extra() {}
-		};
-	}
-
-	worker_thread::work_result Visit::ping(std::string url, int interval)
-	{
-		try
-		{
-			std::string message;
-			PingHttp h(url);
-			reinterpret_cast<Http*>(&h)->get(message);
-		}
-		catch (...)
-		{
-			// INFERRED: the 2008 handler is an empty catch(...) that resumes at 005c464b (no failure message)
-		}
-
-		boost::xtime xt;
-		boost::xtime_get(&xt, boost::TIME_UTC);
-
-		xt.sec += interval;
-
-		boost::thread::sleep(xt);
-
-		return worker_thread::more;
+		setName("Level");
 	}
 }
+
+template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();

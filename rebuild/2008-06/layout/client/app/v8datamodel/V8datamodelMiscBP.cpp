@@ -1,10 +1,10 @@
 // =============================================================================
-// Commands__AppUnit418_2008Content.cpp
+// CloneProp_005d7c70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Commands__AppUnit418_2008Content.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CloneProp_005d7c70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/NativeContentProvider.h"
+#include "v8datamodel/FlagStandService.h"
+#include "util/Name.h"
 
-namespace RBX
-{
-	template const Name& Name::declare<sContentProvider>();
-}
-
-template boost::shared_ptr<RBX::ContentProvider> RBX::Creatable<RBX::Instance>::create<RBX::ContentProvider>();
-
-template class boost::shared_ptr<RBX::ContentProvider>;
+template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();

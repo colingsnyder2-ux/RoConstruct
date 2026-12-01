@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00494250.cpp
+// TmplInst_005c3e20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00494250.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_005c3e20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Selection.h"
+#include "v8datamodel/Value.h"
+#include "util/Object.h"
 
-// INFERRED: Creatable<Instance>::create<T>() is defined generically in the header as
-// shared_ptr<T>(new T(), Deleter()). An explicit instantiation emits the 2008 code for T = Selection.
-template boost::shared_ptr<RBX::Selection> RBX::Creatable<RBX::Instance>::create<RBX::Selection>();
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance, RBX::sObjectValue>::Creator::create() const;

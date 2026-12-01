@@ -1,181 +1,209 @@
-#include <stdlib.h>
+extern "C" int __fastcall fn_00545bd0(void* self, int unusedEdx, int a1);
 
-// INFERRED: Creatable<Instance>::create-style helper returning a shared_ptr by hidden pointer (cdecl).
-// 0x5e1a40: RBX::Lighting::Lighting()
-extern "C" void* __fastcall fn_005e1a40(void* self, int unusedEdx);
-// 0x4ad470: boost::shared_ptr<...>::shared_ptr(p, Creatable<Instance>::Deleter)
-extern "C" void* __fastcall fn_004ad470(void* self, int unusedEdx, void* p, int deleter);
+// INFERRED: layout from the disassembly: three dwords, a sub-object at +0xc, two bytes at +0x14/+0x15.
+struct Fn00545a10Obj {
+    int f0;
+    int f4;
+    int f8;
+    int sub;
+    unsigned char b14;
+    unsigned char b15;
+};
 
-extern "C" void* fn_004adb60(void* ret)
+extern "C" Fn00545a10Obj* __fastcall fn_00545a10(Fn00545a10Obj* self, int unusedEdx, int a1, int a2, int a3, int a4, unsigned char a5)
 {
-    int deleter = 0; // INFERRED: one-byte Deleter flag, zero-initialised
-    void* mem = malloc(0x2e0);
-    void* obj = 0;
-    if (mem)
-        obj = fn_005e1a40(mem, 0);
-    fn_004ad470(ret, 0, obj, deleter);
-    return ret;
+    self->f0 = a1;
+    self->f4 = a2;
+    self->f8 = a3;
+    fn_00545bd0(&self->sub, 0, a4);
+    self->b14 = a5;
+    self->b15 = 0;
+    return self;
 }
 
-// INFERRED: no headers were shown, so the types below are minimal local stand-ins.
-// The vtable stores in the disassembly (0x83dbe4 and the rest) are compiler-generated
-// from the real Instance layout. A single call to Instance::Instance() plus those stores
-// is what this constructor body reproduces.
+// INFERRED: the target is a free cdecl function that takes two checked vector
+// iterators and a third value by value, and returns an iterator by value
+// (hidden return pointer at [ebp+8]). It looks like an STL algorithm wrapper
+// of the form "first = _Checked_assign_from_base(first, f(_Checked_base(first),
+// _Checked_base(last), val))".
+// The mangled callee names are truncated in the disassembly, so they use the
+// fn_<address> convention.
+// The disassembly's "add esp, 4" after each _Checked_base call suggests a
+// calling convention this declaration does not reproduce exactly.
 
-namespace RBX {
-
-class Script;
-extern char* sScript;
-
-// INFERRED: stand-in for the real RBX::Instance; the real one has several vtable subobjects.
-class Instance {
-public:
-    Instance();
-    virtual ~Instance() {}
+struct VecIter {
+    int proxy;
+    int ptr;
 };
 
-template<class T, class Base, char** Name>
-class FactoryProduct : public Base {
-protected:
-    FactoryProduct() : Base() {}
-};
+extern "C" int fn_005534c0(VecIter* it, int extra);
+extern "C" int fn_005468c0(VecIter* dst, int* src);
+extern "C" int fn_00546880(int a1);
 
-} // namespace RBX
-
-// Force emission of the constructor for this instantiation.
-template RBX::FactoryProduct<RBX::Script, RBX::Instance, &RBX::sScript>::FactoryProduct();
-
-#include <string>
-#include <sstream>
-#include <typeinfo>
-
-// INFERRED: boost::lexical_cast<__int64>(const std::string&) instance, written without boost headers.
-struct bad_lexical_cast_local : std::bad_cast {
-    bad_lexical_cast_local() : std::bad_cast("bad cast") {}
-};
-
-extern "C" void fn_00501890(const bad_lexical_cast_local& e);
-
-extern "C" __int64 fn_005e0020(const std::string& s)
+extern "C" VecIter fn_00545d40(VecIter first, VecIter last, int val)
 {
-    std::stringstream ss;
-    ss.unsetf(std::ios_base::skipws);
-    ss.precision(19);
+    int base = fn_005534c0(&last, val);
+    int base2 = fn_005534c0(&first, base);
+    int res = fn_00546880(base2);
+    fn_005468c0(&first, &res);
 
-    __int64 value;
-    if (!(ss << s).fail() && !(ss >> value).fail() && ss.get() == EOF)
-        return value;
-
-    fn_00501890(bad_lexical_cast_local());
-    return 0;
+    VecIter out;
+    out.proxy = first.proxy;
+    out.ptr = first.ptr;
+    return out;
 }
 
-// INFERRED: no class header is available, so the object is modelled as a
-// struct with a first base of 0x14 bytes, a SignalSource sub-object at 0x14,
-// and four floats at 0x254..0x260.
-struct BaseA {
-    int pad[5];
-};
-struct SignalSource {
-    int x;
-};
-struct Self : BaseA, SignalSource {
-    char pad1[0x254 - 0x18];
-    float v0;
-    float v1;
-    float v2;
-    float v3;
+// INFERRED: args are two 8-byte by-value iterator structs (ebp+8, ebp+0x10); real types unknown.
+struct Iter { int a; int b; };
+
+struct Self545da0 {
+    unsigned int count;   // [0]
+    unsigned int modulo;  // [4]
 };
 
-// INFERRED: unknown globals (a PropertyDescriptor and a SignalDescriptor), declared by address.
-extern "C" char g_0097aa58[];
-extern "C" char g_0097a88c[];
+extern "C" void __fastcall fn_00540f50(Iter* self, int unusedEdx);
+extern "C" bool __fastcall fn_00540f20(Iter* self, int unusedEdx, Iter* other);
+extern "C" void* __fastcall fn_005462c0(Iter* self, int unusedEdx);
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00546290(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00546210(void* self, int unusedEdx, int* a1);
 
-// INFERRED: callees are __thiscall in the original code; modelled as __fastcall with dummy edx.
-extern "C" void __fastcall fn_0040db00(Self* self, int unusedEdx, void* propertyDescriptor);       // Instance::raisePropertyChanged
-extern "C" void* __fastcall fn_0056b620(void* sigDesc, int unusedEdx, SignalSource* signalSource); // SignalDescriptor::findSignalInstance
-extern "C" void __fastcall fn_005e1f00(void* sig, int unusedEdx, bool* arg, int extra);            // signal1<void,bool>::operator()
-extern "C" int fn_004651c0(int a1);
-extern "C" void __fastcall fn_00555350(int runService, int unusedEdx);                             // RunService::invalidateRunViews
-
-extern "C" void __fastcall fn_005e2030(Self* self, int unusedEdx, float a, float b, float c, float d)
+extern "C" void __fastcall fn_00545da0(Self545da0* self, int unusedEdx, Iter cur, Iter end)
 {
-    if (self->v0 != a || self->v1 != b || self->v2 != c || self->v3 != d) {
-        self->v0 = a;
-        self->v1 = b;
-        self->v2 = c;
-        self->v3 = d;
-
-        fn_0040db00(self, 0, g_0097aa58);
-
-        SignalSource* src = self;
-        void* sig = fn_0056b620(g_0097a88c, 0, src);
-        if (sig) {
-            // INFERRED: the disassembly passes the address of an uninitialised bool local.
-            bool flag;
-            fn_005e1f00((char*)sig + 0x10, 0, &flag, 0);
-        }
-
-        int rs = fn_004651c0((int)self);
-        if (rs)
-            fn_00555350(rs, 0);
+    unsigned int i = 0;
+    for (;; fn_00540f50(&cur, 0)) {
+        if (!fn_00540f20(&cur, 0, &end))
+            break;
+        int q = fn_00540e80(fn_005462c0(&cur, 0), 0);
+        int* p = &q;
+        char* e = (char*)fn_00546290((char*)self + 8, 0, (int)i);
+        fn_00546210(e + 0xc, 0, p);
+        i = (i + 1) % self->modulo;
+        self->count++;
     }
 }
 
-extern "C" long _InterlockedDecrement(long volatile*);
-#pragma intrinsic(_InterlockedDecrement)
-
-// INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
-struct CountBase {
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
-    long use_count_;
-    long weak_count_;
-    void weak_release() {
-        if (_InterlockedDecrement(&weak_count_) == 0)
-            destroy();
-    }
-    void release() {
-        if (_InterlockedDecrement(&use_count_) == 0) {
-            dispose();
-            weak_release();
-        }
-    }
+// INFERRED: callee names are mislabeled analogs; real types unknown. Treat as
+// "ctor(self, other): self->field0 = 0; self->setPointer(other->count())".
+struct Obj545e30 {
+    int field0;
 };
 
-struct SharedCount {
-    CountBase* pi;
-    SharedCount() : pi(0) {}
-    ~SharedCount() {
-        if (pi)
-            pi->release();
-    }
-};
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00598fa0(Obj545e30* self, int unusedEdx, int value);
 
-struct SharedPartPtr {
-    void* px;
-    SharedCount pn;
-};
-
-struct PartInstance;
-struct PartHolder {
-    char pad0[0x1a0];
-    void* part;
-    SharedCount partCount;
-};
-struct PartArg {
-    char pad0[0x148];
-    PartInstance* part;
-};
-
-// INFERRED: callees may throw, so the temp gets an EH frame (extern "C" is nothrow under /EHsc otherwise).
-extern "C" SharedPartPtr* fn_00618a40(SharedPartPtr* ret, PartInstance* p) throw(...);
-extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, SharedCount* other) throw(...);
-
-extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg* arg)
+extern "C" Obj545e30* __fastcall fn_00545e30(Obj545e30* self, int unusedEdx, void* arg1)
 {
-    SharedPartPtr tmp;
-    SharedPartPtr* r = fn_00618a40(&tmp, arg->part);
-    self->part = r->px;
-    fn_004025b0(&self->partCount, 0, &r->pn);
+    self->field0 = 0;
+    fn_00598fa0(self, 0, fn_00540e80(arg1, 0));
+    return self;
+}
+
+// INFERRED: std::allocator<T>::max_size() for 4-byte T (0x1fffffff = UINT_MAX/8 style bound), max(1, n) form.
+struct Allocator550de0 {};
+
+extern "C" unsigned int __fastcall fn_00550de0(Allocator550de0* self, int unusedEdx)
+{
+    unsigned int count = 0x1fffffff;
+    return count > 0 ? count : 1;
+}
+
+// INFERRED: the symbol names in the disassembly comments do not match what the
+// callees do (address collisions), so every callee is declared by address.
+// The class layout is guessed from raw offsets.
+
+extern "C" {
+void* __fastcall fn_0071f210(void* self, int unusedEdx);
+void* __fastcall fn_004e8160(void* self, int unusedEdx, float a1);
+void* __fastcall fn_004f0810(void* self, int unusedEdx);
+void* __fastcall fn_004782d0(void* self, int unusedEdx);
+void* __fastcall fn_00514390(void* self, int unusedEdx);
+void* __fastcall fn_00489470(void* self, int unusedEdx);
+void* __fastcall fn_00481520(void* self, int unusedEdx);
+int __fastcall fn_005527f0(void* self, int unusedEdx);
+int __fastcall fn_00540560(void* self, int unusedEdx);
+void* __fastcall fn_004d7560(void* self, int unusedEdx, void* other);
+void __fastcall fn_00502a70(void* self, int unusedEdx);
+void* fn_00551730();
+int __fastcall fn_004dc4e0(void* self, int unusedEdx, int a1);
+
+// INFERRED: unknown globals, named by address
+extern unsigned char g_009738a0;
+extern int g_00972894;
+extern int g_0097288c;
+// INFERRED: vtable of the derived class (unknown), named by address
+extern void* g_0082d258[];
+}
+
+typedef int (__fastcall *VFn0)(void* self, int unusedEdx);
+typedef void* (__fastcall *VFn1)(void* self, int unusedEdx, void* out);
+
+static inline void** vtbl(void* o)
+{
+    return *(void***)o;
+}
+
+extern "C" void* __fastcall fn_00551f30(void* self, int unusedEdx, void* arg1)
+{
+    char* p = (char*)self;
+
+    void* src = fn_0071f210(arg1, 0);
+    fn_004e8160(self, 0, *(float*)((char*)src + 0x18));
+
+    // INFERRED: derived-class vtable
+    *(void***)self = g_0082d258;
+
+    fn_004f0810(p + 0x28, 0);
+    fn_004f0810(p + 0x2c, 0);
+    fn_004782d0(p + 0x30, 0);
+
+    void* o = fn_0071f210(arg1, 0);
+    p[0x60] = (char)((VFn0)vtbl(o)[3])(o, 0);
+
+    o = fn_0071f210(arg1, 0);
+    p[0x61] = (char)((VFn0)vtbl(o)[4])(o, 0);
+
+    fn_00514390(p + 0x68, 0);
+    fn_00489470(p + 0xb8, 0);
+    fn_00481520(p + 0xd8, 0);
+    fn_005527f0(p + 0xe4, 0);
+    fn_00540560(p + 0xf0, 0);
+
+    if (g_009738a0 == 0) {
+        void* o2 = fn_0071f210(arg1, 0);
+        void* tmp = 0;
+        void* r = ((VFn1)vtbl(o2)[5])(o2, 0, &tmp);
+        void* held = r;
+        fn_004d7560(p + 0x28, 0, held);
+        fn_00502a70(&tmp, 0);
+    }
+
+    g_00972894 = g_00972894 + 1;
+    g_0097288c = g_0097288c - 1;
+
+    if (g_009738a0 != 0) {
+        void* mat = fn_00551730();
+        fn_004dc4e0(p + 0x28, 0, (int)mat);
+        void* o3 = fn_0071f210(p + 0x28, 0);
+        ((VFn0)vtbl(o3)[3])(o3, 0);
+    }
+
+    return self;
+}
+
+// INFERRED: unknown class layout; first dword zeroed, second holds arg, subobject at +8.
+struct Fn005528a0Obj {
+    int field0;
+    int field4;
+    int sub[1];
+};
+
+extern "C" int __fastcall fn_00552f10(void* self, int unusedEdx, int a1);
+
+extern "C" Fn005528a0Obj* __fastcall fn_005528a0(Fn005528a0Obj* self, int unusedEdx, int arg1)
+{
+    self->field0 = 0;
+    self->field4 = arg1;
+    fn_00552f10(&self->sub, 0, arg1);
+    return self;
 }

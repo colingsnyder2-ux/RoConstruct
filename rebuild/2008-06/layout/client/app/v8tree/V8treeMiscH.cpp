@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004dbb40.cpp
+// FunctorInst_00491da0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/FunctorInst_004dbb40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/FunctorInst_00491da0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>
@@ -23,7 +24,6 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
-#include "ViewG3D2008/ViewG3D2008.h"
 #include "v8tree/Instance.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
+typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
+template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);

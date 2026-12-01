@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045f230.cpp
+// Instance__GlobalSettingsLog2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/AutoRecover_0045f230.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__GlobalSettingsLog2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,44 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <boost/shared_ptr.hpp>
+#undef _RELEASEASSERT // the for_each 0044bc00 builds each Property without RBXASSERT(isMemberOf) (as MachineConfiguration2008.cpp 0044bff0)
+#include <algorithm>
+#include <G3D/format.h>
+#include "v8datamodel/GlobalSettings.h"
+#include "util/Log.h"
+#include "reflection/reflection.h"
 #include "v8tree/Instance.h"
 
-// INFERRED: func_0045f0a0 builds a shared_ptr<Instance> into the out-param (cdecl) and returns a pointer to a shared_ptr copy
-extern "C" boost::shared_ptr<RBX::Instance>* fn_0045f0a0(boost::shared_ptr<RBX::Instance>* out, int arg);
-
-// INFERRED: target is a __thiscall member of an unknown parent class; this is the new instance's parent
-extern "C" RBX::Instance* __fastcall fn_0045f230(RBX::Instance* self, int unusedEdx, const char* name, int arg)
+template<>
+inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator&
+RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
 {
-    boost::shared_ptr<RBX::Instance> tmp;
-    boost::shared_ptr<RBX::Instance> inst = *fn_0045f0a0(&tmp, arg);
-    inst->setName(std::string(name));
-    inst->setParent(self);
-    return inst.get();
+	++iter;
+	return *this;
+}
+
+namespace
+{
+	void logProperty(RBX::Reflection::ConstProperty property)
+	{
+		if (property.getDescriptor().hasStringValue())
+		{
+			RBX::Log::current()->writeEntry(RBX::Log::Information,
+				G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.c_str(), property.getDescriptor().name.c_str(),
+					property.getStringValue().c_str()).c_str());
+		}
+	}
+
+	void logChild(boost::shared_ptr<RBX::Instance> instance)
+	{
+		RBX::Log::current()->writeEntry(RBX::Log::Information, G3D::format("\t%s", instance->getName().c_str()).c_str());
+		std::for_each(instance->properties_begin(), instance->properties_end(), logProperty);
+	}
+}
+
+void nativeLogGlobalSettings()
+{
+	RBX::Log::current()->writeEntry(RBX::Log::Information, G3D::format("GlobalSettings ---------------------------------------").c_str());
+	RBX::GlobalSettings::singleton()->visitChildren(logChild);
+	RBX::Log::current()->writeEntry(RBX::Log::Information, G3D::format("End GlobalSettings -----------------------------------").c_str());
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e0c20.cpp
+// AutoRecover_0069b070.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e0c20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069b070.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,78 +16,61 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: boost::date_time::str_from_delimited_time_duration for posix_time.
-#include <string>
-#include <boost/tokenizer.hpp>
-#include <boost/date_time/posix_time/posix_time_types.hpp>
-#include <boost/date_time/int_adapter.hpp>
+#include <stdlib.h>
 
-extern "C" int fn_005be120(int a1);
-extern "C" int fn_005e01b0(int a1);
-extern "C" boost::int64_t fn_005e0020(int a1);
+// INFERRED: the CRT import is declared by hand because the headers do not declare it (called via [0x802890]).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-#define ROC_LEX_INT(s)      fn_005be120((int)&(s))
-#define ROC_LEX_USHORT(s)   ((unsigned short)fn_005e01b0((int)&(s)))
-#define ROC_LEX_I64(s)      fn_005e0020((int)&(s))
+// INFERRED: CRobloxControlColorSelector::CColorInfo is a 12-byte POD (the 0x2aaaaaab divide-by-12 pattern).
+struct CColorInfo {
+    int a, b, c;
+};
 
-extern "C" boost::int64_t* fn_005e0c20(std::string& s)
+// INFERRED: std::vector<CColorInfo> with checked-iterator proxy at +0, _Myfirst at +0xc, _Mylast at +0x10.
+struct ColorInfoVector {
+    void* proxy;
+    int   alloc[2];
+    CColorInfo* first;
+    CColorInfo* last;
+};
+
+struct VecIter {
+    void* proxy;
+    CColorInfo* ptr;
+};
+
+extern "C" int __fastcall fn_00699c60(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+extern "C" int __fastcall fn_00697c10(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+// _Vector_iterator::operator+(n), returns result through hidden pointer
+extern "C" VecIter* __fastcall fn_006900d0(VecIter* self, int unusedEdx, VecIter* ret, unsigned n);
+
+// INFERRED: std::vector<CColorInfo>::resize(size_type n, CColorInfo val)
+extern "C" int __fastcall fn_0069b070(ColorInfoVector* self, int unusedEdx, unsigned n, CColorInfo val)
 {
-    unsigned short min = 0, sec = 0;
-    int hour = 0;
-    bool is_neg = (s.at(0) == '-');
-    boost::int64_t fs = 0;
-    int pos = 0;
+    CColorInfo* last = self->last;
+    CColorInfo* first = self->first;
+    unsigned size = (unsigned)(((int)last - (int)first) / 12);
 
-    typedef std::basic_string<char>::traits_type traits_type;
-    typedef boost::char_separator<char, traits_type> char_separator_type;
-    typedef boost::tokenizer<char_separator_type,
-                             std::basic_string<char>::const_iterator,
-                             std::basic_string<char> > tokenizer;
-    typedef tokenizer::iterator tokenizer_iterator;
-
-    char sep_chars[5] = {'-', ':', ',', '.'};
-    char_separator_type sep(sep_chars);
-    tokenizer tok(s, sep);
-
-    for (tokenizer_iterator beg = tok.begin(); beg != tok.end(); ++beg) {
-        switch (pos) {
-        case 0: {
-            hour = ROC_LEX_INT(*beg);
-            break;
-        }
-        case 1: {
-            min = ROC_LEX_USHORT(*beg);
-            break;
-        }
-        case 2: {
-            sec = ROC_LEX_USHORT(*beg);
-            break;
-        }
-        case 3: {
-            int digits = static_cast<int>(beg->length());
-            if (digits >= 6) {
-                fs = ROC_LEX_I64(beg->substr(0, 6));
-            } else {
-                fs = ROC_LEX_I64(*beg);
-            }
-            if (digits < 6) {
-                int pad = 6 - digits;
-                boost::int64_t mul = 1;
-                while (pad-- > 0) mul *= 10;
-                fs *= mul;
-            }
-            break;
-        }
-        }
-        pos++;
+    if (n > size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        unsigned count = n - (unsigned)(((int)self->last - (int)self->first) / 12);
+        return fn_00699c60(self, 0, (int)self->proxy, (int)last, (int)count, (int)&val);
     }
-
-    typedef boost::posix_time::time_duration::traits_type traits;
-    boost::int64_t ticks = traits::to_tick_count(hour, min, sec, fs);
-    if (is_neg) {
-        boost::date_time::int_adapter<boost::int64_t> a(ticks);
-        ticks = (a * -1).as_number();
+    if (n < size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        CColorInfo* f = self->first;
+        void* proxy = self->proxy;
+        if (f > self->last)
+            _invalid_parameter_noinfo();
+        VecIter begin;
+        begin.proxy = self->proxy;
+        begin.ptr = f;
+        VecIter tmp;
+        VecIter* p = fn_006900d0(&begin, 0, &tmp, n);
+        VecIter out;
+        return fn_00697c10(self, 0, (int)&out, (int)p->proxy, (int)p->ptr, (int)proxy, (int)last);
     }
-    (*(boost::int64_t*)&s) = ticks;
-    return (boost::int64_t*)&s;
+    return size;
 }

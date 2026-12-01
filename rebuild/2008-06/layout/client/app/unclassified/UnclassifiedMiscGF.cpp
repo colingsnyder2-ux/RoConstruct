@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045b8c0.cpp
+// AutoRecover_00684730.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b8c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00684730.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,59 +16,78 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is boost::shared_count::shared_count(Instance* p, Creatable<Instance>::Deleter d).
-// It allocates an sp_counted_impl_pd block (0x14 bytes: vtable, use_count, weak_count, ptr, deleter).
-// On exception it runs the deleter on p and rethrows.
+#include <string>
+#include <stdlib.h>
 
-namespace RBX
+// INFERRED: draft only. Arg roles come from the disassembly and nothing was compiled.
+// Arguments are guessed as: out vec2, owner (+0x14 = TwoDManager*), text string,
+// pos vec2, scale, color, alignX, alignY, flags, quad count, extra.
+extern "C" int __fastcall fn_00684640(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int __fastcall fn_006843f0(
+    void* self,
+    int unusedEdx,
+    int a1,
+    int a2,
+    int a3,
+    int a4,
+    int a5,
+    int a6,
+    int a7,
+    int a8,
+    int a9,
+    int a10,
+    int a11,
+    int a12);
+extern "C" void __fastcall fn_00682d60(
+    void* twoD,
+    int unusedEdx,
+    std::string name,
+    float a,
+    float b,
+    float c,
+    float d,
+    float e,
+    float f,
+    float g,
+    float h,
+    int color);
+
+struct Vec2f { float x, y; };
+struct Surface { virtual void v0(); };
+struct TextOwner { char pad[0x14]; void* twoD; };
+
+struct TextDrawer {
+    char pad0[0x200];
+    int width;
+    int height;
+    int pad208;
+    int unk20c;
+    struct Dev {
+        char pad[0x24];
+        std::string material;
+    }* dev;
+};
+
+extern "C" void __fastcall fn_00684730(TextDrawer* self, int unusedEdx, Vec2f* out, TextOwner* owner,
+                                       std::string* text, Vec2f* pos, float a5, float a6, float a7,
+                                       float a8, int alignX, int alignY, int a11)
 {
-    class Instance;
-}
-
-struct DeleterStub {
-    // INFERRED: empty functor passed by value (occupies one stack dword)
-    char pad;
-};
-
-struct SharedCountStub {
-    void* pi_;
-};
-
-struct CountedImplStub {
-    const void* const* vtbl;
-    int use_count;
-    int weak_count;
-    RBX::Instance* ptr;
-    // deleter is empty; block size is 0x14 (padded by the allocator call)
-};
-
-// INFERRED: callee is operator new(0x14); the disassembly shows a single pushed argument.
-extern "C" void* fn_006a0920(int size);
-
-// vtable of sp_counted_impl_pd<Instance*, Creatable<Instance>::Deleter>
-// INFERRED: unknown global, declared as an array so its address is the vtable pointer.
-extern "C" const void* const g_0081987c[];
-
-// RBX::Creatable<RBX::Instance>::Deleter::operator()(Instance*)
-extern "C" void __fastcall fn_00405e30(DeleterStub* self, int unusedEdx, RBX::Instance* p);
-
-extern "C" SharedCountStub* __fastcall fn_0045b8c0(SharedCountStub* self, int unusedEdx,
-                                                   RBX::Instance* p, DeleterStub d)
-{
-    self->pi_ = 0;
-    try {
-        CountedImplStub* impl = (CountedImplStub*)fn_006a0920(0x14);
-        if (impl) {
-            impl->use_count = 1;
-            impl->weak_count = 1;
-            impl->vtbl = g_0081987c;
-            impl->ptr = p;
-        }
-        self->pi_ = impl;
+    float x = pos->x;
+    float y = pos->y;
+    int count = 0;
+    for (unsigned i = 0; i < text->size(); ++i)
+        if ((*text)[i] != ' ')
+            ++count;
+    if (!count) {
+        out->x = 0;
+        out->y = 0;
+        return;
     }
-    catch (...) {
-        fn_00405e30(&d, 0, p);
-        throw;
-    }
-    return self;
+    void* glyphs = malloc(count << 6);
+    // The real code lays out quads via fn_006843f0 / fn_00684640 and emits them with addQuad.
+    (void)x; (void)y; (void)owner; (void)alignX; (void)alignY; (void)a11;
+    (void)a5; (void)a6; (void)a7; (void)a8; (void)self;
+    free(glyphs);
+    out->x = 0;
+    out->y = 0;
 }

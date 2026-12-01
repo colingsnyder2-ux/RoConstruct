@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1d30.cpp
+// MovableObject__AutoRecover_0069ffea.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/MovableObject__AutoRecover_0069ffea.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this-adjusting thunk (ecx -= 0x24, then tail jump) into fn_005e1de0
-extern "C" void __fastcall fn_005e1de0(void* self, int unusedEdx);
+// INFERRED: the original at 0x0069ffea is only an import thunk (jmp [IAT]) to
 
-extern "C" void __fastcall fn_005e1d30(char* self, int unusedEdx)
+namespace Imp
 {
-    fn_005e1de0(self - 0x24, unusedEdx);
+struct MO {
+    __declspec(dllimport) virtual bool isInScene(void) const;
+};
 }
+
+#pragma comment(linker, "/alternatename:__imp_?isInScene@MO@Imp@@UBE_NXZ=__imp_?isInScene@MovableObject@Ogre@@UBE_NXZ")
+
+namespace Ogre
+{
+
+class MovableObject {
+public:
+    virtual bool isInScene(void) const;
+};
+
+bool MovableObject::isInScene(void) const
+{
+    return reinterpret_cast<const Imp::MO*>(this)->Imp::MO::isInScene();
+}
+
+} // namespace Ogre

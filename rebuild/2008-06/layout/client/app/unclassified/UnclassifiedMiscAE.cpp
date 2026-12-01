@@ -1,190 +1,111 @@
-namespace RBX {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
-}
+// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size.
+// INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
+// The constructor is declared as a real thiscall member and aliased to fn_0062a360 at link
+// time so no edx dummy load is emitted (original only sets ecx).
+#include <new>
 
-// INFERRED: global at 0x976144 holds the address of the declared Name
-extern const RBX::Name* g_00976144;
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
 
-extern "C" void fn_007f42f0()
+struct FuncHolder
 {
-    g_00976144 = &RBX::Name::declare("CFrame", 1001);
+    // INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
+    char raw[0x28];
+
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+
+    FuncHolder(const void* value); // INFERRED: == fn_0062a360 (thiscall, 1 stack arg)
+};
+
+#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
+
+extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
+{
+    return new FuncHolder(self->raw + 8);
 }
 
-// INFERRED: layout stand-ins for RBX::Reflection::BoundProp<TextureId,1>.
-// The object has a vptr at +0 (reset to the base vtable 0x80b730 by the base
-// destructor) and a heap pointer owned by a member at +0x18 that is deleted first.
+#include <stdlib.h>
 
 namespace RBX {
-
-class TextureId;
-
+class RunService;
 namespace Reflection {
-
-// INFERRED: polymorphic base whose (empty) destructor resets the vptr last.
-class PropertyDescriptorBase {
+template<class C, class Sig> class SignalDesc {
 public:
-    virtual void describe() {}
-    ~PropertyDescriptorBase() {}
-protected:
-    char pad_[0x14];          // +0x04 .. +0x17
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
 };
-
-// INFERRED: owning holder for the pointer at +0x18.
-struct OwnedPtr {
-    void* p;
-    ~OwnedPtr() { if (p) operator delete(p); }
-};
-
-template<class T, int N>
-class BoundProp : public PropertyDescriptorBase {
-public:
-    OwnedPtr owned;           // +0x18
-};
-
-} // namespace Reflection
-
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-
-} // namespace RBX
-
-#include <typeinfo>
-
-// INFERRED: 8-byte small functor payload, copied by value for op 0 (boost::function-style manager)
-struct Functor { int a; int b; };
-
-extern "C" void fn_004e7160(const Functor* in, void* out, int op)
-{
-    if (op == 3) {
-        *(const std::type_info**)out = &typeid(Functor);
-    } else if (op == 0) {
-        if (out)
-            *(Functor*)out = *in;
-    } else if (op != 1) {
-        const std::type_info** p = (const std::type_info**)out;
-        *p = (*(const std::type_info*)*p == typeid(Functor)) ? (const std::type_info*)in : 0;
-    }
+}
 }
 
-// INFERRED: this looks like a boost::function-style functor manager for a small
-// 8-byte functor stored in-place in the function buffer.
-// op 0 = clone, 1 = destroy (no-op), 3 = get_type, anything else = check_type.
-struct FunctorBuf8 {
-    int a;
-    int b;
-};
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
 
-union FunctionBuffer {
-    void* obj_ptr;
-    const std::type_info* type;
-    int data[2];
-};
+// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
+extern DescendantAddedDesc g_00973e40;
 
-extern "C" void fn_004e71c0(const FunctionBuffer* in, FunctionBuffer* out, int op)
+extern "C" void fn_007fca80();
+
+// INFERRED: the original is the static-initializer for a global with a constructor
+// and an atexit-registered destructor; the callee is declared as a plain function.
+extern "C" void fn_007f2b50()
 {
-    if (op == 3) {
-        out->type = &typeid(FunctorBuf8);
-        return;
-    }
-    if (op == 0) {
-        if (out) {
-            out->data[0] = in->data[0];
-            out->data[1] = in->data[1];
-        }
-        return;
-    }
-    if (op == 1)
-        return;
-    // check_type
-    if (*out->type == typeid(FunctorBuf8))
-        out->obj_ptr = const_cast<FunctionBuffer*>(in);
-    else
-        out->obj_ptr = 0;
+    // INFERRED: call the constructor directly on the global, no EH frame needed
+    DescendantAddedDesc* p = &g_00973e40;
+    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
 }
 
-// INFERRED: boost::function-style functor manager for an 8-byte small functor.
-// Op 0 = clone, 1 = no-op (trivial destroy), 3 = get type, other = check type.
-// Original typeinfo lives at 0x941918; the real functor type is unknown.
-struct Functor8 {
-    void* a;
-    void* b;
+// INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
+struct DescDummy {
+    void ctor(const char* name, const char* argName);
 };
 
-extern "C" void fn_004e7220(const Functor8* in, void* out, int op)
+// INFERRED: global object at 0x973ca0
+extern DescDummy g_00973ca0;
+
+extern "C" void fn_007fcac0();
+
+extern "C" void fn_007f2b70()
 {
-    switch (op) {
-    case 3:
-        *(const std::type_info**)out = &typeid(Functor8);
-        return;
-    case 0:
-        if (out)
-            *(Functor8*)out = *in;
-        return;
-    case 1:
-        return;
-    default: {
-        const std::type_info*& req = *(const std::type_info**)out;
-        req = (*req == typeid(Functor8)) ? (const std::type_info*)in : 0;
-        return;
-    }
-    }
+    g_00973ca0.ctor("DescendantRemoving", "descendant");
+    atexit((int (__cdecl*)(void))0 == 0 ? (void(__cdecl*)(void))fn_007fcac0 : 0);
 }
 
-// INFERRED: this is a boost::function functor manager for an 8-byte functor stored in-place.
-// The functor type's typeinfo is at 0x941a90 in the original.
-struct Fn004e72e0Functor {
-    int a;
-    int b;
+struct FakeBoundProp {
+    void* vtable;       // 0x973d54
+    char pad[0x14];
+    void* heapMember;   // 0x973d6c
 };
 
-// INFERRED: op 0 = clone, 1 = destroy (nothing to do), 2 = check type, 3 = get type
-extern "C" void fn_004e72e0(const void* in, void* out, int op)
-{
-    if (op == 3) {
-        *(const std::type_info**)out = &typeid(Fn004e72e0Functor);
-        return;
-    }
-    if (op == 0) {
-        if (out) {
-            const int* src = (const int*)in;
-            int* dst = (int*)out;
-            dst[0] = src[0];
-            dst[1] = src[1];
-        }
-        return;
-    }
-    if (op == 1)
-        return;
+// INFERRED: layout of the static BoundProp<TextureId,1> object
+extern FakeBoundProp g_00973d54;
+// INFERRED: base vtable address 0x80b730
+extern char g_0080b730[];
 
-    const std::type_info* ti = *(const std::type_info**)out;
-    *(const void**)out = (*ti == typeid(Fn004e72e0Functor)) ? in : 0;
+extern "C" void fn_007fc8e0(void)
+{
+    if (g_00973d54.heapMember)
+        ::operator delete(g_00973d54.heapMember);
+    g_00973d54.vtable = g_0080b730;
 }
 
+// 2008-06 007fa03c (18 B): dynamic initializer of a one-byte global in the MFC library range: the result of the
+// 007bca0b code-page helper (HttpRecovery_007bca0b.cpp) called with (0, 0x900). Names INFERRED from the body.
+int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage);   // 007bca0b
+unsigned char g_mfcCodePageResult = (unsigned char)Fn007bca0bSetCodePage(0, 0x900);   // 0097f6f0
 
-// INFERRED: boost::function-style manager. op 0 = clone, 1 = destroy, 2 = check type, 3 = get type.
-extern "C" void fn_004e7340(Functor8* in, void* out, int op)
+// Tail-call thunk: jmp 0x45b2b0
+// INFERRED: callee signature unknown; cdecl, no args touched by this thunk.
+extern "C" void fn_0045b2b0();
+
+extern "C" void fn_0045b820()
 {
-    if (op == 3) {
-        *(const std::type_info**)out = &typeid(Functor8);
-        return;
-    }
-    if (op == 0) {
-        Functor8* dst = (Functor8*)out;
-        if (dst) {
-            dst->a = in->a;
-            dst->b = in->b;
-        }
-        return;
-    }
-    if (op == 1)
-        return;
-    const std::type_info** slot = (const std::type_info**)out;
-    *slot = (**slot == typeid(Functor8)) ? (const std::type_info*)in : 0;
+    fn_0045b2b0();
 }
+
+// 0056ab60: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+#include "../../../../native-classes/Boostnamed_slot_map.cpp"
+
+// INFERRED: 0056ab60 is a 5-byte jump to std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>::~_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_0056ab60 : std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> { ~Thunk_0056ab60(); };
+Thunk_0056ab60::~Thunk_0056ab60() {}

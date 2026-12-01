@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0042dde0.cpp
+// ThreadRef__Inferred_005947f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/TmplInst_0042dde0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/ThreadRef__Inferred_005947f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "script/ScriptContext.h"
-#include "util/Object.h"
+#include "reflection/type.h"
+#include "luafunction-threadref/script/ThreadRef.h"
 
-namespace RBX
+namespace RBX { namespace Reflection {
+
+template<>
+Lua::FunctionRef& Value::convert<Lua::FunctionRef>()
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	if (isType<void>())
 	{
-		return Creatable<Instance>::create<Class>();
+		value = Lua::FunctionRef();
+		_type = &Type::singleton<Lua::FunctionRef>();
 	}
+	Lua::FunctionRef* result = boost::any_cast<Lua::FunctionRef>(&value);
+	if (!result)
+		throw std::runtime_error("Unable to cast value to RBX::Lua::FunctionRef");
+	return *result;
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::Creator::create() const;
+
+}}

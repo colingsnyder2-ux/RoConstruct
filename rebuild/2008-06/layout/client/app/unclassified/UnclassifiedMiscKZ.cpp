@@ -1,10 +1,10 @@
 // =============================================================================
-// CRobloxView__CRobloxViewRecovery_00459d60.cpp
+// Node__AutoRecover_0069fe64.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/CRobloxView__CRobloxViewRecovery_00459d60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe64.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "CRobloxView.h"
-#include "Network/Players.h"
-#include "v8datamodel/DataModel.h"
-
-// INFERRED: local flag layout and the inlined find<Players>(const Instance*) null check (00491d50); byte-proved (IDENTICAL).
-LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
+// INFERRED: the original had no source here. The linker generated the thunk from the import lib.
+namespace Ogre
 {
-    if (m_hWnd) {
-        RBX::DataModel::Lock lock(owner_170);
-        bool show = false;
-        RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
-        if (players) {
-            if (RBX::Network::Players::clientIsPresent(getDataModel().get(), true) && !players->superSafeOn())
-                show = true;
-        }
-        bool shown = reflector.m_hWnd != 0;
-        if (show != shown) {
-            if (show)
-                reflector.create(this, getDataModel().get());
-            else
-                reflector.DestroyWindow();
-            layout();
-        }
-    }
-    return 0;
+	class Node
+	{
+	public:
+		class Listener;
+		virtual void setListener(Listener* listener);
+	};
+
+	// INFERRED: stand-in for the rgmain.dll export ?setListener@Node@Ogre@@UAEXPAVListener@12@@Z.
+	struct NodeImport
+	{
+		__declspec(dllimport) void setListener(Node::Listener* listener);
+	};
+
+	void Node::setListener(Listener* listener)
+	{
+		reinterpret_cast<NodeImport*>(this)->setListener(listener);
+	}
 }

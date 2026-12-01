@@ -1,144 +1,204 @@
-// 2008-06 native SpatialHash grid lookups 0065a6f0 and 0065a7d0 (inactive).
-// INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of
-// line; its recursive inner call is the separate instance 0059a190). Forcing the inline expansion reproduces 0065a6f0.
-#define inline __forceinline
-#include <G3D/Array.h>
-#undef inline
-#include "v8world/SpatialHash2008.h"
-#include "v8world/Primitive2008.h"
+// 2008-06 native RBX::World rows of the World.cpp unit 005e9150..005eaeef (inactive), application range
+// 005e8000..005f4000. Built against Colin's native-headers/engine-world/v8world/World.h and ContactManager.h (read-only;
+// the recorder puts native-headers/engine-world first, as record_native_geometry_service.py does) and the native
+// v8world/JointStage2008.h. Layout evidence used by these bodies (World() 005ea920): four Notifier bases at +0x0 /
+// +0x20 / +0x40 / +0x60 (vtables 0083f8d8 / 0083f8c8 / 0083f8b8 / 0083f8a8), contactManager +0x84 (new 0x14,
+// ContactManager(World*) 0060d260), first stage +0x88 (new 0x10, CleanStage(NULL, this) 0064a310), touch +0x8c,
+// touchOther +0x98, inJointNotification +0xa5, primitives +0xac (size +0xb0). Members past +0xb8 (numJoints +0xe4,
+// numContacts +0xe8, numLinkCalls +0xec) are off by 0xc in the header (see the recorder's PROPOSALS) and are not used.
+// Verified by tests/record_native_app_unit5e8_2008.py.
+#undef _RELEASEASSERT
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8world/Contact.h"
+#include "v8world/IWorldStage.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/CleanStage2008.h"
 
 namespace RBX
 {
-	// 0065a6f0
-	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	Kernel& World::getKernel()
 	{
-		int hash = getHash(level, grid);
+		return *jointStage->getKernel();
+	}
 
-		for (SpatialNode* node = levels[level][hash].nodes; node != NULL; node = node->nextHashLink)
+	int World::getMetric(IWorldStage::MetricType metricType) const
+	{
+		return jointStage->getMetric(metricType);
+	}
+
+	void World::onPrimitiveContactParametersChanged(Primitive* p)
+	{
+		for (Contact* curContact = p->getFirstContact(); curContact != NULL; curContact = p->getNextContact(curContact))
 		{
-			if (node->gridId.x == grid.x && node->gridId.y == grid.y && node->gridId.z == grid.z)
-				found.append(node->primitive);
+			curContact->onPrimitiveContactParametersChanged();
 		}
 	}
 
-	// 0065a7d0
-	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	void World::onPrimitiveExtentsChanged(Primitive* p)
 	{
-		Vector3int32 g = grid;
-
-		for (int level = 0; level < spatialHashLevels; level++)
-		{
-			getPrimitivesAtGrid(level, g, found);
-			g.x >>= 1;
-			g.y >>= 1;
-			g.z >>= 1;
-		}
+		contactManager->onPrimitiveExtentsChanged(p);
 	}
 
-	// 00659920 (`ret 8`; caller destroyNode 0065a080): clears the child bit (x + 2y + 4z of the original grid at each depth) in
-	// the tree node of every level above `level` and releases tree nodes that end up unreferenced and childless, stopping at
-	// the first one that is still in use. INFERRED name (the 2007 SpatialHash has no tree levels).
-	// PARKED: 231 B vs 231 B, 96.1%: only the scheduling of the hash xor chain vs the pushes of the &parentGrid argument differs
-	// (target pushes &parentGrid before finishing the hash). Rejected: hash in a local before the call, member-wise
-	// parentGrid assignment.
-	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
+	void World::onPrimitiveGeometryTypeChanged(Primitive* p)
 	{
-		for (int i = level + 1; i < spatialHashLevels; i++)
-		{
-			int shift = i - level;
-			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
-			SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
+		contactManager->onPrimitiveGeometryTypeChanged(p);
+	}
 
-			int child = ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
-			tree->childMask &= ~(1 << child);
-			tree->children[child] = 0xffff;
-
-			if (tree->refCount != 0 || tree->childMask != 0)
-				break;
-
-			releaseTreeNode(tree);
-		}
+	void World::onPrimitiveTouched(Primitive* touchP, Primitive* touchOtherP)
+	{
+		touch.append(touchP);
+		touchOther.append(touchOtherP);
 	}
 }
 
-// 2008-06 native RBX::BlockBlockContact loadGeoPairEdgeEdge 00607ea0 / loadGeoPairEdgeEdgePlane 00608030.
-// Statement order from the byte-exact mined analogs src/2008-06/00607ea0.cpp and src/2008-06/00608030.cpp.
-// Real declarations: native-headers/leaves2008/BlockBlockContact2008.h and its included 2008 engine headers.
-// Both functions proved byte-exact (238 B / 296 B) with identity by agent_prove.py 2026-11-19.
-//
-// GEO_BLOCK(i) loads Primitive::geometry (Primitive +0x9c, documented in Primitive2008.h) from the Edge's
-// prim0/prim1 array (Edge +0xc, documented in Edge.h). The byte-exact analogs use the direct field chain
-// `bodies[i]->faces`; the public inline accessors getPrimitive(i)->getGeometry() carry an inline-call
-// boundary that makes MSVC evaluate the getEdgeVertex argument before the object pointer, changing the
-// register/spill plan. The direct field access reproduces the original schedule. No struct is defined here.
-//
-// The std::pair<int,float> scratch reproduces the analog's `struct Saved { int value; float extent; }`
-// stack layout (int in the lower slot +0x10, float in +0x14) without defining a type in this unit.
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#include <utility>
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Vector2.h>
-#include <G3D/Vector3int16.h>
-#include "AppUnit658/Edge.h"
-#include "v8kernel/KernelIndex.h"
-#include "v8world/Geometry2008.h"
-#include "util/Guid.h"
-#include "util/Vector3int32.h"
-#include "util/Extents.h"
-#include "util/SurfaceType.h"
-#include "util/ComputeProp.h"
-#include "util/NormalId.h"
-#include "v8kernel/Connector2008.h"
-#include "v8world/Contact2008.h"
-#include "v8world/Block2008.h"
-#include "leaves2008/BlockBlockContact2008.h"
+// 2008 SpatialHash layout (nodesOut +0x78, maxBucket +0x7c): 005e9170 / 005e9180; the donor SpatialHash.h is the 2009 one.
+#include "v8world/SpatialHash2008.h"
+#include "v8world/Assembly.h"
 
 namespace RBX
 {
-	// donor v8world/Contact.h inline (declared in BlockBlockContact2008.h); needs the complete 2008 Block.
-	inline Block* BlockBlockContact::block(int i)
+	// 005e9170: mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
+	// Identity: the slot after getMetric 005e9160 and before onPrimitiveContactParametersChanged 005e9190 in donor
+	// World.cpp order; registry placeholder func_005e9170.
+	int World::getNumHashNodes() const
 	{
-		return static_cast<Block*>(getPrimitive(i)->getGeometry());
+		return contactManager->getSpatialHash().getNodesOut();
 	}
 
-	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
-	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
-
-	// 00607ea0: the analog loads the two bodies (second/b1 then first/b0) into locals before create, then
-	// computes mappedSecond (b1) before mappedFirst (b0). Match that statement order with real classes.
-	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
+	// 005e9180: same shape, [spatialHash+0x7c] (registry placeholder func_005e9180).
+	int World::getMaxBucketSize() const
 	{
-		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
-		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
-
-		Body* body1 = getPrimitive(b1)->getBody();
-		Body* body0 = getPrimitive(b0)->getBody();
-		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PAIR, edgeNormal0, edgeNormal1);
-
-		const G3D::Vector3* offset1 = GEO_BLOCK(b1)->getEdgeVertex(edge1);
-		const G3D::Vector3* offset0 = GEO_BLOCK(b0)->getEdgeVertex(edge0);
-		matched->setEdgeEdge(offset0, offset1, edgeNormal0, edgeNormal1);
+		return contactManager->getSpatialHash().getMaxBucket();
 	}
 
-	// 00608030: analog loads primitive1 (b1) / primitive0 (b0) bodies before create, computes saved.extent
-	// from geometry0 (b0) first, then id1 (b1) before id0 (b0), then stores in setEdgeEdgePlane order.
-	void BlockBlockContact::loadGeoPairEdgeEdgePlane(int edgeBody, int planeBody, int edge0, int edge1)
+	// 005e91d0 World::onAssemblyExtentsChanged: built in native-classes/RBXWorldRecovery_005e9170.cpp (batch 28) against
+	// the 2008 Assembly of v8world/AssemblyLayout.h (assemblyPrimBegin 005e5fa0 / assemblyPrimEnd 005e5fc0), which this
+	// unit's donor engine-world headers cannot reach.
+
+	void World::createJoints(Primitive *p)
 	{
-		NormalId edgeNormal0 = block(edgeBody)->getEdgeNormal(edge0);
-		NormalId edgeNormal1 = block(planeBody)->getEdgeNormal(edge1);
+		createJoints(p, NULL);
+	}
 
-		Body* body1 = getPrimitive(planeBody)->getBody();
-		Body* body0 = getPrimitive(edgeBody)->getBody();
-		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PLANE_PAIR, edgeNormal0, edgeNormal1);
+	void World::destroyJoints(Primitive *p)
+	{
+		destroyJoints(p, NULL);
+	}
 
-		Block* geometry0 = GEO_BLOCK(edgeBody);
-		std::pair<int, float> saved;
-		saved.second = geometry0->getGridSize()[edgeNormal0 % 3];
-		saved.first = planeID;
+	void World::createJointsToWorld(const G3D::Array<Primitive*>& primitives)
+	{
+		std::set<Primitive*> ignore;
+		for (int i = 0; i < primitives.size(); i++)
+			ignore.insert(primitives[i]);
 
-		const G3D::Vector3* offset1 = GEO_BLOCK(planeBody)->getEdgeVertex(edge1);
-		const G3D::Vector3* offset0 = geometry0->getEdgeVertex(edge0);
-		matched->setEdgeEdgePlane(offset0, offset1, edgeNormal0, edgeNormal1, (NormalId)saved.first, saved.second);
+		for (int i = 0; i < primitives.size(); i++)
+			createJoints(primitives[i], &ignore);
+	}
+
+	void World::destroyJointsToWorld(const G3D::Array<Primitive*>& primitives)
+	{
+		std::set<Primitive*> ignore;
+		for (int i = 0; i < primitives.size(); i++)
+			ignore.insert(primitives[i]);
+
+		for (int i = 0; i < primitives.size(); i++)
+			destroyJoints(primitives[i], &ignore);
+	}
+
+	void World::joinAll()
+	{
+		for (int i = 0; i < primitives.size(); i++)
+			createJoints(primitives[i]);
+	}
+
+	template void Notifier<World, AutoJoin>::raise(AutoJoin) const;
+	template void Notifier<World, AutoDestroy>::raise(AutoDestroy) const;
+	template void Notifier<World, AssemblyPhysicsOn>::raise(AssemblyPhysicsOn) const;
+	template void Notifier<World, AssemblyPhysicsOff>::raise(AssemblyPhysicsOff) const;
+}
+
+// World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
+#include "v8world/SimJobStage2008.h"
+#include "v8world/SleepStage.h"
+#include "v8world/ClumpStage.h"
+
+namespace RBX
+{
+	// 005e9240: mov ecx, [ecx+0x88]; jmp CleanStage::onJointPrimitiveNulling 0064a420
+	void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
+	{
+		jointStage->onJointPrimitiveNulling(j, p);
+	}
+
+	// 005e9250: tail call of CleanStage::onJointPrimitiveSet 0064a460
+	void World::onJointPrimitiveSet(Joint* j, Primitive* p)
+	{
+		jointStage->onJointPrimitiveSet(j, p);
+	}
+
+	// 005e9260 (donor World::insertContact): the first stage (+0x88) gets the contact as a new edge (slot 4,
+	// vtable +0x10), then numContacts (+0xe8) is incremented. Callers ContactManager::onNewPair 0060d8c8 / getHit.
+	void World::insertContact(Contact* c)
+	{
+		jointStage->onEdgeAdded(c);
+		numContacts++;
+	}
+
+	// 005e9280 (donor World::destroyContact): onEdgeRemoving (slot 5, vtable +0x14), the virtual deleting destructor
+	// of the contact, then --numContacts. Caller ContactManager::onPrimitiveGeometryTypeChanged 0060d995.
+	void World::destroyContact(Contact* c)
+	{
+		jointStage->onEdgeRemoving(c);
+		delete c;
+		numContacts--;
+	}
+
+	// 005e93b0: IStage::findStage walk (getStageType slot 1) for SIMJOB_STAGE 6
+	SimJobStage& World::getSimJobStage()
+	{
+		return *rbx_static_cast<SimJobStage*>(jointStage->findStage(IStage::SIMJOB_STAGE));
+	}
+
+	// 005e93e0: IStage::findStage walk for SLEEP_STAGE 5
+	SleepStage* World::getSleepStage()
+	{
+		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
+	}
+
+	// 005e9460: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064cda0 (donor World.cpp order: onPrimitiveCanSleepChanged)
+	void World::onPrimitiveCanSleepChanged(Primitive* p)
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
+	}
+
+	// 005e94a0: findStage(CLUMP_STAGE 2) walk, then ClumpStage::onPrimitiveAddedAnchor 0064cc40
+	void World::onPrimitiveAddedAnchor(Primitive* p)
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveAddedAnchor(p);
+	}
+
+	// 005e94e0: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064ccf0 (anchor removal)
+	void World::onPrimitiveRemovingAnchor(Primitive* p)
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveRemovingAnchor(p);
+	}
+
+	// 005e9520: findStage(CLUMP_STAGE 2) walk, then tail call of ClumpStage 0064cad0 (no argument: process)
+	void World::update()
+	{
+		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
+	}
+
+	// 005e9dd0 (registry placeholder func_005e9dd0; `ret 4`, only caller World::insertJoint 005ea320 at 005ea34e, after
+	// Primitive::getJoint(p0, p1) 005e7ce0 found an existing joint): the private World::destroyJoint(Joint*) that the
+	// engine-world World.h declares (no body elsewhere). Sets inJointNotification (+0xa5), raises AutoDestroy through
+	// the +0x20 Notifier base (005e99d0), clears the flag: the donor insertJoint inline block, out of line in 2008.
+	void World::destroyJoint(Joint* j)
+	{
+		inJointNotification = true;
+		Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
+		inJointNotification = false;
 	}
 }
 

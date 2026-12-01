@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005004d0.cpp
+// AutoRecover_004d81c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005004d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004d81c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,98 +16,103 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no native headers were visible, so all types and callees are declared locally.
-// INFERRED: this is a Mesh-derived constructor that builds one Level via a LevelBuilder.
-// INFERRED: the exact LevelBuilder layout and the mapToUvw_Legacy signature are guesses.
-#include <windows.h>
+// INFERRED: no headers were provided, so every type here is a local stand-in
+// reconstructed from the disassembly. The call order and control flow follow
+// the disassembly; the types and the temporaries' stack layout are guesses.
 
-struct Vec3 { float x, y, z; };
-struct Vec2 { float x, y; };
-
-struct MeshSelf;
-
-extern "C" {
-    // INFERRED: vtable of the derived mesh class (unknown global)
-    extern void* g_008271b8[];
-
-    int  fn_006a0920(int a1);                                          // operator new
-    void __fastcall fn_00548570(void* self, int unusedEdx);            // Mesh::Mesh()
-    void* __fastcall fn_004dd2e0(void* self, int unusedEdx, int prim); // Level::Level(Primitive)
-    void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* rcpLevel); // Array<RCP<Level>>::append
-    void __fastcall fn_0045ad90(void* self, int unusedEdx);            // zeroWeakPointers
-    void __fastcall fn_00598fa0(void* slot, int unusedEdx, void* p);   // RCP::setPointer
-    int  __fastcall fn_004fdaf0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    // INFERRED: 3 visible args (hidden return, vector, face).
-    Vec3* fn_005ec9d0(Vec3* out, const Vec3* v, int face);
-    Vec2* __fastcall fn_005185d0(void* self, int unusedEdx);           // x0y0 (returns pointer to data)
-    void __fastcall fn_00500ca0(void* builder, int unusedEdx, int face, int purpose); // buildFace
-}
-
-static inline int fbits(float f)
-{
-    union { float f; int i; } u;
-    u.f = f;
-    return u.i;
-}
-
-struct RcObj
-{
-    void** vtbl;
-    volatile LONG refCount;
+struct sp_counted_base {
+    virtual void dispose() = 0;   // vtbl+0 (dispose)
+    virtual void destroy() = 0;   // vtbl+4
+    virtual void unused() = 0;    // vtbl+8
+    int use_count;                // +4
+    int weak_count;               // +8
 };
 
-static void releaseRc(RcObj* p)
+struct SlotData {
+    int pad0;
+    int pad1;
+    int connectionState;          // +8, tested for non-zero
+};
+
+struct SlotBase {
+    int pad[7];
+    SlotData* data;               // +0x1c
+};
+
+struct SignalImpl;
+
+struct Connection {
+    int pad0;
+    int p1;                       // +4
+    int p2;                       // +8
+    unsigned char flag;           // +0xc
+};
+
+struct AnyHolder {
+    struct Vt { void (__fastcall *dtor)(AnyHolder*, int, int); };
+    Vt* vt;
+};
+
+struct Owner {
+    SignalImpl* signal;           // [this]
+};
+
+struct SharedCount {
+    int* px;
+    sp_counted_base* pn;
+};
+
+// INFERRED: the disassembly pushes a single stack argument (4) and cleans it
+// up with "add esp, 4", so this is really an allocator, i.e. operator new.
+// The brief's declaration of this callee as a __fastcall helper with 7 args
+// does not match the call site.
+extern "C" void* __cdecl fn_006a0920(unsigned size);
+
+extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
+extern "C" void __cdecl fn_0047d410(SharedCount* a, int* b, int* c);
+extern "C" void __fastcall fn_004d7d50(void* self, int unusedEdx, void* func);
+extern "C" void __fastcall fn_004915b0(SlotBase* self, int unusedEdx, void* outSharedPtr, void* a);
+extern "C" void __fastcall fn_0056a900(SignalImpl* self, int unusedEdx, void* ret, void* slotData, void* any);
+
+extern "C" Connection* __fastcall fn_004d81c0(Owner* self, int unusedEdx,
+                                              Connection* ret, int* value,
+                                              SlotBase* slot, void* unused4)
 {
-    if (p) {
-        if (InterlockedDecrement(&p->refCount) == 0) {
-            fn_0045ad90(p, 0);
-            ((void (__thiscall*)(void*, int))p->vtbl[0])(p, 1);
+    SlotData* d = slot->data;
+    if (!d || d->connectionState == 0) {
+        ret->p1 = 0;
+        ret->p2 = 0;
+        ret->flag = 0;
+        return ret;
+    }
+
+    int* p = (int*)fn_006a0920(4);
+    if (p)
+        *p = *value;
+
+    SharedCount sc;
+    fn_0042a800(&sc, 0, p);
+    SharedCount tmp;
+    fn_0047d410(&tmp, p, p);
+
+    AnyHolder* any = 0;
+    fn_004d7d50(&any, 0, (char*)slot + 8);
+
+    struct { void* a; void* b; } sharedData;
+    fn_004915b0(slot, 0, &sharedData, &sharedData);
+
+    fn_0056a900(self->signal, 0, ret, sharedData.a, &sc);
+
+    if (any)
+        any->vt->dtor(any, 0, 1);
+
+    sp_counted_base* pn = sc.pn;
+    if (pn) {
+        if (--pn->use_count == 0) {
+            pn->dispose();
+            if (--pn->weak_count == 0)
+                pn->unused();
         }
     }
-}
-
-extern "C" MeshSelf* __fastcall fn_005004d0(MeshSelf* self, int unusedEdx, const Vec3* size, int face, const Vec2* scale)
-{
-    fn_00548570(self, 0);
-    // INFERRED: derived-class vtable assignment
-    *(void***)self = g_008271b8;
-
-    const float* pz = &size->z;
-    const float* pm = (size->x > *pz) ? pz : &size->x;
-    // INFERRED: bevel factor constant (global float in original)
-    float bevel = *pm * 0.1f;
-
-    RcObj* level = 0;
-    void* mem = (void*)fn_006a0920(0x28);
-    if (mem)
-        level = (RcObj*)fn_004dd2e0(mem, 0, 5);
-
-    RcObj* held = 0;
-    if (level) {
-        held = level;
-        InterlockedIncrement(&level->refCount);
-    }
-    fn_004dcbb0((char*)self + 0xc, 0, &held);
-    releaseRc(held);
-
-    void* slot = 0;
-    fn_00598fa0(&slot, 0, level);
-
-    char builder[0x40];
-    fn_004fdaf0(builder, 0, (int)slot, fbits(size->x), fbits(size->y), fbits(size->z), 0, 9, fbits(bevel));
-
-    Vec3 uvw;
-    Vec3* r = fn_005ec9d0(&uvw, size, face);
-    Vec2* xy = fn_005185d0(r, 0);
-    // INFERRED: scale constant (global float in original)
-    const float k = 1.0f;
-    float a = xy->x * k;
-    float b = k * xy->y;
-    *(float*)(builder + 0x18) = a / scale->x;
-    *(float*)(builder + 0x1c) = b / scale->y;
-
-    fn_00500ca0(builder, 0, face, 1);
-
-    releaseRc(*(RcObj**)(builder + 0xc));
-    return self;
+    return ret;
 }

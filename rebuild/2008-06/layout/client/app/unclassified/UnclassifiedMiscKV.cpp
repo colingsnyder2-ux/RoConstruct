@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1430.cpp
+// AutoRecover_0069ffc0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1430.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffc0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this-adjustor thunk (this -= 0xc4, tail-jump). Callee's return type and stack args are unknown, so it is declared as taking only ecx/edx and returning int.
-extern "C" int __fastcall fn_005e1470(char* self, int unusedEdx);
-
-extern "C" int __fastcall fn_005e1430(char* self, int unusedEdx)
+// INFERRED: the target is a linker import thunk (jmp [0x8044d8]) into rgmain.dll's Ogre.
+namespace Ogre
 {
-    return fn_005e1470(self - 0xc4, unusedEdx);
+class SceneManager;
+class MovableObject {
+public:
+    virtual SceneManager* _getManager() const;
+};
+}
+
+// INFERRED: one-arg __fastcall puts this in ecx only (edx untouched), so the tail call is a bare jmp.
+extern "C" __declspec(dllimport) Ogre::SceneManager* __fastcall
+    fn_0069ffc0(const Ogre::MovableObject* self);
+
+Ogre::SceneManager* Ogre::MovableObject::_getManager() const
+{
+    return fn_0069ffc0(this);
 }

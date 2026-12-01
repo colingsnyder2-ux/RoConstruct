@@ -1,269 +1,279 @@
-// INFERRED: 8-byte element {payload, float sort key at +4}; 3-element sorting network, cdecl.
-struct KeyedPair {
-    int value;
-    float key;
+// INFERRED: no headers were provided for this function, so every type below is a local
+// reconstruction from the offsets in the disassembly.
+
+namespace boost {
+    void call_once(void (*func)(), long& flag);
+}
+
+namespace G3D {
+    class System {
+    public:
+        static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+        static void memset(void* dst, unsigned char value, unsigned int n);
+    };
+}
+
+namespace RBX {
+    // INFERRED: 12-byte mutex object located at registry + 0x10
+    class GuidRegistryMutex {
+        int pad[3];
+    public:
+        void lock();
+        void unlock();
+    };
+}
+
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
 };
 
-static inline void swapPair(KeyedPair* a, KeyedPair* b)
-{
-    if (a != b) {
-        KeyedPair t = *a;
-        *a = *b;
-        *b = t;
-    }
-}
-
-extern "C" void fn_0067c800(KeyedPair* a, KeyedPair* b, KeyedPair* c)
-{
-    if (a->key > b->key)
-        swapPair(b, a);
-    if (b->key > c->key)
-        swapPair(c, b);
-    if (a->key > b->key)
-        swapPair(b, a);
-}
-
-// INFERRED: 8-byte POD element, copy-constructed via placement new in a fill_n loop
-struct Elem8 {
-    unsigned int a;
-    unsigned int b;
+// INFERRED: std::map-like tree: 0x18 bytes of unknown fields, then head and size
+struct TreeMap {
+    int pad[6];
+    TreeNode* head;
+    int size;
 };
 
-extern "C" void fn_0067ca20(Elem8* dest, unsigned int count, const Elem8* value)
-{
-    if (count > 0) {
-        do {
-            if (dest) {
-                dest->a = value->a;
-                dest->b = value->b;
-            }
-            --count;
-            ++dest;
-        } while (count > 0);
-    }
-}
-
-// INFERRED: std::make_heap loop over 8-byte elements; callee is the adjust-heap helper, cdecl with 5 stack args (add esp,0x14).
-struct HeapElem { int a; int b; };
-
-extern "C" void fn_0067c780(HeapElem* first, int hole, int len, int a, int b);
-
-extern "C" void fn_0067cae0(HeapElem* first, HeapElem* last)
-{
-    int len = (int)(last - first);
-    int parent = len / 2;
-    if (parent > 0) {
-        do {
-            --parent;
-            fn_0067c780(first, parent, len, first[parent].a, first[parent].b);
-        } while (parent > 0);
-    }
-}
-
-// INFERRED: 8-byte element sorted by its float at offset 4 (ascending insertion sort,
-// the std::sort small-range case). The first field is an opaque payload.
-struct SortElem8 {
-    int payload;
-    float key;
+struct GuidRegistry {
+    int unk0;
+    int f4;
+    void* f8;
+    int fC;
+    RBX::GuidRegistryMutex mutex; // 0x10
+    TreeMap map1;                 // 0x1c
+    TreeMap map2;                 // 0x3c
 };
 
-extern "C" void fn_0067cb30(SortElem8* first, SortElem8* last)
+extern "C" int __fastcall fn_004d8f80(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d83e0(TreeMap* self, int unusedEdx, TreeNode* where);
+extern "C" void __fastcall fn_004d8470(TreeMap* self, int unusedEdx, TreeNode* where);
+extern "C" void fn_004d98d0();
+
+// INFERRED: call_once flag at 0x97274c and singleton pointer at 0x972734
+extern "C" long g_registryOnceFlag;
+extern GuidRegistry* g_registry;
+
+namespace {
+struct ScopedGuidLock {
+    RBX::GuidRegistryMutex* m;
+    explicit ScopedGuidLock(RBX::GuidRegistryMutex* mm) : m(mm) { m->lock(); }
+    ~ScopedGuidLock() { m->unlock(); }
+};
+}
+
+extern "C" void fn_004db310()
 {
-    if (first == last)
+    boost::call_once(fn_004d98d0, g_registryOnceFlag);
+
+    GuidRegistry* r = g_registry;
+    ScopedGuidLock lock(&r->mutex);
+
+    fn_004d8f80(r, 0);
+
+    r->fC = 0x14;
+    r->f4 = 0;
+    r->f8 = G3D::System::alignedMalloc(0x50, 0x10);
+    G3D::System::memset(r->f8, 0, r->fC * 4);
+
+    // clear map1
+    fn_004d83e0(&r->map1, 0, r->map1.head->parent);
+    r->map1.head->parent = r->map1.head;
+    r->map1.size = 0;
+    r->map1.head->left = r->map1.head;
+    r->map1.head->right = r->map1.head;
+
+    // clear map2
+    fn_004d8470(&r->map2, 0, r->map2.head->parent);
+    r->map2.head->parent = r->map2.head;
+    r->map2.size = 0;
+    r->map2.head->left = r->map2.head;
+    r->map2.head->right = r->map2.head;
+}
+
+extern "C" char g_00826be0[];   // INFERRED: unnamed global at 0x00826be0 in the original
+struct Local_004d8700 {
+    int f(int a, int b, int c);
+};
+
+// INFERRED: convertToValue(const std::string&, CoordinateFrame&) takes a single stack arg here (pointer to the 2-dword local)
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" Local_004d8700* __fastcall fn_004d8700(Local_004d8700* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826be0);
+        return self;
+    }
+    *(int*)self = 0;
+    return self;
+}
+
+extern "C" char g_00826be8[];   // INFERRED: unnamed global at 0x00826be8 in the original
+// INFERRED: the callee takes (const std::string&, CoordinateFrame&) style args; modeled as the analog's
+// pointer-to-local with the two string-ish dwords stored in the local, matching the verified analog.
+struct Local_004d8760 {
+    int f(int a, int b, int c);
+};
+
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" Local_004d8760* __fastcall fn_004d8760(Local_004d8760* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826be8);
+        return self;
+    }
+    *(int*)self = 0;
+    return self;
+}
+
+// INFERRED: the original defines a static SignalDesc in RunStateOwner.cpp.
+// A header for this template is not available, so a minimal local declaration is used.
+// Its constructor is emitted at 0x556960 and the destructor at 0x7fc810 (the atexit handler).
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class Sig>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg0);
+    ~SignalDesc();
+};
+}
+
+// INFERRED: the object lives at 0x973b40 as a static of type SignalDesc<RunService, void(float)>
+static Reflection::SignalDesc<RunService, void(float)> event_Heartbeat("Heartbeat", "interval");
+}
+
+extern "C" int __fastcall fn_00679120(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: std::vector<float>-like with a dword at 0 (proxy/allocator) and begin/last/end at +0xc/+0x10/+0x14
+struct FloatVec {
+    int proxy;
+    int pad[2];
+    float* first;
+    float* last;
+    float* end;
+};
+
+extern "C" void __fastcall fn_00679920(FloatVec* self, int unusedEdx, const float* val)
+{
+    int cap = self->first ? (int)(self->end - self->first) : 0;
+    if ((int)(self->last - self->first) < cap) {
+        *self->last++ = *val;
         return;
-    for (SortElem8* it = first + 1; it != last; ++it) {
-        SortElem8 val = *it;
-        if (val.key < first->key) {
-            // shift the whole prefix up by one and put val at the front
-            for (SortElem8* p = it; p != first; --p)
-                *p = *(p - 1);
-            *first = val;
-        } else {
-            // unguarded linear insert
-            SortElem8* hole = it;
-            while (val.key < (hole - 1)->key) {
-                *hole = *(hole - 1);
-                --hole;
-            }
-            *hole = val;
-        }
     }
+    int out[2];
+    fn_00679120(self, 0, (int)out, self->proxy, (int)self->last, (int)val);
 }
 
-#include <algorithm>
+#include <windows.h>
+#include <objbase.h>
 
-// INFERRED: 8-byte element ordered by the float at +4 (fld dword [e+4]); the
-// callee name says double*, but the compares are 32-bit float loads.
-struct Elem {
-    int a;
-    float key;
+// INFERRED: globals at 0x97db4c (result) / 0x97db50 (initialized flag); GUIDs at 0x81e448 / 0x81e458.
+extern void* g_cachedResult;
+extern bool g_cachedInit;
+extern const CLSID g_clsid;
+extern const IID g_iid;
+
+// INFERRED: COM interface, only vtable slots 0x48, 0x5c and Release(2) are used.
+struct IUnknownLike {
+    void** vtbl;
 };
 
-struct ElemPair {
-    Elem* first;
-    Elem* second;
-};
-
-static inline bool lessE(const Elem& x, const Elem& y) { return x.key < y.key; }
-
-extern "C" void fn_0067ca50(Elem* a, Elem* b, Elem* c); // ?$_Median@PAN@std@@YAXPAN00@Z
-
-// std::_Unguarded_partition(first, last) with hidden pair return (cdecl).
-extern "C" ElemPair fn_0067cc00(Elem* first, Elem* last)
+extern "C" void* fn_00678510()
 {
-    Elem* mid = first + (last - first) / 2;
-    fn_0067ca50(first, mid, last - 1);
-
-    Elem* pfirst = mid;
-    Elem* plast = pfirst + 1;
-
-    while (first < pfirst && !lessE(*(pfirst - 1), *mid) && !lessE(*mid, *(pfirst - 1)))
-        --pfirst;
-    while (plast < last && !lessE(*plast, *mid) && !lessE(*mid, *plast))
-        ++plast;
-
-    Elem* gfirst = plast;
-    Elem* glast = pfirst;
-
-    for (;;) {
-        for (; gfirst < last; ++gfirst) {
-            if (lessE(*mid, *gfirst))
-                continue;
-            if (lessE(*gfirst, *mid))
-                break;
-            std::iter_swap(plast, gfirst);
-            ++plast;
+    if (!g_cachedInit) {
+        IUnknownLike* obj = 0;
+        void* out = 0;
+        CoInitialize(0);
+        if (CoCreateInstance(g_clsid, 0, CLSCTX_INPROC_SERVER, g_iid, (void**)&obj) >= 0) {
+            ((HRESULT (__stdcall*)(IUnknownLike*, int))obj->vtbl[0x48 / 4])(obj, 0);
+            DWORD flags = 0x10004000;
+            if (((HRESULT (__stdcall*)(IUnknownLike*, DWORD*, void**, void**))obj->vtbl[0x5c / 4])(obj, &flags, &g_cachedResult, &out) < 0) {
+                g_cachedResult = 0;
+                out = 0;
+            }
+            ((ULONG (__stdcall*)(IUnknownLike*))obj->vtbl[8 / 4])(obj);
         }
-        for (; first < glast; --glast) {
-            if (lessE(*(glast - 1), *mid))
-                continue;
-            if (lessE(*mid, *(glast - 1)))
-                break;
-            --pfirst;
-            std::iter_swap(pfirst, glast - 1);
-        }
-        if (glast == first && gfirst == last) {
-            ElemPair r = { pfirst, plast };
-            return r;
-        }
-        if (glast == first) {
-            if (plast != gfirst)
-                std::iter_swap(pfirst, plast);
-            ++plast;
-            std::iter_swap(pfirst, gfirst);
-            ++pfirst;
-            ++gfirst;
-        } else if (gfirst == last) {
-            --glast;
-            --pfirst;
-            std::iter_swap(glast, pfirst);
-            std::iter_swap(pfirst, --plast);
-        } else {
-            std::iter_swap(gfirst, --glast);
-            ++gfirst;
-        }
+        CoUninitialize();
+        g_cachedInit = true;
     }
+    return g_cachedResult;
+}
+
+// INFERRED: std::__adjust_heap shape (sift down to leaf, then push-heap via fn_00678660)
+extern "C" void fn_00678660(float* first, int hole, int top, float value);
+
+extern "C" void fn_00678780(float* first, int hole, int len, float value)
+{
+    int top = hole;
+    int child = 2 * hole + 2;
+    while (child < len) {
+        if (first[child - 1] > first[child])
+            --child;
+        first[hole] = first[child];
+        hole = child;
+        child = 2 * child + 2;
+    }
+    if (child == len) {
+        first[hole] = first[len - 1];
+        hole = len - 1;
+    }
+    fn_00678660(first, hole, top, value);
 }
 
 #include <string>
 
-// INFERRED: font layout from offsets only: char widths at +0, cell size at +0x200/+0x204
-struct FontObj {
-    int widths[128];
-    int cellW;
-    int cellH;
+// INFERRED: red-black tree node layout of a std::map<std::string, T> (MSVC 2008 release).
+struct MapNode {
+    MapNode*    left;      // +0x00
+    MapNode*    parent;    // +0x04
+    MapNode*    right;     // +0x08
+    std::string key;       // +0x0c
+    char        pad[0x7d - 0x0c - sizeof(std::string)];
+    char        isnil;     // +0x7d
 };
 
-// INFERRED: arg meanings guessed from the disassembly
-extern "C" void __fastcall fn_006843f0(FontObj* self, int unusedEdx,
-    float* out, const std::string* text, double x, double y,
-    double scaleW, double scaleH, int mono, float* quads)
+// INFERRED: owner class holds the map's head node pointer at +0x18
+struct MapOwner {
+    char     pad[0x18];
+    MapNode* head;
+};
+
+// lower_bound on a string-keyed map; returns head node if not found
+extern "C" MapNode* __fastcall fn_00678830(MapOwner* self, int unusedEdx, const std::string& key)
 {
-    double sx = scaleW / self->cellW;
-    double sy = scaleH / self->cellH;
-    float v = (float)(self->widths[0x4D] * 0.5f * sy);
-    unsigned n = (unsigned)text->size();
-    for (unsigned i = 0; i < n; i++) {
-        unsigned char c = (*text)[i] & 0x7f;
-        if (c != 0x20) {
-            int row = c >> 4;
-            int col = c & 0xf;
-            double xx = x;
-            if (!mono)
-                xx = x * (self->cellW - self->widths[c]) * sx;
-            quads[0] = (float)(self->cellW * col);
-            quads[1] = (float)(self->cellH * row + 1);
-            quads[2] = (float)xx;
-            quads[3] = (float)(xx + sx);
-            quads[4] = (float)(self->cellW * (col + 1) - 1);
-            quads[5] = (float)(self->cellH * (row + 1) - 2);
-            quads[6] = v;
-            quads += 16;
+    MapNode* result = self->head;
+    MapNode* node = result->parent;
+    while (!node->isnil) {
+        if (node->key < key) {
+            node = node->right;
+        } else {
+            result = node;
+            node = node->left;
         }
-        if (!mono)
-            x += self->widths[c] * sx;
-        else
-            x += sx;
     }
-    out[0] = (float)x;
-    out[1] = (float)y;
-}
-
-// INFERRED: constants at 0x82d038 and 0x84e800 unknown; placeholders.
-extern const double kScale;
-extern const double kFixedScale;
-
-// INFERRED: layout from offsets only; self+0 is a 128-entry int width table,
-// 0x134 fixed width, 0x200 baseW, 0x204 baseH.
-extern "C" void __fastcall fn_00684640(char* self, int unusedEdx, float* out,
-                                       std::string* str, double scale, int fixedWidth)
-{
-    int baseW = *(int*)(self + 0x200);
-    int baseH = *(int*)(self + 0x204);
-    double s = scale * kScale;
-    double ratio = (double)baseW / ((double)baseW * s / baseH);
-    double total = 0.0;
-    int n = (int)str->size();
-
-    if (!fixedWidth) {
-        for (int i = 0; i < n; ++i)
-            total += (double)((int*)self)[(*str)[i] & 0x7f] * ratio;
-        out[0] = (float)total;
-        out[1] = (float)s;
-    } else {
-        int w = *(int*)(self + 0x134) * n;
-        out[0] = (float)(ratio * (double)w * kFixedScale);
-        out[1] = (float)s;
-    }
-}
-
-// INFERRED: minimal local types, no authentic headers; best-effort draft, not compiled or diffed.
-#include <stdio.h>
-#include <exception>
-
-extern "C" int fn_006a0920(int a1);
-
-#include <G3D/BinaryInput.h>   // real G3D 6.09 class: readUInt16 is inline there (no separate function in the exe)
-
-struct FontTexture {
-    unsigned int widths[128];   // 0x000
-    int cellsX;                 // 0x200
-    int cellsY;                 // 0x204
-    unsigned int val;           // 0x208
-    char texturePtr[8];         // 0x20c Ogre::TexturePtr
-    void* pixelBuffer;          // 0x210
-};
-
-extern "C" unsigned int __fastcall fn_00509b40(G3D::BinaryInput* self, int unusedEdx);
-extern "C" FontTexture* __fastcall fn_00684b10(FontTexture* self, int unusedEdx, void* arg1, G3D::BinaryInput* in)
-{
-    // INFERRED: body not recoverable without Ogre headers; reads and layout only
-    fn_00509b40(in, 0);
-    for (int i = 0; i < 128; ++i)
-        self->widths[i] = in->readUInt16();
-    self->val = in->readUInt16();
-    int n = in->readUInt16() / 16;
-    self->cellsX = n;
-    self->cellsY = n;
-    return self;
+    return result;
 }

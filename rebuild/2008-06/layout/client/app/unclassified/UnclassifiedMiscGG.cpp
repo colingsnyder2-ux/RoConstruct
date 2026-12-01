@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005ca240.cpp
+// AutoRecover_00697c10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005ca240.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00697c10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,67 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-#include <string>
+// The original calls through the MSVCR90 import (IAT pointer loaded into ebp).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: minimal local stand-ins for the shared_ptr control block and Instance,
-// since no headers were provided for them.
-namespace RBX
+// INFERRED: this looks like a checked-iterator std::vector::erase(first, last).
+// The object has a proxy pointer at +0, begin at +0xC and end at +0x10.
+struct RbxVecLike {
+    unsigned proxy;     // +0x00
+    unsigned pad4;      // +0x04
+    unsigned pad8;      // +0x08
+    unsigned begin;     // +0x0C
+    unsigned end;       // +0x10
+};
+
+extern "C" int __fastcall fn_0068e150(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
+
+extern "C" unsigned* __fastcall fn_00697c10(RbxVecLike* self, int unusedEdx,
+                                            unsigned* ret, int firstProxy, unsigned first,
+                                            int lastProxy, unsigned last)
 {
-class Instance {
-public:
-    virtual void vslot0() = 0;
-    virtual void setName(const std::string& name) = 0;
-    void setParent(Instance* parent);
-};
-}
+    ret[0] = 0;
+    if (!self || self->begin > first || first > self->end)
+        _invalid_parameter_noinfo();
+    ret[0] = self->proxy;
+    ret[1] = first;
 
-namespace {
-struct SpCounted {
-    virtual void slot0() = 0;
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
-    long use;
-    long weak;
-};
+    if (self->begin > last || last > self->end)
+        _invalid_parameter_noinfo();
 
-struct SpInstance {
-    RBX::Instance* px;
-    SpCounted* pn;
-    SpInstance() {}
-    SpInstance(const SpInstance& o) : px(o.px), pn(o.pn) {
-        if (pn) _InterlockedIncrement(&pn->use);
+    if (ret[0] == 0 || ret[0] != self->proxy)
+        _invalid_parameter_noinfo();
+
+    if (ret[1] != last) {
+        // INFERRED: the dummy dword is an (empty) tag argument pushed three times.
+        int dummy = 0;
+        self->end = (unsigned)fn_0068e150((void*)ret[1], 0, (int)last, (int)self->end,
+                                          (int)ret[1], dummy, dummy, dummy);
     }
-    ~SpInstance() {
-        if (pn && _InterlockedDecrement(&pn->use) == 0) {
-            pn->dispose();
-            if (_InterlockedDecrement(&pn->weak) == 0)
-                pn->destroy();
-        }
-    }
-};
-
-// INFERRED: object holding a std::string at +0xc024
-struct SourceObj {
-    char pad[0xc024];
-    std::string name;
-};
-}
-
-// INFERRED: returns pointer to the shared_ptr written into the out parameter
-extern "C" SpInstance* fn_005ca1c0(SpInstance* out, SourceObj* src);
-
-// INFERRED: unnamed target; member-like thiscall with one stack arg
-extern "C" RBX::Instance* __fastcall fn_005ca240(RBX::Instance* self, int unusedEdx, SourceObj* src)
-{
-    SpInstance inst;
-    {
-        SpInstance tmp;
-        inst = *fn_005ca1c0(&tmp, src);
-        if (inst.pn) _InterlockedIncrement(&inst.pn->use);
-    }
-    // note: inst was bit-copied above, then its refcount was incremented manually
-    inst.px->setName(std::string(src->name.c_str()));
-    inst.px->setParent(self);
-    return inst.px;
+    return ret;
 }

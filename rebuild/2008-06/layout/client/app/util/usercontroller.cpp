@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045b160.cpp
+// Inferred_0045d950.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/AutoRecover_0045b160.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0045d950.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: sub_0045d950 (placeholder name for 0045d950 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
+#include "v8datamodel/ForceField.h"
 
 namespace RBX
 {
 
-// INFERRED: the symbol is an unbounded char array (it mangles as char*, 3PADA); the original pushes its address as an immediate.
-extern char sControllerService[];
-
-// INFERRED: the original is a template member of Name; the disassembly shows a function-local
-// static reference initialised with declare(sControllerService, -1).
-template<>
-const Name& Name::doDeclare<&sControllerService>()
+boost::shared_ptr<Object> __stdcall sub_0045d950()
 {
-    static const Name& n = Name::declare(sControllerService, -1);
-    return n;
+	return Creatable<Instance>::create<ForceField>();
 }
 
 }

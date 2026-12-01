@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005715a0.cpp
+// AutoRecover_00687860.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005715a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00687860.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,42 +16,51 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is the copy constructor of a boost::signals
-// list<connection_slot_pair>, written as a __thiscall with one stack argument.
+// INFERRED: disassembly is truncated at 0x6882fe. This draft covers the prologue, the sin/cos tables and the first (mode 0) arc outline only.
+#include <math.h>
+#include <string>
 
-struct SlotList {
-    void** head;       // 0x00: allocator/proxy block, points back to the list
-    int    pad[4];     // 0x04..0x13
-    int*   node;       // 0x14: sentinel node from _Buynode
-    int    size;       // 0x18
+struct Canvas {
+    virtual void v00() {}
 };
 
-// INFERRED: func_006a0920 is called with a single argument (push 4), so it is
-// declared with one parameter instead of the eight in the prompt.
-extern "C" void* fn_006a0920(int size);
-extern "C" int* __fastcall fn_00570d40(void* self, int unusedEdx); // _Buynode
-extern "C" int __fastcall fn_00571230(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_0056ab70(void* self, int unusedEdx);
+struct ArcStyle {
+    unsigned int segments;   // +0
+    bool outline;            // +4
+    int flip;                // +8
+    int mode;                // +0xc
+    float lineWidth;         // +0x10
+    float pad[3];
+    float color[3];          // +0x20..+0x28
+};
 
-extern "C" SlotList* __fastcall fn_005715a0(SlotList* self, int unusedEdx, SlotList* other)
+extern "C" Canvas* __fastcall fn_00687860_getCanvas(void* self, int unusedEdx, void* a);
+extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
+
+extern "C" void __fastcall fn_00687860(ArcStyle* self, int unusedEdx, void* host, Canvas* canvas,
+                                       int a3, float startAngle, float sweep, int steps,
+                                       int rings, float a8, float radiusScale)
 {
-    void** p = (void**)fn_006a0920(4);
-    if (p)
-        *p = self;
-    self->head = p;
-    try {
-        int* n = fn_00570d40(self, 0);
-        void** h = self->head;
-        self->node = n;
-        self->size = 0;
-        int edx = *n;
-        int* on = other->node;
-        int ebx = *on;
-        void** oh = other->head;
-        fn_00571230(self, 0, (int)h, edx, (int)oh, ebx, (int)oh, (int)on, (int)other);
-    } catch (...) {
-        fn_0056ab70(self, 0);
-        throw;
+    float sinT[0x1e1];
+    float cosT[0x1e1];
+
+    if (!canvas)
+        canvas = fn_00687860_getCanvas(host, 0, canvas);
+
+    if (steps >= 0xf0)
+        steps = 0xef;
+    else if (steps < 2)
+        return;
+    if (rings < 1)
+        return;
+    if (sweep == 0.0f || startAngle == 0.0f)
+        return;
+
+    const float step = (sweep * 3.14159265f * a8) / (float)steps;
+    for (int i = 0; i <= steps; ++i) {
+        float a = startAngle + step * (float)i;
+        sinT[i] = (float)sin((double)a);
+        cosT[i] = (float)cos((double)a);
     }
-    return self;
+    (void)sinT; (void)cosT; (void)self; (void)radiusScale; (void)a3;
 }

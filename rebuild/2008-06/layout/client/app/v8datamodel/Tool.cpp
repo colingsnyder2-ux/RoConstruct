@@ -1,7 +1,21 @@
-// 2008-06 native RBX::Tool (inactive): event, state and grip members of the original Tool unit 005fd3a0..006004d0
-// (the rest is native-classes/Tool.cpp, read-only). Flags copied from Tool.cpp. Shape after the donor
-// tools/rbxgs v8datamodel/Tool.cpp, changed where the 2008 bytes differ (no Handle CanCollide toggle in
-// setBackendToolStateNoReplicate). Evidence for the layout in native-headers/v8datamodel/Tool.h.
+// =============================================================================
+// Tool.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Tool.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/JointInstance.h"
@@ -15,15 +29,12 @@
 
 namespace RBX
 {
-	// Defined in native-classes/Tool.cpp. Proposal: drop `static` there so this unit can link to them.
 	extern Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip;            // 0097b7a8
 	extern Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped; // 0097b758
 	extern Reflection::SignalDesc<Tool, void(void)> event_Unequipped;                    // 0097b708
 	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;                     // 0097b818
 	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;                   // 0097b6d4
 
-	// 005fd460 (placeholder func_005fd460; openrbx Tool::computeDesiredState(Instance*)): modelIsCharacter 005d9a20,
-	// getTorso 005d8b10, findRightArm 005d7a90, findRightShoulder 005d9010; returns 2/3/4/5 (IN_WORKSPACE .. EQUIPPED).
 	Tool::ToolState Tool::computeDesiredState(Instance* testParent)
 	{
 		Humanoid* humanoid = Humanoid::modelIsCharacter(testParent);
@@ -39,8 +50,6 @@ namespace RBX
 		return EQUIPPED;
 	}
 
-	// Inlined into onLocalClicked 005fe140 / onLocalOtherClicked 005fe1d0: Humanoid::modelIsCharacter 005d9a20,
-	// findFirstChildOfType<Tool> 005fdf00, canUnequip (vtable slot 0x8c).
 	bool Tool::characterCanUnequipTool(ModelInstance* character)
 	{
 		if (character && Humanoid::modelIsCharacter(character))
@@ -53,7 +62,6 @@ namespace RBX
 		return true;
 	}
 
-	// 005fdaf0 (ISelectable3d this): children loop, __RTDynamicCast to IRenderable, render3dSelect (slot 0x10)
 	void Tool::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		for (size_t i = 0; i < numChildren(); i++)
@@ -63,8 +71,6 @@ namespace RBX
 		}
 	}
 
-	// 005fe140: findLocalPlayer 0049ac80, getPlayerBackpack 0048c470, moveAllToolsToBackpack 005fdfe0,
-	// setParent 0055a8f0
 	void Tool::onLocalClicked()
 	{
 		Network::Player* localPlayer = Network::Players::findLocalPlayer(this);
@@ -82,7 +88,6 @@ namespace RBX
 		}
 	}
 
-	// 005fe1d0
 	void Tool::onLocalOtherClicked()
 	{
 		Network::Player* localPlayer = Network::Players::findLocalPlayer(this);
@@ -95,9 +100,6 @@ namespace RBX
 		}
 	}
 
-	// 005fdfe0 (placeholder func_005fdfe0; openrbx Tool::moveAllToolsToBackpack, called from 005fe0da and
-	// onLocalClicked 005fe198): getCharacter (+0x170), findFirstChildOfType<Tool> 005fdf00, getPlayerBackpack
-	// 0048c470, setParent 0055a8f0.
 	void Tool::moveAllToolsToBackpack(Network::Player* player)
 	{
 		if (player && player->getCharacter())
@@ -111,11 +113,6 @@ namespace RBX
 		}
 	}
 
-	// 005fe030 (placeholder func_005fe030; openrbx Tool::onEvent_HandleTouched): backendToolState +0x1c4 ==
-	// IN_WORKSPACE, other->getParent() (+0x104), computeDesiredState 005fd460 == EQUIPPED, inlined
-	// characterCanUnequipTool (dynamic_cast to ModelInstance 00932a40, modelIsCharacter 005d9a20,
-	// findFirstChildOfType<Tool> 005fdf00, canUnequip slot 0x8c), getPlayerFromCharacter 0049acd0,
-	// canBePickedUpByPlayer slot 0x90, moveAllToolsToBackpack 005fdfe0, setParent 0055a8f0.
 	void Tool::onEvent_HandleTouched(boost::shared_ptr<Instance> other)
 	{
 		if (backendToolState == IN_WORKSPACE)
@@ -137,10 +134,6 @@ namespace RBX
 		}
 	}
 
-	// 005fe6d0 (placeholder func_005fe6d0; openrbx Tool::upTo_Equipped, same shape as Accoutrement::upTo_Equipped
-	// 005b1830): handleTouched +0x204 disconnect 00595230, PartInstance::findParts 0059c640,
-	// DragUtilities::unJoinFromOutsiders 0060ec60, modelIsCharacter 005d9a20, getRightArm 005d8f10, getHandle 005b08a0,
-	// setCanCollide(false) 0059dd80 (2008 addition), "RightGrip" 0083d5c4, getRightArmGrip 005d7a30, buildWeld 00628fd0.
 	void Tool::upTo_Equipped()
 	{
 		handleTouched.disconnect();
@@ -151,8 +144,6 @@ namespace RBX
 
 		Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
 		PartInstance* arm = humanoid->getRightArm();
-		// getHandle 005fd760 is inlined here in the original unit (Tool.cpp defines it out of line in this build):
-		// the call goes straight to getHandleConst (folded onto 005b08a0).
 		PartInstance* handle = const_cast<PartInstance*>(getHandleConst());
 		if (handle)
 			handle->setCanCollide(false);
@@ -160,8 +151,6 @@ namespace RBX
 		buildWeld(arm, handle, humanoid->getRightArmGrip(), grip, "RightGrip");
 	}
 
-	// 005ff750: onEquipping 005ff1a0, getMouse 005ff680, SignalDesc fire 0049d200 / 0056b620 + 004b5950,
-	// Workspace::setDefaultMouseCommand 005a2730. The 2008 body has no Handle CanCollide toggle.
 	void Tool::setBackendToolStateNoReplicate(int value)
 	{
 		ToolState state = (ToolState)value;
@@ -193,9 +182,6 @@ namespace RBX
 		backendToolState = state;
 	}
 
-	// 005ffa10: findServiceProvider 004898d0 (old / new parent), backendProcessing 00495eb0, setDesiredState 005ff900,
-	// Instance::onAncestorChanged 0055acc0, rebuildBackendState 005fdb70, findLocalCharacter 0049aca0. The frontend
-	// branch for the old provider is setBackendToolStateNoReplicate(NOTHING) inlined.
 	void Tool::onAncestorChanged(const AncestorChanged& event)
 	{
 		ToolState oldState = backendToolState;
@@ -229,9 +215,6 @@ namespace RBX
 		}
 	}
 
-	// 005ffb70: CoordinateFrame != 004765e0, find<Workspace> 00491e50, raiseDrawChanged (Notifier raise 00576940 at
-	// Workspace +0x344), raisePropertyChanged 0040db00 (prop_Grip 0097b7a8), IEquipable::weld (Tool +0x1a4) setC1 005e44c0
-	// (a JointInstance member in 2008: see v8datamodel/JointInstance.h).
 	void Tool::setGrip(const G3D::CoordinateFrame& value)
 	{
 		if (value != grip)
@@ -249,8 +232,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::Tool (inactive): the Tool part of the original Tool unit 005fd3a0..006004d0 (dynamic
-// initializers 007f7640..007f7990, atexit functions 007fffc0..00800110). Evidence in native-headers/v8datamodel/Tool.h.
 #include "v8xml/XmlElement.h"
 #include "v8datamodel/ToolMouseCommand.h"
 #include "v8datamodel/ModelInstance.h"
@@ -273,26 +254,54 @@ namespace RBX
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
 	// INFERRED: prop_Grip and the four event_* descriptors have external linkage (ToolEvents.cpp, same original unit, references them by name).
-	// Dynamic initializers 007f7640, 007f76a0, 007f7700, 007f7760, 007f77c0, 007f7820, 007f7880, 007f78e0, 007f7910,
-	// 007f7930, 007f7960, 007f7990 (in this order). Grip / BackendToolState / ActivationState push STREAMING (4),
-	// GripPos / GripForward / GripUp / GripRight push UI (1).
-	Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip("Grip", "Appearance", &Tool::getGrip, &Tool::setGrip, Reflection::PropertyDescriptor::STREAMING);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripPos("GripPos", "Appearance", &Tool::getGripPos, &Tool::setGripPos, Reflection::PropertyDescriptor::UI);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripForward("GripForward", "Appearance", &Tool::getGripForward, &Tool::setGripForward, Reflection::PropertyDescriptor::UI);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripUp("GripUp", "Appearance", &Tool::getGripUp, &Tool::setGripUp, Reflection::PropertyDescriptor::UI);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripRight("GripRight", "Appearance", &Tool::getGripRight, &Tool::setGripRight, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<Tool, int> prop_BackendToolState("BackendToolState", "Appearance", &Tool::getBackendToolState, &Tool::setBackendToolState, Reflection::PropertyDescriptor::STREAMING);
-	Reflection::PropDescriptor<Tool, int> prop_FrontendActivationState("ActivationState", "Appearance", &Tool::getFrontendActivationState, &Tool::setFrontendActivationState, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip(
+		"Grip",
+		"Appearance",
+		&Tool::getGrip,
+		&Tool::setGrip,
+		Reflection::PropertyDescriptor::STREAMING);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripPos(
+		"GripPos",
+		"Appearance",
+		&Tool::getGripPos,
+		&Tool::setGripPos,
+		Reflection::PropertyDescriptor::UI);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripForward(
+		"GripForward",
+		"Appearance",
+		&Tool::getGripForward,
+		&Tool::setGripForward,
+		Reflection::PropertyDescriptor::UI);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripUp(
+		"GripUp",
+		"Appearance",
+		&Tool::getGripUp,
+		&Tool::setGripUp,
+		Reflection::PropertyDescriptor::UI);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripRight(
+		"GripRight",
+		"Appearance",
+		&Tool::getGripRight,
+		&Tool::setGripRight,
+		Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<Tool, int> prop_BackendToolState(
+		"BackendToolState",
+		"Appearance",
+		&Tool::getBackendToolState,
+		&Tool::setBackendToolState,
+		Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<Tool, int> prop_FrontendActivationState(
+		"ActivationState",
+		"Appearance",
+		&Tool::getFrontendActivationState,
+		&Tool::setFrontendActivationState,
+		Reflection::PropertyDescriptor::STREAMING);
 	Reflection::BoundProp<bool, 1> Tool::prop_Enabled("Enabled", "State", &Tool::enabled, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped("Equipped", "mouse");
 	Reflection::SignalDesc<Tool, void(void)> event_Unequipped("Unequipped");
 	Reflection::SignalDesc<Tool, void(void)> event_Activated("Activated");
 	Reflection::SignalDesc<Tool, void(void)> event_Deactivated("Deactivated");
 
-	// 005fd3e0: name_name 00975338, findAttribute 0057c2b0, getValue 0057c360, "BackendToolState" 008416e8,
-	// "ActivationState" 008416d8, Instance::readProperty 00559170. Reads the public Name::name member directly, as the
-	// exact sibling Accoutrement::readProperty 005b0840 does. Rejected: donor name->toString() (inline accessor marked
-	// "guess" in util/Name.h): string pointer in eax and binder in edx where the original has edx / ecx.
 	void Tool::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -364,9 +373,6 @@ namespace RBX
 		}
 	}
 
-
-	// computeDesiredState() has no out-of-line copy in the 2008 image: it is inlined into rebuildBackendState 005fdb70
-	// (getHandleConst 005b08a0, Workspace::contextInWorkspace 005a33d0, computeDesiredState(Instance*) 005fd460).
 	Tool::ToolState Tool::computeDesiredState()
 	{
 		if (!getHandleConst())
@@ -378,14 +384,12 @@ namespace RBX
 		return computeDesiredState(getParent());
 	}
 
-	// 005fdb70: ServiceProvider::findServiceProvider 004898d0, setDesiredState 005ff900.
 	void Tool::rebuildBackendState()
 	{
 		ToolState desiredState = computeDesiredState();
 		setDesiredState(desiredState, ServiceProvider::findServiceProvider(this));
 	}
 
-	// 005fdc40: weld +0x1a4 (IEquipable), setDesiredState(HAS_TORSO = 4) 005ff900, rebuildBackendState 005fdb70.
 	void Tool::onEvent_RemovedBackend(boost::shared_ptr<Instance> child)
 	{
 		if (ServiceProvider::findServiceProvider(this) && child.get() != this)
@@ -397,14 +401,14 @@ namespace RBX
 		}
 	}
 
-	// 005fec80: getHandleConst 005b08a0, the Tool slot assign 005febb0 (bind of onEvent_HandleTouched 005fe030),
-	// PartInstance::event_Touched 00976164 connect 004a3340 with priority 10, handleTouched +0x204 assignment 00595540,
-	// else disconnect 00595230.
 	void Tool::connectTouchEvent()
 	{
 		if (const PartInstance* handle = getHandleConst())
 		{
-			handleTouched = PartInstance::event_Touched.connect(const_cast<PartInstance*>(handle), boost::bind(&Tool::onEvent_HandleTouched, this, _1), 10);
+			handleTouched = PartInstance::event_Touched.connect(
+				const_cast<PartInstance*>(handle),
+				boost::bind(&Tool::onEvent_HandleTouched, this, _1),
+				10);
 		}
 		else
 		{
@@ -412,10 +416,6 @@ namespace RBX
 		}
 	}
 
-	// 005ff050: JointInstance::getPart0 005e2a10, Instance::setParent 0055a8f0, weld reset 00456e80, getHandleConst
-	// 005b08a0, setCanCollide 0059dd80, Humanoid::modelIsCharacter 005d9a20, ModelInstance::getLocation through ILocation,
-	// y + 4.0f (00826e6c), lookVector * 8.0f (0082ca40), moveToPoint 00608960, setRotationalVelocity 0059dad0, then a
-	// tail jump to connectTouchEvent 005fec80. The 2008 body sets CanCollide once (the 2007 analog twice).
 	void Tool::downFrom_Equipped()
 	{
 		ModelInstance* character = NULL;
@@ -448,9 +448,6 @@ namespace RBX
 		connectTouchEvent();
 	}
 
-	// 005ff1a0: Network::Players::findLocalCharacter 0049aca0, ServiceProvider::find<Workspace> 00491e50 into workspace
-	// +0x1ac, new ToolMouseCommand (0x2c bytes, constructor 005fe280) into toolMouseCommand +0x200,
-	// Workspace::setMouseCommand 005a1fc0.
 	void Tool::onEquipping()
 	{
 		if (getParent() && getParent() == Network::Players::findLocalCharacter(this))
@@ -466,9 +463,6 @@ namespace RBX
 		setGrip(G3D::CoordinateFrame(grip.rotation, v));
 	}
 
-	// 005ffc50 (prop_GripForward setter, initializer 007f7700): CoordinateFrame copy 00513220, getColumn 00513240,
-	// Vector3::unitize(tolerance) 00518470, setColumn 00513260, setGrip 005ffb70. Same statement shape as setGripUp /
-	// setGripRight (OgreAuto_RBX_Tool.cpp).
 	void Tool::setGripForward(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = grip;
@@ -498,7 +492,6 @@ namespace RBX
 		setName(sTool);
 	}
 
-	// 00600420: drawSelected inlines as backendToolState >= EQUIPPED (+0x1c4 >= 5).
 	void Tool::setFrontendActivationState(int value)
 	{
 		int prevState = frontendActivationState;
@@ -518,8 +511,6 @@ namespace RBX
 		}
 	}
 
-	// 005ff680: toolMouseCommand +0x200 -> the inherited non-virtual ScriptMouseCommand::getMouse 005cf8d0 (direct call
-	// 005ff6c7); otherwise Creatable<Instance>::create<Mouse> 005ff600.
 	boost::shared_ptr<Mouse> Tool::getMouse()
 	{
 		boost::shared_ptr<Mouse> mouse;
@@ -543,13 +534,12 @@ namespace RBX
 	}
 }
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sTool>();
 
-// 005fdbc0: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "util/Name.h"
 
-namespace RBX {
+namespace RBX
+{
 
 void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 {
@@ -559,9 +549,8 @@ void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 
 }
 
-// 005fed60: real name from the identity registry; body byte-proved against the native headers (named lane)
-
-namespace RBX {
+namespace RBX
+{
 
 void Tool::upTo_InCharacter()
 {
@@ -571,9 +560,8 @@ void Tool::upTo_InCharacter()
 
 }
 
-// 005feed0: real name from the identity registry; body byte-proved against the native headers (named lane)
-
-namespace RBX {
+namespace RBX
+{
 
 void Tool::upTo_HasTorso()
 {
@@ -586,7 +574,8 @@ void Tool::upTo_HasTorso()
 
 }
 
-namespace RBX {
+namespace RBX
+{
 void Tool::setGripUp(const G3D::Vector3& v)
 {
 	G3D::CoordinateFrame c = grip;
@@ -613,7 +602,8 @@ void Tool::setGripUp(const G3D::Vector3& v)
 }
 }
 
-namespace RBX {
+namespace RBX
+{
 void Tool::setGripRight(const G3D::Vector3& v)
 {
 	G3D::CoordinateFrame c = grip;
@@ -640,7 +630,8 @@ void Tool::setGripRight(const G3D::Vector3& v)
 }
 }
 
-namespace RBX {
+namespace RBX
+{
 void Tool::dropAll(ModelInstance* character)
 {
 	Workspace* workspace = Workspace::findWorkspace(character);
@@ -653,4 +644,3 @@ void Tool::dropAll(ModelInstance* character)
 	}
 }
 }
-

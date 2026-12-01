@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_00492a90.cpp
+// replicator__Inferred_004b3dd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/Inferred_00492a90.cpp
+//   Path    : rebuild/2008-06/layout/client/network/replicator__Inferred_004b3dd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Player.h"
+// INFERRED: RBX::GuidItem::sub_004b3dd0 (placeholder name for 004b3dd0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/GuidItem.h"
 
-namespace boost
+namespace RBX { class Instance; }
+
+void RBX::GuidItem<RBX::Instance>::sub_004b3dd0(const RBX::Guid::Data& data)
 {
-
-template<class Target, class Source>
-Target polymorphic_cast(Source* x);
-
-template<>
-RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase* x)
-{
-	RBX::Network::Player* tmp = dynamic_cast<RBX::Network::Player*>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
-
+    this->~GuidItem();
+    guid.assign(data);
+    registerGuid();
+    onGuidChanged();
 }

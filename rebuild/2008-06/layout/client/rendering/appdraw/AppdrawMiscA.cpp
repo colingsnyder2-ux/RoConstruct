@@ -1,23 +1,21 @@
-#include "AppDraw/AdornG3D2008.h"
-#include "AppDraw/DrawPrimitives.h"
-#include "GLG3D/Draw.h"
-
-namespace RBX
-{
-    void AdornG3D::sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
-    {
-        setColor(solidColor);
-        DrawPrimitives::rawSphere(sphere.radius, renderDevice);
-    }
-}
-
-// RBX::AdornRbxGfx bodies as compiled into the June 2008 client (inactive native recovery).
-// Declarations: native-headers/RbxGraphics/AdornRbxGfx2008.h. Verified by tests/record_native_adorn.py (VS2008 RTM
-// 21022, document-swap flags + Ogre 1.4.5 client headers + /fp:fast).
+// =============================================================================
+// AdornRbxGfx__AdornRbxGfx.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx__AdornRbxGfx.cpp
 //
-// Only bodies that need nothing beyond the AdornRbxGfx layout and the Ogre / std headers are built here. Everything
-// that reads the Ogre::VisualEngine (+0x4: scene manager +0x4, 2D manager +0x14, viewport +0x10) or calls the exe-local
-// RbxSceneNode / RbxEntity / RbxSubEntity / RbxFont methods waits for those declarations (see the recorder receipt).
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include <OgreSceneNode.h>
 #include <OgreMatrix3.h>
@@ -27,10 +25,6 @@ namespace RBX
 #include "util/Utilities.h"
 #include "RenderLib/TextureProxy2008.h"
 
-// The AdornRbxGfx image block (0066fc30..00671d5f) holds the out-of-line members of its four containers. Explicit
-// instantiation emits the same COMDATs here: std::map<std::string, Ogre::MeshPtr> (+0x78), std::map<std::string,
-// Ogre::SceneNode*> (+0xb8 / +0xf4), std::vector<Ogre::RbxSubEntity*> (+0x48 / +0x60), std::vector<Ogre::SceneNode*>
-// (+0xa0 / +0xdc).
 template class std::map<std::string, Ogre::MeshPtr>;
 template class std::_Tree<std::_Tmap_traits<std::string, Ogre::MeshPtr, std::less<std::string>,
                                             std::allocator<std::pair<const std::string, Ogre::MeshPtr> >, false> >;
@@ -42,7 +36,6 @@ template class std::vector<Ogre::SceneNode*>;
 
 namespace RBX
 {
-    // 0097da58: incremented by uniqueName 0066fc00, reset to 0 by finishRenderPass 00671f90.
     int nameCounter;   // global 0097da58: external linkage (AdornRbxGfx2d.cpp finishRenderPass is exact only so)
 
     void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
@@ -50,8 +43,6 @@ namespace RBX
         objectToWorld = c;
     }
 
-    // Slots 15 / 22 / 23 are empty: the image folds them onto the shared `ret 4` / `ret 0xc` / `ret 0x10` bodies
-    // 0070bdf0 / 006ad2a0 / 004e83a0.
     void AdornRbxGfx::setColor(const G3D::Color4& color)
     {
     }
@@ -96,14 +87,14 @@ namespace RBX
         usedSubEntities.clear();
     }
 
-    // RenderNew::TextureProxy(const std::string&) is out of line at 0066ffb0 (native-classes/TextureProxyRenderNew.cpp).
     TextureProxyBaseRef AdornRbxGfx::createTextureProxy(const std::string& filename)
     {
         return new RenderNew::TextureProxy(filename);
     }
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::RbxSubEntity *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::SceneNode *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> > >;

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005d2670.cpp
+// AutoRecover_004ee3b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005d2670.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ee3b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,96 +16,56 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-#include <stdlib.h>
+// INFERRED: header-free sketch; types are opaque, layouts taken from the disassembly.
+struct Vec3 { float x, y, z; };
+struct Vec2 { float x, y; };
 
-// INFERRED: the CRT header does not declare this here, so declare it locally as an imported function.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+struct WedgeKey { float x, y, z; int face; float u, v; };
 
-// INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
-namespace RBX
-{
-    class Instance {
-    public:
-        void setParent(Instance* parent);
-    };
-}
-
-namespace boost
-{
-    void call_once(void (*f)(), long& flag);
-}
-
-extern "C" int __fastcall fn_005d2530(void* self, int unusedEdx);
-extern "C" int fn_005c2e10(void* outPtr);
-extern "C" int fn_005d1d70(void);
-extern "C" void fn_005d2170(void);
-
-namespace {
-
-struct CountBase {
-    virtual void dispose() = 0;   // slot 0
-    virtual void destroy() = 0;   // slot 1
-    long use_count_;
-    long weak_count_;
+struct Registry {
+    char pad[0x10];
+    char mutex[0x2c];   // lock object at +0x10
+    char map[1];        // cache map at +0x3c
 };
 
-// boost::detail::shared_count
-struct SharedCount {
-    CountBase* pi_;
-    SharedCount& assign(const SharedCount& o);
-    ~SharedCount()
-    {
-        if (pi_) {
-            if (_InterlockedDecrement(&pi_->use_count_) == 0) {
-                pi_->dispose();
-                if (_InterlockedDecrement(&pi_->weak_count_) == 0)
-                    pi_->destroy();
-            }
-        }
+extern "C" void __cdecl fn_004d9930();
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), long*);   // boost::call_once
+extern "C" Registry* g_00972738;
+extern long g_00972750;
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);   // GuidRegistryMutex::lock
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);   // unlock
+extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
+extern "C" void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" void* __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);  // setPointer
+extern "C" void* __fastcall fn_004f7a30(void* self, int unusedEdx, const Vec3* a, int face, const Vec2* c);
+
+struct Lock {
+    void* m;
+    explicit Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~Lock() { fn_005630e0(m, 0); }
+};
+
+extern "C" void* fn_004ee3b0(const Vec3* pos, int face, const Vec2* uv)
+{
+    fn_00557330(fn_004d9930, &g_00972750);
+    Registry* r = g_00972738;
+    Lock lock(r->mutex);
+
+    WedgeKey key;
+    key.x = pos->x; key.y = pos->y; key.z = pos->z;
+    key.face = face;
+    key.u = uv->x; key.v = uv->y;
+
+    int found[2];
+    fn_004e8720(r->map, 0, (int)found, (int)&key);
+
+    if (found[1] == ((int*)r->map)[0x18 / 4]) {
+        void* mem = fn_006a0920(0, 0, 0x8c);
+        void* mesh = mem ? fn_004f7a30(mem, 0, pos, face, uv) : 0;
+        void* slot = fn_004ea000(r->map, 0, (int)&key);
+        fn_00598fa0(slot, 0, mesh);
+        return mesh;
     }
-};
-
-struct SharedHolder {
-    RBX::Instance* px;
-    SharedCount pn;
-};
-
-struct Elem {
-    RBX::Instance* px;
-    SharedCount pn;
-};
-
-long g_onceFlag;
-
-}
-
-// boost::detail::shared_count::operator=
-extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, const SharedCount* o);
-
-extern "C" RBX::Instance* __fastcall fn_005d2670(char* self, int unusedEdx)
-{
-    int r = fn_005d2530(self, 0);
-    if (r != 0)
-        return (RBX::Instance*)r;
-
-    SharedHolder h;
-    h.pn.pi_ = 0;
-    fn_005c2e10(&h);
-    RBX::Instance* inst = h.px;
-
-    boost::call_once(fn_005d2170, g_onceFlag);
-
-    unsigned idx = (unsigned)fn_005d1d70();
-    Elem* begin = *(Elem**)(self + 0x19c);
-    Elem* end   = *(Elem**)(self + 0x1a0);
-    if (idx >= (unsigned)(end - begin))
-        _invalid_parameter_noinfo();
-
-    Elem* e = *(Elem**)(self + 0x19c) + idx;
-    e->px = h.px;
-    fn_004025b0(&e->pn, 0, &h.pn);
-
-    inst->setParent((RBX::Instance*)self);
-    return inst;
+    return ((void**)found[1])[0x24 / 4];
 }

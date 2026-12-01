@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_005dbc70.cpp
+// Thunk_006da420.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_005dbc70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Thunk_006da420.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (bool)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);      // 005dbdb0 -> 005dbd00 -> 005dbc70
+#include "../../../../native-classes/XTPReportRows.cpp"
+// INFERRED: 006da420 is a 5-byte jump to CArray<class CXTPReportRow *,class CXTPReportRow *>::~CArray<class CXTPReportRow *,class CXTPReportRow *>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_006da420 : CArray<class CXTPReportRow *,class CXTPReportRow *> { ~Thunk_006da420(); };
+Thunk_006da420::~Thunk_006da420() {}

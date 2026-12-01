@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f64b0.cpp
+// AutoRecover_00402220.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f64b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00402220.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: ATL CRegParser::SkipAssignment (thiscall member, ecx = this, ret 4).
+// INFERRED: fn_00402060 is CRegParser::NextToken; it is called with ecx = this
+// INFERRED: fn_00402000 is CRegParser::SkipWhiteSpace.
+extern "C" int __fastcall fn_00402060(void* self, int unusedEdx, char* token);
+extern "C" int __fastcall fn_00402000(void* self, int unusedEdx);
 
-// INFERRED: Three-word values represent member function pointers.
-struct MemberFunction {
-    void (__cdecl *function)();
-    int adjustment;
-    int virtualBase;
-};
+#define FAILED(hr) (((long)(hr)) < 0)
 
-extern "C" char g_0097a4e8;
-extern "C" void __cdecl fn_005d74d0();
-extern "C" void __cdecl fn_005dbf80();
-extern "C" void __cdecl fn_007ff400();
-
-extern "C" int __fastcall fn_005da710(
-    void* self, int unusedEdx, const char* name, const char* category,
-    MemberFunction getter, MemberFunction setter, int flags);
-
-extern "C" void __cdecl fn_007f64b0()
+extern "C" long __fastcall fn_00402220(void* self, int unusedEdx, char* szToken)
 {
-    MemberFunction getter = { fn_005d74d0, -332, 0 };
-    MemberFunction setter = { fn_005dbf80, -332, 0 };
-    fn_005da710(&g_0097a4e8, -332, "WalkDirection", "Control", setter, getter, 4);
-    atexit(fn_007ff400);
+    char szValue[4096];
+    long hr;
+
+    if (*szToken == '=')
+    {
+        if (FAILED(hr = fn_00402060(self, 0, szToken)))
+            return hr;
+        fn_00402000(self, 0);
+        if (FAILED(hr = fn_00402060(self, 0, szValue)))
+            return hr;
+        if (FAILED(hr = fn_00402060(self, 0, szToken)))
+            return hr;
+    }
+    return 0;
 }

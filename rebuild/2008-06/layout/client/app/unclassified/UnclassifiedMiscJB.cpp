@@ -1,10 +1,10 @@
 // =============================================================================
-// _Tree__Inferred_005b7210.cpp
+// AutoRecover_004ee250.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/_Tree__Inferred_005b7210.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ee250.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,52 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "SoundChannel/SoundChannel.h"
+// INFERRED: WedgeMesh factory with a (size, NormalId) keyed cache behind a mutex.
 
-typedef std::_Tmap_traits<
-	RBX::Soundscape::SoundId,
-	boost::shared_ptr<RBX::Soundscape::Sound>,
-	std::less<RBX::Soundscape::SoundId>,
-	std::allocator<std::pair<RBX::Soundscape::SoundId const, boost::shared_ptr<RBX::Soundscape::Sound> > >,
-	false> SoundMapTraits;
+struct Vec3 { float x, y, z; };
 
-template std::_Tree_nod<SoundMapTraits>::_Node *
-std::_Tree<SoundMapTraits>::_Lbound(const RBX::Soundscape::SoundId& _Keyval) const;
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void fn_00557330(void (*fn)(), long* flag);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_004f78d0(void* self, int unusedEdx, const Vec3* size, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" void fn_004d9930();
+
+extern long g_wedgeOnce;      // INFERRED: 0x972750 call_once flag
+extern char* g_wedgeRegistry; // INFERRED: 0x972738 singleton
+
+struct WedgeKey { float x, y, z; int id; };
+
+extern "C" void* fn_004ee250(const Vec3* size, int normalId)
+{
+    fn_00557330(fn_004d9930, &g_wedgeOnce);
+    char* reg = g_wedgeRegistry;
+    void* mutex = reg + 0x10;
+    char* map = reg + 0x1c;
+    fn_00563090(mutex, 0);
+
+    WedgeKey key;
+    key.x = size->x;
+    key.y = size->y;
+    key.z = size->z;
+    key.id = normalId;
+
+    char* found;
+    fn_004e8690(map, 0, (int)&found, (int)&key);
+    char* end = *(char**)(map + 0x18);
+
+    void* result;
+    if (found == end) {
+        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        result = mem ? fn_004f78d0(mem, 0, size, normalId) : 0;
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, result);
+    } else {
+        result = *(void**)(found + 0x1c);
+    }
+    fn_005630e0(mutex, 0);
+    return result;
+}

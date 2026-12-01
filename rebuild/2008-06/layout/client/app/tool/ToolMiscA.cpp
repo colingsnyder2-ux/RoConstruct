@@ -1,219 +1,3 @@
-// RBX::DragUtilities::unJoinAndSetDragging 0060ee30 (2008-06 DragUtilities unit, after join 0060ed40; callers
-// MegaDragger::startDragging 0060de00 / continueDragging 0060dd60). Declared in tool/DragUtilities.h, defined by no
-// other unit; its own unit only because DragUtilitiesJoin.cpp (flags copied from it) is not owned by this batch.
-// Statement shape after the 2007 openrbx tool/DragUtilities.cpp. Callees: unJoinFromOutsiders 0060ec60, weak_ptr
-// lock 005cab00 (folded), PartInstance::nonNullInWorkspace 005995f0 (shared_ptr by value), setDragging 0059dd20.
-#include "tool/DragUtilities.h"
-#include "v8datamodel/PartInstance.h"
-
-namespace RBX
-{
-	// 0060ee30
-	void DragUtilities::unJoinAndSetDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
-	{
-		unJoinFromOutsiders(parts);
-
-		for (unsigned int i = 0; i < parts.size(); i++)
-		{
-			boost::shared_ptr<PartInstance> part = parts[i].lock();
-
-			if (PartInstance::nonNullInWorkspace(part))
-				part->setDragging(true);
-		}
-	}
-}
-
-// Inactive native 2008-06 recovery: rows of the RBX::Dragger unit 0060fea0..00610bee (after the Extents unit
-// 0060f3e0..0060fe95; the Lua 5.1.1 library starts at luaL_where 00610bf0). Declarations are the donor
-// tool/Dragger.h (read-only; no native header shadows it). Bodies written here:
-//   toGrid 0060fea0, intersectingWorldOrOthers 00610130, movePrimitivesDelta 00610270, searchUpFine 00610310,
-//   searchDownFine 006103a0, searchUpGross 00610440, searchDownGross 006104e0, safeMoveYDrop 00610830,
-//   safeMoveNoDrop 00610930.
-// movePrimitives 0060fef0 (calls DragUtilities::moveAndClean 0060e840, DragUtilitiesMoveAndClean.cpp) and computeExtents(Array) 00610070 (bound by the
-// recorder at the original call sites). Step constants from .rdata: 0.1f 0081e704, -0.1f 00843764, 1.2f 00827278,
-// -1.2f 00830b6c; the world floor -0.01f 00843760 and the overlap 0.01f 0082748c (intersectingWorldOrOthers).
-// The 2008 search functions are not in the donor: their shapes are read from the bytes (one step, then repeat while
-// the moved vector is finite and the intersection test keeps the same answer; a Gross search hands over to the
-// Fine search in the opposite direction).
-// Codegen analog: the recorder proves each body against the bytes; names follow the donor declarations.
-#include "tool/Dragger.h"
-#include "v8world/ContactManager.h"
-#include "util/Math.h"
-#include "v8world/Primitive.h"
-
-namespace RBX
-{
-	G3D::Vector3 Dragger::toGrid(const G3D::Vector3& v)
-	{
-		return Math::toGrid(v, dragSnap());
-	}
-
-	// 0060fef0 (?movePrimitives@Dragger@RBX@@CAXABV?$Array@PAVPrimitive@RBX@@@G3D@@ABVVector3@4@@Z): skip a zero
-	// delta (Vector3::zero 0096f044 inline, three fcomp), then per primitive PartInstance::fromPrimitive 00599f80 and
-	// DragUtilities::moveAndClean 0060e840. The inactive lifetime trial recorded the same body exact as applyMove.
-	void Dragger::movePrimitives(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta)
-	{
-		if (delta != G3D::Vector3::zero())
-		{
-			for (int i = 0; i < primitives.size(); ++i)
-			{
-				Primitive* primitive = primitives[i];
-				PartInstance* part = PartInstance::fromPrimitive(primitive);
-				DragUtilities::moveAndClean(part, delta);
-			}
-		}
-	}
-
-	// 00610070 (?computeExtents@Dragger@RBX@@SA?AVExtents@2@ABV?$Array@PAVPrimitive@RBX@@@G3D@@@Z, inside this unit's
-	// range between toGrid 0060fea0 and intersectingWorldOrOthers 00610130). Extents::negativeInfiniteExtents 00583920
-	// copied into the result, then per primitive: Primitive geometry (+0x9c) gridSize (+4) times 0.5f (00819bac), the
-	// Extents(-half, half) local, Primitive::getCoordinateFrame 005e82c0, Extents::toWorldSpace 0060fc20 and
-	// Extents::unionWith 0057dee0. Same shape as the std::vector overload in DragPrimitiveBounds.cpp.
-	Extents Dragger::computeExtents(const G3D::Array<Primitive*>& primitives)
-	{
-		Extents result = Extents::negativeInfiniteExtents();
-		for (int i = 0; i < primitives.size(); ++i)
-		{
-			Primitive* primitive = primitives[i];
-			G3D::Vector3 half = primitive->getGeometry()->getGridSize() * 0.5f;
-			Extents world = Extents(-half, half).toWorldSpace(primitive->getCoordinateFrame());
-			result.unionWith(world);
-		}
-		return result;
-	}
-
-	__declspec(noinline) bool Dragger::intersectingWorldOrOthers(const G3D::Array<Primitive*>& primitives, ContactManager& contactManager)
-	{
-		Extents group = computeExtents(primitives);
-		return group.min().y < -0.01f || contactManager.intersectingOthers(primitives, 0.01f);
-	}
-
-	void Dragger::movePrimitivesDelta(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta, G3D::Vector3& movedSoFar)
-	{
-		movePrimitives(primitives, delta);
-		movedSoFar = toGrid(movedSoFar + delta);
-	}
-
-	void Dragger::searchUpFine(const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
-	{
-		movePrimitivesDelta(primitives, G3D::Vector3(0.0f, 0.1f, 0.0f), movedSoFar);
-		while (!Math::isNanInfDenormVector3(movedSoFar) && intersectingWorldOrOthers(primitives, contactManager))
-		{
-			movePrimitivesDelta(primitives, G3D::Vector3(0.0f, 0.1f, 0.0f), movedSoFar);
-		}
-	}
-
-	void Dragger::searchDownFine(const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
-	{
-		movePrimitivesDelta(primitives, G3D::Vector3(0.0f, -0.1f, 0.0f), movedSoFar);
-		while (!Math::isNanInfDenormVector3(movedSoFar))
-		{
-			if (intersectingWorldOrOthers(primitives, contactManager))
-			{
-				searchUpFine(primitives, movedSoFar, contactManager);
-				return;
-			}
-			movePrimitivesDelta(primitives, G3D::Vector3(0.0f, -0.1f, 0.0f), movedSoFar);
-		}
-	}
-
-	void Dragger::searchUpGross(const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
-	{
-		movePrimitivesDelta(primitives, G3D::Vector3(0.0f, 1.2f, 0.0f), movedSoFar);
-		while (!Math::isNanInfDenormVector3(movedSoFar))
-		{
-			if (!intersectingWorldOrOthers(primitives, contactManager))
-			{
-				searchDownFine(primitives, movedSoFar, contactManager);
-				return;
-			}
-			movePrimitivesDelta(primitives, G3D::Vector3(0.0f, 1.2f, 0.0f), movedSoFar);
-		}
-	}
-
-	void Dragger::searchDownGross(const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
-	{
-		movePrimitivesDelta(primitives, G3D::Vector3(0.0f, -1.2f, 0.0f), movedSoFar);
-		while (!Math::isNanInfDenormVector3(movedSoFar))
-		{
-			if (intersectingWorldOrOthers(primitives, contactManager))
-			{
-				searchUpFine(primitives, movedSoFar, contactManager);
-				return;
-			}
-			movePrimitivesDelta(primitives, G3D::Vector3(0.0f, -1.2f, 0.0f), movedSoFar);
-		}
-	}
-
-	G3D::Vector3 Dragger::safeMoveYDrop(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& tryMove, ContactManager& contactManager)
-	{
-		if (primitives.size() == 0)
-		{
-			return G3D::Vector3::zero();
-		}
-
-		G3D::Vector3 moved = tryMove - G3D::Vector3(0.0f, 1.2f, 0.0f);
-		moved = Math::toGrid(moved, 0.1f);
-
-		movePrimitives(primitives, moved);
-
-		if (intersectingWorldOrOthers(primitives, contactManager))
-			searchUpGross(primitives, moved, contactManager);
-		else
-			searchDownGross(primitives, moved, contactManager);
-
-		return moved;
-	}
-
-	G3D::Vector3 Dragger::safeMoveNoDrop(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& tryMove, ContactManager& contactManager)
-	{
-		G3D::Vector3 movedSoFar(0.0f, 0.0f, 0.0f);
-
-		if (primitives.size() == 0)
-		{
-			return G3D::Vector3::zero();
-		}
-
-		if (tryMove != G3D::Vector3::zero())
-		{
-			movePrimitives(primitives, tryMove);
-			movedSoFar += tryMove;
-		}
-
-		if (intersectingWorldOrOthers(primitives, contactManager))
-			searchUpGross(primitives, movedSoFar, contactManager);
-
-		return movedSoFar;
-	}
-
-	// 00610a60 (registry func_00610a60; caller MegaDragger::safeRotate 0060e359): openrbx Dragger::safeRotate.
-	// computeExtents 00610070, center (0.5f 00819bac), toGrid inline (Math::toGrid 005dee10, 0.1f), identity 00513e20,
-	// toObjectSpace 0060e8f0, CoordinateFrame * 00476700 twice, fromPrimitive 00599f80, setCoordinateFrame 0059d8a0.
-	void Dragger::safeRotate(const G3D::Array<Primitive*>& primitives, const G3D::Matrix3& rotate, ContactManager& contactManager)
-	{
-		if (primitives.size() != 0)
-		{
-			G3D::Vector3 center = toGrid(computeExtents(primitives).center());
-
-			G3D::CoordinateFrame centerCoord(center);
-			G3D::CoordinateFrame rotationCoord(rotate, G3D::Vector3::zero());
-
-			for (int i = 0; i < primitives.size(); i++)
-			{
-				Primitive* primitive = primitives[i];
-				G3D::CoordinateFrame primInCenter = centerCoord.toObjectSpace(primitive->getCoordinateFrame());
-				G3D::CoordinateFrame newPrimInCenter = rotationCoord * primInCenter;
-				G3D::CoordinateFrame primInWorld = centerCoord * newPrimInCenter;
-				PartInstance* part = PartInstance::fromPrimitive(primitive);
-				part->setCoordinateFrame(primInWorld);
-			}
-		}
-	}
-}
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class G3D::Array<RBX::Primitive *>;
-
 #include "tool/BasicMouseTools.h"
 #include "tool/PartDragTool.h"
 #include "v8datamodel/DataModel.h"
@@ -264,35 +48,116 @@ bool GameTool::canDrag(PartInstance* part, const G3D::Vector3& hitPoint)
 }
 }
 
-// RBX::DragUtilities::unJoinFromOutsiders (2008-06 DragUtilities unit, flags of DragUtilitiesJoin.cpp).
-// Identity: registry 0060ec60 ?unJoinFromOutsiders@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z;
-// callees partsToPrimitives 0060eb30 and World 005ead30, which calls World::destroyJoints(Primitive*, set*) 005ea3f0
-// (so 005ead30 is destroyJointsToWorld); caller DragUtilities::unJoinAndSetDragging. Donor tools/rbxgs
-// tool/DragUtilities.cpp body (RBXASSERT compiled out).
-#include "v8world/World.h"
+#include "tool/ToolsArrow.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/PartInstance.h"
+#include "util/ILocation.h"
+#include "util/ISelectable3d.h"
+#include "RbxGraphics/Adorn.h"
+#include <G3D/Rect2D.h>
+#include <G3D/Color3.h>
 
-namespace RBX
-{
-	// 0060ec60
-	void DragUtilities::unJoinFromOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
+namespace RBX {
+void BoxSelectCommand::getMouseInstances(std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
 	{
-		G3D::Array<Primitive*> primitives;
-		World* world = partsToPrimitives(parts, primitives);
+		Camera* camera = workspace->getCamera();
+		G3D::Rect2D viewport = G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y);
 
-		if (world)
-			world->destroyJointsToWorld(primitives);
+		for (size_t i = 0; i < workspace->numChildren(); i++)
+		{
+			ILocation* location = dynamic_cast<ILocation*>(workspace->getChild(i));
+			ISelectable3d* selectable3d = dynamic_cast<ISelectable3d*>(workspace->getChild(i));
+
+			if (location && selectable3d)
+			{
+				Instance* instance = workspace->getChild(i);
+				if (!PartInstance::getLocked(instance))
+				{
+					G3D::Vector3 gridPos = location->getLocation().translation;
+					G3D::Vector3 projection = camera->getGCamera().project(gridPos, viewport);
+
+					if (selectBox.contains(projection.xy()))
+						instances.insert(instance);
+				}
+			}
+		}
 	}
 }
 
-
-// 0063fc20 ?isSticky@GrabTool@RBX@@UBEPAVMouseCommand@2@XZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
-RBX::MouseCommand * RBX::GrabTool::isSticky() const
-{
-    return new RBX::GrabTool(workspace);
+namespace RBX {
+void BoxSelectCommand::render2d(Adorn* adorn)
+	{
+		G3D::Rect2D temp = G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y);
+		adorn->outlineRect2d(temp, 0.5f, G3D::Color3::gray());
+	}
 }
 
-// 00616400: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "tool/GroupDragTool.h"
-#include "util/Name.h"
+namespace RBX {
+void BoxSelectCommand::onMouseMove(const UIEvent& uiEvent)
+	{
+		mouseCurrentView = uiEvent.mousePosition;
 
-template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
+		std::set<Instance*> instances;
+		getMouseInstances(instances, uiEvent, G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y));
+
+		if (reverseSelecting)
+			selectReverse(instances);
+		else
+			selectAnd(instances);
+	}
+}
+
+namespace RBX {
+MouseCommand* BoxSelectCommand::onMouseDown(const UIEvent& uiEvent)
+	{
+		previousItemsInBox.clear();
+		capture();
+
+		UserInputBase* input = uiEvent.userInput;
+		reverseSelecting = input->keyDown(SDLK_RSHIFT) || input->keyDown(SDLK_LSHIFT);
+
+		if (!reverseSelecting)
+			selection->clearSelection();
+
+		mouseDownView = uiEvent.mousePosition;
+		mouseCurrentView = uiEvent.mousePosition;
+		return this;
+	}
+}
+
+namespace RBX {
+BoxSelectCommand::BoxSelectCommand(Workspace* workspace)
+		: Base(workspace),
+		  selection(workspace)
+	{
+	}
+}
+
+namespace RBX {
+// 00617a50 (registry func_00617a50; caller onMouseMove 00617d69): openrbx ToolsArrow.cpp BoxSelectCommand::selectAnd.
+// ServiceClient<Selection>::createService(true) 00581cc0 per iterator, std::_Set_difference 006165f0 (AddIterator) /
+// 006167a0 (RemoveIterator), then the set assignment (_Tree erase 0064ad30 / _Copy 005ac050).
+// INFERRED: selection.operator->() for the ServiceClient conversion: the target pushes `true` to createService before
+// each iterator, as the inline operator-> does (core v8tree/Service.h declares operator T*() out of line).
+void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
+{
+	std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
+		Selection::AddIterator(selection.operator->()));
+	std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
+		Selection::RemoveIterator(selection.operator->()));
+	previousItemsInBox = newItemsInBox;
+}
+
+// 00617b30 (registry func_00617b30; caller onMouseMove 00617d5b): openrbx BoxSelectCommand::selectReverse
+// (ToggleIterator, std::_Set_difference 00616950 twice).
+void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
+{
+	std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
+		Selection::ToggleIterator(selection.operator->()));
+	std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
+		Selection::ToggleIterator(selection.operator->()));
+	previousItemsInBox = newItemsInBox;
+}
+}

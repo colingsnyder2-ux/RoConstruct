@@ -1,10 +1,10 @@
 // =============================================================================
-// HttpRecovery_007bca0b.cpp
+// AutoRecover_0054c1d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/HttpRecovery_007bca0b.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c1d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body.
-#include <mbctype.h>
-struct Fn007bca0bModuleState {
-    char pad0[0x14];
-    unsigned char mbEnabled;
-    char pad1[0x44 - 0x15];
-    int codePage;
-};
-Fn007bca0bModuleState* __stdcall Fn007bca0bGetModuleState();   // 006a0926 AfxGetModuleState (static thunk, direct call)
-int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage)
+extern "C" int __fastcall fn_005444a0(void* self, int unusedEdx, int a1, int a2);
+
+// INFERRED: __thiscall, ecx = this; passes (this->field10, this) to helper with ecx = arg1, returns arg1.
+extern "C" int __fastcall fn_0054c1d0(void* self, int unusedEdx, int arg1)
 {
-    Fn007bca0bModuleState* state = Fn007bca0bGetModuleState();
-    state->mbEnabled = enabled;
-    state->codePage = codePage;
-    if (!enabled)
-        _setmbcp(_MB_CP_ANSI);
-    return 1;
+    int field10 = *(int*)((char*)self + 0x10);
+    fn_005444a0((void*)arg1, 0, field10, (int)self);
+    return arg1;
 }

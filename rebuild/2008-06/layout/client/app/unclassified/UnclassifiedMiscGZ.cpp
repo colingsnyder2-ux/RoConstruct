@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00547610.cpp
+// AutoRecover_00458610.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00547610.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00458610.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,57 +16,96 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no verified header available for the G3D/RBX types here, so every callee
+#include <intrin.h>
+#include <stdlib.h>
 
-struct Ptr { void* p; };  // INFERRED: G3D::ReferenceCountedPointer<T> is one pointer
-struct V3 { float x, y, z; };
+// INFERRED: the CRT header does not declare this here, so declare it locally as an imported function.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" {
-void* fn_006a0920(int size);
-void* __fastcall fn_00548570(void* self, int edx);
-void* __fastcall fn_004e6030(void* self, int edx, void* p);
-void __fastcall fn_0054c1d0(void* self, int edx, void* out);
-void __fastcall fn_004377b0(void* self, int edx);
-void __fastcall fn_00547440(void* self, int edx, void* a, void* b, void* c);
-void* __fastcall fn_004dd2e0(void* self, int edx, int prim);
-void __fastcall fn_0054ae90(void* self, int edx, int a);
-void __fastcall fn_00553850(void* self, int edx, void* out);
-void __fastcall fn_00542710(void* self, int edx);
-void* __fastcall fn_00542990(void* self, int edx);
-void __fastcall fn_00548f80(void* self, int edx, void* a, float b);
-void __fastcall fn_00502a70(void* self, int edx);
-void __fastcall fn_0054bf70(void* self, int edx);
-void* __fastcall fn_0054bfc0(void* self, int edx, int a);
-void* __fastcall fn_0054bf90(void* self, int edx);
-void* __fastcall fn_0054c030(void* self, int edx, int a);
-void* __fastcall fn_0054c000(void* self, int edx);
-void* __fastcall fn_004f0820(void* self, int edx, void* other);
+// INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
+namespace RBX
+{
+    class Instance {
+    public:
+        void setParent(Instance* parent);
+    };
 }
 
-extern "C" Ptr* fn_00547610(Ptr* result, void* a, void* frame, float* outRadius)
+namespace boost
 {
-    void* raw = fn_006a0920(0x88);
-    void* mesh = raw ? fn_00548570(raw, 0) : 0;
-    Ptr meshPtr;
-    fn_004e6030(&meshPtr, 0, mesh);
+    void call_once(void (*f)(), long& flag);
+}
 
-    char bounds[12];
-    fn_0054c1d0(a, 0, bounds);
-    V3 lo, hi;
-    fn_004377b0(&lo, 0);
-    fn_004377b0(&hi, 0);
-    fn_00547440(a, 0, &lo, &hi, 0);
+extern "C" int __fastcall fn_00457b60(void* self, int unusedEdx);
+extern "C" int fn_00458590(void* outPtr);
+extern "C" int fn_00455ea0(void);
+extern "C" void fn_00456400(void);
 
-    *outRadius = 0;
-    for (int pass = 0; pass < 1; ++pass) {
-        void* lraw = fn_006a0920(0x28);
-        void* level = lraw ? fn_004dd2e0(lraw, 0, 5) : 0;
-        Ptr levelPtr;
-        fn_004e6030(&levelPtr, 0, level);
-        fn_00502a70(&levelPtr, 0);
+namespace {
+
+struct CountBase {
+    virtual void dispose() = 0;   // slot 0
+    virtual void destroy() = 0;   // slot 1
+    long use_count_;
+    long weak_count_;
+};
+
+// boost::detail::shared_count
+struct SharedCount {
+    CountBase* pi_;
+    SharedCount& assign(const SharedCount& o);
+    ~SharedCount()
+    {
+        if (pi_) {
+            if (_InterlockedDecrement(&pi_->use_count_) == 0) {
+                pi_->dispose();
+                if (_InterlockedDecrement(&pi_->weak_count_) == 0)
+                    pi_->destroy();
+            }
+        }
     }
+};
 
-    fn_004f0820(result, 0, &meshPtr);
-    fn_00502a70(&meshPtr, 0);
-    return result;
+struct SharedHolder {
+    RBX::Instance* px;
+    SharedCount pn;
+};
+
+struct Elem {
+    RBX::Instance* px;
+    SharedCount pn;
+};
+
+long g_onceFlag;
+
+}
+
+// boost::detail::shared_count::operator=
+extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, const SharedCount* o);
+
+extern "C" RBX::Instance* __fastcall fn_00458610(char* self, int unusedEdx)
+{
+    int r = fn_00457b60(self, 0);
+    if (r != 0)
+        return (RBX::Instance*)r;
+
+    SharedHolder h;
+    h.pn.pi_ = 0;
+    fn_00458590(&h);
+    RBX::Instance* inst = h.px;
+
+    boost::call_once(fn_00456400, g_onceFlag);
+
+    unsigned idx = (unsigned)fn_00455ea0();
+    Elem* begin = *(Elem**)(self + 0x19c);
+    Elem* end   = *(Elem**)(self + 0x1a0);
+    if (idx >= (unsigned)(end - begin))
+        _invalid_parameter_noinfo();
+
+    Elem* e = *(Elem**)(self + 0x19c) + idx;
+    e->px = h.px;
+    fn_004025b0(&e->pn, 0, &h.pn);
+
+    inst->setParent((RBX::Instance*)self);
+    return inst;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fff40.cpp
+// FunctorInst_004db9e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fff40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004db9e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace RBX
-{
-class TextureId {};
-namespace Reflection
-{
-// INFERRED: minimal Descriptor base; vptr at +0, 0x14 bytes of fields, so derived member lands at +0x18
-class Descriptor {
-public:
-    int pad[5];
-    virtual ~Descriptor() {}
-};
-template <class T, int N>
-class BoundProp : public Descriptor {
-public:
-    // INFERRED: heap-owned pointer at +0x18, freed by operator delete in the dtor
-    int* owned;
-    BoundProp() : owned(0) {}
-    // INFERRED: dtor inlined into the atexit stub (delete owned, then base vptr store)
-    __forceinline virtual ~BoundProp() { if (owned) delete owned; }
-};
-}
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewG3D2008/ViewG3D2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);

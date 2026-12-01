@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f2720.cpp
+// AutoRecover_004dbb40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2720.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004dbb40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#pragma optimize("g", off)
+// Looks like boost::signals::slot<F>::slot(const F&):
+//   slot_function(f) { data.reset(new data_t); create_connection(); }
+// INFERRED: layout is shared_ptr<data_t> at +0/+4, slot function storage at +8.
 
-// INFERRED: Member declaration aliases the native VAR constructor.
-namespace G3D
-{
-struct VARCtor {
-    void construct();
+struct SlotArg {
+    int a;
+    int b;
 };
-}
 
-#pragma comment(linker, "/alternatename:?construct@VARCtor@G3D@@QAEXXZ=??0VAR@G3D@@QAE@XZ")
+struct SlotObj {
+    void* px;      // shared_ptr<data_t>::px
+    void* pn;      // shared_ptr<data_t>::pn
+    char  func[1]; // INFERRED: slot function storage at +8, real size unknown
+};
 
-extern "C" G3D::VARCtor g_009738d0;
-extern "C" void __cdecl fn_007fc680();
-extern "C" int __cdecl atexit(void (__cdecl*)());
+extern "C" int  __fastcall fn_004dba40(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int  fn_006a0920(int a1);
+extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
+// boost::signals::detail::slot_base::data_t::data_t()
+extern "C" void* __fastcall fn_0041ad40(void* self);
+// shared_ptr<data_t>::reset<data_t>(data_t*)
+extern "C" void  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
 
-extern "C" void __cdecl fn_007f2720()
+extern "C" SlotObj* __fastcall fn_004dbb40(SlotObj* self, int unusedEdx, const SlotArg* arg)
 {
-    g_009738d0.construct();
-    atexit(fn_007fc680);
+    self->px = 0;
+    self->pn = 0;
+
+    fn_004dba40(self->func, 0, arg->a, arg->b, 0);
+
+    void* mem = (void*)fn_006a0920(0x28);
+    void* data = 0;
+    if (mem)
+        data = fn_0041ad40(mem);
+
+    fn_0041b0f0(self, 0, data);
+    fn_00595840(self, 0);
+    return self;
 }

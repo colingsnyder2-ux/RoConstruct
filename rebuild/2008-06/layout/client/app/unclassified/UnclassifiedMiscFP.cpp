@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6390.cpp
+// TwinInst_00448a30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6390.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448a30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the two 12-byte by-value arguments are accessor descriptors
-// (member-function-pointer-like: code ptr, this-adjust, 0).
-struct FnDesc {
-    int fn;
-    int adj;
-    int extra;
-};
-
-// INFERRED: unknown accessor functions referenced by the descriptors.
-extern "C" void fn_005dc540(void);
-extern "C" void fn_005d8d10(void);
-
-extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      FnDesc a, FnDesc b, int flag);
-
-namespace RBX
-{
-
-// INFERRED: property descriptor object; its constructor forwards to fn_005da4e0.
-// The non-trivial destructor makes the compiler register an atexit stub.
-struct PropDescriptor {
-    char data[1];
-
-    PropDescriptor(const char* name, const char* category)
-    {
-        FnDesc a = { (int)&fn_005d8d10, (int)0xfffffeb4, 0 };
-        FnDesc b = { (int)&fn_005dc540, (int)0xfffffeb4, 0 };
-        fn_005da4e0(this, 0, name, category, a, b, 1);
-    }
-    ~PropDescriptor() {}
-};
-
-static PropDescriptor propRightLeg("RightLeg", "Data");
-
-}
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

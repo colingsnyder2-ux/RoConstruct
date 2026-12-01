@@ -1,111 +1,201 @@
 // native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{libs}/g3d-6.09/source/include /I{libs}/g3d-6.09/source/boost/include /I{libs}/SDL-1.2.11/include
 // native-profile: vendor
+#include "G3D/Log.h"
+#include "G3D/Matrix3.h"
+#include "G3D/Rect2D.h"
+#include "G3D/GImage.h"
+#include "G3D/fileutils.h"
 #include "GLG3D/glcalls.h"
+#include "GLG3D/TextureFormat.h"
+#include "G3D/ReferenceCount.h"
+#include "G3D/Array.h"
+#include "GLG3D/glheaders.h"
+#include "G3D/Vector2.h"
+#define private public
 #include "GLG3D/Texture.h"
+#undef private
+#include "GLG3D/getOpenGLState.h"
 #include "GLG3D/GLCaps.h"
 
-extern "C" bool fn_00471060(const std::string&) throw(...);
-extern "C" bool fn_004729d0(void) throw(...);
+namespace G3D {
 
-extern "C" {
-static __declspec(noinline) void fn_00472f10(
-    GLenum target,
-    const G3D::Texture::Settings& settings) throw(...)
+static const char* cubeMapString[] = {"ft", "bk", "up", "dn", "rt", "lf"};
+
+static void brightenImage(uint8* byte, int n, double brighten, int skipAlpha) {
+    uint8 bright[256];
+    for (int i = 0; i < 256; ++i) {
+        bright[i] = iClamp(iRound(i * brighten), 0, 255);
+    }
+
+    for (int i = 0; i < n; i += skipAlpha) {
+        for (int c = 0; c < 3; ++c, ++i) {
+            byte[i] = bright[byte[i]];
+        }
+    }
+}
+
+} // namespace G3D
+
+extern "C" G3D::TextureRef fn_00474c60(
+    const std::string               filename[6],
+    const G3D::TextureFormat*       desiredFormat,
+    G3D::Texture::WrapMode          wrap,
+    G3D::Texture::InterpolateMode   interpolate,
+    G3D::Texture::Dimension         dimension,
+    double                          brighten,
+    G3D::Texture::DepthReadMode     depthRead,
+    float                           maxAnisotropy,
+    float                           sizeFactor) throw(...)
 {
     using namespace G3D;
 
-    bool supports3D = GLCaps::supports_GL_EXT_texture_3D();
-    GLenum mode = GL_NONE;
+    std::string realFilename[6];
 
-    switch (settings.wrapMode) {
-    case Texture::TILE:
-        mode = GL_REPEAT;
-        break;
+    const TextureFormat* format = TextureFormat::RGB8;
+    bool opaque = true;
 
-    case Texture::CLAMP:
-        if (GLCaps::supports_GL_EXT_texture_edge_clamp())
-            mode = GL_CLAMP_TO_EDGE;
-        else
-            mode = GL_CLAMP;
-        break;
+    GImage image[6];
+    const uint8* array[6];
+    for (int i = 0; i < 6; ++i) {
+        array[i] = NULL;
+    }
 
-    case Texture::TRANSPARENT_BORDER:
-        if (GLCaps::supports_GL_ARB_texture_border_clamp())
-            mode = GL_CLAMP_TO_BORDER_ARB;
-        else
-            mode = GL_CLAMP;
-        {
-            Color4 black(0, 0, 0, 0);
-            glTexParameterfv(target, GL_TEXTURE_BORDER_COLOR, black);
+    const int numFaces = (dimension == Texture::DIM_CUBE_MAP) ?
+        6 : (dimension == Texture::DIM_CUBE_MAP_NPOT) ?
+        6 : 1;
+
+    std::string ddsExt;
+
+    size_t period = filename[0].rfind('.');
+
+    size_t j = iMax(filename[0].rfind('/'), filename[0].rfind('\\'));
+    if ((period != std::string::npos) && (period > j)) {
+        ddsExt = filename[0].substr(period + 1, filename[0].size() - period - 1);
+    }
+
+    if (G3D::toUpper(ddsExt) == "DDS") {
+
+        debugAssertM(GLCaps::supports_GL_EXT_texture_compression_s3tc(),
+            "This device does not support s3tc compression formats.");
+
+        Texture::DDSTexture ddsTexture(filename[0]);
+        Array< Array< const void* > > byteMipMapFaces;
+
+        uint8* byteStart = ddsTexture.getBytes();
+        debugAssert( byteStart != NULL );
+
+        const TextureFormat* bytesFormat = ddsTexture.getBytesFormat();
+        debugAssert( bytesFormat );
+
+        debugAssert( numFaces == ddsTexture.getNumFaces() );
+
+        int numMipMaps = ddsTexture.getNumMipMaps();
+        int mapWidth = ddsTexture.getWidth();
+        int mapHeight = ddsTexture.getHeight();
+
+        byteMipMapFaces.resize(numMipMaps);
+
+        for (int i = 0; i < numMipMaps; ++i) {
+
+            byteMipMapFaces[i].resize(numFaces);
+
+            for (int face = 0; face < numFaces; ++face) {
+                byteMipMapFaces[i][face] = byteStart;
+                byteStart += ((bytesFormat->packedBitsPerTexel / 8) * ((mapWidth + 3) / 4) * ((mapHeight + 3) / 4));
+            }
+            mapWidth = iMax(1, iFloor(mapWidth/2));
+            mapHeight = iMax(1, iFloor(mapHeight/2));
         }
-        break;
-    }
-    glTexParameteri(target, GL_TEXTURE_WRAP_S, mode);
-    glTexParameteri(target, GL_TEXTURE_WRAP_T, mode);
-    if (supports3D) {
-        glTexParameteri(target, GL_TEXTURE_WRAP_R, mode);
+
+        return Texture::fromMemory(filename[0], byteMipMapFaces, bytesFormat, ddsTexture.getWidth(), ddsTexture.getHeight(), 1, desiredFormat, wrap, interpolate, dimension, depthRead, maxAnisotropy, sizeFactor);
     }
 
-    if (fn_00471060("GL_EXT_texture_lod")) {
-        glTexParameteri(target, GL_TEXTURE_MAX_LOD_SGIS, settings.maxMipMap);
-        glTexParameteri(target, GL_TEXTURE_MIN_LOD_SGIS, settings.minMipMap);
-    }
-
-    switch (settings.interpolateMode) {
-    case Texture::TRILINEAR_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-        if (fn_004729d0()) {
-            glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
-        }
-        break;
-
-    case Texture::BILINEAR_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
-        if (fn_004729d0() && settings.autoMipMap) {
-            glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
-        }
-        break;
-
-    case Texture::NEAREST_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
-        if (fn_004729d0() && settings.autoMipMap) {
-            glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
-        }
-        break;
-
-    case Texture::BILINEAR_NO_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        break;
-
-    case Texture::NO_INTERPOLATION:
-    case Texture::NEAREST_NO_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        break;
-    }
-
-    static const bool anisotropic = fn_00471060("GL_EXT_texture_filter_anisotropic");
-    if (anisotropic) {
-        glTexParameterf(target, GL_TEXTURE_MAX_ANISOTROPY_EXT, settings.maxAnisotropy);
-    }
-
-    if (GLCaps::supports_GL_ARB_shadow()) {
-        if (settings.depthReadMode == Texture::DEPTH_NORMAL) {
-            glTexParameteri(target, GL_TEXTURE_COMPARE_MODE_ARB, GL_NONE);
+    if (numFaces == 6) {
+        if (filename[1] == "") {
+            std::string filenameBase, filenameExt;
+            Texture::splitFilenameAtWildCard(filename[0], filenameBase, filenameExt);
+            for (int f = 0; f < 6; ++f) {
+                realFilename[f] = filenameBase + cubeMapString[f] + filenameExt;
+            }
         } else {
-            glTexParameteri(target, GL_TEXTURE_COMPARE_MODE_ARB, GL_COMPARE_R_TO_TEXTURE_ARB);
-            glTexParameteri(target, GL_TEXTURE_COMPARE_FUNC_ARB,
-                (settings.depthReadMode == Texture::DEPTH_LEQUAL) ? GL_LEQUAL : GL_GEQUAL);
+            realFilename[0] = filename[0];
+            for (int f = 1; f < 6; ++f) {
+                debugAssert(filename[f] != "");
+                realFilename[f] = filename[f];
+            }
+        }
+    } else {
+        debugAssertM(filename[1] == "",
+            "Can't specify more than one filename unless loading a cube map");
+        realFilename[0] = filename[0];
+    }
+
+    for (int f = 0; f < numFaces; ++f) {
+
+        image[f].load(realFilename[f]);
+
+        if (image[f].channels == 4) {
+            format = TextureFormat::RGBA8;
+            opaque = false;
+        }
+
+        if (desiredFormat == NULL) {
+            desiredFormat = format;
+        }
+
+        array[f] = image[f].byte();
+    }
+
+
+    if (brighten != 1.0) {
+        for (int f = 0; f < numFaces; ++f) {
+            brightenImage(
+                image[f].byte(),
+                image[f].width * image[f].height * image[f].channels,
+                brighten,
+                image[f].channels - 3);
         }
     }
-}
+
+    TextureRef t =
+        Texture::fromMemory(filename[0], array, format,
+            image[0].width, image[0].height, 1,
+            desiredFormat, wrap, interpolate, dimension,
+            depthRead, maxAnisotropy, sizeFactor);
+
+    return t;
 }
 
-// INFERRED: thin caller anchors the static helper's register-passed target (esi) in this TU.
-void _anchor_caller(GLenum target, const G3D::Texture::Settings& settings) {
-    fn_00472f10(target, settings);
+namespace G3D {
+
+TextureRef Texture::fromMemory(
+    const std::string&      name,
+    const uint8**           bytes,
+    const TextureFormat*    bytesFormat,
+    int                     width,
+    int                     height,
+    int                     depth,
+    const TextureFormat*    desiredFormat,
+    WrapMode                wrap,
+    InterpolateMode         interpolate,
+    Dimension               dimension,
+    DepthReadMode           depthRead,
+    float                   maxAnisotropy,
+    float                   rescaleFactor) {
+
+    Array< Array<const void* > > arrayMipMapFaces(1);
+
+    const int numFaces = (dimension == DIM_CUBE_MAP) ?
+        6 : (dimension == DIM_CUBE_MAP_NPOT) ?
+        6 : 1;
+
+    for (int f = 0; f < numFaces; ++f) {
+        arrayMipMapFaces[0].append(bytes[f]);
+    }
+
+    return Texture::fromMemory(name, arrayMipMapFaces, bytesFormat, width, height,
+        depth, desiredFormat, wrap, interpolate, dimension, depthRead, maxAnisotropy,
+        rescaleFactor);
+}
+
 }

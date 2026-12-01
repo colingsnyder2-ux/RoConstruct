@@ -1,10 +1,10 @@
 // =============================================================================
-// Node__AutoRecover_0069fe76.cpp
+// SceneNode__AutoRecover_0069ff54.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe76.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff54.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the import is modelled as a dllimport thiscall member of a stand-in type, so the
+// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
+namespace Ogre
+{
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode;
+}
+
+// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
+extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
 
 namespace Ogre
 {
-	// INFERRED: stand-in for the imported rgmain symbol, same thiscall shape (this in ecx, no args).
-	struct NodeImportStub
-	{
-		__declspec(dllimport) void resetToInitialState();
-	};
-
-	class Node
+	class SceneNode
 	{
 	public:
-		virtual void resetToInitialState();
+		virtual const Vector3& getAutoTrackLocalDirection(void);
 	};
 
-	void Node::resetToInitialState()
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
 	{
-		reinterpret_cast<NodeImportStub*>(this)->resetToInitialState();
+		return fn_008042e8(this);
 	}
 }

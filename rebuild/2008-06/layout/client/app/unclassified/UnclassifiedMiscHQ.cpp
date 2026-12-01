@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fddb0.cpp
+// TwinInst_005ab790.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fddb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005ab790.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,41 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-
-namespace RBX
-{
-    class TextureId {};
-
-    namespace Reflection
-    {
-        // INFERRED: base descriptor with a virtual destructor, 0x18 bytes (vptr + 5 ints).
-        class PropDescriptorBase {
-        public:
-            int pad[5];
-            PropDescriptorBase() {}
-            virtual ~PropDescriptorBase() throw() {}
-        };
-
-        // INFERRED: owning buffer member (string/vector-like) at offset 0x18.
-        struct OwnedBuffer {
-            void* p;
-            OwnedBuffer() : p(0) {}
-            ~OwnedBuffer() throw() { if (p) ::operator delete(p); }
-        };
-
-        template<class T, int N>
-        class BoundProp : public PropDescriptorBase {
-        public:
-            OwnedBuffer owned;
-            BoundProp() {}
-        };
-    }
-
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-    };
-
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
+#include <boost/shared_ptr.hpp>
+#include "lua/LuaBridge.h"
+#include "reflection/reflection.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include "reflection/Metadata.h"
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(
+    lua_State*,
+    size_t,
+    RBX::Reflection::Value&);
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(
+    lua_State*,
+    size_t,
+    RBX::Reflection::Value&);

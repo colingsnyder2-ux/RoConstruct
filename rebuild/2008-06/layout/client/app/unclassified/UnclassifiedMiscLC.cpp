@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005a8eb0.cpp
+// Node__AutoRecover_0069fe76.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005a8eb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe76.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,51 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: The target is a compiler-generated adjustor thunk: it subtracts 20 from
+// INFERRED: the import is modelled as a dllimport thiscall member of a stand-in type, so the
 
-namespace RBX
+namespace Ogre
 {
+	// INFERRED: stand-in for the imported rgmain symbol, same thiscall shape (this in ecx, no args).
+	struct NodeImportStub
+	{
+		__declspec(dllimport) void resetToInitialState();
+	};
 
-extern char* sScriptContext;
-char* sScriptContext = 0;
+	class Node
+	{
+	public:
+		virtual void resetToInitialState();
+	};
 
-// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
-struct InstanceBase1 {
-    int pad[4];
-    InstanceBase1() {}
-    virtual ~InstanceBase1() {}
-};
-
-// INFERRED: secondary base at offset 20, whose virtual destructor
-// is reached through the adjustor thunk
-struct InstanceBase2 {
-    int pad2;
-    InstanceBase2() {}
-    virtual ~InstanceBase2() {}
-};
-
-class Instance : public InstanceBase1, public InstanceBase2 {
-public:
-    Instance() {}
-    virtual ~Instance() {}
-};
-
-class ScriptContext;
-
-// INFERRED: the mangled name encodes the non-type argument as the address of the
-// char* variable sScriptContext ($1?sScriptContext@...), so a pointer parameter is used.
-template<class T, class Base, char** Name>
-class FactoryProduct : public Base {
-public:
-    // INFERRED: an explicit constructor forces the vtable to be emitted, and with it
-    // the vector deleting destructor and its adjustor{20} thunk.
-    FactoryProduct() {}
-protected:
-    virtual ~FactoryProduct() {}
-};
-
-// The explicit instantiation emits the constructor, the vtable, the vector
-// deleting destructor and the adjustor{20} thunk.
-template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
-
-} // namespace RBX
+	void Node::resetToInitialState()
+	{
+		reinterpret_cast<NodeImportStub*>(this)->resetToInitialState();
+	}
+}

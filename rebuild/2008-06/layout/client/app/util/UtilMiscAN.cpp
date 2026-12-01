@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_0048e470.cpp
+// TmplInst_0048c1c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/FunctorInst_0048e470.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0048c1c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
-#include <string>
+#include <map>
+#include <set>
+#include <list>
 #include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
 #include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
+#include <boost/weak_ptr.hpp>
 #include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "util/NativeContentProvider.h"
-#include "util/RunStateOwner.h"
-#include "v8datamodel/ModelInstance.h"
-typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<RBX::RunService>,RBX::ContentProvider::RequestResult,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,boost::_bi::value<boost::shared_ptr<RBX::RunService> >,boost::arg<1>,boost::arg<2> > > F;
-template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "util/Object.h"
+
+template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;

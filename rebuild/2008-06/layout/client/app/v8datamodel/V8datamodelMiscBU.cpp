@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_004d8c90.cpp
+// TmplInst_005c1f60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Inferred_004d8c90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_005c1f60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Sky.h"
-#include "util/Name.h"
+#include "v8datamodel/BodyMovers.h"
+#include "util/Object.h"
 
 namespace RBX
 {
-
-template boost::shared_ptr<Sky> Creatable<Instance>::create<Sky>();
-
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
 }
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyThrust, RBX::BodyMover, RBX::sBodyThrust>::Creator::create() const;

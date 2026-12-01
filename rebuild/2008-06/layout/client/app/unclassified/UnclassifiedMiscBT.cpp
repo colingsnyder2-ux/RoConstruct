@@ -1,223 +1,239 @@
-// 004484d0: explicit instantiation of the class the body at 004484d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
+extern "C" char g_00826df8[];   // INFERRED: unnamed global at 0x00826df8 in the original
 
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-#include <stdlib.h>
-
-// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
-// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
-struct VecIter {
-    void* proxy;
-    int*  ptr;
+// INFERRED: layout of the target object; only the first dword (vtable-like tag) and the pair at +8 are touched.
+struct Local_004dba40 {
+    int tag;
+    int pad;
+    int v[2];
 };
 
-struct PtrVector {
-    void* proxy;      // +0
-    int   pad[2];     // +4, +8
-    int*  first;      // +0xc
-    int*  last;       // +0x10
-};
+// INFERRED: real callee is RBX::StringConverter<G3D::CoordinateFrame>::convertToValue; one stack arg per the disassembly.
+extern "C" bool __cdecl fn_0060a2f0(int* p);
 
-extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-// INFERRED: iterator operator+(ptrdiff_t)
-extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
-// INFERRED: vector::erase(first, last)
-extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
-
-extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
+extern "C" Local_004dba40* __fastcall fn_004dba40(Local_004dba40* self, int unusedEdx, int a, int b, int c)
 {
-    int* first = self->first;
-    int* last = self->last;
-    unsigned int size = (unsigned int)(last - first);
-
-    if (newSize > size) {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        fn_004c7a90(self, 0, (int)self->proxy, (int)last,
-                    (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
-        return;
-    }
-    if (newSize < size) {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        void* proxy = self->proxy;
-        int* b = self->first;
-        if (b > self->last)
-            _invalid_parameter_noinfo();
-        VecIter it;
-        it.proxy = self->proxy;
-        it.ptr = b;
-        VecIter tmp;
-        VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
-        VecIter lastIt;
-        lastIt.proxy = proxy;
-        lastIt.ptr = last;
-        VecIter out;
-        fn_00445dc0(self, 0, &out, *r, lastIt);
-    }
-}
-
-// 00448660: explicit instantiation of the class the body at 00448660 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::BevelMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::BevelMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-// 00448950: explicit instantiation of the class the body at 00448950 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-// 00448a30: explicit instantiation of the class the body at 00448a30 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AntialiasingMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-// 00448b40: explicit instantiation of the class the body at 00448b40 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*, CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
-struct Local_004c9930_Node;
-
-struct Local_004c9930_ParentRef {
-    unsigned int* r;
-    operator Local_004c9930_Node*() const {
-        return (Local_004c9930_Node*)(*r & ~1u);
-    }
-    Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p) {
-        *r = (unsigned int)p | (*r & 1u);
-        return *this;
-    }
-};
-
-struct Local_004c9930_Node {
-    unsigned int parentcolor_;
-    Local_004c9930_Node* left_;
-    Local_004c9930_Node* right_;
-
-    Local_004c9930_ParentRef parent() { Local_004c9930_ParentRef p; p.r = &parentcolor_; return p; }
-    Local_004c9930_Node*& left() { return left_; }
-    Local_004c9930_Node*& right() { return right_; }
-};
-
-extern "C" void fn_004c6710(Local_004c9930_Node*& x);
-extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
-
-static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
-{
-    if (!to_right) {
-        position->left() = x;
-        if (position == header) {
-            header->parent() = x;
-            header->right() = x;
-        } else if (position == header->left()) {
-            header->left() = x;
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
         }
-    } else {
-        position->right() = x;
-        if (position == header->right()) {
-            header->right() = x;
-        }
+        *(int*)self = ((int)&g_00826df8);
+        return self;
     }
-    x->parent() = position;
-    x->left() = 0;
-    x->right() = 0;
-    fn_004c6870(x, header->parent());
-}
-
-extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
-{
-    if (position->left() == 0 || position->left() == header) {
-        link_node(x, false, position, header);
-    } else {
-        fn_004c6710(position);
-        link_node(x, true, position, header);
-    }
-}
-
-// INFERRED: no class headers were provided, so every layout and callee below is reconstructed
-// from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
-// INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.
-
-struct HeadNode { void* owner; };
-
-struct NodeContainer {
-    HeadNode* head;   // +0x00
-    int       pad[2]; // +0x04, +0x08 left untouched
-    int       a;      // +0x0c
-    int       b;      // +0x10
-    int       c;      // +0x14
-};
-
-struct FormFactorEnumDesc {
-    const void*   vtable;      // +0x00
-    char          base[0x2c];  // EnumDescriptor base data up to +0x30
-    char          mapA[0x20];  // +0x30
-    char          mapB[0x20];  // +0x50
-    NodeContainer c0;          // +0x70
-    NodeContainer c1;          // +0x88
-    NodeContainer c2;          // +0xa0
-    NodeContainer c3;          // +0xb8
-    NodeContainer c4;          // +0xd0
-};
-
-extern "C" int g_0094ab60;     // type_info for the enum type
-extern "C" char g_00832db8[];  // INFERRED: vtable of the FormFactor enum descriptor
-extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* ti);
-extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
-extern "C" int fn_006a0920(int a1);
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
-extern "C" const void* fn_00553f90(const char* name, int n);
-extern "C" int* __fastcall fn_005644a0(void* self, int unusedEdx, const void** key);
-
-static inline void initContainer(NodeContainer* c)
-{
-    HeadNode* n = (HeadNode*)fn_006a0920(4);
-    if (n)
-        n->owner = c;
-    else
-        n = 0;
-    c->head = n;
-    c->a = 0;
-    c->b = 0;
-    c->c = 0;
-}
-
-extern "C" FormFactorEnumDesc* __fastcall fn_0059c4a0(FormFactorEnumDesc* self, int unusedEdx)
-{
-    char t1, t2;
-    fn_0056c590(self, 0, "FormFactor", &g_0094ab60);
-    self->vtable = g_00832db8;
-    fn_00446110(self->mapA, 0, &t2, &t1);
-    fn_00446110(self->mapB, 0, &t2, &t1);
-    initContainer(&self->c0);
-    initContainer(&self->c1);
-    initContainer(&self->c2);
-    initContainer(&self->c3);
-    initContainer(&self->c4);
-    fn_0064d530(self, 0, 0, "Symmetric");
-    fn_0064d530(self, 0, 1, "Brick");
-    fn_0064d530(self, 0, 2, "Plate");
-    const void* key = fn_00553f90("Block", -1);
-    *fn_005644a0(self->mapB, 0, &key) = 1;
+    *(int*)self = 0;
     return self;
+}
+
+// INFERRED: boost::signals slot-like object: shared_ptr<data_t> at +0, sub-object at +8.
+struct SlotObj {
+    void* px;
+    void* pn;
+};
+
+extern "C" int __fastcall fn_004db9e0(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
+extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
+extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+
+extern "C" SlotObj* __fastcall fn_004dbaa0(SlotObj* self, int unusedEdx, int* arg)
+{
+    self->px = 0;
+    self->pn = 0;
+    fn_004db9e0((char*)self + 8, 0, arg[0], arg[1], 0);
+    void* d = (void*)fn_006a0920(0x28);
+    if (d)
+        fn_0041ad40(d, 0);
+    fn_0041b0f0(self, 0, d);
+    fn_00595840(self, 0);
+    return self;
+}
+
+// INFERRED: no headers were provided, so G3D::Vector3 and the table layout are declared locally.
+namespace G3D {
+struct Vector3 {
+    float x, y, z;
+    unsigned int hashCode() const;   // resolves to ?hashCode@Vector3@G3D@@QBEIXZ
+};
+}
+
+// INFERRED: value payload is 16 bytes (node +0x10..+0x20), contents unknown.
+struct Fn4e5c10Value {
+    unsigned int data[4];
+};
+
+// INFERRED: chained hash node layout from the offsets used in the disassembly.
+struct Fn4e5c10Node {
+    unsigned int hash;          // +0x00
+    G3D::Vector3 key;           // +0x04
+    Fn4e5c10Value value;        // +0x10
+    Fn4e5c10Node* next;         // +0x20
+};
+
+// INFERRED: table has buckets pointer at +8 and bucket count at +0xc.
+struct Fn4e5c10Table {
+    unsigned int pad0;
+    unsigned int pad1;
+    Fn4e5c10Node** buckets;     // +0x08
+    unsigned int numBuckets;    // +0x0c
+};
+
+extern "C" Fn4e5c10Value* __fastcall fn_004e5c10(Fn4e5c10Table* self, int unusedEdx, const G3D::Vector3* key)
+{
+    unsigned int h = key->hashCode();
+    Fn4e5c10Node* n = self->buckets[h % self->numBuckets];
+    while (n) {
+        if (n->hash == h &&
+            key->x == n->key.x &&
+            key->y == n->key.y &&
+            key->z == n->key.z)
+            break;
+        n = n->next;
+    }
+    // Note: when not found, n is null and the original returns &n->value (offset 0x10) without a check.
+    return &n->value;
+}
+
+struct Vec3Node {
+    unsigned hash;
+    float x, y, z;
+    int pad[4]; // INFERRED: layout gap up to next pointer at 0x20
+    Vec3Node* next;
+};
+
+struct Vec3Table {
+    int unk0;
+    int unk4;
+    Vec3Node** buckets;
+    unsigned numBuckets;
+    bool contains(const float* v);
+};
+
+// G3D::Vector3::hashCode() const
+extern "C" unsigned __fastcall fn_005183a0(const float* v, int unusedEdx);
+
+extern "C" bool __fastcall fn_004e5c70(Vec3Table* self, int unusedEdx, const float* v)
+{
+    unsigned h = fn_005183a0(v, 0);
+    Vec3Node* n = self->buckets[h % self->numBuckets];
+    while (n) {
+        if (n->hash == h && v[0] == n->x && v[1] == n->y && v[2] == n->z)
+            return true;
+        n = n->next;
+    }
+    return false;
+}
+
+// INFERRED: this is a boost::signals slot-style constructor. Layout is a
+// shared_ptr<slot_base::data_t> at +0/+4, followed by a function-like member at +8.
+struct SlotLike {
+    void* px;   // +0
+    void* pn;   // +4
+    int   fn[4]; // +8 ... (INFERRED: boost::function-like member, size unknown)
+};
+
+extern "C" int __fastcall fn_004d8760(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
+// data_t::data_t()
+extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
+// shared_ptr<data_t>::reset(data_t*)
+extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+
+extern "C" SlotLike* __fastcall fn_004d96b0(SlotLike* self, int unusedEdx, const int* arg)
+{
+    self->px = 0;
+    self->pn = 0;
+    fn_004d8760(&self->fn[0], 0, arg[0], arg[1], 0);
+
+    void* mem = (void*)fn_006a0920(0x28);
+    void* data = 0;
+    if (mem) {
+        fn_0041ad40(mem, 0);
+        data = mem;
+    }
+    fn_0041b0f0(self, 0, data);
+    fn_00595840(self, 0);
+    return self;
+}
+
+namespace G3D {
+class System {
+public:
+    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+    static void memset(void* dst, unsigned char value, unsigned int numBytes);
+    static void alignedFree(void* ptr);
+};
+}
+
+// INFERRED: node layout of a G3D-style hash table node (hash code first, chain link at +0x20)
+struct HashNode {
+    unsigned int hashCode;      // +0x00
+    unsigned char payload[0x1c];// +0x04..+0x1f
+    HashNode* next;             // +0x20
+};
+
+// INFERRED: hash table layout: bucket array at +8, bucket count at +0xc
+struct HashTable {
+    int unknown0;
+    int unknown4;
+    HashNode** buckets;
+    int numBuckets;
+};
+
+extern "C" void __fastcall fn_004e5d90(HashTable* self, int unusedEdx, unsigned int newCount)
+{
+    HashNode** oldBuckets = self->buckets;
+
+    self->buckets = (HashNode**)G3D::System::alignedMalloc(newCount * 4, 0x10);
+    G3D::System::memset(self->buckets, 0, newCount * 4);
+
+    for (int i = 0; i < self->numBuckets; ++i) {
+        HashNode* node = oldBuckets[i];
+        while (node) {
+            unsigned int idx = node->hashCode % newCount;
+            HashNode* next = node->next;
+            node->next = self->buckets[idx];
+            self->buckets[idx] = node;
+            node = next;
+        }
+    }
+
+    G3D::System::alignedFree(oldBuckets);
+    self->numBuckets = (int)newCount;
+}
+
+// INFERRED: layout from disassembly only: MSVC std::map-style red-black tree, lower_bound with (int at +0x18, then address) ordering.
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    char value[12];
+    int key;
+    char pad[5];
+    char isnil;
+};
+struct TreeHead { int unused; TreeNode* head; };
+struct TreeKey { char pad[0xc]; int key; };
+struct TreeOwner { char pad[0x18]; TreeHead* tree; };
+
+extern "C" TreeNode* __fastcall fn_004e61e0(TreeOwner* self, int unusedEdx, TreeKey* arg)
+{
+    TreeNode* result = (TreeNode*)self->tree;
+    TreeNode* node = result->parent;
+    while (!node->isnil) {
+        if (node->key < arg->key ||
+            (node->key == arg->key && (void*)node->value < (void*)arg)) {
+            node = node->right;
+        } else {
+            result = node;
+            node = node->left;
+        }
+    }
+    return result;
 }

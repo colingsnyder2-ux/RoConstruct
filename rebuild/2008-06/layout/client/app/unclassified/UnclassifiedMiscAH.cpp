@@ -1,40 +1,55 @@
-#include <stdlib.h>
+extern "C" int __fastcall fn_005fbff0(void* self, int unusedEdx, int a1);
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
-// Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
-struct SignalDescStub {
-    // ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z (0x0041bd20)
-    void ctor(const char* name, const char* arg);
+// INFERRED: layout from disassembly; vector-like container of 8-byte elements (begin +0xc, end +0x10).
+struct PairVec {
+    char pad[0xc];
+    struct Elem { int first; int second; } *begin;
+    Elem* end;
 };
 
-// INFERRED: global object at 0x96ce90
-extern SignalDescStub g_0096ce90;
+struct Target {
+    char pad[0x108];
+    PairVec* vec;
+};
 
-// INFERRED: compiler-generated atexit destructor stub for the global above
-extern "C" void fn_007fa760();
-
-extern "C" void fn_007eef20()
+extern "C" bool __fastcall fn_005fc0a0(Target* self, int unusedEdx, unsigned int index)
 {
-    g_0096ce90.ctor("DocumentComplete", "url");
-    atexit(fn_007fa760);
+    PairVec* v = self->vec;
+    unsigned int size = v ? (unsigned int)(v->end - v->begin) : 0;
+    if (index > size)
+        return false;
+    unsigned int i = index - 1;
+    if (i >= (unsigned int)(v->end - v->begin))
+        _invalid_parameter_noinfo();
+    fn_005fbff0(self, 0, v->begin[i].first);
+    return true;
 }
 
-// 00419fe0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "AppLeaves2008/DHTMLWindow2008.h"
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
 
-typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,DHTMLWindow>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<DHTMLWindow> > > > F;
-template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);
+// INFERRED: global reference to the declared Name at 0x96ee54
+const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
 
-// 0041c3e0: explicit instantiation of the class the body at 0041c3e0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
+// INFERRED: global is a const Name& stored as a pointer
+static const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
 
-template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;
+
+// INFERRED: tag_name is a namespace-scope reference initialised from Name::declare("name", -1).
+// The compiler emits this dynamic initializer, which stores the returned address in the global.
+const RBX::Name& tag_name = RBX::Name::declare("name", -1);
+
+
+// INFERRED: a file-static reference, which is what produces a plain dynamic initializer
+// that stores the returned address into a global (0x96ee3c).
+static const RBX::Name& tag_description = RBX::Name::declare("description", -1);
+
+
+// INFERRED: the global at 0x96ee40 holds the returned reference, so it is a reference to Name.
+// Its initializer is the dynamic initializer this file defines.
+const RBX::Name& tag_ldraw_filename = RBX::Name::declare("ldraw_filename", -1);

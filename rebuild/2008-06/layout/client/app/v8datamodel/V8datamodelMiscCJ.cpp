@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0048ea80.cpp
+// TwinInst_00609590.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048ea80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_00609590.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Hopper.h"
-#include "util/Object.h"
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::StarterPackService, RBX::Hopper, RBX::sStarterPackService>::Creator::create() const;
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/PVInstance.h"
+template class RBX::Reflection::EnumPropDescriptor<class RBX::PVInstance,enum RBX::Controller::ControllerType>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::PVInstance,enum RBX::Controller::ControllerType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Controller::ControllerType (RBX::PVInstance::*)() const,
+    void (RBX::PVInstance::*)(RBX::Controller::ControllerType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PVInstance,enum RBX::Controller::ControllerType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Controller::ControllerType (RBX::PVInstance::*)() const,
+    void (RBX::PVInstance::*)(RBX::Controller::ControllerType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PVInstance,enum RBX::Controller::ControllerType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Controller::ControllerType (RBX::PVInstance::*)(),
+    void (RBX::PVInstance::*)(RBX::Controller::ControllerType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PVInstance,enum RBX::Controller::ControllerType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Controller::ControllerType (RBX::PVInstance::*)(),
+    void (RBX::PVInstance::*)(RBX::Controller::ControllerType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

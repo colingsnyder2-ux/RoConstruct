@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_0048d200.cpp
+// Inferred_00458590.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0048d200.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00458590.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/RunStateOwner.h"
-#include "v8datamodel/DataModel.h"
+#include "reflection/Metadata.h"
+#include "util/Name.h"
 
-typedef boost::shared_ptr<RBX::RunService> SA;
-typedef boost::shared_ptr<RBX::DataModel> SB;
-typedef void (*Fn)(SA, SB, int, int);
+namespace RBX
+{
 
-template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
-boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
+template<>
+template<>
+boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::Properties>()
+{
+	return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
+}
+
+}

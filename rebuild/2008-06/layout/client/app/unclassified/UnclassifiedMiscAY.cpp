@@ -1,67 +1,133 @@
-// INFERRED: the real Name header path is unknown, so RBX::Name is declared minimally here to avoid guessing an include.
-namespace RBX {
-    class Name {
-    public:
-        static const Name& declare(const char* name, int index);
-    };
+// INFERRED: layout of a boost::signals slot: shared_ptr<data_t> at +0 (px, pn),
+// followed by the stored function object at +8.
+struct SlotFunctionArg {
+    int first;   // [arg + 0]
+    int second;  // [arg + 4]
+};
+
+struct SlotObject {
+    void* px;   // +0
+    void* pn;   // +4
+    // +8: function object, constructed by fn_004e9e80
+};
+
+extern "C" int __fastcall fn_004e9e80(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int fn_006a0920(int a1);
+// data_t::data_t()  (boost::signals::detail::slot_base::data_t)
+extern "C" int __fastcall fn_0041ad40(void* self, int unusedEdx);
+// shared_ptr<data_t>::reset(data_t*)
+extern "C" int __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
+
+extern "C" SlotObject* __fastcall fn_004ea720(SlotObject* self, int unusedEdx, SlotFunctionArg* arg)
+{
+    self->px = 0;
+    self->pn = 0;
+
+    fn_004e9e80((char*)self + 8, 0, arg->first, arg->second, 0);
+
+    void* mem = (void*)fn_006a0920(0x28);
+    void* data = 0;
+    if (mem) {
+        fn_0041ad40(mem, 0);
+        data = mem;
+    }
+    fn_0041b0f0(self, 0, data);
+    fn_00595840(self, 0);
+    return self;
 }
 
-// INFERRED: global is a reference to the interned Name (stores the returned pointer at 0x96ee44).
-const RBX::Name& tag_mapping_fidelity = RBX::Name::declare("mapping_fidelity", -1);
+// INFERRED: no class header was available, so the object layout and types below are guesses.
+// INFERRED: the unwind funclets (EH states 0..2) are not reproduced; the body is written straight-line.
 
+struct fn_004ea860_Self {
+    void* px;          // +0  shared_ptr<data_t>::px
+    void* pn;          // +4  shared_ptr<data_t>::pn
+    char  member8[1];  // +8  sub-object constructed by fn_004ea260
+};
 
-// INFERRED: global at 0x96ee48 is a reference to the declared Name. extern keeps external linkage
-// so the dynamic initializer is emitted as ??__Etag_roblox_part@@YAXXZ.
-extern const RBX::Name& tag_roblox_part;
-const RBX::Name& tag_roblox_part = RBX::Name::declare("roblox_part", -1);
+struct fn_004ea860_Arg {
+    int a;   // +0
+    int b;   // +4
+};
 
+extern "C" int  __fastcall fn_004ea260(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int  fn_006a0920(int a1);
+extern "C" int  __fastcall fn_0041ad40(void* self, int unusedEdx);               // data_t::data_t()
+extern "C" int  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);      // shared_ptr::reset(data_t*)
+extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
 
-// INFERRED: the global is a reference, so the compiler stores the pointer returned by declare.
-const RBX::Name& tag_shape = RBX::Name::declare("shape", -1);
+extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int unusedEdx, fn_004ea860_Arg* arg)
+{
+    self->px = 0;
+    self->pn = 0;
+    fn_004ea260(&self->member8, 0, arg->a, arg->b, 0);
+
+    void* mem = (void*)fn_006a0920(0x28);
+    void* data = 0;
+    if (mem) {
+        fn_0041ad40(mem, 0);
+        data = mem;
+    }
+    fn_0041b0f0(self, 0, data);
+    fn_00595840(self, 0);
+    return self;
+}
+
+#include <stdlib.h>
+
+// INFERRED: SignalDesc<RunService, void(float)> modeled as a struct with a thiscall constructor-like member
+struct SignalDescObj {
+    void init(const char* name, const char* arg);
+};
+
+// INFERRED: global SignalDesc object
+extern SignalDescObj g_00976164;
+
+// INFERRED: atexit destructor stub for the global descriptor
+extern "C" void __cdecl fn_007fdfa0();
+
+extern "C" void fn_007f4b70()
+{
+    // INFERRED: string literals "Touched" and "part"
+    g_00976164.init("Touched", "part");
+    atexit(fn_007fdfa0);
+}
 
 #include <new>
-#include <boost/any.hpp>
-#include <boost/shared_ptr.hpp>
 
-// INFERRED: boost::any_cast<shared_ptr<T> >(any&) returning by value through a hidden
-// first argument.  C linkage cannot return a C++ class, so the hidden out pointer is explicit.
-struct InferredHeld;
-typedef boost::shared_ptr<InferredHeld> Shared_0061f730;
+namespace RBX {
+class TextureId {};
 
-extern "C" void fn_0061f730(Shared_0061f730* out, boost::any* operand)
-{
-    Shared_0061f730* held = boost::any_cast<Shared_0061f730>(operand);
-    if (!held)
-        boost::throw_exception(boost::bad_any_cast());
-    new (out) Shared_0061f730(*held);
-}
-
-extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
-
-namespace Wml {
-template <class Real> class ConvexHull2 {
+namespace Reflection {
+// INFERRED: minimal layout; real header unavailable.
+class PropDescriptorBase {
 public:
-    struct SortedVertex {
-        bool operator!=(const SortedVertex& rhs) const;
-    };
+    virtual ~PropDescriptorBase() {}
+    char pad[0x18 - sizeof(void*)];
 };
 
-// INFERRED: operator!= is !(*this == rhs); fn_00540ed0 is operator==.
-template <>
-bool ConvexHull2<float>::SortedVertex::operator!=(const SortedVertex& rhs) const
-{
-    return !(fn_00540ed0((void*)this, 0, (int)&rhs) & 0xFF);
-}
-}
-
-struct Fn541090Self {
-    int field0;
-    int field4; // INFERRED: only member touched, cleared at +4
+// INFERRED: member at offset 0x18 owns a heap pointer, freed in its destructor without nulling.
+struct OwnedPtr {
+    void* p;
+    OwnedPtr() : p(0) {}
+    ~OwnedPtr() {
+        if (p)
+            operator delete(p);
+    }
 };
 
-extern "C" void __fastcall fn_00541090(Fn541090Self* self, int unusedEdx)
-{
-    // INFERRED: the original has a never-taken `xor eax,eax; jne self` loop
-    // (likely an assert/debug stub). Not reproduced here.
-    self->field4 = 0;
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    OwnedPtr owned;
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }

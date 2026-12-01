@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f2740.cpp
+// AutoRecover_004e5cd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2740.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e5cd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#pragma optimize("g", off)
+// INFERRED: local layouts from disassembly; no native header found.
+struct Vec3 { float x, y, z; };
 
-namespace G3D
+struct Vec3Node {
+    unsigned int hash;   // +0
+    Vec3 key;            // +4
+    unsigned int pad;    // +0x10 INFERRED: unused by this function
+    Vec3Node* next;      // +0x14
+};
+
+struct Vec3Table {
+    unsigned int pad0;       // +0
+    unsigned int pad1;       // +4
+    Vec3Node** buckets;      // +8
+    unsigned int bucketCount; // +0xc
+};
+
+extern "C" unsigned int __fastcall fn_005183a0(const Vec3* self); // G3D::Vector3::hashCode
+
+extern "C" bool __fastcall fn_004e5cd0(Vec3Table* self, int unusedEdx, const Vec3* v)
 {
-struct VAR { VAR(); char pad[1]; };
-}
-
-// INFERRED: global static VAR object constructed at startup, destructor registered via atexit
-G3D::VAR g_00973940;
-extern "C" void fn_007fc690(void);
-extern "C" int __cdecl atexit(void (__cdecl *f)(void));
-
-extern "C" void fn_007f2740(void)
-{
-    g_00973940.VAR::VAR();
-    atexit(fn_007fc690);
+    unsigned int h = fn_005183a0(v);
+    Vec3Node* n = self->buckets[h % self->bucketCount];
+    for (; n; n = n->next) {
+        if (n->hash == h && v->x == n->key.x && v->y == n->key.y && v->z == n->key.z)
+            return true;
+    }
+    return false;
 }

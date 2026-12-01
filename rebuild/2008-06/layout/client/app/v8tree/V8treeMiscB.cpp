@@ -1,340 +1,405 @@
-// INFERRED: sub_005be8a0 (placeholder name for 005be8a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "util/Name.h"
-#include "util/Utilities.h"
+// Inactive native 2008-06 CRobloxModule (native-headers/AppLeaves2008/RobloxModule2008.h).
+#include "AppLeaves2008/RobloxModule2008.h"
 
-namespace RBX {
+CRobloxModule _AtlModule;   // 0096dbb4: dynamic initializer 007ef7d0, atexit destructor 007fae10
 
-std::string sub_005be8a0(const short* values)
-{
-    std::string result = StringConverter<int>::convertToString(static_cast<int>(values[0]));
-    result += ", ";
-    result += StringConverter<int>::convertToString(static_cast<int>(values[1]));
-    return result;
-}
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class ATL::CAtlModuleT<ATL::CAtlMfcModule>;
 
-}
-
-// 2008-06 native ReflectionTypedProperties2008 (inactive): TypedPropertyDescriptor<T> members for the remaining value
-// types (std::string, TextureId, ContentId, double), same shape as SoundTypedProperties.cpp / G3DTypedProperties2008.cpp.
-#include "util/TextureId.h"
-#include "reflection/type.h"
-#include "reflection/property.h"
-#include <string>
-
-namespace RBX { namespace Reflection {
-template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
-#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-INSTANTIATE(std::string)
-INSTANTIATE(TextureId)
-INSTANTIATE(ContentId)
-INSTANTIATE(double)
-#undef INSTANTIATE
-}}
-
-// 0056e080 ??$static_pointer_cast@VDescribedBase@Reflection@RBX@@VInstance@3@@boost@@YA?AV?$shared_ptr@VDescribedBase@Ref: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "reflection/Metadata.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-
-template boost::shared_ptr<RBX::Reflection::DescribedBase> boost::static_pointer_cast<RBX::Reflection::DescribedBase,RBX::Instance>(boost::shared_ptr<RBX::Instance> const &);
-
-// 2008-06 native TypedPropertyDescriptor<T> explicit specializations (readValue / writeValue / getStringValue /
-// setStringValue) for bool, int, float, std::string, Vector2int16, Vector3 and SoundId (inactive). Names from the
-// identity registry; bodies byte-proved by the named lane (native_placeholder_llm.py --named).
+// Inactive 2008-06 native unit for v8tree/Instance.cpp (original 00557310..0055bad9), recorded by
+// tests/record_native_app_unit558_2008.py (lease 'RBX::app unit 00558000 2008'). Built against the read-only native
+// v8tree/Instance.h, v8tree/InstanceEvents.h and v8xml/XmlElement.h; RBX::DescendantRemoving is defined in
+// native-headers/AppUnit558_2008/InstanceDescendantRemoving2008.h until v8tree/InstanceEvents.h adopts it.
+// Each body follows the target bytes (relocation-masked exact, every call/data target verified by the recorder).
+// The 2008 struct names are DescendentAdded / DescendentRemoving (evidence symbols of 00557780 / 00557e80); the native
+// headers spell them DescendantAdded / DescendantRemoving, which changes only the mangled names (proposal).
+#include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
 #include "v8xml/XmlElement.h"
-#include "util/Sound.h"
+#include <algorithm>
+#ifdef NATIVE_APPUNIT558_PENDING
+#include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
+#endif
+#include <boost/bind.hpp>
 
-// 0056e6e0
 namespace RBX {
-namespace Reflection {
-
-template<>
-void TypedPropertyDescriptor<bool>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+// 0055af90
+void Instance::setName(const std::string& value)
 {
-    if (!element->isXsiNil())
-    {
-        bool value;
-        if (element->getValue(value))
-            getset->setValue(instance, value);
+    if (name != value) {
+        name = value;
+        raisePropertyChanged(desc_Name);
     }
 }
 
-}
-}
-
-// 0056e310
-namespace RBX {
-namespace Reflection {
-
-template<>
-std::string TypedPropertyDescriptor<G3D::Vector3>::getStringValue(const DescribedBase* instance) const
+// 00557490
+void Instance::onChildChanged(Instance* instance, const PropertyChanged& event)
 {
-    return StringConverter<G3D::Vector3>::convertToString(getValue(instance));
+    Instance* p = parent;
+    if (p)
+        p->onChildChanged(instance, event);
 }
 
-} // namespace Reflection
-} // namespace RBX
-
-// 005b8150
-namespace RBX {
-namespace Reflection {
-
-template<>
-void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+// 005574b0
+bool Instance::contains(const Instance* child) const
 {
-    if (!element->isXsiNil())
-    {
-        RBX::Soundscape::SoundId value;
-        if (element->getValue(value))
-        {
-            RBX::Soundscape::SoundId copy(value);
-            setValue(instance, copy);
-        }
-    }
-}
-
-}
-}
-
-// 0056e1c0
-namespace RBX {
-namespace Reflection {
-
-template<>
-bool TypedPropertyDescriptor<float>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-    float value;
-    if (StringConverter<float>::convertToValue(text, value))
-    {
-        getset->setValue(instance, value);
-        return true;
+    for (; child != NULL; child = child->parent) {
+        if (child == this)
+            return true;
     }
     return false;
 }
 
-}
-}
-
-// 0056e550
-namespace RBX {
-namespace Reflection {
-
-bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(DescribedBase* instance, const std::string& text) const
+// 00557950
+Instance* Instance::findFirstChildByName(const std::string& findName) const
 {
-	G3D::Vector2int16 value(0, 0);
-	if (StringConverter<G3D::Vector2int16>::convertToValue(text, value))
-	{
-		getset->setValue(instance, value);
-		return true;
-	}
-	return false;
+    if (!children)
+        return NULL;
+    const std::vector<boost::shared_ptr<Instance> >& c = *children;
+    for (size_t i = 0; i < c.size(); i++) {
+        if (c[i]->name == findName)
+            return c[i].get();
+    }
+    return NULL;
 }
 
-}
-}
-
-// 0056e3a0
-namespace RBX {
-namespace Reflection {
-
-template<>
-void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+// 0055afd0
+void Instance::removeAllChildren()
 {
-	if (!element->isXsiNil())
-	{
-		const XmlElement* xElement = element->findFirstChildByTag(tag_X);
-		const XmlElement* yElement = element->findFirstChildByTag(tag_Y);
-		int x;
-		int y;
-		xElement->getValue(x);
-		yElement->getValue(y);
-		setValue(instance, G3D::Vector2int16((G3D::int16)x, (G3D::int16)y));
-	}
+    while (children)
+        children->back()->setParent(NULL);
 }
 
-}
-}
-
-// 0056e0c0
-namespace RBX {
-namespace Reflection {
-
-template<>
-std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* object) const
-{
-	return getValue(object);
-}
-
-}
-}
-
-// 0056e430
-namespace RBX {
-namespace Reflection {
-
-template<>
-void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(const DescribedBase* instance, XmlElement* element) const
-{
-	XmlElement* x = element->addChild(tag_X);
-	XmlElement* y = element->addChild(tag_Y);
-	G3D::Vector2int16 value = getValue(instance);
-	x->setValue((int)value.x);
-	y->setValue((int)value.y);
-}
-
-}
-}
-
-// 0056e7e0
-namespace RBX {
-namespace Reflection {
-
-template<>
-void TypedPropertyDescriptor<int>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-{
-    if (!element->isXsiNil())
+// for_eachChild<RaiseDescendentAdded2> 00558ff0 (the functor is inlined; the class is a friend of Instance)
+class RaiseDescendentAdded2 {
+    const Instance* notifier;
+    Listener<Instance, DescendantAdded>* listener;
+public:
+    RaiseDescendentAdded2(const Instance* notifier, Listener<Instance, DescendantAdded>* listener)
+        : notifier(notifier), listener(listener) {}
+    void operator()(Instance* instance)
     {
-        int value;
-        if (element->getValue(value))
-            getset->setValue(instance, value);
+        const Instance* receiver = notifier;
+        Instance* parent = instance->parent;
+        receiver->Notifier<Instance, DescendantAdded>::raise(DescendantAdded(instance, parent), listener);
+        instance->for_eachChild(*this);
+    }
+};
+
+// 00559230: tail-calls for_eachChild 00558ff0
+void Instance::onAddListener(Listener<Instance, DescendantAdded>* listener) const
+{
+    for_eachChild(RaiseDescendentAdded2(this, listener));
+}
+
+// 00558d90: end() is read before begin(), as in for_eachChild
+void Instance::onAddListener(Listener<Instance, ChildAdded>* listener) const
+{
+    if (children) {
+        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
+        std::vector<boost::shared_ptr<Instance> >::const_iterator end = c->end();
+        std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin();
+        for (; iter != end; ++iter)
+            Notifier<Instance, ChildAdded>::raise(ChildAdded(iter->get()), listener);
     }
 }
 
-}
+// 0055acc0; Notifier<Instance, AncestorChanged>::raise 00558730
+void Instance::onAncestorChanged(const AncestorChanged& event)
+{
+    typedef std::vector<boost::shared_ptr<Instance> >::const_iterator Iterator;
+    if (children) {
+        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > r = children.read();
+        for (Iterator it = r->begin(); it != r->end(); it++)
+            (*it)->onAncestorChanged(event);
+    }
+    event_ancestryChanged.fire(this, shared_from(event.child));
+    Notifier<Instance, AncestorChanged>::raise(event);
 }
 
-// 0056e900
-namespace RBX {
-namespace Reflection {
+// 0055ae20; DescendantAdded ctor 00558910, raise 00557e80. Batch 32: getParent() (the openrbx donor spelling) in
+// place of the direct parent field read gives the target register choice (eax / ecx); the field read loaded edx / eax.
+void Instance::onDescendentAdded(Instance* instance)
+{
+    if (Notifier<Instance, DescendantAdded>::hasListeners())
+        Notifier<Instance, DescendantAdded>::raise(DescendantAdded(instance, instance->getParent()));
+    event_descendentAdded.fire(this, shared_from(instance));
+}
+
+// 0055ae90; Notifier<Instance, DescendantRemoving>::raise 00558660
+void Instance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
+{
+    event_descendentRemoving.fire(this, instance);
+    if (Notifier<Instance, DescendantRemoving>::hasListeners())
+        Notifier<Instance, DescendantRemoving>::raise(DescendantRemoving(instance, shared_from(instance->parent)));
+}
+
+// 0055b6a0
+void Instance::readChildren(const XmlElement* element, IReferenceBinder& binder)
+{
+    if (element) {
+        for (const XmlElement* current = element->findFirstChildByTag(tag_Item); current != NULL;
+             current = element->findNextChildWithSameTag(current))
+            readChild(current, binder);
+    }
+}
+
+// 00559170
+void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
+{
+    const Name* value = NULL;
+    if (const XmlAttribute* attribute = propertyElement->findAttribute(name_name)) {
+        if (attribute->getValue(value)) {
+            Reflection::PropertyIterator iter = findProperty(*value);
+            if (iter != properties_end())
+                (*iter).read(propertyElement, binder);
+        }
+    }
+}
+
+// 00558c50; XmlElement(Name, InstanceHandle) 00417510, addAttribute<const Name*> 00557e30, addAttribute<InstanceHandle> 00558830 / XmlAttribute 00558030
+XmlElement* Instance::write()
+{
+    if (archivable) {
+        if (getClassName() != Name::getNullName()) {
+            XmlElement* element = new XmlElement(tag_Item);
+            element->addAttribute(tag_class, &getClassName());
+            element->addAttribute(name_referent, InstanceHandle(this));
+            writeProperties(element->addChild(tag_Properties));
+            writeChildren(element);
+            return element;
+        }
+    }
+    return new XmlElement(tag_External, InstanceHandle(this));
+}
 
 template<>
-void TypedPropertyDescriptor<G3D::Vector3>::writeValue(const DescribedBase* instance, XmlElement* element) const
+inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
+Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
 {
-	XmlElement* x = element->addChild(tag_X);
-	XmlElement* y = element->addChild(tag_Y);
-	XmlElement* z = element->addChild(tag_Z);
-	G3D::Vector3 value = getValue(instance);
-	x->setValue(value.x);
-	y->setValue(value.y);
-	z->setValue(value.z);
+    ++iter;
+    return *this;
 }
 
-}
+// 00558b80. Batch 32: the donor while loop with a named descriptor keeps the DescribedBase conversion of this
+// inside the loop as the target does (the for loop hoisted it, 192 B).
+void Instance::writeProperties(XmlElement* container) const
+{
+    Reflection::ConstPropertyIterator iter = properties_begin();
+    while (iter != properties_end()) {
+        const Reflection::PropertyDescriptor& descriptor = iter.getDescriptor();
+        XmlElement* child = descriptor.write(this, false);
+        if (child)
+            container->addChild(child);
+        ++iter;
+    }
 }
 
-// 2008-06 BoundFuncDesc<RBX::Instance,boost::shared_ptr<RBX::Instance>(std::string,bool),2> ctor at 00559cb0 and
-// BoundFuncDesc<RBX::DataModel,std::string(std::string,bool),2> ctor at 00579360 (both 177 bytes, ret 0x1c).
-// Owner class + declarations recovered from the binary (vftable slots, RTTI, link order); ctor bodies are the
-// // INFERRED: out-of-line definitions declared in reflection/reflection.h (never defined here).
-// Explicit class instantiation emits the constructor; no hand-written bodies here.
-#include "Network/Peer2008.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/DataModel.h"
-#include "v8tree/Service.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Selection.h"
-#include "util/ContentProvider.h"
+// 0055b4a0; std::for_each<bind_t<mf0<void, Instance> > > 00558fa0
+void Instance::remove()
+{
+    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
+    setParent(NULL);
+    if (c)
+        std::for_each(c->begin(), c->end(), boost::bind(&Instance::remove, _1));
+}
 
+// getChildren2 is now declared by v8tree/Instance.h (005580e0), so it left the pending block below.
+// 005580e0
+boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()
+{
+    return children.read();
+}
+
+#ifdef NATIVE_APPUNIT558_PENDING
+// Bodies that need declarations v8tree/Instance.h does not have yet (proposal; the recorder builds them against a
+// generated copy of the header that adds them). Not counted.
+// Batch 32 measurement (scratch v8tree/Instance.h declaring readProperties, read, findFirstChildByNameRecursive,
+// getChildren2, findFirstChildByName2 public, this unit's default flags): readProperties 00557920 (43 B), readChild
+// 0055b5a0 (255 B), read 0055b6f0 (113 B) and getChildren2 005580e0 (33 B) IDENTICAL (relocs masked);
+// findFirstChildByNameRecursive 005581b0 and findFirstChildByName2 00558970 still differ (insn 29 / insn 5).
+// 00557920
+void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
+{
+    for (const XmlElement* i = container->firstChild(); i != NULL; i = i->nextSibling())
+        readProperty(i, binder);
+}
+
+// 0055b5a0
+void Instance::readChild(const XmlElement* childElement, IReferenceBinder& binder)
+{
+    const Name* className = NULL;
+    const XmlAttribute* classAttrib = childElement->findAttribute(tag_class);
+    if (classAttrib) {
+        if (classAttrib->getValue(className)) {
+            boost::shared_ptr<Instance> childInstance = createChild(*className);
+            if (childInstance) {
+                childInstance->read(childElement, binder);
+                if (childInstance)
+                    childInstance->setParent(this);
+            } else {
+                const XmlAttribute* nameRef = childElement->findAttribute(name_referent);
+                if (nameRef)
+                    binder.announceID(nameRef, NULL);
+            }
+        }
+    }
+}
+
+// 0055b6f0
+void Instance::read(const XmlElement* element, IReferenceBinder& binder)
+{
+    const XmlAttribute* nameRef = element->findAttribute(name_referent);
+    if (nameRef)
+        binder.announceID(nameRef, this);
+    if (element->getTag() == tag_Item) {
+        const XmlElement* properties = element->findFirstChildByTag(tag_Properties);
+        if (properties)
+            readProperties(properties, binder);
+        readChildren(element, binder);
+    } else
+        readProperty(element, binder);
+}
+
+// 005581b0
+Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) const
+{
+    Instance* foundChild = findFirstChildByName(findName);
+    if (foundChild)
+        return foundChild;
+    if (!children)
+        return NULL;
+    const std::vector<boost::shared_ptr<Instance> >& c = *children;
+    for (size_t i = 0; i < c.size(); i++) {
+        Instance* child = c[i]->findFirstChildByNameRecursive(findName);
+        if (child)
+            return child;
+    }
+    return NULL;
+}
+
+// 00558970
+boost::shared_ptr<Instance> Instance::findFirstChildByName2(std::string findName, bool recursive)
+{
+    return shared_from(recursive ? findFirstChildByNameRecursive(findName) : findFirstChildByName(findName));
+}
+#endif
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class RBX::CopyOnWrite<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >;
+template class RBX::Reflection::SignalDescImpl<1,void __cdecl(boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::TSignalDesc<void __cdecl(boost::shared_ptr<RBX::Instance>)>;
+// The Instance "Changed" signal (SignalDesc<Instance, void(const PropertyDescriptor*)>): its connectGeneric 0055b3c0
+// (registry name is the void(float,float) twin) calls signal1<void, const PropertyDescriptor*>::connect(slot, at)
+// 005594c0 (registry placeholder func_005594c0, 275 B, ret 0xc); the GenericSlotAdapter functor_manager manager 00559430
+// / manage 005595e0 follow it in this unit.
+// SignalDescImpl<1, S> members that reflection/signal.h only declares (same shape as ValueDouble2008.cpp). 0055b3c0
+// reads type_info 00943ad0 in manager 00559430 (GenericSlotAdapter functor) and calls the slot<function<...> >
+// ctor 0055a830 from 0055b414, the signal1 connect 005594c0 from 0055b434.
 namespace RBX
 {
 	namespace Reflection
 	{
-		template class BoundFuncDesc<RBX::Instance, boost::shared_ptr<RBX::Instance>(std::string, bool), 2>;
-		template class BoundFuncDesc<RBX::DataModel, std::string(std::string, bool), 2>;
-
-		// 00572fa0 call<shared_ptr<Instance> > (177 B, ret 0xc) and 00573060 execute: the descriptor type of the donor
-		// v8tree/Service.cpp statics ServiceProvider::func_service ("service") and func_GetService ("GetService"),
-		// both bound to ServiceProvider::findServiceByClassNameString(std::string). Identity: registry decorated names
-		// ??$call@...$?$BoundFuncDesc@VServiceProvider@RBX@@...$00@...ABEXPAVServiceProvider@2@AAVValue@12@1@Z and
-		// ?execute@?$BoundFuncDesc@VServiceProvider@RBX@@...; both sit at the end of the Service.cpp object
-		// (005726a0..00573130). 00572fa0 calls Value::convert<std::string> 0056f0b0, the member pointer at +0x38/+0x3c,
-		// then Value::set<shared_ptr<Instance> > (Type::singleton 0056cae0, any assign 0048dd00).
-		template class BoundFuncDesc<RBX::ServiceProvider, boost::shared_ptr<RBX::Instance>(std::string), 1>;
-
-		// N=0 Instance descriptors: RTTI 00943fc0 BoundFuncDesc<Instance, shared_ptr<Instance>(), 0> and 00944030
-		// BoundFuncDesc<Instance, void(), 0> (vtables 0082d7d0 / 0082d7dc). 0055a130 execute (84 B, beside 00559cb0 in
-		// the Instance object) is the void() one. The shared_ptr<Instance>() execute/call bodies are byte-identical to
-		// several registry candidates (0055a060 / 0055a200 and call 004b3fa0 / 00559fc0 / 005d6750): COMDAT-twin
-		// identity, registry proposal only.
-		template class BoundFuncDesc<RBX::Instance, boost::shared_ptr<RBX::Instance>(), 0>;
-		template class BoundFuncDesc<RBX::Instance, void(), 0>;
-
-		// N=1 descriptors whose 159-byte constructors the registry misnames as BoundFuncDesc<Lighting, void(double), 1>
-		// (18 addresses share that one decorated name). Each constructor's vtable store names the real class through
-		// its RTTI complete-object locator (vtable-4 -> type descriptor):
-		//   004b4240 vtable 00824ccc .?AV?$BoundFuncDesc@VPeer@Network@RBX@@$$A6AX_N@Z$00@...
-		//   0055a260 vtable 0082d7f4 BoundFuncDesc<Instance, bool(shared_ptr<Instance>), 1> (instantiated in
-		//            BoundFuncDescCallTemplates2008.cpp / BoundFuncDescTemplates2008.cpp, not repeated here)
-		//   00567fe0 vtable 0082eed4 BoundFuncDesc<Selection, void(shared_ptr<const Instances>), 1>
-		//   00572f00 vtable 0082f810 BoundFuncDesc<ServiceProvider, shared_ptr<Instance>(std::string), 1> (above)
-		//   00578fa0 vtable 0083005c BoundFuncDesc<DataModel, shared_ptr<const Instances>(ContentId), 1>
-		//   005791d0 vtable 00830068 BoundFuncDesc<DataModel, void(ContentId), 1>
-		//   005799f0 vtable 00830098 BoundFuncDesc<DataModel, void(std::string), 1>
-		//   0058ad20 vtable 0083190c BoundFuncDesc<ChangeHistoryService, void(bool), 1>
-		//   0058aea0 vtable 00831918 BoundFuncDesc<ChangeHistoryService, void(std::string), 1>
-		// Each constructor calls its class's classDescriptor (Peer 0049ea10, Selection 005671a0, DataModel 005788c0,
-		// ChangeHistoryService 0058a2a0) before FunctionDescriptor's constructor 00595790.
-		template class BoundFuncDesc<RBX::Network::Peer, void(bool), 1>;
-		template class BoundFuncDesc<RBX::Selection, void(boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >), 1>;
-		template class BoundFuncDesc<RBX::DataModel, boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >(RBX::ContentId), 1>;
-		template class BoundFuncDesc<RBX::DataModel, void(RBX::ContentId), 1>;
-		template class BoundFuncDesc<RBX::DataModel, void(std::string), 1>;
-		template class BoundFuncDesc<RBX::ChangeHistoryService, void(bool), 1>;
-		template class BoundFuncDesc<RBX::ChangeHistoryService, void(std::string), 1>;
-	}
-}
-
-// 2008-06 native RBX::Network::Client::connect 004a0a70 (inactive). The Client unit is NetworkClientServer2008Client.cpp;
-// this body is kept in its own unit. Declaration in native-headers/Network/Client2008.h. Shape after the donor
-// tools/rbxgs Client/Network/Client.cpp Client::connect and the server-verified mined analog src/2008-06/004a0a70.cpp;
-// callees read from the target: operator!=(string, const char*) "localhost" 0082316c, find_first_of("192.168", 0, 7)
-// 00823164, Security::Context::current 00493760 / requirePermission 00489810 (" connect to an extranet game" 00823144),
-// SocketDescriptor(unsigned short, const char*) 004a97e0, rakPeer slot 1 Startup / slot 9 Connect with API::version
-// 00970b8c, runtime_error 00409d50, StandardOut::print "Connecting to %s:%d" 008230f4, updateNetworkSimulator 004ae950.
-#include "Network/Client2008.h"
-#include "Network/API.h"
-#include "security/SecurityContext.h"
-#include "util/standardout.h"
-#include <stdexcept>
-
-namespace RBX
-{
-	namespace Network
-	{
-		// 004a0a70
-		void Client::connect(std::string server, int serverPort, int clientPort, int threadSleepTime)
+		// slot ctor 0055a830, functor_manager manager 00559430 / manage 005595e0 instantiate from this body
+		template<typename S>
+		SignalDescImpl<1, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper)
+			: wrapper(wrapper)
 		{
-			if (server != "localhost" && server.find_first_of("192.168", 0, 7) != 0)
-			{
-				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of
-				// requirePermission 00489810); the available SecurityContext.h only names None and Administrator.
-				Security::Context::current().requirePermission((Security::Permissions)4, " connect to an extranet game");
-			}
+		}
 
-			SocketDescriptor socketDescriptor(clientPort, "");
-			if (!rakPeer->Startup(1, threadSleepTime, &socketDescriptor, 1))
-				throw std::runtime_error("Failed to start network client");
-
-			if (!rakPeer->Connect(server.c_str(), serverPort, API::version.c_str(), (int)API::version.size(), 0))
-				throw std::runtime_error("Failed to connect to server");
-
-			StandardOut::singleton()->print(MESSAGE_INFO, "Connecting to %s:%d", server.c_str(), serverPort);
-
-			updateNetworkSimulator();
+		// 0055b3c0
+		template<typename S>
+		boost::signals::connection SignalDescImpl<1, S>::connectGeneric(SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		{
+			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
 		}
 	}
+}
+template class RBX::Reflection::SignalDescImpl<1,void __cdecl(const RBX::Reflection::PropertyDescriptor*)>;
+template class RBX::Reflection::TSignalDesc<void __cdecl(const RBX::Reflection::PropertyDescriptor*)>;
+template class boost::signal1<void,const RBX::Reflection::PropertyDescriptor*,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(const RBX::Reflection::PropertyDescriptor*),std::allocator<void> > >;
+template class boost::function1<void,boost::shared_ptr<RBX::Instance>,std::allocator<void> >;
+template class boost::shared_ptr<RBX::Instance>;
+template class boost::shared_ptr<RBX::StandardOut>;
+template class boost::shared_ptr<boost::signals::detail::basic_connection>;
+template class boost::shared_ptr<boost::signals::detail::signal_base_impl>;
+template class boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >;
+template class boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const >;
+template class boost::signal1<void,boost::shared_ptr<RBX::Instance>,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(boost::shared_ptr<RBX::Instance>),std::allocator<void> > >;
+template class std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >,boost::function2<bool,boost::signals::detail::stored_group,boost::signals::detail::stored_group,std::allocator<boost::function_base> >,std::allocator<std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > >,0> >;
+template class std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor *,std::allocator<RBX::Reflection::PropertyDescriptor *> >;
+template class std::_Vector_const_iterator<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
+template class std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >;
+template class std::vector<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *,std::allocator<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *> >;
+template class std::vector<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
+template class std::vector<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
+template class std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
+
+// Methods recovered from exact mined packets: field offsets mapped to this header by compiler layout.
+bool RBX::Instance::isDescendentOf(RBX::Instance const * node) const { Instance* p = parent; while (node != p) { if (!p) return false; p = p->parent; } return true; }
+
+// 004914b0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "v8datamodel/MergeBinder2008.h"
+#include "v8tree/Instance.h"
+#include "util/Name.h"
+
+namespace RBX {
+namespace Reflection {
+
+template<>
+void RefPropDescriptor<Instance, Instance>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+{
+	binder.announceIDREF(element, instance, this);
+}
+
+}
+}
+
+// 004ca450: real name from the identity registry; body byte-proved against the native headers (named lane)
+
+namespace boost {
+namespace _bi {
+
+template boost::shared_ptr<const RBX::Instance>
+list1<boost::arg<1> >::operator()<
+	boost::shared_ptr<const RBX::Instance>,
+	boost::shared_ptr<RBX::Instance> (__cdecl*)(RBX::Instance*),
+	list1<RBX::Instance*&> >(
+		type<boost::shared_ptr<const RBX::Instance> >,
+		boost::shared_ptr<RBX::Instance> (__cdecl*&)(RBX::Instance*),
+		list1<RBX::Instance*&>&,
+		long);
+
+}
+}
+
+// INFERRED: sub_00491ea0 (placeholder name for 00491ea0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8tree/Service.h"
+
+namespace RBX {
+Instance* sub_00491ea0(Instance* p) {
+    while (p) {
+        if (ServiceProvider* q = dynamic_cast<ServiceProvider*>(p)) return q->find<Instance>();
+        p = p->getParent();
+    }
+    return 0;
+}
+}
+
+// INFERRED: sub_00491ef0 (placeholder name for 00491ef0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+
+namespace RBX {
+
+class ControllerService;
+
+ControllerService* sub_00491ef0(Instance* p)
+{
+    while (p) {
+        if (ServiceProvider* q = dynamic_cast<ServiceProvider*>(p))
+            return q->find<ControllerService>();
+        p = p->getParent();
+    }
+    return 0;
+}
+
 }

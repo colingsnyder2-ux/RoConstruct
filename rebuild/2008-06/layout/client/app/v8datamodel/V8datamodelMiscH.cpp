@@ -1,61 +1,83 @@
-// 00490260 ?create@Creator@?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Clothing.h"
-#include "util/Object.h"
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Skin, RBX::CharacterAppearance, RBX::sSkin>::Creator::create() const;
-
-// INFERRED: sub_0041e720 (placeholder name for 0041e720 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// 005654a0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Camera.h"
 #include "util/Name.h"
-#include "v8datamodel/Decal.h"
 
-namespace RBX {
+template void RBX::Name::callDoDeclare<RBX::sCamera>();
 
-boost::shared_ptr<Object> __stdcall sub_0041e720()
+// INFERRED: RBX::Reflection::TypedPropertyDescriptor::sub_00564290 (placeholder name for 00564290 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "reflection/property.h"
+
+template<>
+void RBX::Reflection::TypedPropertyDescriptor<double>::sub_00564290(DescribedBase* instance, const Value& value) const
 {
-	return Creatable<Instance>::create<Decal>();
+	double converted = value.get<double>();
+	getset->setValue(instance, converted);
 }
 
-}
-
-// 0057ffc0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "v8datamodel/Feature.h"
+// 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/reflection.h"
 
 namespace RBX {
+namespace Reflection {
 
-template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
-
+template<>
+std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase* instance) const
+{
+	return StringConverter<double>::convertToString(getValue(instance));
 }
 
-// 0041ec30 ??$create@VSpecialShape@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSpecialShape@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/SpecialShape.h"
+}
+}
 
-template boost::shared_ptr<RBX::SpecialShape> RBX::Creatable<RBX::Instance>::create<RBX::SpecialShape>();
+// 0056e240: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/Property.h"
 
-// 0057ffc0 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+namespace RBX {
+namespace Reflection {
 
-template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
+template<>
+bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
+{
+	double value;
+	if (StringConverter<double>::convertToValue(text, value))
+	{
+		setValue(instance, value);
+		return true;
+	}
+	return false;
+}
 
-// 0057f310: explicit instantiation of the class the body at 0057f310 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/ModelInstance.h"
+}
+}
 
-template class RBX::FilteredSelection<class RBX::ModelInstance>;
+// 005656b0: explicit instantiation of the class the body at 005656b0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+#include "v8datamodel/DebugSettings.h"
+#include "v8world/World2008.h"
 
-#include "v8datamodel/Sky.h"
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::World::EThrottle), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::World::EThrottle const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::World::EThrottle), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::World::EThrottle const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
-// INFERRED: Static initialization generates the target atexit destructor.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt",
-    "Appearance",
-    &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD
-);
+#include "v8datamodel/ClickDetector.h"
+#include "Network/Players.h"
+
+// INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
+
+extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
+{
+    float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
+    bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
+    if (distance < maxActivationDistance) {
+        frontendMouseClick = !frontendMouseClick;
+        self->raisePropertyChanged(
+            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
+        if (RBX::Network::Players::backendProcessing(self, true)) {
+            reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
+        }
+    }
+}

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00800530.cpp
+// AutoRecover_007fdcb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00800530.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fdcb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local BoundProp layout. Binary shows the dtor deleting a pointer at +0x18, then resetting the vptr to the base vtable.
+#include <new>
+
 namespace RBX
 {
+
+// INFERRED: minimal stand-in for RBX::TextureId (only used as template argument here)
+class TextureId {};
+
 namespace Reflection
 {
-struct PropDescriptorBase {
-    virtual ~PropDescriptorBase() {}
-    int pad[5];  // INFERRED: fills +0x04..+0x17
+
+// INFERRED: base descriptor class; its vtable (0x80b730) is restored at the end
+// of the inlined destructor chain. Layout: vptr at +0, 0x18 bytes of state.
+class PropertyDescriptor
+{
+public:
+    PropertyDescriptor();                 // INFERRED: defined elsewhere
+    virtual ~PropertyDescriptor() {}
+    char pad[0x18];
 };
-template<typename T, int N>
-struct BoundProp : PropDescriptorBase {
-    void* owned;  // INFERRED: +0x18, deleted in dtor
-    virtual ~BoundProp() { if (owned) operator delete(owned); }
+
+// INFERRED: BoundProp owns a heap buffer at +0x1c which is freed on destruction.
+template<class V, int replicate>
+class BoundProp : public PropertyDescriptor
+{
+public:
+    BoundProp();                          // INFERRED: defined elsewhere
+    ~BoundProp()
+    {
+        if (owned)
+            operator delete(owned);
+    }
+    void* owned;
 };
-}
-struct Rocket {
-    static Reflection::BoundProp<float, 1> prop_TurnP;
+
+} // namespace Reflection
+
+class Sky
+{
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
 };
-Reflection::BoundProp<float, 1> Rocket::prop_TurnP;
-}
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+
+} // namespace RBX

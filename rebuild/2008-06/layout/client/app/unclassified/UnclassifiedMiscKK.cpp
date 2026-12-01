@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004d9610.cpp
+// AutoRecover_005e1d10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004d9610.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object layout {void* px; void* pn; sub-object at +8}; arg is a pair of dwords.
-struct Pair { int a; int b; };
-struct Obj { int px; int pn; };
+// INFERRED: the original is a this-adjustor thunk: it subtracts 0x10 from ecx
+// and then jumps to fn_005e1de0, which is a __thiscall member on the outer
+// object. The required ABI for this target is __cdecl, and portable C++
+// cannot read ecx under __cdecl. So the object pointer is modelled here as an
+// explicit argument.
+// INFERRED: fn_005e1de0 is __thiscall with no stack arguments. It is declared
+// __fastcall (object in ecx, dummy edx), and its return type is a guess.
+extern "C" int __fastcall fn_005e1de0(char* self, int unusedEdx);
 
-extern "C" int __fastcall fn_004d8700(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_0041ad40(void* self, int unusedEdx);
-extern "C" int __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-
-extern "C" Obj* __fastcall fn_004d9610(Obj* self, int unusedEdx, Pair* arg)
+extern "C" int __cdecl fn_005e1d10(char* self)
 {
-    self->px = 0;
-    self->pn = 0;
-    fn_004d8700((char*)self + 8, 0, arg->a, arg->b, 0);
-    void* d = (void*)fn_006a0920(0x28);
-    if (d)
-        fn_0041ad40(d, 0);
-    fn_0041b0f0(self, 0, d);
-    fn_00595840(self, 0);
-    return self;
+    return fn_005e1de0(self - 0x10, 0);
 }

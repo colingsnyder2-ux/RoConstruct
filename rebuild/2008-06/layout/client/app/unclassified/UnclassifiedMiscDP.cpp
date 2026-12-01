@@ -1,114 +1,149 @@
-#include <stddef.h>
+// =============================================================================
+// AutoRecover_0054f3f0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054f3f0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-// INFERRED: fn_006a0920 is operator new (cdecl, one size argument), so it is declared
-// with a single parameter. The 6-arg declaration in the prompt would not match the
-// single push 0x28 in the disassembly.
-extern "C" void* fn_006a0920(unsigned size);
+#include <string>
+#include <stdexcept>
 
-// INFERRED: stand-in for boost::any::holder<boost::function<void(shared_ptr<Instance>)>>.
-// The real constructor is fn_004b1940 (thiscall, returns this), which sets the vtable
-// and copies `held` (at +8). It is bound to the real address via /alternatename.
-struct HolderClone
+// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
+struct Local_0054f3f0
 {
-    static void* operator new(size_t n) { return fn_006a0920((unsigned)n); }
-    explicit HolderClone(const void* value); // out-of-line thiscall ctor = fn_004b1940
-    char pad[0x28];
+    char pad[0x18];
+    void* _Myhead;
+    unsigned int _Mysize;
+    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
 };
 
-// INFERRED: map the out-of-line constructor symbol onto the extern "C" helper's symbol.
-#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_004b1940@8")
+// INFERRED: max_size()
+extern "C" unsigned int __fastcall fn_00543650(Local_0054f3f0* self);
+// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
+extern "C" void* __fastcall fn_00550a30(
+    Local_0054f3f0* self,
+    int unusedEdx,
+    void* larg,
+    void* parg,
+    void* rarg,
+    const void* val,
+    char carg);
+// INFERRED: _Root()
+extern "C" void** __fastcall fn_005423f0(Local_0054f3f0* self);
+// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
+extern "C" void** __fastcall fn_005508e0(Local_0054f3f0* self);
+// INFERRED: _Rmost()
+extern "C" void** __fastcall fn_0054cec0(Local_0054f3f0* self);
+// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
+extern "C" void** __cdecl fn_0054c630(void* node);
+extern "C" void** __cdecl fn_00541da0(void* node);
+extern "C" void** __cdecl fn_0054c640(void* node);
+extern "C" char* __cdecl fn_00543630(void* node);
+// INFERRED: _Lrotate / _Rrotate
+extern "C" void __fastcall fn_00550900(Local_0054f3f0* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_00544070(Local_0054f3f0* self, int unusedEdx, void* node);
+// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
+extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054f3f0* tree);
 
-extern "C" void* __fastcall fn_004b19b0(void* self, int unusedEdx)
+// INFERRED: original vendor TU was built /Od; keep this function unoptimized
+#pragma optimize("", off)
+
+// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+void* Local_0054f3f0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
 {
-    // virtual placeholder* clone() const { return new holder(held); }
-    return new HolderClone((char*)self + 8);
-}
+    if (fn_00543650(this) - 1 <= this->_Mysize)
+        throw std::length_error("map/set<T> too long");
 
-// INFERRED: no native headers available; local stand-ins reproduce the layout.
-// INFERRED: the heap pointer at +0x18 is a member object whose dtor frees it with a null check,
-// so the base (Descriptor) vtable store comes after the delete.
-#include <new>
+    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_00550a30)(
+        this,
+        this->_Myhead,
+        _Wherenode,
+        this->_Myhead,
+        _Val,
+        0);
 
-namespace RBX {
-class TextureId;
-namespace Reflection {
-class Descriptor {
-public:
-    virtual ~Descriptor() {}
-    int pad[5];
-};
-struct Owned {
-    char* p;
-    Owned() : p(0) {}
-    ~Owned() { if (p) operator delete(p); }
-};
-template <class T, bool B>
-class BoundProp : public Descriptor {
-public:
-    BoundProp() {}
-    ~BoundProp() {}
-    Owned owned; // INFERRED: member at +0x18
-};
-}
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, true> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, true> Sky::prop_SkyRt;
-}
-
-extern "C" char g_0097a88c[];
-extern "C" char g_0097a980[];
-// INFERRED: no native class header available; file-local layout mirrors the verified analog.
-struct Local_005e2420_Instance {
-    char padding[0x288];
-    float value;
-};
-
-extern "C" int fn_004651c0(int a1);
-extern "C" void __fastcall fn_0040db00(Local_005e2420_Instance* self, int unusedEdx, void* descriptor);
-extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
-extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, const float* value, int flags);
-extern "C" void __fastcall fn_00555350(int self);
-
-extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unusedEdx, float v)
-{
-    if (v != self->value) {
-        self->value = v;
-        fn_0040db00(self, 0, (void*)(unsigned)g_0097a980);
-        void* entry = fn_0056b620((void*)(unsigned)g_0097a88c, 0, self->padding + 0x14);
-        if (entry)
-            fn_005e1f00((char*)entry + 0x10, 0, &v, 0);
-        int provider = fn_004651c0((int)self);
-        if (provider)
-            fn_00555350(provider);
+    ++this->_Mysize;
+    if (_Wherenode == this->_Myhead)
+    {
+        *fn_005423f0(this) = _Newnode;
+        *fn_005508e0(this) = _Newnode;
+        *fn_0054cec0(this) = _Newnode;
     }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_005508e0(this))
+            *fn_005508e0(this) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_0054cec0(this))
+            *fn_0054cec0(this) = _Newnode;
+    }
+
+    for (void* _Pnode = _Newnode; *fn_00543630(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_00543630(_Wherenode) == 0)
+            {
+                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
+                *fn_00543630(_Wherenode) = 1;
+                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    ((void(__thiscall*)(void*,void*))fn_00550900)(this, _Pnode);
+                }
+                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
+                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                ((void(__thiscall*)(void*,void*))fn_00544070)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_00543630(_Wherenode) == 0)
+            {
+                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
+                *fn_00543630(_Wherenode) = 1;
+                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    ((void(__thiscall*)(void*,void*))fn_00544070)(this, _Pnode);
+                }
+                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
+                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                ((void(__thiscall*)(void*,void*))fn_00550900)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_00543630(*fn_005423f0(this)) = 1;
+    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
+    return result;
 }
 
-extern "C" int __fastcall fn_005fbff0(void* self, int unusedEdx, int a1);
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: layout from disassembly; vector-like container of 8-byte elements (begin +0xc, end +0x10).
-struct PairVec {
-    char pad[0xc];
-    struct Elem { int first; int second; } *begin;
-    Elem* end;
-};
-
-struct Target {
-    char pad[0x108];
-    PairVec* vec;
-};
-
-extern "C" bool __fastcall fn_005fc0a0(Target* self, int unusedEdx, unsigned int index)
-{
-    PairVec* v = self->vec;
-    unsigned int size = v ? (unsigned int)(v->end - v->begin) : 0;
-    if (index > size)
-        return false;
-    unsigned int i = index - 1;
-    if (i >= (unsigned int)(v->end - v->begin))
-        _invalid_parameter_noinfo();
-    fn_005fbff0(self, 0, v->begin[i].first);
-    return true;
-}
+#pragma optimize("", on)

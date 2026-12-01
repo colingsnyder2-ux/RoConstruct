@@ -1,10 +1,10 @@
 // =============================================================================
-// Inst_005ef120.cpp
+// Sound__AutoRecover_005bd250.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inst_005ef120.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Sound__AutoRecover_005bd250.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/type.h"
-#include "reflection/reflection.h"
-#include <boost/any.hpp>
-#include "util/SurfaceType.h"
+#include "util/Sound.h"
 
-template boost::any& boost::any::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);
+// INFERRED: the vtable stores come from the compiler. The trailing call through the
+// global at 0x973e8c (vtable slot 3, args this+0x14 and &bool) is read here as
+// propArchivable.setValue(this, false), following the 2007 analog.
+StockSound::StockSound()
+{
+	propArchivable.setValue(this, false);
+}

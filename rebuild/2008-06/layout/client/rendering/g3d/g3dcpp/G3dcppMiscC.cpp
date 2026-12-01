@@ -1,153 +1,56 @@
-// 2008-06 native GImage flip/convert rows at the 2008 binary's line numbers (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage.cpp bodies.
-#line 1 ".\\G3Dcpp\\GImage.cpp"
-/**
-  @file GImage.cpp
-  @author Morgan McGuire, morgan@graphics3d.com
-  @created 2002-05-27
-  @edited  2006-02-10
- */
-#include "G3D/platform.h"
-#include "G3D/GImage.h"
-#include "G3D/debug.h"
-#include "G3D/stringutils.h"
-#include "G3D/TextInput.h"
-#include "G3D/TextOutput.h"
-#include "G3D/BinaryInput.h"
-#include "G3D/BinaryOutput.h"
-#include "G3D/Log.h"
+// =============================================================================
+// Vector3__ViewRbxGfxConstructor2008.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3__ViewRbxGfxConstructor2008.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-#include "../png/png.h"
-#include <sys/stat.h>
-#include <assert.h>
-#include <sys/types.h>
-
-//////////////////////////////////////////////////////////////////////////////////////////////
-
-namespace G3D {
-
-void GImage::flipRGBAVertical(
-    const uint8*            in,
-    uint8*                  out,
-    int                     width,
-    int                     height) {
-
-    
-    // Allocate a temp row so the operation
-    // is still safe if in == out
-    uint8* temp = (uint8*)System::malloc(width * 4);
-#line 393
-    alwaysAssertM(temp != NULL, "Out of memory");
-
-    int oneRow = width * 4;
-
-    // if height is an odd value, don't swap odd middle row
-    for (int i = 0; i < height / 2; ++i) {
-        int topOff = i * oneRow;
-        int botOff = (height - i - 1) * oneRow;
-        System::memcpy(temp,         in + topOff, oneRow);
-        System::memcpy(out + topOff, in + botOff, oneRow);
-        System::memcpy(out + botOff, temp,        oneRow);
-    }
-
-    System::free(temp);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////
-
-void GImage::convertToRGB() {
-    switch(channels) {
-    case 1:
-        {            
-            // Spread
-            uint8* old = _byte;
-            _byte = NULL;
-            resize(width, height, 3);
-            for (int i = width * height - 1; i >= 0; --i) {
-                const uint8  s = old[i];
-                Color3uint8& d = ((Color3uint8*)_byte)[i]; 
-                d.r = d.g = d.b = s;
-            }
-            System::free(old);
-        }
-        break;
-
-    case 3:
-		return;
-
-    case 4:
-		// Strip alpha
-        {            
-            Color4uint8* old = (Color4uint8*)_byte;
-            _byte = NULL;
-            resize(width, height, 3);
-            for (int i = width * height - 1; i >= 0; --i) {
-                const Color4uint8   s = old[i];
-                Color3uint8&        d = ((Color3uint8*)_byte)[i]; 
-                d.r = s.r;
-                d.g = s.g;
-                d.b = s.b;
-            }
-            System::free(old);
-        }
-        break;
-
-    default:
-#line 3072
-        alwaysAssertM(false, "Bad number of channels in input image");
-    }
-}
-
-}
-
-// 2008-06 native CylinderTransform (inactive): bodies of the server-exact analogs 004fdbd0.
+// INFERRED: constructor identity from unique exact candidate, RTTI vtable and original caller.
 #undef OGRE_NONCLIENT_BUILD
-#include "OgreAuto/CylinderTransform2008.h"
-#include <OgreVector2.h>
-#include <OgreVector3.h>
-#include "G3D/Vector2.h"
-#include "G3D/Vector2int16.h"
-#include "G3D/Vector3.h"
-#include <stddef.h>
-#include <cmath>
-
-
-
-void CylinderTransform::operator()(G3D::Vector3& vertex,G3D::Vector3& normal,G3D::Vector2& tex,const G3D::Vector3& radius,const G3D::Vector2int16& index)const{
- float angleX=vertex.x/radius.x*0.7853981852531433f;
- float angleY=float(index.y-steps+1)*1.5707963705062866f/float(steps-1);
- vertex.x=(radius.x-(1-cosf(angleY))*bevel)*sinf(angleX);
- if(index.y>=steps)vertex.y=radius.y-(1-sinf(angleY))*bevel;
- else vertex.y=(sinf(angleY)+1)*bevel-radius.y;
- vertex.z=(radius.z-(1-cosf(angleY))*bevel)*cosf(angleX);
- normal.x=cosf(angleY)*sinf(angleX);
- normal.y=sinf(angleY);
- normal.z=cosf(angleY)*cosf(angleX);
- float arc=1.5707963705062866f*bevel;float factor=arc/(radius.y+arc-bevel);
- if(index.y>=steps)tex.y*=factor;
- else tex.y=2*radius.y-(1-(tex.y-radius.y)/radius.y)*radius.y*factor;
+#define NOMINMAX
+#include "RenderLib/ViewNew2008.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8tree/Service.h"
+#include <boost/bind.hpp>
+namespace RBX { namespace ViewNew {
+ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid(false) {
+ renderLibScene.reset(new RenderNew::RenderScene);
+ textureManager.reset(new G3D::TextureManager(0xa00000));
+ sceneManager.reset(new RenderBase::SimpleSceneManager(renderLibScene.get()));
+ materialFactory.reset(new MaterialFactory(textureManager.get()));
+ renderLibScene->setThrottle(0.f,0.f,false,0.f);
+ Lighting* lighting = ServiceProvider::find<Lighting>(dm.get());
+ lightingChangedConnection = Lighting::event_LightingChanged.connect(lighting, boost::bind(&ViewRbxGfx::invalidateLighting,this,_1),10);
+ dm->getWorkspace()->visitDescendents(boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded,this,_1));
+ workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
+     dm->getWorkspace(),
+     boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded,this,_1),
+     10);
 }
+}}
 
-// 2008-06 PBBMesh surface constructor; shadow accessor profile inferred from 004f4cb0.
-#include "ViewNew/PBBMesh.h"
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-#include "RenderLib/ViewBase2008.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
-		PBBMesh::PBBMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
-		{
-			{
-				G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
-				levels.push_back(level);
-
-				PBBBuilder builder(level, size, surfaceTypes);
-				builder.build(LevelBuilder::Surface);
-			}
-
-			if (ViewBase::getShadowsEnabled())
-				buildShadowBox(size * 0.5f, shadowVertices, shadowIndices);
-		}
-	}
+// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
+extern std::string makeAssetPath(const char*);
+extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+extern RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
+namespace RBX { namespace ViewNew {
+MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager) {
+ surfacesTexture = createPartTexture(textureManager, makeAssetPath("textures\\surfaces.png"), true);
+ fileMeshTexture = createPartTexture(textureManager, makeAssetPath("textures\\JohnTex.png"), false);
+ megaTexture = createStripTexture(textureManager, makeAssetPath("textures\\SurfacesStrip.png"));
 }
+}}

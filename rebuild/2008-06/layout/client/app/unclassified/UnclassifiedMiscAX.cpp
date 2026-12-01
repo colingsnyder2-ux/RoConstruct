@@ -1,114 +1,151 @@
-#include <stdio.h>
-#include <time.h>
-#include <string>
-
-// INFERRED: object layout; only the FILE* at +4 is used by this function.
-struct LogFile {
-    int unknown0;
-    FILE* file;
+// INFERRED: layout from offsets only; vector at +0xc, count at +0x24.
+struct Node {
+    char pad[0xc];
+    char vec[0x18];
+    int count;
 };
 
-extern "C" int __fastcall fn_00509f30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00546320(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00546210(void* self, int unusedEdx, int* v);
+extern "C" int* __fastcall fn_00552e60(void* self, int unusedEdx, int a1);
+extern "C" Node* __fastcall fn_005529b0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005528e0(void* self, int unusedEdx, int a1, Node* a2);
 
-extern "C" int __fastcall fn_00509f30(void* self, int unusedEdx)
+extern "C" int __fastcall fn_005528e0(void* self, int unusedEdx, int a1, Node* a2)
 {
-    LogFile* me = (LogFile*)self;
-    __time64_t t;
-    if (_time64(&t) == (__time64_t)-1) {
-        std::string msg("[Error getting time]");
-        if (me->file != 0) {
-            // INFERRED: the disassembly calls the function's own address here.
-            fn_00509f30(me, 0);
-            // INFERRED: the format string at 0x827ab4 is assumed to be "%s".
-            fprintf(me->file, "%s", msg.c_str());
+    while (1) {
+        if (fn_00546320(a2->vec, 0) == a2->count) {
+            fn_00546210(a2->vec, 0, &a1);
+            a2->count++;
+            return 1;
         }
+        int v = *fn_00552e60(a2->vec, 0, a2->count);
+        Node* r = fn_005529b0(self, 0, v);
+        if (r == a2) {
+            a2->count++;
+            continue;
+        }
+        *fn_00552e60(a2->vec, 0, a2->count) = a1;
+        return fn_005528e0(self, 0, v, r) + 1;
     }
-    // INFERRED: return value is not used by the code; eax is left as is.
-    return 0;
 }
 
-namespace RBX {
-    class Name {
-    public:
-        static const Name& declare(const char* name, int id);
-    };
-}
+// INFERRED: this looks like std::vector<T>::pop_back with a 4-byte element;
+// [this+0x10] is _Mylast and fn_00552fd0 is empty().
+struct PodVec4 {
+    int pad0;
+    int pad1;
+    int pad2;
+    int pad3;
+    char* last; // +0x10
+};
 
-// INFERRED: global-scope const Name& initialized dynamically (name has no namespace).
-const RBX::Name& tag_form_factor = RBX::Name::declare("form_factor", -1);
+// INFERRED: the disassembly pushes no stack args for this call, so the
+// 2 stack args in the supplied declaration are dropped. Returns bool in al.
+extern "C" unsigned char __fastcall fn_00552fd0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005467b0(void* self, int unusedEdx, void* first, void* last);
 
-
-// INFERRED: global reference to the declared Name at 0x96ee54
-const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
-
-// INFERRED: global is a const Name& stored as a pointer
-static const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
-
-// INFERRED: partial, best-effort reconstruction. It is not byte-exact.
-// INFERRED: the original receives lua_State* in ecx and the stack index in edi, an implicit register input.
-// It also reads a descriptor pointer at [esp+4] and a by-value property object at [esp+8], and the caller pops them.
-// The required ABI declaration has no stack parameters, so those slots are read relative to the return address.
-// INFERRED: unusedEdx carries the lua stack index here, because edi cannot be expressed.
-// INFERRED: the FunctionRef, shared_ptr, Vector3, CoordinateFrame, Color3, BrickColor, ContentId
-// and enum branches are omitted.
-#include <intrin.h>
-#include <stdexcept>
-
-#pragma intrinsic(_AddressOfReturnAddress)
-
-struct lua_State;
-struct TypeDesc { int pad[5]; const void* type; };   // type pointer at +0x14
-
-extern "C" int lua_tointeger(lua_State*, int);
-extern "C" int fn_00611fe0(int a1, int a2);
-extern "C" int __fastcall fn_004ad240(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004ad1e0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004ad2a0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004adcf0(void* self, int unusedEdx, int a1);
-extern "C" const void* fn_0056cbc0(void);
-extern "C" const void* fn_0056cc30(void);
-extern "C" const void* fn_0056cca0(void);
-extern "C" const void* fn_0056cd10(void);
-extern "C" float fn_0061c830(lua_State* L, int idx);
-
-extern "C" void __fastcall fn_0061b190(lua_State* self, int unusedEdx)
+extern "C" void __fastcall fn_00552ec0(PodVec4* self, int unusedEdx)
 {
-    // INFERRED: stack argument layout taken from the disassembly
-    char* args = (char*)_AddressOfReturnAddress() + 4;
-    TypeDesc* desc = *(TypeDesc**)args;
-    void* prop = args + 4;
-    lua_State* L = self;
-    int idx = unusedEdx;
-
-    if (desc->type == fn_0056cbc0()) {
-        int v = lua_tointeger(L, idx);
-        fn_004ad240(prop, 0, (int)&v);
-        return;
+    if (!fn_00552fd0(self, 0)) {
+        fn_005467b0(self, 0, self->last - 4, self->last);
+        self->last = self->last - 4;
     }
-    if (desc->type == fn_0056cc30()) {
-        bool b = fn_00611fe0((int)L, idx) != 0;
-        fn_004ad1e0(prop, 0, (int)&b);
-        return;
-    }
-    if (desc->type == fn_0056cca0()) {
-        float f = fn_0061c830(L, idx);
-        fn_004ad2a0(prop, 0, (int)&f);
-        return;
-    }
-    if (desc->type == fn_0056cd10()) {
-        double d = fn_0061c830(L, idx);
-        fn_004adcf0(prop, 0, (int)&d);
-        return;
-    }
-    throw std::runtime_error("Unable to set property");
 }
 
+// INFERRED: std::for_each over vector<EdgePlus> (0x28-byte elements), checked iterators (8 bytes), 8-byte functor returned by value
+struct EdgeIter { void* proxy; char* ptr; };
+struct EdgeFunc { int a; int b; };
 
-// INFERRED: tag_name is a namespace-scope reference initialised from Name::declare("name", -1).
-// The compiler emits this dynamic initializer, which stores the returned address in the global.
-const RBX::Name& tag_name = RBX::Name::declare("name", -1);
+extern "C" char* fn_005534c0(EdgeIter* it);
+extern "C" int __fastcall fn_005534e0(void* self, int unusedEdx, int a1);
 
+extern "C" EdgeFunc fn_00553380(EdgeIter first, EdgeIter last, EdgeFunc func)
+{
+    char* p = fn_005534c0(&first);
+    char* e = fn_005534c0(&last);
+    for (; p != e; p += 0x28)
+        fn_005534e0(&func, 0, (int)p);
+    return func;
+}
 
-// INFERRED: a file-static reference, which is what produces a plain dynamic initializer
-// that stores the returned address into a global (0x96ee3c).
-static const RBX::Name& tag_description = RBX::Name::declare("description", -1);
+// INFERRED: object is an opaque struct whose first dword member is set from arg1
+struct fn_00553480_Obj {
+    int first;
+};
+
+extern "C" fn_00553480_Obj* __fastcall fn_00553480(fn_00553480_Obj* self, int unusedEdx, int arg1, int arg2)
+{
+    self->first = arg1;
+    return self;
+}
+
+// INFERRED: the target is an unnamed SceneManager-like clear/destroy routine, so it is declared as a plain fn_ function.
+// INFERRED: the disassembly pushes no argument to fn_00540d60, so it is declared with 0 stack args.
+//           This deviates from the supplied "1 stack arg" declaration, which would push an extra dword.
+// INFERRED: iterator type is an opaque 8-byte struct (the locals sit at ebp-8 and ebp-0x10).
+
+struct FnIter {
+    void* a;
+    int   b;
+};
+
+struct SceneClearSelf;
+
+extern "C" int   __fastcall fn_00540d60(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_0054f140(void* self, int unusedEdx, FnIter* out);               // set<int>::begin
+extern "C" int   __fastcall fn_005409b0(void* self, int unusedEdx, FnIter* out);               // end
+extern "C" unsigned char __fastcall fn_00540f20(FnIter* self, int unusedEdx, FnIter* other);   // operator!=
+extern "C" char* __fastcall fn_00540e90(FnIter* self, int unusedEdx);                          // operator*
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                            // GetQuantity-like accessor
+extern "C" int   __fastcall fn_005404b0(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00540eb0(FnIter* self, int unusedEdx);                          // operator++
+extern "C" void  __fastcall fn_004d8310(void* self, int unusedEdx);                            // SceneManager::clearScene
+
+extern "C" void __fastcall fn_0053f6a0(SceneClearSelf* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    fn_00540d60(p + 0x28, 0);
+    fn_00540d60(p + 0x48, 0);
+
+    FnIter it;
+    FnIter end;
+    fn_0054f140(p + 8, 0, &it);
+    fn_005409b0(p + 8, 0, &end);
+
+    while (fn_00540f20(&it, 0, &end)) {
+        char* v = fn_00540e90(&it, 0);
+        void* q = fn_00540e80(v + 0xc, 0);
+        fn_005404b0(q, 0);
+        fn_00540eb0(&it, 0);
+    }
+
+    fn_004d8310(self, 0);
+}
+
+// INFERRED: the disassembly reads its argument from [ebp+8] and returns with a plain
+// `ret`, so the target is a cdecl function taking one pointer. This contradicts the
+// "__thiscall, 0 stack args" hint in the task header, and I followed the code.
+// INFERRED: the callee at 0x53f9e0 is called with a single pushed argument (self + 0x24),
+// so I declare it with one argument instead of the three in the inferred declaration.
+extern "C" unsigned char fn_0053f9e0(void* a1);
+extern "C" unsigned char fn_0053f970(void* a1);
+
+extern "C" bool fn_0053f920(char* self)
+{
+    if (fn_0053f9e0(self + 0x24) && fn_0053f970(self))
+        return true;
+    return false;
+}
+
+// INFERRED: The supplied symbols for 0x00541030, 0x0071f210,
+// 0x004e6c00, and 0x00502a70 appear to be folded functions.
+// Their displayed signatures do not establish the actual object types
+// and ABIs used here. A linkable, byte-exact definition is unresolved.
+//
+// Observed control flow:
+// enabled: erase from self+0x48; if erased, insert into self+0x28;
+//          call fn_0053f340(self, node).
+// disabled: erase from self+0x28; if erased, insert into self+0x48;
+//           obtain a handle from node; if valid, call fn_005400f0;
+//           call fn_0053f470(self, node); release the handle.

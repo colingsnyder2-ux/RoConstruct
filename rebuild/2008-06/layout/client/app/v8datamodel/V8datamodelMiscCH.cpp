@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_005c1f60.cpp
+// PartInstance__NetworkPhysicsSenders2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_005c1f60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__NetworkPhysicsSenders2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,61 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/BodyMovers.h"
-#include "util/Object.h"
+#include "Network/PhysicsSenders2008.h"
+#include "v8datamodel/PartInstance.h"  // complete PartInstance for shared_dynamic_cast 005d4080
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	std::size_t hash_value(const boost::shared_ptr<PartInstance>& part)
 	{
-		return Creatable<Instance>::create<Class>();
+		return boost::hash<PartInstance*>()(part.get());
+	}
+
+	namespace Network
+	{
+		PhysicsSender::PhysicsSender(Replicator* replicator)
+			: replicator(replicator)
+			, stepCount(0)
+		{
+		}
+
+		PhysicsSender::~PhysicsSender()
+		{
+		}
+
+		void PhysicsSender::addPhysicsInstance(boost::shared_ptr<Instance> instance)
+		{
+			boost::shared_ptr<PartInstance> part = boost::shared_dynamic_cast<PartInstance>(instance);
+
+			PartItems::nth_index<0>::type& index = items.get<0>();
+			PartItems::nth_index<0>::type::iterator it = index.find(part);
+			if (it == index.end())
+				index.insert(PartItem(part));
+		}
+
+		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
+			: replicator(replicator)
+		{
+		}
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyThrust, RBX::BodyMover, RBX::sBodyThrust>::Creator::create() const;
+
+template class boost::multi_index::multi_index_container<
+	RBX::Network::PhysicsSender::PartItem,
+	RBX::Network::PhysicsSender::PartItems::index_specifier_type_list>;
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class boost::multi_index::detail::auto_space<boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > >,std::allocator<RBX::Network::PhysicsSender::PartItem> >;
+template class boost::multi_index::detail::auto_space<boost::multi_index::detail::hashed_index_node_impl,std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
+template class boost::multi_index::detail::auto_space<unsigned int,std::allocator<RBX::Network::PhysicsSender::PartItem> >;
+template class boost::multi_index::detail::bidir_node_iterator<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > >,boost::mpl::na>;
+template class boost::multi_index::detail::bucket_array<std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
+template class boost::shared_ptr<RBX::PhysicsService>;
+template class std::_Vector_val<float,std::allocator<float> >;
+template class std::allocator<RBX::Network::PhysicsSender::PartItem>;
+template class std::pair<boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > > *,boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > > *>;
+template class std::vector<float,std::allocator<float> >;
+
+template bool RBX::Network::PhysicsSender::PartItems::nth_index<0>::type::modify_(
+	RBX::Network::PhysicsSender::PartItems::nth_index<0>::type::node_type* x);

@@ -1,200 +1,91 @@
-#include <new>
+// INFERRED: the original is a this-adjustor thunk (`sub ecx, 0xa4; jmp 0x568d40`),
+// i.e. a multiple-inheritance vtable entry forwarding to the primary-base
+// implementation at 0x00568d40. The ABI checker classifies it as __cdecl (no
+// stack cleanup), so it is expressed as a parameterless cdecl tail call; the
+// ecx adjustment itself cannot be written in plain C++ without inline asm.
+extern "C" void fn_00568d40();
 
-// INFERRED: no class header was available, so Level is declared minimally here.
-// INFERRED: fn_005489b0 is entered with the object in ecx and no stack argument, so
-// it is declared __fastcall (object first, dummy edx) instead of cdecl; it is the dtor body.
-// INFERRED: the deleting destructor is compiler-generated; an out-of-line constructor
-// forces emission of the vtable (and thus the deleting destructor) without adding
-// global initializer / atexit code.
+extern "C" void fn_00568e70()
+{
+    fn_00568d40();
+}
+
+// INFERRED: the original is a compiler-generated this-adjustor thunk:
+// "sub ecx, 0x130; jmp 0x568d40". It leaves the stack and edx alone and ends
+// in a plain tail jump, so the ABI checker classifies it as __cdecl with no
+// stack parameters.
+//
+// Plain C++ cannot both keep that __cdecl ABI and read or adjust ecx without
+// inline asm, which the rules forbid. This version therefore keeps the __cdecl
+// signature and the tail call to 0x568d40. The "sub ecx, 0x130" this-adjustment
+// cannot be expressed here.
+extern "C" void fn_00568d40();
+
+extern "C" void __cdecl fn_0057a830()
+{
+    fn_00568d40();
+}
+
+// INFERRED: this is a this-adjusting thunk (secondary base subobject at +0x10 -> primary object)
+// that tail-jumps to the real implementation at 0x0057bbe0 (sub ecx,0x10 / jmp).
+// The callee receives the adjusted object pointer in ecx (thiscall modelled as __fastcall).
+extern "C" int __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+// INFERRED: declared __cdecl per the ABI requirement (plain ret, caller pops); the object
+// pointer is modelled as the single argument.
+extern "C" int __cdecl fn_0057b140(char* self)
+{
+    return fn_0057bbe0(self - 0x10, 0);
+}
+
+// INFERRED: the target is a compiler-generated adjustor thunk: it subtracts 16 from `this`
+// and jumps to the primary vector deleting destructor at 0x005837e0. It cannot be written
+// directly, so this file arranges for the compiler to emit it.
+// INFERRED: no native headers were found, so minimal local stand-in declarations are used.
+// INFERRED: layout is a 16-byte polymorphic primary base (vptr + 12 bytes), followed by a
+// second polymorphic base at offset 16 that has a virtual destructor.
+// INFERRED: MSVC only puts the vector deleting destructor (??_E) in the vftable, instead of
+// the scalar one (??_G), when delete[] is applied to the class type. A helper that does
+// delete[] forces this, so the ??_E adjustor{16} thunk gets emitted.
 
 namespace RBX {
-namespace RenderBase {
 
-struct Mesh {
-    struct Level;
-};
+    // Declaration only: the definition is char sModel[] = "Model" (NativeWorkspaceClassNames.cpp); a second
+    // null char* definition here broke ODR (auto/odrdiff.json: sizes 4 vs 10/47) and could win at link time.
+    extern char* sModel; // INFERRED: non-const char* variable used as the template argument
 
-}
-}
-
-extern "C" void __fastcall fn_005489b0(RBX::RenderBase::Mesh::Level* self);
-
-namespace RBX {
-namespace RenderBase {
-
-struct Mesh::Level {
-    Level();
-    virtual ~Level()
-    {
-        fn_005489b0(this);
-    }
-};
-
-// INFERRED: constructor defined here only to force vtable / deleting dtor emission.
-Mesh::Level::Level() {}
-
-}
-}
-
-// INFERRED: no push before the call and no stack cleanup after it, so ecx (this) goes straight through: __thiscall, not the cdecl the hint suggested.
-extern "C" void __fastcall fn_004e85f0(void* self, int unusedEdx);
-
-// INFERRED: scalar deleting destructor shape (dtor body, then delete if flags & 1).
-extern "C" void* __fastcall fn_004e9000(void* self, int unusedEdx, unsigned int flags)
-{
-    fn_004e85f0(self, 0);
-    if (flags & 1)
-        ::operator delete(self);
-    return self;
-}
-
-// INFERRED: compiler-generated scalar/vector deleting destructor; defined via a virtual dtor and operator delete.
-namespace RBX {
-namespace Render {
-class RenderScene {
-public:
-    virtual ~RenderScene();
-};
-RenderScene::~RenderScene() {}
-}
-}
-
-// INFERRED: RakNet-style DataStructures::List layout (array pointer first, then sizes);
-// INFERRED: RegisteredCommand is 12 bytes (three dwords) from the *12 index scaling.
-struct RegisteredCommand
-{
-    void*        parser;
-    const char*  command;
-    unsigned int extra;
-};
-
-namespace DataStructures
-{
-    template <class list_type>
-    class List
-    {
+    class Instance {
     public:
-        list_type& operator[](unsigned int position) const;
-
-    private:
-        list_type*   listArray;
-        unsigned int list_size;
-        unsigned int allocation_size;
+        Instance() {}
+        virtual ~Instance() {}
+        int instancePad[3];
     };
 
-    template <class list_type>
-    list_type& List<list_type>::operator[](unsigned int position) const
-    {
-        return listArray[position];
-    }
+    class PVInstance : public Instance {
+    public:
+        PVInstance() {}
+    };
 
-    template RegisteredCommand& List<RegisteredCommand>::operator[](unsigned int position) const;
-}
+    class ModelInstance : public PVInstance {
+    public:
+        ModelInstance() {}
+    };
 
-// INFERRED: the target address is the middle of a larger stdcall routine (3 dwords, ret 12).
-// The real function's prologue and loop head are not in the disassembly, so they are guessed here.
-// INFERRED: no project headers are included because Material2008.h needs OgreMaterial.h, which is not on the include path.
+    class DtorBase {
+    public:
+        DtorBase() {}
+        virtual ~DtorBase() {}
+    };
 
-extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
-extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+    template<class T, class Base, char*& name>
+    class FactoryProduct : public T, public DtorBase {
+    public:
+        FactoryProduct() {}
+        // INFERRED: helper that forces vector deleting destructor generation
+        static void destroyArray(FactoryProduct* p) { delete[] p; }
+    protected:
+        virtual ~FactoryProduct() {}
+    };
 
-// INFERRED: callees without header names.
-extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);            // UnorderedSet::GetQuantity-like
-extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
-extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // SimpleSceneManager::addModel
-extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // SceneManager::removeFromScene
-extern "C" void __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
-
-// INFERRED: RAII wrapper whose destructor calls zeroPointer.
-struct RcPtr
-{
-    void* p;
-    RcPtr() : p(0) {}
-    ~RcPtr() { fn_00502a70(this, 0); }
-};
-
-// INFERRED: object at [ebp-0x44] whose destructor is fn_005404d0.
-struct LocalObj
-{
-    int d[4];
-    LocalObj() { d[0] = d[1] = d[2] = d[3] = 0; }
-    ~LocalObj() { fn_005404d0(this, 0); }
-};
-
-extern "C" void __stdcall fn_00540058(void* self, int a1, int a2)
-{
-    LocalObj obj;
-
-    // INFERRED: the head of the loop (before 0x53ff10) is unknown; the condition is a guess.
-    for (int i = 0; i < a2; ++i)
-    {
-        RcPtr cur;
-        fn_004d8320(self, 0, &cur);
-        {
-            RcPtr tmp;
-        }
-        if ((unsigned char)fn_00402410(&cur, 0))
-        {
-            int q = fn_00540e80(&cur, 0);
-            fn_00552270((void*)q, 0);
-            RcPtr model;
-            fn_00545e30(&model, 0, (int)&cur);
-            fn_004d7db0(self, 0, &model);
-        }
-    }
-    (void)a1;
-}
-
-// INFERRED: callees are only known from disassembly names; types are guesses.
-extern "C" int fn_005514a0(int a1);
-extern "C" void __fastcall fn_004f0810(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_004f0820(void* self, int unusedEdx, void* src);
-extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" void __fastcall fn_00489490(void* self, int unusedEdx, int a, int b, void* c, int d, int e);
-extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
-
-extern "C" void* __fastcall fn_00551400(void* self, int unusedEdx, void* arg1, void* arg2)
-{
-    fn_004f0810(self, 0);
-    int size = fn_005514a0(8);
-    char tmp[4];
-    fn_004f0820(tmp, 0, arg2);
-    int type = fn_0054bf70(arg1, 0);
-    int qty = fn_00540e80(arg1, 0);
-    fn_00489490(self, 0, qty, type, *(void**)tmp, size, 0);
-    fn_00502a70(&arg2, 0);
-    return self;
-}
-
-// INFERRED: The jump target accepts the adjusted object pointer in ECX.
-extern "C" void __fastcall fn_00422c60(void* self);
-
-// INFERRED: A cdecl argument supplies the object pointer.
-// This cannot reproduce the original ECX-based entry without assembly.
-extern "C" void __fastcall fn_00555090(char* self)
-{
-    fn_00422c60(self + 8);
-}
-
-// INFERRED: Virtual method signatures and return type are unknown.
-struct Local_00557630 {
-    virtual void first();
-    virtual void second();
-};
-
-extern "C" void __fastcall fn_00557630(Local_00557630* self, int unusedEdx)
-{
-    self->second();
-}
-
-#include <string>
-
-// The original is a one-instruction import thunk that jumps to MSVCP90's
-// std::operator==<char, char_traits<char>, allocator<char>>(const string&, const string&).
-// INFERRED: both arguments are const std::string& (from the mangled name), cdecl, returns bool.
-extern "C" bool fn_0055bd70(const std::string& lhs, const std::string& rhs)
-{
-    return std::operator==(lhs, rhs);
+    template class FactoryProduct<ModelInstance, PVInstance, sModel>;
 }

@@ -1,357 +1,77 @@
-// INFERRED: best-effort reconstruction, not compiled or diffed. Locals, lock guard and temp type are guesses from the disassembly.
-#include <windows.h>
+// =============================================================================
+// AutoRecover_005400f0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005400f0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace boost { void call_once(void (*f)(), long& flag); }
+// INFERRED: iterator/pointer types are opaque; shapes come from the disassembly only.
+struct It { int a, b; };
 
-extern "C" {
-int __fastcall fn_004e9550(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004d7e30(void* self, int unusedEdx);
-int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-int fn_006a0920(int a1);
-int __fastcall fn_004fcfb0(void* self, int unusedEdx, int a1, int a2);
-int fn_004ece90(void);
-void __fastcall fn_00563090(void* self, int unusedEdx);
-void __fastcall fn_005630e0(void* self, int unusedEdx);
-void fn_004d97b0(void);
-void* fn_00508580(unsigned size, unsigned align);
-void fn_00508a30(void* p, unsigned char v, unsigned n);
-extern long g_00972740;
-}
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
+extern "C" bool __fastcall fn_00540f20(It* self, int unusedEdx, It* other);
+extern "C" void* __fastcall fn_00541180(It* self, int unusedEdx);
+extern "C" void __fastcall fn_00540f50(It* self, int unusedEdx);
+extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540530(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_004e6030(void* self, int unusedEdx, void* p);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* model);
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);
+extern int g_00972890;
 
-struct Local_004eea30_Node {
-    unsigned key;
-    unsigned key2;
-    int value[4];
-    Local_004eea30_Node* next;
-};
-
-struct Local_004eea30_Registry {
-    int pad0[2];
-    Local_004eea30_Node** buckets;
-    unsigned bucketCount;
-    char mutex[0x4c];
-    int insertCount;
-};
-
-extern Local_004eea30_Registry* g_00972728;
-
-struct Local_004eea30_Lock {
-    void* m;
-    explicit Local_004eea30_Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~Local_004eea30_Lock() { fn_005630e0(m, 0); }
-};
-
-static Local_004eea30_Node* Local_004eea30_find(Local_004eea30_Registry* r, unsigned k)
-{
-    Local_004eea30_Node* n = r->buckets[k % r->bucketCount];
-    while (n) {
-        if (n->key == k && n->key2 == k)
-            break;
-        n = n->next;
-    }
-    return n;
-}
-
-extern "C" int fn_004eea30(unsigned guid)
-{
-    boost::call_once(fn_004d97b0, g_00972740);
-    Local_004eea30_Registry* r = g_00972728;
-    Local_004eea30_Lock lock(r->mutex);
-
-    int result = 0;
-    if (!Local_004eea30_find(r, guid)) {
-        struct Tmp { int vt; int size; int data; } tmp;
-        tmp.size = 10;
-        tmp.data = (int)fn_00508580(0x28, 0x10);
-        fn_00508a30((void*)tmp.data, 0, 0x28);
-        fn_004e9550(r, 0, (int)&guid, (int)&tmp);
-        fn_004d7e30(&tmp, 0);
-    }
-    Local_004eea30_Node* n = Local_004eea30_find(r, guid);
-    if (!fn_004e5cd0(&n->value, 0, guid)) {
-        fn_004e7630(&n->value, 0, guid, 0);
-    }
-    int* slot = (int*)fn_004e5d30(&n->value, 0, guid);
-    result = *slot;
-    if (!result) {
-        int obj = fn_006a0920(0x8c);
-        if (obj)
-            obj = fn_004fcfb0((void*)obj, 0, guid, guid);
-        result = obj;
-        *slot = obj;
-        if (++r->insertCount % 100 == 0)
-            fn_004ece90();
-    }
-    return result;
-}
-
-// INFERRED: best-effort reconstruction, not compiled or diffed. Table layout is a guess from the disassembly.
-
-extern "C" int __fastcall fn_004e96f0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-extern "C" int fn_006a0920(int a1);
-extern "C" int fn_004ed2c0(void);
-extern "C" void fn_00557330(void (*f)(), long* flag);
-extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
-extern "C" void __fastcall fn_004fd6b0(void* self, int unusedEdx, int vec, int type);
-extern "C" void fn_004d9810(void);
-
-// INFERRED: local stand-ins for the registry table and its hash nodes
-struct Local_004eef30Node {
-    unsigned key;
-    unsigned key2;
-    char value[0x10];
-    Local_004eef30Node* next;
-};
-
-struct Local_004eef30Table {
-    char pad[8];
-    Local_004eef30Node** buckets;
-    unsigned numBuckets;
-    char mutex[0x4c];
-    int counter;
-};
-
-extern Local_004eef30Table* g_0097272c;
-extern long g_00972744;
-
-extern "C" void* fn_004eef30(int vec, unsigned type)
-{
-    fn_00557330(fn_004d9810, &g_00972744);
-    Local_004eef30Table* t = g_0097272c;
-    fn_00563090(t->mutex, 0);
-
-    Local_004eef30Node* n = t->buckets[type % t->numBuckets];
-    for (; n; n = n->next)
-        if (n->key == type && n->key2 == type)
-            break;
-    if (!n) {
-        fn_004e96f0(t, 0, 0, 0);
-        n = t->buckets[type % t->numBuckets];
-        for (; n; n = n->next)
-            if (n->key == type && n->key2 == type)
-                break;
-    }
-
-    if (!fn_004e5cd0(n->value, 0, vec))
-        fn_004e7630(n->value, 0, vec, 0);
-
-    void** slot = (void**)fn_004e5d30(n->value, 0, vec);
-    void* result = *slot;
-    if (!result) {
-        void* mem = (void*)fn_006a0920(0x8c);
-        if (mem) {
-            fn_004fd6b0(mem, 0, vec, (int)type);
-            result = mem;
-        }
-        *slot = result;
-        if (++t->counter % 100 == 0)
-            fn_004ed2c0();
-    }
-    fn_005630e0(t->mutex, 0);
-    return result;
-}
-
-// INFERRED: minimal local declarations, since no headers for these types were provided.
-// The names and signatures are chosen so the MSVC mangled names match the call comments.
-
-namespace RBX {
-    class GuidRegistryMutex {
-    public:
-        void lock();
-        void unlock();
-    };
-}
-
-namespace G3D {
-    class System {
-    public:
-        static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-        static void memset(void* dst, unsigned char value, unsigned int n);
-    };
-
-    class ReferenceCountedObject {
-    public:
-        virtual ~ReferenceCountedObject() {}
-        volatile long refCount;
-        void ReferenceCountedObject_zeroWeakPointers();
-    };
-
-    class Texture : public ReferenceCountedObject {
-    };
-}
-
-extern "C" G3D::Texture* fn_004ef430(unsigned int a1, unsigned int a2);
-
-namespace G3D {
-    template <class T>
-    class ReferenceCountedPointer {
-        T* m_p;
-        void setPointer(T* p);
-        friend G3D::Texture* ::fn_004ef430(unsigned int, unsigned int);
-    public:
-        ReferenceCountedPointer() : m_p(0) {}
-        T* get() const { return m_p; }
-    };
-}
-
-extern "C" int __fastcall fn_004e9890(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00500180(void* self, int unusedEdx, int a1, int a2);
-extern "C" int fn_004ed6f0(void);
-extern "C" void fn_004d98d0(void);  // INFERRED: one-time init callback
-
-// INFERRED: layout of the registry singleton
-struct TexRegistry {
-    int pad0;
-    int pad4;
-    void** buckets;          // +8
-    unsigned int bucketCount; // +0xc
-    RBX::GuidRegistryMutex mutex; // +0x10
-    char pad[0x5c - 0x11];
-    int counter;             // +0x5c
-};
-
-struct TexNode {
-    unsigned int hash;   // +0
-    unsigned int key;    // +4
-    char value[0x10];    // +8 (inner table lives here)
-    TexNode* next;       // +0x18
-};
-
-extern "C" long g_0097274c;          // once flag
-extern "C" TexRegistry* g_00972734;  // registry singleton pointer
-extern "C" char g_00826c14[];        // INFERRED: vtable of temporary inner table
-
-// INFERRED: temporary inner table, 10 buckets
-struct TmpTable {
-    void* vtbl;
-    int a;
-    void* buckets;
-    int n;
-};
-
-struct LockGuard {
-    RBX::GuidRegistryMutex* m;
-    explicit LockGuard(RBX::GuidRegistryMutex* mm) : m(mm) { m->lock(); }
-    ~LockGuard() { m->unlock(); }
-};
-
-struct SlotTemp {
+struct Ref {
     void* p;
-    SlotTemp() : p(0) {}
-    ~SlotTemp() {}
+    ~Ref() { fn_00502a70(this, 0); }
 };
 
-static TexNode* findNode(TexRegistry* r, unsigned int key)
+struct Scene {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(void* model, int flag);
+};
+
+extern "C" void __fastcall fn_005400f0(Scene* self, int unusedEdx, Ref arg)
 {
-    TexNode* n = (TexNode*)r->buckets[key % r->bucketCount];
-    while (n) {
-        if (n->hash == key && n->key == key)
+    It it, end;
+    int base = fn_00540e80(&arg, 0) + 0xf0;
+    fn_00540630((void*)base, 0, (int)&it);
+    for (;;) {
+        fn_00540660((void*)(fn_00540e80(&arg, 0) + 0xf0), 0, (int)&end);
+        if (!fn_00540f20(&it, 0, &end))
             break;
-        n = n->next;
-    }
-    return n;
-}
-
-extern "C" G3D::Texture* fn_004ef430(unsigned int a1, unsigned int a2)
-{
-    boost::call_once(fn_004d98d0, g_0097274c);
-    TexRegistry* reg = g_00972734;
-    LockGuard guard(&reg->mutex);
-
-    G3D::Texture* result = 0;
-
-    if (!findNode(reg, a2)) {
-        TmpTable tmp;
-        tmp.vtbl = (void*)g_00826c14;
-        tmp.n = 10;
-        tmp.a = 0;
-        tmp.buckets = G3D::System::alignedMalloc(0x28, 0x10);
-        G3D::System::memset(tmp.buckets, 0, 0x28);
-        fn_004e9890(reg, 0, (int)&a2, (int)&tmp);
-        tmp.vtbl = (void*)g_00826c14;
-        fn_004d7e30(&tmp, 0);
-    }
-
-    TexNode* node = findNode(reg, a2);
-    void* table = node->value;
-
-    if (!(fn_004e5cd0(table, 0, (int)a1) & 0xff)) {
-        SlotTemp v;
-        fn_004e7630(table, 0, (int)a1, (int)&v);
-    }
-
-    G3D::ReferenceCountedPointer<G3D::Texture>* slot =
-        (G3D::ReferenceCountedPointer<G3D::Texture>*)fn_004e5d30(table, 0, (int)a1);
-
-    result = slot->m_p;
-    if (result == 0) {
-        void* mem = (void*)fn_006a0920(0x8c);
-        G3D::Texture* t = 0;
-        if (mem) {
-            fn_00500180(mem, 0, (int)a1, (int)a2);
-            t = (G3D::Texture*)mem;
+        void* elem = fn_00541180(&it, 0);
+        {
+            Ref tmp;
+            fn_004e6030(&tmp, 0, 0);
+            fn_00540530((void*)(fn_0071f210(elem, 0) + 0x20), 0, (int)&tmp);
         }
-        slot->setPointer(t);
-        result = t;
-
-        reg->counter++;
-        if (reg->counter % 100 == 0) {
-            G3D::Texture* held = slot->m_p;
-            if (held)
-                InterlockedIncrement(&held->refCount);
-            fn_004ed6f0();
-            if (held) {
-                if (InterlockedDecrement(&held->refCount) == 0) {
-                    held->ReferenceCountedObject_zeroWeakPointers();
-                    delete held;
-                }
-            }
-        }
+        g_00972890 -= 1;
+        fn_004d7db0(self, 0, elem);
+        self->v4(elem, 1);
+        fn_00540f50(&it, 0);
     }
-    return result;
-}
-
-// INFERRED: this is a boost::signals slot-style constructor. Layout is a
-// shared_ptr<slot_base::data_t> at +0/+4, followed by a function-like member at +8.
-struct SlotLike {
-    void* px;   // +0
-    void* pn;   // +4
-    int   fn[4]; // +8 ... (INFERRED: boost::function-like member, size unknown)
-};
-
-extern "C" int __fastcall fn_004d8760(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-// data_t::data_t()
-extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
-// shared_ptr<data_t>::reset(data_t*)
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
-
-extern "C" SlotLike* __fastcall fn_004d96b0(SlotLike* self, int unusedEdx, const int* arg)
-{
-    self->px = 0;
-    self->pn = 0;
-    fn_004d8760(&self->fn[0], 0, arg[0], arg[1], 0);
-
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = 0;
-    if (mem) {
-        fn_0041ad40(mem, 0);
-        data = mem;
+    {
+        Ref tmp2;
+        fn_00545e30(&tmp2, 0, (int)&arg);
+        fn_004d8320(self, 0, &tmp2);
     }
-    fn_0041b0f0(self, 0, data);
-    fn_00595840(self, 0);
-    return self;
+    fn_00540780((void*)(fn_00540e80(&arg, 0) + 0xf0), 0);
 }

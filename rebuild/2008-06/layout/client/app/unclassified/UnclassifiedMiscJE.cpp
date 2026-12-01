@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005ee120.cpp
+// AutoRecover_004ee750.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005ee120.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ee750.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,55 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_0083fd8c[];
-extern "C" char g_00840034[];
-extern "C" char g_0097b11c[];
-// INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
-
-extern "C" void fn_00557330(void (*fn)(), long* flag);
-extern "C" void* fn_005ed5c0();
-extern "C" void* fn_0059c7f0();
-extern "C" int fn_006a0920(int a1);
-
-struct Local_005ee120;
-extern "C" Local_005ee120* __fastcall fn_0056c650(Local_005ee120* self, int unusedEdx,
-                                                   void* classDesc, void* type,
-                                                   unsigned int a, unsigned int b,
-                                                   unsigned int flags);
-
-extern "C" void fn_005ed620();
-
-struct Local_Binding_005ee120 {
-    unsigned int vtable;
-    unsigned int getter;
-    unsigned int setter;
-};
-
-struct Local_005ee120 {
-    unsigned int vtable;
-    unsigned int data[5];
-    void* descriptor;
-    Local_Binding_005ee120* binding;
-};
-
-extern "C" Local_005ee120* __fastcall fn_005ee120(Local_005ee120* self, int unusedEdx,
-                                                   unsigned int a, unsigned int b,
-                                                   unsigned int getter, unsigned int setter,
-                                                   unsigned int flags)
+// INFERRED: static cache lookup (map find-or-insert keyed by Vector3+NormalId) creating TorsoMesh
+namespace boost { void __cdecl call_once(void (__cdecl *)(), long&); }
+namespace RBX
 {
-    fn_00557330(fn_005ed620, reinterpret_cast<long*>(g_0097b11c));
-    void* type = fn_005ed5c0();
-    void* cls = fn_0059c7f0();
-    fn_0056c650(self, 0, cls, type, a, b, flags);
-    self->descriptor = type;
-    self->vtable = (unsigned)g_00840034;
-    Local_Binding_005ee120* bind =
-        reinterpret_cast<Local_Binding_005ee120*>(fn_006a0920(12));
-    if (bind) {
-        bind->vtable = (unsigned)g_0083fd8c;
-        bind->getter = getter;
-        bind->setter = setter;
+struct GuidRegistryMutex { void lock(); void unlock(); };
+namespace ViewNew { struct TorsoMesh; }
+}
+namespace G3D { struct Vector3 { float x, y, z; }; }
+
+extern "C" void __cdecl fn_004d9870();
+extern "C" long g_00972748;
+extern "C" char* g_00972730;
+extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+extern "C" void* __cdecl operator_new_006a0920(unsigned);
+extern "C" RBX::ViewNew::TorsoMesh* __fastcall fn_004fa700(void* self, int unusedEdx, const G3D::Vector3* v, int normalId);
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+
+struct MapNode { MapNode* left; MapNode* parent; MapNode* right; float key[4]; void* pad; void* value; };
+
+extern "C" void* __cdecl fn_004ee750(const G3D::Vector3* v, int normalId)
+{
+    boost::call_once(fn_004d9870, g_00972748);
+    char* reg = g_00972730;
+    RBX::GuidRegistryMutex* mtx = (RBX::GuidRegistryMutex*)(reg + 0x10);
+    mtx->lock();
+    G3D::Vector3 key = *v;
+    char* map = reg + 0x1c;
+    int it = 0;
+    int dummyKey[1];
+    (void)dummyKey;
+    fn_004e8690(map, 0, (int)&it, (int)&key);
+    void* result;
+    MapNode* head = *(MapNode**)map;
+    MapNode* found = (MapNode*)it;
+    if (found == *(MapNode**)(map + 0x18)) {
+        void* mem = (void*)(unsigned)fn_006a0920(0, 0, 0x8c);
+        RBX::ViewNew::TorsoMesh* mesh = 0;
+        if (mem)
+            mesh = fn_004fa700(mem, 0, v, normalId);
+        int slot = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, mesh);
+        result = mesh;
+    } else {
+        result = ((MapNode*)found)->value;
     }
-    self->binding = bind;
-    return self;
+    (void)head;
+    mtx->unlock();
+    return result;
 }

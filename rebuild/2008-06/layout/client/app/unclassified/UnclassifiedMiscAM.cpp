@@ -1,202 +1,161 @@
-#include <string>
-#include <stdlib.h>
+// INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
+// it cannot be declared as a second SortedVertex constructor. It is declared here
+// as a C-linkage __fastcall helper, as the fixed naming convention requires.
+extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
 
+namespace Wml {
+
+template <class Real>
+class ConvexHull2 {
+public:
+    // INFERRED: member layout is unknown, so only a placeholder is declared.
+    class SortedVertex {
+    public:
+        SortedVertex();
+        Real mData[3];
+    };
+};
+
+template <class Real>
+ConvexHull2<Real>::SortedVertex::SortedVertex()
+{
+    fn_005428f0(this, 0);
+}
+
+template class ConvexHull2<float>::SortedVertex;
+
+}
+
+// INFERRED: mangled name puts the class under PlayerNativeMaterial, not RBX::ViewNew; layout follows 004d7460.
+// INFERRED: self-contained G3D refcount stand-ins; the header chain needs OgreMaterial.h, which is not on the include path.
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+
+namespace G3D
+{
+	class ReferenceCountedObject
+	{
+	public:
+		virtual ~ReferenceCountedObject() {}
+		volatile long ReferenceCountedObject_refCount;
+		// 0045ad90
+		void ReferenceCountedObject_zeroWeakPointers();
+	};
+
+	template<class T>
+	class ReferenceCountedPointer
+	{
+		T* m_pointer;
+	public:
+		~ReferenceCountedPointer()
+		{
+			if (m_pointer != 0)
+			{
+				if (InterlockedDecrement(&m_pointer->ReferenceCountedObject_refCount) == 0)
+				{
+					m_pointer->ReferenceCountedObject_zeroWeakPointers();
+					delete m_pointer;
+				}
+				m_pointer = 0;
+			}
+		}
+	};
+}
+
+namespace PlayerNativeMaterial
+{
+	class MaterialFactory
+	{
+		// INFERRED: pointee type only affects the shared refcount-release code, so one stand-in covers all four.
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> megaTexture;
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> surfacesTexture;
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> fileMeshTexture;
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> fileMeshMaterial;
+	public:
+		~MaterialFactory();
+	};
+
+	MaterialFactory::~MaterialFactory()
+	{
+	}
+}
+
+// INFERRED: class unknown; object has an int field at +4 used as count/index.
+struct Obj54c000 { int f0; int f4; };
+
+extern "C" int __fastcall fn_0054d6e0(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_0054d910(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0054c000(Obj54c000* self, int unusedEdx)
+{
+    fn_0054d6e0(self, 0, self->f4 + 1, 0);
+    fn_0054d910(self, 0);
+}
+
+// INFERRED: the object's first dword is a pointer to an array of 0x18-byte elements,
+// and the function returns the address of element [index].
+// The two never-taken self-loops (xor/jne) in the disassembly have no source-level
+// equivalent that survives /O2, so they are not reproduced.
+struct Elem24 {
+    char data[0x18];
+};
+
+struct Elem24Array {
+    Elem24* items;
+};
+
+extern "C" Elem24* __fastcall fn_0054c030(Elem24Array* self, int unusedEdx, int index)
+{
+    return self->items + index;
+}
+
+// INFERRED: class unknown; getter returns byte at offset 0x60.
+struct Obj60 {
+    char pad[0x60];
+    unsigned char value;
+};
+
+extern "C" unsigned char __fastcall fn_00552690(Obj60* self, int unusedEdx)
+{
+    return self->value;
+}
+
+// INFERRED: unknown class; the function returns the byte at offset 0x61 of this.
+struct Fn_005526b0_Obj {
+    char pad[0x61];
+    unsigned char value;
+};
+
+extern "C" unsigned char __fastcall fn_005526b0(Fn_005526b0_Obj* self, int unusedEdx)
+{
+    return self->value;
+}
+
+// INFERRED: wrapper calling G3D::Array<const void*>::resize(0) (clear without dealloc); ABI from disassembly.
+extern "C" void __fastcall fn_00503100(void* self, int unusedEdx, int newSize);
+extern "C" void __fastcall fn_005527b0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_005527b0(void* self, int unusedEdx)
+{
+    fn_00503100(self, 0, 0);
+}
+
+// INFERRED: no class header was provided, so a minimal G3D::Array<T> declaration is used.
+// It exists only so the call mangles to ?resize@?$Array@PBX@G3D@@QAEXH@Z.
+// The real definition lives elsewhere in the binary.
 namespace G3D {
-namespace _internal {
-void _releaseInputGrab_();
-void _restoreInputGrab_();
+    template <class T>
+    class Array {
+    public:
+        void resize(int n);
+    private:
+        // INFERRED: layout is irrelevant here; the function only forwards to resize(0).
+        int m_dummy;
+    };
 }
 
-// INFERRED: local declaration of the GLCaps static bug checks; real header not available.
-class GLCaps {
-public:
-    static void checkBug_cubeMapBugs();
-    static void checkBug_redBlueMipmapSwap();
-    static void checkBug_slowVBO();
-};
-}
-
-extern "C" int fn_004711a0(void);
-
-// INFERRED: 0x94278c is the G3D assertion hook function pointer; 0x96ee64 is GLCaps::_loadedExtensions;
-// 0x96ef41 is the static ignoreAlways flag of the alwaysAssertM; 0x96ee66 is the checkAllBugs "initialized" flag.
-extern "C" bool (*fn_var_assertionHook)(const char* expression, const std::string& message,
-                                        const char* filename, int line, bool* ignoreAlways,
-                                        bool useGuiPrompt);
-extern "C" bool fn_var_loadedExtensions;
-extern "C" bool fn_var_ignoreAlways;
-extern "C" bool fn_var_bugsInitialized;
-
-extern "C" void fn_00471590(void) {
-    if (fn_var_bugsInitialized) {
-        return;
-    }
-    fn_var_bugsInitialized = true;
-
-    if (!fn_var_ignoreAlways && !fn_var_loadedExtensions) {
-        G3D::_internal::_releaseInputGrab_();
-        if (fn_var_assertionHook) {
-            if (fn_var_assertionHook("_loadedExtensions",
-                                     std::string("Cannot check for OpenGL bugs before extensions are loaded."),
-                                     ".\\glg3dcpp\\GLCaps.cpp", 0x21c, &fn_var_ignoreAlways, true)) {
-                exit(-1);
-            }
-        }
-        G3D::_internal::_restoreInputGrab_();
-    }
-
-    G3D::GLCaps::checkBug_cubeMapBugs();
-    G3D::GLCaps::checkBug_redBlueMipmapSwap();
-    fn_004711a0();
-    G3D::GLCaps::checkBug_slowVBO();
-}
-
-// INFERRED: no native headers were shown, so the minimal class layout below is
-// a local reconstruction. The real hierarchy has several interface bases,
-// which is where the extra vtable stores at +0x10..+0x170 come from.
-
-namespace RBX {
-
-extern const char* const sGlobalSettings;
-extern const char* const sInstance;
-
-namespace Reflection {
-    class DescribedBase;
-    class ClassDescriptor;
-}
-
-class Instance;
-class GlobalSettings;
-
-// INFERRED: Instance-level base that holds the class descriptor pointer at +0x1c.
-class ServiceProvider {
-public:
-    virtual ~ServiceProvider() {}
-    int pad04[3];
-    void* iface10;
-    void* iface14;
-    int pad18;
-    const Reflection::ClassDescriptor* descriptor; // +0x1c
-};
-
-template<class T, const char* const* Name>
-class NonFactoryProduct : public T {
-public:
-    NonFactoryProduct();
-};
-
-template<class T, const char* const* Name>
-class Described {
-public:
-    static const Reflection::ClassDescriptor& classDescriptor();
-};
-
-template<class T, class Base, const char* const* Name>
-class DescribedNonCreatable : public NonFactoryProduct<Base, Name> {
-public:
-    DescribedNonCreatable();
-};
-
-// INFERRED: the descriptor stored is Described<Instance,&sInstance>::classDescriptor()
-template<class T, class Base, const char* const* Name>
-DescribedNonCreatable<T, Base, Name>::DescribedNonCreatable()
-    : NonFactoryProduct<Base, Name>()
+// INFERRED: the function is unnamed, so it is exported under the fn_<addr> convention.
+// It behaves like Array<const void*>::clear(), i.e. resize(0).
+extern "C" void __fastcall fn_005527d0(G3D::Array<const void*>* self, int unusedEdx)
 {
-    this->descriptor = &Described<Instance, &sInstance>::classDescriptor();
-}
-
-// explicit instantiation of the target constructor
-template class DescribedNonCreatable<GlobalSettings, ServiceProvider, &sGlobalSettings>;
-
-} // namespace RBX
-
-#include <new>
-
-namespace G3D {
-class System {
-public:
-    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-    static void alignedFree(void* ptr);
-};
-
-// INFERRED: layout of G3D::Array<Vector4> (data, num, numAllocated), from [this+0/4/8] accesses
-class Vector4 {
-public:
-    float x, y, z, w;
-    Vector4(const Vector4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-};
-
-class Vector4Array {
-public:
-    Vector4* data;
-    int num;
-    int numAllocated;
-
-    // INFERRED: G3D Array::realloc(oldNum): copy min(oldNum, numAllocated) elements, free old buffer
-    void realloc(int oldNum);
-};
-
-void Vector4Array::realloc(int oldNum)
-{
-    Vector4* oldData = data;
-    data = (Vector4*)System::alignedMalloc(numAllocated * sizeof(Vector4), 16);
-
-    int n = (oldNum < numAllocated) ? oldNum : numAllocated;
-    for (int i = 0; i < n; ++i) {
-        ::new (data + i) Vector4(oldData[i]);
-    }
-
-    System::alignedFree(oldData);
-}
-}
-
-extern "C" void __fastcall fn_00489aa0(G3D::Vector4Array* self, int unusedEdx, int oldNum)
-{
-    self->realloc(oldNum);
-}
-
-// INFERRED: static-destructor for BoundProp<TextureId,1> Sky::prop_SkyRt; the
-// dtor frees an owned pointer (operator delete) and resets the vtable.
-// Real class header not available, so a minimal local analog is used.
-namespace RBX {
-namespace Reflection {
-struct PropVTable {};
-extern PropVTable g_vtbl_80b730; // INFERRED: base-class vtable at 0x80b730
-template <class T, int N>
-struct BoundProp {
-    void* vtbl;   // 0x97c094
-    char pad[0x14]; // INFERRED: padding up to the owned pointer
-    void* owned;  // 0x97c0ac
-    ~BoundProp() {
-        if (owned)
-            ::operator delete(owned);
-        vtbl = &g_vtbl_80b730;
-    }
-};
-}
-struct TextureId {};
-struct Sky {
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
-
-// INFERRED: static BoundProp<TextureId,1> RBX::Sky::prop_SkyRt atexit destructor.
-// Frees heap pointer at 0x97c818 (operator delete), then stores vtable 0x80b730 at 0x97c800.
-extern "C" void __cdecl fn_006a067a(void* p);
-
-struct BoundPropTextureIdSkyRt {
-    void* vtable;
-    char pad[0x18 - 4];
-    void* heapPtr;
-};
-
-extern "C" BoundPropTextureIdSkyRt g_0097c800;
-extern "C" char g_0080b730[];
-
-extern "C" void fn_008005b0(void)
-{
-    if (g_0097c800.heapPtr)
-        fn_006a067a(g_0097c800.heapPtr);
-    g_0097c800.vtable = g_0080b730;
+    self->resize(0);
 }

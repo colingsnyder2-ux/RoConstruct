@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f2b90.cpp
+// AutoRecover_004c6870.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2b90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004c6870.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,40 +16,95 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: headers unavailable, so the types are declared locally.
-// The constructor at 0x559b10 is declared as an extern "C" __fastcall helper.
-// The atexit destructor stub is at 0x7fcb00.
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::rebalance
+// with compressed parent/colour word (low bit = colour: 0=red, 1=black).
+enum Local_004c6870_Color { red = 0, black = 1 };
 
-namespace boost { template<class T> class shared_ptr; }
+struct Local_004c6870_Node;
 
-namespace RBX
-{
-class Instance;
-namespace Reflection
-{
-template<class C, class Sig> class SignalDesc {
-public:
-    char data[64]; // INFERRED: size unknown
+struct Local_004c6870_ColorRef {
+    unsigned int* r;
+    operator Local_004c6870_Color() const {
+        return (Local_004c6870_Color)(*r & 1u);
+    }
+    Local_004c6870_ColorRef& operator=(Local_004c6870_Color c) {
+        *r &= ~1u;
+        *r |= (unsigned int)c;
+        return *this;
+    }
+    Local_004c6870_ColorRef& operator=(const Local_004c6870_ColorRef& x) {
+        return operator=((Local_004c6870_Color)x);
+    }
 };
-}
-}
 
-extern "C" void fn_007fcb00(void);
-extern "C" void __fastcall fn_00559b10(void* self, int unusedEdx, const char* name, const char* arg);
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-
-namespace RBX
-{
-class Instance {
-public:
-    static Reflection::SignalDesc<Instance, void (boost::shared_ptr<Instance>)> event_ancestryChanged;
+struct Local_004c6870_ParentRef {
+    unsigned int* r;
+    operator Local_004c6870_Node*() const {
+        return (Local_004c6870_Node*)(*r & ~1u);
+    }
+    Local_004c6870_ParentRef& operator=(Local_004c6870_Node* p) {
+        *r = (unsigned int)p | (*r & 1u);
+        return *this;
+    }
+    Local_004c6870_ParentRef& operator=(const Local_004c6870_ParentRef& x) {
+        return operator=((Local_004c6870_Node*)x);
+    }
+    Local_004c6870_Node* operator->() const {
+        return (Local_004c6870_Node*)(*r & ~1u);
+    }
 };
-}
 
-// Not a named function in source; this is the dynamic initializer.
-// INFERRED: the target symbol is compiler-generated; the original name is used by linker only.
-void __cdecl dynamic_initializer_event_ancestryChanged()
+struct Local_004c6870_Node {
+    unsigned int parentcolor_;
+    Local_004c6870_Node* left_;
+    Local_004c6870_Node* right_;
+
+    Local_004c6870_ColorRef color() { Local_004c6870_ColorRef c; c.r = &parentcolor_; return c; }
+    Local_004c6870_ParentRef parent() { Local_004c6870_ParentRef p; p.r = &parentcolor_; return p; }
+    Local_004c6870_Node*& left() { return left_; }
+    Local_004c6870_Node*& right() { return right_; }
+};
+
+extern "C" void fn_004c6770(Local_004c6870_Node* x, Local_004c6870_ParentRef root);
+extern "C" void fn_004c67f0(Local_004c6870_Node* x, Local_004c6870_ParentRef root);
+
+extern "C" void fn_004c6870(Local_004c6870_Node* x, Local_004c6870_ParentRef root)
 {
-    fn_00559b10(&RBX::Instance::event_ancestryChanged, 0, "AncestryChanged", "child");
-    atexit(fn_007fcb00);
+    x->color() = red;
+    while (x != root && x->parent()->color() == red) {
+        if (x->parent() == x->parent()->parent()->left()) {
+            Local_004c6870_Node* y = x->parent()->parent()->right();
+            if (y && y->color() == red) {
+                x->parent()->color() = black;
+                y->color() = black;
+                x->parent()->parent()->color() = red;
+                x = x->parent()->parent();
+            } else {
+                if (x == x->parent()->right()) {
+                    x = x->parent();
+                    fn_004c6770(x, root);
+                }
+                x->parent()->color() = black;
+                x->parent()->parent()->color() = red;
+                fn_004c67f0(x->parent()->parent(), root);
+            }
+        } else {
+            Local_004c6870_Node* y = x->parent()->parent()->left();
+            if (y && y->color() == red) {
+                x->parent()->color() = black;
+                y->color() = black;
+                x->parent()->parent()->color() = red;
+                x = x->parent()->parent();
+            } else {
+                if (x == x->parent()->left()) {
+                    x = x->parent();
+                    fn_004c67f0(x, root);
+                }
+                x->parent()->color() = black;
+                x->parent()->parent()->color() = red;
+                fn_004c6770(x->parent()->parent(), root);
+            }
+        }
+    }
+    root->color() = black;
 }

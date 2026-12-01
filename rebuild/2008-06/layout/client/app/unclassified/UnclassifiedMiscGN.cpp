@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0061f350.cpp
+// AutoRecover_0067f7f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0061f350.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0067f7f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "LuaBridge2008/LuaSignalBridge2008.h"
-
-// INFERRED: the header excerpt declares no ~WaitScriptSlot(), so the vendor
-// destructor is the implicit one. It cannot be defined out of line (C2600).
-// The implicit destructor destroys waitThread (ThreadRef at +8), then the
-// Slot base releases its shared count at +4 via the inlined atomic decrements.
-// INFERRED: to make the compiler emit that implicit destructor as the real
-// symbol ??1WaitScriptSlot@@QAE@XZ, I odr-use it from a helper while
-// auto-inlining is disabled. This forces an out-of-line copy.
-// The helper uses a C++ name (not fn_0061f350), so it does not clash with the
-// target's thiscall signature.
-#pragma auto_inline(off)
-void keep_WaitScriptSlot_dtor(WaitScriptSlot* p)
+// INFERRED: Ogre headers not locatable by include path; minimal dllimport declarations
+// give the same import symbol ?setBackgroundColour@Viewport@Ogre@@QAEXABVColourValue@2@@Z.
+namespace Ogre
 {
-    p->WaitScriptSlot::~WaitScriptSlot();
+class ColourValue {
+public:
+    float r, g, b, a;
+    ColourValue(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}
+};
+class __declspec(dllimport) Viewport {
+public:
+    void setBackgroundColour(const ColourValue& colour);
+};
 }
-#pragma auto_inline(on)
+
+// INFERRED: arg types are opaque; only the offsets used by the disassembly are modelled.
+struct FnColorSrc { char pad[0xc]; float r, g, b; };
+struct FnViewTarget { char pad[0x10]; Ogre::Viewport* viewport; };
+struct FnSelf { char pad[0xb8]; char enabled; };
+
+extern "C" int __fastcall fn_0067f230(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_0067f550(void* self, int unusedEdx, int a1, int a2);
+
+extern "C" void __fastcall fn_0067f7f0(FnSelf* self, int unusedEdx, FnViewTarget* target, FnColorSrc* src)
+{
+    Ogre::ColourValue c(src->r, src->g, src->b, 1.0f);
+    target->viewport->setBackgroundColour(c);
+    if (self->enabled) {
+        fn_0067f230(self, 0, (int)target, (int)src);
+        fn_0067f550(self, 0, (int)target, (int)src);
+    }
+}

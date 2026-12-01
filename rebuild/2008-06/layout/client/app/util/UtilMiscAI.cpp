@@ -1,10 +1,10 @@
 // =============================================================================
-// Http__007a5d44_ATL_CWin32Heap_Free.cpp
+// Log__WF_range_00455d70_00455d70_00455d70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Http__007a5d44_ATL_CWin32Heap_Free.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Log__WF_range_00455d70_00455d70_00455d70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: CWin32Heap::Free matches the binary at 007a5d44
+#include <windows.h>
 
-// Force reference to CWin32Heap::Free to pull it from the archive
-#include <atlbase.h>
-#include <atlmem.h>
-
-void reference_CWin32Heap_Free()
+double sub_00455d70()
 {
-    ATL::CWin32Heap heap(0, 0, 0);
-    void* p = heap.Allocate(16);
-    if (p)
-    {
-        heap.Free(p);  // This should pull Free from atls.lib
-    }
+    SYSTEMTIME time;
+    GetLocalTime(&time);
+    return (time.wHour * 60 + time.wMinute) * 60
+         + time.wMilliseconds * 0.001f;
 }

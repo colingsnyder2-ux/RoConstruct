@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_007716b0.cpp
+// ContentProvider__WF_range_0055db60_0055db60_0055db60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_007716b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__WF_range_0055db60_0055db60_0055db60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "util/Name.h"
-#include "Replicator.h"
-#include "util/Object.h"
+struct Table {
+    void (__cdecl *manage)(void *, void *, int);
+};
 
-template void RBX::Name::callDoDeclare<RBX::Network::sMarker>();
+struct Argument {
+    unsigned char prefix[8];
+    Table *table;
+    unsigned char padding[4];
+    unsigned char data[24];
+
+    ~Argument();
+};
+
+inline Argument::~Argument()
+{
+    if (table) {
+        void (__cdecl *fn)(void *, void *, int) = table->manage;
+        if (fn)
+            fn(data, data, 1);
+    }
+}
+
+struct S {
+    Table *table;
+    unsigned char padding[4];
+    unsigned char data[24];
+
+    S *sub_0055db60(Argument arg);
+};
+
+S *S::sub_0055db60(Argument arg)
+{
+    table = 0;
+    if (arg.table) {
+        table = arg.table;
+        table->manage(arg.data, data, 0);
+    }
+    return this;
+}

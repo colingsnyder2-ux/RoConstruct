@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004dbaa0.cpp
+// HumanoidState__HumanoidStateStep.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004dbaa0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/HumanoidState__HumanoidStateStep.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "ViewG3D2008/ViewG3D2008.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
+#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/GameSettings.h"
+#include "humanoid/HumanoidState.h"
+#include "humanoid/Humanoid2008.h"
+
+namespace RBX
+{
+namespace HUMAN
+{
+
+void HumanoidState::transition(std::auto_ptr<HumanoidState>& state, float dt)
+{
+    int current = state->getStateType();
+    for (int i = 0; i < 17; ++i)
+    {
+        int next;
+        if (GameSettings::singleton().funnyPhysics)
+            next = 7;
+        else
+        {
+            next = transitionTable[current][i];
+            if (next == 13)
+                continue;
+        }
+        if (next != current && state->canTransition(i))
+        {
+            Humanoid* owner = state->humanoid;
+            state.reset();
+            HumanoidState* created = create(next, owner);
+            state.reset(created);
+            created->preStep(dt);
+            return;
+        }
+    }
+}
+
+void HumanoidState::stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller)
+{
+    state->preStep(dt);
+    transition(state, dt);
+    state->onStep(dt, controller);
+}
+
+}
+}

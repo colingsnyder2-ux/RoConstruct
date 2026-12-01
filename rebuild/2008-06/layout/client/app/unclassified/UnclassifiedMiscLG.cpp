@@ -1,10 +1,10 @@
 // =============================================================================
-// MovableObject__AutoRecover_0069ffea.cpp
+// Renderable__AutoRecover_0069fd38.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/MovableObject__AutoRecover_0069ffea.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd38.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original at 0x0069ffea is only an import thunk (jmp [IAT]) to
-
-namespace Imp
-{
-struct MO {
-    __declspec(dllimport) virtual bool isInScene(void) const;
-};
-}
-
-#pragma comment(linker, "/alternatename:__imp_?isInScene@MO@Imp@@UBE_NXZ=__imp_?isInScene@MovableObject@Ogre@@UBE_NXZ")
-
+// INFERRED: 0069fd38 is a linker import thunk (jmp [__imp_...]) from rgmain's import lib.
 namespace Ogre
 {
+	// INFERRED: stand-in for the rgmain.dll export; only the import-slot jump matters.
+	class RenderableImport
+	{
+	public:
+		__declspec(dllimport) void setPolygonModeOverrideable(bool override);
+	};
 
-class MovableObject {
-public:
-    virtual bool isInScene(void) const;
-};
+	class Renderable
+	{
+	public:
+		virtual ~Renderable() {}
+		virtual void setPolygonModeOverrideable(bool override);
+	};
 
-bool MovableObject::isInScene(void) const
-{
-    return reinterpret_cast<const Imp::MO*>(this)->Imp::MO::isInScene();
+	void Renderable::setPolygonModeOverrideable(bool override)
+	{
+		reinterpret_cast<RenderableImport*>(this)->setPolygonModeOverrideable(override);
+	}
 }
-
-} // namespace Ogre

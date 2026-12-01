@@ -1,316 +1,304 @@
-// INFERRED: no native headers were available for this class, so every type is a local
-// layout stand-in and every unknown callee is declared as an extern "C" fn_<addr>.
+#include <typeinfo>
+
+// INFERRED: this looks like a boost::function functor manager for an 8-byte,
+// trivially copyable functor stored in the function buffer.
+// op 0 = clone, 1 = destroy (no-op), 2 = check type, 3 = get type.
+
+// INFERRED: the type_info object at 0x00940b90 is referenced as an external symbol.
+extern "C" const std::type_info ti_00940b90;
+
+struct fn_buf_004d77b0 {
+    union {
+        struct {
+            unsigned int a;
+            unsigned int b;
+        } data;
+        const std::type_info* type;
+        const void* obj_ptr;
+    };
+};
+
+extern "C" void fn_004d77b0(const fn_buf_004d77b0* in, fn_buf_004d77b0* out, int op)
+{
+    if (op == 3) {
+        out->type = &ti_00940b90;
+        return;
+    }
+    if (op == 0) {
+        if (out) {
+            out->data.a = in->data.a;
+            out->data.b = in->data.b;
+        }
+        return;
+    }
+    if (op == 1)
+        return;
+    // check type
+    bool same = (*out->type == ti_00940b90);
+    out->obj_ptr = same ? (const void*)in : (const void*)0;
+}
+
+// INFERRED: fn_006a0920 is an allocator (operator new style); only the size is pushed.
+extern "C" void* fn_006a0920(int size);
+extern "C" void* __fastcall fn_004d7a10(void* self, int unusedEdx, int a1);
+
+// INFERRED: the code does `new T(this + 8)`, where T is a 0x28-byte object, and returns null if allocation fails.
+extern "C" void* __fastcall fn_004d7a80(char* self, int unusedEdx)
+{
+    void* mem = fn_006a0920(0x28);
+    if (mem)
+    {
+        return fn_004d7a10(mem, 0, (int)(self + 8));
+    }
+    return 0;
+}
+
 #include <intrin.h>
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+// INFERRED: slot list layout from disassembly: {begin@+0, end@+0xc/+0x10 of data_t}; vector of 8-byte shared_ptr-like entries.
+struct SpCount { void** vtbl; long use; long weak; };
+struct SlotEntry { void* px; SpCount* pn; };
+struct SlotData { SlotEntry* begin; int pad[2]; SlotEntry* cur; SlotEntry* end; };
 
-struct SConn {              // boost::signals::scoped_connection, 0x14 bytes
-    int  a;
-    int  b;
-    int  c;
-    char d; char pad0[3];
-    char e; char pad1[3];
-};
+extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_004e6300(void* self, int unusedEdx, int arg);
+extern "C" void fn_004915b0(void* slot, SlotData** out);
 
-struct InstanceLike;
-struct SharedInstance {     // boost::shared_ptr<Instance> layout
-    InstanceLike* p;
-    int*          cnt;
-};
-
-struct ViewChunk {
-    void*          vptr;       // 0x00
-    long           refCount;   // 0x04
-    char           chunkRest[0x28 - 8];
-    char           cframe[0x30];   // 0x28, G3D::CoordinateFrame
-    SConn          conn[5];    // 0x58, 0x6c, 0x80, 0x94, 0xa8
-    SharedInstance inst;       // 0xbc
-    int            f_c4;       // 0xc4
-    char           f_c8;       // 0xc8
-    char           padC8[3];
-    int            f_cc;       // 0xcc
-    void*          arg3;       // 0xd0
-    int            f_d4;       // 0xd4
-};
-
-// INFERRED: unknown globals (vtable and signal descriptors)
-extern "C" char g_00826ec4[];
-extern "C" char g_00973e90[];
-extern "C" char g_00973c6c[];
-extern "C" char g_00973c38[];
-extern "C" char g_00973f48[];
-
-// INFERRED: slot callbacks whose addresses are bound into the slots
-extern "C" void __fastcall fn_004ea5e0(void* self, int unusedEdx, void* a);
-extern "C" void __fastcall fn_004e73b0(void* self, int unusedEdx, void* a);
-extern "C" void __fastcall fn_004e6520(void* self, int unusedEdx, void* a);
-extern "C" void __fastcall fn_004e5f10(void* self, int unusedEdx, void* a);
-
-extern "C" int  __fastcall fn_004e8160(void* self, int unusedEdx, float a);          // Chunk::Chunk(float)
-extern "C" void __fastcall fn_004782d0(void* self, int unusedEdx);                   // CoordinateFrame::CoordinateFrame
-extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx);                   // zeroWeakPointers
-extern "C" int  __fastcall fn_004ea720(void* self, int unusedEdx, int a1);
-extern "C" int  __fastcall fn_004ea7c0(void* self, int unusedEdx, int a1);
-extern "C" int  __fastcall fn_0042b680(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" int  __fastcall fn_004a3340(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" void __fastcall fn_00595540(void* self, int unusedEdx, void* conn);       // scoped_connection::operator=
-extern "C" void __fastcall fn_00595370(void* self, int unusedEdx);                   // connection::~connection
-extern "C" void __fastcall fn_0049f710(void* self, int unusedEdx);                   // slot::~slot
-extern "C" void __fastcall fn_004e7ed0(void* self, int unusedEdx, int fnPtr, void* bound); // Instance::visitChildren
-
-struct ConnTmp {
-    char buf[0x10];
-    ~ConnTmp() { fn_00595370(buf, 0); }
-};
-struct SlotTmp {
-    char buf[0x20];
-    ~SlotTmp() { fn_0049f710(buf, 0); }
-};
-struct Bound {
-    int   fn;
-    void* self;
-};
-
-struct WeakRel {   // temporary shared_ptr-like returned by virtual call
-    int* p;
-    ~WeakRel() {
-        if (p) {
-            if (InterlockedDecrement((volatile long*)(p + 1)) == 0) {
-                fn_0045ad90(p, 0);
-                if (p) {
-                    void** vt = *(void***)p;
-                    typedef void (__thiscall *Dtor)(void*, int);
-                    ((Dtor)vt[0])(p, 1);
-                }
-            }
+extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
+{
+    // INFERRED: signal member at +0x108; null means no slots connected
+    char* sig = (char*)self + 0x108;
+    if (*(int*)sig != 0) {
+        SlotData* d;
+        fn_004915b0(sig, &d);
+        for (SlotEntry* it = d->cur; it != d->end; ++it) {
+            SlotEntry tmp = *it;
+            if (tmp.pn)
+                _InterlockedIncrement(&tmp.pn->use);
+            fn_004e6300(&tmp, 0, a1);
+            fn_004d7c00(it->px, 0, a1, a2);
         }
     }
+    return 0;
+}
+
+struct SlotResult {
+    int a0;
+    int a4;
+    int a8;
+    char ac;
 };
 
-static inline int instSub(SharedInstance* s)
+extern "C" void* __stdcall fn_005875e0(void* desc);
+extern "C" int __fastcall fn_004d81c0(void* self, int unusedEdx, SlotResult* out, int* a2, int a3, int a4);
+
+// INFERRED: arg1 is a hidden return struct, arg2 a signal desc pointer; ecx is unused.
+extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotResult* out, void* desc, int a3, int a4)
 {
-    return s->p ? (int)((char*)s->p + 0x14) : 0;
+    if (desc) {
+        void* sig = fn_005875e0(desc);
+        fn_004d81c0((char*)sig + 0x10, 0, out, &a4, a3, 0);
+        return out;
+    }
+    out->a4 = 0;
+    out->a8 = 0;
+    out->ac = 0;
+    return out;
 }
 
-extern "C" ViewChunk* __fastcall fn_004eaae0(ViewChunk* self, int unusedEdx, float arg1, SharedInstance* arg2, void* arg3)
-{
-    fn_004e8160(self, 0, arg1);
-    self->vptr = (void*)g_00826ec4;   // INFERRED: vtable
-    fn_004782d0(self->cframe, 0);
-
-    for (int i = 0; i < 5; ++i) {
-        self->conn[i].b = 0;
-        self->conn[i].c = 0;
-        self->conn[i].d = 0;
-        self->conn[i].e = 0;
-    }
-
-    self->inst.p   = arg2->p;
-    self->inst.cnt = arg2->cnt;
-    if (self->inst.cnt)
-        _InterlockedExchangeAdd((volatile long*)(self->inst.cnt + 1), 1);
-    self->f_c4 = 0;
-    self->f_c8 = 1;
-    self->f_cc = 0;
-    self->arg3 = arg3;
-    self->f_d4 = 0;
-
-    InterlockedIncrement(&self->refCount);
-
-    {
-        // INFERRED: result of a virtual call on a sub-object of arg3, released immediately
-        WeakRel rel;
-        void* obj = *(void**)((char*)arg3 + 4);
-        void** vt = *(void***)obj;
-        typedef void (__thiscall *Fn)(void*, void*);
-        ((Fn)vt[1])(obj, &rel.p);
-    }
-
-    {
-        Bound b; b.fn = (int)(void*)&fn_004ea5e0; b.self = self;
-        SlotTmp slot;
-        fn_004ea720(slot.buf, 0, (int)&b);
-        ConnTmp c;
-        fn_004a3340((void*)g_00973e90, 0, (int)c.buf, instSub(arg2), (int)slot.buf, 10);
-        fn_00595540(&self->conn[0], 0, c.buf);
-    }
-    {
-        Bound b; b.fn = (int)(void*)&fn_004e73b0; b.self = self;
-        SlotTmp slot;
-        fn_004ea720(slot.buf, 0, (int)&b);
-        ConnTmp c;
-        fn_004a3340((void*)g_00973c6c, 0, (int)c.buf, instSub(arg2), (int)slot.buf, 10);
-        fn_00595540(&self->conn[1], 0, c.buf);
-    }
-    {
-        Bound b; b.fn = (int)(void*)&fn_004e6520; b.self = self;
-        SlotTmp slot;
-        fn_004ea720(slot.buf, 0, (int)&b);
-        ConnTmp c;
-        fn_004a3340((void*)g_00973c38, 0, (int)c.buf, instSub(arg2), (int)slot.buf, 10);
-        fn_00595540(&self->conn[2], 0, c.buf);
-    }
-    {
-        Bound b; b.fn = (int)(void*)&fn_004e5f10; b.self = self;
-        SlotTmp slot;
-        fn_004ea7c0(slot.buf, 0, (int)&b);
-        ConnTmp c;
-        fn_0042b680((void*)g_00973f48, 0, (int)c.buf, instSub(arg2), (int)slot.buf, 10);
-        fn_00595540(&self->conn[3], 0, c.buf);
-    }
-
-    if (arg2->p)
-        fn_004e7ed0(arg2->p, 0, (int)(void*)&fn_004ea5e0, self);
-
-    return self;
-}
+// INFERRED: layouts below come from the disassembly only; the real owner class is unknown.
 
 namespace RBX {
-class Name {
-public:
-    // INFERRED: minimal declaration; real header not available.
-    static const Name& declare(const char* name, int index);
+struct GuidRegistryMutex {
+    void lock();
+    void unlock();
 };
 }
 
-// INFERRED: unknown global holding the declared 'Position' name.
-extern "C" const RBX::Name* g_009761b4;
-
-extern "C" void fn_007f4310()
-{
-    g_009761b4 = &RBX::Name::declare("Position", 0x3ea);
+namespace G3D {
+struct System {
+    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+    static void memset(void* dst, unsigned char value, unsigned int n);
+};
 }
 
-#include <stdlib.h>
+namespace boost {
+void call_once(void (*func)(), long& flag);
+}
 
-// INFERRED: the two by-value 12-byte arguments are small POD structs whose first
-// dword is a constant pointer into .rdata and whose other two dwords are zero.
-struct RocArgA {
-    const void* p;
+extern "C" int __fastcall fn_004d8ff0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d83e0(void* tree, int unusedEdx, void* root);
+extern "C" void __fastcall fn_004d8470(void* tree, int unusedEdx, void* root);
+
+// INFERRED: call_once initializer at 0x4d9930, once flag at 0x972750, instance pointer at 0x972738.
+extern "C" void fn_004d9930();
+extern long g_registryOnceFlag_00972750;
+
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+};
+
+struct Registry {
+    char pad0[4];
+    int field4;
+    void* buckets;
+    unsigned int bucketCount;
+    RBX::GuidRegistryMutex mutex;      // 0x10
+    char pad11[0x1c - 0x11];
+    char treeA[0x18];                  // 0x1c
+    TreeNode* headA;                   // 0x34
+    int sizeA;                         // 0x38
+    char treeB[0x18];                  // 0x3c
+    TreeNode* headB;                   // 0x54
+    int sizeB;                         // 0x58
+};
+
+extern Registry* g_registry_00972738;
+
+struct ScopedLock {
+    RBX::GuidRegistryMutex* m;
+    bool locked;
+    explicit ScopedLock(RBX::GuidRegistryMutex* mm) : m(mm), locked(false) {
+        m->lock();
+        locked = true;
+    }
+    ~ScopedLock() {
+        if (locked)
+            m->unlock();
+    }
+};
+
+extern "C" void fn_004db400()
+{
+    boost::call_once(fn_004d9930, g_registryOnceFlag_00972750);
+    Registry* r = g_registry_00972738;
+    ScopedLock lock(&r->mutex);
+
+    fn_004d8ff0(r, 0);
+
+    r->bucketCount = 0x14;
+    r->field4 = 0;
+    r->buckets = G3D::System::alignedMalloc(0x50, 0x10);
+    G3D::System::memset(r->buckets, 0, r->bucketCount * 4);
+
+    fn_004d83e0(r->treeA, 0, r->headA->parent);
+    r->headA->parent = r->headA;
+    r->sizeA = 0;
+    r->headA->left = r->headA;
+    r->headA->right = r->headA;
+
+    fn_004d8470(r->treeB, 0, r->headB->parent);
+    r->headB->parent = r->headB;
+    r->sizeB = 0;
+    r->headB->left = r->headB;
+    r->headB->right = r->headB;
+}
+
+// INFERRED: boost::function-style functor manager; 8-byte small buffer, typeid at 0x941238 is the stored functor type.
+struct FunctorBuf {
+    const void* a;
+    const void* b;
+};
+
+struct StoredFunctor {
+    const void* a;
+    const void* b;
+};
+
+extern "C" void fn_004db700(const FunctorBuf* in, FunctorBuf* out, int op)
+{
+    if (op == 3) {
+        out->a = &typeid(StoredFunctor);
+        return;
+    }
+    if (op == 0) {
+        if (out) {
+            out->a = in->a;
+            out->b = in->b;
+        }
+        return;
+    }
+    if (op == 1)
+        return;
+    const std::type_info* t = (const std::type_info*)out->a;
+    out->a = (*t == typeid(StoredFunctor)) ? (const void*)in : 0;
+}
+
+// INFERRED: small boost::function-style functor manager for an 8-byte trivially
+// copyable functor stored in the function buffer. The real functor type is unknown,
+// so a placeholder type stands in for the type_info at 0x9412d8.
+struct fn_004db760_Functor {
     int a;
     int b;
 };
 
-struct RocArgB {
-    const void* p;
-    int a;
-    int b;
-};
-
-extern "C" char g_0059d8a0[];
-extern "C" char g_00598cb0[];
-extern "C" char g_00976198[];
-
-extern "C" int __fastcall fn_0059c860(void* self, int unusedEdx,
-                                      const char* name, const char* member,
-                                      RocArgB b, RocArgA a, int flags);
-
-// INFERRED: static destructor registered with atexit
-extern "C" void fn_007fdd90(void);
-
-extern "C" void fn_007f4330(void)
-{
-    RocArgA a = { g_0059d8a0, 0, 0 };
-    RocArgB b = { g_00598cb0, 0, 0 };
-    fn_0059c860(g_00976198, 0, "CFrame", "Data", b, a, 5);
-    atexit(fn_007fdd90);
-}
-
-namespace G3D { class Color3; }
-
-namespace RBX
-{
-    // INFERRED: a virtual base makes PartInstance pointer-to-members 12 bytes
-    // {code, this-adjust, vbtable index}, matching the three-dword argument blocks.
-    class PartInstanceVBase {};
-
-    class PartInstance : public virtual PartInstanceVBase
-    {
-    public:
-        // INFERRED: getter at 0x00598bf0, setter at 0x0059e3d0
-        const G3D::Color3& getColor() const;
-        void setColor3(const G3D::Color3& c); // exe name ?setColor3@PartInstance@RBX@@QAEXABVColor3@G3D@@@Z (0059e3d0)
+struct fn_004db760_Buffer {
+    union {
+        const std::type_info* type;
+        void* obj_ptr;
+        int words[2];
     };
-}
-
-typedef const G3D::Color3& (RBX::PartInstance::*ColorGetter)() const;
-typedef void (RBX::PartInstance::*ColorSetter)(const G3D::Color3&);
-
-// PropDescriptor<PartInstance,Color3> constructor (thiscall)
-extern "C" int __fastcall fn_0059ca00(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      ColorGetter getter, ColorSetter setter,
-                                      int flags);
-
-// INFERRED: the static prop_Color object lives at 0x0097610c
-extern "C" char g_0097610c[];
-
-// INFERRED: atexit destructor stub for prop_Color
-extern "C" void fn_007fde10(void);
-
-// INFERRED: the mangled dynamic-initializer name cannot be written in C++; using fn_<addr> convention
-extern "C" void fn_007f4630(void)
-{
-    fn_0059ca00(g_0097610c, 0,
-                "Color", "Appearance",
-                &RBX::PartInstance::getColor, &RBX::PartInstance::setColor3,
-                0);
-    atexit(fn_007fde10);
-}
-
-// INFERRED: SignalDesc<RunService, void(float)> modeled as a struct with a thiscall constructor-like member
-struct SignalDescObj {
-    void init(const char* name, const char* arg);
 };
 
-// INFERRED: global SignalDesc object
-extern SignalDescObj g_00976164;
-
-// INFERRED: atexit destructor stub for the global descriptor
-extern "C" void __cdecl fn_007fdfa0();
-
-extern "C" void fn_007f4b70()
+extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op)
 {
-    // INFERRED: string literals "Touched" and "part"
-    g_00976164.init("Touched", "part");
-    atexit(fn_007fdfa0);
+    if (op == 3) {
+        // get_functor_type_tag
+        out->type = &typeid(fn_004db760_Functor);
+        return;
+    }
+    if (op == 0) {
+        // clone
+        if (out) {
+            out->words[0] = in->words[0];
+            out->words[1] = in->words[1];
+        }
+        return;
+    }
+    if (op == 1) {
+        // destroy: trivial
+        return;
+    }
+    // check_functor_type
+    if (*out->type == typeid(fn_004db760_Functor))
+        out->obj_ptr = (void*)in;
+    else
+        out->obj_ptr = 0;
 }
 
 #include <new>
 
-namespace RBX {
-class TextureId {};
-
-namespace Reflection {
-// INFERRED: minimal layout; real header unavailable.
-class PropDescriptorBase {
-public:
-    virtual ~PropDescriptorBase() {}
-    char pad[0x18 - sizeof(void*)];
+// INFERRED: layout from the disassembly: a tag/vtable dword at +0, payload of two dwords at +8.
+struct PairVal {
+    int a;
+    int b;
 };
 
-// INFERRED: member at offset 0x18 owns a heap pointer, freed in its destructor without nulling.
-struct OwnedPtr {
-    void* p;
-    OwnedPtr() : p(0) {}
-    ~OwnedPtr() {
-        if (p)
-            operator delete(p);
+struct Fn004db9e0Obj {
+    const void* tag;    // +0 (vtable-like pointer / state)
+    int pad;            // +4
+    PairVal data;       // +8
+};
+
+// INFERRED: unknown global whose address is stored in the tag (originally immediate 0x826df0).
+extern "C" char g_00826df0[];
+
+// INFERRED: callee is StringConverter<CoordinateFrame>::convertToValue; cdecl, one stack arg.
+extern "C" char fn_0060a2f0(PairVal* arg);
+
+extern "C" Fn004db9e0Obj* __fastcall fn_004db9e0(Fn004db9e0Obj* self, int unusedEdx, int a, int b, int c)
+{
+    PairVal local;
+    local.a = a;
+    local.b = b;
+    self->tag = 0;
+    if (!fn_0060a2f0(&local)) {
+        new (&self->data) PairVal(local);
+        self->tag = g_00826df0;
+        return self;
     }
-};
-
-template<class T, int N>
-class BoundProp : public PropDescriptorBase {
-public:
-    OwnedPtr owned;
-};
-}
-
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+    self->tag = 0;
+    return self;
 }

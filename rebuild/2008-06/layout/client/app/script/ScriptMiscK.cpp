@@ -1,10 +1,10 @@
 // =============================================================================
-// ScriptContext__Inferred_005a88d0.cpp
+// TmplInst_0042d3f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext__Inferred_005a88d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/TmplInst_0042d3f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_005a88d0 (placeholder name for 005a88d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
 #include "script/ScriptContext.h"
+#include "util/Object.h"
 
-namespace RBX
-{
-
-boost::shared_ptr<Instance>& sub_005a88d0(lua_State* L, unsigned int index)
-{
-	return Lua::Bridge<boost::shared_ptr<Instance>, true>::getObject(L, index);
-}
-
-}
+template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::create<RBX::ScriptContext>();

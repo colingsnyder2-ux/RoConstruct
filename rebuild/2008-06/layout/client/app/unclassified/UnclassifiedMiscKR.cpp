@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_006789e0.cpp
+// Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_006789e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,78 +16,53 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original unit was built with fast floating-point semantics
-#pragma float_control(except, off)
-#pragma float_control(precise, off)
-#include <algorithm>
-#include <utility>
-
-// INFERRED: func_00678880 is std::_Median(first, mid, last) on float*; the
-// 7-arg signature in the prompt is replaced by the 3 args the call site pushes.
-extern "C" int fn_00678880(float* a, float* b, float* c);
-
-// INFERRED: this is VS2008 std::_Unguarded_partition<float*>. The pair is
-// returned through a hidden first pointer argument (out), then _First, _Last.
-extern "C" void fn_006789e0(std::pair<float*, float*>* out, float* _First, float* _Last)
-{
-    float* _Mid = _First + (_Last - _First) / 2;
-    fn_00678880(_First, _Mid, _Last - 1);
-    float* _Pfirst = _Mid;
-    float* _Plast = _Pfirst + 1;
-
-    while (_First < _Pfirst
-        && !(*(_Pfirst - 1) < *_Pfirst)
-        && !(*_Pfirst < *(_Pfirst - 1)))
-        --_Pfirst;
-    while (_Plast < _Last
-        && !(*_Plast < *_Pfirst)
-        && !(*_Pfirst < *_Plast))
-        ++_Plast;
-
-    float* _Gfirst = _Plast;
-    float* _Glast = _Pfirst;
-
-    for (;;)
-    {
-        for (; _Gfirst < _Last; ++_Gfirst)
-        {
-            if (*_Pfirst < *_Gfirst)
-                ;
-            else if (*_Gfirst < *_Pfirst)
-                break;
-            else
-                std::iter_swap(_Plast++, _Gfirst);
-        }
-        for (; _First < _Glast; --_Glast)
-        {
-            if (*(_Glast - 1) < *_Pfirst)
-                ;
-            else if (*_Pfirst < *(_Glast - 1))
-                break;
-            else
-                std::iter_swap(--_Pfirst, _Glast - 1);
-        }
-        if (_Glast == _First && _Gfirst == _Last)
-        {
-            out->first = _Pfirst;
-            out->second = _Plast;
-            return;
-        }
-
-        if (_Glast == _First)
-        {
-            if (_Plast != _Gfirst)
-                std::iter_swap(_Pfirst, _Plast);
-            ++_Plast;
-            std::iter_swap(_Pfirst++, _Gfirst++);
-        }
-        else if (_Gfirst == _Last)
-        {
-            if (--_Glast != --_Pfirst)
-                std::iter_swap(_Glast, _Pfirst);
-            std::iter_swap(_Pfirst, --_Plast);
-        }
-        else
-            std::iter_swap(_Gfirst++, --_Glast);
-    }
+#include <XTToolkitPro.h>
+#include <afxdhtml.h>
+#include <afxpriv.h>
+#include <string>
+#include <gl/gl.h>
+// Native exact0046a200 establishes this external file-version object's20B
+// member layout. Its constructor, Create and destructor stay external.
+class FileVersionInfo {
+ WORD language,codePage;LPBYTE versionData;LPVOID translation;UINT translations;VS_FIXEDFILEINFO* fixedInfo;
+ public: FileVersionInfo();~FileVersionInfo();BOOL Create(const CString&);CString productVersion()const;
+};
+typedef char VersionExtent[(sizeof(FileVersionInfo)==20)?1:-1];
+void __cdecl systemDescription(std::string&);
+const std::string& __cdecl glVersion();
+const std::string& __cdecl driverVersion();
+const std::string& __cdecl vendor();
+const std::string& __cdecl renderer();
+// Target imports the native CRT member through IAT802464.
+extern const char* (__thiscall* native_c_str)(const std::string*);
+class AboutDialogEntry:public CDHtmlDialog {public:virtual void DoDataExchange(CDataExchange*);};
+void AboutDialogEntry::DoDataExchange(CDataExchange* pDX) {
+ if(!pDX->m_bSaveAndValidate) {
+  FileVersionInfo version;
+  CString filename;
+  AfxGetModuleShortFileName(AfxGetApp()->m_hInstance,filename);
+  version.Create(filename);
+  CString product=version.productVersion();
+  DDX_DHtml_ElementText(pDX,"Version",DISPID_IHTMLELEMENT_INNERHTML,product);
+  std::string info;
+  systemDescription(info);
+  DDX_DHtml_ElementText(pDX,"systemInfo",DISPID_IHTMLELEMENT_INNERHTML,CString(native_c_str(&info)));
+  if(glGetString(GL_VENDOR)) {
+   CString gl=native_c_str(&glVersion());
+   DDX_DHtml_ElementText(pDX,"glVersion",DISPID_IHTMLELEMENT_INNERHTML,gl);
+   CString driver=native_c_str(&driverVersion());
+   DDX_DHtml_ElementText(pDX,"driverVersion",DISPID_IHTMLELEMENT_INNERHTML,driver);
+   CString vendorText=native_c_str(&vendor());
+   DDX_DHtml_ElementText(pDX,"vendor",DISPID_IHTMLELEMENT_INNERHTML,vendorText);
+   CString rendererText=native_c_str(&renderer());
+   DDX_DHtml_ElementText(pDX,"renderer",DISPID_IHTMLELEMENT_INNERHTML,rendererText);
+  }else {
+   CComPtr<IHTMLElement> element;
+   if(GetElement("glInfo",&element)==S_OK) {
+    CComPtr<IHTMLStyle> style;
+    element->get_style(&style);
+    style->put_display(CComBSTR("none"));
+   }
+  }
+ }
 }

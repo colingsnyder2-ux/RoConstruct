@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00682cc0.cpp
+// FunctorInst_004dbaa0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00682cc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004dbaa0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: header path for RBX::Reflection::SignatureDescriptor; the real header name was not shown.
-#include <list>
-#include <stdexcept>
-#include "reflection/Reflection.h"
-
-// Explicitly instantiate the vendor std::list<Item>::_Incsize
-// (max_size() - _Mysize < _Count -> throw length_error("list<T> too long"); _Mysize += _Count).
-template void std::list<
-    RBX::Reflection::SignatureDescriptor::Item,
-    std::allocator<RBX::Reflection::SignatureDescriptor::Item> >::_Incsize(unsigned int);
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewG3D2008/ViewG3D2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);

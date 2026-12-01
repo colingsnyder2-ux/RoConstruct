@@ -1,10 +1,10 @@
 // =============================================================================
-// Surfaces__AutoRecover_005ef180.cpp
+// Feature__FeatureRecovery.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__AutoRecover_005ef180.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Feature__FeatureRecovery.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,61 +16,86 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct Fn005ef180Holder
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/PartInstance.h"
+namespace RBX
 {
-    virtual void __thiscall destroy(unsigned int);
-};
+bool Feature::getRenderCoord(G3D::CoordinateFrame& c) const
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
 
-// INFERRED: init routine passed to boost::call_once and its once-flag global
-extern "C" void fn_005ed690(void);
-extern "C" long g_0097b120;
-extern "C" void __cdecl fn_00557330(void (*)(void), long&);
-extern "C" int* __cdecl fn_005ed630();
-extern "C" int fn_006a0920(int a1);
-// INFERRED: vtable at 0x83fcf4
-extern int g_0083fcf4[];
+		if (part)
+		{
+			// for some reason local is being taken as operator*'s LHS
+			// and not part->getCoordinateFrame()
+			G3D::CoordinateFrame local = computeLocalCoordinateFrame();
+			c = part->getCoordinateFrame()*local;
 
-struct Fn005ef180Slot
-{
-    int* value;
-    void assign(int*& source);
-};
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
 
-struct Fn005ef180Obj
-{
-    int* field0;
-    Fn005ef180Slot field4;
-};
+	G3D::CoordinateFrame Feature::computeLocalCoordinateFrame() const
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
 
-__forceinline void Fn005ef180Slot::assign(int*& source)
-{
-    int* mem = (int*)fn_006a0920(8);
-    if (mem)
-    {
-        mem[0] = (int)g_0083fcf4;
-        mem[1] = *source;
-    }
-    else
-    {
-        mem = 0;
-    }
+		if (!part)
+			return G3D::CoordinateFrame();
 
-    int* old = mem;
-    if (&source != &value)
-    {
-        old = value;
-        value = mem;
-    }
+		Extents extents = part->getPrimitive()->getExtentsLocal();
 
-    if (old)
-        ((Fn005ef180Holder*)old)->destroy(1);
-}
+		G3D::Vector3 corner = extents.max();
+		G3D::Vector3 uv = Math::vector3Abs(RBX::objectToUvw(corner, faceId));
 
-extern "C" Fn005ef180Obj* __fastcall fn_005ef180(Fn005ef180Obj* self, int unusedEdx, int* p)
-{
-    // INFERRED: constructor body
-    fn_00557330(fn_005ed690, g_0097b120);
-    self->field0 = fn_005ed630();
-    self->field4.assign(p);
-    return self;
+		uv.z = 0.0f;
+
+		switch (leftRight)
+		{
+			case LEFT:
+				uv.x = -uv.x;
+				break;
+
+			case CENTER_LR:
+				uv.x = 0.0f;
+				break;
+		}
+
+		switch (topBottom)
+		{
+			case CENTER_TB:
+				uv.y = 0.0f;
+				break;
+
+			case BOTTOM:
+				uv.y = -uv.y;
+				break;
+		}
+
+		switch (inOut)
+		{
+		case INSET:
+			uv.x = RBX::Math::sign(uv.x) * std::max(0.0f, std::abs(uv.x) - 1.0f);
+			uv.y = RBX::Math::sign(uv.y) * std::max(0.0f, std::abs(uv.y) - 1.0f);
+			break;
+
+		case CENTER_IO:
+			uv.x = 0.0f;
+			uv.y = 0.0f;
+			break;
+		}
+
+		G3D::Vector3 uvInObject = RBX::uvwToObject(uv, faceId);
+		G3D::Vector3 ptInObject = extents.faceCenter(faceId) + uvInObject;
+
+		RBX::NormalId face = getCoordOrientation() == Z_OUT
+							     ? faceId
+							     : RBX::intToNormalId((faceId + NORM_X_NEG) % NORM_UNDEFINED);
+
+		return G3D::CoordinateFrame(RBX::normalIdToMatrix3(face), ptInObject);
+	}
+
 }

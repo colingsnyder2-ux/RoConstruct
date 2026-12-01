@@ -1,10 +1,10 @@
 // =============================================================================
-// DataModel__DataModelClose.cpp
+// DataModel__DataModelCreate.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel__DataModelClose.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel__DataModelCreate.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,48 +17,16 @@
 // =============================================================================
 
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "util/RunStateOwner.h"
-#include "reflection/signal.h"
 
 namespace RBX
 {
-	// INFERRED: Service.h only forward-declares the ServiceProvider Closing event; the target passes it as one
-	class Closing
-	{
-	};
+extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-	// INFERRED: the DataModel unit's "Close" signal descriptor (dword 00974fc8, vtable 008300a4
-	extern Reflection::SignalDesc<DataModel, void()> event_Closing;
-
-	void DataModel::closeDataModel(boost::shared_ptr<DataModel> dataModel, bool joinRunThread)
-	{
-		boost::shared_ptr<RunService> runService;
-		{
-			DataModel::Lock lock(dataModel);
-
-			if (ChangeHistoryService* changeHistory = ServiceProvider::find<ChangeHistoryService>(dataModel.get()))
-				changeHistory->setEnabled(false);
-
-			dataModel->renderEnabled = false;
-			runService = dataModel->runService;
-			runService->requestStop();
-		}
-
-		if (joinRunThread && runService)
-			runService->stop();
-
-		{
-			DataModel::Lock lock(dataModel);
-
-			// INFERRED: the donor calls the DataModel inline raiseClose() here (raise Closing, then fire event_Closing
-			DataModel* model = dataModel.get();
-			model->Notifier<ServiceProvider, Closing>::raise(Closing());
-			event_Closing.fire(model);
-
-			dataModel->clearContents();
-			dataModel->removeAllChildren();
-			dataModel->clearServices();
-		}
-	}
+boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
+    boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
+    Lock lock(result);
+    result->initializeContents(start);
+    result->renderEnabled = true;
+    return result;
+}
 }

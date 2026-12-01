@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00448220.cpp
+// TwinInst_005aa860.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448220.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005aa860.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
+#include <G3D/Color3.h>
+#include "lua/LuaBridge.h"
+#include <g3d/color3.h>
 #include "reflection/reflection.h"
-#include "CRenderSettings.h"
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::GraphicsMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::GraphicsMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+template class RBX::Lua::Bridge<G3D::Color3, true>;
+template bool RBX::Lua::Bridge<G3D::Color3, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);

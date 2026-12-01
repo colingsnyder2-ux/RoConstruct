@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00633c10.cpp
+// AutoRecover_004db220.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00633c10.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db220.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,56 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-// INFERRED: boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone();
-// operator new = fn_006a0920 (cdecl, only the size is passed); copy ctor body = fn_00633ba0.
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00633ba0(void* self, int unusedEdx, int a1);
+// INFERRED: registry layout from offsets; globals named by address.
+struct TreeNode { TreeNode* left; TreeNode* parent; TreeNode* right; };
 
-struct Local_00633c10
-{
-    int vtbl;
-    int held[9];
+extern "C" void __cdecl fn_00557330(void (__cdecl *init)(), long* flag); // boost::call_once
+extern "C" void __cdecl fn_004d9870();                                   // once initializer
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);      // GuidRegistryMutex::lock
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);      // GuidRegistryMutex::unlock
+extern "C" int __fastcall fn_004d8f10(void* self, int unusedEdx);
+extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);     // G3D::System::alignedMalloc
+extern "C" void __cdecl fn_00508a30(void* p, unsigned char v, unsigned n); // G3D::System::memset
+extern "C" void __fastcall fn_004d83e0(void* tree, int unusedEdx, TreeNode* root); // _Tree::_Erase (decal map)
+extern "C" void __fastcall fn_004d8470(void* tree, int unusedEdx, TreeNode* root); // _Tree::_Erase (texture map)
 
-    // INFERRED: the original new-expression has an EH frame, so operator new/delete are class-scope.
-    static void* operator new(unsigned int size) { return (void*)fn_006a0920((int)size); }
-    static void operator delete(void*) {}
+extern char* g_registry_00972730;
+extern long g_onceFlag_00972748;
 
-    Local_00633c10(char* src) { fn_00633ba0(this, 0, (int)src); }
+namespace {
+struct MutexGuard {
+    void* m;
+    explicit MutexGuard(void* mm) : m(mm) { fn_00563090(m, 0); }
+    ~MutexGuard() { fn_005630e0(m, 0); }
 };
 
-extern "C" Local_00633c10* __fastcall fn_00633c10(char* self, int unusedEdx)
+inline void clearTree(char* tree, void (__fastcall *erase)(void*, int, TreeNode*))
 {
-    return new Local_00633c10(self + 8);
+    TreeNode* head = *(TreeNode**)(tree + 0x18);
+    erase(tree, 0, head->parent);
+    head = *(TreeNode**)(tree + 0x18);
+    head->parent = head;
+    head = *(TreeNode**)(tree + 0x18);
+    *(int*)(tree + 0x1c) = 0;
+    head->left = head;
+    head = *(TreeNode**)(tree + 0x18);
+    head->right = head;
+}
+}
+
+extern "C" void fn_004db220()
+{
+    fn_00557330(fn_004d9870, &g_onceFlag_00972748);
+    char* reg = g_registry_00972730;
+    MutexGuard lock(reg + 0x10);
+
+    fn_004d8f10(reg, 0);
+    *(int*)(reg + 0xc) = 0x14;
+    *(int*)(reg + 4) = 0;
+    void* buf = fn_00508580(0x50, 0x10);
+    *(void**)(reg + 8) = buf;
+    fn_00508a30(buf, 0, *(int*)(reg + 0xc) * 4);
+
+    clearTree(reg + 0x1c, fn_004d83e0);
+    clearTree(reg + 0x3c, fn_004d8470);
 }

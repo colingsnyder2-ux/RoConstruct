@@ -1,10 +1,10 @@
 // =============================================================================
-// Node__AutoRecover_0069fe6a.cpp
+// SceneNode__AutoRecover_0069fedc.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe6a.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069fedc.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: a tail call through a dllimport function with the same register
-// INFERRED: the layout below is a placeholder, not the Ogre 1.4.5 layout.
+// INFERRED: a tail call through a dllimport function (same register convention) compiles to
+// INFERRED: no headers were given, so this minimal class stands in for the real one.
+
 namespace Ogre
 {
-	class Node
+	class SceneNode;
+}
+
+// INFERRED: stand-in for the imported Ogre implementation; this pointer arrives in ecx.
+extern "C" __declspec(dllimport) void __fastcall ogre_SceneNode_notifyRootNode_import(Ogre::SceneNode* self);
+
+namespace Ogre
+{
+	class SceneNode
 	{
 	public:
-		class Listener;
-		virtual Listener* getListener(void) const;
-	protected:
-		Listener* mListener;
+		virtual void _notifyRootNode(void);
 	};
 
-	extern "C" __declspec(dllimport) Node::Listener* __fastcall rgmain_Node_getListener(const Node* self);
-
-	Node::Listener* Node::getListener(void) const
+	void SceneNode::_notifyRootNode(void)
 	{
-		return rgmain_Node_getListener(this);
+		ogre_SceneNode_notifyRootNode_import(this);
 	}
 }

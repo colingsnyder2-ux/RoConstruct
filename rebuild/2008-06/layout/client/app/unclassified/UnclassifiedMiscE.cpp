@@ -1,149 +1,182 @@
-// INFERRED: the target is a compiler-generated adjustor thunk for
-// DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>::
-// `vector deleting destructor' with adjustor{20}. The original code is
-// "sub ecx,0x14; jmp 0x565590".
-// INFERRED: the thunk never reads or pops its stack argument (the deleting flags).
-// It leaves the flags on the stack for the real destructor, so the analysis
-// reports it as plain-ret __cdecl.
-// INFERRED: C++ source cannot write to ecx directly. The thunk is therefore
-// modelled as a parameterless __cdecl tail call, which compiles to a single "jmp".
-// The real this-pointer adjustment (ecx -= 0x14) is done by the compiler when the
-// thunk is emitted for the class.
+// INFERRED: This is the compiler-generated `adjustor{20}` thunk for the vector
+// deleting destructor of
+//   RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance, &RBX::sModel>.
+// It moves `this` back by 0x14 to the primary subobject and then tail-jumps to
+// the primary `vector deleting destructor` at 0x005837e0.
+//
+// C++ source cannot define an adjustor thunk directly, and no class headers
+// were provided. Per the ABI check (plain ret, caller pops), it is modelled
+// here as a __cdecl function with `this` passed explicitly. The callee uses
+// the same convention, so /O2 can still emit a tail jump.
 
-extern "C" void* __cdecl fn_00565590();
+// INFERRED: primary vector deleting destructor, modelled with the same
+// convention so the call can become a tail call.
+extern "C" void* __cdecl fn_005837e0(void* self, unsigned int flags);
 
-extern "C" void* __cdecl fn_00563bd0()
+// INFERRED: named target expressed with the fixed fn_<address> convention,
+// because an `adjustor{20}` thunk has no definable C++ member name.
+extern "C" void* __cdecl fn_00583850(void* self, unsigned int flags)
 {
-    // adjustor{20}: forward to the vector deleting destructor of the full object.
-    return fn_00565590();
+    // sub ecx, 0x14 ; jmp 0x5837e0
+    return fn_005837e0((void*)((char*)self - 0x14), flags);
 }
 
-// INFERRED: 0x564944 is not a real function entry. It starts with a stray "ret" and
-// then falls into the middle of a destructor body. This range is the tail of the
-// destructor of a class derived from Reflection::EnumDescriptor.
-// The original code depends on state set up by a prologue outside this range:
-// esi = this, ebx = 0, and an SEH frame. C++ cannot express that, so this is a
-// best-effort reconstruction of the tail only.
-// The EH state writes (8, 1, 0, -1) and the fs:[0] restore are left to the compiler.
-// operator delete (??3@YAXPAX@Z at 0x6a067a) is called directly through ::operator delete.
+// INFERRED: no Workspace header was available, so the real class-member name
+// of this compiler-generated adjustor thunk cannot be written directly. The
+// fn_<addr> convention is used instead. The thunk adjusts `this` by -16 and
+// tail-jumps to the primary vector deleting destructor at 0x005a3050.
+// INFERRED: because the thunk's own code is a bare `jmp` with no `ret`, its ABI
+// is modelled as __cdecl (caller pops), with `this` and the flags passed as
+// plain arguments.
 
-extern "C" void __fastcall fn_004077d0(void* vecStrings, int unusedEdx);   // vector<std::string>::_Tidy
-extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);         // map<BrickColor::Number, Color4uint8> tree dtor
-extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Reflection::EnumDescriptor::~EnumDescriptor
+extern "C" void* fn_005a3050(void* self, unsigned int flags);
 
-extern "C" void fn_00564944(char* self)
+extern "C" void* fn_005a2c80(void* self, unsigned int flags)
 {
-    // INFERRED: the first "je" tests the pointer at +0xac before freeing it.
-    void* e0 = *(void**)(self + 0xac);
-    if (e0)
-        ::operator delete(e0);
-    void* p0 = *(void**)(self + 0xa0);
-    *(void**)(self + 0xac) = 0;
-    *(void**)(self + 0xb0) = 0;
-    *(void**)(self + 0xb4) = 0;
-    ::operator delete(p0);
-
-    // vector<std::string> at +0x88
-    fn_004077d0(self + 0x88, 0);
-    ::operator delete(*(void**)(self + 0x88));
-
-    // buffer at +0x7c (freed only if non-null), then buffer at +0x70
-    void* p1 = *(void**)(self + 0x7c);
-    if (p1)
-        ::operator delete(p1);
-    void* p2 = *(void**)(self + 0x70);
-    *(void**)(self + 0x7c) = 0;
-    *(void**)(self + 0x80) = 0;
-    *(void**)(self + 0x84) = 0;
-    ::operator delete(p2);
-
-    // two map trees
-    fn_00553d80(self + 0x50, 0);
-    fn_00553d80(self + 0x30, 0);
-
-    // base class destructor
-    fn_0056c080(self, 0);
+    return fn_005a3050((char*)self - 16, flags);
 }
 
-// INFERRED: the target is a compiler-generated adjustor thunk (ecx -= 16, then jmp to the
-// real vector deleting destructor). C++ cannot spell a thunk directly, so this file rebuilds
-// enough of the class layout and instantiates the template; the compiler then emits the thunk.
-// INFERRED: the layout is a 16-byte primary base (Item) followed by a secondary base
-// FactoryProduct<DebugSettings> at offset 16. Both have virtual destructors.
+// INFERRED: no class headers were available. This is a minimal stand-in layout in which
+// FactoryProduct<ScriptContext, Instance, sScriptContext> has a secondary polymorphic base
+// at offset 16. The compiler then emits the `vector deleting destructor'`adjustor{16}'
+// thunk (sub ecx,0x10; jmp real vector deleting dtor) when the vtable is emitted.
+// The thunk cannot be written directly in C++.
+// INFERRED: an explicit constructor is provided so the explicit instantiation emits the
+// vtable and with it the deleting-destructor thunks.
 
 namespace RBX {
 
-extern const char* const sDebugSettings;
+extern char* sScriptContext;
 
-class DebugSettings;
-
-namespace GlobalSettings {
-    // INFERRED: primary base occupying bytes 0..15 (vptr plus 12 bytes of data)
-    class Item {
-        int data[3];
-    public:
-        virtual ~Item() {}
-    };
-}
-
-// INFERRED: secondary base with its own vptr at offset 16
-template<class T>
-class FactoryProduct {
-    int pad;
+class Instance {
 public:
+    Instance() {}
+    virtual ~Instance() {}
+protected:
+    int pad[3]; // INFERRED: Instance + ScriptContext occupy 16 bytes up to the second base
+};
+
+class ScriptContext : public Instance {
+public:
+    ScriptContext() {}
+    virtual ~ScriptContext() {}
+};
+
+// INFERRED: secondary base with a virtual destructor (the factory/creatable interface)
+class FactoryBase {
+public:
+    FactoryBase() {}
+    virtual ~FactoryBase() {}
+};
+
+template<class T, class B, char*& name>
+class FactoryProduct : public T, public FactoryBase {
+public:
+    FactoryProduct() {}
+protected:
     virtual ~FactoryProduct() {}
 };
 
-// INFERRED: the template argument is the address of the string constant, which matches
-// the "$1?sDebugSettings@2@3QBDB" mangling.
-template<class T, class Base, const char* const* Name>
-class DescribedCreatable : public Base, public FactoryProduct<T> {
-public:
-    DescribedCreatable() {}
-    virtual ~DescribedCreatable() {}
-};
-
-// The explicit instantiation emits the vtable, the deleting destructors and the {16} adjustor thunk.
-template class DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>;
+template class FactoryProduct<ScriptContext, Instance, sScriptContext>;
 
 } // namespace RBX
 
-// INFERRED: no class header was available. The target is the compiler-generated
-// adjustor{20} thunk for Team's vector deleting destructor. Its code is just
-// "sub ecx,0x14 ; jmp <real deleting dtor>". A thunk cannot be written directly
-// in C++, so this file declares a minimal layout with a polymorphic secondary
-// base at offset 20 (0x14) and defines Team's virtual destructor. The compiler
-// then emits the thunk when it builds the vftable for that secondary base.
+// INFERRED: no class header was available, and a compiler-generated adjustor thunk
+// cannot be written as ordinary C++. The original is "sub ecx,0x10 ; jmp 0x5aed20",
+// which has no ret of its own, so the checker classes it as __cdecl.
+// I model it as a free __cdecl function that subtracts 16 from `this` and forwards to
+// the real vector deleting destructor at 0x005aed20 (thiscall, modelled as __fastcall).
+// The extern "C" name fn_005ae6d0 stands in for ??_EScriptContext@RBX@@WBA@AEPAXI@Z.
+
+extern "C" void* __fastcall fn_005aed20(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* fn_005ae6d0(void* self, unsigned int flags)
+{
+    return fn_005aed20(static_cast<char*>(self) - 16, 0, flags);
+}
+
+// INFERRED: no Accoutrement class header was available, so the adjustor thunk is written
+// as a plain C-linkage function instead of the real
+// RBX::Accoutrement::`vector deleting destructor'`adjustor{164}' member.
+// INFERRED: 0x5b15c0 is the primary vector deleting destructor of RBX::Accoutrement
+// (__thiscall: this in ecx, flags on the stack, callee pops), declared here as __fastcall
+// with a dummy edx argument.
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the target is reported as __cdecl, so the object pointer and flags are taken
+// as ordinary stack parameters. The original code subtracts 0xa4 from this and tail-jumps
+// to the primary deleting destructor.
+extern "C" void* __cdecl fn_005b0f40(void* self, unsigned int flags)
+{
+    // this -= 164; forward to the real deleting destructor.
+    return fn_005b15c0((void*)((unsigned int)self - 0xa4u), 0, flags);
+}
+
+// INFERRED: no class header was available. The real body at 0x005b2ea0 is the primary
+// `vector deleting destructor' of RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, &RBX::sHat>,
+// which is __thiscall (ecx = this, one stack arg = flags). Declared __fastcall with a dummy edx.
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the compiler-generated adjustor{164} thunk (sub ecx,0xa4 ; jmp 0x5b2ea0) cannot be
+// spelled in plain C++ with its mangled name. The ABI checker classifies the target as __cdecl
+// (no ret N), so it is modelled as a cdecl forwarder that subtracts the 0xa4 (164) byte
+// adjustor offset from the subobject pointer and forwards to the primary destructor.
+// INFERRED: named fn_005b1300 after its address per the fixed naming convention.
+extern "C" void* __cdecl fn_005b1300(char* self, unsigned int flags)
+{
+    return fn_005b2ea0(self - 0xa4, 0, flags);
+}
+
+// INFERRED: no class header is available for RBX::Hat / DescribedCreatable, so the
+// vtordisp{-4,464} vector-deleting-destructor thunk is written as a plain function.
+// It adjusts `this` by the vtordisp value stored at this-4 and then by 0x1d0,
+// and forwards to the real vector deleting destructor at 0x005b2ea0.
+// INFERRED: the checker reports the original as __cdecl, so the adjusted object
+// pointer is passed explicitly as the first argument.
+
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __cdecl fn_005b2ce0(char* self, unsigned int flags)
+{
+    int vtordisp = *reinterpret_cast<int*>(self - 4);
+    return fn_005b2ea0(self - vtordisp - 0x1d0, 0, flags);
+}
+
+// INFERRED: no class header was available, so the compiler-generated adjustor
+// thunk cannot be produced from the real class. It is emulated by a __fastcall
+// forwarder that adjusts ecx by -0xC4 and tail-jumps (same stack args, edx
+// passed through untouched) to the real vector deleting destructor at 0x005b6e20.
+extern "C" void* __fastcall fn_005b6e20(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall FactoryProduct_SoundChannel_vdtor_adjustor196(char* self, int edx, unsigned int flags)
+{
+    return fn_005b6e20(self - 0xC4, edx, flags);
+}
+
+// Compiler-generated adjustor thunk:
+//   sub ecx,0x10 ; jmp <BackpackItem vector deleting destructor>
+// INFERRED: primary base is 16 bytes; secondary base with virtual dtor at +16.
 
 namespace RBX {
 
-// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
-struct TeamPrimaryBase {
-    virtual ~TeamPrimaryBase() {}
-    int pad[4];
+struct BackpackItemPrimaryBase {
+    virtual ~BackpackItemPrimaryBase() {}
+    int pad[3];
 };
 
-// INFERRED: secondary base with a virtual destructor, located at offset 20
-struct TeamSecondaryBase {
-    virtual ~TeamSecondaryBase() {}
+struct BackpackItemSecondaryBase {
+    virtual ~BackpackItemSecondaryBase() {}
+    int pad2;
 };
 
-class Team : public TeamPrimaryBase, public TeamSecondaryBase {
+class BackpackItem : public BackpackItemPrimaryBase, public BackpackItemSecondaryBase {
 public:
-    virtual ~Team();
+    virtual ~BackpackItem();
+    int data;
 };
 
-Team::~Team() {}
+BackpackItem::~BackpackItem()
+{
+}
 
 } // namespace RBX
-
-// INFERRED: this-pointer adjustor thunk. The original moves the object pointer
-// back by 0x64 bytes and tail-jumps to the real implementation at 0x568d40.
-// The target is declared __cdecl to match the required ABI (plain ret, caller pops).
-// The callee receives the adjusted pointer in ecx, so it is declared __fastcall.
-extern "C" int __fastcall fn_00568d40(char* self);
-
-extern "C" int __cdecl fn_00568d10(char* self)
-{
-    return fn_00568d40(self - 0x64);
-}

@@ -1,10 +1,10 @@
 // =============================================================================
-// WF_ATL_CWin32Heap_007a5d12.cpp
+// TwinInst_00448660.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/WF_ATL_CWin32Heap_007a5d12.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_00448660.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <atlbase.h>
-#include <atlmem.h>
-
-// The real ATL header defines CWin32Heap inline, so this file includes it and
-// forces emission of its members, including the vtable and destructor.
-void ForceCWin32Heap()
-{
-    ATL::CWin32Heap heap(0, 0, 0);
-    void* p = heap.Allocate(16);
-    p = heap.Reallocate(p, 32);
-    heap.GetSize(p);
-    heap.Free(p);
-}
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::BevelMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::BevelMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

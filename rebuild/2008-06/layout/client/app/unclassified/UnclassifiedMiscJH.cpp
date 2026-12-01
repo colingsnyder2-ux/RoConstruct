@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ffc70.cpp
+// AutoRecover_004eedb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffc70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004eedb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,63 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: local stand-in types; real headers unavailable. Layout from disasm:
+// INFERRED: guid-registry style cache: lookup by 6-dword key, create on miss. Types approximate.
+#include <stddef.h>
+
+namespace boost { void call_once(void (*f)(), long& flag); }
 namespace RBX
 {
-class TextureId {};
+struct GuidRegistryMutex {
+    void lock();
+    void unlock();
+};
+}
 
-namespace Reflection
+extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004fd270(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
+extern "C" void fn_004d97b0();
+extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, int p);
+extern long g_00972740;
+extern char* g_00972728;
+
+struct Key {
+    float x, y, z;
+    int id;
+    float u, v;
+};
+
+struct Iter {
+    void* node;
+    void* cont;
+};
+
+extern "C" int fn_004eedb0(const float* a, int id, const float* b)
 {
-class PropDescriptorBase {
-    char pad[24]; // INFERRED: base members up to +0x1c
-public:
-    PropDescriptorBase() {}
-    virtual ~PropDescriptorBase() {}
-};
-
-// INFERRED: owning pointer member (string-like) whose dtor does `if (p) delete p`
-struct OwnedPtr {
-    char* p;
-    OwnedPtr() : p(0) {}
-    ~OwnedPtr() { if (p) delete p; }
-};
-
-template <class T, int B>
-class BoundProp : public PropDescriptorBase {
-    OwnedPtr owned; // INFERRED: heap pointer at +0x1c
-public:
-    BoundProp() {}
-};
-} // namespace Reflection
-
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-} // namespace RBX
+    boost::call_once(fn_004d97b0, g_00972740);
+    char* reg = g_00972728;
+    RBX::GuidRegistryMutex* m = (RBX::GuidRegistryMutex*)(reg + 0x10);
+    m->lock();
+    Key key;
+    key.x = a[0];
+    key.y = a[1];
+    key.z = a[2];
+    key.id = id;
+    key.u = b[0];
+    key.v = b[1];
+    char* map = reg + 0x3c;
+    Iter it;
+    fn_004e8720(map, 0, (int)&it, (int)&key);
+    int result;
+    if (it.node == *(void**)(map + 0x18) /* end */) {
+        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        result = mem ? fn_004fd270(mem, 0, (int)a, id, (int)b) : 0;
+        int slot = fn_004ea000(map, 0, (int)&key);
+        fn_00598fa0((void*)slot, 0, result);
+    } else {
+        result = *(int*)((char*)it.node + 0x24);
+    }
+    m->unlock();
+    return result;
+}

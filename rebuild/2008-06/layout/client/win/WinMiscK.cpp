@@ -1,10 +1,10 @@
 // =============================================================================
-// DHTMLWindow__AppUnit428BinderTemplates.cpp
+// logmanager__TextureCollect2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__AppUnit428BinderTemplates.cpp
+//   Path    : rebuild/2008-06/layout/client/win/logmanager__TextureCollect2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,36 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
+#undef OGRE_NONCLIENT_BUILD
+#include <OgreTextureManager.h>
+#include <OgreLogManager.h>
+#include <OgreStringConverter.h>
 
-namespace {
-typedef CLuaHtmlView::Binder Binder;
-typedef CLuaHtmlView::Binder::PropBinding PropBinding;
-typedef RBX::Reflection::PropertyDescriptor PropertyDescriptor;
-
-typedef boost::_bi::bind_t<bool, boost::_mfi::mf0<bool, Binder>, boost::_bi::list1<boost::_bi::value<Binder*> > >
-    OnChangeCall;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, Binder>,
-                           boost::_bi::list1<boost::_bi::value<boost::shared_ptr<Binder> > > > UpdateCall;
-typedef boost::_bi::bind_t<void, void (*)(const PropertyDescriptor*, const PropertyDescriptor&, Binder*),
-                           boost::_bi::list3<boost::arg<1>, boost::reference_wrapper<const PropertyDescriptor>,
-                                             boost::_bi::value<Binder*> > > PropertyChangedCall;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, PropBinding, const std::string*>,
-                           boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > > SetValueCall;
-typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
+namespace Ogre
+{
+void releaseUnusedResources(ResourceManager&, const String&, const StringVector&);
 }
-
-template boost::function0<bool, std::allocator<boost::function_base> >::function0(
-    OnChangeCall,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<OnChangeCall>::value)>::value), int>::type);
-template boost::function0<void, std::allocator<boost::function_base> >::function0(
-    UpdateCall,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<UpdateCall>::value)>::value), int>::type);
-template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
-template SetValueCall std::for_each(Bindings::iterator, Bindings::iterator, SetValueCall);
-template boost::detail::shared_count::shared_count(PropBinding*);
-template boost::shared_ptr<Binder>::shared_ptr(Binder*);
+namespace PlayerNativeMaterial
+{
+void collectUnusedTextures() {
+    static int count = 0;
+    if (++count % 32 == 0) {
+        int before = Ogre::TextureManager::getSingleton().getMemoryUsage();
+        Ogre::StringVector keep;
+        keep.push_back("*\\content\\*");
+        Ogre::releaseUnusedResources(Ogre::TextureManager::getSingleton(), "Texture", keep);
+        int after = Ogre::TextureManager::getSingleton().getMemoryUsage();
+        Ogre::LogManager::getSingleton().logMessage("Tex usage: "
+            + Ogre::StringConverter::toString(before) + " => " + Ogre::StringConverter::toString(after));
+    }
+}
+}

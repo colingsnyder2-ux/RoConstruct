@@ -1,133 +1,243 @@
-// 004992e0 ??$for_each@V?$_Iterator@$00@?$list@UMessage@AbuseReport@Network@RBX@@V?$allocator@UMessage@AbuseReport@Networ: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
+// 00496eb0: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "Network/Players.h"
-#include "v8xml/XmlElement.h"
-#include "util/Object.h"
 
-template boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > std::for_each<std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > >(std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > >);
+template std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Nodeptr
+std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Buynode();
 
-// 2008-06 native rows of the RBX::Network::Player translation unit that starts inside 00480000..0048c000
-// (inactive). Verified by tests/record_native_app_unit480_2008.py; the unit map is in its receipt.
-//
-// The Player unit (Network/Player.cpp, 004897a0..) emits, in link order, the first COMDAT copies of templates it
-// instantiates through the services and class names it uses:
-//   * Name::doDeclare<sX>() (101 B) / Name::callDoDeclare<sX>() (5 B jmp) for the class names it declares; this
-//     file builds the ones no other receipt counts: Workspace 00489c30 / 0048aa70, ShirtGraphic 00489f40 /
-//     0048aae0, Clothing 00489fb0 / 0048aaf0, Pants 0048a020 / 0048ab00, Shirt 0048a090 / 0048ab10, Skin 0048a170 /
-//     0048ab30, Teams 0048a1e0 / 0048ab40 (callDoDeclare -> doDeclare jumps read in the original; the string each
-//     doDeclare pushes is the class-name array the header declares);
-//   * ServiceProvider::doGetClassIndex<C>() (91 B) / callDoGetClassIndex<C>() (5 B jmp) for the services
-//     ServiceProvider::create<C>() const 00490f10 / 00490af0 / 00490c30 / 00490d70 creates: TimerService 0048a400 /
-//     0048ad50 (Name "Timer" 0048a250), Workspace 0048a460 / 0048ad60 (Name "Workspace" 00489c30), SpawnerService
-//     0048a4c0 / 0048ad70 (Name "SpawnerService" 00489ed0), StarterPackService 0048a520 / 0048ad80 (Name
-//     "StarterPack" 00489d10).
-// Headers are read-only here. Name::declare / doDeclare / callDoDeclare are the util/Name.h templates; v8tree/Service.h
-// declares ServiceProvider::getClassIndex / doGetClassIndex / callDoGetClassIndex without bodies, so their template
-// definitions are given below (the same definitions ServiceChangeHistory.cpp uses).
-#include "util/Name.h"
-#include "v8tree/Service.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/Clothing.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/TimerService.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/Hopper.h"
-#include <G3D/Rect2D.h>
-#include <G3D/Array.h>
-#include "reflection/signal.h"
+// 00496f50: real name from the identity registry; body byte-proved against the native headers (named lane)
 
-namespace RBX
-{
-	template<class Class> size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
+template void std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
 
-	template<class Class> void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
+// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)
 
-	template<class Class> size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
+class XmlElement;
 
-	template const Name& Name::declare<sWorkspace>();
-	template const Name& Name::declare<sShirtGraphic>();
-	template const Name& Name::declare<sClothing>();
-	template const Name& Name::declare<sPants>();
-	template const Name& Name::declare<sShirt>();
-	template const Name& Name::declare<sSkin>();
-	template const Name& Name::declare<sTeams>();
+typedef boost::_bi::bind_t<void, void (__cdecl*)(const RBX::Network::AbuseReport::Message&, XmlElement*),
+	boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > AbuseVisitFn;
 
-	template size_t ServiceProvider::getClassIndex<TimerService>();
-	template size_t ServiceProvider::getClassIndex<Workspace>();
-	template size_t ServiceProvider::getClassIndex<SpawnerService>();
-	template size_t ServiceProvider::getClassIndex<StarterPackService>();
-}
+typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
 
-// 0048ae50 (registry placeholder func_0048ae50): G3D::Array<G3D::Rect2D>::append(const Rect2D&) (G3D/Array.h inline:
-// 16-byte fld/fstp copy, inArray recursion 0048aec1, resize(num + 1, DONT_SHRINK) 0048a7c0); callers are the Player
-// unit's 004930d0 (after the Rect2D getter 00489910) and 004974f0. realloc 00489aa0 is Inferred_00489aa0.cpp.
-template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);
+template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
+	AbuseMsgList::_Iterator<1> first,
+	AbuseMsgList::_Iterator<1> last,
+	AbuseVisitFn f);
 
-// SignalDescImpl<2, void(std::string, shared_ptr<Instance>)>::connectGeneric 00494860 (slot 1 of the Player "Chatted"
-// SignalDesc vtable 00821db0; registry name folded with the void(float, float) instance) and the boost::function
-// machinery it instantiates for GenericSlotAdapter: functor_manager::manage 0048df70 and its manager 0048dd60 (registry
-// placeholder func_0048dd60: clone copies the 8-byte shared_ptr<GenericSlotWrapper> in place, destroy releases it,
-// check_functor_type compares typeid 00935b10 .?AVGenericSlotAdapter@?$SignalDescImpl@$01$$A6AXV?$basic_string...
-// V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@RBX@@). Definitions as in AppUnit554RunServiceTemplates.cpp (the
-// core header declares them only); flags line copied from it (the boost-function-pod-vtable profile).
+// 2008-06 native RefPropDescriptor<Class, ReturnType>::setRefValue instances (inactive). reflection/reflection.h declares
+// the member (and setValue) without a body; the original casts a non-null DescribedBase* to ReturnType* through
+// boost::polymorphic_cast and stores it through the getset vtable (slot +0xc).
+//   Humanoid/PartInstance 0049ab10, Camera/Instance 00491720, JointInstance/PartInstance 005a3d00,
+//   ModelInstance/PartInstance 005e35f0, Instance/Instance 005cd810, Mouse/PartInstance 0060b9c0
+// Batch 49 correction from the RTTI of the vtables that hold each address in slot 13 (setRefValue):
+//   0049ab10 vtable 0082288c = RefPropDescriptor<Network::Players, Network::Player>; 00491720 vtable 00821b50 =
+//   RefPropDescriptor<Network::Player, ModelInstance>; 005a3d00 vtable 00833ae0 = RefPropDescriptor<Workspace, Camera>;
+//   0060b9c0 vtable 00842fbc = RefPropDescriptor<VelocityMotor, Hole>. The first four labels above are therefore not
+//   the instances at those addresses. Each body calls an out-of-line polymorphic_cast<T*> (00492a90 for Player,
+//   004914f0 for ModelInstance).
+#include "util/NativeContentProvider.h"   // first: renames the donor util/ContentProvider.h class (PlayerCharacter.cpp pattern)
+#include <boost/cast.hpp>
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/JointInstance.h"
+#include "v8datamodel/Mouse.h"
+#include "humanoid/Humanoid.h"
+#include "Network/Player.h"
+
 namespace RBX
 {
 	namespace Reflection
 	{
-		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper)
-			: wrapper(wrapper) {}
-
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const
 		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
+			getset->setValue(object, value);
 		}
 
-		template<class S>
-		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setRefValue(DescribedBase* object, DescribedBase* value) const
 		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+			ReturnType* typed = value ? boost::polymorphic_cast<ReturnType*>(value) : NULL;
+			setValue(object, typed);
+		}
+
+		template void RefPropDescriptor<Humanoid, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Camera, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<JointInstance, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<ModelInstance, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Instance, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Mouse, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		// 0049ab10: vtable 0082288c slot 13 (RTTI RefPropDescriptor<Network::Players, Network::Player>, Players::propLocalPlayer
+		// 00970388); polymorphic_cast<Player*> 00492a90 (__RTDynamicCast to .?AVPlayer@Network@RBX@@ 00937460).
+		template void RefPropDescriptor<Network::Players, Network::Player>::setRefValue(DescribedBase*, DescribedBase*) const;
+		// 00491720: vtable 00821b50 slot 13 (RTTI RefPropDescriptor<Network::Player, ModelInstance>, Player prop_Character
+		// 0096fe70); polymorphic_cast<ModelInstance*> 004914f0.
+		template void RefPropDescriptor<Network::Player, ModelInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+	}
+}
+
+// 00496c20: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
+#include <string>
+#include <boost/shared_ptr.hpp>
+
+typedef boost::shared_ptr<void> Shared;
+
+namespace RBX {
+    void __cdecl makeGuidString(std::string& s);
+}
+
+struct S {
+    std::string first;
+    std::string second;
+    Shared owner;
+    Shared empty;
+    S(const char* text, Shared value);
+};
+
+S::S(const char* text, Shared value)
+    : first(), second(text), owner(value), empty()
+{
+    RBX::makeGuidString(first);
+}
+
+// 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the mined analog of the
+// donor Replicator receive loop: impersonate the Replicator identity (6), then read a 2-bit item type (an out-of-range value
+// 0 or >3 reads a full 32-bit type), dispatch (1 readInstanceDelete, 2 readInstanceNew, 3 readChangedProperty, 4 readMarker,
+// 0 ends the loop) and remember the last type in counter0 (+0x2d5c).
+#include "Network/Replicator2008.h"
+#include "security/SecurityContext.h"
+#include "BitStream.h"
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Replicator::readItems(RakNet::BitStream& stream)
+		{
+			Security::Impersonator impersonate(Security::Replicator);
+
+			bool done = false;
+			do
+			{
+				int value = 0;
+				stream.ReadBits((unsigned char*)&value, 2, true);
+				if (value < 1 || value > 3)
+					stream.ReadBits((unsigned char*)&value, 32, true);
+
+				switch (value)
+				{
+				case 1: readInstanceDelete(stream); break;
+				case 2: readInstanceNew(stream); break;
+				case 3: readChangedProperty(stream); break;
+				case 4: readMarker(stream); break;
+				case 0: done = true; break;
+				}
+				counter0 = value;
+			} while (!done);
 		}
 	}
 }
 
-template boost::signals::connection RBX::Reflection::SignalDescImpl<2, void(std::string, boost::shared_ptr<RBX::Instance>)>::connectGeneric(
-	RBX::Reflection::SignalInstance*, RBX::Reflection::GenericSlotWrapper*, boost::signals::connect_position) const;
+// 2008-06 native RBX::Network::Replicator constructor 004b9bd0 and destructor 004b96b0 (inactive). Declarations and member
+// layout in native-headers/Network/Replicator2008.h. Constructor statement order after the server-verified mined analog
+// src/2008-06/004b9bd0.cpp. Destructor after the server-verified mined analog src/2008-06/004b96b0.cpp:
+// the only user statement is peer->DetachPlugin(this) (RakPeerInterface slot 59, +0xec, PluginInterface subobject
+// +0x2b74) behind a NULL test; the members are then destroyed in reverse declaration order (+0x2d48 .. +0x2b80).
+#include "Network/ReplicatorMarker.h"
+#include "util/Profiling.h"
+#include "RakPeerInterface.h"
+#include "Network/NetworkSettings.h"
+#include "Network/PhysicsSenders2008.h"
+#include <G3D/System.h>
+#include "reflection/signal.h"
 
-// 0048e3b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "Network/Player.h"
+namespace RBX
+{
+	namespace Network
+	{
+		// Dynamic initializer 007f2170 (registry placeholder func_007f2170; atexit 007fc320): SignalDesc<Replicator,
+		// void(std::string, bool)> constructor 004b3e00 (vtable 00824c98, RTTI .?AV?$SignalDesc@VReplicator@...) on
+		// 009717d0 with "Disconnection" 008256a8, "peer" 00823258, "lostConnection" 008256b8 (donor Replicator.h
+		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
+		// declare the static member; the descriptor object and its constructor are the same.
+		static Reflection::SignalDesc<Replicator, void(std::string, bool)> event_Disconnection("Disconnection", "peer", "lostConnection");
 
-typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::Network::Player>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Network::Player> > > > F;
-template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);
+		// 004b9bd0 (ret 0xc): DescribedNonCreatable 004b9ad0, PluginInterface 0049ed30, G3D::System::time 00508410,
+		// DescriptorDictionary constructors 004b1570 / 004b1620, CodeProfiler(const char*) 005c43a0 ("Replication" ..
+		// "Write"), CountProfiler(const char*) 005c43d0 ("Bits Received" .. "Split Messages Sent"), NetworkSettings
+		// physicsSendMethod (+0x134: PhysicsSender 004ccb10 / RoundRobinPhysicsSender 004c99c0) and physicsReceiveMethod
+		// (+0x138: inline DirectPhysicsReceiver / InterpolatingPhysicsReceiver 004b5e80), AttachPlugin (slot 58, +0xe8),
+		// SystemAddress::ToString 004a98b0 on the argument, Instance::setName 0055af90, profiler parents (+0xc040).
+		Replicator::Replicator(SystemAddress remotePlayerId, RakPeerInterface* peer)
+			: lastSendTime(G3D::System::time()),
+			  players(NULL),
+			  sendPhysicsEnabled(false),
+			  deserializeProperty(NULL),
+			  removingInstance(NULL),
+			  profileReplication(new Profiling::CodeProfiler("Replication")),
+			  profileDataListening(new Profiling::CodeProfiler("Data Listening")),
+			  profileDataIn(new Profiling::CodeProfiler("Data In")),
+			  profileDataOut(new Profiling::CodeProfiler("Data Out")),
+			  profilePhysicsIn(new Profiling::CodeProfiler("Physics In")),
+			  profilePhysicsOut(new Profiling::CodeProfiler("Physics Out")),
+			  profileStep(new Profiling::CodeProfiler("Step")),
+			  profileWrite(new Profiling::CodeProfiler("Write")),
+			  profileBitsReceived(new Profiling::CountProfiler("Bits Received")),
+			  profileBitsSent(new Profiling::CountProfiler("Bits Sent")),
+			  profileUnsplitMessagesSent(new Profiling::CountProfiler("Unsplit Messages Sent")),
+			  profileSplitMessagesSent(new Profiling::CountProfiler("Split Messages Sent")),
+			  receivedGlobals(false),
+			  disconnected(false),
+			  peer(peer),
+			  remotePlayerId(remotePlayerId),
+			  counter0(0),
+			  lastReceivedName(NULL)
+		{
+			switch (NetworkSettings::singleton().physicsSendMethod)
+			{
+			case NetworkSettings::ErrorComputation:
+				physicsSender.reset(new PhysicsSender(this));
+				break;
+			case NetworkSettings::RoundRobin:
+				physicsSender.reset(new RoundRobinPhysicsSender(this));
+				break;
+			}
+
+			switch (NetworkSettings::singleton().physicsReceiveMethod)
+			{
+			case NetworkSettings::Direct:
+				physicsReceiver.reset(new DirectPhysicsReceiver(this));
+				break;
+			case NetworkSettings::Interpolation:
+				physicsReceiver.reset(new InterpolatingPhysicsReceiver(this));
+				break;
+			}
+
+			if (peer)
+				peer->AttachPlugin(this);
+
+			Instance::setName(remotePlayerId.ToString(true));
+
+			profileDataListening->parent = profileReplication.get();
+			profileDataIn->parent = profileReplication.get();
+			profileDataOut->parent = profileReplication.get();
+			profilePhysicsIn->parent = profileReplication.get();
+			profilePhysicsOut->parent = profileReplication.get();
+			profileStep->parent = profilePhysicsOut.get();
+			profileWrite->parent = profilePhysicsOut.get();
+		}
+
+		// 004b96b0
+		Replicator::~Replicator()
+		{
+			if (peer)
+				peer->DetachPlugin(this);
+		}
+	}
+}
+
+// 004b4110 (registry placeholder func_004b4110, ret 8): dynamic_cast<Replicator&> (__RTDynamicCast with the
+// DescribedBase 009291fc / Replicator 00938db4 type descriptors, std::bad_cast on failure), then the bound void()
+// member through the descriptor's pointer-to-member at +0x38 / +0x3c: BoundFuncDesc<Replicator, void(void), 0>::execute.
+template class RBX::Reflection::BoundFuncDesc<RBX::Network::Replicator, void(void), 0>;

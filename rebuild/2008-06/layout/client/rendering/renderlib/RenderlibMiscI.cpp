@@ -1,10 +1,10 @@
 // =============================================================================
-// Mesh__RenderBaseMeshShadow2008.cpp
+// renderscene__RenderBaseMeshUpdate2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshShadow2008.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/renderscene__RenderBaseMeshUpdate2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,63 +17,27 @@
 // =============================================================================
 
 #include "ViewNew/RenderBaseMesh.h"
+#include "OgreRbx/GeometryCreate2008.h"
+#include <OgreLogManager.h>
 namespace RBX { namespace RenderBase {
-void Mesh::computeShadowSurface(const LevelRef& level)
+extern int levelsDestroyed; // original 009738a8; shared with Level destructor
+void Mesh::updateGeometry(Ogre::GeometryBuilder* engine)
 {
-	shadowSurface.dropShadowGeometry = level;
-	shadowSurface.geometry.clear();
-
-	G3D::Array<G3D::Vector3> rawGeometry;
-
-	for (int i = 0; i < level->indexArray.size(); i++) {
-		unsigned int index = level->indexArray[i];
-		G3D::Vector3 v = visibleGeometry.vertexArray[index];
-		rawGeometry.append(v);
-	}
-
-	G3D::Array<int> indexArray;
-
-	if (level->primitive == G3D::RenderDevice::TRIANGLES) {
-		G3D::MeshAlg::createIndexArray(level->indexArray.size(), indexArray);
-	}
-	else {
-		G3D::Array<int> tmp;
-		G3D::MeshAlg::createIndexArray(level->indexArray.size(), tmp);
-		G3D::MeshAlg::toIndexedTriList(tmp, (G3D::MeshAlg::Primitive) level->primitive, indexArray);
-	}
-
-	G3D::Array<G3D::Vector3> newVertexPositions;
-	G3D::Array<int> toNew;
-	G3D::Array<int> toOld;
-	G3D::MeshAlg::computeWeld(rawGeometry, shadowSurface.geometry, toNew, toOld);
-
-	for (int i = 0; i < indexArray.size(); i++) {
-		indexArray[i] = toNew[indexArray[i]];
-	}
-
-	G3D::Array<G3D::MeshAlg::Vertex> vertexArray;
-	G3D::MeshAlg::computeAdjacency(
-		shadowSurface.geometry, indexArray, shadowSurface.faceArray, shadowSurface.edgeArray, vertexArray
-	);
-
-	for (int i = 0; i < shadowSurface.edgeArray.size(); i++) {
-		for (int j = 0; j < 2; j++) {
-			// INFERRED disabled invariant; original retains the no-op loop.
-			debugAssert(shadowSurface.edgeArray[i].faceIndex[j] >= 0);
-		}
-	}
-
-	shadowSurface.faceNormalArray.resize(shadowSurface.faceArray.size());
-
-	for (int f = 0; f < shadowSurface.faceNormalArray.size(); f++) {
-		G3D::Vector3 vertex[3];
-
-		for (int i = 0; i < 3; i++) {
-			vertex[i] = shadowSurface.geometry[shadowSurface.faceArray[f].vertexIndex[i]];
-		}
-
-		shadowSurface.faceNormalArray[f] = (vertex[1] - vertex[0]).cross(vertex[2] - vertex[0]).direction();
-	}
+    if (!varDirty) return;
+    if (visibleGeometry.vertexArray.size() == 0) return;
+    if (!sharedMesh.isNull()) {
+        engine->update(sharedMesh, &visibleGeometry.vertexArray[0].x,
+            visibleGeometry.vertexArray.size(), &visibleGeometry.normalArray[0].x, NULL,
+            &texCoordArray[0].x, NULL, NULL);
+        varDirty = false;
+    } else if (sharedMesh.isNull()) {
+        sharedMesh = engine->create("rbxvb", "General", &visibleGeometry.vertexArray[0].x,
+            visibleGeometry.vertexArray.size(), &visibleGeometry.normalArray[0].x, NULL,
+            &texCoordArray[0].x, NULL, NULL);
+        Ogre::LogManager::getSingleton().logMessage(
+            std::string("create mesh=") + sharedMesh->getName() + "\n");
+        varDirty = false;
+        levelsDestroyed = 0;
+    }
 }
-
 } }

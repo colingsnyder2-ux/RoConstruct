@@ -1,3 +1,12 @@
+#include "../../../../../../tools/rbxgs/Client/App/include/util/Units.h"
+
+namespace RBX {
+G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel)
+{
+	return kmsAccel * 20.0f;
+}
+}
+
 // INFERRED: RBX::UserInputBase::sub_004674a0 (placeholder name for 004674a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/UserInputBase.h"
 
@@ -93,17 +102,3 @@ namespace RBX
 		self->receiver->raise(arguments);
 	}
 }
-
-// 005772b0 ??R?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A?AV12@V12@@ZV?$list1@V?$value@V?$: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include "util/Object.h"
-
-template class boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;

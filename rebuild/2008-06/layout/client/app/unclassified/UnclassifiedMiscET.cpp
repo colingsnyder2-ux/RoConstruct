@@ -1,51 +1,52 @@
-// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.
-// A thiscall wrapper that tail-calls a dllimport function with the same arguments makes
-// /O2 emit `jmp dword ptr [__imp_...]`, which is the same bytes as the thunk.
-namespace Ogre
+// =============================================================================
+// AutoRecover_005425f0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005425f0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+namespace G3D
 {
-	class Renderable;
+    // INFERRED: minimal local stand-in for G3D::AtomicInt32 (real header not shown)
+    class AtomicInt32 {
+    public:
+        int value;
+        void increment();
+    };
 }
 
-extern "C" __declspec(dllimport) bool __fastcall rgmain_Renderable_getNormaliseNormals(const Ogre::Renderable* self);
+// INFERRED: referenced object has a G3D::AtomicInt32 refcount at offset 4
+struct RefCountedObj {
+    int vtableOrPad;
+    G3D::AtomicInt32 refCount;
+};
 
-namespace Ogre
+// INFERRED: intrusive smart-pointer-like holder; pointer stored at offset 0
+struct RefHolder {
+    RefCountedObj* ptr;
+};
+
+// INFERRED: the disassembly pushes no stack args for this call (release of current pointer)
+extern "C" int __fastcall fn_00542580(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_005425f0(RefHolder* self, int unusedEdx, RefCountedObj* p)
 {
-	class Renderable
-	{
-	public:
-		virtual bool getNormaliseNormals(void) const;
-	};
-
-	bool Renderable::getNormaliseNormals(void) const
-	{
-		return rgmain_Renderable_getNormaliseNormals(this);
-	}
-}
-
-// The target at 0x0069fedc is an import thunk: jmp dword ptr [IAT slot] into the Ogre module.
-// C++ cannot define a thunk with the same name as a dllimport function.
-// INFERRED: a tail call through a dllimport function (same register convention) compiles to
-// "jmp dword ptr [__imp_...]", which has the same instruction shape as the original.
-// INFERRED: no headers were given, so this minimal class stands in for the real one.
-
-namespace Ogre
-{
-	class SceneNode;
-}
-
-// INFERRED: stand-in for the imported Ogre implementation; this pointer arrives in ecx.
-extern "C" __declspec(dllimport) void __fastcall ogre_SceneNode_notifyRootNode_import(Ogre::SceneNode* self);
-
-namespace Ogre
-{
-	class SceneNode
-	{
-	public:
-		virtual void _notifyRootNode(void);
-	};
-
-	void SceneNode::_notifyRootNode(void)
-	{
-		ogre_SceneNode_notifyRootNode_import(this);
-	}
+    if (p != self->ptr) {
+        fn_00542580(self, 0);
+        if (p) {
+            self->ptr = p;
+            self->ptr->refCount.increment();
+        }
+    }
 }

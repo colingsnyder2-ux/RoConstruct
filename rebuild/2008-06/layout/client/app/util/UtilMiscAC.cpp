@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0058b1c0.cpp
+// ContentProvider__Inferred_00562530.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0058b1c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider__Inferred_00562530.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "reflection/type.h"
-#include "reflection/reflection.h"
-#include "util/Object.h"
+// INFERRED: RBX::ContentProvider::sub_00562530 (placeholder name for 00562530 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/NativeContentProvider.h"
 
-template class boost::any::holder<RBX::Reflection::Tuple>;
+void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
+{
+	CachedContent* content = loadContent(id, 1, &callback);
+	if (content)
+	{
+		if (content->data)
+		{
+			callback((::RBX::RequestResult)1, static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
+		}
+		else
+		{
+			callback(
+				(::RBX::RequestResult)1,
+				static_cast<std::istream&>(std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
+		}
+	}
+}

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005fbd80.cpp
+// AutoRecover_005fbff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005fbd80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005fbff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,64 +16,60 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header available. Layout is taken from the disassembly:
-// INFERRED: the checked-iterator calls (_invalid_parameter_noinfo) come from
-#include <boost/shared_ptr.hpp>
-#include <vector>
+extern "C" long _InterlockedDecrement(long volatile*);
+#pragma intrinsic(_InterlockedDecrement)
 
-struct Target {
-    // INFERRED: vtable slots 0..32 unused here; placeholders so slots 0x84/0x88 land correctly.
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
-    virtual void s32();
-    virtual void slot84();
-    virtual void slot88();
-};
-
-struct Listener {
-    char pad[0x148];
-    Target* owner;                      // +0x148
-};
-
-struct SlotItem {                       // INFERRED: 8-byte stride in the original
-    Listener* listener;
-    void* extra;
-};
-
-struct SlotData {
-    std::vector<SlotItem> items;
-};
-
-struct Obj {
-    char pad0[0x108];
-    char slotBase[0x98];                // +0x108 slot_base
-    boost::shared_ptr<Target> member;   // +0x1a0
-};
-
-extern "C" void __fastcall fn_004915b0(void* slotBase, int unusedEdx,
-                                       boost::shared_ptr<SlotData>* out);
-
-extern "C" void __fastcall fn_005fbd80(Obj* self, int unusedEdx)
-{
-    if (!self->member)
-        return;
-
-    boost::shared_ptr<SlotData> data;
-    fn_004915b0(self->slotBase, 0, &data);
-
-    if (data) {
-        for (size_t i = 0; i < data->items.size(); ++i) {
-            Listener* l = data->items[i].listener;
-            if (l->owner != self->member.get())
-                l->owner->slot88(); // INFERRED: virtual slot 0x88 on owner
+// INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
+struct CountBase {
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+    void weak_release() {
+        if (_InterlockedDecrement(&weak_count_) == 0)
+            destroy();
+    }
+    void release() {
+        if (_InterlockedDecrement(&use_count_) == 0) {
+            dispose();
+            weak_release();
         }
     }
-    self->member->slot84();         // INFERRED: virtual slot 0x84
-    self->member.reset();
+};
+
+struct SharedCount {
+    CountBase* pi;
+    SharedCount() : pi(0) {}
+    ~SharedCount() {
+        if (pi)
+            pi->release();
+    }
+};
+
+struct SharedPartPtr {
+    void* px;
+    SharedCount pn;
+};
+
+struct PartInstance;
+struct PartHolder {
+    char pad0[0x1a0];
+    void* part;
+    SharedCount partCount;
+};
+struct PartArg {
+    char pad0[0x148];
+    PartInstance* part;
+};
+
+// INFERRED: callees may throw, so the temp gets an EH frame (extern "C" is nothrow under /EHsc otherwise).
+extern "C" SharedPartPtr* fn_00618a40(SharedPartPtr* ret, PartInstance* p) throw(...);
+extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, SharedCount* other) throw(...);
+
+extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg* arg)
+{
+    SharedPartPtr tmp;
+    SharedPartPtr* r = fn_00618a40(&tmp, arg->part);
+    self->part = r->px;
+    fn_004025b0(&self->partCount, 0, &r->pn);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Name__AppUnit5ACScriptContext.cpp
+// Inferred_0048d200.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Name__AppUnit5ACScriptContext.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0048d200.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,59 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/thread/once.hpp>
-#include "script/ScriptContext.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
+#include "util/RunStateOwner.h"
+#include "v8datamodel/DataModel.h"
 
-namespace RBX
-{
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() {}
+typedef boost::shared_ptr<RBX::RunService> SA;
+typedef boost::shared_ptr<RBX::DataModel> SB;
+typedef void (*Fn)(SA, SB, int, int);
 
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() {}
-
-	template<class C, class D, const char* N>
-	const RBX::Name& FactoryProduct<C, D, N>::className() { return RBX::Name::declare<N>(); }
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-}
-
-namespace R = RBX::Reflection;
-
-template RBX::DescribedCreatable<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::DescribedCreatable();
-
-template R::ClassDescriptor& R::Described<RBX::ScriptContext, RBX::sScriptContext,
-	RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext> >::classDescriptor();
-
-template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getClassName() const;
-
-template R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::BoundFuncDesc(
-	R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::FunctionSig, const char*, const char*,
-	R::FunctionDescriptor::Security);
-
-template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
-
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
-	boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > > ScriptContextSharedBind;
-template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;
-template struct boost::detail::function::functor_manager<ScriptContextSharedBind, std::allocator<boost::function_base> >;
-
-#ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
-// 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
-#include <stdexcept>
-#include "security/SecurityContext.h"
-namespace RBX
-{
-	void ScriptContext::onHook(lua_State* L, lua_Debug* ar)
-	{
-		if (*static_cast<volatile int*>(&exeState))
-		{
-			if (Security::Context::current().identity == Security::GameScript)
-				throw std::runtime_error("Game script timout");
-		}
-	}
-}
-#endif
+template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
+boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);

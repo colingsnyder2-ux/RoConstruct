@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00540240.cpp
+// AutoRecover_00464c60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540240.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00464c60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,86 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <locale>
+// INFERRED: field layout comes from the disassembly offsets; the types are guesses.
+// INFERRED: the by-value 8-byte argument has a user-defined copy constructor
+// (this forces the sub esp,8 / saved-esp pattern seen in the original).
+// INFERRED: the code after the virtual call is a catch(...) funclet, and the listener
+// pointer at +0xc is cleared after the try/catch.
 
-#pragma optimize("g", off)
-#pragma strict_gs_check(on)
-
-// INFERRED: Local layouts follow the supplied codegen analog.
-struct Local_00540240_Node;
-
-extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, Local_00540240_Node* node);
-extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, void* result, void* value);
-
-struct Local_00540240_Ctype : std::ctype<char>
-{
-    static __forceinline void destroy(void* value)
-    {
-        static_cast<Local_00540240_Ctype*>(value)->std::ctype<char>::~ctype();
-    }
+struct EightBytes {
+    unsigned int a;
+    unsigned int b;
+    EightBytes() : a(0), b(0) {}
+    EightBytes(const EightBytes& o) : a(o.a), b(o.b) {}
 };
 
-struct Local_00540240_Handle
-{
-    Local_00540240_Node* pointer;
-    void* control;
+struct EventDataLike;
 
-    __forceinline Local_00540240_Handle(Local_00540240_Node* node)
-    {
-        fn_00540fb0(this, 0, node);
-    }
-
-    __forceinline ~Local_00540240_Handle()
-    {
-        Local_00540240_Ctype::destroy(this);
-    }
+struct ListenerTarget {
+    // INFERRED: virtual slot 2 (vtable + 8) is thiscall, takes (int, EightBytes by value).
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2(int arg, EightBytes pair);
 };
 
-struct Local_00540240_Iterator
-{
-    Local_00540240_Node* node;
-    void* owner;
+struct EventDataLike {
+    int             field0;
+    int             field4;
+    int             field8;
+    ListenerTarget* listener;   // +0x0c
+    EightBytes      pair;       // +0x10, +0x14
 };
 
-struct Local_00540240_InsertResult
-{
-    Local_00540240_Iterator position;
-    bool inserted;
-};
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void __fastcall fn_004574b0(ListenerTarget* self, int unusedEdx, EventDataLike* arg);
 
-struct Local_00540240_Bucket
+extern "C" void __fastcall fn_00464c60(EventDataLike* self, int unusedEdx)
 {
-    unsigned char storage[32];
-};
-
-struct Local_00540240
-{
-    unsigned char padding[40];
-    Local_00540240_Bucket first;
-    Local_00540240_Bucket second;
-};
-
-extern "C" void __fastcall fn_00540240(
-    Local_00540240* self, int unusedEdx, Local_00540240_Node* node, bool flag)
-{
-    if (flag)
-    {
-        {
-            Local_00540240_Handle value(node);
-            Local_00540240_InsertResult result;
-            fn_00540b10(&self->first, 0, &result, &value);
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, 0, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
         }
-        do {} while (0);
-        do {} while (0);
-    }
-    else
-    {
-        {
-            Local_00540240_Handle value(node);
-            Local_00540240_InsertResult result;
-            fn_00540b10(&self->second, 0, &result, &value);
-        }
-        do {} while (0);
-        do {} while (0);
+        self->listener = 0;
     }
 }

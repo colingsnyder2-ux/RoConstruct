@@ -1,255 +1,229 @@
-// INFERRED: layout modeled locally; the real classes live in Reflection headers.
-namespace RBX {
-class TextureId {};
-namespace Reflection {
-struct DescriptorBase {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-    DescriptorBase() : a(0), b(0), c(0), d(0), e(0) {}
-    virtual ~DescriptorBase() {}
-};
+// INFERRED: Face type opaque; only pointers passed through to the callee.
+struct ConvexClipperFace;
 
-template<class T, int N>
-struct BoundProp : DescriptorBase {
-    char* owned;
-    BoundProp() : owned(0) {}
-    ~BoundProp() { delete owned; }
-};
-}
+// Callee: std::_Destroy_range<Wml::ConvexClipper<float>::Face, std::allocator<Face>>(first, last, alloc&)
+// Third arg is pointer to allocator (this+8), cdecl.
+extern "C" void fn_00545f10(ConvexClipperFace* first, ConvexClipperFace* last, void* alloc);
 
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
-
-extern "C" void* fn_006a0920(unsigned int size);
-
-struct Local_005d8170_Base {};
-struct Local_005d8170_Obj : virtual public Local_005d8170_Base {};
-
-typedef int (Local_005d8170_Obj::*Local_005d8170_GetFn)() const;
-typedef void (Local_005d8170_Obj::*Local_005d8170_SetFn)(int);
-
-struct Local_005d8170_GetSet {
-    virtual bool isReadOnly() const = 0;
-    virtual bool isWriteOnly() const = 0;
-    virtual int getValue(const void*) const = 0;
-    virtual void setValue(void*, const int&) const = 0;
-};
-
-struct Local_005d8170_GetSetImpl : public Local_005d8170_GetSet {
-    Local_005d8170_GetFn get;
-    Local_005d8170_SetFn set;
-
-    Local_005d8170_GetSetImpl(Local_005d8170_GetFn g, Local_005d8170_SetFn s)
-        : Local_005d8170_GetSet(), get(g), set(s) {}
-
-    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
-    static void operator delete(void*) {}
-
-    virtual bool isReadOnly() const { return false; }
-    virtual bool isWriteOnly() const { return false; }
-    virtual int getValue(const void* o) const { return (((const Local_005d8170_Obj*)o)->*get)(); }
-    virtual void setValue(void* o, const int& v) const { (((Local_005d8170_Obj*)o)->*set)(v); }
-};
-
-struct Local_005d8170_AutoPtr {
-    Local_005d8170_GetSet* _Myptr;
-    Local_005d8170_AutoPtr* set(Local_005d8170_GetSet* p) { _Myptr = p; return this; }
-};
-
-extern "C" Local_005d8170_AutoPtr* fn_005d8170(Local_005d8170_AutoPtr* __restrict out, Local_005d8170_GetFn get, Local_005d8170_SetFn set)
+// INFERRED: thiscall member of a std::vector-like container; self+8 is the embedded allocator.
+extern "C" void __fastcall fn_005414a0(void* self, int unusedEdx, ConvexClipperFace* first, ConvexClipperFace* last)
 {
-    int volatile dummy = 0;
-    return out->set(new Local_005d8170_GetSetImpl(get, set));
+    fn_00545f10(first, last, (char*)self + 8);
 }
 
-extern "C" char g_00802890[];
-extern "C" char g_00936908[];
-extern "C" char g_009534e0[];
-// INFERRED: target is a member of an unnamed class; layout taken from disassembly and analog.
-extern "C" void* __cdecl __RTDynamicCast(
-    void*, long, void*, void*, int);
+// INFERRED: checked-iterator style increment (+4 stride, _SCL_SECURE validate pattern); layout guessed.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-struct Local_005d8690_Container {
-    unsigned char padding[16];
-    void** finish;
+struct Iter {
+    int unk0;
+    unsigned int pos; // +4
 };
 
-struct Local_005d8690_Proxy {
-    Local_005d8690_Container* container;
-};
+// INFERRED: disassembly pushes no args for either callee, so declared with 0 stack args.
+extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" unsigned int* __fastcall fn_00402400(void* self, int unusedEdx);
 
-struct Local_005d8690_Iterator {
-    Local_005d8690_Proxy* proxy;
-    void** position;
-};
-
-struct Local_005d8690_Self {
-    unsigned char padding0[0x1ec];
-    Local_005d8690_Proxy* proxy;
-    unsigned char padding1[8];
-    void** first;
-    void** last;
-};
-
-extern "C" void* __fastcall fn_005d8690(Local_005d8690_Self* self, int unusedEdx)
+extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
 {
-    void (__cdecl *invalid)() =
-        *reinterpret_cast<void (__cdecl **)()>(g_00802890);
-
-    Local_005d8690_Iterator finish;
-    finish.position = self->last;
-    if (self->first > finish.position)
-        invalid();
-
-    void** current = self->first;
-    finish.proxy = self->proxy;
-    if (current > self->last)
-        invalid();
-
-    Local_005d8690_Proxy* currentProxy = self->proxy;
-    for (;;) {
-        if (!currentProxy || currentProxy != finish.proxy)
-            invalid();
-
-        if (current == finish.position)
-            return 0;
-
-        if (!currentProxy)
-            invalid();
-
-        Local_005d8690_Container* container =
-            currentProxy ? currentProxy->container : 0;
-        if (current >= container->finish)
-            invalid();
-
-        void* result = __RTDynamicCast(
-            *current, 0,
-            reinterpret_cast<void*>(g_00936908),
-            reinterpret_cast<void*>(g_009534e0), 0);
-
-        if (result)
-            return result;
-
-        if (!currentProxy)
-            invalid();
-
-        container = currentProxy ? currentProxy->container : 0;
-        if (current >= container->finish)
-            invalid();
-
-        ++current;
-    }
+    if (!fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
+    if (!(self->pos < fn_00402400(self, 0)[4]))
+        _invalid_parameter_noinfo();
+    self->pos += 4;
+    return self;
 }
 
-extern "C" char g_0080ad94[];   // INFERRED: unnamed global at 0x0080ad94 in the original
-extern "C" char g_0080f0d0[];   // INFERRED: unnamed global at 0x0080f0d0 in the original
-extern "C" char g_008135d0[];   // INFERRED: unnamed global at 0x008135d0 in the original
-extern "C" char g_0081cbd8[];   // INFERRED: unnamed global at 0x0081cbd8 in the original
-extern "C" char g_00844994[];   // INFERRED: unnamed global at 0x00844994 in the original
-extern "C" char g_00853cc0[];   // INFERRED: unnamed global at 0x00853cc0 in the original
-extern "C" char g_00853cc4[];   // INFERRED: unnamed global at 0x00853cc4 in the original
-extern "C" char g_00853cc8[];   // INFERRED: unnamed global at 0x00853cc8 in the original
-extern "C" char g_00853ccc[];   // INFERRED: unnamed global at 0x00853ccc in the original
-extern "C" char g_00853cd0[];   // INFERRED: unnamed global at 0x00853cd0 in the original
-extern "C" char g_00853cd4[];   // INFERRED: unnamed global at 0x00853cd4 in the original
-extern "C" char g_00853cd8[];   // INFERRED: unnamed global at 0x00853cd8 in the original
-extern "C" char g_00853cdc[];   // INFERRED: unnamed global at 0x00853cdc in the original
-extern "C" char g_00853ce0[];   // INFERRED: unnamed global at 0x00853ce0 in the original
-extern "C" char g_00853ce4[];   // INFERRED: unnamed global at 0x00853ce4 in the original
-extern "C" char g_00853ce8[];   // INFERRED: unnamed global at 0x00853ce8 in the original
-extern "C" char g_00853cec[];   // INFERRED: unnamed global at 0x00853cec in the original
-extern "C" char g_00853cf0[];   // INFERRED: unnamed global at 0x00853cf0 in the original
-extern "C" char g_00853cf4[];   // INFERRED: unnamed global at 0x00853cf4 in the original
-extern "C" char g_00853cf8[];   // INFERRED: unnamed global at 0x00853cf8 in the original
-extern "C" char g_00853cfc[];   // INFERRED: unnamed global at 0x00853cfc in the original
-extern "C" char g_00853d00[];   // INFERRED: unnamed global at 0x00853d00 in the original
-extern "C" char g_00853d04[];   // INFERRED: unnamed global at 0x00853d04 in the original
-extern "C" char g_00853d0c[];   // INFERRED: unnamed global at 0x00853d0c in the original
-extern "C" char g_00853d10[];   // INFERRED: unnamed global at 0x00853d10 in the original
-extern "C" char g_00853d14[];   // INFERRED: unnamed global at 0x00853d14 in the original
-extern "C" char g_00853d18[];   // INFERRED: unnamed global at 0x00853d18 in the original
-extern "C" char g_00853d1c[];   // INFERRED: unnamed global at 0x00853d1c in the original
-extern "C" char g_00853d20[];   // INFERRED: unnamed global at 0x00853d20 in the original
-extern "C" char g_00853d24[];   // INFERRED: unnamed global at 0x00853d24 in the original
-extern "C" char g_00853d28[];   // INFERRED: unnamed global at 0x00853d28 in the original
-extern "C" char g_00853d2c[];   // INFERRED: unnamed global at 0x00853d2c in the original
-extern "C" char g_00853d30[];   // INFERRED: unnamed global at 0x00853d30 in the original
-extern "C" char g_00853d34[];   // INFERRED: unnamed global at 0x00853d34 in the original
-extern "C" char g_00853d3c[];   // INFERRED: unnamed global at 0x00853d3c in the original
-extern "C" char g_00853d40[];   // INFERRED: unnamed global at 0x00853d40 in the original
-extern "C" char g_00853d44[];   // INFERRED: unnamed global at 0x00853d44 in the original
-extern "C" char g_00853d48[];   // INFERRED: unnamed global at 0x00853d48 in the original
-extern "C" char g_00853d50[];   // INFERRED: unnamed global at 0x00853d50 in the original
-extern "C" char g_00853d54[];   // INFERRED: unnamed global at 0x00853d54 in the original
+// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
+// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines
+// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
+// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
+// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
+// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "gui/Widget.h"
+#include "gui/Gui.h"
 
-extern "C" int fn_006cf860(int a1, int a2, int a3);
-
-// INFERRED: global flag at ((int)&g_0097e174) guards one-time initialization
-extern "C" int g_0097e174;
-
-extern "C" void fn_006d0740(void)
+namespace RBX
 {
-    if (*(int*)((int)&g_0097e174) != 0)
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
+	{
+		return Name::declare<ClassName>();
+	}
+
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
+	{
+		getCreators()[&className()] = this;
+		isConstructed = 666;
+	}
+
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
+	{
+		getCreators().erase(&className());
+	}
+
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
+}
+
+// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
+template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::getCreator();
+template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::getCreator();
+
+// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
+extern "C" char g_0092907c[];
+extern "C" char g_0092ac4c[];
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" int __stdcall fn_00442fc0(void* value)
+{
+    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac4c, 0) != 0;
+}
+
+// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
+extern "C" char g_0092907c[];
+extern "C" char g_0092ac78[];
+
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" int __stdcall fn_00443020(void* value)
+{
+    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac78, 0) != 0;
+}
+
+// INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
+// so it is declared __cdecl here even though it was listed as a thiscall-style helper.
+extern "C" int __cdecl fn_004ca360(int a1, int a2, int a3, int a4);
+
+// INFERRED: unknown global (likely a vtable or static table) whose address is stored into *b.
+extern "C" char g_0093cd10[];
+
+// INFERRED: the target name is unknown, so it uses the fn_<address> convention.
+extern "C" void __cdecl fn_004cb170(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_004ca360(a, b, c, *(int*)&zero);
         return;
-
-    fn_006cf860(((int)&g_00853d50), ((int)&g_00853d54), 0);
-    fn_006cf860(((int)&g_00853d44), ((int)&g_00853d48), 0);
-    fn_006cf860(((int)&g_00853d3c), ((int)&g_00853d40), 0);
-    fn_006cf860(((int)&g_00853d30), ((int)&g_00853d34), 0);
-    fn_006cf860(((int)&g_008135d0), ((int)&g_00853d2c), 0);
-    fn_006cf860(((int)&g_00853d24), ((int)&g_00853d28), 0);
-    fn_006cf860(((int)&g_00853d1c), ((int)&g_00853d20), 0);
-    fn_006cf860(((int)&g_00853d18), ((int)&g_0080ad94), 0);
-    fn_006cf860(((int)&g_00853d10), ((int)&g_00853d14), 0);
-    fn_006cf860(((int)&g_00853d0c), ((int)&g_0080f0d0), 0);
-    fn_006cf860(((int)&g_00853d00), ((int)&g_00853d04), 0);
-    fn_006cf860(((int)&g_00853cf8), ((int)&g_00853cfc), 1);
-    fn_006cf860(((int)&g_00853cf0), ((int)&g_00853cf4), 1);
-    fn_006cf860(((int)&g_00853ce8), ((int)&g_00853cec), 1);
-    fn_006cf860(((int)&g_00853ce0), ((int)&g_00853ce4), 1);
-    fn_006cf860(((int)&g_00853cd8), ((int)&g_00853cdc), 1);
-    fn_006cf860(((int)&g_00853cd4), ((int)&g_0081cbd8), 1);
-    fn_006cf860(((int)&g_00853ccc), ((int)&g_00853cd0), 1);
-    fn_006cf860(((int)&g_00853cc4), ((int)&g_00853cc8), 1);
-    fn_006cf860(((int)&g_00844994), ((int)&g_00853cc0), 1);
+    }
+    *(int*)b = (int)g_0093cd10;
 }
 
-// INFERRED: 12-byte pointer-to-member representation (fn, this-adjust, vbtable index)
-// passed by value for the getter and the setter.
-struct MemFnRep {
-    void* fn;
-    int adj;
-    int vbIndex;
-};
+// INFERRED: no class header was provided, so this is a self-contained layout
+// built from the offsets used in the disassembly.
+struct PhysicsReceiveMethodEnumDesc;
 
-// INFERRED: accessor code addresses in the original exe (never called here, only referenced).
-extern "C" void fn_005d8b10(void);
-extern "C" void fn_005dc600(void);
+extern "C" int fn_006a0920(int a1);
+extern "C" void* g_008240c4[];  // vtable
+extern "C" char g_0093a918;     // type_info for the enum type
 
-extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx, const char* name, const char* category,
-                                      MemFnRep getter, MemFnRep setter, int flag);
+// EnumDescriptor::EnumDescriptor(const char*, const type_info&)
+extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+// std::map tree constructors
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+// EnumDesc::addPair(value, name)
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+// INFERRED: each of the five containers at 0x70..0xd0 is a 0x18-byte list/map
+// whose sentinel node is allocated with a 4-byte operator new.
+static inline void initContainer(int* c)
+{
+    int* node = (int*)fn_006a0920(4);
+    if (node)
+        *node = (int)c;
+    else
+        node = 0;
+    c[0] = (int)node;
+    c[3] = 0;
+    c[4] = 0;
+    c[5] = 0;
+}
+
+extern "C" PhysicsReceiveMethodEnumDesc* __fastcall fn_004aa2c0(PhysicsReceiveMethodEnumDesc* self, int unusedEdx)
+{
+    char* base = (char*)self;
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, "PhysicsReceiveMethod", &g_0093a918);
+    *(void***)base = g_008240c4;
+
+    fn_00446110(base + 0x30, 0, &tmpA, &tmpB);
+    fn_00446110(base + 0x50, 0, &tmpA, &tmpB);
+
+    initContainer((int*)(base + 0x70));
+    initContainer((int*)(base + 0x88));
+    initContainer((int*)(base + 0xa0));
+    initContainer((int*)(base + 0xb8));
+    initContainer((int*)(base + 0xd0));
+
+    fn_0064d530(self, 0, 0, "Direct");
+    fn_0064d530(self, 0, 1, "Interpolation");
+    return self;
+}
 
 namespace RBX {
 
-// INFERRED: property descriptor object constructed in place; layout unknown.
-struct PropTorsoDesc {
-    char storage[64];
-    __forceinline PropTorsoDesc() {
-        MemFnRep getter = { (void*)&fn_005d8b10, (int)0xfffffeb4, 0 };
-        MemFnRep setter = { (void*)&fn_005dc600, (int)0xfffffeb4, 0 };
-        fn_005da4e0(this, (int)0xfffffeb4, "Torso", "Data", getter, setter, 1);
+// INFERRED: base type owning a heap buffer at +0x18
+struct PropBase {
+    char pad[0x14];
+    char* owned;
+    virtual void f() {}
+    virtual ~PropBase() {
+        delete owned;
     }
-    ~PropTorsoDesc() {}
 };
 
-PropTorsoDesc propTorso;
+// INFERRED: derived type; its vptr is reset to the base vtable after the base body
+struct PropTest3 : public PropBase {
+    virtual ~PropTest3() {}
+};
 
-} // namespace RBX
+static PropTest3 prop_Test3;
+
+}
+
+// INFERRED: unknown globals declared as externs
+extern "C" void* g_00971350;
+extern "C" void* g_00971338;
+// INFERRED: base vtable symbol stored at 0x80b730
+extern "C" char g_0080b730;
+
+extern "C" void fn_007fbed0(void)
+{
+    if (g_00971350)
+        operator delete(g_00971350);
+    g_00971338 = &g_0080b730;
+}
+
+#include <new>
+
+// INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
+// with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.
+// The base destructor takes only ecx (this), so it is declared with a single
+// __fastcall parameter. This keeps the compiler from zeroing edx before the call.
+extern "C" void __fastcall fn_006435c0(void* self);
+
+// INFERRED: unknown vtable globals, referenced by address only
+extern "C" char g_0084cc38[];
+extern "C" char g_0084cc30[];
+
+struct Obj666da0
+{
+    const void* table0;
+    const void* table1;
+};
+
+extern "C" Obj666da0* __fastcall fn_00666520(Obj666da0* self, int unusedEdx, unsigned int flags)
+{
+    self->table0 = g_0084cc38;
+    self->table1 = g_0084cc30;
+    fn_006435c0(self);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}

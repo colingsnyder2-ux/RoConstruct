@@ -1,10 +1,10 @@
 // =============================================================================
-// DataModel__DataModelRecovery_00578ef0.cpp
+// DebrisService__ErrorUploader2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel__DataModelRecovery_00578ef0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DebrisService__ErrorUploader2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,77 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/DataModel.h"
-#include "util/RunStateOwner.h"
+#include "ErrorUploaderState.h"
+#include "util/Http.h"
+#include "util/standardout.h"
+#include <boost/bind.hpp>
+#include <boost/thread/recursive_mutex.hpp>
+#include <fstream>
+#include <queue>
+#include <sstream>
 
-// Recovery views for EXTERNAL call targets only. RBX::DataModel itself is the
-// authentic header class below. Names of external methods are provisional;
-// identity/references are proven by the prover against the original image.
-namespace {
-struct WorkspaceView {
-    void setMouseCommand(void*);
-    void clearMouseCommand();
-    void setBoundCommand(void*);
-};
-struct InstanceView {
-    void clear();
-    void reset();
-    void stop();
-    void finish();
-};
-struct ScriptView {
-    // INFERRED: target passes LEA of +0x14 as the first dispatcher argument.
-    char pad[0x14];
-    int dispatchTag;
-    void finish();
-};
-struct DispatcherView {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void dispatch(void*, const bool&);
-};
-struct DataModelViews {
-    InstanceView* getFirst();
-    InstanceView* getSecond();
-    InstanceView* getThird();
-    InstanceView* getFourth();
-    ScriptView* getLast();
-};
-extern DispatcherView* dispatcher;
+ErrorUploader::ErrorUploader()
+    : state(new data()), thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
+{
 }
 
-namespace RBX
+ErrorUploader::~ErrorUploader()
 {
-void DataModel::clearContents()
-{
-    ((WorkspaceView*)workspace.get())->setMouseCommand(0);
-    ((WorkspaceView*)workspace.get())->clearMouseCommand();
-    ((WorkspaceView*)workspace.get())->setBoundCommand(0);
-    ((InstanceView*)starterPackService.get())->clear();
+}
 
-    DataModelViews* self = (DataModelViews*)this;
-    if (InstanceView* p = self->getFirst())
-        p->clear();
-    if (InstanceView* p = self->getSecond())
-        p->reset();
-    if (InstanceView* p = self->getThird())
-        p->stop();
-    if (InstanceView* p = self->getFourth())
-        p->clear();
-    if (ScriptView* p = self->getLast())
+RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
+{
     {
-        p->finish();
-        struct Pair { void* v; bool f; } pr = { &p->dispatchTag, false };
-        void* value = pr.v;
-        bool flag = pr.f;
-        dispatcher->dispatch(value, flag);
+        std::string file;
+        {
+            boost::recursive_mutex::scoped_lock lock(state->sync);
+            if (state->files.empty())
+                return RBX::worker_thread::done;
+            file = state->files.front();
+        }
+        try
+        {
+            std::string url = state->url + "?filename=" + file;
+            std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
+            std::string response;
+            RBX::Http(url).post(data, true, response);
+        }
+        catch (std::exception& e)
+        {
+            RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
+        }
+        {
+            boost::recursive_mutex::scoped_lock lock(state->sync);
+            state->files.pop();
+        }
+        return RBX::worker_thread::more;
     }
-}
-
-DataModel::~DataModel()
-{
-    if (runService)
-        runService->Notifier<RunService, RunTransition>::removeListener(this);
-}
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0049f800.cpp
+// AutoRecover_0053f580.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049f800.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0053f580.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,46 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <functional>
-#include <boost/shared_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/signal.hpp>
+// INFERRED: layout and helper signatures taken from the disassembly only; not compiled or diffed.
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00541030(void* self);
+extern "C" int __fastcall fn_0071f210(int self, int unusedEdx, void* out);
+extern "C" void __fastcall fn_004e6c00(int self);
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00502a70(void* self);
 
-namespace RBX { class Instance; }
+struct Tmp8 { int a, b; };
 
-// INFERRED: the template arguments are taken from the mangled name
-// ?connect@?$signal1@XV?$shared_ptr@VInstance@RBX@@@boost@@U?$last_value@X@2@HU?$less@H@std@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@boost@@...
-typedef boost::signal1<
-    void,
-    boost::shared_ptr<RBX::Instance>,
-    boost::last_value<void>,
-    int,
-    std::less<int>,
-    boost::function1<void, boost::shared_ptr<RBX::Instance>, std::allocator<void> >
-> InstanceSignal1;
-
-// Explicit instantiation of only the connect(slot, at) member (ret 0xc: hidden return, slot, at).
-template boost::signals::connection
-InstanceSignal1::connect(const InstanceSignal1::slot_type& in_slot,
-                         boost::signals::connect_position at);
+extern "C" void __fastcall fn_0053f580(char* self, int unusedEdx, int arg)
+{
+    {
+        Tmp8 t;
+        fn_00540fb0(&t, 0, arg);
+        fn_00540ce0(self + 0x28, 0, (int)&t);
+        fn_00541030(&t);
+    }
+    {
+        Tmp8 t;
+        fn_00540fb0(&t, 0, arg);
+        fn_00540ce0(self + 0x48, 0, (int)&t);
+        fn_00541030(&t);
+    }
+    int ptr[4];
+    int r = fn_0071f210(arg, 0, ptr);
+    fn_004e6c00(r + 0x20);
+    if ((unsigned char)fn_00402410(ptr, 0)) {
+        int tmp;
+        int copy = fn_005410d0(&tmp, 0, (int)ptr);
+        fn_005400f0(self, 0, copy);
+        fn_004d8320(self, 0, arg);
+    } else {
+        fn_004d8320(self, 0, arg);
+    }
+    fn_0053f470(self, 0, arg);
+    fn_00502a70(ptr);
+}

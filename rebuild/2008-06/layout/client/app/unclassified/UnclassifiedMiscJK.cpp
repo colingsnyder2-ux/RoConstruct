@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004739f0.cpp
+// AutoRecover_004ef650.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004739f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ef650.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,132 +16,52 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <cstdlib>
-
-// INFERRED: no native headers were provided, so the GL imports and the minimal
-// G3D::Texture layout are declared locally from the disassembly offsets.
+// INFERRED: structure is a find-or-create in a std::map<Vector3, Texture*> registry guarded by a mutex; exact types unknown.
 extern "C" {
-__declspec(dllimport) void __stdcall glPushAttrib(unsigned mask);
-__declspec(dllimport) void __stdcall glPushClientAttrib(unsigned mask);
-__declspec(dllimport) void __stdcall glPopAttrib(void);
-__declspec(dllimport) void __stdcall glPopClientAttrib(void);
-__declspec(dllimport) void __stdcall glReadBuffer(unsigned mode);
-__declspec(dllimport) void __stdcall glEnable(unsigned cap);
-__declspec(dllimport) void __stdcall glDisable(unsigned cap);
-__declspec(dllimport) void __stdcall glBindTexture(unsigned target, unsigned tex);
-__declspec(dllimport) unsigned __stdcall glGetError(void);
-__declspec(dllimport) void __stdcall glGetDoublev(unsigned pname, double* v);
-__declspec(dllimport) void __stdcall glCopyTexImage2D(unsigned target, int level, unsigned fmt,
-                                                      int x, int y, int w, int h, int border);
-
-extern int fn_00483a00(int a1);
-extern int fn_00472f10(int a1);
-
-// INFERRED: globals (by original address)
-extern bool g_00096ee7e;                         // 0x96ee7e: multitexture supported
-extern void(__stdcall* g_0096f804)(unsigned);    // 0x96f804: glActiveTextureARB
-extern unsigned g_0096ef44;                      // 0x96ef44: texture memory counter
-extern bool g_0096efac;                          // 0x96efac: ignore-always flag
-extern bool(__cdecl* g_0094278c)(const char*, const std::string&, const char*, int, bool*, bool); // assert handler
+void __cdecl fn_00557330(void (*once)(), long* flag);
+void __fastcall fn_00563090(void* self, int unusedEdx);
+void __fastcall fn_005630e0(void* self, int unusedEdx);
+int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
+void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
+int __fastcall fn_00500350(void* self, int unusedEdx, int a1, int a2);
+int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
+void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr);
 }
 
-namespace G3D
+struct Vec3Key { float x, y, z; };
+
+extern char* g_registry; // INFERRED: singleton at 0x972734
+extern long g_registryOnce;
+void registryInit();
+
+extern "C" int fn_004ef650(const float* v, int arg2)
 {
-namespace _internal
-{
-void _releaseInputGrab_();
-void _restoreInputGrab_();
-}
-unsigned getCurrentBuffer(bool useBackBuffer);
-void glDisableAllTextures();
+    fn_00557330(registryInit, &g_registryOnce);
+    char* reg = g_registry;
+    void* mutex = reg + 0x10;
+    fn_00563090(mutex, 0);
 
-class Texture {
-public:
-    unsigned sizeInMemory() const;
-    char pad0[0x0c];
-    unsigned textureID;      // 0x0c
-    char pad1[0x10];
-    char sub20[0x38];        // 0x20
-    int dimension;           // 0x58
-    char pad2[4];
-    struct Fmt { char p[0x14]; unsigned openGLFormat; }* format; // 0x60
-    int w;                   // 0x64
-    int h;                   // 0x68
-    int d;                   // 0x6c
-    bool dirty;              // 0x70
-};
-}
+    Vec3Key key;
+    key.x = v[0];
+    key.y = v[1];
+    key.z = v[2];
 
-// INFERRED: iRound (original used fistp)
-static inline int iRoundD(double x) { return (int)(x + 0.5); }
+    char* map = reg + 0x1c;
+    int out[2];
+    fn_004e8690(map, 0, (int)out, (int)&key);
 
-extern "C" void __fastcall fn_004739f0(G3D::Texture* self, int unusedEdx, const float* rect, bool useBackBuffer)
-{
-    glPushAttrib(0xfffff);
-    glPushClientAttrib((unsigned)-1);
-    if (g_00096ee7e) g_0096f804(0x84c0);
-
-    glReadBuffer(G3D::getCurrentBuffer(useBackBuffer));
-
-    g_0096ef44 -= self->sizeInMemory();
-
-    self->w = (int)(rect[2] - rect[0]);
-    self->h = (int)(rect[3] - rect[1]);
-    self->d = 1;
-
-    if (g_00096ee7e) g_0096f804(0x84c0);
-    G3D::glDisableAllTextures();
-
-    unsigned target;
-    switch (self->dimension) {
-    case 4:
-        target = 0x84f5;
-        break;
-    case 5:
-    case 7:
-        target = 0x8513;
-        break;
-    default:
-        target = 0xde1;
-        break;
+    int result;
+    if (out[1] == *(int*)(map + 0x18)) {
+        int obj = 0;
+        void* mem = fn_006a0920(0, 0, 0x8c);
+        if (mem)
+            obj = fn_00500350(mem, 0, (int)v, arg2);
+        int ref = fn_004ea140(map, 0, (int)&key);
+        fn_00598fa0((void*)ref, 0, obj);
+        result = obj;
+    } else {
+        result = *(int*)(out[1] + 0x1c);
     }
-
-    glEnable(target);
-    glBindTexture(target, self->textureID);
-    unsigned e = glGetError();
-
-    if (!g_0096efac && e != 0) {
-        G3D::_internal::_releaseInputGrab_();
-        if (g_0094278c) {
-            std::string msg = std::string("Error encountered during glBindTexture: ")
-                              + (const char*)fn_00483a00((int)e);
-            bool r = g_0094278c("e == GL_NONE", msg, ".\\glg3dcpp\\Texture.cpp", 0x51c,
-                                &g_0096efac, true);
-            if (r) {
-                exit(-1);
-            }
-        }
-        G3D::_internal::_restoreInputGrab_();
-    }
-
-    double vp[4];
-    glGetDoublev(0xba2, vp);
-    double vh = vp[3];
-
-    int h = iRoundD(rect[3] - rect[1]);
-    int w = iRoundD(rect[2] - rect[0]);
-    int y = iRoundD(vh - (double)rect[3]);
-    int x = iRoundD(rect[0]);
-
-    glCopyTexImage2D(target, 0, self->format->openGLFormat, x, y, w, h, 0);
-
-    fn_00472f10((int)(self->sub20));
-
-    glDisable(target);
-    self->dirty = true;
-    glPopClientAttrib();
-    glPopAttrib();
-
-    g_0096ef44 += self->sizeInMemory();
+    fn_005630e0(mutex, 0);
+    return result;
 }

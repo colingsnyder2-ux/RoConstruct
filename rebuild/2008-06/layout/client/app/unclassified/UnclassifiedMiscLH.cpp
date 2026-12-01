@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0069fd4a.cpp
+// Renderable__AutoRecover_0069fd3e.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd4a.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd3e.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: This function is a thunk that jumps through a function pointer table.
-// The disassembly shows: jmp dword ptr [0x804168]
-// This is a typical pattern for virtual function implementations that are redirected
-// through a table, possibly for DLL boundary crossing or dynamic dispatch.
-
-extern "C" void (__thiscall *g_00804168)(const void*);
+// INFERRED: 0x0069fd3e is only an import thunk (jmp dword ptr [0x804160]) for
 
 namespace Ogre
 {
-    class Node
-    {
-    protected:
-        virtual void _updateFromParent() const;
-    };
-}
+	// INFERRED: stand-in for the imported implementation in the Ogre DLL.
+	class RenderableImport
+	{
+	public:
+		__declspec(dllimport) bool getPolygonModeOverrideableImpl(void) const;
+	};
 
-void Ogre::Node::_updateFromParent() const
-{
-    // INFERRED: Call through the function pointer stored in the global table
-    g_00804168(this);
+	class Renderable
+	{
+	public:
+		virtual bool getPolygonModeOverrideable(void) const;
+	};
+
+	bool Renderable::getPolygonModeOverrideable(void) const
+	{
+		return reinterpret_cast<const RenderableImport*>(this)->getPolygonModeOverrideableImpl();
+	}
 }

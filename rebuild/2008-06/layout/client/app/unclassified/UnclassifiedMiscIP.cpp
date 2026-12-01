@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ab470.cpp
+// AutoRecover_004e9020.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ab470.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9020.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
-extern "C" unsigned int __cdecl fn_00572690();
+struct Slot { int a; int b; int c; };
+extern "C" void* __stdcall fn_005875e0(void* desc);
+extern "C" int __fastcall fn_004e8e70(void* self, int unusedEdx, void* a1, void* a2, void* a3, int a4);
 
-extern "C" unsigned int fn_004ab470() {
-    static unsigned int value = fn_00572690();
-    return value;
+// INFERRED: 5875e0 takes one stack arg (no ecx set); remaining 4 pushes feed 4e8e70.
+extern "C" Slot* __fastcall fn_004e9020(void* self, int unusedEdx, Slot* out, void* desc, void* a3, void* a4)
+{
+    volatile int zero = 0;
+    (void)zero;
+    if (desc) {
+        void* sig = fn_005875e0(desc);
+        fn_004e8e70((char*)sig + 0x10, 0, out, &a4, a3, 0);
+        return out;
+    }
+    out->b = 0;
+    out->c = 0;
+    *((char*)out + 0xc) = 0;
+    return out;
 }

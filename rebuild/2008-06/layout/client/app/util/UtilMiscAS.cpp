@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0040d690.cpp
+// Inferred_00554460.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0040d690.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_00554460.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/Metadata.h"
-#include "util/Object.h"
+// INFERRED: RBX::RunService::sub_00554460 (placeholder name for 00554460 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/RunStateOwner.h"
 
-namespace RBX
+void RBX::RunService::sub_00554460()
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
+    if (runThread)
+        runThread->join();
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Properties, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sProperties>::Creator::create() const;

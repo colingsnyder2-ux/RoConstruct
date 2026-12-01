@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054b520.cpp
+// WF_range_0049f500_0049f500_0049f500.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054b520.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/WF_range_0049f500_0049f500_0049f500.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,191 +16,46 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <stdexcept>
-#include <algorithm>
+extern "C" void* (__cdecl *malloc)(unsigned int);
+void __cdecl operator delete(void*);
 
-// INFERRED: this is std::_Tree<set<int>>::erase(const_iterator) from MSVC 9 (set<int>).
-// INFERRED: the original was built without optimisation (frame pointer, every helper
-// called out of line), so optimisation is switched off for this function.
-// INFERRED: node accessors are cdecl (push arg / add esp,4 in the disassembly).
-
-typedef void* NodePtr;
-
-struct TreeIter {
-    int   cont;   // INFERRED: checked-iterator container proxy
-    void* ptr;    // INFERRED: node pointer
+// INFERRED: exe ??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z: both types are global (RakNet), not RBX::Network
+class RakPeerInterface;
+struct SystemAddress {
+    unsigned int address;
+    unsigned short port;
 };
-
-struct Local_0054b520 {
-    TreeIter* erase(TreeIter* ret, int whereCont, void* wherePtr);
-};
-struct TreeObj;
-
-extern "C" {
-    char*     fn_0054c600(NodePtr n);   // _Isnil
-    NodePtr*  fn_0054c630(NodePtr n);   // _Left
-    NodePtr*  fn_00541da0(NodePtr n);   // _Right
-    NodePtr*  fn_0054c640(NodePtr n);   // _Parent
-    char*     fn_0054c5f0(NodePtr n);   // _Color
-    NodePtr   fn_0054ce80(NodePtr n);   // _Min
-    NodePtr   fn_0054ce40(NodePtr n);   // _Max
-
-    NodePtr*  __fastcall fn_005423f0(void* self);            // _Root
-    NodePtr*  __fastcall fn_005508e0(void* self);            // _Lmost
-    NodePtr*  __fastcall fn_0054cec0(void* self);            // _Rmost
-    int       __fastcall fn_0054cd10(void* self, int unusedEdx, NodePtr n); // _Lrotate
-    int       __fastcall fn_0054cee0(void* self, int unusedEdx, NodePtr n); // _Rrotate
-    int       __fastcall fn_0054d100(void* self, int unusedEdx, NodePtr n); // destroy
-    int       __fastcall fn_00543610(void* self, int unusedEdx, NodePtr n, int count); // deallocate
-    TreeIter* __fastcall fn_00544730(void* self, int unusedEdx, TreeIter* ret, int cont, void* ptr); // _Make_iter
-
-    NodePtr   __fastcall fn_0054bf70(TreeIter* self);  // _Mynode
-    int       __fastcall fn_0054db80(TreeIter* self);  // operator++
-}
-
-#pragma optimize("", off)
-
-// INFERRED: 'where' iterator passed by value occupies [ebp+0xc]/[ebp+0x10]
-#define WHERE ((TreeIter*)&whereCont)
-
-TreeIter* Local_0054b520::erase(TreeIter* ret, int whereCont, void* wherePtr)
+namespace RBX
 {
-    if (*fn_0054c600(fn_0054bf70(WHERE)) != 0)
-        throw std::out_of_range("invalid map/set<T> iterator");
-
-    NodePtr _Erasednode = fn_0054bf70(WHERE);
-    fn_0054db80(WHERE);
-
-    NodePtr _Fixnode;
-    NodePtr _Pnode = _Erasednode;
-    NodePtr _Fixnodeparent;
-
-    if (*fn_0054c600(*fn_0054c630(_Pnode)) != 0)
-        _Fixnode = *fn_00541da0(_Pnode);
-    else if (*fn_0054c600(*fn_00541da0(_Pnode)) != 0)
-        _Fixnode = *fn_0054c630(_Pnode);
-    else {
-        _Pnode = fn_0054bf70(WHERE);
-        _Fixnode = *fn_00541da0(_Pnode);
-    }
-
-    if (_Pnode == _Erasednode) {
-        _Fixnodeparent = *fn_0054c640(_Erasednode);
-        if (*fn_0054c600(_Fixnode) == 0)
-            *fn_0054c640(_Fixnode) = _Fixnodeparent;
-
-        if (*fn_005423f0(this) == _Erasednode)
-            *fn_005423f0(this) = _Fixnode;
-        else if (*fn_0054c630(_Fixnodeparent) == _Erasednode)
-            *fn_0054c630(_Fixnodeparent) = _Fixnode;
-        else
-            *fn_00541da0(_Fixnodeparent) = _Fixnode;
-
-        if (*fn_005508e0(this) == _Erasednode)
-            *fn_005508e0(this) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce80(_Fixnode);
-
-        if (*fn_0054cec0(this) == _Erasednode)
-            *fn_0054cec0(this) = (*fn_0054c600(_Fixnode) != 0) ? _Fixnodeparent : fn_0054ce40(_Fixnode);
-    } else {
-        *fn_0054c640(*fn_0054c630(_Erasednode)) = _Pnode;
-        *fn_0054c630(_Pnode) = *fn_0054c630(_Erasednode);
-
-        if (_Pnode == *fn_00541da0(_Erasednode))
-            _Fixnodeparent = _Pnode;
-        else {
-            _Fixnodeparent = *fn_0054c640(_Pnode);
-            if (*fn_0054c600(_Fixnode) == 0)
-                *fn_0054c640(_Fixnode) = _Fixnodeparent;
-            *fn_0054c630(_Fixnodeparent) = _Fixnode;
-            *fn_00541da0(_Pnode) = *fn_00541da0(_Erasednode);
-            *fn_0054c640(*fn_00541da0(_Erasednode)) = _Pnode;
-        }
-
-        if (*fn_005423f0(this) == _Erasednode)
-            *fn_005423f0(this) = _Pnode;
-        else if (*fn_0054c630(*fn_0054c640(_Erasednode)) == _Erasednode)
-            *fn_0054c630(*fn_0054c640(_Erasednode)) = _Pnode;
-        else
-            *fn_00541da0(*fn_0054c640(_Erasednode)) = _Pnode;
-
-        *fn_0054c640(_Pnode) = *fn_0054c640(_Erasednode);
-        std::swap(*fn_0054c5f0(_Pnode), *fn_0054c5f0(_Erasednode));
-    }
-
-    if (*fn_0054c5f0(_Erasednode) == 1) {
-        for (; _Fixnode != *fn_005423f0(this) && *fn_0054c5f0(_Fixnode) == 1;
-             _Fixnodeparent = *fn_0054c640(_Fixnode))
-        {
-            if (_Fixnode == *fn_0054c630(_Fixnodeparent)) {
-                _Pnode = *fn_00541da0(_Fixnodeparent);
-                if (*fn_0054c5f0(_Pnode) == 0) {
-                    *fn_0054c5f0(_Pnode) = 1;
-                    *fn_0054c5f0(_Fixnodeparent) = 0;
-                    fn_0054cd10(this, 0, _Fixnodeparent);
-                    _Pnode = *fn_00541da0(_Fixnodeparent);
-                }
-                if (*fn_0054c600(_Pnode) != 0)
-                    _Fixnode = _Fixnodeparent;
-                else if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1
-                      && *fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
-                    *fn_0054c5f0(_Pnode) = 0;
-                    _Fixnode = _Fixnodeparent;
-                } else {
-                    if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1) {
-                        *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
-                        *fn_0054c5f0(_Pnode) = 0;
-                        fn_0054cee0(this, 0, _Pnode);
-                        _Pnode = *fn_00541da0(_Fixnodeparent);
-                    }
-                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
-                    *fn_0054c5f0(_Fixnodeparent) = 1;
-                    *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
-                    fn_0054cd10(this, 0, _Fixnodeparent);
-                    break;
-                }
-            } else {
-                _Pnode = *fn_0054c630(_Fixnodeparent);
-                if (*fn_0054c5f0(_Pnode) == 0) {
-                    *fn_0054c5f0(_Pnode) = 1;
-                    *fn_0054c5f0(_Fixnodeparent) = 0;
-                    fn_0054cee0(this, 0, _Fixnodeparent);
-                    _Pnode = *fn_0054c630(_Fixnodeparent);
-                }
-                if (*fn_0054c600(_Pnode) != 0)
-                    _Fixnode = _Fixnodeparent;
-                else if (*fn_0054c5f0(*fn_00541da0(_Pnode)) == 1
-                      && *fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
-                    *fn_0054c5f0(_Pnode) = 0;
-                    _Fixnode = _Fixnodeparent;
-                } else {
-                    if (*fn_0054c5f0(*fn_0054c630(_Pnode)) == 1) {
-                        *fn_0054c5f0(*fn_00541da0(_Pnode)) = 1;
-                        *fn_0054c5f0(_Pnode) = 0;
-                        fn_0054cd10(this, 0, _Pnode);
-                        _Pnode = *fn_0054c630(_Fixnodeparent);
-                    }
-                    *fn_0054c5f0(_Pnode) = *fn_0054c5f0(_Fixnodeparent);
-                    *fn_0054c5f0(_Fixnodeparent) = 1;
-                    *fn_0054c5f0(*fn_0054c630(_Pnode)) = 1;
-                    fn_0054cee0(this, 0, _Fixnodeparent);
-                    break;
-                }
-            }
-        }
-        *fn_0054c5f0(_Fixnode) = 1;
-    }
-
-    fn_0054d100((char*)this + 0xc, 0, _Erasednode);
-    fn_00543610((char*)this + 0xc, 0, _Erasednode, 1);
-
-    if (*(unsigned int*)((char*)this + 0x1c) > 0)
-        *(unsigned int*)((char*)this + 0x1c) = *(unsigned int*)((char*)this + 0x1c) - 1;
-
-    fn_00544730(this, 0, ret, whereCont, wherePtr);
-    return ret;
+class Script;
+template<class T> class Creatable;
+namespace Network
+{
+class Replicator {
+    char storage[0x2d68];
+public:
+    Replicator(SystemAddress, RakPeerInterface*);
+    static void* operator new(unsigned int size) { return malloc(size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+};
+}
 }
 
-#undef WHERE
+namespace boost
+{
+template<class T> class shared_ptr {
+    T* pointer;
+    void* count;
+public:
+    template<class Y, class D> shared_ptr(Y*, D);
+};
+}
 
-#pragma optimize("", on)
+// NEEDS-DECL: boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress, RakPeerInterface*)
+boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress addr, RakPeerInterface* peer)
+{
+    int tag = 0;
+    *reinterpret_cast<volatile char*>(&tag) = 0;
+    return boost::shared_ptr<RBX::Script>(
+        reinterpret_cast<RBX::Script*>(new RBX::Network::Replicator(addr, peer)), tag);
+}

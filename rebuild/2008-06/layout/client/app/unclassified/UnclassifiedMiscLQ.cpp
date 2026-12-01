@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff54.cpp
+// FunctorInst_00596bd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff54.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00596bd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
-namespace Ogre
-{
-	class Vector3
-	{
-	public:
-		float x, y, z;
-	};
-
-	class SceneNode;
-}
-
-// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
-extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
-
-namespace Ogre
-{
-	class SceneNode
-	{
-	public:
-		virtual const Vector3& getAutoTrackLocalDirection(void);
-	};
-
-	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
-	{
-		return fn_008042e8(this);
-	}
-}
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+typedef boost::detail::tss_adapter<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > F;
+template boost::thread_specific_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >::thread_specific_ptr();

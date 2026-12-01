@@ -1,82 +1,70 @@
-// INFERRED: layout taken from the disassembly: vtable at +0, heap handle at +4, owns-heap flag at +8.
-struct HeapHolder {
-    void* m_vtable;
-    void* m_heap;
-    char  m_ownsHeap;
-};
+extern "C" int __fastcall fn_00503100(void* self, int unusedEdx, int a1); // INFERRED: G3D Array<const void*>::resize
+extern "C" int __fastcall fn_004806b0(void* self, int unusedEdx, int a1); // INFERRED: G3D Array resize
+extern "C" int __fastcall fn_0054bda0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_0054ae90(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_0054ad30(void* self, int unusedEdx);
 
-// INFERRED: unknown global at 0x00871f58 (a vtable) stored into the object's first dword.
-extern "C" char g_00871f58[];
+// INFERRED: unknown globals (static objects) in the original image
+extern "C" char g_009738ac[];
+extern "C" char g_009738c4[];
+extern "C" char g_009738f0[];
+extern "C" char g_009738fc[];
+extern "C" char g_00973928[];
+extern "C" char g_00973934[];
 
-extern "C" __declspec(dllimport) int __stdcall HeapDestroy(void* hHeap);
-
-extern "C" void __fastcall fn_007a5d12(HeapHolder* self, int unusedEdx)
+extern "C" void fn_00547f60()
 {
-    self->m_vtable = g_00871f58;
-    if (self->m_ownsHeap != 0) {
-        void* h = self->m_heap;
-        if (h != 0) {
-            HeapDestroy(h);
-        }
-    }
+    fn_00503100(g_009738f0, 0, 1);
+    fn_00503100(g_009738fc, 0, 1);
+    fn_0054bda0(g_00973934, 0, 1);
+    fn_00503100(g_00973928, 0, 1);
+    fn_004806b0(g_009738c4, 0, 1);
+    *(int*)fn_0054ae90(g_009738c4, 0, 0) = 1;
+    fn_0054ad30(g_009738ac, 0);
 }
 
-#include <windows.h>
-#include <intrin.h>
+// INFERRED: layout from the disassembly. Members at 0x0 (base, filled by fn_0054bf50),
+// 0xc list, 0x18 (fn_0054bfe0), 0x24 list, 0x30 HuffmanEncodingTree.
+struct Fn54A9F0Obj;
 
-// INFERRED: ATL thunk pool init (atlthunk.obj, _InitThunkPool).
-extern "C" void* g_0097f308;
-extern "C" FARPROC g_0097f30c;
-extern "C" FARPROC g_0097f310;
+extern "C" int __fastcall fn_0054bf50(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
+extern "C" int __fastcall fn_0054bfe0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00481520(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004f0810(void* self, int unusedEdx);
 
-extern "C" BOOL fn_007a5f56(void)
+extern "C" Fn54A9F0Obj* __fastcall fn_0054a9f0(Fn54A9F0Obj* self, int unusedEdx)
 {
-    if (IsProcessorFeaturePresent(12) == FALSE)
-    {
-        g_0097f308 = (void*)1;
-        return TRUE;
-    }
-
-    HMODULE hKernel = LoadLibraryA("kernel32.dll");
-    if (hKernel != NULL)
-    {
-        g_0097f30c = GetProcAddress(hKernel, "InterlockedPushEntrySList");
-        g_0097f310 = GetProcAddress(hKernel, "InterlockedPopEntrySList");
-    }
-
-    if (g_0097f30c == NULL || g_0097f310 == NULL)
-        return FALSE;
-
-    // INFERRED: &NtCurrentTeb()->ProcessEnvironmentBlock->AtlThunkSListPtr32
-    void* volatile* pHeader = (void* volatile*)(*(char**)((char*)__readfsdword(0x18) + 0x30) + 0x34);
-    void* pool = *pHeader;
-    if (pool == NULL)
-    {
-        LONG* block = (LONG*)HeapAlloc(GetProcessHeap(), 0, 8);
-        if (block == NULL)
-            return FALSE;
-        block[0] = 0;
-        block[1] = 0;
-        if (InterlockedCompareExchange((volatile LONG*)pHeader, (LONG)block, 0) != 0)
-            HeapFree(GetProcessHeap(), 0, block);
-        pool = *pHeader;
-    }
-    g_0097f308 = pool;
-    return TRUE;
+    char* p = (char*)self;
+    // INFERRED: disassembly pushes no stack args to fn_0054bf50 here; the callee
+    // reads them as garbage, so pass zeros to keep the call shape.
+    fn_0054bf50(p, 0, 0, 0, 0, 0, 0, 0);
+    fn_00481520(p + 0xc, 0);
+    fn_0054bfe0(p + 0x18, 0);
+    fn_00481520(p + 0x24, 0);
+    fn_004f0810(p + 0x30, 0);
+    return self;
 }
 
-// 2008-06 007a60ea (43 B, ret 4): bounds-checked element address of a 16-bit-element array (data +0, count +4); an
-// out-of-range index raises STATUS_ARRAY_BOUNDS_EXCEEDED (0xC000008C) non-continuable. Function-map attributes it to
-// util/http.cpp, but it is a statically linked ATL/XTP array helper (CXTIconHandle range). Names INFERRED from the body.
-struct Fn007a60eaArray16 {
-    short* data;
-    int count;
-    short* elementAt(int index);
-};
-short* Fn007a60eaArray16::elementAt(int index)
+namespace boost {
+    // ?call_once@boost@@YAXP6AXXZAAJ@Z
+    void call_once(void (*func)(), long& flag);
+}
+
+// INFERRED: one-time init routine at 0x54ab60
+extern "C" void fn_0054ab60();
+
+// INFERRED: once-flag guarding the init
+extern "C" long g_00973984;
+
+// INFERRED: singleton pointer filled in by the init routine
+extern "C" void* g_0097db44;
+
+#pragma optimize("", off)
+
+// INFERRED: singleton-style accessor: run one-time init guarded by the flag,
+// then return the stored pointer.
+extern "C" void* fn_0054ab40()
 {
-    if (index >= 0 && index < count)
-        return &data[index];
-    RaiseException(0xC000008C, EXCEPTION_NONCONTINUABLE, 0, 0);
-    __assume(0);   // INFERRED: target ends right after the RaiseException call (no epilogue)
+    boost::call_once(fn_0054ab60, g_00973984);
+    return g_0097db44;
 }

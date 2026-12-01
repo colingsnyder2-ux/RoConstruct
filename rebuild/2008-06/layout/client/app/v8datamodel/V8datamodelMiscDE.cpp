@@ -1,10 +1,10 @@
 // =============================================================================
-// spawnlocation__AutoRecover_005d1fa0.cpp
+// FlagStand__FlagStand.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/spawnlocation__AutoRecover_005d1fa0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/FlagStand__FlagStand.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,94 +16,149 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "v8datamodel/FlagStand.h"
+#include "reflection/signal.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/FlagStandService.h"
+#include "humanoid/Humanoid2008.h"
+#include "Network/Player.h"
+#include "Network/Players.h"
+#include <boost/bind.hpp>
+
 namespace RBX
 {
-class PartInstance;
-class SpawnLocation;
-extern char sSpawnLocation[];
+	char sFlagStand[] = "FlagStand"; // 0095be6c (doDeclare 005bf8e0, classDescriptor 005c38f0, constructor setName)
 
-template<class Class, class Base, const char* ClassName>
-class FactoryProduct;
-}
+	// Template members the shared headers only declare (same definitions as Team.cpp / SpawnLocation.cpp).
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
 
-typedef RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance,
-    RBX::sSpawnLocation> SpawnLocationFactoryProduct;
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
 
-// INFERRED: The ABI view exposes the hidden most-derived argument as an int.
-struct SpawnLocationFactoryProductStorage {
-    unsigned int data[257];
-    void __thiscall constructPartInstanceBase(int mostDerived);
-};
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
 
-#pragma comment(linker, "/alternatename:?constructPartInstanceBase@SpawnLocationFactoryProductStorage@@QAEXH@Z=??0PartInstance@RBX@@QAE@XZ")
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-extern "C" {
-extern char g_00849e6c[];
-extern char g_00846144[];
-extern char g_0083bb3c[];
-extern char g_0083bb2c[];
-extern char g_0083bb24[];
-extern char g_0083bb1c[];
-extern char g_0083bb0c[];
-extern char g_0083bafc[];
-extern char g_0083baec[];
-extern char g_0083badc[];
-extern char g_0083bacc[];
-extern char g_0083babc[];
-extern char g_0083bab0[];
-extern char g_0083baa0[];
-extern char g_0083ba94[];
-extern char g_0083ba7c[];
-extern char g_0083ba70[];
-extern char g_0083ba68[];
-extern char g_0083ba4c[];
-}
+	static Reflection::PropDescriptor<FlagStand, BrickColor> prop_Color(
+		"TeamColor",
+		"Data",
+		&FlagStand::getTeamColor,
+		&FlagStand::setTeamColor,
+		Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::SignalDesc<FlagStand, void(boost::shared_ptr<Instance>)> event_FlagCaptured("FlagCaptured", "Player");
 
-// MSVC 2008 byte match unverified for this translation unit.
-extern "C" SpawnLocationFactoryProduct* __fastcall fn_005d1fa0(
-    SpawnLocationFactoryProduct* self, int unusedEdx, int complete)
+	BrickColor FlagStand::getTeamColor() const
+	{
+		return teamColor;
+	}
+
+	FlagStand::FlagStand()
+	{
+		setName(sFlagStand);
+	}
+
+	Flag* FlagStand::GetFlag()
+	{
+		Primitive* primitive = getPrimitive();
+
+		for (RigidJoint* current = primitive->getFirstRigid(); current != NULL; current = primitive->getNextRigid(current))
+		{
+			for (int i = 0; i < 2; i++)
+			{
+				Flag* flag = dynamic_cast<Flag*>(PartInstance::fromPrimitive(current->getPrimitive(i))->getParent());
+				if (flag)
+					return flag;
+			}
+		}
+
+		return NULL;
+	}
+
+void FlagStand::AffixFlag(Flag* flag)
 {
-    SpawnLocationFactoryProductStorage* storage =
-        reinterpret_cast<SpawnLocationFactoryProductStorage*>(self);
-    volatile int state = 0;
-    if (complete) {
-        storage->data[0x134 / 4] = reinterpret_cast<unsigned int>(g_00849e6c);
-        storage->data[0x400 / 4] = reinterpret_cast<unsigned int>(g_00846144);
-    }
+	if (GetFlag())
+		return;
 
-    storage->constructPartInstanceBase(0);
+	flag->setParent(getParent());
+	PartInstance* handle = flag->getHandle();
+	if (!handle)
+		return;
 
-    int* table = (int*)storage->data[0x134 / 4];
-    storage->data[0] = reinterpret_cast<unsigned int>(g_0083bb3c);
-    storage->data[0x10 / 4] = reinterpret_cast<unsigned int>(g_0083bb2c);
-    storage->data[0x14 / 4] = reinterpret_cast<unsigned int>(g_0083bb24);
-    storage->data[0x20 / 4] = reinterpret_cast<unsigned int>(g_0083bb1c);
-    storage->data[0x24 / 4] = reinterpret_cast<unsigned int>(g_0083bb0c);
-    storage->data[0x44 / 4] = reinterpret_cast<unsigned int>(g_0083bafc);
-    storage->data[0x64 / 4] = reinterpret_cast<unsigned int>(g_0083baec);
-    storage->data[0x84 / 4] = reinterpret_cast<unsigned int>(g_0083badc);
-    storage->data[0xa4 / 4] = reinterpret_cast<unsigned int>(g_0083bacc);
-    storage->data[0xc4 / 4] = reinterpret_cast<unsigned int>(g_0083babc);
-    storage->data[0x130 / 4] = reinterpret_cast<unsigned int>(g_0083bab0);
-    storage->data[0x1a0 / 4] = reinterpret_cast<unsigned int>(g_0083baa0);
-    storage->data[0x1c0 / 4] = reinterpret_cast<unsigned int>(g_0083ba94);
-    storage->data[0x1cc / 4] = reinterpret_cast<unsigned int>(g_0083ba7c);
+	handle->setCoordinateFrame(G3D::CoordinateFrame());
 
-    *(unsigned int*)((char*)storage + 0x134 + table[1]) =
-        reinterpret_cast<unsigned int>(g_0083ba70);
-    *(unsigned int*)((char*)storage + 0x134 +
-        ((int*)storage->data[0x134 / 4])[2]) =
-        reinterpret_cast<unsigned int>(g_0083ba68);
-    *(unsigned int*)((char*)storage + 0x134 +
-        ((int*)storage->data[0x134 / 4])[3]) =
-        reinterpret_cast<unsigned int>(g_0083ba4c);
-
-    int offset = ((int*)storage->data[0x134 / 4])[1];
-    *(int*)((char*)storage + 0x130 + offset) = offset - 0x2b8;
-    offset = ((int*)storage->data[0x134 / 4])[2];
-    *(int*)((char*)storage + 0x130 + offset) = offset - 0x2c0;
-    offset = ((int*)storage->data[0x134 / 4])[3];
-    *(int*)((char*)storage + 0x130 + offset) = offset - 0x2c8;
-
-    return self;
+	G3D::Vector3 position = getLocation().translation;
+	position.y += 0.5f;
+	handle->moveToPoint(position);
+	handle->join();
 }
+
+	void FlagStand::setTeamColor(BrickColor color)
+	{
+		teamColor = color;
+		raisePropertyChanged(PartInstance::prop_Color);
+	}
+
+	// INFERRED: the 2007 openrbx FlagStand.h defines RegisterFlagStand / UnregisterFlagStand inline in the class
+	inline void FlagStandService::RegisterFlagStand(FlagStand* flagStand)
+	{
+		flagStands.push_back(flagStand);
+	}
+
+	inline void FlagStandService::UnregisterFlagStand(FlagStand* flagStand)
+	{
+		flagStands.remove(flagStand);
+	}
+
+	void FlagStand::onEvent_standTouched(boost::shared_ptr<Instance> other)
+	{
+		Instance* character = other->getParent();
+		if (!Humanoid::modelIsCharacter(character))
+			return;
+
+		Flag* flag = character->findFirstChildOfType<Flag>();
+		if (!flag)
+			return;
+
+		Network::Player* player = Network::Players::getPlayerFromCharacter(character);
+		if (!player)
+			return;
+		if (player->getNeutral())
+			return;
+
+		if (player->getTeamColor() == getTeamColor() && flag->getTeamColor() != getTeamColor())
+		{
+			event_FlagCaptured.fire(this, shared_from(player));
+
+			FlagStandService* flagStandService = ServiceProvider::create<FlagStandService>(this);
+			FlagStand* stand = flagStandService->FindClosestEmptyStandForFlag(flag);
+			if (stand)
+				stand->AffixFlag(flag);
+		}
+	}
+
+	void FlagStand::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+	{
+		if (oldProvider == NULL)
+		{
+			FlagStandService* flagStandService = newProvider ? newProvider->create<FlagStandService>() : NULL;
+			flagStandService->RegisterFlagStand(this);
+
+			standTouched = PartInstance::event_Touched.connect(this, boost::bind(&FlagStand::onEvent_standTouched, this, _1), 10);
+		}
+
+		if (newProvider == NULL)
+		{
+			FlagStandService* flagStandService = oldProvider ? oldProvider->create<FlagStandService>() : NULL;
+			flagStandService->UnregisterFlagStand(this);
+
+			standTouched.disconnect();
+		}
+	}
+}
+
+template class std::_Vector_const_iterator<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;
+template class std::_Vector_iterator<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;

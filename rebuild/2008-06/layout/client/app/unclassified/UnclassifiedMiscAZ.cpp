@@ -1,93 +1,153 @@
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with zero stack args here, unlike the 2-arg prototype in
-// the task text. It is probably the default constructor of a member (e.g. a
-// vertex or point sub-object).
-extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
+#include <new>
 
-namespace Wml {
+namespace RBX {
+    class TextureId {};
 
-// INFERRED: no class header was available, so this is a minimal layout.
-template <class Real>
-class ConvexHull2 {
-public:
-    class SortedVertex {
+    namespace Reflection {
+        // INFERRED: base descriptor with a virtual destructor, 0x18 bytes (vptr + 5 ints).
+        class PropDescriptorBase {
+        public:
+            int pad[5];
+            PropDescriptorBase() {}
+            virtual ~PropDescriptorBase() throw() {}
+        };
+
+        // INFERRED: owning buffer member (string/vector-like) at offset 0x18.
+        struct OwnedBuffer {
+            void* p;
+            OwnedBuffer() : p(0) {}
+            ~OwnedBuffer() throw() { if (p) ::operator delete(p); }
+        };
+
+        template<class T, int N>
+        class BoundProp : public PropDescriptorBase {
+        public:
+            OwnedBuffer owned;
+            BoundProp() {}
+        };
+    }
+
+    class Sky {
     public:
-        SortedVertex();
-        // INFERRED: members are unknown; the constructor only forwards to fn_00542930.
-        Real m_afData[3];
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
     };
+
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+
+#include <stdlib.h>
+
+// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
+// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
+struct VecIter {
+    void* proxy;
+    int*  ptr;
 };
 
-template <>
-ConvexHull2<float>::SortedVertex::SortedVertex()
+struct PtrVector {
+    void* proxy;      // +0
+    int   pad[2];     // +4, +8
+    int*  first;      // +0xc
+    int*  last;       // +0x10
+};
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: iterator operator+(ptrdiff_t)
+extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
+// INFERRED: vector::erase(first, last)
+extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
+
+extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
 {
-    fn_00542930(this, 0);
+    int* first = self->first;
+    int* last = self->last;
+    unsigned int size = (unsigned int)(last - first);
+
+    if (newSize > size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        fn_004c7a90(self, 0, (int)self->proxy, (int)last,
+                    (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
+        return;
+    }
+    if (newSize < size) {
+        if (first > last)
+            _invalid_parameter_noinfo();
+        void* proxy = self->proxy;
+        int* b = self->first;
+        if (b > self->last)
+            _invalid_parameter_noinfo();
+        VecIter it;
+        it.proxy = self->proxy;
+        it.ptr = b;
+        VecIter tmp;
+        VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
+        VecIter lastIt;
+        lastIt.proxy = proxy;
+        lastIt.ptr = last;
+        VecIter out;
+        fn_00445dc0(self, 0, &out, *r, lastIt);
+    }
 }
 
-} // namespace Wml
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
+struct Local_004c9930_Node;
 
-struct TreeSelf;
-struct TreeOut;
+struct Local_004c9930_ParentRef {
+    unsigned int* r;
+    operator Local_004c9930_Node*() const {
+        return (Local_004c9930_Node*)(*r & ~1u);
+    }
+    Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p) {
+        *r = (unsigned int)p | (*r & 1u);
+        return *this;
+    }
+};
 
-// INFERRED: types opaque; names from callee conventions in the disassembly.
-extern "C" void* __fastcall fn_00543580(TreeSelf* self, int unusedEdx, TreeSelf* arg1, int arg2);
-extern "C" void __fastcall fn_0054e320(TreeOut* self, int unusedEdx, void* arg1);
+struct Local_004c9930_Node {
+    unsigned int parentcolor_;
+    Local_004c9930_Node* left_;
+    Local_004c9930_Node* right_;
 
-extern "C" TreeOut* __fastcall fn_00541c70(TreeSelf* self, int unusedEdx, TreeOut* out, int key)
+    Local_004c9930_ParentRef parent() { Local_004c9930_ParentRef p; p.r = &parentcolor_; return p; }
+    Local_004c9930_Node*& left() { return left_; }
+    Local_004c9930_Node*& right() { return right_; }
+};
+
+extern "C" void fn_004c6710(Local_004c9930_Node*& x);
+extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
+
+static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-    fn_0054e320(out, 0, fn_00543580(self, 0, self, key));
-    return out;
+    if (!to_right) {
+        position->left() = x;
+        if (position == header) {
+            header->parent() = x;
+            header->right() = x;
+        } else if (position == header->left()) {
+            header->left() = x;
+        }
+    } else {
+        position->right() = x;
+        if (position == header->right()) {
+            header->right() = x;
+        }
+    }
+    x->parent() = position;
+    x->left() = 0;
+    x->right() = 0;
+    fn_004c6870(x, header->parent());
 }
 
-// INFERRED: takes one int argument and returns it plus 0x15 (cdecl)
-extern "C" int fn_00541d90(int value)
+extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-    return value + 0x15;
-}
-
-// INFERRED: returns arg + 8 (cdecl, pointer-offset accessor); argument type unknown.
-extern "C" char* fn_00541da0(char* self)
-{
-    return self + 8;
-}
-
-// INFERRED: the call site pushes one argument and cleans it with "add esp, 4",
-// so the callee behaves as a cdecl function taking one argument. This differs
-// from the 3-stack-arg __thiscall declaration given in the prompt.
-extern "C" int fn_0054c640(void* a1);
-
-extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx)
-{
-    // INFERRED: the field at +0x18 is a pointer; its real type is unknown.
-    void* field = *(void**)((char*)self + 0x18);
-    return fn_0054c640(field);
-}
-
-// INFERRED: the function takes one int-sized argument and returns it plus 0x1d (cdecl).
-extern "C" int fn_00542e00(int value)
-{
-    return value + 0x1d;
-}
-
-// INFERRED: self is a pointer-to-pointer holder; returns first dword of pointee or 0.
-extern "C" int __fastcall fn_00402400(int** self, int unusedEdx)
-{
-    int* p = *self;
-    if (p)
-        return *p;
-    return 0;
-}
-
-// INFERRED: takes a pointer argument and returns it offset by 0x14 bytes (cdecl).
-extern "C" char* fn_00543630(char* base)
-{
-    return base + 0x14;
-}
-
-// INFERRED: the target takes one pointer argument and returns the address
-// of the member at offset 0xc. The real types are unknown, so it is typed
-// as a byte pointer.
-extern "C" char* fn_00543640(char* self)
-{
-    return self + 0xc;
+    if (position->left() == 0 || position->left() == header) {
+        link_node(x, false, position, header);
+    } else {
+        fn_004c6710(position);
+        link_node(x, true, position, header);
+    }
 }

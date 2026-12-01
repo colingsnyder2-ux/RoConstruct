@@ -1,84 +1,40 @@
-// INFERRED: the target is only an import thunk (jmp [__imp_...]) into rgmain's
-// Ogre::MovableObject::_notifyManager. Reproduce it as a tail call through a
-// dllimport thiscall member with identical signature, which /O2 turns into a jmp.
+// =============================================================================
+// AutoRecover_00541ef0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541ef0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace Ogre {
+// INFERRED: this looks like std::set<int>::_Erase(_Nodeptr). Disassembly shows the
+// helpers 541d90/541da0/54c630 are called cdecl with one stack arg (no ecx setup),
+// so they are declared cdecl here rather than with the suggested __fastcall form.
+extern "C" char* fn_00541d90(int node);   // _Isnil(node) field address
+extern "C" int*  fn_00541da0(int node);   // _Right(node) field address
+extern "C" int*  fn_0054c630(int node);   // _Left(node) field address
+extern "C" int __fastcall fn_005442d0(void* self, int unusedEdx, int a1);   // destroy (this+0xc)
+extern "C" int __fastcall fn_00543610(void* self, int unusedEdx, int a1, int a2); // deallocate (this+0xc)
+extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1);
 
-class SceneManager;
-
-struct NotifyManagerImport
+extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1)
 {
-    __declspec(dllimport) void notifyManagerImpl(SceneManager* man);
-};
-
-class MovableObject
-{
-public:
-    virtual void _notifyManager(SceneManager* man);
-
-protected:
-    SceneManager* mManager;
-};
-
-void MovableObject::_notifyManager(SceneManager* man)
-{
-    reinterpret_cast<NotifyManagerImport*>(this)->notifyManagerImpl(man);
-}
-
-} // namespace Ogre
-
-#include <vector>
-
-namespace Ogre
-{
-    class Light;
-
-    class Node
-    {
-    public:
-        virtual const std::vector<Light*>& getLights() const;
-    };
-
-    // INFERRED: This is a thunk/import that jumps to the actual implementation
-    // The disassembly shows jmp dword ptr [0x80414c] which is an import table entry
-    extern "C" const std::vector<Light*>& (__thiscall *g_0080414c)(const Node*);
-
-    const std::vector<Light*>& Node::getLights() const
-    {
-        // INFERRED: Call through the import table pointer
-        return g_0080414c(this);
+    int node = a1;
+    while (*fn_00541d90(node) == 0) {
+        fn_00541ef0(self, 0, *fn_00541da0(node));
+        int cur = node;
+        node = *fn_0054c630(node);
+        fn_005442d0((char*)self + 0xc, 0, cur);
+        fn_00543610((char*)self + 0xc, 0, cur, 1);
     }
+    return 0;
 }
-
-// INFERRED: no class header was provided. Instead of hand-writing the thunk, I model the
-// layout that makes the compiler emit it: Player has a primary base of 0x14 bytes
-// (vptr + 16 bytes) and a second polymorphic base at offset 0x14 with a virtual destructor.
-// Player's destructor overrides the second base's, so the compiler generates the
-// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,0x14 ; jmp primary) in the vtable.
-namespace RBX {
-namespace Network {
-
-// INFERRED: placeholder for whatever the real first base is; 4-byte vptr + 16 bytes = 0x14
-struct PlayerBase0 {
-    virtual ~PlayerBase0();
-    char pad[16];
-};
-
-// INFERRED: placeholder for the real second base (at offset 0x14) with a virtual destructor
-struct PlayerBase1 {
-    virtual ~PlayerBase1();
-};
-
-class Player : public PlayerBase0, public PlayerBase1 {
-public:
-    Player();
-    virtual ~Player();
-};
-
-// Defining the constructor forces the vtable (and its adjustor thunks) to be emitted here.
-Player::Player()
-{
-}
-
-} // namespace Network
-} // namespace RBX

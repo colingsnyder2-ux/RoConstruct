@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0040a530.cpp
+// AutoRecover_006789e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0040a530.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_006789e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,78 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_0040a1c0(void* self, int unusedEdx, int a1, int a2, int a3);
+// INFERRED: the original unit was built with fast floating-point semantics
+#pragma float_control(except, off)
+#pragma float_control(precise, off)
+#include <algorithm>
+#include <utility>
 
-// INFERRED: layout from disassembly; vector of dwords at +0x10/+0x14, iteration-state pointer at +0x1c
-struct IterState {
-    unsigned index;
-    unsigned count;
-    void* saved;
-};
+// INFERRED: func_00678880 is std::_Median(first, mid, last) on float*; the
+// 7-arg signature in the prompt is replaced by the 3 args the call site pushes.
+extern "C" int fn_00678880(float* a, float* b, float* c);
 
-struct Obj40a530 {
-    char pad0[0x10];
-    int* begin;
-    int* end;
-    char pad18[4];
-    IterState* iter;
-};
-
-extern "C" void __fastcall fn_0040a530(Obj40a530* self, int unusedEdx, int a1, int a2)
+// INFERRED: this is VS2008 std::_Unguarded_partition<float*>. The pair is
+// returned through a hidden first pointer argument (out), then _First, _Last.
+extern "C" void fn_006789e0(std::pair<float*, float*>* out, float* _First, float* _Last)
 {
-    IterState st;
-    st.index = 0;
-    st.count = (unsigned)(self->end - self->begin);
-    st.saved = self->iter;
-    self->iter = &st;
-    if (st.count != 0) {
-        do {
-            fn_0040a1c0(self, 0, a1, a2, self->begin[st.index]);
-            ++st.index;
-        } while (st.index < st.count);
+    float* _Mid = _First + (_Last - _First) / 2;
+    fn_00678880(_First, _Mid, _Last - 1);
+    float* _Pfirst = _Mid;
+    float* _Plast = _Pfirst + 1;
+
+    while (_First < _Pfirst
+        && !(*(_Pfirst - 1) < *_Pfirst)
+        && !(*_Pfirst < *(_Pfirst - 1)))
+        --_Pfirst;
+    while (_Plast < _Last
+        && !(*_Plast < *_Pfirst)
+        && !(*_Pfirst < *_Plast))
+        ++_Plast;
+
+    float* _Gfirst = _Plast;
+    float* _Glast = _Pfirst;
+
+    for (;;)
+    {
+        for (; _Gfirst < _Last; ++_Gfirst)
+        {
+            if (*_Pfirst < *_Gfirst)
+                ;
+            else if (*_Gfirst < *_Pfirst)
+                break;
+            else
+                std::iter_swap(_Plast++, _Gfirst);
+        }
+        for (; _First < _Glast; --_Glast)
+        {
+            if (*(_Glast - 1) < *_Pfirst)
+                ;
+            else if (*_Pfirst < *(_Glast - 1))
+                break;
+            else
+                std::iter_swap(--_Pfirst, _Glast - 1);
+        }
+        if (_Glast == _First && _Gfirst == _Last)
+        {
+            out->first = _Pfirst;
+            out->second = _Plast;
+            return;
+        }
+
+        if (_Glast == _First)
+        {
+            if (_Plast != _Gfirst)
+                std::iter_swap(_Pfirst, _Plast);
+            ++_Plast;
+            std::iter_swap(_Pfirst++, _Gfirst++);
+        }
+        else if (_Gfirst == _Last)
+        {
+            if (--_Glast != --_Pfirst)
+                std::iter_swap(_Glast, _Pfirst);
+            std::iter_swap(_Pfirst, --_Plast);
+        }
+        else
+            std::iter_swap(_Gfirst++, --_Glast);
     }
-    self->iter = (IterState*)st.saved;
 }

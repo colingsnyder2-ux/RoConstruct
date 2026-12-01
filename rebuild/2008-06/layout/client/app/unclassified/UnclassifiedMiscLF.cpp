@@ -1,10 +1,10 @@
 // =============================================================================
-// MovableObject__AutoRecover_0069ffc6.cpp
+// Renderable__AutoRecover_0069fd2c.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/MovableObject__AutoRecover_0069ffc6.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd2c.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0x0069ffc6 is an import thunk (jmp [IAT]) into rgmain.dll. A same-signature
-#include <string>
-
+// INFERRED: 0069fd2c is a linker import thunk (jmp [IAT]) into rgmain.dll's
 namespace Ogre
 {
-class MovableObject;
-}
+	class __declspec(dllimport) RenderableImp
+	{
+	public:
+		bool getCastsShadows(void) const;
+	};
 
-// INFERRED: stands in for rgmain's MovableObject::getName import slot (thiscall: this in ecx).
-extern "C" __declspec(dllimport) const std::string& __fastcall rgmain_MovableObject_getName(const Ogre::MovableObject* self);
+	class Renderable
+	{
+	public:
+		virtual bool getCastsShadows(void) const;
+	};
 
-namespace Ogre
-{
-class MovableObject {
-public:
-    virtual const std::string& getName(void) const;
-};
-
-const std::string& MovableObject::getName(void) const
-{
-    return rgmain_MovableObject_getName(this);
-}
+	bool Renderable::getCastsShadows(void) const
+	{
+		return reinterpret_cast<const RenderableImp*>(this)->getCastsShadows();
+	}
 }

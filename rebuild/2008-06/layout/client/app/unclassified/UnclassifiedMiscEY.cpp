@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ec070.cpp
+// AutoRecover_005458a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ec070.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005458a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,72 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: minimal local layouts; no class header was available for this unit.
-struct TexRef { void* p; };
+// INFERRED: func_00402410 takes no stack args in the disassembly (ret 0 style, only ecx is set).
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int fn_00541d90(int a1);
+extern "C" int fn_00541da0(int a1);
+// INFERRED: the caller pops the stack argument (add esp,4) and ecx is not set up,
+// so these two are plain cdecl rather than __thiscall.
+extern "C" int fn_0054c630(int a1);
+extern "C" int fn_0054c640(int a1);
+extern "C" int fn_005454d0(int a1);
 
-struct TexObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(...);
+// INFERRED: a checked tree iterator, with the node pointer at offset 4 (after the container proxy pointer).
+struct TreeIter {
+    int proxy;
+    int ptr;
 };
 
-struct Part;
-struct Decal;
+extern "C" void __fastcall fn_005458a0(TreeIter* self, int unusedEdx)
+{
+    if (!(unsigned char)fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
 
-struct DecalView {
-    char pad[0xbc];
-    Part* part;
-    TexRef tex;
-    bool pending;
-    char pad2[3];
-    char* obj;
-    char pad3[4];
-    Decal* decal;
-};
-
-extern "C" {
-    extern const float g_00942904, g_00942908, g_0094290c, g_009326f8;
-    void* __fastcall fn_004e5bb0(Decal* self, int unusedEdx, std::string* out);
-    void* fn_00465210(Part* p);
-    void __fastcall fn_00598fa0(TexRef* self, int unusedEdx, void* p);
-    void* fn_00551730();
-    int __fastcall fn_00562670(void* self, int unusedEdx, int a1, int a2, int a3);
-    int __fastcall fn_00551920(void* self, int unusedEdx, int a1, int a2, int a3);
-
-    TexRef* __fastcall fn_004ec070(DecalView* self, int unusedEdx, TexRef* out)
-    {
-        if (self->pending) {
-            std::string s;
-            int status = 0;
-            bool ok;
-            {
-                std::string tid;
-                void* t = fn_004e5bb0(self->decal, 0, &tid);
-                void* cp = fn_00465210(self->part);
-                fn_00562670(cp, 0, (int)t, (int)&status, (int)&s);
-                ok = (status == 1);
-            }
-            if (ok) {
-                fn_00598fa0(&self->tex, 0, fn_00551730());
-                int a = *(int*)(*(char**)&self->obj + 0xc);
-                TexObj* newTex = (TexObj*)(void*)fn_00551920(&s, 0, a, (int)&s, 1);
-                TexObj* cur = (TexObj*)self->tex.p;
-                float back = 1.0f - *(float*)((char*)self->part + 0x328);
-                TexRef r;
-                r.p = 0;
-                fn_00598fa0(&r, 0, newTex);
-                char* d = (char*)self->decal;
-                cur->v3(r, g_00942904, g_00942908, g_0094290c,
-                        *(float*)(d + 0x164), *(float*)(d + 0x168), 0.0f, back);
-                newTex->v3(g_009326f8);
-                self->pending = false;
-            }
-        }
-        out->p = 0;
-        fn_00598fa0(out, 0, self->tex.p);
-        return out;
+    if (*(char*)fn_00541d90(self->ptr) != 0) {
+        self->ptr = *(int*)fn_00541da0(self->ptr);
+        if (*(char*)fn_00541d90(self->ptr) != 0)
+            _invalid_parameter_noinfo();
+        return;
     }
+
+    if (*(char*)fn_00541d90(*(int*)fn_0054c630(self->ptr)) == 0) {
+        self->ptr = fn_005454d0(*(int*)fn_0054c630(self->ptr));
+        return;
+    }
+
+    int node;
+    for (;;) {
+        node = *(int*)fn_0054c640(self->ptr);
+        if (*(char*)fn_00541d90(node) == 0 &&
+            self->ptr == *(int*)fn_0054c630(node)) {
+            self->ptr = node;
+            continue;
+        }
+        break;
+    }
+    if (*(char*)fn_00541d90(self->ptr) != 0) {
+        _invalid_parameter_noinfo();
+        return;
+    }
+    self->ptr = node;
 }

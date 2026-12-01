@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005409b0.cpp
+// AutoRecover_00458590.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005409b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00458590.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,36 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
+#include <stdlib.h>
 
-// INFERRED: minimal local declarations of the Ogre types, since no header was shown.
-// The constructor is declared only, so it links to
-// ??0Quaternion@Ogre@@QAE@ABVRadian@1@ABVVector3@1@@Z.
-namespace Ogre
-{
-    class Radian {
-    public:
-        float mRad;
-    };
-    class Vector3 {
-    public:
-        float x, y, z;
-    };
-    class Quaternion {
-    public:
-        Quaternion(const Radian& rfAngle, const Vector3& rkAxis);
-        float w, x, y, z;
-    };
-}
-
-// INFERRED: the object has a Vector3 at offset 0 and a pointer to a Radian at offset 0x18.
-struct AxisAngleHolder {
-    Ogre::Vector3 axis;
-    char pad[0x0C];
-    Ogre::Radian* angle;
+// INFERRED: no native headers were provided, so the types below are minimal local stand-ins.
+// The shared_ptr is modelled as a plain {px, pn} pair.
+struct SharedPtrStats {
+    void* px;
+    void* pn;
 };
 
-extern "C" Ogre::Quaternion* __fastcall fn_005409b0(AxisAngleHolder* self, int unusedEdx, Ogre::Quaternion* out)
+// INFERRED: Creatable<Instance>::Deleter is passed by value as one 4-byte stack argument, initialised to 0.
+struct CreatableDeleter {
+    int flag;
+};
+
+extern "C" void __fastcall fn_00458520(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00456f10(SharedPtrStats* self, int unusedEdx, void* p, CreatableDeleter d);
+
+// INFERRED: the target is unnamed, so it uses the fn_ convention. It returns the shared_ptr
+// through a hidden return pointer, which matches the disassembly (esi = arg, eax = esi).
+extern "C" SharedPtrStats fn_00458590()
 {
-    return new (out) Ogre::Quaternion(*self->angle, self->axis);
+    SharedPtrStats result;
+    CreatableDeleter deleter;
+    deleter.flag = 0;
+
+    void* mem = malloc(0x130);
+    void* obj = 0;
+    if (mem) {
+        fn_00458520(mem, 0);
+        obj = mem;
+    }
+    fn_00456f10(&result, 0, obj, deleter);
+    return result;
 }

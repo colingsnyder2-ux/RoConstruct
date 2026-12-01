@@ -1,111 +1,150 @@
-#include <boost/shared_ptr.hpp>
+// =============================================================================
+// AutoRecover_0054e6b0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054e6b0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace RBX {
-class Instance;
-namespace Reflection {
-template<class C, class Sig> class SignalDesc;
-template<>
-class SignalDesc<Instance, void(boost::shared_ptr<Instance>)> {
-public:
-    SignalDesc(const char* name, const char* arg0);
-    ~SignalDesc();
-    char storage[0x40];
-};
-}
-class Instance {
-public:
-    static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childRemoved;
-};
+#include <string>
+#include <stdexcept>
 
-// INFERRED: constructor and destructor are defined elsewhere
-
-Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childRemoved("ChildRemoved", "child");
-}
-
-#include <stdlib.h>
-
-namespace RBX {
-class RunService;
-namespace Reflection {
-template<class C, class Sig> class SignalDesc {
-public:
-    SignalDesc(const char* name, const char* arg);
-    char data[0x40];
-};
-}
-}
-
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
-
-// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
-extern DescendantAddedDesc g_00973e40;
-
-extern "C" void fn_007fca80();
-
-// INFERRED: the original is the static-initializer for a global with a constructor
-// and an atexit-registered destructor; the callee is declared as a plain function.
-extern "C" void fn_007f2b50()
+// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
+struct Local_0054e6b0
 {
-    // INFERRED: call the constructor directly on the global, no EH frame needed
-    DescendantAddedDesc* p = &g_00973e40;
-    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
-    atexit(fn_007fca80);
-}
-
-struct FakeBoundProp {
-    void* vtable;       // 0x973d54
-    char pad[0x14];
-    void* heapMember;   // 0x973d6c
+    char pad[0x18];
+    void* _Myhead;
+    unsigned int _Mysize;
+    // INFERRED: member form to force __thiscall (ecx-only) entry and EH prologue
+    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
 };
 
-// INFERRED: layout of the static BoundProp<TextureId,1> object
-extern FakeBoundProp g_00973d54;
-// INFERRED: base vtable address 0x80b730
-extern char g_0080b730[];
+// INFERRED: max_size()
+extern "C" unsigned int __fastcall fn_0054f980(Local_0054e6b0* self);
+// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
+extern "C" void* __fastcall fn_0054fb80(
+    Local_0054e6b0* self,
+    int unusedEdx,
+    void* larg,
+    void* parg,
+    void* rarg,
+    const void* val,
+    char carg);
+// INFERRED: _Root()
+extern "C" void** __fastcall fn_005423f0(Local_0054e6b0* self);
+// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
+extern "C" void** __fastcall fn_005508e0(Local_0054e6b0* self);
+// INFERRED: _Rmost()
+extern "C" void** __fastcall fn_0054cec0(Local_0054e6b0* self);
+// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
+extern "C" void** __cdecl fn_0054c630(void* node);
+extern "C" void** __cdecl fn_00541da0(void* node);
+extern "C" void** __cdecl fn_0054c640(void* node);
+extern "C" char* __cdecl fn_0054c5f0(void* node);
+// INFERRED: _Lrotate / _Rrotate
+extern "C" void __fastcall fn_0054cd10(Local_0054e6b0* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_0054cee0(Local_0054e6b0* self, int unusedEdx, void* node);
+// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
+extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054e6b0* tree);
 
-extern "C" void fn_007fc8e0(void)
+// INFERRED: original vendor TU was built /Od; keep this function unoptimized
+#pragma optimize("", off)
+
+// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
+void* Local_0054e6b0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
 {
-    if (g_00973d54.heapMember)
-        ::operator delete(g_00973d54.heapMember);
-    g_00973d54.vtable = g_0080b730;
+    if (fn_0054f980(this) - 1 <= this->_Mysize)
+        throw std::length_error("map/set<T> too long");
+
+    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_0054fb80)(
+        this,
+        this->_Myhead,
+        _Wherenode,
+        this->_Myhead,
+        _Val,
+        0);
+
+    ++this->_Mysize;
+    if (_Wherenode == this->_Myhead)
+    {
+        *fn_005423f0(this) = _Newnode;
+        *fn_005508e0(this) = _Newnode;
+        *fn_0054cec0(this) = _Newnode;
+    }
+    else if (_Addleft)
+    {
+        *fn_0054c630(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_005508e0(this))
+            *fn_005508e0(this) = _Newnode;
+    }
+    else
+    {
+        *fn_00541da0(_Wherenode) = _Newnode;
+        if (_Wherenode == *fn_0054cec0(this))
+            *fn_0054cec0(this) = _Newnode;
+    }
+
+    for (void* _Pnode = _Newnode; *fn_0054c5f0(*fn_0054c640(_Pnode)) == 0; )
+    {
+        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
+        {
+            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    ((void(__thiscall*)(void*,void*))fn_0054cd10)(this, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                ((void(__thiscall*)(void*,void*))fn_0054cee0)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+        else
+        {
+            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
+            if (*fn_0054c5f0(_Wherenode) == 0)
+            {
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(_Wherenode) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+            }
+            else
+            {
+                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
+                {
+                    _Pnode = *fn_0054c640(_Pnode);
+                    ((void(__thiscall*)(void*,void*))fn_0054cee0)(this, _Pnode);
+                }
+                *fn_0054c5f0(*fn_0054c640(_Pnode)) = 1;
+                *fn_0054c5f0(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
+                ((void(__thiscall*)(void*,void*))fn_0054cd10)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
+            }
+        }
+    }
+
+    *fn_0054c5f0(*fn_005423f0(this)) = 1;
+    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
+    return result;
 }
 
-// 0056ab60: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "../../../../native-classes/Boostnamed_slot_map.cpp"
-
-// INFERRED: 0056ab60 is a 5-byte jump to std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>::~_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_0056ab60 : std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> { ~Thunk_0056ab60(); };
-Thunk_0056ab60::~Thunk_0056ab60() {}
-
-// INFERRED: no native headers shown; minimal local declarations below.
-namespace RBX {
-class Instance;
-extern const char* const sInstance;
-namespace Reflection {
-class DescribedBase;
-class ClassDescriptor {
-public:
-    ClassDescriptor(ClassDescriptor& base, const char* name);
-    virtual ~ClassDescriptor(); // exe ??1ClassDescriptor@Reflection@RBX@@UAE@XZ is virtual; INFERRED: atexit dtor stub at 0x7fba80
-    char data[1];       // INFERRED: real size unknown
-};
-template <class T, const char* const* Name, class B>
-struct Described {
-    static ClassDescriptor& classDescriptor();
-};
-} // namespace Reflection
-} // namespace RBX
-
-// INFERRED: 0x40ad80 is the parent Described<> classDescriptor (base class descriptor)
-extern "C" RBX::Reflection::ClassDescriptor& fn_0040ad80();
-
-namespace RBX {
-namespace Reflection {
-template <>
-ClassDescriptor& Described<Instance, &sInstance, DescribedBase>::classDescriptor()
-{
-    static ClassDescriptor descriptor(fn_0040ad80(), "ServiceProvider");
-    return descriptor;
-}
-} // namespace Reflection
-} // namespace RBX
+#pragma optimize("", on)

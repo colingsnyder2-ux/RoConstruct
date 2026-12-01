@@ -1,29 +1,43 @@
-// 0060b8b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/JointInstance.h"
+// 004b1690: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Backpack.h"
 #include "util/Name.h"
 
-template void RBX::Name::callDoDeclare<RBX::sGlue>();
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 
-// 004528d0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Camera.h"
+#include "reflection/Metadata.h"
+#include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
-#include "v8tree/Instance.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/GlobalSettings.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Value.h"
+#include "v8datamodel/JointInstance.h"
 
-namespace RBX {
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();
+template void RBX::Name::callDoDeclare<RBX::sCamera>();
+template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
+template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
+template void RBX::Name::callDoDeclare<RBX::sFeature>();
+template void RBX::Name::callDoDeclare<RBX::sFlag>();
+template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
+template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+template void RBX::Name::callDoDeclare<RBX::sGameSettings>();
+template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
+template void RBX::Name::callDoDeclare<RBX::sHat>();
+template void RBX::Name::callDoDeclare<RBX::sHole>();
+template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
+template void RBX::Name::callDoDeclare<RBX::sIntValue>();
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
-template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
-
-}
-
-// 0040de10 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 004b2430 ?create@Creator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "util/Object.h"
-
-template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
-
-// 004528d0 ??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-
-template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
-
-// 00580040 ?create@Creator@?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@: explicit template instantiation (template_instances.py, byte-proved standalone)
 
 namespace RBX
 {
@@ -34,117 +48,37 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::Creator::create() const;
-
-#include <boost/shared_ptr.hpp>
-#include <boost/enable_shared_from_this.hpp>
-
-// INFERRED: header path for PartInstance (and through it Instance) is a guess
-#include "v8datamodel/PartInstance.h"
-
-namespace RBX {
-
-// The generic template RBX::shared_from<Class>(Class*) is already defined by the
-// native headers (the previous attempt's redefinition caused C2995).
-// INFERRED: explicit instantiation emits the target symbol from the header's template.
-template boost::shared_ptr<PartInstance> shared_from<PartInstance>(PartInstance*);
-
-}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance, RBX::sSnap>::Creator::create() const;
 
 #include "v8datamodel/Sky.h"
 
-// INFERRED: the function is the compiler-generated atexit destructor for this
-// static, so I define the static. The destructor body deletes a heap pointer
-// at offset 0x18 and resets the vtable to the base descriptor's. I did not
-// compile this or check the header names.
+// INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+
+// INFERRED: sub_004d6fb0 (placeholder name for 004d6fb0 from the identity tier): returns the translation of the camera focus frame; body byte-proved
 namespace RBX {
-const char* const sSkyRt = "SkyboxRt";
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
+G3D::Vector3 Camera::sub_004d6fb0() const
+{
+	return G3D::Vector3(cameraFocus.translation.x, cameraFocus.translation.y, cameraFocus.translation.z);
+}
 }
 
-extern "C" char g_00846144[];   // INFERRED: unnamed global at 0x00846144 in the original
-extern "C" char g_00846264[];   // INFERRED: unnamed global at 0x00846264 in the original
-extern "C" char g_00846280[];   // INFERRED: unnamed global at 0x00846280 in the original
-extern "C" char g_00846288[];   // INFERRED: unnamed global at 0x00846288 in the original
-extern "C" char g_00846294[];   // INFERRED: unnamed global at 0x00846294 in the original
-extern "C" char g_008462ac[];   // INFERRED: unnamed global at 0x008462ac in the original
-extern "C" char g_008462b8[];   // INFERRED: unnamed global at 0x008462b8 in the original
-extern "C" char g_008462c8[];   // INFERRED: unnamed global at 0x008462c8 in the original
-extern "C" char g_008462d4[];   // INFERRED: unnamed global at 0x008462d4 in the original
-extern "C" char g_008462e4[];   // INFERRED: unnamed global at 0x008462e4 in the original
-extern "C" char g_008462f4[];   // INFERRED: unnamed global at 0x008462f4 in the original
-extern "C" char g_00846304[];   // INFERRED: unnamed global at 0x00846304 in the original
-extern "C" char g_00846314[];   // INFERRED: unnamed global at 0x00846314 in the original
-extern "C" char g_00846324[];   // INFERRED: unnamed global at 0x00846324 in the original
-extern "C" char g_00846334[];   // INFERRED: unnamed global at 0x00846334 in the original
-extern "C" char g_0084633c[];   // INFERRED: unnamed global at 0x0084633c in the original
-extern "C" char g_00846344[];   // INFERRED: unnamed global at 0x00846344 in the original
-extern "C" char g_00846354[];   // INFERRED: unnamed global at 0x00846354 in the original
-extern "C" char g_00849e6c[];   // INFERRED: unnamed global at 0x00849e6c in the original
-// INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
-extern "C" int __stdcall fn_0062bc80(int a1);
-extern "C" unsigned int __cdecl fn_005c38f0();
+// 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/reflection.h"
+#include "v8datamodel/Lighting2008.h"
 
-struct Local_0062c660
-{
-    unsigned int data[257];
-    ~Local_0062c660();
-};
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,float __cdecl(void),0>;
 
-struct Local_0062c660_Cleanup
-{
-    Local_0062c660* object;
-    Local_0062c660_Cleanup(Local_0062c660* p, int initialize);
-    ~Local_0062c660_Cleanup();
-};
+// 005e1690: explicit instantiation of the class the body at 005e1690 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <G3D/Vector3.h>
 
-inline Local_0062c660_Cleanup::Local_0062c660_Cleanup(Local_0062c660* p, int initialize) : object(p)
-{
-    volatile int state = 0;
-    if (initialize)
-    {
-        p->data[0x134 / 4] = ((int)&g_00849e6c);
-        p->data[0x400 / 4] = ((int)&g_00846144);
-    }
-    fn_0062bc80(0);
-}
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vector3 __cdecl(void),0>;
 
-inline Local_0062c660_Cleanup::~Local_0062c660_Cleanup()
-{
-    if (object)
-        object->~Local_0062c660();
-}
+// 005e1780: explicit instantiation of the class the body at 005e1780 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
 
-extern "C" Local_0062c660* __fastcall fn_0062c660(Local_0062c660* self, int unusedEdx, int initialize)
-{
-    Local_0062c660_Cleanup cleanup(self, initialize);
-    self->data[0x1c / 4] = fn_005c38f0();
-    self->data[0] = ((int)&g_00846354);
-    self->data[0x10 / 4] = ((int)&g_00846344);
-    self->data[0x14 / 4] = ((int)&g_0084633c);
-    self->data[0x20 / 4] = ((int)&g_00846334);
-    self->data[0x24 / 4] = ((int)&g_00846324);
-    self->data[0x44 / 4] = ((int)&g_00846314);
-    self->data[0x64 / 4] = ((int)&g_00846304);
-    self->data[0x84 / 4] = ((int)&g_008462f4);
-    self->data[0xa4 / 4] = ((int)&g_008462e4);
-    self->data[0xc4 / 4] = ((int)&g_008462d4);
-    self->data[0x130 / 4] = ((int)&g_008462c8);
-    self->data[0x1a0 / 4] = ((int)&g_008462b8);
-    self->data[0x1c0 / 4] = ((int)&g_008462ac);
-    self->data[0x1cc / 4] = ((int)&g_00846294);
+// 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 
-    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[1]) = ((int)&g_00846288);
-    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[2]) = ((int)&g_00846280);
-    *(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[3]) = ((int)&g_00846264);
-
-    int offset = ((int*)self->data[0x134 / 4])[1];
-    *(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
-    offset = ((int*)self->data[0x134 / 4])[2];
-    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
-    offset = ((int*)self->data[0x134 / 4])[3];
-    *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
-
-    cleanup.object = 0;
-    return self;
-}
+template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();

@@ -1,21 +1,7 @@
-// =============================================================================
-// UserController.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/UserController.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::ControllerService and controllers (inactive); evidence in
+// native-headers/v8datamodel/UserController.h. Verified by tests/record_native_user_controller.py.
+// Unit profile: document-swap flags plus /fp:fast (x87 constant folding in chaseTarget/updateTarget and the keyboard
+// getValue bodies).
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/PVInstance.h"
 #include "util/Math.h"
@@ -82,12 +68,17 @@ namespace RBX
 		return controllerService ? controllerService->getHardwareDevice() : NULL;
 	}
 
+	// Both keyboard getValue bodies inline UserInputBase::altKeyDown (keyDown RALT 0x133 / LALT 0x134 through the
+	// cached device) and call the out-of-line ctrlKeyDown (0045aec0) on a re-fetched device. The out-of-line
+	// altKeyDown copy 005ca390 of this unit shows altKeyDown was an inline header member in 2008, while the core
+	// util/UserInputBase.h declares it out of line (proposal); this file-local helper copies that inline body.
 	// INFERRED: 005ca390 body (keyDown(0x133) || keyDown(0x134)) and the inlined copies in 005ca500 / 005ca760.
 	static inline bool inlineAltKeyDown(const UserInputBase* device)
 	{
 		return device->keyDown(SDLK_RALT) || device->keyDown(SDLK_LALT);
 	}
 
+	// 005ca500
 	float KeyboardPrimaryController::getValue(Controller::InputType inputType) const
 	{
 		if (!getHardwareDevice())
@@ -145,6 +136,7 @@ namespace RBX
 		}
 	}
 
+	// 005ca760
 	float KeyboardSecondaryController::getValue(Controller::InputType inputType) const
 	{
 		if (!getHardwareDevice())
@@ -286,6 +278,7 @@ namespace RBX
 
 		for (size_t i = 0; i < pvRoot->numChildren(); i++)
 		{
+			// The donor's Instance::queryTypedChild<PVInstance>((int)i), which the native Instance.h does not declare.
 			const PVInstance* current = dynamic_cast<const PVInstance*>((*pvRoot->children)[(int)i].get());
 
 			if (current && current != pvLock.get() && current->isChaseable() &&
@@ -317,6 +310,7 @@ namespace RBX
 		}
 	}
 
+	// 005cb0e0 (exact under the unit profile /fp:fast; /fp:precise breaks chaseTarget 005ca430).
 	void AIFleeController::updateBuffer(float time)
 	{
 		updateTarget(Controller::AI_FLEE_CONTROLLER, time);
@@ -346,15 +340,58 @@ namespace RBX
 	{
 	}
 
+	// 005caba0 (registry placeholder func_005caba0): PlayerController::getHardwareDevice, called by onEvent 005cb530;
+	// controllerService weak_ptr (+0x20/+0x24) expired test, lock 005cab00, ControllerService +0x130. Openrbx 2007 shape.
 	const UserInputBase* PlayerController::getHardwareDevice() const
 	{
 		return controllerService.expired() ? NULL : controllerService.lock()->getHardwareDevice();
 	}
 
+	// 005cb530 PlayerController::onEvent(const RunService*, Heartbeat) (748 bytes, Listener slot, this adjusted by
+	// -0xc, `ret 0xc`): NOT BUILT (parked, header gaps; no donor body). Decoded flow: hardware = getHardwareDevice()
+	// 005caba0; controlledInstance weak_ptr lock 005cab00 (released at once); character test
+	// Players::findLocalCharacter 0049aca0 == locked instance -> Humanoid::modelIsCharacter 005d9a20; Workspace
+	// find 00491e50; camera = workspace +0x288 vtable slot 1; MovementKeys keys; hardware->getMovementKeys 005ce960.
+	// Rotation keys (keys +0/+1 vs +2/+3) -> camera 005cc810(float: 005ca3e0 * heartbeat step * 008378c0) and
+	// ++stepsRotating (+0x1c from the Listener this), else stepsRotating = 0; walk keys -> Humanoid::setWalkDirection
+	// 005dbf80 from the camera lookVector 005187f0 / unitize 00518470 scaled by the MovementKeys float getters
+	// 005ca400 / 005ca3c0, Camera::isFirstPersonCamera 005ccb00 -> Humanoid::setStrafe 005dc230; keys.space ->
+	// setSit(false) 005dc2b0 + setJump(true) 005dc270; finally hardware 005ca390. Blockers (proposals):
+	// util/MovementKeys.h lacks the three float getters 005ca3c0 / 005ca3e0 / 005ca400 (any() is 005a0160);
+	// UserInputBase.h lacks 005ca390; the Camera member 005cc810 is unnamed in the registry.
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::ComputeProp<G3D::ReferenceCountedPointer<RBX::Controller>,RBX::PVInstance>;
 template class boost::shared_ptr<RBX::PVInstance const >;
 template class boost::weak_ptr<RBX::ControllerService>;
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sControllerService>();
+
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/ResizeTool.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/PartInstance.h"
+
+namespace RBX {
+class HandleHitTest {
+public:
+    static bool hitTestHandleLocal(const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
+};
+void ResizeTool::findTargetPV(const UIEvent& inputObject) {
+    ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
+    std::vector<boost::shared_ptr<Instance> >::const_iterator it;
+    for (it = selection->selection->begin(); it != selection->selection->end(); ++it) {
+        if (PartInstance* part = dynamic_cast<PartInstance*>(it->get())) {
+            G3D::Ray gridRay(getUnitMouseRay(inputObject));
+            if (HandleHitTest::hitTestHandleLocal(part->getExtentsLocal(), part->getLocation(), gridRay, hitPointGrid, localNormalId)) {
+                targetPV = shared_from(part);
+                return;
+            }
+        }
+    }
+    targetPV.reset();
+}
+}

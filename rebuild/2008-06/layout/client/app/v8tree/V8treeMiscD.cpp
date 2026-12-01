@@ -1,66 +1,43 @@
-// 00491da0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "v8tree/Instance.h"
+// =============================================================================
+// enumproperty__ValueGetVector3_0059b650.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/enumproperty__ValueGetVector3_0059b650.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
-template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);
-
-// INFERRED: sub_00491ea0 (placeholder name for 00491ea0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8tree/Service.h"
-#include "util/Name.h"
-
-namespace RBX {
-Instance* sub_00491ea0(Instance* p) {
-    while (p) {
-        if (ServiceProvider* q = dynamic_cast<ServiceProvider*>(p)) return q->find<Instance>();
-        p = p->getParent();
-    }
-    return 0;
-}
-}
-
-// INFERRED: sub_00491ef0 (placeholder name for 00491ef0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-
-namespace RBX {
-
-class ControllerService;
-
-ControllerService* sub_00491ef0(Instance* p)
-{
-    while (p) {
-        if (ServiceProvider* q = dynamic_cast<ServiceProvider*>(p))
-            return q->find<ControllerService>();
-        p = p->getParent();
-    }
-    return 0;
-}
-
-}
-
-// 00559f50: explicit instantiation of the class the body at 00559f50 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-
-template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,class boost::shared_ptr<class RBX::Instance> __cdecl(void),0>;
-
-// 0055a0c0: explicit instantiation of the class the body at 0055a0c0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,void __cdecl(void),0>;
+#include "util/Utilities.h"
+#include "G3D/Vector3.h"
+#include "G3D/Color3.h"
+#include "reflection/type.h"
 
 namespace RBX
 {
-	boost::shared_ptr<Instance> ServiceProvider::findServiceByClassName(const Name& className) const
-	{
-		std::map<const Name*, boost::shared_ptr<Instance> >::const_iterator it = serviceMap.find(&className);
-		if (it != serviceMap.end())
-			return it->second;
+namespace Reflection
+{
 
-		return boost::shared_ptr<Instance>();
-	}
+template<>
+G3D::Color3 Value::get<G3D::Color3>() const
+{
+	if (isType<G3D::Color3>())
+		return boost::any_cast<const G3D::Color3&>(value);
+
+	Value copy(*this);
+	return copy.convert<G3D::Color3>();
 }
+
+}
+}
+
+template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
+template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);

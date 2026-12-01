@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004306c0.cpp
+// AutoRecover_005b13d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004306c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005b13d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-
-// INFERRED: the function takes no real arguments. The one stack dword is a hidden
-// return slot (sret) for a shared_ptr-like value that is copied from a global.
-// The two words are px and pn, and the refcount sits at pn+4 after the vptr.
-struct SpCountedBase {
-    void* vptr;
-    volatile long use_count;
-    volatile long weak_count;
+// INFERRED: actual ABI is cdecl, out-pointer first plus 6 value args (ret 0), not thiscall.
+// INFERRED: layout of the 0x28-byte product; vtable at 0x834b20 comes from the disassembly.
+struct Local_005b13d0 {
+    virtual void f0();
+    int pad4;
+    int a8, aC, a10;
+    int pad14;
+    int a18, a1C, a20;
+    int pad24;
 };
 
-struct SharedPtrLike {
-    void* px;
-    SpCountedBase* pn;
+extern "C" void* fn_006a0920(unsigned size);
 
-    SharedPtrLike(const SharedPtrLike& o) : px(o.px), pn(o.pn) {
-        if (pn)
-            _InterlockedIncrement(&pn->use_count);
-    }
-};
-
-// INFERRED: global shared pointer at 0x96c25c (px) / 0x96c260 (pn)
-extern "C" SharedPtrLike g_global_0096c25c;
-
-extern "C" SharedPtrLike fn_004306c0()
+extern "C" Local_005b13d0** fn_005b13d0(Local_005b13d0** out, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-    return g_global_0096c25c;
+    Local_005b13d0* p = 0;
+    void* mem = fn_006a0920(0x28);
+    if (mem) {
+        p = (Local_005b13d0*)mem;
+        // vtable store 0x834b20 implied by virtual class; INFERRED
+        p->a8 = a2;
+        p->aC = a3;
+        p->a10 = a4;
+        p->a18 = a5;
+        p->a1C = a6;
+        p->a20 = a7;
+        *out = p;
+        return out;
+    }
+    *out = 0;
+    return out;
 }

@@ -1,26 +1,86 @@
-// =============================================================================
-// NormalId__OgreColourConversion2008.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/NormalId__OgreColourConversion2008.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// INFERRED: sub_005c0be0 (placeholder name for 005c0be0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/Name.h"
+#include "v8datamodel/DebrisService.h"
 
-#undef OGRE_NONCLIENT_BUILD
-#include <OgreColourValue.h>
-#include <G3D/Color4.h>
-namespace Ogre
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c0be0()
 {
-// INFERRED name: 2007 donor converts G3D colour for Ogre callers.
-ColourValue toColourValue(const G3D::Color4& colour) { return ColourValue(colour.r, colour.g, colour.b, colour.a); }
+	return Creatable<Instance>::create<DebrisService>();
 }
+
+}
+
+// INFERRED: sub_005c0e50 (placeholder name for 005c0e50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Explosion.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c0e50()
+{
+	return Creatable<Instance>::create<Explosion>();
+}
+
+}
+
+// INFERRED: sub_005c1330 (placeholder name for 005c1330 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c1330()
+{
+	return Creatable<Instance>::create<DebrisService>();
+}
+
+}
+
+// INFERRED: sub_00408f50 (placeholder name for 00408f50 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "CRenderSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "boost/shared_ptr.hpp"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00408f50()
+{
+	return Creatable<Instance>::create<CRenderSettings>();
+}
+
+}
+
+// INFERRED: sub_005c3e20 (placeholder name for 005c3e20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/Teams.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c3e20()
+{
+	return Creatable<Instance>::create<Teams>();
+}
+
+}
+
+// 00406020 ?create@Creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "util/RunStateOwner.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RunService, RBX::Instance, RBX::sRunService>::Creator::create() const;
+
+// 0040d290 ??$create@VDHTMLWindowService@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDHTMLWindowService@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+
+template boost::shared_ptr<DHTMLWindowService> RBX::Creatable<RBX::Instance>::create<DHTMLWindowService>();
+
+// 0040d390 ??$create@VEvents@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VEvents@Metadata@Reflecti: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "reflection/Metadata.h"
+
+template boost::shared_ptr<RBX::Reflection::Metadata::Events> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Events>();

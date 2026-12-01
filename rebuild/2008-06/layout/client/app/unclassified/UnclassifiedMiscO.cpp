@@ -1,216 +1,238 @@
-// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8world/CleanStage2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/JointStage2008.h"
+struct Vec3 { float x, y, z; };
 
-namespace RBX {
+// INFERRED: layout of an MSVC9 std::vector<Ogre::Vector3>: +0 unknown (passed to the insert helper), +8 allocator, +0xc first, +0x10 last, +0x14 end of storage.
+struct Vec3Vector {
+    int field0;
+    int field4;
+    char alloc;
+    char pad[3];
+    Vec3* first;
+    Vec3* last;
+    Vec3* end;
+};
 
-void CleanStage::sub_0064a3e0(Primitive* p)
+extern "C" void fn_004dca70(Vec3* dest, int count, const Vec3* val, void* alloc, const Vec3* valty, int tag);
+extern "C" int __fastcall fn_004de100(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+extern "C" void __stdcall _invalid_parameter_noinfo(void);
+
+extern "C" void __fastcall fn_004de250(Vec3Vector* self, int unusedEdx, const Vec3* val)
 {
-	p->putInStage(this);
-	reinterpret_cast<JointStage*>(getDownstream())->onPrimitiveAdded(p);
+    Vec3* first = self->first;
+    Vec3* last = self->last;
+    unsigned cap = first ? (unsigned)(self->end - first) : 0;
+    if ((unsigned)(last - first) < cap) {
+        fn_004dca70(last, 1, val, &self->alloc, val, 0);
+        self->last = last + 1;
+        return;
+    }
+    if (first > last)
+        _invalid_parameter_noinfo();
+    int tmp[2];
+    fn_004de100(self, 0, (int)tmp, self->field0, (int)last, (int)val);
 }
 
-}
+// INFERRED: draft only. Types and the control flow of the face-quad builder are guessed from the disassembly.
+#include <stdlib.h>
 
-// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+struct Vector2 { float x, y; };
+struct Vector3 { float x, y, z; };
+struct Rect2D { float x0, y0, x1, y1; };
+struct IntArray { unsigned* data; int num; int cap; };   // G3D::Array<unsigned>
+struct MeshData { int pad[3]; IntArray indices; };       // INFERRED: array lives at +0xc
 
-void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
+extern "C" Vector3* __cdecl fn_005ec1a0(Vector3* out, const Vector3* in);
+extern "C" unsigned __cdecl fn_00548000(const Vector3* pos, const Vector3* normal, const Vector2* uv, bool flag);
+extern "C" Vector2* __fastcall fn_005185d0(Rect2D* self, int unusedEdx, Vector2* ret);
+extern "C" void __fastcall fn_004dc6a0(IntArray* self, int unusedEdx, const unsigned* a, const unsigned* b, const unsigned* c, const unsigned* d);
+
+static float s_jitter[4];
+static bool s_jitterInit;
+
+static inline float absf(float v) { return v < 0 ? -v : v; }
+
+extern "C" void __cdecl fn_004de360(const Vector3* size, float depth, int face, float step,
+                                    MeshData** mesh, unsigned* outVerts)
 {
-	((RBX::JointStage*)getDownstream())->onPrimitiveRemoving(p);
-	p->removeFromPipeline(this);
+    Vector3 obj;
+    fn_005ec1a0(&obj, size);
+    float ax = absf(obj.x), ay = absf(obj.y), az = absf(obj.z);
+    float rx = depth - ax, ry = depth - ay, rz = depth - az;
+    (void)rx; (void)ry; (void)rz; (void)step;
+
+    face &= 7;
+    Vector3 uvw = { 0, 0, 0 };
+    Vector3 nrm = { 0, 0, 1 };
+    Vector2 uv = { 0, 0 };
+    Rect2D rect = { 0, 0, 1, 1 };
+    Vector2 origin;
+    fn_005185d0(&rect, 0, &origin);
+
+    if (!s_jitterInit) {
+        s_jitterInit = true;
+        s_jitter[0] = (float)rand() * (1.0f / 32768.0f);
+        s_jitter[1] = (float)rand() * (1.0f / 32768.0f);
+    }
+
+    Vector3 p0, p1, p2, p3;
+    fn_005ec1a0(&p0, &uvw);
+    unsigned v0 = fn_00548000(&p0, &nrm, &uv, true);
+    fn_005ec1a0(&p1, &uvw);
+    unsigned v1 = fn_00548000(&p1, &nrm, &uv, true);
+    fn_005ec1a0(&p2, &uvw);
+    unsigned v2 = fn_00548000(&p2, &nrm, &uv, true);
+    fn_005ec1a0(&p3, &uvw);
+    unsigned v3 = fn_00548000(&p3, &nrm, &uv, true);
+
+    fn_004dc6a0(&(*mesh)->indices, 0, &v0, &v1, &v2, &v3);
+    outVerts[0] = v0;
+    outVerts[1] = v1;
+    outVerts[2] = v2;
+    outVerts[3] = v3;
 }
 
-// 0064a4d0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "AppUnit658/Edge.h"
-#include "util/Name.h"
+// INFERRED: no class header was provided, so the types below are local stand-ins.
+// Layout and cast types are guessed from the disassembly. Not compiled or diffed.
 
-namespace RBX {
+struct Vector3;
+struct Texture { virtual ~Texture() {} };      // INFERRED: ReferenceCountedPointer<Texture> target
+struct BrickMeshBase { virtual ~BrickMeshBase() {} };   // INFERRED: RTTI source type at 0x9413f4
+struct BrickMeshDerived : BrickMeshBase {};             // INFERRED: RTTI target type at 0x941418
 
-void CleanStage::onEdgeAdded(Edge* edge)
+struct TexturePtr {                            // INFERRED: G3D::ReferenceCountedPointer<Texture>
+    Texture* p;
+    void setPointer(Texture* t);               // 0x598fa0
+};
+
+extern "C" void* fn_006a0920(int a1);          // operator new, 0x88 bytes
+extern "C" int __fastcall fn_004e3720(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_004e53c0(void* self, int unusedEdx, const Vector3* v,
+                                        int a, int b, int c, int d, int e, float f); // BrickMesh ctor
+
+extern bool g_flagA;     // 0x9413c0
+extern float g_scratch;  // 0x972758
+extern bool g_scratchB;  // 0x97275c
+
+extern "C" TexturePtr* fn_004e54e0(TexturePtr* out, const Vector3* v,
+                                   int a, int b, int c, int d, int e, float f)
 {
-	edge->putInStage(this);
-	if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
-		static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
+    out->p = 0;
+    g_scratchB = false;
+    if (g_flagA) {
+        g_scratch = 1.0f;   // INFERRED: constant at 0x826e80
+        void* mem = fn_006a0920(0x88);
+        void* obj = mem ? fn_004e53c0(mem, 0, v, a, b, c, d, e, f) : 0;
+        out->setPointer((Texture*)obj);
+        g_scratch = 0.0f;
+        g_scratchB = true;
+        BrickMeshDerived* d2 = dynamic_cast<BrickMeshDerived*>((BrickMeshBase*)out->p);
+        fn_004e3720(d2, 0);
+        g_scratchB = false;
+        return out;
+    }
+    g_scratch = 0.0f;
+    void* mem = fn_006a0920(0x88);
+    void* obj = mem ? fn_004e53c0(mem, 0, v, a, b, c, d, e, f) : 0;
+    out->setPointer((Texture*)obj);
+    return out;
 }
 
-}
+// INFERRED: callee 0x598fa0 is ReferenceCountedPointer<Texture>::setPointer (thiscall, 1 arg, ret void).
+// Target is a thiscall wrapper that forwards its arg and returns this.
+struct FakeTexturePtr;
 
-// INFERRED: no class headers were provided. This is a minimal local hierarchy
-// where ControllerService has a primary base of 20 bytes (vptr + 16 bytes)
-// and a secondary polymorphic base at offset 20 with a virtual destructor.
-// The compiler then emits the `vector deleting destructor'`adjustor{20}'
-// thunk (sub ecx,0x14 ; jmp real vector deleting dtor) for the secondary
-// base's vtable slot. An out-of-line constructor is defined so the vtables
-// (and therefore the deleting destructor and its adjustor thunk) are emitted.
+extern "C" void __fastcall fn_00598fa0(FakeTexturePtr* self, int unusedEdx, void* tex);
 
-namespace RBX {
-
-class ControllerServicePrimaryBase {
-public:
-    virtual ~ControllerServicePrimaryBase() {}
-    int pad[4];
-};
-
-class ControllerServiceSecondaryBase {
-public:
-    virtual ~ControllerServiceSecondaryBase() {}
-};
-
-class ControllerService : public ControllerServicePrimaryBase,
-                          public ControllerServiceSecondaryBase {
-public:
-    ControllerService();
-    virtual ~ControllerService();
-};
-
-// INFERRED: constructor present only to force vtable emission in this TU.
-ControllerService::ControllerService()
+extern "C" FakeTexturePtr* __fastcall fn_004dc4e0(FakeTexturePtr* self, int unusedEdx, void* tex)
 {
+    fn_00598fa0(self, 0, tex);
+    return self;
 }
 
-ControllerService::~ControllerService()
+// INFERRED: std::map<Key,...> lower_bound over an MSVC red-black tree; layout from the disassembly.
+struct Key {
+    float x, y, z;
+    unsigned int a;
+    int b;
+};
+
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    Key key;
+    char pad[0x35 - 0x24];
+    char isnil;
+};
+
+struct Tree {
+    char pad[0x18];
+    TreeNode* head;
+};
+
+static inline bool nodeLess(const Key& n, const Key& k)
 {
+    if (n.x < k.x) return true;
+    if (k.x < n.x) return false;
+    if (n.y < k.y) return true;
+    if (k.y < n.y) return false;
+    if (n.z < k.z) return true;
+    if (k.z < n.z) return false;
+    if (n.a < k.a) return true;
+    if (n.a > k.a) return false;
+    return n.b < k.b;
 }
 
-} // namespace RBX
-
-// INFERRED: no class header was available. The target is the this-adjusting
-// thunk: it subtracts 0x14 from this, then jumps to the primary vector deleting
-// destructor. MSVC emits such a thunk when a class overrides a virtual
-// destructor that comes from a secondary base at offset 20. The layout below
-// is a minimal local reconstruction that makes the compiler generate that thunk.
-
-namespace RBX {
-
-// INFERRED: primary base, 20 bytes (vptr + 16 bytes of data)
-struct DebugSettingsPrimaryBase {
-    virtual void primaryVirtual() {}
-    char pad[16];
-};
-
-// INFERRED: secondary base at offset 20 with the virtual destructor
-struct DebugSettingsSecondaryBase {
-    virtual ~DebugSettingsSecondaryBase() {}
-};
-
-class DebugSettings : public DebugSettingsPrimaryBase, public DebugSettingsSecondaryBase {
-public:
-    DebugSettings();
-    virtual ~DebugSettings();
-    virtual void primaryVirtual() {}
-};
-
-DebugSettings::~DebugSettings() {}
-
-// The out-of-line constructor forces the vtable to be emitted, and with it
-// the `adjustor{20}' vector deleting destructor thunk.
-DebugSettings::DebugSettings() {}
-
-} // namespace RBX
-
-// INFERRED: The target is a compiler-generated adjustor thunk: it subtracts 0x14 from
-// `this` and jumps to FaceInstance's vector deleting destructor. No class headers were
-// provided, so the thunk cannot be written directly. Instead this file declares a
-// minimal layout in which FaceInstance has a primary base followed by a secondary
-// polymorphic base at offset 20. With that layout MSVC emits
-// `??_EFaceInstance@RBX@@WBE@AEPAXI@Z` itself.
-// The bases, field sizes and names are guesses.
-
-namespace RBX {
-
-struct PrimaryBase {           // INFERRED: vptr + 16 bytes of data = 20 bytes
-    int pad[4];
-    virtual ~PrimaryBase() {}
-};
-
-struct SecondaryBase {         // INFERRED: sits at offset 20 in FaceInstance
-    virtual ~SecondaryBase() {}
-};
-
-class FaceInstance : public PrimaryBase, public SecondaryBase {
-public:
-    FaceInstance();
-    virtual ~FaceInstance() {}
-};
-
-// Out-of-line constructor: forces the vtable to be emitted, and with it the
-// adjustor{20} deleting-destructor thunk.
-FaceInstance::FaceInstance() {}
-
-} // namespace RBX
-
-// INFERRED: no headers were provided, so the real RBX::ForceField hierarchy is unknown.
-// The target is a compiler-generated adjustor thunk (sub ecx,16; jmp to the real vector
-// deleting destructor at 0x62d8d0). It cannot be written directly, so a class with a
-// secondary polymorphic base at offset 16 and an out-of-line virtual destructor is
-// modelled; the compiler then emits ??_EForceField@RBX@@WBA@AEPAXI@Z.
-
-namespace RBX {
-
-// INFERRED: primary base, 16 bytes (vptr + 12 bytes of data)
-struct ForceFieldPrimaryBase {
-    ForceFieldPrimaryBase() {}
-    virtual ~ForceFieldPrimaryBase() {}
-    int pad[3];
-};
-
-// INFERRED: secondary base located at offset 16
-struct ForceFieldSecondaryBase {
-    ForceFieldSecondaryBase() {}
-    virtual ~ForceFieldSecondaryBase() {}
-};
-
-class ForceField : public ForceFieldPrimaryBase, public ForceFieldSecondaryBase {
-public:
-    ForceField();
-    virtual ~ForceField();
-};
-
-// INFERRED: out-of-line constructor so the vtable (and its adjustor thunks) is emitted here
-ForceField::ForceField()
+extern "C" TreeNode* __fastcall fn_004dc590(Tree* self, int unusedEdx, const Key* key)
 {
+    TreeNode* result = self->head;
+    TreeNode* node = result->parent;
+    while (!node->isnil) {
+        if (nodeLess(node->key, *key)) {
+            node = node->right;
+        } else {
+            result = node;
+            node = node->left;
+        }
+    }
+    return result;
 }
 
-ForceField::~ForceField()
+// INFERRED: disassembly shows a cdecl 3-pointer-arg thunk (std::copy_backward<Vector3*,Vector3*>)
+// forwarding to _Copy_backward_opt(first, last, dest, dest, dest, tag). Naming follows fn_<addr> convention.
+namespace Ogre { class Vector3; }
+
+extern "C" Ogre::Vector3* fn_0067f1d0(Ogre::Vector3* first, Ogre::Vector3* last, Ogre::Vector3* dest,
+                                      Ogre::Vector3* destA, Ogre::Vector3* destB, char tag);
+
+extern "C" Ogre::Vector3* fn_004dcd60(Ogre::Vector3* first, Ogre::Vector3* last, Ogre::Vector3* dest)
 {
+    char tag = 0;
+    return fn_0067f1d0(first, last, dest, dest, dest, tag);
 }
 
-} // namespace RBX
-
-// INFERRED: no Hat header is available. The target is the compiler-generated
-// `vector deleting destructor'`adjustor{16}' thunk (sub ecx,0x10 ; jmp real
-// vector-deleting-dtor). It is emitted when Hat has a virtual destructor and a
-// secondary polymorphic base at offset 16. The layout below is a local
-// reconstruction that makes the compiler generate that thunk.
-
-namespace RBX {
-
-// INFERRED: primary polymorphic base, 16 bytes (vptr + 12 bytes of data)
-class HatPrimaryBase {
-public:
-    HatPrimaryBase();
-    virtual ~HatPrimaryBase();
-    int pad[3];
+namespace Ogre {
+struct Vector3 {
+    float x, y, z;
 };
+}
 
-// INFERRED: secondary polymorphic base placed at offset 16 inside Hat
-class HatSecondaryBase {
-public:
-    HatSecondaryBase();
-    virtual ~HatSecondaryBase();
-};
+// INFERRED: empty tag struct passed by value (std::_Scalar_ptr_iterator_tag style)
+struct UninitCopyTag {};
 
-class Hat : public HatPrimaryBase, public HatSecondaryBase {
-public:
-    Hat();
-    virtual ~Hat();   // INFERRED: defined elsewhere (real Hat destructor)
-};
+// INFERRED: std::_Uninit_copy<const Vector3*, Vector3*, allocator<Vector3>> argument layout from the push sequence
+extern "C" Ogre::Vector3* __cdecl fn_004dc670(const Ogre::Vector3* first,
+                                              const Ogre::Vector3* last,
+                                              Ogre::Vector3* dest,
+                                              void* alloc,
+                                              Ogre::Vector3* dest2,
+                                              UninitCopyTag tag);
 
-// Out-of-line constructor makes the compiler emit the vtable, which in turn
-// emits the destructor adjustor thunk for the secondary base.
-Hat::Hat()
+// INFERRED: object is a vector-like container with its allocator at offset 8
+extern "C" Ogre::Vector3* __fastcall fn_004dd7a0(void* self, int unusedEdx,
+                                                 const Ogre::Vector3* first,
+                                                 const Ogre::Vector3* last,
+                                                 Ogre::Vector3* dest)
 {
+    UninitCopyTag tag;
+    return fn_004dc670(first, last, dest, (char*)self + 8, dest, tag);
 }
-
-} // namespace RBX

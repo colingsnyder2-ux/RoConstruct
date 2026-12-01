@@ -1,133 +1,150 @@
-// 2008-06 native Value::genericConvert<T> instances of the reflection unit in 00564000..00570000 (inactive).
-// Same body as the committed SoundValueGenericFloat.cpp (genericConvert<float> 0056d650, counted there): any_cast
-// to T, else a string parsed through StringConverter<T>, else runtime_error("Unable to cast %s to %s").
-#include "reflection/type.h"
-#include "util/Utilities.h"
-#include "util/ContentProvider.h"
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
-#include "G3D/CoordinateFrame.h"
-#include "G3D/Vector2int16.h"
-#include "v8datamodel/BrickColor.h"
-#include "v8tree/Instance.h"
-#include <stdexcept>
+// =============================================================================
+// JointInstance__JointInstanceAdorn.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/JointInstance__JointInstanceAdorn.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#undef _RELEASEASSERT
+#include "v8datamodel/JointInstance.h"
+#include "v8datamodel/Workspace.h"
+#include "v8world/World.h"
 
 namespace RBX
 {
-	namespace Reflection
+	bool JointInstance::shouldRender3dAdorn() const
 	{
-		template<class T>
-		T& Value::genericConvert()
+		return PartInstance::showSpanningTree;
+	}
+
+	PartInstance* JointInstance::getPart0() const
+	{
+		return part[0].lock().get();
+	}
+
+	PartInstance* JointInstance::getPart1() const
+	{
+		return part[1].lock().get();
+	}
+
+	bool JointInstance::askSetParent(const Instance* instance) const
+	{
+		return instance->getDescriptor() == Instance::classDescriptor()
+			|| instance->getDescriptor() == PartInstance::classDescriptor();
+	}
+
+	void JointInstance::render3dAdorn(Adorn* adorn)
+	{
+		if (Joint::getJointType(joint) >= Joint::ANCHOR_JOINT)
 		{
-			T* id = boost::any_cast<T>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				T v;
-				if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<T>();
-					return *boost::any_cast<T>(&value);
-				}
-			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
+			G3D::Color3 color3;
+
+			Primitive* prim0 = getPart0() ? getPart0()->getPrimitive() : NULL;
+			Primitive* prim1 = getPart1() ? getPart1()->getPrimitive() : NULL;
+
+			G3D::Vector3 vec0 = prim0
+				? prim0->getCoordinateFrame().translation
+				: G3D::Vector3::zero();
+
+			G3D::Vector3 vec1 = prim1
+				? prim1->getCoordinateFrame().translation
+				: G3D::Vector3::zero();
+
+			if (joint->getActive())
+				color3 = G3D::Color3::green();
+			else
+				color3 = G3D::Color3::red();
+
+			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
+
+			G3D::Color4 color4(color3);
+			adorn->lineSegment(
+				G3D::LineSegment::fromTwoPoints(vec0, vec1),
+				color4,
+				20.0);
+		}
+	}
+
+	JointInstance::JointInstance(Joint* joint)
+		: joint(joint)
+	{
+		joint->setJointOwner(this);
+
+		PartInstance* part0 = PartInstance::fromPrimitive(joint->getPrimitive(0));
+		PartInstance* part1 = PartInstance::fromPrimitive(joint->getPrimitive(1));
+
+		part[0] = shared_from(part0);
+		part[1] = shared_from(part1);
+	}
+
+	JointInstance::~JointInstance()
+	{
+		setPart(0, NULL);
+		setPart(1, NULL);
+
+		joint->setJointOwner(NULL);
+		delete joint;
+		joint = NULL;
+	}
+
+	void JointInstance::setPart(int i, PartInstance* value)
+	{
+		if (part[i].lock().get() != value)
+		{
+			Primitive* ptr;
+
+			part[i] = shared_from(value);
+
+			if (value)
+				ptr = value->getPrimitive();
+			else
+				ptr = NULL;
+
+			joint->setPrimitive(i, ptr);
+		}
+	}
+
+	void JointInstance::onAncestorChanged(const AncestorChanged& event)
+	{
+		Instance::onAncestorChanged(event);
+
+		World* oldWorld = joint->getWorld();
+		World* wsWorld;
+
+		Instance* parent = getParent();
+
+		if (parent && parent->getDescriptor() == Instance::classDescriptor())
+		{
+			Workspace* workspace = ServiceProvider::find<Workspace>(this);
+
+			if (workspace)
+				wsWorld = workspace->getWorld();
+			else
+				wsWorld = NULL;
+		}
+		else
+		{
+			wsWorld = Workspace::getWorldIfInWorkspace(this);
 		}
 
-		template int& Value::genericConvert<int>();
-		template bool& Value::genericConvert<bool>();
-		template double& Value::genericConvert<double>();
-		template G3D::Vector3& Value::genericConvert<G3D::Vector3>();
-		template G3D::Color3& Value::genericConvert<G3D::Color3>();
-		template BrickColor& Value::genericConvert<BrickColor>();
-		template ContentId& Value::genericConvert<ContentId>();
-		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
-		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
-
-		// 0056d090 (inline any_cast, so /Ob2; the /Ob1 build calls an out-of-line any_cast and is 103 B): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
-		template<>
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
+		if (oldWorld != wsWorld)
 		{
-			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >* result =
-				boost::any_cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >(&value);
-			if (!result)
-			{
-				std::string message("Unable to cast value to Objects");
-				throw std::runtime_error(message);
-			}
-			return *result;
+			if (oldWorld)
+				oldWorld->removeJoint(joint);
+
+			if (wsWorld)
+				wsWorld->insertJoint(joint);
 		}
 	}
 }
-
-#include "v8datamodel/Value.h"
-#include <new>
-
-// INFERRED: The supplied analog is empty. This draft is unverified and does
-// not establish byte-exact code generation.
-extern "C" RBX::Reflection::BoundProp<std::string, 1>* __fastcall
-fn_00637540(
-    RBX::Reflection::BoundProp<std::string, 1>* self,
-    int unusedEdx,
-    const char* name,
-    const char* category,
-    int member,
-    int changed,
-    int changedAdjustment,
-    RBX::Reflection::PropertyDescriptor::Functionality flags)
-{
-    typedef RBX::StringValue Value;
-    typedef std::string Value::* Member;
-    typedef void (Value::*Changed)(const RBX::Reflection::PropertyDescriptor&);
-
-    __assume(self != 0);
-    return new (self) RBX::Reflection::BoundProp<std::string, 1>(
-        name, category, *reinterpret_cast<Member*>(&member),
-        *reinterpret_cast<Changed*>(&changed), flags);
-}
-
-// INFERRED: Argument types follow the native BoundProp constructor.
-// INFERRED: Byte-exact code generation remains unverified.
-extern "C" RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>* __fastcall
-fn_006376e0(
-    RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>* self,
-    int unusedEdx,
-    const char* name,
-    const char* category,
-    G3D::CoordinateFrame RBX::CFrameValue::*member,
-    void (RBX::CFrameValue::*changed)(const RBX::Reflection::PropertyDescriptor&),
-    RBX::Reflection::PropertyDescriptor::Functionality flags)
-{
-    __assume(self != 0);
-    return new (self) RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>(
-        name, category, member, changed, flags);
-}
-
-// INFERRED: Constructor signature follows the observed argument and member-pointer layout.
-// INFERRED: Exact code generation is unverified; supplied analog source was empty.
-extern "C" RBX::Reflection::BoundProp<int, 1>* __fastcall fn_006377b0(
-    RBX::Reflection::BoundProp<int, 1>* self,
-    int unusedEdx,
-    const char* name,
-    const char* category,
-    int RBX::Color3Value::* member,
-    void (RBX::Color3Value::*changed)(const RBX::Reflection::PropertyDescriptor&),
-    RBX::Reflection::PropertyDescriptor::Functionality flags)
-{
-    return new (self) RBX::Reflection::BoundProp<int, 1>(
-        name, category, member, changed, flags);
-}
-
-#include "v8datamodel/Sky.h"
-
-namespace RBX
-{
-    // MSVC generates the __cdecl atexit destructor from this definition.
-    // INFERRED: Byte match at 0x00800b00 is unverified.
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt(
-        "SkyboxRt", "Appearance", &Sky::skyRt,
-        Reflection::PropertyDescriptor::STANDARD);
-}
-

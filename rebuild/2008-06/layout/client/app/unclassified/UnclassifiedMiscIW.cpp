@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00555190.cpp
+// AutoRecover_004ec630.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00555190.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ec630.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,101 +16,78 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
+// INFERRED: partial, unverified draft. Layout and iterator types come from the disassembly only. I did not compile or diff it.
+#include <windows.h>
 
-// INFERRED: boost-style sp_counted_base layout (vptr, use_count @+4, weak_count @+8)
-struct SpCountedBase {
-    virtual void dispose() = 0;   // vtable slot 1 (+4)
-    virtual void destroy() = 0;   // vtable slot 2 (+8)
-    volatile long use_count;
-    volatile long weak_count;
+extern "C" void fn_00557330(void (*once)(), long* flag);   // boost::call_once
+extern "C" void fn_004d9930();
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);   // GuidRegistryMutex::lock
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);   // GuidRegistryMutex::unlock
+extern "C" int __fastcall fn_004e6cf0(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004e6c90(void* self, int unusedEdx, int a1, int a2);
+
+// INFERRED: refcounted holder whose slot is cleared when its count is 1
+struct RefBase {
+    virtual void destroy(int del) = 0;
+    int pad;
+    int count;
+    struct Node* nodes;
+};
+struct Node {
+    struct Dtor { virtual void v0(); virtual void release(); }* obj;
+    Node* next;
 };
 
-// INFERRED: by-value shared_ptr-like parameter (px, pn); released by the callee
-struct SpArg {
-    void* px;
-    SpCountedBase* pn;
-    ~SpArg()
-    {
-        if (pn) {
-            if (_InterlockedDecrement(&pn->use_count) == 0) {
-                pn->dispose();
-                if (_InterlockedDecrement(&pn->weak_count) == 0)
-                    pn->destroy();
-            }
-        }
-    }
+struct Registry {
+    int pad0[2];
+    void** buckets;   // +8
+    int nbuckets;     // +0xc
+    char mutex[1];    // +0x10
 };
 
-namespace RBX { double getRealTime(); }
+extern "C" Registry* g_00972738;
+extern "C" long g_00972750;
 
-namespace G3D
+static void releaseSlot(void** slot)
 {
-class Stopwatch {
-    double data[12];   // 0x60 bytes
-public:
-    void tick();
-    void tock();
-};
+    if (!*slot)
+        return;
+    int* rc = (int*)((char*)*slot + 4);
+    if (*rc != 1)
+        return;
+    if (InterlockedDecrement((volatile LONG*)rc) == 0) {
+        Node* n = ((RefBase*)*slot)->nodes;
+        while (n) {
+            n->obj->release();
+            Node* next = n->next;
+            operator delete(n);
+            n = next;
+        }
+        if (*slot)
+            ((RefBase*)*slot)->destroy(1);
+    }
+    *slot = 0;
 }
 
-extern bool g_flag_00946790;
-
-extern "C" int __fastcall fn_00554880(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_00554ed0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005550a0(void* self, int unusedEdx, double a1);
-extern "C" int __fastcall fn_00554e10(void* self, int unusedEdx, double a1);
-
-struct Obj_00555190 {
-    char pad0[0x1c0];
-    float f1c0;
-    char pad1[0x1d8 - 0x1c4];
-    double d1d8;
-    double d1e0;
-    G3D::Stopwatch watch;      // 0x1e8, size 0x60 -> next member at 0x248
-    bool stop;                 // 0x248
-};
-
-extern "C" void __fastcall fn_00555190(Obj_00555190* self, int unusedEdx, SpArg arg)
+extern "C" void fn_004ec630()
 {
-    const double kScale = 0.5; // INFERRED: constant at 0x81e738 (value unknown)
-    double a = 0.0;
-    double t = RBX::getRealTime();
+    fn_00557330(fn_004d9930, &g_00972750);
+    Registry* reg = g_00972738;
+    fn_00563090(reg->mutex, 0);
 
-    for (;;) {
-        if (g_flag_00946790) {
-            double r = RBX::getRealTime() - self->f1c0;
-            const double* p = (r > t) ? &r : &t;
-            t = (double)self->f1c0 + *p;
-        } else {
-            t = RBX::getRealTime();
+    for (int i = 0; i < reg->nbuckets; ++i) {
+        char* e = (char*)reg->buckets[i];
+        if (!e)
+            continue;
+        // INFERRED: inner hash table at e+8; each node's slot at +0x10 is released
+        void** inner = *(void***)(e + 0x10);
+        int n = *(int*)(e + 0x14);
+        for (int j = 0; j < n; ++j) {
+            char* ie = (char*)inner[j];
+            if (ie)
+                releaseSlot((void**)(ie + 0x10));
         }
-
-        if (self->stop)
-            break;
-
-        if (arg.pn)
-            _InterlockedIncrement(&arg.pn->use_count);
-        fn_00554880(self, 0, (int)arg.px, (int)arg.pn);
-        if (self->stop)
-            break;
-
-        fn_00554ed0(self, 0);
-        if (self->stop)
-            break;
-
-        a = ((t - RBX::getRealTime()) + a) * kScale;
-        fn_005550a0(self, 0, a);
-
-        if (a > 0.0)
-            fn_00554e10(self, 0, a);
-
-        if (self->stop)
-            break;
-
-        self->watch.tock();
-        self->watch.tick();
-        self->d1d8 = self->d1e0;
-        self->d1e0 = 0.0;
     }
+    // INFERRED: remaining +0x1c / +0x34 map walks release slots at +0x1c / +0x24
+    fn_005630e0(reg->mutex, 0);
 }

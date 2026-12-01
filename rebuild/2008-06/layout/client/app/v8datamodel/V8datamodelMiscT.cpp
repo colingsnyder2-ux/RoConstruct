@@ -1,101 +1,124 @@
-// 005e1780: explicit instantiation of the class the body at 005e1780 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/Lighting2008.h"
-
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
-
-#include <string>
-#include <sstream>
-#include <boost/lexical_cast.hpp>
-
-// INFERRED: this is boost::lexical_cast<unsigned short>(const std::string&) instantiated out of line.
-// The disassembly shows the usual steps: stringstream, unsetf(skipws), precision(5),
-// operator<<(string), operator>>(unsigned short), get()==EOF check, and a bad_lexical_cast throw otherwise.
-extern "C" unsigned short fn_005e01b0(const std::string& s)
-{
-    return boost::lexical_cast<unsigned short>(s);
-}
-
-extern "C" char g_0097a900[];   // PropertyDescriptor for ColorShift_Top
-// boost::signal1<void,bool,...>::operator() (0x005e1f00); first stack arg is the hidden return buffer.
-extern "C" void __fastcall fn_005e1f00(void* signal, int unusedEdx, void* retBuf, bool arg);
-extern "C" int fn_004651c0(int a1);
+// INFERRED: RBX::Stats::Item::sub_005ca3e0 (placeholder name for 005ca3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "Replicator.h"
 
 namespace RBX {
 
-// INFERRED: minimal declaration of RunService (header not available).
-class RunService
+float __fastcall sub_005ca3e0(const void* self)
 {
-public:
-    void invalidateRunViews();
-};
-
-namespace {
-// INFERRED: access helper to reach the protected SignalDescriptor::findSignalInstance.
-struct SignalDescAccess : public Reflection::SignalDescriptor
-{
-    typedef Reflection::SignalInstance* (Reflection::SignalDescriptor::*FindFn)(const Reflection::SignalSource*) const;
-    static FindFn find() { return &SignalDescAccess::findSignalInstance; }
-};
+    const unsigned char* p = (const unsigned char*)self;
+    if (p[2] != 0)
+        return 1.0f;
+    if (p[3] != 0)
+        return -1.0f;
+    return 0.0f;
 }
 
-// INFERRED: the binary writes the ColorShift_Top group (+0x270), not ambientTop (+0x228).
-void Lighting::setAmbientTop(G3D::Color3 value)
-{
-    if (colorShiftTop != value)
-    {
-        colorShiftTop = value;
-
-        raisePropertyChanged(
-            *reinterpret_cast<const Reflection::PropertyDescriptor*>(g_0097a900));
-
-        // INFERRED: inlined fireLightingChanged(false)
-        const Reflection::SignalSource* source = this;
-        const Reflection::SignalDescriptor& desc = event_LightingChanged;
-        Reflection::SignalInstance* inst = (desc.*SignalDescAccess::find())(source);
-        if (inst)
-        {
-            char retBuf;
-            fn_005e1f00((char*)inst + 0x10, 0, &retBuf, false);
-        }
-
-        RunService* runService = (RunService*)fn_004651c0((int)this);
-        if (runService)
-            runService->invalidateRunViews();
-    }
 }
 
+// INFERRED: RBX::Stats::Item::sub_005ca400 (placeholder name for 005ca400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+float __fastcall sub_005ca400(void* self)
+{
+    const unsigned char* p = (const unsigned char*)self;
+    if (p[4] != 0)
+        return 1.0f;
+    if (p[5] != 0)
+        return -1.0f;
+    return 0.0f;
+}
+
+// 2008-06 native Value::genericConvert<T> instances of the reflection unit in 00564000..00570000 (inactive).
+// Same body as the committed SoundValueGenericFloat.cpp (genericConvert<float> 0056d650, counted there): any_cast
+// to T, else a string parsed through StringConverter<T>, else runtime_error("Unable to cast %s to %s").
+#include "reflection/type.h"
+#include "util/Utilities.h"
+#include "util/ContentProvider.h"
+#include "G3D/format.h"
+#include "G3D/Vector3.h"
+#include "G3D/Color3.h"
+#include "G3D/CoordinateFrame.h"
+#include "G3D/Vector2int16.h"
+#include "v8datamodel/BrickColor.h"
+#include "v8tree/Instance.h"
+#include <stdexcept>
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<class T>
+		T& Value::genericConvert()
+		{
+			T* id = boost::any_cast<T>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				T v;
+				if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value), v))
+				{
+					value = v;
+					_type = &Type::singleton<T>();
+					return *boost::any_cast<T>(&value);
+				}
+			}
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
+		}
+
+		template int& Value::genericConvert<int>();
+		template bool& Value::genericConvert<bool>();
+		template double& Value::genericConvert<double>();
+		template G3D::Vector3& Value::genericConvert<G3D::Vector3>();
+		template G3D::Color3& Value::genericConvert<G3D::Color3>();
+		template BrickColor& Value::genericConvert<BrickColor>();
+		template ContentId& Value::genericConvert<ContentId>();
+		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
+		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
+
+		// 0056d090 (inline any_cast, so /Ob2; the /Ob1 build calls an out-of-line any_cast and is 103 B): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
+		template<>
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
+		{
+			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >* result =
+				boost::any_cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >(&value);
+			if (!result)
+			{
+				std::string message("Unable to cast value to Objects");
+				throw std::runtime_error(message);
+			}
+			return *result;
+		}
+	}
 }
 
 #include "v8datamodel/Sky.h"
 
-// INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
-
-// 005e0150: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Value.h"
-#include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sFloatValue>();
-
-// 004b21c0 ?create@Creator@?$FactoryProduct@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@b: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "util/Object.h"
-
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
+    // MSVC generates the __cdecl atexit destructor from this definition.
+    // INFERRED: Byte match at 0x00800b00 is unverified.
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt(
+        "SkyboxRt", "Appearance", &Sky::skyRt,
+        Reflection::PropertyDescriptor::STANDARD);
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Lighting, RBX::Instance, RBX::sLighting>::Creator::create() const;
 
-// 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Accoutrement.h"
 
-template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
+// 00635ad0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Feature.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sHole>();
+
+// 00493620: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// INFERRED: std::allocator<void> (signal path: caller 00493b40) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+
+typedef RBX::Reflection::SignalDescImpl<1,void (float)>::GenericSlotAdapter F;
+template boost::slot<boost::function<void (float), std::allocator<void> > >::slot(const F&);      // emits the functionN constructor at 00493620 as its callee

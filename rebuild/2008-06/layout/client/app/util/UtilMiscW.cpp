@@ -1,54 +1,82 @@
-// 0040d290: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
+// =============================================================================
+// Sound__SoundServiceEvent.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/util/Sound__SoundServiceEvent.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace RBX {
-
-template<> template<>
-boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
-{
-	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
-}
-
-}
-
-// 0040d740 ?create@Creator@?$FactoryProduct@VFunctions@Metadata@Reflection@RBX@@VMembers@234@$1?sFunctions@234@3PADA@RBX@@UBE?AV?$s: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "reflection/Metadata.h"
-#include "util/Object.h"
+#include "axis-vector-negation/G3D/Vector3.h"
+#include "util/Sound.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/PVInstance.h"
+#include <G3D/System.h>
+#include <fmod.hpp>
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+namespace Soundscape
+{
+
+void logFmodResult(FMOD_RESULT result);
+bool toFmodVector(const G3D::Vector3& value, FMOD_VECTOR& out);
+
+void SoundService::garbageCollectSounds()
+{
+	if (G3D::System::getTick() < nextGarbageCollectTime)
+		return;
+	gcSounds(loadedSounds);
+	gcSounds(loaded3DSounds);
+	nextGarbageCollectTime = G3D::System::getTick() + 5.0;
+}
+
+void SoundService::onEvent(const RunService*, Heartbeat)
+{
+	if (system)
 	{
-		return Creatable<Instance>::create<Class>();
+		if (Workspace* workspace = ServiceProvider::find<Workspace>(this))
+		{
+			if (Camera* camera = workspace->getCamera())
+			{
+				G3D::CoordinateFrame cf = camera->getCameraCoordinateFrame();
+				FMOD_VECTOR pos;
+				if (toFmodVector(cf.translation, pos))
+				{
+					FMOD_VECTOR forward;
+					if (toFmodVector(-cf.lookVector(), forward))
+					{
+						FMOD_VECTOR up;
+						if (toFmodVector(cf.upVector(), up))
+						{
+							FMOD_VECTOR vel;
+							vel.x = vel.y = vel.z = 0;
+							if (PVInstance* pv = dynamic_cast<PVInstance*>(camera->getCameraSubjectInstance()))
+							{
+								if (PartInstance* part = pv->getPrimaryPart())
+									toFmodVector(part->getLinearVelocity(), vel);
+							}
+							logFmodResult(system->set3DListenerAttributes(0, &pos, &vel, &forward, &up));
+						}
+					}
+				}
+			}
+		}
+
+		garbageCollectSounds();
+		logFmodResult(system->update());
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Functions, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sFunctions>::Creator::create() const;
 
-#include <string.h>
-#include <boost/shared_ptr.hpp>
-#include "v8datamodel/DebugSettings.h"
-#include "v8tree/Instance.h"
-#include "util/StandardOut.h"
-
-#include <fmod.h>
-#include <fmod_errors.h>   // static FMOD_ErrorString: the original passes errcode in eax (file-local copy)
-
-// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
-// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
-extern "C" void fn_005b87a0(FMOD_RESULT result)
-{
-    if (result != FMOD_OK)
-    {
-        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
-        if (settings[0x133])
-        {
-            char buf[512];
-            strncpy(buf, FMOD_ErrorString(result), 512);
-            RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "FMOD %d: %s", result, buf);
-        }
-    }
+}
 }

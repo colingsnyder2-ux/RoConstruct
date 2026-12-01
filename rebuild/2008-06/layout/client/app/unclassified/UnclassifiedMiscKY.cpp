@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1d40.cpp
+// AutoRecover_0069fd20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is a thiscall thunk that adjusts `this` by -0x44 (a
-// secondary-base-to-primary-base adjustment) and tail-jumps to func_005e1de0.
-// The callee's signature and return type are unknown; assumed no stack arguments.
-extern "C" void __fastcall fn_005e1de0(void* self, int unusedEdx);
+#include <vector>
 
-extern "C" void __fastcall fn_005e1d40(void* self, int unusedEdx)
+namespace Ogre
 {
-    fn_005e1de0(static_cast<char*>(self) - 0x44, unusedEdx);
+    class Light;
+
+    class Node
+    {
+    public:
+        virtual const std::vector<Light*>& getLights() const;
+    };
+
+    // INFERRED: This is a thunk/import that jumps to the actual implementation
+    // The disassembly shows jmp dword ptr [0x80414c] which is an import table entry
+    extern "C" const std::vector<Light*>& (__thiscall *g_0080414c)(const Node*);
+
+    const std::vector<Light*>& Node::getLights() const
+    {
+        // INFERRED: Call through the import table pointer
+        return g_0080414c(this);
+    }
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff60.cpp
+// AutoRecover_004e3570.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e3570.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,50 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0x0069ff60 is a linker-generated import thunk (jmp dword ptr [IAT]) into the
-namespace Ogre
+extern "C" int __fastcall fn_004dd7d0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004dd360(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
+extern "C" int fn_004de1d0(int a1, int a2, int a3);
+
+// INFERRED: builds the 8 corner vertices and 12 triangles (36 indices) of a box
+// from half-extents. The disassembly also sets edi (4,1,2,4,5,0) and uses esi
+// before each fn_004de1d0 call. That is a register-based convention which cannot
+// be reproduced from the declared signature, so those values are not passed.
+extern "C" void fn_004e3570(const float* size, void* vertexBuf, void* indexBuf)
 {
-	// INFERRED: stand-in for the DLL-side implementation, reached through the IAT.
-	struct SceneNodeImport
-	{
-		__declspec(dllimport) void flipVisibilityImpl(bool cascade);
-	};
+    float v[3];
 
-	class SceneNode
-	{
-	public:
-		virtual void flipVisibility(bool cascade);
-	};
+    fn_004dd7d0(vertexBuf, 0, 8);
+    fn_004dd360(indexBuf, 0, 0x24);
 
-	void SceneNode::flipVisibility(bool cascade)
-	{
-		reinterpret_cast<SceneNodeImport*>(this)->flipVisibilityImpl(cascade);
-	}
+    v[0] = -size[0]; v[1] = -size[1]; v[2] = -size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = -size[0]; v[1] = -size[1]; v[2] = size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = -size[0]; v[1] = size[1]; v[2] = -size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = -size[0]; v[1] = size[1]; v[2] = size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = size[0]; v[1] = -size[1]; v[2] = -size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = size[0]; v[1] = -size[1]; v[2] = size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = size[0]; v[1] = size[1]; v[2] = -size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    v[0] = size[0]; v[1] = size[1]; v[2] = size[2];
+    fn_004de250(vertexBuf, 0, (int)v);
+
+    fn_004de1d0(7, 5, 6);
+    fn_004de1d0(2, 0, 3);
+    fn_004de1d0(7, 6, 3);
+    fn_004de1d0(1, 0, 5);
+    fn_004de1d0(3, 1, 7);
+    fn_004de1d0(6, 4, 2);
 }

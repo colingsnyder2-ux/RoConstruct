@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00548ec0.cpp
+// AutoRecover_004e8ac0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00548ec0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e8ac0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,47 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local G3D declarations; no native header include path known for G3D
-namespace G3D
-{
-class VAR {
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, void* a1);
+namespace G3D { class System { // INFERRED: exe ?alignedMalloc@System@G3D@@SAPAXII@Z: System is a class with static members
 public:
-    bool valid() const;
+static void* alignedMalloc(unsigned, unsigned);
+static void memset(void*, unsigned char, unsigned);
+}; }
+
+// INFERRED: 4-dword array object (vtable, size, data, capacity), passed by value
+struct Arr {
+    void** vt; int size; void* data; int cap;
+    ~Arr() { fn_004d7e30(this, 0); }
 };
-class RenderDevice {
-public:
-    void beginIndexedPrimitives();
-    void setVertexArray(const VAR& v);
-    void setTexCoordArray(unsigned int unit, const VAR& v);
+extern void* g_arrVt[]; // INFERRED: vtable at 0x826c04
+
+struct Obj {
+    int a; int b; Arr arr; int c;
 };
-}
 
-extern "C" int fn_00548cb0();
-
-// INFERRED: globals at 0x9738a1 / 0x9738d0 / 0x973940 / 0x973960 / 0x973908, named by address
-extern unsigned char g_9738a1;
-extern G3D::VAR g_9738d0;
-extern G3D::VAR g_973940;
-extern G3D::VAR g_973960;
-extern G3D::VAR g_973908;
-
-extern "C" void fn_00548ec0(G3D::RenderDevice* rd, bool useTex0, bool useTex2)
+extern "C" Obj* __fastcall fn_004e8ac0(Obj* self, int unusedEdx, int a1, Arr src, int a6, int a7)
 {
-    fn_00548cb0();
-    if (g_9738a1) {
-        return;
+    self->b = 0;
+    self->arr.vt = g_arrVt;
+    self->arr.cap = 10;
+    self->arr.size = 0;
+    self->arr.data = G3D::System::alignedMalloc(0x28, 0x10);
+    G3D::System::memset(self->arr.data, 0, self->arr.cap * 4);
+    self->b = a1;
+    if (&self->arr != &src) {
+        fn_004d7e30(&self->arr, 0);
+        fn_004e7880(&self->arr, 0, &src);
     }
-    rd->beginIndexedPrimitives();
-    if (g_9738d0.valid()) {
-        rd->setVertexArray(g_9738d0);
-    }
-    if (g_973940.valid()) {
-        rd->setVertexArray(g_973940);
-    }
-    if (useTex0 && g_973960.valid()) {
-        rd->setTexCoordArray(0, g_973960);
-    }
-    if (useTex2 && g_973908.valid()) {
-        rd->setTexCoordArray(2, g_973908);
-    }
+    self->a = a6;
+    self->c = a7;
+    return self;
 }

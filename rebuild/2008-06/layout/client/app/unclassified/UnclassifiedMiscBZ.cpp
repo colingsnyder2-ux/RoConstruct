@@ -1,251 +1,317 @@
-// INFERRED: boost::multi_index::detail::ordered_index_node_impl::rebalance
-// with compressed parent/colour word (low bit = colour: 0=red, 1=black).
-enum Local_004c6870_Color { red = 0, black = 1 };
-
-struct Local_004c6870_Node;
-
-struct Local_004c6870_ColorRef {
-    unsigned int* r;
-    operator Local_004c6870_Color() const {
-        return (Local_004c6870_Color)(*r & 1u);
-    }
-    Local_004c6870_ColorRef& operator=(Local_004c6870_Color c) {
-        *r &= ~1u;
-        *r |= (unsigned int)c;
-        return *this;
-    }
-    Local_004c6870_ColorRef& operator=(const Local_004c6870_ColorRef& x) {
-        return operator=((Local_004c6870_Color)x);
-    }
+// INFERRED: layout from the disassembly offsets. Registry = singleton holding a hash bucket array
+// (+4 count, +8 buckets, +0xc capacity), a mutex at +0x10 and two std::map-style trees at +0x1c / +0x3c.
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
 };
 
-struct Local_004c6870_ParentRef {
-    unsigned int* r;
-    operator Local_004c6870_Node*() const {
-        return (Local_004c6870_Node*)(*r & ~1u);
-    }
-    Local_004c6870_ParentRef& operator=(Local_004c6870_Node* p) {
-        *r = (unsigned int)p | (*r & 1u);
-        return *this;
-    }
-    Local_004c6870_ParentRef& operator=(const Local_004c6870_ParentRef& x) {
-        return operator=((Local_004c6870_Node*)x);
-    }
-    Local_004c6870_Node* operator->() const {
-        return (Local_004c6870_Node*)(*r & ~1u);
-    }
+struct Tree {
+    int pad[6];
+    TreeNode* head;
+    int size;
 };
 
-struct Local_004c6870_Node {
-    unsigned int parentcolor_;
-    Local_004c6870_Node* left_;
-    Local_004c6870_Node* right_;
-
-    Local_004c6870_ColorRef color() { Local_004c6870_ColorRef c; c.r = &parentcolor_; return c; }
-    Local_004c6870_ParentRef parent() { Local_004c6870_ParentRef p; p.r = &parentcolor_; return p; }
-    Local_004c6870_Node*& left() { return left_; }
-    Local_004c6870_Node*& right() { return right_; }
+struct Registry {
+    int unused0;
+    int count;
+    void* buckets;
+    int capacity;
+    char mutex[12];
+    Tree decals;
+    Tree textures;
 };
 
-extern "C" void fn_004c6770(Local_004c6870_Node* x, Local_004c6870_ParentRef root);
-extern "C" void fn_004c67f0(Local_004c6870_Node* x, Local_004c6870_ParentRef root);
-
-extern "C" void fn_004c6870(Local_004c6870_Node* x, Local_004c6870_ParentRef root)
-{
-    x->color() = red;
-    while (x != root && x->parent()->color() == red) {
-        if (x->parent() == x->parent()->parent()->left()) {
-            Local_004c6870_Node* y = x->parent()->parent()->right();
-            if (y && y->color() == red) {
-                x->parent()->color() = black;
-                y->color() = black;
-                x->parent()->parent()->color() = red;
-                x = x->parent()->parent();
-            } else {
-                if (x == x->parent()->right()) {
-                    x = x->parent();
-                    fn_004c6770(x, root);
-                }
-                x->parent()->color() = black;
-                x->parent()->parent()->color() = red;
-                fn_004c67f0(x->parent()->parent(), root);
-            }
-        } else {
-            Local_004c6870_Node* y = x->parent()->parent()->left();
-            if (y && y->color() == red) {
-                x->parent()->color() = black;
-                y->color() = black;
-                x->parent()->parent()->color() = red;
-                x = x->parent()->parent();
-            } else {
-                if (x == x->parent()->left()) {
-                    x = x->parent();
-                    fn_004c67f0(x, root);
-                }
-                x->parent()->color() = black;
-                x->parent()->parent()->color() = red;
-                fn_004c6770(x->parent()->parent(), root);
-            }
-        }
-    }
-    root->color() = black;
+extern "C" {
+void fn_004d9810();
+void fn_00557330(void (*fn)(), long* flag);
+void __fastcall fn_00563090(void* mutex, int unusedEdx);
+void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+int __fastcall fn_004d8ea0(void* self, int unusedEdx);
+void* fn_00508580(unsigned size, unsigned align);
+void fn_00508a30(void* p, unsigned char value, unsigned count);
+void __fastcall fn_004d83e0(Tree* self, int unusedEdx, TreeNode* root);
+void __fastcall fn_004d8470(Tree* self, int unusedEdx, TreeNode* root);
+extern Registry* g_registry_0097272c;
+extern long g_registryOnce_00972744;
 }
 
-#include <vector>
-
-namespace RBX { namespace LDraw2Lua { class LDrawItem; } }
-
-// INFERRED: no class header was provided, so Resource is declared locally.
-// The vector<LDrawItem*> sits at +0xd8 (its end pointer at +0xe8), and the
-// disassembly is a checked-iterator erase(begin(), end()), i.e. clear().
-class Resource {
-public:
-    void release();
-private:
-    char pad[0xd8];
-    std::vector<RBX::LDraw2Lua::LDrawItem*> drawItems;
+namespace {
+struct Lock {
+    void* m;
+    explicit Lock(void* mutex) : m(mutex) { fn_00563090(m, 0); }
+    ~Lock() { fn_005630e0(m, 0); }
 };
 
-void Resource::release()
-{
-    drawItems.erase(drawItems.begin(), drawItems.end());
+void resetTree(Tree* t) {
+    TreeNode* head = t->head;
+    head->parent = head;
+    t->size = 0;
+    head->left = head;
+    t->head->right = t->head;
+}
 }
 
-// INFERRED: the callee is cdecl with six pushed arguments (the caller's
-// `add esp, 0x1c` covers the six pushes plus the 4-byte local slot), so it is
-// declared as plain cdecl. Its real signature is unknown.
-extern "C" int fn_00659f60(int a1, int a2, int a3, void* p, int a5, int a6);
-
-// INFERRED: the object type is unknown; the code only uses (this + 8).
-extern "C" int __fastcall fn_0067d5b0(void* self, int unusedEdx, int arg1, int arg2, int arg3)
+extern "C" void fn_004db130()
 {
-    // INFERRED: a byte is zeroed and then passed as a whole dword (upper bytes
-    // uninitialised), matching `mov byte [esp],0` / `mov eax,[esp]`.
-    int flag;
-    *(char*)&flag = 0;
-    // INFERRED: volatile forces arg3 to be loaded twice, as the original does.
-    // This is a guess and has not been checked against the original bytes.
-    volatile int& v = arg3;
-    return fn_00659f60(arg1, arg2, v, (char*)self + 8, v, flag);
+    fn_00557330(fn_004d9810, &g_registryOnce_00972744);
+    Registry* r = g_registry_0097272c;
+    Lock lock(r->mutex);
+
+    fn_004d8ea0(r, 0);
+    r->capacity = 0x14;
+    r->count = 0;
+    r->buckets = fn_00508580(0x50, 0x10);
+    fn_00508a30(r->buckets, 0, r->capacity * 4);
+
+    fn_004d83e0(&r->decals, 0, r->decals.head->parent);
+    resetTree(&r->decals);
+
+    fn_004d8470(&r->textures, 0, r->textures.head->parent);
+    resetTree(&r->textures);
 }
 
-// INFERRED: callee is vector<Listener<Players,SuperSafeChanged>*, alloc>::push_back
-// (thiscall: ecx = vector, one stack arg = const T&). Declared per the fixed naming convention.
-extern "C" void __fastcall fn_004213a0(void* vec, int unusedEdx, void* const* value);
+#include <windows.h>
 
-// INFERRED: target is a thiscall member (uses ecx, ret 4). It pushes its argument onto
-// the listener vector stored at this+0xD8.
-extern "C" void __fastcall fn_0067da50(char* self, int unusedEdx, void* listener)
-{
-    void* local = listener;
-    fn_004213a0(self + 0xd8, 0, &local);
+// INFERRED: minimal local declarations, since no headers for these types were provided.
+// The names and signatures are chosen so the MSVC mangled names match the call comments.
+
+namespace boost {
+    void call_once(void (*f)(), long& flag);
 }
 
-// INFERRED: best-effort draft. Class and header layouts are unknown, so everything is declared locally with extern "C" fn_ names.
-// Fix for the earlier C2148: the pad array after the vector had a negative size. The vectors at 0x2a4 and 0x2b0 are one std::vector<unsigned char> (first at 0x2b0, last at 0x2b4), so there is now a single member and no trailing pad.
-#include <algorithm>
-#include <string.h>
-#include <math.h>
+namespace RBX {
+    class GuidRegistryMutex {
+    public:
+        void lock();
+        void unlock();
+    };
+}
 
-struct Obj;
-struct Vec3 { float x, y, z; };
+namespace G3D {
+    class System {
+    public:
+        static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+        static void memset(void* dst, unsigned char value, unsigned int n);
+    };
 
-// INFERRED: 0x278 flag selects the visibility query, 0x27a flag selects the "mark selected" output.
-struct Self {
-    void** vtbl;
-    char pad0[0xe0];
-    Obj** itemsBegin;                       // 0xe4
-    Obj** itemsEnd;                         // 0xe8
-    char pad1[0x274 - 0xec];
-    void* history;                          // 0x274 FrameHistory*
-    bool flag278;
-    char pad2;
-    bool flag27a;
-    char pad3[0x29c - 0x27b];
-    float ratio;                            // 0x29c
-    int minCount;                           // 0x2a0
-    std::vector<unsigned char> state;       // 0x2a4 (first at 0x2b0, last at 0x2b4)
-};
+    class ReferenceCountedObject {
+    public:
+        virtual ~ReferenceCountedObject() {}
+        volatile long refCount;
+        void ReferenceCountedObject_zeroWeakPointers();
+    };
 
-struct Frame { float a, b, c; };
+    class Texture : public ReferenceCountedObject {
+    };
+}
 
+extern "C" G3D::Texture* fn_004ef430(unsigned int a1, unsigned int a2);
+
+namespace G3D {
+    template <class T>
+    class ReferenceCountedPointer {
+        T* m_p;
+        void setPointer(T* p);
+        friend G3D::Texture* ::fn_004ef430(unsigned int, unsigned int);
+    public:
+        ReferenceCountedPointer() : m_p(0) {}
+        T* get() const { return m_p; }
+    };
+}
+
+extern "C" int __fastcall fn_004e9890(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
 extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_0065b430(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int __fastcall fn_0065aee0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
-extern "C" Frame* __fastcall fn_00678630(void* self, int unusedEdx, int ago);
-extern "C" float __fastcall fn_00679990(void* self, int unusedEdx, int n);
-extern "C" void __fastcall fn_006785f0(void* self, int unusedEdx, const void* frame);
+extern "C" int __fastcall fn_00500180(void* self, int unusedEdx, int a1, int a2);
+extern "C" int fn_004ed6f0(void);
+extern "C" void fn_004d98d0(void);  // INFERRED: one-time init callback
 
-extern bool g_enabled;  // 0x962f64
-extern float g_k0;      // 0x962f6c
-extern float g_k1;      // 0x962f70
+// INFERRED: layout of the registry singleton
+struct TexRegistry {
+    int pad0;
+    int pad4;
+    void** buckets;          // +8
+    unsigned int bucketCount; // +0xc
+    RBX::GuidRegistryMutex mutex; // +0x10
+    char pad[0x5c - 0x11];
+    int counter;             // +0x5c
+};
 
-extern "C" void __fastcall fn_0067daf0(Self* self, int unusedEdx, void* arg1)
+struct TexNode {
+    unsigned int hash;   // +0
+    unsigned int key;    // +4
+    char value[0x10];    // +8 (inner table lives here)
+    TexNode* next;       // +0x18
+};
+
+extern "C" long g_0097274c;          // once flag
+extern "C" TexRegistry* g_00972734;  // registry singleton pointer
+extern "C" char g_00826c14[];        // INFERRED: vtable of temporary inner table
+
+// INFERRED: temporary inner table, 10 buckets
+struct TmpTable {
+    void* vtbl;
+    int a;
+    void* buckets;
+    int n;
+};
+
+struct LockGuard {
+    RBX::GuidRegistryMutex* m;
+    explicit LockGuard(RBX::GuidRegistryMutex* mm) : m(mm) { m->lock(); }
+    ~LockGuard() { m->unlock(); }
+};
+
+struct SlotTemp {
+    void* p;
+    SlotTemp() : p(0) {}
+    ~SlotTemp() {}
+};
+
+static TexNode* findNode(TexRegistry* r, unsigned int key)
 {
-    std::vector<double> dists;
-    bool enabled = g_enabled && self->history;
-    size_t n = self->itemsEnd - self->itemsBegin;
+    TexNode* n = (TexNode*)r->buckets[key % r->bucketCount];
+    while (n) {
+        if (n->hash == key && n->key == key)
+            break;
+        n = n->next;
+    }
+    return n;
+}
 
-    if (enabled) {
-        dists.resize(n);
+extern "C" G3D::Texture* fn_004ef430(unsigned int a1, unsigned int a2)
+{
+    boost::call_once(fn_004d98d0, g_0097274c);
+    TexRegistry* reg = g_00972734;
+    LockGuard guard(&reg->mutex);
+
+    G3D::Texture* result = 0;
+
+    if (!findNode(reg, a2)) {
+        TmpTable tmp;
+        tmp.vtbl = (void*)g_00826c14;
+        tmp.n = 10;
+        tmp.a = 0;
+        tmp.buckets = G3D::System::alignedMalloc(0x28, 0x10);
+        G3D::System::memset(tmp.buckets, 0, 0x28);
+        fn_004e9890(reg, 0, (int)&a2, (int)&tmp);
+        tmp.vtbl = (void*)g_00826c14;
+        fn_004d7e30(&tmp, 0);
     }
-    if (n) {
-        self->state.resize(n, 0);
-        memset(&self->state[0], 0, self->state.size());
+
+    TexNode* node = findNode(reg, a2);
+    void* table = node->value;
+
+    if (!(fn_004e5cd0(table, 0, (int)a1) & 0xff)) {
+        SlotTemp v;
+        fn_004e7630(table, 0, (int)a1, (int)&v);
     }
-    // INFERRED: per-item visibility pass; decompiled control flow incomplete.
-    for (size_t i = 0; i < n; ++i) {
-        self->state[i] = 2;
-    }
-    if (enabled) {
-        int count = (int)dists.size();
-        std::sort(dists.begin(), dists.end());
-        for (int i = 0; i < count; ++i) {
-            self->state[i] = 3;
+
+    G3D::ReferenceCountedPointer<G3D::Texture>* slot =
+        (G3D::ReferenceCountedPointer<G3D::Texture>*)fn_004e5d30(table, 0, (int)a1);
+
+    result = slot->m_p;
+    if (result == 0) {
+        void* mem = (void*)fn_006a0920(0x8c);
+        G3D::Texture* t = 0;
+        if (mem) {
+            fn_00500180(mem, 0, (int)a1, (int)a2);
+            t = (G3D::Texture*)mem;
+        }
+        slot->setPointer(t);
+        result = t;
+
+        reg->counter++;
+        if (reg->counter % 100 == 0) {
+            G3D::Texture* held = slot->m_p;
+            if (held)
+                InterlockedIncrement(&held->refCount);
+            fn_004ed6f0();
+            if (held) {
+                if (InterlockedDecrement(&held->refCount) == 0) {
+                    held->ReferenceCountedObject_zeroWeakPointers();
+                    delete held;
+                }
+            }
         }
     }
+    return result;
 }
 
-// INFERRED: no Ogre header path is known to resolve, so MeshPtr is declared locally.
-// Layout is vtable + pRep + pUseCount = 12 bytes, which matches "ret 12" for a by-value argument.
-// The imports are rgmain's operator= and virtual ~MeshPtr.
-namespace Ogre {
-class __declspec(dllimport) MeshPtr {
-public:
-    virtual ~MeshPtr();
-    MeshPtr& operator=(const MeshPtr& r);
-private:
-    void* pRep;
-    unsigned* pUseCount;
-};
-}
-
-// INFERRED: __thiscall setter taking MeshPtr by value, which stores it at this+0xcc.
-// The callee destroys the by-value argument, which explains the SEH frame and the ~MeshPtr call.
-struct fn_0067c520_Obj {
-    char pad[0xcc];
-    Ogre::MeshPtr mesh;
+// INFERRED: arg1 is a render-device-like object with vtable slots 0x38 (set frame) and 0x40 (draw).
+// INFERRED: callees are named only by mangled symbol, so they use the fn_ convention.
+struct Dev;
+struct Dev {
+    void** vtbl;
 };
 
-extern "C" void __fastcall fn_0067c520(fn_0067c520_Obj* self, int unusedEdx, Ogre::MeshPtr m)
+struct Pts {
+    float* data; // INFERRED: array of 16-byte elements (x,y,z,w)
+    int size;
+};
+
+extern "C" void* __fastcall fn_004782d0(void* self, int unusedEdx); // CoordinateFrame::CoordinateFrame()
+extern "C" const void* fn_007baf10();                                // Color4::zero()
+
+extern const float kA;   // 0x8249f8
+extern const float kC;   // 0x819bac
+extern const float kB;   // 0x8222f0
+
+typedef void (__fastcall *SetFrameFn)(Dev*, int, void*);
+typedef void (__fastcall *DrawFn)(Dev*, int, void*, void*, const void*);
+
+extern "C" void __fastcall fn_00608890(Pts* self, int unusedEdx, Dev* dev)
 {
-    self->mesh = m;
-}
+    // INFERRED: one scratch block (CoordinateFrame, then per-item struct reuses it)
+    float buf[16];
+    void* cf = fn_004782d0(&buf[4], 0);
+    ((SetFrameFn)dev->vtbl[0x38 / 4])(dev, 0, cf);
 
-// INFERRED: this is std::__push_heap on 8-byte {int, float} elements, ordered by the float member.
-struct HeapPair {
-    int   first;
-    float second;
-};
-
-extern "C" void fn_0067c640(HeapPair* heap, int hole, int top, HeapPair value)
-{
-    int parent = (hole - 1) / 2;
-    while (top < hole && heap[parent].second < value.second) {
-        heap[hole] = heap[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
+    for (int i = 0; i < self->size; ++i) {
+        const float* p = self->data + i * 4;
+        float x = p[0], y = p[1], z = p[2], w = p[3];
+        buf[0] = 1.0f;
+        buf[1] = kA;
+        buf[2] = kA;
+        buf[3] = kC;
+        buf[4] = x;
+        buf[5] = 0.0f;
+        buf[6] = y;
+        buf[7] = z;
+        buf[8] = kB;
+        buf[9] = w;
+        ((DrawFn)dev->vtbl[0x40 / 4])(dev, 0, &buf[4], &buf[0], fn_007baf10());
     }
-    heap[hole] = value;
+}
+
+#include <limits>
+
+// INFERRED: this is the static initializer for a G3D Vector3 constant
+// (Vector3::inf) built from three inlined calls to G3D::inf().
+// inf() holds a function-local static, which explains the repeated guard
+// checks on the one guard bit at 0x96f020.
+// INFERRED: the three destination floats are the x/y/z members of a global
+// Vector3 at 0x973834.
+extern float g_00973834;
+extern float g_00973838;
+extern float g_0097383c;
+
+static inline double g3d_inf()
+{
+    static double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+extern "C" void fn_007f25e0()
+{
+    float x = (float)g3d_inf();
+    float y = (float)g3d_inf();
+    float z = (float)g3d_inf();
+    g_00973834 = x;
+    g_00973838 = y;
+    g_0097383c = z;
 }

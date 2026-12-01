@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00478690.cpp
+// AutoRecover_004db4f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00478690.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db4f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,78 +16,69 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <stdlib.h>
+// INFERRED: layout/types from disassembly only; ViewBase dtor is a real virtual dtor so SEH frame appears.
+struct IObj {
+    virtual ~IObj();
+};
+struct IRes {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void release();
+};
+struct MatFactory { ~MatFactory(); };
+struct TexTable {
+    virtual ~TexTable();
+};
 
-// INFERRED: this is G3D RenderDevice::setDrawBuffer(Buffer b); RenderDevice layout is not
-// available, so members are accessed by raw offset.
-class RenderDevice;
-
-namespace G3D
+namespace RBX
 {
-namespace _internal
-{
-void _releaseInputGrab_();
-void _restoreInputGrab_();
-}
-}
-
-extern "C" void __stdcall glDrawBuffer(unsigned int mode);
-
-// INFERRED: G3D assertion hook (function pointer at 0x94278c), 6 cdecl args
-extern "C" bool (*G3D_assertionHook)(const char* expr, const std::string& msg,
-                                     const char* file, int line,
-                                     bool& ignoreAlways, bool useGuiPrompt);
-
-// INFERRED: per-assertion "ignore always" flags (0x96f055 / 0x96f054)
-static bool s_ignoreNoFb = false;
-static bool s_ignoreFb = false;
-
-static inline int& intAt(RenderDevice* self, int off)
-{
-    return *(int*)((char*)self + off);
+class ViewBase {
+public:
+    virtual ~ViewBase();
+};
 }
 
-extern "C" void __fastcall fn_00478690(RenderDevice* self, int unusedEdx, int b)
-{
-    intAt(self, 0x78)++;
+extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
+extern "C" int fn_004db130(void);
+extern "C" int fn_004db040(void);
+extern "C" int fn_004daf50(void);
+extern "C" int fn_004db310(void);
+extern "C" int fn_004db220(void);
+extern "C" int fn_004db400(void);
+extern "C" void flushCache_004e5670(void);
 
-    if (b == 10)
-        return;
-
-    if (intAt(self, 0x3e8) == 0) {
-        if (!s_ignoreNoFb && (b < 0 || b > 10)) {
-            G3D::_internal::_releaseInputGrab_();
-            bool doExit = false;
-            if (G3D_assertionHook) {
-                std::string msg("Drawing to a color buffer is only supported by application-created framebuffers!");
-                doExit = G3D_assertionHook("(b >= BUFFER_NONE) && (b <= BUFFER_CURRENT)", msg,
-                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a1,
-                                           s_ignoreNoFb, true);
-            }
-            if (doExit)
-                exit(-1);
-            G3D::_internal::_restoreInputGrab_();
+struct ViewNewLike : RBX::ViewBase {
+    IRes* res;
+    IObj* obj;
+    TexTable* table;
+    MatFactory* mat;
+    void* extra;
+    virtual ~ViewNewLike() {
+        res->release();
+        if (obj)
+            delete obj;
+        obj = 0;
+        if (mat) {
+            mat->~MatFactory();
+            operator delete(mat);
         }
-    } else {
-        if (!s_ignoreFb && (b < 10 || b > 0x1a)) {
-            G3D::_internal::_releaseInputGrab_();
-            bool doExit = false;
-            if (G3D_assertionHook) {
-                std::string msg("Visible buffers cannot be specified for application-created framebuffers!");
-                doExit = G3D_assertionHook("(b >= BUFFER_CURRENT) && (b <= BUFFER_COLOR15)", msg,
-                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a4,
-                                           s_ignoreFb, true);
-            }
-            if (doExit)
-                exit(-1);
-            G3D::_internal::_restoreInputGrab_();
-        }
+        mat = 0;
+        if (table)
+            delete table;
+        table = 0;
+        if (extra)
+            fn_004b3380(extra, 0);
+        fn_004db130();
+        fn_004db040();
+        fn_004daf50();
+        flushCache_004e5670();
+        fn_004db310();
+        fn_004db220();
+        fn_004db400();
     }
+};
 
-    if (b != intAt(self, 0x3e4)) {
-        intAt(self, 0x70)++;
-        intAt(self, 0x3e4) = b;
-        glDrawBuffer((unsigned int)intAt(self, 0x80 + b * 4));
-    }
+extern "C" void __fastcall fn_004db4f0(ViewNewLike* self, int unusedEdx) {
+    self->~ViewNewLike();
 }

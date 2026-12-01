@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00503540.cpp
+// AutoRecover_004e8940.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00503540.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e8940.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,57 +16,49 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was available, so the layouts below are
-// reconstructed from the disassembly's offsets only.
-
-struct IFloatSource {
-    // INFERRED: slots 0..8 are unknown virtuals; slots 9 (+0x24) and 10 (+0x28) return float.
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    virtual void v7() {}
-    virtual void v8() {}
-    virtual float f24();
-    virtual float f28();
+// INFERRED: the by-value 16-byte argument and the embedded member at +8 are the same
+// container type (vptr, count, buffer, capacity). Its real name is unknown.
+struct Table16 {
+    void* vptr;
+    int   count;
+    void* buffer;
+    int   capacity;
 };
 
-struct Entry {
-    char pad0[0x34];
-    IFloatSource* src;
-    char pad1[0x44 - 0x38];
+// INFERRED: the owning class is unknown. Layout is taken from the disassembly.
+struct Obj {
+    int     field0;   // +0x00
+    int     field4;   // +0x04
+    Table16 table;    // +0x08
+    int     field18;  // +0x18
 };
 
-struct Owner {
-    char pad0[0x268];
-    Entry* entries;
-    int entryCount;
-    char pad1[0x274 - 0x270];
-    char arrA[0x280 - 0x274]; // G3D::Array<const void*> at +0x274
-    char arrB[0x28c - 0x280]; // G3D::Array<const void*> at +0x280
-    char arrC[12];            // G3D::Array<const void*> at +0x28c
-};
+extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);          // G3D::System::alignedMalloc
+extern "C" void  __cdecl fn_00508a30(void* p, int value, unsigned count);     // G3D::System::memset
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 
-// G3D::Array<const void*>::append(const void* const&)
-extern "C" void __fastcall fn_00503090(void* arr, int unusedEdx, const void* const* item);
+// INFERRED: vtable of the table type (unknown global at the original address 0x826c0c).
+extern "C" char g_00826c0c[];
 
-extern "C" void __fastcall fn_00503540(Owner* self, int unusedEdx)
+extern "C" Obj* __fastcall fn_004e8940(Obj* self, int unusedEdx, int arg1, Table16 src, int arg6, int arg7)
 {
-    // INFERRED: comparison constant at 0x8135c4 is 0.0f
-    for (int i = 0; i < self->entryCount; ++i) {
-        const void* e = &self->entries[i];
-        if (self->entries[i].src) {
-            if (self->entries[i].src->f28() > 0.0f) {
-                fn_00503090(self->arrC, 0, &e);
-            } else {
-                fn_00503090(self->arrA, 0, &e);
-                if (self->entries[i].src->f24() > 0.0f) {
-                    fn_00503090(self->arrB, 0, &e);
-                }
-            }
-        }
+    self->field4 = 0;
+    self->table.vptr = (void*)g_00826c0c;
+    self->table.capacity = 10;
+    self->table.count = 0;
+    self->table.buffer = fn_00508580(0x28, 0x10);
+    fn_00508a30(self->table.buffer, 0, (unsigned)self->table.capacity * 4);
+
+    self->field4 = arg1;
+    if (&self->table != &src) {
+        fn_004d7e30(&self->table, 0);
+        fn_004e7880(&self->table, 0, (int)&src);
     }
+    self->field0 = arg6;
+    self->field18 = arg7;
+
+    src.vptr = (void*)g_00826c0c;
+    fn_004d7e30(&src, 0);
+    return self;
 }

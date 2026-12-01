@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0049b8e0.cpp
+// AutoRecover_00592350.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049b8e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00592350.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,95 +16,90 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
+// INFERRED: std::map<unsigned, T> hint insert (iterator insert(const_iterator where, const value_type& v)),
+// INFERRED: tree layout: proxy +0, head +0x18, size +0x1c.
 
-extern "C" char g_009291fc;
-extern "C" char g_00937c18;
-extern "C" _ThrowInfo g_008d362c;
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    unsigned key;
+    unsigned pad;
+    unsigned pad2;
+    char color;
+    char isnil;
+};
 
-namespace std
+struct TreeIter {
+    void* proxy;
+    TreeNode* node;
+};
+
+struct Tree {
+    void* proxy;
+    unsigned pad[5];
+    TreeNode* head;
+    unsigned size;
+};
+
+extern "C" int __fastcall fn_004af270(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_004ae370(Tree* self, int unusedEdx, TreeIter* ret, int addLeft, TreeNode* where, const unsigned* val);
+extern "C" void __fastcall fn_004abf40(TreeIter* self);
+extern "C" void __fastcall fn_005b7250(TreeIter* self);
+extern "C" bool __fastcall fn_005ecca0(TreeIter* self, int unusedEdx, TreeIter* other);
+extern "C" void __cdecl _invalid_parameter_noinfo();
+
+extern "C" TreeIter* __fastcall fn_00592350(Tree* self, int unusedEdx, TreeIter* ret,
+                                            void* whereProxy, TreeNode* whereNode, const unsigned* val)
 {
-    // INFERRED: Storage size follows the verified analog.
-    struct bad_cast {
-        char storage[12];
-        bad_cast(const char*);
-    };
-}
+    if (self->size == 0) {
+        fn_004ae370(self, 0, ret, 1, self->head, val);
+        return ret;
+    }
+    if (!whereProxy || whereProxy != self->proxy)
+        _invalid_parameter_noinfo();
 
-extern "C" void (__thiscall *g_00802864)(std::bad_cast*, const char*);
-
-__forceinline std::bad_cast::bad_cast(const char* message) {
-    g_00802864(this, message);
-}
-
-namespace {
-    // INFERRED: The destructor and clone occupy vtable slots 0 and 2.
-    struct Value {
-        virtual ~Value();
-        virtual void unused();
-        virtual Value* clone();
-    };
-
-    __forceinline Value* cloneValue(Value* value) {
-        if (value)
-            return value->clone();
-        return 0;
+    if (whereNode == self->head->left) {
+        if (*val < whereNode->key) {
+            fn_004ae370(self, 0, ret, 1, whereNode, val);
+            return ret;
+        }
+    } else {
+        if (!whereProxy || whereProxy != self->proxy)
+            _invalid_parameter_noinfo();
+        if (whereNode == self->head) {
+            TreeNode* last = self->head->right;
+            if (last->key < *val) {
+                fn_004ae370(self, 0, ret, 0, last, val);
+                return ret;
+            }
+        } else if (*val < whereNode->key) {
+            TreeIter prev = { whereProxy, whereNode };
+            fn_004abf40(&prev);
+            if (prev.node->key < *val) {
+                if (prev.node->right->isnil)
+                    fn_004ae370(self, 0, ret, 0, prev.node, val);
+                else
+                    fn_004ae370(self, 0, ret, 1, whereNode, val);
+                return ret;
+            }
+        } else if (whereNode->key < *val) {
+            TreeIter next = { whereProxy, whereNode };
+            TreeIter endIt = { self->proxy, self->head };
+            fn_005b7250(&next);
+            if (fn_005ecca0(&next, 0, &endIt) || *val < next.node->key) {
+                if (whereNode->right->isnil)
+                    fn_004ae370(self, 0, ret, 0, whereNode, val);
+                else
+                    fn_004ae370(self, 0, ret, 1, next.node, val);
+                return ret;
+            }
+        }
     }
 
-    // INFERRED: The copied argument holds a pointer and its cloned owner.
-    struct Argument {
-        void* value;
-        Value* owner;
-
-        Argument(void*, Value*);
-        ~Argument();
-    };
-
-    __forceinline Argument::Argument(void* p, Value* q) : value(p) {
-        owner = cloneValue(q);
-    }
-
-    __forceinline Argument::~Argument() {
-        if (owner)
-            delete owner;
-    }
-
-    // INFERRED: The input method occupies vtable slot 1.
-    struct Input {
-        virtual void unused();
-        virtual void get(int, Argument*);
-    };
-
-    // INFERRED: The object holds these fields at offsets 0x40 and 0x44.
-    struct S {
-        char padding[64];
-        void* value;
-        Value* owner;
-    };
-}
-
-extern "C" int __fastcall fn_0049b810(void* self, int unusedEdx, int a1, int a2, int a3);
-
-extern "C" void __fastcall fn_0049b8e0(S* self, int unusedEdx, void* object, Input* input) {
-    Argument argument(self->value, self->owner);
-    input->get(1, &argument);
-
-    void* result = __RTDynamicCast(
-        object, 0,
-        &g_009291fc,
-        &g_00937c18,
-        0);
-
-    if (!result) {
-        std::bad_cast error("bad cast");
-        _CxxThrowException(&error, &g_008d362c);
-        __assume(0);
-    }
-
-    fn_0049b810(
-        self,
-        reinterpret_cast<int>(&argument),
-        reinterpret_cast<int>(result),
-        reinterpret_cast<int>(reinterpret_cast<char*>(input) + 4),
-        reinterpret_cast<int>(&argument));
+    TreeIter tmp;
+    TreeIter* r = (TreeIter*)(long)fn_004af270(self, 0, (int)&tmp, (int)val);
+    ret->proxy = r->proxy;
+    ret->node = r->node;
+    return ret;
 }

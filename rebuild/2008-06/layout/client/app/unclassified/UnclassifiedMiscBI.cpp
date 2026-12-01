@@ -1,146 +1,222 @@
-// INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
-// so it is declared __cdecl here even though it was listed as a thiscall-style helper.
-extern "C" int __cdecl fn_004ca360(int a1, int a2, int a3, int a4);
+#include <string>
+#include <stdlib.h>
 
-// INFERRED: unknown global (likely a vtable or static table) whose address is stored into *b.
-extern "C" char g_0093cd10[];
+// INFERRED: this is G3D RenderDevice::setDrawBuffer(Buffer b); RenderDevice layout is not
+// available, so members are accessed by raw offset.
+class RenderDevice;
 
-// INFERRED: the target name is unknown, so it uses the fn_<address> convention.
-extern "C" void __cdecl fn_004cb170(int a, int b, int c)
+namespace G3D {
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+}
+
+extern "C" void __stdcall glDrawBuffer(unsigned int mode);
+
+// INFERRED: G3D assertion hook (function pointer at 0x94278c), 6 cdecl args
+extern "C" bool (*G3D_assertionHook)(const char* expr, const std::string& msg,
+                                     const char* file, int line,
+                                     bool& ignoreAlways, bool useGuiPrompt);
+
+// INFERRED: per-assertion "ignore always" flags (0x96f055 / 0x96f054)
+static bool s_ignoreNoFb = false;
+static bool s_ignoreFb = false;
+
+static inline int& intAt(RenderDevice* self, int off)
 {
-    if (c != 3)
-    {
-        char zero = 0;
-        fn_004ca360(a, b, c, *(int*)&zero);
+    return *(int*)((char*)self + off);
+}
+
+extern "C" void __fastcall fn_00478690(RenderDevice* self, int unusedEdx, int b)
+{
+    intAt(self, 0x78)++;
+
+    if (b == 10)
+        return;
+
+    if (intAt(self, 0x3e8) == 0) {
+        if (!s_ignoreNoFb && (b < 0 || b > 10)) {
+            G3D::_internal::_releaseInputGrab_();
+            bool doExit = false;
+            if (G3D_assertionHook) {
+                std::string msg("Drawing to a color buffer is only supported by application-created framebuffers!");
+                doExit = G3D_assertionHook("(b >= BUFFER_NONE) && (b <= BUFFER_CURRENT)", msg,
+                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a1,
+                                           s_ignoreNoFb, true);
+            }
+            if (doExit)
+                exit(-1);
+            G3D::_internal::_restoreInputGrab_();
+        }
+    } else {
+        if (!s_ignoreFb && (b < 10 || b > 0x1a)) {
+            G3D::_internal::_releaseInputGrab_();
+            bool doExit = false;
+            if (G3D_assertionHook) {
+                std::string msg("Visible buffers cannot be specified for application-created framebuffers!");
+                doExit = G3D_assertionHook("(b >= BUFFER_CURRENT) && (b <= BUFFER_COLOR15)", msg,
+                                           ".\\glg3dcpp\\RenderDevice.cpp", 0x4a4,
+                                           s_ignoreFb, true);
+            }
+            if (doExit)
+                exit(-1);
+            G3D::_internal::_restoreInputGrab_();
+        }
+    }
+
+    if (b != intAt(self, 0x3e4)) {
+        intAt(self, 0x70)++;
+        intAt(self, 0x3e4) = b;
+        glDrawBuffer((unsigned int)intAt(self, 0x80 + b * 4));
+    }
+}
+
+// INFERRED: this is G3D::RenderDevice::setLight(int i, const GLight* light).
+// The RenderDevice header is not available, so the object is accessed through
+// raw byte offsets. Minimal G3D types are declared locally with the layouts
+// the disassembly implies.
+
+namespace G3D {
+
+class Color3 { // INFERRED: exe mangles Color3/GLight as class (V): ?AV01@M, QAEAAV01@ABV01@
+public:
+    float r, g, b;
+    Color3 operator*(float s) const;
+};
+
+struct CoordinateFrame;
+
+class GLight {
+public:
+    float  position[4];      // 0x00
+    float  spotDirection[3]; // 0x10
+    double spotCutoff;       // 0x20
+    double attenuation[3];   // 0x28, 0x30, 0x38
+    Color3 color;            // 0x40
+    bool   enabled;          // 0x4c
+    bool   specular;         // 0x4d
+    bool   diffuse;          // 0x4e
+    // sizeof == 0x50
+
+    bool operator!=(const GLight& other) const;
+    GLight& operator=(const GLight& other);
+};
+
+int  glGetInteger(unsigned int which);
+void glLoadMatrix(const CoordinateFrame& cf);
+
+} // namespace G3D
+
+extern "C" {
+__declspec(dllimport) void __stdcall glEnable(unsigned int cap);
+__declspec(dllimport) void __stdcall glDisable(unsigned int cap);
+__declspec(dllimport) void __stdcall glMatrixMode(unsigned int mode);
+__declspec(dllimport) void __stdcall glPushMatrix(void);
+__declspec(dllimport) void __stdcall glPopMatrix(void);
+__declspec(dllimport) void __stdcall glLoadIdentity(void);
+__declspec(dllimport) void __stdcall glLightfv(unsigned int light, unsigned int pname, const float* params);
+__declspec(dllimport) void __stdcall glLightf(unsigned int light, unsigned int pname, float param);
+}
+
+using namespace G3D;
+
+extern "C" void __fastcall fn_00478a00(void* selfv, int unusedEdx, int i, const GLight* light)
+{
+    char* self = (char*)selfv;
+
+    ++*(int*)(self + 0x78);
+    unsigned int gi = 0x4000 + i;
+
+    if (light == 0) {
+        if (self[i + 0x3a0]) {
+            self[i + 0x3a0] = 0;
+            self[0x3bd] = 1;
+            glDisable(gi);
+        }
+        ++*(int*)(self + 0x70);
         return;
     }
-    *(int*)b = (int)g_0093cd10;
+
+    if (!self[i + 0x3a0]) {
+        glEnable(gi);
+        self[i + 0x3a0] = 1;
+        self[0x3bd] = 1;
+    }
+
+    GLight* stored = (GLight*)(self + 0x120 + i * 0x50);
+    if (*stored != *light) {
+        self[0x3bd] = 1;
+        *stored = *light;
+
+        ++*(int*)(self + 0x70);
+
+        float black[4];
+        black[0] = 0.0f;
+        black[1] = 0.0f;
+        black[2] = 0.0f;
+        black[3] = 1.0f;
+
+        float scale = (float)*(double*)(self + 0x10);
+        Color3 c = light->color * scale;
+        float col[4];
+        col[0] = c.r;
+        col[1] = c.g;
+        col[2] = c.b;
+        col[3] = 1.0f;
+
+        int oldMode = glGetInteger(0xBA0);
+        glMatrixMode(0x1700);
+        glPushMatrix();
+        glLoadIdentity();
+        glLoadMatrix(*(const CoordinateFrame*)(self + 0x808));
+
+        glLightfv(gi, 0x1203, light->position);
+        glLightfv(gi, 0x1204, light->spotDirection);
+        glLightf(gi, 0x1206, (float)light->spotCutoff);
+        glLightfv(gi, 0x1200, black);
+        glLightfv(gi, 0x1201, light->diffuse ? col : black);
+        glLightfv(gi, 0x1202, light->specular ? col : black);
+        glLightf(gi, 0x1207, (float)light->attenuation[0]);
+        glLightf(gi, 0x1208, (float)light->attenuation[1]);
+        glLightf(gi, 0x1209, (float)light->attenuation[2]);
+
+        glPopMatrix();
+        glMatrixMode((unsigned int)oldMode);
+    }
 }
 
-#include <map>
-#include <string>
-
-namespace RBX { class Name; }
-
-struct Mutex;
-
-// INFERRED: callee signatures from the disassembly; lookup key is a std::string passed by reference.
-extern "C" void fn_00557330(void (*once)(), long& flag);
-extern "C" void fn_00553970();
-extern "C" void fn_00554160();
-extern "C" std::map<std::string, const RBX::Name*>& fn_00553f20();
-extern "C" Mutex& fn_00553910();
-extern "C" void __fastcall fn_00594ce0(Mutex* m, int unusedEdx);
-extern "C" void __fastcall fn_00594d00(Mutex* m, int unusedEdx);
-
-extern long g_00973a2c;
-extern long g_009739d4;
-extern const RBX::Name* g_009739d0;
-
-// INFERRED: scoped lock over the boost::mutex returned by moo2()
-struct ScopedLock {
-    Mutex* m;
-    ScopedLock(Mutex& mm) : m(&mm) { fn_00594ce0(m, 0); }
-    ~ScopedLock() { fn_00594d00(m, 0); }
+#pragma optimize("g", off)
+struct VAR {
+    void m();
 };
+extern VAR g_00973960; // INFERRED: global VAR instance at 0x973960
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" void fn_007fc6a0(void); // INFERRED: atexit destructor stub
 
-extern "C" const RBX::Name* fn_00554180(const std::string& key)
+extern "C" void fn_007f2760()
 {
-    fn_00557330(fn_00553970, g_009739d4);
-    ScopedLock lock(fn_00553910());
-
-    typedef std::map<std::string, const RBX::Name*> Map;
-    Map::iterator it = fn_00553f20().find(key);
-    if (it == fn_00553f20().end()) {
-        fn_00557330(fn_00554160, g_00973a2c);
-        return g_009739d0;
-    }
-    return it->second;
+    g_00973960.m(); // INFERRED: stands in for G3D::VAR::VAR() on the global
+    atexit(fn_007fc6a0);
 }
 
-#include <typeinfo>
+#pragma optimize("g", off)
 
-// INFERRED: no native headers were provided, so every type here is a local
-// stand-in that follows the disassembly offsets. The members have non-trivial
-// destructors so that the compiler emits the same EH state numbers
-// (0, 1, 2, 4, 6, 8, 0xa, 0xc) as the original constructor.
-
-namespace RBX {
-namespace Reflection {
-class EnumDescriptor {
-protected:
-    EnumDescriptor(const char* name, const type_info& ti);   // 0x56c590
-    virtual ~EnumDescriptor();
-    char base[0x2c];
+// INFERRED: Member declaration aliases the native VAR constructor.
+namespace G3D {
+struct VARCtor {
+    void construct();
 };
 }
-}
 
-extern "C" int fn_006a0920(int a1);
-extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
-extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+#pragma comment(linker, "/alternatename:?construct@VARCtor@G3D@@QAEXXZ=??0VAR@G3D@@QAE@XZ")
 
-extern "C" const type_info g_0093a8e0;   // INFERRED: type_info of the enum type
+extern "C" G3D::VARCtor g_009738d0;
+extern "C" void __cdecl fn_007fc680();
+extern "C" int __cdecl atexit(void (__cdecl*)());
 
-struct MapMember {                       // 0x20 bytes
-    char data[0x20];
-    __forceinline MapMember()
-    {
-        char a, b;
-        fn_00446110(this, 0, &a, &b);
-    }
-    ~MapMember() { *(volatile int*)this = 0; }
-};
-
-struct ListBase {
-    ~ListBase() { *(volatile int*)this = 0; }
-};
-
-struct ListMember : ListBase {           // 0x18 bytes
-    ListMember** node;                   // +0x00
-    int pad[2];
-    int a;                               // +0x0c
-    int b;                               // +0x10
-    int c;                               // +0x14
-    __forceinline ListMember()
-    {
-        ListMember** p = (ListMember**)fn_006a0920(4);
-        if (p) {
-            *p = this;
-        } else {
-            p = 0;
-        }
-        node = p;
-        a = 0;
-        b = 0;
-        c = 0;
-    }
-    ~ListMember() { *(volatile int*)this = 0; }
-};
-
-#pragma warning(disable: 4291)
-struct PhysicsSendMethodDesc : RBX::Reflection::EnumDescriptor {
-    MapMember map1;     // +0x30
-    MapMember map2;     // +0x50
-    ListMember l0;      // +0x70
-    ListMember l1;      // +0x88
-    ListMember l2;      // +0xa0
-    ListMember l3;      // +0xb8
-    ListMember l4;      // +0xd0
-
-    // INFERRED: non-throw placement new so no null check is emitted
-    static __forceinline void* operator new(unsigned int, void* p) { return p; }
-
-    __forceinline PhysicsSendMethodDesc()
-        : EnumDescriptor("PhysicsSendMethod", g_0093a8e0)
-    {
-        fn_0064d530(this, 0, 0, "ErrorComputation");
-        fn_0064d530(this, 0, 1, "RoundRobin");
-    }
-    ~PhysicsSendMethodDesc() {}
-};
-
-extern "C" PhysicsSendMethodDesc* __fastcall fn_004aa150(PhysicsSendMethodDesc* self, int unusedEdx)
+extern "C" void __cdecl fn_007f2720()
 {
-    return new (self) PhysicsSendMethodDesc();
+    g_009738d0.construct();
+    atexit(fn_007fc680);
 }

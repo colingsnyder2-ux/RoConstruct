@@ -1,107 +1,45 @@
-// INFERRED: static cache lookup (map find-or-insert keyed by Vector3+NormalId) creating TorsoMesh
-namespace boost { void __cdecl call_once(void (__cdecl *)(), long&); }
-namespace RBX {
-struct GuidRegistryMutex { void lock(); void unlock(); };
-namespace ViewNew { struct TorsoMesh; }
-}
-namespace G3D { struct Vector3 { float x, y, z; }; }
+// =============================================================================
+// AutoRecover_005e2420.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e2420.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-extern "C" void __cdecl fn_004d9870();
-extern "C" long g_00972748;
-extern "C" char* g_00972730;
-extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
-extern "C" void* __cdecl operator_new_006a0920(unsigned);
-extern "C" RBX::ViewNew::TorsoMesh* __fastcall fn_004fa700(void* self, int unusedEdx, const G3D::Vector3* v, int normalId);
-extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
-
-struct MapNode { MapNode* left; MapNode* parent; MapNode* right; float key[4]; void* pad; void* value; };
-
-extern "C" void* __cdecl fn_004ee750(const G3D::Vector3* v, int normalId)
-{
-    boost::call_once(fn_004d9870, g_00972748);
-    char* reg = g_00972730;
-    RBX::GuidRegistryMutex* mtx = (RBX::GuidRegistryMutex*)(reg + 0x10);
-    mtx->lock();
-    G3D::Vector3 key = *v;
-    char* map = reg + 0x1c;
-    int it = 0;
-    int dummyKey[1];
-    (void)dummyKey;
-    fn_004e8690(map, 0, (int)&it, (int)&key);
-    void* result;
-    MapNode* head = *(MapNode**)map;
-    MapNode* found = (MapNode*)it;
-    if (found == *(MapNode**)(map + 0x18)) {
-        void* mem = (void*)(unsigned)fn_006a0920(0, 0, 0x8c);
-        RBX::ViewNew::TorsoMesh* mesh = 0;
-        if (mem)
-            mesh = fn_004fa700(mem, 0, v, normalId);
-        int slot = fn_004ea140(map, 0, (int)&key);
-        fn_00598fa0((void*)slot, 0, mesh);
-        result = mesh;
-    } else {
-        result = ((MapNode*)found)->value;
-    }
-    (void)head;
-    mtx->unlock();
-    return result;
-}
-
-// INFERRED: all callees are raw externs; the registry layout is read from the disassembly only.
-struct Vec3 { float x, y, z; };
-struct Vec2 { float x, y; };
-
-struct TorsoKey { Vec3 v; int normalId; Vec2 uv; };
-
-struct Registry {
-    char pad[0x10];
-    char mutex[0x2c];   // lock object at +0x10
-    char map[1];        // map at +0x3c
+extern "C" char g_0097a88c[];
+extern "C" char g_0097a980[];
+// INFERRED: no native class header available; file-local layout mirrors the verified analog.
+struct Local_005e2420_Instance {
+    char padding[0x288];
+    float value;
 };
 
-extern "C" void __cdecl fn_00557330(void (*init)(), long* flag);
-extern "C" void __cdecl fn_004d9870();
-extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
-extern "C" void* __fastcall fn_004fa880(void* self, int unusedEdx, const Vec3* a, int n, const Vec2* b);
-extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
+extern "C" int fn_004651c0(int a1);
+extern "C" void __fastcall fn_0040db00(Local_005e2420_Instance* self, int unusedEdx, void* descriptor);
+extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
+extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, const float* value, int flags);
+extern "C" void __fastcall fn_00555350(int self);
 
-extern Registry* g_torsoRegistry;   // 0x972730
-extern long g_torsoRegistryOnce;    // 0x972748
-
-struct Lock {
-    void* m;
-    explicit Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~Lock() { fn_005630e0(m, 0); }
-};
-
-extern "C" void* fn_004ee8b0(const Vec3* pos, int normalId, const Vec2* uv)
+extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unusedEdx, float v)
 {
-    fn_00557330(fn_004d9870, &g_torsoRegistryOnce);
-    Registry* r = g_torsoRegistry;
-    Lock lock(r->mutex);
-
-    TorsoKey key;
-    key.v = *pos;
-    key.normalId = normalId;
-    key.uv = *uv;
-
-    void* map = r->map;
-    int found = 0;
-    fn_004e8720(map, 0, (int)&found, (int)&key);
-    int end = *(int*)((char*)map + 0x18);
-
-    if (found == end) {
-        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
-        void* mesh = mem ? fn_004fa880(mem, 0, pos, normalId, uv) : 0;
-        int slot = fn_004ea000(map, 0, (int)&key);
-        fn_00598fa0((void*)slot, 0, mesh);
-        return mesh;
+    if (v != self->value) {
+        self->value = v;
+        fn_0040db00(self, 0, (void*)(unsigned)g_0097a980);
+        void* entry = fn_0056b620((void*)(unsigned)g_0097a88c, 0, self->padding + 0x14);
+        if (entry)
+            fn_005e1f00((char*)entry + 0x10, 0, &v, 0);
+        int provider = fn_004651c0((int)self);
+        if (provider)
+            fn_00555350(provider);
     }
-    return *(void**)(found + 0x24);
 }

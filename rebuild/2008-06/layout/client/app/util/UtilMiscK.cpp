@@ -1,105 +1,94 @@
-#include "util/RunStateOwner.h"
+// 0040d740 ?create@Creator@?$FactoryProduct@VFunctions@Metadata@Reflection@RBX@@VMembers@234@$1?sFunctions@234@3PADA@RBX@@UBE?AV?$s: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "reflection/Metadata.h"
+#include "util/Object.h"
 
 namespace RBX
 {
-	void RunService::addRunView(IRunView* runView)
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
-		boost::mutex::scoped_lock lock(viewMutex);
-		views[runView] = true;
+		return Creatable<Instance>::create<Class>();
 	}
 }
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Functions, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sFunctions>::Creator::create() const;
 
-// INFERRED: RBX::RunService::sub_00554460 (placeholder name for 00554460 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::RunService::sub_00554460()
-{
-    if (runThread)
-        runThread->join();
-}
-
-// 00556a30 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
+// 005863e0: RBX::Reflection::Value::get<RBX::ContentId>() const (registry placeholder func_005863e0).
+// Identity: thiscall ret 4 with a hidden ContentId result (std::string copy + the +0x1c word); type_info compare
+// against 0092bf44 (??_R0?AVContentId@RBX@@@8), any_cast<ContentId> 00586140 on the held any (+4); otherwise a Value
+// copy (any clone, slot 2) and convert<ContentId> 0056eff0 (AppUnit564_2008ValueConvert.cpp). Same template body as
+// ValueGetTextureId_00597e40.cpp / ValueGetMeshId.cpp.
+#include "reflection/type.h"
+#include "util/ContentProvider.h"
 #include <boost/any.hpp>
-#include "reflection/reflection.h"
-#include "reflection/function.h"
-#include "util/Object.h"
 
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;
+namespace RBX { namespace Reflection {
+// 005863e0
+template<class T> T Value::get() const
+{
+	if (isType<T>()) return boost::any_cast<const T&>(value);
+	Value copy(*this);
+	return copy.convert<T>();
+}
+template ContentId Value::get<ContentId>() const;
+}}
 
-// 0055a0c0 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
-
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;
-
-// 0058b020 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
-
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;
-
-// INFERRED: sub_00657c40 (placeholder name for 00657c40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// 0040d290: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "boost/shared_ptr.hpp"
 #include "util/Name.h"
 
 namespace RBX {
-namespace LDraw2Lua {
-std::string resolveMapPath(const char* path);
-}
 
-static __declspec(noinline) std::string sub_00657c40()
+template<> template<>
+boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
 {
-    return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
+	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
 }
 
-void use(const char* path);
-
-void loadSafeChat()
-{
-    std::string path = sub_00657c40();
-    use(path.c_str());
-}
 }
 
-// INFERRED: sub_00414c50 (placeholder name for 00414c50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "script/Script.h"
+// 0040d390: real name from the identity registry; body byte-proved against the native headers (named lane)
 
 namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_00414c50()
-{
-	return Creatable<Instance>::create<Script>();
-}
+template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::create<Reflection::Metadata::Events>();
 
 }
 
-// INFERRED: sub_00414ec0 (placeholder name for 00414ec0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00414ec0()
-{
-    return Creatable<Instance>::create<Script>();
-}
-
-}
-
-// INFERRED: sub_00415150 (placeholder name for 00415150 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/ChangeHistoryService.h"
+// INFERRED: sub_0040d690 (placeholder name for 0040d690 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
 #include "v8tree/Instance.h"
-#include "boost/shared_ptr.hpp"
 
 namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_00415150()
+boost::shared_ptr<Object> __stdcall sub_0040d690()
 {
-	return Creatable<Instance>::create<ChangeHistoryService>();
+	return Creatable<Instance>::create<DHTMLWindowService>();
+}
+
+}
+
+// INFERRED: sub_0040d740 (placeholder name for 0040d740 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#define NATIVE_DEBUGSETTINGS_PENDING
+#include "v8datamodel/DebugSettings.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0040d740()
+{
+	return Creatable<Instance>::create<DebugSettings>();
+}
+
+}
+
+// INFERRED: sub_0040d8a0 (placeholder name for 0040d8a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "AuthoringSettings.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0040d8a0()
+{
+	return Creatable<Instance>::create<AuthoringSettings>();
 }
 
 }

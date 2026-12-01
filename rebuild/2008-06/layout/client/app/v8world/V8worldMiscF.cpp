@@ -1,10 +1,10 @@
 // =============================================================================
-// JointStage__OgreAuto_RBX_JointStage.cpp
+// Joint__WorldJoint.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/JointStage__OgreAuto_RBX_JointStage.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Joint__WorldJoint.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,73 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8world/JointStage2008.h"
-#include "AppUnit658/Edge.h"
+#include "v8world/Joints2008.h"
+#include "v8world/World2008.h"
+#include "util/Math.h"
 
 namespace RBX
 {
-void JointStage::insertToListAndMap(RBX::Edge* e)
-{
-    Joint* value = reinterpret_cast<Joint*>(e);
-    incompleteJoints.insert(value);
+	Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
+	             const G3D::CoordinateFrame& _jointCoord1)
+		: Edge(prim0, prim1),
+		  jointOwner(NULL),
+		  active(false)
+	{
+		jointCoord0 = Math::snapToGrid(_jointCoord0, 0.1f);
+		jointCoord1 = Math::snapToGrid(_jointCoord1, 0.1f);
+	}
 
-    Primitive* key = e->getPrimitive(0);
-    if (key)
-    {
-        std::pair<Primitive* const, Joint*> entry(key, reinterpret_cast<Joint*>(e));
-        jointMap.insert(entry);
-    }
+	Joint::Joint()
+		: Edge(NULL, NULL),
+		  jointOwner(NULL),
+		  active(false),
+		  jointCoord0(),
+		  jointCoord1()
+	{
+	}
 
-    key = e->getPrimitive(1);
-    if (key)
-    {
-        std::pair<Primitive* const, Joint*> entry(key, reinterpret_cast<Joint*>(e));
-        jointMap.insert(entry);
-    }
-}
+	Joint::~Joint()
+	{
+	}
+
+	void Joint::setPrimitive(int i, Primitive* p)
+	{
+		if (p != getPrimitive(i))
+		{
+			World* world = getWorld();
+			if (world && getPrimitive(i))
+				world->onJointPrimitiveNulling(this, getPrimitive(i));
+			Edge::setPrimitive(i, p);
+			if (world && p)
+				world->onJointPrimitiveSet(this, p);
+		}
+	}
+
+	void Joint::setJointCoord(int i, const G3D::CoordinateFrame& c)
+	{
+		if (c != getJointCoord(i))
+		{
+			if (i == 0)
+				jointCoord0 = c;
+			else
+				jointCoord1 = c;
+
+			World* world = getWorld();
+			if (world)
+			{
+				world->removeJoint(this);
+				world->insertJoint(this);
+			}
+		}
+	}
+
+	bool Joint::canBuildJointLoose(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
+	{
+		return canBuildJoint(p0, p1, nId0, nId1, 0.05f, 0.05f);
+	}
+
+	bool Joint::canBuildJointTight(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
+	{
+		return canBuildJoint(p0, p1, nId0, nId1, 0.01f, 0.01f);
+	}
 }

@@ -1,102 +1,217 @@
-// INFERRED: returns arg + 4 (pointer to a sub-object at offset 4); target is unnamed so fixed fn_ name is used.
-extern "C" char* fn_0054c640(char* self)
+// INFERRED: unnamed thiscall member (this in ecx, float[4] out on stack); signed 16-bit fields at +0x1c8..+0x1ce widened to float.
+extern "C" void __fastcall fn_00489910(char* self, int unusedEdx, float* out)
 {
-    return self + 4;
+    out[0] = (float)*(short*)(self + 0x1c8);
+    out[1] = (float)*(short*)(self + 0x1ca);
+    out[2] = (float)*(short*)(self + 0x1cc);
+    out[3] = (float)*(short*)(self + 0x1ce);
 }
 
-// INFERRED: unnamed class; callee takes 3 stack args per the convention note,
-// but the target pushes only one (field at +0x18), so the others are unused here.
-struct Fn54cec0Obj {
-    char pad[0x18];
-    int field18;
+// INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
+
+struct Vec4 { float x, y, z, w; };
+
+struct Vec4Array {
+    Vec4* data;
+    int size;
+    int capacity;
 };
 
-extern "C" char *fn_00541da0(char* self);
+// INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
+extern "C" void __fastcall fn_0048a7c0(Vec4Array* self, int unusedEdx, int newSize, int flag);
 
-extern "C" int __fastcall fn_0054cec0(Fn54cec0Obj* self, int unusedEdx)
+extern "C" void __fastcall fn_0048ae50(Vec4Array* self, int unusedEdx, const Vec4* v)
 {
-    // INFERRED: the callee is a plain cdecl-style call with one pushed arg and
-    // caller-cleanup (add esp, 4), so it is declared separately here.
-    return ((int (__cdecl*)(int))fn_00541da0)(self->field18);
+    if (self->size < self->capacity) {
+        Vec4* slot = self->data + self->size;
+        if (slot) {
+            slot->x = v->x;
+            slot->y = v->y;
+            slot->z = v->z;
+            slot->w = v->w;
+        }
+        ++self->size;
+        return;
+    }
+
+    if (v >= self->data && v < self->data + self->size) {
+        // value lives inside the buffer that is about to be reallocated: copy first
+        Vec4 tmp = *v;
+        fn_0048ae50(self, 0, &tmp);
+        return;
+    }
+
+    fn_0048a7c0(self, 0, self->size + 1, 0);
+    Vec4* last = self->data + (self->size - 1);
+    last->x = v->x;
+    last->y = v->y;
+    last->z = v->z;
+    last->w = v->w;
 }
 
-// INFERRED: no class header was supplied, so this is a minimal local
-// reconstruction of Wml::AxisAlignedBox2 with only what XMin needs.
-namespace Wml {
+// INFERRED: signature from the disassembly (thiscall, 3 stack args, ret 0xc); the arg types are guesses.
+struct Vec2 { float x, y; };
+struct Vec2i16 { short x, y; };
 
-template <class Real>
-class AxisAlignedBox2 {
-public:
-    Real& XMin();
-private:
-    Real m_fXMin, m_fXMax, m_fYMin, m_fYMax;
+// INFERRED: callee at +0xc in the vtable of the object at [arg+0x18]; takes (ptr, Vector2int16*).
+struct Target { virtual void v0(); virtual void v1(); virtual void v2(); virtual void set(void* sub, Vec2i16* v); };
+struct Holder { char pad[0x18]; Target* target; };
+
+// G3D::Vector2int16::Vector2int16(const Vector2&)
+extern "C" void __fastcall fn_005122d0(Vec2i16* self, int unusedEdx, const Vec2* v);
+
+extern "C" void __fastcall fn_0048b8a0(char* self, int unusedEdx, const Vec2* pair, Holder* a, Holder* b)
+{
+    Vec2i16 v;
+    fn_005122d0(&v, 0, pair);
+    a->target->set(self ? self + 0x14 : 0, &v);
+
+    Vec2i16 w;
+    fn_005122d0(&w, 0, pair + 1);
+    b->target->set(self ? self + 0x14 : 0, &w);
+}
+
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+    void release();
 };
 
-template <class Real>
-Real& AxisAlignedBox2<Real>::XMin()
+__forceinline void Control::release()
 {
-    return m_fXMin;
+    if (_InterlockedDecrement(&strong) == 0) {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
 }
 
-// Force emission of the float instantiation of XMin.
-template float& AxisAlignedBox2<float>::XMin();
-
-}
-
-namespace Wml {
-
-// INFERRED: no class header was provided. The real layout is unknown, so this
-// declares only what the function needs: an int member at offset 0x1c
-// (likely the hull's quantity, m_iHQuantity), with padding before it.
-template <class Real>
-class ConvexHull2 {
-public:
-    int GetQuantity() const { return m_iHQuantity; }
-
-private:
-    char m_pad[0x1c];
-    int m_iHQuantity;
+struct S {
+    void* pointer;
 };
 
-template int ConvexHull2<float>::GetQuantity() const;
+// INFERRED: callee takes a pointer to the first of the 5 stack dwords (a by-value record)
+extern "C" int __stdcall fn_0048e3b0(unsigned long* a1);
 
-} // namespace Wml
-
-// INFERRED: <locale> is not included, because its inline definition of
-// codecvt_base::do_always_noconv would conflict with this out-of-line one.
-// The class is declared minimally here (no locale::facet base) because the
-// mangled name only needs the class name and the method signature.
-// INFERRED: the original bytes have an unoptimized frame (push ebp / push ecx /
-// store this), so optimization is turned off for this one function.
-namespace std {
-
-class codecvt_base
+// INFERRED: the 5 stack dwords form a record: 3 words, a ref-count control block pointer, and a trailing dword
+extern "C" S* __fastcall fn_0048e5d0(S* self, int unusedEdx,
+                                     unsigned long a1, unsigned long a2, unsigned long a3,
+                                     Control* control, unsigned long last)
 {
-protected:
-    virtual bool do_always_noconv() const throw();
-};
+    self->pointer = 0;
+    fn_0048e3b0(&a1);
 
-#pragma optimize("", off)
-bool codecvt_base::do_always_noconv() const throw()
-{
-    return true;
-}
-#pragma optimize("", on)
+    if (control)
+        control->release();
 
-}
-
-// Derived std::logic_error-style exception ctor: base ctor, then store derived vtable.
-struct LogicErrorDerived;
-
-// std::logic_error::logic_error(const std::string&), __thiscall, 1 stack arg
-extern "C" LogicErrorDerived* __fastcall fn_00402420(LogicErrorDerived* self, int unusedEdx, const void* msg);
-
-// INFERRED: vtable of the derived exception class (unknown global, address-named)
-extern "C" char g_0080b128[];
-
-extern "C" LogicErrorDerived* __fastcall fn_004024a0(LogicErrorDerived* self, int unusedEdx, const void* msg)
-{
-    fn_00402420(self, 0, msg);
-    *(const void**)self = g_0080b128;
     return self;
+}
+
+extern "C" int __fastcall fn_0048d9e0(void* self, int unusedEdx, int a1, int a2);
+
+extern "C" void* _AddressOfReturnAddress(void);
+#pragma intrinsic(_AddressOfReturnAddress)
+
+// INFERRED: the original reads two stack dwords (object, const char*) and returns with
+// a plain ret, so no callee-cleaned stack args. The required signature is
+// (self, unusedEdx) with 0 stack args, so the two real args are read from the caller's
+// stack right above the return address.
+extern "C" void* __fastcall fn_0048e620(void* self, int unusedEdx)
+{
+    void** ra = (void**)_AddressOfReturnAddress();
+    void* obj = ra[1];
+    const char* s = (const char*)ra[2];
+
+    volatile int dummy = 0; // INFERRED: dead local stored to [esp+4]
+    (void)dummy;
+    const char* p = s;
+    while (*p++ != '\0') {
+    }
+    const char* end = s + (p - (s + 1));
+    fn_0048d9e0(obj, 0, (int)s, (int)end);
+    return obj;
+}
+
+// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
+// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
+struct Dst;
+struct Src {
+    virtual ~Src() {}
+    char pad[0x100];
+    Src* parent; // +0x104
+};
+struct Dst : Src {
+};
+
+extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
+
+// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
+extern "C" void* fn_00492e00(Src* node)
+{
+    for (; node; node = node->parent) {
+        Dst* d = dynamic_cast<Dst*>(node);
+        if (d)
+            return fn_004530f0(d, 0);
+    }
+    return 0;
+}
+
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
+namespace boost {
+    class any {
+    public:
+        template<class T> any& operator=(const T& rhs);
+        void* content;
+    };
+}
+
+namespace RBX {
+    class Instance;
+    namespace Reflection {
+        class Type {
+        public:
+            template<class T> static const Type& singleton();
+        };
+        struct Value {
+            const Type* type;
+            boost::any  value;
+            template<class T> T& convert();
+            // INFERRED: inline setter storing type then value
+            template<class T> void set(const T& v)
+            {
+                type = &Type::singleton<T>();
+                value = v;
+            }
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+
+// INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
+struct ObjThis {
+    boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
+};
+typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char       pad[0x38];
+    InstFn     fn;
+    int        thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    result->set(((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >()));
 }
