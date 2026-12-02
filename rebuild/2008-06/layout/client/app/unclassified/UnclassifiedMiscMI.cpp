@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff5a.cpp
+// AutoRecover_0045e7a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff5a.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045e7a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,72 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0x0069ff5a is a linker import thunk (jmp [0x8042ec]) for the
+#include <afxwin.h>
 
-namespace Ogre
+// INFERRED: CRobloxWnd's real header was not provided; treat it as an opaque CWnd-derived object.
+struct CRobloxWnd;
+
+// INFERRED: the object at this+0xb8 holds a pointer (at +0xc) to an object whose
+// vtable slots 3 and 4 return the surface width and height.
+struct RbxSurfaceInner {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual int getWidth();
+    virtual int getHeight();
+};
+struct RbxSurfaceHolder {
+    char pad[0xc];
+    RbxSurfaceInner* inner;
+};
+
+extern "C" void __fastcall fn_0045e6c0(CRobloxWnd* self, int unusedEdx, void* arg); // CRobloxWnd::draw(void*)
+
+static bool g_skipPaintCheck; // 0x96df64
+
+extern "C" bool __fastcall fn_0045e7a0(CRobloxWnd* self, int unusedEdx)
 {
-	class SceneNode
-	{
-	public:
-		virtual void setVisible(bool visible, bool cascade);
-	};
+    CWnd* wnd = reinterpret_cast<CWnd*>(self);
+    RbxSurfaceHolder* holder = *reinterpret_cast<RbxSurfaceHolder**>(reinterpret_cast<char*>(self) + 0xb8);
 
-	// INFERRED: import address slot of rgmain's exported setVisible.
-	// The slot name is local because the real __imp_ symbol cannot be named here.
-	extern "C" void (__thiscall * const rgmain_imp_SceneNode_setVisible)(SceneNode* self, bool visible, bool cascade);
+    if (!g_skipPaintCheck) {
+        bool needInvalidate = false;
+        {
+            CPaintDC dc(wnd);
+            int left = dc.m_ps.rcPaint.left;
+            int top = dc.m_ps.rcPaint.top;
+            int right = dc.m_ps.rcPaint.right;
+            int bottom = dc.m_ps.rcPaint.bottom;
 
-	void SceneNode::setVisible(bool visible, bool cascade)
-	{
-		rgmain_imp_SceneNode_setVisible(this, visible, cascade);
-	}
+            if (right != 0 || left != 0 || top != 0 || bottom != 0) {
+                RbxSurfaceHolder* h = *reinterpret_cast<RbxSurfaceHolder**>(reinterpret_cast<char*>(self) + 0xb8);
+                if ((right - left + 1) < h->inner->getWidth() ||
+                    (bottom - top + 1) < h->inner->getHeight())
+                {
+                    h = *reinterpret_cast<RbxSurfaceHolder**>(reinterpret_cast<char*>(self) + 0xb8);
+                    h->inner->getWidth();
+                    h = *reinterpret_cast<RbxSurfaceHolder**>(reinterpret_cast<char*>(self) + 0xb8);
+                    h->inner->getHeight();
+                    needInvalidate = true;
+                }
+            }
+        }
+
+        if (needInvalidate) {
+            CWnd* top = wnd;
+            CWnd* p = CWnd::FromHandle(::GetParent(top->m_hWnd));
+            while (p) {
+                top = p;
+                p = CWnd::FromHandle(::GetParent(top->m_hWnd));
+            }
+            ::InvalidateRgn(top->m_hWnd, NULL, FALSE);
+            g_skipPaintCheck = true;
+            return false;
+        }
+    } else {
+        g_skipPaintCheck = false;
+    }
+
+    fn_0045e6c0(self, 0, (void*)1);
+    return true;
 }

@@ -1,60 +1,113 @@
-#include <stdlib.h>
+// =============================================================================
+// AutoRecover_007a28f0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007a28f0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-// INFERRED: no native headers were provided, so the types below are minimal local stand-ins.
-// The shared_ptr is modelled as a plain {px, pn} pair.
-struct SharedPtrStats {
-    void* px;
-    void* pn;
+#include <afxwin.h>
+
+// INFERRED: 12-byte theme colour (vtbl/pad, colour, override index); -1 = use colour
+struct XTColor {
+    DWORD pad;
+    COLORREF m_clr;
+    COLORREF m_idx;
+    operator COLORREF() const { return m_idx == (COLORREF)-1 ? m_clr : m_idx; }
 };
 
-// INFERRED: Creatable<Instance>::Deleter is passed by value as one 4-byte stack argument, initialised to 0.
-struct CreatableDeleter {
-    int flag;
+// INFERRED: minimal layouts from member offsets in the disassembly
+class CXTButton : public CButton {
+public:
+    BYTE pad1[0x7c - sizeof(CButton)];
+    int m_bHover;
+    BYTE pad2[0xa0 - 0x80];
+    int m_bPressed;
+    BYTE GetButtonStyle() const;
 };
 
-// RBX::Stats::StatsService::StatsService() at 0x00458520 (thiscall)
-extern "C" void __fastcall fn_00458520(void* self, int unusedEdx);
+void __stdcall XTFuncDrawShadedRect(CDC* pDC, CRect& rect);
+extern "C" int __fastcall fn_006f7a70(void* self, int unusedEdx, int a1);
 
-// boost::shared_ptr<...>::shared_ptr<..., Creatable<Instance>::Deleter>(T*, Deleter) at 0x00456f10
-// (thiscall, callee pops the 8 bytes of stack args)
-extern "C" void __fastcall fn_00456f10(SharedPtrStats* self, int unusedEdx, void* p, CreatableDeleter d);
+class CXTButtonTheme {
+public:
+    virtual ~CXTButtonTheme();
+    BYTE pad0[0x20 - sizeof(void*)];
+    XTColor m_crBack;      // 0x20
+    XTColor m_c2c, m_c38;  // 0x2c, 0x38
+    XTColor m_c44, m_c50, m_c5c, m_c68;
+protected:
+    virtual int DrawButtonThemeBackground(LPDRAWITEMSTRUCT lpDIS, CXTButton* pButton);
+};
 
-// INFERRED: the target is unnamed, so it uses the fn_ convention. It returns the shared_ptr
-// through a hidden return pointer, which matches the disassembly (esi = arg, eax = esi).
-extern "C" SharedPtrStats fn_00458590()
+typedef DWORD (__thiscall *StateFn)(CXTButton*);
+
+int CXTButtonTheme::DrawButtonThemeBackground(LPDRAWITEMSTRUCT lpDIS, CXTButton* pButton)
 {
-    SharedPtrStats result;
-    CreatableDeleter deleter;
-    deleter.flag = 0;
+    CDC* pDC = CDC::FromHandle(lpDIS->hDC);
+    CRect rc;
+    ::CopyRect(&rc, &lpDIS->rcItem);
 
-    void* mem = malloc(0x130);
-    void* obj = 0;
-    if (mem) {
-        fn_00458520(mem, 0);
-        obj = mem;
+    BOOL bFlat = pButton->m_bHover || (lpDIS->itemState & ODS_SELECTED);
+
+    POINT pt;
+    // INFERRED: callee is a true thiscall (edx unused); leave edx uninitialised so no xor is emitted
+    int unusedEdx;
+    fn_006f7a70(&pt, unusedEdx, (int)pButton);
+
+    pDC->FillSolidRect(&rc, m_crBack);
+
+    // INFERRED: the callee at vtable+0x168 returns a state bitmask (bits 1, 2, 0x20)
+    DWORD dwState = ((StateFn*)(*(void***)pButton))[0x168 / 4](pButton);
+
+    if (dwState & 0x20) {
+        if ((pButton->m_bHover && !::PtInRect(&rc, pt)) || bFlat)
+            XTFuncDrawShadedRect(pDC, rc);
     }
-    fn_00456f10(&result, 0, obj, deleter);
-    return result;
+
+    if (dwState & 1) {
+        if (pButton->m_bPressed || ::GetCapture() == pButton->m_hWnd || bFlat) {
+            XTColor& br = bFlat ? m_c5c : m_c50;
+            XTColor& tl = bFlat ? m_c50 : m_c5c;
+            pDC->Draw3dRect(&rc, tl, br);
+        }
+        return 1;
+    }
+
+    if (dwState & 2) {
+        XTColor& br = bFlat ? m_c5c : m_c50;
+        XTColor& tl = bFlat ? m_c50 : m_c5c;
+        pDC->Draw3dRect(&rc, tl, br);
+        return 1;
+    }
+
+    if (pButton->GetButtonStyle() == 1) {
+        pDC->Draw3dRect(&rc, m_c68.m_idx == (COLORREF)-1 ? m_c68.m_clr : m_c68.m_idx,
+                        m_c68.m_idx == (COLORREF)-1 ? m_c68.m_clr : m_c68.m_idx);
+        ::InflateRect(&rc, -1, -1);
+    }
+
+    {
+        XTColor& br = bFlat ? m_c5c : m_c68;
+        XTColor& tl = bFlat ? m_c68 : m_c5c;
+        pDC->Draw3dRect(&rc, tl, br);
+    }
+    ::InflateRect(&rc, -1, -1);
+
+    {
+        XTColor& br = bFlat ? m_c44 : m_c50;
+        XTColor& tl = bFlat ? m_c50 : m_c44;
+        pDC->Draw3dRect(&rc, tl, br);
+    }
+    return 1;
 }
-
-// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
-extern "C" unsigned int __cdecl fn_00572690();
-
-extern "C" unsigned int fn_004ab470() {
-    static unsigned int value = fn_00572690();
-    return value;
-}
-
-// 004b45b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-// INFERRED: std::allocator<void> (signal path: caller 004b5050) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-
-typedef RBX::Reflection::SignalDescImpl<0,void (void)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);      // emits the functionN constructor at 004b45b0 as its callee

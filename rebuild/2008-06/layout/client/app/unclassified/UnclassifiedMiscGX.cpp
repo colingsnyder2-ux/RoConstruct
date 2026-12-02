@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0069b070.cpp
+// AutoRecover_0061abe0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069b070.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0061abe0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,61 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+#include "reflection/property.h"
 
-// INFERRED: the CRT import is declared by hand because the headers do not declare it (called via [0x802890]).
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+extern "C" int __fastcall fn_004ad060(void*, int);
+extern "C" float __fastcall fn_004ad0c0(void*, int);
+extern "C" double __fastcall fn_004adc90(void*, int);
+extern "C" void fn_00612220(void*, int);
+extern "C" void fn_006123f0(void*, int);
+extern "C" void fn_00612200(void*, double);
 
-// INFERRED: CRobloxControlColorSelector::CColorInfo is a 12-byte POD (the 0x2aaaaaab divide-by-12 pattern).
-struct CColorInfo {
-    int a, b, c;
-};
-
-// INFERRED: std::vector<CColorInfo> with checked-iterator proxy at +0, _Myfirst at +0xc, _Mylast at +0x10.
-struct ColorInfoVector {
-    void* proxy;
-    int   alloc[2];
-    CColorInfo* first;
-    CColorInfo* last;
-};
-
-struct VecIter {
-    void* proxy;
-    CColorInfo* ptr;
-};
-
-extern "C" int __fastcall fn_00699c60(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" int __fastcall fn_00697c10(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-// _Vector_iterator::operator+(n), returns result through hidden pointer
-extern "C" VecIter* __fastcall fn_006900d0(VecIter* self, int unusedEdx, VecIter* ret, unsigned n);
-
-// INFERRED: std::vector<CColorInfo>::resize(size_type n, CColorInfo val)
-extern "C" int __fastcall fn_0069b070(ColorInfoVector* self, int unusedEdx, unsigned n, CColorInfo val)
+// INFERRED: Partial recovery; not byte-exact. The original uses ESI for
+// the Lua state, and the remaining branches are unresolved.
+extern "C" void fn_0061abe0(RBX::Reflection::ConstProperty p, void* state)
 {
-    CColorInfo* last = self->last;
-    CColorInfo* first = self->first;
-    unsigned size = (unsigned)(((int)last - (int)first) / 12);
+    using RBX::Reflection::Type;
 
-    if (n > size) {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        unsigned count = n - (unsigned)(((int)self->last - (int)self->first) / 12);
-        return fn_00699c60(self, 0, (int)self->proxy, (int)last, (int)count, (int)&val);
+    if (&p.getDescriptor().type == &Type::singleton<int>())
+    {
+        fn_00612220(state, fn_004ad060(&p, 0));
+        return;
     }
-    if (n < size) {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        CColorInfo* f = self->first;
-        void* proxy = self->proxy;
-        if (f > self->last)
-            _invalid_parameter_noinfo();
-        VecIter begin;
-        begin.proxy = self->proxy;
-        begin.ptr = f;
-        VecIter tmp;
-        VecIter* p = fn_006900d0(&begin, 0, &tmp, n);
-        VecIter out;
-        return fn_00697c10(self, 0, (int)&out, (int)p->proxy, (int)p->ptr, (int)proxy, (int)last);
+    if (&p.getDescriptor().type == &Type::singleton<bool>())
+    {
+        fn_006123f0(state, p.getValue<bool>());
+        return;
     }
-    return size;
+    if (&p.getDescriptor().type == &Type::singleton<float>())
+    {
+        fn_00612200(state, fn_004ad0c0(&p, 0));
+        return;
+    }
+    if (&p.getDescriptor().type == &Type::singleton<double>())
+    {
+        fn_00612200(state, fn_004adc90(&p, 0));
+        return;
+    }
 }

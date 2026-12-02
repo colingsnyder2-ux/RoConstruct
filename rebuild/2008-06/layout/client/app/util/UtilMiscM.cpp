@@ -1,10 +1,10 @@
 // =============================================================================
-// StringConverterRecovery_005be040.cpp
+// Math__MathRadWrap.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/StringConverterRecovery_005be040.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Math__MathRadWrap.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <limits>
-#include <stdio.h>
-#include "util/Utilities.h"
+#undef _RELEASEASSERT
+#include "util/Math.h"
+#include <cmath>
+
 namespace RBX
 {
-template<> std::string StringConverter<float>::convertToString(const float& value) {
- volatile int state = 0;
- char buffer[32];
- if (std::numeric_limits<float>::infinity() == value) return "INF";
- if (-std::numeric_limits<float>::infinity() == value) return "-INF";
- if (!(value < 0.0f || value >= 0.0f)) return "NAN";
- _snprintf(buffer, 32, "%.9g", value);
- return buffer;
-}
+	float Math::radWrap(float rad)
+	{
+		if (rad >= -pi() && rad < pi())
+			return rad;
+
+		float rot = 1 / twoPi();
+		float f = floor((rad + pi()) * rot);
+		return rad - Math::iRound(f) * twoPi();
+	}
 }

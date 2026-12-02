@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007efcc0.cpp
+// AutoRecover_007fcd10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efcc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fcd10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Name.h excerpt was provided, so a minimal local RBX::Name declaration is used.
-namespace RBX
-{
-    class Name {
-    public:
-        static const Name& declare(const char* name, int index);
-    };
-}
+// INFERRED: layout of BoundProp modeled as a file-local struct; object at 0x9746e0,
+// pointer member at +0x18 (0x9746f8), vtable pointer at +0.
+struct FakeBoundProp {
+    const void* vtable;
+    char pad[0x14];
+    void* ptr;
+};
 
-// INFERRED: global at 0x96ee48 is a reference to the declared Name. extern keeps external linkage
-// so the dynamic initializer is emitted as ??__Etag_roblox_part@@YAXXZ.
-extern const RBX::Name& tag_roblox_part;
-const RBX::Name& tag_roblox_part = RBX::Name::declare("roblox_part", -1);
+extern FakeBoundProp prop_SkyRt_obj;
+extern const char g_vtable_0080b730[];
+
+extern "C" void fn_007fcd10(void);
+
+#pragma comment(linker, "/alternatename:fn_007fcd10=??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ")
+
+extern "C" void fn_007fcd10(void)
+{
+    if (prop_SkyRt_obj.ptr)
+        operator delete(prop_SkyRt_obj.ptr);
+    prop_SkyRt_obj.vtable = g_vtable_0080b730;
+}

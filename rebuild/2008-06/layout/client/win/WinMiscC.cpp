@@ -1,10 +1,10 @@
 // =============================================================================
-// SettingsDialog__PropertyGridWriteTrial.cpp
+// AutoRecover_004454d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/SettingsDialog__PropertyGridWriteTrial.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004454d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "PropertyGridItems.h"
-#include "v8tree/Instance.h"
-#include "../../../native-classes/DataModelLock.cpp"
+// INFERRED: no native header for FactoryProduct/Instance/Script was provided. The
 
-template<>
-void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(RBX::Instance* instance, const float& value)
+namespace RBX
 {
-    RBX::DataModel::Lock lock(grid->dataModel);
-    descriptor->setValue(instance, value);
+
+extern char* sScript;
+
+class GlobalSettings {
+public:
+    class Item {
+    public:
+        Item(); // 0x00409e00, defined elsewhere
+        virtual ~Item() {}
+        char itemData[0x10 - sizeof(void*)];
+    };
+};
+
+// INFERRED: interface bases occupying the secondary vtable slots
+struct IfaceA { virtual void a() {} };
+struct IfaceB { virtual void b() {} };
+struct IfaceC { virtual void c() {} char pad[0x20 - 0x18]; };
+struct IfaceD { virtual void d() {} char pad[0x20 - sizeof(void*)]; };
+struct IfaceE { virtual void e() {} char pad[0x20 - sizeof(void*)]; };
+struct IfaceF { virtual void f() {} char pad[0x20 - sizeof(void*)]; };
+struct IfaceG { virtual void g() {} char pad[0x20 - sizeof(void*)]; };
+struct IfaceH { virtual void h() {} char pad[0x20 - sizeof(void*)]; };
+
+class Instance : public GlobalSettings::Item,
+                 public IfaceA, public IfaceB, public IfaceC, public IfaceD,
+                 public IfaceE, public IfaceF, public IfaceG, public IfaceH {
+};
+
+class Script : public Instance {
+};
+
+template<class Product, class Base, char** Name>
+class FactoryProduct : public Base {
+protected:
+    FactoryProduct();
+};
+
+template<class Product, class Base, char** Name>
+FactoryProduct<Product, Base, Name>::FactoryProduct()
+    : Base()
+{
 }
 
-template class XItem<float,CXTPPropertyGridItem,RBX::Reflection::TypedPropertyDescriptor<float> >;
+// Explicit instantiation emits the target constructor.
+template class FactoryProduct<Script, Instance, &sScript>;
+
+} // namespace RBX

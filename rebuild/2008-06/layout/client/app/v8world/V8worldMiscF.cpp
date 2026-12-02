@@ -1,10 +1,10 @@
 // =============================================================================
-// JointStage__OgreAuto_RBX_JointStage.cpp
+// Primitive__AppUnit5E4PrimitiveParts.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/JointStage__OgreAuto_RBX_JointStage.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive__AppUnit5E4PrimitiveParts.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,74 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8world/JointStage2008.h"
-#include "AppUnit658/Edge.h"
+#undef _RELEASEASSERT
+#include "v8world/Primitive.h"
+#include "v8world/World.h"
+#include "v8kernel/Body.h"
+#include "util/NormalId.h"
 
 namespace RBX
 {
-void JointStage::insertToListAndMap(RBX::Edge* e)
-{
-    Joint* value = reinterpret_cast<Joint*>(e);
-    incompleteJoints.insert(value);
+	void Primitive::setGuid(const Guid& value)
+	{
+		guid.copyDataFrom(value);
+		guidSetExternally = true;
+	}
 
-    Primitive* key = e->getPrimitive(0);
-    if (key)
-    {
-        std::pair<Primitive* const, Joint*> entry(key, reinterpret_cast<Joint*>(e));
-        jointMap.insert(entry);
-    }
+	void Primitive::setClump(Clump* set)
+	{
+		if (set != clump)
+			clump = set;
+	}
 
-    key = e->getPrimitive(1);
-    if (key)
-    {
-        std::pair<Primitive* const, Joint*> entry(key, reinterpret_cast<Joint*>(e));
-        jointMap.insert(entry);
-    }
-}
+	void Primitive::setCanCollide(bool value)
+	{
+		if (value != canCollide)
+		{
+			canCollide = value;
+			if (world)
+				world->onPrimitiveCanCollideChanged(this);
+		}
+	}
+
+	void Primitive::setCanSleep(bool _canSleep)
+	{
+		if (_canSleep != canSleep)
+			canSleep = _canSleep;
+	}
+
+	void Primitive::setFriction(float _friction)
+	{
+		if (_friction != friction)
+		{
+			friction = _friction;
+			if (world)
+				world->onPrimitiveContactParametersChanged(this);
+		}
+	}
+
+	void Primitive::setElasticity(float _elasticity)
+	{
+		if (_elasticity != elasticity)
+		{
+			elasticity = _elasticity;
+			if (world)
+				world->onPrimitiveContactParametersChanged(this);
+		}
+	}
+
+	G3D::CoordinateFrame Primitive::getFaceCoordInObject(NormalId objectFace)
+	{
+		return G3D::CoordinateFrame(normalIdToMatrix3(objectFace), normalIdToVector3(objectFace) * geometry->getGridSize());
+	}
+
+	Face Primitive::getFaceInObject(NormalId objectFace)
+	{
+		return Face::fromExtentsSide(getExtentsLocal(), objectFace);
+	}
+
+	void Primitive::setVelocity(const Velocity& vel)
+	{
+		body->setVelocity(vel);
+	}
 }

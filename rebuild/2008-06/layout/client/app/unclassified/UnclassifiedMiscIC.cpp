@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005ab790.cpp
+// AutoRecover_007f26e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005ab790.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f26e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/shared_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "reflection/Metadata.h"
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
+#pragma optimize("g", off)
+extern "C" int __fastcall fn_00551600(void* self);
+extern "C" void __cdecl fn_007fc660(void);
+extern "C" int __cdecl _atexit(void (__cdecl *)(void));
+extern "C" char g_00973934[];
+
+extern "C" void fn_007f26e0(void)
+{
+    // INFERRED: callee is thiscall with no stack args actually pushed
+    fn_00551600((void*)g_00973934);
+    _atexit(fn_007fc660);
+}

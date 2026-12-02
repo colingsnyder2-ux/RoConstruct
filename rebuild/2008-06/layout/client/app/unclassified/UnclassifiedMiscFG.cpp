@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005404d0.cpp
+// AutoRecover_005a7770.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005404d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005a7770.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,9 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object holds a std::set<int> at offset 8; the target is its (non-inlined) destructor wrapper.
-extern "C" void __fastcall fn_00540dc0(void* tree, int unusedEdx);
-extern "C" void __fastcall fn_005404d0(char* self, int unusedEdx)
+#include <windows.h>
+
+// INFERRED: RBX::VistaAPIs::~VistaAPIs (util/FileSystem.cpp); HMODULE handle at offset +4.
+extern "C" void __fastcall fn_005a7770(void* self, int unusedEdx)
 {
-    fn_00540dc0(self + 8, 0);
+    HMODULE hModule = *reinterpret_cast<HMODULE*>(static_cast<char*>(self) + 4);
+    if (hModule)
+        FreeLibrary(hModule);
 }

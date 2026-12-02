@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0069ff66.cpp
+// AutoRecover_007f8ff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff66.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f8ff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Ogre headers were shown, so minimal declarations stand in for them.
-// The original is an import thunk: jmp [__imp_?getMetaData@SceneManagerFactory@Ogre@@UBEABUSceneManagerMetaData@2@XZ].
-// INFERRED: the target ABI is reported as __cdecl, so the object pointer is taken as a
-// normal stack argument and forwarded via a qualified (non-virtual) call through the
-// dllimport, which compiles to mov ecx,[esp+4]; jmp [__imp_...].
-namespace Ogre
-{
-    struct SceneManagerMetaData;
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-    class __declspec(dllimport) SceneManagerFactory {
-    public:
-        virtual const SceneManagerMetaData& getMetaData() const;
-    };
-}
+// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
+extern std::string g_0097da68;
 
-extern "C" const Ogre::SceneManagerMetaData& __cdecl fn_0069ff66(const Ogre::SceneManagerFactory* self)
+// INFERRED: atexit destructor stub for g_0097da68 at 0x801470
+extern "C" void __cdecl fn_00801470(void);
+
+extern "C" void __cdecl fn_007f8ff0(void)
 {
-    return self->Ogre::SceneManagerFactory::getMetaData();
+    new (&g_0097da68) std::string("q0adorn");
+    atexit(fn_00801470);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005e3c10.cpp
+// TmplInst_0041cda0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TwinInst_005e3c10.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0041cda0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "reflection/Metadata.h"
 #include "util/Object.h"
-#include "v8datamodel/JointInstance.h"
-template class RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
-namespace RBX { template RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::FactoryProduct(Joint*); }
+
+template boost::shared_ptr<RBX::Reflection::Metadata::Functions> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Functions>();

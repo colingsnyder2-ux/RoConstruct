@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004db130.cpp
+// AutoRecover_0053f6a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db130.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0053f6a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,75 +16,44 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout from the disassembly offsets. Registry = singleton holding a hash bucket array
-// (+4 count, +8 buckets, +0xc capacity), a mutex at +0x10 and two std::map-style trees at +0x1c / +0x3c.
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
+// INFERRED: the target is an unnamed SceneManager-like clear/destroy routine, so it is declared as a plain fn_ function.
+// INFERRED: the disassembly pushes no argument to fn_00540d60, so it is declared with 0 stack args.
+// INFERRED: iterator type is an opaque 8-byte struct (the locals sit at ebp-8 and ebp-0x10).
+
+struct FnIter {
+    void* a;
+    int   b;
 };
 
-struct Tree {
-    int pad[6];
-    TreeNode* head;
-    int size;
-};
+struct SceneClearSelf;
 
-struct Registry {
-    int unused0;
-    int count;
-    void* buckets;
-    int capacity;
-    char mutex[12];
-    Tree decals;
-    Tree textures;
-};
+extern "C" int   __fastcall fn_00540d60(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_0054f140(void* self, int unusedEdx, FnIter* out);               // set<int>::begin
+extern "C" int   __fastcall fn_005409b0(void* self, int unusedEdx, FnIter* out);               // end
+extern "C" unsigned char __fastcall fn_00540f20(FnIter* self, int unusedEdx, FnIter* other);   // operator!=
+extern "C" char* __fastcall fn_00540e90(FnIter* self, int unusedEdx);                          // operator*
+extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                            // GetQuantity-like accessor
+extern "C" int   __fastcall fn_005404b0(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_00540eb0(FnIter* self, int unusedEdx);                          // operator++
+extern "C" void  __fastcall fn_004d8310(void* self, int unusedEdx);                            // SceneManager::clearScene
 
-extern "C" {
-void fn_004d9810();
-void fn_00557330(void (*fn)(), long* flag);
-void __fastcall fn_00563090(void* mutex, int unusedEdx);
-void __fastcall fn_005630e0(void* mutex, int unusedEdx);
-int __fastcall fn_004d8ea0(void* self, int unusedEdx);
-void* fn_00508580(unsigned size, unsigned align);
-void fn_00508a30(void* p, unsigned char value, unsigned count);
-void __fastcall fn_004d83e0(Tree* self, int unusedEdx, TreeNode* root);
-void __fastcall fn_004d8470(Tree* self, int unusedEdx, TreeNode* root);
-extern Registry* g_registry_0097272c;
-extern long g_registryOnce_00972744;
-}
-
-namespace {
-struct Lock {
-    void* m;
-    explicit Lock(void* mutex) : m(mutex) { fn_00563090(m, 0); }
-    ~Lock() { fn_005630e0(m, 0); }
-};
-
-void resetTree(Tree* t) {
-    TreeNode* head = t->head;
-    head->parent = head;
-    t->size = 0;
-    head->left = head;
-    t->head->right = t->head;
-}
-}
-
-extern "C" void fn_004db130()
+extern "C" void __fastcall fn_0053f6a0(SceneClearSelf* self, int unusedEdx)
 {
-    fn_00557330(fn_004d9810, &g_registryOnce_00972744);
-    Registry* r = g_registry_0097272c;
-    Lock lock(r->mutex);
+    char* p = (char*)self;
+    fn_00540d60(p + 0x28, 0);
+    fn_00540d60(p + 0x48, 0);
 
-    fn_004d8ea0(r, 0);
-    r->capacity = 0x14;
-    r->count = 0;
-    r->buckets = fn_00508580(0x50, 0x10);
-    fn_00508a30(r->buckets, 0, r->capacity * 4);
+    FnIter it;
+    FnIter end;
+    fn_0054f140(p + 8, 0, &it);
+    fn_005409b0(p + 8, 0, &end);
 
-    fn_004d83e0(&r->decals, 0, r->decals.head->parent);
-    resetTree(&r->decals);
+    while (fn_00540f20(&it, 0, &end)) {
+        char* v = fn_00540e90(&it, 0);
+        void* q = fn_00540e80(v + 0xc, 0);
+        fn_005404b0(q, 0);
+        fn_00540eb0(&it, 0);
+    }
 
-    fn_004d8470(&r->textures, 0, r->textures.head->parent);
-    resetTree(&r->textures);
+    fn_004d8310(self, 0);
 }

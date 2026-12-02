@@ -1,10 +1,10 @@
 // =============================================================================
-// Inst_005ef120.cpp
+// Inferred_004a38d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inst_005ef120.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_004a38d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/type.h"
-#include "reflection/reflection.h"
-#include <boost/any.hpp>
-#include "util/SurfaceType.h"
+// INFERRED: sub_004a38d0 (placeholder name for 004a38d0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/Clothing.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "boost/shared_ptr.hpp"
+#include "util/Name.h"
 
-template boost::any& boost::any::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);
+namespace RBX
+{
+
+boost::shared_ptr<Object> __stdcall sub_004a38d0()
+{
+    return Creatable<Instance>::create<Shirt>();
+}
+
+}

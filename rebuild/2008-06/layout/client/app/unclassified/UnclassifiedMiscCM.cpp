@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6570.cpp
+// Renderable__AutoRecover_0069fd32.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6570.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd32.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,40 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
-
-// INFERRED: 12-byte by-value descriptor (function pointer, this-adjust, zero), passed on the stack
-struct Local_007f6570 {
-    void* fn;
-    int adj;
-    int zero;
-};
-
-extern "C" void fn_005dc270();
-extern "C" void fn_005d7520();
-extern "C" void fn_007ff3c0();
-extern "C" char g_0097a26c[];
-
-// INFERRED: the 9 stack arguments are two strings, two 12-byte structs and the int 4
-extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
-                                      const char* name, const char* group,
-                                      Local_007f6570 b, Local_007f6570 a, int flags);
-
-extern "C" void fn_007f6570()
+// INFERRED: 0x0069fd32 is a linker import thunk (jmp [IAT]) for the rgmain.dll export.
+namespace Ogre
 {
-    // INFERRED: edx still holds the adjust value (-332) at the call, so it is passed as the dummy edx
-    const int adj = -332;
+	class GpuProgramParameters
+	{
+	public:
+		class AutoConstantEntry;
+	};
 
-    Local_007f6570 a;
-    a.fn = (void*)fn_005dc270;
-    a.adj = adj;
-    a.zero = 0;
+	// INFERRED: stand-in for the imported rgmain implementation (same signature).
+	struct RenderableImport
+	{
+		__declspec(dllimport) void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
+	};
 
-    Local_007f6570 b;
-    b.fn = (void*)fn_005d7520;
-    b.adj = adj;
-    b.zero = 0;
+	class Renderable
+	{
+	public:
+		virtual void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
+	};
 
-    fn_005da8b0(g_0097a26c, adj, "Jump", "Control", b, a, 4);
-    atexit(fn_007ff3c0);
+	void Renderable::_updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const
+	{
+		reinterpret_cast<const RenderableImport*>(this)->_updateCustomGpuParameter(constantEntry, params);
+	}
 }

@@ -16,11 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// 2008-06 native RBX::Rect positioning bodies (inactive): the original util/Rect.cpp unit 005cef00..005cf000, apart
+// from the GUI.cpp panels (00573480..00574130) that call them. Moved out of GuiPanels.cpp (batch 36) so the panel
+// callers no longer see these bodies (flags copied from GuiPanels.cpp).
 #include "util/Rect.h"
 #include <algorithm>
 
 namespace RBX
 {
+	// 005ceea0 (registry func_005ceea0; caller HealthHud::render2d 006568e8). Statement shape from the 2007
+	// openrbx Client/App/util/Rect.cpp positionPoint(Location, Location): center, then the two switches; the
+	// y switch's `case CENTER: return point;` is the dead `sub edx, 3` compare before the shared ret (005ceee5).
+	// Retires the donor-header copy in OgreAuto_RBX_Rect.cpp (no /Ob2 /Oy /GF flags, rbxgs util/Rect.h).
 	G3D::Vector2 Rect::positionPoint(Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 point = center();
@@ -50,6 +57,7 @@ namespace RBX
 		return point;
 	}
 
+	// 005cef00
 	G3D::Vector2 Rect::positionPoint(const G3D::Vector2& point, Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 answer;
@@ -77,6 +85,7 @@ namespace RBX
 		return answer;
 	}
 
+	// 005cef60
 	Rect Rect::positionChild(const RBX::Rect& child, Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 newLow;
@@ -111,6 +120,8 @@ namespace RBX
 		return fromLowSize(newLow, childSize);
 	}
 
+	// 005cf000 (registry func_005cf000; caller 0046a010). openrbx Client/App/util/Rect.cpp unionWith(const Rect&):
+	// std::min/std::max select by reference (the target picks a pointer, then loads it).
 	void Rect::unionWith(const Rect& other)
 	{
 		low.x = std::min(low.x, other.low.x);
@@ -119,3 +130,6 @@ namespace RBX
 		high.y = std::max(high.y, other.high.y);
 	}
 }
+
+#include "../../../../../../tools/rbxgs/Client/App/include/util/Rect.h"
+

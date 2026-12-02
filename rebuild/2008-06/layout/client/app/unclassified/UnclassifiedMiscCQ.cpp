@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6750.cpp
+// SceneNode__AutoRecover_0069fedc.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6750.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069fedc.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,40 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
-// descriptors (code pointer, adjustor, 0). Their real types are unknown.
-struct FnDesc {
-    void* fn;
-    int   adj;
-    int   zero;
-};
+// INFERRED: a tail call through a dllimport function (same register convention) compiles to
+// INFERRED: no headers were given, so this minimal class stands in for the real one.
 
-extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
-                                      const char* name, const char* category,
-                                      FnDesc a, FnDesc b, int flags);
-
-// INFERRED: the code addresses stored in the descriptors (unknown accessor thunks)
-extern "C" void fn_005dbf10(void);
-extern "C" void fn_005d74c0(void);
-
-namespace RBX
+namespace Ogre
 {
+	class SceneNode;
+}
 
-// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
-// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
-struct PropMaxHealthT {
-    char storage[64];
-    PropMaxHealthT()
-    {
-        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
-        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
-        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
-    }
-    // INFERRED: non-trivial destructor defined elsewhere; the compiler-generated
-    // atexit stub (0x7ff360) calls it.
-    ~PropMaxHealthT();
-};
+// INFERRED: stand-in for the imported Ogre implementation; this pointer arrives in ecx.
+extern "C" __declspec(dllimport) void __fastcall ogre_SceneNode_notifyRootNode_import(Ogre::SceneNode* self);
 
-PropMaxHealthT propMaxHealth;
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual void _notifyRootNode(void);
+	};
 
+	void SceneNode::_notifyRootNode(void)
+	{
+		ogre_SceneNode_notifyRootNode_import(this);
+	}
 }

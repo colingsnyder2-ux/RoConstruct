@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054aca0.cpp
+// AutoRecover_0054cec0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054aca0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054cec0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no headers were available, so the callee declarations below are
-// local and written to produce the same mangled names as the originals.
-namespace Wml
-{
-    template <class Real>
-    class ConvexHull3 {
-    public:
-        int GetType() const;
-    };
-}
-
-namespace G3D
-{
-    int iClamp(int val, int low, int hi);
-}
-
-// INFERRED: the owning class is unknown; the sub-object at +0xc is used as the hull.
-struct FnObj_0054aca0 {
-    char pad[0xc];
-    Wml::ConvexHull3<float> hull;
+// INFERRED: unnamed class; callee takes 3 stack args per the convention note,
+// but the target pushes only one (field at +0x18), so the others are unused here.
+struct Fn54cec0Obj {
+    char pad[0x18];
+    int field18;
 };
 
-extern "C" int __fastcall fn_0054aca0(FnObj_0054aca0* self, int unusedEdx, double x)
+extern "C" char *fn_00541da0(char* self);
+
+extern "C" int __fastcall fn_0054cec0(Fn54cec0Obj* self, int unusedEdx)
 {
-    // clamp((int)(GetType() * x), 0, GetType() - 1)
-    int hi = self->hull.GetType() - 1;
-    int n = self->hull.GetType();
-    int v = (int)((double)n * x);
-    return G3D::iClamp(v, 0, hi);
+    // INFERRED: the callee is a plain cdecl-style call with one pushed arg and
+    // caller-cleanup (add esp, 4), so it is declared separately here.
+    return ((int (__cdecl*)(int))fn_00541da0)(self->field18);
 }

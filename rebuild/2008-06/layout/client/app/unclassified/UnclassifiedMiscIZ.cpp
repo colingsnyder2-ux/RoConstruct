@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004d7c00.cpp
+// AutoRecover_00540830.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004d7c00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540830.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,45 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-// INFERRED: slot list layout from disassembly: {begin@+0, end@+0xc/+0x10 of data_t}; vector of 8-byte shared_ptr-like entries.
-struct SpCount { void** vtbl; long use; long weak; };
-struct SlotEntry { void* px; SpCount* pn; };
-struct SlotData { SlotEntry* begin; int pad[2]; SlotEntry* cur; SlotEntry* end; };
+// INFERRED: types are guesses from the disassembly. The names in the callee comments are mislabeled symbols.
+struct Iter { int a; int b; };
+struct Holder { int v; };
 
-extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2);
-extern "C" void __fastcall fn_004e6300(void* self, int unusedEdx, int arg);
-extern "C" void fn_004915b0(void* slot, SlotData** out);
+extern "C" int __fastcall fn_00541c70(void* self, int unusedEdx, Iter* out, int key);
+extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, Iter* out);
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
+extern "C" int fn_0054c610(int a1);
+extern "C" int __fastcall fn_00542680(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_005411e0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00541d70(void* self, int unusedEdx, int key, int val);
+extern "C" int __fastcall fn_005410b0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540e20(void* self, int unusedEdx);
+extern "C" Iter* __fastcall fn_00541650(void* self, int unusedEdx, Iter* out, int a, int b, int c);
+extern "C" int __fastcall fn_00541e00(void* self, int unusedEdx, int key);
+extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00542640(void* self, int unusedEdx);
 
-extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
+extern "C" void __fastcall fn_00540830(char* self, int unusedEdx, int key)
 {
-    // INFERRED: signal member at +0x108; null means no slots connected
-    char* sig = (char*)self + 0x108;
-    if (*(int*)sig != 0) {
-        SlotData* d;
-        fn_004915b0(sig, &d);
-        for (SlotEntry* it = d->cur; it != d->end; ++it) {
-            SlotEntry tmp = *it;
-            if (tmp.pn)
-                _InterlockedIncrement(&tmp.pn->use);
-            fn_004e6300(&tmp, 0, a1);
-            fn_004d7c00(it->px, 0, a1, a2);
-        }
+    Iter it;
+    Iter tmp;
+    Holder h;
+    Holder g;
+    fn_00541c70(self, 0, &it, key);
+    if (!(fn_00540ed0(&it, 0, fn_005409b0(self, 0, &tmp)) & 0xff)) {
+        int t = fn_0054c610(fn_0054bf70(&it, 0));
+        if (!(fn_00541d70(self + 8, 0, key, t) & 0xff))
+            goto done;
     }
-    return 0;
+    {
+        Iter saved = it;
+        int r1 = fn_005410b0(&h, 0);
+        int r2 = fn_00542680(&g, 0, key, r1);
+        Iter* res = fn_00541650(self, 0, &tmp, saved.a, saved.b, r2);
+        it = *res;
+        fn_005411e0(&g, 0);
+        fn_00540e20(&h, 0);
+    }
+done:
+    fn_00542640(&it, 0);
 }

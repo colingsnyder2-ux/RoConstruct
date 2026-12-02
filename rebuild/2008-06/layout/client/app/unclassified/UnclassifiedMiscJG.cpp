@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e6cf0.cpp
+// AutoRecover_00541380.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e6cf0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541380.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,43 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: hash-table iterator (bucket index, node, bucket count, bucket array, end flag); postfix ++ returns old state in *out.
-struct HashNode {
-    int pad[5];
-    HashNode* next; // 0x14
-};
+// INFERRED: this looks like std::vector<T>::insert(iterator where, const T& val), returning
+// the new iterator through a hidden sret pointer (a1). The checked iterator is 8 bytes
+// (a2/a3). It calls _Insert_n(where, 1, val) and returns begin() + offset.
 
-struct HashIter {
-    int bucket;         // 0x00
-    HashNode* node;     // 0x04
-    int f8;             // 0x08
-    int bucketCount;    // 0x0c
-    HashNode** buckets; // 0x10
-    union {
-        int f14;
-        char done;      // 0x14
-    };
-};
+extern "C" int __fastcall fn_00546320(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00544500(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00542a50(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: iterator operator+ with hidden return pointer, three stack args
+extern "C" int __fastcall fn_00546770(void* self, int unusedEdx, int a1, int a2, int a3);
 
-extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashIter* out, int unusedPostfix)
+extern "C" int __fastcall fn_00541380(void* self, int unusedEdx, int a1, int a2, int a3, int a4)
 {
-    out->bucket = self->bucket;
-    out->node = self->node;
-    out->f8 = self->f8;
-    out->bucketCount = self->bucketCount;
-    out->buckets = self->buckets;
-    out->f14 = self->f14;
+    int tmp1[2];
+    int tmp2[2];
+    int offset;
 
-    self->node = self->node->next;
-    if (!self->node) {
-        do {
-            ++self->bucket;
-            if (self->bucket >= self->bucketCount) {
-                self->done = 1;
-                return out;
-            }
-            self->node = self->buckets[self->bucket];
-        } while (!self->node);
-    }
-    return out;
+    if (fn_00546320(self, 0) == 0)
+        offset = 0;
+    else
+        offset = fn_00544500(&a2, 0, fn_00540630(self, 0, (int)tmp1));
+
+    fn_00542a50(self, 0, a2, a3, 1, a4);
+    fn_00546770((void*)fn_00540630(self, 0, (int)tmp2), 0, (int)tmp2, a1, offset);
+    return a1;
 }

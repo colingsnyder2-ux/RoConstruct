@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00637610.cpp
+// AutoRecover_005400f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00637610.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005400f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,68 +16,62 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: all type layouts below are reconstructed from the disassembly only.
-#include <new>
+// INFERRED: iterator/pointer types are opaque; shapes come from the disassembly only.
+struct It { int a, b; };
 
-struct ClassDescriptor;
+extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
+extern "C" bool __fastcall fn_00540f20(It* self, int unusedEdx, It* other);
+extern "C" void* __fastcall fn_00541180(It* self, int unusedEdx);
+extern "C" void __fastcall fn_00540f50(It* self, int unusedEdx);
+extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540530(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" void* __fastcall fn_004e6030(void* self, int unusedEdx, void* p);
+extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* model);
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ptr);
+extern int g_00972890;
 
-// INFERRED: one-dword temporary with a destructor (it is registered for unwinding in the original).
-struct PropAttr {
-    int v;
-    PropAttr() : v(0) {}
-    ~PropAttr() {}
+struct Ref {
+    void* p;
+    ~Ref() { fn_00502a70(this, 0); }
 };
 
-struct GetSetImpl {
-    void* vtbl;     // +0x00
-    void* owner;    // +0x04
-    int   a;        // +0x08
-    int   pad;      // +0x0c (not written by the original)
-    int   b;        // +0x10
-    int   c;        // +0x14
+struct Scene {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4(void* model, int flag);
 };
 
-struct Vec3PropDesc {
-    void*       vtbl;       // +0x00
-    char        base[0x14]; // +0x04 .. +0x17, initialised by the base constructor
-    GetSetImpl* impl;       // +0x18
-};
-
-// INFERRED: unknown globals (vtables) referenced by address in the original.
-extern "C" char g_00845ce4[];   // vtable of the derived property descriptor
-extern "C" char g_00848334[];   // vtable of the getter/setter impl
-
-extern "C" ClassDescriptor* fn_00636dd0(void);
-extern "C" Vec3PropDesc* __fastcall fn_0059a4b0(Vec3PropDesc* self, int unusedEdx,
-                                                ClassDescriptor* cd, const char* name,
-                                                const char* category, PropAttr attr, int arg6);
-extern "C" int fn_006a0920(int a1);
-
-extern "C" Vec3PropDesc* __fastcall fn_00637610(Vec3PropDesc* self, int unusedEdx,
-                                                const char* name, const char* category,
-                                                int getter, int setter, int arg5, int arg6)
+extern "C" void __fastcall fn_005400f0(Scene* self, int unusedEdx, Ref arg)
 {
-    // INFERRED: argument roles (getter/setter/etc.) are guesses.
-    fn_0059a4b0(self, 0, fn_00636dd0(), name, category, PropAttr(), arg6);
-    self->vtbl = (void*)g_00845ce4;
-
-    GetSetImpl* p = (GetSetImpl*)fn_006a0920(0x18);
-    GetSetImpl* n;
-    if (p) {
-        p->vtbl  = (void*)g_00848334;
-        p->owner = self;
-        p->a     = getter;
-        p->b     = setter;
-        p->c     = arg5;
-        n = p;
-    } else {
-        n = 0;
+    It it, end;
+    int base = fn_00540e80(&arg, 0) + 0xf0;
+    fn_00540630((void*)base, 0, (int)&it);
+    for (;;) {
+        fn_00540660((void*)(fn_00540e80(&arg, 0) + 0xf0), 0, (int)&end);
+        if (!fn_00540f20(&it, 0, &end))
+            break;
+        void* elem = fn_00541180(&it, 0);
+        {
+            Ref tmp;
+            fn_004e6030(&tmp, 0, 0);
+            fn_00540530((void*)(fn_0071f210(elem, 0) + 0x20), 0, (int)&tmp);
+        }
+        g_00972890 -= 1;
+        fn_004d7db0(self, 0, elem);
+        self->v4(elem, 1);
+        fn_00540f50(&it, 0);
     }
-
-    GetSetImpl* old = self->impl;
-    if (n != old && old) {
-        ::operator delete(old);
+    {
+        Ref tmp2;
+        fn_00545e30(&tmp2, 0, (int)&arg);
+        fn_004d8320(self, 0, &tmp2);
     }
-    self->impl = n;
-    return self;
+    fn_00540780((void*)(fn_00540e80(&arg, 0) + 0xf0), 0);
 }

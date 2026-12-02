@@ -1,10 +1,10 @@
 // =============================================================================
-// TreeStageRecovery_00669c70.cpp
+// Contact__RenderBaseMeshShadowVolume2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/TreeStageRecovery_00669c70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Contact__RenderBaseMeshShadowVolume2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,178 +16,74 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "AppUnit668/TreeStage.h"
-#include "AppUnit658/Edge.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8kernel/IPipelined2008.h"
-
-// INFERRED: 005e86a0 - Global function that removes edge from primitive's lists
-extern "C" void __cdecl removeEdgeFromPrimitiveLists(RBX::Edge* e);
-
-namespace RBX
+#include "ViewNew/RenderBaseMesh.h"
+namespace RBX { namespace RenderBase {
+void Mesh::computeDirectionalShadowVolume(
+	const G3D::CoordinateFrame& cframe,
+	const G3D::Vector3& wsLightVector,
+	G3D::Array<int>& indexArray,
+	G3D::Array<G3D::Vector3>& shadowVertex,
+	bool generateLightCap
+) const
 {
+	G3D::Vector3 objectLight = cframe.vectorToObjectSpace(wsLightVector);
 
-#ifdef TREE_STAGE_RECOVERY_SUPERSEDED
-void TreeStage::onEdgeRemoving(Edge* e)
-{
-    // ESI = e, EDI = this
-    // Call e->getEdgeType() (vtable slot 3, offset 0xC)
-    Edge::EdgeType edgeType = e->getEdgeType();
+	static G3D::Array<bool> backface;
+	backface.resize(shadowSurface.faceNormalArray.size(), false);
 
-    Joint* joint = 0;
-    Primitive* topPrimitive = 0;
-    Primitive* lightestPrimitive = 0;
-    Joint* lightestJoint = 0;
-    bool callHelper = false;
-    bool skipHelper = false;
+	for (int f = 0; f < shadowSurface.faceNormalArray.size(); f++) {
+		backface[f] = shadowSurface.faceNormalArray[f].dot(objectLight) < 0;
+	}
 
-    if (edgeType != Edge::JOINT)  // JOINT = 0
-    {
-        callHelper = true;
-    }
-    else
-    {
-        // Is a JOINT - cast to Joint to access Joint-specific virtual functions
-        joint = static_cast<Joint*>(e);
+	if (generateLightCap) {
+		for (int f = 0; f < backface.size(); f++) {
+			if (!backface[f]) {
+				unsigned int n = shadowVertex.size(); // 00549050 copies n into a conversion temporary before append
+				indexArray.append(n, n + 1, n + 2);
 
-        // Call joint->getJointType() (vtable slot 5, offset 0x14)
-        Joint::JointType jointType = joint->getJointType();
+				const G3D::MeshAlg::Face& face = shadowSurface.faceArray[f];
+				const G3D::Vector3& v0 = shadowSurface.geometry[face.vertexIndex[0]];
+				const G3D::Vector3& v1 = shadowSurface.geometry[face.vertexIndex[1]];
+				const G3D::Vector3& v2 = shadowSurface.geometry[face.vertexIndex[2]];
 
-        if (jointType < Joint::ANCHOR_JOINT)  // 5 = ANCHOR_JOINT
-        {
-            callHelper = true;
-        }
-        else
-        {
-            // Joint type >= ANCHOR_JOINT - check active flag
-            if (!joint->getActive())  // byte at [esi + 0x24]
-            {
-                skipHelper = true;
-            }
-            else
-            {
-                topPrimitive = getTopPrimitive(joint);
+				shadowVertex.append(
+					cframe.pointToWorldSpace(v0), cframe.pointToWorldSpace(v1), cframe.pointToWorldSpace(v2)
+				);
+			}
+		}
+	}
 
-                lightestPrimitive = 0;
-                lightestJoint = findLightestDownstream(topPrimitive, lightestPrimitive);
+	for (int e = 0; e < shadowSurface.edgeArray.size(); e++) {
+		const G3D::MeshAlg::Edge& edge = shadowSurface.edgeArray[e];
+		debugAssert(edge.faceIndex[0] >= 0); // inferred disabled invariant
+		debugAssert(edge.faceIndex[1] >= 0); // inferred disabled invariant
+		bool b0 = backface[edge.faceIndex[0]];
+		bool b1 = backface[edge.faceIndex[1]];
 
-                replaceLightest(joint, lightestJoint, lightestPrimitive);
+		if (b0 != b1) {
+			const G3D::Vector3& first = shadowSurface.geometry[edge.vertexIndex[0]];
+			const G3D::Vector3& v0 = shadowSurface.geometry[edge.vertexIndex[1]]; // second edge vertex
 
-                // Set dirty flag at this + 0x14
-                dirty = true;
+			G3D::Vector3 wvertex0 = cframe.pointToWorldSpace(first), wvertex1 = cframe.pointToWorldSpace(v0);
 
-                skipHelper = true;
-            }
-        }
-    }
+			int v1 = shadowVertex.size(); // first new vertex index
+			shadowVertex.append(wvertex0, wvertex1);
 
-    if (callHelper)
-    {
-        onEdgeRemovingNonJoint(e);
-    }
+			int A; // int with the Array<int> index type: no conversion temporaries at 00549050
+			int B;
 
-    e->removeFromStage(this);
+			if (b0) {
+				A = v1;
+				B = v1 + 1;
+			}
+			else {
+				A = v1 + 1;
+				B = v1;
+			}
 
-    // INFERRED: Global function that removes edge from primitive's lists
-    removeEdgeFromPrimitiveLists(e);
+			indexArray.append(A, B, 0);
+		}
+	}
 }
 
-void TreeStage::onEdgeRemovingNonJoint(Edge* e)
-{
-    // INFERRED: 00669710 - cleanup for edges that don't meet the joint criteria
-    (void)e;  // Suppress unused parameter warning
-}
-
-void TreeStage::process()
-{
-    // Check dirty flag at +0x14
-    if (!dirty)
-        return;
-
-    for (std::set<Assembly*>::iterator it = assemblies.begin(); it != assemblies.end(); )
-    {
-        Assembly* assembly = *it;
-        cleanAssembly(assembly);
-        // Erase and advance iterator (cleanAssembly removes from set)
-        it = assemblies.erase(it);
-    }
-
-    while (!edges.empty())
-    {
-        std::set<Edge*>::iterator it = edges.begin();
-        Edge* edge = *it;
-        cleanEdge(edge);
-        // Erase the edge (cleanEdge removes from set)
-        edges.erase(it);
-    }
-
-    // Clear dirty flag
-    dirty = false;
-}
-
-#endif
-
-Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& outLightestPrimitive)
-{
-    // Create local std::set<Primitive*> on stack for collecting top joints
-    // Target allocates this at [esp+0x40] with 0x50 byte stack frame including SEH
-    std::set<Primitive*> topJoints;
-
-    collectTopJoints(p, &topJoints);
-
-    Joint* lightestJoint = 0;
-    Primitive* lightestPrimitive = 0;
-    int lightestDepth = -1;  // INFERRED: tracks the "lightest" by some metric
-
-    // Iterate through collected top joints
-    for (std::set<Primitive*>::iterator it = topJoints.begin(); it != topJoints.end(); ++it)
-    {
-        Primitive* currentPrimitive = *it;
-
-        Joint* joint = currentPrimitive->getFirstJoint();
-        while (joint)
-        {
-            // Check if joint is active at +0x24
-            if (joint->getActive())
-            {
-                // Call getEdgeType() - should return JOINT (0)
-                // getEdgeType is protected in Joint, but virtual - call through Edge interface
-                Edge* edgePtr = joint;
-                Edge::EdgeType edgeType = edgePtr->getEdgeType();
-                if (edgeType == Edge::JOINT)
-                {
-                    // Call getJointType() (vtable slot 5)
-                    Joint::JointType jointType = joint->getJointType();
-
-                    // INFERRED: Complex logic to determine "lightest" joint
-                    // The assembly compares joint's primitive's assembly/clump depth
-                    // and selects based on some criteria
-
-                    // Get the other primitive from this joint
-                    Primitive* otherPrim = joint->otherPrimitive(currentPrimitive);
-
-                    // Get assembly of the other primitive
-                    Assembly* assembly = otherPrim->getAssembly();
-                    if (assembly)
-                    {
-                        // INFERRED: Compare some metric (depth, mass, etc.)
-                        // For now, pick the first valid one
-                        if (!lightestJoint)
-                        {
-                            lightestJoint = joint;
-                            lightestPrimitive = otherPrim;
-                        }
-                    }
-                }
-            }
-
-            joint = currentPrimitive->getNextJoint(joint);
-        }
-    }
-
-    outLightestPrimitive = lightestPrimitive;
-    return lightestJoint;
-}
-
-} // namespace RBX
+} }

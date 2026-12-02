@@ -1,75 +1,74 @@
-// 00493210: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "util/NativeContentProvider.h"
-#include "util/RunStateOwner.h"
-#include "v8datamodel/ModelInstance.h"
+// =============================================================================
+// RoundRobinPhysicsSender__RoundRobinSendPhysicsData.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/network/RoundRobinPhysicsSender__RoundRobinSendPhysicsData.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<RBX::RunService>,RBX::ContentProvider::RequestResult,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,boost::_bi::value<boost::shared_ptr<RBX::RunService> >,boost::arg<1>,boost::arg<2> > > F;
-template boost::slot<boost::function<void (RBX::ContentProvider::RequestResult, boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >), std::allocator<void> > >::slot(const F&);      // emits the function constructor at 00493210 as its callee
-
-// 00492a90: real name from the identity registry; body byte-proved against the native headers (named lane)
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#define NATIVE_CLUMP_DECL
+#define NATIVE_REPLICATOR_NO_STATS_ITEM
+#include "Network/PhysicsReplication.h"
+#include "Network/Replicator2008.h"
 #include "Network/Player.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8world/AssemblyLayout.h"
+#include "v8world/Joints2008.h"
+#include "util/Quaternion.h"
+#include "util/Math.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+#include <BitStream.h>
 
-namespace boost {
-
-template<class Target, class Source>
-Target polymorphic_cast(Source* x);
-
-template<>
-RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase* x)
+namespace RBX
 {
-	RBX::Network::Player* tmp = dynamic_cast<RBX::Network::Player*>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
+	namespace Network
+	{
+		// 004caaf0 (registry placeholder func_004caaf0; thiscall, ret 8; INFERRED name after the donor
+		void RoundRobinPhysicsSender::sendPhysicsData(RakNet::BitStream& bitStream, const Assembly* assembly)
+		{
+			if (!assembly)
+				return;
 
-}
+			PartInstance* part = PartInstance::fromPrimitive(assembly->getRootClump()->getRootPrimitive());
+			if (!part || replicator->isSerializePending(part))
+				return;
 
-// 00496f50: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "Network/Players.h"
+			if (!replicator->trySerializeId(bitStream, part))
+				return;
 
-template void std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
+			const G3D::CoordinateFrame& cf = part->getCoordinateFrame();
 
-// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)
+			Player* player = replicator->findTargetPlayer();
+			IPhysicsSender::writePosition(bitStream, cf.translation,
+				player && player->getCharacter() && player->getCharacter()->isAncestorOf(part));
 
-class XmlElement;
+			Quaternion q(cf.rotation);
+			q.normalize();
+			bitStream.WriteNormQuat(q.w, q.x, q.y, q.z);
 
-typedef boost::_bi::bind_t<void, void (__cdecl*)(const RBX::Network::AbuseReport::Message&, XmlElement*),
-	boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > AbuseVisitFn;
-
-typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
-
-template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
-	AbuseMsgList::_Iterator<1> first,
-	AbuseMsgList::_Iterator<1> last,
-	AbuseVisitFn f);
-
-// 00496c20: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
-
-typedef boost::shared_ptr<void> Shared;
-
-namespace RBX {
-    void __cdecl makeGuidString(std::string& s);
-}
-
-struct S {
-    std::string first;
-    std::string second;
-    Shared owner;
-    Shared empty;
-    S(const char* text, Shared value);
-};
-
-S::S(const char* text, Shared value)
-    : first(), second(text), owner(value), empty()
-{
-    RBX::makeGuidString(first);
+			Assembly* a = const_cast<Assembly*>(assembly);
+			int motors = a->numMotors();
+			bitStream << (unsigned char)motors;
+			for (int i = 0; i < motors; i++)
+			{
+				float angle = 0.0f;
+				if (MotorJoint* motor = a->getMotor(i))
+					angle = motor->getCurrentAngle();
+				unsigned char value = Math::rotationToByte(angle);
+				bitStream << value;
+			}
+		}
+	}
 }

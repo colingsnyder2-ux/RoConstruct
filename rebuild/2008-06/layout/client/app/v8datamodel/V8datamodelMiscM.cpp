@@ -1,76 +1,55 @@
-// Original descriptor initializer 007f4b90; signal dispatcher 0059e3a0.
+// =============================================================================
+// AppUnit418_2008Creators.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AppUnit418_2008Creators.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "v8datamodel/Decal.h"
 #include "v8datamodel/PartInstance.h"
-
-namespace RBX {
-Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
-void PartInstance::outfitChanged() { event_OutfitChanged.fire(this); }
-}
-
-// 005e1690: explicit instantiation of the class the body at 005e1690 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <G3D/Vector3.h>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/Lighting2008.h"
-
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vector3 __cdecl(void),0>;
-
-// 005e1780: explicit instantiation of the class the body at 005e1780 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
-
-// 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/SpecialShape.h"
 #include "util/Object.h"
-
-template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
-
-// INFERRED: RBX::ToolMouseCommand::sub_0064df30 (placeholder name for 0064df30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/ToolMouseCommand.h"
-#include "v8datamodel/Tool.h"
-
-RBX::MouseCommand* RBX::ToolMouseCommand::sub_0064df30(const UIEvent& uiEvent)
-{
-    updateTargetPoint(uiEvent);
-    tool->deactivate();
-    return ScriptMouseCommand::onMouseUp(uiEvent);
-}
-
-// 005c3370 ?create@Creator@?$FactoryProduct@VSparkles@RBX@@VInstance@2@$1?sSparkles@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@b: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Sparkles.h"
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
 		return Creatable<Instance>::create<Class>();
 	}
+
+	template const Name& Name::declare<sDecal>();
+	template const Name& Name::declare<sTexture>();
+	template const Name& Name::declare<sPart>();
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance, RBX::sSparkles>::Creator::create() const;
 
-// 2008-06 native Notifier<Class, Event>::raise instances, second batch (inactive); companion of NotifierRaiseTemplates2008.cpp.
-// The bodies are the read-only util/Events.h templates (listener loop with RaiseRange; try/catch of std::exception in the
-// listener overload). Event copies are inline, so the shared headers' declared-only copy constructors are defined here.
-//   Notifier<Instance, PropertyChanged>::raise(event, listener) 0040a1c0 (197) and raise(event) 0040a530 (143)
-//   Notifier<PartInstance, CanAggregateChanged>::raise(event) 0059b220 (122)
-//   Notifier<Selection, SelectionChanged>::raise(event, listener) 00566960 (171)
-//   (Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp)
-#include "v8tree/Instance.h"
-#include "v8tree/PropertyChanged.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/ToolsPart.h"
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template boost::shared_ptr<DHTMLWindowService> RBX::Creatable<RBX::Instance>::create<DHTMLWindowService>();
+template boost::shared_ptr<RBX::Decal> RBX::Creatable<RBX::Instance>::create<RBX::Decal>();
+template boost::shared_ptr<RBX::Texture> RBX::Creatable<RBX::Instance>::create<RBX::Texture>();
+template boost::shared_ptr<RBX::PartInstance> RBX::Creatable<RBX::Instance>::create<RBX::PartInstance>();
+template boost::shared_ptr<RBX::SpecialShape> RBX::Creatable<RBX::Instance>::create<RBX::SpecialShape>();
 
-namespace RBX
-{
-	// reflection/property.h declares Property(const Property&) without a body; the original copies the event's two
-	// dwords inline at 0040a1dd (same unit-local definition as AppUnit460_2008MarshaledEventData.cpp).
-	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
-	inline PropertyChanged::PropertyChanged(const PropertyChanged& other) : property(other.property) {}
-	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<DHTMLWindowService, RBX::Instance, sDHTMLWindowService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Decal, RBX::FaceInstance, RBX::sDecal>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Texture, RBX::Decal, RBX::sTexture>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::PartInstance, RBX::PVInstance, RBX::sPart>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpecialShape, RBX::Instance, RBX::sSpecialShape>::Creator::create() const;
 
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged, Listener<Instance, PropertyChanged>*) const;
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged) const throw();
-	template void Notifier<PartInstance, CanAggregateChanged>::raise(CanAggregateChanged) const throw();
-	template void Notifier<Selection, SelectionChanged>::raise(SelectionChanged, Listener<Selection, SelectionChanged>*) const;
-	// Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp (std-noinline-string).
-}
+template class boost::shared_ptr<DHTMLWindowService>;
+template class boost::shared_ptr<RBX::SpecialShape>;
+template class boost::shared_ptr<RBX::Texture>;

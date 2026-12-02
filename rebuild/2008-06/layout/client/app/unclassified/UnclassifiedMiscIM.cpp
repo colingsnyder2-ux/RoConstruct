@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ffe50.cpp
+// AutoRecover_00541360.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffe50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541360.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: base with virtual dtor (vtable 0x80b730), derived owns a pointer at +0x18.
-struct PropBase {
-    int pad[5];
-    virtual ~PropBase() {}
-};
+// INFERRED: no headers were available, so these are opaque local stand-ins for the Ogre types.
+struct OgreQuaternion;
+struct OgreRadian;
+struct OgreVector3;
 
-struct BoundPropTextureId : PropBase {
-    int* owned; // INFERRED: offset 0x18 (global 0x97b240 minus 0x97b228)
-    ~BoundPropTextureId() { if (owned) delete owned; }
-};
+// Ogre::Quaternion::Quaternion(const Radian&, const Vector3&), at 0x5426f0.
+// INFERRED: the callee is thiscall (ecx = quaternion) with two stack args, so it is declared fastcall with a dummy edx.
+extern "C" OgreQuaternion* __fastcall fn_005426f0(OgreQuaternion* self, int unusedEdx,
+                                                  const OgreRadian* angle,
+                                                  const OgreVector3* axis);
 
-BoundPropTextureId prop_SkyRt;
-
-extern "C" void __cdecl fn_007ffe50(void)
+// INFERRED: the target is thiscall with ecx = a Vector3* (the axis).
+// It forwards (this = arg1, angle = arg3, axis = ecx) to the Quaternion constructor and returns arg1.
+// arg2 is unused.
+extern "C" OgreQuaternion* __fastcall fn_00541360(OgreVector3* self, int unusedEdx,
+                                                  OgreQuaternion* out, int arg2,
+                                                  const OgreRadian* angle)
 {
-    prop_SkyRt.~BoundPropTextureId();
+    fn_005426f0(out, 0, angle, self);
+    return out;
 }

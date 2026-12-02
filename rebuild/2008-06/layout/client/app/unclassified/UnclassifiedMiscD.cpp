@@ -1,91 +1,132 @@
-// INFERRED: the original is a this-adjustor thunk (`sub ecx, 0xa4; jmp 0x568d40`),
-// i.e. a multiple-inheritance vtable entry forwarding to the primary-base
-// implementation at 0x00568d40. The ABI checker classifies it as __cdecl (no
-// stack cleanup), so it is expressed as a parameterless cdecl tail call; the
-// ecx adjustment itself cannot be written in plain C++ without inline asm.
-extern "C" void fn_00568d40();
-
-extern "C" void fn_00568e70()
-{
-    fn_00568d40();
-}
-
-// INFERRED: the original is a compiler-generated this-adjustor thunk:
-// "sub ecx, 0x130; jmp 0x568d40". It leaves the stack and edx alone and ends
-// in a plain tail jump, so the ABI checker classifies it as __cdecl with no
-// stack parameters.
+// =============================================================================
+// AutoRecover_0045f9f0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045f9f0.cpp
 //
-// Plain C++ cannot both keep that __cdecl ABI and read or adjust ecx without
-// inline asm, which the rules forbid. This version therefore keeps the __cdecl
-// signature and the tail call to 0x568d40. The "sub ecx, 0x130" this-adjustment
-// cannot be expressed here.
-extern "C" void fn_00568d40();
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-extern "C" void __cdecl fn_0057a830()
+// INFERRED: 0x45f9f0 is a mid-function fragment (the first bytes are a misdecoded tail).
+#include <string>
+
+namespace RBX
 {
-    fn_00568d40();
+    class Instance;
+    class RunService;
+    class ServiceProvider;
+    class Adorn;
+    class UserInputBase;
+    class IRunView;
+    class CRenderSettings;
 }
 
-// INFERRED: this is a this-adjusting thunk (secondary base subobject at +0x10 -> primary object)
-// that tail-jumps to the real implementation at 0x0057bbe0 (sub ecx,0x10 / jmp).
-// The callee receives the adjusted object pointer in ecx (thiscall modelled as __fastcall).
-extern "C" int __fastcall fn_0057bbe0(void* self, int unusedEdx);
+// INFERRED: Win32 declarations written locally to avoid pulling in windows.h
+struct HWND__;
+typedef HWND__* HWND;
+typedef int BOOL;
+typedef struct tagRECT RECT;
+extern "C" __declspec(dllimport) BOOL __stdcall InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase);
 
-// INFERRED: declared __cdecl per the ABI requirement (plain ret, caller pops); the object
-// pointer is modelled as the single argument.
-extern "C" int __cdecl fn_0057b140(char* self)
+// INFERRED: shared_ptr-like pair {px, pn}
+struct SharedPtrRaw { void* px; void* pn; };
+
+extern RBX::RunService* createRunService_004530f0(RBX::ServiceProvider* sp);
+extern SharedPtrRaw* sharedFromRunService_00618a40(SharedPtrRaw* out, RBX::RunService* rs);
+extern void sharedCountAssign_004025b0(void* dst, void* src);
+extern RBX::CRenderSettings* renderSettingsSingleton_00412d50(int create);
+extern void renderSettingsInit_004492d0(RBX::CRenderSettings* rs);
+extern void initViewA_0045d850(void* self);
+extern void initViewB_0045b3a0(void* self);
+extern void userInputInit_005cea00(void* userInput, RBX::Adorn* adorn);
+extern void* getWorkspaceLike_0045de20(RBX::ServiceProvider* sp);
+extern RBX::Instance* getInstanceFor_00458610(RBX::ServiceProvider* sp);
+extern void makeInstance_0045f730(SharedPtrRaw* out, void* arg);
+extern void instanceSetParent_0055a8f0(void* inst, RBX::Instance* parent);
+extern void instanceAttach_005ca240(void* inst, void* arg);
+extern void runServiceAddRunView_005557c0(void* runService, void* runView);
+extern void dataModelLockDtor_005773c0(void* lock);
+extern void initMisc_0045c890(void* self);
+
+struct DocFragmentThis {
+    char pad0[0x20];
+    void* hwnd;            // +0x20
+    char pad1[0x54 - 0x24];
+    void* runView;         // +0x54 (IRunView subobject, vtable slot 1 takes double)
+    char pad2[0x5c - 0x58];
+    int mode;              // +0x5c
+    char pad3[0x64 - 0x60];
+    void* renderInst_px;   // +0x64
+    void* renderInst_pn;   // +0x68
+    char pad4[0x78 - 0x6c];
+    void* runService_px;   // +0x78
+    void* runService_pn;   // +0x7c
+    char pad5[0x84 - 0x80];
+    void* userInput;       // +0x84
+    char pad6[0x98 - 0x88];
+    void* attachArg;       // +0x98
+    char pad7[0xb0 - 0x9c];
+    void* nameSource;      // +0xb0
+    RBX::Adorn* adorn;     // +0xb4
+};
+
+void docInitTail_0045f9f0(DocFragmentThis* self, RBX::ServiceProvider* sp, char* lock)
 {
-    return fn_0057bbe0(self - 0x10, 0);
-}
+    SharedPtrRaw tmp;
+    RBX::RunService* rs = sp ? createRunService_004530f0(sp) : 0;
+    SharedPtrRaw* p = sharedFromRunService_00618a40(&tmp, rs);
+    self->runService_px = p->px;
+    sharedCountAssign_004025b0(&self->runService_pn, &p->pn);
 
-// INFERRED: the target is a compiler-generated adjustor thunk: it subtracts 16 from `this`
-// and jumps to the primary vector deleting destructor at 0x005837e0. It cannot be written
-// directly, so this file arranges for the compiler to emit it.
-// INFERRED: no native headers were found, so minimal local stand-in declarations are used.
-// INFERRED: layout is a 16-byte polymorphic primary base (vptr + 12 bytes), followed by a
-// second polymorphic base at offset 16 that has a virtual destructor.
-// INFERRED: MSVC only puts the vector deleting destructor (??_E) in the vftable, instead of
-// the scalar one (??_G), when delete[] is applied to the class type. A helper that does
-// delete[] forces this, so the ??_E adjustor{16} thunk gets emitted.
+    renderSettingsInit_004492d0(renderSettingsSingleton_00412d50(0));
 
-namespace RBX {
+    if (self->mode == 0)
+        initViewA_0045d850(self);
+    else
+        initViewB_0045b3a0(self);
 
-    // Declaration only: the definition is char sModel[] = "Model" (NativeWorkspaceClassNames.cpp); a second
-    // null char* definition here broke ODR (auto/odrdiff.json: sizes 4 vs 10/47) and could win at link time.
-    extern char* sModel; // INFERRED: non-const char* variable used as the template argument
+    userInputInit_005cea00(self->userInput, self->adorn);
 
-    class Instance {
-    public:
-        Instance() {}
-        virtual ~Instance() {}
-        int instancePad[3];
-    };
+    // runView->vtbl[1](0.0)
+    typedef void (__thiscall *SetTimeFn)(void*, double);
+    void** vt = *(void***)&self->runView;
+    ((SetTimeFn)vt[1])(&self->runView, 0.0);
 
-    class PVInstance : public Instance {
-    public:
-        PVInstance() {}
-    };
+    initMisc_0045c890(self);
 
-    class ModelInstance : public PVInstance {
-    public:
-        ModelInstance() {}
-    };
+    char* ws = sp ? (char*)getWorkspaceLike_0045de20(sp) : 0;
+    *(void**)(ws + 0x130) = self->userInput;
 
-    class DtorBase {
-    public:
-        DtorBase() {}
-        virtual ~DtorBase() {}
-    };
+    RBX::Instance* parent = sp ? getInstanceFor_00458610(sp) : 0;
 
-    template<class T, class Base, char*& name>
-    class FactoryProduct : public T, public DtorBase {
-    public:
-        FactoryProduct() {}
-        // INFERRED: helper that forces vector deleting destructor generation
-        static void destroyArray(FactoryProduct* p) { delete[] p; }
-    protected:
-        virtual ~FactoryProduct() {}
-    };
+    typedef void* (__thiscall *GetFn)(void*);
+    void** nvt = *(void***)self->nameSource;
+    void* arg = ((GetFn)nvt[7])(self->nameSource);
+    SharedPtrRaw* q = &tmp;
+    makeInstance_0045f730(q, arg);
+    self->renderInst_px = q->px;
+    sharedCountAssign_004025b0(&self->renderInst_pn, &q->pn);
 
-    template class FactoryProduct<ModelInstance, PVInstance, sModel>;
+    std::string name("Render");
+    typedef void (__thiscall *SetNameFn)(void*, std::string*);
+    void** ivt = *(void***)self->renderInst_px;
+    ((SetNameFn)ivt[1])(self->renderInst_px, &name);
+
+    instanceSetParent_0055a8f0(self->renderInst_px, parent);
+    instanceAttach_005ca240(self->renderInst_px, self->attachArg);
+    runServiceAddRunView_005557c0(self->runService_px, &self->runView);
+
+    dataModelLockDtor_005773c0(lock);
+
+    if (self->hwnd)
+        InvalidateRect((HWND)self->hwnd, 0, 1);
 }

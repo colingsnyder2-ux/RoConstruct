@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_005a3cb0.cpp
+// CloneProp_006d4470.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Inferred_005a3cb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CloneProp_006d4470.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Camera.h"
+#include "v8datamodel/JointInstance.h"
+#include "util/Name.h"
 
-namespace boost
-{
-
-template<class Target, class Source>
-Target polymorphic_cast(Source* x)
-{
-	Target tmp = dynamic_cast<Target>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
-
-template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-
-}
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();

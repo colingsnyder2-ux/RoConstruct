@@ -1,10 +1,10 @@
 // =============================================================================
-// Assembly2__Clump.cpp
+// V8worldMiscM.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/Assembly2__Clump.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/V8worldMiscM.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,381 +16,145 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary
+// 2008-06 native RBX::BlockBlockContact loadGeoPairEdgeEdge 00607ea0 / loadGeoPairEdgeEdgePlane 00608030.
+// Statement order from the byte-exact mined analogs src/2008-06/00607ea0.cpp and src/2008-06/00608030.cpp.
+// Real declarations: native-headers/leaves2008/BlockBlockContact2008.h and its included 2008 engine headers.
+// Both functions proved byte-exact (238 B / 296 B) with identity by agent_prove.py 2026-11-19.
+//
+// GEO_BLOCK(i) loads Primitive::geometry (Primitive +0x9c, documented in Primitive2008.h) from the Edge's
+// prim0/prim1 array (Edge +0xc, documented in Edge.h). The byte-exact analogs use the direct field chain
+// `bodies[i]->faces`; the public inline accessors getPrimitive(i)->getGeometry() carry an inline-call
+// boundary that makes MSVC evaluate the getEdgeVertex argument before the object pointer, changing the
+// register/spill plan. The direct field access reproduces the original schedule. No struct is defined here.
+//
+// The std::pair<int,float> scratch reproduces the analog's `struct Saved { int value; float extent; }`
+// stack layout (int in the lower slot +0x10, float in +0x14) without defining a type in this unit.
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#include <utility>
 #include <G3D/Array.h>
 #include <G3D/CoordinateFrame.h>
+#include <G3D/Vector2.h>
+#include <G3D/Vector3int16.h>
+#include "AppUnit658/Edge.h"
+#include "v8kernel/KernelIndex.h"
+#include "v8world/Geometry2008.h"
+#include "util/Guid.h"
+#include "util/Vector3int32.h"
+#include "util/Extents.h"
+#include "util/SurfaceType.h"
+#include "util/ComputeProp.h"
+#include "util/NormalId.h"
 #include "v8world/Primitive2008.h"
-#include "v8kernel/Body2008.h"
-#include "v8world/Joints2008.h"
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
-#include "v8world/AssemblyLayout.h"
-#include "v8world/IMoving.h"
-#include "util/StlExtra.h"
-#include "util/Math.h"
-#include <algorithm>
+#include "v8kernel/Connector2008.h"
+#include "v8world/Contact2008.h"
+#include "v8world/Block2008.h"
+#include "leaves2008/BlockBlockContact2008.h"
 
 namespace RBX
 {
-	SimJob* Clump::getSimJob()
+	// donor v8world/Contact.h inline (declared in BlockBlockContact2008.h); needs the complete 2008 Block.
+	inline Block* BlockBlockContact::block(int i)
 	{
-		return simJob;
+		return static_cast<Block*>(getPrimitive(i)->getGeometry());
 	}
 
-	bool Clump::computeCanSleep() const
+	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
+	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
+
+	// 00607ea0: the analog loads the two bodies (second/b1 then first/b0) into locals before create, then
+	// computes mappedSecond (b1) before mappedFirst (b0). Match that statement order with real classes.
+	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
 	{
-		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
-		{
-			if (!(*it)->getCanCollide())
-			{
-				return false;
-			}
-		}
-		return true;
+		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
+		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
+
+		Body* body1 = getPrimitive(b1)->getBody();
+		Body* body0 = getPrimitive(b0)->getBody();
+		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PAIR, edgeNormal0, edgeNormal1);
+
+		const G3D::Vector3* offset1 = GEO_BLOCK(b1)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = GEO_BLOCK(b0)->getEdgeVertex(edge0);
+		matched->setEdgeEdge(offset0, offset1, edgeNormal0, edgeNormal1);
 	}
 
-	Body* Clump::getBody()
+	// 00608030: analog loads primitive1 (b1) / primitive0 (b0) bodies before create, computes saved.extent
+	// from geometry0 (b0) first, then id1 (b1) before id0 (b0), then stores in setEdgeEdgePlane order.
+	void BlockBlockContact::loadGeoPairEdgeEdgePlane(int edgeBody, int planeBody, int edge0, int edge1)
 	{
-		return rootPrimitive->getBody();
-	}
+		NormalId edgeNormal0 = block(edgeBody)->getEdgeNormal(edge0);
+		NormalId edgeNormal1 = block(planeBody)->getEdgeNormal(edge1);
 
-	void Clump::notifyMoved()
-	{
-		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
-		{
-			(*it)->getOwner()->notifyMoved();
-		}
-	}
+		Body* body1 = getPrimitive(planeBody)->getBody();
+		Body* body0 = getPrimitive(edgeBody)->getBody();
+		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PLANE_PAIR, edgeNormal0, edgeNormal1);
 
-	void Clump::putInKernel(Kernel* kernel)
-	{
-		IPipelined::putInKernel(kernel);
-	}
+		Block* geometry0 = GEO_BLOCK(edgeBody);
+		std::pair<int, float> saved;
+		saved.second = geometry0->getGridSize()[edgeNormal0 % 3];
+		saved.first = planeID;
 
-	void Clump::removeFromKernel()
-	{
-		IPipelined::removeFromKernel();
-	}
-
-	void Clump::setSleepInfo(SleepInfo* value)
-	{
-		sleepInfo = value;
-	}
-
-	Assembly* Clump::getRootAssembly()
-	{
-		return parent != NULL ? parent->getRootAssembly() : static_cast<Assembly*>(this);
-	}
-
-	void Clump::onPrimitivesChanged()
-	{
-		externalEdgesDirty = true;
-		maxRadius.setDirty();
-		canSleep.setDirty();
-
-		if (parent != NULL)
-		{
-			parent->onPrimitivesChanged();
-		}
-	}
-
-	void Clump::setAssembly(Assembly* value)
-	{
-		assembly = value;
-
-		for (unsigned int i = 0; i < children.size(); i++)
-		{
-			children[i]->setAssembly(value);
-		}
-	}
-
-	void Clump::onPrimitiveCanSleepChanged(Primitive* p)
-	{
-		canSleep.setDirty();
-	}
-
-	// 005e6790 (INFERRED name): removePrimitiveImp 005e5ff0, then onPrimitivesChanged (inlined one level, 005e62a0 for
-	void Clump::removePrimitive(Primitive* p)
-	{
-		removePrimitiveImp(p);
-		onPrimitivesChanged();
-	}
-
-	// 005e67c0 (registry placeholder func_005e67c0; AssemblyLayout.h INFERRED name addRigidChild, cdecl (parent, joint,
-	void Clump::addRigidChild(Primitive* parent, Joint* j, Primitive* child)
-	{
-		Clump* clump = parent->getClump();
-
-		child->setClump(clump);
-		child->getBody()->setParent(parent->getBody());
-
-		clump->onPrimitivesChanged();
-
-		child->getBody()->setMeInParent(static_cast<RigidJoint*>(j)->getChildInParent(parent, child));
-	}
-
-	void Assembly::addMotorChild(Primitive* parent, MotorJoint* m, Primitive* child)
-	{
-		child->getClump()->setParent(parent->getClump());
-		child->getBody()->setParent(parent->getBody());
-		child->getBody()->setMeInParent(m->resetLink());
-	}
-
-	void Clump::setParent(Clump* newParent)
-	{
-		if (newParent != parent)
-		{
-			if (parent != NULL)
-			{
-				fastRemoveShort(parent->children, static_cast<Assembly*>(this));
-				parent->onPrimitivesChanged();
-			}
-
-			parent = newParent;
-
-			if (parent != NULL)
-			{
-				parent->addChild(static_cast<Assembly*>(this));
-			}
-
-			setAssembly(getRootAssembly());
-			onPrimitivesChanged();
-		}
-	}
-
-	Clump::~Clump()
-	{
-		removePrimitive(rootPrimitive);
-
-		while (children.size() != 0)
-		{
-			children.back()->setParent(NULL);
-		}
-
-		setParent(NULL);
+		const G3D::Vector3* offset1 = GEO_BLOCK(planeBody)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = geometry0->getEdgeVertex(edge0);
+		matched->setEdgeEdgePlane(offset0, offset1, edgeNormal0, edgeNormal1, (NormalId)saved.first, saved.second);
 	}
 }
 
-namespace RBX
+// INFERRED: all type layouts are local; the originals are not in the headers.
+struct Local_00607f90_Vec3 {
+    float x, y, z;
+};
+
+struct Local_00607f90_Geom {
+    char pad[0x10];
+    Local_00607f90_Vec3* vertices;
+};
+
+struct Local_00607f90_Obj {
+    char pad[0x9c];
+    Local_00607f90_Geom* geometry;
+    void* data;
+};
+
+struct Local_00607f90_Contact {
+    char pad0[8];
+    int type;
+    Local_00607f90_Vec3* first;
+    Local_00607f90_Vec3* second;
+    char pad1[0x10];
+    int secondIndex;
+    int firstIndex;
+};
+
+struct Local_00607f90_Self {
+    char pad[0x0c];
+    Local_00607f90_Obj* objects[2];
+};
+
+extern int g_0084aec8[][4];
+
+extern "C" Local_00607f90_Contact* __fastcall fn_00607cc0(Local_00607f90_Self* self, int unusedEdx,
+                                                          void* a, void* b, int type, int c, int d);
+
+extern "C" Local_00607f90_Contact* __fastcall fn_00607f90(Local_00607f90_Self* self, int unusedEdx,
+                                                          int firstObject, int secondObject,
+                                                          int firstIndex, int faceIndex, int secondIndex)
 {
-	Clump::Clump(Primitive* root)
-		: externalEdgesDirty(true),
-		  sleepInfo(NULL),
-		  rootPrimitive(root),
-		  parent(NULL),
-		  simJob(NULL),
-		  sleepStepId(-1),
-		  sleepStepCount(-1),
-		  maxRadius(this, &Clump::computeMaxRadius),
-		  canSleep(this, &Clump::computeCanSleep)
-	{
-		assembly = static_cast<Assembly*>(this);
-		Primitive* p = rootPrimitive; // the target keeps the reloaded +0x1c in edi across setClump
-		p->setClump(this);
-		p->getBody()->setParent(NULL);
-		onPrimitivesChanged();
-	}
+    Local_00607f90_Obj* secondObjectPtr = self->objects[secondObject];
+    Local_00607f90_Obj* firstObjectPtr = self->objects[firstObject];
+    void* secondData = secondObjectPtr->data;
+    void* firstData = firstObjectPtr->data;
+    Local_00607f90_Contact* result = fn_00607cc0(self, 0, firstData, secondData, 4, firstIndex, secondIndex);
 
-	// 005e5ff0 (INFERRED name): every clump child of p first (PrimIterator::findFirstChild 00647540 IN_CLUMP, recursion
-	void Clump::removePrimitiveImp(Primitive* p)
-	{
-		Primitive* child;
-		while ((child = PrimIterator::findFirstChild(p, PrimIterator::IN_CLUMP)) != NULL)
-		{
-			removePrimitiveImp(child);
-			onPrimitivesChanged();
-		}
-		p->getBody()->setParent(NULL);
-		p->setClump(NULL);
-	}
+    int offset = g_0084aec8[secondIndex][0] * 3;
+    Local_00607f90_Vec3* second = reinterpret_cast<Local_00607f90_Vec3*>(
+        reinterpret_cast<float*>(self->objects[secondObject]->geometry->vertices) + offset);
+    Local_00607f90_Vec3* first = self->objects[firstObject]->geometry->vertices
+                               + g_0084aec8[faceIndex][firstIndex];
 
-	bool lessAssembly(const Assembly* a0, const Assembly* a1)
-	{
-		if (a0 == a1)
-		{
-			return false;
-		}
-
-		if (a0->getRootPrimitive() == a1->getRootPrimitive())
-		{
-			return false;
-		}
-
-		return Guid::compare(&a0->getRootPrimitive()->getGuid(), &a1->getRootPrimitive()->getGuid()) == -1;
-	}
-
-	Joint* Clump::getJointToParent(Primitive* p)
-	{
-		Joint* joint = p->getFirstJoint();
-
-		while (joint != NULL)
-		{
-			if (joint->getActive())
-			{
-				Primitive* other = joint->getPrimitive(0);
-
-				if (p == other)
-				{
-					other = joint->getPrimitive(1);
-				}
-
-				if (other == NULL || p->getBody()->getParent() == other->getBody())
-				{
-					return joint;
-				}
-			}
-
-			joint = p->getNextJoint(joint);
-		}
-
-		return NULL;
-	}
-
-	bool Clump::getAnchored() const
-	{
-		return rootPrimitive->getAnchor();
-	}
-
-	unsigned int Clump::numMotors() const
-	{
-		unsigned int answer = 0;
-		Joint* joint = getJointToParent(rootPrimitive);
-
-		if (static_cast<Edge*>(joint)->getEdgeType() == Edge::JOINT && joint->getJointType() == Joint::MOTOR_JOINT)
-		{
-			answer = 1;
-		}
-
-		for (unsigned int i = 0; i < children.size(); i++)
-		{
-			answer += children[i]->numMotors();
-		}
-
-		return answer;
-	}
-
-	const MotorJoint* Clump::getMotorImp(unsigned int& motorId) const
-	{
-		Joint* joint = getJointToParent(rootPrimitive);
-
-		if (static_cast<Edge*>(joint)->getEdgeType() == Edge::JOINT && joint->getJointType() == Joint::MOTOR_JOINT)
-		{
-			if (motorId == 0)
-			{
-				return static_cast<MotorJoint*>(joint);
-			}
-
-			motorId--;
-		}
-
-		for (unsigned int i = 0; i < children.size(); i++)
-		{
-			const MotorJoint* motor = children[i]->getMotorImp(motorId);
-
-			if (motor != NULL)
-			{
-				return motor;
-			}
-		}
-
-		return NULL;
-	}
-
-	MotorJoint* Assembly::getMotor(unsigned int index)
-	{
-		unsigned int i = index;
-
-		return const_cast<MotorJoint*>(getMotorImp(i));
-	}
-
-	float Clump::computeMaxRadius() const
-	{
-		float answer = 0;
-		G3D::Vector3 offsetCenter = rootPrimitive->getBody()->getBranchCofmPos();
-
-		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
-		{
-			Primitive* primitive = *it;
-
-			G3D::Vector3 offset = primitive->getBody()->getCoordinateFrame().translation - offsetCenter;
-			G3D::Vector3 extent = Math::vector3Abs(offset);
-
-			answer = std::max(answer, (extent + primitive->getGeometry()->getGridSize() * 0.5f).magnitude());
-		}
-
-		return answer;
-	}
-
-	// 005e6ba0 (INFERRED name): every external edge of the assembly (EdgeIterator::begin 00647730 from the root, ++
-	void Clump::computeExternalEdges(G3D::Array<Edge*>& edges)
-	{
-		EdgeIterator it = EdgeIterator::begin(rootPrimitive);
-		EdgeIterator stop = EdgeIterator::end(); // the target keeps end() in ebx / ebp across the loop
-
-		for (; it != stop; ++it)
-		{
-			edges.append(*it);
-		}
-	}
-
-	// 005e6c70 (INFERRED name): when externalEdgesDirty (+0x14), externalEdges (+0x8) resize(0, false) 005e6540 and
-	const G3D::Array<Edge*>& Clump::getExternalEdges()
-	{
-		if (externalEdgesDirty)
-		{
-			externalEdges.fastClear();
-			computeExternalEdges(externalEdges);
-		}
-
-		externalEdgesDirty = false;
-		return externalEdges;
-	}
-
-	void Clump::addChild(Assembly* child)
-	{
-		children.push_back(child);
-		std::sort(children.begin(), children.end(), lessAssembly);
-	}
-}
-
-namespace RBX
-{
-RBX::PrimIterator Assembly::assemblyPrimBegin(void) const
-{
-	return PrimIterator::begin(getRootPrimitive(), PrimIterator::IN_ASSEMBLY);
-}
-
-RBX::PrimIterator Assembly::assemblyPrimEnd(void) const
-{
-	return PrimIterator::end(PrimIterator::IN_ASSEMBLY);
-}
-
-Assembly* Assembly::otherAssembly(Edge* e) const
-{
-	Assembly* assembly0 = e->getPrimitive(0)->getAssemblyNoCheck();
-	Assembly* assembly1 = e->getPrimitive(1)->getAssemblyNoCheck();
-
-	return assembly0 != this ? assembly0 : assembly1;
-}
-}
-
-namespace RBX
-{
-RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
-{
-	Joint* found = NULL;
-	Joint* joint = parent->getFirstJoint();
-	while (joint)
-	{
-		Primitive* other = joint->otherPrimitive(parent);
-		if (isParent(parent, other, joint, searchType))
-		{
-			if (other == child)
-				found = joint;
-			else if (found)
-				return other;
-		}
-		joint = parent->getNextJoint(joint);
-	}
-	return NULL;
-}
+    result->secondIndex = secondIndex;
+    result->firstIndex = firstIndex;
+    result->first = first;
+    result->second = second;
+    result->type = 4;
+    return result;
 }

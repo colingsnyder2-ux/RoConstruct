@@ -1,10 +1,10 @@
 // =============================================================================
-// Thunk_0056ab60.cpp
+// AutoRecover_007ff1c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Thunk_0056ab60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ff1c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,36 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../native-classes/Boostnamed_slot_map.cpp"
-// INFERRED: 0056ab60 is a 5-byte jump to std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>::~_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_0056ab60 : std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> { ~Thunk_0056ab60(); };
-Thunk_0056ab60::~Thunk_0056ab60() {}
+// INFERRED: minimal stand-ins; real headers not available.
+#include <new>
+
+namespace RBX
+{
+struct TextureId {};
+namespace Reflection
+{
+    struct DescriptorBase {
+        virtual ~DescriptorBase() {}
+        virtual void f1() {}
+    };
+    struct StringHolder : DescriptorBase {
+        char pad[0x14];
+        void* buffer; // INFERRED: offset 0x18
+        StringHolder() : buffer(0) {}
+        virtual ~StringHolder() {
+            if (buffer)
+                operator delete(buffer);
+        }
+    };
+    template<class T, int N>
+    struct BoundProp : StringHolder {
+        BoundProp() {}
+        virtual ~BoundProp() {}
+    };
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}

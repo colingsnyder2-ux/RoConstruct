@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00414510.cpp
+// AutoRecover_004e7340.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00414510.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e7340.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,56 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: MSVCR90 import, called through [0x802890]; not declared by the headers available here
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+#include <typeinfo>
 
-// INFERRED: checked-iterator layout {container proxy, node}; std::map<InstanceHandle,int> with _SECURE_SCL
-struct Node { Node* left; Node* parent; Node* right; };
-struct Iter { void* cont; Node* ptr; };
-struct Tree {
-    void* proxy;       // +0
-    int pad[5];        // +4..+17
-    Node* head;        // +0x18
-    int size;          // +0x1c
+// INFERRED: 8-byte functor payload; the binary copies two dwords. The real type_info lives at 0x941b50.
+struct Functor8 {
+    int a;
+    int b;
 };
 
-extern "C" void __fastcall fn_00414370(Tree* self, int unusedEdx, Node* where);
-extern "C" void __fastcall fn_005b7250(Iter* self);
-extern "C" Iter* __fastcall fn_00413d70(Tree* self, int unusedEdx, Iter* ret, void* cont, Node* node);
-
-extern "C" Iter* __fastcall fn_00414510(Tree* self, int unusedEdx, Iter* ret,
-                                        void* fcont, Node* fnode, void* lcont, Node* lnode)
+// INFERRED: boost::function-style manager. op 0 = clone, 1 = destroy, 2 = check type, 3 = get type.
+extern "C" void fn_004e7340(Functor8* in, void* out, int op)
 {
-    Iter first = { fcont, fnode };
-    Node* head = self->head->left;
-    if (!first.cont || first.cont != self->proxy)
-        _invalid_parameter_noinfo();
-    if (first.ptr == head) {
-        Node* h = self->head;
-        if (!lcont || lcont != self->proxy)
-            _invalid_parameter_noinfo();
-        if (lnode == h) {
-            fn_00414370(self, 0, self->head->parent);
-            self->head->parent = self->head;
-            self->size = 0;
-            self->head->left = self->head;
-            self->head->right = self->head;
-            ret->ptr = self->head->left;
-            ret->cont = self->proxy;
-            return ret;
+    if (op == 3) {
+        *(const std::type_info**)out = &typeid(Functor8);
+        return;
+    }
+    if (op == 0) {
+        Functor8* dst = (Functor8*)out;
+        if (dst) {
+            dst->a = in->a;
+            dst->b = in->b;
         }
+        return;
     }
-    for (;;) {
-        if (!first.cont || first.cont != lcont)
-            _invalid_parameter_noinfo();
-        if (first.ptr == lnode)
-            break;
-        Iter where = first;
-        fn_005b7250(&first);
-        Iter tmp;
-        fn_00413d70(self, 0, &tmp, where.cont, where.ptr);
-    }
-    ret->cont = self->proxy;
-    ret->ptr = lnode;
-    return ret;
+    if (op == 1)
+        return;
+    const std::type_info** slot = (const std::type_info**)out;
+    *slot = (**slot == typeid(Functor8)) ? (const std::type_info*)in : 0;
 }

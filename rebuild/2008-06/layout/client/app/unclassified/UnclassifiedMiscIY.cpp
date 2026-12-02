@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_00638f80.cpp
+// AutoRecover_00540710.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00638f80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540710.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<void> (signal path: caller 00639dc0) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-#include "G3D/Color3.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (G3D::Color3)>::GenericSlotAdapter F;
-template boost::function1<void, G3D::Color3, std::allocator<void> >::function1(
-    F,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: vector-like container erase(); layout and arg types from disassembly only.
+struct Obj40710 {
+    int pad[4];
+    char* last; // +0x10
+};
+
+extern "C" char* fn_00545e60(char* first, char* last, char* dest);
+extern "C" int __fastcall fn_005414a0(void* self, int unusedEdx, int a1, int a2);
+extern "C" int __fastcall fn_00541360(void* self, int unusedEdx, int a1, int a2, int a3);
+
+extern "C" int __fastcall fn_00540710(Obj40710* self, int unusedEdx, int a1, int a2, int a3)
+{
+    fn_00545e60((char*)a3 + 4, self->last, (char*)a3);
+    fn_005414a0(self, 0, (int)(self->last - 4), (int)self->last);
+    self->last = self->last - 4;
+    fn_00541360(self, 0, a1, a2, a3);
+    return a1;
+}

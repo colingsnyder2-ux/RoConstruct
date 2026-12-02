@@ -1,10 +1,10 @@
 // =============================================================================
-// BrowserView__AppUnit410BrowserExternal.cpp
+// CMemberTreeViewRecovery_004352a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/BrowserView__AppUnit410BrowserExternal.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CMemberTreeViewRecovery_004352a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define _ATL_APARTMENT_THREADED
-#include <afxwin.h>
-#include "CBrowserViewExternal.h"
-#include "AppUnit410/BrowserViewExternalApp.h"
+#include "CMemberTreeView.h"
+#include "reflection/property.h"
+#include "reflection/function.h"
+#include "reflection/signal.h"
+#include "reflection/enumconverter.h"
+#include "reflection/Metadata.h"
+#include "AuthoringSettings.h"
+#include <boost/bind.hpp>
+#include <boost/ref.hpp>
+#include <algorithm>
 
-STDMETHODIMP CBrowserViewExternal::get_IsIDE(VARIANT_BOOL* result)
+// INFERRED: inline bit test to match binary codegen.
+void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* descriptor)
 {
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    *result = isIDE;
-    return S_OK;
-}
-
-STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
-{
-    AFX_MANAGE_STATE(AfxGetAppModuleState());
-    ATL::CComPtr<IDispatch> app;
-    HRESULT hr = ::CoCreateInstance(CLSID_App, NULL, CLSCTX_ALL, IID_IApp, (void**)&app);
-    if (hr != S_OK)
-    {
-        CString message;
-        message.Format("IBrowserViewExternal::GetApp-0x%X", hr);
-        return reportWorkspaceSiteError(CLSID_BrowserViewExternal, message, hr);
+    if (!showInherited && &descriptor->owner != current)
+        return;
+    RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
+    if (metadata) {
+        AuthoringSettings& settings = AuthoringSettings::singleton();
+        if (metadata->unknown_131 && !settings.showDepricatedObjects)
+            return;
+        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+            return;
+        if (!metadata->unknown_130)
+            return;
     }
-    ATL::CComPtr<IDispatch> dispatch(app);
-    return dispatch.CopyTo(result);
+    // INFERRED: original tests bIsPublic bit inline at descriptor+0x10 (bit 0)
+    // PropertyDescriptor layout: MemberDescriptor base + bitfields (bIsPublic at bit 0 of byte at offset 0x10)
+    const unsigned char* descriptorBytes = reinterpret_cast<const unsigned char*>(descriptor);
+    if (!(descriptorBytes[0x10] & 1))
+        return;
+    HTREEITEM item = GetTreeCtrl().InsertItem(
+        TVIF_TEXT | TVIF_IMAGE | TVIF_SELECTEDIMAGE,
+        descriptor->name.c_str(),
+        6,
+        6,
+        0,
+        0,
+        0,
+        TVI_ROOT,
+        TVI_LAST);
+    GetTreeCtrl().SetItem(item, TVIF_PARAM, NULL, 0, 0, 0, 0, (LPARAM)descriptor);
+    setItemStyle(item, metadata);
 }
-
-template class ATL::IConnectionPointContainerImpl<CBrowserViewExternal>;
-template class ATL::IConnectionPointImpl<CBrowserViewExternal, &__uuidof(_IBrowserViewExternalEvents),
-                                         ATL::CComDynamicUnkArray>;
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class ATL::IDispatchImpl<IBrowserViewExternal, &IID_IBrowserViewExternal, &LIBID_RobloxLib, 1, 0>;
-template class ATL::CComObjectNoLock<CBrowserViewExternal>;
-template class ATL::CComObject<CBrowserViewExternal>;
-template class ATL::CComAggObject<CBrowserViewExternal>;
-template class ATL::CComContainedObject<CBrowserViewExternal>;
-template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CBrowserViewExternal> >::CreateInstance(void*, REFIID, LPVOID*);
-template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CBrowserViewExternal> >::CreateInstance(void*, REFIID,
-                                                                                                  LPVOID*);
-template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CBrowserViewExternal> >,
-                                          ATL::CComCreator<ATL::CComAggObject<CBrowserViewExternal> > >::CreateInstance(
-    void*, REFIID, LPVOID*);

@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd26.cpp
+// FunctorInst_004b45b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd26.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_004b45b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no Ogre headers were provided, so the declarations below are guesses.
+// INFERRED: std::allocator<void> (signal path: caller 004b5050) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
 #include <vector>
-
-namespace Ogre
-{
-	// INFERRED: minimal Plane, only needed to be a complete type for the vector.
-	class Plane
-	{
-	public:
-		float normal[3];
-		float d;
-	};
-
-	// INFERRED: stand-in for the import-library entry of Renderable::getClipPlanes.
-	class __declspec(dllimport) RenderableClipPlanesImport
-	{
-	public:
-		const std::vector<Plane>& getClipPlanesImported() const;
-	};
-
-	class Renderable
-	{
-	public:
-		virtual const std::vector<Plane>& getClipPlanes() const;
-	};
-
-	const std::vector<Plane>& Renderable::getClipPlanes() const
-	{
-		return reinterpret_cast<const RenderableClipPlanesImport*>(this)->getClipPlanesImported();
-	}
-}
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+typedef RBX::Reflection::SignalDescImpl<0,void (void)>::GenericSlotAdapter F;
+template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);      // emits the functionN constructor at 004b45b0 as its callee

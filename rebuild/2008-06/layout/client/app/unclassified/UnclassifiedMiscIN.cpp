@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ffeb0.cpp
+// AutoRecover_005414a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffeb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005414a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no headers given; layout reconstructed from disassembly only.
-namespace RBX
+// INFERRED: Face type opaque; only pointers passed through to the callee.
+struct ConvexClipperFace;
+
+// Callee: std::_Destroy_range<Wml::ConvexClipper<float>::Face, std::allocator<Face>>(first, last, alloc&)
+// Third arg is pointer to allocator (this+8), cdecl.
+extern "C" void fn_00545f10(ConvexClipperFace* first, ConvexClipperFace* last, void* alloc);
+
+// INFERRED: thiscall member of a std::vector-like container; self+8 is the embedded allocator.
+extern "C" void __fastcall fn_005414a0(void* self, int unusedEdx, ConvexClipperFace* first, ConvexClipperFace* last)
 {
-struct TextureId {};
-namespace Reflection
-{
-struct DescriptorBase {
-    int pad[5]; // INFERRED: fills +4..+0x18
-    virtual ~DescriptorBase() {}
-};
-struct OwnedPtr {
-    char* p;
-    ~OwnedPtr() { delete p; }
-};
-template <class T, int N>
-struct BoundProp : DescriptorBase {
-    OwnedPtr owned; // INFERRED: member at +0x18 deleted in dtor
-    BoundProp() { owned.p = 0; }
-    ~BoundProp() {}
-};
-} // namespace Reflection
-struct Sky {
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-} // namespace RBX
+    fn_00545f10(first, last, (char*)self + 8);
+}

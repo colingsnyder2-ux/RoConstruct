@@ -1,307 +1,282 @@
-struct SlotResult {
-    int a0;
-    int a4;
-    int a8;
-    char ac;
-};
+// =============================================================================
+// Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-extern "C" void* __stdcall fn_005875e0(void* desc);
-extern "C" int __fastcall fn_004d81c0(void* self, int unusedEdx, SlotResult* out, int* a2, int a3, int a4);
-
-// INFERRED: arg1 is a hidden return struct, arg2 a signal desc pointer; ecx is unused.
-extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotResult* out, void* desc, int a3, int a4)
-{
-    if (desc) {
-        void* sig = fn_005875e0(desc);
-        fn_004d81c0((char*)sig + 0x10, 0, out, &a4, a3, 0);
-        return out;
-    }
-    out->a4 = 0;
-    out->a8 = 0;
-    out->ac = 0;
-    return out;
-}
-
-// INFERRED: layouts below come from the disassembly only; the real owner class is unknown.
-
-namespace RBX {
-struct GuidRegistryMutex {
-    void lock();
-    void unlock();
-};
-}
-
-namespace G3D {
-struct System {
-    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-    static void memset(void* dst, unsigned char value, unsigned int n);
-};
-}
-
-namespace boost {
-void call_once(void (*func)(), long& flag);
-}
-
-extern "C" int __fastcall fn_004d8ff0(void* self, int unusedEdx);
-extern "C" void __fastcall fn_004d83e0(void* tree, int unusedEdx, void* root);
-extern "C" void __fastcall fn_004d8470(void* tree, int unusedEdx, void* root);
-
-// INFERRED: call_once initializer at 0x4d9930, once flag at 0x972750, instance pointer at 0x972738.
-extern "C" void fn_004d9930();
-extern long g_registryOnceFlag_00972750;
-
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-};
-
-struct Registry {
-    char pad0[4];
-    int field4;
-    void* buckets;
-    unsigned int bucketCount;
-    RBX::GuidRegistryMutex mutex;      // 0x10
-    char pad11[0x1c - 0x11];
-    char treeA[0x18];                  // 0x1c
-    TreeNode* headA;                   // 0x34
-    int sizeA;                         // 0x38
-    char treeB[0x18];                  // 0x3c
-    TreeNode* headB;                   // 0x54
-    int sizeB;                         // 0x58
-};
-
-extern Registry* g_registry_00972738;
-
-struct ScopedLock {
-    RBX::GuidRegistryMutex* m;
-    bool locked;
-    explicit ScopedLock(RBX::GuidRegistryMutex* mm) : m(mm), locked(false) {
-        m->lock();
-        locked = true;
-    }
-    ~ScopedLock() {
-        if (locked)
-            m->unlock();
-    }
-};
-
-extern "C" void fn_004db400()
-{
-    boost::call_once(fn_004d9930, g_registryOnceFlag_00972750);
-    Registry* r = g_registry_00972738;
-    ScopedLock lock(&r->mutex);
-
-    fn_004d8ff0(r, 0);
-
-    r->bucketCount = 0x14;
-    r->field4 = 0;
-    r->buckets = G3D::System::alignedMalloc(0x50, 0x10);
-    G3D::System::memset(r->buckets, 0, r->bucketCount * 4);
-
-    fn_004d83e0(r->treeA, 0, r->headA->parent);
-    r->headA->parent = r->headA;
-    r->sizeA = 0;
-    r->headA->left = r->headA;
-    r->headA->right = r->headA;
-
-    fn_004d8470(r->treeB, 0, r->headB->parent);
-    r->headB->parent = r->headB;
-    r->sizeB = 0;
-    r->headB->left = r->headB;
-    r->headB->right = r->headB;
-}
-
+#ifndef _CPPUNWIND
+#define _CPPUNWIND 1
+#endif
+#define _AFXDLL 1
+#define _XTP_STATICLINK 1
+#include <afxwin.h>
+#include <afxext.h>
+#include <XTToolkitPro.h>
+#include <map>
+#include <set>
+#include <intrin.h>
 #include <typeinfo>
-
-// INFERRED: boost::function-style functor manager; 8-byte small buffer, typeid at 0x941238 is the stored functor type.
-struct FunctorBuf {
-    const void* a;
-    const void* b;
+#include <stdexcept>
+namespace boost {namespace detail {
+class sp_counted_base {
+ sp_counted_base(const sp_counted_base&);
+ sp_counted_base&operator=(const sp_counted_base&);
+ long use_count_,weak_count_;
+public:
+ sp_counted_base():use_count_(1),weak_count_(1){}
+ virtual ~sp_counted_base(){}
+ virtual void dispose()=0;
+ virtual void destroy(){delete this;}
+ virtual void*get_deleter(const std::type_info&)=0;
+ void add_ref_copy(){_InterlockedIncrement(&use_count_);}
+ void weak_release(){if(_InterlockedDecrement(&weak_count_)==0)destroy();}
+ void release(){if(_InterlockedDecrement(&use_count_)==0){dispose();weak_release();}}
 };
-
-struct StoredFunctor {
-    const void* a;
-    const void* b;
-};
-
-extern "C" void fn_004db700(const FunctorBuf* in, FunctorBuf* out, int op)
-{
-    if (op == 3) {
-        out->a = &typeid(StoredFunctor);
-        return;
-    }
-    if (op == 0) {
-        if (out) {
-            out->a = in->a;
-            out->b = in->b;
-        }
-        return;
-    }
-    if (op == 1)
-        return;
-    const std::type_info* t = (const std::type_info*)out->a;
-    out->a = (*t == typeid(StoredFunctor)) ? (const void*)in : 0;
-}
-
-// INFERRED: small boost::function-style functor manager for an 8-byte trivially
-// copyable functor stored in the function buffer. The real functor type is unknown,
-// so a placeholder type stands in for the type_info at 0x9412d8.
-struct fn_004db760_Functor {
-    int a;
-    int b;
-};
-
-struct fn_004db760_Buffer {
-    union {
-        const std::type_info* type;
-        void* obj_ptr;
-        int words[2];
-    };
-};
-
-extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op)
-{
-    if (op == 3) {
-        // get_functor_type_tag
-        out->type = &typeid(fn_004db760_Functor);
-        return;
-    }
-    if (op == 0) {
-        // clone
-        if (out) {
-            out->words[0] = in->words[0];
-            out->words[1] = in->words[1];
-        }
-        return;
-    }
-    if (op == 1) {
-        // destroy: trivial
-        return;
-    }
-    // check_functor_type
-    if (*out->type == typeid(fn_004db760_Functor))
-        out->obj_ptr = (void*)in;
-    else
-        out->obj_ptr = 0;
-}
-
-#include <new>
-
-// INFERRED: layout from the disassembly: a tag/vtable dword at +0, payload of two dwords at +8.
-struct PairVal {
-    int a;
-    int b;
-};
-
-struct Fn004db9e0Obj {
-    const void* tag;    // +0 (vtable-like pointer / state)
-    int pad;            // +4
-    PairVal data;       // +8
-};
-
-// INFERRED: unknown global whose address is stored in the tag (originally immediate 0x826df0).
-extern "C" char g_00826df0[];
-
-// INFERRED: callee is StringConverter<CoordinateFrame>::convertToValue; cdecl, one stack arg.
-extern "C" char fn_0060a2f0(PairVal* arg);
-
-extern "C" Fn004db9e0Obj* __fastcall fn_004db9e0(Fn004db9e0Obj* self, int unusedEdx, int a, int b, int c)
-{
-    PairVal local;
-    local.a = a;
-    local.b = b;
-    self->tag = 0;
-    if (!fn_0060a2f0(&local)) {
-        new (&self->data) PairVal(local);
-        self->tag = g_00826df0;
-        return self;
-    }
-    self->tag = 0;
-    return self;
-}
-
-// Looks like boost::signals::slot<F>::slot(const F&):
-//   slot_function(f) { data.reset(new data_t); create_connection(); }
-// INFERRED: layout is shared_ptr<data_t> at +0/+4, slot function storage at +8.
-
-struct SlotArg {
-    int a;
-    int b;
-};
-
-struct SlotObj {
-    void* px;      // shared_ptr<data_t>::px
-    void* pn;      // shared_ptr<data_t>::pn
-    char  func[1]; // INFERRED: slot function storage at +8, real size unknown
-};
-
-extern "C" int  __fastcall fn_004dba40(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  fn_006a0920(int a1);
-extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
-// boost::signals::detail::slot_base::data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self);
-// shared_ptr<data_t>::reset<data_t>(data_t*)
-extern "C" void  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
-
-extern "C" SlotObj* __fastcall fn_004dbb40(SlotObj* self, int unusedEdx, const SlotArg* arg)
-{
-    self->px = 0;
-    self->pn = 0;
-
-    fn_004dba40(self->func, 0, arg->a, arg->b, 0);
-
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = 0;
-    if (mem)
-        data = fn_0041ad40(mem);
-
-    fn_0041b0f0(self, 0, data);
-    fn_00595840(self, 0);
-    return self;
-}
-
-// INFERRED: no headers were provided, so G3D::Vector3 and the table layout are declared locally.
-namespace G3D {
-struct Vector3 {
-    float x, y, z;
-    unsigned int hashCode() const;   // resolves to ?hashCode@Vector3@G3D@@QBEIXZ
+class shared_count {
+ sp_counted_base*pi_;
+public:
+ shared_count():pi_(0){}
+ shared_count(const shared_count&r):pi_(r.pi_){if(pi_)pi_->add_ref_copy();}
+ shared_count&operator=(shared_count const&r){sp_counted_base*tmp=r.pi_;if(tmp!=pi_){if(tmp!=0)tmp->add_ref_copy();if(pi_!=0)pi_->release();pi_=tmp;}return*this;}
+ ~shared_count(){if(pi_)pi_->release();}
+ friend inline bool operator<(shared_count const&a,shared_count const&b){return std::less<sp_counted_base*>()(a.pi_,b.pi_);}
 };
 }
-
-// INFERRED: value payload is 16 bytes (node +0x10..+0x20), contents unknown.
-struct Fn4e5c10Value {
-    unsigned int data[4];
+template<class T>class shared_ptr {
+ T*px;detail::shared_count pn;
+public:
+ shared_ptr():px(0),pn(){}
+ shared_ptr(const shared_ptr&r):px(r.px),pn(r.pn){}
+ template<class Y>shared_ptr(const shared_ptr<Y>&r):px(r.px),pn(r.pn){}
+ T*get()const{return px;}
+ template<class Y>bool _internal_less(shared_ptr<Y>const&r)const{return pn<r.pn;}
+ template<class Y>friend class shared_ptr;
 };
-
-// INFERRED: chained hash node layout from the offsets used in the disassembly.
-struct Fn4e5c10Node {
-    unsigned int hash;          // +0x00
-    G3D::Vector3 key;           // +0x04
-    Fn4e5c10Value value;        // +0x10
-    Fn4e5c10Node* next;         // +0x20
-};
-
-// INFERRED: table has buckets pointer at +8 and bucket count at +0xc.
-struct Fn4e5c10Table {
-    unsigned int pad0;
-    unsigned int pad1;
-    Fn4e5c10Node** buckets;     // +0x08
-    unsigned int numBuckets;    // +0x0c
-};
-
-extern "C" Fn4e5c10Value* __fastcall fn_004e5c10(Fn4e5c10Table* self, int unusedEdx, const G3D::Vector3* key)
+}
+namespace boost {template<class T,class U>inline bool operator<(shared_ptr<T>const&a,shared_ptr<U>const&b){return a._internal_less(b);}}
+namespace boost {namespace noncopyable_ {class noncopyable {protected:noncopyable(){}~noncopyable(){}private:noncopyable(const noncopyable&);const noncopyable&operator=(const noncopyable&);};}typedef noncopyable_::noncopyable noncopyable;
+class condition;struct xtime;
+class thread_exception:public std::exception {protected:thread_exception();thread_exception(int);public:~thread_exception()throw();int native_error()const;private:int m_sys_err;};
+class lock_error:public thread_exception {public:lock_error();lock_error(int);~lock_error()throw();virtual const char*what()const throw();};
+namespace detail {namespace thread {
+template <typename Mutex>
+class lock_ops : private noncopyable
 {
-    unsigned int h = key->hashCode();
-    Fn4e5c10Node* n = self->buckets[h % self->numBuckets];
-    while (n) {
-        if (n->hash == h &&
-            key->x == n->key.x &&
-            key->y == n->key.y &&
-            key->z == n->key.z)
-            break;
-        n = n->next;
+private:
+    lock_ops() { }
+
+public:
+    typedef typename Mutex::cv_state lock_state;
+
+    static void lock(Mutex& m)
+    {
+        m.do_lock();
     }
-    // Note: when not found, n is null and the original returns &n->value (offset 0x10) without a check.
-    return &n->value;
+    static bool trylock(Mutex& m)
+    {
+        return m.do_trylock();
+    }
+    static bool timedlock(Mutex& m, const xtime& xt)
+    {
+        return m.do_timedlock(xt);
+    }
+    static void unlock(Mutex& m)
+    {
+        m.do_unlock();
+    }
+    static void lock(Mutex& m, lock_state& state)
+    {
+        m.do_lock(state);
+    }
+    static void unlock(Mutex& m, lock_state& state)
+    {
+        m.do_unlock(state);
+    }
+};
+
+template <typename Mutex>
+class scoped_lock : private noncopyable
+{
+public:
+    typedef Mutex mutex_type;
+
+    explicit scoped_lock(Mutex& mx, bool initially_locked=true)
+        : m_mutex(mx), m_locked(false)
+    {
+        if (initially_locked) lock();
+    }
+    ~scoped_lock()
+    {
+        if (m_locked) unlock();
+    }
+
+    void lock()
+    {
+        if (m_locked) throw lock_error();
+        lock_ops<Mutex>::lock(m_mutex);
+        m_locked = true;
+    }
+    void unlock()
+    {
+        if (!m_locked) throw lock_error();
+        lock_ops<Mutex>::unlock(m_mutex);
+        m_locked = false;
+    }
+
+    bool locked() const { return m_locked; }
+    operator const void*() const { return m_locked ? this : 0; }
+
+private:
+    friend class boost::condition;
+
+    Mutex& m_mutex;
+    bool m_locked;
+};
+
+}}class recursive_mutex:private noncopyable {public:friend class detail::thread::lock_ops<recursive_mutex>;typedef detail::thread::scoped_lock<recursive_mutex> scoped_lock;recursive_mutex();~recursive_mutex();private:typedef std::size_t cv_state;void do_lock();void do_unlock();void do_lock(cv_state&);void do_unlock(cv_state&);void*m_mutex;bool m_critical_section;unsigned long m_count;};}
+
+namespace RBX {class Instance;class PropertyChanged;struct ChildAdded;struct ChildRemoved;namespace Reflection {class ClassDescriptor;}
+template<class C,class E>class __declspec(novtable) Listener {protected:virtual void onEvent(const C*,E)=0;Listener&operator=(const Listener&);virtual~Listener(){}};
+}
+
+namespace RBX {class DataModel;class Selection;}
+class CRobloxTreeCtrlNode;
+class CRobloxTreeCtrl:public CXTTreeCtrl {
+public:
+ virtual RBX::Selection*getSelection()=0;
+ virtual boost::shared_ptr<RBX::DataModel>getDataModel()=0;
+ virtual void onNodeCreated(CRobloxTreeCtrlNode*)=0;
+ virtual void onNodeChanged(CRobloxTreeCtrlNode*)=0;
+ virtual void onNodeDeleted(CRobloxTreeCtrlNode*)=0;
+ virtual void refreshTree();
+ CRobloxTreeCtrlNode*root;
+ std::map<RBX::Instance*,CRobloxTreeCtrlNode*>nodes;
+ bool changing;
+ CImageList images;
+ boost::recursive_mutex mutex;
+};
+struct NativeTreeWriteGuard {
+ boost::shared_ptr<boost::recursive_mutex>mutex;
+ boost::recursive_mutex::scoped_lock*lock;
+ NativeTreeWriteGuard(boost::shared_ptr<const RBX::DataModel>);
+ ~NativeTreeWriteGuard();
+};
+extern int nativeTreeSortPriority(RBX::Instance*);
+class CRobloxTreeCtrlNode:
+ public RBX::Listener<RBX::Instance,RBX::PropertyChanged>,
+ public RBX::Listener<RBX::Instance,RBX::ChildAdded>,
+ public RBX::Listener<RBX::Instance,RBX::ChildRemoved> {
+public:
+ boost::shared_ptr<RBX::Instance>instance;
+ std::map<RBX::Instance*,CRobloxTreeCtrlNode*>children;
+ std::set<CRobloxTreeCtrlNode*>removedChildren;
+ bool expanded:1;
+ bool expandedOnce:1;
+ bool changing;
+ CRobloxTreeCtrl*tree;
+ CRobloxTreeCtrlNode*parent;
+ std::set<boost::shared_ptr<RBX::Instance> >pendingChildren;
+ HTREEITEM item;
+ int priority;
+ const RBX::Reflection::ClassDescriptor*descriptor;
+ CRobloxTreeCtrlNode(CRobloxTreeCtrlNode*,boost::shared_ptr<RBX::Instance>,CRobloxTreeCtrl*);
+ virtual~CRobloxTreeCtrlNode();
+ virtual void onEvent(const RBX::Instance*,RBX::PropertyChanged);
+ virtual void onEvent(const RBX::Instance*,RBX::ChildAdded);
+ virtual void onEvent(const RBX::Instance*,RBX::ChildRemoved);
+ virtual void updateSelection();
+ virtual void createItem();
+ virtual void updateExpansion(int);
+ virtual void getDisplayInfo(NMTVDISPINFOA*);
+ virtual HTREEITEM insertItem();
+ __declspec(noalias) __declspec(noinline) CRobloxTreeCtrlNode* findChild(const boost::shared_ptr<RBX::Instance>&);
+ void prepareTreeItem();void updateTreeItem();void finishTreeItem();
+};
+
+struct NativeScopedFlag {
+ bool&flag;bool previous;
+ NativeScopedFlag(bool&v,bool value):flag(v){previous=v;v=value;}
+ ~NativeScopedFlag(){flag=previous;}
+};
+class NativeSelectionTimer:public CRobloxTreeCtrl {
+public:char nativeGapD0[16];bool flagE0;bool flagE1;std::set<boost::shared_ptr<RBX::Instance> > pendingRoots;void refreshPending();void onTimer(UINT_PTR);__declspec(noalias) __declspec(noinline) CRobloxTreeCtrlNode*findNode(const boost::shared_ptr<RBX::Instance>&);void processPendingRoots();
+};
+void NativeSelectionTimer::onTimer(UINT_PTR argument){
+ CRobloxTreeCtrlNode*selected=0;
+ typedef std::set<CRobloxTreeCtrlNode*> DirtyNodes;
+ DirtyNodes&dirty=*reinterpret_cast<DirtyNodes*>(reinterpret_cast<char*>(this)+0x104);
+ boost::detail::thread::lock_ops<boost::recursive_mutex>::lock(mutex);
+ if(dirty.size()>0)selected=*dirty.begin();
+ boost::detail::thread::lock_ops<boost::recursive_mutex>::unlock(mutex);
+ if(selected){
+  NativeScopedFlag outer(*reinterpret_cast<bool*>(reinterpret_cast<char*>(this)+0xe1),true);
+  selected->prepareTreeItem();
+  selected->updateSelection();
+  {NativeScopedFlag inner(*reinterpret_cast<bool*>(reinterpret_cast<char*>(this)+0xe0),true);selected->updateTreeItem();}
+  selected->finishTreeItem();
+  {boost::recursive_mutex::scoped_lock lock(mutex);if(selected->pendingChildren.empty())onNodeDeleted(selected);}
+ }
+ refreshPending();
+ CXTTreeCtrl::OnTimer(argument);
+}
+
+typedef char pending_offset[offsetof(NativeSelectionTimer,pendingRoots)==0xe4?1:-1];
+
+class PendingMetadata {public:int priority();};
+class PendingRegistry {public:PendingMetadata*lookup(const RBX::Reflection::ClassDescriptor*,bool);};
+extern boost::shared_ptr<PendingRegistry> __cdecl pendingRegistry();
+CRobloxTreeCtrlNode* CRobloxTreeCtrlNode::findChild(const boost::shared_ptr<RBX::Instance>& item){
+ boost::shared_ptr<PendingRegistry> info=pendingRegistry();
+ const RBX::Reflection::ClassDescriptor* desc=*reinterpret_cast<const RBX::Reflection::ClassDescriptor*const*>(reinterpret_cast<const char*>(item.get())+0x1c);
+ PendingMetadata* metadata=info.get()->lookup(desc,true);
+ if(!metadata||metadata->priority()<0)return 0;
+ {
+  boost::recursive_mutex::scoped_lock lock(tree->mutex);
+  std::map<RBX::Instance*,CRobloxTreeCtrlNode*>::iterator it=children.find(item.get());
+  if(it!=children.end())return it->second;
+ }
+ CRobloxTreeCtrlNode* node=new CRobloxTreeCtrlNode(this,item,tree);
+ node->createItem();
+ return node;
+}
+
+extern boost::shared_ptr<RBX::Instance> __cdecl nativeTreeShared(RBX::Instance*);
+CRobloxTreeCtrlNode* NativeSelectionTimer::findNode(const boost::shared_ptr<RBX::Instance>& item){
+ if(!item.get())return 0;
+ {
+  boost::recursive_mutex::scoped_lock lock(mutex);
+  std::map<RBX::Instance*,CRobloxTreeCtrlNode*>::iterator it=nodes.find(item.get());
+  if(it!=nodes.end())return it->second;
+ }
+ RBX::Instance* parent=*reinterpret_cast<RBX::Instance*const*>(reinterpret_cast<const char*>(item.get())+0x104);
+ CRobloxTreeCtrlNode* parentNode=findNode(nativeTreeShared(parent));
+ if(!parentNode)return 0;
+ return parentNode->findChild(item);
+}
+
+void NativeSelectionTimer::processPendingRoots(){
+ for(int i=0;i<10;++i){
+  boost::shared_ptr<RBX::Instance> item;
+  {
+   boost::recursive_mutex::scoped_lock lock(mutex);
+   std::set<boost::shared_ptr<RBX::Instance> >::iterator it=pendingRoots.begin();
+   if(it==pendingRoots.end())
+    return;
+   item=*it;
+   pendingRoots.erase(it);
+  }
+  findNode(item);
+ }
 }

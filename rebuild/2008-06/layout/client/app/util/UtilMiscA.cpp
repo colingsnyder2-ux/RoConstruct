@@ -1,70 +1,59 @@
-// INFERRED: sub_005e6e90 (placeholder name for 005e6e90 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <algorithm>
-#include <utility>
-#include <GLG3D/PosedModel.h>
-#include "util/Name.h"
+// =============================================================================
+// AutoRecover_0045ecc0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045ecc0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-typedef G3D::ReferenceCountedPointer<G3D::PosedModel2D> PosedModel2DRef_t;
-typedef bool (__cdecl *PosedModel2DPred_t)(const PosedModel2DRef_t&, const PosedModel2DRef_t&);
+// INFERRED: raw offset writes; class layout for this Stats::Item subclass is unknown.
+extern "C" void __fastcall fn_0045ebe0(void* self, int unusedEdx);
+extern "C" bool fn_0060a2f0(void* args);
 
-void __cdecl sub_005e6e90(PosedModel2DRef_t* _First, PosedModel2DRef_t* _Last, int _Ideal, PosedModel2DPred_t _Pred)
-{
-	int _Count;
-	for (; 32 < (_Count = (int)(_Last - _First)) && 0 < _Ideal; )
-	{
-		std::pair<PosedModel2DRef_t*, PosedModel2DRef_t*> _Mid = std::_Unguarded_partition(_First, _Last, _Pred);
-		_Ideal /= 2, _Ideal += _Ideal / 2;
+struct LocalArgs {
+    unsigned int a;
+    unsigned int b;
+};
 
-		if (_Mid.first - _First < _Last - _Mid.second)
-		{
-			sub_005e6e90(_First, _Mid.first, _Ideal, _Pred);
-			_First = _Mid.second;
-		}
-		else
-		{
-			sub_005e6e90(_Mid.second, _Last, _Ideal, _Pred);
-			_Last = _Mid.first;
-		}
-	}
-
-	if (32 < _Count)
-	{
-		std::make_heap(_First, _Last, _Pred);
-		std::sort_heap(_First, _Last, _Pred);
-	}
-	else if (1 < _Count)
-	{
-		std::_Insertion_sort(_First, _Last, _Pred);
-	}
+static inline void setPtr(void* self, int off, unsigned int v) {
+    *(unsigned int*)((char*)self + off) = v;
 }
 
-// 00793b20: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "reflection/Metadata.h"
-
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
-
-// 00793b30: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
-
-#include "util/LDrawEntities.h"
-#include <cstdlib>
-
-namespace RBX { namespace LDraw2Lua {
-bool LDrawPart::writeTransform(std::ostream& out, std::string offset) const
-{
-    double value = atof(offset.c_str());
-    double px = values[0] * 0.05;
-    double py = values[1] * -0.05 - value;
-    double pz = values[2] * -0.05;
-    double r00 = values[3], r01 = values[4], r02 = values[5];
-    double r10 = values[6], r11 = values[7], r12 = values[8];
-    double r20 = values[9], r21 = values[10], r22 = values[11];
-    out << "part.CFrame = CFrame.new("
-        << px << "," << py << "," << pz << ","
-        << r00 << "," << r01 << "," << r02 << "," << r10 << "," << r11 << ","
-        << r12 << "," << r20 << "," << r21 << "," << r22 << ")";
-    out << "\n";
-    return false;
+extern "C" void* __fastcall fn_0045ecc0(void* self, int unusedEdx, unsigned int arg) {
+    fn_0045ebe0(self, 0);
+    LocalArgs local;
+    local.a = 0x5ec170;
+    setPtr(self, 0x00, 0x81a08c);
+    setPtr(self, 0x10, 0x81a07c);
+    setPtr(self, 0x14, 0x81a074);
+    setPtr(self, 0x20, 0x81a06c);
+    setPtr(self, 0x24, 0x81a05c);
+    setPtr(self, 0x44, 0x81a04c);
+    setPtr(self, 0x64, 0x81a03c);
+    setPtr(self, 0x84, 0x81a02c);
+    setPtr(self, 0xa4, 0x81a01c);
+    setPtr(self, 0xc4, 0x81a00c);
+    local.b = arg;
+    setPtr(self, 0x158, 0);
+    if (!fn_0060a2f0(&local)) {
+        unsigned int* dst = (unsigned int*)((char*)self + 0x160);
+        if (dst) {
+            dst[0] = local.a;
+            dst[1] = local.b;
+        }
+        setPtr(self, 0x158, 0x819cdc);
+        return self;
+    }
+    setPtr(self, 0x158, 0);
+    return self;
 }
-} }

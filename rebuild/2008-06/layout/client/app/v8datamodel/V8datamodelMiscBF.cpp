@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0044bdc0.cpp
+// datamodel__007f3530_httpgetinit.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_0044bdc0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__007f3530_httpgetinit.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Team.h"
+#ifdef RBX_NATIVE_DATAMODEL_HTTPGET
+#include "reflection/reflection.h"
+#include "v8datamodel/DataModel.h"
+#include <string>
 
-// INFERRED: the disassembly names GameSettings::GameSettings and shared_ptr<Script>
-// constructors, which look like identical-code-folded twins of the Team ones.
-// The real vendor body is the Creatable<Instance>::create<T>() template:
-//     return boost::shared_ptr<T>(new T(), Deleter());
-// I assume Team.h declares Creatable<Instance> with that template body, so an
-// explicit instantiation produces this function.
-// The headers were not visible, so this was not compiled or checked against the bytes.
-template boost::shared_ptr<RBX::Team> RBX::Creatable<RBX::Instance>::create<RBX::Team>();
+namespace RBX
+{
+	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> httpGetFunction(
+		&DataModel::httpGet,
+		"HttpGet",
+		"url",
+		"synchronous",
+		false,
+		static_cast<Reflection::FunctionDescriptor::Security>(4));
+}
+#endif
+
+#ifdef RBX_NATIVE_DATAMODEL_DOHTTP
+#include "util/Http.h"
+#include "v8datamodel/DataModel.h"
+#include <sstream>
+
+namespace RBX
+{
+	std::string DataModel::doHttpGet(std::string url)
+	{
+		std::string result;
+		Http(url.c_str()).get(result);
+		return result;
+	}
+
+	std::string DataModel::doHttpPost(std::string url, std::string data)
+	{
+		std::string result;
+		Http(url).post(std::istringstream(data), true, result);
+		return result;
+	}
+}
+#endif

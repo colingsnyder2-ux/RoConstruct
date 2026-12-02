@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00546290.cpp
+// AutoRecover_007f6570.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00546290.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6570.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,40 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::vector<Vertex>::operator[] with checked-iterator debug-less assert (_invalid_parameter_noinfo); element size 0x28, begin pointer at +0xc.
-struct ClipVertex { char data[0x28]; };
+#include <stdlib.h>
 
-struct ClipVertexVector {
-    int pad0;
-    int pad1;
-    int pad2;
-    ClipVertex* first;
-    ClipVertex* last;
-    ClipVertex* end;
-    unsigned size() const;
-    ClipVertex& operator[](unsigned i) const;
+// INFERRED: 12-byte by-value descriptor (function pointer, this-adjust, zero), passed on the stack
+struct Local_007f6570 {
+    void* fn;
+    int adj;
+    int zero;
 };
 
-extern "C" unsigned __fastcall fn_00546400(ClipVertexVector* self, int unusedEdx);
-extern "C" void __stdcall _invalid_parameter_noinfo_stub(void);
-extern "C" void (__cdecl *__imp__invalid_parameter_noinfo)(void);
+extern "C" void fn_005dc270();
+extern "C" void fn_005d7520();
+extern "C" void fn_007ff3c0();
+extern "C" char g_0097a26c[];
 
-extern "C" ClipVertex* __fastcall fn_00546290(ClipVertexVector* self, int unusedEdx, unsigned index)
+// INFERRED: the 9 stack arguments are two strings, two 12-byte structs and the int 4
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* group,
+                                      Local_007f6570 b, Local_007f6570 a, int flags);
+
+extern "C" void fn_007f6570()
 {
-    if (!(index < fn_00546400(self, 0)))
-        __imp__invalid_parameter_noinfo();
-    while (0) {}
-    return &self->first[index];
+    // INFERRED: edx still holds the adjust value (-332) at the call, so it is passed as the dummy edx
+    const int adj = -332;
+
+    Local_007f6570 a;
+    a.fn = (void*)fn_005dc270;
+    a.adj = adj;
+    a.zero = 0;
+
+    Local_007f6570 b;
+    b.fn = (void*)fn_005d7520;
+    b.adj = adj;
+    b.zero = 0;
+
+    fn_005da8b0(g_0097a26c, adj, "Jump", "Control", b, a, 4);
+    atexit(fn_007ff3c0);
 }

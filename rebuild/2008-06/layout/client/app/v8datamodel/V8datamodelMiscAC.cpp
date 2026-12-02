@@ -1,10 +1,10 @@
 // =============================================================================
-// Tool__ToolRecovery_005fd3d0.cpp
+// V8datamodelMiscAC.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Tool__ToolRecovery_005fd3d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/V8datamodelMiscAC.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,67 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Tool.h"
+// Original descriptor initializer 007f4b90; signal dispatcher 0059e3a0.
+#include "v8datamodel/PartInstance.h"
 
-namespace RBX
+namespace RBX {
+Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
+void PartInstance::outfitChanged() { event_OutfitChanged.fire(this); }
+}
+
+
+// INFERRED: unknown global holding the declared 'Position' name.
+extern "C" const RBX::Name* g_009761b4;
+
+extern "C" void fn_007f4310()
 {
-	// 005fd3d0: single-instruction tail call. INFERRED: fn_00642fc0 is the unresolved target of the
-	extern void fn_00642fc0();
-	void Tool::sub_005fd3d0()
-	{
-		fn_00642fc0();
-	}
-
-	extern "C" { extern Reflection::PropDescriptor<Tool, int> prop_BackendToolState; }
-
-	namespace { inline void emptyUpToWorkspace() {} inline void emptyUpToActivated() {}
-	           inline void emptyDownFromWorkspace() {} }
-
-	void Tool::setDesiredState(ToolState desiredState, const ServiceProvider* serviceProvider)
-	{
-		do
-		{
-			int next;
-
-			if ((int)desiredState > (int)backendToolState)
-			{
-				switch (backendToolState)
-				{
-				case HAS_TORSO:    upTo_Equipped();     break;
-				case IN_CHARACTER: upTo_HasTorso();     break;
-				case IN_WORKSPACE: upTo_InCharacter();  break;
-				case HAS_HANDLE:   emptyUpToWorkspace();   break;
-				case NOTHING:      connectTouchEvent();    break;
-				case EQUIPPED:     emptyUpToActivated();    break;
-				case ACTIVATED:    emptyUpToActivated();    break;
-				}
-				next = (int)backendToolState + 1;
-			}
-			else if ((int)desiredState < (int)backendToolState)
-			{
-				switch (backendToolState)
-				{
-				case EQUIPPED:     downFrom_Equipped();    break;
-				case HAS_TORSO:    downFrom_HasTorso();    break;
-				case IN_CHARACTER: downFrom_InCharacter(); break;
-				case IN_WORKSPACE: emptyDownFromWorkspace();  break;
-				case HAS_HANDLE:   handleTouched.disconnect(); break; // downFrom_HasHandle() inlined
-				case NOTHING:      emptyDownFromWorkspace(); break;
-				}
-				next = (int)backendToolState - 1;
-			}
-			else
-			{
-				continue;
-			}
-
-			// inlined setBackendToolState(next)
-			if (next != (int)backendToolState)
-			{
-				setBackendToolStateNoReplicate(next);
-				raisePropertyChanged(prop_BackendToolState);
-			}
-		}
-		while ((int)desiredState != (int)backendToolState);
-	}
+    g_009761b4 = &RBX::Name::declare("Position", 0x3ea);
 }

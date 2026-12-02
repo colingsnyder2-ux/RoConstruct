@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005a1260.cpp
+// FunctorInst_00596b30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005a1260.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00596b30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
-extern "C" void __cdecl fn_005a0a30(int a1, int a2, int a3, int a4);
-
-// INFERRED: unknown global at 0x94b840 (likely a vtable); its address is stored into *b.
-extern "C" char g_0094b840[];
-
-extern "C" void __cdecl fn_005a1260(int a, int b, int c)
-{
-    if (c != 3)
-    {
-        char zero = 0;
-        fn_005a0a30(a, b, c, *(int*)&zero);
-        return;
-    }
-    *(int*)b = (int)g_0094b840;
-}
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+typedef boost::detail::tss_adapter<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > F;
+template boost::function1<void, void *, std::allocator<boost::function_base> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

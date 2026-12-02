@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6450.cpp
+// Renderable__AutoRecover_0069fd1a.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6450.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd1a.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
-
-// INFERRED: Three-word values represent member-function pointers.
-struct MemberPointer {
-    void (*function)();
-    int adjustment;
-    int virtualOffset;
-};
-
-extern "C" void fn_005dc0c0();
-extern "C" void fn_005d7510();
-extern "C" void __cdecl fn_007ff420();
-extern "C" char g_0097a4cc;
-
-extern "C" void __fastcall fn_005da640(
-    void* self, int unusedEdx, const char* name, const char* category,
-    MemberPointer first, MemberPointer second, int flags);
-
-extern "C" void __cdecl fn_007f6450()
+// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.
+namespace Ogre
 {
-    // INFERRED: Member-pointer roles and object type are unknown.
-    MemberPointer second = { fn_005dc0c0, -332, 0 };
-    MemberPointer first = { fn_005d7510, -332, 0 };
+	class Renderable;
+}
 
-    fn_005da640(&g_0097a4cc, -332, "WalkToPoint", "Control", first, second, 4);
-    atexit(fn_007ff420);
+extern "C" __declspec(dllimport) bool __fastcall rgmain_Renderable_getNormaliseNormals(const Ogre::Renderable* self);
+
+namespace Ogre
+{
+	class Renderable
+	{
+	public:
+		virtual bool getNormaliseNormals(void) const;
+	};
+
+	bool Renderable::getNormaliseNormals(void) const
+	{
+		return rgmain_Renderable_getNormaliseNormals(this);
+	}
 }

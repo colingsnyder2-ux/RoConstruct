@@ -1,3 +1,21 @@
+// =============================================================================
+// DataModel.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 // 2008-06 native RBX::DataModel::closeDataModel 0057b800 (static, 496 B), a row of the DataModel unit (inactive).
 // Identity: registry ?closeDataModel@DataModel@RBX@@SAXV?$shared_ptr@VDataModel@RBX@@@boost@@_N@Z; caller
 // CWorkspace (closeDataModel(dataModel, true)). Shape after the donor tools/openrbx v8datamodel/DataModel.cpp
@@ -617,3 +635,87 @@ template boost::shared_ptr<ControllerService> Creatable<Instance>::create<Contro
 #include <boost/any.hpp>
 
 template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,void>;
+
+// 2008-06 00577460 (75 B, ret 4): DataModel gui/input event hook. While running (+0x259): forwards a non-empty event
+// to 00575ba0, then, unless the run object (+0x20c, mode +0x1b4) is in mode 1, raises the workspace's notifier
+// (+0x204 -> +0x344, 576940) with a cleared one-byte argument. Names INFERRED from call shapes only.
+struct Fn00577460Event { void* first; };
+struct Fn00577460Arg { unsigned char flag; unsigned char pad[3]; };   // passed by value (4 bytes pushed)
+struct Fn00577460Notifier { void raise(Fn00577460Arg arg); };           // 00576940
+struct Fn00577460Owner { char pad[0x344]; Fn00577460Notifier notifier; };
+struct Fn00577460Run { char pad[0x1b4]; int mode; };
+struct Fn00577460Self {
+    char pad0[0x204];
+    Fn00577460Owner* owner;
+    char pad1[0x20c - 0x208];
+    Fn00577460Run* run;
+    char pad2[0x259 - 0x210];
+    bool running;
+    void onEvent(Fn00577460Event* ev);   // 00575ba0
+    void handle(Fn00577460Event* ev);    // 00577460
+};
+void Fn00577460Self::handle(Fn00577460Event* ev)
+{
+    if (running) {
+        if (ev->first)
+            onEvent(ev);
+        switch (run->mode) {   // INFERRED: switch form compiles to mov/sub eax,1/je like the target
+        case 1:
+            break;
+        default: {
+            Fn00577460Arg arg;
+            arg.flag = 0;
+            owner->notifier.raise(arg);
+        }
+        }
+    }
+}
+
+// 2008-06 00578c20 (128 B, ret 4): DataModel helper that hands the shared per-process G3D::Array<Vector4> + flags
+// object (00577690, function-local static) to the local Players/Player by run mode (00574fe0: 0 = none, 1-2 = client
+// player, 3-4 = server/standalone). All class and member names below are INFERRED from the call shapes only.
+namespace RBX {
+    // INFERRED: 0xe bytes of state: G3D::Array<Vector4> (+0, 0xc bytes) and two flag bytes (+0xc/+0xd).
+    struct RenderArrayState {
+        char array[0xc];
+        bool flagA;
+        bool flagB;
+        void assignArray(const RenderArrayState* src);   // 00576f90 G3D::Array<Vector4>::operator=
+    };
+    struct Players { void applyRenderState(RenderArrayState* s); };   // 004995d0
+    struct Player  { void applyRenderState(RenderArrayState* s); };   // 004930d0
+    struct PlayersFinder { Players* findPlayers(); };                  // 004125d0 ServiceProvider::find<Players>
+}
+extern "C" int fn_00574fe0(void* self);                      // run mode 0..4
+extern "C" RBX::Player* fn_0049ac80(void* self);             // local player (cdecl)
+extern "C" RBX::RenderArrayState* fn_00577690();             // shared state static
+
+struct Fn00578c20Self { void applyRenderState(RBX::RenderArrayState* arg); };
+
+void Fn00578c20Self::applyRenderState(RBX::RenderArrayState* arg)
+{
+    switch (fn_00574fe0(this)) {
+    case 3:
+    case 4: {
+        RBX::RenderArrayState* src = fn_00577690();
+        arg->assignArray(src);
+        arg->flagA = src->flagA;
+        arg->flagB = src->flagB;
+        break;
+    }
+    case 0:
+        if (this) {
+            RBX::Players* players = ((RBX::PlayersFinder*)this)->findPlayers();
+            if (players)
+                players->applyRenderState(arg);
+        }
+        break;
+    case 1:
+    case 2: {
+        RBX::Player* player = fn_0049ac80(this);
+        if (player)
+            player->applyRenderState(arg);
+        break;
+    }
+    }
+}

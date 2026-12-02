@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// 2008-06 native RBX::HealthHud unit (inactive): 00656490..00656940.
+// Layout and addresses in native-headers/gui/HealthHud.h; verified by tests/record_native_widget.py.
 #include "gui/HealthHud.h"
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid2008.h"
@@ -28,6 +30,7 @@ namespace RBX
 		setGuiSize(G3D::Vector2(10.0f, 100.0f));
 	}
 
+	// 00656690
 	void HealthHud::render2d(Adorn* adorn)
 	{
 		G3D::Rect2D viewport = adorn->getViewport();
@@ -60,4 +63,34 @@ namespace RBX
 			}
 		}
 	}
+}
+
+// INFERRED: the real class names are unknown. These local stand-ins give a
+// polymorphic base (RTTI descriptor 0x92907c) and a derived type
+// (descriptor 0x92e15c). The parent pointer is at offset 0x104.
+struct InstanceBase {
+    virtual ~InstanceBase() {}
+    char pad[0x100];
+    InstanceBase* parent; // +0x104
+};
+
+struct TargetType : public InstanceBase {
+    virtual void anchor() {}
+};
+
+// thiscall helper at 0x452b40, declared per the fixed convention.
+// INFERRED: the return type is a pointer-sized value.
+extern "C" void* __fastcall fn_00452b40(TargetType* self, int unusedEdx);
+
+// Walks up the parent chain and calls fn_00452b40 on the first ancestor
+// that is a TargetType (tail call). Returns null if none is found.
+extern "C" void* fn_00656640(InstanceBase* node)
+{
+    while (node) {
+        TargetType* t = dynamic_cast<TargetType*>(node);
+        if (t)
+            return fn_00452b40(t, 0);
+        node = node->parent;
+    }
+    return 0;
 }

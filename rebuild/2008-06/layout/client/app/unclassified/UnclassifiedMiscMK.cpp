@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_006700e0.cpp
+// AutoRecover_00554ed0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_006700e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00554ed0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,63 +16,90 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-
-// INFERRED: all class/layout names below are guesses from the disassembly
-// (no headers were provided).
-
-extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx); // ReferenceCountedObject::zeroWeakPointers
-
-struct RcObj;
-
-// INFERRED: G3D::ReferenceCountedPointer-like smart pointer
-struct RcPtr {
-    RcObj* p;
-    RcPtr() {} // intentionally uninitialised (used as an out-parameter)
-    inline ~RcPtr();
-};
-
-struct RcObj {
-    virtual ~RcObj() {}
-    long refCount; // +4
-    int  pad8;     // +8 (weak pointer list)
-    std::string name; // +0xc
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void getChild(RcPtr* out, int arg) {} // slot 6 (+0x18)
-};
-
-extern "C" long __stdcall InterlockedDecrement(volatile long*);
-
-inline RcPtr::~RcPtr()
+// INFERRED: no headers were provided, so the boost/RBX types are declared locally.
+// They are minimal and only match the mangled names and offsets seen in the disassembly.
+namespace RBX
 {
-    RcObj* o = p;
-    if (o) {
-        if (InterlockedDecrement(&o->refCount) == 0) {
-            fn_0045ad90(p, 0);
-            if (p) delete p;
-        }
-        p = 0;
-    }
+    double getRealTime();
 }
 
-// INFERRED: owner object: +4 an int id, +8 a std::string
-struct Owner {
-    int         unk0;
-    int         id;
-    std::string name;
+namespace boost
+{
+    struct xtime {
+        long long sec;
+        int nsec;
+    };
+    int xtime_get(xtime* t, int base);
+
+    namespace detail { namespace thread {
+        template <class M> class scoped_lock;
+    } }
+
+    class mutex {
+    public:
+        char data[12];
+    private:
+        template <class M> friend class detail::thread::scoped_lock;
+        void do_lock();
+        void do_unlock();
+    };
+
+    namespace detail { namespace thread {
+        template <class M>
+        class scoped_lock {
+        public:
+            explicit scoped_lock(M& m) : m_mutex(m), m_locked(false) {
+                m_mutex.do_lock();
+                m_locked = true;
+            }
+            ~scoped_lock() {
+                if (m_locked)
+                    m_mutex.do_unlock();
+            }
+        private:
+            M& m_mutex;
+            bool m_locked;
+        };
+    } }
+
+    class condition {
+    public:
+        template <class L>
+        bool timed_wait(L& lock, const xtime& xt);
+        char data[92];
+    };
+}
+
+// INFERRED: layout reconstructed from offsets only; the real class is unknown.
+struct WaitOwner {
+    char pad0[0x1d0];
+    double lastWaitTime;                 // +0x1d0
+    char pad1[0x240 - 0x1d8];
+    boost::mutex mtx;                    // +0x240
+    boost::condition cond;               // +0x24c
+    int pendingFlag;                     // +0x2a8
 };
 
-extern "C" void __fastcall fn_006700e0(Owner* self, int unusedEdx, int arg1, RcPtr arg2)
+extern "C" bool __fastcall fn_00554ed0(WaitOwner* self, int unusedEdx)
 {
-    if (arg2.p == 0) {
-        self->name = "";  // INFERRED: literal at 0x80b716
-        return;
+    double start = RBX::getRealTime();
+
+    boost::xtime xt;
+    boost::xtime_get(&xt, 1);
+    xt.sec += 1;
+
+    bool result = false;
+    {
+        boost::detail::thread::scoped_lock<boost::mutex> lock(self->mtx);
+
+        if (self->pendingFlag == 0) {
+            result = true;
+        } else {
+            if (self->cond.timed_wait(lock, xt))
+                result = true;
+        }
+
+        self->lastWaitTime = RBX::getRealTime() - start;
     }
-    self->name = arg2.p->name;
-    RcPtr child;
-    arg2.p->getChild(&child, self->id);
+    return result;
 }

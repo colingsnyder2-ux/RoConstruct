@@ -1,122 +1,99 @@
-// INFERRED: sub_00415150 (placeholder name for 00415150 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
+// =============================================================================
+// irenderable__AppUnit5DC_2008IRenderable.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/util/irenderable__AppUnit5DC_2008IRenderable.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace RBX {
+#undef _RELEASEASSERT
+#include "util/IRenderable.h"
+#include "util/Debug.h"
 
-boost::shared_ptr<Object> __stdcall sub_00415150()
+namespace RBX
 {
-	return Creatable<Instance>::create<ChangeHistoryService>();
-}
+	IRenderableBucket::~IRenderableBucket()                                             // 005dd2c0
+	{
+		RBXASSERT(renderable2ds.size() == 0);
+		RBXASSERT(renderable3ds.size() == 0);
+	}
 
-}
+	void IRenderableBucket::render2dItems(Adorn* adorn)                                 // 005dd330
+	{
+		for (int i = 0; i < renderable2ds.size(); ++i)
+			renderable2ds[i]->render2d(adorn);
+	}
 
-// INFERRED: sub_0044d560 (placeholder name for 0044d560 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Team.h"
+	void IRenderableBucket::render3dAdornItems(Adorn* adorn)                            // 005dd360
+	{
+		for (int i = 0; i < renderable3ds.size(); ++i)
+			renderable3ds[i]->render3dAdorn(adorn);
+	}
 
-namespace RBX {
+	void IRenderableBucket::recomputeShouldRender(IRenderable* iR)                      // 005dd400
+	{
+		RBXASSERT(iR->bucket == this);
 
-boost::shared_ptr<Object> __stdcall sub_0044d560()
-{
-	return Creatable<Instance>::create<Team>();
-}
+		if (iR->shouldRender2d())
+		{
+			if (iR->index2d < 0)
+				renderable2ds.fastAppend(iR);
+		}
+		else if (iR->index2d >= 0)
+		{
+			renderable2ds.fastRemove(iR);
+		}
 
-}
+		if (iR->shouldRender3dAdorn())
+		{
+			if (iR->index3d < 0)
+				renderable3ds.fastAppend(iR);
+		}
+		else if (iR->index3d >= 0)
+		{
+			renderable3ds.fastRemove(iR);
+		}
+	}
 
-// INFERRED: sub_0048eda0 (placeholder name for 0048eda0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/BodyMovers.h"
+	void IRenderableBucket::onAdded(IRenderable* iR)                                    // 005dd4c0
+	{
+		RBXASSERT(iR->index2d == -1);
+		RBXASSERT(iR->index3d == -1);
+		RBXASSERT(iR->bucket == NULL);
 
-namespace RBX {
+		iR->bucket = this;
+		recomputeShouldRender(iR);
+	}
 
-boost::shared_ptr<Object> __stdcall sub_0048eda0()
-{
-	return Creatable<Instance>::create<BodyVelocity>();
-}
+	void IRenderableBucket::onRemoving(IRenderable* iR)                                 // 005dd4d0
+	{
+		RBXASSERT(iR->bucket == this);
 
-}
+		if (iR->index2d >= 0)
+			renderable2ds.fastRemove(iR);
 
-// INFERRED: sub_0049a260 (placeholder name for 0049a260 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Feature.h"
+		if (iR->index3d >= 0)
+			renderable3ds.fastRemove(iR);
 
-namespace RBX {
+		iR->bucket = NULL;
 
-boost::shared_ptr<Object> __stdcall sub_0049a260()
-{
-	return Creatable<Instance>::create<Hole>();
-}
+		RBXASSERT(iR->index2d == -1);
+		RBXASSERT(iR->index3d == -1);
+	}
 
-}
-
-// INFERRED: sub_0049a4d0 (placeholder name for 0049a4d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "script/Script.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0049a4d0()
-{
-	return Creatable<Instance>::create<Script>();
-}
-
-}
-
-// INFERRED: sub_004b2df0 (placeholder name for 004b2df0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/JointInstance.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004b2df0()
-{
-	return Creatable<Instance>::create<Glue>();
-}
-
-}
-
-// INFERRED: sub_004b3060 (placeholder name for 004b3060 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "V8DataModel/JointInstance.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004b3060()
-{
-	return Creatable<Instance>::create<Glue>();
-}
-
-}
-
-// INFERRED: sub_005c0be0 (placeholder name for 005c0be0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/DebrisService.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c0be0()
-{
-	return Creatable<Instance>::create<DebrisService>();
-}
-
-}
-
-// INFERRED: sub_005c0e50 (placeholder name for 005c0e50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Explosion.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c0e50()
-{
-	return Creatable<Instance>::create<Explosion>();
-}
-
-}
-
-// INFERRED: sub_005c1330 (placeholder name for 005c1330 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c1330()
-{
-	return Creatable<Instance>::create<DebrisService>();
-}
-
+	void IRenderable::shouldRenderSetDirty()                                            // 005dd540
+	{
+		if (bucket)
+			bucket->recomputeShouldRender(this);
+	}
 }

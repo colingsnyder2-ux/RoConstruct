@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f6910.cpp
+// SceneNode__AutoRecover_0069ff4e.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6910.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff4e.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-#include <stdlib.h>
+// INFERRED: forward to a __thiscall dllimport member with the same `this`
 
-namespace RBX
+namespace Ogre
 {
-class RunService;
-namespace Reflection
-{
-template<class C, class S>
-class SignalDesc {
-public:
-    SignalDesc(const char* name, const char* arg);
-    char pad[64]; // INFERRED: size unknown
-};
+	class Vector3;
+
+	// INFERRED: stand-in for the OgreMain export; only used to produce the
+	// indirect jump through the import slot.
+	class SceneNodeImport
+	{
+	public:
+		__declspec(dllimport) const Vector3& getAutoTrackOffsetImpl(void);
+	};
+
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackOffset(void);
+	};
 }
-}
 
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> StrafingDesc;
-
-// INFERRED: global signal descriptor at 0x97a348
-extern StrafingDesc g_0097a348;
-
-// INFERRED: atexit destructor thunk for g_0097a348 at 0x7ff500
-extern "C" void __cdecl fn_007ff500(void);
-
-extern "C" void __cdecl fn_007f6910(void)
+const Ogre::Vector3& Ogre::SceneNode::getAutoTrackOffset(void)
 {
-    new (&g_0097a348) StrafingDesc("Strafing", "active");
-    atexit(fn_007ff500);
+	return reinterpret_cast<SceneNodeImport*>(this)->getAutoTrackOffsetImpl();
 }

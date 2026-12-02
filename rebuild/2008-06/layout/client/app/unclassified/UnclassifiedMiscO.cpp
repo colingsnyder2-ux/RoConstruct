@@ -1,134 +1,47 @@
-// 00596b30: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
+// =============================================================================
+// AutoRecover_00566070.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00566070.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-typedef boost::detail::tss_adapter<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > F;
-template boost::function1<void, void *, std::allocator<boost::function_base> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: no class header was available. The target is the compiler-generated
+// adjustor{20} thunk for Team's vector deleting destructor. Its code is just
+// "sub ecx,0x14 ; jmp <real deleting dtor>". A thunk cannot be written directly
+// in C++, so this file declares a minimal layout with a polymorphic secondary
+// base at offset 20 (0x14) and defines Team's virtual destructor. The compiler
+// then emits the thunk when it builds the vftable for that secondary base.
 
-// 00596bd0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-typedef boost::detail::tss_adapter<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > F;
-template boost::thread_specific_ptr<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >::thread_specific_ptr();
-
-extern "C" int __fastcall fn_004dd7d0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004dd360(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
-extern "C" int fn_004de1d0(int a1, int a2, int a3);
-
-// INFERRED: builds the 8 corner vertices and 12 triangles (36 indices) of a box
-// from half-extents. The disassembly also sets edi (4,1,2,4,5,0) and uses esi
-// before each fn_004de1d0 call. That is a register-based convention which cannot
-// be reproduced from the declared signature, so those values are not passed.
-extern "C" void fn_004e3570(const float* size, void* vertexBuf, void* indexBuf)
+namespace RBX
 {
-    float v[3];
 
-    fn_004dd7d0(vertexBuf, 0, 8);
-    fn_004dd360(indexBuf, 0, 0x24);
-
-    v[0] = -size[0]; v[1] = -size[1]; v[2] = -size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = -size[0]; v[1] = -size[1]; v[2] = size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = -size[0]; v[1] = size[1]; v[2] = -size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = -size[0]; v[1] = size[1]; v[2] = size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = size[0]; v[1] = -size[1]; v[2] = -size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = size[0]; v[1] = -size[1]; v[2] = size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = size[0]; v[1] = size[1]; v[2] = -size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    v[0] = size[0]; v[1] = size[1]; v[2] = size[2];
-    fn_004de250(vertexBuf, 0, (int)v);
-
-    fn_004de1d0(7, 5, 6);
-    fn_004de1d0(2, 0, 3);
-    fn_004de1d0(7, 6, 3);
-    fn_004de1d0(1, 0, 5);
-    fn_004de1d0(3, 1, 7);
-    fn_004de1d0(6, 4, 2);
-}
-
-// INFERRED: no class header was provided, so the types below are local stand-ins.
-// Layout and cast types are guessed from the disassembly. Not compiled or diffed.
-
-struct Vector3;
-struct Texture { virtual ~Texture() {} };      // INFERRED: ReferenceCountedPointer<Texture> target
-struct BrickMeshBase { virtual ~BrickMeshBase() {} };   // INFERRED: RTTI source type at 0x9413f4
-struct BrickMeshDerived : BrickMeshBase {};             // INFERRED: RTTI target type at 0x941418
-
-struct TexturePtr {                            // INFERRED: G3D::ReferenceCountedPointer<Texture>
-    Texture* p;
-    void setPointer(Texture* t);               // 0x598fa0
+// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+struct TeamPrimaryBase {
+    virtual ~TeamPrimaryBase() {}
+    int pad[4];
 };
 
-extern "C" void* fn_006a0920(int a1);          // operator new, 0x88 bytes
-extern "C" int __fastcall fn_004e3720(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_004e53c0(void* self, int unusedEdx, const Vector3* v,
-                                        int a, int b, int c, int d, int e, float f); // BrickMesh ctor
+// INFERRED: secondary base with a virtual destructor, located at offset 20
+struct TeamSecondaryBase {
+    virtual ~TeamSecondaryBase() {}
+};
 
-extern bool g_flagA;     // 0x9413c0
-extern float g_scratch;  // 0x972758
-extern bool g_scratchB;  // 0x97275c
+class Team : public TeamPrimaryBase, public TeamSecondaryBase {
+public:
+    virtual ~Team();
+};
 
-extern "C" TexturePtr* fn_004e54e0(TexturePtr* out, const Vector3* v,
-                                   int a, int b, int c, int d, int e, float f)
-{
-    out->p = 0;
-    g_scratchB = false;
-    if (g_flagA) {
-        g_scratch = 1.0f;   // INFERRED: constant at 0x826e80
-        void* mem = fn_006a0920(0x88);
-        void* obj = mem ? fn_004e53c0(mem, 0, v, a, b, c, d, e, f) : 0;
-        out->setPointer((Texture*)obj);
-        g_scratch = 0.0f;
-        g_scratchB = true;
-        BrickMeshDerived* d2 = dynamic_cast<BrickMeshDerived*>((BrickMeshBase*)out->p);
-        fn_004e3720(d2, 0);
-        g_scratchB = false;
-        return out;
-    }
-    g_scratch = 0.0f;
-    void* mem = fn_006a0920(0x88);
-    void* obj = mem ? fn_004e53c0(mem, 0, v, a, b, c, d, e, f) : 0;
-    out->setPointer((Texture*)obj);
-    return out;
-}
+Team::~Team() {}
 
-// INFERRED: callee 0x598fa0 is ReferenceCountedPointer<Texture>::setPointer (thiscall, 1 arg, ret void).
-// Target is a thiscall wrapper that forwards its arg and returns this.
-struct FakeTexturePtr;
-
-extern "C" void __fastcall fn_00598fa0(FakeTexturePtr* self, int unusedEdx, void* tex);
-
-extern "C" FakeTexturePtr* __fastcall fn_004dc4e0(FakeTexturePtr* self, int unusedEdx, void* tex)
-{
-    fn_00598fa0(self, 0, tex);
-    return self;
-}
-
-// INFERRED: disassembly shows a cdecl 3-pointer-arg thunk (std::copy_backward<Vector3*,Vector3*>)
-// forwarding to _Copy_backward_opt(first, last, dest, dest, dest, tag). Naming follows fn_<addr> convention.
-namespace Ogre { class Vector3; }
-
-extern "C" Ogre::Vector3* fn_0067f1d0(Ogre::Vector3* first, Ogre::Vector3* last, Ogre::Vector3* dest,
-                                      Ogre::Vector3* destA, Ogre::Vector3* destB, char tag);
-
-extern "C" Ogre::Vector3* fn_004dcd60(Ogre::Vector3* first, Ogre::Vector3* last, Ogre::Vector3* dest)
-{
-    char tag = 0;
-    return fn_0067f1d0(first, last, dest, dest, dest, tag);
-}
+} // namespace RBX

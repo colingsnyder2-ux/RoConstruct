@@ -1,10 +1,10 @@
 // =============================================================================
-// server__NetworkClientServer2008Server.cpp
+// NetworkMiscR.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/server__NetworkClientServer2008Server.cpp
+//   Path    : rebuild/2008-06/layout/client/network/NetworkMiscR.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,150 +16,113 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Server2008.h"
-#include "Network/ClientProxy2008.h"
+// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "Network/Players.h"
-#include "Network/API.h"
-#include "script/Script.h"
-#include "util/standardout.h"
-#include "MessageIdentifiers.h"
-#include <boost/bind.hpp>
 
-namespace RBX
-{
-	// Template members the shared headers only declare (same definitions as TimerService.cpp / ClickDetector.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+class XmlElement;
 
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+typedef boost::_bi::bind_t<void, void (__cdecl*)(const RBX::Network::AbuseReport::Message&, XmlElement*),
+	boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > AbuseVisitFn;
 
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
 
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
+	AbuseMsgList::_Iterator<1> first,
+	AbuseMsgList::_Iterator<1> last,
+	AbuseVisitFn f);
 
-	namespace Network
-	{
-		char sServer[] = "NetworkServer"; // 00939724 (classDescriptor 0049eba0, constructor setName)
-
-		Server::Server()
-			: outgoingPort(0)
-		{
-			setName(sServer);
-			rakPeer->SetMaximumIncomingConnections(64);
-			rakPeer->SetIncomingPassword(API::version.c_str(), (int)API::version.size());
-		}
-
-#ifdef SERVER_HEADER_DECLARES_START
-		void Server::start(int port, int threadSleepTime)
-		{
-			SocketDescriptor d(port, "");
-			if (!rakPeer->Startup(64, threadSleepTime, &d, 1))
-				throw std::runtime_error("Failed to start network server");
-
-			SystemAddress address = rakPeer->GetInternalID();
-			outgoingPort = address.port;
-			StandardOut::singleton()->print(MESSAGE_INFO, "Started network server %s", address.ToString(true));
-
-			updateNetworkSimulator();
-		}
-#endif
-
-		bool Server::serverIsPresent(const Instance* context, bool testInDatamodel)
-		{
-			return ServiceProvider::find<Server>(ServiceProvider::findServiceProvider(context)) != NULL;
-		}
-
-		Server::~Server()
-		{
-		}
-
-		void Server::registerScript(boost::shared_ptr<Instance> instance)
-		{
-			if (Script* script = dynamic_cast<Script*>(instance.get()))
-			{
-				if (script->getScriptId().isNull())
-					names.insert(script->getEmbeddedCode());
-				else
-					names.insert(script->getScriptId().toString());
-			}
-		}
-
-		void Server::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-		{
-			if (oldProvider)
-			{
-				players->setConnection(NULL);
-
-				if (rakPeer->IsActive())
-					rakPeer->Shutdown(1000);
-
-				removeAllChildren();
-
-				players.reset();
-
-				connection.disconnect();
-			}
-
-			Peer::onServiceProvider(oldProvider, newProvider);
-
-			if (newProvider)
-			{
-				players = shared_from(newProvider->create<Players>());
-
-				players->setConnection(peerInterface());
-
-				newProvider->visitDescendents(boost::bind(&Server::registerScript, this, _1));
-				connection = Instance::event_descendentAdded.connect(
-					const_cast<ServiceProvider*>(newProvider),
-					boost::bind(&Server::registerScript, this, _1),
-					10);
-			}
-		}
-
-		Server::ClientProxy::ClientProxy(SystemAddress systemAddress, Server* server)
-			: Replicator(systemAddress, server->peerInterface()),
-			  server(server)
-		{
-		}
-
-		Server::ClientProxy::~ClientProxy()
-		{
-		}
-
-		PluginReceiveResult Server::OnReceive(RakPeerInterface* peer, Packet* packet)
-		{
-			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);
-			if (result != RR_CONTINUE_PROCESSING)
-				return result;
-
-			if (packet->data[0] == ID_NEW_INCOMING_CONNECTION)
-			{
-				try
-				{
-					StandardOut::singleton()->print(MESSAGE_INFO, "New connection from %s\n", packet->systemAddress.ToString());
-
-					boost::shared_ptr<ClientProxy> proxy = Creatable<Instance>::create<ClientProxy>(packet->systemAddress, this);
-					proxy->setParent(this);
-					proxy->sendTop();
-
-					event_IncommingConnection.fire(this, packet->systemAddress.ToString(), proxy);
-				}
-				catch (std::exception& e)
-				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Server::OnReceive packet %d: %s", packet->data[0], e.what());
-				}
-			}
-
-			return RR_CONTINUE_PROCESSING;
-		}
-	}
+// INFERRED: minimal local declarations; the native headers are not included
+// because the previous include path did not exist. Mangled names match the
+// disassembly comments.
+namespace G3D {
+class Vector2 {
+public:
+    float x, y;
+    Vector2() {}
+};
+class Vector3 {
+public:
+    float x, y, z;
+    Vector2 xz() const;
+};
+class CoordinateFrame {
+public:
+    float rotation[9];
+    Vector3 translation;
+};
 }
 
-template class boost::scoped_ptr<RakPeer>;
-template class std::_Tree<std::_Tset_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,0> >::_Node *>;
-template class std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
+namespace RBX {
+class ModelInstance;
+class PartInstance {
+public:
+    const G3D::CoordinateFrame& getCoordinateFrame() const;
+};
+class Humanoid {
+public:
+    static PartInstance* getHeadFromCharacter(const ModelInstance* character);
+};
+}
+
+// INFERRED: owner object type unknown; accessed by offset, as in the disassembly.
+struct MapView;
+struct MapScale;
+
+extern "C" MapScale* fn_00492e00(MapView* self);
+extern "C" void __fastcall fn_00489910(MapView* self, int unusedEdx, float* outRect);
+extern "C" void __fastcall fn_0048b8a0(MapView* self, int unusedEdx, float* rect, const void* a, const void* b);
+extern "C" void __fastcall fn_0048ae50(void* target, int unusedEdx, float* rect);
+
+extern "C" const double kScaleLimitHi; // 0x00821e00 INFERRED name
+extern "C" const double kScaleLimitLo; // 0x00821df8 INFERRED name
+extern "C" const float kFloatOne;      // 0x00819bac INFERRED name
+extern "C" const float kFloatBias;     // 0x0081c434 INFERRED name
+
+// INFERRED: __thiscall, one stack arg (ret 4); the arg is the thiscall target of fn_0048ae50.
+extern "C" void __fastcall fn_004930d0(MapView* self, int unusedEdx, void* target)
+{
+    char* base = reinterpret_cast<char*>(self);
+    MapScale* scaleObj = fn_00492e00(self);
+    RBX::ModelInstance* character = *reinterpret_cast<RBX::ModelInstance**>(base + 0x170);
+    if (!scaleObj || !character)
+        return;
+
+    RBX::PartInstance* head = RBX::Humanoid::getHeadFromCharacter(character);
+    if (!head)
+        return;
+
+    // INFERRED: out buffer layout from stack offsets (+0, +8, +0x10 read).
+    float view[6];
+    fn_00489910(self, 0, view);
+    float w = view[2] - view[0];
+    float h = view[4] - view[2];
+
+    G3D::Vector2 pos = head->getCoordinateFrame().translation.xz();
+
+    char* so = reinterpret_cast<char*>(scaleObj);
+    double scale = (double)(1.0f / *reinterpret_cast<float*>(so + 0x1c0)) * *reinterpret_cast<double*>(so + 0x1c8);
+
+    // INFERRED: clamp branches reconstructed from the x87 flow; exact operand order is a guess.
+    float a, b;
+    if (kScaleLimitHi > scale) {
+        a = w * kFloatOne;
+        b = h * kFloatOne;
+    } else if (kScaleLimitLo > scale) {
+        a = w;
+        b = h;
+    } else {
+        a = w + kFloatBias;
+        b = h + kFloatBias;
+    }
+    float fa = (float)scale * a;
+    float fb = (float)scale * b;
+
+    float rect[4];
+    rect[0] = pos.x - fa;
+    rect[1] = pos.y - fb;
+    rect[2] = pos.x + fa;
+    rect[3] = pos.y + fb;
+
+    fn_0048b8a0(self, 0, rect, reinterpret_cast<const void*>(0x96fdd0), reinterpret_cast<const void*>(0x96fcf0));
+    fn_0048ae50(target, 0, rect);
+}

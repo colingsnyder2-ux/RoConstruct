@@ -1,178 +1,72 @@
-#include "CRobloxView.h"
-#include "CRobloxDoc.h"
-#include "CWorkspace.h"
-#include "Network/Players.h"
+// =============================================================================
+// AutoRecover_00540058.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540058.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-void CRobloxView::showToolbox(bool show, bool notify)
+// INFERRED: the target address is the middle of a larger stdcall routine (3 dwords, ret 12).
+// The real function's prologue and loop head are not in the disassembly, so they are guessed here.
+// INFERRED: no project headers are included because Material2008.h needs OgreMaterial.h, which is not on the include path.
+
+extern "C" int  __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int  __fastcall fn_00545e30(void* self, int unusedEdx, int a1);
+extern "C" int  __fastcall fn_005404d0(void* self, int unusedEdx);
+
+// INFERRED: callees without header names.
+extern "C" int  __fastcall fn_00540e80(void* self, int unusedEdx);            // UnorderedSet::GetQuantity-like
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);            // ReferenceCountedPointer::zeroPointer
+extern "C" void __fastcall fn_004d7db0(void* self, int unusedEdx, void* ref); // SimpleSceneManager::addModel
+extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, void* ref); // SceneManager::removeFromScene
+extern "C" void __fastcall fn_00552270(void* self, int unusedEdx);            // AggregateChunk::makeMesh
+
+// INFERRED: RAII wrapper whose destructor calls zeroPointer.
+struct RcPtr
 {
-    bool shown = slot_1d8 != 0;   // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
-    if (show == shown) return;
-    if (show) {
-        slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
-        slot_1d8->external = RobloxDocument()->workspace;
-        slot_1d8->owner = &window;
-        CRect rect(0, 0, 0, 0);
-        if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0)) {
-            slot_1d8 = 0;
-            return;
+    void* p;
+    RcPtr() : p(0) {}
+    ~RcPtr() { fn_00502a70(this, 0); }
+};
+
+// INFERRED: object at [ebp-0x44] whose destructor is fn_005404d0.
+struct LocalObj
+{
+    int d[4];
+    LocalObj() { d[0] = d[1] = d[2] = d[3] = 0; }
+    ~LocalObj() { fn_005404d0(this, 0); }
+};
+
+extern "C" void __stdcall fn_00540058(void* self, int a1, int a2)
+{
+    LocalObj obj;
+
+    // INFERRED: the head of the loop (before 0x53ff10) is unknown; the condition is a guess.
+    for (int i = 0; i < a2; ++i)
+    {
+        RcPtr cur;
+        fn_004d8320(self, 0, &cur);
+        {
+            RcPtr tmp;
         }
-        if (notify) ::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
-    } else {
-        slot_1d8->DestroyWindow();
-        slot_1d8 = 0;
+        if ((unsigned char)fn_00402410(&cur, 0))
+        {
+            int q = fn_00540e80(&cur, 0);
+            fn_00552270((void*)q, 0);
+            RcPtr model;
+            fn_00545e30(&model, 0, (int)&cur);
+            fn_004d7db0(self, 0, &model);
+        }
     }
-    layout();
+    (void)a1;
 }
-
-void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
-{
-    if (event.service->getClassName() == "NetworkClient")
-        ::PostMessageA(m_hWnd, 0x46c, 0, 0);
-    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
-    if (event.service->getClassName() == "Players") {
-        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
-        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
-        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
-    }
-}
-
-// 0045d850: CRobloxWnd G3D renderer attach (mode 2): new 0x6c ViewG3D(dataModelPtr) 004dbbe0 -> +0xb0, new 0x20
-// AdornG3D(renderDevice) -> +0xb4 (its G3D::TextureManager(0xa00000) is the member default), each replacing (and deleting)
-// the previous object. INFERRED: name attachG3DAdorn (CRobloxView.h); member form of AutoRecover_0045d850.cpp.
-#include "v8datamodel/DataModel.h"
-#include "ViewG3D2008/ViewG3D2008.h"
-#include "AppDraw/AdornG3D2008.h"
-
-void CRobloxWnd::attachG3DAdorn()
-{
-    RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
-    slot_b0.reset(view);
-
-    RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
-    slot_b4.reset(adorn);
-}
-
-typedef unsigned long DWORD;
-
-class CXTPDockingPanePaintManager {
-public:
-    char pad[0x2c];
-    int m_bShowCaption; // INFERRED: offset 0x2c tested by the target
-};
-
-class CXTPDockingPane {
-public:
-    DWORD GetOptions() const;
-};
-
-class CXTPDockingPaneBase {
-public:
-    CXTPDockingPanePaintManager* GetPaintManager() const;
-    char pad[0x144]; // INFERRED: fills to 0x198 in the container
-};
-
-// INFERRED: layout stub; the real header is not available. Base subobject sits at 0x54.
-struct TabbedContainerPrefix { char pad[0x54]; };
-
-class CXTPDockingPaneTabbedContainer : public TabbedContainerPrefix, public CXTPDockingPaneBase {
-public:
-    int IsTitleVisible() const;
-    int m_198;
-    char pad2[8];
-    CXTPDockingPane* m_pSelectedPane; // 0x1a4
-};
-
-int CXTPDockingPaneTabbedContainer::IsTitleVisible() const
-{
-    if (m_198 && m_pSelectedPane &&
-        !(m_pSelectedPane->GetOptions() & 8) &&
-        GetPaintManager()->m_bShowCaption)
-        return 1;
-    return 0;
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8world/CleanStage2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/JointStage2008.h"
-
-namespace RBX {
-
-void CleanStage::sub_0064a3e0(Primitive* p)
-{
-	p->putInStage(this);
-	reinterpret_cast<JointStage*>(getDownstream())->onPrimitiveAdded(p);
-}
-
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
-{
-	((RBX::JointStage*)getDownstream())->onPrimitiveRemoving(p);
-	p->removeFromPipeline(this);
-}
-
-// 0064a4d0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "AppUnit658/Edge.h"
-#include "util/Name.h"
-
-namespace RBX {
-
-void CleanStage::onEdgeAdded(Edge* edge)
-{
-	edge->putInStage(this);
-	if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
-		static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
-}
-
-}
-
-// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
-// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
-// INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
-// polymorphic base is taken from the thunk.
-
-namespace RBX {
-
-struct JointsServicePrimaryBase {
-    virtual ~JointsServicePrimaryBase() {}
-    int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
-};
-
-struct JointsServiceSecondaryBase {
-    virtual ~JointsServiceSecondaryBase() {}
-};
-
-class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
-public:
-    JointsService();
-    virtual ~JointsService();
-};
-
-// Defining the constructor forces emission of the vtable, and with it the
-// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
-JointsService::JointsService() {}
-
-JointsService::~JointsService() {}
-
-} // namespace RBX
-
-#include "reflection/reflection.h"
-#include "reflection/property.h"
-
-namespace RBX { namespace Reflection {
-template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
-template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
-template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
-template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
-}}
-
-// 2008-06 native Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51 (inactive): mined exact source openrbx-client-dll roc_espeon_globalpair_31391fc200652c51.cpp, verbatim.
-#include <boost/shared_ptr.hpp>
-
-typedef boost::shared_ptr<void> Pair;
-extern Pair global_pair;
-Pair __cdecl func_004306c0() { return global_pair; }

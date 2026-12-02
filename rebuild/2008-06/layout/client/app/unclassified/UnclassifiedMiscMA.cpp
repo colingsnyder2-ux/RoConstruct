@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd1a.cpp
+// AutoRecover_004ab470.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd1a.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ab470.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.
-namespace Ogre
-{
-	class Renderable;
-}
+// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
+extern "C" unsigned int __cdecl fn_00572690();
 
-extern "C" __declspec(dllimport) bool __fastcall rgmain_Renderable_getNormaliseNormals(const Ogre::Renderable* self);
-
-namespace Ogre
-{
-	class Renderable
-	{
-	public:
-		virtual bool getNormaliseNormals(void) const;
-	};
-
-	bool Renderable::getNormaliseNormals(void) const
-	{
-		return rgmain_Renderable_getNormaliseNormals(this);
-	}
+extern "C" unsigned int fn_004ab470() {
+    static unsigned int value = fn_00572690();
+    return value;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Primitive__PrimitiveGetJoint.cpp
+// ViewG3D__ViewRbxGfxDescendant2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive__PrimitiveGetJoint.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/ViewG3D__ViewRbxGfxDescendant2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,50 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive.h"
-#include "v8world/Contact2008.h"
-#include "v8world/Joints2008.h"
-
-namespace RBX
+#include "RenderLib/ViewNew2008.h"
+#include "ViewG3D2008/ViewG3D2008.h"
+#include "ViewNew/PartChunk.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Decal.h"
+namespace RBX { namespace ViewNew {
+void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
 {
+    if (PartInstance* part=dynamic_cast<PartInstance*>(descendent.get())) {
+        new Part(shared_from(part),this);
+        return;
+    }
+    PartInstance* parent=dynamic_cast<PartInstance*>(descendent->getParent());
+    if (parent) {
+        if (RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get())) {
+            new Texture(texture,parent,this);
+            return;
+        }
+    }
+    if (RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get()))
+        new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
+}
+} }
 
-// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
-Joint* Primitive::getJoint(int i) const
+namespace RBX { namespace ViewNew {
+void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
 {
-    return rbx_static_cast<Joint*>(joints.edges[i]);
+    PartInstance* part=dynamic_cast<PartInstance*>(descendent.get());
+    if (part) {
+        new Part(shared_from(part),this);
+    }
+    else {
+        if (PartInstance* parentPart=dynamic_cast<PartInstance*>(descendent->getParent())) {
+            RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get());
+            if (texture) {
+                new Texture(texture,parentPart,this);
+                return;
+            }
+        }
+        RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get());
+        if (decal) {
+            new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
+            return;
+        }
+    }
 }
-
-}
+} }

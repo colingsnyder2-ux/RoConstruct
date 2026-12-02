@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e2420.cpp
+// AutoRecover_00578c20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e2420.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00578c20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_0097a88c[];
-extern "C" char g_0097a980[];
-// INFERRED: no native class header available; file-local layout mirrors the verified analog.
-struct Local_005e2420_Instance {
-    char padding[0x288];
-    float value;
+// INFERRED: no class header available; callees declared by address. Target is a
+// __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
+
+struct ArrayAndFlags {
+    unsigned char array[0xc];   // G3D::Array<Vector4>
+    unsigned char flagA;        // +0xc
+    unsigned char flagB;        // +0xd
 };
 
-extern "C" int fn_004651c0(int a1);
-extern "C" void __fastcall fn_0040db00(Local_005e2420_Instance* self, int unusedEdx, void* descriptor);
-extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
-extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, const float* value, int flags);
-extern "C" void __fastcall fn_00555350(int self);
+extern "C" int   fn_00574fe0(void* self);                                           // cdecl, returns mode 0..4
+extern "C" ArrayAndFlags* fn_00577690();                                            // cdecl, no args
+extern "C" void  __fastcall fn_00576f90(void* dst, int unusedEdx, const void* src); // G3D::Array<Vector4>::operator=
+extern "C" void* __fastcall fn_004125d0(void* self, int unusedEdx);                 // ServiceProvider::find<Players>
+extern "C" void  __fastcall fn_004995d0(void* players, int unusedEdx, ArrayAndFlags* arg);
+extern "C" void* fn_0049ac80(void* instance);                                       // Players::findLocalPlayer (static, cdecl)
+extern "C" void  __fastcall fn_004930d0(void* player, int unusedEdx, ArrayAndFlags* arg);
 
-extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unusedEdx, float v)
+extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags* arg)
 {
-    if (v != self->value) {
-        self->value = v;
-        fn_0040db00(self, 0, (void*)(unsigned)g_0097a980);
-        void* entry = fn_0056b620((void*)(unsigned)g_0097a88c, 0, self->padding + 0x14);
-        if (entry)
-            fn_005e1f00((char*)entry + 0x10, 0, &v, 0);
-        int provider = fn_004651c0((int)self);
-        if (provider)
-            fn_00555350(provider);
+    switch (fn_00574fe0(self)) {
+    case 0:
+        if (self) {
+            void* players = fn_004125d0(self, 0);
+            if (players)
+                fn_004995d0(players, 0, arg);
+        }
+        break;
+    case 1:
+    case 2: {
+        void* player = fn_0049ac80(self);
+        if (player)
+            fn_004930d0(player, 0, arg);
+        break;
+    }
+    case 3:
+    case 4: {
+        ArrayAndFlags* src = fn_00577690();
+        fn_00576f90(arg, 0, src);
+        arg->flagA = src->flagA;
+        arg->flagB = src->flagB;
+        break;
+    }
     }
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// logmanager__TextureCollect2008.cpp
+// WinMiscL.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/logmanager__TextureCollect2008.cpp
+//   Path    : rebuild/2008-06/layout/client/win/WinMiscL.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef OGRE_NONCLIENT_BUILD
-#include <OgreTextureManager.h>
-#include <OgreLogManager.h>
-#include <OgreStringConverter.h>
+// 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
+#include <afxwin.h>
+#include "LuaFunctionCom2008.h"
 
-namespace Ogre
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
+template class ATL::CComObject<CLuaFunction>;
+
+CLuaFunction::CLuaFunction() : identity() {}
+
+struct _GUID;
+
+
+// INFERRED: unknown global CComTypeInfoHolder instance at 0x00928bd8
+extern "C" ATL::CComTypeInfoHolder g_00928bd8;
+
+// INFERRED: first argument is unused; the remaining five are forwarded to
+// the static CComTypeInfoHolder instance.
+extern "C" long __stdcall fn_00408150(void* unused,
+                                      const _GUID* riid,
+                                      wchar_t** rgszNames,
+                                      unsigned int cNames,
+                                      unsigned long lcid,
+                                      long* rgdispid)
 {
-void releaseUnusedResources(ResourceManager&, const String&, const StringVector&);
-}
-namespace PlayerNativeMaterial
-{
-void collectUnusedTextures() {
-    static int count = 0;
-    if (++count % 32 == 0) {
-        int before = Ogre::TextureManager::getSingleton().getMemoryUsage();
-        Ogre::StringVector keep;
-        keep.push_back("*\\content\\*");
-        Ogre::releaseUnusedResources(Ogre::TextureManager::getSingleton(), "Texture", keep);
-        int after = Ogre::TextureManager::getSingleton().getMemoryUsage();
-        Ogre::LogManager::getSingleton().logMessage("Tex usage: "
-            + Ogre::StringConverter::toString(before) + " => " + Ogre::StringConverter::toString(after));
-    }
-}
+    return g_00928bd8.GetIDsOfNames(*riid, rgszNames, cNames, lcid, rgdispid);
 }

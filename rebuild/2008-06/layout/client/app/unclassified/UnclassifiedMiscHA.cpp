@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f9090.cpp
+// AutoRecover_007efc80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9090.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efc80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <new>
-#include <stdlib.h>
-
-// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
-extern std::string g_0097daa0;
-
-// INFERRED: atexit destructor stub for g_0097daa0 at 0x801470
-extern "C" void __cdecl fn_008014c0(void);
-
-extern "C" void __cdecl fn_007f9090(void)
+// INFERRED: no Name header was shown, so I declare a minimal RBX::Name locally for the call.
+namespace RBX
 {
-    new (&g_0097daa0) std::string("q0adorn");
-    atexit(fn_008014c0);
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
 }
+
+// INFERRED: the global at 0x96ee40 holds the returned reference, so it is a reference to Name.
+// Its initializer is the dynamic initializer this file defines.
+const RBX::Name& tag_ldraw_filename = RBX::Name::declare("ldraw_filename", -1);

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541400.cpp
+// AutoRecover_0042b080.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541400.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0042b080.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,43 +16,41 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout of the clipper object and the 8-byte sort pair; only the field at +0x10 is used here.
-struct ClipperSelf {
-    int pad0;
-    int pad1;
-    int pad2;
-    int pad3;
-    int endPtr; // +0x10: end of vertex array
-};
+#include <stddef.h>
+#include <new>
 
-struct SortedPair {
-    int a;
-    int b;
-};
+// INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
+extern "C" void* fn_006a0920(int size);
+// INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
+// It returns "this" in eax, like any MSVC constructor.
+extern "C" int __fastcall fn_0042b010(void* self, int unusedEdx, int a1);
 
-extern "C" int __fastcall fn_00541360(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int __fastcall fn_005414a0(void* self, int unusedEdx, int a1, int a2);
-// ConvexHull2<float>::SortedVertex::operator!=
-extern "C" bool __fastcall fn_00540f20(SortedPair* self, int unusedEdx, SortedPair* other);
-// stdext::unchecked_copy<Vertex*,Vertex*>
-extern "C" int __cdecl fn_00545e60(int first, int last, int dest);
-
-extern "C" SortedPair* __fastcall fn_00541400(ClipperSelf* self, int unusedEdx, SortedPair* ret,
-                                              int a1, int a2, int a3, int a4)
+// INFERRED: layout is vptr (4 bytes), padding to 8, then the boost::function 'held' member; 0x28 bytes total.
+struct HolderClone
 {
-    SortedPair first;
-    SortedPair second;
+    char data[0x28];
 
-    fn_00541360(self, 0, (int)&first, a1, a2);
-    fn_00541360(self, 0, (int)&second, a3, a4);
-
-    if (fn_00540f20(&first, 0, &second)) {
-        int newEnd = fn_00545e60(second.b, self->endPtr, first.b);
-        fn_005414a0(self, 0, newEnd, self->endPtr);
-        self->endPtr = newEnd;
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((int)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
     }
 
-    ret->a = first.a;
-    ret->b = first.b;
-    return ret;
+    // INFERRED: the constructor is not defined here. Its symbol is aliased to
+    // fn_0042b010, so the compiler sees a real, non-inlined constructor call
+    // whose return value (this) is used as the result of the new-expression.
+    explicit HolderClone(const void* heldSrc);
+};
+
+// INFERRED: linker alias from the constructor's mangled name to the extern "C" fastcall helper.
+#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_0042b010@12")
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone() const
+extern "C" void* __fastcall fn_0042b080(void* self, int unusedEdx)
+{
+    // return new holder(held);
+    return new HolderClone((char*)self + 8);
 }

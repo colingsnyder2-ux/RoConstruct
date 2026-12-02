@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004dbaa0.cpp
+// AutoRecover_00540f70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004dbaa0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540f70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: boost::signals slot-like object: shared_ptr<data_t> at +0, sub-object at +8.
-struct SlotObj {
-    void* px;
-    void* pn;
-};
+// INFERRED: unknown class; self+4 holds a G3D::Texture*, result is a ReferenceCountedPointer<Texture> built in the caller-supplied slot (ret 4).
+struct Texture;
+struct RcpTexture { Texture* p; };
+struct Holder { int pad; Texture* tex; };
 
-extern "C" int __fastcall fn_004db9e0(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+extern "C" RcpTexture* __fastcall fn_004e6030(RcpTexture* self, int unusedEdx, Texture* t);
 
-extern "C" SlotObj* __fastcall fn_004dbaa0(SlotObj* self, int unusedEdx, int* arg)
+extern "C" RcpTexture* __fastcall fn_00540f70(Holder* self, int unusedEdx, RcpTexture* out)
 {
-    self->px = 0;
-    self->pn = 0;
-    fn_004db9e0((char*)self + 8, 0, arg[0], arg[1], 0);
-    void* d = (void*)fn_006a0920(0x28);
-    if (d)
-        fn_0041ad40(d, 0);
-    fn_0041b0f0(self, 0, d);
-    fn_00595840(self, 0);
-    return self;
+    int flags = 0;
+    fn_004e6030(out, 0, self->tex);
+    flags |= 1;
+    (void)flags;
+    return out;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Node__AutoRecover_0069fe70.cpp
+// AutoRecover_007f2760.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2760.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.
+#pragma optimize("g", off)
+struct VAR {
+    void m();
+};
+extern VAR g_00973960; // INFERRED: global VAR instance at 0x973960
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" void fn_007fc6a0(void); // INFERRED: atexit destructor stub
 
-namespace Ogre
+extern "C" void fn_007f2760()
 {
-	class Node
-	{
-	public:
-		virtual void setInitialState();
-	};
-}
-
-// INFERRED: stand-in for the imported rgmain export, which takes this in ecx.
-extern "C" __declspec(dllimport) void __fastcall rgmain_Ogre_Node_setInitialState(Ogre::Node* self);
-
-void Ogre::Node::setInitialState()
-{
-	rgmain_Ogre_Node_setInitialState(this);
+    g_00973960.m(); // INFERRED: stands in for G3D::VAR::VAR() on the global
+    atexit(fn_007fc6a0);
 }

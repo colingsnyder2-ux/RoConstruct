@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004db4f0.cpp
+// AutoRecover_00540d60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db4f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00540d60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,69 +16,30 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout/types from disassembly only; ViewBase dtor is a real virtual dtor so SEH frame appears.
-struct IObj {
-    virtual ~IObj();
-};
-struct IRes {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void release();
-};
-struct MatFactory { ~MatFactory(); };
-struct TexTable {
-    virtual ~TexTable();
+// INFERRED: this looks like std::set<int>::clear() / _Tree::clear():
+//   _Erase(_Root()); _Root() = _Myhead; _Mysize = 0; _Lmost() = _Myhead; _Rmost() = _Myhead;
+// The class has no known name, so a minimal layout is declared here.
+struct TreeSetInt {
+    char pad[0x18];
+    void* myhead;   // +0x18
+    unsigned mysize; // +0x1c
 };
 
-namespace RBX
+// INFERRED: _Parent()/_Root() accessor, returns a reference to the root node pointer.
+// Declared with 0 stack args to match the disassembly (no pushes before the call).
+extern "C" void** __fastcall fn_005423f0(void* self, int unusedEdx);
+// INFERRED: _Erase(node)
+extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, void* node);
+// INFERRED: _Lmost() (mangled in the original as std::_Tree<...>::_Lmost)
+extern "C" void** __fastcall fn_005508e0(void* self, int unusedEdx);
+// INFERRED: _Rmost()
+extern "C" void** __fastcall fn_0054cec0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_00540d60(TreeSetInt* self, int unusedEdx)
 {
-class ViewBase {
-public:
-    virtual ~ViewBase();
-};
-}
-
-extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
-extern "C" int fn_004db130(void);
-extern "C" int fn_004db040(void);
-extern "C" int fn_004daf50(void);
-extern "C" int fn_004db310(void);
-extern "C" int fn_004db220(void);
-extern "C" int fn_004db400(void);
-extern "C" void flushCache_004e5670(void);
-
-struct ViewNewLike : RBX::ViewBase {
-    IRes* res;
-    IObj* obj;
-    TexTable* table;
-    MatFactory* mat;
-    void* extra;
-    virtual ~ViewNewLike() {
-        res->release();
-        if (obj)
-            delete obj;
-        obj = 0;
-        if (mat) {
-            mat->~MatFactory();
-            operator delete(mat);
-        }
-        mat = 0;
-        if (table)
-            delete table;
-        table = 0;
-        if (extra)
-            fn_004b3380(extra, 0);
-        fn_004db130();
-        fn_004db040();
-        fn_004daf50();
-        flushCache_004e5670();
-        fn_004db310();
-        fn_004db220();
-        fn_004db400();
-    }
-};
-
-extern "C" void __fastcall fn_004db4f0(ViewNewLike* self, int unusedEdx) {
-    self->~ViewNewLike();
+    fn_00541ef0(self, 0, *fn_005423f0(self, 0));
+    *fn_005423f0(self, 0) = self->myhead;
+    self->mysize = 0;
+    *fn_005508e0(self, 0) = self->myhead;
+    *fn_0054cec0(self, 0) = self->myhead;
 }

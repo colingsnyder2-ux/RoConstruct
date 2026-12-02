@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004eef30.cpp
+// AutoRecover_00552a60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004eef30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552a60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,73 +16,67 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: best-effort reconstruction, not compiled or diffed. Table layout is a guess from the disassembly.
-
-extern "C" int __fastcall fn_004e96f0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-extern "C" int fn_006a0920(int a1);
-extern "C" int fn_004ed2c0(void);
-extern "C" void fn_00557330(void (*f)(), long* flag);
-extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
-extern "C" void __fastcall fn_004fd6b0(void* self, int unusedEdx, int vec, int type);
-extern "C" void fn_004d9810(void);
-
-// INFERRED: local stand-ins for the registry table and its hash nodes
-struct Local_004eef30Node {
-    unsigned key;
-    unsigned key2;
-    char value[0x10];
-    Local_004eef30Node* next;
+// INFERRED: iterator type is an 8-byte POD; element type is a node holding a deque-like
+// container at +0xc and an index at +0x24.
+struct Fn552a60Iter {
+    int a;
+    int b;
 };
 
-struct Local_004eef30Table {
-    char pad[8];
-    Local_004eef30Node** buckets;
-    unsigned numBuckets;
-    char mutex[0x4c];
-    int counter;
-};
+extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00552e60(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_005529b0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00552ec0(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005528e0(void* self, int unusedEdx, int a1, int a2);
 
-extern Local_004eef30Table* g_0097272c;
-extern long g_00972744;
+// INFERRED: iterator helpers (compare, increment, dereference), container size/back
+extern "C" int __fastcall fn_00540f20(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00541160(void* self, int unusedEdx);
+extern "C" int* __fastcall fn_005462c0(void* self, int unusedEdx);
+extern "C" char* __fastcall fn_00541180(void* self, int unusedEdx);
+extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);
+extern "C" int* __fastcall fn_00552e90(void* self, int unusedEdx);
 
-extern "C" void* fn_004eef30(int vec, unsigned type)
+extern "C" int __fastcall fn_00552a60(char* self, int unusedEdx)
 {
-    fn_00557330(fn_004d9810, &g_00972744);
-    Local_004eef30Table* t = g_0097272c;
-    fn_00563090(t->mutex, 0);
+    int total = 0;
+    Fn552a60Iter it;
+    Fn552a60Iter endIt;
 
-    Local_004eef30Node* n = t->buckets[type % t->numBuckets];
-    for (; n; n = n->next)
-        if (n->key == type && n->key2 == type)
+    fn_00540630(self + 8, 0, (int)&it);
+    for (;;) {
+        int e = fn_00540660(self + 8, 0, (int)&endIt);
+        if (!(unsigned char)fn_00540f20(&it, 0, e))
             break;
-    if (!n) {
-        fn_004e96f0(t, 0, 0, 0);
-        n = t->buckets[type % t->numBuckets];
-        for (; n; n = n->next)
-            if (n->key == type && n->key2 == type)
-                break;
+        int* p = fn_005462c0(&it, 0);
+        p[0x24 / 4] = 0;
+        fn_00541160(&it, 0);
     }
 
-    if (!fn_004e5cd0(n->value, 0, vec))
-        fn_004e7630(n->value, 0, vec, 0);
-
-    void** slot = (void**)fn_004e5d30(n->value, 0, vec);
-    void* result = *slot;
-    if (!result) {
-        void* mem = (void*)fn_006a0920(0x8c);
-        if (mem) {
-            fn_004fd6b0(mem, 0, vec, (int)type);
-            result = mem;
+    Fn552a60Iter it2;
+    Fn552a60Iter endIt2;
+    fn_00540630(self + 8, 0, (int)&it2);
+    for (;;) {
+        int e = fn_00540660(self + 8, 0, (int)&endIt2);
+        if (!(unsigned char)fn_00540f20(&it2, 0, e))
+            break;
+        char* node = fn_00541180(&it2, 0);
+        while (*(unsigned*)(node + 0x24) < fn_00546320(node + 0xc, 0)) {
+            int* slot = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
+            int other = *slot;
+            char* found = (char*)fn_005529b0(self, 0, other);
+            if (found != node) {
+                int* last = fn_00552e90(node + 0xc, 0);
+                int* dst = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
+                *dst = *last;
+                fn_00552ec0(node + 0xc, 0);
+                total += fn_005528e0(self, 0, other, (int)found);
+            } else {
+                *(int*)(node + 0x24) += 1;
+            }
         }
-        *slot = result;
-        if (++t->counter % 100 == 0)
-            fn_004ed2c0();
+        fn_00541160(&it2, 0);
     }
-    fn_005630e0(t->mutex, 0);
-    return result;
+    return total;
 }

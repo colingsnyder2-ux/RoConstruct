@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00633c10.cpp
+// AutoRecover_007fbed0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00633c10.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fbed0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-// INFERRED: boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone();
-// operator new = fn_006a0920 (cdecl, only the size is passed); copy ctor body = fn_00633ba0.
-extern "C" int fn_006a0920(int a1);
-extern "C" int __fastcall fn_00633ba0(void* self, int unusedEdx, int a1);
+// INFERRED: unknown globals declared as externs
+extern "C" void* g_00971350;
+extern "C" void* g_00971338;
+// INFERRED: base vtable symbol stored at 0x80b730
+extern "C" char g_0080b730;
 
-struct Local_00633c10
+extern "C" void fn_007fbed0(void)
 {
-    int vtbl;
-    int held[9];
-
-    // INFERRED: the original new-expression has an EH frame, so operator new/delete are class-scope.
-    static void* operator new(unsigned int size) { return (void*)fn_006a0920((int)size); }
-    static void operator delete(void*) {}
-
-    Local_00633c10(char* src) { fn_00633ba0(this, 0, (int)src); }
-};
-
-extern "C" Local_00633c10* __fastcall fn_00633c10(char* self, int unusedEdx)
-{
-    return new Local_00633c10(self + 8);
+    if (g_00971350)
+        operator delete(g_00971350);
+    g_00971338 = &g_0080b730;
 }

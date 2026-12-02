@@ -1,73 +1,73 @@
-// 2008-06 native Codejock PX_Enum<TEnum> instances (inactive): vendor Common/XTPPropExchange.h template (read-only,
-// xtp-11.2.2), a tail call into PX_Int(pPX, name, (int&)value, (int)default); the exe keeps one 5-byte jmp thunk each.
-//   XTPCalendarPatternEnd 00417b30, XTPTaskPanelItemLayout 00445b50, XTPTaskPanelItemType 00447e00
-// Batch 51 (evidence against the two later addresses): 00447e00 jumps to 00447da0, the function-local-static singleton
-// whose constructor is 00447060 ("AASamples", vftable 00815ec8), i.e. EnumDesc<CRenderSettings::AASamples>::
-// callDoSingleton (Thunk_00447e70.cpp); 00445b50 jumps to ~FactoryProduct<CRenderSettings, GlobalSettings::Item,
-// sRenderSettings> 00445410 and is called only by the unwind funclet 007c0f60 of GlobalSettingsItem<CRenderSettings>()
-// 00448120 (state 0, the base at ebp-0x54), i.e. a CRenderSettings Described/DescribedCreatable base destructor. The
-// XTPTaskPanelItemLayout / XTPTaskPanelItemType instances below therefore have no confirmed address.
-#include "Common/XTPPropExchange.h"
-#include "Calendar/XTPCalendarDefines.h"
-#include "TaskPanel/XTPTaskPanelDefines.h"
-
-template BOOL AFX_CDECL PX_Enum<XTPCalendarPatternEnd>(CXTPPropExchange*, LPCTSTR, XTPCalendarPatternEnd&, XTPCalendarPatternEnd);
-template BOOL AFX_CDECL PX_Enum<XTPTaskPanelItemLayout>(CXTPPropExchange*, LPCTSTR, XTPTaskPanelItemLayout&, XTPTaskPanelItemLayout);
-template BOOL AFX_CDECL PX_Enum<XTPTaskPanelItemType>(CXTPPropExchange*, LPCTSTR, XTPTaskPanelItemType&, XTPTaskPanelItemType);
-
-// 2008-06 native rows of the reflection-metadata unit inside the application range 00440000..00444000 (inactive).
-// Verified by tests/record_native_app_unit440.py. Every header is read-only here: reflection/Metadata.h (Reflection
-// 0x134 with the Classes child at +0x130), v8tree/Instance.h (findFirstChildOfType, findFirstChildByName 00557950)
-// and reflection/reflection.h (MemberDescriptor: name +4, owner +0xc).
+// =============================================================================
+// AutoRecover_00434470.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00434470.cpp
 //
-// The original unit runs 00442f90..0044521f: askAddChild bodies, the FactoryProduct<Reflection> constructor and
-// destructor, Classes::lookup 00443140, Reflection::lookup 00443210, the reflection descriptor instances of the
-// metadata properties, findFirstChildOfType<C> 004436e0 / 00443780 / 00443820 / 004438c0 and the member lookups
-// 00443ab0 / 00443b00 / 00443b50, then the MergeBinder rows and Reflection::load / singleton.
-//
-// This file adds what the committed Metadata*.cpp sources do not define:
-//   * the member lookups Reflection::lookup(const PropertyDescriptor& / FunctionDescriptor& / SignalDescriptor&),
-//     which reflection/Metadata.h declares: the owner class (descriptor.owner.name, +0xc then +4) is looked up in the
-//     Classes child (+0x130), then its Properties / Functions / Events child (findFirstChildOfType), then the member
-//     by its own name (+4). Each body is 73 bytes and ends in a tail call;
-//   * the explicit instantiations of Instance::findFirstChildOfType<Classes / Properties / Functions / Events>, which
-//     the original emits in this unit (the RTTI each one dynamic_casts to names the class).
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace RBX { namespace Metadata {
+// INFERRED: the two MSVCR90 imports are called through function-pointer slots
+// (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
+extern void (__thiscall *construct_bad_cast)(void *, const char *);
+extern bool (__thiscall *type_info_equal)(const void *, const void *);
 
-// The class lookup is Reflection::lookup(owner, false) 00443210 with Classes::lookup 00443140 inlined (the recorder
-// compiles this file after the committed MetadataClassesLookup.cpp / MetadataReflectionLookup.cpp in one generated
-// unit, as in the original): the classes == NULL branch materializes NULL before the shared test (xor eax, eax;
-// test eax, eax), which a direct `classes ? classes->findFirstChildByName(...) : NULL` does not reproduce.
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::PropertyDescriptor& descriptor) const
+// INFERRED: the constants in the disassembly are relocated data addresses, so they are
+// declared as extern symbols instead of literal integers.
+// 0x929614: type_info of the empty any placeholder
+extern "C" char g_00929614[];
+// 0x92bef8: type_info of the requested type
+extern "C" char g_0092bef8[];
+// 0x80ba2c: vtable of bad_any_cast
+extern "C" char g_0080ba2c[];
+
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
+
+struct Holder
 {
-    if (RBX::Reflection::Metadata::Class* item = lookup(descriptor.owner, false))
-        if (RBX::Reflection::Metadata::Properties* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Properties>())
-            return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.toString()));
-    return NULL;
+    virtual ~Holder();
+    virtual const void *type() const;
+};
+
+// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
+struct BadCast
+{
+    unsigned long storage[3];
+    BadCast();
+    ~BadCast();
+};
+
+inline BadCast::BadCast()
+{
+    construct_bad_cast(this, "bad cast");
+    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
 }
 
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::FunctionDescriptor& descriptor) const
+extern "C" void *__cdecl fn_00434470(Holder **operand)
 {
-    if (RBX::Reflection::Metadata::Class* item = lookup(descriptor.owner, false))
-        if (RBX::Reflection::Metadata::Functions* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Functions>())
-            return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.toString()));
-    return NULL;
+    if (operand)
+    {
+        const void *type = *operand
+            ? (*operand)->type()
+            : static_cast<const void *>(g_00929614);
+
+        if (type_info_equal(type, static_cast<const void *>(g_0092bef8)))
+        {
+            void *result = reinterpret_cast<char *>(*operand) + 4;
+            if (result)
+                return result;
+        }
+    }
+
+    BadCast error;
+    fn_0040a3f0(&error);
 }
-
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::SignalDescriptor& descriptor) const
-{
-    if (RBX::Reflection::Metadata::Class* item = lookup(descriptor.owner, false))
-        if (RBX::Reflection::Metadata::Events* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Events>())
-            return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.toString()));
-    return NULL;
-}
-
-}} // namespace RBX::Metadata
-
-template RBX::Reflection::Metadata::Classes* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Classes>() const;
-template RBX::Reflection::Metadata::Properties* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Properties>() const;
-template RBX::Reflection::Metadata::Functions* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Functions>() const;
-template RBX::Reflection::Metadata::Events* RBX::Instance::findFirstChildOfType<RBX::Reflection::Metadata::Events>() const;

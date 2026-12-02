@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00679120.cpp
+// AutoRecover_00499430.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00679120.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00499430.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,64 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: header paths, struct shapes and the signature are reconstructed from the disassembly alone.
+// INFERRED: unverified against the headers or the compiler. Call order and copies follow the asm.
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
 
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct T;
-typedef T* E;
-
-extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-
-// INFERRED: layout of the checked std::vector<T*> (secure-SCL iterators hold container ptr + element ptr)
-struct VecLayout {
-    VecLayout* cont;   // +0x00 : container proxy / self reference used by checked iterators
-    int pad[2];        // +0x04
-    E* first;          // +0x0c
-    E* last;           // +0x10
+// INFERRED: 0x10-byte by-value argument, Array<Vector4> (12 bytes) plus two flag bytes at +0xc/+0xd
+struct Vec4Block {
+    G3D::Array<G3D::Vector4> data;
+    bool flagA;
+    bool flagB;
 };
 
-struct IterLayout {
-    VecLayout* cont;
-    E* ptr;
+// INFERRED: 0x1c-byte result, three words followed by a Vec4Block at +0xc
+struct Vec4Result {
+    int a;
+    int b;
+    int c;
+    Vec4Block block;
 };
 
-// INFERRED: std::vector<T*>::insert(const_iterator where, const value_type& val)
-// returning an 8-byte checked iterator through a hidden return pointer; the
-// inner insert(where, 1, val) (_Insert_n) is the out-of-line fn_004c7a90.
-extern "C" IterLayout* __fastcall fn_00679120(VecLayout* self, int unusedEdx,
-                                              IterLayout* ret,
-                                              VecLayout* whereCont,
-                                              E* wherePtr,
-                                              const E* val)
+// INFERRED: thiscall helper (ecx = temp result buffer), takes the Vec4Block copy plus two words
+extern "C" Vec4Result* __fastcall fn_00498e80(Vec4Result* tmp, int unusedEdx, Vec4Block blockCopy, int p0, int p1);
+
+extern "C" Vec4Result* fn_00499430(Vec4Result* out, int p0, int p1, Vec4Block block)
 {
-    E* first = self->first;
-    E* last = self->last;
-    int off;
-    if ((((char*)last - (char*)first) & 0xfffffffc) == 0) {
-        off = 0;
-    } else {
-        if (first > last)
-            _invalid_parameter_noinfo();
-        if (!whereCont || whereCont != self->cont)
-            _invalid_parameter_noinfo();
-        off = (int)((char*)wherePtr - (char*)first) >> 2;
-    }
+    Vec4Block localCopy = block;                                  // 0x496ef0 _copy, then flag bytes
+    Vec4Result tmp;
+    Vec4Result* r = fn_00498e80(&tmp, 0, localCopy, p0, p1);      // 0x498e80
 
-    fn_004c7a90(self, 0, (int)whereCont, (int)wherePtr, 1, (int)val);
-
-    E* nfirst = self->first;
-    if (nfirst > self->last)
-        _invalid_parameter_noinfo();
-    VecLayout* cont = self->cont;
-    VecLayout* c = cont;
-    if (!c)
-        _invalid_parameter_noinfo();
-    E* p = nfirst + off;
-    if (p > c->last || p < (c ? c->first : ((VecLayout*)0)->first))
-        _invalid_parameter_noinfo();
-
-    ret->ptr = p;
-    ret->cont = cont;
-    return ret;
+    out->a = tmp.a;
+    out->b = tmp.b;
+    out->c = tmp.c;
+    out->block = r->block;                                        // second _copy, then flag bytes
+    return out;                                                   // temps freed via alignedFree
 }

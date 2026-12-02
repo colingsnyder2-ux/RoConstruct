@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00544500.cpp
+// AutoRecover_0041a890.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00544500.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0041a890.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+#include <new>
 
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+extern "C" int __fastcall fn_0041a820(void* self, int unusedEdx, int a1);
 
-namespace std
-{
-class _Iterator_base_aux { // INFERRED: exe name ?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z (class)
-public:
-    bool _Same_container(const _Iterator_base_aux&) const;
-};
-}
-
-// INFERRED: callee takes no stack args (none pushed); returns bool in al (iterator has-container check)
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-
-// INFERRED: checked vector iterator operator-: layout { proxy, ptr }
-struct VecIter {
-    int proxy;
-    int* ptr;
+// INFERRED: holder<boost::function<void(shared_ptr<Instance>)>> is 0x28 bytes:
+// vtable at +0, 'held' (the boost::function) at +8. Its copy constructor is fn_0041a820,
+// a real __thiscall constructor that returns 'this'. It is declared but not defined here,
+// so the compiler emits a thiscall (no edx setup) and uses the returned this in eax.
+struct HolderFn {
+    char data[0x28];
+    HolderFn(const void* value);
 };
 
-extern "C" int __fastcall fn_00544500(VecIter* self, int unusedEdx, VecIter* other)
+// Alias the member-constructor symbol to the fixed-convention fn_ name.
+#pragma comment(linker, "/alternatename:??0HolderFn@@QAE@PBX@Z=@fn_0041a820@12")
+
+// INFERRED: the allocator call at 0x6a0920 is operator new(size_t).
+// virtual placeholder* clone() const { return new holder(held); }
+extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 {
-    if (!fn_00402410(self, 0) ||
-        !reinterpret_cast<std::_Iterator_base_aux*>(self)->_Same_container(
-            *reinterpret_cast<std::_Iterator_base_aux*>(other))) {
-        _invalid_parameter_noinfo();
-    }
-    do {
-    } while (0);
-    return (int)(self->ptr - other->ptr);
+    return new HolderFn((const char*)self + 8);
 }

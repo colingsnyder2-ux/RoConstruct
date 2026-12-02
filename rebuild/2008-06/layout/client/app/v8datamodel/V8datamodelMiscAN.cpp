@@ -1,10 +1,10 @@
 // =============================================================================
-// datamodel__BoostStringBindInvoker_00577630.cpp
+// TwinInst_005cdcf0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__BoostStringBindInvoker_00577630.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_005cdcf0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-
-std::string rbxStringFnA(std::string s);
-std::string rbxStringFnB(std::string s);
-
-void assignStringBindA(boost::function0<void>& f, const std::string& s)
-{
-	f = boost::bind(&rbxStringFnA, s);
-}
-
-void assignStringBindB(boost::function0<void>& f, const std::string& s)
-{
-	f = boost::bind(&rbxStringFnB, s);
-}
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/Camera.h"
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Camera::CameraType (RBX::Camera::*)() const,
+    void (RBX::Camera::*)(RBX::Camera::CameraType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Camera::CameraType (RBX::Camera::*)() const,
+    void (RBX::Camera::*)(RBX::Camera::CameraType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Camera::CameraType (RBX::Camera::*)(),
+    void (RBX::Camera::*)(RBX::Camera::CameraType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Camera::CameraType (RBX::Camera::*)(),
+    void (RBX::Camera::*)(RBX::Camera::CameraType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);

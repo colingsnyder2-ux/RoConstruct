@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f69b0.cpp
+// AutoRecover_007fce10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f69b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fce10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,30 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
-
-// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
-// Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
-struct SignalDescStub {
-    void ctor(const char* name, const char* arg);
-};
-
-// INFERRED: global object at 0x96ce90
-extern SignalDescStub g_0097a88c;
-
-// INFERRED: compiler-generated atexit destructor stub for the global above
-extern "C" void fn_007ff8c0();
-
-extern "C" void fn_007f69b0()
+// INFERRED: the original headers were not available, so the types below are minimal
+namespace RBX
 {
-    g_0097a88c.ctor("DocumentComplete", "url");
-    atexit(fn_007ff8c0);
+class TextureId {};
+namespace Reflection
+{
+struct DescriptorBase {
+    virtual __forceinline ~DescriptorBase() {}
+    char pad[0x18];
+};
+template <class T, bool B>
+class BoundProp : public DescriptorBase {
+public:
+    char* ptr;
+    BoundProp() : ptr(0) {}
+    __forceinline ~BoundProp() {
+        if (ptr)
+            delete ptr;
+    }
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, true> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, true> Sky::prop_SkyRt;
 }

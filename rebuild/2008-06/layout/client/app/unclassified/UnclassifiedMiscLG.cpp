@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1460.cpp
+// AutoRecover_0068fff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1460.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0068fff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is a this-adjusting thunk. It subtracts 0x64 from ecx
-extern "C" void __fastcall fn_005e1470(void* self, int unusedEdx);
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    char color;
+    char isnil;
+};
 
-extern "C" void __fastcall fn_005e1460(void* self, int unusedEdx)
+extern "C" int __fastcall fn_0068fff0(void* self, int unusedEdx, int a1);
+
+// INFERRED: std::_Tree::_Erase style recursive node destruction
+extern "C" int __fastcall fn_0068fff0(void* self, int unusedEdx, int a1)
 {
-    fn_005e1470(static_cast<char*>(self) - 0x64, unusedEdx);
+    TreeNode* node = (TreeNode*)a1;
+    while (!node->isnil) {
+        fn_0068fff0(self, 0, (int)node->right);
+        TreeNode* next = node->left;
+        ::operator delete(node);
+        node = next;
+    }
+    return 0;
 }

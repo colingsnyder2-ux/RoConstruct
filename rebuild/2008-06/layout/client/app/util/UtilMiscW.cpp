@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_007716b0.cpp
+// Inferred_005b1720.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_007716b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_005b1720.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
+// INFERRED: sub_005b1720 (placeholder name for 005b1720 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include <boost/bind.hpp>
-#include <boost/any.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
 #include "util/Name.h"
-#include "Replicator.h"
-#include "util/Object.h"
+#include "v8datamodel/FlagStand.h"
 
-template void RBX::Name::callDoDeclare<RBX::Network::sMarker>();
+namespace RBX
+{
+
+typedef boost::_bi::bind_t<
+    void,
+    boost::_mfi::mf1<void, FlagStand, boost::shared_ptr<Instance> >,
+    boost::_bi::list2<boost::_bi::value<FlagStand*>, boost::arg<1> >
+> FlagStandInstanceBinder;
+
+void sub_005b1720(boost::detail::function::function_buffer& function_obj_ptr, boost::shared_ptr<Instance> a0)
+{
+    FlagStandInstanceBinder* f = reinterpret_cast<FlagStandInstanceBinder*>(&function_obj_ptr.data);
+    (*f)(a0);
+}
+
+}

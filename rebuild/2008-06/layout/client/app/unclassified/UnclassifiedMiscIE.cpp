@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005aa860.cpp
+// AutoRecover_007f27a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005aa860.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f27a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,30 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <G3D/Color3.h>
-#include "lua/LuaBridge.h"
-#include <g3d/color3.h>
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-template class RBX::Lua::Bridge<G3D::Color3, true>;
-template bool RBX::Lua::Bridge<G3D::Color3, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+#pragma optimize("g", off)
+struct HuffmanEncodingTreeNode;
+namespace DataStructures
+{
+template <class T>
+class CircularLinkedList {
+public:
+    CircularLinkedList();
+    char pad[12];
+};
+}
+
+// INFERRED: tag type for an in-place construction helper (no matching delete -> no EH cleanup)
+struct InPlaceTag {};
+inline void* operator new(unsigned int, InPlaceTag* p) { return p; }
+
+// INFERRED: global list instance at 0x009738c4
+extern DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_009738c4;
+extern "C" void __cdecl fn_007fc6c0(void);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+// INFERRED: static-initializer; the global is constructed in place by a direct call
+extern "C" void fn_007f27a0(void)
+{
+    new ((InPlaceTag*)&g_009738c4) DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*>();
+    atexit(fn_007fc6c0);
+}

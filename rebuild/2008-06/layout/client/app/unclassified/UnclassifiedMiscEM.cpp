@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_0054f170.cpp
+// AutoRecover_007efbe0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_0054f170.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efbe0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,5 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-template class std::map<unsigned short, unsigned char>;
+// INFERRED: minimal local declaration of RBX::Name; no header was provided for it.
+namespace RBX
+{
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: the global is a reference to a declared Name (stored as a pointer at 0x96ee2c).
+const RBX::Name& tag_roblox_code = RBX::Name::declare("roblox_code", -1);

@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005c4f80.cpp
+// V8datamodelMiscCY.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_005c4f80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/V8datamodelMiscCY.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/Visit.h"
-template class RBX::Reflection::BoundFuncDesc<class RBX::Visit,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl(void),0>;
+// 005d18b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/FlagStandService.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+
+// INFERRED: static BoundProp layout: vptr at +0, heap-owned pointer at +0x18
+extern "C" void* g_00979cd4;
+extern "C" void* g_00979cbc;
+
+// INFERRED: vtable address of the base class (0x80b730) written back by the dtor
+extern "C" char g_0080b730[];
+
+extern "C" void fn_007feef0(void)
+{
+    void* p = g_00979cd4;
+    if (p) {
+        operator delete(p);
+    }
+    g_00979cbc = (void*)g_0080b730;
+}

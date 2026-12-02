@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054f3f0.cpp
+// AutoRecover_004ec070.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054f3f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ec070.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,133 +17,71 @@
 // =============================================================================
 
 #include <string>
-#include <stdexcept>
 
-// INFERRED: std::_Tree (VC9) layout: _Myhead at +0x18, _Mysize at +0x1c
-struct Local_0054f3f0
-{
-    char pad[0x18];
-    void* _Myhead;
-    unsigned int _Mysize;
-    void* _Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val);
+// INFERRED: minimal local layouts; no class header was available for this unit.
+struct TexRef { void* p; };
+
+struct TexObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(...);
 };
 
-// INFERRED: max_size()
-extern "C" unsigned int __fastcall fn_00543650(Local_0054f3f0* self);
-// INFERRED: _Buynode(_Larg, _Parg, _Rarg, _Val, _Carg)
-extern "C" void* __fastcall fn_00550a30(
-    Local_0054f3f0* self,
-    int unusedEdx,
-    void* larg,
-    void* parg,
-    void* rarg,
-    const void* val,
-    char carg);
-// INFERRED: _Root()
-extern "C" void** __fastcall fn_005423f0(Local_0054f3f0* self);
-// INFERRED: _Lmost() (ICF-folded with set<int> _Lmost)
-extern "C" void** __fastcall fn_005508e0(Local_0054f3f0* self);
-// INFERRED: _Rmost()
-extern "C" void** __fastcall fn_0054cec0(Local_0054f3f0* self);
-// INFERRED: static _Left / _Right / _Parent / _Color (cdecl, caller cleans)
-extern "C" void** __cdecl fn_0054c630(void* node);
-extern "C" void** __cdecl fn_00541da0(void* node);
-extern "C" void** __cdecl fn_0054c640(void* node);
-extern "C" char* __cdecl fn_00543630(void* node);
-// INFERRED: _Lrotate / _Rrotate
-extern "C" void __fastcall fn_00550900(Local_0054f3f0* self, int unusedEdx, void* node);
-extern "C" void __fastcall fn_00544070(Local_0054f3f0* self, int unusedEdx, void* node);
-// INFERRED: iterator(_Nodeptr, const _Myt*) constructor (ICF-folded)
-extern "C" void* __fastcall fn_0054e320(void* it, int unusedEdx, void* node, Local_0054f3f0* tree);
+struct Part;
+struct Decal;
 
-// INFERRED: original vendor TU was built /Od; keep this function unoptimized
-#pragma optimize("", off)
+struct DecalView {
+    char pad[0xbc];
+    Part* part;
+    TexRef tex;
+    bool pending;
+    char pad2[3];
+    char* obj;
+    char pad3[4];
+    Decal* decal;
+};
 
-// INFERRED: std::_Tree<...>::_Insert(bool _Addleft, _Nodeptr _Wherenode, const value_type& _Val)
-void* Local_0054f3f0::_Insert(void* result, bool _Addleft, void* _Wherenode, const void* _Val)
-{
-    if (fn_00543650(this) - 1 <= this->_Mysize)
-        throw std::length_error("map/set<T> too long");
+extern "C" {
+    extern const float g_00942904, g_00942908, g_0094290c, g_009326f8;
+    void* __fastcall fn_004e5bb0(Decal* self, int unusedEdx, std::string* out);
+    void* fn_00465210(Part* p);
+    void __fastcall fn_00598fa0(TexRef* self, int unusedEdx, void* p);
+    void* fn_00551730();
+    int __fastcall fn_00562670(void* self, int unusedEdx, int a1, int a2, int a3);
+    int __fastcall fn_00551920(void* self, int unusedEdx, int a1, int a2, int a3);
 
-    void* _Newnode = ((void*(__thiscall*)(void*,void*,void*,void*,const void*,char))fn_00550a30)(
-        this,
-        this->_Myhead,
-        _Wherenode,
-        this->_Myhead,
-        _Val,
-        0);
-
-    ++this->_Mysize;
-    if (_Wherenode == this->_Myhead)
+    TexRef* __fastcall fn_004ec070(DecalView* self, int unusedEdx, TexRef* out)
     {
-        *fn_005423f0(this) = _Newnode;
-        *fn_005508e0(this) = _Newnode;
-        *fn_0054cec0(this) = _Newnode;
-    }
-    else if (_Addleft)
-    {
-        *fn_0054c630(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_005508e0(this))
-            *fn_005508e0(this) = _Newnode;
-    }
-    else
-    {
-        *fn_00541da0(_Wherenode) = _Newnode;
-        if (_Wherenode == *fn_0054cec0(this))
-            *fn_0054cec0(this) = _Newnode;
-    }
-
-    for (void* _Pnode = _Newnode; *fn_00543630(*fn_0054c640(_Pnode)) == 0; )
-    {
-        if (*fn_0054c640(_Pnode) == *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode))))
-        {
-            _Wherenode = *fn_00541da0(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_00543630(_Wherenode) == 0)
+        if (self->pending) {
+            std::string s;
+            int status = 0;
+            bool ok;
             {
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(_Wherenode) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
+                std::string tid;
+                void* t = fn_004e5bb0(self->decal, 0, &tid);
+                void* cp = fn_00465210(self->part);
+                fn_00562670(cp, 0, (int)t, (int)&status, (int)&s);
+                ok = (status == 1);
             }
-            else
-            {
-                if (_Pnode == *fn_00541da0(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_00550900)(this, _Pnode);
-                }
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_00544070)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
+            if (ok) {
+                fn_00598fa0(&self->tex, 0, fn_00551730());
+                int a = *(int*)(*(char**)&self->obj + 0xc);
+                TexObj* newTex = (TexObj*)(void*)fn_00551920(&s, 0, a, (int)&s, 1);
+                TexObj* cur = (TexObj*)self->tex.p;
+                float back = 1.0f - *(float*)((char*)self->part + 0x328);
+                TexRef r;
+                r.p = 0;
+                fn_00598fa0(&r, 0, newTex);
+                char* d = (char*)self->decal;
+                cur->v3(r, g_00942904, g_00942908, g_0094290c,
+                        *(float*)(d + 0x164), *(float*)(d + 0x168), 0.0f, back);
+                newTex->v3(g_009326f8);
+                self->pending = false;
             }
         }
-        else
-        {
-            _Wherenode = *fn_0054c630(*fn_0054c640(*fn_0054c640(_Pnode)));
-            if (*fn_00543630(_Wherenode) == 0)
-            {
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(_Wherenode) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                _Pnode = *fn_0054c640(*fn_0054c640(_Pnode));
-            }
-            else
-            {
-                if (_Pnode == *fn_0054c630(*fn_0054c640(_Pnode)))
-                {
-                    _Pnode = *fn_0054c640(_Pnode);
-                    ((void(__thiscall*)(void*,void*))fn_00544070)(this, _Pnode);
-                }
-                *fn_00543630(*fn_0054c640(_Pnode)) = 1;
-                *fn_00543630(*fn_0054c640(*fn_0054c640(_Pnode))) = 0;
-                ((void(__thiscall*)(void*,void*))fn_00550900)(this, *fn_0054c640(*fn_0054c640(_Pnode)));
-            }
-        }
+        out->p = 0;
+        fn_00598fa0(out, 0, self->tex.p);
+        return out;
     }
-
-    *fn_00543630(*fn_005423f0(this)) = 1;
-    ((void*(__thiscall*)(void*,void*,void*))fn_0054e320)(result, _Newnode, this);
-    return result;
 }
-
-#pragma optimize("", on)

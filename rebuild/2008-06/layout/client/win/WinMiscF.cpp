@@ -1,10 +1,10 @@
 // =============================================================================
-// DHTMLWindow__AutoRecover_004a4830.cpp
+// CRobloxApp__WinRecovery2008Roblox.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__AutoRecover_004a4830.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CRobloxApp__WinRecovery2008Roblox.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Server2008.h"
-#include "reflection/reflection.h"
-#include <typeinfo>
+#include <afxwin.h>
+#include "AppLeaves2008/IDEDocManager2008.h"
+#define protected public   // INFERRED: 0044a300 tail-calls the (message-handler) CRobloxDoc::handle_455c30 on the new document
+#include "CRobloxDoc.h"
+#undef protected
 
-// INFERRED: mirrors BoundFuncDesc<RBX::Network::Server, void(int), 1>::execute (004a0780 analog);
-extern "C" void __fastcall fn_004a4830(
-    const char* self,
-    int unusedEdx,
-    RBX::Reflection::DescribedBase* instance,
-    RBX::Reflection::FunctionDescriptor::Arguments& arguments)
+class CRobloxApp : public CWinApp {
+public:
+    void openObjectBrowser();   // INFERRED name: 0044a2e0 opens the object-browser template (+0x2c)
+    void insertIntoNewPlayDoc();  // INFERRED name: 0044a300 opens the play template (+0x24), then calls 455c30 on it
+};
+
+void CRobloxApp::openObjectBrowser()
 {
-    typedef void (RBX::Network::Server::*FnSig)(int);
-    RBX::Reflection::Value arg1 = *reinterpret_cast<const RBX::Reflection::Value*>(self + 0x40);
-    arguments.get(1, arg1);
+    static_cast<CIDEDocManager*>(m_pDocManager)->objectBrowserTemplate->OpenDocumentFile(NULL, TRUE);
+}
 
-    RBX::Network::Server* o = dynamic_cast<RBX::Network::Server*>(instance);
-    if (!o)
-        throw std::bad_cast();
-
-    (o->*(*reinterpret_cast<const FnSig*>(self + 0x38)))(arg1.convert<int>());
+void CRobloxApp::insertIntoNewPlayDoc()
+{
+    static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->playTemplate->OpenDocumentFile(NULL, TRUE))->handle_455c30();
 }

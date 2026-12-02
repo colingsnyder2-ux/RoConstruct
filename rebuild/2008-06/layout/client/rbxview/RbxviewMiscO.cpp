@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004ea2c0.cpp
+// Conv2008_PartChunk_getMesh_004e6b50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rbxview/FunctorInst_004ea2c0.cpp
+//   Path    : rebuild/2008-06/layout/client/rbxview/Conv2008_PartChunk_getMesh_004e6b50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
+#include "RenderLib/Material2008.h"
+#include "ViewNew/RenderBaseMesh.h"
 #include "ViewNew/PartChunk.h"
-#include "reflection/property.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::Decal,RBX::Reflection::PropertyDescriptor const *>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::Decal *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (RBX::Reflection::PropertyDescriptor const *), std::allocator<void> > >::slot(const F&);
+
+#if defined(PARTCHUNK_CONVERSION_COPY_ENABLED)
+
+G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> RBX::ViewNew::PartChunk::getMesh()
+{
+	if (mesh.isNull())
+		updateMesh();
+
+	return mesh;
+}
+#endif

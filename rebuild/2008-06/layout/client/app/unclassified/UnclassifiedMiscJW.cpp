@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004edeb0.cpp
+// AutoRecover_00545550.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004edeb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00545550.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,52 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: opaque types; singleton cache with mutex at +0x10 and map at +0x3c
-struct Vec3 { float x, y, z; };
-struct Vec2 { float x, y; };
-struct Key { Vec3 v; int normalId; Vec2 uv; };
+// INFERRED: std::set<int> _Buyheadnode-style init; only the code up to the jmp at 0x54562a is shown.
+// INFERRED: allocators sit at this+0xc (node alloc) and this+0x10 (pointer alloc).
+extern "C" int __fastcall fn_00550e10(void* alloc, int unusedEdx, int count);
+extern "C" void __fastcall fn_00550e30(void* alloc, int unusedEdx, int* where, int* value);
+// disasm shows "add esp, 4" after each call, so these are cdecl; the inferred __thiscall convention does not match.
+extern "C" int fn_0054c630(int node);
+extern "C" int fn_0054c640(int node);
+extern "C" int fn_00541da0(int node);
 
-extern "C" void fn_004d9750();
-extern "C" void fn_00557330(void (*f)(), long* flag);
-extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
-extern "C" void* __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
-extern "C" void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
-extern "C" void* __fastcall fn_004f4b20(void* self, int unusedEdx, Vec3* v, int n, Vec2* uv);
-extern "C" void __fastcall fn_00563090(void* self);
-extern "C" void __fastcall fn_005630e0(void* self);
-extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
-extern "C" void* fn_00972724_ptr;
-extern long g_once_flag_00972738;
+struct SetImpl {
+    char pad[0xc];
+    char nodeAlloc;   // +0xc
+    char pad2[3];
+    char ptrAlloc;    // +0x10
+};
 
-struct Cache { char pad[0x10]; char mutex[0x2c]; char map[1]; };
-extern Cache* g_cache_00972724;
-
-extern "C" void* fn_004edeb0(Vec3* v, int normalId, Vec2* uv)
+extern "C" void __fastcall fn_00545550(SetImpl* self, int unusedEdx)
 {
-    fn_00557330(fn_004d9750, &g_once_flag_00972738);
-    Cache* c = g_cache_00972724;
-    void* mtx = (char*)c + 0x10;
-    fn_00563090(mtx);
+    int node = fn_00550e10(&self->nodeAlloc, 0, 1);
+    int count = 0;
+    int nullPtr = 0;
 
-    Key key;
-    key.v = *v;
-    key.normalId = normalId;
-    key.uv.x = uv->x;
-    key.uv.y = uv->y;
+    int left = fn_0054c630(node);
+    fn_00550e30(&self->ptrAlloc, 0, (int*)left, &nullPtr);
+    ++count;
 
-    char* map = (char*)c + 0x3c;
-    int it[2];
-    fn_004e8720(map, 0, (int)it, (int)&key);
+    int nullPtr2 = 0;
+    int parent = fn_0054c640(node);
+    fn_00550e30(&self->ptrAlloc, 0, (int*)parent, &nullPtr2);
+    ++count;
 
-    void* result;
-    if (it[1] == *(int*)(map + 0x18)) {
-        void* mem = fn_006a0920(0, 0, 0x8c);
-        result = mem ? fn_004f4b20(mem, 0, v, normalId, uv) : 0;
-        void* slot = fn_004ea000(map, 0, (int)&key);
-        fn_00598fa0(slot, 0, result);
-    } else {
-        result = *(void**)(it[1] + 0x24);
-    }
-    fn_005630e0(mtx);
-    return result;
+    int nullPtr3 = 0;
+    int right = fn_00541da0(node);
+    fn_00550e30(&self->ptrAlloc, 0, (int*)right, &nullPtr3);
 }

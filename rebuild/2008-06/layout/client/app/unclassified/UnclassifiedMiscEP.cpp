@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541140.cpp
+// AutoRecover_004b1e30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541140.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004b1e30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
-// it cannot be declared as a second SortedVertex constructor. It is declared here
-// as a C-linkage __fastcall helper, as the fixed naming convention requires.
-extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
+#include <stddef.h>
+#include <new>
 
-namespace Wml
+// INFERRED: fn_006a0920 is the CRT allocator (operator new); the disassembly pushes one
+// argument (0x28) and pops 4 bytes afterwards, so it is declared with a single parameter.
+extern "C" void* fn_006a0920(size_t size);
+
+// INFERRED: layout stand-in for any::holder<boost::function<void(shared_ptr<Instance>)>>,
+struct HolderFn
 {
-
-template <class Real>
-class ConvexHull2 {
-public:
-    // INFERRED: member layout is unknown, so only a placeholder is declared.
-    class SortedVertex {
-    public:
-        SortedVertex();
-        Real mData[3];
-    };
+    char data[0x28];
+    static void* operator new(size_t) { return fn_006a0920(0x28); }
+    // INFERRED: the unwind path of the new-expression frees through the normal operator delete.
+    static void operator delete(void* p) { ::operator delete(p); }
+    HolderFn(const void* value);
 };
 
-template <class Real>
-ConvexHull2<Real>::SortedVertex::SortedVertex()
+// any::holder<function<...>>::clone() const  { return new holder(held); }
+extern "C" HolderFn* __fastcall fn_004b1e30(HolderFn* self, int unusedEdx)
 {
-    fn_005428f0(this, 0);
-}
-
-template class ConvexHull2<float>::SortedVertex;
-
+    return new HolderFn((const char*)self + 8);
 }

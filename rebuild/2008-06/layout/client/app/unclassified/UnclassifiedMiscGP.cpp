@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00687860.cpp
+// AutoRecover_0045f730.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00687860.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045f730.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,51 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: disassembly is truncated at 0x6882fe. This draft covers the prologue, the sin/cos tables and the first (mode 0) arc outline only.
-#include <math.h>
-#include <string>
+#include <stdlib.h>
 
-struct Canvas {
-    virtual void v00() {}
-};
+// INFERRED: this is boost::shared_ptr<Script>::create-style code (Creatable<Instance>::create<Script>(arg)).
+// It returns its hidden result pointer in eax.
+extern "C" int __fastcall fn_0045f340(void* self, int unusedEdx, int a1);
+// INFERRED: shared_ptr<Script>(Script*, Creatable<Instance>::Deleter) ctor; the Deleter is passed as one dword.
+extern "C" void* __fastcall fn_0045c0f0(void* self, int unusedEdx, void* p, int deleter);
 
-struct ArcStyle {
-    unsigned int segments;   // +0
-    bool outline;            // +4
-    int flip;                // +8
-    int mode;                // +0xc
-    float lineWidth;         // +0x10
-    float pad[3];
-    float color[3];          // +0x20..+0x28
-};
-
-extern "C" Canvas* __fastcall fn_00687860_getCanvas(void* self, int unusedEdx, void* a);
-extern "C" int __fastcall fn_004de250(void* self, int unusedEdx, int a1);
-
-extern "C" void __fastcall fn_00687860(ArcStyle* self, int unusedEdx, void* host, Canvas* canvas,
-                                       int a3, float startAngle, float sweep, int steps,
-                                       int rings, float a8, float radiusScale)
+extern "C" void* fn_0045f730(void* result, int arg)
 {
-    float sinT[0x1e1];
-    float cosT[0x1e1];
-
-    if (!canvas)
-        canvas = fn_00687860_getCanvas(host, 0, canvas);
-
-    if (steps >= 0xf0)
-        steps = 0xef;
-    else if (steps < 2)
-        return;
-    if (rings < 1)
-        return;
-    if (sweep == 0.0f || startAngle == 0.0f)
-        return;
-
-    const float step = (sweep * 3.14159265f * a8) / (float)steps;
-    for (int i = 0; i <= steps; ++i) {
-        float a = startAngle + step * (float)i;
-        sinT[i] = (float)sin((double)a);
-        cosT[i] = (float)cos((double)a);
+    // INFERRED: Deleter holds a bool flag, initially false
+    int deleter = 0;
+    void* mem = malloc(0x178);
+    void* obj = 0;
+    if (mem)
+    {
+        fn_0045f340(mem, 0, arg);
+        obj = mem;
     }
-    (void)sinT; (void)cosT; (void)self; (void)radiusScale; (void)a3;
+    fn_0045c0f0(result, 0, obj, deleter);
+    return result;
 }

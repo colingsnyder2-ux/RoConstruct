@@ -1,3 +1,21 @@
+// =============================================================================
+// LogManager.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/win/LogManager.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 // Inactive native 2008-06 RobloxCrashReporter (native-headers/AppLeaves2008/RobloxCrashReporter2008.h).
 // mfc-noinline-pcxstr: 00427ab4 calls CSimpleStringT::operator PCXSTR out of line (mfc90 #910), as in AppLeftovers.cpp.
 #include <afxwin.h>
@@ -281,4 +299,24 @@ std::string MainLogManager::getLogPath()
     PathAppendA(buffer, text);
     directory.ReleaseBuffer();
     return std::string(static_cast<const char*>(directory));
+}
+
+ThreadLogManager* currentThreadLogManager();
+
+RBX::Log* MainLogManager::provideLog()
+{
+    if (GetCurrentThreadId() == threadId)
+        return LogManager::getLog();
+    return currentThreadLogManager()->getLog();
+}
+
+extern MainLogManager* mainLogManager;
+
+std::string ThreadLogManager::getLogPath()
+{
+    std::string result = mainLogManager->getLogPath();
+    CString suffix;
+    suffix.Format("_%s_%d", name.c_str(), threadId);
+    result.insert(result.size() - 4, static_cast<const char*>(suffix));
+    return result;
 }

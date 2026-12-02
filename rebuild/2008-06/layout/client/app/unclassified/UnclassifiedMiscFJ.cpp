@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541e20.cpp
+// AutoRecover_00631280.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541e20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00631280.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,32 +16,79 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::set<int>::erase(first, last) with 8-byte iterators; begin/end/clear/==/!=/++/erase/_Make_iter are extern helpers.
-struct It8 { int a, b; };
+// INFERRED: layout, argument roles and the by-value owning-pointer types are guesses.
+// The class is a TypedPropertyDescriptor<float>-derived property with an owned accessor at +0x18.
+// The original has an SEH/EH frame: arg6 is a by-value owning pointer that is nulled when it is
+// moved into an 8-byte by-value temporary, which is then handed to the base constructor.
 
-extern "C" It8* __fastcall fn_0054f140(void* self, int unusedEdx, It8* ret);
-extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, It8* a1);
-extern "C" int __fastcall fn_005409b0(void* self, int unusedEdx, It8* a1);
-extern "C" int __fastcall fn_00540d60(void* self, int unusedEdx);
-extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, It8* a1);
-extern "C" It8* __fastcall fn_00544570(void* self, int unusedEdx, It8* ret, int a2);
-extern "C" int __fastcall fn_00543670(void* self, int unusedEdx, It8* ret, int a, int b);
-extern "C" It8* __fastcall fn_00544730(void* self, int unusedEdx, It8* ret, int a, int b);
+extern "C" int fn_006a0920(int a1);
 
-extern "C" It8* __fastcall fn_00541e20(void* self, int unusedEdx, It8* ret, It8 first, It8 last)
+// INFERRED: Described<Rocket>::classDescriptor is callee-cleaned and takes two stack dwords.
+extern "C" int __stdcall fn_00631060(const char* a, const char* b);
+
+// INFERRED: unknown globals are vtables
+extern "C" char g_00824134[];   // derived property descriptor vtable
+extern "C" char g_008472d8[];   // accessor vtable
+
+// INFERRED: auto_ptr-like owner (move on copy)
+struct OwnedPtr
 {
-    It8 t8, t10, t18, t20;
-    if ((unsigned char)fn_00540ed0(&first, 0, fn_0054f140(self, 0, &t8))
-        && (unsigned char)fn_00540ed0(&last, 0, (It8*)fn_005409b0(self, 0, &t10)))
-    {
-        fn_00540d60(self, 0);
-        fn_0054f140(self, 0, ret);
-        return ret;
+    int* p;
+    OwnedPtr(OwnedPtr& o) : p(o.p) { o.p = 0; }
+    ~OwnedPtr() { delete p; }
+};
+
+// INFERRED: 8-byte by-value temporary {0, moved pointer}
+struct OwnedTemp
+{
+    void* zero;
+    OwnedPtr ap;
+    OwnedTemp(OwnedPtr& a) : zero(0), ap(a) {}
+};
+
+struct RocketPropertyDescriptor
+{
+    void* vtbl;          // +0x00
+    char  base[0x14];    // +0x04 .. 0x17
+    void* accessor;      // +0x18
+};
+
+struct RocketAccessor
+{
+    void* vtbl;   // +0x00
+    void* owner;  // +0x04
+    int   f8;     // +0x08
+    int   fc;     // +0x0c (left uninitialised)
+    int   f10;    // +0x10
+    int   f14;    // +0x14
+};
+
+extern "C" int __fastcall fn_00445610(void* self, int unusedEdx, int desc, OwnedTemp t);
+
+extern "C" RocketPropertyDescriptor* __fastcall fn_00631280(RocketPropertyDescriptor* self, int unusedEdx,
+                                                            const char* arg1, const char* arg2, int arg3,
+                                                            int arg4, int arg5, OwnedPtr arg6)
+{
+    fn_00445610(self, 0, fn_00631060(arg1, arg2), OwnedTemp(arg6));
+
+    self->vtbl = g_00824134;
+
+    RocketAccessor* acc = reinterpret_cast<RocketAccessor*>(fn_006a0920(0x18));
+    RocketAccessor* neu;
+    if (acc) {
+        acc->vtbl  = g_008472d8;
+        acc->owner = self;
+        acc->f8    = arg3;
+        acc->f10   = arg4;
+        acc->f14   = arg5;
+        neu = acc;
+    } else {
+        neu = 0;
     }
-    while ((unsigned char)fn_00540f20(&first, 0, &last)) {
-        It8* p = fn_00544570(&first, 0, &t18, 0);
-        fn_00543670(self, 0, &t20, p->a, p->b);
-    }
-    fn_00544730(self, 0, ret, first.a, first.b);
-    return ret;
+
+    RocketAccessor* old = reinterpret_cast<RocketAccessor*>(self->accessor);
+    if (neu != old && old)
+        ::operator delete(old);
+    self->accessor = neu;
+    return self;
 }

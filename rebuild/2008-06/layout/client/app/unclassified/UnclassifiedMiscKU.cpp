@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568e60.cpp
+// AutoRecover_0049b810.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049b810.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,59 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: fn_00568d40 is a __thiscall member; modelled as __fastcall (ecx = object, edx unused).
-extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
+#include <boost/shared_ptr.hpp>
 
-// INFERRED: original is a this-adjustor thunk (sub ecx, 0x84; jmp 0x568d40).
-// The ABI checker requires __cdecl, so the object pointer is taken from the stack here.
-extern "C" int __cdecl fn_00568e60(void* self)
+// INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
+namespace boost
 {
-    return fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x84u), 0);
+    class any {
+    public:
+        template<class T> any& operator=(const T& rhs);
+        void* content;
+    };
+}
+
+namespace RBX
+{
+    class Instance;
+    namespace Reflection
+    {
+        class Type {
+        public:
+            template<class T> static const Type& singleton();
+        };
+        struct Value {
+            const Type* type;
+            boost::any  value;
+            template<class T> T& convert();
+            // INFERRED: inline setter storing type then value
+            template<class T> void set(const T& v)
+            {
+                type = &Type::singleton<T>();
+                value = v;
+            }
+        };
+    }
+}
+
+using RBX::Instance;
+using RBX::Reflection::Value;
+using RBX::Reflection::Type;
+
+// INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
+struct ObjThis {
+    boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
+};
+typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
+
+// INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
+struct MemberFnDesc {
+    char       pad[0x38];
+    InstFn     fn;
+    int        thisAdjust;
+};
+
+extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
+{
+    result->set(((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >()));
 }

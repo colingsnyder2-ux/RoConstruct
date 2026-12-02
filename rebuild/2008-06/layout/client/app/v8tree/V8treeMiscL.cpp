@@ -1,10 +1,10 @@
 // =============================================================================
-// Instance__GlobalSettingsLog2008.cpp
+// V8treeMiscL.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__GlobalSettingsLog2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/V8treeMiscL.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,44 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT // the for_each 0044bc00 builds each Property without RBXASSERT(isMemberOf) (as MachineConfiguration2008.cpp 0044bff0)
-#include <algorithm>
-#include <G3D/format.h>
-#include "v8datamodel/GlobalSettings.h"
-#include "util/Log.h"
-#include "reflection/reflection.h"
+// 005599d0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "boost/cast.hpp"
 #include "v8tree/Instance.h"
 
-template<>
-inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator&
-RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
-{
-	++iter;
-	return *this;
-}
+template RBX::Instance* __cdecl boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 
-namespace
-{
-	void logProperty(RBX::Reflection::ConstProperty property)
-	{
-		if (property.getDescriptor().hasStringValue())
-		{
-			RBX::Log::current()->writeEntry(RBX::Log::Information,
-				G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.c_str(), property.getDescriptor().name.c_str(),
-					property.getStringValue().c_str()).c_str());
-		}
-	}
+// INFERRED: the supplied __fastcall declaration for fn_005a0a90 does not fit the
+// disassembly. The caller pushes 4 stack arguments and pops them itself
+// (add esp, 0x10) without setting ecx, so this is declared as plain __cdecl.
+extern "C" int __cdecl fn_005a0a90(int a1, int a2, int a3, int a4);
 
-	void logChild(boost::shared_ptr<RBX::Instance> instance)
-	{
-		RBX::Log::current()->writeEntry(RBX::Log::Information, G3D::format("\t%s", instance->getName().c_str()).c_str());
-		std::for_each(instance->properties_begin(), instance->properties_end(), logProperty);
-	}
-}
+// INFERRED: the value stored at [b] is a vtable-like data address in the original exe.
+extern "C" int g_0094b8c8[];
 
-void nativeLogGlobalSettings()
+extern "C" void __cdecl fn_005a12a0(int a, int b, int c)
 {
-	RBX::Log::current()->writeEntry(RBX::Log::Information, G3D::format("GlobalSettings ---------------------------------------").c_str());
-	RBX::GlobalSettings::singleton()->visitChildren(logChild);
-	RBX::Log::current()->writeEntry(RBX::Log::Information, G3D::format("End GlobalSettings -----------------------------------").c_str());
+    if (c != 3)
+    {
+        // The low byte is zeroed and the upper bytes of the stack slot are
+        // reused from c, then passed as the 4th argument.
+        char zero = 0;
+        fn_005a0a90(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(void**)b = (void*)g_0094b8c8;
 }

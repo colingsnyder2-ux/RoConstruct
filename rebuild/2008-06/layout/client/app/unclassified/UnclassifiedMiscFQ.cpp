@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005458a0.cpp
+// AutoRecover_007f6510.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005458a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6510.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,54 +16,44 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+#include <stdlib.h>
 
-// INFERRED: func_00402410 takes no stack args in the disassembly (ret 0 style, only ecx is set).
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
-extern "C" int fn_00541da0(int a1);
-// INFERRED: the caller pops the stack argument (add esp,4) and ecx is not set up,
-// so these two are plain cdecl rather than __thiscall.
-extern "C" int fn_0054c630(int a1);
-extern "C" int fn_0054c640(int a1);
-extern "C" int fn_005454d0(int a1);
-
-// INFERRED: a checked tree iterator, with the node pointer at offset 4 (after the container proxy pointer).
-struct TreeIter {
-    int proxy;
-    int ptr;
+// INFERRED: 12-byte by-value accessor, shaped like an MSVC member-function pointer
+// for a class with virtual inheritance: {address, this-adjust, vbtable offset}.
+struct MemberPtr12 {
+    void* fn;
+    int adj;
+    int vb;
 };
 
-extern "C" void __fastcall fn_005458a0(TreeIter* self, int unusedEdx)
+extern "C" int __fastcall fn_005da7e0(
+    void* self,
+    int unusedEdx,
+    const char* name,
+    const char* category,
+    MemberPtr12 a,
+    MemberPtr12 b,
+    int flags);
+
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
+
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
+
+extern "C" void fn_007f6510()
 {
-    if (!(unsigned char)fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
+    MemberPtr12 a;
+    a.fn = (void*)&fn_005dc090;
+    a.adj = -332;
+    a.vb = 0;
 
-    if (*(char*)fn_00541d90(self->ptr) != 0) {
-        self->ptr = *(int*)fn_00541da0(self->ptr);
-        if (*(char*)fn_00541d90(self->ptr) != 0)
-            _invalid_parameter_noinfo();
-        return;
-    }
+    MemberPtr12 b;
+    b.fn = (void*)&fn_005d7500;
+    b.adj = -332;
+    b.vb = 0;
 
-    if (*(char*)fn_00541d90(*(int*)fn_0054c630(self->ptr)) == 0) {
-        self->ptr = fn_005454d0(*(int*)fn_0054c630(self->ptr));
-        return;
-    }
-
-    int node;
-    for (;;) {
-        node = *(int*)fn_0054c640(self->ptr);
-        if (*(char*)fn_00541d90(node) == 0 &&
-            self->ptr == *(int*)fn_0054c630(node)) {
-            self->ptr = node;
-            continue;
-        }
-        break;
-    }
-    if (*(char*)fn_00541d90(self->ptr) != 0) {
-        _invalid_parameter_noinfo();
-        return;
-    }
-    self->ptr = node;
+    fn_005da7e0(g_0097a2d8, -332, "WalkRotationalVelocity", "Control", b, a, 4);
+    atexit((void (__cdecl*)())fn_007ff3e0);
 }

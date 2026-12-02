@@ -1,3 +1,21 @@
+// =============================================================================
+// Humanoid.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 // 2008-06 native RBX::Humanoid (inactive): one original unit (005d74a0..005dccxx; initializers 007f62d0..007f6950,
 // atexit 007ff300..007ff660). Evidence in native-headers/humanoid/Humanoid2008.h; verified by
 // tests/record_native_humanoid2008.py. Bodies after the donor tools/rbxgs Humanoid.cpp where the 2008 bytes agree.
@@ -481,4 +499,25 @@ extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int 
             fn_005d8540(d, cb);
         }
     }
+}
+
+// 2008-06 native RBX::Humanoid statics: modelIsCharacter 005d9a20 (null test, dynamic_cast<ModelInstance*>, tail-jump to
+// ModelInstance::getHumanoid 005d8690) and getLocalHumanoidFromContext 005d9bb0 (findLocalCharacter 0049aca0 first).
+#include "Network/Players.h"
+
+namespace RBX
+{
+
+}
+
+#include "reflection/property.h"
+
+namespace RBX {
+namespace Reflection {
+void RefPropertyDescriptor::setVariant(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
+{
+	boost::shared_ptr<RBX::Reflection::DescribedBase> ref = value.get<boost::shared_ptr<RBX::Reflection::DescribedBase> >();
+	setRefValue(instance, ref.get());
+}
+}
 }

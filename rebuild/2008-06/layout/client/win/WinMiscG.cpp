@@ -1,10 +1,10 @@
 // =============================================================================
-// DHTMLWindow__CComAggObjectRecovery_00403410.cpp
+// Workspace__WorkspaceEvents.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__CComAggObjectRecovery_00403410.cpp
+//   Path    : rebuild/2008-06/layout/client/win/Workspace__WorkspaceEvents.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -18,7 +18,14 @@
 
 #include <afxwin.h>
 #include "CWorkspace.h"
-#include "LuaFunctionCom2008.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/SelectionChanged.h"
+#include "util/RunStateOwner.h"
 
-template class ATL::CComAggObject<CWorkspace>;
-template class ATL::CComAggObject<CLuaFunction>;
+void CWorkspace::onEvent(const RBX::Workspace*, RBX::DrawChanged) {
+    runService->invalidateRunViews();
+}
+
+void CWorkspace::onEvent(const RBX::Selection*, RBX::SelectionChanged) {
+    runService->invalidateRunViews();
+}

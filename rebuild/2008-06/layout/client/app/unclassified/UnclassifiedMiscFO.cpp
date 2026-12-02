@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005445d0.cpp
+// AutoRecover_007f6450.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005445d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6450.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,50 +16,30 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is the std::_Tree iterator increment (_Inc) with a checked-iterator
-// validity test in front. The node accessors are helpers (_Isnil, _Right, _Min, _Parent).
+#include <stdlib.h>
 
-// The call goes through an import-table slot, so declare it dllimport.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct TreeIter {
-    int _unused0;
-    int _Ptr; // node pointer at +4
+// INFERRED: Three-word values represent member-function pointers.
+struct MemberPointer {
+    void (*function)();
+    int adjustment;
+    int virtualOffset;
 };
 
-// INFERRED: no stack argument is pushed at the call site, so the a1 parameter is dropped.
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
-extern "C" int fn_00541da0(int a1);
-extern "C" int fn_00545510(int a1);
-// INFERRED: the call site pushes one arg and the caller cleans up (cdecl), despite the
-// thiscall guess in the hint.
-extern "C" int fn_0054c640(int a1);
+extern "C" void fn_005dc0c0();
+extern "C" void fn_005d7510();
+extern "C" void __cdecl fn_007ff420();
+extern "C" char g_0097a4cc;
 
-extern "C" void __fastcall fn_005445d0(TreeIter* self, int unusedEdx)
+extern "C" void __fastcall fn_005da640(
+    void* self, int unusedEdx, const char* name, const char* category,
+    MemberPointer first, MemberPointer second, int flags);
+
+extern "C" void __cdecl fn_007f6450()
 {
-    if (!fn_00402410(self, 0))
-        _invalid_parameter_noinfo();
+    // INFERRED: Member-pointer roles and object type are unknown.
+    MemberPointer second = { fn_005dc0c0, -332, 0 };
+    MemberPointer first = { fn_005d7510, -332, 0 };
 
-    if (*(char*)fn_00541d90(self->_Ptr) != 0) {
-        _invalid_parameter_noinfo();
-        return;
-    }
-
-    int right = *(int*)fn_00541da0(self->_Ptr);
-    if (*(char*)fn_00541d90(right) == 0) {
-        self->_Ptr = fn_00545510(*(int*)fn_00541da0(self->_Ptr));
-        return;
-    }
-
-    int node;
-    for (;;) {
-        node = *(int*)fn_0054c640(self->_Ptr);
-        if (*(char*)fn_00541d90(node) != 0)
-            break;
-        if (self->_Ptr != *(int*)fn_00541da0(node))
-            break;
-        self->_Ptr = node;
-    }
-    self->_Ptr = node;
+    fn_005da640(&g_0097a4cc, -332, "WalkToPoint", "Control", first, second, 4);
+    atexit(fn_007ff420);
 }

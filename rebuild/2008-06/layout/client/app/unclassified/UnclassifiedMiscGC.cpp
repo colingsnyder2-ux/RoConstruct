@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00402220.cpp
+// AutoRecover_007f6330.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00402220.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6330.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: ATL CRegParser::SkipAssignment (thiscall member, ecx = this, ret 4).
-// INFERRED: fn_00402060 is CRegParser::NextToken; it is called with ecx = this
-// INFERRED: fn_00402000 is CRegParser::SkipWhiteSpace.
-extern "C" int __fastcall fn_00402060(void* self, int unusedEdx, char* token);
-extern "C" int __fastcall fn_00402000(void* self, int unusedEdx);
-
-#define FAILED(hr) (((long)(hr)) < 0)
-
-extern "C" long __fastcall fn_00402220(void* self, int unusedEdx, char* szToken)
+// INFERRED: the two 12-byte by-value arguments are virtual-inheritance style
+// member-function-pointer triples {code address, adjustment, index}.
+struct RbxMemberPtr
 {
-    char szValue[4096];
-    long hr;
+    void* fn;
+    int adj;
+    int idx;
+};
 
-    if (*szToken == '=')
+// INFERRED: getter / setter thunks referenced by address only.
+extern "C" void fn_005dc480();
+extern "C" void fn_005d8c10();
+
+// INFERRED: the callee takes (name, category, setter, getter, flag) after 'this'.
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      RbxMemberPtr setter, RbxMemberPtr getter,
+                                      int flag);
+
+namespace RBX
+{
+
+// INFERRED: the property descriptor type is unknown; this stand-in has a non-trivial
+// destructor so the compiler emits the atexit registration.
+struct PropLeftLegType
+{
+    char storage[0x40]; // INFERRED: size unknown
+    PropLeftLegType()
     {
-        if (FAILED(hr = fn_00402060(self, 0, szToken)))
-            return hr;
-        fn_00402000(self, 0);
-        if (FAILED(hr = fn_00402060(self, 0, szValue)))
-            return hr;
-        if (FAILED(hr = fn_00402060(self, 0, szToken)))
-            return hr;
+        RbxMemberPtr getter = { (void*)&fn_005dc480, -332, 0 };
+        RbxMemberPtr setter = { (void*)&fn_005d8c10, -332, 0 };
+        fn_005da4e0(this, 0, "LeftLeg", "Data", setter, getter, 1);
     }
-    return 0;
+    ~PropLeftLegType(); // INFERRED: defined elsewhere (0x7ff2e0 stub calls it)
+};
+
+PropLeftLegType propLeftLeg;
+
 }

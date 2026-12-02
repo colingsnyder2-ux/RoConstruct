@@ -1,10 +1,10 @@
 // =============================================================================
-// RenderScene__RenderSceneClearProxy_00504b00.cpp
+// Mesh__AppUnit550AggregateChunk.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/RenderScene__RenderSceneClearProxy_00504b00.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh__AppUnit550AggregateChunk.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,32 +16,53 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <RenderLib/RenderSceneRender2008.h>
+#include "RenderLib/AggregateChunk2008.h"
+#include "RenderLib/Material2008.h"   // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
 #include <GLG3D/RenderDevice.h>
-#include <G3D/GCamera.h>
-#include <GLG3D/LightingParameters.h>
-#include <GLG3D/Sky.h>
-#include <GLG3D/VAR.h>
 #include <GLG3D/VARArea.h>
-#include <GLG3D/Texture.h>
-namespace RBX
+
+template void G3D::Array<G3D::Vector3>::clear();
+template void G3D::Array<unsigned int>::clear();
+template void G3D::Array<unsigned short>::clear();
+template void G3D::RenderDevice::sendIndices<unsigned short>(G3D::RenderDevice::Primitive,
+                                                             const G3D::Array<unsigned short>&);
+template G3D::Array<G3D::Vector2>::Array();
+template G3D::Array<G3D::MeshAlg::Edge>::~Array();
+template G3D::Array<G3D::MeshAlg::Face>::~Array();
+template G3D::VAR::VAR(const G3D::Array<G3D::Vector2>&, G3D::VARAreaRef);
+
+namespace RBX { extern int renderMode; }   // 00942ec4
+namespace RBX { namespace RenderBase {
+MaterialBase* createMaterial()
 {
-	namespace Render
-	{
-		void RenderScene::clearProxyArrays()
-		{
-			// diffuseProxyArray: G3D::Array<RenderSurface*> at +0x274
-			diffuseProxyArray.resize(0, false);
-			// shadowProxyArray: G3D::Array<RenderSurface> at +0x298
-			shadowProxyArray.resize(0, false);
-			// reflectProxyArray: G3D::Array<RenderSurface*> at +0x280
-			reflectProxyArray.resize(0, false);
-			// transparentProxyArray: G3D::Array<RenderSurface*> at +0x28c
-			transparentProxyArray.resize(0, false);
-			// proxyArray: G3D::Array<RenderSurface> at +0x268
-			proxyArray.resize(0, false);
-			// shadowCachingChunkArray: G3D::Array<G3D::ReferenceCountedPointer<RenderBase::Chunk>> at +0x2a4
-			shadowCachingChunkArray.resize(0, false);
-		}
-	}
+	if (renderMode == 0)
+		return new RenderNew::Material();
+	else if (renderMode == 1)
+		return new Render::Material();
+	else
+		throw std::exception("Invalid factory type");
+}
+} }
+
+// 1 -> Render, otherwise std::exception("Invalid factory type"), string 0082d0a0). INFERRED: descriptive names, the ones
+#include "RenderLib/TextureProxy2008.h"
+
+RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, const std::string& filename, bool tiled)
+{
+	if (RBX::renderMode == 0)
+		return new RBX::RenderNew::TextureProxy(*textureManager, filename, tiled);
+	else if (RBX::renderMode == 1)
+		return new RBX::Render::TextureProxy(*textureManager, filename, tiled);
+	else
+		throw std::exception("Invalid factory type");
+}
+
+RBX::TextureProxyBase* createStripTexture(G3D::TextureManager* textureManager, const std::string& filename)
+{
+	if (RBX::renderMode == 0)
+		return new RBX::RenderNew::MegaTextureProxy(*textureManager, filename);
+	else if (RBX::renderMode == 1)
+		return new RBX::Render::MegaTextureProxy(*textureManager, filename);
+	else
+		throw std::exception("Invalid factory type");
 }

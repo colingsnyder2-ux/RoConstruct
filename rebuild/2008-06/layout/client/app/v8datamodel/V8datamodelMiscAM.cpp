@@ -1,10 +1,10 @@
 // =============================================================================
-// datamodel__AppUnit578_2008Creators.cpp
+// V8datamodelMiscAM.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/datamodel__AppUnit578_2008Creators.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/V8datamodelMiscAM.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,83 +16,108 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Tool.h"
-#include "util/Object.h"
+// 005cd8b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/FlagStand.h"
+#include "util/Name.h"
 
-namespace RBX
+template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
+
+extern "C" char g_0083a5d8[];   // INFERRED: unnamed global at 0x0083a5d8 in the original
+extern "C" char g_0083a5e8[];   // INFERRED: unnamed global at 0x0083a5e8 in the original
+extern "C" char g_0083a5f8[];   // INFERRED: unnamed global at 0x0083a5f8 in the original
+extern "C" char g_0083a608[];   // INFERRED: unnamed global at 0x0083a608 in the original
+extern "C" char g_0083a618[];   // INFERRED: unnamed global at 0x0083a618 in the original
+extern "C" char g_0083a628[];   // INFERRED: unnamed global at 0x0083a628 in the original
+extern "C" char g_0083a638[];   // INFERRED: unnamed global at 0x0083a638 in the original
+extern "C" char g_0083a640[];   // INFERRED: unnamed global at 0x0083a640 in the original
+extern "C" char g_0083a648[];   // INFERRED: unnamed global at 0x0083a648 in the original
+extern "C" char g_0083a654[];   // INFERRED: unnamed global at 0x0083a654 in the original
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_005cdbf0_Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+};
+
+struct Local_005cdbf0_Shared {
+    void* object;
+    Local_005cdbf0_Control* volatile control;
+    __forceinline ~Local_005cdbf0_Shared()
+    {
+        Local_005cdbf0_Control* p = control;
+        if (p) {
+            if (_InterlockedDecrement(&p->strong) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak) == 0)
+                    p->destroy();
+            }
+        }
+    }
+};
+
+struct Local_005cdbf0_Member {
+    char pad[0xac];
+    void Destroy();   // INFERRED: thiscall helper corresponding to fn_005107a0
+};
+
+struct Local_005cdbf0_Base {
+    volatile unsigned long table0;
+    char pad04[0x0c];
+    volatile unsigned long table10;
+    volatile unsigned long table14;
+    char pad18[8];
+    volatile unsigned long table20;
+    volatile unsigned long table24;
+    char pad28[0x1c];
+    volatile unsigned long table44;
+    char pad48[0x1c];
+    volatile unsigned long table64;
+    char pad68[0x1c];
+    volatile unsigned long table84;
+    char pad88[0x1c];
+    volatile unsigned long tableA4;
+    char padA8[0x1c];
+    volatile unsigned long tableC4;
+    char padC8[0x68];
+    int Destroy();   // INFERRED: thiscall helper corresponding to fn_005cc120
+};
+
+struct Local_005cdbf0 {
+    Local_005cdbf0_Base base;
+    Local_005cdbf0_Member member;
+    Local_005cdbf0_Shared shared;
+};
+
+__forceinline void Local_005cdbf0_body(Local_005cdbf0* self)
 {
-	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
-
-	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class> Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class> Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
-	template LocalBackpack* ServiceProvider::find<LocalBackpack>() const;
-	template LocalBackpack* ServiceProvider::create<LocalBackpack>() const;
+    self->base.table0 = (unsigned long)&g_0083a654;
+    self->base.table10 = (unsigned long)&g_0083a648;
+    self->base.table14 = (unsigned long)&g_0083a640;
+    self->base.table20 = (unsigned long)&g_0083a638;
+    self->base.table24 = (unsigned long)&g_0083a628;
+    self->base.table44 = (unsigned long)&g_0083a618;
+    self->base.table64 = (unsigned long)&g_0083a608;
+    self->base.table84 = (unsigned long)&g_0083a5f8;
+    self->base.tableA4 = (unsigned long)&g_0083a5e8;
+    self->base.tableC4 = (unsigned long)&g_0083a5d8;
+    Local_005cdbf0_Control* p = self->shared.control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+    self->member.Destroy();
+    volatile int sink = self->base.Destroy();
+    (void)sink;
 }
 
-template boost::shared_ptr<RBX::LocalBackpackItem> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpackItem>();
-template boost::shared_ptr<RBX::Tool> RBX::Creatable<RBX::Instance>::create<RBX::Tool>();
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Tool, RBX::BackpackItem, RBX::sTool>::Creator::create() const;
-
-#include <boost/bind.hpp>
-template boost::_bi::bind_t<std::string, std::string (*)(std::string, std::string),
-	boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
-	boost::bind<std::string, std::string, std::string, std::string, std::string>(
-		std::string (*)(std::string, std::string), std::string, std::string);
+extern "C" void __fastcall fn_005cdbf0(Local_005cdbf0* self, int unusedEdx)
+{
+    Local_005cdbf0_body(self);
+}

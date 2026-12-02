@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054c630.cpp
+// AutoRecover_00598750.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c630.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00598750.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: identity function, returns first stack arg
-extern "C" int fn_0054c630(int arg)
+extern "C" char g_0040db00[];
+extern "C" char g_00975f4c[];
+
+struct Local_00598750 {
+    char padding[0x170]; // INFERRED: class header not available, only the 0x170 offset is known
+    float value;
+    void changed(const void*); // INFERRED: (unsigned)g_0040db00 is a __thiscall member (tail call, no edx setup)
+};
+
+extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, float v)
 {
-    return arg;
+    if (v != self->value && v > 0.0f) {
+        self->value = v;
+        self->changed(reinterpret_cast<const void*>(g_00975f4c));
+    }
 }

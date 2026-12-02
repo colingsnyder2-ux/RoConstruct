@@ -1,10 +1,10 @@
 // =============================================================================
-// Inferred_0063a3f0.cpp
+// Math__Inferred_005df140.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0063a3f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Math__Inferred_005df140.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_0063a3f0 (placeholder name for 0063a3f0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Clothing.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-#include "boost/shared_ptr.hpp"
+#include "G3D/Matrix3.h"
+#include "AppUnit49C_2008/Streaming2008.h"
 #include "util/Name.h"
 
-namespace RBX
-{
+struct Matrix3;
 
-boost::shared_ptr<Object> __stdcall sub_0063a3f0()
+void __cdecl rotate(::Matrix3& matrix, float angle)
 {
-	return Creatable<Instance>::create<Skin>();
-}
-
+	G3D::Matrix3& m = reinterpret_cast<G3D::Matrix3&>(matrix);
+	G3D::Matrix3 r = G3D::Matrix3::fromAxisAngle(G3D::Vector3::unitY(), angle);
+	m = r * m;
 }

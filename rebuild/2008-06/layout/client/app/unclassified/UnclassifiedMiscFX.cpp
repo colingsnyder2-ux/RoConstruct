@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ea860.cpp
+// AutoRecover_007ff340.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea860.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ff340.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was available, so the object layout and types below are guesses.
-// INFERRED: the unwind funclets (EH states 0..2) are not reproduced; the body is written straight-line.
-
-struct fn_004ea860_Self {
-    void* px;          // +0  shared_ptr<data_t>::px
-    void* pn;          // +4  shared_ptr<data_t>::pn
-    char  member8[1];  // +8  sub-object constructed by fn_004ea260
-};
-
-struct fn_004ea860_Arg {
-    int a;   // +0
-    int b;   // +4
-};
-
-extern "C" int  __fastcall fn_004ea260(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  fn_006a0920(int a1);
-extern "C" int  __fastcall fn_0041ad40(void* self, int unusedEdx);               // data_t::data_t()
-extern "C" int  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);      // shared_ptr::reset(data_t*)
-extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
-
-extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int unusedEdx, fn_004ea860_Arg* arg)
+// INFERRED: layout modeled locally; the real classes live in Reflection headers.
+namespace RBX
 {
-    self->px = 0;
-    self->pn = 0;
-    fn_004ea260(&self->member8, 0, arg->a, arg->b, 0);
+class TextureId {};
+namespace Reflection
+{
+struct DescriptorBase {
+    int a;
+    int b;
+    int c;
+    int d;
+    int e;
+    DescriptorBase() : a(0), b(0), c(0), d(0), e(0) {}
+    virtual ~DescriptorBase() {}
+};
 
-    void* mem = (void*)fn_006a0920(0x28);
-    void* data = 0;
-    if (mem) {
-        fn_0041ad40(mem, 0);
-        data = mem;
-    }
-    fn_0041b0f0(self, 0, data);
-    fn_00595840(self, 0);
-    return self;
+template<class T, int N>
+struct BoundProp : DescriptorBase {
+    char* owned;
+    BoundProp() : owned(0) {}
+    ~BoundProp() { delete owned; }
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// DebrisService__ErrorUploader2008.cpp
+// TmplInst_0048f780.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DebrisService__ErrorUploader2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048f780.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,49 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "ErrorUploaderState.h"
-#include "util/Http.h"
-#include "util/standardout.h"
-#include <boost/bind.hpp>
-#include <boost/thread/recursive_mutex.hpp>
-#include <fstream>
-#include <queue>
-#include <sstream>
+#include "v8datamodel/Clothing.h"
+#include "util/Object.h"
 
-ErrorUploader::ErrorUploader()
-    : state(new data()), thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
+namespace RBX
 {
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
 }
-
-ErrorUploader::~ErrorUploader()
-{
-}
-
-RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
-{
-    {
-        std::string file;
-        {
-            boost::recursive_mutex::scoped_lock lock(state->sync);
-            if (state->files.empty())
-                return RBX::worker_thread::done;
-            file = state->files.front();
-        }
-        try
-        {
-            std::string url = state->url + "?filename=" + file;
-            std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
-            std::string response;
-            RBX::Http(url).post(data, true, response);
-        }
-        catch (std::exception& e)
-        {
-            RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
-        }
-        {
-            boost::recursive_mutex::scoped_lock lock(state->sync);
-            state->files.pop();
-        }
-        return RBX::worker_thread::more;
-    }
-}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Clothing, RBX::CharacterAppearance, RBX::sClothing>::Creator::create() const;

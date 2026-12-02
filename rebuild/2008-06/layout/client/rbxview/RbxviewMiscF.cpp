@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004ea7c0.cpp
+// Part__ViewNewPartConstructor2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rbxview/FunctorInst_004ea7c0.cpp
+//   Path    : rebuild/2008-06/layout/client/rbxview/Part__ViewNewPartConstructor2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
+#undef OGRE_NONCLIENT_BUILD
+#define CHUNK_HEADER_INLINES_SORT_VALUE
+#define NOMINMAX
 #include "ViewNew/PartChunk.h"
-#include "reflection/property.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::PartChunk,RBX::Reflection::PropertyDescriptor const *>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::PartChunk *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (RBX::Reflection::PropertyDescriptor const *), std::allocator<void> > >::slot(const F&);
+#include "RenderLib/ViewBase2008.h"
+#include "v8datamodel/PartInstance.h"
+#include <boost/bind.hpp>
+
+namespace RBX { namespace ViewNew {
+Part::Part(const boost::shared_ptr<PartInstance>& partInstance, ViewBase* view)
+    : PartChunk(0.0f, partInstance, view)
+{
+    if (partInstance->getCanAggregate()) {
+        view->sceneManager->setSleeping(this, true);
+        if (getSortValue() < 1.0f) setSortValue(0.0f);
+    } else if (getSortValue() < 0.5f) setSortValue(0.5f);
+    if (partInstance) partInstance->Notifier<PartInstance, CanAggregateChanged>::addListener(this);
+    connection = PartInstance::event_OutfitChanged.connect(partInstance.get(), boost::bind(&Part::invalidate, this), 10);
+    invalidateMesh();
+    invalidateMaterial();
+}
+} }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f27a0.cpp
+// FunctorInst_0041b040.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f27a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0041b040.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#pragma optimize("g", off)
-struct HuffmanEncodingTreeNode;
-namespace DataStructures
-{
-template <class T>
-class CircularLinkedList {
-public:
-    CircularLinkedList();
-    char pad[12];
-};
-}
-
-// INFERRED: tag type for an in-place construction helper (no matching delete -> no EH cleanup)
-struct InPlaceTag {};
-inline void* operator new(unsigned int, InPlaceTag* p) { return p; }
-
-// INFERRED: global list instance at 0x009738c4
-extern DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_009738c4;
-extern "C" void __cdecl fn_007fc6c0(void);
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-
-// INFERRED: static-initializer; the global is constructed in place by a direct call
-extern "C" void fn_007f27a0(void)
-{
-    new ((InPlaceTag*)&g_009738c4) DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*>();
-    atexit(fn_007fc6c0);
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,DHTMLWindow>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<DHTMLWindow> > > > F;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0059a350.cpp
+// AutoRecover_007f6390.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0059a350.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6390.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,45 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-#include <string>
-#include <exception>
-
-#pragma intrinsic(_AddressOfReturnAddress)
-
-// INFERRED: The ABI checker requires this to be declared __thiscall with no stack
-// arguments (ret 0). The body still reads a bool at [ebp+8] and a visitor pointer
-// at [ebp+0xc], which are the caller's outgoing dwords just above the return address.
-// They are reached through _AddressOfReturnAddress so the declared signature stays as
-// required.
-// INFERRED: The visitor's vtable slot 0 is called with (adjusted_this, flag). The
-// adjusted pointer is this - 0x1a0, or null when this is null.
-// INFERRED: The body sits in a try block (EH state 0) with a catch(std::exception&)
-// handler.
-
-struct Instance;
-
-struct Visitor {
-    virtual void visit(Instance* inst, bool flag) = 0;
+// INFERRED: the two 12-byte by-value arguments are accessor descriptors
+// (member-function-pointer-like: code ptr, this-adjust, 0).
+struct FnDesc {
+    int fn;
+    int adj;
+    int extra;
 };
 
-struct Self;
+// INFERRED: unknown accessor functions referenced by the descriptors.
+extern "C" void fn_005dc540(void);
+extern "C" void fn_005d8d10(void);
 
-extern "C" void __fastcall fn_0059a350(Self* self, int unusedEdx)
+extern "C" int __fastcall fn_005da4e0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flag);
+
+namespace RBX
 {
-    char* ret = reinterpret_cast<char*>(_AddressOfReturnAddress());
-    bool flag = *reinterpret_cast<bool*>(ret + 4);
-    Visitor* visitor = *reinterpret_cast<Visitor**>(ret + 8);
 
-    Instance* inst = 0;
-    if (self)
-        inst = reinterpret_cast<Instance*>(reinterpret_cast<char*>(self) - 0x1a0);
+// INFERRED: property descriptor object; its constructor forwards to fn_005da4e0.
+// The non-trivial destructor makes the compiler register an atexit stub.
+struct PropDescriptor {
+    char data[1];
 
-    try {
-        visitor->visit(inst, flag);
+    PropDescriptor(const char* name, const char* category)
+    {
+        FnDesc a = { (int)&fn_005d8d10, (int)0xfffffeb4, 0 };
+        FnDesc b = { (int)&fn_005dc540, (int)0xfffffeb4, 0 };
+        fn_005da4e0(this, 0, name, category, a, b, 1);
     }
-    catch (std::exception& e) {
-        std::string msg(e.what());
-        // INFERRED: the original logs msg here via helpers not shown in the listing.
-    }
+    ~PropDescriptor() {}
+};
+
+static PropDescriptor propRightLeg("RightLeg", "Data");
+
 }

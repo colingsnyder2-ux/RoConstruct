@@ -1,225 +1,31 @@
-#include "reflection/Metadata.h"
-#include "reflection/object.h"
-#include "reflection/property.h"
-#include "reflection/function.h"
-#include "reflection/signal.h"
+// =============================================================================
+// AutoRecover_005e1d10.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d10.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-namespace RBX { namespace Metadata {
+// INFERRED: the original is a this-adjustor thunk: it subtracts 0x10 from ecx
+// and then jumps to fn_005e1de0, which is a __thiscall member on the outer
+// object. The required ABI for this target is __cdecl, and portable C++
+// cannot read ecx under __cdecl. So the object pointer is modelled here as an
+// explicit argument.
+// INFERRED: fn_005e1de0 is __thiscall with no stack arguments. It is declared
+// __fastcall (object in ecx, dummy edx), and its return type is a guess.
+extern "C" int __fastcall fn_005e1de0(char* self, int unusedEdx);
 
-RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::PropertyDescriptor& descriptor) const
+extern "C" int __cdecl fn_005e1d10(char* self)
 {
-    Instance* item = classes ? classes->findFirstChildByName(descriptor.owner.name.name) : NULL;
-    if (item) {
-        RBX::Reflection::Metadata::Properties* members = item->findFirstChildOfType<RBX::Reflection::Metadata::Properties>();
-        if (members) return static_cast<RBX::Reflection::Metadata::Member*>(members->findFirstChildByName(descriptor.name.name));
-    }
-    return NULL;
-}
-
-
-}}
-
-// 0070df10 (5 bytes): `jmp ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ`.
-// Original assembly (roc native-asm 2008-06 0070df10):
-//     0070df10  jmp 0x7bc814  ; MFC ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ
-// This is the MFC base-getter pattern already documented for CChildFrame.h:8
-// ("base getter 00412ae0 = jmp CMDIChildWnd::GetThisClass"): a GetRuntimeClass
-// override whose whole body tail-jumps to the base class's static GetThisClass.
-// The wrapper's destructor name (??1CControlCustomization@CXTPStatusBar@@UAE@XZ)
-// is an INFERRED label and is inconsistent with a jmp to a static getter; it is
-// not claimed. INFERRED: function name sub_0070df10; identity is carried by the
-// jump relocation to the proven MFC target. No class/struct/union/extern is
-// defined here (owner rule).
-#include <afxwin.h>
-#include <afxext.h>
-
-CRuntimeClass* sub_0070df10()
-{
-    return CControlBar::GetThisClass();
-}
-
-// INFERRED: RenderLib/Material2008.h pulls in OgreMaterial.h, which is not available here.
-// To avoid including it I declare a minimal local AggregateChunk with the real
-// member name; makeMesh is defined elsewhere (AggregateChunkBuild2008.cpp).
-// Assumes makeMesh is non-virtual and not in a namespace.
-class AggregateChunk {
-public:
-    void makeMesh();
-};
-
-// INFERRED: all the opaque helper types below are guesses; the symbol names in the
-// disassembly comments do not match the real callees.
-struct Pair2 { int a; int b; };
-
-extern "C" unsigned dat_00942df8;
-extern "C" int dat_00972890;
-
-extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);
-extern "C" const unsigned* fn_004fd410(const unsigned* a, const unsigned* b);
-
-extern "C" int __fastcall fn_005528a0(void* self, int unusedEdx, int a1);
-extern "C" Pair2* __fastcall fn_00540660(void* self, int unusedEdx, void* a1);
-extern "C" Pair2* __fastcall fn_00540630(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00545da0(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_00552bb0(void* self, int unusedEdx, int a1);
-extern "C" char __fastcall fn_00541120(void* self, int unusedEdx);
-extern "C" void* fn_006a0920(int a1);
-extern "C" void* __fastcall fn_00551f30(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00540690(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00540530(void* self, int unusedEdx, void* a1);
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00545e30(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_005404d0(void* self, int unusedEdx);
-
-extern "C" int __fastcall fn_00541160(void* self, int unusedEdx);
-extern "C" char __fastcall fn_00540f20(void* self, int unusedEdx, void* other);
-extern "C" void* __fastcall fn_005462c0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005411a0(void* self, int unusedEdx, void* other);
-extern "C" int __fastcall fn_005410b0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00540f50(void* self, int unusedEdx);
-extern "C" int* __fastcall fn_00541180(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e6030(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00541100(void* self, int unusedEdx, void* a1);
-extern "C" char* __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00502a70(void* self, int unusedEdx);
-extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004d8320(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_004d7db0(void* self, int unusedEdx, void* a1);
-
-extern "C" void __fastcall fn_0053fe10(char* self, int unusedEdx, void* sceneMgr, int a2, int a3)
-{
-    void* body = self + 0xc;
-
-    if (fn_00546320(body, 0) * 4 < dat_00942df8)
-        return;
-
-    unsigned q = fn_00546320(body, 0) / dat_00942df8;
-    unsigned one = 1;
-    unsigned v = *fn_004fd410(&one, &q);
-
-    char grid[0x30];
-    fn_005528a0(grid, 0, (int)v);
-
-    Pair2 tmpA, tmpB;
-    Pair2* pMax = fn_00540660(body, 0, &tmpA);
-    Pair2* pMin = fn_00540630(body, 0, &tmpB);
-    fn_00545da0(grid, 0, pMin->a, pMin->b, pMax->a, pMax->b);
-    fn_00540780(body, 0);
-
-    void* cell = fn_00552bb0(grid, 0, 5);
-
-    Pair2 cur, end;
-    fn_00540630(cell, 0, &cur);
-    fn_00540660(cell, 0, &end);
-
-    for (;; fn_00541160(&cur, 0))
-    {
-        if (!fn_00540f20(&cur, 0, &end))
-            break;
-
-        Pair2 ib, ie;
-        char* inner = (char*)fn_005462c0(&cur, 0) + 0xc;
-        fn_00540630(inner, 0, &ib);
-        inner = (char*)fn_005462c0(&cur, 0) + 0xc;
-        fn_00540660(inner, 0, &ie);
-
-        if (fn_005411a0(&ie, 0, &ib) < 4)
-            continue;
-
-        char chunkPtr[4];
-        fn_005410b0(chunkPtr, 0);
-
-        for (;; fn_00540f50(&ib, 0))
-        {
-            if (!fn_00540f20(&ib, 0, &ie))
-                break;
-
-            char item[4];
-            fn_004e6030(item, 0, *fn_00541180(&ib, 0));
-
-            if (!fn_00541120(chunkPtr, 0))
-            {
-                void* mem = fn_006a0920(0x108);
-                void* obj = 0;
-                if (mem)
-                    obj = fn_00551f30(mem, 0, item);
-                fn_00541100(chunkPtr, 0, obj);
-            }
-
-            fn_00540690(fn_00540e80(chunkPtr, 0) + 0xf0, 0, item);
-            fn_00540530((char*)fn_0071f210(item, 0) + 0x20, 0, chunkPtr);
-            dat_00972890 = dat_00972890 + 1;
-            fn_004d8320(sceneMgr, 0, item);
-            fn_00502a70(item, 0);
-        }
-
-        if (fn_00402410(chunkPtr, 0))
-        {
-            // INFERRED: AggregateChunk is the object held by the pointer.
-            ((AggregateChunk*)fn_00540e80(chunkPtr, 0))->makeMesh();
-            char copy[4];
-            fn_00545e30(copy, 0, chunkPtr);
-            fn_004d7db0(sceneMgr, 0, copy);
-            fn_00502a70(copy, 0);
-        }
-        fn_00502a70(chunkPtr, 0);
-    }
-
-    fn_005404d0(grid, 0);
-}
-
-// INFERRED: no class header was provided. The object is a G3D::ReferenceCountedObject
-// subclass with a DataStructures::RangeNode<unsigned int> member at +0xC.
-// The base and member constructors are called through fn_ externs.
-
-struct Fn00540390Object;
-
-extern "C" void __fastcall fn_00472990(void* self, int unusedEdx); // G3D::ReferenceCountedObject::ReferenceCountedObject
-extern "C" void __fastcall fn_007188c0(void* self, int unusedEdx); // DataStructures::RangeNode<unsigned int>::RangeNode
-extern "C" int __fastcall fn_00540560(void* self, int unusedEdx);
-
-// INFERRED: vtable of the derived class (unknown symbol), declared as an unknown global.
-extern "C" void* g_0082cef0[];
-
-extern "C" Fn00540390Object* __fastcall fn_00540390(Fn00540390Object* self, int unusedEdx)
-{
-    char* p = reinterpret_cast<char*>(self);
-    fn_00472990(p, 0);
-    fn_007188c0(p + 0xc, 0);
-    *reinterpret_cast<void***>(p) = g_0082cef0;
-    fn_00540560(p + 0xc, 0);
-    return self;
-}
-
-// INFERRED: no class headers were provided, so the object is treated as an opaque
-// pointer. It is a deleting-less destructor body for a class deriving from
-// G3D::ReferenceCountedObject (primary base at +0) and RBX::IRenderable (at +0xc).
-// INFERRED: fn_005405d0 is called with no stack args, unlike the 6-arg declaration
-// given; the disassembly pushes nothing before the call.
-extern "C" void __fastcall fn_005405d0(void* self, int unusedEdx);
-// RBX::IRenderable::~IRenderable
-extern "C" void __fastcall fn_0047d410(void* self, int unusedEdx);
-// G3D::ReferenceCountedObject::~ReferenceCountedObject
-extern "C" void __fastcall fn_007accf0(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_00540440(void* self, int unusedEdx)
-{
-    // INFERRED: the SEH/unwind state machine (1 -> 0 -> -1) from the original
-    // is produced by the compiler from the nested destructor sequence; the
-    // /EHsc frame itself is not reproduced explicitly here.
-    char* p = static_cast<char*>(self);
-    fn_005405d0(p + 0xc, 0);
-    fn_0047d410(p + 0xc, 0);
-    fn_007accf0(self, 0);
-}
-
-// INFERRED: the disassembly pushes no stack arguments before the call, so the callee is declared
-// here with no stack args instead of the two the header hint lists. The return value is passed
-// through, since eax is untouched after the call.
-extern "C" int __fastcall fn_00540780(void* self, int unusedEdx);
-
-extern "C" int __fastcall fn_005404b0(void* self, int unusedEdx)
-{
-    return fn_00540780((char*)self + 0xc, 0);
+    return fn_005e1de0(self - 0x10, 0);
 }

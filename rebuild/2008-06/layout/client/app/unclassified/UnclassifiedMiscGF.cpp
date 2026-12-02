@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00499430.cpp
+// AutoRecover_007f2b50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00499430.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2b50.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: header paths, struct shapes and the signature are reconstructed from the disassembly alone.
-// INFERRED: unverified against the headers or the compiler. Call order and copies follow the asm.
-#include "G3D/Array.h"
-#include "G3D/Vector4.h"
+#include <stdlib.h>
 
-// INFERRED: 0x10-byte by-value argument, Array<Vector4> (12 bytes) plus two flag bytes at +0xc/+0xd
-struct Vec4Block {
-    G3D::Array<G3D::Vector4> data;
-    bool flagA;
-    bool flagB;
-};
-
-// INFERRED: 0x1c-byte result, three words followed by a Vec4Block at +0xc
-struct Vec4Result {
-    int a;
-    int b;
-    int c;
-    Vec4Block block;
-};
-
-// INFERRED: thiscall helper (ecx = temp result buffer), takes the Vec4Block copy plus two words
-extern "C" Vec4Result* __fastcall fn_00498e80(Vec4Result* tmp, int unusedEdx, Vec4Block blockCopy, int p0, int p1);
-
-extern "C" Vec4Result* fn_00499430(Vec4Result* out, int p0, int p1, Vec4Block block)
+namespace RBX
 {
-    Vec4Block localCopy = block;                                  // 0x496ef0 _copy, then flag bytes
-    Vec4Result tmp;
-    Vec4Result* r = fn_00498e80(&tmp, 0, localCopy, p0, p1);      // 0x498e80
+class RunService;
+namespace Reflection
+{
+template<class C, class Sig> class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
+};
+}
+}
 
-    out->a = tmp.a;
-    out->b = tmp.b;
-    out->c = tmp.c;
-    out->block = r->block;                                        // second _copy, then flag bytes
-    return out;                                                   // temps freed via alignedFree
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
+
+// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
+extern DescendantAddedDesc g_00973e40;
+
+extern "C" void fn_007fca80();
+
+// INFERRED: the original is the static-initializer for a global with a constructor
+// and an atexit-registered destructor; the callee is declared as a plain function.
+extern "C" void fn_007f2b50()
+{
+    // INFERRED: call the constructor directly on the global, no EH frame needed
+    DescendantAddedDesc* p = &g_00973e40;
+    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
 }

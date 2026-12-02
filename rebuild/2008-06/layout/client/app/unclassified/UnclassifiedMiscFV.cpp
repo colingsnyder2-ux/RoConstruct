@@ -1,10 +1,10 @@
 // =============================================================================
-// ConvexHull2__SceneManagerAggregating2008.cpp
+// AutoRecover_007f6750.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/ConvexHull2__SceneManagerAggregating2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f6750.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,116 +16,40 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "RenderLib/SceneManager2008.h"
-#include "RenderLib/Material2008.h"   // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
+// INFERRED: the two 12-byte by-value arguments are member-function-pointer-like
+// descriptors (code pointer, adjustor, 0). Their real types are unknown.
+struct FnDesc {
+    void* fn;
+    int   adj;
+    int   zero;
+};
+
+extern "C" int __fastcall fn_005da980(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnDesc a, FnDesc b, int flags);
+
+// INFERRED: the code addresses stored in the descriptors (unknown accessor thunks)
+extern "C" void fn_005dbf10(void);
+extern "C" void fn_005d74c0(void);
 
 namespace RBX
 {
-	namespace RenderBase
-	{
-		AggregatingSceneManager::AggregatingSceneManager(RenderSceneBase* renderScene)
-			: SceneManager(renderScene)
-		{
-		}
 
-		AggregatingSceneManager::~AggregatingSceneManager()
-		{
-		}
+// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
+// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
+struct PropMaxHealthT {
+    char storage[64];
+    PropMaxHealthT()
+    {
+        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
+        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
+        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
+    }
+    // INFERRED: non-trivial destructor defined elsewhere; the compiler-generated
+    // atexit stub (0x7ff360) calls it.
+    ~PropMaxHealthT();
+};
 
-		AggregatingSceneManager::BucketKey::BucketKey(const G3D::ReferenceCountedPointer<Chunk>& that)
-			: castsShadows(that->castsShadows()),
-			  cullable(that->cullable()),
-			  polygonOffset(that->polygonOffset),
-			  material(that->getMaterial())
-		{
-		}
+PropMaxHealthT propMaxHealth;
 
-		AggregatingSceneManager::Bucket::Bucket()
-		{
-		}
-
-		void AggregatingSceneManager::addModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
-		{
-			addToScene(chunk);
-		}
-
-		void AggregatingSceneManager::invalidateModel(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool isSleeping)
-		{
-			if (isSleeping)
-			{
-				invalidSleepingModels.insert(chunk);
-				do {} while (0); do {} while (0);
-			}
-			else
-			{
-				invalidMovingModels.insert(chunk);
-				do {} while (0); do {} while (0);
-			}
-		}
-
-		void AggregatingSceneManager::removeModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
-		{
-			invalidSleepingModels.erase(chunk);
-			invalidMovingModels.erase(chunk);
-
-			G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
-			if (aggregate.notNull())
-			{
-				deconstructAggregate(aggregate);
-				removeFromScene(chunk);
-			}
-			else
-				removeFromScene(chunk);
-
-			dequeueSleepingChunk(chunk);
-		}
-
-		void AggregatingSceneManager::clear()
-		{
-			invalidSleepingModels.clear();
-			invalidMovingModels.clear();
-
-			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator iter = buckets.begin();
-			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator end = buckets.end();
-
-			while (iter != end)
-			{
-				iter->second->clear();
-				++iter;
-			}
-
-			clearScene();
-		}
-
-		void AggregatingSceneManager::setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping)
-		{
-			if (sleeping)
-			{
-				if (invalidMovingModels.erase(chunk) == 1)
-					invalidSleepingModels.insert(chunk);
-
-				queueSleepingChunk(chunk);
-			}
-			else
-			{
-				if (invalidSleepingModels.erase(chunk) == 1)
-					invalidMovingModels.insert(chunk);
-
-				G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
-				if (aggregate.notNull())
-					deconstructAggregate(aggregate);
-
-				dequeueSleepingChunk(chunk);
-			}
-		}
-	}
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > > >;
-template class std::_Tree<std::_Tset_traits<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>,std::less<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,0> >;
-template class std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::RenderBase::AggregatingSceneManager::BucketKey,G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket>,std::less<RBX::RenderBase::AggregatingSceneManager::BucketKey>,std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>,std::less<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,0> >::_Node *>;

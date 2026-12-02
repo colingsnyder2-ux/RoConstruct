@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fffa0.cpp
+// AutoRecover_00442fc0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fffa0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00442fc0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the layout is guessed. The object at 0x97b7fc has a vtable at +0, and a heap pointer at +0x18 (0x97b814) that the base destructor frees. 0x80b730 is the base-class vtable that the derived destructor stores during teardown.
-#include <new>
+// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
+extern "C" char g_0092907c[];
+extern "C" char g_0092ac4c[];
 
-namespace RBX
+extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
+
+extern "C" int __stdcall fn_00442fc0(void* value)
 {
-class TextureId {};
-
-namespace Reflection
-{
-class PropDescriptorBase {
-public:
-    PropDescriptorBase() : owned(0) {}
-    virtual ~PropDescriptorBase() { if (owned) operator delete(owned); }
-    int pad[5]; // INFERRED: fills the gap between the vtable and the pointer at +0x18
-    void* owned;
-};
-
-template<class T, int N>
-class BoundProp : public PropDescriptorBase {
-public:
-    BoundProp() {}
-    virtual ~BoundProp() {}
-};
-}
-
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+    return __RTDynamicCast(value, 0, g_0092907c, g_0092ac4c, 0) != 0;
 }

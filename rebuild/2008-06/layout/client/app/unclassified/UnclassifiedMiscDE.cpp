@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f2b50.cpp
+// AutoRecover_004dcd90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2b50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004dcd90.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <stdlib.h>
+// INFERRED: std::vector<Ogre::Vector3>::_Ufill(_Ptr, _Count, _Val); arg order from the push sequence.
+struct Vector3 { float x, y, z; };
 
-namespace RBX
+extern "C" void fn_004dca70(Vector3* first, unsigned count, const Vector3* val,
+                            void* alloc, const Vector3* valTypePtr, char scalarTag);
+
+extern "C" Vector3* __fastcall fn_004dcd90(char* self, int unusedEdx, Vector3* first,
+                                           unsigned count, const Vector3* val)
 {
-class RunService;
-namespace Reflection
-{
-template<class C, class Sig> class SignalDesc {
-public:
-    SignalDesc(const char* name, const char* arg);
-    char data[0x40];
-};
-}
-}
-
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
-
-// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
-extern DescendantAddedDesc g_00973e40;
-
-extern "C" void fn_007fca80();
-
-// INFERRED: the original is the static-initializer for a global with a constructor
-// and an atexit-registered destructor; the callee is declared as a plain function.
-extern "C" void fn_007f2b50()
-{
-    // INFERRED: call the constructor directly on the global, no EH frame needed
-    DescendantAddedDesc* p = &g_00973e40;
-    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
-    atexit(fn_007fca80);
+    fn_004dca70(first, count, val, self + 8, val, 0);
+    return first + count;
 }

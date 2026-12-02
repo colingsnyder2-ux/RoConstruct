@@ -1,10 +1,10 @@
 // =============================================================================
-// Primitive__AppUnit5E4Primitive.cpp
+// Primitive__PrimitiveLifetime.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive__AppUnit5E4Primitive.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive__PrimitiveLifetime.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,123 +17,119 @@
 // =============================================================================
 
 #undef _RELEASEASSERT
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#include "v8world/Primitive.h"
 #include "v8world/Contact2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Joints2008.h"
 #include "v8kernel/Constants.h"
-#include "v8world/IMoving.h"
-#include "v8world/World2008.h"
-#include "v8world/AssemblyLayout.h"
-#include "v8world/Joints2008.h"   // complete Joint (Edge subclass) for getJoint 005e7ce0
-#include "v8kernel/Body2008.h"   // Body::getParent / sub_005e7370 (Body +0x14 parent) for getBodyDepth 005e7470
+#include "v8world/Controller.h"
 
 namespace RBX
 {
-	// INFERRED: file-local helper (no code of its own). The 2008 awake test of the assembly reached through the clump
-	static inline bool clumpIsMoving(Clump* clump)
-	{
-		int state = AssemblyLayout::getSleepStatus(reinterpret_cast<AssemblyLayout::ClumpFields*>(clump)->assembly);
-		return state == 3 || state == 1 || state == 2;
-	}
+void newTouch(Primitive* touch, Primitive* touchOther);
 
-	void newTouch(Primitive* touch, Primitive* touchOther)
-	{
-		Clump* clumpTouch = touch->getClump();
-		Clump* clumpOTouch = touchOther->getClump();
+bool Primitive::disableSleep = false;
 
-		if (touch->getOwner()->reportTouches() && (clumpIsMoving(clumpTouch) || clumpIsMoving(clumpOTouch)))
-		{
-			touch->getWorld()->onPrimitiveTouched(touch, touchOther);
-		}
-	}
-
-	void Primitive::setUnknown0x14(int value)
-	{
-		if (value != unknown0x14 && world == NULL)
-			unknown0x14 = value;
-	}
-
-	// 005e7470 (registry placeholder func_005e7470; declared INFERRED in Primitive2008.h, callers TreeStage 00669b83 /
-	int Primitive::getBodyDepth() const
-	{
-		const Body* parent = body->getParent();
-		return parent ? parent->sub_005e7370() + 1 : 1;
-	}
-
-	void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
-	{
-		newTouch(p0, p1);
-		newTouch(p1, p0);
-	}
-
-	float Primitive::computeJointK() const
-	{
-		Geometry::GeometryType type = geometry->getGeometryType();
-		return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
-	}
-
-	void Primitive::setSurfaceType(NormalId id, SurfaceType newSurfaceType)
-	{
-		if (surfaceType[id] != newSurfaceType)
-			surfaceType[id] = newSurfaceType;
-	}
-
-	EdgeList::~EdgeList()
-	{
-	}
-
-	Contact* Primitive::getFirstContact()
-	{
-		return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
-	}
-
-	RigidJoint* Primitive::getFirstRigidAt(Edge* start)
-	{
-		for (Joint* joint = static_cast<Joint*>(start); joint != NULL; )
-		{
-			if (RigidJoint::isRigidJoint(joint))
-				return static_cast<RigidJoint*>(joint);
-
-			int i = joint->getIndex(this) + 1;
-			Edge* next = i < joints.edges.size() ? joints.edges[i] : NULL;
-			joint = static_cast<Joint*>(next);
-		}
-		return NULL;
-	}
-
-#ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
-	RigidJoint* Primitive::getFirstRigid()
-	{
-		return getFirstRigidAt(joints.edges.size() > 0 ? joints.edges[0] : NULL);
-	}
-#endif
-
-	// 005e7ce0 (74 B, cdecl; registry placeholder func_005e7ce0; declared INFERRED in Primitive2008.h): the joint twin
-	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
-	{
-		Primitive* least = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
-		Primitive* other = least == p0 ? p1 : p0;
-		for (int i = 0; i < least->joints.edges.size(); ++i)
-		{
-			if (least->joints.otherPrimitives[i] == other)
-				return static_cast<Joint*>(least->joints.edges[i]);
-		}
-		return NULL;
-	}
-
-	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
-	{
-		Primitive* least = p0->contacts.edges.size() < p1->contacts.edges.size() ? p0 : p1;
-		Primitive* other = least == p0 ? p1 : p0;
-		for (int i = 0; i < least->contacts.edges.size(); ++i)
-		{
-			if (least->contacts.otherPrimitives[i] == other)
-				return static_cast<Contact*>(least->contacts.edges[i]);
-		}
-		return NULL;
-	}
-
-	float Primitive::getRadius() const
-	{
-		return geometry->getRadius();
-	}
+Primitive::Primitive(Geometry::GeometryType geometryType)
+    : guidSetExternally(false), edgeVersion(1), contacts(this), joints(this),
+      worldIndex(-1), traverseId(-1), world(NULL), clump(NULL), clumpDepth(-1),
+      spatialNodes(NULL), fuzzyExtentsStateId(-2), geometry(newGeometry(geometryType)),
+      body(new Body), myOwner(NULL), dragging(false), anchored(false),
+      jointAnchored(false), canSleep(false), canCollide(true), friction(0.0f),
+      elasticity(0.75f), controller(NullController::getStaticNullController()),
+      JointK(this, &Primitive::computeJointK)
+{
+    for (int i = 0; i < 6; i++) {
+        surfaceType[i] = NO_SURFACE;
+        surfaceData[i] = NULL;
+    }
 }
+
+Primitive::~Primitive()
+{
+    Geometry::GeometryType type = geometry->getGeometryType();
+    if (type != Geometry::GEOMETRY_NONE) {
+        delete geometry;
+        delete body;
+    }
+    for (int i = 0; i < 6; i++)
+        delete surfaceData[i];
+}
+
+Contact* Primitive::getFirstContact()
+{
+    return contacts.edges.size() > 0 ? rbx_static_cast<Contact*>(contacts.edges[0]) : NULL;
+}
+
+Joint* Primitive::getFirstJoint() const
+{
+    return joints.edges.size() > 0 ? rbx_static_cast<Joint*>(joints.edges[0]) : NULL;
+}
+
+Edge* Primitive::getFirstEdge() const
+{
+    return joints.edges.size() > 0 ? joints.edges[0] : (contacts.edges.size() > 0 ? contacts.edges[0] : NULL);
+}
+
+const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
+{
+    return body->getPV().position;
+}
+
+Extents Primitive::computeFuzzyExtents() const
+{
+    const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;
+    const G3D::Vector3& translation = body->getCoordinateFrame().translation;
+
+    Extents extents = Extents::fromCenterCorner(translation, geometry->getCenterToCorner(rotation));
+    extents.expand(0.01f);
+
+    return extents;
+}
+
+const Extents& Primitive::getFastFuzzyExtents() const
+{
+    if (fuzzyExtentsStateId != body->getStateIndex()) {
+        fuzzyExtents = computeFuzzyExtents();
+        fuzzyExtentsStateId = body->getStateIndex();
+    }
+
+    return fuzzyExtents;
+}
+
+bool Primitive::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint, bool& inside)
+{
+    G3D::Ray localRay = body->getCoordinateFrame().toObjectSpace(worldRay);
+    G3D::Vector3 localHitPoint;
+
+    if (geometry->hitTest(localRay, localHitPoint, inside)) {
+        worldHitPoint = body->getCoordinateFrame().pointToWorldSpace(localHitPoint);
+        return true;
+    }
+
+    return false;
+}
+
+void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
+{
+    newTouch(p0, p1);
+    newTouch(p1, p0);
+}
+
+void Primitive::setController(Controller* _controller)
+{
+    if (!_controller)
+        _controller = NullController::getStaticNullController();
+
+    if (controller != _controller)
+        controller = _controller;
+}
+
+float Primitive::computeJointK() const
+{
+    Geometry::GeometryType type = geometry->getGeometryType();
+    return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
+}
+}
+
+template class G3D::Array<RBX::Edge *>;

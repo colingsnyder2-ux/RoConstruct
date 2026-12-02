@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_005dbc70.cpp
+// SceneNode__AutoRecover_0069ff5a.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_005dbc70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff5a.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (bool)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);      // 005dbdb0 -> 005dbd00 -> 005dbc70
+// INFERRED: 0x0069ff5a is a linker import thunk (jmp [0x8042ec]) for the
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual void setVisible(bool visible, bool cascade);
+	};
+
+	// INFERRED: import address slot of rgmain's exported setVisible.
+	// The slot name is local because the real __imp_ symbol cannot be named here.
+	extern "C" void (__thiscall * const rgmain_imp_SceneNode_setVisible)(SceneNode* self, bool visible, bool cascade);
+
+	void SceneNode::setVisible(bool visible, bool cascade)
+	{
+		rgmain_imp_SceneNode_setVisible(this, visible, cascade);
+	}
+}

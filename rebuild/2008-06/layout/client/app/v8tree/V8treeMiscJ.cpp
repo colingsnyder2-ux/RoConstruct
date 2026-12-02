@@ -1,10 +1,10 @@
 // =============================================================================
-// Instance__BoundFuncDescRecovery_00559cb0.cpp
+// enumproperty__ValueGetVector3_0059b650.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__BoundFuncDescRecovery_00559cb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/enumproperty__ValueGetVector3_0059b650.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,36 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// // INFERRED: out-of-line definitions declared in reflection/reflection.h (never defined here).
-#include "Network/Peer2008.h"
-#include "reflection/reflection.h"
-#include "v8tree/Instance.h"
-#include "v8datamodel/DataModel.h"
-#include "v8tree/Service.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Selection.h"
-#include "util/ContentProvider.h"
-#include <boost/shared_ptr.hpp>
-#include <string>
+#include "util/Utilities.h"
+#include "G3D/Vector3.h"
+#include "G3D/Color3.h"
+#include "reflection/type.h"
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		template class BoundFuncDesc<RBX::Instance, boost::shared_ptr<RBX::Instance>(std::string, bool), 2>;
-		template class BoundFuncDesc<RBX::DataModel, std::string(std::string, bool), 2>;
+namespace Reflection
+{
 
-		template class BoundFuncDesc<RBX::ServiceProvider, boost::shared_ptr<RBX::Instance>(std::string), 1>;
+template<>
+G3D::Color3 Value::get<G3D::Color3>() const
+{
+	if (isType<G3D::Color3>())
+		return boost::any_cast<const G3D::Color3&>(value);
 
-		template class BoundFuncDesc<RBX::Instance, boost::shared_ptr<RBX::Instance>(), 0>;
-		template class BoundFuncDesc<RBX::Instance, void(), 0>;
-
-		template class BoundFuncDesc<RBX::Network::Peer, void(bool), 1>;
-		template class BoundFuncDesc<RBX::Selection, void(boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >), 1>;
-		template class BoundFuncDesc<RBX::DataModel, boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >(RBX::ContentId), 1>;
-		template class BoundFuncDesc<RBX::DataModel, void(RBX::ContentId), 1>;
-		template class BoundFuncDesc<RBX::DataModel, void(std::string), 1>;
-		template class BoundFuncDesc<RBX::ChangeHistoryService, void(bool), 1>;
-		template class BoundFuncDesc<RBX::ChangeHistoryService, void(std::string), 1>;
-	}
+	Value copy(*this);
+	return copy.convert<G3D::Color3>();
 }
+
+}
+}
+
+template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
+template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);

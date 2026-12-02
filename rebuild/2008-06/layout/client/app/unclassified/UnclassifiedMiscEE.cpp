@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054cec0.cpp
+// AutoRecover_007f42f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054cec0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f42f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: unnamed class; callee takes 3 stack args per the convention note,
-// but the target pushes only one (field at +0x18), so the others are unused here.
-struct Fn54cec0Obj {
-    char pad[0x18];
-    int field18;
-};
-
-extern "C" char *fn_00541da0(char* self);
-
-extern "C" int __fastcall fn_0054cec0(Fn54cec0Obj* self, int unusedEdx)
+namespace RBX
 {
-    // INFERRED: the callee is a plain cdecl-style call with one pushed arg and
-    // caller-cleanup (add esp, 4), so it is declared separately here.
-    return ((int (__cdecl*)(int))fn_00541da0)(self->field18);
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: global at 0x976144 holds the address of the declared Name
+extern const RBX::Name* g_00976144;
+
+extern "C" void fn_007f42f0()
+{
+    g_00976144 = &RBX::Name::declare("CFrame", 1001);
 }

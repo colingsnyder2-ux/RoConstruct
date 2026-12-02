@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ff010.cpp
+// AutoRecover_005412b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ff010.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005412b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,30 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal layout model of BoundProp<TextureId,1> static object.
-struct PropBase {
-    virtual ~PropBase() {}
-    char pad[0x14];
+// INFERRED: layout from disassembly; field +4 is a pointer to an object whose +8 slot holds a freshly built 8-byte node.
+extern "C" void* __cdecl fn_006a0920(unsigned size);  // cdecl: push 8 / add esp,4 (really operator new)
+extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);  // zeroPointer
+
+struct Node;
+extern "C" Node* __fastcall fn_005f1270(Node* self, int unusedEdx, int a, int b);  // CSize(int,int)
+
+struct Node {
+    int a, b;
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
 };
 
-struct BoundPropLayout : PropBase {
-    void* owned; // at +0x18 (0x979ea4 - 0x979e8c)
-    virtual ~BoundPropLayout() {
-        if (owned)
-            ::operator delete(owned);
-    }
+struct Target {
+    int unk0;
+    struct Obj { int pad0, pad4; Node* slot; }* ptr;
 };
 
-extern BoundPropLayout g_00979e8c;
-
-// INFERRED: dynamic atexit destructor of Sky::prop_SkyRt
-extern "C" void fn_007ff010(void)
+extern "C" void __fastcall fn_005412b0(Target* self, int unusedEdx, Target::Obj* arg)
 {
-    g_00979e8c.BoundPropLayout::~BoundPropLayout();
+    fn_004f0840(self, 0);
+    self->ptr = arg;
+    if (self->ptr) {
+        Node* n = new Node;
+        Node* r = n ? fn_005f1270(n, 0, (int)self, (int)(self->ptr->slot)) : 0;
+        self->ptr->slot = r;
+    }
 }

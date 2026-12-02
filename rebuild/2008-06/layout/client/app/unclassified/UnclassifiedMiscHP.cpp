@@ -1,10 +1,10 @@
 // =============================================================================
-// WF_range_0049f500_0049f500_0049f500.cpp
+// AutoRecover_00550f60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/WF_range_0049f500_0049f500_0049f500.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00550f60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void* (__cdecl *malloc)(unsigned int);
-void __cdecl operator delete(void*);
+#include <string>
+#include <utility>
 
-// INFERRED: exe ??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z: both types are global (RakNet), not RBX::Network
-class RakPeerInterface;
-struct SystemAddress {
-    unsigned int address;
-    unsigned short port;
-};
-namespace RBX
-{
-class Script;
-template<class T> class Creatable;
-namespace Network
-{
-class Replicator {
-    char storage[0x2d68];
-public:
-    Replicator(SystemAddress, RakPeerInterface*);
-    static void* operator new(unsigned int size) { return malloc(size); }
-    static void operator delete(void* p) { ::operator delete(p); }
-};
-}
-}
+typedef std::pair<int, std::string> Local_00550f60_Pair;
 
-namespace boost
+extern "C" Local_00550f60_Pair* __fastcall fn_00550f60(Local_00550f60_Pair* self, int unusedEdx, const Local_00550f60_Pair* other)
 {
-template<class T> class shared_ptr {
-    T* pointer;
-    void* count;
-public:
-    template<class Y, class D> shared_ptr(Y*, D);
-};
-}
-
-// NEEDS-DECL: boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress, RakPeerInterface*)
-boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress addr, RakPeerInterface* peer)
-{
-    int tag = 0;
-    *reinterpret_cast<volatile char*>(&tag) = 0;
-    return boost::shared_ptr<RBX::Script>(
-        reinterpret_cast<RBX::Script*>(new RBX::Network::Replicator(addr, peer)), tag);
+    Local_00550f60_Pair* volatile p = self;
+    const Local_00550f60_Pair* volatile& q = *(const Local_00550f60_Pair* volatile*)&other;
+    p->first = q->first;
+    const std::string& s = q->second;
+    p->second.std::basic_string<char>::basic_string(s);
+    return p;
 }

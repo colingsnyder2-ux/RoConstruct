@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00551920.cpp
+// AutoRecover_007ffc30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551920.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffc30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <exception>
-#include <new>
-#include <string>
+// INFERRED: BoundProp<TextureId,1> layout from disassembly: object at 0x97b414,
+// INFERRED: owned type has an empty non-trivial dtor, so delete keeps its null check.
+extern "C" char g_vtbl_0080b730[];
 
-namespace G3D { class TextureManager; }
+struct OwnedValue {
+    int v;
+    ~OwnedValue() {}
+};
 
-// INFERRED: global selecting the render factory (0 = RenderNew, 1 = Render); name guessed.
-extern int g_renderFactoryType; // 0x00942ec4
+struct BoundPropTextureIdLayout {
+    void* vtbl;
+    int pad[5];
+    OwnedValue* owned;
+};
 
-// RBX::RenderNew::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
-extern "C" void* __fastcall fn_00551e30(void* self, int unusedEdx, G3D::TextureManager& tm, const std::string& name, bool flag);
-// RBX::Render::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
-extern "C" void* __fastcall fn_00551b30(void* self, int unusedEdx, G3D::TextureManager& tm, const std::string& name, bool flag);
+BoundPropTextureIdLayout prop_SkyRt;
 
-// INFERRED: target is an unnamed TextureProxy factory; returns the new proxy (base pointer).
-extern "C" void* fn_00551920(G3D::TextureManager& tm, const std::string& name, bool flag)
+// dynamic atexit destructor for Sky::prop_SkyRt
+extern "C" void fn_007ffc30(void)
 {
-    if (g_renderFactoryType == 0)
-    {
-        void* p = ::operator new(0x60);
-        return p ? fn_00551e30(p, 0, tm, name, flag) : 0;
-    }
-    if (g_renderFactoryType == 1)
-    {
-        void* p = ::operator new(0x54);
-        return p ? fn_00551b30(p, 0, tm, name, flag) : 0;
-    }
-    const char* msg = "Invalid factory type";
-    throw std::exception(msg);
+    delete prop_SkyRt.owned;
+    prop_SkyRt.vtbl = g_vtbl_0080b730;
 }

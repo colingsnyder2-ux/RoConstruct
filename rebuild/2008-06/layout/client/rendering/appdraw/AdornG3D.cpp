@@ -1,21 +1,11 @@
-// =============================================================================
-// AdornG3D.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/appdraw/AdornG3D.cpp
+// RBX::AdornG3D method bodies as compiled into the June 2008 client (inactive native recovery).
+// Declarations: native-headers/AppDraw/AdornG3D2008.h, native-headers/RbxGraphics/Adorn2008.h.
+// Verified by tests/record_native_adorn.py (VS2008 RTM 21022, document-swap flags + /fp:fast).
 //
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// createTextureProxy / setTexture / getTextureSize use the committed 2008 TextureProxyBase / Render::TextureProxy
+// declarations (RbxGraphics/TextureProxyBase2008.h: resolve(RenderDevice*) is virtual slot 6, +0x18;
+// RenderLib/TextureProxy2008.h: the TextureProxy(TextureManager&, const std::string&, bool) constructor 00551b30 is out
+// of line, object size 0x54). TextureProxy2008.h needs the Ogre 1.4.5 client headers on the include path.
 #include "AppDraw/AdornG3D2008.h"
 #include "AppDraw/DrawPrimitives.h"
 #include "AppDraw/Fonts.h"
@@ -165,8 +155,12 @@ namespace RBX
     }
 }
 
+// RBX::DrawPrimitives (AppDraw/DrawPrimitives.cpp): the boundary map places 00677de0..00678301 in this unit.
+// Static members declared in the donor AppDraw/DrawPrimitives.h; IndexBox is the native 2008 class
+// (leaves2008/IndexBox2008.h: virtual destructor, hence the EH frame in rawBox).
 namespace RBX
 {
+    // 00677de0
     __declspec(noinline) void DrawPrimitives::rawSphere(float radius, G3D::RenderDevice* rd)
     {
         glPushMatrix();
@@ -179,6 +173,7 @@ namespace RBX
         glPopMatrix();
     }
 
+    // 00677e20
     void DrawPrimitives::rawCylinderAlongX(float radius, float axis, G3D::RenderDevice* rd)
     {
         GLUquadric* quadric;
@@ -211,6 +206,7 @@ namespace RBX
         glPopMatrix();
     }
 
+    // 00677f60
     void DrawPrimitives::rawBox(const G3D::AABox& box, G3D::RenderDevice* rd)
     {
         IndexBox indexBox(box.low(), box.high());
@@ -234,6 +230,7 @@ namespace RBX
         rd->endPrimitive();
     }
 
+    // 00678080
     void DrawPrimitives::outlineRect2d(const Rect& rect, float thick, G3D::RenderDevice* rd, const G3D::Color4& color)
     {
         float t = rect.low.x;
@@ -262,6 +259,7 @@ namespace RBX
         rd->endPrimitive();
     }
 
+    // 006781f0
     void DrawPrimitives::line2d(const G3D::Vector2& p0, const G3D::Vector2& p1, G3D::RenderDevice* rd,
                                 const G3D::Color4& color)
     {
@@ -274,6 +272,7 @@ namespace RBX
         rd->endPrimitive();
     }
 
+    // 00678280
     void DrawPrimitives::rect2d(const Rect& rect, G3D::RenderDevice* rd, const G3D::Color4& color)
     {
         rd->setBlendFunc(G3D::RenderDevice::BLEND_SRC_ALPHA, G3D::RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA,
@@ -286,4 +285,22 @@ namespace RBX
     }
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class G3D::ReferenceCountedPointer<G3D::GFont>;
+
+
+// 0045d850: CRobloxWnd G3D renderer attach (mode 2): new 0x6c ViewG3D(dataModelPtr) 004dbbe0 -> +0xb0, new 0x20
+// AdornG3D(renderDevice) -> +0xb4 (its G3D::TextureManager(0xa00000) is the member default), each replacing (and deleting)
+// the previous object. INFERRED: name attachG3DAdorn (CRobloxView.h); member form of AutoRecover_0045d850.cpp.
+#include "CRobloxView.h"
+#include "v8datamodel/DataModel.h"
+#include "ViewG3D2008/ViewG3D2008.h"
+
+void CRobloxWnd::attachG3DAdorn()
+{
+    RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
+    slot_b0.reset(view);
+
+    RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
+    slot_b4.reset(adorn);
+}

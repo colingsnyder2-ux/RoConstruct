@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045f020.cpp
+// AutoRecover_00544500.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045f020.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00544500.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -18,21 +18,33 @@
 
 #include <stdlib.h>
 
-// INFERRED: func_0045ecc0 is the Script ctor (thiscall, one stack arg); returns this.
-extern "C" void* __fastcall fn_0045ecc0(void* self, int unusedEdx, int arg);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: boost::shared_ptr<Script>::shared_ptr(Script*, Creatable<Instance>::Deleter)
-// at 0x45c250; thiscall, ecx = shared_ptr out, stack = (ptr, empty-deleter dword).
-extern "C" void* __fastcall fn_0045c250(void* self, int unusedEdx, void* ptr, int deleter);
-
-// INFERRED: cdecl; arg0 = shared_ptr<Script>* out (returned), arg1 = Script ctor arg.
-// Equivalent to Creatable<Instance>::create<Script>(arg).
-extern "C" void* fn_0045f020(void* out, int arg)
+namespace std
 {
-    void* mem = malloc(0x178);
-    void* s = 0;
-    if (mem)
-        s = fn_0045ecc0(mem, 0, arg);
-    fn_0045c250(out, 0, s, 0);
-    return out;
+class _Iterator_base_aux { // INFERRED: exe name ?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z (class)
+public:
+    bool _Same_container(const _Iterator_base_aux&) const;
+};
+}
+
+// INFERRED: callee takes no stack args (none pushed); returns bool in al (iterator has-container check)
+extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
+
+// INFERRED: checked vector iterator operator-: layout { proxy, ptr }
+struct VecIter {
+    int proxy;
+    int* ptr;
+};
+
+extern "C" int __fastcall fn_00544500(VecIter* self, int unusedEdx, VecIter* other)
+{
+    if (!fn_00402410(self, 0) ||
+        !reinterpret_cast<std::_Iterator_base_aux*>(self)->_Same_container(
+            *reinterpret_cast<std::_Iterator_base_aux*>(other))) {
+        _invalid_parameter_noinfo();
+    }
+    do {
+    } while (0);
+    return (int)(self->ptr - other->ptr);
 }

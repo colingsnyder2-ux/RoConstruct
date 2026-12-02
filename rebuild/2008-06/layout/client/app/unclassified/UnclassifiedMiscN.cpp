@@ -1,337 +1,57 @@
-// 006d06f0: explicit instantiation of the class the body at 006d06f0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <XTToolkitPro.h>
+// =============================================================================
+// AutoRecover_00564944.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00564944.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-template class CXTPBatchAllocManagerT<class CXTPReportRowAllocator,struct CXTPReportGroupRow_BatchData>;
+// INFERRED: 0x564944 is not a real function entry. It starts with a stray "ret" and
 
-// INFERRED: no native headers were shown for this function, so every type below is a
-// minimal local stand-in. The layouts and vtable slots are taken from the disassembly.
+extern "C" void __fastcall fn_004077d0(void* vecStrings, int unusedEdx);   // vector<std::string>::_Tidy
+extern "C" void __fastcall fn_00553d80(void* tree, int unusedEdx);         // map<BrickColor::Number, Color4uint8> tree dtor
+extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Reflection::EnumDescriptor::~EnumDescriptor
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-
-namespace G3D {
-class ReferenceCountedObject {
-public:
-    virtual ~ReferenceCountedObject() {}
-    volatile long m_refCount;                 // +4
-    void ReferenceCountedObject_zeroWeakPointers();
-};
-}
-
-namespace Ogre {
-
-class Resource;
-class Texture {
-public:
-    // INFERRED: slot 24 (+0x60) and slot 25 (+0x64) are width/height style getters.
-    virtual int slot_pad() { return 0; }
-};
-
-template <class T>
-class SharedPtr {
-public:
-    virtual ~SharedPtr() {}
-    T* pRep;                 // +4
-    unsigned int* pUseCount; // +8
-};
-
-class TexturePtr : public SharedPtr<Texture> {
-public:
-    __declspec(dllimport) TexturePtr(const SharedPtr<Resource>& r);
-    __declspec(dllimport) virtual ~TexturePtr();
-};
-
-class TextureManager {
-public:
-    __declspec(dllimport) static TextureManager& getSingleton();
-};
-
-}
-
-struct SelfObj {
-    int pad0;
-    int field4;
-};
-
-struct RectOut {
-    float x0, y0, x1, y1;
-};
-
-typedef G3D::ReferenceCountedObject RCO;
-
-// Release a G3D-style intrusive reference (the inlined ReferenceCountedPointer dtor).
-static inline void releaseRef(RCO* p)
+extern "C" void fn_00564944(char* self)
 {
-    if (p) {
-        if (InterlockedDecrement(&p->m_refCount) == 0) {
-            p->ReferenceCountedObject_zeroWeakPointers();
-            if (p) {
-                delete p;
-            }
-        }
-    }
-}
+    // INFERRED: the first "je" tests the pointer at +0xac before freeing it.
+    void* e0 = *(void**)(self + 0xac);
+    if (e0)
+        ::operator delete(e0);
+    void* p0 = *(void**)(self + 0xa0);
+    *(void**)(self + 0xac) = 0;
+    *(void**)(self + 0xb0) = 0;
+    *(void**)(self + 0xb4) = 0;
+    ::operator delete(p0);
 
-typedef RCO* (__fastcall *GetRefFn)(void* self, int edx, RCO** ret, int arg);
-typedef void (__fastcall *GetTexFn)(void* self, int edx, Ogre::SharedPtr<Ogre::Resource>* ret, const void* name);
-typedef int  (__fastcall *GetIntFn)(void* self, int edx);
+    // vector<std::string> at +0x88
+    fn_004077d0(self + 0x88, 0);
+    ::operator delete(*(void**)(self + 0x88));
 
-extern "C" RectOut* __fastcall fn_00670210(SelfObj* self, int unusedEdx, RectOut* out, RCO* source)
-{
-    RCO* tmpRef = 0;
-    {
-        void** vt = *(void***)source;
-        ((GetRefFn)vt[6])(source, 0, &tmpRef, self->field4);
-    }
-    releaseRef(tmpRef);
+    // buffer at +0x7c (freed only if non-null), then buffer at +0x70
+    void* p1 = *(void**)(self + 0x7c);
+    if (p1)
+        ::operator delete(p1);
+    void* p2 = *(void**)(self + 0x70);
+    *(void**)(self + 0x7c) = 0;
+    *(void**)(self + 0x80) = 0;
+    *(void**)(self + 0x84) = 0;
+    ::operator delete(p2);
 
-    Ogre::TextureManager& mgr = Ogre::TextureManager::getSingleton();
-    Ogre::SharedPtr<Ogre::Resource>* resTmp;
-    char resBuf[12];
-    resTmp = (Ogre::SharedPtr<Ogre::Resource>*)resBuf;
-    {
-        void** vt = *(void***)&mgr;
-        ((GetTexFn)vt[0x4c / 4])(&mgr, 0, resTmp, (const char*)source + 0xc);
-    }
+    // two map trees
+    fn_00553d80(self + 0x50, 0);
+    fn_00553d80(self + 0x30, 0);
 
-    Ogre::TexturePtr tex(*resTmp);
-    // temporary SharedPtr<Resource> released here (inlined in the original)
-
-    void** tvt = *(void***)tex.pRep;
-    int a = ((GetIntFn)tvt[0x64 / 4])(tex.pRep, 0);
-    void** tvt2 = *(void***)tex.pRep;
-    int b = ((GetIntFn)tvt2[0x60 / 4])(tex.pRep, 0);
-
-    out->x0 = 0.0f;
-    out->y0 = 0.0f;
-    out->x1 = (float)(unsigned int)a;
-    out->y1 = (float)(unsigned int)b;
-
-    // tex destroyed here
-    releaseRef(source);
-    return out;
-}
-
-// INFERRED: no CRT header is included, so the CRT import is declared here (called via the IAT, as in the disassembly).
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: layouts reconstructed from the disassembly (std::_Tree map with checked iterators)
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-};
-
-struct TreeIter {
-    void* cont;       // proxy / container pointer, compared with tree[0]
-    TreeNode* node;
-};
-
-struct TreeObj {
-    void* proxy;      // +0x00
-    int pad[5];       // +0x04..+0x17
-    TreeNode* head;   // +0x18
-    int size;         // +0x1c
-};
-
-extern "C" void __fastcall fn_00671160(TreeObj* self, int unusedEdx, TreeNode* n);          // _Erase
-extern "C" void __fastcall fn_00409f60(TreeIter* it, int unusedEdx);                        // _Inc
-extern "C" void* __fastcall fn_00670a50(TreeObj* self, int unusedEdx, TreeIter* ret,
-                                        void* cont, TreeNode* node);                        // erase(it)
-
-extern "C" TreeIter* __fastcall fn_00671830(TreeObj* self, int unusedEdx, TreeIter* ret,
-                                            void* firstCont, TreeNode* firstNode,
-                                            void* lastCont, TreeNode* lastNode)
-{
-    TreeIter first;
-    first.cont = firstCont;
-    first.node = firstNode;
-    TreeNode* begin = self->head->left;
-
-    if (!first.cont || first.cont != self->proxy)
-        _invalid_parameter_noinfo();
-
-    if (first.node == begin) {
-        TreeNode* head = self->head;
-        if (!lastCont || lastCont != self->proxy)
-            _invalid_parameter_noinfo();
-        if (lastNode == head) {
-            fn_00671160(self, 0, self->head->parent);
-            self->head->parent = self->head;
-            self->size = 0;
-            self->head->left = self->head;
-            self->head->right = self->head;
-            ret->node = self->head->left;
-            ret->cont = self->proxy;
-            return ret;
-        }
-    }
-
-    for (;;) {
-        if (!first.cont || first.cont != lastCont)
-            _invalid_parameter_noinfo();
-        TreeNode* n = first.node;
-        if (n == lastNode)
-            break;
-        fn_00409f60(&first, 0);
-        TreeIter tmp;
-        fn_00670a50(self, 0, &tmp, first.cont, n);
-    }
-    ret->cont = self->proxy;
-    ret->node = first.node;
-    return ret;
-}
-
-// INFERRED: opaque types; callees are rgmain imports / fn_ externs, member layout from disassembly only.
-struct Sub;
-struct Mesh;
-struct Vec3 { float x, y, z; };
-struct MeshPtr { void* rep; Mesh* mesh; };
-
-extern "C" MeshPtr* __fastcall fn_006719f0(void* map, int unusedEdx, void* key, const MeshPtr* src);
-extern "C" MeshPtr* __fastcall fn_MeshPtrAssign(MeshPtr* self, int unusedEdx);
-extern "C" float __fastcall fn_getBoundingSphereRadius(Mesh* m);
-extern "C" const void* __fastcall fn_getBounds(Mesh* m, int unusedEdx, void* ret);
-extern "C" Vec3* __fastcall fn_getCenter(const void* box, int unusedEdx, void* ret);
-extern "C" unsigned short __fastcall fn_getNumSubMeshes(Mesh* m);
-extern "C" Sub* __fastcall fn_getSubMesh(Mesh* m, int unusedEdx, unsigned short i);
-
-typedef void (__thiscall *SinkFn)(void*, Sub*, float*);
-
-struct MeshHolder {
-    char pad0[0x34];
-    void** sink;      // +0x34, object whose vtable slot 0x1c4 takes (Sub*, float*)
-    char pad1[0x78 - 0x38];
-    char meshMap[1];  // +0x78 std::map<std::string, Ogre::MeshPtr>
-};
-
-extern "C" void __fastcall fn_00671b60(MeshHolder* self, int unusedEdx, void* key, const MeshPtr* src)
-{
-    fn_MeshPtrAssign(fn_006719f0(self->meshMap, 0, key, src), 0);
-    Mesh* mesh = src->mesh;
-    float data[4];
-    char boxTmp[16];
-    data[0] = fn_getBoundingSphereRadius(mesh);
-    Vec3* c = fn_getCenter(fn_getBounds(mesh, 0, boxTmp), 0, boxTmp);
-    data[1] = c->x;
-    data[2] = c->y;
-    data[3] = c->z;
-    for (int i = 0; i < (int)fn_getNumSubMeshes(src->mesh); ++i) {
-        void* obj = self->sink;
-        SinkFn f = *(SinkFn*)((char*)*(void**)obj + 0x1c4);
-        f(obj, fn_getSubMesh(src->mesh, 0, (unsigned short)i), data);
-    }
-}
-
-#include <string>
-
-// INFERRED: boost::bind storage objects; layouts guessed from the disassembly offsets only.
-struct FnBase { void (*manager)(void*, void*, int); };
-struct BoundFn { int a; FnBase* vtable; char pad[0x38]; int tail; };
-struct BindStorage { int first; char fn[0x3c]; int last; };
-
-extern "C" int __fastcall fn_00596700(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16);
-extern "C" void __fastcall fn_005962d0(void* self, int unusedEdx, void* src);
-extern "C" void __fastcall fn_00596470(void* self, int unusedEdx);
-
-// INFERRED: hidden struct return in ebp; arg is a std::string by value copied for the bind.
-extern "C" BindStorage* __fastcall fn_005968d0(void* self, int unusedEdx, BindStorage* out, std::string name)
-{
-    std::string copy(name);
-    char tmp[0x20];
-    int* src = reinterpret_cast<int*>(self);
-    int* srcFn = src ? reinterpret_cast<int*>(*src) : 0;
-    (void)srcFn; (void)tmp;
-    int* r = reinterpret_cast<int*>(fn_00596700(self, 0, 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0));
-    out->first = 0;
-    fn_005962d0(&out->fn, 0, r);
-    out->last = r[0x10];
-    fn_00596470(self, 0);
-    return out;
-}
-
-#include <typeinfo>
-#include <new>
-
-// INFERRED: this is a boost::function functor manager for a bind_t object
-// (0x50 bytes) that holds a function0<void> at offset 8.
-struct function_buffer {
-    union {
-        void* obj_ptr;
-        const std::type_info* type;
-    };
-};
-
-// INFERRED: operator new wrapper; the call site passes a single size argument.
-extern "C" int fn_006a0920(int size);
-// INFERRED: copy constructor of the bound functor (dest, src).
-extern "C" int fn_00596a50(int dest, int src);
-// INFERRED: storage2<value<function0<void>>> destructor (thiscall).
-extern "C" void __fastcall fn_00596470(void* self, int unusedEdx);
-
-// INFERRED: the original compares against the type_info object at 0x949af8;
-// a local functor type stands in for it here.
-struct bound_functor_t { char pad[0x50]; };
-
-extern "C" void fn_00596cd0(const function_buffer* in_buffer, function_buffer* out_buffer, int op)
-{
-    if (op == 0) {
-        // clone
-        void* src = in_buffer->obj_ptr;
-        int mem = fn_006a0920(0x50);
-        fn_00596a50(mem, (int)src);
-        out_buffer->obj_ptr = (void*)mem;
-        return;
-    }
-    if (op == 1) {
-        // destroy
-        char* p = (char*)out_buffer->obj_ptr;
-        fn_00596470(p + 8, 0);
-        ::operator delete(p);
-        out_buffer->obj_ptr = 0;
-        return;
-    }
-    // check type
-    if (*out_buffer->type == typeid(bound_functor_t)) {
-        out_buffer->obj_ptr = in_buffer->obj_ptr;
-    } else {
-        out_buffer->obj_ptr = 0;
-    }
-}
-
-// INFERRED: the object being built is a small polymorphic holder (vtable at +0, pointer at +8).
-// INFERRED: arg3 onward is a boost signals slot passed by value on the stack; its destructor is
-// called on &arg3 at the end. Exact argument types are unknown, so every argument is a dword.
-
-struct FnObject {
-    void* vtable;   // +0
-    int   pad4;     // +4
-    void* payload;  // +8
-};
-
-// INFERRED: vtable of the bound-call object stored into the holder on success.
-extern "C" char g_00832350[];
-
-extern "C" int  fn_006a0920(int size);   // INFERRED: operator new, only one argument is actually pushed
-extern "C" char fn_0060a2f0(int* str);   // StringConverter<CoordinateFrame>::convertToValue
-extern "C" void __fastcall fn_00595f90(void* self, int unusedEdx, void* args); // bind storage2 ctor
-extern "C" void __fastcall fn_0049f710(void* self, int unusedEdx);             // slot dtor
-
-extern "C" FnObject* __fastcall fn_00596f90(FnObject* self, int unusedEdx,
-    int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
-    int arg8, int arg9, int arg10, int arg11, int arg12, int arg13)
-{
-    self->vtable = 0;
-    if (!fn_0060a2f0(&arg1)) {
-        int* p = (int*)fn_006a0920(0x30);
-        if (p) {
-            p[0] = arg1;
-            fn_00595f90(p + 2, 0, &arg3);
-        }
-        self->payload = p;
-        self->vtable = (void*)g_00832350;
-    } else {
-        self->vtable = 0;
-    }
-    fn_0049f710(&arg3, 0);
-    return self;
+    // base class destructor
+    fn_0056c080(self, 0);
 }

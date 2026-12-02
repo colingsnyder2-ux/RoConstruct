@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fce10.cpp
+// AutoRecover_0065b430.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fce10.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0065b430.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,48 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original headers were not available, so the types below are minimal
-namespace RBX
-{
-class TextureId {};
-namespace Reflection
-{
-struct DescriptorBase {
-    virtual __forceinline ~DescriptorBase() {}
-    char pad[0x18];
+extern "C" int __fastcall fn_0065af80(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+extern "C" int __fastcall fn_0065aee0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+// INFERRED: _Vector_iterator::operator+ ; ecx = iterator, args = (result buffer, offset), returns pointer to iterator
+extern "C" int* __fastcall fn_0067c910(void* self, int unusedEdx, void* outBuf, unsigned n);
+
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: layout of a checked-iterator vector<shared_ptr<Instance>>: container ptr at 0, first/last at 0xc/0x10
+struct InstVec {
+    int* cont;
+    int pad[2];
+    int* first;
+    int* last;
+    int* end;
 };
-template <class T, bool B>
-class BoundProp : public DescriptorBase {
-public:
-    char* ptr;
-    BoundProp() : ptr(0) {}
-    __forceinline ~BoundProp() {
-        if (ptr)
-            delete ptr;
+
+// INFERRED: behaves like vector::resize(newSize, val) with val (8 bytes, shared_ptr) passed on the stack
+extern "C" void __fastcall fn_0065b430(InstVec* self, int unusedEdx, unsigned newSize, int v1, int v2)
+{
+    int* last = self->last;
+    unsigned size = (unsigned)(last - self->first) >> 1;
+    if (newSize > size) {
+        if (self->first > last)
+            _invalid_parameter_noinfo();
+        fn_0065af80(self, 0, (int)self->cont, (int)self->last,
+                    (int)(newSize - (((unsigned)((char*)self->last - (char*)self->first)) >> 3)),
+                    (int)&v1);
+        return;
     }
-};
-}
-class Sky {
-public:
-    static Reflection::BoundProp<TextureId, true> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, true> Sky::prop_SkyRt;
+    if (newSize < size) {
+        if (self->first > last)
+            _invalid_parameter_noinfo();
+        int* cont = self->cont;
+        int* first = self->first;
+        if (first > self->last)
+            _invalid_parameter_noinfo();
+        struct { int* cont; int* ptr; } it;
+        it.cont = self->cont;
+        it.ptr = first;
+        int tmp[2];
+        int* r = fn_0067c910(&it, 0, tmp, newSize);
+        fn_0065aee0(self, 0, (int)tmp, r[0], r[1], (int)it.cont, (int)last);
+        (void)cont;
+    }
 }

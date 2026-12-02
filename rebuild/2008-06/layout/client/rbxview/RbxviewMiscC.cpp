@@ -1,10 +1,10 @@
 // =============================================================================
-// Part__ViewNewPartConstructor2008.cpp
+// AutoRecover_004dc590.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rbxview/Part__ViewNewPartConstructor2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004dc590.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,51 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef OGRE_NONCLIENT_BUILD
-#define CHUNK_HEADER_INLINES_SORT_VALUE
-#define NOMINMAX
-#include "ViewNew/PartChunk.h"
-#include "RenderLib/ViewBase2008.h"
-#include "v8datamodel/PartInstance.h"
-#include <boost/bind.hpp>
+// INFERRED: std::map<Key,...> lower_bound over an MSVC red-black tree; layout from the disassembly.
+struct Key {
+    float x, y, z;
+    unsigned int a;
+    int b;
+};
 
-namespace RBX { namespace ViewNew {
-Part::Part(const boost::shared_ptr<PartInstance>& partInstance, ViewBase* view)
-    : PartChunk(0.0f, partInstance, view)
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+    Key key;
+    char pad[0x35 - 0x24];
+    char isnil;
+};
+
+struct Tree {
+    char pad[0x18];
+    TreeNode* head;
+};
+
+static inline bool nodeLess(const Key& n, const Key& k)
 {
-    if (partInstance->getCanAggregate()) {
-        view->sceneManager->setSleeping(this, true);
-        if (getSortValue() < 1.0f) setSortValue(0.0f);
-    } else if (getSortValue() < 0.5f) setSortValue(0.5f);
-    if (partInstance) partInstance->Notifier<PartInstance, CanAggregateChanged>::addListener(this);
-    connection = PartInstance::event_OutfitChanged.connect(partInstance.get(), boost::bind(&Part::invalidate, this), 10);
-    invalidateMesh();
-    invalidateMaterial();
+    if (n.x < k.x) return true;
+    if (k.x < n.x) return false;
+    if (n.y < k.y) return true;
+    if (k.y < n.y) return false;
+    if (n.z < k.z) return true;
+    if (k.z < n.z) return false;
+    if (n.a < k.a) return true;
+    if (n.a > k.a) return false;
+    return n.b < k.b;
 }
-} }
+
+extern "C" TreeNode* __fastcall fn_004dc590(Tree* self, int unusedEdx, const Key* key)
+{
+    TreeNode* result = self->head;
+    TreeNode* node = result->parent;
+    while (!node->isnil) {
+        if (nodeLess(node->key, *key)) {
+            node = node->right;
+        } else {
+            result = node;
+            node = node->left;
+        }
+    }
+    return result;
+}

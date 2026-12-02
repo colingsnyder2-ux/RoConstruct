@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e5cd0.cpp
+// AutoRecover_005411a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e5cd0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005411a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,32 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: local layouts from disassembly; no native header found.
-struct Vec3 { float x, y, z; };
+// INFERRED: no class header was provided, so this minimal ConvexHull2 template
+// is declared locally to produce the right mangled name. The members of
+// SortedVertex are guesses, and the body forwards to fn_00544500 and returns
+// its result as a bool.
 
-struct Vec3Node {
-    unsigned int hash;   // +0
-    Vec3 key;            // +4
-    unsigned int pad;    // +0x10 INFERRED: unused by this function
-    Vec3Node* next;      // +0x14
-};
+extern "C" bool __fastcall fn_00544500(void* self, int unusedEdx, int a1);
 
-struct Vec3Table {
-    unsigned int pad0;       // +0
-    unsigned int pad1;       // +4
-    Vec3Node** buckets;      // +8
-    unsigned int bucketCount; // +0xc
-};
-
-extern "C" unsigned int __fastcall fn_005183a0(const Vec3* self); // G3D::Vector3::hashCode
-
-extern "C" bool __fastcall fn_004e5cd0(Vec3Table* self, int unusedEdx, const Vec3* v)
+namespace Wml
 {
-    unsigned int h = fn_005183a0(v);
-    Vec3Node* n = self->buckets[h % self->bucketCount];
-    for (; n; n = n->next) {
-        if (n->hash == h && v->x == n->key.x && v->y == n->key.y && v->z == n->key.z)
-            return true;
-    }
-    return false;
+
+template <class Real>
+class ConvexHull2 {
+public:
+    class SortedVertex {
+    public:
+        // INFERRED: layout of the members is a guess (a 2D point plus an index)
+        Real x, y;
+        int  index;
+
+        bool operator==(const SortedVertex& rkV) const;
+    };
+};
+
+template <>
+bool ConvexHull2<float>::SortedVertex::operator==(const SortedVertex& rkV) const
+{
+    return fn_00544500(const_cast<SortedVertex*>(this), 0, (int)&rkV);
 }
+
+} // namespace Wml

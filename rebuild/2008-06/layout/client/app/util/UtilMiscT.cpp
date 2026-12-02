@@ -1,10 +1,10 @@
 // =============================================================================
-// Math__MathClosestRay.cpp
+// UtilMiscT.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Math__MathClosestRay.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/UtilMiscT.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Math.h"
-namespace RBX
-{
-G3D::Vector3 Math::closestPointOnRay(const G3D::Ray& pointOnRay, const G3D::Ray& otherRay) {
-    G3D::Vector3 pa = pointOnRay.origin;
-    G3D::Vector3 pPlane = otherRay.origin;
-    G3D::Vector3 ua = pointOnRay.direction;
-    G3D::Vector3 ub = otherRay.direction;
-    G3D::Vector3 p = pPlane - pa;
-    float uaub = ua.dot(ub);
-    float q1 = ua.dot(p);
-    float q2 = -ub.dot(p);
-    float d = 1 - uaub * uaub;
-    if (d > 1e-5) {
-        float alpha = (q1 + uaub * q2) / d;
-        return pa + alpha * ua;
-    }
-    return pa;
-}
-}
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0
+// 0045ecc0: explicit instantiation of the class the body at 0045ecc0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <G3D/Stopwatch.h>
+#include "stats/Stats.h"
+template class RBX::Stats::TypedStatsItem<class G3D::Stopwatch>;

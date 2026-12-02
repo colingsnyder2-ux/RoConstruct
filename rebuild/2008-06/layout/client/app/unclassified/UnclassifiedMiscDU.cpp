@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_0042a330.cpp
+// AutoRecover_007fced0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0042a330.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fced0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "LogManager.h"
-typedef boost::detail::tss_adapter<ThreadLogManager> F;
-template boost::function1<void, void *, std::allocator<boost::function_base> >::function1(
-    F,
-    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: header-free model of the compiler-generated atexit destructor
+// for Sky::prop_SkyRt. The static object lives at 0x974750; its member at
+// 0x974768 is a heap pointer, and the vtable is reset to 0x80b730.
+extern void* g_00974768;
+extern const void* g_00974750;
+extern const char g_0080b730[];
+
+extern "C" void fn_007fced0(void)
+{
+    if (g_00974768)
+        operator delete(g_00974768);
+    g_00974750 = g_0080b730;
+}

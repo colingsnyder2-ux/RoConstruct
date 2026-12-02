@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00464c60.cpp
+// _Tree__TmplInst_0058a310.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00464c60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/_Tree__TmplInst_0058a310.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,47 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: field layout comes from the disassembly offsets; the types are guesses.
-// INFERRED: the by-value 8-byte argument has a user-defined copy constructor
-// (this forces the sub esp,8 / saved-esp pattern seen in the original).
-// INFERRED: the code after the virtual call is a catch(...) funclet, and the listener
-// pointer at +0xc is cleared after the try/catch.
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "v8tree/Instance.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "util/Object.h"
 
-struct EightBytes {
-    unsigned int a;
-    unsigned int b;
-    EightBytes() : a(0), b(0) {}
-    EightBytes(const EightBytes& o) : a(o.a), b(o.b) {}
-};
-
-struct EventDataLike;
-
-struct ListenerTarget {
-    // INFERRED: virtual slot 2 (vtable + 8) is thiscall, takes (int, EightBytes by value).
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2(int arg, EightBytes pair);
-};
-
-struct EventDataLike {
-    int             field0;
-    int             field4;
-    int             field8;
-    ListenerTarget* listener;   // +0x0c
-    EightBytes      pair;       // +0x10, +0x14
-};
-
-// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
-extern "C" void __fastcall fn_004574b0(ListenerTarget* self, int unusedEdx, EventDataLike* arg);
-
-extern "C" void __fastcall fn_00464c60(EventDataLike* self, int unusedEdx)
-{
-    if (self->listener) {
-        try {
-            fn_004574b0(self->listener, 0, self);
-            self->listener->slot2(self->field4, self->pair);
-        } catch (...) {
-        }
-        self->listener = 0;
-    }
-}
+template class std::_Tree<std::_Tmap_traits<RBX::Instance *,RBX::HistoryItem,std::less<RBX::Instance *>,std::allocator<std::pair<RBX::Instance * const,RBX::HistoryItem> >,0> >;

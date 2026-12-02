@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004d96b0.cpp
+// Mesh__RenderBaseMeshConstruction2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/FunctorInst_004d96b0.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshConstruction2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "RenderLib/ViewNew2008.h"
-#include "v8tree/Instance.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewRbxGfx,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
+#include "ViewNew/RenderBaseMesh.h"
+namespace RBX { namespace RenderBase {
+static bool init; // Original 00973980; donor file-static flag.
+Mesh::Mesh()
+{
+	if (!init) {
+		initStatics();
+		init = true;
+	}
+	debugBoundingRadius = 0.0f;
+	subMesh = NULL;
+	meshKind = 0;
+}
+} }

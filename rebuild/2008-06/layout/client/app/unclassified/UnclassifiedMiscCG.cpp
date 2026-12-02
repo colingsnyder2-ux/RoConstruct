@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00800530.cpp
+// Node__AutoRecover_0069fe70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00800530.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: minimal local BoundProp layout. Binary shows the dtor deleting a pointer at +0x18, then resetting the vptr to the base vtable.
-namespace RBX
+// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.
+
+namespace Ogre
 {
-namespace Reflection
-{
-struct PropDescriptorBase {
-    virtual ~PropDescriptorBase() {}
-    int pad[5];  // INFERRED: fills +0x04..+0x17
-};
-template<typename T, int N>
-struct BoundProp : PropDescriptorBase {
-    void* owned;  // INFERRED: +0x18, deleted in dtor
-    virtual ~BoundProp() { if (owned) operator delete(owned); }
-};
+	class Node
+	{
+	public:
+		virtual void setInitialState();
+	};
 }
-struct Rocket {
-    static Reflection::BoundProp<float, 1> prop_TurnP;
-};
-Reflection::BoundProp<float, 1> Rocket::prop_TurnP;
+
+// INFERRED: stand-in for the imported rgmain export, which takes this in ecx.
+extern "C" __declspec(dllimport) void __fastcall rgmain_Ogre_Node_setInitialState(Ogre::Node* self);
+
+void Ogre::Node::setInitialState()
+{
+	rgmain_Ogre_Node_setInitialState(this);
 }

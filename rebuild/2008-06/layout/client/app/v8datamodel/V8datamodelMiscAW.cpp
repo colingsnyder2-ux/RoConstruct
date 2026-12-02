@@ -1,10 +1,10 @@
 // =============================================================================
-// Decal__ViewNewPartSurfaceUpdate2008.cpp
+// Feature__FeatureRecovery.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Decal__ViewNewPartSurfaceUpdate2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Feature__FeatureRecovery.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,72 +16,86 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-#include "ViewNew/PartChunk.h"
+#include "v8datamodel/Feature.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/Decal.h"
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include <cmath>
-namespace RBX { namespace ViewNew {
-static inline float maxf(float a, float b) { return a > b ? a : b; }
-void Decal::updateMesh() {
- if (!partInstance) return;
- G3D::Vector3 size = partInstance->getPartSizeXml();
- if (specialShape) { const G3D::Vector3& scale = specialShape->getScale(); size.x = scale.x * size.x; size.y = scale.y * size.y; size.z = scale.z * size.z; }
- if (!specialShape) {
-  switch (partInstance->getPartType()) {
-   case 0: mesh = SphereMesh::createDecal(size, decal->getFace()); break;
-   case 1: mesh = PBBMesh::createDecal(size, decal->getFace()); break;
-   case 2: mesh = CylinderAlongXMesh::createDecal(size, decal->getFace()); break;
-  }
- } else {
-  switch (specialShape->getMeshType()) {
-   case 2: mesh = WedgeMesh::createDecal(size, decal->getFace()); break;
-   case 0: mesh = HeadMesh::createDecal(size, decal->getFace()); break;
-   case 1: mesh = TorsoMesh::createDecal(size, decal->getFace()); break;
-   case 3: mesh = SphereMesh::createDecal(size, decal->getFace()); break;
-   case 4: mesh = CylinderAlongXMesh::createDecal(size, decal->getFace()); break;
-   case 6: mesh = PBBMesh::createDecal(size, decal->getFace()); break;
-  }
- }
- float s2 = (float)sqrt(2.0);
- float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
- float d = s2 * maxf(maxf(ax, ay), az);
- radius = d * 0.5f;
- if (mesh.getPointer()) mesh->meshKind = 4;
-}
-void Texture::updateMesh() {
- if (!partInstance) return;
- G3D::Vector3 size = partInstance->getPartSizeXml();
- if (specialShape) { const G3D::Vector3& scale = specialShape->getScale(); size.x = scale.x * size.x; size.y = scale.y * size.y; size.z = scale.z * size.z; }
- if (!specialShape) {
-  switch (partInstance->getPartType()) {
-   case 0: mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 1: mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 2: mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-  }
- } else {
-  switch (specialShape->getMeshType()) {
-   case 2: mesh = WedgeMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 0: mesh = HeadMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 1: mesh = TorsoMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 3: mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 4: mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-   case 6: mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile()); break;
-  }
- }
- float s2 = (float)sqrt(2.0);
- float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
- float d = s2 * maxf(maxf(ax, ay), az);
- radius = d * 0.5f;
-}
+namespace RBX
+{
+bool Feature::getRenderCoord(G3D::CoordinateFrame& c) const
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
 
-}}
+		if (part)
+		{
+			// for some reason local is being taken as operator*'s LHS
+			// and not part->getCoordinateFrame()
+			G3D::CoordinateFrame local = computeLocalCoordinateFrame();
+			c = part->getCoordinateFrame()*local;
+
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+
+	G3D::CoordinateFrame Feature::computeLocalCoordinateFrame() const
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
+
+		if (!part)
+			return G3D::CoordinateFrame();
+
+		Extents extents = part->getPrimitive()->getExtentsLocal();
+
+		G3D::Vector3 corner = extents.max();
+		G3D::Vector3 uv = Math::vector3Abs(RBX::objectToUvw(corner, faceId));
+
+		uv.z = 0.0f;
+
+		switch (leftRight)
+		{
+			case LEFT:
+				uv.x = -uv.x;
+				break;
+
+			case CENTER_LR:
+				uv.x = 0.0f;
+				break;
+		}
+
+		switch (topBottom)
+		{
+			case CENTER_TB:
+				uv.y = 0.0f;
+				break;
+
+			case BOTTOM:
+				uv.y = -uv.y;
+				break;
+		}
+
+		switch (inOut)
+		{
+		case INSET:
+			uv.x = RBX::Math::sign(uv.x) * std::max(0.0f, std::abs(uv.x) - 1.0f);
+			uv.y = RBX::Math::sign(uv.y) * std::max(0.0f, std::abs(uv.y) - 1.0f);
+			break;
+
+		case CENTER_IO:
+			uv.x = 0.0f;
+			uv.y = 0.0f;
+			break;
+		}
+
+		G3D::Vector3 uvInObject = RBX::uvwToObject(uv, faceId);
+		G3D::Vector3 ptInObject = extents.faceCenter(faceId) + uvInObject;
+
+		RBX::NormalId face = getCoordOrientation() == Z_OUT
+							     ? faceId
+							     : RBX::intToNormalId((faceId + NORM_X_NEG) % NORM_UNDEFINED);
+
+		return G3D::CoordinateFrame(RBX::normalIdToMatrix3(face), ptInObject);
+	}
+
+}

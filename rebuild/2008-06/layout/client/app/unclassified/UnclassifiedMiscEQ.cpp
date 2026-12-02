@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541160.cpp
+// AutoRecover_007eef20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541160.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007eef20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with zero stack args here, unlike the 2-arg prototype in
-// the task text. It is probably the default constructor of a member (e.g. a
-// vertex or point sub-object).
-extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
+#include <stdlib.h>
 
-namespace Wml
-{
-
-// INFERRED: no class header was available, so this is a minimal layout.
-template <class Real>
-class ConvexHull2 {
-public:
-    class SortedVertex {
-    public:
-        SortedVertex();
-        // INFERRED: members are unknown; the constructor only forwards to fn_00542930.
-        Real m_afData[3];
-    };
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
+// Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
+struct SignalDescStub {
+    void ctor(const char* name, const char* arg);
 };
 
-template <>
-ConvexHull2<float>::SortedVertex::SortedVertex()
-{
-    fn_00542930(this, 0);
-}
+// INFERRED: global object at 0x96ce90
+extern SignalDescStub g_0096ce90;
 
-} // namespace Wml
+// INFERRED: compiler-generated atexit destructor stub for the global above
+extern "C" void fn_007fa760();
+
+extern "C" void fn_007eef20()
+{
+    g_0096ce90.ctor("DocumentComplete", "url");
+    atexit(fn_007fa760);
+}

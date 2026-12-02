@@ -1,39 +1,67 @@
-// 2008-06 RBX::Humanoid::getLocalHeadFromContext (inactive). The native Humanoid2008.h (Humanoid2008*.cpp, other
-// owners) does not declare it, so this unit takes the declaration from native-headers/humanoid/Humanoid.h (same
-// static cdecl signature, ?getLocalHeadFromContext@Humanoid@RBX@@SAPAVPartInstance@2@PBVInstance@2@@Z) as the
-// MouseCommand / LaserTool / ShootTool callers do. Flags line from Humanoid2008Parts.cpp.
-#include "humanoid/Humanoid.h"
-#include "Network/Players.h"
+// =============================================================================
+// Humanoid__HumanoidRecovery_005db680.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/humanoid/Humanoid__HumanoidRecovery_005db680.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "humanoid/Humanoid2008.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Teams.h"
+#include "util/Color.h"
+#include "util/Rect.h"
+#include "RbxGraphics/Adorn.h"
 
 namespace RBX
 {
-	// 005d7990: Network::Players::findLocalCharacter 0049aca0 (cdecl, context), then a tail jump to
-	// getHeadFromCharacter 005d75a0 with the result. Callers: MouseCommand::distanceFromCharacter 00615830 /
-	// characterCanReach 00615880, ShootTool::shoot 0063e890, LaserTool::onMouseDown 0063f970.
-	PartInstance* Humanoid::getLocalHeadFromContext(const Instance* context)
+	void Humanoid::renderMultiplayer(Adorn* adorn, const G3D::GCamera& camera)
 	{
-		return getHeadFromCharacter(Network::Players::findLocalCharacter(context));
+		PartInstance* head = getHead();
+		if (head)
+		{
+			G3D::Vector3 headPosition = head->getCoordinateFrame().translation;
+			headPosition.y += 1.5f;
+			G3D::Vector3 screen = camera.project(headPosition, adorn->getViewport());
+			float distance = (camera.getCoordinateFrame().translation - headPosition).magnitude();
+
+			if (distance < 100.0f && head->getTransparencyXml() < 0.99f)
+			{
+				int fontSize = 8;
+				if (distance < 20.0f)
+					fontSize = 12;
+				else if (distance < 50.0f)
+					fontSize = 10;
+
+				Teams* teams = ServiceProvider::find<Teams>(this);
+				G3D::Color3 color = teams ? teams->getTeamColorForHumanoid(this) : G3D::Color3::white();
+
+				adorn->drawFont2D(getParent()->getName(), screen.xy(), fontSize, G3D::Color4(color, 1.0f),
+								  G3D::Color4(G3D::Color3::black(), 1.0f), Adorn::XALIGN_CENTER, Adorn::YALIGN_BOTTOM,
+								  Adorn::PROPORTIONAL_SPACING);
+
+				float width = (float)(fontSize * 4);
+				G3D::Vector2 low(screen.x - 0.5f * width, screen.y);
+				G3D::Vector2 high = low + G3D::Vector2(width, (float)(fontSize / 2));
+				float healthX = low.x + relativeHealth() * width;
+
+				Rect greenBarRect(low, G3D::Vector2(healthX, high.y));
+				Rect redBarRect(G3D::Vector2(healthX, low.y), high);
+
+				adorn->rect2d(greenBarRect.toRect2D(), Color::lightGreen());
+				adorn->rect2d(redBarRect.toRect2D(), G3D::Color3::red());
+			}
+		}
 	}
 }
-
-// INFERRED: sub_00643280 (placeholder name for 00643280 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "humanoid/HumanoidStates1.h"
-#include "AppUnit664/HumanoidForceLimits.h"
-#include "util/Name.h"
-
-namespace RBX {
-
-HUMAN::Landed* sub_00643280(Humanoid* humanoid)
-{
-    return new HUMAN::Landed(humanoid);
-}
-
-}
-
-// 00644420: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "set"
-#include "v8world/Primitive2008.h"
-
-template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*> >::set(
-    std::vector<RBX::Primitive*>::iterator,
-    std::vector<RBX::Primitive*>::iterator);

@@ -1,10 +1,10 @@
 // =============================================================================
-// DebugSettings__DebugSettingsSpecData.cpp
+// MouseCommand.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__DebugSettingsSpecData.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/MouseCommand.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/DebugSettings.h"
-#include "RenderLib/Profiler.h"
+#include "v8datamodel/MouseCommand.h"
+#include "../../../../../../tools/rbxgs/Client/Rendering/g3d/include/G3D/Ray.h"
+#include "v8datamodel/PartInstance.h"
 
 namespace RBX
 {
-int DebugSettings::videoMemory() const { return Render::SpecData().videoMemory; }
-int DebugSettings::cpuSpeed() const { return Render::SpecData().CPUSpeed; }
-int DebugSettings::cpuCount() const { return Render::SpecData().CPUCount; }
-int DebugSettings::ram() const { return Render::SpecData().ram; }
-float DebugSettings::shaderModel() const { return Render::SpecData().shaderModel; }
-std::string DebugSettings::glVendor() const { return Render::SpecData().glVendor; }
-std::string DebugSettings::cpu() const { return Render::SpecData().cpu; }
-std::string DebugSettings::resolution() const { return Render::SpecData().resolution; }
+RBX::Surface* MouseCommand::getSurface(const RBX::UIEvent& uiEvent, RBX::PartInstance*& part, int& surfaceId)
+{
+	part = getPart(uiEvent, 0);
+	if (part) {
+		G3D::Ray ray = getUnitMouseRay(uiEvent);
+		RBX::Surface* surface = part->getSurface(ray, surfaceId);
+		if (surface)
+			return surface;
+	}
+	return 0;
+}
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e8b80.cpp
+// AutoRecover_00542500.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e8b80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00542500.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,27 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object = {int a; int b; Table t (vptr,count,data,cap); int c}; ctor takes a Table by value (4 dwords) + 3 ints.
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-
-namespace G3D { struct System { static void* alignedMalloc(unsigned size, unsigned align); static void memset(void* p, unsigned char v, unsigned n); }; }
-
-struct Table {
-    virtual ~Table() {}
-    int count;
-    void* data;
-    int cap;
+// INFERRED: std::set<int> node pool-like container; fields +0xc begin, +0x10 size, +0x14 end, node size 0x28
+struct Holder {
+    int pad0;
+    int pad4;
+    int pad8;
+    int* first;
+    int* last;
+    int* end;
+    void clear();
 };
 
-struct Obj {
-    int a;
-    int b;
-    Table t;
-    int c;
-    Obj(Table src, int x, int y, int z, int w);
-};
+extern "C" int __fastcall fn_005442f0(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
 
-Obj::Obj(Table src, int x, int y, int z, int w)
+extern "C" void __fastcall fn_00542500(Holder* self, int unusedEdx)
 {
-    b = 0;
-    t.count = 0;
-    t.cap = 10;
-    t.data = G3D::System::alignedMalloc(0x28, 0x10);
-    G3D::System::memset(t.data, 0, t.cap * 4);
-    b = src.count;
-    if (&t != &src) {
-        fn_004d7e30(&t, 0);
-        fn_004e7880(&t, 0, (int)&src);
+    if (self->first) {
+        fn_005442f0(self, 0, (int)self->first, (int)self->last);
+        fn_00543610((char*)self + 8, 0, (int)self->first, ((int)self->end - (int)self->first) / 0x28);
     }
-    a = z;
-    c = w;
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
 }

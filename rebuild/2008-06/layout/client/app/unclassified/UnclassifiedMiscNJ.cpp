@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_0042baf0.cpp
+// FunctorInst_00638dd0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0042baf0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00638dd0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// INFERRED: std::allocator<void> (signal path: caller 00639bb0) over the byte-identical [('ctor', 'functionN', 'fb')]
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>
@@ -23,6 +24,8 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
-#include "security/SecurityContext.h"
-typedef boost::detail::tss_adapter<RBX::Security::Context> F;
-template boost::thread_specific_ptr<RBX::Security::Context >::thread_specific_ptr();
+#include "reflection/signal.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (double)>::GenericSlotAdapter F;
+template boost::function1<void, double, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

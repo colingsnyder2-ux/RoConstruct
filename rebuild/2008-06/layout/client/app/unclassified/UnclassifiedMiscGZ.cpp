@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f9070.cpp
+// AutoRecover_007efc60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9070.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efc60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <new>
-#include <stdlib.h>
-
-// INFERRED: global std::string object at 0x97da84 being dynamically initialized
-extern "C" std::string g_0097da84;
-// INFERRED: string literal data at 0x84da30 used as the initializer
-extern "C" const char g_0084da30[];
-
-// INFERRED: atexit destructor thunk for g_0097da84
-extern "C" void __cdecl fn_008014b0(void);
-
-extern "C" void __cdecl fn_007f9070(void)
+// INFERRED: no native header for RBX::Name was shown, so a minimal local declaration is used.
+namespace RBX
 {
-    new (&g_0097da84) std::string(g_0084da30);
-    atexit(fn_008014b0);
+    class Name {
+    public:
+        static const Name& declare(const char* name, int index);
+    };
 }
+
+// INFERRED: a file-static reference, which is what produces a plain dynamic initializer
+// that stores the returned address into a global (0x96ee3c).
+static const RBX::Name& tag_description = RBX::Name::declare("description", -1);

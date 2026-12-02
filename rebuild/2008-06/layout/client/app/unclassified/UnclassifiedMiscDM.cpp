@@ -1,10 +1,10 @@
 // =============================================================================
-// PropDescriptor__TwinInst_00557f50.cpp
+// BoostBindStringCallRecovery_005772b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/PropDescriptor__TwinInst_00557f50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/BoostBindStringCallRecovery_005772b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,9 +17,15 @@
 // =============================================================================
 
 #include <string>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8tree/Instance.h"
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Instance,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::getset<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const>(
-    class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const,
-    int);
+#include <boost/bind.hpp>
+
+template std::string boost::_bi::bind_t<
+    std::string,
+    std::string (__cdecl*)(std::string),
+    boost::_bi::list1<boost::_bi::value<std::string> > >::operator()();
+
+// INFERRED: 005772e0 calls list2<value<string>,value<string>>::operator() at 00576e50 (registry decorated name)
+template std::string boost::_bi::bind_t<
+    std::string,
+    std::string (__cdecl*)(std::string, std::string),
+    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >::operator()();

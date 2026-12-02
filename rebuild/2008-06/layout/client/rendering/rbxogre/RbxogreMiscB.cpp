@@ -1,10 +1,10 @@
 // =============================================================================
-// RbxEntity__OgreRbxEntityCamera2008.cpp
+// RbxGeometryGenerator__OgreGeometryCreate2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/rbxogre/RbxEntity__OgreRbxEntityCamera2008.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/rbxogre/RbxGeometryGenerator__OgreGeometryCreate2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,125 +16,53 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: imported declarations match original 0067daf0 calls.
-#include "OgreRbxEntityImports/OgreVector3.h"
-#define NOMINMAX                 // VisualEngine2008.h pulls <windows.h>; std::max below
-#include "OgreRbx/RbxEntity2008.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include <OgreSubEntity.h>
-#include <OgreSubMesh.h>
+#undef OGRE_NONCLIENT_BUILD
+#include <OgrePrerequisites.h>
+// INFERRED: target inlines explicit math methods but imports AxisAlignedBox destructor; test historical inline policy.
+#pragma push_macro("inline")
+#define inline __forceinline
+#include <OgreAxisAlignedBox.h>
+#pragma pop_macro("inline")
+#include "OgreRbx/GeometryCreate2008.h"
+#include <OgreMeshManager.h>
+#include <cmath>
 #include "OgreRbx/RbxSubMesh2008.h"
-#include "OgreRbx/VisualEngine2008.h"
-#include <OgreCamera.h>
-#include <OgreLight.h>
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include <OgreTechnique.h>
-#include <OgrePass.h>
-#include <algorithm>
-
-// INFERRED placeholder names (owner rule 2026-11-11): globals read by RbxEntity::collect 0067e2f0.
-extern bool nativeShadowThrottle;
-extern int nativeShadowMode;
-extern float nativeLodLowMs;
-extern float nativeLodHighMs;
-
+#include <OgreHardwareBufferManager.h>
+#include <OgreLogManager.h>
+#include <OgreStringConverter.h>
 namespace Ogre
 {
-struct RankedSubIndex {
-    unsigned index;
-    float priority;
-    bool operator<(const RankedSubIndex& rhs) const {return priority<rhs.priority;}
-};
-
-void RbxEntity::func_0067daf0(Camera* camera) {
-    RbxSceneNode* node=dynamic_cast<RbxSceneNode*>(getParentNode());
-    std::vector<RankedSubIndex> order;
-    bool adaptive=nativeShadowThrottle && mHistory;
-    if(adaptive) {
-        order.resize(mSubEntityList.size());
-        order.erase(order.begin(),order.end());
-    }
-    if(mSubEntityList.size()) {
-        mVisibility.resize(mSubEntityList.size(),0);
-        memset(&mVisibility[0],0,mVisibility.size());
-    }
-    for(int i=0;i<(int)mSubEntityList.size();++i) {
-        RbxSubEntity* sub=dynamic_cast<RbxSubEntity*>(mSubEntityList[i]);
-        Vector3 translation=sub->mTransform.getTrans();
-        bool visible=true;
-        SubMesh* mesh=sub->SubEntity::getSubMesh();
-        if(!mesh) mesh=sub->getSubMesh(1);
-        Sphere bounds=node->getSphere(mesh);
-        bounds.setCenter(bounds.getCenter()+translation);
-        if(mVisibilityCulling) visible=camera->isVisible(bounds);
-        sub->setVisible(visible);
-        if(!visible) mVisibility[i]=2;
-        else {
-            mVisibility[i]=1;
-            if(adaptive) {
-                RankedSubIndex item;
-                item.index=i;
-                float depth=Math::Sqrt(sub->getSquaredViewDepth(camera));
-                item.priority=static_cast<float>(depth-bounds.getRadius()
-                    -(sub->getCustomValue()==1.0f)*1000000.0);
-                order.push_back(item);
-            }
-        }
-    }
-    if(adaptive) {
-    int selected=order.size();
-    if(mHistory->getCount()>30) {
-        const FrameHistory::Frame& last=*mHistory->get(0);
-        float median=mHistory->median(20);
-        float inverse=1.0f/median;
-        float change=Math::Abs((median-last.time)*inverse);
-        if(!(change<=0.2f)) {
-            if(last.values[1]<last.values[0]) {
-                selected=order.size();
-                selected=(int)(last.values[1]<static_cast<float>(selected)?last.values[1]:static_cast<float>(selected));
-            } else selected=order.size();
-        } else {
-            if(median>nativeLodLowMs) {
-                // Native truncates this fraction before applying its budget math.
-                int minimum=(int)(mLodBudget*0.01f);
-                float low=nativeLodLowMs;
-                float high=nativeLodHighMs;
-                if(median>nativeLodHighMs) selected=(int)(minimum*last.values[1]);
-                else {
-                    float factor=1.0f-Math::Sin((median-low)*Math::HALF_PI/(high-low),false)*(1.0f-minimum);
-                    selected=(int)(factor*last.values[1]);
-                }
-                if(selected<static_cast<float>(mSubEntityList.size())*minimum)
-                    selected=(int)(static_cast<float>(mSubEntityList.size())*minimum);
-                if(Math::Abs(last.values[1]-selected)<40.0f) selected=(int)last.values[1];
-                if(selected<mMinimumLod) selected=mMinimumLod;
-                if(selected>(int)order.size()) selected=order.size();
-            } else {
-                if(last.values[1]<last.values[0]) {
-                    selected=(int)last.values[1];
-                    float growth=(nativeLodLowMs-median)*inverse;
-                    int grown=(int)((growth>1.2f?1.2f:growth)*selected);
-                    if(grown>=selected+40) selected=grown;
-                    if(selected>(int)order.size()) selected=order.size();
-                } else selected=order.size();
-            }
-        }
-    }
-    if(selected<(int)order.size()) {
-        std::sort(order.begin(),order.end());
-        for(int i=selected;i<(int)order.size();++i) {
-            RbxSubEntity* sub=dynamic_cast<RbxSubEntity*>(mSubEntityList[order[i].index]);
-            sub->setVisible(false);
-            mVisibility[order[i].index]=3;
-        }
-    }
-    if(mRecordHistory) {
-        FrameHistory::Frame sample;
-        mHistory->push(sample);
-        FrameHistory::Frame& last=*mHistory->get(0);
-        last.values[0]=order.size();
-        last.values[1]=selected;
-    }
-    }
+// INFERRED: create identity from server-exact analog 0067bcc0; real Ogre classes replace analog views.
+MeshPtr GeometryBuilder::create(const char*name,const char*group,const float*vertices,unsigned vertexCount,const float*normals,const float*colours,const float*texCoords,const Vector3*minimum,const Vector3*maximum){
+ boost::call_once(initializeGeometryContext,geometryOnce);
+ boost::recursive_mutex::scoped_lock lock(geometryContext->mutex);
+ MeshPtr mesh=MeshManager::getSingleton().createManual(name,group,0);
+ update(mesh,vertices,vertexCount,normals,colours,texCoords,minimum,maximum);
+ float radius;
+ if(minimum&&maximum){
+  mesh->_setBounds(AxisAlignedBox(minimum->x,minimum->y,minimum->z,maximum->x,maximum->y,maximum->z),true);
+  // INFERRED: target evaluates subtraction z/y/x (0067be44); analog operator- stores in this order.
+  Vector3 difference;
+  difference.z=maximum->z-minimum->z;
+  difference.y=maximum->y-minimum->y;
+  difference.x=maximum->x-minimum->x;
+  double r=sqrt(static_cast<double>(difference.squaredLength()));
+  radius=static_cast<float>(r);
+ }else{
+  Vector3 low(1.0e9f,1.0e9f,1.0e9f),high(-1.0e9f,-1.0e9f,-1.0e9f);
+  for(unsigned i=0;i<3*vertexCount;i+=3){
+   if(low.x>vertices[i])low.x=vertices[i];if(low.y>vertices[i+1])low.y=vertices[i+1];if(low.z>vertices[i+2])low.z=vertices[i+2];
+   if(high.x<vertices[i])high.x=vertices[i];if(high.y<vertices[i+1])high.y=vertices[i+1];if(high.z<vertices[i+2])high.z=vertices[i+2];
+  }
+  mesh->_setBounds(AxisAlignedBox(low.x,low.y,low.z,high.x,high.y,high.z),true);
+  Vector3 difference;
+  difference.z=high.z-low.z;
+  difference.y=high.y-low.y;
+  difference.x=high.x-low.x;
+  radius=difference.length();
+ }
+ mesh->_setBoundingSphereRadius(radius*0.5f);
+ mesh->load(false);
+ return mesh;
 }
 }

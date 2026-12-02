@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0053f580.cpp
+// AutoRecover_007f65d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0053f580.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f65d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout and helper signatures taken from the disassembly only; not compiled or diffed.
-extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00541030(void* self);
-extern "C" int __fastcall fn_0071f210(int self, int unusedEdx, void* out);
-extern "C" void __fastcall fn_004e6c00(int self);
-extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00502a70(void* self);
+#include <stdlib.h>
 
-struct Tmp8 { int a, b; };
+extern "C" void fn_005dc2f0();
+extern "C" void fn_005d7550();
+extern "C" void fn_007ff3a0();
 
-extern "C" void __fastcall fn_0053f580(char* self, int unusedEdx, int arg)
+// INFERRED: 12-byte by-value record {function, adjustor, 0} (member-pointer-like).
+struct MemberFnRec {
+    void* fn;
+    int adj;
+    int zero;
+};
+
+extern "C" int __fastcall fn_005da640(void* self, int unusedEdx,
+                                      const char* a1, const char* a2,
+                                      MemberFnRec a3, MemberFnRec a4, int a5);
+
+// INFERRED: global object constructed at 0x0097a4b0 (static property descriptor)
+extern char g_0097a4b0[];
+
+extern "C" void fn_007f65d0()
 {
-    {
-        Tmp8 t;
-        fn_00540fb0(&t, 0, arg);
-        fn_00540ce0(self + 0x28, 0, (int)&t);
-        fn_00541030(&t);
-    }
-    {
-        Tmp8 t;
-        fn_00540fb0(&t, 0, arg);
-        fn_00540ce0(self + 0x48, 0, (int)&t);
-        fn_00541030(&t);
-    }
-    int ptr[4];
-    int r = fn_0071f210(arg, 0, ptr);
-    fn_004e6c00(r + 0x20);
-    if ((unsigned char)fn_00402410(ptr, 0)) {
-        int tmp;
-        int copy = fn_005410d0(&tmp, 0, (int)ptr);
-        fn_005400f0(self, 0, copy);
-        fn_004d8320(self, 0, arg);
-    } else {
-        fn_004d8320(self, 0, arg);
-    }
-    fn_0053f470(self, 0, arg);
-    fn_00502a70(ptr);
+    MemberFnRec getter;
+    getter.fn = (void*)&fn_005dc2f0;
+    getter.adj = -332;
+    getter.zero = 0;
+
+    MemberFnRec setter;
+    setter.fn = (void*)&fn_005d7550;
+    setter.adj = -332;
+    setter.zero = 0;
+
+    // INFERRED: edx is left holding -332 by the original (thiscall); reuse it as the dummy.
+    fn_005da640(g_0097a4b0, -332, "TargetPoint", "Control", setter, getter, 4);
+    atexit((void (__cdecl *)())fn_007ff3a0);
 }

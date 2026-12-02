@@ -38,4 +38,24 @@ void initializeAssetFolder()
 }
 } }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::auto_ptr<RBX::LDraw2Lua::LDraw2RobloxMapRoot>;
+
+namespace RBX { namespace LDraw2Lua {
+extern boost::once_flag assetFolderOnce;
+extern std::string assetFolder;
+void initializeAssetFolder();
+
+std::string originalAssetFolder()
+{
+    boost::call_once(&initializeAssetFolder, assetFolderOnce);
+    return assetFolder;
+}
+
+std::string resolveMapPath(const char* path)
+{
+    typedef std::string (__cdecl *Append)(const std::string&, const char*);
+    Append append = &std::operator+<char, std::char_traits<char>, std::allocator<char> >;
+    return static_cast<const std::string&>(append(originalAssetFolder(), path));
+}
+} }

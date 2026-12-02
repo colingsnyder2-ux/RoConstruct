@@ -1,10 +1,10 @@
 // =============================================================================
-// StringConverter__AutoRecover_0042b800.cpp
+// FunctorInst_00638f80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/StringConverter__AutoRecover_0042b800.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00638f80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,39 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_00810618[];
-
-// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
-// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
-// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
-struct Triple {
-    unsigned int a, b, c;
-};
-
-// INFERRED: takes one stack pointer argument and returns bool.
-extern "C" bool __cdecl fn_0060a2f0(Triple* value);
-
-struct EventHandler {
-    void* state;
-    unsigned int reserved;
-    Triple payload;
-
-    EventHandler* attach(Triple value, unsigned int unused);
-};
-
-EventHandler* EventHandler::attach(Triple value, unsigned int unused)
-{
-    Triple local = value;
-    state = 0;
-
-    if (!fn_0060a2f0(&local)) {
-        Triple* destination = &payload;
-        if (destination)
-            *destination = local;
-        state = reinterpret_cast<void*>(g_00810618);
-        return this;
-    }
-
-    state = 0;
-    return this;
-}
+// INFERRED: std::allocator<void> (signal path: caller 00639dc0) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "G3D/Color3.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (G3D::Color3)>::GenericSlotAdapter F;
+template boost::function1<void, G3D::Color3, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

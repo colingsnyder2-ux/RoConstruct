@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0048b250.cpp
+// AutoRecover_00550de0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048b250.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00550de0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: placeholder has a virtual destructor and no fields accessed here.
-namespace boost
-{
-class any {
-public:
-    class placeholder {
-    public:
-        virtual ~placeholder() {}
-    };
-};
-}
+// INFERRED: std::allocator<T>::max_size() for 4-byte T (0x1fffffff = UINT_MAX/8 style bound), max(1, n) form.
+struct Allocator550de0 {};
 
-// INFERRED: The compiler-generated deleting destructor cannot be named directly.
-extern "C" void* __fastcall fn_0048b250(boost::any::placeholder* self, int unusedEdx, unsigned int flags)
+extern "C" unsigned int __fastcall fn_00550de0(Allocator550de0* self, int unusedEdx)
 {
-    self->boost::any::placeholder::~placeholder();
-    if (flags & 1)
-        ::operator delete((void*)self);
-    return self;
+    unsigned int count = 0x1fffffff;
+    return count > 0 ? count : 1;
 }

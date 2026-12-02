@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// 2008-06 native RBX::NetworkSettings (inactive); evidence in native-headers/Network/NetworkSettings.h.
+// Verified by tests/record_native_services.py (unit profile: document-swap flags).
 #include "Network/NetworkSettings.h"
 #include "reflection/enumconverter.h"
 #include <G3D/format.h>
@@ -43,6 +45,7 @@ namespace RBX
 	template<typename Class, const char* ClassName>
 	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 009706d0
 
+	// 004aa8a0: the 2008 item names itself after its class and refuses a second instance.
 	template<typename Class, const char* ClassName>
 	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
 	{
@@ -52,6 +55,7 @@ namespace RBX
 		sing = this;
 	}
 
+	// 004a9d00 (deleting 004aa880).
 	template<typename Class, const char* ClassName>
 	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
 	{
@@ -72,98 +76,25 @@ namespace RBX
 		addPair(NetworkSettings::Interpolation, "Interpolation");
 	}
 
-	static Reflection::BoundProp<bool, 1> prop_PrintInstances(
-		"PrintInstances",
-		"Diagnostics",
-		&NetworkSettings::printInstances,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_PrintProperties(
-		"PrintProperties",
-		"Diagnostics",
-		&NetworkSettings::printProperties,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_PrintPacketBuffer(
-		"PrintPacketBuffer",
-		"Diagnostics",
-		&NetworkSettings::printPacketBuffer,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_PrintPhysicsErrors(
-		"PrintPhysicsErrors",
-		"Diagnostics",
-		&NetworkSettings::printPhysicsErrors,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_Test1(
-		"Test1",
-		"Diagnostics",
-		&NetworkSettings::test1,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_Test2(
-		"Test2",
-		"Diagnostics",
-		&NetworkSettings::test2,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_Test3(
-		"Test3",
-		"Diagnostics",
-		&NetworkSettings::test3,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<bool, 1> prop_Test4(
-		"Test4",
-		"Diagnostics",
-		&NetworkSettings::test4,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_MaxSendBPS(
-		"MaxSendBPS",
-		"Simulator",
-		&NetworkSettings::maxSendBPS,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_MinExtraPing(
-		"MinExtraPing",
-		"Simulator",
-		&NetworkSettings::minExtraPing,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_ExtraPingVariance(
-		"ExtraPingVariance",
-		"Simulator",
-		&NetworkSettings::extraPingVariance,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::EnumPropDescriptor<NetworkSettings, NetworkSettings::PhysicsSendMethod> prop_PhysicsSend(
-		"PhysicsSend",
-		"Replication",
-		&NetworkSettings::getPhysicsSendMethod,
-		&NetworkSettings::setPhysicsSendMethod,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::EnumPropDescriptor<NetworkSettings, NetworkSettings::PhysicsReceiveMethod> prop_PhysicsReceive(
-		"PhysicsReceive",
-		"Replication",
-		&NetworkSettings::getPhysicsReceiveMethod,
-		&NetworkSettings::setPhysicsReceiveMethod,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_PhysicsReplicationUpdateRate(
-		"PhysicsReplicationUpdateRate",
-		"Replication",
-		&NetworkSettings::physicsReplicationUpdateRate,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_MaxSendBuffer(
-		"MaxSendBuffer",
-		"Replication",
-		&NetworkSettings::maxSendBuffer,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_PhysicsMtuAdjust(
-		"PhysicsMtuAdjust",
-		"Replication",
-		&NetworkSettings::physicsMtuAdjust,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<int, 1> prop_ReplicationMtuAdjust(
-		"ReplicationMtuAdjust",
-		"Replication",
-		&NetworkSettings::replicationMtuAdjust,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::BoundProp<float, 1> prop_SendRate(
-		"SendRate",
-		"Replication",
-		&NetworkSettings::sendRate,
-		Reflection::PropertyDescriptor::STANDARD);
+	// Dynamic initializers 007f1df0..007f2140, in this order (Functionality 5 = STANDARD).
+	static Reflection::BoundProp<bool, 1> prop_PrintInstances("PrintInstances", "Diagnostics", &NetworkSettings::printInstances, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_PrintProperties("PrintProperties", "Diagnostics", &NetworkSettings::printProperties, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_PrintPacketBuffer("PrintPacketBuffer", "Diagnostics", &NetworkSettings::printPacketBuffer, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_PrintPhysicsErrors("PrintPhysicsErrors", "Diagnostics", &NetworkSettings::printPhysicsErrors, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_Test1("Test1", "Diagnostics", &NetworkSettings::test1, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_Test2("Test2", "Diagnostics", &NetworkSettings::test2, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_Test3("Test3", "Diagnostics", &NetworkSettings::test3, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_Test4("Test4", "Diagnostics", &NetworkSettings::test4, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_MaxSendBPS("MaxSendBPS", "Simulator", &NetworkSettings::maxSendBPS, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_MinExtraPing("MinExtraPing", "Simulator", &NetworkSettings::minExtraPing, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_ExtraPingVariance("ExtraPingVariance", "Simulator", &NetworkSettings::extraPingVariance, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<NetworkSettings, NetworkSettings::PhysicsSendMethod> prop_PhysicsSend("PhysicsSend", "Replication", &NetworkSettings::getPhysicsSendMethod, &NetworkSettings::setPhysicsSendMethod, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<NetworkSettings, NetworkSettings::PhysicsReceiveMethod> prop_PhysicsReceive("PhysicsReceive", "Replication", &NetworkSettings::getPhysicsReceiveMethod, &NetworkSettings::setPhysicsReceiveMethod, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_PhysicsReplicationUpdateRate("PhysicsReplicationUpdateRate", "Replication", &NetworkSettings::physicsReplicationUpdateRate, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_MaxSendBuffer("MaxSendBuffer", "Replication", &NetworkSettings::maxSendBuffer, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_PhysicsMtuAdjust("PhysicsMtuAdjust", "Replication", &NetworkSettings::physicsMtuAdjust, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<int, 1> prop_ReplicationMtuAdjust("ReplicationMtuAdjust", "Replication", &NetworkSettings::replicationMtuAdjust, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<float, 1> prop_SendRate("SendRate", "Replication", &NetworkSettings::sendRate, Reflection::PropertyDescriptor::STANDARD);
 
 	NetworkSettings::NetworkSettings()
 		: printPhysicsErrors(false),
@@ -207,8 +138,7 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::AbstractFactoryProduct<RBX::Instance>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::NetworkSettings::PhysicsReceiveMethod>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::NetworkSettings::PhysicsSendMethod>;
@@ -286,6 +216,7 @@ template class std::vector<enum RBX::NetworkSettings::PhysicsSendMethod,std::all
 template class std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
 template class std::vector<unsigned int,std::allocator<unsigned int> >;
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<char> >;
 template class std::_Deque_const_iterator<char,std::allocator<char>,0>;
 template class std::_Deque_iterator<char,std::allocator<char>,0>;
@@ -351,4 +282,30 @@ template class std::reverse_iterator<std::_Vector_iterator<enum RBX::NetworkSett
 template class std::reverse_iterator<std::_Vector_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
 template class std::reverse_iterator<std::_Vector_iterator<unsigned int,std::allocator<unsigned int> > >;
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sNetworkSettings>();
+
+// INFERRED: object layout unknown; only vtable slots at the offsets the code writes are modeled.
+// INFERRED: original is a __thiscall member (ecx = this, plain ret), so it is modeled as a member function, not a free __fastcall.
+struct Local_004a9d00
+{
+    unsigned long data[50];
+    void fn_004a9d00();
+    void fn_004a9b70();
+};
+
+void Local_004a9d00::fn_004a9d00()
+{
+    data[0] = 0x824074;
+    data[4] = 0x824068;
+    data[5] = 0x824060;
+    data[8] = 0x824058;
+    data[9] = 0x824048;
+    data[17] = 0x824038;
+    data[25] = 0x824028;
+    data[33] = 0x824018;
+    data[41] = 0x824008;
+    data[49] = 0x823ff8;
+    *(unsigned long*)0x9706d0 = 0;
+    fn_004a9b70();
+}

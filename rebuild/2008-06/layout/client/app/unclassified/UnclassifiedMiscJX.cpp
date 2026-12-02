@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ee030.cpp
+// AutoRecover_005458a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ee030.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005458a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,73 +16,54 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: simplified recovery; registry layout and helper types guessed from the disassembly.
-extern "C" int __fastcall fn_004e9210(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-extern "C" int fn_006a0920(int a1);
-extern "C" int fn_004ec630(void);
-extern "C" void __fastcall fn_004f7780(void* self, int unusedEdx, int a1, int a2);
-extern "C" void fn_00557330(void (*f)(), long* flag);
-extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
-extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);
-extern "C" void __cdecl fn_00508a30(void* p, unsigned char v, unsigned n);
-extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
-extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx);
+extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-struct Registry {
-    char pad0[8];
-    unsigned** buckets;   // 0x08
-    unsigned count;       // 0x0c
-    char mutex[1];        // 0x10
-    char pad1[0x5c - 0x11];
-    int counter;          // 0x5c
+// INFERRED: func_00402410 takes no stack args in the disassembly (ret 0 style, only ecx is set).
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" int fn_00541d90(int a1);
+extern "C" int fn_00541da0(int a1);
+// INFERRED: the caller pops the stack argument (add esp,4) and ecx is not set up,
+// so these two are plain cdecl rather than __thiscall.
+extern "C" int fn_0054c630(int a1);
+extern "C" int fn_0054c640(int a1);
+extern "C" int fn_005454d0(int a1);
+
+// INFERRED: a checked tree iterator, with the node pointer at offset 4 (after the container proxy pointer).
+struct TreeIter {
+    int proxy;
+    int ptr;
 };
 
-extern Registry* g_registry;   // 0x972738
-extern long g_once;            // 0x972750
-extern "C" void fn_004d9930();
-
-extern "C" void* fn_004ee030(int a1, unsigned key)
+extern "C" void __fastcall fn_005458a0(TreeIter* self, int unusedEdx)
 {
-    fn_00557330(fn_004d9930, &g_once);
-    Registry* r = g_registry;
-    fn_00563090(r->mutex, 0);
+    if (!(unsigned char)fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
 
-    unsigned* n = r->buckets[key % r->count];
-    while (n && !(n[0] == key && n[1] == key))
-        n = (unsigned*)n[6];
-    if (!n) {
-        void* mem = fn_00508580(0x28, 0x10);
-        fn_00508a30(mem, 0, 0x28);
-        fn_004e9210(r, 0, (int)&key, (int)mem);
-        fn_004d7e30(mem, 0);
+    if (*(char*)fn_00541d90(self->ptr) != 0) {
+        self->ptr = *(int*)fn_00541da0(self->ptr);
+        if (*(char*)fn_00541d90(self->ptr) != 0)
+            _invalid_parameter_noinfo();
+        return;
     }
 
-    n = r->buckets[key % r->count];
-    while (n && !(n[0] == key && n[1] == key))
-        n = (unsigned*)n[6];
-
-    void* slot = n + 2;
-    if (!fn_004e5cd0(slot, 0, a1)) {
-        fn_004e7630(slot, 0, a1, 0);
+    if (*(char*)fn_00541d90(*(int*)fn_0054c630(self->ptr)) == 0) {
+        self->ptr = fn_005454d0(*(int*)fn_0054c630(self->ptr));
+        return;
     }
-    int* p = (int*)fn_004e5d30(slot, 0, a1);
-    void* result = (void*)*p;
-    if (!result) {
-        void* mem = (void*)fn_006a0920(0x8c);
-        result = 0;
-        if (mem) {
-            fn_004f7780(mem, 0, a1, (int)key);
-            result = mem;
+
+    int node;
+    for (;;) {
+        node = *(int*)fn_0054c640(self->ptr);
+        if (*(char*)fn_00541d90(node) == 0 &&
+            self->ptr == *(int*)fn_0054c630(node)) {
+            self->ptr = node;
+            continue;
         }
-        fn_00598fa0(p, 0, result);
-        if (++r->counter % 100 == 0)
-            fn_004ec630();
+        break;
     }
-    fn_005630e0(r->mutex, 0);
-    return result;
+    if (*(char*)fn_00541d90(self->ptr) != 0) {
+        _invalid_parameter_noinfo();
+        return;
+    }
+    self->ptr = node;
 }

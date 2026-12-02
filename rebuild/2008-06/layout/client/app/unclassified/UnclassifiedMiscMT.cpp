@@ -1,10 +1,10 @@
 // =============================================================================
-// DataModelRecovery_005a0e30.cpp
+// UnclassifiedMiscMT.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/DataModelRecovery_005a0e30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscMT.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 005a0e30 is a thiscall tail thunk: forwards this->member (+0x2e4) as `this` of 0x5e9520.
-struct Fn005e9520Target { void run(); };
-struct Fn005a0e30Self {
-    char pad[0x2e4];
-    Fn005e9520Target* member;
-    void forward();
-};
-void Fn005a0e30Self::forward() { member->run(); }
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0
+// 005a4050: explicit instantiation of the class the body at 005a4050 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "stats/Stats.h"
+template class RBX::Stats::TypedStatsItem<float>;

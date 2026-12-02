@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e5d30.cpp
+// AutoRecover_005411e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e5d30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005411e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct fn_Vec3 { float x, y, z; };
+// INFERRED: this looks like a destructor body. It destroys a Wml ConvexHull3<float>::Triangle
+// member at offset 0xc, then runs the base/cleanup helper fn_00540370 on the object.
+// The original SEH frame (try level 0 then -1) comes from the member's unwind registration.
+// This file does not reproduce that frame.
 
-// INFERRED: G3D::Table<Vector3,T> node layout from disassembly offsets; value type unknown, int used
-struct fn_Node {
-    unsigned hash;      // +0
-    fn_Vec3 key;        // +4
-    int value;          // +0x10
-    fn_Node* next;      // +0x14
-};
+extern "C" void __fastcall fn_00540e20(void* self, int unusedEdx); // ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
+extern "C" int __fastcall fn_00540370(void* self, int unusedEdx);
 
-// INFERRED: table layout from [this+8] buckets, [this+0xc] bucket count
-struct fn_Table {
-    int pad0[2];
-    fn_Node** buckets;  // +8
-    unsigned numBuckets; // +0xc
-};
-
-extern "C" unsigned __fastcall fn_005183a0(const fn_Vec3* self); // G3D::Vector3::hashCode
-
-extern "C" int* __fastcall fn_004e5d30(fn_Table* self, int unusedEdx, const fn_Vec3* key)
+extern "C" void __fastcall fn_005411e0(void* self, int unusedEdx)
 {
-    unsigned h = fn_005183a0(key);
-    fn_Node* n = self->buckets[h % self->numBuckets];
-    while (n) {
-        if (n->hash == h && key->x == n->key.x && key->y == n->key.y && key->z == n->key.z)
-            break;
-        n = n->next;
-    }
-    // INFERRED: original returns &n->value unconditionally (lea eax,[edx+0x10])
-    return &n->value;
+    fn_00540e20(static_cast<char*>(self) + 0xc, 0);
+    fn_00540370(self, 0);
 }

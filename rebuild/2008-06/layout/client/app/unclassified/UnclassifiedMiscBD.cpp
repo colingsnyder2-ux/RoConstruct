@@ -1,65 +1,36 @@
-struct Fn0049d450Self {
-    char padding[0x1ac];
-    int value; // INFERRED: field at +0x1ac compared and stored by target
-};
+// =============================================================================
+// AutoRecover_0069fcae.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fcae.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-extern "C" void __fastcall fn_0040db00(Fn0049d450Self* self, int unusedEdx, void* arg);
-
-extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
+// INFERRED: no Ogre header is available, so a minimal local declaration of the
+// imported class is used. It exists only to produce the import symbol
+// ?eof@MemoryDataStream@Ogre@@UBE_NXZ (a virtual const member, __thiscall).
+namespace Ogre
 {
-    if (v != self->value) {
-        self->value = v;
-        // edx is passed through unchanged, so the tail call emits no "xor edx, edx"
-        fn_0040db00(self, unusedEdx, reinterpret_cast<void*>(0x97029c));
-    }
+    class MemoryDataStream {
+    public:
+        __declspec(dllimport) virtual bool eof() const;
+    };
 }
 
-extern "C" char g_00823244[];   // INFERRED: unnamed global at 0x00823244 in the original
-extern "C" char g_00823258[];   // INFERRED: unnamed global at 0x00823258 in the original
-extern "C" char g_00823260[];   // INFERRED: unnamed global at 0x00823260 in the original
-extern "C" int __fastcall fn_004a0020(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-extern "C" void fn_007fbb70(void);
-
-// INFERRED: global object at 0x970c48 is a static signal/event object constructed with 3 args
-extern char g_00970c48[];
-
-extern "C" void fn_007f1bd0(void)
+// The target is a one-instruction import thunk: jmp dword ptr [__imp_...].
+// The qualified call below is non-virtual, so it binds directly to the import.
+// With /O2 the call is emitted as a tail jump, and ecx (this) passes through.
+extern "C" bool __fastcall fn_0069fcae(Ogre::MemoryDataStream* self, int unusedEdx)
 {
-    // INFERRED: original thiscall leaves edx unset; uninitialized dummy avoids the xor
-    int unusedEdx;
-    fn_004a0020(g_00970c48, unusedEdx, ((int)&g_00823244), ((int)&g_00823258), ((int)&g_00823260));
-    atexit(fn_007fbb70);
+    return self->Ogre::MemoryDataStream::eof();
 }
-
-// INFERRED: the constructor is a plain thiscall member with no EH, so declare it
-// as a non-throwing, trivially-destructible-free type and avoid a placement new.
-namespace RBX {
-class RunService;
-namespace Reflection {
-template<class C, class Sig>
-struct SignalDesc {
-    SignalDesc(const char* name, const char* arg);
-};
-}
-}
-
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> Desc;
-
-extern Desc g_00970c7c;
-extern "C" void fn_007fbae0(void);
-extern "C" int atexit(void (__cdecl *)(void));
-
-extern "C" void fn_007f1c00()
-{
-    // INFERRED: constructs the global in place
-    g_00970c7c.Desc::SignalDesc("ConnectionRejected", "peer");
-    atexit(fn_007fbae0);
-}
-
-// 006da420: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "../../../../native-classes/XTPReportRows.cpp"
-
-// INFERRED: 006da420 is a 5-byte jump to CArray<class CXTPReportRow *,class CXTPReportRow *>::~CArray<class CXTPReportRow *,class CXTPReportRow *>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_006da420 : CArray<class CXTPReportRow *,class CXTPReportRow *> { ~Thunk_006da420(); };
-Thunk_006da420::~Thunk_006da420() {}

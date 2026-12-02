@@ -1,27 +1,30 @@
-namespace RBX {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
+// =============================================================================
+// AutoRecover_005b1300.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005b1300.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+// INFERRED: no class header was available. The real body at 0x005b2ea0 is the primary
+extern "C" void* __fastcall fn_005b2ea0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the compiler-generated adjustor{164} thunk (sub ecx,0xa4 ; jmp 0x5b2ea0) cannot be
+// spelled in plain C++ with its mangled name. The ABI checker classifies the target as __cdecl
+// (no ret N), so it is modelled as a cdecl forwarder that subtracts the 0xa4 (164) byte
+// adjustor offset from the subobject pointer and forwards to the primary destructor.
+// INFERRED: named fn_005b1300 after its address per the fixed naming convention.
+extern "C" void* __cdecl fn_005b1300(char* self, unsigned int flags)
+{
+    return fn_005b2ea0(self - 0xa4, 0, flags);
 }
-
-// INFERRED: global reference to the declared Name at 0x96ee54
-const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
-
-// INFERRED: global is a const Name& stored as a pointer
-static const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
-
-
-// INFERRED: tag_name is a namespace-scope reference initialised from Name::declare("name", -1).
-// The compiler emits this dynamic initializer, which stores the returned address in the global.
-const RBX::Name& tag_name = RBX::Name::declare("name", -1);
-
-
-// INFERRED: a file-static reference, which is what produces a plain dynamic initializer
-// that stores the returned address into a global (0x96ee3c).
-static const RBX::Name& tag_description = RBX::Name::declare("description", -1);
-
-
-// INFERRED: the global at 0x96ee40 holds the returned reference, so it is a reference to Name.
-// Its initializer is the dynamic initializer this file defines.
-const RBX::Name& tag_ldraw_filename = RBX::Name::declare("ldraw_filename", -1);

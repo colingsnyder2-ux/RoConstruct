@@ -1,10 +1,10 @@
 // =============================================================================
-// replicator__Inferred_004b3dd0.cpp
+// NetworkMiscP.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/replicator__Inferred_004b3dd0.cpp
+//   Path    : rebuild/2008-06/layout/client/network/NetworkMiscP.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,45 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::GuidItem::sub_004b3dd0 (placeholder name for 004b3dd0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/GuidItem.h"
+// 00492a90: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "Network/Player.h"
 
-namespace RBX { class Instance; }
+namespace boost {
 
-void RBX::GuidItem<RBX::Instance>::sub_004b3dd0(const RBX::Guid::Data& data)
+template<class Target, class Source>
+Target polymorphic_cast(Source* x);
+
+template<>
+RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase* x)
 {
-    this->~GuidItem();
-    guid.assign(data);
-    registerGuid();
-    onGuidChanged();
+	RBX::Network::Player* tmp = dynamic_cast<RBX::Network::Player*>(x);
+	if (tmp == 0)
+		throw std::bad_cast("bad cast");
+	return tmp;
+}
+
+}
+
+// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
+// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
+struct Dst;
+struct Src {
+    virtual ~Src() {}
+    char pad[0x100];
+    Src* parent; // +0x104
+};
+struct Dst : Src {
+};
+
+extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
+
+// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
+extern "C" void* fn_00492e00(Src* node)
+{
+    for (; node; node = node->parent) {
+        Dst* d = dynamic_cast<Dst*>(node);
+        if (d)
+            return fn_004530f0(d, 0);
+    }
+    return 0;
 }

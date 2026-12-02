@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00541380.cpp
+// AutoRecover_00471590.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541380.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00471590.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,57 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this looks like std::vector<T>::insert(iterator where, const T& val), returning
-// the new iterator through a hidden sret pointer (a1). The checked iterator is 8 bytes
-// (a2/a3). It calls _Insert_n(where, 1, val) and returns begin() + offset.
+#include <string>
+#include <stdlib.h>
 
-extern "C" int __fastcall fn_00546320(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00544500(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00542a50(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-// INFERRED: iterator operator+ with hidden return pointer, three stack args
-extern "C" int __fastcall fn_00546770(void* self, int unusedEdx, int a1, int a2, int a3);
-
-extern "C" int __fastcall fn_00541380(void* self, int unusedEdx, int a1, int a2, int a3, int a4)
+namespace G3D
 {
-    int tmp1[2];
-    int tmp2[2];
-    int offset;
+namespace _internal
+{
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
 
-    if (fn_00546320(self, 0) == 0)
-        offset = 0;
-    else
-        offset = fn_00544500(&a2, 0, fn_00540630(self, 0, (int)tmp1));
+// INFERRED: local declaration of the GLCaps static bug checks; real header not available.
+class GLCaps {
+public:
+    static void checkBug_cubeMapBugs();
+    static void checkBug_redBlueMipmapSwap();
+    static void checkBug_slowVBO();
+};
+}
 
-    fn_00542a50(self, 0, a2, a3, 1, a4);
-    fn_00546770((void*)fn_00540630(self, 0, (int)tmp2), 0, (int)tmp2, a1, offset);
-    return a1;
+extern "C" int fn_004711a0(void);
+
+// INFERRED: 0x94278c is the G3D assertion hook function pointer; 0x96ee64 is GLCaps::_loadedExtensions;
+// 0x96ef41 is the static ignoreAlways flag of the alwaysAssertM; 0x96ee66 is the checkAllBugs "initialized" flag.
+extern "C" bool (*fn_var_assertionHook)(const char* expression, const std::string& message,
+                                        const char* filename, int line, bool* ignoreAlways,
+                                        bool useGuiPrompt);
+extern "C" bool fn_var_loadedExtensions;
+extern "C" bool fn_var_ignoreAlways;
+extern "C" bool fn_var_bugsInitialized;
+
+extern "C" void fn_00471590(void) {
+    if (fn_var_bugsInitialized) {
+        return;
+    }
+    fn_var_bugsInitialized = true;
+
+    if (!fn_var_ignoreAlways && !fn_var_loadedExtensions) {
+        G3D::_internal::_releaseInputGrab_();
+        if (fn_var_assertionHook) {
+            if (fn_var_assertionHook("_loadedExtensions",
+                                     std::string("Cannot check for OpenGL bugs before extensions are loaded."),
+                                     ".\\glg3dcpp\\GLCaps.cpp", 0x21c, &fn_var_ignoreAlways, true)) {
+                exit(-1);
+            }
+        }
+        G3D::_internal::_restoreInputGrab_();
+    }
+
+    G3D::GLCaps::checkBug_cubeMapBugs();
+    G3D::GLCaps::checkBug_redBlueMipmapSwap();
+    fn_004711a0();
+    G3D::GLCaps::checkBug_slowVBO();
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// CloneProp_005d2170.cpp
+// AutoRecover_007fe040.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CloneProp_005d2170.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_007fe040.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/FlagStandService.h"
-#include "util/Name.h"
+#include "v8datamodel/Sky.h"
 
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+// INFERRED: Static initialization generates the target atexit destructor.
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt",
+    "Appearance",
+    &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD
+);

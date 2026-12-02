@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00552810.cpp
+// FunctorInst_00419fe0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552810.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00419fe0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the G3D header path is not shown, so only the minimal declaration needed to
-// produce the mangled call ?resize@?$Array@PBX@G3D@@QAEXH@Z is given here.
-namespace G3D
-{
-    template<class T>
-    class Array {
-    public:
-        void resize(int n);
-    };
-}
-
-// INFERRED: the target takes `this` as a G3D::Array<const void*> and clears it by resizing to 0.
-extern "C" void __fastcall fn_00552810(G3D::Array<const void*>* self, int unusedEdx)
-{
-    self->resize(0);
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,DHTMLWindow>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<DHTMLWindow> > > > F;
+template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);

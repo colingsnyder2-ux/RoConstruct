@@ -1,10 +1,10 @@
 // =============================================================================
-// RobloxDoc__CRobloxDocRecovery_0044f220.cpp
+// DHTMLWindow__Inferred_0042b330.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/RobloxDoc__CRobloxDocRecovery_0044f220.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow__Inferred_0042b330.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports).
-#include <afxwin.h>
+#include "util/Name.h"
 
-CString __cdecl sub_0044f220(const char* psz, const CString& str)
+void __cdecl f(void *a, void *b)
 {
-	return psz + str;
+	typedef void (__cdecl *Fn)(void *, void *, void *);
+	void **p = (void **)a;
+	Fn fn = (Fn)p[0];
+	fn(b, p[1], p[2]);
 }

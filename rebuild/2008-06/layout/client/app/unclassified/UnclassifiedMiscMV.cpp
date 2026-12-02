@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00578c20.cpp
+// UnclassifiedMiscMV.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00578c20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscMV.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,47 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header available; callees declared by address. Target is a
-// __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
-
-struct ArrayAndFlags {
-    unsigned char array[0xc];   // G3D::Array<Vector4>
-    unsigned char flagA;        // +0xc
-    unsigned char flagB;        // +0xd
-};
-
-extern "C" int   fn_00574fe0(void* self);                                           // cdecl, returns mode 0..4
-extern "C" ArrayAndFlags* fn_00577690();                                            // cdecl, no args
-extern "C" void  __fastcall fn_00576f90(void* dst, int unusedEdx, const void* src); // G3D::Array<Vector4>::operator=
-extern "C" void* __fastcall fn_004125d0(void* self, int unusedEdx);                 // ServiceProvider::find<Players>
-extern "C" void  __fastcall fn_004995d0(void* players, int unusedEdx, ArrayAndFlags* arg);
-extern "C" void* fn_0049ac80(void* instance);                                       // Players::findLocalPlayer (static, cdecl)
-extern "C" void  __fastcall fn_004930d0(void* player, int unusedEdx, ArrayAndFlags* arg);
-
-extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags* arg)
-{
-    switch (fn_00574fe0(self)) {
-    case 0:
-        if (self) {
-            void* players = fn_004125d0(self, 0);
-            if (players)
-                fn_004995d0(players, 0, arg);
-        }
-        break;
-    case 1:
-    case 2: {
-        void* player = fn_0049ac80(self);
-        if (player)
-            fn_004930d0(player, 0, arg);
-        break;
-    }
-    case 3:
-    case 4: {
-        ArrayAndFlags* src = fn_00577690();
-        fn_00576f90(arg, 0, src);
-        arg->flagA = src->flagA;
-        arg->flagB = src->flagB;
-        break;
-    }
-    }
-}
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/boost-function-pod-vtable /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0
+// 005bc860 ??0?$TypedStatsItem@I@Stats@RBX@@QAE@PBI@Z (registry name, 194 B): TypedStatsItem<unsigned int>(const unsigned*),
+// the stats item SoundService creates through Creatable<Instance>::create<TypedStatsItem<unsigned>, const unsigned*>
+// (AppUnit5B4SoundReflection.cpp). Same pattern and flags as TwinInst_004b5100.cpp (TypedStatsItem<bool>): the Boost
+// 1.35 pod-vtable profile inlines assign_to down to has_empty_target. update() 005bc930 (34 B) is the instance's
+// virtual update.
+#include "stats/Stats.h"
+template class RBX::Stats::TypedStatsItem<unsigned int>;

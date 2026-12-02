@@ -1,26 +1,42 @@
-// 005685f0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
-#include "v8datamodel/Camera.h"
-#include "util/Name.h"
+// =============================================================================
+// AutoRecover_008006b0.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_008006b0.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-
-// 2008-06 native Creatable<Instance>::create<X, ...> instances of the GUI hud builders and ForceField (inactive):
-// create<ForceField> 0045c580, create<ImageButton, Adorn*, Verb*, const char*> 00601f00,
-// create<PercentPanel, Rect::Location, Rect::Location, Vector2> 006021e0, create<ArrowPanel, Adorn*, DataModel*,
-// Controller::ControllerType> 00602650, create<ArrowButton, Adorn*, std::string, SDLKey, ControllerType, DataModel*>
-// 00657190. The 3- and 5-parameter create forms come from the
-// creatable-n-params overlay of util/Object.h (the core header only has 0..2 parameters).
-#include "gui/ArrowPanel.h"
-#include "gui/WidgetButtons.h"
-#include "gui/Gui.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/DataModel.h"
-
-using namespace RBX;
-template boost::shared_ptr<ForceField> Creatable<Instance>::create<ForceField>();
-template boost::shared_ptr<ImageButton> Creatable<Instance>::create<ImageButton, Adorn*, Verb*, const char*>(Adorn*, Verb*, const char*);
-template boost::shared_ptr<PercentPanel> Creatable<Instance>::create<PercentPanel, Rect::Location, Rect::Location, G3D::Vector2>(Rect::Location, Rect::Location, G3D::Vector2);
-template boost::shared_ptr<ArrowPanel> Creatable<Instance>::create<ArrowPanel, Adorn*, DataModel*, Controller::ControllerType>(Adorn*, DataModel*, Controller::ControllerType);
-template boost::shared_ptr<ArrowButton> Creatable<Instance>::create<ArrowButton, Adorn*, std::string, SDLKey, Controller::ControllerType, DataModel*>(Adorn*, std::string, SDLKey, Controller::ControllerType, DataModel*);
-// Deleter::operator() 00405e30 (Instance::predelete(obj) 0055b770, then delete obj) waits on the core v8tree/Instance.h
-// declaring `static void predelete(Instance*)` (header proposal; not declared in the native header yet).
+// INFERRED: BoundProp<TextureId,1> derives from a polymorphic base; dtor frees owned ptr at +0x18,
+namespace RBX
+{
+class TextureId;
+namespace Reflection
+{
+class PropBase {
+public:
+    virtual ~PropBase() {}
+    int pad[5]; // INFERRED: +4..+0x14, untouched by dtor
+};
+template <class T, int N>
+class BoundProp : public PropBase {
+public:
+    virtual ~BoundProp() { if (owned) ::operator delete(owned); }
+    void* owned; // +0x18
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}

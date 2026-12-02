@@ -1,10 +1,10 @@
 // =============================================================================
-// enumproperty__ValueGetVector3_0059b650.cpp
+// V8treeMiscH.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/enumproperty__ValueGetVector3_0059b650.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/V8treeMiscH.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,39 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Utilities.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
+// 2008-06 native ReflectionTypedProperties2008 (inactive): TypedPropertyDescriptor<T> members for the remaining value
+// types (std::string, TextureId, ContentId, double), same shape as SoundTypedProperties.cpp / G3DTypedProperties2008.cpp.
+#include "util/TextureId.h"
 #include "reflection/type.h"
+#include "reflection/property.h"
+#include <string>
 
-namespace RBX
+namespace RBX { namespace Reflection {
+template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
+template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
+INSTANTIATE(std::string)
+INSTANTIATE(TextureId)
+INSTANTIATE(ContentId)
+INSTANTIATE(double)
+#undef INSTANTIATE
+}}
+
+// INFERRED: type_info object at 0x946340 for the Tuple type.
+extern "C" const char g_00946340[];
+
+// INFERRED: file-local stand-in for RBX::Reflection::Type; ctor (0x56bd90) and dtor
+// (reached through the atexit stub at 0x7fd2e0) are external.
+struct Local_0056d020
 {
-namespace Reflection
+    unsigned char data[16];
+    Local_0056d020(const char* name, const void* typeInfo);
+    ~Local_0056d020();
+};
+
+extern "C" const Local_0056d020* fn_0056d020()
 {
-
-template<>
-G3D::Color3 Value::get<G3D::Color3>() const
-{
-	if (isType<G3D::Color3>())
-		return boost::any_cast<const G3D::Color3&>(value);
-
-	Value copy(*this);
-	return copy.convert<G3D::Color3>();
+    static Local_0056d020 instance("Tuple", g_00946340);
+    return &instance;
 }
-
-}
-}
-
-template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
-template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);

@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005aade0.cpp
+// AutoRecover_007f26c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TwinInst_005aade0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f26c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <boost/shared_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "reflection/Metadata.h"
-#include "reflection/signal.h"
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>, false>::getValue<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>::getPtr<RBX::Reflection::Value>(
-    lua_State*,
-    size_t,
-    RBX::Reflection::Value&);
+// INFERRED: static initializer: constructs a global at 0x9738f0, then registers its destructor via atexit.
+#pragma optimize("g", off)
+extern "C" int __fastcall fn_0054feb0(void* self);
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" char g_009738f0[];
+
+extern "C" void __cdecl fn_007fc650(void);
+
+extern "C" void fn_007f26c0(void)
+{
+    fn_0054feb0(g_009738f0);
+    atexit(fn_007fc650);
+}

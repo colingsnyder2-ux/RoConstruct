@@ -28,3 +28,11 @@ void CSelectionPropGrid::onEvent(const RBX::Selection*, RBX::SelectionChanged ev
     pendingItems.clear();
     requestUpdate();
 }
+
+IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)
+
+CSelectionPropGrid::~CSelectionPropGrid()
+{
+    setSelection(NULL);
+}
+

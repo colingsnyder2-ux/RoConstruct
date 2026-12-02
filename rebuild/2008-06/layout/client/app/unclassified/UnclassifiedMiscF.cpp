@@ -1,51 +1,155 @@
-// INFERRED: this is a this-adjustor thunk. It subtracts 0x24 from ecx and tail-jumps to
-// 0x5e1470. The target is declared __fastcall so that ecx (this) is visible, as the rules
-// prescribe for __thiscall helpers. The return type and the extra arguments are unknown,
-// so they are guessed.
-extern "C" int __fastcall fn_005e1470(void* self, int unusedEdx);
+// =============================================================================
+// AutoRecover_00475510.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00475510.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-extern "C" int __fastcall fn_005df840(void* self, int unusedEdx)
+#include <string>
+#include <windows.h>
+
+// INFERRED: the real G3D/Roblox headers are not available, so the types used
+// here are minimal local stand-ins.
+
+// INFERRED: table of six cube-face filename suffixes
+extern "C" const char* g_009337ac[6];
+// INFERRED: pointer to a G3D::TextureFormat (e.g. TextureFormat::RGBA8)
+extern "C" const void* g_0096faa8;
+
+extern "C" void fn_00473350(const std::string& in, std::string* prefix, std::string* ext); // INFERRED: cdecl, as the call site shows (add esp,0xc)
+extern "C" int  __fastcall fn_00510490(void* self, int unusedEdx, int a1, int a2);         // image load (name, flags)
+extern "C" void __fastcall fn_0045aca0(void* self, int unusedEdx);                         // image ctor
+extern "C" void __fastcall fn_0050e230(void* self, int unusedEdx);                         // image dtor
+
+// INFERRED: Texture::fromMemory(...) returns the ref through a hidden first arg
+extern "C" void* fn_00474690(void* ret, const std::string& name, const unsigned char** bytes,
+                             const void* bytesFormat, int width, int height, int depth,
+                             int a4, int a5, int a6, int a7, int a8, float f9, float one);
+
+// INFERRED: 20-byte image object (vtbl/pad, data, width, height, channels)
+struct Img {
+    int pad;
+    unsigned char* data;
+    int width;
+    int height;
+    int channels;
+    Img()  { fn_0045aca0(this, 0); }
+    ~Img() { fn_0050e230(this, 0); }
+};
+
+// INFERRED: intrusive ref counted object: vtable +0, refcount +4, weak list +8
+struct WeakNode {
+    struct Dtor { virtual void d0() = 0; virtual void d1() = 0; } *target;
+    WeakNode* next;
+};
+struct RCObject {
+    virtual ~RCObject() {}
+    volatile LONG refCount;
+    WeakNode* weakList;
+};
+
+static void rcRelease(RCObject* p)
 {
-    return fn_005e1470(static_cast<char*>(self) - 0x24, unusedEdx);
+    if (p && InterlockedDecrement(&p->refCount) == 0) {
+        WeakNode* n = p->weakList;
+        while (n) {
+            n->target->d1();
+            WeakNode* nx = n->next;
+            ::operator delete(n);
+            n = nx;
+        }
+        delete p;
+    }
 }
 
-// INFERRED: this is a this-adjustor thunk (secondary base subobject at +0x44).
-// It subtracts 0x44 from ecx and tail-jumps to the primary implementation.
-extern "C" int __fastcall fn_005e1470(void* self, int unusedEdx);
-
-extern "C" int __fastcall fn_005df850(char* self, int unusedEdx)
+extern "C" RCObject** fn_00475510(RCObject** out,
+                                  const std::string& fileName,
+                                  const std::string& alphaName,
+                                  int a4, int a5, int a6, int dimension, int a8, float a9)
 {
-    return fn_005e1470(self - 0x44, unusedEdx);
-}
+    const unsigned char* bytes[6] = {0, 0, 0, 0, 0, 0};
 
-// INFERRED: the original is a this-adjusting thunk that does
-// "sub ecx,0x10; jmp func_005e1470". The ecx value comes from the caller.
-// The checker requires a __cdecl definition. Plain C++ cannot read ecx
-// without inline asm, so this version takes the object pointer as a stack
-// argument. The compiled code is close but not identical to the original.
-// The callee is modeled as a __thiscall helper declared __fastcall, with a
-// dummy edx argument. The return type is unknown, so it is assumed to be int.
-extern "C" int __fastcall fn_005e1470(void* self, int unusedEdx);
+    int count;
+    if (dimension == 5)
+        count = 6;
+    else
+        count = (dimension == 7) ? 6 : 1;
 
-extern "C" int fn_005e1440(void* self)
-{
-    return fn_005e1470(static_cast<char*>(self) - 0x10, 0);
-}
+    std::string prefix(fileName);
+    std::string ext;
+    std::string alphaPrefix(alphaName);
+    std::string alphaExt;
 
-// INFERRED: this is a this-adjusting thunk. Subtract 0x84 from ecx, then tail-jump to 0x5e1de0.
-extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+    if (count == 6)
+        fn_00473350(fileName, &prefix, &ext);
 
-extern "C" int __fastcall fn_005e1ce0(char* self, int unusedEdx)
-{
-    return fn_005e1de0(self - 0x84, unusedEdx);
-}
+    Img colorImg[6];
+    Img alphaImg[6];
 
-// INFERRED: this is a this-adjusting thunk (a secondary-base entry point) that
-// subtracts 0xA4 from ecx and tail-jumps to the real method at 0x5e1de0.
-// The real method is a __thiscall member, declared here as __fastcall with a dummy edx.
-extern "C" int __fastcall fn_005e1de0(void* self, int unusedEdx);
+    *out = 0;
 
-extern "C" int __fastcall fn_005e1cf0(void* self, int unusedEdx)
-{
-    return fn_005e1de0(static_cast<char*>(self) - 0xa4, unusedEdx);
+    for (int i = 0; i < count; ++i) {
+        std::string fileA(fileName);
+        std::string fileB(alphaName);
+
+        if (count == 6) {
+            fileA = (prefix + g_009337ac[i]) + ext;
+            fileB = (alphaPrefix + g_009337ac[i]) + alphaExt;
+        }
+
+        fn_00510490(&colorImg[i], 0, (int)&fileA, 8);
+        fn_00510490(&alphaImg[i], 0, (int)&fileB, 8);
+
+        unsigned char* result;
+        if (colorImg[i].channels == 4) {
+            result = colorImg[i].data;
+            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k)
+                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
+        } else {
+            result = (unsigned char*)::operator new[](colorImg[i].width * colorImg[i].height * 4);
+            for (int k = 0; k < colorImg[i].width * colorImg[i].height; ++k) {
+                result[k * 4]     = colorImg[i].data[k * 3];
+                result[k * 4 + 1] = colorImg[i].data[k * 3 + 1];
+                result[k * 4 + 2] = colorImg[i].data[k * 3 + 2];
+                result[k * 4 + 3] = alphaImg[i].data[alphaImg[i].channels * k];
+            }
+        }
+        bytes[i] = result;
+    }
+
+    RCObject* tmp = 0;
+    fn_00474690(&tmp, fileName, bytes, g_0096faa8,
+                colorImg[0].width, colorImg[0].height, 1,
+                a4, a5, a6, dimension, a8, a9, 1.0f);
+
+    RCObject* np = tmp;
+    if (np != *out) {
+        if (*out) {
+            rcRelease(*out);
+            *out = 0;
+        }
+        if (np) {
+            *out = np;
+            InterlockedIncrement(&np->refCount);
+        }
+    }
+    rcRelease(tmp);
+
+    if (colorImg[0].channels == 3) {
+        for (int i = 0; i < count; ++i)
+            ::operator delete[]((void*)bytes[i]);
+    }
+
+    return out;
 }

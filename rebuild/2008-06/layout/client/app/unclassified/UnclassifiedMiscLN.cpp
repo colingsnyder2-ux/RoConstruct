@@ -1,10 +1,10 @@
 // =============================================================================
-// HumanoidState__HumanoidStateStep.cpp
+// AutoRecover_007f9090.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/HumanoidState__HumanoidStateStep.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9090.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,49 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/GameSettings.h"
-#include "humanoid/HumanoidState.h"
-#include "humanoid/Humanoid2008.h"
+#include <string>
+#include <new>
+#include <stdlib.h>
 
-namespace RBX
-{
-namespace HUMAN
-{
+// INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
+extern std::string g_0097daa0;
 
-void HumanoidState::transition(std::auto_ptr<HumanoidState>& state, float dt)
-{
-    int current = state->getStateType();
-    for (int i = 0; i < 17; ++i)
-    {
-        int next;
-        if (GameSettings::singleton().funnyPhysics)
-            next = 7;
-        else
-        {
-            next = transitionTable[current][i];
-            if (next == 13)
-                continue;
-        }
-        if (next != current && state->canTransition(i))
-        {
-            Humanoid* owner = state->humanoid;
-            state.reset();
-            HumanoidState* created = create(next, owner);
-            state.reset(created);
-            created->preStep(dt);
-            return;
-        }
-    }
-}
+// INFERRED: atexit destructor stub for g_0097daa0 at 0x801470
+extern "C" void __cdecl fn_008014c0(void);
 
-void HumanoidState::stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller)
+extern "C" void __cdecl fn_007f9090(void)
 {
-    state->preStep(dt);
-    transition(state, dt);
-    state->onStep(dt, controller);
-}
-
-}
+    new (&g_0097daa0) std::string("q0adorn");
+    atexit(fn_008014c0);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ff380.cpp
+// SceneNode__AutoRecover_0069ff54.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ff380.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SceneNode__AutoRecover_0069ff54.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
-
-// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
-namespace RBX
+// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
+namespace Ogre
 {
-    class TextureId {};
-    namespace Reflection
-    {
-        struct PropBase {
-            virtual ~PropBase() {}
-        };
-        // INFERRED: owning member destroyed after the BoundProp body, before the base vptr reset
-        struct Owned {
-            void* p;
-            ~Owned() {
-                if (p)
-                    ::operator delete(p);
-            }
-        };
-        template<class T, int N>
-        class BoundProp : public PropBase {
-        public:
-            int pad[5];
-            Owned owned;
-        };
-    }
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-    };
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode;
+}
+
+// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
+extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackLocalDirection(void);
+	};
+
+	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
+	{
+		return fn_008042e8(this);
+	}
 }

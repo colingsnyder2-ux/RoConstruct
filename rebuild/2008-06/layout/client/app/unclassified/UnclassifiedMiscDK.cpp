@@ -1,10 +1,10 @@
 // =============================================================================
-// Thunk_00587590.cpp
+// CleanStage__CleanStageRecovery_0064a420.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Thunk_00587590.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/CleanStage__CleanStageRecovery_0064a420.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,36 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../native-classes/ChangeHistoryFactory.cpp"
-// INFERRED: 00587590 is a 5-byte jump to RBX::FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService>::~FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_00587590 : RBX::FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService> { ~Thunk_00587590(); };
-Thunk_00587590::~Thunk_00587590() {}
+#include "v8world/CleanStage2008.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
+	void CleanStage::sub_0064a420(Joint* j, Primitive* nulling)
+	{
+		if (j->downstreamOfStage(this))
+			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
+	}
+
+	void CleanStage::sub_0064a460(Joint* j, Primitive* p)
+	{
+		if (j->getPrimitive(0) && j->getPrimitive(1) && j->getPrimitive(0) != j->getPrimitive(1))
+		{
+			if (!j->downstreamOfStage(this))
+				static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(j);
+		}
+		else
+		{
+			if (j->downstreamOfStage(this))
+				static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
+		}
+	}
+
+	void CleanStage::sub_0064a510(Edge* e)
+	{
+		if (e->downstreamOfStage(this))
+			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(e);
+		e->removeFromPipeline(this);
+	}
+}

@@ -1,10 +1,10 @@
 // =============================================================================
-// Instance__ClientRecovery_004a0a70.cpp
+// V8treeMiscK.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance__ClientRecovery_004a0a70.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/V8treeMiscK.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,34 +16,36 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Client2008.h"
-#include "Network/API.h"
-#include "security/SecurityContext.h"
-#include "util/standardout.h"
-#include <stdexcept>
+// 004914b0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "v8datamodel/MergeBinder2008.h"
+#include "v8tree/Instance.h"
+#include "util/Name.h"
 
-namespace RBX
+namespace RBX {
+namespace Reflection {
+
+template<>
+void RefPropDescriptor<Instance, Instance>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 {
-	namespace Network
-	{
-		void Client::connect(std::string server, int serverPort, int clientPort, int threadSleepTime)
-		{
-			if (server != "localhost" && server.find_first_of("192.168", 0, 7) != 0)
-			{
-				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of
-				Security::Context::current().requirePermission((Security::Permissions)4, " connect to an extranet game");
-			}
+	binder.announceIDREF(element, instance, this);
+}
 
-			SocketDescriptor socketDescriptor(clientPort, "");
-			if (!rakPeer->Startup(1, threadSleepTime, &socketDescriptor, 1))
-				throw std::runtime_error("Failed to start network client");
+}
+}
 
-			if (!rakPeer->Connect(server.c_str(), serverPort, API::version.c_str(), (int)API::version.size(), 0))
-				throw std::runtime_error("Failed to connect to server");
+// INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
+extern "C" void __cdecl fn_005a0a30(int a1, int a2, int a3, int a4);
 
-			StandardOut::singleton()->print(MESSAGE_INFO, "Connecting to %s:%d", server.c_str(), serverPort);
+// INFERRED: unknown global at 0x94b840 (likely a vtable); its address is stored into *b.
+extern "C" char g_0094b840[];
 
-			updateNetworkSimulator();
-		}
-	}
+extern "C" void __cdecl fn_005a1260(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_005a0a30(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = (int)g_0094b840;
 }

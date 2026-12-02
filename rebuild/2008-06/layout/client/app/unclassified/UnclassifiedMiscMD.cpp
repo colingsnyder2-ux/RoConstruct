@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd38.cpp
+// AutoRecover_007f2bf0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Renderable__AutoRecover_0069fd38.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f2bf0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0069fd38 is a linker import thunk (jmp [__imp_...]) from rgmain's import lib.
-namespace Ogre
+namespace RBX
 {
-	// INFERRED: stand-in for the rgmain.dll export; only the import-slot jump matters.
-	class RenderableImport
-	{
-	public:
-		__declspec(dllimport) void setPolygonModeOverrideable(bool override);
-	};
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
 
-	class Renderable
-	{
-	public:
-		virtual ~Renderable() {}
-		virtual void setPolygonModeOverrideable(bool override);
-	};
+extern const RBX::Name* g_00973cd4;
 
-	void Renderable::setPolygonModeOverrideable(bool override)
-	{
-		reinterpret_cast<RenderableImport*>(this)->setPolygonModeOverrideable(override);
-	}
+extern "C" void fn_007f2bf0()
+{
+    g_00973cd4 = &RBX::Name::declare("Parent", 3001);
 }

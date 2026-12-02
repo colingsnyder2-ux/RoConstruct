@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0042b680.cpp
+// FunctorInst_00638ef0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0042b680.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00638ef0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the callee at 0x5875e0 takes one stack argument (the instance) and
-// returns the signal object. The other four pushed dwords are consumed by
-// fn_0042b400, which has ret 0x10.
-extern "C" char* __stdcall fn_005875e0(int instance);
-extern "C" int __fastcall fn_0042b400(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-
-// INFERRED: ecx is unused by the target; arg1 is an output/result block that is also returned.
-extern "C" int* __fastcall fn_0042b680(void* self, int unusedEdx, int* out, int instance, int a3, int a4)
-{
-    if (instance != 0)
-    {
-        char* sig = fn_005875e0(instance);
-        fn_0042b400(sig + 0x10, 0, (int)out, (int)&a4, a3, 0);
-        return out;
-    }
-    out[1] = 0;
-    out[2] = 0;
-    *((char*)out + 0xc) = 0;
-    return out;
-}
+// INFERRED: std::allocator<void> (signal path: caller 00639d10) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "G3D/CoordinateFrame.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (G3D::CoordinateFrame)>::GenericSlotAdapter F;
+template boost::function1<void, G3D::CoordinateFrame, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

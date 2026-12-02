@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00552ff0.cpp
+// FunctorInst_0041a1d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00552ff0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_0041a1d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout from offsets only (+0xc input, +0x10 result)
-struct Fn552ff0Obj {
-    int pad0[3];
-    int f0c;
-    int f10;
-};
-
-extern "C" unsigned char __fastcall fn_00553160(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_005531e0(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int __fastcall fn_00542500(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_00552ff0(Fn552ff0Obj* self, int unusedEdx, int a1, int a2)
-{
-    if (fn_00553160(self, 0, a1)) {
-        try {
-            self->f10 = fn_005531e0(self, 0, self->f0c, a1, a2);
-        } catch (...) {
-            fn_00542500(self, 0);
-            throw;
-        }
-    }
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;

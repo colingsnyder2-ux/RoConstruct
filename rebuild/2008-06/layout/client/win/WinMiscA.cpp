@@ -1,54 +1,54 @@
-#include <afxwin.h>
-#include "CWorkspace.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/SelectionChanged.h"
-#include "util/RunStateOwner.h"
+// =============================================================================
+// StringConverter__AutoRecover_0042b800.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/StringConverter__AutoRecover_0042b800.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
 
-void CWorkspace::onEvent(const RBX::Workspace*, RBX::DrawChanged) {
-    runService->invalidateRunViews();
-}
+extern "C" char g_00810618[];
 
-void CWorkspace::onEvent(const RBX::Selection*, RBX::SelectionChanged) {
-    runService->invalidateRunViews();
-}
+// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
+// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
+// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
+struct Triple {
+    unsigned int a, b, c;
+};
 
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
+// INFERRED: takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Triple* value);
 
-HRESULT CWorkspace::FinalConstruct() {
-    dataModel = RBX::DataModel::createDataModel(true);
-    RBX::DataModel::Lock lock(dataModel);
-    runService = RBX::shared_from(dataModel->create<RBX::RunService>());
-    RBX::Notifier<RBX::Workspace, RBX::DrawChanged>::connect(dataModel->getWorkspace(), this);
-    // 0046b5c0 calls ServiceProvider::create<Selection>, not find.
-    RBX::Notifier<RBX::Selection, RBX::SelectionChanged>::connect(dataModel->create<RBX::Selection>(), this);
-    return S_OK;
-}
+struct EventHandler {
+    void* state;
+    unsigned int reserved;
+    Triple payload;
 
-// 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
-#include "LuaFunctionCom2008.h"
+    EventHandler* attach(Triple value, unsigned int unused);
+};
 
-template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
-template class ATL::CComObject<CLuaFunction>;
-
-CLuaFunction::CLuaFunction() : identity() {}
-
-// 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "util/Name.h"
-
-void __cdecl f(void *a, void *b)
+EventHandler* EventHandler::attach(Triple value, unsigned int unused)
 {
-	typedef void (__cdecl *Fn)(void *, void *, void *);
-	void **p = (void **)a;
-	Fn fn = (Fn)p[0];
-	fn(b, p[1], p[2]);
-}
+    Triple local = value;
+    state = 0;
 
-// INFERRED: sub_00449d20 (placeholder name for 00449d20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "CAboutRobloxDialog.h"
+    if (!fn_0060a2f0(&local)) {
+        Triple* destination = &payload;
+        if (destination)
+            *destination = local;
+        state = reinterpret_cast<void*>(g_00810618);
+        return this;
+    }
 
-void sub_00449d20()
-{
-    CAboutRobloxDialog dlg(NULL);
-    dlg.DoModal();
+    state = 0;
+    return this;
 }

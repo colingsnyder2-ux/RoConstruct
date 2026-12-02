@@ -1,10 +1,10 @@
 // =============================================================================
-// World__AppUnit5E8_2008World.cpp
+// Assembly2__Clump.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/World__AppUnit5E8_2008World.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Assembly2__Clump.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,169 +16,381 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#undef _RELEASEASSERT
-#include "v8world/World.h"
-#include "v8world/ContactManager.h"
-#include "v8world/Contact.h"
-#include "v8world/IWorldStage.h"
-#include "v8world/JointStage2008.h"
-#include "v8world/CleanStage2008.h"
+#undef _RELEASEASSERT // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary
+#include <G3D/Array.h>
+#include <G3D/CoordinateFrame.h>
+#include "v8world/Primitive2008.h"
+#include "v8kernel/Body2008.h"
+#include "v8world/Joints2008.h"
+#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
+#include "v8world/AssemblyLayout.h"
+#include "v8world/IMoving.h"
+#include "util/StlExtra.h"
+#include "util/Math.h"
+#include <algorithm>
 
 namespace RBX
 {
-	Kernel& World::getKernel()
+	SimJob* Clump::getSimJob()
 	{
-		return *jointStage->getKernel();
+		return simJob;
 	}
 
-	int World::getMetric(IWorldStage::MetricType metricType) const
+	bool Clump::computeCanSleep() const
 	{
-		return jointStage->getMetric(metricType);
-	}
-
-	void World::onPrimitiveContactParametersChanged(Primitive* p)
-	{
-		for (Contact* curContact = p->getFirstContact(); curContact != NULL; curContact = p->getNextContact(curContact))
+		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
 		{
-			curContact->onPrimitiveContactParametersChanged();
+			if (!(*it)->getCanCollide())
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	Body* Clump::getBody()
+	{
+		return rootPrimitive->getBody();
+	}
+
+	void Clump::notifyMoved()
+	{
+		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
+		{
+			(*it)->getOwner()->notifyMoved();
 		}
 	}
 
-	void World::onPrimitiveExtentsChanged(Primitive* p)
+	void Clump::putInKernel(Kernel* kernel)
 	{
-		contactManager->onPrimitiveExtentsChanged(p);
+		IPipelined::putInKernel(kernel);
 	}
 
-	void World::onPrimitiveGeometryTypeChanged(Primitive* p)
+	void Clump::removeFromKernel()
 	{
-		contactManager->onPrimitiveGeometryTypeChanged(p);
+		IPipelined::removeFromKernel();
 	}
 
-	void World::onPrimitiveTouched(Primitive* touchP, Primitive* touchOtherP)
+	void Clump::setSleepInfo(SleepInfo* value)
 	{
-		touch.append(touchP);
-		touchOther.append(touchOtherP);
+		sleepInfo = value;
+	}
+
+	Assembly* Clump::getRootAssembly()
+	{
+		return parent != NULL ? parent->getRootAssembly() : static_cast<Assembly*>(this);
+	}
+
+	void Clump::onPrimitivesChanged()
+	{
+		externalEdgesDirty = true;
+		maxRadius.setDirty();
+		canSleep.setDirty();
+
+		if (parent != NULL)
+		{
+			parent->onPrimitivesChanged();
+		}
+	}
+
+	void Clump::setAssembly(Assembly* value)
+	{
+		assembly = value;
+
+		for (unsigned int i = 0; i < children.size(); i++)
+		{
+			children[i]->setAssembly(value);
+		}
+	}
+
+	void Clump::onPrimitiveCanSleepChanged(Primitive* p)
+	{
+		canSleep.setDirty();
+	}
+
+	// 005e6790 (INFERRED name): removePrimitiveImp 005e5ff0, then onPrimitivesChanged (inlined one level, 005e62a0 for
+	void Clump::removePrimitive(Primitive* p)
+	{
+		removePrimitiveImp(p);
+		onPrimitivesChanged();
+	}
+
+	// 005e67c0 (registry placeholder func_005e67c0; AssemblyLayout.h INFERRED name addRigidChild, cdecl (parent, joint,
+	void Clump::addRigidChild(Primitive* parent, Joint* j, Primitive* child)
+	{
+		Clump* clump = parent->getClump();
+
+		child->setClump(clump);
+		child->getBody()->setParent(parent->getBody());
+
+		clump->onPrimitivesChanged();
+
+		child->getBody()->setMeInParent(static_cast<RigidJoint*>(j)->getChildInParent(parent, child));
+	}
+
+	void Assembly::addMotorChild(Primitive* parent, MotorJoint* m, Primitive* child)
+	{
+		child->getClump()->setParent(parent->getClump());
+		child->getBody()->setParent(parent->getBody());
+		child->getBody()->setMeInParent(m->resetLink());
+	}
+
+	void Clump::setParent(Clump* newParent)
+	{
+		if (newParent != parent)
+		{
+			if (parent != NULL)
+			{
+				fastRemoveShort(parent->children, static_cast<Assembly*>(this));
+				parent->onPrimitivesChanged();
+			}
+
+			parent = newParent;
+
+			if (parent != NULL)
+			{
+				parent->addChild(static_cast<Assembly*>(this));
+			}
+
+			setAssembly(getRootAssembly());
+			onPrimitivesChanged();
+		}
+	}
+
+	Clump::~Clump()
+	{
+		removePrimitive(rootPrimitive);
+
+		while (children.size() != 0)
+		{
+			children.back()->setParent(NULL);
+		}
+
+		setParent(NULL);
 	}
 }
 
-#include "v8world/SpatialHash2008.h"
-#include "v8world/Assembly.h"
 namespace RBX
 {
-	int World::getNumHashNodes() const
+	Clump::Clump(Primitive* root)
+		: externalEdgesDirty(true),
+		  sleepInfo(NULL),
+		  rootPrimitive(root),
+		  parent(NULL),
+		  simJob(NULL),
+		  sleepStepId(-1),
+		  sleepStepCount(-1),
+		  maxRadius(this, &Clump::computeMaxRadius),
+		  canSleep(this, &Clump::computeCanSleep)
 	{
-		return contactManager->getSpatialHash().getNodesOut();
+		assembly = static_cast<Assembly*>(this);
+		Primitive* p = rootPrimitive; // the target keeps the reloaded +0x1c in edi across setClump
+		p->setClump(this);
+		p->getBody()->setParent(NULL);
+		onPrimitivesChanged();
 	}
 
-	int World::getMaxBucketSize() const
+	// 005e5ff0 (INFERRED name): every clump child of p first (PrimIterator::findFirstChild 00647540 IN_CLUMP, recursion
+	void Clump::removePrimitiveImp(Primitive* p)
 	{
-		return contactManager->getSpatialHash().getMaxBucket();
+		Primitive* child;
+		while ((child = PrimIterator::findFirstChild(p, PrimIterator::IN_CLUMP)) != NULL)
+		{
+			removePrimitiveImp(child);
+			onPrimitivesChanged();
+		}
+		p->getBody()->setParent(NULL);
+		p->setClump(NULL);
 	}
 
-	void World::createJoints(Primitive *p)
+	bool lessAssembly(const Assembly* a0, const Assembly* a1)
 	{
-		createJoints(p, NULL);
+		if (a0 == a1)
+		{
+			return false;
+		}
+
+		if (a0->getRootPrimitive() == a1->getRootPrimitive())
+		{
+			return false;
+		}
+
+		return Guid::compare(&a0->getRootPrimitive()->getGuid(), &a1->getRootPrimitive()->getGuid()) == -1;
 	}
 
-	void World::destroyJoints(Primitive *p)
+	Joint* Clump::getJointToParent(Primitive* p)
 	{
-		destroyJoints(p, NULL);
+		Joint* joint = p->getFirstJoint();
+
+		while (joint != NULL)
+		{
+			if (joint->getActive())
+			{
+				Primitive* other = joint->getPrimitive(0);
+
+				if (p == other)
+				{
+					other = joint->getPrimitive(1);
+				}
+
+				if (other == NULL || p->getBody()->getParent() == other->getBody())
+				{
+					return joint;
+				}
+			}
+
+			joint = p->getNextJoint(joint);
+		}
+
+		return NULL;
 	}
 
-	void World::createJointsToWorld(const G3D::Array<Primitive*>& primitives)
+	bool Clump::getAnchored() const
 	{
-		std::set<Primitive*> ignore;
-		for (int i = 0; i < primitives.size(); i++)
-			ignore.insert(primitives[i]);
-
-		for (int i = 0; i < primitives.size(); i++)
-			createJoints(primitives[i], &ignore);
+		return rootPrimitive->getAnchor();
 	}
 
-	void World::destroyJointsToWorld(const G3D::Array<Primitive*>& primitives)
+	unsigned int Clump::numMotors() const
 	{
-		std::set<Primitive*> ignore;
-		for (int i = 0; i < primitives.size(); i++)
-			ignore.insert(primitives[i]);
+		unsigned int answer = 0;
+		Joint* joint = getJointToParent(rootPrimitive);
 
-		for (int i = 0; i < primitives.size(); i++)
-			destroyJoints(primitives[i], &ignore);
+		if (static_cast<Edge*>(joint)->getEdgeType() == Edge::JOINT && joint->getJointType() == Joint::MOTOR_JOINT)
+		{
+			answer = 1;
+		}
+
+		for (unsigned int i = 0; i < children.size(); i++)
+		{
+			answer += children[i]->numMotors();
+		}
+
+		return answer;
 	}
 
-	void World::joinAll()
+	const MotorJoint* Clump::getMotorImp(unsigned int& motorId) const
 	{
-		for (int i = 0; i < primitives.size(); i++)
-			createJoints(primitives[i]);
+		Joint* joint = getJointToParent(rootPrimitive);
+
+		if (static_cast<Edge*>(joint)->getEdgeType() == Edge::JOINT && joint->getJointType() == Joint::MOTOR_JOINT)
+		{
+			if (motorId == 0)
+			{
+				return static_cast<MotorJoint*>(joint);
+			}
+
+			motorId--;
+		}
+
+		for (unsigned int i = 0; i < children.size(); i++)
+		{
+			const MotorJoint* motor = children[i]->getMotorImp(motorId);
+
+			if (motor != NULL)
+			{
+				return motor;
+			}
+		}
+
+		return NULL;
 	}
 
-	template void Notifier<World, AutoJoin>::raise(AutoJoin) const;
-	template void Notifier<World, AutoDestroy>::raise(AutoDestroy) const;
-	template void Notifier<World, AssemblyPhysicsOn>::raise(AssemblyPhysicsOn) const;
-	template void Notifier<World, AssemblyPhysicsOff>::raise(AssemblyPhysicsOff) const;
+	MotorJoint* Assembly::getMotor(unsigned int index)
+	{
+		unsigned int i = index;
+
+		return const_cast<MotorJoint*>(getMotorImp(i));
+	}
+
+	float Clump::computeMaxRadius() const
+	{
+		float answer = 0;
+		G3D::Vector3 offsetCenter = rootPrimitive->getBody()->getBranchCofmPos();
+
+		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
+		{
+			Primitive* primitive = *it;
+
+			G3D::Vector3 offset = primitive->getBody()->getCoordinateFrame().translation - offsetCenter;
+			G3D::Vector3 extent = Math::vector3Abs(offset);
+
+			answer = std::max(answer, (extent + primitive->getGeometry()->getGridSize() * 0.5f).magnitude());
+		}
+
+		return answer;
+	}
+
+	// 005e6ba0 (INFERRED name): every external edge of the assembly (EdgeIterator::begin 00647730 from the root, ++
+	void Clump::computeExternalEdges(G3D::Array<Edge*>& edges)
+	{
+		EdgeIterator it = EdgeIterator::begin(rootPrimitive);
+		EdgeIterator stop = EdgeIterator::end(); // the target keeps end() in ebx / ebp across the loop
+
+		for (; it != stop; ++it)
+		{
+			edges.append(*it);
+		}
+	}
+
+	// 005e6c70 (INFERRED name): when externalEdgesDirty (+0x14), externalEdges (+0x8) resize(0, false) 005e6540 and
+	const G3D::Array<Edge*>& Clump::getExternalEdges()
+	{
+		if (externalEdgesDirty)
+		{
+			externalEdges.fastClear();
+			computeExternalEdges(externalEdges);
+		}
+
+		externalEdgesDirty = false;
+		return externalEdges;
+	}
+
+	void Clump::addChild(Assembly* child)
+	{
+		children.push_back(child);
+		std::sort(children.begin(), children.end(), lessAssembly);
+	}
 }
 
-#include "v8world/SimJobStage2008.h"
-#include "v8world/SleepStage.h"
-#include "v8world/ClumpStage.h"
 namespace RBX
 {
-	void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
-	{
-		jointStage->onJointPrimitiveNulling(j, p);
-	}
+RBX::PrimIterator Assembly::assemblyPrimBegin(void) const
+{
+	return PrimIterator::begin(getRootPrimitive(), PrimIterator::IN_ASSEMBLY);
+}
 
-	void World::onJointPrimitiveSet(Joint* j, Primitive* p)
-	{
-		jointStage->onJointPrimitiveSet(j, p);
-	}
+RBX::PrimIterator Assembly::assemblyPrimEnd(void) const
+{
+	return PrimIterator::end(PrimIterator::IN_ASSEMBLY);
+}
 
-	void World::insertContact(Contact* c)
-	{
-		jointStage->onEdgeAdded(c);
-		numContacts++;
-	}
+Assembly* Assembly::otherAssembly(Edge* e) const
+{
+	Assembly* assembly0 = e->getPrimitive(0)->getAssemblyNoCheck();
+	Assembly* assembly1 = e->getPrimitive(1)->getAssemblyNoCheck();
 
-	void World::destroyContact(Contact* c)
-	{
-		jointStage->onEdgeRemoving(c);
-		delete c;
-		numContacts--;
-	}
+	return assembly0 != this ? assembly0 : assembly1;
+}
+}
 
-	SimJobStage& World::getSimJobStage()
+namespace RBX
+{
+RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
+{
+	Joint* found = NULL;
+	Joint* joint = parent->getFirstJoint();
+	while (joint)
 	{
-		return *rbx_static_cast<SimJobStage*>(jointStage->findStage(IStage::SIMJOB_STAGE));
+		Primitive* other = joint->otherPrimitive(parent);
+		if (isParent(parent, other, joint, searchType))
+		{
+			if (other == child)
+				found = joint;
+			else if (found)
+				return other;
+		}
+		joint = parent->getNextJoint(joint);
 	}
-
-	SleepStage* World::getSleepStage()
-	{
-		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
-	}
-
-	void World::onPrimitiveCanSleepChanged(Primitive* p)
-	{
-		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
-	}
-
-	void World::onPrimitiveAddedAnchor(Primitive* p)
-	{
-		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveAddedAnchor(p);
-	}
-
-	void World::onPrimitiveRemovingAnchor(Primitive* p)
-	{
-		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveRemovingAnchor(p);
-	}
-
-	void World::update()
-	{
-		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
-	}
-
-	void World::destroyJoint(Joint* j)
-	{
-		inJointNotification = true;
-		Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
-		inJointNotification = false;
-	}
+	return NULL;
+}
 }

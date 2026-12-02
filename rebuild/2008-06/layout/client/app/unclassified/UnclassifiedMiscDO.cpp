@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0045b8c0.cpp
+// FunctorInst_00578a20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045b8c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/FunctorInst_00578a20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,59 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is boost::shared_count::shared_count(Instance* p, Creatable<Instance>::Deleter d).
-// It allocates an sp_counted_impl_pd block (0x14 bytes: vtable, use_count, weak_count, ptr, deleter).
-// On exception it runs the deleter on p and rethrows.
-
-namespace RBX
-{
-    class Instance;
-}
-
-struct DeleterStub {
-    // INFERRED: empty functor passed by value (occupies one stack dword)
-    char pad;
-};
-
-struct SharedCountStub {
-    void* pi_;
-};
-
-struct CountedImplStub {
-    const void* const* vtbl;
-    int use_count;
-    int weak_count;
-    RBX::Instance* ptr;
-    // deleter is empty; block size is 0x14 (padded by the allocator call)
-};
-
-// INFERRED: callee is operator new(0x14); the disassembly shows a single pushed argument.
-extern "C" void* fn_006a0920(int size);
-
-// vtable of sp_counted_impl_pd<Instance*, Creatable<Instance>::Deleter>
-// INFERRED: unknown global, declared as an array so its address is the vtable pointer.
-extern "C" const void* const g_0081987c[];
-
-// RBX::Creatable<RBX::Instance>::Deleter::operator()(Instance*)
-extern "C" void __fastcall fn_00405e30(DeleterStub* self, int unusedEdx, RBX::Instance* p);
-
-extern "C" SharedCountStub* __fastcall fn_0045b8c0(SharedCountStub* self, int unusedEdx,
-                                                   RBX::Instance* p, DeleterStub d)
-{
-    self->pi_ = 0;
-    try {
-        CountedImplStub* impl = (CountedImplStub*)fn_006a0920(0x14);
-        if (impl) {
-            impl->use_count = 1;
-            impl->weak_count = 1;
-            impl->vtbl = g_0081987c;
-            impl->ptr = p;
-        }
-        self->pi_ = impl;
-    }
-    catch (...) {
-        fn_00405e30(&d, 0, p);
-        throw;
-    }
-    return self;
-}
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+typedef boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

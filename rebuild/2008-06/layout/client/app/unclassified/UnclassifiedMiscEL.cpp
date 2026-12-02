@@ -1,10 +1,10 @@
 // =============================================================================
-// _Tree__ClientProxyRecovery_004a1570.cpp
+// AutoRecover_007efbc0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/_Tree__ClientProxyRecovery_004a1570.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007efbc0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/ClientProxy2008.h"
-#include "script/Script.h"
-#include "v8datamodel/Message.h"
-
+// INFERRED: no Name header was shown, so RBX::Name is declared locally with only the static declare() the initializer calls.
 namespace RBX
 {
-	namespace Network
-	{
-		bool Server::ClientProxy::replicates(const Instance* instance) const
-		{
-			if (const Script* script = dynamic_cast<const Script*>(instance))
-			{
-				if (script->getScriptId().isNull())
-					return server->names.find(script->getEmbeddedCode()) != server->names.end();
-				else
-					return server->names.find(script->getScriptId().toString()) != server->names.end();
-			}
-			if (dynamic_cast<const Message*>(instance))
-				return false;
-			return true;
-		}
-
-		// INFERRED: name from the slot; the body returns remotePlayer's stored pointer.
-		Player* Server::ClientProxy::findTargetPlayer()
-		{
-			return remotePlayer.get();
-		}
-
-		// INFERRED: name from the slot; the inherited Replicator::sendPhysicsEnabled flag is set.
-		void Server::ClientProxy::onSentMarker(long id)
-		{
-			sendPhysicsEnabled = true;
-		}
-	}
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
 }
+
+// INFERRED: tag_ldraw_code is a global const RBX::Name& (the mangled name has no namespace).
+// The compiler generates its dynamic initializer, which calls declare("ldraw_code", -1)
+// and stores the returned reference.
+const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);

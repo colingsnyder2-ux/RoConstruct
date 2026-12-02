@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00551a30.cpp
+// AutoRecover_007ffe90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00551a30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007ffe90.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <exception>
-#include <string>
+// INFERRED: no headers available for BoundProp<TextureId,1>; layout from disassembly only.
+#include <new>
 
-// INFERRED: opaque forward declarations; the function only forwards the two arguments.
-namespace G3D { class TextureManager; }
+struct PropObj {
+    const void* vtbl;   // +0x00
+    char pad[0x1c - 4];
+    void* owned;        // +0x1c, deleted in dtor
+};
 
-extern "C" void* fn_006a0920(unsigned int size); // operator new
-extern "C" void* __fastcall fn_007ae4b0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // RenderNew::MegaTextureProxy::MegaTextureProxy
-extern "C" void* __fastcall fn_007b8fb0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // Render::MegaTextureProxy::MegaTextureProxy
+extern PropObj g_0097b128;          // RBX::Sky::prop_SkyRt
+extern const char g_0080b730[];     // base descriptor vtable
 
-// INFERRED: global render factory type selector at 0x942ec4 (0 = RenderNew, 1 = Render)
-extern int g_renderFactoryType;
-
-extern "C" void* fn_00551a30(G3D::TextureManager& mgr, const std::string& name)
+extern "C" void fn_007ffe90(void)
 {
-    if (g_renderFactoryType == 0) {
-        void* mem = fn_006a0920(0x64);
-        return mem ? fn_007ae4b0(mem, 0, mgr, name) : 0;
-    }
-    if (g_renderFactoryType == 1) {
-        void* mem = fn_006a0920(0x58);
-        return mem ? fn_007b8fb0(mem, 0, mgr, name) : 0;
-    }
-    const char* msg = "Invalid factory type";
-    throw std::exception(msg);
+    if (g_0097b128.owned)
+        operator delete(g_0097b128.owned);
+    g_0097b128.vtbl = g_0080b730;
 }

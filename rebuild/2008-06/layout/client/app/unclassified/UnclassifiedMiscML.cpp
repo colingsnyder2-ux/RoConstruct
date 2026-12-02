@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00596a50.cpp
+// AutoRecover_005c9ac0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00596a50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005c9ac0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly reads two stack arguments and ends in a plain `ret`,
-// so this is cdecl (void* dest, const void* src), not the __thiscall the header
-// claims. It looks like a placement copy-construct of a list/bind node.
-// INFERRED: the node layout is a dword, 4 bytes of padding, then a
-// boost::bind storage2 member at +8, plus one trailing dword at storage+0x40.
-
-struct NodeStorage {
-    char bytes[0x44];
-};
-
-struct BindNode {
-    int first;
-    int pad;
-    NodeStorage storage;
-};
-
-// storage2 copy constructor (thiscall: ecx = this, one stack arg)
-extern "C" void __fastcall fn_005962d0(NodeStorage* self, int unusedEdx, const NodeStorage* src);
-
-extern "C" void fn_00596a50(BindNode* dest, const BindNode* src)
+// INFERRED: no headers were available, so the layout is a local analog. Bases are
+namespace RBX
 {
-    if (dest) {
-        dest->first = src->first;
-        fn_005962d0(&dest->storage, 0, &src->storage);
-        *(int*)(dest->storage.bytes + 0x40) = *(const int*)(src->storage.bytes + 0x40);
-    }
+extern char* sScript;
+class Script;
+class Instance;
+
+namespace Stats
+{
+class Item {
+public:
+    Item();
+    virtual ~Item();
+    char pad[0x0c];
+};
+}
+
+struct B10 { virtual void f10(); };
+struct B14 { virtual void f14(); };
+struct B20 { virtual void f20(); };
+struct B24 { virtual void f24(); char p[0x1c]; };
+struct B44 { virtual void f44(); char p[0x1c]; };
+struct B64 { virtual void f64(); char p[0x1c]; };
+struct B84 { virtual void f84(); char p[0x1c]; };
+struct BA4 { virtual void fa4(); char p[0x1c]; };
+struct BC4 { virtual void fc4(); char p[0x1c]; };
+
+template<class T, class Base, char*& Name>
+class FactoryProduct : public Stats::Item {
+protected:
+    FactoryProduct();
+    B10 b10; B14 b14; B20 b20; B24 b24; B44 b44; B64 b64; B84 b84; BA4 ba4; BC4 bc4;
+};
+
+template<class T, class Base, char*& Name>
+FactoryProduct<T, Base, Name>::FactoryProduct() : Stats::Item() {}
+
+template class FactoryProduct<Script, Instance, sScript>;
 }

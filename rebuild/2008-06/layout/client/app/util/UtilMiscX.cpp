@@ -1,10 +1,10 @@
 // =============================================================================
-// Units__OgreAuto_RBX_Units.cpp
+// Inferred_0048fff0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Units__OgreAuto_RBX_Units.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Inferred_0048fff0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../../../tools/rbxgs/Client/App/include/util/Units.h"
+// INFERRED: sub_0048fff0 (placeholder name for 0048fff0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/Name.h"
+#include "v8datamodel/DebrisService.h"
 
 namespace RBX
 {
-G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel)
+
+boost::shared_ptr<Object> __stdcall sub_0048fff0()
 {
-	return kmsAccel * 20.0f;
+	return Creatable<Instance>::create<DebrisService>();
 }
+
 }

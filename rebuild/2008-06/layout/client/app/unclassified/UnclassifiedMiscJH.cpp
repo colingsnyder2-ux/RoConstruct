@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e85f0.cpp
+// AutoRecover_00541ca0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e85f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00541ca0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,42 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
+// INFERRED: this is std::set<int>::_Tidy() (erase(begin(), end()), destroy the
+// head node's pointer fields, deallocate the head, zero the head and size).
 
-// INFERRED: layout from the disassembly. Only the touched offsets are modeled.
-struct SpCountedBase {
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
-    long useCount;
-    long weakCount;
-};
+struct Iter8 { int a; int b; };
 
-struct ViewNewDerived {
-    void* vtbl;
-    char pad0[0xdc - 4];
-    SpCountedBase* pn;
-    char connB[0x14];
-    char connA[0x14];
-};
+extern "C" Iter8* __fastcall fn_005409b0(void* self, int unusedEdx, Iter8* out);
+extern "C" Iter8* __fastcall fn_0054f140(void* self, int unusedEdx, Iter8* out);
+extern "C" int __fastcall fn_00542fe0(void* self, int unusedEdx, Iter8* ret, int a2, int a3, int a4, int a5);
+// INFERRED: the disassembly shows "add esp,4" after these two, so they are cdecl.
+extern "C" int fn_0054c630(int a1);
+extern "C" int fn_0054c640(int a1);
+extern "C" int fn_00541da0(int a1);
+extern "C" void __fastcall fn_0054f900(void* self, int unusedEdx, int ptr);
+extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
 
-extern "C" void __fastcall fn_005954b0(void* self, int unusedEdx); // boost::signals::scoped_connection::~scoped_connection
-extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // RBX::ViewNew::PartChunk::~PartChunk
-extern "C" char g_00826f2c[]; // INFERRED: derived-class vtable
-
-extern "C" void __fastcall fn_004e85f0(ViewNewDerived* self, int unusedEdx)
+extern "C" void __fastcall fn_00541ca0(void* self, int unusedEdx)
 {
-    // INFERRED: SEH unwind (states 2..0) comes from member dtors in the original; modeled as plain calls.
-    self->vtbl = g_00826f2c;
-    fn_005954b0(self->connA, 0);
-    fn_005954b0(self->connB, 0);
+    char* p = (char*)self;
+    Iter8 tmpEnd;
+    Iter8 tmpBegin;
+    Iter8 tmpRet;
 
-    SpCountedBase* p = self->pn;
-    if (p) {
-        if (_InterlockedDecrement(&p->useCount) == 0) {
-            p->dispose();
-            if (_InterlockedDecrement(&p->weakCount) == 0)
-                p->destroy();
-        }
-    }
-    fn_004e8250(self, 0);
+    Iter8 endIt = *fn_005409b0(self, 0, &tmpEnd);
+    Iter8 beginIt = *fn_0054f140(self, 0, &tmpBegin);
+
+    fn_00542fe0(self, 0, &tmpRet, beginIt.a, beginIt.b, endIt.a, endIt.b);
+
+    fn_0054f900(p + 0x10, 0, fn_0054c630(*(int*)(p + 0x18)));
+    fn_0054f900(p + 0x10, 0, fn_0054c640(*(int*)(p + 0x18)));
+    fn_0054f900(p + 0x10, 0, fn_00541da0(*(int*)(p + 0x18)));
+    fn_00543610(p + 0xc, 0, *(int*)(p + 0x18), 1);
+
+    *(int*)(p + 0x18) = 0;
+    *(int*)(p + 0x1c) = 0;
 }

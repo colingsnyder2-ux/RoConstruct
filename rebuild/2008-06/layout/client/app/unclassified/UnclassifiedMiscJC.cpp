@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004dba40.cpp
+// ConvexHull2__AutoRecover_00540eb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004dba40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/ConvexHull2__AutoRecover_00540eb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_00826df8[];   // INFERRED: unnamed global at 0x00826df8 in the original
+// INFERRED: the callee at 0x00542660 carries the same mangled name as the target.
+extern "C" void __fastcall fn_00542660(void* self, int unusedEdx);
 
-// INFERRED: layout of the target object; only the first dword (vtable-like tag) and the pair at +8 are touched.
-struct Local_004dba40 {
-    int tag;
-    int pad;
-    int v[2];
+namespace Wml
+{
+
+template <class Real>
+class ConvexHull2 {
+public:
+    // INFERRED: member layout is unknown; only the constructor is recovered here.
+    class SortedVertex {
+    public:
+        SortedVertex();
+    };
 };
 
-// INFERRED: real callee is RBX::StringConverter<G3D::CoordinateFrame>::convertToValue; one stack arg per the disassembly.
-extern "C" bool __cdecl fn_0060a2f0(int* p);
-
-extern "C" Local_004dba40* __fastcall fn_004dba40(Local_004dba40* self, int unusedEdx, int a, int b, int c)
+template <>
+ConvexHull2<float>::SortedVertex::SortedVertex()
 {
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    *(int*)self = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        *(int*)self = ((int)&g_00826df8);
-        return self;
-    }
-    *(int*)self = 0;
-    return self;
+    fn_00542660(this, 0);
 }
+
+} // namespace Wml

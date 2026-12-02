@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054c1d0.cpp
+// AutoRecover_00598710.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054c1d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00598710.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_005444a0(void* self, int unusedEdx, int a1, int a2);
+extern "C" char g_00975f68[];
+// INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
+struct Local_00598710 {
+    char padding[0x16c];
+    float value;
+};
 
-// INFERRED: __thiscall, ecx = this; passes (this->field10, this) to helper with ecx = arg1, returns arg1.
-extern "C" int __fastcall fn_0054c1d0(void* self, int unusedEdx, int arg1)
+extern "C" void __fastcall fn_0040db00(Local_00598710* self, int unusedEdx, const void* property);
+
+extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, float v)
 {
-    int field10 = *(int*)((char*)self + 0x10);
-    fn_005444a0((void*)arg1, 0, field10, (int)self);
-    return arg1;
+    if (v != self->value && v > 0.0f) {
+        self->value = v;
+        fn_0040db00(self, unusedEdx, (const void*)(unsigned)g_00975f68);
+    }
 }

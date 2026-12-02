@@ -1,10 +1,10 @@
 // =============================================================================
-// ViewG3D__ViewRbxGfxDescendant2008.cpp
+// Node__AutoRecover_0069fe64.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/ViewG3D__ViewRbxGfxDescendant2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Node__AutoRecover_0069fe64.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,50 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "RenderLib/ViewNew2008.h"
-#include "ViewG3D2008/ViewG3D2008.h"
-#include "ViewNew/PartChunk.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Decal.h"
-namespace RBX { namespace ViewNew {
-void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+// INFERRED: the original had no source here. The linker generated the thunk from the import lib.
+namespace Ogre
 {
-    if (PartInstance* part=dynamic_cast<PartInstance*>(descendent.get())) {
-        new Part(shared_from(part),this);
-        return;
-    }
-    PartInstance* parent=dynamic_cast<PartInstance*>(descendent->getParent());
-    if (parent) {
-        if (RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get())) {
-            new Texture(texture,parent,this);
-            return;
-        }
-    }
-    if (RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get()))
-        new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
-}
-} }
+	class Node
+	{
+	public:
+		class Listener;
+		virtual void setListener(Listener* listener);
+	};
 
-namespace RBX { namespace ViewNew {
-void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
-{
-    PartInstance* part=dynamic_cast<PartInstance*>(descendent.get());
-    if (part) {
-        new Part(shared_from(part),this);
-    }
-    else {
-        if (PartInstance* parentPart=dynamic_cast<PartInstance*>(descendent->getParent())) {
-            RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get());
-            if (texture) {
-                new Texture(texture,parentPart,this);
-                return;
-            }
-        }
-        RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get());
-        if (decal) {
-            new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
-            return;
-        }
-    }
+	// INFERRED: stand-in for the rgmain.dll export ?setListener@Node@Ogre@@UAEXPAVListener@12@@Z.
+	struct NodeImport
+	{
+		__declspec(dllimport) void setListener(Node::Listener* listener);
+	};
+
+	void Node::setListener(Listener* listener)
+	{
+		reinterpret_cast<NodeImport*>(this)->setListener(listener);
+	}
 }
-} }
