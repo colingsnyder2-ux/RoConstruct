@@ -29,6 +29,17 @@ STAGE 4, Clean link without FORCE. Baseline 1091 unresolved, 4787 duplicates in 
 - No lib-member pull-order dependence: a symbol has one provider whatever the link order.
 DONE: VS2008 link.exe without /FORCE: exit 0, 0 unresolved, 0 duplicates, no LNK4088, no /alternatename except those the original source had.
 
+STAGE 4b, Recovery categories (batch bug-class passes that feed stages 3-5; run in parallel, max 3 agents). Baseline 2026-12-06 in brackets.
+- Toy-name collision aliases: aliases whose placeholder target (??0S@@QAE@UArgument@@@Z, ?f@@YAPAXXZ ...) binds to another address's body (alias_audit.py collide pass, alias-collide.tsv) [17 WRONG, 148 UNKNOWN]. Fix with per-address unique names (Unit_ADDR pattern) or real natives.
+- ABI-mismatch aliases (alias-audit.tsv abi) [24 rows: 5 real, 4 fixed; Function ctor 005618e0 open].
+- RTTI names: vtables/COL/TypeDescriptors from the exe give Class + slot for placeholder functions (rtti_names.py, rtti-rename-candidates.tsv).
+- Donor names: 2013 iOS symbolized pseudo-C (docs/GHIDRA_REFERENCE.md) matched by strings/call graph, marked // INFERRED.
+- Near-miss byte exact: sources that compile "different", sorted by diff kind (regalloc, inlining, frame, flags), rc.py autovariants per class.
+- Real data: OneBuildDataZero/OneBuildDataGaps globals [~770 + 80] replaced by named, initialized data from the owning class.
+- STOPGAP recovery: rebuild/2008-06/native-classes STOPGAP sources [324, list in link/stopgap-list.txt] replaced by recovered originals (FunctorInst_* stay: VC9 SFINAE limit).
+- Real libraries: CRT/MFC/boost/G3D/Ogre analog copies replaced by recipe-built server-exact libs (roc/libs.py).
+DONE: collide WRONG 0, abi real 0, every placeholder with RTTI or donor identity renamed, STOPGAP count 0 (except documented VC9 limits), OneBuildData* gone, analog lib copies of recipe libs gone; walk_test + EXEC_PROBE pass after each batch.
+
 STAGE 5, Byte exact. 518 mismatched plus 97 mixed functions, class by class: native_check_runner run, then analyze --require-proof (score 100, diff 0, reloc 0/0, no data errors, verified call and ref bindings). "draft" (masked bytes match, identity unproven, like YieldingThreads::resume 00621590) does not count. Data: data_mismatch_scan.py with 0 real scalar, string, vtable or RTTI mismatches. Section layout, import table and resources compared with the original.
 DONE: every function in the map proven exact; data scan 0; section and import diff 0.
 
