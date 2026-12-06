@@ -12,7 +12,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 a = sys.argv[1:]
 def opt(n, d=None):
     return a[a.index(n) + 1] if n in a else d
-MAP = opt('--map', os.path.join(R, 'out/one-build/run/playsolo90.map')); OUT = opt('--out', 'stg2'); LIMIT = int(opt('--limit', '100000'))
+MAP = opt('--map', os.path.join(R, 'out/one-build/run/%s.map' % open(os.path.join(H, 'canonical.gate')).read().split()[1])); OUT = opt('--out', 'stg2'); LIMIT = int(opt('--limit', '100000'))
 reg = json.load(open(os.path.join(R, 'work/2008-06/identity-registry.json')))
 n2a = collections.defaultdict(list)
 for k, v in reg.items():
@@ -62,15 +62,36 @@ def our_calls(obj, addr, sym):
     return None
 def orig_calls(addr):
     t, tr, _ = match.target('2008-06', addr)
-    return [(reg.get('%08x' % int(i.op_str, 16)) or {}).get('name', '?') for i in md.disasm(t, int(addr, 16)) if i.mnemonic == 'call' and i.op_str.startswith('0x')]
+    a0 = int(addr, 16)  # tail-call jmps leaving the function are REL32 relocs in the obj too
+    global OADDR; ins = [i for i in md.disasm(t, a0) if i.op_str.startswith('0x') and (i.mnemonic == 'call' or i.mnemonic == 'jmp' and not a0 <= int(i.op_str, 16) < a0 + len(t))]
+    OADDR = ['%08x' % int(i.op_str, 16) for i in ins]
+    return [(reg.get(x) or {}).get('name', '?') for x in OADDR]
+_EX = []
+def folded(x, oa):
+    """/OPT:ICF in the original folds identical bodies under one registry name: accept our callee x when its linked body
+    (latest canonical exe, --map) normalizes equal to the original at oa."""
+    if not _EX:
+        import pefile
+        va = {}
+        for l in open(MAP, errors='replace'):
+            m = re.match(r'\s*0001:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s', l)
+            if m: va.setdefault(m[1], int(m[2], 16))
+        pe = pefile.PE(MAP[:-4] + '.exe', fast_load=True); _EX.extend([va, pe.get_memory_mapped_image(), pe.OPTIONAL_HEADER.ImageBase])
+    va, im, base = _EX
+    if x not in va: return False
+    t, _, _ = match.target('2008-06', oa)
+    def nm(b, a): return [(i.mnemonic, re.sub(r'0x[0-9a-f]{5,8}', 'A', i.op_str)) for i in md.disasm(b, a)]
+    o = nm(t, int(oa, 16)); ours = nm(bytes(im[va[x] - base:va[x] - base + len(t)]), va[x])
+    return len(o) > 0 and ours[:len(o)] == o
 def calls_ok(obj, addr, sym):
     ours = [n for n in (our_calls(obj, addr, sym) or []) if not n.startswith(('__ehhandler', '??_7'))]
     orig = orig_calls(addr)
     if ours is None: return False, 'no-sym'
     if len(ours) != len(orig): return False, 'call-count %d vs %d' % (len(ours), len(orig))
-    bad = [(x[:40], y[:40]) for x, y in zip(ours, orig) if x != y and not re.match(r'(func_|sub_|\?)?', y) is None and not y.startswith(('func_', 'sub_', '?'))]
-    mism = [(x[:50], y[:50]) for x, y in zip(ours, orig) if x != y and not y.startswith(('func_', 'sub_')) and y != '?']
-    if mism: return False, 'call-mismatch %s' % mism[0]
+    mism = [(x[:50], y[:50], x, OADDR[k]) for k, (x, y) in enumerate(zip(ours, orig)) if x != y and not set(n2a.get(x, [])) & {OADDR[k] for k, yy in enumerate(orig) if yy == y} and not y.startswith(('func_', 'sub_')) and y != '?']
+    # folded callee: the registry has one name per address, ours may name another identical-code alias -> accept when our name maps to the same address
+    mism = [m for m in mism if not folded(m[2], m[3])]
+    if mism: return False, 'call-mismatch %s' % (mism[0][:2],)
     return True, 'ok(%d unverified)' % sum(1 for y in orig if y.startswith(('func_', 'sub_')) or y == '?')
 ins_p = os.path.join(H, OUT + '-inserts.txt'); have = set(open(ins_p).read().split('\n')) if os.path.exists(ins_p) else set()
 man = []; nex = 0; n = 0

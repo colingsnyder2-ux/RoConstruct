@@ -81,20 +81,23 @@ def gen(addr, src=None):
     r = reg.get(addr)
     if not r or r.get('placeholder'): raise ValueError('no registry name')
     sym = r['name']; pl = plain(sym)
+    _hw = NC / ('Fn_%s.cpp' % addr)  # R3 subagents: a Fn file whose 2nd line says 'hand-written' (needs file-local helpers/own flags) is built as is
+    if _hw.exists() and 'hand-written' in _hw.read_text(encoding='utf-8', errors='replace').splitlines()[1]: return _hw, sym
     if not pl or '`' in pl: raise ValueError('undname unusable: %s' % (pl or '?')[:40])
-    if '<' in pl.split('(')[0] and '::' in pl.split('(')[0]: return tmpl(addr, sym, pl, src)
+    _nm = re.split(r'__(?:thiscall|cdecl|stdcall|fastcall) ', pl.split('(')[0])[-1]  # callee name only: a template return type is not a template member
+    if '<' in _nm and '::' in _nm: return tmpl(addr, sym, pl, src)
     m = re.search(r'([\w:]+?(?:<[^()]*>)?(?:::[~\w]+)?)\((.*)\)(?:\s*const)?\s*(?:volatile)?$', pl)
     if not m: raise ValueError('cannot parse undname')
     qn, args = m[1], m[2]
-    if '<' in pl.split('(')[0] and '::' in pl.split('(')[0].split('<')[0] or '<' in qn: raise ValueError('template instantiation: manual')
+    if '<' in _nm and '::' in _nm.split('<')[0] or '<' in qn: raise ValueError('template instantiation: manual')
     parts = qn.split('::'); meth = parts[-1]; cls = parts[-2] if len(parts) > 1 else None
-    nargs = 0 if args.strip() in ('', 'void') else args.count(',') + 1 - args.count('<') * 0
+    nargs = 0 if args.strip() in ('', 'void') else 1 + sum(1 for _i, _c in enumerate(args) if _c == ',' and args[:_i].count('<') == args[:_i].count('>'))  # top-level commas only (template args have commas)
     s = src or census.get(addr)
     cands = [NC / s] if s else [p for p in NC.glob('*.cpp') if addr in p.read_text(encoding='utf-8', errors='replace')]
     if not cands: raise ValueError('no source found')
     for f in cands:
         t = f.read_text(encoding='utf-8-sig', errors='replace')
-        pat = re.compile((r'(?<![\w:])%s::%s\s*\(' % (re.escape(cls), re.escape(meth))) if cls else (r'(?<![\w:])%s\s*\(' % re.escape(meth)))
+        pat = re.compile((r'(?<![\w:])(?:%s::)?%s\s*\(' % (re.escape(cls), re.escape(meth))) if cls else (r'(?<![\w:])%s\s*\(' % re.escape(meth)))
         for mm in pat.finditer(t):
             o = mm.end() - 1; c = balanced(t, o, '(', ')')
             if c < 0: continue
