@@ -9,6 +9,7 @@ def main():
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     fix = sys.argv[sys.argv.index('--fix') + 1] if '--fix' in sys.argv else None
     if fix: a.remove(fix)
+    if '--safefix' in sys.argv: a.remove(sys.argv[sys.argv.index('--safefix') + 1])
     mp, log, rsp = a[:3]
     defined = set()
     for l in open(mp, errors='replace'):
@@ -50,6 +51,21 @@ def main():
         if why: haz[f] = why
     print('FROMs also in an obj .drectve: %d' % len(dupobj)); print('static hazards (rsp chain/dup): %d, of which in unresolved: %d' % (len(haz), len([f for f in haz if f in unres])))
     for f in list(haz)[:15]: print('  ', f[:60], haz[f])
+    if '--safefix' in sys.argv:  # flatten only chains whose middle links no obj defines and whose final target an obj defines
+        sf = sys.argv[sys.argv.index('--safefix') + 1]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import objdefs
+        od = objdefs.defined(rsp); ok = {}; skip = 0
+        cand = set(haz) | set(bad)
+        for f in cand:
+            if f in od: skip += 1; continue
+            t = al[f][0]; mids = []
+            while t in al and al[t][0] != t and len(mids) < 9: mids.append(t); t = al[t][0]
+            if mids and t in od and not any(m in od for m in mids) and not any(x in od for x in al[f][1:]): ok[f] = t
+            else: skip += 1
+        rspf = {f for f, _ in order}
+        open(sf + '-droplines.txt', 'w').write(chr(10).join(l for f, l in order if f in ok) + chr(10))
+        open(sf + '-aliases.txt', 'w').write(chr(10).join(sorted('"/alternatename:%s=%s"' % (f, t) for f, t in ok.items())) + chr(10))
+        print('safefix', sf, 'flattened', len(ok), 'skipped', skip, '(rsp-owned', len([f for f in ok if f in rspf]), ')')
     if fix:
         drop = [l for f, l in order if f in haz]
         new = sorted({'"/alternatename:%s=%s"' % (f, final(al[f][0])) for f in haz})
