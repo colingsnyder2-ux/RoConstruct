@@ -1,0 +1,17 @@
+client_app_v8datamodel_PartInstance.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8datamodel_PartInstance.obj
+client_app_humanoid_Humanoid.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_humanoid_Humanoid.obj
+client_app_v8datamodel_BodyMovers.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8datamodel_BodyMovers.obj
+client_win_PropGrid.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_win_PropGrid.obj
+client_app_v8datamodel_V8datamodelMiscA.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8datamodel_V8datamodelMiscA.obj
+client_app_v8world_Primitive.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8world_Primitive.obj
+client_app_v8datamodel_Commands.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8datamodel_Commands.obj
+client_win_DxUserInput.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_win_DxUserInput.obj
+client_network_Streaming.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_network_Streaming.obj
+client_app_v8tree_enumproperty.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8tree_enumproperty.obj
+client_network_Players.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_network_Players.obj
+client_network_Player.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_network_Player.obj
+client_app_v8datamodel_Hopper.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8datamodel_Hopper.obj
+client_app_v8datamodel_Stats.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8datamodel_Stats.obj
+client_app_v8world_SpatialFilter.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_v8world_SpatialFilter.obj
+client_network_Replicator.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_network_Replicator.obj
+client_app_util_CRobloxWnd.cpp.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\dup5_client_app_util_CRobloxWnd.obj
