@@ -82,7 +82,10 @@ def verdict(l, kept):
             for s in INIT[o]: ot[s] += 1
     uniq = []
     for s in sorted(INIT[l]):
-        if s not in DATA or ot[s]: continue
+        if s not in DATA:
+            if s not in ('_atexit', '__onexit'): uniq.append(s)  # call = possible registration side effect (playsolo80: ClassNameDescriptor)
+            continue
+        if ot[s]: continue
         if s in to or any(s in Uo[o] for o in kept if o != l): uniq.append(s)
     return ('UNSAFE' if uniq else 'SAFE'), uniq
 def finish(allowed):

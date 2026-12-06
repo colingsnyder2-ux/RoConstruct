@@ -4,7 +4,8 @@
  PREFIX-objs.txt    obj paths to add
  PREFIX-swaps.txt   old=new obj path (matched by basename) to replace
  PREFIX-remove.txt  obj paths to remove (matched by basename)
- PREFIX-droplines.txt exact rsp lines to remove (e.g. /include:...)"""
+ PREFIX-droplines.txt exact rsp lines to remove (e.g. /include:...)
+ PREFIX-inserts.txt PREDECESSOR_BASENAME=obj path: insert obj right after the rsp obj with that basename (WARN + append if missing)"""
 import sys, os
 src, dst, pre = sys.argv[1], sys.argv[2], sys.argv[3:]
 rd = lambda f: [x.strip() for x in open(f) if x.strip()] if os.path.exists(f) else []
@@ -32,4 +33,14 @@ for p in pre:
     if miss: sys.exit('ERROR %s: missing obj files %s' % (p, miss[:3]))
     have = set(out); add = [l for l in rd(p + '-aliases.txt') + ['"%s"' % ab(o).strip('"') for o in rd(p + '-objs.txt')] if l not in have]
     out += add; n[p + ' add'] = len(add)
+    ni = 0
+    for l in rd(p + '-inserts.txt'):
+        pb, o = l.split('=', 1); o = '"%s"' % ab(o).strip('"')
+        if o in out: continue
+        if not os.path.exists(o.strip('"')): sys.exit('ERROR %s: missing obj %s' % (p, o))
+        k = next((i for i, x in enumerate(out) if base(x) == pb.lower() and x.strip().strip('"').lower().endswith('.obj')), None)
+        if k is None: print('WARN', p, 'insert predecessor missing, appended:', pb); out.append(o)
+        else: out.insert(k + 1, o)
+        ni += 1
+    n[p + ' insert'] = ni
 open(dst, 'w').write('\n'.join(out) + '\n'); print(n)

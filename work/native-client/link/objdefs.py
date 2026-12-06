@@ -114,3 +114,39 @@ def lib_undefs(rsp):
         u.update(c[k])
     if ch: json.dump(c, open(cp, 'w'))
     return u
+
+
+WC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_weak.cache.json')
+def _weak_one(p):
+    """{weak external name: default symbol name} of one COFF obj (storage class 105; syms() ignores these)."""
+    b = open(p, 'rb').read()
+    if b[:4] == b'\0\0\xff\xff': nsym, ptr, rec, off = struct.unpack_from('<I', b, 52)[0], struct.unpack_from('<I', b, 48)[0], 20, 4
+    else: ptr, nsym, rec, off = struct.unpack_from('<I', b, 8)[0], struct.unpack_from('<I', b, 12)[0], 18, 2
+    st = ptr + nsym * rec; names = {}; wk = []; i = 0
+    def nm(e):
+        if e[:4] == b'\0\0\0\0':
+            o = st + struct.unpack_from('<I', e, 4)[0]; return b[o:b.index(b'\0', o)].decode('latin1')
+        return e[:8].rstrip(b'\0').decode('latin1')
+    while i < nsym:
+        e = b[ptr + i * rec: ptr + (i + 1) * rec]; cls = e[12 + off + 2]; aux = e[12 + off + 3]; names[i] = nm(e)
+        if cls == 105 and aux:
+            a = b[ptr + (i + 1) * rec: ptr + (i + 2) * rec]; wk.append((i, struct.unpack_from('<I', a, 0)[0]))
+        i += 1 + aux
+    out = {}
+    for i, t in wk:
+        if t not in names:  # default defined later in the table
+            e = b[ptr + t * rec: ptr + (t + 1) * rec]; names[t] = nm(e)
+        out[names[i]] = names[t]
+    return out
+def weak_all(paths):
+    """{path: {weak external: default}} for many objs; cache loaded once and saved once (per obj mtime)."""
+    c = json.load(open(WC)) if os.path.exists(WC) else {}; ch = 0; out = {}
+    for p in paths:
+        k = '%s|%d' % (p, os.path.getmtime(p))
+        if k not in c: c[k] = _weak_one(p); ch = 1
+        out[p] = c[k]
+    if ch: json.dump(c, open(WC, 'w'))
+    return out
+def weak(p):
+    """weak(obj path) -> {weak external: default}; cached per obj mtime in _weak.cache.json. syms() semantics unchanged."""
+    return weak_all([p])[p]
