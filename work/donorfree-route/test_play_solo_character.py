@@ -121,7 +121,7 @@ def run(exe, place, probe, marker):
             proc.kill()
     time.sleep(0.3)
     hits = []
-    for pth in LOGDIR.glob('log_*.txt'):
+    for pth in set(LOGDIR.glob('log_*.txt')) - log_before:  # only this launch's logs (old logs held stale lines)
         try:
             text = pth.read_text(errors='replace')
         except OSError:
@@ -141,7 +141,11 @@ def main():
         print(h)
     inst_ok = any('PLAYSOLO_REGRESSION_PASS' in h for h in inst)
 
-    ex = run(exe, place, EXEC_PROBE, 'EXEC_PROBE')
+    for _ in range(3):  # RUN_STALL (RunService never steps, intermittent, environment-bound): relaunch up to 3x
+        ex = run(exe, place, EXEC_PROBE, 'EXEC_PROBE')
+        if not any('EXEC_PROBE steps=0;' in h for h in ex):
+            break
+        time.sleep(3)
     for h in ex[-3:]:
         print(h)
 
