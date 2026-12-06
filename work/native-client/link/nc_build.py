@@ -15,9 +15,9 @@ for u in sorted(run.glob('unit-*')):
     m = re.search(r'native-classes[\\/]+([A-Za-z0-9_]+)\.cpp', txt)
     stem = m and m.group(1); obj = u / 'candidate.obj'
     if stem and obj.exists():
-        shutil.copy(obj, NS / (stem + '.obj'))
-        if (stem + '.obj').lower() in CANON: print('WARN', stem, 'is in canonical.rsp: live link changed, gate before relying on it')
+        dst = (NS / 'cand' if (stem + '.obj').lower() in CANON else NS) / (stem + '.obj'); dst.parent.mkdir(exist_ok=True)
+        shutil.copy(obj, dst)  # objs the canonical link uses are never overwritten: propose a swap to cand/ and gate it
         rows = [r for p in u.glob('*.json') for d in [json.loads(p.read_text(errors='replace'))] if isinstance(d, dict) for r in d.get('checks', []) if isinstance(r, dict) and 'score' in r]
-        print(stem, 'ok', NS / (stem + '.obj'), *('%s:%s:%.2f' % (r.get('addr'), r.get('status'), r.get('score', 0)) for r in rows))
+        print(stem, 'ok', dst, *('%s:%s:%.2f' % (r.get('addr'), r.get('status'), r.get('score', 0)) for r in rows))
     else:
         print(stem or u.name, 'FAIL')
