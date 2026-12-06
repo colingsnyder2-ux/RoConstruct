@@ -26,6 +26,8 @@ for p in pre:
         new.append(l)
     out = new; n[p + ' swap'] = len(seen)
     if set(swaps) - seen: print('WARN', p, 'swaps matched no rsp obj (add via -objs.txt?):', sorted(set(swaps) - seen))
+    miss = [o for o in rd(p + '-objs.txt') + [b for b in swaps.values()] if not os.path.exists(o.strip('"'))]
+    if miss: sys.exit('ERROR %s: missing obj files %s' % (p, miss[:3]))
     have = set(out); add = [l for l in rd(p + '-aliases.txt') + ['"%s"' % o.strip('"') for o in rd(p + '-objs.txt')] if l not in have]
     out += add; n[p + ' add'] = len(add)
 open(dst, 'w').write('\n'.join(out) + '\n'); print(n)
