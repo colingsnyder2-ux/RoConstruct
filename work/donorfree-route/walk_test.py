@@ -51,6 +51,30 @@ def crash_window(pid):
     return found
 
 
+def launch_hidden(args, cwd):
+    """Start without focus; keep its windows off-screen at the bottom of the Z-order (never minimized: D3D would lose
+    the device and RunService stalls). ROC_SHOW=1 shows the window normally."""
+    import os, threading
+    si = subprocess.STARTUPINFO(); si.dwFlags = 1; si.wShowWindow = 4  # STARTF_USESHOWWINDOW, SW_SHOWNOACTIVATE
+    proc = subprocess.Popen(args, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, startupinfo=si)
+    if os.environ.get('ROC_SHOW') == '1':
+        return proc
+    u = ctypes.windll.user32
+    u.SetWindowPos.argtypes = [ctypes.c_void_p, ctypes.c_void_p] + [ctypes.c_int] * 4 + [ctypes.c_uint]
+    cb = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    def park():
+        while proc.poll() is None:
+            def f(h, _):
+                wp = ctypes.c_ulong(); u.GetWindowThreadProcessId(h, ctypes.byref(wp))
+                if wp.value == proc.pid and u.IsWindowVisible(h):
+                    u.SetWindowPos(h, ctypes.c_void_p(1), -4000, 0, 0, 0, 0x0001 | 0x0010)  # HWND_BOTTOM, NOSIZE|NOACTIVATE
+                return True
+            u.EnumWindows(cb(f), 0)
+            time.sleep(0.05)
+    threading.Thread(target=park, daemon=True).start()
+    return proc
+
+
 def werfault():
     out = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq WerFault.exe', '/FO', 'CSV', '/NH'], capture_output=True, text=True).stdout
     return [int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"WerFault')]
@@ -67,14 +91,17 @@ def main():
     exe = Path(sys.argv[1]).resolve(strict=True)
     place = sys.argv[2] if len(sys.argv) > 2 else None
     before = set(LOGDIR.glob('log_*.txt'))
-    proc = subprocess.Popen([str(exe)] + ([place] if place else []) + ['-script', PROBE], cwd=str(exe.parent),
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = launch_hidden([str(exe)] + ([place] if place else []) + ['-script', PROBE], str(exe.parent))
     dead = None
     for s in range(14 if QUICK else 40):
         time.sleep(1)
         if proc.poll() is not None or crash_window(proc.pid):
             dead = s + 1
             break
+        if QUICK and s >= 4 and any('speed=' in l and float(l.split('speed=')[1].split()[0]) > 1
+                                    for pth in set(LOGDIR.glob('log_*.txt')) - before
+                                    for l in pth.read_text(errors='replace').splitlines() if 'WALK_TICK i=' in l and 'error(' not in l):
+            break  # early pass signal; the log flushes lazily, so otherwise the full window runs
     alive = dead is None
     cw = crash_window(proc.pid)
     proc.kill()
