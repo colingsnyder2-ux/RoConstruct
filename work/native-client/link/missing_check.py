@@ -16,13 +16,28 @@ for k, s in enumerate(B.st):
 def calls(im, base, lo, hi):  # raw direct call targets in order
     try: return [int(i.op_str, 16) for i in B.cs.disasm(bytes(im[lo - base:min(hi, lo + 0x1500) - base]), lo) if i.mnemonic == 'call' and i.op_str.startswith('0x')]
     except Exception: return []
-cal = set()  # original callees reached from a paired caller whose call list lines up 1:1 with ours = present (unnamed or renamed)
-for k, s in enumerate(B.st):
+import bisect
+oend = lambda oa: (B.codes[bisect.bisect_right(B.codes, oa)] if bisect.bisect_right(B.codes, oa) < len(B.codes) else oa + 0x400)
+send = lambda s: (B.st[bisect.bisect_right(B.st, s)] if bisect.bisect_right(B.st, s) < len(B.st) else s + 0x400)
+pair = {}  # original fn -> our fn: by name, by exact body, then transitively through aligned call lists (a renamed/unnamed callee our referrer calls)
+for s in B.st:
     oa = next((B.by[n] for n in B.names[s] if n in B.by), None)
-    if oa is None: continue
-    j = __import__('bisect').bisect_right(B.codes, oa)
-    a = calls(B.ob, B.obase, s, B.st[k + 1] if k + 1 < len(B.st) else s + 0x400); b = calls(B.gb, B.gbase, oa, B.codes[j] if j < len(B.codes) else oa + 0x400)
-    if a and len(a) == len(b): cal.update(b)
+    if oa is not None: pair.setdefault(oa, s)
+for k, oa in enumerate(B.codes):
+    if oa not in pair:
+        b = body(B.gb, B.gbase, oa, oend(oa))
+        if b and len(b) >= 3 and b in ours: pair[oa] = ours[b]
+CS = set(B.codes)
+todo = list(pair.items())
+while todo:
+    oa, s = todo.pop()
+    a = calls(B.ob, B.obase, s, send(s)); b = calls(B.gb, B.gbase, oa, oend(oa))
+    if a and len(a) == len(b):
+        for x, y in zip(b, a):
+            if x not in pair and x in CS: pair[x] = y; todo.append((x, y))
+cal = set(pair)
+import re  # analogs named after the original address (fn_00489910, handle_431260, sub_...) are present, not missing
+adn = {int(h, 16) for n in mine for h in re.findall(r'(?<![0-9a-fA-F])(00[4-7][0-9a-f]{5}|[4-7][0-9a-f]{5})(?![0-9a-fA-F])', n)}
 c = collections.Counter(); rows = []
 for j, oa in enumerate(B.codes):
     v = B.reg['%08x' % oa] if '%08x' % oa in B.reg else B.reg.get('%x' % oa, {})
@@ -33,6 +48,7 @@ for j, oa in enumerate(B.codes):
     if b in ours: c['body-present'] += 1; continue
     if tuple(x.split(' ')[0] for x in b) in shp: c['shape-present (operands differ)'] += 1; continue
     if oa in cal: c['callee-present (paired via caller)'] += 1; continue
+    if oa in adn: c['addr-named analog present'] += 1; continue
     kind = 'missing-placeholder' if phd else 'missing-named'; c[kind] += 1
     rows.append('%08x\t%s\t%d\t%s' % (oa, kind, len(b), n))
 open(out, 'w').write('\n'.join(rows) + '\n')
