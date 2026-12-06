@@ -10,4 +10,9 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 typedef RBX::Reflection::SignalDescImpl<1,void (double)>::GenericSlotAdapter F;
-template boost::function1<void, double, std::allocator<void> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+#pragma auto_inline(off)
+#pragma inline_depth(0)
+void c2770_FunctorInst_00638dd0_1(F g) { boost::function1<void, double, std::allocator<void> > f(g); }
+#pragma inline_depth()
+#pragma auto_inline(on)
