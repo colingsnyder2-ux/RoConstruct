@@ -13,6 +13,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 RUN = r'work\2008-06\native-check-runs\20261205-113424-c5abfc46'
 OUT = os.path.join(os.path.dirname(__file__), 'nearmiss.tsv')
 ADDR = re.compile(r'(?<![0-9a-fA-F])(00[4-6][0-9a-fA-F]{5})(?![0-9a-fA-F])')
+ADDR6 = re.compile(r'(?:fn|func|sub|loc)_([4-6][0-9a-fA-F]{5})(?![0-9a-fA-F])')
 
 
 def scan(item):
@@ -68,7 +69,9 @@ def main():
     with Pool(4) as p:
         for src, bodies in p.imap_unordered(scan, items, chunksize=16):
             for n, b, r in bodies:
-                hit = byname.get(n) or [a.lower() for a in ADDR.findall(n)]
+                hit = set(byname.get(n, [])) | {a.lower() for a in ADDR.findall(n)}                     | {'00' + a.lower() for a in ADDR6.findall(n)}
+                if not hit and len(bodies) == 1:  # Unit_ADDR.cpp with one function
+                    hit = {a.lower() for a in ADDR.findall(os.path.basename(src))}
                 for a in hit:
                     if a in funcs:
                         cand[a].append((src, b, r))

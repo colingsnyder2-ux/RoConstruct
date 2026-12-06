@@ -207,7 +207,7 @@ addr	source	score	diff_bytes	kind	status
 00407720					no-check
 004077a0	ProfanityFilter.cpp	100	0		exact
 004077d0	ProfanityFilter.cpp	100	0		exact
-00407820	AppUnit48C_2008Creators.cpp	100	0		exact
+00407820	AppUnit400_2008Creators.cpp	100	0		exact
 004078a0					no-check
 00407b90	ProfanityFilter.cpp	100	0		exact
 00407be0					no-check
@@ -580,7 +580,7 @@ addr	source	score	diff_bytes	kind	status
 00412b90	CChildFrame.cpp	100	0		exact
 00412c50	W4_Simple.cpp	100	0		exact
 00412c90					no-check
-00412cf0					no-check
+00412cf0	Z2Stopgap_00412cf0.cpp	100	0		exact
 00412d50	CRenderSettings.cpp	100	0		exact
 00412e60					no-check
 00412f20	Unit_00412f20.cpp	100	0		exact
@@ -901,7 +901,7 @@ addr	source	score	diff_bytes	kind	status
 0041d0a0					no-check
 0041d310	AppUnit554RunServiceTemplates.cpp	100	0		exact
 0041d3d0	AppUnit554RunServiceTemplates.cpp	100	0		exact
-0041d4b0	ContentProvider.cpp	100	0		exact
+0041d4b0	DataModelDoHttp.cpp	100	0		exact
 0041d500	ChangeHistoryCommit.cpp	100	0		exact
 0041d570					no-check
 0041d6d0					no-check
@@ -943,7 +943,7 @@ addr	source	score	diff_bytes	kind	status
 0041ea40	AppUnit40C_2008Creators.cpp	100	0		exact
 0041eaf0					no-check
 0041eb80	AutoRecover_005b7f50.cpp	100	0		exact
-0041ec30	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+0041ec30	AppUnit418_2008Creators.cpp	100	0		exact
 0041ecb0	AppUnit40C_2008Creators.cpp	100	0		exact
 0041ed60	ContentProviderServiceFind.cpp	100	0		exact
 0041eea0	ContentProviderServiceCreate.cpp	100	0		exact
@@ -1384,7 +1384,7 @@ addr	source	score	diff_bytes	kind	status
 0042ecf0					no-check
 0042ed00	CMainFrameCommands.cpp	100	0		exact
 0042ed20					no-check
-0042edd0	Stopgap5_0042edd0.cpp	33.81	106		far
+0042edd0	Unit_0042edd0.cpp	100	0		exact
 0042ee80	ProfanityFilter.cpp	100	0		exact
 0042ee90	CMainFrameCommands.cpp	100	0		exact
 0042eec0	CMainFrameCommands.cpp	100	0		exact
@@ -1760,7 +1760,7 @@ addr	source	score	diff_bytes	kind	status
 00440a00	AppUnit40C_2008Creators.cpp	100	0		exact
 00440ab0					no-check
 00440b40	AutoRecover_005b7f50.cpp	100	0		exact
-00440bf0	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+00440bf0	SoundServiceFmod.cpp	100	0		exact
 00440c70	AppUnit40C_2008Creators.cpp	100	0		exact
 00440d20	CPropGridMap.cpp	100	0		exact
 00440d30					no-check
@@ -2054,7 +2054,7 @@ addr	source	score	diff_bytes	kind	status
 0044bbf0					no-check
 0044bc00					no-check
 0044bca0					no-check
-0044bdc0	AppUnit400_2008Creators.cpp	100	0		exact
+0044bdc0	GameSettings.cpp	100	0		exact
 0044be40	AppLeaves2008RobloxModule.cpp	100	0		exact
 0044bea0					no-check
 0044bee0	AutoRecover_0044bee0.cpp	100	0		exact
@@ -2202,7 +2202,7 @@ addr	source	score	diff_bytes	kind	status
 00451b60	DocumentInitialize.cpp	100	0		exact
 00452790					no-check
 00452820	AutoRecover_005b7f50.cpp	100	0		exact
-004528d0	CreatableRecovery.cpp	100	0		exact
+004528d0	AppUnit448_2008Services.cpp	100	0		exact
 00452950	AppUnit40C_2008Creators.cpp	100	0		exact
 00452a00	AppUnit450ServiceFind.cpp	100	0		exact
 00452b40	AppUnit450ServiceFind.cpp	100	0		exact
@@ -2417,7 +2417,7 @@ addr	source	score	diff_bytes	kind	status
 0045c3b0	AutoRecover_0045c3b0.cpp	62.35	53		far
 0045c410	AutoRecover_0045c410.cpp	62.35	53		far
 0045c470	CRobloxWndDoRender.cpp	100	0		exact
-0045c580	CreatableGuiTemplates2008.cpp	99.17	1	constant/immediate	near-miss
+0045c580	AppUnit454_2008WndServices.cpp	100	0		exact
 0045c600					no-check
 0045c660	CPropGrid_recovery.cpp	100	0		exact
 0045c680	CRobloxWndAttachG3DAdorn.cpp	100	0		exact
@@ -3401,10 +3401,10 @@ addr	source	score	diff_bytes	kind	status
 0048ba70	NetworkPlayer.cpp	100	0		exact
 0048bb40	AppUnit480_2008Player.cpp	100	0		exact
 0048bb80					no-check
-0048bc20	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+0048bc20	AppUnit480_2008Player.cpp	100	0		exact
 0048bca0					no-check
 0048bcf0	AppUnit480_2008Player.cpp	100	0		exact
-0048bd70	AppUnit54C_2008RunService.cpp	100	0		exact
+0048bd70	AppUnit554RunServiceTemplates.cpp	100	0		exact
 0048be80					no-check
 0048bf30	OgreRbxSceneManager.cpp	100	0		exact
 0048bfe0					no-check
@@ -3500,15 +3500,15 @@ addr	source	score	diff_bytes	kind	status
 0048f030	AppUnit40C_2008Creators.cpp	100	0		exact
 0048f0e0					no-check
 0048f170	AutoRecover_005b7f50.cpp	100	0		exact
-0048f220	AutoRecover_0048f220.cpp	100	0		exact
+0048f220	AppUnit48C_2008Creators.cpp	100	0		exact
 0048f2a0	AppUnit40C_2008Creators.cpp	100	0		exact
 0048f350					no-check
 0048f3e0	AutoRecover_005b7f50.cpp	100	0		exact
-0048f490	AppUnit4B0_2008Joints.cpp	100	0		exact
+0048f490	AppUnit48C_2008Creators.cpp	100	0		exact
 0048f510	AppUnit40C_2008Creators.cpp	100	0		exact
 0048f5c0					no-check
 0048f650	AutoRecover_005b7f50.cpp	100	0		exact
-0048f700	AutoRecover_005c2150.cpp	100	0		exact
+0048f700	AppUnit48C_2008Creators.cpp	100	0		exact
 0048f780	AppUnit40C_2008Creators.cpp	100	0		exact
 0048f830	AutoRecover_005d5700.cpp	100	0		exact
 0048f900					no-check
@@ -3526,7 +3526,7 @@ addr	source	score	diff_bytes	kind	status
 0048fe10	FamA_NameDeclare_00553f90.cpp	100	0		exact
 0048fe30					no-check
 0048fec0	AutoRecover_005b7f50.cpp	100	0		exact
-0048ff70	AutoRecover_0048f220.cpp	100	0		exact
+0048ff70	AppUnit48C_2008Creators.cpp	100	0		exact
 0048fff0	AppUnit40C_2008Creators.cpp	100	0		exact
 004900a0					no-check
 00490130	AutoRecover_005b7f50.cpp	100	0		exact
@@ -3588,7 +3588,7 @@ addr	source	score	diff_bytes	kind	status
 004921b0					no-check
 00492280	FunctorInst_00493620.cpp	100	0		exact
 004922a0					no-check
-00492320	Player__AutoRecover_00492320.cpp	100	0		exact
+00492320	Unit_00492320.cpp	100	0		exact
 00492360					no-check
 004924e0	NetworkPlayer.cpp	100	0		exact
 004925c0	PlayerCharacter.cpp	100	0		exact
@@ -3625,8 +3625,8 @@ addr	source	score	diff_bytes	kind	status
 00493da0	NetworkPlayer.cpp	97.57	143	inlining/size	near-miss
 004940e0	AppUnit48C_2008Signals.cpp	100	0		exact
 00494110	AppUnit554RunServiceTemplates.cpp	100	0		exact
-004941d0	AutoRecover_005c2150.cpp	100	0		exact
-00494250	AutoRecover_005c2150.cpp	100	0		exact
+004941d0	AppUnit48C_2008ClothingThunks.cpp	100	0		exact
+00494250	AppUnit48C_2008ClothingThunks.cpp	100	0		exact
 004942d0	AppUnit554RunServiceTemplates.cpp	100	0		exact
 00494390					no-check
 00494470	ProfanityFilter.cpp	100	0		exact
@@ -3780,7 +3780,7 @@ addr	source	score	diff_bytes	kind	status
 0049a040	GuidRegistryInitialize.cpp	100	0		exact
 0049a0a0					no-check
 0049a130	AutoRecover_005b7f50.cpp	100	0		exact
-0049a1e0	CreatableRecovery.cpp	100	0		exact
+0049a1e0	NetworkClientServer2008Client.cpp	100	0		exact
 0049a260	AppUnit40C_2008Creators.cpp	100	0		exact
 0049a310					no-check
 0049a3a0	AutoRecover_005b7f50.cpp	100	0		exact
@@ -3868,7 +3868,7 @@ addr	source	score	diff_bytes	kind	status
 0049e620					no-check
 0049e6b0	AutoRecover_005b7f50.cpp	100	0		exact
 0049e760	AutoRecover_005b7f50.cpp	100	0		exact
-0049e810	AppUnit40C_2008Creators.cpp	100	0		exact
+0049e810	Exact_NativeServicesLayout.cpp	100	0		exact
 0049e890					no-check
 0049e9a0	GameSettings.cpp	100	0		exact
 0049ea10					no-check
@@ -3987,7 +3987,7 @@ addr	source	score	diff_bytes	kind	status
 004a3640	NetworkReplicator2008AskAddChild.cpp	100	0		exact
 004a3710					no-check
 004a37a0	AutoRecover_005b7f50.cpp	100	0		exact
-004a3850	AppUnit48C_2008ClothingThunks.cpp	99.17	1	constant/immediate	near-miss
+004a3850	AppUnit4A0Creators.cpp	100	0		exact
 004a38d0	AppUnit40C_2008Creators.cpp	100	0		exact
 004a3980	AppUnit4A0Creators.cpp	100	0		exact
 004a39f0					no-check
@@ -4018,7 +4018,7 @@ addr	source	score	diff_bytes	kind	status
 004a4a60	Feature.cpp	100	0		exact
 004a4b30	NetworkClientServer2008Server.cpp	100	0		exact
 004a4c80	Feature.cpp	100	0		exact
-004a4d40	AppUnit48C_2008ClothingThunks.cpp	99.17	1	constant/immediate	near-miss
+004a4d40	AppUnit4A0Creators.cpp	100	0		exact
 004a4dc0	NetworkClientServer2008Server.cpp	100	0		exact
 004a4fa0	AppUnit40C_2008Creators.cpp	100	0		exact
 004a5050	RakBitStream2008.cpp	100	0		exact
@@ -5000,7 +5000,7 @@ addr	source	score	diff_bytes	kind	status
 004d6f00	RakCheckSum2008.cpp	100	0		exact
 004d6f50	SceneManager2008.cpp	100	0		exact
 004d6f60	BoostFilteringStreams2008.cpp	100	0		exact
-004d6f80	Z1_tiny2_stopgap.cpp	100	0		exact
+004d6f80	Unit_004d6f80.cpp	100	0		exact
 004d6fb0	Inferred_004d6fb0.cpp	81.82	6	constant/immediate	near-miss
 004d6fe0	Stopgap2_004117b0.cpp	100	0		exact
 004d6ff0					no-check
@@ -5018,7 +5018,7 @@ addr	source	score	diff_bytes	kind	status
 004d7320	SceneManager2008.cpp	100	0		exact
 004d7370					no-check
 004d7380	OgreRbxSceneManager.cpp	100	0		exact
-004d73a0	AdornRbxGfx3.cpp	100	0		exact
+004d73a0	AdornRbxGfxBounds_0066fe30.cpp	100	0		exact
 004d73c0	OgreMainOgreAlignedAllocator.cpp	100	0		exact
 004d73e0					no-check
 004d7420					no-check
@@ -5710,7 +5710,7 @@ addr	source	score	diff_bytes	kind	status
 0050aa80	G3DBinaryInput.cpp	100	0		exact
 0050aab0	G3DBinaryInput.cpp	100	0		exact
 0050ab00	G3DBinaryInput.cpp	100	0		exact
-0050ab30	G3DBinaryOutput.cpp	100	0		exact
+0050ab30	G3DColor4uint8.cpp	100	0		exact
 0050ab60	G3DGImage_png.cpp	100	0		exact
 0050ab80					no-check
 0050abf0	G3DGImage_jpeg.cpp	100	0		exact
@@ -5960,7 +5960,7 @@ addr	source	score	diff_bytes	kind	status
 00518e20	G3DCoordinateFrame.cpp	100	0		exact
 00518e80	G3DSphere.cpp	100	0		exact
 00518ed0	G3DCapsule.cpp	100	0		exact
-00518f20	G3DAABox.cpp	100	0		exact
+00518f20	G3DConvexPolyhedron.cpp	100	0		exact
 00518fd0	G3Dprompt.cpp	100	0		exact
 00519020	G3Dprompt.cpp	100	0		exact
 00519050	G3Dprompt.cpp	100	0		exact
@@ -7019,26 +7019,26 @@ addr	source	score	diff_bytes	kind	status
 00554b70	Boostcregex.cpp	100	0		exact
 00554b90	ContentProvider.cpp	100	0		exact
 00554c30	AutoRecover_00554e10.cpp	100	0		exact
-00554ca0	AppUnit54C_2008RunService.cpp	100	0		exact
+00554ca0	AppUnit554RunServiceTemplates.cpp	100	0		exact
 00554da0	Thunk_00554870.cpp	100	0		exact
 00554e10	AutoRecover_00554e10.cpp	100	0		exact
 00554ed0	RunServiceSubs.cpp	100	0		exact
 00554f90	ContentProvider.cpp	100	0		exact
 00555020	RunServiceClassName.cpp	100	0		exact
-00555040	AppUnit54C_2008RunService.cpp	100	0		exact
+00555040	AppUnit554RunServiceTemplates.cpp	100	0		exact
 005550a0	Inferred_005550a0.cpp	100	0		exact
 00555190	AutoRecover_00555190.cpp	73.97	249		far
 00555350	Thunk_00554870.cpp	100	0		exact
-00555470	AppUnit54C_2008RunService.cpp	100	0		exact
+00555470	AppUnit554RunServiceTemplates.cpp	100	0		exact
 005555e0	Thunk_00554870.cpp	100	0		exact
 005556d0					no-check
-00555780	AppUnit54C_2008RunService.cpp	100	0		exact
+00555780	AppUnit554RunServiceTemplates.cpp	100	0		exact
 005557c0	AutoRecover_005557c0.cpp	100	0		exact
 00555830	Thunk_00554870.cpp	100	0		exact
-005558b0	AppUnit54C_2008RunService.cpp	100	0		exact
+005558b0	AppUnit554RunServiceTemplates.cpp	100	0		exact
 00555900	Thunk_00554870.cpp	100	0		exact
 005559a0	Thunk_00554870.cpp	100	0		exact
-00555b70	AppUnit54C_2008RunService.cpp	100	0		exact
+00555b70	AppUnit554RunServiceTemplates.cpp	100	0		exact
 00555bb0					no-check
 00555c00	Thunk_00554870.cpp	100	0		exact
 00555f00					no-check
@@ -7875,7 +7875,7 @@ addr	source	score	diff_bytes	kind	status
 00576f00	CPropGridRecovery_00439d70.cpp	100	0		exact
 00576f90					no-check
 00576ff0					no-check
-00577090	CreatableGuiTemplates2008.cpp	99.17	1	constant/immediate	near-miss
+00577090	DataModelCtor2008.cpp	100	0		exact
 00577110	LoginRenewer.cpp	100	0		exact
 005771b0					no-check
 00577230	DataModelHttp.cpp	100	0		exact
@@ -7911,7 +7911,7 @@ addr	source	score	diff_bytes	kind	status
 00577f30	AutoRecover_007f2830.cpp	100	0		exact
 00577fa0					no-check
 00578030	AutoRecover_005b7f50.cpp	100	0		exact
-005780e0	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+005780e0	AppUnit578_2008Creators.cpp	100	0		exact
 00578160	AppUnit40C_2008Creators.cpp	100	0		exact
 00578210	AppUnit40C_2008Creators.cpp	100	0		exact
 005782c0					no-check
@@ -8108,7 +8108,7 @@ addr	source	score	diff_bytes	kind	status
 0057fdd0	FilteredSelectionFactory.cpp	100	0		exact
 0057fe80					no-check
 0057ff10	AutoRecover_005b7f50.cpp	100	0		exact
-0057ffc0	CreatableRecovery.cpp	100	0		exact
+0057ffc0	AppUnit580Creators.cpp	100	0		exact
 00580040	AppUnit40C_2008Creators.cpp	100	0		exact
 005800f0					no-check
 00580180	AutoRecover_005b7f50.cpp	100	0		exact
@@ -8950,9 +8950,9 @@ addr	source	score	diff_bytes	kind	status
 005a0930	AppUnit57C_2008ModelInstance.cpp	100	0		exact
 005a09b0	FactoryProductCreators2008.cpp	100	0		exact
 005a09c0	ArrowToolFactory.cpp	100	0		exact
-005a09d0					no-check
-005a0a30					no-check
-005a0a90	Z3_FunctionManagerSmall.cpp	100	0		exact
+005a09d0	Unit_005a09d0.cpp	100	0		exact
+005a0a30	Z2Stopgap_005a0a30.cpp	100	0		exact
+005a0a90	Unit_005a0a90.cpp	100	0		exact
 005a0af0					no-check
 005a0b50					no-check
 005a0be0					no-check
@@ -9601,7 +9601,7 @@ addr	source	score	diff_bytes	kind	status
 005bd4f0	SoundChannel.cpp	100	0		exact
 005bd540	SoundChannel.cpp	100	0		exact
 005bd590	SoundChannel.cpp	100	0		exact
-005bd600	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+005bd600	AppUnit5B4SoundReflection.cpp	100	0		exact
 005bd680	NetworkSettings.cpp	100	0		exact
 005bd6d0	SoundServiceFmod.cpp	100	0		exact
 005bd820	SoundServicePlay.cpp	100	0		exact
@@ -9702,7 +9702,7 @@ addr	source	score	diff_bytes	kind	status
 005c09b0	Flag.cpp	100	0		exact
 005c0a20					no-check
 005c0ab0	AutoRecover_005b7f50.cpp	100	0		exact
-005c0b60	AutoRecover_0048f220.cpp	100	0		exact
+005c0b60	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c0be0	AppUnit40C_2008Creators.cpp	100	0		exact
 005c0c90	CreatableSharedCount2008.cpp	100	0		exact
 005c0d20	HammerTool.cpp	100	0		exact
@@ -9714,11 +9714,11 @@ addr	source	score	diff_bytes	kind	status
 005c10c0	AppUnit40C_2008Creators.cpp	100	0		exact
 005c1170					no-check
 005c1200	AutoRecover_005b7f50.cpp	100	0		exact
-005c12b0	AutoRecover_0048f220.cpp	100	0		exact
+005c12b0	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c1330	AppUnit40C_2008Creators.cpp	100	0		exact
 005c13e0					no-check
 005c1470	AutoRecover_005b7f50.cpp	100	0		exact
-005c1520	AppUnit48C_2008Creators.cpp	99.17	1	constant/immediate	near-miss
+005c1520	CreatableGuiTemplates2008.cpp	100	0		exact
 005c15a0	AppUnit40C_2008Creators.cpp	100	0		exact
 005c1650	Exact_NativeGeometryServiceLayout.cpp	100	0		exact
 005c16e0	Exact_NativeGeometryServiceLayout.cpp	100	0		exact
@@ -9726,27 +9726,27 @@ addr	source	score	diff_bytes	kind	status
 005c1810	AppUnit40C_2008Creators.cpp	100	0		exact
 005c18c0					no-check
 005c1950	AutoRecover_005b7f50.cpp	100	0		exact
-005c1a00	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+005c1a00	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c1a80	AppUnit40C_2008Creators.cpp	100	0		exact
 005c1b30					no-check
 005c1bc0	AutoRecover_005b7f50.cpp	100	0		exact
-005c1c70	AppUnit4B0_2008Joints.cpp	100	0		exact
+005c1c70	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c1cf0	AppUnit40C_2008Creators.cpp	100	0		exact
 005c1da0					no-check
 005c1e30	AutoRecover_005b7f50.cpp	100	0		exact
-005c1ee0	AppUnit40C_2008Creators.cpp	100	0		exact
+005c1ee0	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c1f60	AppUnit40C_2008Creators.cpp	100	0		exact
 005c2010					no-check
 005c20a0	AutoRecover_005b7f50.cpp	100	0		exact
-005c2150	AutoRecover_005c2150.cpp	100	0		exact
+005c2150	Inferred_00440c70.cpp	100	0		exact
 005c21d0	AppUnit40C_2008Creators.cpp	100	0		exact
 005c2280					no-check
 005c2310	AutoRecover_005b7f50.cpp	100	0		exact
-005c23c0	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+005c23c0	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c2440	AppUnit40C_2008Creators.cpp	100	0		exact
 005c24f0					no-check
 005c2580	AutoRecover_005b7f50.cpp	100	0		exact
-005c2630	DonorCtx_006329e0.cpp	99.17	1	constant/immediate	near-miss
+005c2630	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c26b0	AppUnit40C_2008Creators.cpp	100	0		exact
 005c2760	CreatableSharedCount2008.cpp	100	0		exact
 005c27f0	AppUnit5BC_2008Creators.cpp	100	0		exact
@@ -9769,7 +9769,7 @@ addr	source	score	diff_bytes	kind	status
 005c3100	AppUnit40C_2008Creators.cpp	100	0		exact
 005c31b0					no-check
 005c3240	AutoRecover_005b7f50.cpp	100	0		exact
-005c32f0	AppUnit48C_2008Creators.cpp	99.17	1	constant/immediate	near-miss
+005c32f0	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c3370	AppUnit40C_2008Creators.cpp	100	0		exact
 005c3420	GameSettings.cpp	100	0		exact
 005c3490	GameSettings.cpp	100	0		exact
@@ -9788,7 +9788,7 @@ addr	source	score	diff_bytes	kind	status
 005c3ab0	AutoRecover_005c3ab0.cpp	85.43	67		far
 005c3c00					no-check
 005c3ca0	NativeClassRegistration2008.cpp	100	0		exact
-005c3da0	AppUnit48C_2008Creators.cpp	100	0		exact
+005c3da0	AppUnit5BC_2008Creators.cpp	100	0		exact
 005c3e20	AppUnit40C_2008Creators.cpp	100	0		exact
 005c3ed0	Profiling.cpp	100	0		exact
 005c3f00	Profiling.cpp	100	0		exact
@@ -9836,14 +9836,14 @@ addr	source	score	diff_bytes	kind	status
 005c5590	PartTools.cpp	100	0		exact
 005c5600	PartTools.cpp	100	0		exact
 005c5670	FlatTool.cpp	100	0		exact
-005c56e0	SurfaceToolFactories.cpp	100	0		exact
-005c5750	SurfaceToolFactories.cpp	100	0		exact
-005c57c0	SurfaceToolFactories.cpp	100	0		exact
-005c5830	SurfaceToolFactories.cpp	100	0		exact
-005c58a0	SurfaceToolFactories.cpp	100	0		exact
-005c5910	SurfaceToolFactories.cpp	100	0		exact
-005c5980	SurfaceToolFactories.cpp	100	0		exact
-005c59f0	SurfaceToolFactories.cpp	100	0		exact
+005c56e0	StandardVerbs.cpp	100	0		exact
+005c5750	StandardVerbs.cpp	100	0		exact
+005c57c0	StandardVerbs.cpp	100	0		exact
+005c5830	StandardVerbs.cpp	100	0		exact
+005c58a0	StandardVerbs.cpp	100	0		exact
+005c5910	StandardVerbs.cpp	100	0		exact
+005c5980	StandardVerbs.cpp	100	0		exact
+005c59f0	StandardVerbs.cpp	100	0		exact
 005c5a60	ModelSetFrontTool.cpp	100	0		exact
 005c5ad0	ModelToolNames.cpp	100	0		exact
 005c5b40	ModelToolNames.cpp	100	0		exact
@@ -9862,14 +9862,14 @@ addr	source	score	diff_bytes	kind	status
 005c60c0	PartTools.cpp	100	0		exact
 005c60d0	PartTools.cpp	100	0		exact
 005c60e0	FlatTool.cpp	100	0		exact
-005c60f0	SurfaceToolFactories.cpp	100	0		exact
-005c6100	SurfaceToolFactories.cpp	100	0		exact
-005c6110	SurfaceToolFactories.cpp	100	0		exact
-005c6120	SurfaceToolFactories.cpp	100	0		exact
-005c6130	SurfaceToolFactories.cpp	100	0		exact
-005c6140	SurfaceToolFactories.cpp	100	0		exact
-005c6150	SurfaceToolFactories.cpp	100	0		exact
-005c6160	SurfaceToolFactories.cpp	100	0		exact
+005c60f0	StandardVerbs.cpp	100	0		exact
+005c6100	StandardVerbs.cpp	100	0		exact
+005c6110	StandardVerbs.cpp	100	0		exact
+005c6120	StandardVerbs.cpp	100	0		exact
+005c6130	StandardVerbs.cpp	100	0		exact
+005c6140	StandardVerbs.cpp	100	0		exact
+005c6150	StandardVerbs.cpp	100	0		exact
+005c6160	StandardVerbs.cpp	100	0		exact
 005c6170	ModelSetFrontTool.cpp	100	0		exact
 005c6180	ModelToolNames.cpp	100	0		exact
 005c6190	ModelToolNames.cpp	100	0		exact
@@ -10165,7 +10165,7 @@ addr	source	score	diff_bytes	kind	status
 005cf5d0	Clothing.cpp	100	0		exact
 005cf660	CRenderSettings.cpp	100	0		exact
 005cf690	Hopper.cpp	100	0		exact
-005cf6d0	Hopper.cpp	100	0		exact
+005cf6d0	GuiPanels.cpp	100	0		exact
 005cf770	Hopper.cpp	100	0		exact
 005cf870	Hopper.cpp	100	0		exact
 005cf8d0					no-check
@@ -10432,7 +10432,7 @@ addr	source	score	diff_bytes	kind	status
 005d9180					no-check
 005d91a0					no-check
 005d9210	Humanoid2008Parts.cpp	100	0		exact
-005d9280	AppUnit4B0_2008Joints.cpp	100	0		exact
+005d9280	HumanoidCamera.cpp	100	0		exact
 005d9310	HumanoidCamera.cpp	100	0		exact
 005d9340					no-check
 005d9a20	HumanoidStatics2008.cpp	100	0		exact
@@ -12036,7 +12036,7 @@ addr	source	score	diff_bytes	kind	status
 00616c90	MouseGetDecal.cpp	100	0		exact
 00616d80	FamA_NameDeclare_00553f90.cpp	100	0		exact
 00616da0					no-check
-00616ee0	AppUnit4B0_2008Joints.cpp	100	0		exact
+00616ee0	FilteredSelectionInstanceService.cpp	100	0		exact
 00616f60					no-check
 00617150					no-check
 006171e0					no-check
@@ -12910,14 +12910,14 @@ addr	source	score	diff_bytes	kind	status
 00639300	AppUnit634_2008Value.cpp	100	0		exact
 00639490	AppUnit634_2008Value.cpp	100	0		exact
 006395d0	AppUnit634_2008Value.cpp	100	0		exact
-00639700	AppUnit48C_2008Creators.cpp	99.17	1	constant/immediate	near-miss
-00639780	AppUnit48C_2008Creators.cpp	99.17	1	constant/immediate	near-miss
-00639800	AppUnit48C_2008Creators.cpp	100	0		exact
-00639880	AutoRecover_0048f220.cpp	100	0		exact
-00639900	AppUnit400_2008Creators.cpp	100	0		exact
-00639980	AppUnit40C_2008Creators.cpp	100	0		exact
-00639a00	AppUnit400_2008Creators.cpp	100	0		exact
-00639a80	AppUnit48C_2008Creators.cpp	99.17	1	constant/immediate	near-miss
+00639700	AppUnit634_2008Value.cpp	100	0		exact
+00639780	AppUnit634_2008Value.cpp	100	0		exact
+00639800	AppUnit634_2008Value.cpp	100	0		exact
+00639880	AppUnit634_2008Value.cpp	100	0		exact
+00639900	AppUnit634_2008Value.cpp	100	0		exact
+00639980	AppUnit634_2008Value.cpp	100	0		exact
+00639a00	AppUnit634_2008Value.cpp	100	0		exact
+00639a80	AppUnit634_2008Value.cpp	100	0		exact
 00639b00	AppUnit554RunServiceTemplates.cpp	100	0		exact
 00639bb0	AppUnit554RunServiceTemplates.cpp	100	0		exact
 00639c60	AppUnit554RunServiceTemplates.cpp	100	0		exact
@@ -14472,7 +14472,7 @@ addr	source	score	diff_bytes	kind	status
 0068dc60	OgreRbxSceneManager.cpp	100	0		exact
 0068dd70	OgreRbxSceneManager.cpp	100	0		exact
 0068dd90	OgreRbxSceneManager.cpp	100	0		exact
-0068ddc0	AdornRbxGfx3.cpp	100	0		exact
+0068ddc0	AdornRbxGfxBounds_0066fe30.cpp	100	0		exact
 0068de00	OgreRbxSceneManager.cpp	100	0		exact
 0068de20	OgreRbxSceneManager.cpp	100	0		exact
 0068de40					no-check
@@ -15160,7 +15160,7 @@ addr	source	score	diff_bytes	kind	status
 006b4ca0					no-check
 006b4cb0					no-check
 006b4cc0					no-check
-006b4cf0					no-check
+006b4cf0	Unit_006b4cf0.cpp	100	0		exact
 006b4d00					no-check
 006b4d80					no-check
 006b4de0	Unit_006b4de0.cpp	100	0		exact
