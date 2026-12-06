@@ -4,7 +4,7 @@ taskkill //F //IM $N.exe >/dev/null 2>&1
 P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
 { python work/donorfree-route/auto_link_triage.py gate $N $2 --probe-secs 1 2>&1 | grep -E '"undefs"|fix_gate'
   python work/native-client/link/fix_gate.py out/one-build/run/$N.map 2>&1 | tail -1
-  python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map 2>&1 | tail -1
+  python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map -v 2>&1 | head -12
   echo "dups $(grep -c LNK4006 $L/$N.link.log)"
   until mkdir /tmp/roc_walk.lock 2>/dev/null; do sleep 5; done; trap "rmdir /tmp/roc_walk.lock 2>/dev/null" EXIT; python work/donorfree-route/test_play_solo_character.py out/one-build/run/$N.exe $P 2>&1 | grep -o 'EXEC_PROBE steps.*' | head -1
    w=0; i=0; for t in 1 2 3 4 5 6; do o=$(python work/donorfree-route/walk_test.py out/one-build/run/$N.exe $P 2>&1); if echo "$o" | grep -q RUN_STALL; then echo "walkstall $t (RunService never stepped: no measurement, relaunch)"; continue; fi; i=$((i+1)); echo "$o" | grep -q "WALK_TEST PASS" && w=$((w+1)) || echo "$o" | grep -E "WALK_TICK i=8|alive=|SCRIPT" | sed "s/^/walkfail /" | cut -c1-200; { [ $w -ge 2 ] || [ $i -ge 3 ]; } && break; done; echo "walk $w/$i"; rmdir /tmp/roc_walk.lock

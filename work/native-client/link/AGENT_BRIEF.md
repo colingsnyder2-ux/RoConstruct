@@ -4,4 +4,4 @@ no recursive grep/find over out/ or work/; don't link/run game, don't edit canon
 Compile + copy objs ONLY via: python work/native-client/link/nc_build.py SRC.cpp ... (maps obj by source, never by unit index). Score: SRC.cpp:ADDR:SYMBOLPREFIX prints ADDR:status:score - no own scorer.
 Proposals ONLY as PREFIX-drops.txt (FROM=TO) / PREFIX-aliases.txt (raw rsp lines) / PREFIX-objs.txt (paths) / PREFIX-swaps.txt (old=new; only for objs already in canonical.rsp - grep it first, else use -objs.txt) in work/native-client/link/.
 Report <= 15 lines: counts, files changed, PREFIX, skipped-why. No tables of every item.
-Main thread then: python apply_props.py canonical.rsp ../../../out/one-build/link/NAME.in.rsp PREFIX... && bash gate.sh NAME out/one-build/link/NAME.in.rsp && bash promote.sh NAME
+Main thread then: bash work/native-client/link/try.sh NAME PREFIX... -- "msg" (apply_props + gate + promote/commit/push on GATE PASS). After a header change run stale_objs.py RSP HEADER TOKEN before proposing.
