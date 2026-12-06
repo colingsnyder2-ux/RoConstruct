@@ -17,4 +17,5 @@ p=$(grep -q 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' $G 
 w=$(grep -o 'walk [0-9]/[0-9]' $G); v=FAIL; [ "$p" = ok ] && [ "${w:5:1}" -ge 2 ] && echo "$f" | grep -q PASS && v=PASS
 us=$(python work/native-client/link/usyms.py $L/$N.link.log); fa=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep -o "target-defined: [0-9]*" | grep -o "[0-9]*$"); st=$((us-${fa:-0})); uso=$(python work/native-client/link/usyms.py $L/$N.link.log --old); sto=$((uso-${fa:-0}))
 fl=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep "^   " | awk '{print $1}'); ls=$(python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map -v 2>/dev/null | tail -n +2 | awk '{print $1}' | grep -vxF -f <(echo "$fl") | wc -l)
-echo "GATE $N $v undefs=$u usyms=$us stable=$st usyms_old=$uso stable_old=$sto live=$lu livestable=$ls dups=$d probe=$p $w $f" | tee -a $G
+bd=$(python work/native-client/link/bodydiff_check.py out/one-build/run/$N.exe out/one-build/run/$N.map 2>/dev/null | grep -vc "\.dll")  # functions differing from the original (Stage 5 progress, ~10 s)
+echo "GATE $N $v undefs=$u usyms=$us stable=$st usyms_old=$uso stable_old=$sto live=$lu livestable=$ls dups=$d probe=$p $w $f bdiff=$bd" | tee -a $G
