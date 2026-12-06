@@ -1,4 +1,5 @@
 # R3 subagent brief (rounds.py r3 batch)
+FIRST STEP per row: `python ../fn_dossier.py ADDR` (one call: names, sources, mined analog, donor bodies, condensed asm). Do not redo those lookups by hand.
 
 Batch file: one line per function: `ADDR<TAB>SYMBOL<TAB>why r0/r2 failed`. Work from work/native-client/link.
 
