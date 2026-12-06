@@ -5,7 +5,7 @@ python apply_props.py canonical.rsp ../../../out/one-build/link/$N.in.rsp "${P[@
 python proposal_check.py "${P[@]}"
 cd /c/Users/colin/RoConstruct; bash work/native-client/link/gate.sh $N out/one-build/link/$N.in.rsp
 [ -n "$M" ] || exit 0
-grep -q "^GATE $N PASS" out/one-build/link/$N.gate.txt || { echo "NOT SHIPPED: gate failed"; exit 1; }
+grep -q "^GATE $N PASS" out/one-build/link/$N.gate.txt || { echo "NOT SHIPPED: gate failed"; bash work/native-client/link/diag.sh $N; exit 1; }
 g=$(grep "^GATE $N PASS" out/one-build/link/$N.gate.txt | tail -1); c=$(cat work/native-client/link/canonical.gate 2>/dev/null)
 for k in stable livestable; do a=$(echo "$g" | grep -o " $k=[0-9]*" | cut -d= -f2); b=$(echo "$c" | grep -o " $k=[0-9]*" | cut -d= -f2); [ -n "$b" ] && [ "$a" -gt "$b" ] && { echo "NOT SHIPPED: $k $a > canonical $b"; bash work/native-client/link/diag.sh $N; exit 1; }; done
 bash work/native-client/link/promote.sh $N && git add -f work/native-client/link/canonical.rsp >/dev/null 2>&1 && git commit -qm "$M ($(grep "^GATE $N" out/one-build/link/$N.gate.txt | cut -d' ' -f4-))
