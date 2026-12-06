@@ -23,7 +23,7 @@ for p in pre:
     seen = set(); new = []
     for l in out:
         b = base(l)
-        if b in swaps and l.strip().strip('"').lower().endswith('.obj'):
+        if b in swaps and l.strip().strip('"').lower().endswith(('.obj', '.lib')):  # .lib: in-place lib swap keeps link search order (lib2: inserted libs changed placeholder resolution)
             if b in seen: continue
             seen.add(b); l = '"%s"' % ab(swaps[b]).strip('"')
         new.append(l)
