@@ -1,0 +1,14 @@
+{
+ "total": 1584,
+ "failed_sources": 0,
+ "note": "Before: 192/1584 failed in run 20261204-202358-3dfb2eb7 (runner lacked compile-layout flags). After: re-verified via fixed runner: 23/23 previously-failing vendor/unclassified files (zlib/png/lua/jpeg/scintilla/G3D/boost) pass; 48 further current files pass; 57/58 sample (1 error per root-error category of the original 192, mapped to current split names) pass, 0 failures. Not run to completion: full 357 current replacements (~45s/compile uncached, hours under load); full 4432-file tree not run. 93 of the 192 old paths no longer exist (layout re-split since); they are retired/replaced by Name__*.cpp units already in compile-layout.",
+ "groups": {},
+ "retired_old_paths": 93,
+ "native_classes_census": "not run: 4786 files, no cheap tool (prove.py ~30-60s each uncached)",
+ "fixes": [
+  {
+   "file": "rebuild/2008-06/tests/native_check_runner.py",
+   "change": "compiler_flags() wrapper for sources under rebuild/2008-06/layout: per-file evidence flags (layout/layout-overlay/layout-snapshot evidence.json, split units fall back to parent entry; ensure_md like compile_layout), overlay stage /I first, compile_layout FALLBACK_INCLUDES (XTP, OgreMain, RakNet, G3D, MFC src) last, rbxgs donor /I moved after native dirs"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+GOAL: Native 2008-06 client that behaves 1:1 with the original Roblox.exe (2008-06), built only from C++ sources with VS2008, then byte exact. Work stages in order; a stage is done only when its DONE line holds with a receipt (command + output file). Give progress and an ETA in every update. Never stop while a stage is open.
+
+STAGE 0, Build provenance (stops fixes from vanishing). Root cause of today's regressions: the curated link list was deleted by disk cleanup and links were rebuilt from old lists, so fixes made after 12-01 (wait returning 2 values, ScoreHud, data globals, ContactUnit2008 header) silently fell out.
+- One canonical link list, checked into git (work/native-client/link/canonical.rsp). Every exe is linked from it. Never regenerate it from scratch.
+- A fix registry (work/native-client/link/fixes.json): one row per fix (source, obj, symbol or address, reason, test). The gate fails if any registered fix is missing from the link or is shadowed by an earlier provider in the map.
+- Stale-object gate: every obj built from rebuild/ source is rebuilt when its .cpp or any included header is newer (dependency file per obj). Stage-dir objs from 12-01 (stage/a2517696 etc.) are audited once and replaced.
+- Every link writes exe, map, rsp, link.log and SHA-256 receipts to out/one-build/run/ and the receipts go in git.
+DONE: rebuild of the current working client from canonical.rsp gives the same map; fixes.json gate passes; 0 stale objs.
+
+STAGE 1, Playable. Play Solo on a real place for 30+ s while the character walks, jumps and turns (work/donorfree-route/walk_test.py), with no crash and no script errors in the Roblox log.
+- Restore lost fixes: YieldingThreadsResume2008 (wait returns elapsed, total), RefPropertyDescriptorVirtuals, the TypedPropertyDescriptor stopgaps, RenderSceneNew2008, ViewNewSurfaceMaterial2008, AutoRecover_00403ab0, AppUnit58CXmlSerializer, the GUI TopMenuBar and UnifiedWidgetLayout providers.
+- Character scripts: Animate moves limbs, Health regenerates, Sound creates sounds (test_play_solo_character.py EXEC_PROBE passes).
+DONE: walk_test PASS 3 runs in a row; EXEC_PROBE all true; 0 "Error:" lines other than test markers.
+
+STAGE 2, Zero compile failures. Every rebuild/2008-06 and layout source compiles with its own native-flags (192 to 0; 186 were missing per-file -I/-D flags, so fix the runner, not the sources). Untangle donor-vs-2008 header conflicts (C2011 Body/Connector/SimBody, as in HumanoidStates3.cpp) with unit-local patterns or header ports.
+DONE: failed_sources = 0 in a full census.
+
+STAGE 3, Identity. Close original_identity_map conflicts (example: Surface::flat 005f1690 vs FaceInstance::reset; create<BodyGyro/BodyVelocity/Rocket/BodyPosition> mapped to Backpack ctors).
+- Alias audit: all ~1933 /alternatename lines and *_alias.obj directives. Each alias target must be the function the original calls at that address (check: original call target == alias target address). Known bad: rotateY -> rotateAboutYGlobal (005df140) where the original calls 005df0c0. Delete chained aliases (A -> B -> C); link.exe resolves them unpredictably (putInPipeline vanished between two identical links).
+- Placeholder names (func_XXXXXXXX, fn_XXXXXXXX, S_func_*, Unused, Frame, Signal analog types) replaced by real names and real types.
+- Access-specifier mangling: callers and definitions must agree (AAE vs QAE, PAU vs PAV, struct vs class).
+DONE: 0 identity conflicts; alias audit 0 wrong targets, 0 chained aliases.
+
+STAGE 4, Clean link without FORCE. Baseline 1091 unresolved, 4787 duplicates in 993 obj pairs, 301 NULL vtable/RTTI placeholders, 2801 source-less objs.
+- One canonical TU per class or symbol; drop standalone duplicates of compile-layout objs (G3DQuat, G3DRenderDevice, XTP*, Ogre*).
+- Replace source-less objs (pre59xx unplaced libs, Unit_*, V4_*, AutoRecover_*) with real native C++ classes.
+- Remove OneBuildDataZero and OneBuildDataGaps: each vtable, messageMap, CRuntimeClass, type_info and data pointer comes from the real class that owns it.
+- No undersized fake .bss structs (004aae80.obj, UnclassifiedMisc{CX,CQ,CY,CB} overflowed into boost tss).
+- No lib-member pull-order dependence: a symbol has one provider whatever the link order.
+DONE: VS2008 link.exe without /FORCE: exit 0, 0 unresolved, 0 duplicates, no LNK4088, no /alternatename except those the original source had.
+
+STAGE 5, Byte exact. 518 mismatched plus 97 mixed functions, class by class: native_check_runner run, then analyze --require-proof (score 100, diff 0, reloc 0/0, no data errors, verified call and ref bindings). "draft" (masked bytes match, identity unproven, like YieldingThreads::resume 00621590) does not count. Data: data_mismatch_scan.py with 0 real scalar, string, vtable or RTTI mismatches. Section layout, import table and resources compared with the original.
+DONE: every function in the map proven exact; data scan 0; section and import diff 0.
+
+STAGE 6, Behaviour 1:1 with the original. Same script, same place, both exes, compare outputs (behavior_oracle.py / api_parity_scorecard.py):
+- Engine: physics (joints, contacts, ball/block, sleep, kernel stages), humanoid states (run, jump, climb, freefall, seated, dead, falling down, getting up), tools and backpack, explosions, BodyGyro/BodyVelocity/BodyPosition/Rocket, welds and hinges.
+- Lua: wait/delay/spawn semantics, events and connections, Instance API, reflection properties (get/set every property of every class), Enum, errors and tracebacks.
+- Data: open and save .rbxl and models, XML round trip byte identical to the original's output, content and asset loading, texture cache.
+- Rendering: Ogre/D3D9 screenshots per test scene match the original (textures, decals, surfaces, sky, lighting, shadows, GUI); device lost and reset; resize; fullscreen.
+- Studio and GUI: File menus, Explorer, Properties grid, toolbars, docking panes (XTP), drag/move/resize/rotate tools, grid edit, undo/redo (ChangeHistory), command bar, output window, insert and toolbox, IE/CHtmlView pages (hang on hidden desktop is intended).
+- Network: server start, client join (RakNet), replication, chat, NetworkClient/NetworkServer, Replicator.
+- Sound: FMOD sounds play, 3D position, stop on shutdown.
+- Shutdown: clean exit with no crash (Case 0053 event_itemChanged null deref, Case 0052 exe+7), no leaks reported.
+- Crash cases: 0052, 0053, 0054, 0056, 0062 retested and closed with a receipt each (0053/0054/0056 may already be fixed). PageHeap (verifier.dll) off on rgmain.dll for normal runs; Ogre 1.4.4 mFloatConstants overread documented.
+- Long run: 30 min Play Solo plus 30 min Studio editing without crash or memory growth.
+DONE: oracle diff 0 on the full scene suite; all features listed pass on the active desktop session.
+
+STAGE 7, Reproducible release. Two clean rebuilds from an empty out/ give identical exe hashes. Fresh-checkout build script documented in docs/NATIVE_AGENT.md. Commit per finished family.
+DONE: hashes equal; fresh checkout builds and passes stages 1 and 6.
+
+RULES: Follow CLAUDE.md, docs/NATIVE_AGENT.md and docs/NATIVE_SWAP_BATCH.md (native task). Lease files before editing. Never use __emit, byte blobs, patched bytes or COFF patching. Inferred fields and names only when the original plausibly had them, marked // INFERRED. Fix bug classes in batches with static tools first; link rarely. Never delete files you did not create; back up before cleanup. Every fix goes in fixes.json in the same step.

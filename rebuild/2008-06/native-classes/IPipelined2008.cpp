@@ -17,6 +17,9 @@ IStage* IPipelined::getStage(IStage::StageType stageType) const
 void IPipelined::removeFromPipeline(IStage*) { currentStage = NULL; }
 // 00645830
 void IPipelined::putInKernel(Kernel* kernel) { currentStage = kernel; }
+// 00645830 (ICF-folded with putInKernel): upstream IPipelined.cpp bodies.
+void IPipelined::putInPipeline(IStage* stage) { currentStage = stage; }
+void IPipelined::putInStage(IStage* stage) { currentStage = stage; }
 // 00645840
 void IPipelined::removeFromStage(IStage*) { currentStage = currentStage->getUpstream(); }
 // 00645850
