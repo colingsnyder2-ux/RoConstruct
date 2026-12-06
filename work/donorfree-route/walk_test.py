@@ -19,7 +19,7 @@ local start = p.Character.Torso.Position
 local ref = Instance.new('Part') ref.Anchored = true ref.CanCollide = false ref.Transparency = 1 ref.Size = Vector3.new(1,1,1) ref.Position = start - Vector3.new(0, 50, 0) ref.Parent = workspace
 local corners = {Vector3.new(20,0,0), Vector3.new(20,0,20), Vector3.new(0,0,20), Vector3.new(0,0,0)}
 for i = 1, 8 do
-    delay(i * 4.5, function()
+    delay(i * 3.5, function()
         local c = p.Character
         local t = c and c:FindFirstChild('Torso')
         local d = t and (t.Position - start).magnitude or -1
@@ -83,7 +83,7 @@ def werfault():
 QUICK = '--quick' in sys.argv
 if QUICK:
     sys.argv.remove('--quick')
-    PROBE = (PROBE.replace('for i = 1, 8 do', 'for i = 1, 3 do').replace('delay(i * 4.5,', 'delay(i * 1.6,')
+    PROBE = (PROBE.replace('for i = 1, 8 do', 'for i = 1, 3 do').replace('delay(i * 3.5,', 'delay(i * 1.6,')
              .replace('wait(2)\nlocal start', 'wait(1)\nlocal start').replace('    wait(2)\nend', '    wait(1.2)\nend'))
 
 
