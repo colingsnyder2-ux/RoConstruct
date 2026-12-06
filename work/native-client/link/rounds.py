@@ -67,6 +67,9 @@ elif cmd in ('r0', 'r2'):
     save()
 elif cmd == 'r3':
     n, k = int(sys.argv[2]), int(sys.argv[3])
+    NC = os.path.join(H, '../../../rebuild/2008-06/native-classes/Fn_%s.cpp')
+    for a, v in S.items():  # an agent already parked it with evidence (rejected variants): don't re-queue, it needs a class/header fix
+        if v['st'] == 'manual' and os.path.exists(NC % a) and 'parked' in open(NC % a, errors='ignore').read(4000).lower(): v['st'] = 'parked'
     todo = sorted((a for a, v in S.items() if v['st'] == 'manual' and v['tries'] < 3), key=lambda a: (S[a]['tries'], -S[a]['sim']))
     nb = 0
     while os.path.exists(os.path.join(D, 'r3-batch%d.txt' % nb)): nb += 1  # never overwrite a batch a running agent uses

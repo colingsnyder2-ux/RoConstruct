@@ -63,7 +63,7 @@ def our_calls(obj, addr, sym):
 def orig_calls(addr):
     t, tr, _ = match.target('2008-06', addr)
     a0 = int(addr, 16)  # tail-call jmps leaving the function are REL32 relocs in the obj too
-    global OADDR; ins = [i for i in md.disasm(t, a0) if i.op_str.startswith('0x') and (i.mnemonic == 'call' or i.mnemonic == 'jmp' and not a0 <= int(i.op_str, 16) < a0 + len(t))]
+    global OADDR; ins = [i for i in md.disasm(t, a0) if i.op_str.startswith('0x') and i.mnemonic in ('call', 'jmp') and not a0 <= int(i.op_str, 16) < a0 + len(t)]  # in-function calls (SEH funclets) carry no reloc
     OADDR = ['%08x' % int(i.op_str, 16) for i in ins]
     return [(reg.get(x) or {}).get('name', '?') for x in OADDR]
 _EX = []
@@ -103,13 +103,15 @@ for addr, sym in cand.items():
     r = subprocess.run([sys.executable, os.path.join(H, 'extract_fn.py'), addr] + (['--src', opt('--src').replace('ADDR', addr)] if '--src' in a else []), capture_output=True, text=True, cwd=H)
     line = [x for x in r.stdout.splitlines() if x.startswith(addr)]
     line = line[-1] if line else addr + ' FAIL no-output'
-    if ' OK ' not in line:
+    add = ' ADD ' in line  # missing function: whole new obj (extract_fn: its own symbol is the only def canonical lacks)
+    if ' OK ' not in line and not add:
         man.append((addr, sym[:90], line.split(' FAIL ', 1)[-1][:120])); done[addr] = 'manual'; continue
-    ins = line.split(' OK ', 1)[1].strip(); obj = ins.rsplit('=', 1)[1]
+    ins = line.split(' ADD ' if add else ' OK ', 1)[1].strip(); obj = ins.rsplit('=', 1)[-1]
     try: ok, why = calls_ok(obj, addr, sym)
     except Exception as e: ok, why = False, 'call-check error %r' % e  # one bad candidate must not kill the chunk
     if not ok: man.append((addr, sym[:90], 'exact but ' + why)); done[addr] = 'manual'; continue
-    if ins not in have: open(ins_p, 'a').write(ins + '\n'); have.add(ins)
+    if add: open(os.path.join(H, OUT + '-objs.txt'), 'a').write(ins + '\n')
+    elif ins not in have: open(ins_p, 'a').write(ins + '\n'); have.add(ins)
     done[addr] = 'exact'; nex += 1; print(addr, 'EXACT', why, flush=True)
 json.dump(done, open(done_p, 'w'))
 with open(os.path.join(H, OUT + '-manual.tsv'), 'a') as f:

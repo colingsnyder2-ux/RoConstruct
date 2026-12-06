@@ -44,6 +44,8 @@ def norm(im, base, lo, hi):
             v = int.from_bytes(tail[k:k + 4], 'little'); out.append('dd L%x' % (v - lo) if k + 4 <= len(tail) and lo <= v < hi else 'db ' + tail[k:k + 4].hex())
     return out
 rows = []
+_mp = H / 'rounds/missing.tsv'  # missing_check.py output: original functions our exe lacks
+MISS = {int(l.split('\t')[0], 16) for l in open(_mp) if l.strip()} if _mp.exists() else set()
 for k, s in enumerate(st):
     if rx and not rx.search(names[s][0]): continue
     oa = next((by[n] for n in names[s] if n in by), None)
@@ -62,6 +64,10 @@ for k, s in enumerate(st):
         r = difflib.SequenceMatcher(None, a, b).ratio()
         d = next(((x, y) for x, y in zip(a, b) if x != y), ('len', '%d/%d' % (len(a), len(b))))
         rows.append((round(r, 2), names[s][0][:70], '%08x' % oa, objof.get(s, ''), d[0][:40], d[1][:40]))
+    elif MISS:  # same masked body, but a call/jmp the original makes into a function our exe lacks -> ours calls something else
+        tg = lambda im, base, lo, hi: [int(i.op_str, 16) for i in cs.disasm(bytes(im[lo - base:hi - base]), lo) if i.mnemonic in ('call', 'jmp') and i.op_str.startswith('0x') and not lo <= int(i.op_str, 16) < hi]
+        mt = [t for t in tg(gb, gbase, oa, oe) if t in MISS]
+        if mt: rows.append((0.99, names[s][0][:70], '%08x' % oa, objof.get(s, ''), 'calls-missing', '%08x %s' % (mt[0], reg.get('%08x' % mt[0], {}).get('name', '')[:30])))
 rows.sort()
 for r in rows: print('\t'.join(map(str, r)))
 print(len(rows), 'differ', file=sys.stderr)

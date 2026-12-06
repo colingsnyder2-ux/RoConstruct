@@ -140,6 +140,13 @@ def gen(addr, src=None):
             return out, sym
     raise ValueError('no out-of-line definition in %s (inline header or template member: manual)' % ', '.join(c.name for c in cands[:2]))
 
+_CM = []
+def canon_map():
+    """names in the canonical link's map (libs, CRT and imports included)"""
+    if not _CM:
+        n = open(H / 'canonical.gate').read().split()[1]
+        _CM.append({l.split()[1] for l in open(R / 'out/one-build/run' / (n + '.map'), errors='ignore') if l.startswith(' 000') and len(l.split()) > 1})
+    return _CM[0]
 def first_definer(sym):
     rsp = [l.strip() for l in open(H / 'canonical.rsp')]
     for i, l in enumerate(rsp):
@@ -168,6 +175,9 @@ def main(argv):
               if m[2] != 'exact': res[a] = 'FAIL %s %s' % (m[2], m[3]); continue
               nc, notc = thr5_check.check(m[1])
               if nc: res[a] = 'FAIL %d non-COMDAT defs: %s' % (len(nc), nc[0][:50]); continue
+              if notc and set(notc) == {s}:  # missing function: its own symbol is the only new def -> add the obj (no winner to insert before)
+                  nu = [u for u in objdefs.syms(m[1], True) if u not in thr5_check._D and u not in canon_map()]  # every callee must already link, else stable unresolved grows
+                  res[a] = 'ADD %s' % m[1] if not nu else 'FAIL add-obj needs unlinked %d: %s' % (len(nu), nu[0][:60]); continue
               if notc: res[a] = 'FAIL %d defs canonical lacks: %s' % (len(notc), notc[0][:50]); continue
               fd = first_definer(s)
               res[a] = 'OK %s=%s' % (fd[2], m[1]) if fd else 'FAIL no canonical definer'
