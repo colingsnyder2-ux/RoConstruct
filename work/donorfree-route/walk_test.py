@@ -10,6 +10,7 @@ from pathlib import Path
 
 LOGDIR = Path.home() / 'AppData' / 'Local' / 'Roblox' / 'logs'
 PROBE = r"""
+_G.st = 0 game:GetService('RunService').Stepped:connect(function() _G.st = _G.st + 1 end)
 local p = game:GetService('Players'):CreateLocalPlayer(0)
 p:LoadCharacter()
 game:GetService('RunService'):Run()
@@ -23,7 +24,7 @@ for i = 1, 8 do
         local t = c and c:FindFirstChild('Torso')
         local d = t and (t.Position - start).magnitude or -1
         local sp = t and t.Velocity.magnitude or -1
-        error('WALK_TICK i=' .. i .. ' dist=' .. tostring(d) .. ' speed=' .. tostring(sp) .. ' hp=' .. tostring(c and c.Humanoid.Health))
+        error('WALK_TICK i=' .. i .. ' dist=' .. tostring(d) .. ' speed=' .. tostring(sp) .. ' hp=' .. tostring(c and c.Humanoid.Health) .. ' steps=' .. tostring(_G.st))
     end)
 end
 local i = 0
@@ -55,6 +56,13 @@ def werfault():
     return [int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"WerFault')]
 
 
+QUICK = '--quick' in sys.argv
+if QUICK:
+    sys.argv.remove('--quick')
+    PROBE = (PROBE.replace('for i = 1, 8 do', 'for i = 1, 3 do').replace('delay(i * 4.5,', 'delay(i * 1.6,')
+             .replace('wait(2)\nlocal start', 'wait(1)\nlocal start').replace('    wait(2)\nend', '    wait(1.2)\nend'))
+
+
 def main():
     exe = Path(sys.argv[1]).resolve(strict=True)
     place = sys.argv[2] if len(sys.argv) > 2 else None
@@ -62,7 +70,7 @@ def main():
     proc = subprocess.Popen([str(exe)] + ([place] if place else []) + ['-script', PROBE], cwd=str(exe.parent),
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     dead = None
-    for s in range(40):
+    for s in range(14 if QUICK else 40):
         time.sleep(1)
         if proc.poll() is not None or crash_window(proc.pid):
             dead = s + 1
@@ -76,12 +84,14 @@ def main():
     for t in ticks:
         print(t)
     ds = [float(t.split('dist=')[1].split()[0]) for t in ticks]
-    moved = len(set(round(d, 1) for d in ds)) >= 4 and min(ds) >= 0
+    moved = (any(float(t.split('speed=')[1].split()[0]) > 1 for t in ticks) if QUICK else len(set(round(d, 1) for d in ds)) >= 4) and bool(ds) and min(ds) >= 0
     errs = [l.strip() for pth in set(LOGDIR.glob('log_*.txt')) - before
             for l in pth.read_text(errors='replace').splitlines() if 'Error:' in l and 'WALK_TICK' not in l]
     for e in errs:
         print('SCRIPT', e)
-    ok = alive and len(ticks) >= 6 and moved and not cw and not errs
+    ok = alive and len(ticks) >= (1 if QUICK else 6) and moved and not cw and not errs
+    if ticks and all(' steps=0' in t for t in ticks):
+        print('RUN_STALL: RunService never stepped (intermittent; D3D device-lost/occlusion timing), rerun before bisecting')
     print('alive=%s died_at=%s crash_windows=%s ticks=%d moved=%s' % (alive, dead, cw, len(ticks), moved))
     print('WALK_TEST', 'PASS' if ok else 'FAIL')
     return 0 if ok else 1
