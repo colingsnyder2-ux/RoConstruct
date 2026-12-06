@@ -1,1 +1,1 @@
-GATE playsolo91 PASS undefs=139 usyms=166 stable=164 usyms_old=39 stable_old=37 live=2 livestable=2 dups=1340 probe=ok walk 2/2 fix_gate PASS
+GATE playsolo94 PASS undefs=77 usyms=94 stable=93 usyms_old=28 stable_old=27 live=2 livestable=2 dups=1339 probe=ok walk 2/2 fix_gate PASS
