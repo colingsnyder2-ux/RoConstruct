@@ -21,3 +21,6 @@ objdefs.py builds obj-defined symbol set; use alias_resolve_check --safefix PREF
 - CRT-init drops: initializer calls (other than _atexit/__onexit) = UNSAFE (registration side effects). Rerun crtfix_audit.py after any drop set.
 - Weak externals (??_E -> ??_G): objdefs.weak()/weak_all(); alias chains via weak hops flap - flatten only with map-address proof.
 - Keep cl.exe <= 4 total (gate waits on >4; EXEC_PROBE timing fails under load).
+
+## Call-target guard
+- `roc check` 100% ignores which function a call reaches (the 004ef930 arm/leg swap passed it). Before submitting/linking a mined or native source run `python work/native-client/link/mined_calls_check.py ADDR [SRC.cpp]` (compiles, pairs call relocs with the original sites by registry name, exit 1 on MISMATCH, seconds, no link); after a link run `calltarget_check.py EXE MAP`.
