@@ -60,3 +60,11 @@ STAGE 7, Reproducible release. Two clean rebuilds from an empty out/ give identi
 DONE: hashes equal; fresh checkout builds and passes stages 1 and 6.
 
 RULES: Follow CLAUDE.md, docs/NATIVE_AGENT.md and docs/NATIVE_SWAP_BATCH.md (native task). Lease files before editing. Never use __emit, byte blobs, patched bytes or COFF patching. Inferred fields and names only when the original plausibly had them, marked // INFERRED. Fix bug classes in batches with static tools first; link rarely. Never delete files you did not create; back up before cleanup. Every fix goes in fixes.json in the same step.
+
+## Live undefs at playsolo61 (8, 2026-12-06) - triage
+- FunctionRef::operator== : no exe address (registry FunctionRef fns 00594400/470/4e0/680/6e0; gaps 00594310=ThreadRef::operator=, 00594740=shared_ptr holder ctor). Referencer is toy pre2592 ScriptContext obj; original likely has no out-of-line op==. Owner triage.
+- @fn_004097c0@20 : 352B SEH GetVersionEx>=6 string builder, caller AutoRecover_00408a70. Needs native 0x409750, 0x569ae0, 0x5df620 first.
+- _check : toy-only refs (00492320.obj, 00629ac0.obj, ?f@S@@QAEXHM@Z). No exe definer.
+- Player::apply 004930d0 / Players::apply 004995d0 : AutoRecover drafts 46.65 / 40.66; need real recovery (+ fn_004984d0, fn_004974f0).
+- Skipped by policy: BrickMesh 3-arg ctor, CApp::CreateGame (74.78), Ray::dummy (alias vetoed).
+- Near-miss lane: cheap rows exhausted (near5 0 gains); remaining rows have logged rejected variants.
