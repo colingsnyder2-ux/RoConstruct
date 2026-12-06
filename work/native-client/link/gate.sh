@@ -12,4 +12,4 @@ P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
 u=$(grep -o '"undefs": [0-9]*' $G | grep -o '[0-9]*'); lu=$(grep -o 'live undefs [0-9]*' $G | grep -o '[0-9]*$'); d=$(grep -o 'dups [0-9]*' $G | grep -o '[0-9]*')
 p=$(grep -q 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' $G && echo ok || echo FAIL); f=$(grep -o 'fix_gate [A-Z]*' $G)
 w=$(grep -o 'walk [0-9]/[0-9]' $G); v=FAIL; [ "$p" = ok ] && [ "${w:5:1}" -ge 2 ] && echo "$f" | grep -q PASS && v=PASS
-echo "GATE $N $v undefs=$u live=$lu dups=$d probe=$p $w $f" | tee -a $G
+echo "GATE $N $v undefs=$u usyms=$(grep -o "unresolved external symbol [^ ]*" $L/$N.link.log | sort -u | wc -l) live=$lu dups=$d probe=$p $w $f" | tee -a $G
