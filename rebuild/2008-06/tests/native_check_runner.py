@@ -184,7 +184,8 @@ def compiler_flags(source, override=None):
         Path(source).resolve().relative_to((ROOT / 'rebuild/2008-06/layout').resolve())
     except ValueError:
         return _compiler_flags(source, override)
-    if not override and not os.environ.get('NATIVE_FLAGS'):
+    pinned = Path(source).read_text(encoding='utf-8-sig', errors='replace').startswith('// native-flags:')
+    if not override and not os.environ.get('NATIVE_FLAGS') and not pinned:  # a pinned first-line native-flags wins over evidence
         override = layout_evidence_flags(source)
         override = ensure_md(override) if override else None
     flags = _compiler_flags(source, override)
