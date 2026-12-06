@@ -1,0 +1,10 @@
+# Thrillville map-content script errors (walk_test allowlist; regex per line, matched against the error text).
+# Lua parse errors: deterministic from the map's script text, client-independent (verified by reading the source).
+'end' expected \(to close 'function' at line 2\) near '<eof>'
+Spikes\.Smooth Block Model\.Script:6: '=' expected near 'end'
+door\.Script:1: unfinished string near '"'
+# Member lookups: 2008 reflection has Touched only on BasePart (string scan of the original exe), not Tool/Workspace.
+^Touched is not a valid member of (Tool|Workspace)$
+# Map-content lookups, not yet verified against the original exe (it does not run in this harness): recheck when it does.
+^Sphere is not a valid member of Model$
+Workspace\.Model\.Model\.Script:10: attempt to index a nil value

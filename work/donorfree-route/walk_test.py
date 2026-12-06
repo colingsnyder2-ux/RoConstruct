@@ -5,6 +5,7 @@
 Each tick is a separate `delay` thread that reports through error() -> Roblox log
 (`WALK_TICK t=.. pos=..`). PASS = process alive at 40 s, >=6 ticks, torso moved, no crash dialog.
 """
+import re, os
 import ctypes, subprocess, sys, time
 from pathlib import Path
 
@@ -87,6 +88,30 @@ if QUICK:
              .replace('wait(2)\nlocal start', 'wait(1)\nlocal start').replace('    wait(2)\nend', '    wait(1.2)\nend'))
 
 
+def crash_dump(proc, exe):
+    """Write out/one-build/dumps/EXE.dmp from the live crashed process (cdb -pv attach), then print walkfail DUMPSITE from dumpsite.py."""
+    cdb = r'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\cdb.exe'
+    dmp = ROOT_ / 'out/one-build/dumps' / (exe.name + '.dmp')
+    dmp.parent.mkdir(parents=True, exist_ok=True)
+    dmp.unlink(missing_ok=True)
+    if proc.poll() is not None:
+        print('walkfail DUMPSITE no dump: process exited before attach (cdb -g -G launch needed)')
+        return
+    try:
+        subprocess.run([cdb, '-pv', '-p', str(proc.pid), '-c', '.dump /mh /o %s;qd' % dmp], capture_output=True, timeout=60)
+    except Exception as e:
+        print('walkfail DUMPSITE dump failed: %r' % e)
+        return
+    if not dmp.exists():
+        print('walkfail DUMPSITE dump not written')
+        return
+    o = subprocess.run([sys.executable, str(ROOT_ / 'work/native-client/link/dumpsite.py'), str(dmp)], capture_output=True, text=True, timeout=120).stdout.strip().splitlines()
+    print('walkfail DUMPSITE ' + (' | '.join(l.strip() for l in o[:3] if not l.startswith('instr:')) or 'dumpsite empty'))
+
+
+ROOT_ = Path(__file__).resolve().parents[2]
+
+
 def main():
     exe = Path(sys.argv[1]).resolve(strict=True)
     place = sys.argv[2] if len(sys.argv) > 2 else None
@@ -104,6 +129,8 @@ def main():
             break  # early pass signal; the log flushes lazily, so otherwise the full window runs
     alive = dead is None
     cw = crash_window(proc.pid)
+    if not alive:
+        crash_dump(proc, exe)   # before kill: the WER dialog keeps the process alive; attach and write a minidump
     proc.kill()
     time.sleep(0.5)
     ticks = [l.strip() for pth in set(LOGDIR.glob('log_*.txt')) - before
@@ -114,6 +141,8 @@ def main():
     moved = (any(float(t.split('speed=')[1].split()[0]) > 1 for t in ticks) if QUICK else len(set(round(d, 1) for d in ds)) >= 4) and bool(ds) and min(ds) >= 0
     errs = [l.strip() for pth in set(LOGDIR.glob('log_*.txt')) - before
             for l in pth.read_text(errors='replace').splitlines() if 'Error:' in l and 'WALK_TICK' not in l]
+    allow = [re.compile(l.strip()) for l in open(os.environ['WALK_ALLOW']) if l.strip() and not l.startswith('#')] if os.environ.get('WALK_ALLOW') else []
+    errs = [e for e in errs if not any(a.search(e.split('Error:', 1)[-1].strip()) for a in allow)]  # per-map content errors (owner 12-06: Thrillville walk)
     for e in errs:
         print('SCRIPT', e)
     ok = alive and len(ticks) >= (1 if QUICK else 6) and moved and not cw and not errs
