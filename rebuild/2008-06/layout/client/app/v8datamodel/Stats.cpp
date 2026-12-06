@@ -1,21 +1,3 @@
-// =============================================================================
-// Stats.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Stats.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native Stats unit (inactive): RBX::Stats::Item methods, TypedMemItem, the global ProfilingItem and the
 // Item / ProfilingItem function descriptors (original unit 005c8e50..005ca365, dynamic initializers
 // 007f5c50 / 007f5c80 / 007f5cb0), plus RBX::Stats::StatsService (its constructor 00458520 and template
@@ -336,4 +318,44 @@ typedef boost::singleton_pool<LuaAllocator, 16, boost::default_user_allocator_ne
 void __cdecl sub_005c8c10(void* const ptr)
 {
 	LuaPool::free(ptr);
+}
+
+#include "script/Script.h"
+
+// INFERRED: the header path is a guess, since no class header excerpt was provided.
+// INFERRED: the compiler error shows sScript is declared as an array in the header,
+// so the template argument is passed as the decayed pointer (sScript), not &sScript.
+// INFERRED: the body is empty. The vtable stores, the Described<Instance> classDescriptor call and the
+// FactoryProduct base constructor all come from the implicit constructor expansion.
+template<>
+RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCreatable()
+{
+}
+
+// INFERRED: shared-count style control block (vptr, use=1, weak=1, ptr); the real type name is unknown.
+extern "C" void* fn_006a0920(unsigned size);
+
+struct CountedBlock2008 {
+    virtual ~CountedBlock2008() {}
+    int use;
+    int weak;
+    int ptr;
+};
+
+struct Holder2008 {
+    CountedBlock2008* block;
+};
+
+extern "C" Holder2008* __fastcall fn_005c91b0(Holder2008* self, int unusedEdx, int arg1, int arg2)
+{
+    self->block = 0;
+    CountedBlock2008* b = (CountedBlock2008*)fn_006a0920(0x14);
+    if (b) {
+        b->use = 1;
+        b->weak = 1;
+        b->ptr = arg1;
+        // vptr set by compiler-emitted store (0x839bec)
+    }
+    self->block = b;
+    return self;
 }

@@ -19,6 +19,7 @@
 // STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045cbf0 CRobloxWnd::initRbxGfxRenderer (INFERRED name) as a member
 #include "CRobloxView.h"
 #include "LogManager.h"
+#include <new>
 #include <string>
 #include <stdexcept>
 #include <afxwin.h>
@@ -26,6 +27,11 @@
 // INFERRED: Ogre imports declared locally (VisualEngine2008.h needs OgrePrerequisites.h, not on the include path).
 namespace Ogre
 {
+    class VisualEngine {
+    public:
+        VisualEngine();
+        void initialize(int api, HWND hwnd, int width, int height, int antialiasMode, std::string logFile);
+    };
     class ColourValue { public: float r, g, b, a; };   // class, not struct: Ogre exports mangle it as V (ABVColourValue)
     struct StringUtil {
         static __declspec(dllimport) bool match(const std::string& str, const std::string& pattern, bool caseSensitive);
@@ -68,7 +74,20 @@ struct LocalWindowSettings {
 // INFERRED: globals at 0x962f68 (aa tier), 0x962f64, 0x96de64
 extern int nativeShadowMode;                 // 00962f68 (the draft called it nativeShadowMode)
 extern bool nativeShadowThrottle;            // 00962f64
-namespace RBX { extern bool shadowsEnabled; }   // 0096de64 (the draft called it RBX::shadowsEnabled)
+namespace RBX
+{
+    extern bool shadowsEnabled;   // 0096de64 (the draft called it RBX::shadowsEnabled)
+    extern const char sDebugSettings[];
+    class DebugSettings {
+    public:
+        std::string gfxcard() const;
+    };
+    template<class T, const char* sName>
+    class GlobalSettingsItem {
+    public:
+        static T& singleton();
+    };
+}
 
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 {
@@ -85,12 +104,10 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 
     int videoMemory = (int)fn_00678510();
     void* mem = ::operator new(0x808);
-    void* ve = mem ? fn_006786c0(mem, 0) : 0;
+    Ogre::VisualEngine* ve = mem ? new (mem) Ogre::VisualEngine() : 0;
     *(void**)(base + 0xb8) = ve;
 
-    std::string gfx;
-    char tmp[4];
-    fn_005634b0(fn_00407be0(tmp), 0, &gfx);
+    std::string gfx = RBX::GlobalSettingsItem<RBX::DebugSettings, RBX::sDebugSettings>::singleton().gfxcard();
 
     // INFERRED: tier thresholds from disassembly (100MB, 200MB, 400MB, 800MB)
     int aaFixed = *(int*)(fn_00412d50() + 0x13c);
@@ -124,8 +141,8 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
     }
 
     try {
-        fn_0067a7e0(ve, 0, *(int*)(base + 0x5c) != 3, *(int*)(base + 0x20),
-                    rc.right - rc.left, rc.bottom - rc.top, aa, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
+        ve->initialize(*(int*)(base + 0x5c) != 3, *(HWND*)(base + 0x20),
+                       rc.right - rc.left, rc.bottom - rc.top, aa, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
         nativeShadowThrottle = *(int*)(fn_00412d50() + 0x140) != 2;
 
         int hq;

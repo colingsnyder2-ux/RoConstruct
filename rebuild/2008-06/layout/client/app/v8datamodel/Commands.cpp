@@ -1,21 +1,3 @@
-// =============================================================================
-// Commands.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Commands.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // ??1StandardVerbs@RBX@@QAE@XZ (StandardVerbs::~StandardVerbs) converted from the exact server analog src/2008-06/00450450.cpp; byte-exact vs 2008.
 #include "StandardVerbs.h"
 
@@ -566,5 +548,26 @@ void CameraZoomExtentsCommand::doIt(IDataState* state) {
     workspace->getCamera()->zoomExtents(workspace->getViewPort());
     ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))->playSound(STEP_SOUND);
     state->setDirty(true);
+}
+}
+
+namespace RBX {
+template<class T> T* FilteredSelection<T>::findFirst(bool (*predicate)(T*)) {
+    typename std::vector<T*>::iterator found = std::find_if(filteredSelection.begin(), filteredSelection.end(), predicate);
+    if (found != filteredSelection.end()) return *found;
+    return NULL;
+}
+
+template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
+template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
+}
+
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8world/SpatialHash.h"
+
+namespace RBX {
+void EngineStatsCommand::doIt(IDataState*) {
+    dataModel->getWorkspace()->getWorld()->getContactManager().doStats();
 }
 }

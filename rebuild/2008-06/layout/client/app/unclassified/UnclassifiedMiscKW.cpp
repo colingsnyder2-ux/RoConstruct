@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0049d450.cpp
+// AutoRecover_00568e90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0049d450.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscKW.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct Fn0049d450Self {
-    char padding[0x1ac];
-    int value; // INFERRED: field at +0x1ac compared and stored by target
-};
+// INFERRED: the original is a this-adjustor thunk: it subtracts 0x44 from the
+// secondary-base subobject pointer and tail-jumps to the real method at 0x568d40.
+// INFERRED: the target must be __cdecl per the ABI checker, so the object pointer is
+// taken as a stack argument and forwarded in ecx to the __thiscall method (declared
+// __fastcall with a dummy edx). Expected codegen: mov ecx,[esp+4]; sub ecx,0x44; jmp.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
 
-extern "C" void __fastcall fn_0040db00(Fn0049d450Self* self, int unusedEdx, void* arg);
-
-extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
+extern "C" void __cdecl fn_00568e90(void* self)
 {
-    if (v != self->value) {
-        self->value = v;
-        // edx is passed through unchanged, so the tail call emits no "xor edx, edx"
-        fn_0040db00(self, unusedEdx, reinterpret_cast<void*>(0x97029c));
-    }
+    fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x44u), 0);
 }

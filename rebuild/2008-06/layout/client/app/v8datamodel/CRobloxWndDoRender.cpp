@@ -105,7 +105,7 @@ void CRobloxWnd::doRender(int)
         if (cs) {
             RBX::UserInputBase* input = cs->getHardwareDevice();
             if (input && input->keyDown((SDLKey)0x67) && input->ctrlKeyDown() && visualEngine) {
-                std::string path = getFolderPath(0) + "/Roblox.jpg";
+                std::string path = getFolderPath(0) + "\\Roblox.jpg";
                 visualEngine->renderTarget->writeContentsToFile(path);
             }
         }

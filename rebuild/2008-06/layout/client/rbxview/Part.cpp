@@ -174,41 +174,51 @@ do {} while (false);
 
 }}
 
-// INFERRED: the object is a boost::signals slot-like wrapper: [0]/[4] hold a
-// shared_ptr<data_t>, and the 16-byte functor lives at +8.
+// INFERRED: no class header was available, so the object layout and types below are guesses.
+// INFERRED: the unwind funclets (EH states 0..2) are not reproduced; the body is written straight-line.
 
-struct Func16 {
-    int a, b, c, d;
+struct fn_004ea860_Self {
+    void* px;          // +0  shared_ptr<data_t>::px
+    void* pn;          // +4  shared_ptr<data_t>::pn
+    char  member8[1];  // +8  sub-object constructed by fn_004ea260
 };
 
-struct SlotObj {
-    void* px;          // shared_ptr<data_t>::px
-    void* pn;          // shared_ptr<data_t>::pn
-    int   functor[4];  // function object at +8
+struct fn_004ea860_Arg {
+    int a;   // +0
+    int b;   // +4
 };
 
-extern "C" int  __fastcall fn_004e9fa0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
+extern "C" int  __fastcall fn_004ea260(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int  fn_006a0920(int a1);
+extern "C" int  __fastcall fn_0041ad40(void* self, int unusedEdx);               // data_t::data_t()
+extern "C" int  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);      // shared_ptr::reset(data_t*)
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
-// data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
-// shared_ptr<data_t>::reset(data_t*)
-extern "C" void  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
 
-extern "C" SlotObj* __fastcall fn_004ea490(SlotObj* self, int unusedEdx, const Func16* arg)
+extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int unusedEdx, fn_004ea860_Arg* arg)
 {
     self->px = 0;
     self->pn = 0;
-
-    Func16 f = *arg;
-    fn_004e9fa0(&self->functor[0], 0, f.a, f.b, f.c, f.d, 0);
+    fn_004ea260(&self->member8, 0, arg->a, arg->b, 0);
 
     void* mem = (void*)fn_006a0920(0x28);
     void* data = 0;
-    if (mem)
-        data = fn_0041ad40(mem, 0);
+    if (mem) {
+        fn_0041ad40(mem, 0);
+        data = mem;
+    }
     fn_0041b0f0(self, 0, data);
-
     fn_00595840(self, 0);
     return self;
 }
+
+// 004ea540: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ViewNew::PartChunk>,boost::_bi::list1<boost::_bi::value<RBX::ViewNew::PartChunk *> > > F;
+template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);

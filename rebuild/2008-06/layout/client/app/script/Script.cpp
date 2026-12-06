@@ -1,21 +1,3 @@
-// =============================================================================
-// Script.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/Script.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // Inactive native 2008-06 recovery: the RBX::Script / LocalScript unit (script/Script.cpp) of the application range
 // 0057c000..00588000, 00585c60..0058704f (after the ModelInstance unit, before ChangeHistoryService.cpp, which starts
 // with ~FactoryProduct<ChangeHistoryService> 00587060). Verified by tests/record_native_app_unit57c_2008.py.
@@ -240,4 +222,195 @@ void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, con
 }
 
 }
+}
+
+// 00408f50 ?create@Creator@?$FactoryProduct@VCRenderSettings@@VItem@GlobalSettings@RBX@@$1?sRenderSettings@@3PADA@RBX@@UBE?AV?$shar: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "CRenderSettings.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;
+
+// INFERRED: sub_00415150 (placeholder name for 00415150 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8tree/Instance.h"
+#include "boost/shared_ptr.hpp"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00415150()
+{
+	return Creatable<Instance>::create<ChangeHistoryService>();
+}
+
+}
+
+// INFERRED: sub_0044d560 (placeholder name for 0044d560 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0044d560()
+{
+	return Creatable<Instance>::create<Team>();
+}
+
+}
+
+// INFERRED: sub_0048eda0 (placeholder name for 0048eda0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/BodyMovers.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0048eda0()
+{
+	return Creatable<Instance>::create<BodyVelocity>();
+}
+
+}
+
+// INFERRED: sub_0049a260 (placeholder name for 0049a260 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/Feature.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0049a260()
+{
+	return Creatable<Instance>::create<Hole>();
+}
+
+}
+
+// INFERRED: sub_0049a4d0 (placeholder name for 0049a4d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0049a4d0()
+{
+	return Creatable<Instance>::create<Script>();
+}
+
+}
+
+// INFERRED: sub_004b2df0 (placeholder name for 004b2df0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_004b2df0()
+{
+	return Creatable<Instance>::create<Glue>();
+}
+
+}
+
+// INFERRED: sub_004b3060 (placeholder name for 004b3060 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "V8DataModel/JointInstance.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_004b3060()
+{
+	return Creatable<Instance>::create<Glue>();
+}
+
+}
+
+// INFERRED: sub_005c0be0 (placeholder name for 005c0be0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/DebrisService.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c0be0()
+{
+	return Creatable<Instance>::create<DebrisService>();
+}
+
+}
+
+// INFERRED: sub_005c0e50 (placeholder name for 005c0e50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Explosion.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c0e50()
+{
+	return Creatable<Instance>::create<Explosion>();
+}
+
+}
+
+// INFERRED: sub_005c1330 (placeholder name for 005c1330 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c1330()
+{
+	return Creatable<Instance>::create<DebrisService>();
+}
+
+}
+
+// INFERRED: no class header was provided. Vtable slots are written through
+// unknown-global vtable symbols at the offsets shown in the disassembly.
+
+extern "C" void __fastcall fn_0055b7e0(void* self, int unusedEdx); // RBX::Instance::Instance()
+
+extern "C" char g_0082d3b4[];
+extern "C" char g_0082d3a8[];
+extern "C" char g_0082d3a0[];
+extern "C" char g_0082d398[];
+extern "C" char g_0082d388[];
+extern "C" char g_0082d378[];
+extern "C" char g_0082d368[];
+extern "C" char g_0082d358[];
+extern "C" char g_0082d348[];
+extern "C" char g_0082d338[];
+
+extern "C" void* __fastcall fn_005543b0(void* self, int unusedEdx)
+{
+    fn_0055b7e0(self, 0);
+    void** p = (void**)self;
+    p[0x00 / 4] = g_0082d3b4;
+    p[0x10 / 4] = g_0082d3a8;
+    p[0x14 / 4] = g_0082d3a0;
+    p[0x20 / 4] = g_0082d398;
+    p[0x24 / 4] = g_0082d388;
+    p[0x44 / 4] = g_0082d378;
+    p[0x64 / 4] = g_0082d368;
+    p[0x84 / 4] = g_0082d358;
+    p[0xa4 / 4] = g_0082d348;
+    p[0xc4 / 4] = g_0082d338;
+    return self;
+}
+
+// INFERRED: sub_00408f50 (placeholder name for 00408f50 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00408f50()
+{
+	return Creatable<Instance>::create<CRenderSettings>();
+}
+
+}
+
+// INFERRED: sub_00406020 (placeholder name for 00406020 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "util/RunStateOwner.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00406020()
+{
+	return Creatable<Instance>::create<RunService>();
+}
+
 }

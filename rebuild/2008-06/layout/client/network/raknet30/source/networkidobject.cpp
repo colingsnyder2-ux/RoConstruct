@@ -1,20 +1,18 @@
-// =============================================================================
-// networkidobject.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/raknet30/source/networkidobject.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+/// \file
+///
+/// This file is part of RakNet Copyright 2003 Kevin Jenkins.
+///
+/// Usage of RakNet is subject to the appropriate license agreement.
+/// Creative Commons Licensees are subject to the
+/// license found at
+/// http://creativecommons.org/licenses/by-nc/2.5/
+/// Single application licensees are subject to the license found at
+/// http://www.rakkarsoft.com/SingleApplicationLicense.html
+/// Custom license users are subject to the terms therein.
+/// GPL license users are subject to the GNU General Public
+/// License as published by the Free
+/// Software Foundation; either version 2 of the License, or (at your
+/// option) any later version.
 
 #include "NetworkIDObject.h"
 #include "NetworkIDManager.h"
@@ -43,6 +41,7 @@ NetworkIDObject::NetworkIDObject()
 }
 
 //-------------------------------------------------------------------------------------
+
 
 NetworkIDObject::~NetworkIDObject()
 {
@@ -205,7 +204,7 @@ void NetworkIDObject::GenerateID(void)
 
 #ifdef NETWORK_ID_USE_HASH
 	int count = 65535;
-	do
+	do 
 	{
 		RakAssert(count-->0);
 		networkID.localSystemAddress=networkIDManager->sharedNetworkID++;
@@ -236,3 +235,9 @@ void NetworkIDObject::GenerateID(void)
 //////////////////////////////////////////////////////////////////////
 // EOF
 //////////////////////////////////////////////////////////////////////
+
+// 007a13d0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sMotor>();

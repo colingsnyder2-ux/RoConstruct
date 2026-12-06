@@ -1,21 +1,3 @@
-// =============================================================================
-// boost.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/boost.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // Thread-name storage of RBX util/boost.cpp (2008-06 client): foo 00975c90, once_init_foo 00975c94, init_foo 00596d50.
 // Flags: the previous default flags plus the boost-function-pod-vtable profile that FunctorInst_00596bd0.cpp proves for
 // thread_specific_ptr<std::string>::thread_specific_ptr() 00596bd0 and function1<void, void*>(tss_adapter) 00596b30,
@@ -164,6 +146,34 @@ template struct boost::detail::function::functor_manager<StringPairBind, std::al
 // from 0057be10 (0057befa); new 0x3c, stores the stored vtable 00830040 (ret 0x40 = the by-value bind_t plus the int).
 void rbxMakeStringPairFn(boost::function0<std::string>* out, StringPairBind b) { new (out) boost::function0<std::string>(b); }
 #pragma inline_depth()
+
+// INFERRED: the disassembly reads two stack arguments and ends in a plain `ret`,
+// so this is cdecl (void* dest, const void* src), not the __thiscall the header
+// claims. It looks like a placement copy-construct of a list/bind node.
+// INFERRED: the node layout is a dword, 4 bytes of padding, then a
+// boost::bind storage2 member at +8, plus one trailing dword at storage+0x40.
+
+struct NodeStorage {
+    char bytes[0x44];
+};
+
+struct BindNode {
+    int first;
+    int pad;
+    NodeStorage storage;
+};
+
+// storage2 copy constructor (thiscall: ecx = this, one stack arg)
+extern "C" void __fastcall fn_005962d0(NodeStorage* self, int unusedEdx, const NodeStorage* src);
+
+extern "C" void fn_00596a50(BindNode* dest, const BindNode* src)
+{
+    if (dest) {
+        dest->first = src->first;
+        fn_005962d0(&dest->storage, 0, &src->storage);
+        *(int*)(dest->storage.bytes + 0x40) = *(const int*)(src->storage.bytes + 0x40);
+    }
+}
 
 // INFERRED: layout from the disassembly. +0 callback, +8 payload, +0x28 std::string, +0x48 int.
 struct fn_00596400_Node;

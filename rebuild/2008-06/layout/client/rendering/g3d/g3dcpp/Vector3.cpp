@@ -1486,3 +1486,490 @@ namespace RBX
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::auto_ptr<RBX::RenderBase::RenderSceneBase>;
 template class std::deque<G3D::Token,std::allocator<G3D::Token> >;
+
+// 004e9e80: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewNew/PartChunk.h"
+#include "v8tree/Instance.h"
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::PartChunk,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::PartChunk *>,boost::arg<1> > > F;
+template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
+
+// INFERRED: object layout {void* px; void* pn; sub-object at +8}; arg is a pair of dwords.
+struct Pair { int a; int b; };
+struct Obj { int px; int pn; };
+
+extern "C" int __fastcall fn_004d8700(void* self, int unusedEdx, int a1, int a2, int a3);
+extern "C" int fn_006a0920(int a1);
+extern "C" int __fastcall fn_0041ad40(void* self, int unusedEdx);
+extern "C" int __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
+extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
+
+extern "C" Obj* __fastcall fn_004d9610(Obj* self, int unusedEdx, Pair* arg)
+{
+    self->px = 0;
+    self->pn = 0;
+    fn_004d8700((char*)self + 8, 0, arg->a, arg->b, 0);
+    void* d = (void*)fn_006a0920(0x28);
+    if (d)
+        fn_0041ad40(d, 0);
+    fn_0041b0f0(self, 0, d);
+    fn_00595840(self, 0);
+    return self;
+}
+
+extern "C" char g_00826df8[];   // INFERRED: unnamed global at 0x00826df8 in the original
+
+// INFERRED: layout of the target object; only the first dword (vtable-like tag) and the pair at +8 are touched.
+struct Local_004dba40 {
+    int tag;
+    int pad;
+    int v[2];
+};
+
+// INFERRED: real callee is RBX::StringConverter<G3D::CoordinateFrame>::convertToValue; one stack arg per the disassembly.
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" Local_004dba40* __fastcall fn_004dba40(Local_004dba40* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826df8);
+        return self;
+    }
+    *(int*)self = 0;
+    return self;
+}
+
+// INFERRED: hash-table iterator (bucket index, node, bucket count, bucket array, end flag); postfix ++ returns old state in *out.
+struct HashNode {
+    int pad[5];
+    HashNode* next; // 0x14
+};
+
+struct HashIter {
+    int bucket;         // 0x00
+    HashNode* node;     // 0x04
+    int f8;             // 0x08
+    int bucketCount;    // 0x0c
+    HashNode** buckets; // 0x10
+    union {
+        int f14;
+        char done;      // 0x14
+    };
+};
+
+extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashIter* out, int unusedPostfix)
+{
+    HashIter old = *self;
+    *out = old;
+
+    HashNode* n = self->node->next;
+    self->node = n;
+    while (!n) {
+        ++self->bucket;
+        if (self->bucket >= self->bucketCount) {
+            self->done = 1;
+            break;
+        }
+        n = self->buckets[self->bucket];
+        self->node = n;
+    }
+    return out;
+}
+
+#include <intrin.h>
+
+// INFERRED: layout from the disassembly. Only the touched offsets are modeled.
+struct SpCountedBase {
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long useCount;
+    long weakCount;
+};
+
+struct ViewNewDerived {
+    void* vtbl;
+    char pad0[0xdc - 4];
+    SpCountedBase* pn;
+    char connB[0x14];
+    char connA[0x14];
+};
+
+extern "C" void __fastcall fn_005954b0(void* self, int unusedEdx); // boost::signals::scoped_connection::~scoped_connection
+extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // RBX::ViewNew::PartChunk::~PartChunk
+extern "C" char g_00826f2c[]; // INFERRED: derived-class vtable
+
+extern "C" void __fastcall fn_004e85f0(ViewNewDerived* self, int unusedEdx)
+{
+    // INFERRED: SEH unwind (states 2..0) comes from member dtors in the original; modeled as plain calls.
+    self->vtbl = g_00826f2c;
+    fn_005954b0(self->connA, 0);
+    fn_005954b0(self->connB, 0);
+
+    SpCountedBase* p = self->pn;
+    if (p) {
+        if (_InterlockedDecrement(&p->useCount) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weakCount) == 0)
+                p->destroy();
+        }
+    }
+    fn_004e8250(self, 0);
+}
+
+struct Slot { int a; int b; int c; };
+extern "C" void* __stdcall fn_005875e0(void* desc);
+extern "C" int __fastcall fn_004e8e70(void* self, int unusedEdx, void* a1, void* a2, void* a3, int a4);
+
+// INFERRED: 5875e0 takes one stack arg (no ecx set); remaining 4 pushes feed 4e8e70.
+extern "C" Slot* __fastcall fn_004e9020(void* self, int unusedEdx, Slot* out, void* desc, void* a3, void* a4)
+{
+    volatile int zero = 0;
+    (void)zero;
+    if (desc) {
+        void* sig = fn_005875e0(desc);
+        fn_004e8e70((char*)sig + 0x10, 0, out, &a4, a3, 0);
+        return out;
+    }
+    out->b = 0;
+    out->c = 0;
+    *((char*)out + 0xc) = 0;
+    return out;
+}
+
+// INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set. Node layout and
+// helper roles are guessed from the disassembly; I did not compile or diff this.
+
+extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004e8940(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" void* __cdecl fn_00508530(unsigned int size);
+extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int newSize);
+
+// INFERRED: vtable of the 16-byte Array<int> temporary
+extern "C" void* g_00826c0c[];
+
+struct ArrayInt { // INFERRED: 16-byte G3D Array<int> with vtable
+    void* vtbl; int a, b, c;
+};
+
+struct Node {
+    unsigned int hashCode; // INFERRED
+    unsigned int key;
+    ArrayInt value;
+    Node* next;
+};
+
+struct EdgeTable {
+    void* vtbl;
+    int count;
+    Node** bucket;
+    unsigned int numBuckets;
+};
+
+extern "C" void __fastcall fn_004e93b0(EdgeTable* self, int unusedEdx, const unsigned int* key, const ArrayInt* value)
+{
+    unsigned int hash = *key;
+    unsigned int b = hash % self->numBuckets;
+    Node* n = self->bucket[b];
+
+    if (n == 0) {
+        void* mem = fn_00508530(0x1c);
+        Node* nn = 0;
+        if (mem) {
+            ArrayInt tmp;
+            tmp.vtbl = g_00826c0c;
+            fn_004e7880(&tmp, 0, (int)value);
+            nn = (Node*)fn_004e8940(mem, 0, tmp.a, 0, 0, 0, 0, 0, 0);
+        }
+        self->bucket[b] = nn;
+        ++self->count;
+        return;
+    }
+
+    bool found = false;
+    int depth = 1;
+    Node* p = n;
+    do {
+        found = (p->hashCode == hash);
+        if (hash == p->hashCode && p->key == hash) {
+            if (&p->value != value) {
+                fn_004d7e30(&p->value, 0);
+                fn_004e7880(&p->value, 0, (int)value);
+            }
+            return;
+        }
+        p = p->next;
+        ++depth;
+    } while (p);
+
+    if (!found && depth > 5 && self->numBuckets < (unsigned)(self->count * 20)) {
+        fn_004e5e10(self, 0, self->numBuckets * 2 + 1);
+    }
+    b = hash % self->numBuckets;
+    void* mem = fn_00508530(0x1c);
+    Node* nn = 0;
+    if (mem) {
+        ArrayInt tmp;
+        tmp.vtbl = g_00826c0c;
+        fn_004e7880(&tmp, 0, (int)value);
+        nn = (Node*)fn_004e8940(mem, 0, tmp.a, hash, (int)self->bucket[b], 0, 0, 0, 0);
+    }
+    self->bucket[b] = nn;
+    ++self->count;
+}
+
+// INFERRED: the CRT header in this toolchain does not declare this, so declare the MSVCR90 import here.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: layouts reconstructed from raw offsets in the disassembly.
+struct TreeNode {
+    TreeNode* left;    // +0
+    TreeNode* parent;  // +4
+    TreeNode* right;   // +8
+    int data[5];       // +0xc .. +0x1f (key/value storage)
+    char color;        // +0x20
+    char isnil;        // +0x21
+};
+
+struct TreeIter {
+    void* proxy;
+    TreeNode* node;
+};
+
+struct TreeObj {
+    void* proxy;       // +0
+    int pad4;          // +4
+    int comp;          // +8 (comparator, address passed as 'this')
+    int pad0c[3];      // +0xc
+    TreeNode* head;    // +0x18
+    unsigned size;     // +0x1c
+};
+
+extern "C" int __fastcall fn_004e7ad0(void* self, int unusedEdx, TreeIter* ret, int addLeft, TreeNode* where, const int* val);
+extern "C" int __fastcall fn_004e6170(void* self, int unusedEdx, const void* a1, const void* a2);
+extern "C" TreeIter* __fastcall fn_004e8c40(void* self, int unusedEdx, TreeIter* out, const int* val);
+extern "C" void __fastcall fn_004e6270(TreeIter* it);   // const_iterator::_Dec
+extern "C" void __fastcall fn_004d7240(TreeIter* it);   // const_iterator::_Inc
+extern "C" char __fastcall fn_005ecca0(TreeIter* self, int unusedEdx, TreeIter* other); // iterator ==
+
+extern "C" TreeIter* __fastcall fn_004e9c50(TreeObj* self, int unusedEdx, TreeIter* ret,
+                                            void* hintProxy, TreeNode* hintNode, const int* val)
+{
+    TreeObj* t = self;
+    if (t->size == 0) {
+        fn_004e7ad0(t, 0, ret, 1, t->head, val);
+        return ret;
+    }
+
+    TreeNode* begin = t->head->left;
+    if (!hintProxy || hintProxy != t->proxy)
+        _invalid_parameter_noinfo();
+
+    if (hintNode == begin) {
+        int a = val[3];
+        int b = hintNode->data[3];
+        bool less;
+        if (a < b)
+            less = true;
+        else if (a > b)
+            less = false;
+        else
+            less = (const void*)val < (const void*)&hintNode->data[0];
+        if (less) {
+            fn_004e7ad0(t, 0, ret, 1, hintNode, val);
+            return ret;
+        }
+    } else {
+        TreeNode* head = t->head;
+        if (!hintProxy || hintProxy != t->proxy)
+            _invalid_parameter_noinfo();
+
+        if (hintNode == head) {
+            TreeNode* last = t->head->right;
+            if (fn_004e6170(&t->comp, 0, &last->data[0], val) & 0xff) {
+                fn_004e7ad0(t, 0, ret, 0, last, val);
+                return ret;
+            }
+        } else {
+            bool tryNext = true;
+            if (fn_004e6170(&t->comp, 0, val, &hintNode->data[0]) & 0xff) {
+                TreeIter it;
+                it.proxy = hintProxy;
+                it.node = hintNode;
+                fn_004e6270(&it);
+                TreeNode* prev = it.node;
+                if (fn_004e6170(&t->comp, 0, &prev->data[0], val) & 0xff) {
+                    if (prev->right->isnil)
+                        fn_004e7ad0(t, 0, ret, 0, prev, val);
+                    else
+                        fn_004e7ad0(t, 0, ret, 1, hintNode, val);
+                    return ret;
+                }
+                tryNext = true;
+            }
+            if (tryNext && (fn_004e6170(&t->comp, 0, &hintNode->data[0], val) & 0xff)) {
+                TreeIter its[2];
+                its[0].proxy = hintProxy;
+                its[0].node = hintNode;
+                its[1].proxy = t->proxy;
+                its[1].node = t->head;
+                fn_004d7240(&its[0]);
+                char atEnd = fn_005ecca0(&its[0], 0, &its[1]);
+                TreeNode* next = its[0].node;
+                if (atEnd || (fn_004e6170(&t->comp, 0, val, &next->data[0]) & 0xff)) {
+                    if (hintNode->right->isnil)
+                        fn_004e7ad0(t, 0, ret, 0, hintNode, val);
+                    else
+                        fn_004e7ad0(t, 0, ret, 1, next, val);
+                    return ret;
+                }
+            }
+        }
+    }
+
+    TreeIter tmp;
+    TreeIter* r = fn_004e8c40(t, 0, &tmp, val);
+    ret->proxy = r->proxy;
+    ret->node = r->node;
+    return ret;
+}
+
+extern "C" char g_00826ea8[];   // INFERRED: unnamed global at 0x00826ea8 in the original
+
+// INFERRED: object layout is a vptr at +0 and a two-dword payload at +8.
+struct Local_004e9e80 {
+    int dummy;
+};
+
+// INFERRED: callee is RBX::StringConverter<G3D::CoordinateFrame>::convertToValue; its real signature is unknown, so it is declared as taking one pointer.
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" Local_004e9e80* __fastcall fn_004e9e80(Local_004e9e80* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826ea8);
+        return self;
+    }
+    *(int*)self = 0;
+    return self;
+}
+
+// INFERRED: best-effort draft. Types and the registry layout are guessed from the disassembly. It has not been compiled or diffed.
+
+extern "C" {
+void __cdecl fn_00557330(void (*once)(void), long* flag);
+int __fastcall fn_00563090(void* mutex, int unusedEdx);
+int __fastcall fn_005630e0(void* mutex, int unusedEdx);
+int __fastcall fn_004e9070(void* self, int unusedEdx, int a1, int a2);
+int __fastcall fn_004d7dc0(void* self, int unusedEdx);
+int __fastcall fn_004e5c70(void* self, int unusedEdx, int a1);
+int __fastcall fn_004e7450(void* self, int unusedEdx, int a1, int a2);
+int __fastcall fn_004e5c10(void* self, int unusedEdx, int a1);
+int __fastcall fn_004f4cb0(void* self, int unusedEdx, int a1, int a2);
+int fn_006a0920(int a1);
+int fn_004ec220(void);
+void fn_004d9750(void);
+void* __cdecl fn_00508580(unsigned size, unsigned align);
+void __cdecl fn_00508a30(void* p, unsigned char v, unsigned n);
+int __cdecl fn_00515780(int lo, int hi);
+void __fastcall fn_00598fa0(void* slot, int unusedEdx, void* p);
+void __fastcall fn_0045ad90(void* self, int unusedEdx);
+}
+
+struct RegNode {
+    unsigned key0;
+    unsigned key1;
+    char pad[0x10];
+    RegNode* next;
+};
+
+struct Registry {
+    char pad0[8];
+    RegNode** buckets;
+    unsigned bucketCount;
+    char mutex[0x4c];
+    int counter;
+};
+
+extern long g_registryOnce;
+extern Registry* g_registry;
+
+extern "C" void* fn_004edb20(int a0, unsigned key)
+{
+    Registry* r = g_registry;
+    fn_00557330(fn_004d9750, &g_registryOnce);
+    fn_00563090(r->mutex, 0);
+
+    void* result = 0;
+    RegNode* n = r->buckets[key % r->bucketCount];
+    while (n) {
+        if (n->key0 == key && n->key1 == key)
+            break;
+        n = n->next;
+    }
+    if (!n) {
+        void* mem = fn_00508580(0x28, 0x10);
+        fn_00508a30(mem, 0, 0x28);
+        fn_004e9070(r, 0, 0, 0);
+        fn_004d7dc0(0, 0);
+    }
+
+    n = r->buckets[key % r->bucketCount];
+    while (n) {
+        if (n->key0 == key && n->key1 == key)
+            break;
+        n = n->next;
+    }
+    void* sub = (char*)n + 8;
+    if (!fn_004e5c70(sub, 0, a0)) {
+        fn_004e7450(sub, 0, a0, 0);
+    }
+    int arr = fn_004e5c10(sub, 0, a0);
+    int idx = fn_00515780(0, 3);
+    void** slot = (void**)(arr + idx * 4);
+    if (!*slot) {
+        int mem = fn_006a0920(0x8c);
+        int obj = mem ? fn_004f4cb0((void*)mem, 0, a0, key) : 0;
+        fn_00598fa0(slot, 0, (void*)obj);
+        result = (void*)obj;
+        r->counter++;
+        if (r->counter % 100 == 0)
+            fn_004ec220();
+    } else {
+        result = *slot;
+    }
+    fn_005630e0(r->mutex, 0);
+    return result;
+}
+
+void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
+{
+    // INFERRED: Ogre context passes through the common render-device ABI.
+    updateLighting(reinterpret_cast<Ogre::VisualEngine*>(rd));
+    renderLibScene->render(rd, dataModel->getWorkspace()->getGCamera());
+}

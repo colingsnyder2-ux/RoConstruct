@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f9050.cpp
+// AutoRecover_00710ed0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f9050.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscLL.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: constructor of std::string imported via IAT slot, called thiscall
-typedef void (__thiscall *StrCtor)(void*, const char*);
-extern StrCtor g_basic_string_ctor_802458;
+#include "CBrowserDoc.h"
 
-// INFERRED: atexit thunk for the global string
-extern "C" void fn_008014a0(void);
-extern "C" int fn_006a17af(void (*)(void));
-
-// INFERRED: global std::string storage at 0x97daf0, literal at 0x84d750
-extern char g_0097daf0[];
-extern const char g_0084d750[];
-
-extern "C" void fn_007f9050(void)
+// INFERRED: The target destroys a CString at offset 4.
+// A cdecl parameter is stack-passed, so this cannot reproduce the ECX-based thunk.
+extern "C" void __fastcall fn_00710ed0(void* self, int)
 {
-    g_basic_string_ctor_802458(g_0097daf0, g_0084d750);
-    fn_006a17af(fn_008014a0);
+    reinterpret_cast<CString*>(static_cast<char*>(self) + 4)->~CString();
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f12c0.cpp
+// AutoRecover_00568d30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f12c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscKT.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: callee is a true __thiscall member (no edx setup in the original); a member decl
-struct Chatted_Event { int run(int a1, int a2, int a3); };
-#pragma comment(linker, "/alternatename:?run@Chatted_Event@@QAEHHHH@Z=_fn_00492890")
+// INFERRED: the original is a this-adjusting thunk ("sub ecx,0x14; jmp 0x568d40").
+// The target ABI is required to be __cdecl, and ecx cannot be read from C++
+// without inline asm, so the object pointer is taken as the (only) stack
+// argument and forwarded, adjusted by -0x14, in ecx to the real implementation.
+// INFERRED: callee is a __thiscall-style member (modelled as __fastcall with dummy edx);
+// its return type and any further stack arguments are unknown, so int/none is used.
+extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
 
-extern "C" void fn_007fb770(void);
-extern Chatted_Event g_0096fca0_obj;
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-
-// INFERRED: static initializer registering the "Chatted" event (message, recipient), then atexit destructor
-extern "C" void fn_007f12c0(void)
+extern "C" int __cdecl fn_00568d30(void* self)
 {
-    g_0096fca0_obj.run((int)"Chatted", (int)"message", (int)"recipient");
-    atexit(fn_007fb770);
+    return fn_00568d40((void*)((char*)self - 0x14), 0);
 }

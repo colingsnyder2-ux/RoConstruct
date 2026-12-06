@@ -1,21 +1,3 @@
-// =============================================================================
-// Value.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::Value<T, sXValue> instances other than Value<double> (application range 00634000..00640000),
 // inactive. The class template, its descriptor statics and the class-name arrays are declared by the committed
 // read-only native v8datamodel/Value.h; ValueDouble2008.cpp (value-double2008-working.json) owns T = double.
@@ -536,3 +518,166 @@ template class boost::signal3<void,std::basic_string<char,std::char_traits<char>
 #include <boost/any.hpp>
 
 template double & boost::any_cast<double &>(boost::any &);
+
+// 0042d3f0 ??$create@VScriptContext@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScriptContext@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::create<RBX::ScriptContext>();
+
+#include <new>
+
+// INFERRED: boost::any::holder<function<void(shared_ptr<Instance>)>>::clone() is `new holder(held)`.
+// fn_006a0920 is operator new(size); fn_006343a0 is the holder copy constructor (held = this+8).
+extern "C" void* __cdecl fn_006a0920(unsigned int size);
+extern "C" void* __fastcall fn_006343a0(void* self, int unusedEdx, void* heldSrc);
+
+extern "C" void* __fastcall fn_00634410(char* self, int unusedEdx)
+{
+    void* mem = fn_006a0920(0x28);
+    if (!mem)
+        return 0;
+    return fn_006343a0(mem, 0, self + 8);
+}
+
+#include <intrin.h>
+
+// INFERRED: slot list layout from disassembly: {begin@+0, end@+0xc/+0x10 of data_t}; vector of 8-byte shared_ptr-like entries.
+struct SpCount { void** vtbl; long use; long weak; };
+struct SlotEntry { void* px; SpCount* pn; };
+struct SlotData { SlotEntry* begin; int pad[2]; SlotEntry* cur; SlotEntry* end; };
+
+extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_004e6300(void* self, int unusedEdx, int arg);
+extern "C" void fn_004915b0(void* slot, SlotData** out);
+
+extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
+{
+    // INFERRED: signal member at +0x108; null means no slots connected
+    char* sig = (char*)self + 0x108;
+    if (*(int*)sig != 0) {
+        SlotData* d;
+        fn_004915b0(sig, &d);
+        for (SlotEntry* it = d->cur; it != d->end; ++it) {
+            SlotEntry tmp = *it;
+            if (tmp.pn)
+                _InterlockedIncrement(&tmp.pn->use);
+            fn_004e6300(&tmp, 0, a1);
+            fn_004d7c00(it->px, 0, a1, a2);
+        }
+    }
+    return 0;
+}
+
+// INFERRED: sub_0063a340 (placeholder name for 0063a340 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Team.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0063a340()
+{
+	return Creatable<Instance>::create<Team>();
+}
+
+}
+
+// INFERRED: sub_0063a3f0 (placeholder name for 0063a3f0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/Clothing.h"
+#include "boost/shared_ptr.hpp"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0063a3f0()
+{
+	return Creatable<Instance>::create<Skin>();
+}
+
+}
+
+// 006154e0: Value::genericConvert<MeshId> (inactive, draft)
+
+// INFERRED: sub_005c2920 (placeholder name for 005c2920 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Rocket.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_005c2920()
+{
+	return Creatable<Instance>::create<Rocket>();
+}
+
+}
+
+// INFERRED: sub_00639f20 (placeholder name for 00639f20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00639f20()
+{
+	return Creatable<Instance>::create<Skin>();
+}
+
+}
+
+// INFERRED: sub_00639fd0 (placeholder name for 00639fd0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00639fd0()
+{
+	return Creatable<Instance>::create<Skin>();
+}
+
+}
+
+
+struct SlotResult {
+    int a0;
+    int a4;
+    int a8;
+    char ac;
+};
+
+extern "C" void* __stdcall fn_005875e0(void* desc);
+extern "C" int __fastcall fn_004d81c0(void* self, int unusedEdx, SlotResult* out, int* a2, int a3, int a4);
+
+// INFERRED: arg1 is a hidden return struct, arg2 a signal desc pointer; ecx is unused.
+extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotResult* out, void* desc, int a3, int a4)
+{
+    if (desc) {
+        void* sig = fn_005875e0(desc);
+        fn_004d81c0((char*)sig + 0x10, 0, out, &a4, a3, 0);
+        return out;
+    }
+    out->a4 = 0;
+    out->a8 = 0;
+    out->ac = 0;
+    return out;
+}
+
+// INFERRED: sub_00637aa0 (placeholder name for 00637aa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "AppUnit49C_2008/Streaming2008.h"
+
+namespace RBX {
+void sub_00637aa0(void* function_obj_ptr, G3D::Color3 a0)
+{
+	typedef Reflection::SignalDescImpl<1, void(G3D::Color3)>::GenericSlotAdapter FunctionObj;
+	FunctionObj* f = reinterpret_cast<FunctionObj*>(function_obj_ptr);
+	(*f)(a0);
+}
+}
+
+// INFERRED: sub_0063a080 (placeholder name for 0063a080 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Teams.h"
+
+namespace RBX {
+
+boost::shared_ptr<RBX::Object> __stdcall sub_0063a080()
+{
+	return RBX::Creatable<RBX::Instance>::create<RBX::Teams>();
+}
+
+}
+
+// 00563f60: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "boost/any.hpp"
+
+template double & __cdecl boost::any_cast<double &>(boost::any & operand);

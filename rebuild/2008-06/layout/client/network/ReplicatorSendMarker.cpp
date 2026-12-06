@@ -23,6 +23,7 @@
 #include "RakPeerInterface.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "BitStream.h"
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -49,5 +50,8 @@ namespace RBX
 
 			return marker;
 		}
+
+		static Reflection::BoundFuncDesc<Replicator, boost::shared_ptr<Reflection::DescribedBase>(), 0> f_sendMarker(
+			&Replicator::sendMarker, "SendMarker", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }

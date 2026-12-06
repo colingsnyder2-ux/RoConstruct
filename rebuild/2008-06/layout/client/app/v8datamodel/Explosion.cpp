@@ -117,7 +117,7 @@ namespace RBX
 			if (blastRadius > 0.0f)
 			{
 				G3D::Array<Primitive*> primitives;
-				World* world = Workspace::getWorldIfInWorkspace(this);
+				World* world = Workspace::getMyWorldFast(this); // the original calls getMyWorldFast (calltarget_check), not getWorldIfInWorkspace
 				float radius = blastRadius;
 				Extents extents = Extents::fromCenterCorner(position, G3D::Vector3(radius, radius, radius));
 				world->getContactManager().getPrimitivesTouchingExtents(extents, NULL, primitives);

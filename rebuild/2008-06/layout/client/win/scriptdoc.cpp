@@ -1,21 +1,3 @@
-// =============================================================================
-// scriptdoc.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/scriptdoc.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // Inactive 2008-06 recovery: the MarshaledListener<..>::EventData rows CScriptEditor.cpp instantiates
 // (application range 00460000..0046c000, between ~CScriptEditor's MarshaledListener members 00464970..00464a40
 // and its ctor 00465010).
@@ -83,6 +65,19 @@ template class std::_Vector_iterator<RBX::MarshaledListener<RBX::Instance,RBX::P
 template class std::_Vector_iterator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
 template class std::vector<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
 template class std::vector<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
+
+#include "CScriptDoc.h"
+
+// CNullDoc::CNullDoc is inline in the original: CNullDoc::CreateObject 00433310 and CScriptDoc::CreateObject
+// 004647b0 call CDocument::CDocument directly and store only the most-derived vtable. CBrowserDoc.h declares it
+// without a body (shared header, not edited), so the empty inline body is supplied here.
+inline CNullDoc::CNullDoc()
+{
+}
+
+// GetRuntimeClass 004638a0, CreateObject 004647b0 (operator new 0x5c). The implicit destructor 00464670 and
+// deleting destructor 004646f0 are emitted with the vtable.
+IMPLEMENT_DYNCREATE(CScriptDoc, CNullDoc)
 
 // INFERRED: the real class names are unknown. Node stands for the polymorphic
 // base (type descriptor 0x92907c) and Target for the type searched for

@@ -403,3 +403,35 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::BodyMover, RBX::sRocket>::Creator::create() const;
+
+#include "v8datamodel/Sky.h"
+
+// The native map places Sky's atexit thunk at 0x007ffa70.
+// The supplied 0x008007d0 disassembly uses Rocket::prop_targetRadius storage.
+// This definition emits the requested Sky symbol.
+
+RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
+    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+
+// 005c1a00 ??$create@VBodyGyro@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyGyro@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+template boost::shared_ptr<RBX::BodyGyro> RBX::Creatable<RBX::Instance>::create<RBX::BodyGyro>();
+
+// 005c1ee0 ??$create@VBodyThrust@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyThrust@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+
+template boost::shared_ptr<RBX::BodyThrust> RBX::Creatable<RBX::Instance>::create<RBX::BodyThrust>();
+
+// INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
+// compile away, so the body is empty. The compiler generates the teardown: the vtable stores, the
+// weak_ptr<PartInstance> release at +0x144, the Connector base vtable store and the Instance::~Instance call.
+// INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds
+// -I<headers>/part-embedded through its native-flags, which this file does not.
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+	BodyMover::~BodyMover()
+	{
+	}
+}

@@ -1,21 +1,3 @@
-// =============================================================================
-// Surfaces.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Surfaces.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 v8datamodel/Surfaces.cpp (application range 005ec000..005f0000): Surfaces members plus the 24 per-face
 // property descriptor statics they return. Inactive native unit against the read-only native v8datamodel/Surfaces.h.
 // Layout (constructor 005ecbb0): six 8-byte Surface members, Top +0x0 (NORM_Y), Bottom +0x8 (NORM_Y_NEG),
@@ -388,3 +370,8 @@ void __stdcall sub_005eecc0(Reflection::DescribedBase* instance, const XmlElemen
 }
 
 }
+
+// 005ed620: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "reflection/Metadata.h"
+
+template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();

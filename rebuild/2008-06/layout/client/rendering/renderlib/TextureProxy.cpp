@@ -129,7 +129,8 @@ static void halveImage_ubyte(GLint components, GLuint width, GLuint height,
 
 namespace RBX { namespace RenderNew {
 extern bool shadeGroupCreated;
-extern Ogre::String shadeResourceGroup;
+// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
+Ogre::String shadeResourceGroup("shadetex");
 bool loadTexture(const std::string&, Ogre::Image&);
 int __fastcall nextPowerOfTwo(int);
 void collectUnusedTextures();
@@ -231,8 +232,8 @@ G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd) {
                     float scale = std::min(heightLimit, widthLimit);
                     scale = std::min(scale, floatProperty);
                     if (image.getWidth() > 128 && image.getHeight() > 128 && scale < 1.0f) {
-                        int width = image.getWidth() * scale;
-                        int height = image.getHeight() * scale;
+                        int width = static_cast<int>(image.getWidth() * scale);
+                        int height = static_cast<int>(image.getHeight() * scale);
                         Ogre::LogManager::getSingleton().logMessage("Texture resized (limit): ("
                             + Ogre::StringConverter::toString(image.getWidth()) + ","
                             + Ogre::StringConverter::toString(image.getHeight()) + ") -> ("
@@ -420,4 +421,25 @@ bool loadTexture(const Ogre::String& filename, Ogre::Image& image)
     }
     }
     return success;
+}
+
+// Collector and helper symbols follow the original identity registry.
+#undef OGRE_NONCLIENT_BUILD
+
+namespace Ogre {
+void releaseUnusedResources(ResourceManager&, const String&, const StringVector&);
+}
+namespace PlayerNativeMaterial {
+void collectUnusedTextures() {
+    static int count = 0;
+    if (++count % 32 == 0) {
+        int before = Ogre::TextureManager::getSingleton().getMemoryUsage();
+        Ogre::StringVector keep;
+        keep.push_back("*\\content\\*");
+        Ogre::releaseUnusedResources(Ogre::TextureManager::getSingleton(), "Texture", keep);
+        int after = Ogre::TextureManager::getSingleton().getMemoryUsage();
+        Ogre::LogManager::getSingleton().logMessage("Tex usage: "
+            + Ogre::StringConverter::toString(before) + " => " + Ogre::StringConverter::toString(after));
+    }
+}
 }

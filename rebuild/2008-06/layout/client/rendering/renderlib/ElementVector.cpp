@@ -4,7 +4,7 @@
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/ElementVector.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/ElementVector.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,7 +17,7 @@
 // =============================================================================
 
 // INFERRED: owner type unknown; analog from server donor 0054c120 (S with 12 byte header then first pointer).
-extern "C" void (__cdecl * _invalid_parameter_noinfo)();
+extern "C" void (__cdecl * _imp___invalid_parameter_noinfo)();
 
 struct Element {
     float x, y, z;
@@ -34,7 +34,7 @@ struct ElementVector {
 Element& ElementVector::sub_0054c120(unsigned int _Pos)
 {
     if (_Pos >= size())
-        _invalid_parameter_noinfo();
+        _imp___invalid_parameter_noinfo();
 
     do {
     } while (false);

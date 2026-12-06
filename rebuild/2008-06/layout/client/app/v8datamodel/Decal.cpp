@@ -1,21 +1,3 @@
-// =============================================================================
-// Decal.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Decal.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::Decal / RBX::Texture unit (Decal.cpp) of the application range 00594000..005a0000 (inactive),
 // against the committed native v8datamodel/Decal.h and FaceInstance.h (read-only). Original unit 00597350..0059898c,
 // dynamic initializers 007f4190..007f42c7, atexit 007fdae0..007fdba9. Verified by
@@ -136,6 +118,42 @@ namespace RBX {
 template<> bool StringConverter<Soundscape::SoundId>::convertToValue(const std::string& text, Soundscape::SoundId& value) { value = Soundscape::SoundId(text); return true; }
 }
 
+#include "reflection/type.h"
+
+namespace RBX { namespace Reflection {
+template<> Soundscape::SoundId& Value::convert<Soundscape::SoundId>() {
+ if (isType<std::string>()) { value = Soundscape::SoundId(boost::any_cast<std::string>(value)); _type = &Type::singleton<Soundscape::SoundId>(); }
+ return genericConvert<Soundscape::SoundId>();
+}
+}}
+
+#include <exception>
+#include <string>
+
+// INFERRED: opaque forward declarations; the function only forwards the two arguments.
+namespace G3D { class TextureManager; }
+
+extern "C" void* fn_006a0920(unsigned int size); // operator new
+extern "C" void* __fastcall fn_007ae4b0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // RenderNew::MegaTextureProxy::MegaTextureProxy
+extern "C" void* __fastcall fn_007b8fb0(void* self, int unusedEdx, G3D::TextureManager& mgr, const std::string& name); // Render::MegaTextureProxy::MegaTextureProxy
+
+// INFERRED: global render factory type selector at 0x942ec4 (0 = RenderNew, 1 = Render)
+extern int g_renderFactoryType;
+
+extern "C" void* fn_00551a30(G3D::TextureManager& mgr, const std::string& name)
+{
+    if (g_renderFactoryType == 0) {
+        void* mem = fn_006a0920(0x64);
+        return mem ? fn_007ae4b0(mem, 0, mgr, name) : 0;
+    }
+    if (g_renderFactoryType == 1) {
+        void* mem = fn_006a0920(0x58);
+        return mem ? fn_007b8fb0(mem, 0, mgr, name) : 0;
+    }
+    const char* msg = "Invalid factory type";
+    throw std::exception(msg);
+}
+
 #include <typeinfo>
 
 // INFERRED: boost::function-style functor manager for a small (8-byte)
@@ -170,4 +188,33 @@ extern "C" void fn_004e7100(const FunctionBufferLike* in, FunctionBufferLike* ou
             out->obj_ptr = 0;
         return;
     }
+}
+
+#include <new>
+
+namespace G3D { class TextureManager; }
+
+// INFERRED: global selecting the render factory (0 = RenderNew, 1 = Render); name guessed.
+extern int g_renderFactoryType; // 0x00942ec4
+
+// RBX::RenderNew::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
+extern "C" void* __fastcall fn_00551e30(void* self, int unusedEdx, G3D::TextureManager& tm, const std::string& name, bool flag);
+// RBX::Render::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
+extern "C" void* __fastcall fn_00551b30(void* self, int unusedEdx, G3D::TextureManager& tm, const std::string& name, bool flag);
+
+// INFERRED: target is an unnamed TextureProxy factory; returns the new proxy (base pointer).
+extern "C" void* fn_00551920(G3D::TextureManager& tm, const std::string& name, bool flag)
+{
+    if (g_renderFactoryType == 0)
+    {
+        void* p = ::operator new(0x60);
+        return p ? fn_00551e30(p, 0, tm, name, flag) : 0;
+    }
+    if (g_renderFactoryType == 1)
+    {
+        void* p = ::operator new(0x54);
+        return p ? fn_00551b30(p, 0, tm, name, flag) : 0;
+    }
+    const char* msg = "Invalid factory type";
+    throw std::exception(msg);
 }

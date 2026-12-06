@@ -320,6 +320,42 @@ boost::shared_ptr<const std::string> ContentProvider::requestContentString(Conte
 }
 }
 
+#include "util/ContentRequest.h"
+#include "util/StandardOut.h"
+
+namespace RBX {
+void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
+{
+    try {
+        std::istringstream input(*text);
+        callback(result, input);
+    } catch (std::exception& error) {
+        StandardOut::singleton()->print(MESSAGE_ERROR, "ContentProvider callback exception: %s", error.what());
+    }
+}
+}
+
+#include <string>
+
+namespace RBX { namespace LDraw2Lua {
+extern boost::once_flag assetFolderOnce;
+extern std::string assetFolder;
+void initializeAssetFolder();
+
+std::string originalAssetFolder()
+{
+    boost::call_once(&initializeAssetFolder, assetFolderOnce);
+    return assetFolder;
+}
+
+std::string resolveMapPath(const char* path)
+{
+    typedef std::string (__cdecl *Append)(const std::string&, const char*);
+    Append append = &std::operator+<char, std::char_traits<char>, std::allocator<char> >;
+    return static_cast<const std::string&>(append(originalAssetFolder(), path));
+}
+} }
+
 #include <typeinfo>
 
 // INFERRED: this is a boost::function small-object functor manager

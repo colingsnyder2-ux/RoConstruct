@@ -421,3 +421,14 @@ INST(Flag)
 INST(Seat)
 
 // retry
+
+// INFERRED: sub_00432810 (placeholder name for 00432810 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00432810()
+{
+	return Creatable<Instance>::create<Hat>();
+}
+
+}

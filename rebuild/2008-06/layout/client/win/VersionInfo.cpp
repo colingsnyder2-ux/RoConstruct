@@ -1,23 +1,6 @@
-// =============================================================================
-// VersionInfo.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/VersionInfo.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "CFileVersionInfo.h"
 
+// Create reuses roc_espclaude_43f0d040995d240c.cpp (0046a220).
 CFileVersionInfo::CFileVersionInfo() : m_wLang(0), m_lpVersionData(NULL)
 {
     Reset();
@@ -87,6 +70,7 @@ CString CFileVersionInfo::GetFileVersion()
     return GetVersionInfo(name);
 }
 
+// Recovered against 2008-06, based on available PJ Naughter/OpenRBX implementation.
 #include <afxwin.h>
 #include "VersionInfo.h"
 
@@ -160,3 +144,28 @@ CString CVersionInfo::GetFileVersionAsString()
     CString key("FileVersion");
     return GetValue(key);
 }
+
+// Inactive 2008-06 native unit: CFileVersionInfo, the version-resource reader unit 0046a200..0046a57f of the
+// application range 00468000..00474000 (verified by tests/record_native_app_unit468_2008.py).
+// The class is declared by the native CFileVersionInfo.h (read-only here); its layout (0x14) is proven by the bodies:
+// ctor 0046a200 / Reset 0046a4b0 store m_wLang +0, m_wCodePage +2 (1252 = 0x4e4), m_lpVersionData +4 (delete[] 006a094a),
+// m_lpTranslation +8, m_nTranslations +0xc and m_pFixedInfo +0x10.
+// Create(HMODULE) 0046a4f0 (GetModuleFileName into a 500-char buffer, then Create(CString)) is not declared by
+// CFileVersionInfo.h: it is built only with NATIVE_APPUNIT468_PENDING against a generated header copy (proposal).
+// A codegen analog: names follow the native header, not the original source.
+
+
+
+
+
+
+#ifdef NATIVE_APPUNIT468_PENDING
+// @0046a4f0 ?Create@CFileVersionInfo@@QAEHPAUHINSTANCE__@@@Z
+BOOL CFileVersionInfo::Create(HMODULE hModule)
+{
+    TCHAR szPath[500];
+    GetModuleFileName(hModule, szPath, 500);
+    CString strPath(szPath);
+    return Create(strPath);
+}
+#endif

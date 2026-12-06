@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f1c00.cpp
+// AutoRecover_0057a840.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f1c00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscKY.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the constructor is a plain thiscall member with no EH, so declare it
-namespace RBX
-{
-class RunService;
-namespace Reflection
-{
-template<class C, class Sig>
-struct SignalDesc {
-    SignalDesc(const char* name, const char* arg);
-};
-}
-}
+// INFERRED: the original is a this-adjustor thunk: "sub ecx,0x150; jmp 0x568d40".
+// The receiver is a secondary-base subobject, so the real object pointer is
+// this - 0x150. The callee is unnamed, so it is declared __fastcall
+// (ecx = this, edx dummy).
+// INFERRED: the target must be defined __cdecl to match the required ABI, so
+// the receiver is taken as a plain parameter. This cannot reproduce the
+// register-only thunk exactly, because plain C++ cannot read ecx.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
 
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> Desc;
-
-extern Desc g_00970c7c;
-extern "C" void fn_007fbae0(void);
-extern "C" int atexit(void (__cdecl *)(void));
-
-extern "C" void fn_007f1c00()
+extern "C" void fn_0057a840(void* self)
 {
-    // INFERRED: constructs the global in place
-    g_00970c7c.Desc::SignalDesc("ConnectionRejected", "peer");
-    atexit(fn_007fbae0);
+    fn_00568d40(reinterpret_cast<char*>(self) - 0x150, 0);
 }

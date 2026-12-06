@@ -1,21 +1,3 @@
-// =============================================================================
-// ScriptContext.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "util/NativeContentProvider.h"
 #include "script/ScriptContext.h"
 #include "lauxlib.h"
@@ -398,7 +380,7 @@ int ObjectBridge::newInstance(lua_State* thread)
         boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(thread, 2);
 
         if (parent)
-            instance->setParent(parent.get());
+            instance->setParent2(parent);
     }
 
     ObjectBridge::push(thread, instance);
@@ -805,9 +787,8 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
                 if (!instance->canSetParent(parent.get()))
                     StandardOut::singleton()->print(MESSAGE_WARNING, "%s should not be a child of %s", instance->getName().c_str(), parent->getName().c_str());
 
-#ifdef NATIVE_LUABRIDGE_PENDING
+                // 0061bda0: original calls Instance::setParent2(shared_ptr) (header inline forwards to setParent); 59.55 vs 56.54 with raw setParent
                 instance->setParent2(parent);
-#endif
             }
         }
         else
@@ -975,3 +956,95 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::sha
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >::GetSet>;
+
+// INFERRED: sub_005a8ec0 (placeholder name for 005a8ec0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include <lua.h>
+
+namespace RBX {
+namespace Lua {
+
+int sub_005a8ec0(const boost::shared_ptr<RBX::Reflection::DescribedBase>& object, lua_State* L)
+{
+    if (RBX::Instance* instance = dynamic_cast<RBX::Instance*>(object.get()))
+    {
+        lua_pushstring(L, instance->getName().c_str());
+        return 1;
+    }
+    lua_pushstring(L, object->getDescriptor().name.toString().c_str());
+    return 1;
+}
+
+}
+}
+
+// 2008-06 native RBX::getVersion 005a8720 (inactive), the lua_CFunction ScriptContext::openState 005aefa0 registers
+// as the global 'version' (declared in native-headers/script/ScriptContext.h). Flags follow
+// ScriptContextRecovery_005aefa0.cpp (the openState unit).
+// Evidence (005a8720, 39 B): c_str() of the std::string at 00970b88 (Network::API::version: the same object the
+// Server SetIncomingPassword / Client Connect paths read; _Myres +0x18 tested against 0x10), lua_pushstring
+// (00612280, placeholder name), return 1.
+#include "Network/API.h"
+
+namespace RBX
+{
+	// 005a8720
+	int getVersion(lua_State* L)
+	{
+		lua_pushstring(L, Network::API::version.c_str());
+		return 1;
+	}
+}
+
+// 2008-06 native Reflection::Value::cast<T>() const instance for the child-list value (inactive). reflection/type.h
+// defines the member template inline (return boost::any_cast<T>(value) on the any at +4); flags line copied from the
+// reflection leaves unit ReflectionDescriptors.cpp.
+// 005ab9e0 ??$cast@V?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@...@std@@@boost@@@Value@Reflection@RBX@@QBE?AV...@XZ
+// (registry; single caller 005abec9 in the Lua bridge run 005ab240..005abf00, next to Value::operator=<std::string>
+// 005ab9a0). Calls any_cast<shared_ptr<const vector<shared_ptr<Instance> > > >(const any&) 005ab240.
+#include "reflection/type.h"
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+#include <vector>
+
+namespace RBX { class Instance; }
+
+template boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >
+RBX::Reflection::Value::cast<boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > >() const;
+
+// INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
+// pointers, so it is not the real ScriptContext (005ae490). It is written as a raw-offset helper
+// using the fn_<addr> convention. The Peer ctor is declared with a single __fastcall parameter
+// (ecx only) because the original does not set edx before the call.
+extern "C" void __fastcall fn_004b4640(void* self); // RBX::Network::Peer::Peer()
+
+struct Local_0049eef0;
+
+extern "C" Local_0049eef0* __fastcall fn_0049eef0(Local_0049eef0* self, int unusedEdx)
+{
+    char* p = (char*)self;
+    fn_004b4640(self);
+    *(void**)(p + 0x00) = (void*)0x822e44;
+    *(void**)(p + 0x10) = (void*)0x822e38;
+    *(void**)(p + 0x14) = (void*)0x822e30;
+    *(void**)(p + 0x20) = (void*)0x822e28;
+    *(void**)(p + 0x24) = (void*)0x822e18;
+    *(void**)(p + 0x44) = (void*)0x822e08;
+    *(void**)(p + 0x64) = (void*)0x822df8;
+    *(void**)(p + 0x84) = (void*)0x822de8;
+    *(void**)(p + 0xa4) = (void*)0x822dd8;
+    *(void**)(p + 0xc4) = (void*)0x822dc8;
+    *(void**)(p + 0x130) = (void*)0x822d98;
+    *(void**)(p + 0x134) = (void*)0x822d8c;
+    return self;
+}
+
+// INFERRED: sub_0042dde0 (placeholder name for 0042dde0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0042dde0()
+{
+	return Creatable<Instance>::create<ScriptContext>();
+}
+
+}

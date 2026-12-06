@@ -1,21 +1,3 @@
-// =============================================================================
-// LuaSignalBridge.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/LuaSignalBridge.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // Inactive 2008-06 native recovery: RBX::Lua signal bridge and script slots.
 // Body shapes follow the donor reconstruction; counted rows are proven by tests/record_native_lua_bridge2008.py.
 #include "LuaBridge2008/LuaSignalBridge2008.h"
@@ -273,12 +255,6 @@ template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
 template class boost::shared_ptr<boost::mutex>;
 template class boost::shared_ptr<boost::signals::connection>;
 template class std::_Vector_const_iterator<boost::any,std::allocator<boost::any> >;
-
-#include "CRobloxApp.h"
-
-ErrorUploader::~ErrorUploader()
-{
-}
 
 // INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
 extern "C" void* fn_006a0920(int size); // INFERRED: operator new(0x2c)

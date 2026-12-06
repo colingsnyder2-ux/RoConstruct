@@ -1,21 +1,3 @@
-// =============================================================================
-// Instance.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/Instance.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::Instance::clone 00559350 and setParent 0055a8f0 drafts (inactive), rows of the v8tree/Instance.cpp
 // unit (AppUnit558_2008Instance.cpp holds the rest; flags are that unit's defaults). Batch 32 replaced the former body
 // of this file: it included work/native-client/lane-drafts/class_RBX_Instance/v8tree/Instance.h, which no longer
@@ -1091,3 +1073,231 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item, sAuthoringSettings>::Creator::create() const;
+
+// INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
+extern "C" void __cdecl fn_005a0a30(int a1, int a2, int a3, int a4);
+
+// INFERRED: unknown global at 0x94b840 (likely a vtable); its address is stored into *b.
+extern "C" char g_0094b840[];
+
+extern "C" void __cdecl fn_005a1260(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_005a0a30(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = (int)g_0094b840;
+}
+
+// INFERRED: the supplied __fastcall declaration for fn_005a0a90 does not fit the
+// disassembly. The caller pushes 4 stack arguments and pops them itself
+// (add esp, 0x10) without setting ecx, so this is declared as plain __cdecl.
+extern "C" int __cdecl fn_005a0a90(int a1, int a2, int a3, int a4);
+
+// INFERRED: the value stored at [b] is a vtable-like data address in the original exe.
+extern "C" int g_0094b8c8[];
+
+extern "C" void __cdecl fn_005a12a0(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        // The low byte is zeroed and the upper bytes of the stack slot are
+        // reused from c, then passed as the 4th argument.
+        char zero = 0;
+        fn_005a0a90(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(void**)b = (void*)g_0094b8c8;
+}
+
+struct Flag
+{
+    bool value;
+};
+
+// INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
+extern "C" char g_0094b940[];
+
+// INFERRED: the call site pushes four stack args and the caller cleans up
+// (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
+// the suggested declaration says __thiscall/__fastcall.
+extern "C" int __cdecl fn_005a0af0(const void* source, void* destination, int operation, Flag flag);
+
+// INFERRED: the target is a functor-manager style routine (source, destination, operation).
+extern "C" void __cdecl fn_005a12e0(const void* source, void* destination, int operation)
+{
+    if (operation != 3)
+    {
+        Flag flag = { false };
+        fn_005a0af0(source, destination, operation, flag);
+    }
+    else
+    {
+        *static_cast<const void**>(destination) = g_0094b940;
+    }
+}
+
+// INFERRED: the disassembly pushes four stack args and the caller pops them
+// (add esp,0x10), with no ecx setup, so the callee is declared cdecl here,
+// as in the verified analog, rather than as the fastcall helper form.
+extern "C" void __cdecl fn_005a0400(int a1, int a2, int a3, int a4);
+
+// INFERRED: the value stored at 0x94ba80 is the address of an unknown global
+// (probably a vtable), so it is declared as an extern symbol.
+extern "C" char g_0094ba80[];
+
+extern "C" void __cdecl fn_005a1380(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_005a0400(a, b, c, *(int*)&zero);
+        return;
+    }
+    *(int*)b = (int)g_0094ba80;
+}
+
+// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size.
+// INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
+// The constructor is declared as a real thiscall member and aliased to fn_0062a360 at link
+// time so no edx dummy load is emitted (original only sets ecx).
+#include <new>
+
+extern "C" void* fn_006a0920(unsigned size);
+extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
+
+struct FuncHolder
+{
+    // INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
+    char raw[0x28];
+
+    static void* operator new(unsigned size) { return fn_006a0920(size); }
+    static void operator delete(void* p) { ::operator delete(p); }
+
+    FuncHolder(const void* value); // INFERRED: == fn_0062a360 (thiscall, 1 stack arg)
+};
+
+#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
+
+extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
+{
+    return new FuncHolder(self->raw + 8);
+}
+
+#include <stdlib.h>
+
+// INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
+struct DescDummy {
+    void ctor(const char* name, const char* argName);
+};
+
+// INFERRED: global object at 0x973ca0
+extern DescDummy g_00973ca0;
+
+extern "C" void fn_007fcac0();
+
+extern "C" void fn_007f2b70()
+{
+    g_00973ca0.ctor("DescendantRemoving", "descendant");
+    atexit((int (__cdecl*)(void))0 == 0 ? (void(__cdecl*)(void))fn_007fcac0 : 0);
+}
+
+// Tail-call thunk: jmp 0x45b2b0
+// INFERRED: callee signature unknown; cdecl, no args touched by this thunk.
+extern "C" void fn_0045b2b0();
+
+extern "C" void fn_0045b820()
+{
+    fn_0045b2b0();
+}
+
+// 2008-06 007fa03c (18 B): dynamic initializer of a one-byte global in the MFC library range: the result of the
+// 007bca0b code-page helper (HttpRecovery_007bca0b.cpp) called with (0, 0x900). Names INFERRED from the body.
+int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage);   // 007bca0b
+unsigned char g_mfcCodePageResult = (unsigned char)Fn007bca0bSetCodePage(0, 0x900);   // 0097f6f0
+
+// 00587590: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+#include "../../../../native-classes/ChangeHistoryFactory.cpp"
+
+// INFERRED: 00587590 is a 5-byte jump to RBX::FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService>::~FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_00587590 : RBX::FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService> { ~Thunk_00587590(); };
+Thunk_00587590::~Thunk_00587590() {}
+
+// 00557f50: explicit instantiation of the class the body at 00557f50 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include <string>
+#include "reflection/Metadata.h"
+
+template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Instance,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::getset<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const>(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const, int);
+
+// 005a1520: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "humanoid/HumanoidStates3.h"
+
+template void RBX::Name::callDoDeclare<RBX::HUMAN::sDead>();
+
+extern "C" void* fn_006a0920(unsigned int size);
+
+// INFERRED: 0x14-byte refcount-style control block; vtable at 0x819868, two counts at +4/+8, payload at +0xc.
+struct CtrlBlock {
+    virtual ~CtrlBlock() {}
+    int uses;
+    int weak;
+    void* ptr;
+    int pad; // INFERRED: size 0x14 requires it
+};
+
+struct Holder {
+    CtrlBlock* block;
+};
+
+// INFERRED: unknown owner class, treated as a holder of one pointer
+extern "C" Holder* __fastcall fn_0045b830(Holder* self, int unusedEdx, void* arg)
+{
+    self->block = 0;
+    CtrlBlock* b = (CtrlBlock*)fn_006a0920(0x14);
+    if (b) {
+        b->uses = 1;
+        b->weak = 1;
+        b->ptr = arg;
+    }
+    self->block = b;
+    return self;
+}
+
+struct FakeBoundProp {
+    void* vtable;       // 0x973d54
+    char pad[0x14];
+    void* heapMember;   // 0x973d6c
+};
+
+// INFERRED: layout of the static BoundProp<TextureId,1> object
+extern FakeBoundProp g_00973d54;
+// INFERRED: base vtable address 0x80b730
+extern char g_0080b730[];
+
+extern "C" void fn_007fc8e0(void)
+{
+    if (g_00973d54.heapMember)
+        ::operator delete(g_00973d54.heapMember);
+    g_00973d54.vtable = g_0080b730;
+}
+
+#include <boost/shared_ptr.hpp>
+#include <boost/enable_shared_from_this.hpp>
+#include "script/Script.h"
+
+// INFERRED: the header path "script/Script.h" is a guess.
+// The previous attempt used an explicit instantiation of the member template
+// constructor, which crashed the compiler (C1001). This version instead forces an
+// implicit instantiation by constructing the shared_ptr from a non-inlined helper.
+// The constructor builds the shared_count (call to 0x456410) and then runs the
+// enable_shared_from_this hookup (weak_this at Script+0xe4).
+// INFERRED: the out-of-line symbol is only emitted if the compiler does not inline
+// the constructor into the helper below; I have not confirmed that it stays out of line.
+
+__declspec(noinline) boost::shared_ptr<RBX::Script> Local_00456f10_make(RBX::Script* s)
+{
+    boost::shared_ptr<RBX::Script> p(s, RBX::Creatable<RBX::Instance>::Deleter());
+    return p;
+}

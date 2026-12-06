@@ -1,89 +1,393 @@
-// =============================================================================
-// AutoRecover_0045dce0.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045dce0.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+extern "C" char g_0083a5d8[];   // INFERRED: unnamed global at 0x0083a5d8 in the original
+extern "C" char g_0083a5e8[];   // INFERRED: unnamed global at 0x0083a5e8 in the original
+extern "C" char g_0083a5f8[];   // INFERRED: unnamed global at 0x0083a5f8 in the original
+extern "C" char g_0083a608[];   // INFERRED: unnamed global at 0x0083a608 in the original
+extern "C" char g_0083a618[];   // INFERRED: unnamed global at 0x0083a618 in the original
+extern "C" char g_0083a628[];   // INFERRED: unnamed global at 0x0083a628 in the original
+extern "C" char g_0083a638[];   // INFERRED: unnamed global at 0x0083a638 in the original
+extern "C" char g_0083a640[];   // INFERRED: unnamed global at 0x0083a640 in the original
+extern "C" char g_0083a648[];   // INFERRED: unnamed global at 0x0083a648 in the original
+extern "C" char g_0083a654[];   // INFERRED: unnamed global at 0x0083a654 in the original
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
 
-// INFERRED: self-contained minimal declarations; the real headers were not available.
-// INFERRED: the function returns the cached controller service as a raw Instance*.
-
-struct Instance;
-
-struct SharedPtrInstance {
-    Instance* px;
-    void*     pn;   // shared_count (control block pointer)
+struct Local_005cdbf0_Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
 };
 
-struct InstanceVector {
-    int                 pad[3];
-    SharedPtrInstance*  first;   // +0x0c relative to the vector base
-    SharedPtrInstance*  last;    // +0x10
+struct Local_005cdbf0_Shared {
+    void* object;
+    Local_005cdbf0_Control* volatile control;
+    __forceinline ~Local_005cdbf0_Shared()
+    {
+        Local_005cdbf0_Control* p = control;
+        if (p) {
+            if (_InterlockedDecrement(&p->strong) == 0) {
+                p->dispose();
+                if (_InterlockedDecrement(&p->weak) == 0)
+                    p->destroy();
+            }
+        }
+    }
 };
 
-namespace boost { void call_once(void (*func)(), long& flag); }   // 00557330 boost::call_once (boost 1.34 once_flag is a long)
-extern "C" int  fn_0045b2b0(void);
-extern "C" const void* fn_0045b160(void);
-extern "C" void fn_0045b820(void);
-extern "C" void fn_0045b6d0(void);
-extern long g_96de94;
-extern long g_96de88;
-extern "C" void __fastcall fn_004124c0(InstanceVector* v, int unusedEdx, unsigned newSize, SharedPtrInstance fill);
-extern "C" SharedPtrInstance* __fastcall fn_00572a90(void* self, int unusedEdx, SharedPtrInstance* out, const void* className);
-extern "C" void __fastcall fn_004025b0(void** dst, int unusedEdx, void** const* src);
-extern "C" void __fastcall fn_00600660(SharedPtrInstance* sp);
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
+struct Local_005cdbf0_Member {
+    char pad[0xac];
+    void Destroy();   // INFERRED: thiscall helper corresponding to fn_005107a0
+};
 
-extern "C" int __fastcall fn_0045dce0(void* self, int unusedEdx)
+struct Local_005cdbf0_Base {
+    volatile unsigned long table0;
+    char pad04[0x0c];
+    volatile unsigned long table10;
+    volatile unsigned long table14;
+    char pad18[8];
+    volatile unsigned long table20;
+    volatile unsigned long table24;
+    char pad28[0x1c];
+    volatile unsigned long table44;
+    char pad48[0x1c];
+    volatile unsigned long table64;
+    char pad68[0x1c];
+    volatile unsigned long table84;
+    char pad88[0x1c];
+    volatile unsigned long tableA4;
+    char padA8[0x1c];
+    volatile unsigned long tableC4;
+    char padC8[0x68];
+    int Destroy();   // INFERRED: thiscall helper corresponding to fn_005cc120
+};
+
+struct Local_005cdbf0 {
+    Local_005cdbf0_Base base;
+    Local_005cdbf0_Member member;
+    Local_005cdbf0_Shared shared;
+};
+
+__forceinline void Local_005cdbf0_body(Local_005cdbf0* self)
 {
-    char* base = static_cast<char*>(self);
-    boost::call_once(fn_0045b820, g_96de94);
-    unsigned idx = static_cast<unsigned>(fn_0045b2b0());
+    self->base.table0 = (unsigned long)&g_0083a654;
+    self->base.table10 = (unsigned long)&g_0083a648;
+    self->base.table14 = (unsigned long)&g_0083a640;
+    self->base.table20 = (unsigned long)&g_0083a638;
+    self->base.table24 = (unsigned long)&g_0083a628;
+    self->base.table44 = (unsigned long)&g_0083a618;
+    self->base.table64 = (unsigned long)&g_0083a608;
+    self->base.table84 = (unsigned long)&g_0083a5f8;
+    self->base.tableA4 = (unsigned long)&g_0083a5e8;
+    self->base.tableC4 = (unsigned long)&g_0083a5d8;
+    Local_005cdbf0_Control* p = self->shared.control;
+    if (p) {
+        if (_InterlockedDecrement(&p->strong) == 0) {
+            p->dispose();
+            if (_InterlockedDecrement(&p->weak) == 0)
+                p->destroy();
+        }
+    }
+    self->member.Destroy();
+    volatile int sink = self->base.Destroy();
+    (void)sink;
+}
 
-    InstanceVector* vec = reinterpret_cast<InstanceVector*>(base + 0x190);
-    unsigned size = static_cast<unsigned>(
-        (reinterpret_cast<char*>(*reinterpret_cast<SharedPtrInstance**>(base + 0x1a0)) -
-         reinterpret_cast<char*>(*reinterpret_cast<SharedPtrInstance**>(base + 0x19c))) >> 3);
+extern "C" void __fastcall fn_005cdbf0(Local_005cdbf0* self, int unusedEdx)
+{
+    Local_005cdbf0_body(self);
+}
 
-    if (idx + 1 > size) {
-        SharedPtrInstance fill = { 0, 0 };
-        fn_004124c0(vec, 0, idx + 1, fill);
+// INFERRED: minimal stand-ins; real headers not available.
+#include <new>
+
+namespace RBX {
+struct TextureId {};
+namespace Reflection {
+    struct DescriptorBase {
+        virtual ~DescriptorBase() {}
+        virtual void f1() {}
+    };
+    struct StringHolder : DescriptorBase {
+        char pad[0x14];
+        void* buffer; // INFERRED: offset 0x18
+        StringHolder() : buffer(0) {}
+        virtual ~StringHolder() {
+            if (buffer)
+                operator delete(buffer);
+        }
+    };
+    template<class T, int N>
+    struct BoundProp : StringHolder {
+        BoundProp() {}
+        virtual ~BoundProp() {}
+    };
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+
+// 2008-06 native RBX::CleanStage recovery, addresses 0064a420 / 0064a460 / 0064a510 (inactive draft).
+// Statement order from the byte-exact analogs src/2008-06/0064a420.cpp, 0064a460.cpp, 0064a510.cpp.
+// The 2008 bodies have no rbx_static_cast assertion, so the downstream stage is reached with a plain
+// static_cast<IWorldStage*> rather than the donor IWorldStage::getDownstreamWS() inline.
+#include "v8world/CleanStage2008.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
+	// 0064a420
+	void CleanStage::sub_0064a420(Joint* j, Primitive* nulling)
+	{
+		if (j->downstreamOfStage(this))
+			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
+	}
+
+	// 0064a460
+	void CleanStage::sub_0064a460(Joint* j, Primitive* p)
+	{
+		if (j->getPrimitive(0) && j->getPrimitive(1) && j->getPrimitive(0) != j->getPrimitive(1))
+		{
+			if (!j->downstreamOfStage(this))
+				static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(j);
+		}
+		else
+		{
+			if (j->downstreamOfStage(this))
+				static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
+		}
+	}
+
+	// 0064a510
+	void CleanStage::sub_0064a510(Edge* e)
+	{
+		if (e->downstreamOfStage(this))
+			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(e);
+		e->removeFromPipeline(this);
+	}
+}
+
+// INFERRED: all type layouts are local; the originals are not in the headers.
+struct Local_00607f90_Vec3 {
+    float x, y, z;
+};
+
+struct Local_00607f90_Geom {
+    char pad[0x10];
+    Local_00607f90_Vec3* vertices;
+};
+
+struct Local_00607f90_Obj {
+    char pad[0x9c];
+    Local_00607f90_Geom* geometry;
+    void* data;
+};
+
+struct Local_00607f90_Contact {
+    char pad0[8];
+    int type;
+    Local_00607f90_Vec3* first;
+    Local_00607f90_Vec3* second;
+    char pad1[0x10];
+    int secondIndex;
+    int firstIndex;
+};
+
+struct Local_00607f90_Self {
+    char pad[0x0c];
+    Local_00607f90_Obj* objects[2];
+};
+
+extern int g_0084aec8[][4];
+
+extern "C" Local_00607f90_Contact* __fastcall fn_00607cc0(Local_00607f90_Self* self, int unusedEdx,
+                                                          void* a, void* b, int type, int c, int d);
+
+extern "C" Local_00607f90_Contact* __fastcall fn_00607f90(Local_00607f90_Self* self, int unusedEdx,
+                                                          int firstObject, int secondObject,
+                                                          int firstIndex, int faceIndex, int secondIndex)
+{
+    Local_00607f90_Obj* secondObjectPtr = self->objects[secondObject];
+    Local_00607f90_Obj* firstObjectPtr = self->objects[firstObject];
+    void* secondData = secondObjectPtr->data;
+    void* firstData = firstObjectPtr->data;
+    Local_00607f90_Contact* result = fn_00607cc0(self, 0, firstData, secondData, 4, firstIndex, secondIndex);
+
+    int offset = g_0084aec8[secondIndex][0] * 3;
+    Local_00607f90_Vec3* second = reinterpret_cast<Local_00607f90_Vec3*>(
+        reinterpret_cast<float*>(self->objects[secondObject]->geometry->vertices) + offset);
+    Local_00607f90_Vec3* first = self->objects[firstObject]->geometry->vertices
+                               + g_0084aec8[faceIndex][firstIndex];
+
+    result->secondIndex = secondIndex;
+    result->firstIndex = firstIndex;
+    result->first = first;
+    result->second = second;
+    result->type = 4;
+    return result;
+}
+
+extern "C" char g_00944328[];   // INFERRED: unnamed global at 0x00944328 in the original
+// INFERRED: the disassembly pushes four stack args and the caller pops them (add esp, 0x10), so the helper is plain cdecl here.
+extern "C" void __cdecl fn_0055cfa0(int a1, int a2, int a3, int a4);
+
+// INFERRED: signature (a, b, c), cdecl
+extern "C" void __cdecl fn_0055d670(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_0055cfa0(a, b, c, *(int*)&zero);
+        return;
+    }
+    // INFERRED: ((int)&g_00944328) is an address in the original, written as a plain immediate.
+    *(int*)b = ((int)&g_00944328);
+}
+
+// INFERRED: the target looks like a bound-functor invoker. The argument is a
+// pointer to a record whose first field is a call function pointer, whose
+// +8 field is a polymorphic helper object, and whose +0x10 field is inline
+// data. The call function takes (a1, a2, 32-byte struct by value).
+
+struct FunctorHelper;
+typedef void (*HelperOp)(void* src, void* dst, int op);
+
+struct FunctorHelperVtbl {
+    HelperOp op;
+};
+
+struct FunctorHelper {
+    FunctorHelperVtbl* vt;
+};
+
+struct BoundArg {
+    FunctorHelper* helper;
+    int pad4;
+    char rest[24];
+};
+
+struct BoundFunctor {
+    void (*call)(int a1, int a2, BoundArg arg);
+    int pad4;
+    FunctorHelper* helper;
+    int padC;
+    char data[16];
+};
+
+extern "C" void fn_0055edd0(BoundFunctor** self, int a1, int a2)
+{
+    BoundFunctor* f = *self;
+    BoundArg arg;
+    arg.helper = 0;
+    if (f->helper) {
+        arg.helper = f->helper;
+        f->helper->vt->op(f->data, arg.rest, 0);
+    }
+    f->call(a1, a2, arg);
+}
+
+#include <typeinfo>
+
+// INFERRED: heap-stored functor of size 0x28 (boost::function-style manager)
+struct ManagerVT {
+    void (__cdecl *fn)(void* a, void* b, int op);
+};
+
+struct StoredFunctor {
+    char pad0[8];
+    ManagerVT* mgr;      // +8
+    char pad1[8];
+    char inner[0x18];    // +0x10 embedded sub-functor storage
+};
+
+extern "C" void* fn_006a0920(int size);
+extern "C" int fn_0055f6a0(void* dst, void* src);
+
+void __cdecl manage(void const* const* in, void** out, int op)
+{
+    if (op == 0) {
+        void* src = (void*)*in;
+        void* p = fn_006a0920(0x28);
+        fn_0055f6a0(p, src);
+        *out = p;
+        return;
+    }
+    if (op == 1) {
+        StoredFunctor* f = (StoredFunctor*)*out;
+        if (f->mgr) {
+            void (__cdecl *d)(void*, void*, int) = f->mgr->fn;
+            void* inner = f->inner;
+            if (d)
+                d(inner, inner, 1);
+            f->mgr = 0;
+        }
+        ::operator delete(f);
+        *out = 0;
+        return;
+    }
+    // INFERRED: type query; original compares against type_info at 0x944430
+    if (*(const std::type_info*)*out == typeid(StoredFunctor)) {
+        *out = (void*)*in;
     } else {
-        unsigned sz = static_cast<unsigned>(vec->last - vec->first);
-        if (idx >= sz)
-            _invalid_parameter_noinfo();
-        if (vec->first[idx].px)
-            return reinterpret_cast<int>(vec->first[idx].px);
+        *out = 0;
     }
+}
 
-    boost::call_once(fn_0045b6d0, g_96de88);
-    SharedPtrInstance svc;
-    fn_00572a90(self, 0, &svc, fn_0045b160());
+extern "C" char g_00944430[];   // INFERRED: unnamed global at 0x00944430 in the original
+// INFERRED: signature of boost-style functor manager (a, b, op); callee is manage(const void* const*, void**, int)
+extern "C" void __cdecl fn_00560f00(int, int, int, int);
 
-    Instance* p = svc.px;
-    if (!p) {
-        fn_00600660(&svc);
-        return 0;
+extern "C" void __cdecl fn_005613b0(int a, int b, int c)
+{
+    if (c != 3)
+    {
+        char zero = 0;
+        fn_00560f00(a, b, c, *(int*)&zero);
+        return;
     }
+    *(int*)b = ((int)&g_00944430);
+}
 
-    unsigned sz = static_cast<unsigned>(vec->last - vec->first);
-    if (idx >= sz)
-        _invalid_parameter_noinfo();
-    SharedPtrInstance* slot = &vec->first[idx];
-    slot->px = p;
-    // shared_count assignment
-    fn_004025b0(&slot->pn, 0, reinterpret_cast<void** const*>(&svc.pn));
-    fn_00600660(&svc);
-    return reinterpret_cast<int>(p);
+#include <string>
+
+// INFERRED: layout from disassembly (string at 0, int at 0x1c).
+struct ContentId {
+    std::string id;
+    int type;
+};
+
+struct CachedContent {
+    int pad0;
+    int pad1;
+    std::string data; // +8
+};
+
+struct ContentProvider;
+
+extern "C" CachedContent* __fastcall fn_00561980(ContentProvider* self, int unusedEdx, ContentId id, int a, const void* b);
+extern "C" bool __fastcall fn_0055bb50(const ContentId* self, int unusedEdx);
+extern "C" bool __fastcall fn_0055f7b0(ContentProvider* self, int unusedEdx, const char* url);
+extern "C" bool __fastcall fn_00560200(ContentProvider* self, int unusedEdx, CachedContent* c);
+
+extern "C" void __fastcall fn_00562670(ContentProvider* self, int unusedEdx, const ContentId* id, int* result, std::string* out)
+{
+    CachedContent* c = fn_00561980(self, 0, *id, 1, 0);
+    if (!c) {
+        if (fn_0055bb50(id, 0) && !fn_0055f7b0(self, 0, id->id.c_str())) {
+            *result = 0;
+            return;
+        }
+        *result = 2;
+        return;
+    }
+    if (!fn_00560200(self, 0, c)) {
+        *result = 2;
+        return;
+    }
+    *out = c->data;
+    *result = 1;
 }

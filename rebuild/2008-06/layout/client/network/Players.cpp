@@ -567,3 +567,19 @@ template class BoundFuncDesc<ScriptContext, void(double), 1>;
 template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>;
 template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
 template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;
+
+struct Fn0049d450Self {
+    char padding[0x1ac];
+    int value; // INFERRED: field at +0x1ac compared and stored by target
+};
+
+extern "C" void __fastcall fn_0040db00(Fn0049d450Self* self, int unusedEdx, void* arg);
+
+extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
+{
+    if (v != self->value) {
+        self->value = v;
+        // edx is passed through unchanged, so the tail call emits no "xor edx, edx"
+        fn_0040db00(self, unusedEdx, reinterpret_cast<void*>(0x97029c));
+    }
+}

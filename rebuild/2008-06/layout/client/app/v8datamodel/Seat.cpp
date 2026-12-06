@@ -1,21 +1,3 @@
-// =============================================================================
-// Seat.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Seat.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::Seat (inactive): one original unit (0063c430..0063d710; classDescriptor 005c3a40, doDeclare
 // 005bfe90 / callDoDeclare 005c0060, atexit 007fe6a0). Evidence in native-headers/v8datamodel/Seat.h.
 // Verified by tests/record_native_seat.py.
@@ -220,6 +202,22 @@ extern "C" SeatFactoryProduct* __fastcall fn_0063c650(SeatFactoryProduct* self, 
     *(int*)(data + offset + 0x130) = offset - 0x2c8;
 
     return self;
+}
+
+// 2008-06 native RBX::SpawnerService member 005d2320 of the original SpawnLocation unit (005d1ba0..005d39f0; the rest is
+// native-classes/SpawnLocation.cpp, not assigned to this batch). Flags copied from SpawnLocation.cpp.
+#include "v8datamodel/SpawnerService.h"
+
+namespace RBX
+{
+	// 005d2320 (registry placeholder func_005d2320; thiscall, plain `ret`; only caller 00578f43 in DataModel 00578ef0, after
+	// ServiceProvider::find<SpawnerService> 00490c30): std::list<SpawnLocation*>::clear inline on spawners (head +0x144,
+	// size +0x148): unlink the head, then operator delete 006a067a of every node. INFERRED name (no symbol, donor or
+	// openrbx declaration; named after RegisterSpawner / UnregisterSpawner).
+	void SpawnerService::ClearSpawners()
+	{
+		spawners.clear();
+	}
 }
 
 struct Local_0063c870 { int a, b, c, d, e; };

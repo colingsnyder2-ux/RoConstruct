@@ -1,21 +1,3 @@
-// =============================================================================
-// GUI.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/gui/GUI.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "gui/Gui.h"
 
 namespace RBX {
@@ -426,4 +408,42 @@ extern "C" int fn_00574fe0(const Instance* context)
     if (client)
         return hasPlayer ? 1 : 2;
     return hasPlayer ? 3 : 4;
+}
+
+// 2008-06 native RBX::EquationDisplay unit (inactive): 00656a50..00656bf0.
+// Layout and addresses in native-headers/gui/EquationDisplay.h; verified by tests/record_native_widget.py.
+#include "gui/EquationDisplay.h"
+
+namespace RBX
+{
+	EquationDisplay::EquationDisplay(const std::string& name, const std::string& equation)
+		: TextDisplay(name, name),
+		  equation(equation)
+	{
+	}
+}
+
+// 2008-06 native RBX::GuiRoot::render2d (placeholder func_00573c00, 167 B, `ret 4`), inactive; the GUI.cpp unit range
+// beside GuiRoot() 00573b10. Identity: slot 24 of the GuiRoot vtable 0082f9fc (RTTI .?AVGuiRoot@RBX@@). Body: Adorn
+// getHeight (+0x18) / getWidth (+0x14) through Vector2int16 into the GuiRoot::canvasSize static 00974d78 / 00974d7c
+// (setCanvasSize has no out-of-line copy), then for each child (numChildren 0048ae20, children +0x108)
+// dynamic_cast<GuiItem*> and the render2d slot (+0x60). Statement shape of the 2007 analog (gui/GUI.cpp); flags from
+// the sibling gui unit GuiPanels.cpp without its widget-rect profile (no Rect use here).
+
+namespace RBX
+{
+	// 00573c00
+	void GuiRoot::render2d(Adorn* adorn)
+	{
+		setCanvasSize(G3D::Vector2(G3D::Vector2int16(adorn->getWidth(), adorn->getHeight())));
+
+		for (unsigned int i = 0; i < numChildren(); ++i)
+		{
+			Instance* instance = getChild(i);   // native Instance.h: (*children)[i].get()
+			GuiItem* item = dynamic_cast<GuiItem*>(instance);
+
+			if (item != NULL)
+				item->render2d(adorn);
+		}
+	}
 }

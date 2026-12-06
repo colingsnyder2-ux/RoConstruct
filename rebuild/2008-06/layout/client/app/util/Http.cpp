@@ -1,21 +1,5 @@
-// =============================================================================
-// Http.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Http.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native WinINet transport of util/Http.cpp (inactive); declarations in native-headers/AppUnit5F8/HttpTransport.h.
+// Verified by tests/record_native_app_unit5f8.py.
 #define _SCL_SECURE_NO_DEPRECATE // required to disable a warning
 #include "AppUnit5F8/HttpTransport.h"
 #include <windows.h>
@@ -29,6 +13,9 @@
 #include <boost/iostreams/filter/gzip.hpp>
 #include "util/ContentProvider.h"   // RBX::MD5Hasher (donor declaration, unchanged in 2008-06)
 
+// Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and
+// .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and
+// throws through a named message string; the WinHttp source reuses the WinINet message text (string bytes in the image).
 class WiniInetRequest_source : public boost::iostreams::device<boost::iostreams::input>
 {
 private:
@@ -81,6 +68,8 @@ public:
 
 namespace RBX
 {
+	// Handle owner (analog name): its destructor is the out-of-line row 005f9440 (InternetCloseHandle) that the transport's unwind
+	// paths call.
 	class WinInetHandle
 	{
 		HINTERNET handle;
@@ -100,6 +89,7 @@ namespace RBX
 		}
 	};
 
+	// 005f9c30
 	void Http::httpGetPostWinInet(bool isPost, std::istream& data, bool compressData, const char* additionalHeaders,
 		std::string& response)
 	{
@@ -240,3 +230,11 @@ namespace RBX
 		}
 	}
 }
+
+// Authentic Boost 1.34.1 stream buffers used by the native HTTP transport.
+// Original destructor ranges: 005f73e0 (compressor), 005f75b0 (decompressor).
+// Source identity remains subject to original RTTI/reference verification.
+#include <boost/iostreams/stream_buffer.hpp>
+
+template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_compressor<std::allocator<char> >, std::char_traits<char>, std::allocator<char>, boost::iostreams::output>;
+template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_decompressor<std::allocator<char> >, std::char_traits<char>, std::allocator<char>, boost::iostreams::input>;

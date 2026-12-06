@@ -1,21 +1,3 @@
-// =============================================================================
-// Humanoid.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::Humanoid (inactive): one original unit (005d74a0..005dccxx; initializers 007f62d0..007f6950,
 // atexit 007ff300..007ff660). Evidence in native-headers/humanoid/Humanoid2008.h; verified by
 // tests/record_native_humanoid2008.py. Bodies after the donor tools/rbxgs Humanoid.cpp where the 2008 bytes agree.
@@ -501,13 +483,190 @@ extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int 
     }
 }
 
-// 2008-06 native RBX::Humanoid statics: modelIsCharacter 005d9a20 (null test, dynamic_cast<ModelInstance*>, tail-jump to
-// ModelInstance::getHumanoid 005d8690) and getLocalHumanoidFromContext 005d9bb0 (findLocalCharacter 0049aca0 first).
-#include "Network/Players.h"
+#include <stdlib.h>
 
-namespace RBX
+// INFERRED: Three-word values represent member-function pointers.
+struct MemberPointer {
+    void (*function)();
+    int adjustment;
+    int virtualOffset;
+};
+
+extern "C" void fn_005dc0c0();
+extern "C" void fn_005d7510();
+extern "C" void __cdecl fn_007ff420();
+extern "C" char g_0097a4cc;
+
+extern "C" void __fastcall fn_005da640(
+    void* self, int unusedEdx, const char* name, const char* category,
+    MemberPointer first, MemberPointer second, int flags);
+
+extern "C" void __cdecl fn_007f6450()
 {
+    // INFERRED: Member-pointer roles and object type are unknown.
+    MemberPointer second = { fn_005dc0c0, -332, 0 };
+    MemberPointer first = { fn_005d7510, -332, 0 };
 
+    fn_005da640(&g_0097a4cc, -332, "WalkToPoint", "Control", first, second, 4);
+    atexit(fn_007ff420);
+}
+
+// INFERRED: Three-word values represent member function pointers.
+struct MemberFunction {
+    void (__cdecl *function)();
+    int adjustment;
+    int virtualBase;
+};
+
+extern "C" char g_0097a4e8;
+extern "C" void __cdecl fn_005d74d0();
+extern "C" void __cdecl fn_005dbf80();
+extern "C" void __cdecl fn_007ff400();
+
+extern "C" int __fastcall fn_005da710(
+    void* self, int unusedEdx, const char* name, const char* category,
+    MemberFunction getter, MemberFunction setter, int flags);
+
+extern "C" void __cdecl fn_007f64b0()
+{
+    MemberFunction getter = { fn_005d74d0, -332, 0 };
+    MemberFunction setter = { fn_005dbf80, -332, 0 };
+    fn_005da710(&g_0097a4e8, -332, "WalkDirection", "Control", setter, getter, 4);
+    atexit(fn_007ff400);
+}
+
+// INFERRED: 12-byte by-value accessor, shaped like an MSVC member-function pointer
+// for a class with virtual inheritance: {address, this-adjust, vbtable offset}.
+struct MemberPtr12 {
+    void* fn;
+    int adj;
+    int vb;
+};
+
+extern "C" int __fastcall fn_005da7e0(void* self, int unusedEdx, const char* name, const char* category, MemberPtr12 a, MemberPtr12 b, int flags);
+
+extern "C" void fn_005dc090();
+extern "C" void fn_005d7500();
+extern "C" void fn_007ff3e0();
+
+// INFERRED: global property descriptor object at 0x0097a2d8
+extern "C" char g_0097a2d8[];
+
+extern "C" void fn_007f6510()
+{
+    MemberPtr12 a;
+    a.fn = (void*)&fn_005dc090;
+    a.adj = -332;
+    a.vb = 0;
+
+    MemberPtr12 b;
+    b.fn = (void*)&fn_005d7500;
+    b.adj = -332;
+    b.vb = 0;
+
+    fn_005da7e0(g_0097a2d8, -332, "WalkRotationalVelocity", "Control", b, a, 4);
+    atexit((void (__cdecl*)())fn_007ff3e0);
+}
+
+// INFERRED: 12-byte by-value descriptor (function pointer, this-adjust, zero), passed on the stack
+struct Local_007f6570 {
+    void* fn;
+    int adj;
+    int zero;
+};
+
+extern "C" void fn_005dc270();
+extern "C" void fn_005d7520();
+extern "C" void fn_007ff3c0();
+extern "C" char g_0097a26c[];
+
+// INFERRED: the 9 stack arguments are two strings, two 12-byte structs and the int 4
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* group,
+                                      Local_007f6570 b, Local_007f6570 a, int flags);
+
+extern "C" void fn_007f6570()
+{
+    // INFERRED: edx still holds the adjust value (-332) at the call, so it is passed as the dummy edx
+    const int adj = -332;
+
+    Local_007f6570 a;
+    a.fn = (void*)fn_005dc270;
+    a.adj = adj;
+    a.zero = 0;
+
+    Local_007f6570 b;
+    b.fn = (void*)fn_005d7520;
+    b.adj = adj;
+    b.zero = 0;
+
+    fn_005da8b0(g_0097a26c, adj, "Jump", "Control", b, a, 4);
+    atexit(fn_007ff3c0);
+}
+
+extern "C" void* fn_006a0920(unsigned int size);
+
+struct Local_005d81d0_Base {};
+struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base {};
+
+typedef int (Local_005d81d0_Obj::*Local_005d81d0_GetFn)() const;
+typedef void (Local_005d81d0_Obj::*Local_005d81d0_SetFn)(int);
+
+struct Local_005d81d0_GetSet {
+    virtual bool isReadOnly() const = 0;
+    virtual bool isWriteOnly() const = 0;
+    virtual int getValue(const void*) const = 0;
+    virtual void setValue(void*, const int&) const = 0;
+};
+
+struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet {
+    Local_005d81d0_GetFn get;
+    Local_005d81d0_SetFn set;
+
+    Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s)
+        : Local_005d81d0_GetSet(), get(g), set(s) {}
+
+    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
+    static void operator delete(void*) {}
+
+    virtual bool isReadOnly() const { return false; }
+    virtual bool isWriteOnly() const { return false; }
+    virtual int getValue(const void* o) const { return (((const Local_005d81d0_Obj*)o)->*get)(); }
+    virtual void setValue(void* o, const int& v) const { (((Local_005d81d0_Obj*)o)->*set)(v); }
+};
+
+struct Local_005d81d0_AutoPtr {
+    Local_005d81d0_GetSet* _Myptr;
+    Local_005d81d0_AutoPtr* set(Local_005d81d0_GetSet* p) { _Myptr = p; return this; }
+};
+
+extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(Local_005d81d0_AutoPtr* __restrict out, Local_005d81d0_GetFn get, Local_005d81d0_SetFn set)
+{
+    int volatile dummy = 0;
+    return out->set(new Local_005d81d0_GetSetImpl(get, set));
+}
+
+#include <vector>
+
+namespace Ogre
+{
+    class Light;
+
+    class Node
+    {
+    public:
+        virtual const std::vector<Light*>& getLights() const;
+    };
+
+    // INFERRED: This is a thunk/import that jumps to the actual implementation
+    // The disassembly shows jmp dword ptr [0x80414c] which is an import table entry
+    extern "C" const std::vector<Light*>& (__thiscall *g_0080414c)(const Node*);
+
+    const std::vector<Light*>& Node::getLights() const
+    {
+        // INFERRED: Call through the import table pointer
+        return g_0080414c(this);
+    }
 }
 
 #include "reflection/property.h"
@@ -521,3 +680,35 @@ void RefPropertyDescriptor::setVariant(RBX::Reflection::DescribedBase* instance,
 }
 }
 }
+
+// INFERRED: 0x0069fd0e is a linker import thunk (jmp [IAT]) into rgmain.dll, not compiled code.
+// INFERRED: no class header was provided, so this declares a minimal Ogre::Renderable.
+// The body tail-calls a dllimport symbol so /O2 emits "jmp dword ptr [__imp_...]".
+// The real thunk comes from linking against rgmain's import library.
+namespace Ogre
+{
+	class Renderable;
+}
+
+// INFERRED: stands in for the rgmain.dll export. A one-argument __fastcall passes `this` in ecx, as __thiscall does.
+extern "C" __declspec(dllimport) unsigned short __fastcall rgmain_getNumWorldTransforms(const Ogre::Renderable* self);
+
+namespace Ogre
+{
+	class Renderable
+	{
+	public:
+		virtual unsigned short getNumWorldTransforms(void) const;
+	};
+
+	unsigned short Renderable::getNumWorldTransforms(void) const
+	{
+		return rgmain_getNumWorldTransforms(this);
+	}
+}
+
+// 006c7dd0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/JointInstance.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sJointInstance>();

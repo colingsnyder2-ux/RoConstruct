@@ -1,10 +1,10 @@
 // =============================================================================
-// cleanstage__CleanStage2008.cpp
+// cleanstage.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/cleanstage__CleanStage2008.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/cleanstage.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -34,7 +34,7 @@ namespace RBX
 
 	void CleanStage::onPrimitiveAdded(Primitive* p)
 	{
-		p->putInPipeline(this);
+		p->putInStage(this);
 		getJointStage()->onPrimitiveAdded(p);
 	}
 
@@ -66,9 +66,10 @@ namespace RBX
 
 	void CleanStage::onEdgeAdded(Edge* e)
 	{
-		e->putInPipeline(this);
+		e->putInStage(this);
 		if (e->getPrimitive(0) && e->getPrimitive(1) && e->getPrimitive(0) != e->getPrimitive(1))
-			getDownstreamWS()->onEdgeAdded(e);
+			// STOPGAP: the downstream pointer is an IWorldStage from this pipeline's constructor.
+			static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(e);
 	}
 
 	void CleanStage::onEdgeRemoving(Edge* e)

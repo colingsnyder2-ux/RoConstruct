@@ -271,3 +271,131 @@ template class BoundFuncDesc<::DHTMLWindow, void(int), 1>;
 
 	}
 }
+
+// 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "v8tree/Instance.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "util/Object.h"
+
+template void std::_Construct<std::pair<RBX::Instance * const,RBX::HistoryItem>,std::pair<RBX::Instance * const,RBX::HistoryItem> >(std::pair<RBX::Instance * const,RBX::HistoryItem> *,std::pair<RBX::Instance * const,RBX::HistoryItem> const &);
+
+// 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
+
+#include <new>
+
+// INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
+extern "C" void* fn_006a0920(int size);
+// INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
+// It returns "this" in eax, like any MSVC constructor.
+extern "C" int __fastcall fn_0042b010(void* self, int unusedEdx, int a1);
+
+// INFERRED: layout is vptr (4 bytes), padding to 8, then the boost::function 'held' member; 0x28 bytes total.
+struct HolderClone
+{
+    char data[0x28];
+
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((int)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
+    }
+
+    // INFERRED: the constructor is not defined here. Its symbol is aliased to
+    // fn_0042b010, so the compiler sees a real, non-inlined constructor call
+    // whose return value (this) is used as the result of the new-expression.
+    explicit HolderClone(const void* heldSrc);
+};
+
+// INFERRED: linker alias from the constructor's mangled name to the extern "C" fastcall helper.
+#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_0042b010@12")
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone() const
+extern "C" void* __fastcall fn_0042b080(void* self, int unusedEdx)
+{
+    // return new holder(held);
+    return new HolderClone((char*)self + 8);
+}
+
+// INFERRED: the callee at 0x5875e0 takes one stack argument (the instance) and
+// returns the signal object. The other four pushed dwords are consumed by
+// fn_0042b400, which has ret 0x10.
+extern "C" char* __stdcall fn_005875e0(int instance);
+extern "C" int __fastcall fn_0042b400(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: ecx is unused by the target; arg1 is an output/result block that is also returned.
+extern "C" int* __fastcall fn_0042b680(void* self, int unusedEdx, int* out, int instance, int a3, int a4)
+{
+    if (instance != 0)
+    {
+        char* sig = fn_005875e0(instance);
+        fn_0042b400(sig + 0x10, 0, (int)out, (int)&a4, a3, 0);
+        return out;
+    }
+    out[1] = 0;
+    out[2] = 0;
+    *((char*)out + 0xc) = 0;
+    return out;
+}
+
+extern "C" char g_00810618[];
+
+// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
+// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
+// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
+struct Triple {
+    unsigned int a, b, c;
+};
+
+// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue
+// INFERRED: takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Triple* value);
+
+struct EventHandler {
+    void* state;
+    unsigned int reserved;
+    Triple payload;
+
+    EventHandler* attach(Triple value, unsigned int unused);
+};
+
+EventHandler* EventHandler::attach(Triple value, unsigned int unused)
+{
+    Triple local = value;
+    state = 0;
+
+    if (!fn_0060a2f0(&local)) {
+        Triple* destination = &payload;
+        if (destination)
+            *destination = local;
+        state = reinterpret_cast<void*>(g_00810618);
+        return this;
+    }
+
+    state = 0;
+    return this;
+}
+
+// Content COM object map entry, inactive pending provider and ABI proof.
+#include <afx.h>
+
+OBJECT_ENTRY_AUTO(CLSID_Content, CContent)

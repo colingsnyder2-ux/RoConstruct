@@ -1,10 +1,10 @@
 // =============================================================================
-// Commands__NativeLinkReflectionBodies.cpp
+// NativeLinkReflectionBodies.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Commands__NativeLinkReflectionBodies.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/NativeLinkReflectionBodies.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -23,7 +23,19 @@
 #include "reflection/enumconverter.h"
 #include "reflection/signal.h"
 #include "v8xml/XmlElement.h"
+#include "util/Utilities.h"
 #include <G3D/Vector2int16.h>
+#include <cstdio>
+
+namespace RBX
+{
+template<> std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value) {
+    char buf[64]; std::sprintf(buf, "%d, %d", (int)value.x, (int)value.y); return buf;
+}
+template<> std::string StringConverter<float>::convertToString(const float& value) {
+    char buf[64]; std::sprintf(buf, "%g", (double)value); return buf;
+}
+}
 
 namespace RBX { namespace Reflection {
 
@@ -60,6 +72,7 @@ RBX_ENUM_TPD(CRenderSettings::ShadowMode)
 template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
 template bool TypedPropertyDescriptor<std::string>::isWriteOnly() const;
 template bool TypedPropertyDescriptor<G3D::Vector2int16>::isWriteOnly() const;
+template<> std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* instance) const { return getValue(instance); }
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
@@ -71,3 +84,9 @@ template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>
 template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::ShadowMode>::hasStringValue() const;
 
 }}
+
+namespace RBX
+{
+class SimBody { public: ~SimBody(); };
+SimBody::~SimBody() {}
+}

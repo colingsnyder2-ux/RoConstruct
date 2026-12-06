@@ -1,21 +1,3 @@
-// =============================================================================
-// DataModel.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::DataModel::closeDataModel 0057b800 (static, 496 B), a row of the DataModel unit (inactive).
 // Identity: registry ?closeDataModel@DataModel@RBX@@SAXV?$shared_ptr@VDataModel@RBX@@@boost@@_N@Z; caller
 // CWorkspace (closeDataModel(dataModel, true)). Shape after the donor tools/openrbx v8datamodel/DataModel.cpp
@@ -636,40 +618,17 @@ template boost::shared_ptr<ControllerService> Creatable<Instance>::create<Contro
 
 template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,void>;
 
-// 2008-06 00577460 (75 B, ret 4): DataModel gui/input event hook. While running (+0x259): forwards a non-empty event
-// to 00575ba0, then, unless the run object (+0x20c, mode +0x1b4) is in mode 1, raises the workspace's notifier
-// (+0x204 -> +0x344, 576940) with a cleared one-byte argument. Names INFERRED from call shapes only.
-struct Fn00577460Event { void* first; };
-struct Fn00577460Arg { unsigned char flag; unsigned char pad[3]; };   // passed by value (4 bytes pushed)
-struct Fn00577460Notifier { void raise(Fn00577460Arg arg); };           // 00576940
-struct Fn00577460Owner { char pad[0x344]; Fn00577460Notifier notifier; };
-struct Fn00577460Run { char pad[0x1b4]; int mode; };
-struct Fn00577460Self {
-    char pad0[0x204];
-    Fn00577460Owner* owner;
-    char pad1[0x20c - 0x208];
-    Fn00577460Run* run;
-    char pad2[0x259 - 0x210];
-    bool running;
-    void onEvent(Fn00577460Event* ev);   // 00575ba0
-    void handle(Fn00577460Event* ev);    // 00577460
-};
-void Fn00577460Self::handle(Fn00577460Event* ev)
-{
-    if (running) {
-        if (ev->first)
-            onEvent(ev);
-        switch (run->mode) {   // INFERRED: switch form compiles to mov/sub eax,1/je like the target
-        case 1:
-            break;
-        default: {
-            Fn00577460Arg arg;
-            arg.flag = 0;
-            owner->notifier.raise(arg);
-        }
-        }
-    }
-}
+// DescribedNonCreatable<DataModel, ServiceProvider, sDataModel>::DescribedNonCreatable() 0057abf0 (inactive), the
+// inline reflection/reflection.h constructor that the DataModel unit (00574f10..0057c1af) emits for DataModel().
+// Identity: the registry row of 0057abf0 carries the GlobalSettings name (??0?$DescribedNonCreatable@VGlobalSettings@..),
+// but the constructor stores vtable 008302ac whose RTTI locator names
+// .?AV?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX@@; the real
+// GlobalSettings instance is 00568ed0 (AppUnit568GlobalSettings.cpp). It calls the inline
+// NonFactoryProduct<ServiceProvider, sDataModel>() 0057a7b0 (registry name also says sGlobalSettings) and
+// Described<DataModel, ...>::classDescriptor() 005788c0 for the descriptor at +0x1c.
+
+// 0057abf0
+template RBX::DescribedNonCreatable<RBX::DataModel, RBX::ServiceProvider, RBX::sDataModel>::DescribedNonCreatable();
 
 // 2008-06 00578c20 (128 B, ret 4): DataModel helper that hands the shared per-process G3D::Array<Vector4> + flags
 // object (00577690, function-local static) to the local Players/Player by run mode (00574fe0: 0 = none, 1-2 = client
@@ -719,3 +678,72 @@ void Fn00578c20Self::applyRenderState(RBX::RenderArrayState* arg)
     }
     }
 }
+
+// INFERRED: 005a0e30 is a thiscall tail thunk: forwards this->member (+0x2e4) as `this` of 0x5e9520.
+struct Fn005e9520Target { void run(); };
+struct Fn005a0e30Self {
+    char pad[0x2e4];
+    Fn005e9520Target* member;
+    void forward();
+};
+void Fn005a0e30Self::forward() { member->run(); }
+
+// 004b3750: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Backpack.h"
+
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+
+// STOPGAP: typed DataModel::clearContents + ~DataModel (replaces broken anonymous shims)
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Lighting2008.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/SpawnerService.h"
+
+namespace RBX {
+void DataModel::clearContents()
+{
+    workspace->setMouseCommand(NULL);
+    workspace->removeAllChildren();
+    workspace->setCamera(NULL);
+    starterPackService->removeAllChildren();
+    if (Teams* teams = find<Teams>())
+        teams->removeAllChildren();
+    if (SpawnerService* spawners = find<SpawnerService>())
+        spawners->ClearSpawners();
+    if (ChangeHistoryService* history = find<ChangeHistoryService>())
+        history->reset();
+    if (Lighting* lighting = find<Lighting>())
+        lighting->removeAllChildren();
+    if (ScriptContext* script = find<ScriptContext>())
+    {
+        script->closeState();
+        ScriptContext::propScriptsDisabled.setValue(script, false);
+    }
+}
+
+DataModel::~DataModel()
+{
+    if (runService)
+        runService->Notifier<RunService, RunTransition>::removeListener(this);
+}
+
+template<> const Name& NonFactoryProduct<ServiceProvider, sDataModel>::getClassName() const
+{
+    return Name::declare<sDataModel>();
+}
+}
+
+// 00578160 ?create@Creator@?$FactoryProduct@VLocalBackpackItem@RBX@@VWidget@2@$1?sLocalBackpackItem@2@3QBDB@RBX@@UBE?AV?$shared_ptr: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "gui/Widget.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;

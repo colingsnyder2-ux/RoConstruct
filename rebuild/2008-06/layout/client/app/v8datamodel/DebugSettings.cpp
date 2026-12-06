@@ -1,21 +1,3 @@
-// =============================================================================
-// DebugSettings.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // 2008-06 native RBX::DebugSettings (inactive): the "Throttle" / "Profiling" accessors and setShowWorldCoordinateFrames
 // of the original DebugSettings unit (getters 00563170..005631a0, setters 005639f0 / 00563a20 / 00565cb0..00565d10).
 // The rest of the class is native-classes/DebugSettings.cpp and DebugSettingsCoordinateGetters.cpp (read-only); flags
@@ -571,4 +553,132 @@ bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, co
 }
 
 }
+}
+
+// Soundscape::playCountProperty 00977010: PropDescriptor<SoundChannel, int> "PlayCount" / "Data", getter 005b65a0, setter
+// 005bda10, flags 4 (STREAMING); constructed by the static initializer at 007f5370 (ctor 005bbb70) and read by
+// SoundChannel::play/stop/setPlayCount through raisePropertyChanged. External linkage: SoundChannel.cpp declares it extern.
+#include "util/Sound.h"
+
+namespace RBX
+{
+	namespace Soundscape
+	{
+		Reflection::PropDescriptor<SoundChannel, int> playCountProperty("PlayCount", "Data", &SoundChannel::getPlayCount, &SoundChannel::setPlayCount, Reflection::PropertyDescriptor::STREAMING);
+	}
+}
+
+// INFERRED: no native headers were available for this class, so the layout and the
+// callee signatures below are reconstructed from the disassembly alone.
+// The disassembly has SEH states 0..0xc, so the original has member destructors that
+// this version does not reproduce.
+
+struct TreeHead {
+    void* head;      // +0x00 sentinel node pointer
+    int   pad[2];    // +0x04, +0x08
+    int   f0c;       // +0x0c
+    int   f10;       // +0x10
+    int   f14;       // +0x14
+};
+
+struct ErrorReportingEnumDesc {
+    void*    vtable;          // +0x00
+    char     base[0x2c];      // +0x04 .. +0x2f (base EnumDescriptor data)
+    char     mapA[0x20];      // +0x30
+    char     mapB[0x20];      // +0x50
+    TreeHead t0;              // +0x70
+    TreeHead t1;              // +0x88
+    TreeHead t2;              // +0xa0
+    TreeHead t3;              // +0xb8
+    TreeHead t4;              // +0xd0
+};
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern char g_009452c4[];
+extern char g_0082e308[];
+extern char g_0082e3a0[];
+extern char g_0082e390[];
+extern char g_0082e380[];
+
+static inline void initTree(TreeHead* t)
+{
+    void** node = (void**)fn_006a0920(4);
+    if (node)
+        *node = t;
+    else
+        node = 0;
+    t->head = node;
+    t->f0c = 0;
+    t->f10 = 0;
+    t->f14 = 0;
+}
+
+extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc* self, int unusedEdx)
+{
+    char tmpA;
+    char tmpB;
+
+    fn_0056c590(self, 0, g_0082e3a0, g_009452c4);
+    self->vtable = g_0082e308;
+    fn_00446110(self->mapA, 0, &tmpA, &tmpB);
+    fn_00446110(self->mapB, 0, &tmpA, &tmpB);
+    initTree(&self->t0);
+    initTree(&self->t1);
+    initTree(&self->t2);
+    initTree(&self->t3);
+    initTree(&self->t4);
+    fn_0064d530(self, 0, 0, g_0082e390);
+    fn_0064d530(self, 0, 1, g_0082e380);
+    return self;
+}
+
+// 005654a0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Camera.h"
+
+template void RBX::Name::callDoDeclare<RBX::sCamera>();
+
+// 00565790: explicit instantiation of the class the body at 00565790 stores the vftable of (RTTI identity, twin_lane.py, no model)
+#include "reflection/Metadata.h"
+
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// 00565870: explicit instantiation of the class the body at 00565870 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+// INFERRED: header-free model of the compiler-generated atexit destructor
+// for Sky::prop_SkyRt. The static object lives at 0x974750; its member at
+// 0x974768 is a heap pointer, and the vtable is reset to 0x80b730.
+extern void* g_00974768;
+extern const void* g_00974750;
+extern const char g_0080b730[];
+
+extern "C" void fn_007fced0(void)
+{
+    if (g_00974768)
+        operator delete(g_00974768);
+    g_00974750 = g_0080b730;
+}
+
+// INFERRED: sub_00408ce0 (placeholder name for 00408ce0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Teams.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00408ce0()
+{
+	return Creatable<Instance>::create<Teams>();
+}
+
 }
