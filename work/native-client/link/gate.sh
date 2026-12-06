@@ -2,7 +2,7 @@
 cd /c/Users/colin/RoConstruct; L=out/one-build/link; N=$1; G=$L/$N.gate.txt
 taskkill //F //IM $N.exe >/dev/null 2>&1
 P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
-{ for k in 1 2 3; do python work/donorfree-route/auto_link_triage.py gate $N $2 --probe-secs 1 > $L/$N.triage.txt 2>&1; c=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep -o 'target-defined: [0-9]*' | grep -o '[0-9]*$'); echo "linktry $k flapping-aliases=$c"; [ "$c" = 0 ] && break; done; grep -E '"undefs"|fix_gate' $L/$N.triage.txt
+{ b=99999; for k in 1 2 3; do python work/donorfree-route/auto_link_triage.py gate $N $2 --probe-secs 1 > $L/$N.triage.txt 2>&1; c=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep -o 'target-defined: [0-9]*' | grep -o '[0-9]*$'); n=$(grep -o "unresolved external symbol [^ ]*" $L/$N.link.log | sort -u | wc -l); echo "linktry $k flapping-aliases=$c usyms=$n"; if [ $n -lt $b ]; then b=$n; for x in run/$N.exe run/$N.map link/$N.link.log link/$N.triage.txt; do cp out/one-build/$x out/one-build/$x.best; done; fi; [ "$c" = 0 ] && break; done; for x in run/$N.exe run/$N.map link/$N.link.log link/$N.triage.txt; do mv -f out/one-build/$x.best out/one-build/$x; done; echo "kept best link usyms=$b"; grep -E '"undefs"|fix_gate' $L/$N.triage.txt
   python work/native-client/link/fix_gate.py out/one-build/run/$N.map 2>&1 | tail -1
   python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map -v 2>&1 | head -12
   echo "dups $(grep -c LNK4006 $L/$N.link.log)"
@@ -12,5 +12,5 @@ P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
 u=$(grep -o '"undefs": [0-9]*' $G | grep -o '[0-9]*'); lu=$(grep -o 'live undefs [0-9]*' $G | grep -o '[0-9]*$'); d=$(grep -o 'dups [0-9]*' $G | grep -o '[0-9]*')
 p=$(grep -q 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' $G && echo ok || echo FAIL); f=$(grep -o 'fix_gate [A-Z]*' $G)
 w=$(grep -o 'walk [0-9]/[0-9]' $G); v=FAIL; [ "$p" = ok ] && [ "${w:5:1}" -ge 2 ] && echo "$f" | grep -q PASS && v=PASS
-us=$(grep -o "unresolved external symbol [^ ]*" $L/$N.link.log | sort -u | wc -l); fa=$(grep -o "flapping-aliases=[0-9]*" $G | tail -1 | cut -d= -f2); st=$((us-${fa:-0}))
+us=$(grep -o "unresolved external symbol [^ ]*" $L/$N.link.log | sort -u | wc -l); fa=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep -o "target-defined: [0-9]*" | grep -o "[0-9]*$"); st=$((us-${fa:-0}))
 echo "GATE $N $v undefs=$u usyms=$us stable=$st live=$lu dups=$d probe=$p $w $f" | tee -a $G

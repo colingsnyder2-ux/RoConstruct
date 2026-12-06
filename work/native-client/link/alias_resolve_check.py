@@ -31,6 +31,8 @@ def main():
     bad = []
     for f, ts in al.items():
         if f in unres and any(t in defined for t in ts): bad.append(f)
+    for f, ts in objal.items():
+        if f not in al and f in unres and any(t in defined for t, _ in ts): bad.append(f); al.setdefault(f, [ts[0][0]])
     print('rsp aliases %d, obj-directive aliases %d' % (len(al), len(objal)))
     print('UNRESOLVED-with-target-defined: %d' % len(bad))
     for f in bad: print('  ', f[:70], '->', al[f][0][:60])
