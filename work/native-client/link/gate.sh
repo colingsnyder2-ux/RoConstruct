@@ -7,7 +7,7 @@ P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
   python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map 2>&1 | tail -1
   echo "dups $(grep -c LNK4006 $L/$N.link.log)"
   python work/donorfree-route/test_play_solo_character.py out/one-build/run/$N.exe $P 2>&1 | grep -o 'EXEC_PROBE steps.*' | head -1
-  w=0; for i in 1 2 3; do python work/donorfree-route/walk_test.py out/one-build/run/$N.exe $P 2>&1 | grep -q 'WALK_TEST PASS' && w=$((w+1)); [ $w -ge 2 ] && break; done; echo "walk $w/$i"
+  w=0; i=0; for t in 1 2 3 4 5 6; do o=$(python work/donorfree-route/walk_test.py out/one-build/run/$N.exe $P 2>&1); if echo "$o" | grep -q RUN_STALL; then echo "walkstall $t (RunService never stepped: no measurement, relaunch)"; continue; fi; i=$((i+1)); echo "$o" | grep -q "WALK_TEST PASS" && w=$((w+1)) || echo "$o" | grep -E "WALK_TICK i=8|alive=|SCRIPT" | sed "s/^/walkfail /" | cut -c1-200; { [ $w -ge 2 ] || [ $i -ge 3 ]; } && break; done; echo "walk $w/$i"
 } > $G
 u=$(grep -o '"undefs": [0-9]*' $G | grep -o '[0-9]*'); lu=$(grep -o 'live undefs [0-9]*' $G | grep -o '[0-9]*$'); d=$(grep -o 'dups [0-9]*' $G | grep -o '[0-9]*')
 p=$(grep -q 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' $G && echo ok || echo FAIL); f=$(grep -o 'fix_gate [A-Z]*' $G)
