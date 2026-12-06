@@ -5,6 +5,7 @@ import sys, json, subprocess, shutil, pathlib, re
 R = pathlib.Path(r'C:\Users\colin\RoConstruct'); NS = R / 'out/one-build/native-sources'
 args = [(lambda m: [m.group(1), m.group(2), m.group(3)] if m else [a])(re.match(r'(.+):([0-9a-fA-F]{8}):([^:]+)$', a)) for a in sys.argv[1:]]
 srcs = [pathlib.Path(a[0]).stem for a in args]
+CANON = {l.strip().strip('"').replace(chr(92), '/').rsplit('/', 1)[-1].lower() for l in open(R / 'work/native-client/link/canonical.rsp')}
 man = R / 'work/native-client/link/_ncb-manifest.json'
 man.write_text(json.dumps({'jobs': [{'source': 'native-classes/%s.cpp' % s, 'checks': [{'addr': a[1], 'symbol': a[2]}] if len(a) > 2 else []} for s, a in zip(srcs, args)]}))
 out = subprocess.run([sys.executable, str(R / 'rebuild/2008-06/tests/native_check_runner.py'), '--workers', '2', 'run', str(man)], capture_output=True, text=True).stdout
@@ -15,6 +16,7 @@ for u in sorted(run.glob('unit-*')):
     stem = m and m.group(1); obj = u / 'candidate.obj'
     if stem and obj.exists():
         shutil.copy(obj, NS / (stem + '.obj'))
+        if (stem + '.obj').lower() in CANON: print('WARN', stem, 'is in canonical.rsp: live link changed, gate before relying on it')
         rows = [r for p in u.glob('*.json') for d in [json.loads(p.read_text(errors='replace'))] if isinstance(d, dict) for r in d.get('checks', []) if isinstance(r, dict) and 'score' in r]
         print(stem, 'ok', NS / (stem + '.obj'), *('%s:%s:%.2f' % (r.get('addr'), r.get('status'), r.get('score', 0)) for r in rows))
     else:
