@@ -81,7 +81,7 @@ def sig(s):
     except (Bad, IndexError): return None
 
 ADDR = re.compile(r'(?:fn|func|sub|loc)_([0-9a-fA-F]{8})|^([0-9a-fA-F]{8})')
-MAP = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'out', 'one-build', 'run', 'playsolo30.map'))
+MAP = os.environ.get('ROC_MAP') or os.path.normpath(os.path.join(HERE, '..', '..', '..', 'out', 'one-build', 'run', open(os.path.join(HERE, 'canonical.gate')).read().split()[1] + '.map'))  # canonical gate's map
 TOYTO = re.compile(r'^\?\??[0-9A-Z_]{0,2}[A-Za-z_][A-Za-z0-9_]*@@')  # single-scope name = analog placeholder, not RBX::/boost::/std::
 def collide(rows, defobjs):
     """TO defined by >=2 objs -> alias-collide.tsv; used obj from link map vs FROM's address"""
