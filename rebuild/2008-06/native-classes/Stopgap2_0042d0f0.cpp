@@ -1,4 +1,4 @@
-// STOPGAP: functional rewrite from disassembly, not exact
+// EXACT (nc_build 100.00 each): fn_0042d0f0, fn_004ac620, fn_00576630, fn_00576750, fn_00576c80 (link-name analogs). Former STOPGAP: functional rewrite.
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // INFERRED: these are boost::detail::shared_count::shared_count(T* p, Creatable<Instance>::Deleter d) instantiations (0042d0f0 /
 //   004ac620 / 00576630 / 00576750) and shared_count(T* p) (00576c80): new sp_counted_impl block {vtbl, use=1, weak=1, p[, deleter]}, store it in
