@@ -1,0 +1,50 @@
+{
+ "00459670": {
+  "from_addr": "00547200",
+  "name": "??$_Copy_backward_opt@PAPAVLight@Ogre@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVLight@Ogre@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+  "old_name_at_correct": "??$_Copy_backward_opt@PAPAV?$Listener@VPlayers@Network@RBX@@VSuperSafeChanged@3@@RBX@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAV?$Listener@VPlayers@Network@RBX@@VSuperSafeChanged@3@@RBX@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+  "registry_name_at_from": "??$_Copy_backward_opt@PAPAVLight@Ogre@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVLight@Ogre@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+  "size": 48,
+  "source": "AutoRecover_00690460.cpp"
+ },
+ "004a8010": {
+  "from_addr": "00553710",
+  "name": "??0?$vector@U?$sub_match@PBD@boost@@V?$allocator@U?$sub_match@PBD@boost@@@std@@@std@@QAE@ABV01@@Z",
+  "old_name_at_correct": "func_004a8010",
+  "registry_name_at_from": "??0?$vector@U?$sub_match@PBD@boost@@V?$allocator@U?$sub_match@PBD@boost@@@std@@@std@@QAE@ABV01@@Z",
+  "size": 255,
+  "source": "Boostcregex.cpp"
+ },
+ "005187a0": {
+  "from_addr": "00541ed0",
+  "name": "??DMatrix4@Ogre@@QBE?AV01@ABV01@@Z",
+  "old_name_at_correct": "?equal_range@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPartInstance@RBX@@@std@@V?$allocator@PAVPartInstance@RBX@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@PAVPartInstance@RBX@@U?$less@PAVPartInstance@RBX@@@std@@V?$allocator@PAVPartInstance@RBX@@@4@$0A@@std@@@std@@V123@@2@ABQAVPartInstance@RBX@@@Z",
+  "registry_name_at_from": "??DMatrix4@Ogre@@QBE?AV01@ABV01@@Z",
+  "size": 22,
+  "source": "OgreMainOgreAlignedAllocator.cpp"
+ },
+ "005ae490": {
+  "from_addr": "004a15f0",
+  "name": "??0ScriptContext@RBX@@QAE@XZ",
+  "old_name_at_correct": "func_005ae490",
+  "registry_name_at_from": "??0ScriptContext@RBX@@QAE@XZ",
+  "size": 504,
+  "source": "ScriptContextLifetime.cpp"
+ },
+ "00649130": {
+  "from_addr": "005e7400",
+  "name": "?getMoment@Ball@RBX@@UBE?AVMatrix3@G3D@@M@Z",
+  "old_name_at_correct": "?getMomentSolid@Ball@RBX@@ABE?AVMatrix3@G3D@@M@Z",
+  "registry_name_at_from": "?getMoment@Ball@RBX@@UBE?AVMatrix3@G3D@@M@Z",
+  "size": 58,
+  "source": "Ball.cpp"
+ },
+ "00651210": {
+  "from_addr": "0045a030",
+  "name": "?onEvent@CRobloxView@@UAEXPBVServiceProvider@RBX@@UServiceAdded@3@@Z",
+  "old_name_at_correct": "?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildAdded@2@@Z",
+  "registry_name_at_from": "?onEvent@CRobloxView@@UAEXPBVServiceProvider@RBX@@UServiceAdded@3@@Z",
+  "size": 55,
+  "source": "CRobloxView.cpp"
+ }
+}
