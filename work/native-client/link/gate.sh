@@ -2,7 +2,7 @@
 cd /c/Users/colin/RoConstruct; L=out/one-build/link; N=$1; G=$L/$N.gate.txt
 taskkill //F //IM $N.exe >/dev/null 2>&1
 P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
-{ python work/donorfree-route/auto_link_triage.py gate $N $2 --probe-secs 1 2>&1 | grep -E '"undefs"|fix_gate'
+{ for k in 1 2 3; do python work/donorfree-route/auto_link_triage.py gate $N $2 --probe-secs 1 > $L/$N.triage.txt 2>&1; c=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep -o 'target-defined: [0-9]*' | grep -o '[0-9]*$'); echo "linktry $k flapping-aliases=$c"; [ "$c" = 0 ] && break; done; grep -E '"undefs"|fix_gate' $L/$N.triage.txt
   python work/native-client/link/fix_gate.py out/one-build/run/$N.map 2>&1 | tail -1
   python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map -v 2>&1 | head -12
   echo "dups $(grep -c LNK4006 $L/$N.link.log)"
