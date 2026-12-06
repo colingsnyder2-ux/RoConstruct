@@ -14,10 +14,15 @@ for l in objs:
 if ch: json.dump(cache, open(C, 'w'))
 defc = collections.Counter(s for v in D.values() for s in set(v))
 to = set(m.group(1) for l in rsp for m in [re.match(r'"?/alternatename:[^=]+=(.*?)"?$', l.strip())] if m)
-def active(p):  # obj has effects beyond its external symbols: linker directives or CRT init/term/TLS sections
+def dirs(p):  # (has CRT/TLS section, set of effective linker directives)
+    crt, ds = False, set()
     for n, raw in objdefs.sections(p):
-        if n.startswith(('.CRT$', '.tls')) or (n == '.drectve' and re.search(rb'/(alternatename|include|export|merge|section|entry)', raw, re.I)): return True
-    return False
+        if n.startswith(('.CRT$', '.tls')): crt = True
+        if n == '.drectve': ds |= {t.decode('latin1') for t in re.findall(rb'/[A-Za-z]+(?::"[^"]*"|:\S+)?', raw)}
+    return crt, ds
+DI = {l: dirs(l.strip().strip('"')) for l in objs}
+def active(p):  # CRT init/TLS always; directives only if no other obj carries the same directive (checked again below vs kept set)
+    return DI['"%s"' % p if '"%s"' % p in DI else p][0]
 red = [l for l in objs if D[l] and not active(l.strip().strip('"')) and all(defc[s] > 1 or (not U[s] and s not in to) for s in D[l])]
 # an obj counted as "other definer" for another candidate may itself be dropped: keep only candidates whose duplicate symbols have a definer outside the candidate set
 # 1:1 rule: drop only LOSERS - for every duplicated symbol an EARLIER obj (link order) that is not itself dropped already
@@ -28,5 +33,7 @@ for l in objs:
 pos = {l: i for i, l in enumerate(objs)}
 red = [l for l in red if all((defc[s] > 1 and first[s] != l and pos[first[s]] < pos[l]) or (defc[s] == 1 and not U[s] and s not in to) for s in D[l])]
 cs = set(red); red = [l for l in red if all(first[s] not in cs or defc[s] == 1 for s in D[l])]
+cs = set(red); kept = set().union(*(DI[l][1] for l in objs if l not in cs))
+red = [l for l in red if DI[l][1] <= kept]  # every directive of a dropped obj survives in a kept obj
 out = (sys.argv[1] if len(sys.argv) > 1 else 'redun1') + '-droplines.txt'
 open(out, 'w').write('\n'.join(red) + '\n'); print(len(red), 'redundant of', len(objs), '->', out)
