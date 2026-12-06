@@ -8,3 +8,8 @@ Main thread then: bash work/native-client/link/try.sh NAME PREFIX... -- "msg" (a
 Evidence rules: address proof = ORIGINAL exe address (identity registry / target bytes), never a VA in our own link map. An alias FROM counts as "defined elsewhere" only if a linked obj's symbol table defines it (check dumpbin/COFF), not because it shows in the map (resolved aliases show there too). Never create alias chains.
 Scripts that edit sources must restore from git on any failure and end with `git diff --quiet -- <files they touched>` unless the edit is the deliverable.
 objdefs.py builds obj-defined symbol set; use alias_resolve_check --safefix PREFIX (never --fix) for chain flattening.
+
+## Triage first (speed audit 2026-12-06)
+- Before hand work on a batch, write/run a triage script that classifies every item (convertible / blocked + reason) in seconds; if 0 convertible, report the table and stop. Reuse: unit_native.py, collide_classify.py, data_classify.py, creator_audit.py, rtti_apply.py, objdefs.py.
+- Check alias proposals with `python proposal_check.py PREFIX` (run from link/) before reporting. Report <=10 lines; no per-item narration.
+- Main thread: batch independent proposals into one try.sh run (`try.sh NAME a b c`); try.sh runs proposal_check before and diag.sh on NOT SHIPPED.
