@@ -6,7 +6,7 @@ import pefile
 H = Path(__file__).resolve().parent; ROOT = H.parents[2]
 sys.path.insert(0, str(H.parent)); import ob_util
 MAP = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'out/one-build/run/playsolo33.map'
-EXE = ROOT / 'out/one-build/run/playsolo33.exe'
+EXE = MAP.with_suffix('.exe')
 pe = pefile.PE(str(ROOT / 'clients/2008-06/Roblox.exe')); B = pe.OPTIONAL_HEADER.ImageBase; img = pe.get_memory_mapped_image()
 secs = [(s.Name.rstrip(b'\0').decode(), B + s.VirtualAddress, B + s.VirtualAddress + s.Misc_VirtualSize, s.SizeOfRawData) for s in pe.sections]
 def sect(a):
@@ -122,6 +122,16 @@ for n, va, obj in rows:
     ptrs = ''
     if a is not None and not bss and sec != '?':
         d = orig(a, sz); ptrs = str(sum(1 for i in range(0, len(d) - 3, 4) if 0x401000 <= int.from_bytes(d[i:i + 4], 'little') < 0x9a0000))
+    live = ''
+    if a is not None and not bss and sec != '?' and zero == 'N':   # actual bytes in the linked exe vs original (pointer words: both inside the image = ok)
+        d0 = orig(a, sz); d1 = bytes(imn[va - Bn:va - Bn + sz]); live = 'exact'
+        for i in range(0, len(d0) - 3, 4):
+            w0 = int.from_bytes(d0[i:i + 4], 'little'); w1 = int.from_bytes(d1[i:i + 4], 'little')
+            if w0 != w1:
+                if 0x401000 <= w0 < 0x9a0000 and 0x401000 <= w1 < 0xa80000 and w1: live = 'ptr-ok' if live != 'wrong' else live
+                else: live = 'wrong'; break
+        if len(d0) % 4 and d0[len(d0) // 4 * 4:] != d1[len(d0) // 4 * 4:len(d0)]: live = 'wrong'
+    if live: init = live; out.append((n, obj, '%08x' % a if a else '', how, sec, sz, zero, kind, cls, own, xr, ptrs, init)); continue
     if obj == 'OneBuildDataGaps.obj': init = 'orig-bytes-ptrs-zeroed' if zero != 'Y' else 'zero'
     elif kind == 'string': init = 'string-literal'
     elif kind == 'scalar': init = 'pinned-scalar' if a else 'zero-unresolved'
