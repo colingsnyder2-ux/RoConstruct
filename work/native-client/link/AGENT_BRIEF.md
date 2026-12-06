@@ -13,3 +13,11 @@ objdefs.py builds obj-defined symbol set; use alias_resolve_check --safefix PREF
 - Before hand work on a batch, write/run a triage script that classifies every item (convertible / blocked + reason) in seconds; if 0 convertible, report the table and stop. Reuse: unit_native.py, collide_classify.py, data_classify.py, creator_audit.py, rtti_apply.py, objdefs.py.
 - Check alias proposals with `python proposal_check.py PREFIX` (run from link/) before reporting. Report <=10 lines; no per-item narration.
 - Main thread: batch independent proposals into one try.sh run (`try.sh NAME a b c`); try.sh runs proposal_check before and diag.sh on NOT SHIPPED.
+
+## Speed rules (audit 2026-12-06 11:00)
+- Report ONCE: final SubagentHandback only (no duplicate SendMessage copy unless asked for interim). <=10 lines, numbers + file paths, no restating the task.
+- Crash dumps: `python dumpsite.py DUMP` (eip, map function+offset, instr, regs). Don't hand-run cdb + map scans.
+- Mined-analog replacement pattern: per-function .cpp (only that function), native-flags WITHOUT /D_AFXDLL (afx prelude adds ATL/MFC data that steals first-definer slots), nc_build exact 100.00, objdefs: no new non-COMDAT defs. Ship via PREFIX-inserts.txt (`PREDECESSOR_BASENAME=path`, placed right before the mined winner).
+- CRT-init drops: initializer calls (other than _atexit/__onexit) = UNSAFE (registration side effects). Rerun crtfix_audit.py after any drop set.
+- Weak externals (??_E -> ??_G): objdefs.weak()/weak_all(); alias chains via weak hops flap - flatten only with map-address proof.
+- Keep cl.exe <= 4 total (gate waits on >4; EXEC_PROBE timing fails under load).
