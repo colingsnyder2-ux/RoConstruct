@@ -139,7 +139,9 @@ def main():
         print(t)
     ds = [float(t.split('dist=')[1].split()[0]) for t in ticks]
     moved = (any(float(t.split('speed=')[1].split()[0]) > 1 for t in ticks) if QUICK else len(set(round(d, 1) for d in ds)) >= 4) and bool(ds) and min(ds) >= 0
-    errs = [l.strip() for pth in set(LOGDIR.glob('log_*.txt')) - before
+    new = set(LOGDIR.glob('log_*.txt')) - before
+    own = [p for p in new if 'WALK_TICK' in p.read_text(errors='replace')] or list(new)  # only this run's client logs (playsolo90: a concurrent DRAG test log failed the gate)
+    errs = [l.strip() for pth in own
             for l in pth.read_text(errors='replace').splitlines() if 'Error:' in l and 'WALK_TICK' not in l]
     allow = [re.compile(l.strip()) for l in open(os.environ['WALK_ALLOW']) if l.strip() and not l.startswith('#')] if os.environ.get('WALK_ALLOW') else []
     errs = [e for e in errs if not any(a.search(e.split('Error:', 1)[-1].strip()) for a in allow)]  # per-map content errors (owner 12-06: Thrillville walk)
