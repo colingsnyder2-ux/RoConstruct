@@ -68,3 +68,4 @@ RULES: Follow CLAUDE.md, docs/NATIVE_AGENT.md and docs/NATIVE_SWAP_BATCH.md (nat
 - Player::apply 004930d0 / Players::apply 004995d0 : AutoRecover drafts 46.65 / 40.66; need real recovery (+ fn_004984d0, fn_004974f0).
 - Skipped by policy: BrickMesh 3-arg ctor, CApp::CreateGame (74.78), Ray::dummy (alias vetoed).
 - Near-miss lane: cheap rows exhausted (near5 0 gains); remaining rows have logged rejected variants.
+- apply1 (12-06): identity proven from 00578c20 target bytes: 0x578c6f jmp 004995d0 = Players::apply, 0x578c84 jmp 004930d0 = Player::apply (both thiscall ret 4). Apply1_Players.cpp 62.50 (by-value Array arg block construction differs); 004930d0 needs rewrite (callees 5d75a0, 598cb0, 5185f0). Not linked: non-exact.
