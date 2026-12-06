@@ -1,11 +1,25 @@
-"""apply_props.py SRC.rsp DST.rsp PREFIX : apply PREFIX-drops.txt (FROM=TO), PREFIX-aliases.txt (raw rsp lines), PREFIX-objs.txt (obj paths)."""
+"""apply_props.py SRC.rsp DST.rsp PREFIX [PREFIX ...] : standard proposal files per PREFIX:
+ PREFIX-drops.txt   FROM=TO alias lines to remove
+ PREFIX-aliases.txt raw rsp lines to add
+ PREFIX-objs.txt    obj paths to add
+ PREFIX-swaps.txt   old=new obj path (matched by basename) to replace"""
 import sys, os
-src, dst, p = sys.argv[1:4]
-rd = lambda f: [x.strip() for x in open(f)] if os.path.exists(f) else []
-drops = {'/alternatename:' + d for d in rd(p + '-drops.txt') if d}
-out = [l for l in open(src).read().splitlines() if l.strip('"') not in drops]
-have = set(out)
-for l in rd(p + '-aliases.txt') + ['"%s"' % o.strip('"') for o in rd(p + '-objs.txt') if o]:
-    if l and l not in have: out.append(l)
-open(dst, 'w').write('\n'.join(out) + '\n')
-print('drops', len(open(src).read().splitlines()) - len([l for l in out if l in set(open(src).read().splitlines())]), 'lines', len(out))
+src, dst, pre = sys.argv[1], sys.argv[2], sys.argv[3:]
+rd = lambda f: [x.strip() for x in open(f) if x.strip()] if os.path.exists(f) else []
+base = lambda p: p.strip().strip('"').replace('\', '/').rsplit('/', 1)[-1].lower()
+out = open(src).read().splitlines(); n = {}
+for p in pre:
+    drops = {'/alternatename:' + d for d in rd(p + '-drops.txt')}
+    swaps = {base(a): b.strip() for a, b in (l.split('=', 1) for l in rd(p + '-swaps.txt'))}
+    k = len(out); out = [l for l in out if l.strip('"') not in drops]; n[p + ' drop'] = k - len(out)
+    seen = set(); new = []
+    for l in out:
+        b = base(l)
+        if b in swaps and l.strip().strip('"').lower().endswith('.obj'):
+            if b in seen: continue
+            seen.add(b); l = '"%s"' % swaps[b]
+        new.append(l)
+    out = new; n[p + ' swap'] = len(seen)
+    have = set(out); add = [l for l in rd(p + '-aliases.txt') + ['"%s"' % o.strip('"') for o in rd(p + '-objs.txt')] if l not in have]
+    out += add; n[p + ' add'] = len(add)
+open(dst, 'w').write('\n'.join(out) + '\n'); print(n)
