@@ -72,7 +72,7 @@ def tmpl(addr, sym, pl, src):
     elif V == 1:  # source includes minus MFC/ATL-bound ones
         pp = [l for l in pp if not re.search(r'LuaHtml|afx|CLua|Dialog|Browser|Wnd|MainFrame|atl', l, re.I)]
     out = NC / ('Fn_%s.cpp' % addr)
-    out.write_text(flags.replace(' /D_AFXDLL', '') + chr(10) + '// %s %s as its own unit (template mode, extract_fn.py; includes from %s), no afx prelude.' % (addr, pl, f.name) + chr(10)
+    out.write_text((flags if V == 3 else flags.replace(' /D_AFXDLL', '')) + chr(10) + '// %s %s as its own unit (template mode, extract_fn.py; includes from %s), no afx prelude.' % (addr, pl, f.name) + chr(10)
                    + chr(10).join(pp) + chr(10) + chr(10) + 'template %s%s%s;' % (ret, name, tail) + chr(10), encoding='utf-8', newline='')
     return out, sym
 
@@ -128,7 +128,7 @@ def gen(addr, src=None):
             if not flags:
                 fm = re.search(r'^// native-flags: .*$', t, re.M); flags = fm and fm[0]
             if not flags: raise ValueError('no native-flags')
-            flags = flags.replace(' /D_AFXDLL', '')
+            if V != 3: flags = flags.replace(' /D_AFXDLL', '')  # V3: MFC/XTP sources keep it (R3 batch1: 6 units needed it); thr5_check still guards extra defs
             pp = []; depth = 0
             for ln in t.split('\n'):
                 if depth == 0 and re.match(r'#\s*(include|undef|define|pragma)\b|using\s+namespace\b', ln) and ln not in pp: pp.append(ln)
@@ -144,7 +144,7 @@ def first_definer(sym):
     rsp = [l.strip() for l in open(H / 'canonical.rsp')]
     for i, l in enumerate(rsp):
         p = l.strip('"')
-        if p.lower().endswith('.obj') and os.path.exists(p) and sym in objdefs.syms(p): return i, p, os.path.basename(rsp[i - 1].strip('"'))
+        if p.lower().endswith('.obj') and os.path.exists(p) and sym in objdefs.syms(p): return i, p, os.path.basename(next(rsp[j] for j in range(i - 1, -1, -1) if rsp[j].strip('"').lower().endswith('.obj')).strip('"'))  # predecessor = previous OBJ line (an /alternatename line gave a garbage key)
     return None
 
 def main(argv):
@@ -154,7 +154,7 @@ def main(argv):
     global V
     res = {}
     todo = list(addrs)
-    for V in (0, 1, 2):
+    for V in (0, 1, 2, 3):
       built = []
       for a in todo:
           try: built.append((a,) + gen(a, src))
@@ -171,7 +171,7 @@ def main(argv):
               if notc: res[a] = 'FAIL %d defs canonical lacks: %s' % (len(notc), notc[0][:50]); continue
               fd = first_definer(s)
               res[a] = 'OK %s=%s' % (fd[2], m[1]) if fd else 'FAIL no canonical definer'
-      todo = [a for a in todo if res[a] == 'FAIL compile (see nc_build)']
+      todo = [a for a in todo if res[a] == 'FAIL compile (see nc_build)' or V == 2 and not res[a].startswith('OK ')]  # V3 retries every miss with /D_AFXDLL kept
     for a in addrs: print(a, res[a])
     if out:
         with open(H / (out + '-inserts.txt'), 'a') as f:

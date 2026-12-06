@@ -105,7 +105,7 @@ for addr, sym in cand.items():
     line = line[-1] if line else addr + ' FAIL no-output'
     if ' OK ' not in line:
         man.append((addr, sym[:90], line.split(' FAIL ', 1)[-1][:120])); done[addr] = 'manual'; continue
-    ins = line.split(' OK ', 1)[1].strip(); obj = ins.split('=', 1)[1]
+    ins = line.split(' OK ', 1)[1].strip(); obj = ins.rsplit('=', 1)[1]
     try: ok, why = calls_ok(obj, addr, sym)
     except Exception as e: ok, why = False, 'call-check error %r' % e  # one bad candidate must not kill the chunk
     if not ok: man.append((addr, sym[:90], 'exact but ' + why)); done[addr] = 'manual'; continue

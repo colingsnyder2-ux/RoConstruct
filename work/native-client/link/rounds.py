@@ -68,10 +68,12 @@ elif cmd in ('r0', 'r2'):
 elif cmd == 'r3':
     n, k = int(sys.argv[2]), int(sys.argv[3])
     todo = sorted((a for a, v in S.items() if v['st'] == 'manual' and v['tries'] < 3), key=lambda a: (S[a]['tries'], -S[a]['sim']))
+    nb = 0
+    while os.path.exists(os.path.join(D, 'r3-batch%d.txt' % nb)): nb += 1  # never overwrite a batch a running agent uses
     for b in range(k):
         grp = todo[b * n:(b + 1) * n]
         if not grp: break
-        p = os.path.join(D, 'r3-batch%d.txt' % b)
+        p = os.path.join(D, 'r3-batch%d.txt' % (nb + b))
         open(p, 'w').write(''.join('%s\t%s\t%s\n' % (a, S[a]['sym'], S[a]['why'][:120]) for a in grp))
         for a in grp: S[a]['tries'] += 1
         print(p, len(grp))
