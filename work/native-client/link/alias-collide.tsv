@@ -1,271 +1,288 @@
-verdict	from	to	from_addr	used_obj	ndefs	def_objs	src
-WRONG	_fn_005a2e30	??0S@@QAE@UArgument@@@Z	005a2e30	004af9d0.obj	1	004af9d0.obj	rsp	6	dead
-WRONG	_fn_005a2e90	??0S@@QAE@UArgument@@@Z	005a2e90	004af9d0.obj	1	004af9d0.obj	rsp	6	dead
-WRONG	_fn_005acbf0	??0S@@QAE@UArgument@@@Z	005acbf0	004af9d0.obj	1	004af9d0.obj	rsp	6	dead
-WRONG	@fn_00551600@4	??0S@@QAE@XZ	00551600	00577690.obj	1	00577690.obj	rsp	1	ok
-WRONG	@fn_00595370@8	??1Connection@@QAE@XZ	00595370	004ab8c0.obj	1	004ab8c0.obj	rsp	1	ok
-WRONG	func_004e81d0	??1Holder@@QAE@XZ	004e81d0	0044a9c0.obj	1	0044a9c0.obj	004e81d0_alias.obj	2	dead
-WRONG	?G1_func_00495e70@@YAXXZ	?check@@YA_NPAX@Z	00495e70	004a40d0.obj	1	004a40d0.obj	rsp	2	ok
-WRONG	_fn_00544720	?f@@YAPADPAUVChunk@@@Z	00544720	00541da0.obj	1	00541da0.obj	rsp	11	dead
-WRONG	func_0054c5f0	?f@@YAPADPAUVChunk@@@Z	0054c5f0	00541da0.obj	1	00541da0.obj	0054c5f0_alias.obj	11	dead
-WRONG	_fn_00545ae0	?f@@YAPAUVChunk@@PAU1@@Z	00545ae0	005450f0.obj	1	005450f0.obj	rsp	4	dead
-WRONG	_fn_0054ce40	?f@@YAPAUVChunk@@PAU1@@Z	0054ce40	005450f0.obj	1	005450f0.obj	rsp	4	dead
-WRONG	?G1_func_0049f200@@YAXXZ	?func_0049f030@@YAPAXXZ	0049f200	0049f030.obj	1	0049f030.obj	rsp	3	toy
-WRONG	?G1_func_00495e60@@YAXXZ	?func_0049fe20@@YA_NPAX@Z	00495e60	0049fe20.obj	1	0049fe20.obj	rsp	2	toy
-WRONG	?G1_func_00643d00@@YAXXZ	?func_006434f0@@YAPAXXZ	00643d00	006434f0.obj	1	006434f0.obj	rsp	3	toy
-WRONG	_fn_004d9870	?initializeTable@@YAXXZ	004d9870	004d9750.obj	1	004d9750.obj	rsp	5	ok
-WRONG	_fn_004d98d0	?initializeTable@@YAXXZ	004d98d0	004d9750.obj	1	004d9750.obj	rsp	5	ok
-WRONG	_fn_004d9930	?initializeTable@@YAXXZ	004d9930	004d9750.obj	1	004d9750.obj	rsp	5	ok
-UNKNOWN	??0Dialog@@QAE@HPBDH@Z	??0CRobloxDHtmlDialog@@QAE@IPBDPAVCWnd@@@Z	0044ce70	client_win_Roblox.cpp.obj	1	client_win_Roblox.cpp.obj	0044ce70_alias.obj	1	dead
-UNKNOWN	??0Node@@QAE@PAUS@@PAU0@@Z	??0CSize@@QAE@HH@Z	005412b0	?	9	XTPControl.obj,XTPDockBar.obj,XTPToolTipContext.obj,client_app_unclassified_CMainFrameIcons.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CObjectBrowser.cpp.obj,client_win_CSelectionTreeCtrl.cpp.obj,client_win_Roblox.cpp.obj,client_win_SettingsDialog.cpp.obj	005412b0_alias.obj	1	dead
-UNKNOWN	?initialize@S@@QAEXXZ	??0CWorkspace@@QAE@XZ	00406da0	CWorkspace.obj	2	CWorkspace.obj,Thunk_0046b740.obj	00406da0_alias.obj	1	dead
-UNKNOWN	??0Callback@@QAE@UFunction@@@Z	??0EventHandler@@QAE@V?$function0@_NV?$allocator@Vfunction_base@boost@@@std@@@boost@@@Z	0042c0d0	client_app_unclassified_EventHandler.cpp.obj	1	client_app_unclassified_EventHandler.cpp.obj	0042c0d0_alias.obj	1	dead
-UNKNOWN	??0Base@@QAE@H@Z	??0Hint@@QAE@H@Z	?	005ad770.obj	1	005ad770.obj	rsp	3	ok
-UNKNOWN	func_005fb5f0	??0KernelData@@QAE@XZ	005fb5f0	Unit_005fb5f0.obj	1	Unit_005fb5f0.obj	rsp	1	dead
-UNKNOWN	_fn_005c9f70	??0ProfilingItem@@QAE@ABVProfiler@Profiling@RBX@@@Z	005c9f70	StatsService.obj	3	StatsService.obj,W2_StatsCreate_005ca1c0.obj,client_app_v8datamodel_Stats.cpp.obj	rsp	1	dead
-UNKNOWN	??0TrackedInstance@Network@RBX@@QAE@ABU012@@Z	??0S@@QAE@ABU0@@Z	?	00496480.obj	1	00496480.obj	rsp	2	dead
-UNKNOWN	??0ChangedSlot@Network@RBX@@QAE@ABUBoundChanged@12@@Z	??0S@@QAE@ABUArgument@@@Z	?	004b4d80.obj	1	004b4d80.obj	rsp	2	dead
-UNKNOWN	??0Base@@QAE@HHUPayload@@@Z	??0S@@QAE@HHUArgument@@@Z	?	00498610.obj	1	00498610.obj	rsp	3	ok
-UNKNOWN	??0Function@@QAE@HHU0@@Z	??0S@@QAE@PAX0UFunction@@@Z	?	0055e270.obj	1	0055e270.obj	rsp	2	ok
-UNKNOWN	?x@@YAXXZ	??0S@@QAE@PAXUDeleter@@@Z	?	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	func_0042d0f0	??0S@@QAE@PAXUDeleter@@@Z	0042d0f0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	func_0045b8c0	??0S@@QAE@PAXUDeleter@@@Z	0045b8c0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	func_005a0be0	??0S@@QAE@PAXUDeleter@@@Z	005a0be0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	func_005a0c70	??0S@@QAE@PAXUDeleter@@@Z	005a0c70	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_005a0be0	??0S@@QAE@PAXUDeleter@@@Z	005a0be0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_005a0c70	??0S@@QAE@PAXUDeleter@@@Z	005a0c70	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_00456410	??0S@@QAE@PAXUDeleter@@@Z	00456410	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_0045b8c0	??0S@@QAE@PAXUDeleter@@@Z	0045b8c0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_004ac620	??0S@@QAE@PAXUDeleter@@@Z	004ac620	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_00576630	??0S@@QAE@PAXUDeleter@@@Z	00576630	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_005766c0	??0S@@QAE@PAXUDeleter@@@Z	005766c0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_00576750	??0S@@QAE@PAXUDeleter@@@Z	00576750	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	_fn_005b7480	??0S@@QAE@PAXUDeleter@@@Z	005b7480	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	15	dead
-UNKNOWN	??0Base@@QAE@PAX0UFunction@@@Z	??0S@@QAE@UArgument@@@Z	?	004af9d0.obj	1	004af9d0.obj	rsp	6	abi
-UNKNOWN	??0Function@@QAE@UResult@@H@Z	??0S@@QAE@UArgument@@@Z	?	004af9d0.obj	1	004af9d0.obj	rsp	6	abi
-UNKNOWN	func_004d91f0	??0Table@@QAE@XZ	004d91f0	?	2	004d91f0.obj,client_app_unclassified_UnclassifiedMiscJK.cpp.obj	pre5821_004d91f0_alias.obj	1	dead
-UNKNOWN	??0Writer@@QAE@PAX0@Z	??0TextXmlWriterWithEmbeddedContent@@QAE@PAVContentProvider@RBX@@AAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	?	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	1	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	pre4348_0046b860_alias.obj	2	dead
-UNKNOWN	??0Context@@QAE@PAX0@Z	??0TextXmlWriterWithEmbeddedContent@@QAE@PAVContentProvider@RBX@@AAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	00579c10	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	1	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	00579c10_alias.obj	2	dead
-UNKNOWN	??1B_func_00411290@@UAE@XZ	??1CGdiObject@@UAE@XZ	00411290	XTPToolTipContext.obj	7	CScriptEditor.obj,XTPPropertyGridInplaceEdit.obj,XTPToolTipContext.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.cpp.obj,fresh_XTPDockingPaneManager.obj	00411290_alias.obj	6	dead
-UNKNOWN	??1B_func_004131b0@@UAE@XZ	??1CGdiObject@@UAE@XZ	004131b0	XTPToolTipContext.obj	7	CScriptEditor.obj,XTPPropertyGridInplaceEdit.obj,XTPToolTipContext.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.cpp.obj,fresh_XTPDockingPaneManager.obj	004131b0_alias.obj	6	dead
-UNKNOWN	??1B_func_006aec80@@UAE@XZ	??1CGdiObject@@UAE@XZ	006aec80	XTPToolTipContext.obj	7	CScriptEditor.obj,XTPPropertyGridInplaceEdit.obj,XTPToolTipContext.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.cpp.obj,fresh_XTPDockingPaneManager.obj	006aec80_alias.obj	6	dead
-UNKNOWN	??1B_func_006b52a0@@UAE@XZ	??1CGdiObject@@UAE@XZ	006b52a0	XTPToolTipContext.obj	7	CScriptEditor.obj,XTPPropertyGridInplaceEdit.obj,XTPToolTipContext.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.cpp.obj,fresh_XTPDockingPaneManager.obj	006b52a0_alias.obj	6	dead
-UNKNOWN	??1B_func_006f7a10@@UAE@XZ	??1CGdiObject@@UAE@XZ	006f7a10	XTPToolTipContext.obj	7	CScriptEditor.obj,XTPPropertyGridInplaceEdit.obj,XTPToolTipContext.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.cpp.obj,fresh_XTPDockingPaneManager.obj	006f7a10_alias.obj	6	dead
-UNKNOWN	?DeleteObject@GdiObject@@QAEHXZ	??1CGdiObject@@UAE@XZ	00413230	XTPToolTipContext.obj	7	CScriptEditor.obj,XTPPropertyGridInplaceEdit.obj,XTPToolTipContext.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.cpp.obj,fresh_XTPDockingPaneManager.obj	00413230_alias.obj	6	dead
-UNKNOWN	??1Dialog@@UAE@XZ	??1CSaveToRobloxDialog@@UAE@XZ	0044fc50	client_win_SaveToRobloxDialog.cpp.obj	1	client_win_SaveToRobloxDialog.cpp.obj	0044fc50_alias.obj	1	dead
-UNKNOWN	@fn_0046a9b0@4	??1CWorkspace@@UAE@XZ	0046a9b0	WorkspaceFactory.obj	6	DocumentInitialize.obj,WorkspaceFactory.obj,client_app_unclassified_DocumentInitialize.cpp.obj,client_app_unclassified_WorkspaceFactory.cpp.obj,client_win_App.cpp.obj,client_win_WinMiscG.cpp.obj	rsp	1	ok
-UNKNOWN	??1Holder@@UAE@XZ	??1Holder@@QAE@XZ	?	0044a9c0.obj	1	0044a9c0.obj	rsp	2	dead
-UNKNOWN	@fn_005773c0@4	??1Lock@@QAE@XZ	005773c0	?	4	0045bf90.obj,004677f0.obj,client_app_unclassified_UnclassifiedMiscJY.cpp.obj,client_app_unclassified_UnclassifiedMiscKE.cpp.obj	rsp	2	ok
-UNKNOWN	@fn_005773c0@8	??1Lock@@QAE@XZ	005773c0	?	4	0045bf90.obj,004677f0.obj,client_app_unclassified_UnclassifiedMiscJY.cpp.obj,client_app_unclassified_UnclassifiedMiscKE.cpp.obj	rsp	2	ok
-UNKNOWN	??1ThreadLog@@UAE@XZ	??1LogManager@@UAE@XZ	?	client_win_LogManager.cpp.obj	1	client_win_LogManager.cpp.obj	pre4272_0042a1c0_alias.obj	1	dead
-UNKNOWN	??1TrackedInstance@Network@RBX@@QAE@XZ	??1MarkerItem@@QAE@XZ	?	004ab8c0.obj	1	004ab8c0.obj	rsp	2	dead
-UNKNOWN	@fn_004e8250@8	??1S@@UAE@XZ	004e8250	optin_PartChunkDtor_004e8250.obj	1	optin_PartChunkDtor_004e8250.obj	rsp	2	ok
-UNKNOWN	??1PartChunk@ViewNew@RBX@@UAE@XZ	??1S@@UAE@XZ	?	optin_PartChunkDtor_004e8250.obj	1	optin_PartChunkDtor_004e8250.obj	rsp	2	ok
-UNKNOWN	??1Sentry@Stream@@QAE@XZ	??1Sentry@@QAE@XZ	?	0044a3d0.obj	1	0044a3d0.obj	rsp	3	ok
-UNKNOWN	??1Writer@@QAE@XZ	??1TextXmlWriterWithEmbeddedContent@@QAE@XZ	?	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	1	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	pre4348_0046b860_alias.obj	1	dead
-UNKNOWN	??DG3D@@YA?AUMatrix3@0@MABU10@@Z	??DG3D@@YA?AVMatrix3@0@MABV10@@Z	?	G3DMatrix3.obj	1	G3DMatrix3.obj	pre4567_0066e6a0_alias.obj	1	dead
-UNKNOWN	?appendText2@@YA?AUTextD@@ABUTextC@@PBD@Z	??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z	0044ce70	client_app_v8datamodel_CRobloxDoc.cpp.obj	14	client_app_unclassified_CRobloxReportViewTime.cpp.obj,client_app_v8datamodel_CRobloxApp.cpp.obj,client_app_v8datamodel_CRobloxDoc.cpp.obj,client_app_v8datamodel_MachineConfiguration.cpp.obj,client_clientbase_MetadataReflectionSingleton.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CRobloxReportV	0044ce70_alias.obj	3	dead
-UNKNOWN	?appendText@@YA?AUTextB@@ABUText@@PBD@Z	??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z	0044ce70	client_app_v8datamodel_CRobloxDoc.cpp.obj	14	client_app_unclassified_CRobloxReportViewTime.cpp.obj,client_app_v8datamodel_CRobloxApp.cpp.obj,client_app_v8datamodel_CRobloxDoc.cpp.obj,client_app_v8datamodel_MachineConfiguration.cpp.obj,client_clientbase_MetadataReflectionSingleton.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CRobloxReportV	0044ce70_alias.obj	3	dead
-UNKNOWN	?concatenate@@YA?AUPattern@@ABUString@@PBD@Z	??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z	004284e0	client_app_v8datamodel_CRobloxDoc.cpp.obj	14	client_app_unclassified_CRobloxReportViewTime.cpp.obj,client_app_v8datamodel_CRobloxApp.cpp.obj,client_app_v8datamodel_CRobloxDoc.cpp.obj,client_app_v8datamodel_MachineConfiguration.cpp.obj,client_clientbase_MetadataReflectionSingleton.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CRobloxReportV	004284e0_alias.obj	3	dead
-UNKNOWN	?vtable_0081685c@@3PAPAXA	??_7CIDEDocManager@@6B@	?	?	2	AppLeaves2008IDEDocManagerCtor.obj,client_win_CIDEDocManager.cpp.obj	pre5454_00449910_alias.obj	1	dead
-UNKNOWN	?vtable_00816684@@3PAPAXA	??_7CRbxDocTemplate@@6B@	?	?	3	AppLeaves2008IDEDocManagerCtor.obj,client_app_unclassified_NativeAppLeavesLayout.cpp.obj,client_win_CIDEDocManager.cpp.obj	pre5454_00449910_alias.obj	1	dead
-UNKNOWN	?vtable_0081671c@@3PAPAXA	??_7CRbxPlayDocTemplate@@6B@	?	?	3	AppLeaves2008IDEDocManagerCtor.obj,client_app_unclassified_NativeAppLeavesLayout.cpp.obj,client_win_CIDEDocManager.cpp.obj	pre5454_00449910_alias.obj	1	dead
-UNKNOWN	?sub_00469320@@YAXABVVector2@G3D@@AAV12@1@Z	?Add@@YAXPAUDxUserInput@@0@Z	00469320	client_win_DxUserInput.cpp.obj	1	client_win_DxUserInput.cpp.obj	rsp	1	abi
-UNKNOWN	?loadBrowserIcons@@YAXPAVCXTPImageManager@@@Z	?InitializeIcons@@YAXPAVCXTPImageManager@@@Z	?	client_app_unclassified_CMainFrameIcons.cpp.obj	1	client_app_unclassified_CMainFrameIcons.cpp.obj	rsp	1	ok
-UNKNOWN	?globalObject@@3UObject@@A	?_AtlModule@@3VCRobloxModule@@A	?	client_app_v8tree_V8treeMiscB.cpp.obj	1	client_app_v8tree_V8treeMiscB.cpp.obj	pre4905_004061e0_alias.obj	1	dead
-UNKNOWN	?make_exception@@YA?AUTemporary@@XZ	?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ	00427310	pre2660_client_app_script_Script.cpp.obj	1	pre2660_client_app_script_Script.cpp.obj	00427310_alias.obj	3	dead
-UNKNOWN	?make_exception2@@YA?AUTextC@@XZ	?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ	0044ce70	pre2660_client_app_script_Script.cpp.obj	1	pre2660_client_app_script_Script.cpp.obj	0044ce70_alias.obj	3	dead
-UNKNOWN	?make_exception@@YA?AUText@@XZ	?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ	0044ce70	pre2660_client_app_script_Script.cpp.obj	1	pre2660_client_app_script_Script.cpp.obj	0044ce70_alias.obj	3	dead
-UNKNOWN	?errorContext@@3HB	?browserAppClass@@3U_GUID@@B	?	client_app_unclassified_CBrowserViewExternal.cpp.obj	1	client_app_unclassified_CBrowserViewExternal.cpp.obj	pre4909_00407500_alias.obj	2	dead
-UNKNOWN	?nativeBuilderImageButton@RBX@@YA?AV?$shared_ptr@VImageButton@RBX@@@boost@@PAVAdorn@1@PAVVerb@1@PBD@Z	?create@@YA?AUResult@@HHPBD@Z	?	00601f00.obj	1	00601f00.obj	rsp	1	dead
-UNKNOWN	?createObject@@YA?AUResult@@I@Z	?create@@YA?AUResult@@I@Z	?	005bc9d0.obj	1	005bc9d0.obj	rsp	1	dead
-UNKNOWN	?nativeBuilderPanel@RBX@@YA?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@PBDW4Style@Layout@1@@Z	?create@@YA?AUResult@@PBDH@Z	?	00601fd0.obj	1	00601fd0.obj	rsp	1	dead
-UNKNOWN	?createObject@@YA?AUTemporary@@UFunction@@@Z	?create@@YA?AUResult@@UFunction@@@Z	?	005a4cb0.obj	1	005a4cb0.obj	rsp	4	dead
-UNKNOWN	?createItem@@YA?AUTemporary@@PAX@Z	?create@@YA?AUShared@@H@Z	?	0045f020.obj	1	0045f020.obj	rsp	2	dead
-UNKNOWN	?createItem@@YA?AUTemporary@@PBD@Z	?create@@YA?AUShared@@H@Z	?	0045f020.obj	1	0045f020.obj	rsp	2	dead
-UNKNOWN	?createPartMaterial@@YAPAVMaterialBase@RenderBase@RBX@@XZ	?createMaterial@@YAPAVMaterialBase@@XZ	?	00551730.obj	1	00551730.obj	rsp	2	ok
-UNKNOWN	_sub_574fe0	?f@@YAHH@Z	?	00574fe0.obj	1	00574fe0.obj	rsp	2	ok
-UNKNOWN	?nodeFlag@@YAPADPAUNode@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	dead
-UNKNOWN	_flag_slot	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	ok
-UNKNOWN	?chunk_data@@YAPADPAUVChunk@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	ok
-UNKNOWN	?getPointer@@YAPADPAUVChunk@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	ok
-UNKNOWN	_parent_slot	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	dead
-UNKNOWN	?nodeFlag@@YAPADPAUNode_00540b10@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	ok
-UNKNOWN	?rightLink@@YAPADPAUNode_00540b10@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	11	ok
-UNKNOWN	_next_slot	?f@@YAPAUVChunk@@PAU1@@Z	?	005450f0.obj	1	005450f0.obj	rsp	4	ok
-UNKNOWN	?nodeValue@@YAPAXPAX@Z	?f@@YAPAXPAUVChunk@@@Z	?	0054c610.obj	1	0054c610.obj	rsp	2	ok
-UNKNOWN	?leftLink@@YAPAPAUNode_00540b10@@PAX@Z	?f@@YAPAXPAX@Z	?	0054c630.obj	1	0054c630.obj	rsp	3	ok
-UNKNOWN	?context@S@@QAEPAUContext@@XZ	?f@@YAPAXXZ	?	0044bee0.obj	1	0044bee0.obj	rsp	2	abi
-UNKNOWN	?sub_00469340@@YA?AVVector2@G3D@@ABUDxDeviceObjectData@@@Z	?f@@YAXPAVVector2@G3D@@PBH@Z	00469340	client_win_DxUserInput.cpp.obj	1	client_win_DxUserInput.cpp.obj	rsp	1	ok
-UNKNOWN	?initialize_type@@YAXXZ	?func_0042d090@@YAXXZ	?	0042d090.obj	1	0042d090.obj	rsp	2	toy
-UNKNOWN	?find@ContentProvider@RBX@@SAPAV12@PAVInstance@2@@Z	?func_00465210@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	?	00465210.obj	1	00465210.obj	rsp	2	toy
-UNKNOWN	??1GuardOne@@QAE@XZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	4	toy
-UNKNOWN	?scrollLeft@LocalBackpack@RBX@@QAEXXZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	4	dead
-UNKNOWN	?scrollRight@LocalBackpack@RBX@@QAEXXZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	4	dead
-UNKNOWN	_sub_495E60	?func_00495e60@@YAXXZ	?	00495e60.obj	1	00495e60.obj	rsp	2	toy
-UNKNOWN	_sub_495E70	?func_00495e70@@YAXXZ	?	00495e70.obj	1	00495e70.obj	rsp	2	toy
-UNKNOWN	?initialize_second@@YAXXZ	?func_004968f0@@YAXXZ	?	004968f0.obj	1	004968f0.obj	rsp	2	toy
-UNKNOWN	?initialize_first@@YAXXZ	?func_0049f200@@YAXXZ	?	0049f200.obj	1	0049f200.obj	rsp	2	toy
-UNKNOWN	?registeredFunction@@YAXXZ	?func_005bb320@@YAXXZ	?	005bb320.obj	1	005bb320.obj	rsp	3	dead
-UNKNOWN	?dropAll@Tool@RBX@@SAXPAVPlayer@Network@2@@Z	?func_005fdfa0@@YAXPAUSource@@@Z	?	005fdfa0.obj	1	005fdfa0.obj	rsp	2	dead
-UNKNOWN	?convertToValue@?$StringConverter@VCoordinateFrame@G3D@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVCoordinateFrame@G3D@@@Z	?func_0060a2f0@@YA_NXZ	?	0060a2f0.obj	1	0060a2f0.obj	rsp	3	toy
-UNKNOWN	?worldStepsPerUiStep@Constants@RBX@@SAHXZ	?func_0063e420@@YAIXZ	?	0063e420.obj	1	0063e420.obj	rsp	2	dead
-UNKNOWN	?findRayQuery@RBX@@YAPAVRayQuery@1@PAVInstance@1@@Z	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	?	006449e0.obj	1	006449e0.obj	rsp	3	toy
-UNKNOWN	?findQuery@@YAPAUQuery@@PAUInstance@@@Z	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	?	006449e0.obj	1	006449e0.obj	rsp	3	dead
-UNKNOWN	?classId@@3UGUID@@B	?g_clsid@@3U_GUID@@B	?	OneBuildVideoMemoryData.obj	1	OneBuildVideoMemoryData.obj	rsp	1	ok
-UNKNOWN	?interfaceId@@3UGUID@@B	?g_iid@@3U_GUID@@B	?	OneBuildVideoMemoryData.obj	1	OneBuildVideoMemoryData.obj	rsp	1	ok
-UNKNOWN	?queryValue@@YAHXZ	?getValue@@YAKXZ	?	00678510.obj	1	00678510.obj	rsp	3	ok
-UNKNOWN	_sub_577690	?get_instance@@YAPAUS@@XZ	?	00577690.obj	1	00577690.obj	rsp	2	ok
-UNKNOWN	_fn_00553970	?initMoo@@YAXXZ	00553970	FamA_NameDeclare_00553f90.obj	3	FamA_NameDeclare_00553f90.obj,R1_NameMutex.obj,client_app_util_Name.cpp.obj	rsp	1	dead
-UNKNOWN	_fn_004f1a00	?initialize@@YAXXZ	004f1a00	client_app_v8kernel_V8kernelMiscA.cpp.obj	1	client_app_v8kernel_V8kernelMiscA.cpp.obj	rsp	1	ok
-UNKNOWN	?initCache@?$MeshFactory@VSphereMesh@View@RBX@@$00@View@RBX@@SAXXZ	?initializeTable@@YAXXZ	?	004d9750.obj	1	004d9750.obj	rsp	5	dead
-UNKNOWN	?appendCharacter@@YAAAUStream@@PAU1@D@Z	?insert_character@@YAAAUStream@@AAU1@D@Z	?	0044a640.obj	1	0044a640.obj	rsp	2	ok
-UNKNOWN	?unionOf@ExtentsInt32@RBX@@SA?AV12@ABV12@0@Z	?intersect@@YA?AUBounds@@ABU1@0@Z	?	006595d0.obj	1	006595d0.obj	rsp	2	ok
-UNKNOWN	?loadTexture@RenderNew@RBX@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	?loadTexture@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	?	client_rendering_renderlib_TextureProxy.cpp.obj	1	client_rendering_renderlib_TextureProxy.cpp.obj	rsp	1	ok
-UNKNOWN	?func_00427310@@YA?AUString@@XZ	?loginRenewalUrl@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	00427310	client_app_unclassified_LoginRenewalUrl.cpp.obj	1	client_app_unclassified_LoginRenewalUrl.cpp.obj	00427310_alias.obj	1	dead
-UNKNOWN	_fn_00612220	?lua_pushinteger@@YAXPAUlua_State@@H@Z	00612220	W5_luapush.obj	1	W5_luapush.obj	rsp	1	ok
-UNKNOWN	?currentManager@@3PAUThreadLogManager@@A	?mainLogManager@@3PAVMainLogManager@@A	?	client_win_MainLogManagerState.cpp.obj	1	client_win_MainLogManagerState.cpp.obj	pre4272_0042a1c0_alias.obj	1	dead
-UNKNOWN	_fn_005a0400	?manage@@YAXPBUBuffer@@PAU1@H@Z	005a0400	?	2	005a0400.obj,005aa290.obj	rsp	4	ok
-UNKNOWN	func_005aa290	?manage@@YAXPBUBuffer@@PAU1@H@Z	005aa290	?	2	005a0400.obj,005aa290.obj	rsp	4	dead
-UNKNOWN	func_005a0400	?manage@@YAXPBUBuffer@@PAU1@H@Z	005a0400	?	2	005a0400.obj,005aa290.obj	pre5491_005a0400_alias.obj	4	dead
-UNKNOWN	?composeClothingTexture@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z	?migrateAtlas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z	?	Unit_005ef840.obj	1	Unit_005ef840.obj	rsp	1	ok
-UNKNOWN	_fn_00553910	?moo2@@YAAAVmutex@boost@@XZ	00553910	FamD_Moo2.obj	4	FamA_NameDeclare_00553f90.obj,FamD_Moo2.obj,R1_NameMutex.obj,client_app_util_Name.cpp.obj	rsp	1	dead
-UNKNOWN	?parentKey@@3PAXA	?name_referent@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	2	dead
-UNKNOWN	?fallbackKey@@3HA	?name_referent@@3ABVName@RBX@@B	0055b5a0	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	0055b5a0_alias.obj	2	dead
-UNKNOWN	?G1_func_007fade0@@3UT_func_007fade0@@A	?nativeCrashReportText@@3V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A	007fade0	client_app_unclassified_NativeCrashReportState.cpp.obj	1	client_app_unclassified_NativeCrashReportState.cpp.obj	007fade0_alias.obj	1	dead
-UNKNOWN	?writeUnlocked@Accoutrement@RBX@@2_NA	?nativeLockB@@3_NA	?	client_app_unclassified_NativeMainFrameLocks.cpp.obj	1	client_app_unclassified_NativeMainFrameLocks.cpp.obj	rsp	1	ok
-UNKNOWN	?intersects@Contact@@QAE_NPAUGeometry@@0@Z	?overlaps@@YG_NPAUNode@@0@Z	?	006593d0.obj	1	006593d0.obj	rsp	2	abi
-UNKNOWN	?rotateY@@YAXAAUFrame@@M@Z	?pan@@YAXAAVCoordinateFrame@G3D@@M@Z	?	V2_pan_005df0c0.obj	1	V2_pan_005df0c0.obj	rsp	1	dead
-UNKNOWN	?current@@3UHolder@@A	?pendingPlayError@@3V?$scoped_ptr@Vexception@std@@@boost@@A	?	client_win_WinMiscO.cpp.obj	1	client_win_WinMiscO.cpp.obj	pre5455_0044aa70_alias.obj	1	dead
-UNKNOWN	?ReadByte@@YA_NPAUBitStream@@PAE@Z	?readByte@@YAAAUStream@@AAU1@AAE@Z	?	004a6380.obj	1	004a6380.obj	rsp	2	ok
-UNKNOWN	??5@YAAAVBitStream@RakNet@@AAV01@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?readString@@YAAAUStream@@AAU1@AAUString@@@Z	?	004a6610.obj	1	004a6610.obj	rsp	2	abi
-UNKNOWN	?reportException@@YAJABU_GUID@@ABVexception@std@@@Z	?reportWorkspaceSiteError@@YAJABU_GUID@@ABVexception@std@@@Z	004078a0	client_win_LogManager.cpp.obj	1	client_win_LogManager.cpp.obj	004078a0_alias.obj	1	dead
-UNKNOWN	?reportError@@YAJABU_GUID@@PBDJ@Z	?reportWorkspaceSiteError@@YAJABU_GUID@@PBDJ@Z	004078a0	client_app_unclassified_WorkspaceSiteError.cpp.obj	1	client_app_unclassified_WorkspaceSiteError.cpp.obj	004078a0_alias.obj	2	dead
-UNKNOWN	_logMessage	?reportWorkspaceSiteError@@YAJABU_GUID@@PBDJ@Z	?	client_app_unclassified_WorkspaceSiteError.cpp.obj	1	client_app_unclassified_WorkspaceSiteError.cpp.obj	pre4909_00407500_alias.obj	2	dead
-UNKNOWN	?G_func_00427c20@@YAXHPBD@Z	?reportWorkspaceStatus@@YAXGPBD@Z	00427c20	client_app_util_WorkspaceStatus.cpp.obj	1	client_app_util_WorkspaceStatus.cpp.obj	pre4918_004282a0_alias.obj	3	ok
-UNKNOWN	?writeLog@@YAXHPBD@Z	?reportWorkspaceStatus@@YAXGPBD@Z	?	client_app_util_WorkspaceStatus.cpp.obj	1	client_app_util_WorkspaceStatus.cpp.obj	pre4919_004286e0_alias.obj	3	ok
-UNKNOWN	?log_message@@YAXHPBD@Z	?reportWorkspaceStatus@@YAXGPBD@Z	?	client_app_util_WorkspaceStatus.cpp.obj	1	client_app_util_WorkspaceStatus.cpp.obj	pre4920_00428790_alias.obj	3	ok
-UNKNOWN	?rotateAboutYGlobal@Math@RBX@@SAXAAVCoordinateFrame@G3D@@M@Z	?rotate@@YAXAAUMatrix3@@M@Z	?	Unit_005df140.obj	2	Unit_005df140.obj,client_app_util_UtilMiscF.cpp.obj	rsp	1	ok
-UNKNOWN	?convertBox@@YAXPAUBox@@HHPBU1@@Z	?shiftBounds@@YA?AUBounds@@HHABU1@@Z	?	00659370.obj	1	00659370.obj	rsp	2	ok
-UNKNOWN	?showBrowserPopup@@YAPAVCBrowserView@?1??showHelp@CRobloxView@@QAEXXZ@UtagRECT@@PAVCWnd@@V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAUIDispatch@@@Z	?showBrowserPopup@@YAPAVCBrowserView@@UtagRECT@@PAVCWnd@@V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAUIDispatch@@@Z	?	client_win_BrowserView.cpp.obj	1	client_win_BrowserView.cpp.obj	rsp	1	abi
-UNKNOWN	?sub_004697e0@@YAHW4SDLKey@@@Z	?sub_004697e0@@YAHH@Z	004697e0	client_win_DxUserInput.cpp.obj	1	client_win_DxUserInput.cpp.obj	rsp	1	toy
-UNKNOWN	?fn_0046a010@@YAXPAM000HM@Z	?sub_0046a010@@YAXABVVector2@G3D@@AAV12@10HM@Z	0046a010	client_win_SettingsDialog.cpp.obj	1	client_win_SettingsDialog.cpp.obj	rsp	3	toy
-UNKNOWN	@fn_0046a010@32	?sub_0046a010@@YAXABVVector2@G3D@@AAV12@10HM@Z	0046a010	client_win_SettingsDialog.cpp.obj	1	client_win_SettingsDialog.cpp.obj	rsp	3	toy
-UNKNOWN	_fn_0046a010	?sub_0046a010@@YAXABVVector2@G3D@@AAV12@10HM@Z	0046a010	client_win_SettingsDialog.cpp.obj	1	client_win_SettingsDialog.cpp.obj	rsp	3	toy
-UNKNOWN	?rotatedPaste@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	?sub_0050e280@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	?	client_app_v8datamodel_Surface.cpp.obj	1	client_app_v8datamodel_Surface.cpp.obj	rsp	1	toy
-UNKNOWN	_fn_005a12a0	?sub_4CB170@@YAXHHH@Z	005a12a0	?	3	005a1220.obj,005a1260.obj,005a12a0.obj	rsp	3	dead
-UNKNOWN	?constructorKey@@3PAXA	?tag_External@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	1	dead
-UNKNOWN	?defaultValue@@3PAXA	?tag_Item@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	1	dead
-UNKNOWN	?lookupKey@@3PAXA	?tag_Properties@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	1	dead
-UNKNOWN	?scopeKey@@3PAXA	?tag_class@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	2	dead
-UNKNOWN	?connectionKey@@3HA	?tag_class@@3ABVName@RBX@@B	0055b5a0	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	0055b5a0_alias.obj	2	dead
-UNKNOWN	?renderTimingMutex@@3UCriticalSection@@A	?throttleCriticalSection@@3VCCriticalSection@ATL@@A	0045c890	client_win_RobloxWnd.cpp.obj	1	client_win_RobloxWnd.cpp.obj	0045c890_alias.obj	1	dead
-UNKNOWN	?legacyHash@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	?transform@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	?	client_app_v8xml_V8xmlMiscA.cpp.obj	1	client_app_v8xml_V8xmlMiscA.cpp.obj	rsp	1	ok
-UNKNOWN	?updateRigidChild@Clump@RBX@@SAXPAVPrimitive@2@PAVJoint@2@0@Z	?update@@YAXPAUBody@@PAUJoint@@0@Z	?	client_app_v8world_SpatialFilter.cpp.obj	1	client_app_v8world_SpatialFilter.cpp.obj	rsp	1	ok
-UNKNOWN	_function	?validateWorkspaceSiteZone@@YAJPB_WK@Z	?	client_app_util_WorkspaceSiteTrust.cpp.obj	1	client_app_util_WorkspaceSiteTrust.cpp.obj	pre4909_00407500_alias.obj	1	dead
-UNKNOWN	?writeString@@YAXPAVBitStream@RakNet@@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?writeString@@YAPAUStream@@PAU1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?	004a6560.obj	1	004a6560.obj	rsp	2	dead
-RIGHT	_fn_005ad770	??0Hint@@QAE@H@Z	005ad770	005ad770.obj	1	005ad770.obj	rsp	3	dead
-RIGHT	func_005ad770	??0Hint@@QAE@H@Z	005ad770	005ad770.obj	1	005ad770.obj	pre4463_005ad770_alias.obj	3	dead
-RIGHT	func_00496480	??0S@@QAE@ABU0@@Z	00496480	00496480.obj	1	00496480.obj	pre4999_00496480_alias.obj	2	dead
-RIGHT	func_004b4d80	??0S@@QAE@ABUArgument@@@Z	004b4d80	004b4d80.obj	1	004b4d80.obj	pre5051_004b4d80_alias.obj	2	dead
-RIGHT	@fn_00498610@16	??0S@@QAE@HHUArgument@@@Z	00498610	00498610.obj	1	00498610.obj	rsp	3	dead
-RIGHT	func_00498610	??0S@@QAE@HHUArgument@@@Z	00498610	00498610.obj	1	00498610.obj	pre5462_00498610_alias.obj	3	dead
-RIGHT	@fn_00498e80@32	??0S@@QAE@HHUPayload@@@Z	00498e80	00498e80.obj	1	00498e80.obj	rsp	2	ok
-RIGHT	func_00498e80	??0S@@QAE@HHUPayload@@@Z	00498e80	00498e80.obj	1	00498e80.obj	pre5463_00498e80_alias.obj	2	dead
-RIGHT	func_0055e270	??0S@@QAE@PAX0UFunction@@@Z	0055e270	0055e270.obj	1	0055e270.obj	pre4429_0055e270_alias.obj	2	dead
-RIGHT	func_004af9d0	??0S@@QAE@UArgument@@@Z	004af9d0	004af9d0.obj	1	004af9d0.obj	004af9d0_alias.obj	6	dead
-RIGHT	func_00411b40	??0S@@QAE@UShared@@@Z	00411b40	00411b40.obj	1	00411b40.obj	pre4911_00411b40_alias.obj	1	dead
-RIGHT	func_004e9fa0	??0S@@QAE@UValue@@@Z	004e9fa0	004e9fa0.obj	1	004e9fa0.obj	004e9fa0_alias.obj	2	dead
-RIGHT	@fn_0045aca0@8	??0S_func_0045aca0@@QAE@XZ	0045aca0	0045aca0.obj	1	0045aca0.obj	rsp	2	toy
-RIGHT	@fn_00795700@4	??0S_func_00795700@@QAE@XZ	00795700	00795700.obj	1	00795700.obj	rsp	2	dead
-RIGHT	func_00795700	??0S_func_00795700@@QAE@XZ	00795700	00795700.obj	1	00795700.obj	pre5530_00795700_alias.obj	2	dead
-RIGHT	func_005773c0	??1DataModel@@QAE@XZ	005773c0	005773c0.obj	1	005773c0.obj	005773c0_alias.obj	1	dead
-RIGHT	func_004ab8c0	??1MarkerItem@@QAE@XZ	004ab8c0	004ab8c0.obj	1	004ab8c0.obj	004ab8c0_alias.obj	2	dead
-RIGHT	func_0044a3d0	??1Sentry@@QAE@XZ	0044a3d0	0044a3d0.obj	1	0044a3d0.obj	rsp	3	dead
-RIGHT	_fn_0044a3d0	??1Sentry@@QAE@XZ	0044a3d0	0044a3d0.obj	1	0044a3d0.obj	rsp	3	dead
-RIGHT	_fn_006cf860	?InsertRow@@YAXHHH@Z	006cf860	006cf860.obj	1	006cf860.obj	rsp	2	dead
-RIGHT	func_006cf860	?InsertRow@@YAXHHH@Z	006cf860	006cf860.obj	1	006cf860.obj	006cf860_alias.obj	2	dead
-RIGHT	_fn_005a2800	?apply@@YA?AUFunction_005a2800@@UIterator@@0U1@@Z	005a2800	005a2800.obj	1	005a2800.obj	rsp	1	dead
-RIGHT	func_0045c600	?apply@@YAXPAUInstance@@@Z	0045c600	0045c600.obj	1	0045c600.obj	pre4951_0045c600_alias.obj	1	dead
-RIGHT	func_004a40d0	?check@@YA_NPAX@Z	004a40d0	004a40d0.obj	1	004a40d0.obj	pre5016_004a40d0_alias.obj	2	dead
-RIGHT	_fn_0053f9e0	?checkVector@@YA_NABUVector3@@@Z	0053f9e0	0053f9e0.obj	1	0053f9e0.obj	rsp	1	ok
-RIGHT	_fn_005a4cb0	?create@@YA?AUResult@@UFunction@@@Z	005a4cb0	005a4cb0.obj	1	005a4cb0.obj	rsp	4	dead
-RIGHT	func_005a4cb0	?create@@YA?AUResult@@UFunction@@@Z	005a4cb0	005a4cb0.obj	1	005a4cb0.obj	pre5210_005a4cb0_alias.obj	4	dead
-RIGHT	func_00551730	?createMaterial@@YAPAVMaterialBase@@XZ	00551730	00551730.obj	1	00551730.obj	pre5255_00551730_alias.obj	2	dead
-RIGHT	func_005a4bd0	?f@@YA?AUResult@@UFunction@@@Z	005a4bd0	005a4bd0.obj	1	005a4bd0.obj	rsp	2	dead
-RIGHT	_fn_005a4bd0	?f@@YA?AUResult@@UFunction@@@Z	005a4bd0	005a4bd0.obj	1	005a4bd0.obj	rsp	2	dead
-RIGHT	func_00574fe0	?f@@YAHH@Z	00574fe0	00574fe0.obj	1	00574fe0.obj	pre5183_00574fe0_alias.obj	2	dead
-RIGHT	func_005450f0	?f@@YAPAUVChunk@@PAU1@@Z	005450f0	005450f0.obj	1	005450f0.obj	pre5124_005450f0_alias.obj	4	dead
-RIGHT	func_0054c610	?f@@YAPAXPAUVChunk@@@Z	0054c610	0054c610.obj	1	0054c610.obj	pre5150_0054c610_alias.obj	2	dead
-RIGHT	func_0044bee0	?f@@YAPAXXZ	0044bee0	0044bee0.obj	1	0044bee0.obj	pre4941_0044bee0_alias.obj	2	dead
-RIGHT	_fn_0053f970	?f@@YA_NABUMatrix3@@@Z	0053f970	0053f970.obj	1	0053f970.obj	rsp	1	ok
-RIGHT	_fn_00412b80	?func_00412b80@@YAPADXZ	00412b80	00412b80.obj	1	00412b80.obj	rsp	1	toy
-RIGHT	_fn_0042b550	?func_00418f10@@YAXPBUValue@@PAU1@H@Z	0042b550	0042b550.obj	1	0042b550.obj	rsp	2	toy
-RIGHT	func_0042b550	?func_00418f10@@YAXPBUValue@@PAU1@H@Z	0042b550	0042b550.obj	1	0042b550.obj	pre5453_0042b550_alias.obj	2	dead
-RIGHT	func_004282a0	?func_004282a0@@YAXXZ	004282a0	004282a0.obj	1	004282a0.obj	pre4918_004282a0_alias.obj	1	dead
-RIGHT	func_00428790	?func_00428790@@YA_NPBDPBUText@@0H@Z	00428790	00428790.obj	1	00428790.obj	pre4920_00428790_alias.obj	1	dead
-RIGHT	func_0042d090	?func_0042d090@@YAXXZ	0042d090	0042d090.obj	1	0042d090.obj	pre4928_0042d090_alias.obj	2	dead
-RIGHT	func_0042d180	?func_0042d180@@YAXXZ	0042d180	0042d180.obj	1	0042d180.obj	pre4929_0042d180_alias.obj	1	dead
-RIGHT	func_0055f4f0	?func_00451300@@YAHHHH@Z	0055f4f0	0055f4f0.obj	1	0055f4f0.obj	pre5170_0055f4f0_alias.obj	1	dead
-RIGHT	func_0045b820	?func_0045b820@@YAXXZ	0045b820	0045b820.obj	1	0045b820.obj	pre4950_0045b820_alias.obj	2	dead
-RIGHT	func_00465210	?func_00465210@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	00465210	00465210.obj	1	00465210.obj	pre4958_00465210_alias.obj	2	dead
-RIGHT	func_0047d410	?func_0047d410@@YAXXZ	0047d410	0047d410.obj	1	0047d410.obj	0047d410_alias.obj	4	dead
-RIGHT	func_00495e60	?func_00495e60@@YAXXZ	00495e60	00495e60.obj	1	00495e60.obj	pre4997_00495e60_alias.obj	2	dead
-RIGHT	func_00495e70	?func_00495e70@@YAXXZ	00495e70	00495e70.obj	1	00495e70.obj	pre4356_00495e70_alias.obj	2	dead
-RIGHT	func_004968f0	?func_004968f0@@YAXXZ	004968f0	004968f0.obj	1	004968f0.obj	pre5000_004968f0_alias.obj	2	dead
-RIGHT	_fn_0049f030	?func_0049f030@@YAPAXXZ	0049f030	0049f030.obj	1	0049f030.obj	rsp	3	dead
-RIGHT	func_0049f030	?func_0049f030@@YAPAXXZ	0049f030	0049f030.obj	1	0049f030.obj	0049f030_alias.obj	3	dead
-RIGHT	func_0049f200	?func_0049f200@@YAXXZ	0049f200	0049f200.obj	1	0049f200.obj	pre5011_0049f200_alias.obj	2	dead
-RIGHT	func_0049fe20	?func_0049fe20@@YA_NPAX@Z	0049fe20	0049fe20.obj	1	0049fe20.obj	0049fe20_alias.obj	2	dead
-RIGHT	_fn_0051e380	?func_0051e380@@YAXXZ	0051e380	0051e380.obj	1	0051e380.obj	rsp	1	toy
-RIGHT	_fn_0059c7e0	?func_0059c7e0@@YAXXZ	0059c7e0	0059c7e0.obj	1	0059c7e0.obj	rsp	2	dead
-RIGHT	func_0059c7e0	?func_0059c7e0@@YAXXZ	0059c7e0	0059c7e0.obj	1	0059c7e0.obj	0059c7e0_alias.obj	2	dead
-RIGHT	func_005bb320	?func_005bb320@@YAXXZ	005bb320	005bb320.obj	1	005bb320.obj	rsp	3	dead
-RIGHT	_fn_005ed620	?func_005ed620@@YAXXZ	005ed620	005ed620.obj	1	005ed620.obj	rsp	2	toy
-RIGHT	func_005ed620	?func_005ed620@@YAXXZ	005ed620	005ed620.obj	1	005ed620.obj	pre5509_005ed620_alias.obj	2	dead
-RIGHT	_fn_005ed690	?func_005ed690@@YAXXZ	005ed690	005ed690.obj	1	005ed690.obj	rsp	2	toy
-RIGHT	func_005ed690	?func_005ed690@@YAXXZ	005ed690	005ed690.obj	1	005ed690.obj	pre5510_005ed690_alias.obj	2	dead
-RIGHT	func_005fdfa0	?func_005fdfa0@@YAXPAUSource@@@Z	005fdfa0	005fdfa0.obj	1	005fdfa0.obj	pre5272_005fdfa0_alias.obj	2	dead
-RIGHT	_func_0060a2f0	?func_0060a2f0@@YA_NXZ	0060a2f0	0060a2f0.obj	1	0060a2f0.obj	rsp	3	dead
-RIGHT	func_0060a2f0	?func_0060a2f0@@YA_NXZ	0060a2f0	0060a2f0.obj	1	0060a2f0.obj	0060a2f0_alias.obj	3	dead
-RIGHT	func_0063e420	?func_0063e420@@YAIXZ	0063e420	0063e420.obj	1	0063e420.obj	0063e420_alias.obj	2	dead
-RIGHT	_fn_006434f0	?func_006434f0@@YAPAXXZ	006434f0	006434f0.obj	1	006434f0.obj	rsp	3	toy
-RIGHT	func_006434f0	?func_006434f0@@YAPAXXZ	006434f0	006434f0.obj	1	006434f0.obj	006434f0_alias.obj	3	dead
-RIGHT	_fn_00643d00	?func_00643d00@@YAXXZ	00643d00	00643d00.obj	1	00643d00.obj	rsp	2	toy
-RIGHT	func_00643d00	?func_00643d00@@YAXXZ	00643d00	00643d00.obj	1	00643d00.obj	pre5518_00643d00_alias.obj	2	dead
-RIGHT	func_006449e0	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	006449e0	006449e0.obj	1	006449e0.obj	pre4544_006449e0_alias.obj	3	dead
-RIGHT	_fn_00801450	?func_00801450@@YAXXZ	00801450	00801450.obj	1	00801450.obj	rsp	2	toy
-RIGHT	func_00801450	?func_00801450@@YAXXZ	00801450	00801450.obj	1	00801450.obj	00801450_alias.obj	2	dead
-RIGHT	_fn_00801470	?func_00801470@@YAXXZ	00801470	00801470.obj	1	00801470.obj	rsp	2	toy
-RIGHT	func_00801470	?func_00801470@@YAXXZ	00801470	00801470.obj	1	00801470.obj	00801470_alias.obj	2	dead
-RIGHT	_fn_00801490	?func_00801490@@YAXXZ	00801490	00801490.obj	1	00801490.obj	rsp	2	dead
-RIGHT	func_00801490	?func_00801490@@YAXXZ	00801490	00801490.obj	1	00801490.obj	00801490_alias.obj	2	dead
-RIGHT	_fn_008014a0	?func_008014a0@@YAXXZ	008014a0	008014a0.obj	1	008014a0.obj	rsp	2	toy
-RIGHT	func_008014a0	?func_008014a0@@YAXXZ	008014a0	008014a0.obj	1	008014a0.obj	008014a0_alias.obj	2	dead
-RIGHT	_fn_008014b0	?func_008014b0@@YAXXZ	008014b0	008014b0.obj	1	008014b0.obj	rsp	2	toy
-RIGHT	func_008014b0	?func_008014b0@@YAXXZ	008014b0	008014b0.obj	1	008014b0.obj	008014b0_alias.obj	2	dead
-RIGHT	_fn_008014c0	?func_008014c0@@YAXXZ	008014c0	008014c0.obj	1	008014c0.obj	rsp	2	toy
-RIGHT	func_008014c0	?func_008014c0@@YAXXZ	008014c0	008014c0.obj	1	008014c0.obj	008014c0_alias.obj	2	dead
-RIGHT	_fn_00801570	?func_00801570@@YAXXZ	00801570	00801570.obj	1	00801570.obj	rsp	2	dead
-RIGHT	func_00801570	?func_00801570@@YAXXZ	00801570	00801570.obj	1	00801570.obj	00801570_alias.obj	2	dead
-RIGHT	_fn_008015a0	?func_008015a0@@YAXXZ	008015a0	008015a0.obj	1	008015a0.obj	rsp	2	toy
-RIGHT	func_008015a0	?func_008015a0@@YAXXZ	008015a0	008015a0.obj	1	008015a0.obj	008015a0_alias.obj	2	dead
-RIGHT	_fn_00801980	?func_00801980@@YAXXZ	00801980	00801980.obj	1	00801980.obj	rsp	2	toy
-RIGHT	func_00801980	?func_00801980@@YAXXZ	00801980	00801980.obj	1	00801980.obj	00801980_alias.obj	2	dead
-RIGHT	func_005a02e0	?getActualFPS@@YANPAVProfiler@Profiling@RBX@@@Z	005a02e0	005a02e0.obj	1	005a02e0.obj	005a02e0_alias.obj	1	dead
-RIGHT	func_00678510	?getValue@@YAKXZ	00678510	00678510.obj	1	00678510.obj	pre5320_00678510_alias.obj	3	dead
-RIGHT	func_00577690	?get_instance@@YAPAUS@@XZ	00577690	00577690.obj	1	00577690.obj	00577690_alias.obj	2	dead
-RIGHT	func_004d9750	?initializeTable@@YAXXZ	004d9750	004d9750.obj	1	004d9750.obj	004d9750_alias.obj	5	dead
-RIGHT	func_006595d0	?intersect@@YA?AUBounds@@ABU1@0@Z	006595d0	006595d0.obj	1	006595d0.obj	006595d0_alias.obj	2	dead
-RIGHT	_fn_005a4af0	?makeResult@@YA?AUResult@@UFunction@@@Z	005a4af0	005a4af0.obj	1	005a4af0.obj	rsp	2	dead
-RIGHT	func_005a4af0	?makeResult@@YA?AUResult@@UFunction@@@Z	005a4af0	005a4af0.obj	1	005a4af0.obj	pre5208_005a4af0_alias.obj	2	dead
-RIGHT	func_004fabb0	?normalizeAndScale@@YAXPAUVec3@@0PAXPDU1@@Z	004fabb0	004fabb0.obj	1	004fabb0.obj	004fabb0_alias.obj	1	dead
-RIGHT	func_006593d0	?overlaps@@YG_NPAUNode@@0@Z	006593d0	006593d0.obj	1	006593d0.obj	pre4555_006593d0_alias.obj	2	dead
-RIGHT	func_004a6380	?readByte@@YAAAUStream@@AAU1@AAE@Z	004a6380	004a6380.obj	1	004a6380.obj	pre5018_004a6380_alias.obj	2	dead
-RIGHT	func_004a6610	?readString@@YAAAUStream@@AAU1@AAUString@@@Z	004a6610	004a6610.obj	1	004a6610.obj	pre5020_004a6610_alias.obj	2	dead
-RIGHT	func_0055f3b0	?reconstruct@@YA?AUResult@@PAXHHUFunction@@@Z	0055f3b0	0055f3b0.obj	1	0055f3b0.obj	rsp	1	dead
-RIGHT	func_004286e0	?reportAssertion@@YA_NPBDPBUText@@0H@Z	004286e0	004286e0.obj	1	004286e0.obj	pre4919_004286e0_alias.obj	1	dead
-RIGHT	func_00659370	?shiftBounds@@YA?AUBounds@@HHABU1@@Z	00659370	00659370.obj	1	00659370.obj	00659370_alias.obj	2	dead
-RIGHT	_fn_006a165b@16	?vector_destructor@@YGXPAXIHP6EX0@Z@Z	006a165b	006a165b.obj	1	006a165b.obj	rsp	2	ok
-RIGHT	??_M@YGXPAXIHP6EX0@Z@Z	?vector_destructor@@YGXPAXIHP6EX0@Z@Z	006a165b	006a165b.obj	1	006a165b.obj	006a165b_alias.obj	2	ok
-RIGHT	func_004a6560	?writeString@@YAPAUStream@@PAU1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	004a6560	004a6560.obj	1	004a6560.obj	pre5019_004a6560_alias.obj	2	dead
+verdict	from	to	from_addr	used_obj	ndefs	def_objs	src	proof	class
+WRONG	func_004e81d0	??1Holder@@QAE@XZ	004e81d0	0044a9c0.obj	1	0044a9c0.obj	004e81d0_alias.obj	name	dead
+WRONG	func_0054c5f0	?f@@YAPADPAUVChunk@@@Z	0054c5f0	00541da0.obj	1	00541da0.obj	0054c5f0_alias.obj	name	dead
+DEAD	??0Dialog@@QAE@HPBDH@Z	??0CRobloxDHtmlDialog@@QAE@IPBDPAVCWnd@@@Z	0044ce70	client_win_Roblox.cpp.obj	1	client_win_Roblox.cpp.obj	0044ce70_alias.obj	name	dead
+DEAD	??0Node@@QAE@PAUS@@PAU0@@Z	??0CSize@@QAE@HH@Z	005412b0	?	16	XTPCommandBar.obj,XTPCommandBars.obj,XTPControl.obj,XTPCustomizeToolbarsPage.obj,XTPDockBar.obj,XTPDockingPanePaintManager.obj,XTPRibbonTheme.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_app_unclassified_CMainFrameIcons.cpp.obj,client_win_BrowserView.cpp.obj,c	005412b0_alias.obj	name	dead
+DEAD	?initialize@S@@QAEXXZ	??0CWorkspace@@QAE@XZ	00406da0	CWorkspace.obj	2	CWorkspace.obj,Thunk_0046b740.obj	00406da0_alias.obj	name	dead
+DEAD	??0Callback@@QAE@UFunction@@@Z	??0EventHandler@@QAE@V?$function0@_NV?$allocator@Vfunction_base@boost@@@std@@@boost@@@Z	0042c0d0	client_app_unclassified_EventHandler.cpp.obj	1	client_app_unclassified_EventHandler.cpp.obj	0042c0d0_alias.obj	name	dead
+RIGHT	??0Base@@QAE@H@Z	??0Hint@@QAE@H@Z	005ad770	005ad770.obj	1	005ad770.obj	rsp	callsite	ok
+RIGHT	func_005fb5f0	??0KernelData@@QAE@XZ	005fb5f0	Unit_005fb5f0.obj	1	Unit_005fb5f0.obj	rsp	name	dead
+DEAD	_fn_005c9f70	??0ProfilingItem@@QAE@ABVProfiler@Profiling@RBX@@@Z	005c9f70	StatsService.obj	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	name	dead
+DEAD	??0TrackedInstance@Network@RBX@@QAE@ABU012@@Z	??0S@@QAE@ABU0@@Z	?	00496480.obj	1	00496480.obj	rsp	nocallsite	dead
+DEAD	??0ChangedSlot@Network@RBX@@QAE@ABUBoundChanged@12@@Z	??0S@@QAE@ABUArgument@@@Z	?	004b4d80.obj	1	004b4d80.obj	rsp	nocallsite	dead
+RIGHT	??0Base@@QAE@HHUPayload@@@Z	??0S@@QAE@HHUArgument@@@Z	00498610	00498610.obj	1	00498610.obj	rsp	callsite	ok
+RIGHT	??0Function@@QAE@HHU0@@Z	??0S@@QAE@PAX0UFunction@@@Z	0055e270	0055e270.obj	1	0055e270.obj	rsp	callsite	ok
+DEAD	?x@@YAXXZ	??0S@@QAE@PAXUDeleter@@@Z	?	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	nocallsite	dead
+DEAD	func_0042d0f0	??0S@@QAE@PAXUDeleter@@@Z	0042d0f0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	func_0045b8c0	??0S@@QAE@PAXUDeleter@@@Z	0045b8c0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	func_005a0be0	??0S@@QAE@PAXUDeleter@@@Z	005a0be0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	func_005a0c70	??0S@@QAE@PAXUDeleter@@@Z	005a0c70	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_005a0be0	??0S@@QAE@PAXUDeleter@@@Z	005a0be0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_005a0c70	??0S@@QAE@PAXUDeleter@@@Z	005a0c70	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_00456410	??0S@@QAE@PAXUDeleter@@@Z	00456410	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_0045b8c0	??0S@@QAE@PAXUDeleter@@@Z	0045b8c0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_004ac620	??0S@@QAE@PAXUDeleter@@@Z	004ac620	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_00576630	??0S@@QAE@PAXUDeleter@@@Z	00576630	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_005766c0	??0S@@QAE@PAXUDeleter@@@Z	005766c0	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_00576750	??0S@@QAE@PAXUDeleter@@@Z	00576750	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+DEAD	_fn_005b7480	??0S@@QAE@PAXUDeleter@@@Z	005b7480	?	6	00456410.obj,004ac620.obj,00576630.obj,005766c0.obj,00576750.obj,005b7480.obj	rsp	name	dead
+WRONG	??0Function@@QAE@UResult@@H@Z	??0S@@QAE@UArgument@@@Z	005618e0	004af9d0.obj	1	004af9d0.obj	rsp	callsite	abi
+RIGHT	@fn_00551600@4	??0S_00551600@@QAE@XZ	00551600	Unit_00551600.obj	1	Unit_00551600.obj	rsp	name	ok
+RIGHT	_fn_005a2e30	??0S_005a2e30@@QAE@UArgument_005a2e30@@@Z	005a2e30	Unit_005a2e30.obj	1	Unit_005a2e30.obj	rsp	name	dead
+RIGHT	_fn_005a2e90	??0S_005a2e90@@QAE@UArgument_005a2e90@@@Z	005a2e90	Unit_005a2e90.obj	1	Unit_005a2e90.obj	rsp	name	dead
+DEAD	??$?0V?$bind_t@IV?$cmf0@IVScriptContext@RBX@@@_mfi@boost@@V?$list1@V?$value@PAVScriptContext@RBX@@@_bi@boost@@@_bi@3@@_bi@boost@@@?$OutOfLineFunction@H@RBX@@QAE@V?$bind_t@IV?$cmf0@IVScriptContext@RBX@@@_mfi@boost@@V?$list1@V?$value@PAVScriptContext@RBX@@@_bi@boost@@@_bi@3@@_bi@boost@@H@Z	??0S_005acbf0@@QAE@UArgument_005acbf0@@@Z	?	Unit_005acbf0.obj	1	Unit_005acbf0.obj	rsp	nocallsite	dead
+RIGHT	_fn_005acbf0	??0S_005acbf0@@QAE@UArgument_005acbf0@@@Z	005acbf0	Unit_005acbf0.obj	1	Unit_005acbf0.obj	rsp	name	dead
+DEAD	func_004d91f0	??0Table@@QAE@XZ	004d91f0	?	2	004d91f0.obj,client_app_unclassified_UnclassifiedMiscJK.cpp.obj	pre5821_004d91f0_alias.obj	name	dead
+DEAD	??0Writer@@QAE@PAX0@Z	??0TextXmlWriterWithEmbeddedContent@@QAE@PAVContentProvider@RBX@@AAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	?	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	1	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	pre4348_0046b860_alias.obj	nocallsite	dead
+DEAD	??0Context@@QAE@PAX0@Z	??0TextXmlWriterWithEmbeddedContent@@QAE@PAVContentProvider@RBX@@AAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z	00579c10	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	1	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	00579c10_alias.obj	name	dead
+DEAD	??1B_func_00411290@@UAE@XZ	??1CGdiObject@@UAE@XZ	00411290	XTPToolTipContext.obj	13	CScriptEditor.obj,XTPCommandBar.obj,XTPDockingPanePaintManager.obj,XTPPropertyGridInplaceEdit.obj,XTPRibbonTheme.obj,XTPStatusBar.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.c	00411290_alias.obj	name	dead
+DEAD	??1B_func_004131b0@@UAE@XZ	??1CGdiObject@@UAE@XZ	004131b0	XTPToolTipContext.obj	13	CScriptEditor.obj,XTPCommandBar.obj,XTPDockingPanePaintManager.obj,XTPPropertyGridInplaceEdit.obj,XTPRibbonTheme.obj,XTPStatusBar.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.c	004131b0_alias.obj	name	dead
+DEAD	??1B_func_006aec80@@UAE@XZ	??1CGdiObject@@UAE@XZ	006aec80	XTPToolTipContext.obj	13	CScriptEditor.obj,XTPCommandBar.obj,XTPDockingPanePaintManager.obj,XTPPropertyGridInplaceEdit.obj,XTPRibbonTheme.obj,XTPStatusBar.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.c	006aec80_alias.obj	name	dead
+DEAD	??1B_func_006b52a0@@UAE@XZ	??1CGdiObject@@UAE@XZ	006b52a0	XTPToolTipContext.obj	13	CScriptEditor.obj,XTPCommandBar.obj,XTPDockingPanePaintManager.obj,XTPPropertyGridInplaceEdit.obj,XTPRibbonTheme.obj,XTPStatusBar.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.c	006b52a0_alias.obj	name	dead
+DEAD	??1B_func_006f7a10@@UAE@XZ	??1CGdiObject@@UAE@XZ	006f7a10	XTPToolTipContext.obj	13	CScriptEditor.obj,XTPCommandBar.obj,XTPDockingPanePaintManager.obj,XTPPropertyGridInplaceEdit.obj,XTPRibbonTheme.obj,XTPStatusBar.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.c	006f7a10_alias.obj	name	dead
+DEAD	?DeleteObject@GdiObject@@QAEHXZ	??1CGdiObject@@UAE@XZ	00413230	XTPToolTipContext.obj	13	CScriptEditor.obj,XTPCommandBar.obj,XTPDockingPanePaintManager.obj,XTPPropertyGridInplaceEdit.obj,XTPRibbonTheme.obj,XTPStatusBar.obj,XTPToolTipContext.obj,XTPXTColorPageCustom.obj,XTPXTColorPageStandard.obj,client_win_CClassTreeView.cpp.obj,client_win_CMemberTreeView.cpp.obj,client_win_ChatPrompt.c	00413230_alias.obj	name	dead
+DEAD	??1Dialog@@UAE@XZ	??1CSaveToRobloxDialog@@UAE@XZ	0044fc50	client_win_SaveToRobloxDialog.cpp.obj	1	client_win_SaveToRobloxDialog.cpp.obj	0044fc50_alias.obj	name	dead
+UNKNOWN	@fn_0046a9b0@4	??1CWorkspace@@UAE@XZ	0046a9b0	WorkspaceFactory.obj	4	DocumentInitialize.obj,WorkspaceFactory.obj,client_win_App.cpp.obj,client_win_WinMiscG.cpp.obj	rsp	name	ok
+DEAD	??1B_func_00767220@@UAE@XZ	??1CXTPDockingPanePaintManager@@MAE@XZ	00767220	XTPDockingPanePaintManager.obj	1	XTPDockingPanePaintManager.obj	00767220_alias.obj	name	dead
+RIGHT	@fn_00595370@8	??1Connection_00595370@@QAE@XZ	00595370	Unit_00595370.obj	1	Unit_00595370.obj	rsp	name	ok
+DEAD	??1Holder@@UAE@XZ	??1Holder@@QAE@XZ	?	0044a9c0.obj	1	0044a9c0.obj	rsp	nocallsite	dead
+UNKNOWN	@fn_005773c0@4	??1Lock@@QAE@XZ	005773c0	?	4	0045bf90.obj,004677f0.obj,client_app_unclassified_UnclassifiedMiscJY.cpp.obj,client_app_unclassified_UnclassifiedMiscKE.cpp.obj	rsp	name	ok
+UNKNOWN	@fn_005773c0@8	??1Lock@@QAE@XZ	005773c0	?	4	0045bf90.obj,004677f0.obj,client_app_unclassified_UnclassifiedMiscJY.cpp.obj,client_app_unclassified_UnclassifiedMiscKE.cpp.obj	rsp	name	ok
+DEAD	??1ThreadLog@@UAE@XZ	??1LogManager@@UAE@XZ	?	client_win_LogManager.cpp.obj	1	client_win_LogManager.cpp.obj	pre4272_0042a1c0_alias.obj	nocallsite	dead
+DEAD	??1TrackedInstance@Network@RBX@@QAE@XZ	??1MarkerItem@@QAE@XZ	?	004ab8c0.obj	1	004ab8c0.obj	rsp	nocallsite	dead
+RIGHT	@fn_004e8250@8	??1S@@UAE@XZ	004e8250	optin_PartChunkDtor_004e8250.obj	1	optin_PartChunkDtor_004e8250.obj	rsp	name	ok
+UNKNOWN	??1PartChunk@ViewNew@RBX@@UAE@XZ	??1S@@UAE@XZ	?	optin_PartChunkDtor_004e8250.obj	1	optin_PartChunkDtor_004e8250.obj	rsp	partial	ok
+UNKNOWN	??1Sentry@Stream@@QAE@XZ	??1Sentry@@QAE@XZ	?	0044a3d0.obj	1	0044a3d0.obj	rsp	nocallsite	ok
+DEAD	??1Writer@@QAE@XZ	??1TextXmlWriterWithEmbeddedContent@@QAE@XZ	?	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	1	client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj	pre4348_0046b860_alias.obj	nocallsite	dead
+DEAD	??DG3D@@YA?AUMatrix3@0@MABU10@@Z	??DG3D@@YA?AVMatrix3@0@MABV10@@Z	?	G3DMatrix3.obj	1	G3DMatrix3.obj	pre4567_0066e6a0_alias.obj	nocallsite	dead
+DEAD	?appendText2@@YA?AUTextD@@ABUTextC@@PBD@Z	??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z	0044ce70	client_app_v8datamodel_CRobloxDoc.cpp.obj	14	client_app_unclassified_CRobloxReportViewTime.cpp.obj,client_app_v8datamodel_CRobloxApp.cpp.obj,client_app_v8datamodel_CRobloxDoc.cpp.obj,client_app_v8datamodel_MachineConfiguration.cpp.obj,client_clientbase_MetadataReflectionSingleton.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CRobloxReportV	0044ce70_alias.obj	name	dead
+DEAD	?appendText@@YA?AUTextB@@ABUText@@PBD@Z	??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z	0044ce70	client_app_v8datamodel_CRobloxDoc.cpp.obj	14	client_app_unclassified_CRobloxReportViewTime.cpp.obj,client_app_v8datamodel_CRobloxApp.cpp.obj,client_app_v8datamodel_CRobloxDoc.cpp.obj,client_app_v8datamodel_MachineConfiguration.cpp.obj,client_clientbase_MetadataReflectionSingleton.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CRobloxReportV	0044ce70_alias.obj	name	dead
+DEAD	?concatenate@@YA?AUPattern@@ABUString@@PBD@Z	??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z	004284e0	client_app_v8datamodel_CRobloxDoc.cpp.obj	14	client_app_unclassified_CRobloxReportViewTime.cpp.obj,client_app_v8datamodel_CRobloxApp.cpp.obj,client_app_v8datamodel_CRobloxDoc.cpp.obj,client_app_v8datamodel_MachineConfiguration.cpp.obj,client_clientbase_MetadataReflectionSingleton.cpp.obj,client_win_BrowserView.cpp.obj,client_win_CRobloxReportV	004284e0_alias.obj	name	dead
+DEAD	?vtable_0081685c@@3PAPAXA	??_7CIDEDocManager@@6B@	?	?	2	AppLeaves2008IDEDocManagerCtor.obj,client_win_CIDEDocManager.cpp.obj	pre5454_00449910_alias.obj	nocallsite	dead
+UNKNOWN	_g_0080e684	??_7CRbxChildFrame@@6B@	?	client_win_ChildFrm.cpp.obj	1	client_win_ChildFrm.cpp.obj	rsp	nocallsite	ok
+DEAD	?vtable_00816684@@3PAPAXA	??_7CRbxDocTemplate@@6B@	?	?	3	AppLeaves2008IDEDocManagerCtor.obj,client_app_unclassified_NativeAppLeavesLayout.cpp.obj,client_win_CIDEDocManager.cpp.obj	pre5454_00449910_alias.obj	nocallsite	dead
+DEAD	?vtable_0081671c@@3PAPAXA	??_7CRbxPlayDocTemplate@@6B@	?	?	3	AppLeaves2008IDEDocManagerCtor.obj,client_app_unclassified_NativeAppLeavesLayout.cpp.obj,client_win_CIDEDocManager.cpp.obj	pre5454_00449910_alias.obj	nocallsite	dead
+UNKNOWN	_g_0080e960	??_7CopyVerb@@6B@	?	?	2	DocumentInitialize.obj,client_win_ClipboardVerbs.cpp.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839efc	??_7ProfilingItem@@6B?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839ef4	??_7ProfilingItem@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839f0c	??_7ProfilingItem@@6B?$GuidItem@VInstance@RBX@@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839e9c	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839edc	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839ecc	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839ebc	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839eac	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839e8c	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00839eec	??_7ProfilingItem@@6BDebugable@RBX@@@	?	?	2	StatsService.obj,W2_StatsCreate_005ca1c0.obj	rsp	nocallsite	ok
+UNKNOWN	_g_008154bc	??_7TextureItem@@6B@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00815524	??_7TextureItem@@6BCCmdTarget@@@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_008154c4	??_7TextureItem@@6BCXTPAccessible@@@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00814a7c	??_7Vector3ComponentItem@@6B@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00814ae4	??_7Vector3ComponentItem@@6BCCmdTarget@@@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_00814a84	??_7Vector3ComponentItem@@6BCXTPAccessible@@@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_008147a4	??_7XBrickColorItem@@6B@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_0081480c	??_7XBrickColorItem@@6BCCmdTarget@@@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_g_008147ac	??_7XBrickColorItem@@6BCXTPAccessible@@@	?	PropertyGridItems2008.obj	1	PropertyGridItems2008.obj	rsp	nocallsite	ok
+UNKNOWN	_dz3t_00433240	??_GCBrowserFrameWnd@@UAEPAXI@Z	?	client_win_NullDoc.cpp.obj	1	client_win_NullDoc.cpp.obj	rsp	nocallsite	ok
+UNKNOWN	?sub_00469320@@YAXABVVector2@G3D@@AAV12@1@Z	?Add@@YAXPAUDxUserInput@@0@Z	00469320	dup5_client_win_DxUserInput.obj	1	dup5_client_win_DxUserInput.obj	rsp	name	abi
+UNKNOWN	?loadBrowserIcons@@YAXPAVCXTPImageManager@@@Z	?InitializeIcons@@YAXPAVCXTPImageManager@@@Z	0042f380	client_app_unclassified_CMainFrameIcons.cpp.obj	1	client_app_unclassified_CMainFrameIcons.cpp.obj	rsp	callsite	ok
+DEAD	?globalObject@@3UObject@@A	?_AtlModule@@3VCRobloxModule@@A	?	client_app_v8tree_V8treeMiscB.cpp.obj	1	client_app_v8tree_V8treeMiscB.cpp.obj	pre4905_004061e0_alias.obj	nocallsite	dead
+DEAD	?make_exception@@YA?AUTemporary@@XZ	?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ	00427310	client_app_script_Script.cpp.obj	1	client_app_script_Script.cpp.obj	00427310_alias.obj	name	dead
+DEAD	?make_exception2@@YA?AUTextC@@XZ	?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ	0044ce70	client_app_script_Script.cpp.obj	1	client_app_script_Script.cpp.obj	0044ce70_alias.obj	name	dead
+DEAD	?make_exception@@YA?AUText@@XZ	?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ	0044ce70	client_app_script_Script.cpp.obj	1	client_app_script_Script.cpp.obj	0044ce70_alias.obj	name	dead
+DEAD	?errorContext@@3HB	?browserAppClass@@3U_GUID@@B	?	client_app_unclassified_CBrowserViewExternal.cpp.obj	1	client_app_unclassified_CBrowserViewExternal.cpp.obj	pre4909_00407500_alias.obj	nocallsite	dead
+UNKNOWN	?markerCallback@@YAXXZ	?checkDisconnect@@YAXPAVInstance@RBX@@@Z	?	dup5_client_network_Replicator.obj	1	dup5_client_network_Replicator.obj	rsp	nocallsite	ok
+DEAD	?nativeBuilderImageButton@RBX@@YA?AV?$shared_ptr@VImageButton@RBX@@@boost@@PAVAdorn@1@PAVVerb@1@PBD@Z	?create@@YA?AUResult@@HHPBD@Z	?	00601f00.obj	1	00601f00.obj	rsp	nocallsite	dead
+DEAD	?createObject@@YA?AUResult@@I@Z	?create@@YA?AUResult@@I@Z	?	005bc9d0.obj	1	005bc9d0.obj	rsp	nocallsite	dead
+DEAD	?nativeBuilderPanel@RBX@@YA?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@PBDW4Style@Layout@1@@Z	?create@@YA?AUResult@@PBDH@Z	?	00601fd0.obj	1	00601fd0.obj	rsp	nocallsite	dead
+DEAD	?createObject@@YA?AUTemporary@@UFunction@@@Z	?create@@YA?AUResult@@UFunction@@@Z	?	005a4cb0.obj	1	005a4cb0.obj	rsp	nocallsite	dead
+DEAD	?createItem@@YA?AUTemporary@@PAX@Z	?create@@YA?AUShared@@H@Z	?	0045f020.obj	1	0045f020.obj	rsp	nocallsite	dead
+DEAD	?createItem@@YA?AUTemporary@@PBD@Z	?create@@YA?AUShared@@H@Z	?	0045f020.obj	1	0045f020.obj	rsp	nocallsite	dead
+UNKNOWN	?createPartMaterial@@YAPAVMaterialBase@RenderBase@RBX@@XZ	?createMaterial@@YAPAVMaterialBase@@XZ	?	00551730.obj	1	00551730.obj	rsp	partial	ok
+RIGHT	_sub_574fe0	?f@@YAHH@Z	00574fe0	00574fe0.obj	1	00574fe0.obj	rsp	callsite	ok
+DEAD	?nodeFlag@@YAPADPAUNode@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	nocallsite	dead
+WRONG	_flag_slot	?f@@YAPADPAUVChunk@@@Z	00542e00	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
+WRONG	?chunk_data@@YAPADPAUVChunk@@@Z	?f@@YAPADPAUVChunk@@@Z	00543640	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
+WRONG	?getPointer@@YAPADPAUVChunk@@@Z	?f@@YAPADPAUVChunk@@@Z	0054c640	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
+DEAD	_parent_slot	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	nocallsite	dead
+WRONG	?nodeFlag@@YAPADPAUNode_00540b10@@@Z	?f@@YAPADPAUVChunk@@@Z	00541d90	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
+RIGHT	?rightLink@@YAPADPAUNode_00540b10@@@Z	?f@@YAPADPAUVChunk@@@Z	00541da0	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
+WRONG	_next_slot	?f@@YAPAUVChunk@@PAU1@@Z	0054c630	005450f0.obj	1	005450f0.obj	rsp	callsite	ok
+RIGHT	?nodeValue@@YAPAXPAX@Z	?f@@YAPAXPAUVChunk@@@Z	0054c610	0054c610.obj	1	0054c610.obj	rsp	callsite	ok
+RIGHT	?leftLink@@YAPAPAUNode_00540b10@@PAX@Z	?f@@YAPAXPAX@Z	0054c630	0054c630.obj	1	0054c630.obj	rsp	callsite	ok
+UNKNOWN	?sub_00469340@@YA?AVVector2@G3D@@ABUDxDeviceObjectData@@@Z	?f@@YAXPAVVector2@G3D@@PBH@Z	00469340	dup5_client_win_DxUserInput.obj	1	dup5_client_win_DxUserInput.obj	rsp	name	ok
+UNKNOWN	?initialize_type@@YAXXZ	?func_0042d090@@YAXXZ	?	0042d090.obj	1	0042d090.obj	rsp	nocallsite	toy
+RIGHT	?find@ContentProvider@RBX@@SAPAV12@PAVInstance@2@@Z	?func_00465210@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	00465210	00465210.obj	1	00465210.obj	rsp	callsite	toy
+UNKNOWN	??1GuardOne@@QAE@XZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	partial	toy
+DEAD	?scrollLeft@LocalBackpack@RBX@@QAEXXZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	nocallsite	dead
+DEAD	?scrollRight@LocalBackpack@RBX@@QAEXXZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	nocallsite	dead
+RIGHT	_sub_495E60	?func_00495e60@@YAXXZ	00495e60	00495e60.obj	1	00495e60.obj	rsp	callsite	toy
+RIGHT	_sub_495E70	?func_00495e70@@YAXXZ	00495e70	00495e70.obj	1	00495e70.obj	rsp	callsite	toy
+UNKNOWN	?initialize_second@@YAXXZ	?func_004968f0@@YAXXZ	?	004968f0.obj	1	004968f0.obj	rsp	nocallsite	toy
+UNKNOWN	?initialize_first@@YAXXZ	?func_0049f200@@YAXXZ	?	0049f200.obj	1	0049f200.obj	rsp	nocallsite	toy
+DEAD	?registeredFunction@@YAXXZ	?func_005bb320@@YAXXZ	?	005bb320.obj	1	005bb320.obj	rsp	nocallsite	dead
+DEAD	?dropAll@Tool@RBX@@SAXPAVPlayer@Network@2@@Z	?func_005fdfa0@@YAXPAUSource@@@Z	?	005fdfa0.obj	1	005fdfa0.obj	rsp	nocallsite	dead
+RIGHT	?convertToValue@?$StringConverter@VCoordinateFrame@G3D@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVCoordinateFrame@G3D@@@Z	?func_0060a2f0@@YA_NXZ	0060a2f0	0060a2f0.obj	1	0060a2f0.obj	rsp	callsite	toy
+DEAD	?worldStepsPerUiStep@Constants@RBX@@SAHXZ	?func_0063e420@@YAIXZ	?	0063e420.obj	1	0063e420.obj	rsp	nocallsite	dead
+RIGHT	?findRayQuery@RBX@@YAPAVRayQuery@1@PAVInstance@1@@Z	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	006449e0	006449e0.obj	1	006449e0.obj	rsp	callsite	toy
+DEAD	?findQuery@@YAPAUQuery@@PAUInstance@@@Z	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	?	006449e0.obj	1	006449e0.obj	rsp	nocallsite	dead
+UNKNOWN	?classId@@3UGUID@@B	?g_clsid@@3U_GUID@@B	?	OneBuildVideoMemoryData.obj	1	OneBuildVideoMemoryData.obj	rsp	nocallsite	ok
+UNKNOWN	?interfaceId@@3UGUID@@B	?g_iid@@3U_GUID@@B	?	OneBuildVideoMemoryData.obj	1	OneBuildVideoMemoryData.obj	rsp	nocallsite	ok
+RIGHT	?queryValue@@YAHXZ	?getValue@@YAKXZ	00678510	00678510.obj	1	00678510.obj	rsp	callsite	ok
+RIGHT	_sub_577690	?get_instance@@YAPAUS@@XZ	00577690	00577690.obj	1	00577690.obj	rsp	callsite	ok
+WRONG	_fn_00553970	?initMoo@@YAXXZ	00553970	FamA_NameDeclare_00553f90.obj	3	FamA_NameDeclare_00553f90.obj,R1_NameMutex.obj,client_app_util_Name.cpp.obj	rsp	name	dead
+UNKNOWN	_fn_004f1a00	?initialize@@YAXXZ	004f1a00	client_app_v8kernel_V8kernelMiscA.cpp.obj	1	client_app_v8kernel_V8kernelMiscA.cpp.obj	rsp	name	ok
+DEAD	?initCache@?$MeshFactory@VSphereMesh@View@RBX@@$00@View@RBX@@SAXXZ	?initializeTable@@YAXXZ	?	004d9750.obj	1	004d9750.obj	rsp	nocallsite	dead
+RIGHT	_fn_004d9870	?initializeTable_004d9870@@YAXXZ	004d9870	Unit_004d9870.obj	1	Unit_004d9870.obj	rsp	name	ok
+RIGHT	_fn_004d98d0	?initializeTable_004d98d0@@YAXXZ	004d98d0	Unit_004d98d0.obj	1	Unit_004d98d0.obj	rsp	name	ok
+RIGHT	_fn_004d9930	?initializeTable_004d9930@@YAXXZ	004d9930	Unit_004d9930.obj	1	Unit_004d9930.obj	rsp	name	ok
+RIGHT	?appendCharacter@@YAAAUStream@@PAU1@D@Z	?insert_character@@YAAAUStream@@AAU1@D@Z	0044a640	0044a640.obj	1	0044a640.obj	rsp	callsite	ok
+RIGHT	?unionOf@ExtentsInt32@RBX@@SA?AV12@ABV12@0@Z	?intersect@@YA?AUBounds@@ABU1@0@Z	006595d0	006595d0.obj	1	006595d0.obj	rsp	callsite	ok
+UNKNOWN	?loadTexture@RenderNew@RBX@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	?loadTexture@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	?	client_rendering_renderlib_TextureProxy.cpp.obj	1	client_rendering_renderlib_TextureProxy.cpp.obj	rsp	nocallsite	ok
+DEAD	?func_00427310@@YA?AUString@@XZ	?loginRenewalUrl@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	00427310	client_app_unclassified_LoginRenewalUrl.cpp.obj	1	client_app_unclassified_LoginRenewalUrl.cpp.obj	00427310_alias.obj	name	dead
+UNKNOWN	_fn_00612220	?lua_pushinteger@@YAXPAUlua_State@@H@Z	00612220	W5_luapush.obj	1	W5_luapush.obj	rsp	name	ok
+DEAD	?currentManager@@3PAUThreadLogManager@@A	?mainLogManager@@3PAVMainLogManager@@A	?	client_win_MainLogManagerState.cpp.obj	1	client_win_MainLogManagerState.cpp.obj	pre4272_0042a1c0_alias.obj	nocallsite	dead
+UNKNOWN	_fn_005a0400	?manage@@YAXPBUBuffer@@PAU1@H@Z	005a0400	?	2	005a0400.obj,005aa290.obj	rsp	name	ok
+DEAD	func_005aa290	?manage@@YAXPBUBuffer@@PAU1@H@Z	005aa290	?	2	005a0400.obj,005aa290.obj	rsp	name	dead
+DEAD	func_005a0400	?manage@@YAXPBUBuffer@@PAU1@H@Z	005a0400	?	2	005a0400.obj,005aa290.obj	pre5491_005a0400_alias.obj	name	dead
+RIGHT	?composeClothingTexture@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z	?migrateAtlas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z	005ef840	Unit_005ef840.obj	1	Unit_005ef840.obj	rsp	callsite	ok
+DEAD	_fn_00553910	?moo2@@YAAAVmutex@boost@@XZ	00553910	FamD_Moo2.obj	4	FamA_NameDeclare_00553f90.obj,FamD_Moo2.obj,R1_NameMutex.obj,client_app_util_Name.cpp.obj	rsp	name	dead
+DEAD	?parentKey@@3PAXA	?name_referent@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	name	dead
+DEAD	?fallbackKey@@3HA	?name_referent@@3ABVName@RBX@@B	0055b5a0	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	0055b5a0_alias.obj	name	dead
+DEAD	?G1_func_007fade0@@3UT_func_007fade0@@A	?nativeCrashReportText@@3V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@A	007fade0	client_app_unclassified_NativeCrashReportState.cpp.obj	1	client_app_unclassified_NativeCrashReportState.cpp.obj	007fade0_alias.obj	name	dead
+UNKNOWN	?writeUnlocked@Accoutrement@RBX@@2_NA	?nativeLockB@@3_NA	?	client_app_unclassified_NativeMainFrameLocks.cpp.obj	1	client_app_unclassified_NativeMainFrameLocks.cpp.obj	rsp	nocallsite	ok
+DEAD	?rotateY@@YAXAAUFrame@@M@Z	?pan@@YAXAAVCoordinateFrame@G3D@@M@Z	?	V2_pan_005df0c0.obj	1	V2_pan_005df0c0.obj	rsp	nocallsite	dead
+DEAD	?current@@3UHolder@@A	?pendingPlayError@@3V?$scoped_ptr@Vexception@std@@@boost@@A	?	client_win_WinMiscO.cpp.obj	1	client_win_WinMiscO.cpp.obj	pre5455_0044aa70_alias.obj	nocallsite	dead
+RIGHT	?ReadByte@@YA_NPAUBitStream@@PAE@Z	?readByte@@YAAAUStream@@AAU1@AAE@Z	004a6380	004a6380.obj	1	004a6380.obj	rsp	callsite	ok
+RIGHT	??5@YAAAVBitStream@RakNet@@AAV01@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?readString@@YAAAUStream@@AAU1@AAUString@@@Z	004a6610	004a6610.obj	1	004a6610.obj	rsp	callsite	abi
+DEAD	?reportException@@YAJABU_GUID@@ABVexception@std@@@Z	?reportWorkspaceSiteError@@YAJABU_GUID@@ABVexception@std@@@Z	004078a0	client_win_LogManager.cpp.obj	1	client_win_LogManager.cpp.obj	004078a0_alias.obj	name	dead
+DEAD	?reportError@@YAJABU_GUID@@PBDJ@Z	?reportWorkspaceSiteError@@YAJABU_GUID@@PBDJ@Z	004078a0	client_app_unclassified_WorkspaceSiteError.cpp.obj	1	client_app_unclassified_WorkspaceSiteError.cpp.obj	004078a0_alias.obj	name	dead
+DEAD	_logMessage	?reportWorkspaceSiteError@@YAJABU_GUID@@PBDJ@Z	?	client_app_unclassified_WorkspaceSiteError.cpp.obj	1	client_app_unclassified_WorkspaceSiteError.cpp.obj	pre4909_00407500_alias.obj	nocallsite	dead
+UNKNOWN	?G_func_00427c20@@YAXHPBD@Z	?reportWorkspaceStatus@@YAXGPBD@Z	00427c20	client_app_util_WorkspaceStatus.cpp.obj	1	client_app_util_WorkspaceStatus.cpp.obj	pre4918_004282a0_alias.obj	name	ok
+UNKNOWN	?writeLog@@YAXHPBD@Z	?reportWorkspaceStatus@@YAXGPBD@Z	00427c20	client_app_util_WorkspaceStatus.cpp.obj	1	client_app_util_WorkspaceStatus.cpp.obj	pre4919_004286e0_alias.obj	callsite	ok
+UNKNOWN	?log_message@@YAXHPBD@Z	?reportWorkspaceStatus@@YAXGPBD@Z	00427c20	client_app_util_WorkspaceStatus.cpp.obj	1	client_app_util_WorkspaceStatus.cpp.obj	pre4920_00428790_alias.obj	callsite	ok
+UNKNOWN	?rotateAboutYGlobal@Math@RBX@@SAXAAVCoordinateFrame@G3D@@M@Z	?rotate@@YAXAAUMatrix3@@M@Z	?	Unit_005df140.obj	2	Unit_005df140.obj,client_app_util_UtilMiscF.cpp.obj	rsp	nocallsite	ok
+RIGHT	?convertBox@@YAXPAUBox@@HHPBU1@@Z	?shiftBounds@@YA?AUBounds@@HHABU1@@Z	00659370	00659370.obj	1	00659370.obj	rsp	callsite	ok
+UNKNOWN	?showBrowserPopup@@YAPAVCBrowserView@?1??showHelp@CRobloxView@@QAEXXZ@UtagRECT@@PAVCWnd@@V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAUIDispatch@@@Z	?showBrowserPopup@@YAPAVCBrowserView@@UtagRECT@@PAVCWnd@@V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAUIDispatch@@@Z	0040f050	client_win_BrowserView.cpp.obj	1	client_win_BrowserView.cpp.obj	rsp	callsite	abi
+UNKNOWN	?sub_004697e0@@YAHW4SDLKey@@@Z	?sub_004697e0@@YAHH@Z	004697e0	dup5_client_win_DxUserInput.obj	1	dup5_client_win_DxUserInput.obj	rsp	name	toy
+UNKNOWN	?fn_0046a010@@YAXPAM000HM@Z	?sub_0046a010@@YAXABVVector2@G3D@@AAV12@10HM@Z	0046a010	client_win_SettingsDialog.cpp.obj	1	client_win_SettingsDialog.cpp.obj	rsp	name	toy
+UNKNOWN	@fn_0046a010@32	?sub_0046a010@@YAXABVVector2@G3D@@AAV12@10HM@Z	0046a010	client_win_SettingsDialog.cpp.obj	1	client_win_SettingsDialog.cpp.obj	rsp	name	toy
+UNKNOWN	_fn_0046a010	?sub_0046a010@@YAXABVVector2@G3D@@AAV12@10HM@Z	0046a010	client_win_SettingsDialog.cpp.obj	1	client_win_SettingsDialog.cpp.obj	rsp	name	toy
+UNKNOWN	?rotatedPaste@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	?sub_0050e280@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	0050e280	client_app_v8datamodel_Surface.cpp.obj	1	client_app_v8datamodel_Surface.cpp.obj	rsp	callsite	toy
+DEAD	_fn_005a12a0	?sub_4CB170@@YAXHHH@Z	005a12a0	?	3	005a1220.obj,005a1260.obj,005a12a0.obj	rsp	name	dead
+DEAD	?constructorKey@@3PAXA	?tag_External@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	name	dead
+DEAD	?defaultValue@@3PAXA	?tag_Item@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	name	dead
+DEAD	?lookupKey@@3PAXA	?tag_Properties@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	name	dead
+DEAD	?scopeKey@@3PAXA	?tag_class@@3ABVName@RBX@@B	00558c50	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	00558c50_alias.obj	name	dead
+DEAD	?connectionKey@@3HA	?tag_class@@3ABVName@RBX@@B	0055b5a0	?	2	00495d60.obj,client_app_v8xml_XmlElement.cpp.obj	0055b5a0_alias.obj	name	dead
+DEAD	?renderTimingMutex@@3UCriticalSection@@A	?throttleCriticalSection@@3VCCriticalSection@ATL@@A	0045c890	client_win_RobloxWnd.cpp.obj	1	client_win_RobloxWnd.cpp.obj	0045c890_alias.obj	name	dead
+UNKNOWN	?legacyHash@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	?transform@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	0055bf20	client_app_v8xml_V8xmlMiscA.cpp.obj	1	client_app_v8xml_V8xmlMiscA.cpp.obj	rsp	callsite	ok
+UNKNOWN	?updateRigidChild@Clump@RBX@@SAXPAVPrimitive@2@PAVJoint@2@0@Z	?update@@YAXPAUBody@@PAUJoint@@0@Z	?	dup5_client_app_v8world_SpatialFilter.obj	1	dup5_client_app_v8world_SpatialFilter.obj	rsp	nocallsite	ok
+DEAD	_function	?validateWorkspaceSiteZone@@YAJPB_WK@Z	?	client_app_util_WorkspaceSiteTrust.cpp.obj	1	client_app_util_WorkspaceSiteTrust.cpp.obj	pre4909_00407500_alias.obj	nocallsite	dead
+DEAD	?writeString@@YAXPAVBitStream@RakNet@@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?writeString@@YAPAUStream@@PAU1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?	004a6560.obj	1	004a6560.obj	rsp	nocallsite	dead
+RIGHT	_fn_005ad770	??0Hint@@QAE@H@Z	005ad770	005ad770.obj	1	005ad770.obj	rsp		dead
+RIGHT	func_005ad770	??0Hint@@QAE@H@Z	005ad770	005ad770.obj	1	005ad770.obj	pre4463_005ad770_alias.obj		dead
+RIGHT	func_00496480	??0S@@QAE@ABU0@@Z	00496480	00496480.obj	1	00496480.obj	pre4999_00496480_alias.obj		dead
+RIGHT	func_004b4d80	??0S@@QAE@ABUArgument@@@Z	004b4d80	004b4d80.obj	1	004b4d80.obj	pre5051_004b4d80_alias.obj		dead
+RIGHT	@fn_00498610@16	??0S@@QAE@HHUArgument@@@Z	00498610	00498610.obj	1	00498610.obj	rsp		dead
+RIGHT	func_00498610	??0S@@QAE@HHUArgument@@@Z	00498610	00498610.obj	1	00498610.obj	pre5462_00498610_alias.obj		dead
+RIGHT	@fn_00498e80@32	??0S@@QAE@HHUPayload@@@Z	00498e80	00498e80.obj	1	00498e80.obj	rsp		ok
+RIGHT	func_00498e80	??0S@@QAE@HHUPayload@@@Z	00498e80	00498e80.obj	1	00498e80.obj	pre5463_00498e80_alias.obj		dead
+RIGHT	func_0055e270	??0S@@QAE@PAX0UFunction@@@Z	0055e270	0055e270.obj	1	0055e270.obj	pre4429_0055e270_alias.obj		dead
+RIGHT	func_004af9d0	??0S@@QAE@UArgument@@@Z	004af9d0	004af9d0.obj	1	004af9d0.obj	004af9d0_alias.obj		dead
+RIGHT	func_00411b40	??0S@@QAE@UShared@@@Z	00411b40	00411b40.obj	1	00411b40.obj	pre4911_00411b40_alias.obj		dead
+RIGHT	func_004e9fa0	??0S@@QAE@UValue@@@Z	004e9fa0	004e9fa0.obj	1	004e9fa0.obj	004e9fa0_alias.obj		dead
+RIGHT	@fn_0045aca0@8	??0S_func_0045aca0@@QAE@XZ	0045aca0	0045aca0.obj	1	0045aca0.obj	rsp		toy
+RIGHT	@fn_00795700@4	??0S_func_00795700@@QAE@XZ	00795700	00795700.obj	1	00795700.obj	rsp		dead
+RIGHT	func_00795700	??0S_func_00795700@@QAE@XZ	00795700	00795700.obj	1	00795700.obj	pre5530_00795700_alias.obj		dead
+RIGHT	func_005773c0	??1DataModel@@QAE@XZ	005773c0	005773c0.obj	1	005773c0.obj	005773c0_alias.obj		dead
+RIGHT	func_004ab8c0	??1MarkerItem@@QAE@XZ	004ab8c0	004ab8c0.obj	1	004ab8c0.obj	004ab8c0_alias.obj		dead
+RIGHT	func_0044a3d0	??1Sentry@@QAE@XZ	0044a3d0	0044a3d0.obj	1	0044a3d0.obj	rsp		dead
+RIGHT	_fn_0044a3d0	??1Sentry@@QAE@XZ	0044a3d0	0044a3d0.obj	1	0044a3d0.obj	rsp		dead
+RIGHT	_fn_006cf860	?InsertRow@@YAXHHH@Z	006cf860	006cf860.obj	1	006cf860.obj	rsp		dead
+RIGHT	func_006cf860	?InsertRow@@YAXHHH@Z	006cf860	006cf860.obj	1	006cf860.obj	006cf860_alias.obj		dead
+RIGHT	_fn_005a2800	?apply@@YA?AUFunction_005a2800@@UIterator@@0U1@@Z	005a2800	005a2800.obj	1	005a2800.obj	rsp		dead
+RIGHT	func_0045c600	?apply@@YAXPAUInstance@@@Z	0045c600	0045c600.obj	1	0045c600.obj	pre4951_0045c600_alias.obj		dead
+RIGHT	func_004a40d0	?check@@YA_NPAX@Z	004a40d0	004a40d0.obj	1	004a40d0.obj	pre5016_004a40d0_alias.obj		dead
+RIGHT	_fn_0053f9e0	?checkVector@@YA_NABUVector3@@@Z	0053f9e0	0053f9e0.obj	1	0053f9e0.obj	rsp		ok
+RIGHT	_fn_005a4cb0	?create@@YA?AUResult@@UFunction@@@Z	005a4cb0	005a4cb0.obj	1	005a4cb0.obj	rsp		dead
+RIGHT	func_005a4cb0	?create@@YA?AUResult@@UFunction@@@Z	005a4cb0	005a4cb0.obj	1	005a4cb0.obj	pre5210_005a4cb0_alias.obj		dead
+RIGHT	func_00551730	?createMaterial@@YAPAVMaterialBase@@XZ	00551730	00551730.obj	1	00551730.obj	pre5255_00551730_alias.obj		dead
+RIGHT	func_005a4bd0	?f@@YA?AUResult@@UFunction@@@Z	005a4bd0	005a4bd0.obj	1	005a4bd0.obj	rsp		dead
+RIGHT	_fn_005a4bd0	?f@@YA?AUResult@@UFunction@@@Z	005a4bd0	005a4bd0.obj	1	005a4bd0.obj	rsp		dead
+RIGHT	func_00574fe0	?f@@YAHH@Z	00574fe0	00574fe0.obj	1	00574fe0.obj	pre5183_00574fe0_alias.obj		dead
+RIGHT	?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z	?f@@YAPADPAUVChunk@@@Z	00541da0	00541da0.obj	1	00541da0.obj	00541da0_alias.obj		dead
+RIGHT	func_005450f0	?f@@YAPAUVChunk@@PAU1@@Z	005450f0	005450f0.obj	1	005450f0.obj	pre5124_005450f0_alias.obj		dead
+RIGHT	func_0054c610	?f@@YAPAXPAUVChunk@@@Z	0054c610	0054c610.obj	1	0054c610.obj	pre5150_0054c610_alias.obj		dead
+RIGHT	?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z	?f@@YAPAXPAX@Z	0054c630	0054c630.obj	1	0054c630.obj	0054c630_alias.obj		dead
+RIGHT	func_0044bee0	?f@@YAPAXXZ	0044bee0	0044bee0.obj	1	0044bee0.obj	pre4941_0044bee0_alias.obj		dead
+RIGHT	_fn_0053f970	?f@@YA_NABUMatrix3@@@Z	0053f970	0053f970.obj	1	0053f970.obj	rsp		ok
+RIGHT	_fn_00412b80	?func_00412b80@@YAPADXZ	00412b80	00412b80.obj	1	00412b80.obj	rsp		dead
+RIGHT	_fn_0042b550	?func_00418f10@@YAXPBUValue@@PAU1@H@Z	0042b550	0042b550.obj	1	0042b550.obj	rsp		toy
+RIGHT	func_0042b550	?func_00418f10@@YAXPBUValue@@PAU1@H@Z	0042b550	0042b550.obj	1	0042b550.obj	pre5453_0042b550_alias.obj		dead
+RIGHT	func_004282a0	?func_004282a0@@YAXXZ	004282a0	004282a0.obj	1	004282a0.obj	pre4918_004282a0_alias.obj		dead
+RIGHT	func_00428790	?func_00428790@@YA_NPBDPBUText@@0H@Z	00428790	00428790.obj	1	00428790.obj	pre4920_00428790_alias.obj		dead
+RIGHT	func_0042d090	?func_0042d090@@YAXXZ	0042d090	0042d090.obj	1	0042d090.obj	pre4928_0042d090_alias.obj		dead
+RIGHT	func_0042d180	?func_0042d180@@YAXXZ	0042d180	0042d180.obj	1	0042d180.obj	pre4929_0042d180_alias.obj		dead
+RIGHT	func_0055f4f0	?func_00451300@@YAHHHH@Z	0055f4f0	0055f4f0.obj	1	0055f4f0.obj	pre5170_0055f4f0_alias.obj		dead
+RIGHT	func_0045b820	?func_0045b820@@YAXXZ	0045b820	0045b820.obj	1	0045b820.obj	pre4950_0045b820_alias.obj		dead
+RIGHT	func_00465210	?func_00465210@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	00465210	00465210.obj	1	00465210.obj	pre4958_00465210_alias.obj		dead
+RIGHT	func_0047d410	?func_0047d410@@YAXXZ	0047d410	0047d410.obj	1	0047d410.obj	0047d410_alias.obj		dead
+RIGHT	func_00495e60	?func_00495e60@@YAXXZ	00495e60	00495e60.obj	1	00495e60.obj	pre4997_00495e60_alias.obj		dead
+RIGHT	func_00495e70	?func_00495e70@@YAXXZ	00495e70	00495e70.obj	1	00495e70.obj	pre4356_00495e70_alias.obj		dead
+RIGHT	func_004968f0	?func_004968f0@@YAXXZ	004968f0	004968f0.obj	1	004968f0.obj	pre5000_004968f0_alias.obj		dead
+RIGHT	_fn_0049f030	?func_0049f030@@YAPAXXZ	0049f030	0049f030.obj	1	0049f030.obj	rsp		dead
+RIGHT	func_0049f030	?func_0049f030@@YAPAXXZ	0049f030	0049f030.obj	1	0049f030.obj	0049f030_alias.obj		dead
+RIGHT	?G1_func_0049f200@@YAXXZ	?func_0049f200@@YAXXZ	0049f200	0049f200.obj	1	0049f200.obj	rsp		toy
+RIGHT	func_0049f200	?func_0049f200@@YAXXZ	0049f200	0049f200.obj	1	0049f200.obj	pre5011_0049f200_alias.obj		dead
+RIGHT	func_0049fe20	?func_0049fe20@@YA_NPAX@Z	0049fe20	0049fe20.obj	1	0049fe20.obj	0049fe20_alias.obj		dead
+RIGHT	_fn_0051e380	?func_0051e380@@YAXXZ	0051e380	0051e380.obj	1	0051e380.obj	rsp		toy
+RIGHT	_fn_0059c7e0	?func_0059c7e0@@YAXXZ	0059c7e0	0059c7e0.obj	1	0059c7e0.obj	rsp		dead
+RIGHT	func_0059c7e0	?func_0059c7e0@@YAXXZ	0059c7e0	0059c7e0.obj	1	0059c7e0.obj	0059c7e0_alias.obj		dead
+RIGHT	func_005bb320	?func_005bb320@@YAXXZ	005bb320	005bb320.obj	1	005bb320.obj	rsp		dead
+RIGHT	_fn_005ed620	?func_005ed620@@YAXXZ	005ed620	005ed620.obj	1	005ed620.obj	rsp		toy
+RIGHT	func_005ed620	?func_005ed620@@YAXXZ	005ed620	005ed620.obj	1	005ed620.obj	pre5509_005ed620_alias.obj		dead
+RIGHT	_fn_005ed690	?func_005ed690@@YAXXZ	005ed690	005ed690.obj	1	005ed690.obj	rsp		toy
+RIGHT	func_005ed690	?func_005ed690@@YAXXZ	005ed690	005ed690.obj	1	005ed690.obj	pre5510_005ed690_alias.obj		dead
+RIGHT	func_005fdfa0	?func_005fdfa0@@YAXPAUSource@@@Z	005fdfa0	005fdfa0.obj	1	005fdfa0.obj	pre5272_005fdfa0_alias.obj		dead
+RIGHT	_func_0060a2f0	?func_0060a2f0@@YA_NXZ	0060a2f0	0060a2f0.obj	1	0060a2f0.obj	rsp		dead
+RIGHT	func_0060a2f0	?func_0060a2f0@@YA_NXZ	0060a2f0	0060a2f0.obj	1	0060a2f0.obj	0060a2f0_alias.obj		dead
+RIGHT	func_0063e420	?func_0063e420@@YAIXZ	0063e420	0063e420.obj	1	0063e420.obj	0063e420_alias.obj		dead
+RIGHT	_fn_006434f0	?func_006434f0@@YAPAXXZ	006434f0	006434f0.obj	1	006434f0.obj	rsp		toy
+RIGHT	func_006434f0	?func_006434f0@@YAPAXXZ	006434f0	006434f0.obj	1	006434f0.obj	006434f0_alias.obj		dead
+RIGHT	_fn_00643d00	?func_00643d00@@YAXXZ	00643d00	00643d00.obj	1	00643d00.obj	rsp		toy
+RIGHT	func_00643d00	?func_00643d00@@YAXXZ	00643d00	00643d00.obj	1	00643d00.obj	pre5518_00643d00_alias.obj		dead
+RIGHT	func_006449e0	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	006449e0	006449e0.obj	1	006449e0.obj	pre4544_006449e0_alias.obj		dead
+RIGHT	_fn_00801450	?func_00801450@@YAXXZ	00801450	00801450.obj	1	00801450.obj	rsp		toy
+RIGHT	func_00801450	?func_00801450@@YAXXZ	00801450	00801450.obj	1	00801450.obj	00801450_alias.obj		dead
+RIGHT	_fn_00801470	?func_00801470@@YAXXZ	00801470	00801470.obj	1	00801470.obj	rsp		toy
+RIGHT	func_00801470	?func_00801470@@YAXXZ	00801470	00801470.obj	1	00801470.obj	00801470_alias.obj		dead
+RIGHT	_fn_00801490	?func_00801490@@YAXXZ	00801490	00801490.obj	1	00801490.obj	rsp		dead
+RIGHT	func_00801490	?func_00801490@@YAXXZ	00801490	00801490.obj	1	00801490.obj	00801490_alias.obj		dead
+RIGHT	_fn_008014a0	?func_008014a0@@YAXXZ	008014a0	008014a0.obj	1	008014a0.obj	rsp		toy
+RIGHT	func_008014a0	?func_008014a0@@YAXXZ	008014a0	008014a0.obj	1	008014a0.obj	008014a0_alias.obj		dead
+RIGHT	_fn_008014b0	?func_008014b0@@YAXXZ	008014b0	008014b0.obj	1	008014b0.obj	rsp		toy
+RIGHT	func_008014b0	?func_008014b0@@YAXXZ	008014b0	008014b0.obj	1	008014b0.obj	008014b0_alias.obj		dead
+RIGHT	_fn_008014c0	?func_008014c0@@YAXXZ	008014c0	008014c0.obj	1	008014c0.obj	rsp		toy
+RIGHT	func_008014c0	?func_008014c0@@YAXXZ	008014c0	008014c0.obj	1	008014c0.obj	008014c0_alias.obj		dead
+RIGHT	_fn_00801570	?func_00801570@@YAXXZ	00801570	00801570.obj	1	00801570.obj	rsp		dead
+RIGHT	func_00801570	?func_00801570@@YAXXZ	00801570	00801570.obj	1	00801570.obj	00801570_alias.obj		dead
+RIGHT	_fn_008015a0	?func_008015a0@@YAXXZ	008015a0	008015a0.obj	1	008015a0.obj	rsp		toy
+RIGHT	func_008015a0	?func_008015a0@@YAXXZ	008015a0	008015a0.obj	1	008015a0.obj	008015a0_alias.obj		dead
+RIGHT	_fn_00801980	?func_00801980@@YAXXZ	00801980	00801980.obj	1	00801980.obj	rsp		toy
+RIGHT	func_00801980	?func_00801980@@YAXXZ	00801980	00801980.obj	1	00801980.obj	00801980_alias.obj		dead
+RIGHT	func_005a02e0	?getActualFPS@@YANPAVProfiler@Profiling@RBX@@@Z	005a02e0	005a02e0.obj	1	005a02e0.obj	005a02e0_alias.obj		dead
+RIGHT	func_00678510	?getValue@@YAKXZ	00678510	00678510.obj	1	00678510.obj	pre5320_00678510_alias.obj		dead
+RIGHT	func_00577690	?get_instance@@YAPAUS@@XZ	00577690	00577690.obj	1	00577690.obj	00577690_alias.obj		dead
+RIGHT	func_004d9750	?initializeTable@@YAXXZ	004d9750	004d9750.obj	1	004d9750.obj	004d9750_alias.obj		dead
+RIGHT	func_006595d0	?intersect@@YA?AUBounds@@ABU1@0@Z	006595d0	006595d0.obj	1	006595d0.obj	006595d0_alias.obj		dead
+RIGHT	func_005a4af0	?makeResult@@YA?AUResult@@UFunction@@@Z	005a4af0	005a4af0.obj	1	005a4af0.obj	pre5208_005a4af0_alias.obj		dead
+RIGHT	func_004fabb0	?normalizeAndScale@@YAXPAUVec3@@0PAXPDU1@@Z	004fabb0	004fabb0.obj	1	004fabb0.obj	004fabb0_alias.obj		dead
+RIGHT	func_006593d0	?overlaps@@YG_NPAUNode@@0@Z	006593d0	006593d0.obj	1	006593d0.obj	pre4555_006593d0_alias.obj		dead
+RIGHT	func_004a6380	?readByte@@YAAAUStream@@AAU1@AAE@Z	004a6380	004a6380.obj	1	004a6380.obj	pre5018_004a6380_alias.obj		dead
+RIGHT	func_004a6610	?readString@@YAAAUStream@@AAU1@AAUString@@@Z	004a6610	004a6610.obj	1	004a6610.obj	pre5020_004a6610_alias.obj		dead
+RIGHT	func_0055f3b0	?reconstruct@@YA?AUResult@@PAXHHUFunction@@@Z	0055f3b0	0055f3b0.obj	1	0055f3b0.obj	rsp		dead
+RIGHT	func_004286e0	?reportAssertion@@YA_NPBDPBUText@@0H@Z	004286e0	004286e0.obj	1	004286e0.obj	pre4919_004286e0_alias.obj		dead
+RIGHT	func_00659370	?shiftBounds@@YA?AUBounds@@HHABU1@@Z	00659370	00659370.obj	1	00659370.obj	00659370_alias.obj		dead
+RIGHT	_fn_006a165b@16	?vector_destructor@@YGXPAXIHP6EX0@Z@Z	006a165b	006a165b.obj	1	006a165b.obj	rsp		ok
+RIGHT	??_M@YGXPAXIHP6EX0@Z@Z	?vector_destructor@@YGXPAXIHP6EX0@Z@Z	006a165b	006a165b.obj	1	006a165b.obj	006a165b_alias.obj		ok
+RIGHT	func_004a6560	?writeString@@YAPAUStream@@PAU1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	004a6560	004a6560.obj	1	004a6560.obj	pre5019_004a6560_alias.obj		dead
