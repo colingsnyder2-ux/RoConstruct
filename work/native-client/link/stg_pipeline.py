@@ -107,6 +107,8 @@ for addr, sym in cand.items():
     if ' OK ' not in line and not add:
         man.append((addr, sym[:90], line.split(' FAIL ', 1)[-1][:120])); done[addr] = 'manual'; continue
     ins = line.split(' ADD ' if add else ' OK ', 1)[1].strip(); obj = ins.rsplit('=', 1)[-1]
+    _f = os.path.join(H, '../../../rebuild/2008-06/native-classes/Fn_%s.cpp' % addr); _ov = re.search(r'^// roc-sym: (\S+)', open(_f, errors='replace').read(), re.M) if os.path.exists(_f) else None
+    if _ov: sym = _ov[1]  # hand-written file names the real symbol (registry label wrong)
     try: ok, why = calls_ok(obj, addr, sym)
     except Exception as e: ok, why = False, 'call-check error %r' % e  # one bad candidate must not kill the chunk
     if not ok: man.append((addr, sym[:90], 'exact but ' + why)); done[addr] = 'manual'; continue

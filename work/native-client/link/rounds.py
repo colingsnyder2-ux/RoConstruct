@@ -3,7 +3,7 @@ Each round is cheaper than the next; a function moves on only when the cheaper r
   pool EXE MAP   pool = bodydiff_check rows (named, paired by original address), DLL thunks skipped; keeps old states, marks rows no longer differing 'gone'
   r0 [N]         script: extract_fn per-function unit + nc_build + thr5 + call-target check (stg_pipeline --only) -> exact|manual
   r2 [N] [MIN]   script: autovariants spelling sweep on r0 near misses (score >= MIN, default 85), re-verified through r0's checks
-  r3 N K         write K subagent batch files of N manual functions (rounds/r3-batchK.txt), lowest tries first; max 3 model
+  r3 N K         write K subagent batch files of N manual functions (rounds/r3-batchK.txt), lowest tries first; max 3 model  [--nopack] (skips rows in other batch files)
                  tries per function (owner rule), counted here when a batch is written
   status         counts per state
 Exacts land in rounds-r0-inserts.txt / rounds-r2-inserts.txt (PREFIX-insert lines for apply_props)."""
@@ -70,7 +70,9 @@ elif cmd == 'r3':
     NC = os.path.join(H, '../../../rebuild/2008-06/native-classes/Fn_%s.cpp')
     for a, v in S.items():  # an agent already parked it with evidence (rejected variants): don't re-queue, it needs a class/header fix
         if v['st'] == 'manual' and os.path.exists(NC % a) and 'parked' in open(NC % a, errors='ignore').read(4000).lower(): v['st'] = 'parked'
-    todo = sorted((a for a, v in S.items() if v['st'] == 'manual' and v['tries'] < 3), key=lambda a: (S[a]['tries'], -S[a]['sim']))
+    busy = {l.split('	')[0] for f in os.listdir(D) if f.startswith(('r3-batch', 'mis-batch')) for l in open(os.path.join(D, f))}  # rows another agent holds
+    nopack = '--nopack' in sys.argv  # leave packaging rows to autopack.py
+    todo = sorted((a for a, v in S.items() if v['st'] == 'manual' and v['tries'] < 3 and a not in busy and not (nopack and v['why'].startswith(('no native-flags', 'no out-of-line')))), key=lambda a: (S[a]['tries'], -S[a]['sim']))
     nb = 0
     while os.path.exists(os.path.join(D, 'r3-batch%d.txt' % nb)): nb += 1  # never overwrite a batch a running agent uses
     for b in range(k):
