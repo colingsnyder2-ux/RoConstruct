@@ -13,4 +13,5 @@ u=$(grep -o '"undefs": [0-9]*' $G | grep -o '[0-9]*'); lu=$(grep -o 'live undefs
 p=$(grep -q 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' $G && echo ok || echo FAIL); f=$(grep -o 'fix_gate [A-Z]*' $G)
 w=$(grep -o 'walk [0-9]/[0-9]' $G); v=FAIL; [ "$p" = ok ] && [ "${w:5:1}" -ge 2 ] && echo "$f" | grep -q PASS && v=PASS
 us=$(grep -o "unresolved external symbol [^ ]*" $L/$N.link.log | sort -u | wc -l); fa=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep -o "target-defined: [0-9]*" | grep -o "[0-9]*$"); st=$((us-${fa:-0}))
-echo "GATE $N $v undefs=$u usyms=$us stable=$st live=$lu dups=$d probe=$p $w $f" | tee -a $G
+fl=$(python work/native-client/link/alias_resolve_check.py out/one-build/run/$N.map $L/$N.link.log $2 2>&1 | grep "^   " | awk '{print $1}'); ls=$(python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map -v 2>/dev/null | tail -n +2 | awk '{print $1}' | grep -vxF -f <(echo "$fl") | wc -l)
+echo "GATE $N $v undefs=$u usyms=$us stable=$st live=$lu livestable=$ls dups=$d probe=$p $w $f" | tee -a $G
