@@ -227,6 +227,8 @@
 "/demangle:no"
 "/errorlimit:0"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\IPipelined2008.obj"
+"/alternatename:??0Instance@RBX@@IAE@PBD@Z=??0Instance@RBX@@QAE@PBD@Z"
+"/alternatename:?dropAll@Hat@RBX@@SAXPAVPlayer@Network@2@@Z=?dropAll@Tool@RBX@@SAXPAVPlayer@Network@2@@Z"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\GUI_TopMenuBar_exact.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\GUI_UnifiedWidgetLayout_exact.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\TypedPropertyDescriptorValueOrderMember2008.obj"
