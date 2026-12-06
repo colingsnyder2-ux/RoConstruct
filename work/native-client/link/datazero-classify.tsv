@@ -1,0 +1,869 @@
+symbol	obj	orig_va	va_how	section	size	orig_zero	kind	class	owner_file	xrefs	ptr_words	link_init
+??_C@_0M@ECOOBLIK@DHTMLWindow?$AA@	OneBuildDataZero.obj			?	12		string					string-literal
+??_C@_0P@DFIEMMJO@GlobalSettings?$AA@	OneBuildDataZero.obj	0082ef38	strsearch	.rdata	15	N	string	RBX::Reflection::Described<RBX::Instance,&RBX::sInstance,RBX::Reflection::DescribedBase>		2	0	string-literal
+??_C@_0BF@JNENDLPH@ChangeHistoryService?$AA@	OneBuildDataZero.obj	00948df8	registry	.data	21	N	string	RBX::Name	LDrawMapTags.cpp	3	0	string-literal
+??_C@_0O@IHPACNHF@ScriptContext?$AA@	OneBuildDataZero.obj	0094c440	strsearch	.data	14	N	string	RBX::Name	LDrawMapTags.cpp	2	0	string-literal
+??_C@_09IDEEBGPE@IdManager?$AA@	OneBuildDataZero.obj	00400000	strsearch	?	-32157460748	Y	string					string-literal
+??_C@_0L@KDCHKLNM@FloatValue?$AA@	OneBuildDataZero.obj			?	11		string					string-literal
+?K_bias@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?K_mul@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?K_scale@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?decalTextureScale@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_floatConst@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_pi@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kA@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kB@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kC8282dc@@3MB	OneBuildDataZero.obj	008282dc	name	.rdata	4	N	scalar	RBX::Surface	SurfaceReadValue.cpp	27	0	pinned-scalar
+?kC@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kFixedScale@@3NB	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?kHalf@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kShadingQualityUpper@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kPendingIdle@@3NB	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?kScale@@3NB	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?kTwo32@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?kUvScale@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?lineValue@@3NB	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?value@@3NB	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?g_00819bac@@3MB	OneBuildDataZero.obj	00819bac	name	.rdata	4	N	scalar	RBX::ViewNew::LevelBuilder		200	0	pinned-scalar
+?g_0081c434@@3MB	OneBuildDataZero.obj	0081c434	name	.rdata	4	N	scalar	G3D::Array<void const *>		125	0	pinned-scalar
+?limit@@3NB	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?timeScale@@3MB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?_BADOFF@std@@3JB	OneBuildDataZero.obj			?	4		scalar	std	V2_bevelFull.cpp			zero-unresolved
+?initialValue@ViewNew@RBX@@3MB	OneBuildDataZero.obj			?	4		scalar	RBX::ViewNew	AutoRecover_0045b3a0.cpp			zero-unresolved
+?sFloatValue@RBX@@3PADA	OneBuildDataZero.obj			?	4		string	RBX	AppLeaves2008DHTMLWindow.cpp			string-literal
+?sIdManager@RBX@@3PADA	OneBuildDataZero.obj			?	4		string	RBX	AppLeaves2008DHTMLWindow.cpp			string-literal
+?sScriptContext@RBX@@3PADA	OneBuildDataZero.obj			?	4		string	RBX	AppLeaves2008DHTMLWindow.cpp			string-literal
+?sChangeHistoryService@RBX@@3PADA	OneBuildDataZero.obj			?	4		string	RBX	AppLeaves2008DHTMLWindow.cpp			string-literal
+?sGlobalSettings@RBX@@3PADA	OneBuildDataZero.obj			?	4		string	RBX	AppLeaves2008DHTMLWindow.cpp			string-literal
+?sDHTMLWindow@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_0095b1d4@@3HA	OneBuildDataZero.obj	0095b1d4	name	.data	4	N	scalar	RBX::Lua::Bridge<G3D::CoordinateFrame,1>		8	1	pinned-scalar
+?g_008163a4@@3MA	OneBuildDataZero.obj	008163a4	name	.rdata	4	N	scalar	Ogre::RbxSceneManager		32	0	pinned-scalar
+_g_008164a8	OneBuildDataZero.obj	008164a8	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_008164ac	OneBuildDataZero.obj	008164ac	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_008164b0	OneBuildDataZero.obj	008164b0	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_008164b4	OneBuildDataZero.obj	008164b4	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_008164cc	OneBuildDataZero.obj	008164cc	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_008164d0	OneBuildDataZero.obj	008164d0	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_008164d4	OneBuildDataZero.obj	008164d4	name	.rdata	4	N	addr-data			1	0	zero-stub
+_g_0081e704	OneBuildDataZero.obj	0081e704	name	.rdata	4	N	addr-data	RBX::Dragger		57	0	zero-stub
+_g_008238cc	OneBuildDataZero.obj	008238cc	name	.rdata	4	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			1	zero-stub
+_g_00823968	OneBuildDataZero.obj	00823968	name	.rdata	4	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			1	zero-stub
+_g_00823984	OneBuildDataZero.obj	00823984	name	.rdata	4	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			1	zero-stub
+_g_00827134	OneBuildDataZero.obj	00827134	name	.rdata	4	N	vtable	RBX::ViewNew::SphereBuilder			1	zero-stub
+_g_00827154	OneBuildDataZero.obj	00827154	name	.rdata	4	N	vtable	RBX::ViewNew::SphereMesh			1	zero-stub
+_g_0082e310	OneBuildDataZero.obj	0082e310	name	.rdata	8	N	addr-data			1	0	zero-stub
+_g_0082e318	OneBuildDataZero.obj	0082e318	name	.rdata	8	N	addr-data			1	0	zero-stub
+_g_0083a3e4	OneBuildDataZero.obj	0083a3e4	name	.rdata	4	N	addr-data	RBX::ViewNew::LevelBuilder		95	0	zero-stub
+_g_00843bbc	OneBuildDataZero.obj	00843bbc	name	.rdata	4	N	vtable	RBX::NullTool			1	zero-stub
+_g_00844590	OneBuildDataZero.obj	00844590	name	.rdata	8	N	addr-data			1	0	zero-stub
+_g_00846ff4	OneBuildDataZero.obj	00846ff4	name	.rdata	4	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			1	zero-stub
+_g_0084707c	OneBuildDataZero.obj	0084707c	name	.rdata	4	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			1	zero-stub
+_g_0084709c	OneBuildDataZero.obj	0084709c	name	.rdata	4	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			1	zero-stub
+_g_008470e4	OneBuildDataZero.obj	008470e4	name	.rdata	4	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			1	zero-stub
+_g_0084716c	OneBuildDataZero.obj	0084716c	name	.rdata	4	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			1	zero-stub
+_g_0084718c	OneBuildDataZero.obj	0084718c	name	.rdata	4	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			1	zero-stub
+_g_008495f0	OneBuildDataZero.obj	008495f0	name	.rdata	4	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			1	zero-stub
+_g_0084960c	OneBuildDataZero.obj	0084960c	name	.rdata	4	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			1	zero-stub
+_g_00849770	OneBuildDataZero.obj	00849770	name	.rdata	4	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			1	zero-stub
+_g_0084978c	OneBuildDataZero.obj	0084978c	name	.rdata	4	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			1	zero-stub
+_g_0084ccd8	OneBuildDataZero.obj	0084ccd8	name	.rdata	4	N	vtable	RBX::HUMAN::Dead	Inferred_00666da0.cpp		1	zero-stub
+_g_0084da30	OneBuildDataZero.obj	0084da30	name	.rdata	64	N	addr-data			1	0	zero-stub
+_g_0094278c	OneBuildDataZero.obj	0094278c	name	.data	4	N	addr-data	G3D::GLCaps	AppUnit500Profiler.cpp	88	1	zero-stub
+_g_00942904	OneBuildDataZero.obj	00942904	name	.data	4	N	addr-data	RBX::ViewNew::Part		7	0	zero-stub
+_g_00942908	OneBuildDataZero.obj	00942908	name	.data	4	N	addr-data	RBX::ViewNew::Part		7	0	zero-stub
+_g_0094290c	OneBuildDataZero.obj	0094290c	name	.data	4	N	addr-data	RBX::ViewNew::Part		7	0	zero-stub
+_g_00845f4c	OneBuildDataZero.obj	00845f4c	name	.rdata	4	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			1	zero-stub
+_g_00845f54	OneBuildDataZero.obj	00845f54	name	.rdata	4	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			1	zero-stub
+_g_00845f60	OneBuildDataZero.obj	00845f60	name	.rdata	4	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			1	zero-stub
+_g_00845f78	OneBuildDataZero.obj	00845f78	name	.rdata	4	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			1	zero-stub
+_g_00846000	OneBuildDataZero.obj	00846000	name	.rdata	4	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			1	zero-stub
+_g_0084601c	OneBuildDataZero.obj	0084601c	name	.rdata	4	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			1	zero-stub
+_g_0084830c	OneBuildDataZero.obj	0084830c	name	.rdata	4	N	vtable	?$BoundPropGetSet@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@@?$BoundProp@N$00@Reflection@RBX			1	zero-stub
+_g_00848bb4	OneBuildDataZero.obj	00848bb4	name	.rdata	4	N	vtable	?$BoundProp@N$00@Reflection@RBX			1	zero-stub
+_dat_00942df8	OneBuildDataZero.obj	00942df8	name	.data	4	N	unknown	CRenderSettings	CRenderSettings.cpp	7	0	zero-stub
+_g_0080b128	OneBuildDataZero.obj	0080b128	name	.rdata	4	N	vtable	std::out_of_range			1	zero-stub
+_g_0080ba2c	OneBuildDataZero.obj	0080ba2c	name	.rdata	4	N	vtable	boost::bad_any_cast			1	zero-stub
+_g_0080ba94	OneBuildDataZero.obj	0080ba94	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080baa4	OneBuildDataZero.obj	0080baa4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bab4	OneBuildDataZero.obj	0080bab4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bac4	OneBuildDataZero.obj	0080bac4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bad4	OneBuildDataZero.obj	0080bad4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bae4	OneBuildDataZero.obj	0080bae4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080baf4	OneBuildDataZero.obj	0080baf4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bafc	OneBuildDataZero.obj	0080bafc	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bb04	OneBuildDataZero.obj	0080bb04	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bb14	OneBuildDataZero.obj	0080bb14	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3QBDB@RBX			1	zero-stub
+_g_0080bc18	OneBuildDataZero.obj	0080bc18	name	.rdata	4	N	vtable	?$BoundProp@_N$00@Reflection@RBX			1	zero-stub
+_g_0080e960	OneBuildDataZero.obj	0080e960	name	.rdata	4	N	vtable	CopyVerb	AnalogConv_00413530.cpp		1	zero-stub
+_g_00819780	OneBuildDataZero.obj	00819780	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_00819790	OneBuildDataZero.obj	00819790	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197a0	OneBuildDataZero.obj	008197a0	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197b0	OneBuildDataZero.obj	008197b0	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197c0	OneBuildDataZero.obj	008197c0	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197d0	OneBuildDataZero.obj	008197d0	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197e0	OneBuildDataZero.obj	008197e0	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197e8	OneBuildDataZero.obj	008197e8	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197f0	OneBuildDataZero.obj	008197f0	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_008197fc	OneBuildDataZero.obj	008197fc	name	.rdata	4	N	vtable	?$NonFactoryProduct@VInstance@RBX@@$1?sStatsItem@Stats@2@3PADA@RBX			1	zero-stub
+_g_0081987c	OneBuildDataZero.obj	0081987c	name	.rdata	4	N	vtable	?$sp_counted_impl_pd@PAV?$TypedStatsItem@H@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@detail@boost			1	zero-stub
+_g_00822d8c	OneBuildDataZero.obj	00822d8c	name	.rdata	4	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			1	zero-stub
+_g_00822e28	OneBuildDataZero.obj	00822e28	name	.rdata	4	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			1	zero-stub
+_g_00822e44	OneBuildDataZero.obj	00822e44	name	.rdata	4	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			1	zero-stub
+_g_008232b4	OneBuildDataZero.obj	008232b4	name	.rdata	4	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			1	zero-stub
+_g_00823350	OneBuildDataZero.obj	00823350	name	.rdata	4	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			1	zero-stub
+_g_0082336c	OneBuildDataZero.obj	0082336c	name	.rdata	4	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			1	zero-stub
+_g_00823454	OneBuildDataZero.obj	00823454	name	.rdata	4	N	vtable	RBX::Network::Server::ClientProxy			1	zero-stub
+_g_00823474	OneBuildDataZero.obj	00823474	name	.rdata	4	N	vtable	RBX::Network::Server::ClientProxy			1	zero-stub
+_g_00824134	OneBuildDataZero.obj	00824134	name	.rdata	4	N	vtable	?$BoundProp@M$00@Reflection@RBX			1	zero-stub
+_g_00826ec4	OneBuildDataZero.obj	00826ec4	name	.rdata	4	N	vtable	RBX::ViewNew::PartChunk	Conv2008_PartChunk_getMesh_004e6b50.cpp		1	zero-stub
+_g_00827194	OneBuildDataZero.obj	00827194	name	.rdata	4	N	vtable	RBX::ViewNew::HeadBuilder			1	zero-stub
+_g_008271b8	OneBuildDataZero.obj	008271b8	name	.rdata	4	N	vtable	RBX::ViewNew::HeadMesh			1	zero-stub
+_g_0082d338	OneBuildDataZero.obj	0082d338	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d348	OneBuildDataZero.obj	0082d348	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d358	OneBuildDataZero.obj	0082d358	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d368	OneBuildDataZero.obj	0082d368	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d378	OneBuildDataZero.obj	0082d378	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d388	OneBuildDataZero.obj	0082d388	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d398	OneBuildDataZero.obj	0082d398	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d3a0	OneBuildDataZero.obj	0082d3a0	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d3a8	OneBuildDataZero.obj	0082d3a8	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_0082d3b4	OneBuildDataZero.obj	0082d3b4	name	.rdata	4	N	vtable	?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX			1	zero-stub
+_g_008303b0	OneBuildDataZero.obj	008303b0	name	.rdata	4	N	vtable	RBX::DataModel	DataModelTiming.cpp		1	zero-stub
+_g_008303cc	OneBuildDataZero.obj	008303cc	name	.rdata	4	N	vtable	RBX::DataModel	DataModelTiming.cpp		1	zero-stub
+_g_00832350	OneBuildDataZero.obj	00832350	name	.rdata	4	N	addr-data			1	1	zero-stub
+_g_00832bcc	OneBuildDataZero.obj	00832bcc	name	.rdata	4	N	vtable	?$GetSetImpl@P8PartInstance@RBX@@BE?AVVector3@G3D@@XZP812@AEXABV34@@Z@?$PropDescriptor@VPartInstance@RBX@@VVector3@G3D@@@Reflection@RBX			1	zero-stub
+_g_00832f74	OneBuildDataZero.obj	00832f74	name	.rdata	4	N	vtable	?$EnumPropDescriptor@VPartInstance@RBX@@W4PartType@Part@2@@Reflection@RBX			1	zero-stub
+_g_008330cc	OneBuildDataZero.obj	008330cc	name	.rdata	4	N	vtable	?$EnumPropDescriptor@VPartInstance@RBX@@W4FormFactor@12@@Reflection@RBX			1	zero-stub
+_g_008344e0	OneBuildDataZero.obj	008344e0	name	.rdata	4	N	vtable	?$BoundPropGetSet@VScriptContext@RBX@@@?$BoundProp@_N$00@Reflection@RBX			1	zero-stub
+_g_0083760c	OneBuildDataZero.obj	0083760c	name	.rdata	4	N	vtable	?$BoundPropGetSet@VSoundService@Soundscape@RBX@@@?$BoundProp@M$00@Reflection@RBX			1	zero-stub
+_g_00838578	OneBuildDataZero.obj	00838578	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_00838588	OneBuildDataZero.obj	00838588	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_00838598	OneBuildDataZero.obj	00838598	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385a8	OneBuildDataZero.obj	008385a8	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385b8	OneBuildDataZero.obj	008385b8	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385c8	OneBuildDataZero.obj	008385c8	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385d8	OneBuildDataZero.obj	008385d8	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385e0	OneBuildDataZero.obj	008385e0	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385e8	OneBuildDataZero.obj	008385e8	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_008385f4	OneBuildDataZero.obj	008385f4	name	.rdata	4	N	vtable	?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX			1	zero-stub
+_g_00838be8	OneBuildDataZero.obj	00838be8	name	.rdata	4	N	vtable	RBX::ObjectValue			1	zero-stub
+_g_00838c04	OneBuildDataZero.obj	00838c04	name	.rdata	4	N	vtable	RBX::ObjectValue			1	zero-stub
+_g_00839e8c	OneBuildDataZero.obj	00839e8c	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839e9c	OneBuildDataZero.obj	00839e9c	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839eac	OneBuildDataZero.obj	00839eac	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839ebc	OneBuildDataZero.obj	00839ebc	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839ecc	OneBuildDataZero.obj	00839ecc	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839edc	OneBuildDataZero.obj	00839edc	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839eec	OneBuildDataZero.obj	00839eec	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839ef4	OneBuildDataZero.obj	00839ef4	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839efc	OneBuildDataZero.obj	00839efc	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_00839f0c	OneBuildDataZero.obj	00839f0c	name	.rdata	4	N	vtable	ProfilingItem	StatsService.cpp		1	zero-stub
+_g_0083ba68	OneBuildDataZero.obj	0083ba68	name	.rdata	4	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083ba70	OneBuildDataZero.obj	0083ba70	name	.rdata	4	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083ba7c	OneBuildDataZero.obj	0083ba7c	name	.rdata	4	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083ba94	OneBuildDataZero.obj	0083ba94	name	.rdata	4	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bb1c	OneBuildDataZero.obj	0083bb1c	name	.rdata	4	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bb3c	OneBuildDataZero.obj	0083bb3c	name	.rdata	4	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bd0c	OneBuildDataZero.obj	0083bd0c	name	.rdata	4	N	vtable	RBX::SpawnerService			1	zero-stub
+_g_0083bd2c	OneBuildDataZero.obj	0083bd2c	name	.rdata	4	N	vtable	RBX::SpawnerService			1	zero-stub
+_g_0083bd70	OneBuildDataZero.obj	0083bd70	name	.rdata	4	N	vtable	?$PropDescriptor@VSpawnLocation@RBX@@VBrickColor@2@@Reflection@RBX			1	zero-stub
+_g_0083c46c	OneBuildDataZero.obj	0083c46c	name	.rdata	4	N	vtable	?$BoundPropGetSet@VShirtGraphic@RBX@@@?$BoundProp@VTextureId@RBX@@$00@Reflection@RBX			1	zero-stub
+_g_0083c4ec	OneBuildDataZero.obj	0083c4ec	name	.rdata	4	N	vtable	?$BoundProp@VTextureId@RBX@@$00@Reflection@RBX			1	zero-stub
+_g_0083d528	OneBuildDataZero.obj	0083d528	name	.rdata	4	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			1	zero-stub
+_g_0083d544	OneBuildDataZero.obj	0083d544	name	.rdata	4	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			1	zero-stub
+_g_0083d654	OneBuildDataZero.obj	0083d654	name	.rdata	4	N	vtable	?$PropDescriptor@VHumanoid@RBX@@M@Reflection@RBX			1	zero-stub
+_g_0083e13c	OneBuildDataZero.obj	0083e13c	name	.rdata	4	N	vtable	RBX::RotatePJoint			1	zero-stub
+_g_0083e17c	OneBuildDataZero.obj	0083e17c	name	.rdata	4	N	vtable	RBX::RotateVJoint			1	zero-stub
+_g_0083f448	OneBuildDataZero.obj	0083f448	name	.rdata	4	N	vtable	RBX::RotateP			1	zero-stub
+_g_0083f4c0	OneBuildDataZero.obj	0083f4c0	name	.rdata	4	N	vtable	RBX::RotateP			1	zero-stub
+_g_0083f4dc	OneBuildDataZero.obj	0083f4dc	name	.rdata	4	N	vtable	RBX::RotateP			1	zero-stub
+_g_0083f520	OneBuildDataZero.obj	0083f520	name	.rdata	4	N	vtable	RBX::RotateV			1	zero-stub
+_g_0083f598	OneBuildDataZero.obj	0083f598	name	.rdata	4	N	vtable	RBX::RotateV			1	zero-stub
+_g_0083f5b4	OneBuildDataZero.obj	0083f5b4	name	.rdata	4	N	vtable	RBX::RotateV			1	zero-stub
+_g_0083fe40	OneBuildDataZero.obj	0083fe40	name	.rdata	4	N	vtable	?$SurfaceGetSet@$01W4SurfaceType@RBX@@P8Surface@2@BE?AW412@XZP832@AEXW412@@Z@RBX			1	zero-stub
+_g_008402a4	OneBuildDataZero.obj	008402a4	name	.rdata	4	N	vtable	?$SurfaceEnumPropDescriptor@$01W4SurfaceType@RBX@@@RBX			1	zero-stub
+_g_008461cc	OneBuildDataZero.obj	008461cc	name	.rdata	4	N	vtable	RBX::FlagStandService			1	zero-stub
+_g_008461ec	OneBuildDataZero.obj	008461ec	name	.rdata	4	N	vtable	RBX::FlagStandService			1	zero-stub
+_g_008472d8	OneBuildDataZero.obj	008472d8	name	.rdata	4	N	vtable	?$BoundPropGetSet@VRocket@RBX@@@?$BoundProp@M$00@Reflection@RBX			1	zero-stub
+_g_00849bb8	OneBuildDataZero.obj	00849bb8	name	.rdata	4	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849bc0	OneBuildDataZero.obj	00849bc0	name	.rdata	4	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849bcc	OneBuildDataZero.obj	00849bcc	name	.rdata	4	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849be4	OneBuildDataZero.obj	00849be4	name	.rdata	4	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849c6c	OneBuildDataZero.obj	00849c6c	name	.rdata	4	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849c8c	OneBuildDataZero.obj	00849c8c	name	.rdata	4	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_0084cc30	OneBuildDataZero.obj	0084cc30	name	.rdata	4	N	vtable	RBX::HUMAN::RunningBase	AnalogConv_00643400.cpp		1	zero-stub
+_g_0084cc38	OneBuildDataZero.obj	0084cc38	name	.rdata	4	N	vtable	RBX::HUMAN::RunningBase	AnalogConv_00643400.cpp		1	zero-stub
+_g_0084e9a4	OneBuildDataZero.obj	0084e9a4	name	.rdata	4	N	vtable	Ogre::RbxSceneManager::SceneMgrQueuedRenderableVisitor			1	zero-stub
+_g_0084ec3c	OneBuildDataZero.obj	0084ec3c	name	.rdata	4	N	vtable	?$SharedPtr@VRbxSky@Ogre@@@Ogre			1	zero-stub
+_g_0084ed34	OneBuildDataZero.obj	0084ed34	name	.rdata	4	N	vtable	Ogre::RbxSceneManager			1	zero-stub
+_g_0083beac	OneBuildDataZero.obj	0083beac	name	.rdata	4	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083beb4	OneBuildDataZero.obj	0083beb4	name	.rdata	4	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bec0	OneBuildDataZero.obj	0083bec0	name	.rdata	4	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bed8	OneBuildDataZero.obj	0083bed8	name	.rdata	4	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bf60	OneBuildDataZero.obj	0083bf60	name	.rdata	4	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083bf7c	OneBuildDataZero.obj	0083bf7c	name	.rdata	4	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			1	zero-stub
+_g_0083fd8c	OneBuildDataZero.obj	0083fd8c	name	.rdata	4	N	vtable	?$SurfaceGetSet@$02W4SurfaceType@RBX@@P8Surface@2@BE?AW412@XZP832@AEXW412@@Z@RBX			1	zero-stub
+_g_00840034	OneBuildDataZero.obj	00840034	name	.rdata	4	N	vtable	?$SurfaceEnumPropDescriptor@$02W4SurfaceType@RBX@@@RBX			1	zero-stub
+_g_00845ce4	OneBuildDataZero.obj	00845ce4	name	.rdata	4	N	vtable	?$BoundProp@VVector3@G3D@@$00@Reflection@RBX			1	zero-stub
+_g_008482f8	OneBuildDataZero.obj	008482f8	name	.rdata	4	N	vtable	?$BoundPropGetSet@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@@?$BoundProp@_N$00@Reflection@RBX			1	zero-stub
+_g_00848334	OneBuildDataZero.obj	00848334	name	.rdata	4	N	vtable	?$BoundPropGetSet@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@@?$BoundProp@VVector3@G3D@@$00@Reflection@RBX			1	zero-stub
+_g_00849d30	OneBuildDataZero.obj	00849d30	name	.rdata	4	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849d38	OneBuildDataZero.obj	00849d38	name	.rdata	4	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849d44	OneBuildDataZero.obj	00849d44	name	.rdata	4	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849d5c	OneBuildDataZero.obj	00849d5c	name	.rdata	4	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849de4	OneBuildDataZero.obj	00849de4	name	.rdata	4	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_00849e04	OneBuildDataZero.obj	00849e04	name	.rdata	4	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			1	zero-stub
+_g_0080ea2c	OneBuildDataZero.obj	0080ea2c	name	.rdata	16	N	addr-data	CRobloxView	CRobloxView.cpp	6	0	zero-stub
+_g_0080f0cc	OneBuildDataZero.obj	0080f0cc	name	.rdata	4	N	addr-data	RBX::Lua::Bridge<G3D::Vector3,1>		6	0	zero-stub
+_g_00814a74	OneBuildDataZero.obj	00814a74	name	.rdata	4	N	addr-data	RBX::Lua::Bridge<G3D::Vector3,1>		3	0	zero-stub
+_g_0081a39c	OneBuildDataZero.obj	0081a39c	name	.rdata	4	N	addr-data			1	1	zero-stub
+_g_0080e684	OneBuildDataZero.obj	0080e684	name	.rdata	4	N	vtable	CRbxChildFrame	CChildFrame.cpp		1	zero-stub
+_g_008106dc	OneBuildDataZero.obj	008106dc	name	.rdata	4	N	vtable	?$sp_counted_impl_pd@PAVScriptContext@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost			1	zero-stub
+_g_00810c38	OneBuildDataZero.obj	00810c38	name	.rdata	8	N	addr-data			1	0	zero-stub
+_g_00815620	OneBuildDataZero.obj	00815620	name	.rdata	12	N	addr-data			1	0	zero-stub
+_g_00819100	OneBuildDataZero.obj	00819100	name	.rdata	16	N	addr-data	CRobloxView	CRobloxView.cpp	2	0	zero-stub
+_g_008247a8	OneBuildDataZero.obj	008247a8	name	.rdata	4	N	vtable	?$sp_counted_impl_pd@PAV?$TypedStatsItem@_N@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@detail@boost			1	zero-stub
+_g_0082fdac	OneBuildDataZero.obj	0082fdac	name	.rdata	4	N	vtable	?$sp_counted_impl_p@Vrecursive_mutex@boost@@@detail@boost			1	zero-stub
+_g_0082fdc0	OneBuildDataZero.obj	0082fdc0	name	.rdata	4	N	vtable	?$sp_counted_impl_pd@PAVDataModel@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost			1	zero-stub
+_g_0082fde8	OneBuildDataZero.obj	0082fde8	name	.rdata	4	N	vtable	?$sp_counted_impl_pd@PAVGuiRoot@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost			1	zero-stub
+_g_00823244	OneBuildDataZero.obj	00823244	name	.rdata	20	N	addr-data			1	0	zero-stub
+_g_00823258	OneBuildDataZero.obj	00823258	name	.rdata	8	N	addr-data			5	0	zero-stub
+_g_00823260	OneBuildDataZero.obj	00823260	name	.rdata	12	N	addr-data			2	0	zero-stub
+_g_0080ad94	OneBuildDataGaps.obj	0080ad94	name	.rdata	64	N	addr-data			2	7	orig-bytes-ptrs-zeroed
+_g_0080f0d0	OneBuildDataGaps.obj	0080f0d0	name	.rdata	64	N	addr-data	RBX::Lua::Bridge<G3D::Vector3,1>		5	0	orig-bytes-ptrs-zeroed
+_g_008135d0	OneBuildDataGaps.obj	008135d0	name	.rdata	64	N	addr-data	RBX::Stats::Item	AutoRecover_0045ebe0.cpp	12	12	orig-bytes-ptrs-zeroed
+_g_008164c8	OneBuildDataGaps.obj	008164c8	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cc0	OneBuildDataGaps.obj	00853cc0	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_0081cbd8	OneBuildDataGaps.obj	0081cbd8	name	.rdata	64	N	addr-data	RBX::LDraw2Lua::LDrawModel		2	0	orig-bytes-ptrs-zeroed
+_g_data_0081f038	OneBuildDataGaps.obj	0081f038	name	.rdata	64	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00844994	OneBuildDataGaps.obj	00844994	name	.rdata	64	N	addr-data			2	0	orig-bytes-ptrs-zeroed
+_g_data_00850114	OneBuildDataGaps.obj	00850114	name	.rdata	64	N	addr-data			1	7	orig-bytes-ptrs-zeroed
+_g_00853cc8	OneBuildDataGaps.obj	00853cc8	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853ccc	OneBuildDataGaps.obj	00853ccc	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cd0	OneBuildDataGaps.obj	00853cd0	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cd8	OneBuildDataGaps.obj	00853cd8	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cdc	OneBuildDataGaps.obj	00853cdc	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853ce4	OneBuildDataGaps.obj	00853ce4	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853ce8	OneBuildDataGaps.obj	00853ce8	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cec	OneBuildDataGaps.obj	00853cec	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cf4	OneBuildDataGaps.obj	00853cf4	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cf8	OneBuildDataGaps.obj	00853cf8	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853cfc	OneBuildDataGaps.obj	00853cfc	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d00	OneBuildDataGaps.obj	00853d00	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d04	OneBuildDataGaps.obj	00853d04	name	.rdata	8	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d10	OneBuildDataGaps.obj	00853d10	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d14	OneBuildDataGaps.obj	00853d14	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d1c	OneBuildDataGaps.obj	00853d1c	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d20	OneBuildDataGaps.obj	00853d20	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d28	OneBuildDataGaps.obj	00853d28	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d2c	OneBuildDataGaps.obj	00853d2c	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d30	OneBuildDataGaps.obj	00853d30	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d34	OneBuildDataGaps.obj	00853d34	name	.rdata	8	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d3c	OneBuildDataGaps.obj	00853d3c	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d44	OneBuildDataGaps.obj	00853d44	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d48	OneBuildDataGaps.obj	00853d48	name	.rdata	8	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00853d50	OneBuildDataGaps.obj	00853d50	name	.rdata	4	N	addr-data			1	0	orig-bytes-ptrs-zeroed
+_g_00856018	OneBuildDataGaps.obj	00856018	name	.rdata	64	N	addr-data			1	10	orig-bytes-ptrs-zeroed
+_g_00874078	OneBuildDataGaps.obj	00874078	name	.rdata	64	N	addr-data			1	5	orig-bytes-ptrs-zeroed
+_g_00874878	OneBuildDataGaps.obj	00874878	name	.rdata	64	N	addr-data			1	2	orig-bytes-ptrs-zeroed
+_g_flag_0094065c	OneBuildDataGaps.obj	0094065c	name	.data	64	N	unknown	G3D::GLCaps	AppUnit500Profiler.cpp	2	0	orig-bytes-ptrs-zeroed
+_g_flag_009413c0	OneBuildDataGaps.obj	009413c0	name	.data	64	N	unknown			3	3	orig-bytes-ptrs-zeroed
+_g_00944430	OneBuildDataGaps.obj	00944430	name	.data	64	N	addr-data			2	1	orig-bytes-ptrs-zeroed
+_g_0094b7c8	OneBuildDataGaps.obj	0094b7c8	name	.data	64	N	addr-data			2	1	orig-bytes-ptrs-zeroed
+_g_0094b840	OneBuildDataGaps.obj	0094b840	name	.data	64	N	addr-data			2	1	orig-bytes-ptrs-zeroed
+_g_0094b8c8	OneBuildDataGaps.obj	0094b8c8	name	.data	64	N	addr-data			2	1	orig-bytes-ptrs-zeroed
+_g_0094ba80	OneBuildDataGaps.obj	0094ba80	name	.data	64	N	addr-data			2	1	orig-bytes-ptrs-zeroed
+_g_0083bf00	OneBuildDataZero.obj	0083bf00	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00849d68	OneBuildDataZero.obj	00849d68	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_008461bc	OneBuildDataZero.obj	008461bc	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_0083f5a8	OneBuildDataZero.obj	0083f5a8	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_00830350	OneBuildDataZero.obj	00830350	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_008303b8	OneBuildDataZero.obj	008303b8	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_0082345c	OneBuildDataZero.obj	0082345c	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_g_0083d4e8	OneBuildDataZero.obj	0083d4e8	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_vt_0081a154	OneBuildDataZero.obj	0081a154	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			16	zero-stub
+_g_00849bf0	OneBuildDataZero.obj	00849bf0	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00849750	OneBuildDataZero.obj	00849750	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00822e30	OneBuildDataZero.obj	00822e30	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_0097f310	OneBuildDataZero.obj	0097f310	name	.data	16	Y	addr-data					zero-stub
+_g_0096ee88	OneBuildDataZero.obj	0096ee88	name	.data	16	Y	addr-data					zero-stub
+_g_0097288c	OneBuildDataZero.obj	0097288c	name	.data	16	Y	addr-data					zero-stub
+_g_0082ced0	OneBuildDataZero.obj	0082ced0	name	.rdata	16	N	vtable	RBX::RenderBase::AggregatingSceneManager	Inferred_00540300.cpp		4	zero-stub
+_g_0084617c	OneBuildDataZero.obj	0084617c	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_00849c2c	OneBuildDataZero.obj	00849c2c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00849590	OneBuildDataZero.obj	00849590	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00830320	OneBuildDataZero.obj	00830320	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_0096de94	OneBuildDataZero.obj	0096de94	name	.data	16	Y	addr-data					zero-stub
+_g_0083d4c8	OneBuildDataZero.obj	0083d4c8	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_0096d448	OneBuildDataZero.obj	0096d448	name	.data	16	Y	addr-data					zero-stub
+_g_00826c1c	OneBuildDataZero.obj	00826c1c	name	.rdata	16	N	vtable	?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VWedgeMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D			4	zero-stub
+_g_0083d4d8	OneBuildDataZero.obj	0083d4d8	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_0083f558	OneBuildDataZero.obj	0083f558	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_00823300	OneBuildDataZero.obj	00823300	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_008240c4	OneBuildDataZero.obj	008240c4	name	.rdata	16	N	vtable	?$EnumDesc@W4PhysicsReceiveMethod@NetworkSettings@RBX@@@Reflection@RBX			2	zero-stub
+_g_0097a980	OneBuildDataZero.obj	0097a980	name	.data	16	Y	addr-data					zero-stub
+_g_00823928	OneBuildDataZero.obj	00823928	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00932fb0	OneBuildDataZero.obj	00932fb0	name	.data	16	N	addr-data	Scintilla::CScintillaView		16	0	zero-stub
+_g_00826c0c	OneBuildDataZero.obj	00826c0c	name	.rdata	16	N	vtable	?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VTorsoMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D			4	zero-stub
+_g_00823948	OneBuildDataZero.obj	00823948	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0096c39c	OneBuildDataZero.obj	0096c39c	name	.data	16	Y	addr-data				0	zero-stub
+_g_00971338	OneBuildDataZero.obj	00971338	name	.data	16	Y	addr-data					zero-stub
+_g_0083bee4	OneBuildDataZero.obj	0083bee4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00823434	OneBuildDataZero.obj	00823434	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_g_00977730	OneBuildDataZero.obj	00977730	name	.data	16	Y	addr-data					zero-stub
+_g_00830380	OneBuildDataZero.obj	00830380	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00826eb8	OneBuildDataZero.obj	00826eb8	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_008461d4	OneBuildDataZero.obj	008461d4	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_00843bd4	OneBuildDataZero.obj	00843bd4	name	.rdata	16	N	vtable	RBX::NullTool			4	zero-stub
+_g_0083f568	OneBuildDataZero.obj	0083f568	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_00849d84	OneBuildDataZero.obj	00849d84	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00849780	OneBuildDataZero.obj	00849780	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00826f7c	OneBuildDataZero.obj	00826f7c	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_00823404	OneBuildDataZero.obj	00823404	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_rgmain_imp_SceneNode_setVisible	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_00849c7c	OneBuildDataZero.obj	00849c7c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			3	zero-stub
+_g_00849710	OneBuildDataZero.obj	00849710	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_0097a668	OneBuildDataZero.obj	0097a668	name	.data	16	Y	addr-data					zero-stub
+_g_0097648c	OneBuildDataZero.obj	0097648c	name	.data	16	Y	addr-data					zero-stub
+_g_0096ee76	OneBuildDataZero.obj	0096ee76	name	.data	16	Y	addr-data					zero-stub
+_g_00973c38	OneBuildDataZero.obj	00973c38	name	.data	16	Y	addr-data					zero-stub
+_g_008461dc	OneBuildDataZero.obj	008461dc	name	.rdata	16	N	vtable	RBX::FlagStandService			3	zero-stub
+_g_00810618	OneBuildDataZero.obj	00810618	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_0083bafc	OneBuildDataZero.obj	0083bafc	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_0084619c	OneBuildDataZero.obj	0084619c	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_00826f2c	OneBuildDataZero.obj	00826f2c	name	.rdata	16	N	vtable	RBX::ViewNew::Texture	004e6bc0.cpp		4	zero-stub
+_g_0097d328	OneBuildDataZero.obj	0097d328	name	.data	16	Y	addr-data					zero-stub
+_g_0083bd14	OneBuildDataZero.obj	0083bd14	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_g_0096ef44	OneBuildDataZero.obj	0096ef44	name	.data	16	Y	addr-data					zero-stub
+_kScaleLimitLo	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_0096ee8b	OneBuildDataZero.obj	0096ee8b	name	.data	16	Y	addr-data					zero-stub
+_g_00823424	OneBuildDataZero.obj	00823424	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_g_00845fc0	OneBuildDataZero.obj	00845fc0	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_0084715c	OneBuildDataZero.obj	0084715c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_00849c0c	OneBuildDataZero.obj	00849c0c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_0097bda8	OneBuildDataZero.obj	0097bda8	name	.data	16	Y	addr-data					zero-stub
+_g_0083bf50	OneBuildDataZero.obj	0083bf50	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_dat_009336b0	OneBuildDataZero.obj	009336b0	name	.data	16	N	unknown	G3D::GLCaps	AppUnit500Profiler.cpp	28	1	zero-stub
+_kFloatBias	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_00823464	OneBuildDataZero.obj	00823464	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			3	zero-stub
+_g_0083f480	OneBuildDataZero.obj	0083f480	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_009738a0	OneBuildDataZero.obj	009738a0	name	.data	16	Y	addr-data					zero-stub
+_g_009751b0	OneBuildDataZero.obj	009751b0	name	.data	16	Y	addr-data					zero-stub
+_g_00814484	OneBuildDataZero.obj	00814484	name	.rdata	16	N	vtable	?$XItem@VTextureId@RBX@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@2@			4	zero-stub
+_g_00845f30	OneBuildDataZero.obj	00845f30	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_00849da4	OneBuildDataZero.obj	00849da4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_009611c8	OneBuildDataZero.obj	009611c8	name	.data	16	N	addr-data			1	3	zero-stub
+_g_0083babc	OneBuildDataZero.obj	0083babc	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_0097a3ec	OneBuildDataZero.obj	0097a3ec	name	.data	16	Y	addr-data					zero-stub
+_g_0083f538	OneBuildDataZero.obj	0083f538	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_0082d258	OneBuildDataZero.obj	0082d258	name	.rdata	16	N	vtable	RBX::RenderBase::AggregateChunk			4	zero-stub
+_g_0083d4f8	OneBuildDataZero.obj	0083d4f8	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_0083be90	OneBuildDataZero.obj	0083be90	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_008461ac	OneBuildDataZero.obj	008461ac	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_0084cce0	OneBuildDataZero.obj	0084cce0	name	.rdata	16	N	vtable	RBX::HUMAN::Dead	Inferred_00666da0.cpp		4	zero-stub
+_vtbl_00826c70	OneBuildDataZero.obj	00826c70	name	.rdata	64	N	vtable	RBX::ViewNew::ViewRbxGfx	AnalogConv_004d7180.cpp		11	zero-stub
+_g_0083d530	OneBuildDataZero.obj	0083d530	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_009738ac	OneBuildDataZero.obj	009738ac	name	.data	16	Y	addr-data					zero-stub
+_g_008147ac	OneBuildDataZero.obj	008147ac	name	.rdata	16	N	vtable	XBrickColorItem	PropertyGridItems2008.cpp		4	zero-stub
+_g_00977734	OneBuildDataZero.obj	00977734	name	.data	16	Y	addr-data					zero-stub
+_g_008d362c	OneBuildDataZero.obj	008d362c	name	.rdata	16	N	addr-data	RBX::Reflection::BoundFuncDesc<RBX::Instance,boost::shared_ptr<RBX::Instance> __cdecl(void),0>		101	2	zero-stub
+_g_0083f4d0	OneBuildDataZero.obj	0083f4d0	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_00823958	OneBuildDataZero.obj	00823958	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0083d508	OneBuildDataZero.obj	0083d508	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_00972748	OneBuildDataZero.obj	00972748	name	.data	16	Y	addr-data					zero-stub
+_g_onceFlag_00972748	OneBuildDataZero.obj	00972748	name	.data	16	Y	unknown					zero-stub
+_g_0097a2d8	OneBuildDataZero.obj	0097a2d8	name	.data	16	Y	addr-data					zero-stub
+_g_00838bc8	OneBuildDataZero.obj	00838bc8	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_0084703c	OneBuildDataZero.obj	0084703c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_g_009611c0	OneBuildDataZero.obj	009611c0	name	.data	16	N	addr-data			1	1	zero-stub
+_g_00849d14	OneBuildDataZero.obj	00849d14	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_009738fc	OneBuildDataZero.obj	009738fc	name	.data	16	Y	addr-data					zero-stub
+_g_0097a4cc	OneBuildDataZero.obj	0097a4cc	name	.data	16	Y	addr-data					zero-stub
+_g_00849df4	OneBuildDataZero.obj	00849df4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			3	zero-stub
+_g_00804168	OneBuildDataZero.obj	00804168	name	.rdata	16	N	addr-data	Ogre::Node	AutoRecover_0069fd02.cpp	1	4	zero-stub
+_g_0097f30c	OneBuildDataZero.obj	0097f30c	name	.data	16	Y	addr-data					zero-stub
+_g_0083bb0c	OneBuildDataZero.obj	0083bb0c	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00973908	OneBuildDataZero.obj	00973908	name	.data	16	Y	addr-data					zero-stub
+_g_00849778	OneBuildDataZero.obj	00849778	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00830370	OneBuildDataZero.obj	00830370	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_vtbl_00819cd8	OneBuildDataZero.obj	00819cd8	name	.rdata	64	N	vtable	?$Table@VTextureArgs@TextureManager@G3D@@V?$ReferenceCountedPointer@VTexture@G3D@@@3@@G3D			5	zero-stub
+_g_0097b57c	OneBuildDataZero.obj	0097b57c	name	.data	16	Y	addr-data					zero-stub
+_g_009745dc	OneBuildDataZero.obj	009745dc	name	.data	16	Y	addr-data					zero-stub
+_g_008303c0	OneBuildDataZero.obj	008303c0	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_0083d518	OneBuildDataZero.obj	0083d518	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_00830360	OneBuildDataZero.obj	00830360	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_0084706c	OneBuildDataZero.obj	0084706c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_g_009336b0	OneBuildDataZero.obj	009336b0	name	.data	16	N	addr-data	G3D::GLCaps	AppUnit500Profiler.cpp	28	1	zero-stub
+_g_00972738	OneBuildDataZero.obj	00972738	name	.data	16	Y	addr-data					zero-stub
+_g_00973c6c	OneBuildDataZero.obj	00973c6c	name	.data	16	Y	addr-data					zero-stub
+_vt_0081a104	OneBuildDataZero.obj	0081a104	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			16	zero-stub
+_g_00826ea8	OneBuildDataZero.obj	00826ea8	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_00823360	OneBuildDataZero.obj	00823360	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00971004	OneBuildDataZero.obj	00971004	name	.data	16	Y	addr-data					zero-stub
+_data_005ec170	OneBuildDataZero.obj	005ec170	name	.text	64	N	unknown	RBX::Stats::TypedStatsItem<unsigned int>		4	0	zero-stub
+_vt_0081a134	OneBuildDataZero.obj	0081a134	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			15	zero-stub
+_g_0083bf40	OneBuildDataZero.obj	0083bf40	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00973928	OneBuildDataZero.obj	00973928	name	.data	16	Y	addr-data					zero-stub
+_g_0097d878	OneBuildDataZero.obj	0097d878	name	.data	16	Y	addr-data					zero-stub
+_g_00826bf4	OneBuildDataZero.obj	00826bf4	name	.rdata	16	N	vtable	?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@@G3D			4	zero-stub
+_g_00802890	OneBuildDataZero.obj	00802890	name	.rdata	16	N	addr-data	XItem<bool,CXTPPropertyGridItemBool,RBX::Reflection::TypedPropertyDescriptor<bool> >		200	4	zero-stub
+_g_0083baec	OneBuildDataZero.obj	0083baec	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00838bf8	OneBuildDataZero.obj	00838bf8	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_0097bf5c	OneBuildDataZero.obj	0097bf5c	name	.data	16	Y	addr-data					zero-stub
+_g_00849c5c	OneBuildDataZero.obj	00849c5c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_0097aa58	OneBuildDataZero.obj	0097aa58	name	.data	16	Y	addr-data					zero-stub
+_g_0084717c	OneBuildDataZero.obj	0084717c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			3	zero-stub
+_g_00849c00	OneBuildDataZero.obj	00849c00	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00838bb8	OneBuildDataZero.obj	00838bb8	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_008233f4	OneBuildDataZero.obj	008233f4	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_G3D_assertionHook	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_00826c04	OneBuildDataZero.obj	00826c04	name	.rdata	16	N	vtable	?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D			4	zero-stub
+_g_0084702c	OneBuildDataZero.obj	0084702c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_g_0096faa8	OneBuildDataZero.obj	0096faa8	name	.data	16	Y	addr-data					zero-stub
+_g_0084618c	OneBuildDataZero.obj	0084618c	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_00849d78	OneBuildDataZero.obj	00849d78	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_0083bf20	OneBuildDataZero.obj	0083bf20	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_008303a0	OneBuildDataZero.obj	008303a0	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00849740	OneBuildDataZero.obj	00849740	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00849720	OneBuildDataZero.obj	00849720	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00826be8	OneBuildDataZero.obj	00826be8	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_008154bc	OneBuildDataZero.obj	008154bc	name	.rdata	16	N	vtable	TextureItem	AppLeftovers.cpp		4	zero-stub
+_g_00823970	OneBuildDataZero.obj	00823970	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0083f5a0	OneBuildDataZero.obj	0083f5a0	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_0083f460	OneBuildDataZero.obj	0083f460	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_00972894	OneBuildDataZero.obj	00972894	name	.data	16	Y	addr-data					zero-stub
+_g_008302f8	OneBuildDataZero.obj	008302f8	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00962dac	OneBuildDataZero.obj	00962dac	name	.data	16	N	addr-data			3	1	zero-stub
+_g_0097b11c	OneBuildDataZero.obj	0097b11c	name	.data	16	Y	addr-data					zero-stub
+_g_00830330	OneBuildDataZero.obj	00830330	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_invalid_parameter	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_0096ee8a	OneBuildDataZero.obj	0096ee8a	name	.data	16	Y	addr-data					zero-stub
+_g_0083f578	OneBuildDataZero.obj	0083f578	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_00847084	OneBuildDataZero.obj	00847084	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_g_0083bf70	OneBuildDataZero.obj	0083bf70	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00826f6c	OneBuildDataZero.obj	00826f6c	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_0097d324	OneBuildDataZero.obj	0097d324	name	.data	16	Y	addr-data					zero-stub
+_g_0081480c	OneBuildDataZero.obj	0081480c	name	.rdata	16	N	vtable	XBrickColorItem	PropertyGridItems2008.cpp		4	zero-stub
+_g_008495f8	OneBuildDataZero.obj	008495f8	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_vtbl_00827184	OneBuildDataZero.obj	00827184	name	.rdata	64	N	vtable	RBX::ViewNew::CylinderAlongXMesh			11	zero-stub
+_g_0084713c	OneBuildDataZero.obj	0084713c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_008495d0	OneBuildDataZero.obj	008495d0	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_0083bb2c	OneBuildDataZero.obj	0083bb2c	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			3	zero-stub
+_g_0082cef0	OneBuildDataZero.obj	0082cef0	name	.rdata	16	N	vtable	RBX::RenderBase::AggregatingSceneManager::Bucket			1	zero-stub
+_g_00973b40	OneBuildDataZero.obj	00973b40	name	.data	16	Y	addr-data					zero-stub
+_g_00838b88	OneBuildDataZero.obj	00838b88	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_0096ee89	OneBuildDataZero.obj	0096ee89	name	.data	16	Y	addr-data					zero-stub
+_g_00826c14	OneBuildDataZero.obj	00826c14	name	.rdata	16	N	vtable	?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VHeadMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D			4	zero-stub
+_vt_0081a0e4	OneBuildDataZero.obj	0081a0e4	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			16	zero-stub
+_g_0097bf64	OneBuildDataZero.obj	0097bf64	name	.data	16	Y	addr-data					zero-stub
+_g_0097a630	OneBuildDataZero.obj	0097a630	name	.data	16	Y	addr-data					zero-stub
+_g_00973934	OneBuildDataZero.obj	00973934	name	.data	16	Y	addr-data					zero-stub
+_g_0097f308	OneBuildDataZero.obj	0097f308	name	.data	16	Y	addr-data					zero-stub
+_g_0083bcbc	OneBuildDataZero.obj	0083bcbc	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_vt_0081a144	OneBuildDataZero.obj	0081a144	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			15	zero-stub
+_g_0083bf30	OneBuildDataZero.obj	0083bf30	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_0083ba4c	OneBuildDataZero.obj	0083ba4c	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_once_flag_0097274c	OneBuildDataZero.obj	0097274c	name	.data	16	Y	unknown					zero-stub
+_g_0097274c	OneBuildDataZero.obj	0097274c	name	.data	16	Y	addr-data					zero-stub
+_g_00971204	OneBuildDataZero.obj	00971204	name	.data	16	Y	addr-data					zero-stub
+_ti_00940b90	OneBuildDataZero.obj	00940b90	name	.data	64	N	unknown			2	1	zero-stub
+_g_00849b9c	OneBuildDataZero.obj	00849b9c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00845fd0	OneBuildDataZero.obj	00845fd0	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_0097bf80	OneBuildDataZero.obj	0097bf80	name	.data	16	Y	addr-data					zero-stub
+_g_00973984	OneBuildDataZero.obj	00973984	name	.data	16	Y	addr-data					zero-stub
+_signalDesc_00973e40	OneBuildDataZero.obj	00973e40	name	.data	64	Y	unknown					zero-stub
+_g_0084704c	OneBuildDataZero.obj	0084704c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_g_0083f4c8	OneBuildDataZero.obj	0083f4c8	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_0083f4a0	OneBuildDataZero.obj	0083f4a0	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_0082e2f0	OneBuildDataZero.obj	0082e2f0	name	.rdata	16	N	vtable	?$EnumDesc@W4ErrorReporting@DebugSettings@RBX@@@Reflection@RBX			4	zero-stub
+_g_00975f30	OneBuildDataZero.obj	00975f30	name	.data	16	Y	addr-data					zero-stub
+_g_0083d4c0	OneBuildDataZero.obj	0083d4c0	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_00975ef8	OneBuildDataZero.obj	00975ef8	name	.data	16	Y	addr-data					zero-stub
+_g_00849c74	OneBuildDataZero.obj	00849c74	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00849c4c	OneBuildDataZero.obj	00849c4c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00823908	OneBuildDataZero.obj	00823908	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_008232f0	OneBuildDataZero.obj	008232f0	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00849dc4	OneBuildDataZero.obj	00849dc4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_vt_00819ce4	OneBuildDataZero.obj	00819ce4	name	.rdata	64	N	vtable			1	3	zero-stub
+_kFloatOne	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_0083bacc	OneBuildDataZero.obj	0083bacc	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00822e18	OneBuildDataZero.obj	00822e18	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_00826f5c	OneBuildDataZero.obj	00826f5c	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_0084710c	OneBuildDataZero.obj	0084710c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_0097d320	OneBuildDataZero.obj	0097d320	name	.data	16	Y	addr-data					zero-stub
+_g_00970298	OneBuildDataZero.obj	00970298	name	.data	16	Y	addr-data					zero-stub
+_g_00826df8	OneBuildDataZero.obj	00826df8	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_00975f4c	OneBuildDataZero.obj	00975f4c	name	.data	16	Y	addr-data					zero-stub
+_g_009337ac	OneBuildDataZero.obj	009337ac	name	.data	16	N	addr-data			3	4	zero-stub
+_g_0083f4b0	OneBuildDataZero.obj	0083f4b0	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_00846008	OneBuildDataZero.obj	00846008	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_0097a4e8	OneBuildDataZero.obj	0097a4e8	name	.data	16	Y	addr-data					zero-stub
+_g_00838bf0	OneBuildDataZero.obj	00838bf0	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_008495a0	OneBuildDataZero.obj	008495a0	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_009738f0	OneBuildDataZero.obj	009738f0	name	.data	16	Y	addr-data					zero-stub
+_g_00830304	OneBuildDataZero.obj	00830304	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00823358	OneBuildDataZero.obj	00823358	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00822e38	OneBuildDataZero.obj	00822e38	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_signalDesc_0097a88c	OneBuildDataZero.obj	0097a88c	name	.data	64	Y	unknown					zero-stub
+_g_00847000	OneBuildDataZero.obj	00847000	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_vt_0081a114	OneBuildDataZero.obj	0081a114	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			15	zero-stub
+_g_0083d538	OneBuildDataZero.obj	0083d538	name	.rdata	16	N	vtable	?$FilteredSelection@VPartInstance@RBX@@@RBX			4	zero-stub
+_g_00846010	OneBuildDataZero.obj	00846010	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_008232c0	OneBuildDataZero.obj	008232c0	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0083030c	OneBuildDataZero.obj	0083030c	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00847174	OneBuildDataZero.obj	00847174	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_00815ed4	OneBuildDataZero.obj	00815ed4	name	.rdata	16	N	vtable	?$EnumDesc@W4GraphicsMode@CRenderSettings@@@Reflection@RBX			4	zero-stub
+_g_00826f64	OneBuildDataZero.obj	00826f64	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_00975f14	OneBuildDataZero.obj	00975f14	name	.data	16	Y	addr-data					zero-stub
+_g_00976ccc	OneBuildDataZero.obj	00976ccc	name	.data	16	Y	addr-data					zero-stub
+_g_00845f84	OneBuildDataZero.obj	00845f84	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_00822de8	OneBuildDataZero.obj	00822de8	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_dat_00972890	OneBuildDataZero.obj	00972890	name	.data	16	Y	unknown					zero-stub
+_g_00838b98	OneBuildDataZero.obj	00838b98	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_00802864	OneBuildDataZero.obj	00802864	name	.rdata	16	N	addr-data	RBX::Reflection::BoundFuncDesc<RBX::Instance,boost::shared_ptr<RBX::Instance> __cdecl(void),0>		142	4	zero-stub
+_g_00976ce4	OneBuildDataZero.obj	00976ce4	name	.data	16	Y	addr-data					zero-stub
+_g_0084712c	OneBuildDataZero.obj	0084712c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_00849c3c	OneBuildDataZero.obj	00849c3c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_0083bf68	OneBuildDataZero.obj	0083bf68	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_0083f588	OneBuildDataZero.obj	0083f588	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_0083f470	OneBuildDataZero.obj	0083f470	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_00845fe0	OneBuildDataZero.obj	00845fe0	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_0083bcfc	OneBuildDataZero.obj	0083bcfc	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_g_00823340	OneBuildDataZero.obj	00823340	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0083bcec	OneBuildDataZero.obj	0083bcec	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_g_0084701c	OneBuildDataZero.obj	0084701c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_allocate_memory	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_0096efac	OneBuildDataZero.obj	0096efac	name	.data	16	Y	addr-data					zero-stub
+_vt_0081a124	OneBuildDataZero.obj	0081a124	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			15	zero-stub
+_g_00822e08	OneBuildDataZero.obj	00822e08	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_0097da84	OneBuildDataZero.obj	0097da84	name	.data	16	Y	addr-data					zero-stub
+_g_0097a5c0	OneBuildDataZero.obj	0097a5c0	name	.data	16	Y	addr-data					zero-stub
+_g_0094c7f0	OneBuildDataZero.obj	0094c7f0	name	.data	16	N	addr-data	boost::detail::function::functor_manager<boost::_bi::bind_t<unsigned int,boost::_mfi::cmf0<unsigned int,RBX::ScriptContext>,boost::_bi::list1<boost::_bi::value<RBX::ScriptContext *> > >,std::allocator<boost::function_base> >		2	1	zero-stub
+_g_0084705c	OneBuildDataZero.obj	0084705c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			4	zero-stub
+_g_00814a84	OneBuildDataZero.obj	00814a84	name	.rdata	16	N	vtable	Vector3ComponentItem	PropertyGridItems2008.cpp		4	zero-stub
+_g_0084714c	OneBuildDataZero.obj	0084714c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_009611c4	OneBuildDataZero.obj	009611c4	name	.data	16	N	addr-data			1	2	zero-stub
+_g_008470f0	OneBuildDataZero.obj	008470f0	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_00977718	OneBuildDataZero.obj	00977718	name	.data	16	Y	addr-data					zero-stub
+_g_0083bef4	OneBuildDataZero.obj	0083bef4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00975f68	OneBuildDataZero.obj	00975f68	name	.data	16	Y	addr-data					zero-stub
+_g_0083bab0	OneBuildDataZero.obj	0083bab0	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_009745f4	OneBuildDataZero.obj	009745f4	name	.data	16	Y	addr-data					zero-stub
+_g_009769d8	OneBuildDataZero.obj	009769d8	name	.data	16	Y	addr-data					zero-stub
+_g_00823978	OneBuildDataZero.obj	00823978	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0096f804	OneBuildDataZero.obj	0096f804	name	.data	16	Y	addr-data					zero-stub
+_g_00849d94	OneBuildDataZero.obj	00849d94	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00826eb0	OneBuildDataZero.obj	00826eb0	name	.rdata	16	N	addr-data			1	4	zero-stub
+_vt_0081a13c	OneBuildDataZero.obj	0081a13c	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			15	zero-stub
+_g_0083f490	OneBuildDataZero.obj	0083f490	name	.rdata	16	N	vtable	RBX::RotateP			4	zero-stub
+_g_00826be0	OneBuildDataZero.obj	00826be0	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_0096dd6c	OneBuildDataZero.obj	0096dd6c	name	.data	16	Y	addr-data					zero-stub
+_g_00849db4	OneBuildDataZero.obj	00849db4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00830318	OneBuildDataZero.obj	00830318	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00826f74	OneBuildDataZero.obj	00826f74	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_00814ae4	OneBuildDataZero.obj	00814ae4	name	.rdata	16	N	vtable	Vector3ComponentItem	PropertyGridItems2008.cpp		4	zero-stub
+_flush	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_0083bcac	OneBuildDataZero.obj	0083bcac	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_g_0097a26c	OneBuildDataZero.obj	0097a26c	name	.data	16	Y	addr-data					zero-stub
+_g_009738c4	OneBuildDataZero.obj	009738c4	name	.data	16	Y	addr-data					zero-stub
+_g_0080414c	OneBuildDataZero.obj	0080414c	name	.rdata	16	N	addr-data	Ogre::Node	AutoRecover_0069fd02.cpp	1	4	zero-stub
+_g_0097c800	OneBuildDataZero.obj	0097c800	name	.data	16	Y	addr-data					zero-stub
+_g_008233c4	OneBuildDataZero.obj	008233c4	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_g_0084708c	OneBuildDataZero.obj	0084708c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX			3	zero-stub
+_g_00849730	OneBuildDataZero.obj	00849730	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00845ff0	OneBuildDataZero.obj	00845ff0	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_00814478	OneBuildDataZero.obj	00814478	name	.rdata	16	N	vtable	?$XItem@VTextureId@RBX@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@2@			3	zero-stub
+_g_0080b716	OneBuildDataZero.obj	0080b716	name	.rdata	16	N	addr-data	G3D::System	AutoRecover_0050ad90.cpp	200	0	zero-stub
+_g_00971350	OneBuildDataZero.obj	00971350	name	.data	16	Y	addr-data					zero-stub
+_vt_0081a0f4	OneBuildDataZero.obj	0081a0f4	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			16	zero-stub
+_allocate	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_00973f48	OneBuildDataZero.obj	00973f48	name	.data	16	Y	addr-data					zero-stub
+_g_00822dd8	OneBuildDataZero.obj	00822dd8	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_registry_00972730	OneBuildDataZero.obj	00972730	name	.data	16	Y	unknown					zero-stub
+_g_00972730	OneBuildDataZero.obj	00972730	name	.data	16	Y	addr-data					zero-stub
+_kScaleLimitHi	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_00823320	OneBuildDataZero.obj	00823320	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00826df0	OneBuildDataZero.obj	00826df0	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_00832358	OneBuildDataZero.obj	00832358	name	.rdata	16	N	addr-data			1	2	zero-stub
+_vtbl_00826b64	OneBuildDataZero.obj	00826b64	name	.rdata	64	N	vtable	RBX::RenderBase::SimpleSceneManager			16	zero-stub
+_g_00823414	OneBuildDataZero.obj	00823414	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_g_0083bf10	OneBuildDataZero.obj	0083bf10	name	.rdata	16	N	vtable	?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_0097b120	OneBuildDataZero.obj	0097b120	name	.data	16	Y	addr-data					zero-stub
+_g_00823330	OneBuildDataZero.obj	00823330	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00814a7c	OneBuildDataZero.obj	00814a7c	name	.rdata	16	N	vtable	Vector3ComponentItem	PropertyGridItems2008.cpp		4	zero-stub
+_g_0083bb24	OneBuildDataZero.obj	0083bb24	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00826bfc	OneBuildDataZero.obj	00826bfc	name	.rdata	16	N	vtable	?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D			4	zero-stub
+_g_00849c1c	OneBuildDataZero.obj	00849c1c	name	.rdata	16	N	vtable	?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_0097db44	OneBuildDataZero.obj	0097db44	name	.data	16	Y	addr-data					zero-stub
+_g_0083baa0	OneBuildDataZero.obj	0083baa0	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_00823938	OneBuildDataZero.obj	00823938	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_00822dc8	OneBuildDataZero.obj	00822dc8	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_00830340	OneBuildDataZero.obj	00830340	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_init_004d9870	OneBuildDataZero.obj	004d9870	name	.text	64	N	unknown			5	0	zero-stub
+_g_00973e90	OneBuildDataZero.obj	00973e90	name	.data	16	Y	addr-data					zero-stub
+_g_0097d5e8	OneBuildDataZero.obj	0097d5e8	name	.data	16	Y	addr-data					zero-stub
+_g_00830390	OneBuildDataZero.obj	00830390	name	.rdata	16	N	vtable	RBX::DataModel	DataModelTiming.cpp		4	zero-stub
+_g_00976198	OneBuildDataZero.obj	00976198	name	.data	16	Y	addr-data					zero-stub
+_g_00832db8	OneBuildDataZero.obj	00832db8	name	.rdata	16	N	vtable	?$EnumDesc@W4FormFactor@PartInstance@RBX@@@Reflection@RBX			4	zero-stub
+_g_008147a4	OneBuildDataZero.obj	008147a4	name	.rdata	16	N	vtable	XBrickColorItem	PropertyGridItems2008.cpp		4	zero-stub
+_g_00845fb0	OneBuildDataZero.obj	00845fb0	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_0084711c	OneBuildDataZero.obj	0084711c	name	.rdata	16	N	vtable	?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX			4	zero-stub
+_g_0080ee30	OneBuildDataZero.obj	0080ee30	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_009761b4	OneBuildDataZero.obj	009761b4	name	.data	16	Y	addr-data					zero-stub
+_glClearColor	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_008154c4	OneBuildDataZero.obj	008154c4	name	.rdata	16	N	vtable	TextureItem	AppLeftovers.cpp		4	zero-stub
+_g_00815524	OneBuildDataZero.obj	00815524	name	.rdata	16	N	vtable	TextureItem	AppLeftovers.cpp		4	zero-stub
+_g_0097a680	OneBuildDataZero.obj	0097a680	name	.data	16	Y	addr-data					zero-stub
+_g_00823310	OneBuildDataZero.obj	00823310	name	.rdata	16	N	vtable	?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_008495e0	OneBuildDataZero.obj	008495e0	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00849dd4	OneBuildDataZero.obj	00849dd4	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_g_00838bd8	OneBuildDataZero.obj	00838bd8	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_00822df8	OneBuildDataZero.obj	00822df8	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_00845f94	OneBuildDataZero.obj	00845f94	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_glClear	OneBuildDataZero.obj			?	64		unknown					zero-unresolved
+_g_0083bcdc	OneBuildDataZero.obj	0083bcdc	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_g_00849dec	OneBuildDataZero.obj	00849dec	name	.rdata	16	N	vtable	?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX			4	zero-stub
+_vt_0081a0d4	OneBuildDataZero.obj	0081a0d4	name	.rdata	64	N	vtable	?$TypedStatsItem@H@Stats@RBX			16	zero-stub
+_g_009738d0	OneBuildDataZero.obj	009738d0	name	.data	16	Y	addr-data					zero-stub
+_g_00823918	OneBuildDataZero.obj	00823918	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_0083bd1c	OneBuildDataZero.obj	0083bd1c	name	.rdata	16	N	vtable	RBX::SpawnerService			3	zero-stub
+_g_00838ba8	OneBuildDataZero.obj	00838ba8	name	.rdata	16	N	vtable	RBX::ObjectValue			4	zero-stub
+_g_0084616c	OneBuildDataZero.obj	0084616c	name	.rdata	16	N	vtable	RBX::FlagStandService			4	zero-stub
+_g_00979cd4	OneBuildDataZero.obj	00979cd4	name	.data	16	Y	addr-data					zero-stub
+_g_00821ca0	OneBuildDataZero.obj	00821ca0	name	.rdata	16	N	addr-data			1	2	zero-stub
+_g_008495b0	OneBuildDataZero.obj	008495b0	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00845fa0	OneBuildDataZero.obj	00845fa0	name	.rdata	16	N	vtable	?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX			4	zero-stub
+_g_008238d8	OneBuildDataZero.obj	008238d8	name	.rdata	16	N	vtable	?$DescribedCreatable@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX			4	zero-stub
+_g_008144e4	OneBuildDataZero.obj	008144e4	name	.rdata	16	N	vtable	?$XItem@VTextureId@RBX@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@2@			4	zero-stub
+_g_00823444	OneBuildDataZero.obj	00823444	name	.rdata	16	N	vtable	RBX::Network::Server::ClientProxy			4	zero-stub
+_g_00849600	OneBuildDataZero.obj	00849600	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_0082175c	OneBuildDataZero.obj	0082175c	name	.rdata	16	N	addr-data			1	4	zero-stub
+_g_0083badc	OneBuildDataZero.obj	0083badc	name	.rdata	16	N	vtable	?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX			4	zero-stub
+_g_0083f548	OneBuildDataZero.obj	0083f548	name	.rdata	16	N	vtable	RBX::RotateV			4	zero-stub
+_g_0083bccc	OneBuildDataZero.obj	0083bccc	name	.rdata	16	N	vtable	RBX::SpawnerService			4	zero-stub
+_g_008495c0	OneBuildDataZero.obj	008495c0	name	.rdata	16	N	vtable	?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX			4	zero-stub
+_g_00832dc4	OneBuildDataZero.obj	00832dc4	name	.rdata	16	N	vtable	?$EnumDesc@W4PartType@Part@RBX@@@Reflection@RBX			2	zero-stub
+_g_00979cbc	OneBuildDataZero.obj	00979cbc	name	.data	16	Y	addr-data					zero-stub
+_g_00822d98	OneBuildDataZero.obj	00822d98	name	.rdata	16	N	vtable	?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX			4	zero-stub
+_g_00972734	OneBuildDataZero.obj	00972734	name	.data	16	Y	addr-data					zero-stub
+_g_registry_00972734	OneBuildDataZero.obj	00972734	name	.data	16	Y	unknown					zero-stub
+_g_00849760	OneBuildDataZero.obj	00849760	name	.rdata	16	N	vtable	?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX			4	zero-stub
+?gRenderSettingsInstance@RBX@@3PAVCRenderSettings@@A	OneBuildDataZero.obj			?	4		unknown	RBX	AppLeaves2008DHTMLWindow.cpp			zero-unresolved
+?nameCounter97db28@RBX@@3HA	OneBuildDataZero.obj			?	4		scalar	RBX	AppLeaves2008DHTMLWindow.cpp			zero-unresolved
+?nativeAdornFontPtr@RBX@@3HA	OneBuildDataZero.obj			?	4		scalar	RBX	AppLeaves2008DHTMLWindow.cpp			zero-unresolved
+?showFrameRate@RBX@@3_NA	OneBuildDataZero.obj			?	1		scalar	RBX	AppLeaves2008DHTMLWindow.cpp			zero-unresolved
+?showProfile@RBX@@3_NA	OneBuildDataZero.obj			?	1		scalar	RBX	AppLeaves2008DHTMLWindow.cpp			zero-unresolved
+?G@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_0096efe1@@3_NA	OneBuildDataZero.obj	0096efe1	name	.data	1	Y	scalar					pinned-scalar
+?g_0096C268@@3PAULocal_00407ef0_Manager@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_0096d510@@3PAUUnkIface@@A	OneBuildDataZero.obj	0096d510	name	.data	4	Y	unknown					zero-stub
+?g_0096ee18@@3PBVName@RBX@@B	OneBuildDataZero.obj	0096ee18	name	.data	4	Y	unknown					zero-stub
+?g_00973cd4@@3PBVName@RBX@@B	OneBuildDataZero.obj	00973cd4	name	.data	4	Y	unknown					zero-stub
+?g_00973e8c@@3PAULocal_0062ccd0_Service@@A	OneBuildDataZero.obj	00973e8c	name	.data	4	Y	unknown					zero-stub
+?g_00973ec4@@3PBVName@RBX@@B	OneBuildDataZero.obj	00973ec4	name	.data	4	Y	unknown					zero-stub
+?g_00976038@@3PBVName@RBX@@B	OneBuildDataZero.obj	00976038	name	.data	4	Y	unknown					zero-stub
+?g_0097daf0@@3PADA	OneBuildDataZero.obj	0097daf0	name	.data	4	Y	scalar					pinned-scalar
+?g_0097db0c@@3PADA	OneBuildDataZero.obj	0097db0c	name	.data	4	Y	scalar					pinned-scalar
+?g_0097e10c@@3JA	OneBuildDataZero.obj	0097e10c	name	.data	4	Y	scalar					pinned-scalar
+?g_batchArrayB@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_batchArrayC@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_batchArrayD@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_batchVerts@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_cache_00972724@@3PAUCache@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_contentProvider_00974d74@@3PAVContentProvider@RBX@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_currentWindow@@3PAVGWindow@G3D@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_currentWindow_0096eff4@@3PAVGWindow@G3D@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_defaultString@@3PBDB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_dispatcher@@3PAUIDispatcher@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_guidRegistry@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_materialCache@@3PAMA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registry@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registryInstance@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registry_0097272c@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registry_00972730@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registry_00972738@@3PAURegistry@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_torsoRegistry@@3PAURegistry@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?g_varA@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_varB@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_varC@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_varD@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_vtbl_80b730@@3PADA	OneBuildDataZero.obj	0080b730	name	.rdata	4	N	vtable	RBX::Reflection::Descriptor			1	zero-stub
+?g_wedgeRegistry@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?htmlMarshaller@@3PAVMarshaller@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?table@@3PAUTable@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?currentValue@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_0096efcc@@3HA	OneBuildDataZero.obj	0096efcc	name	.data	4	Y	scalar					pinned-scalar
+?g_0096efd0@@3KA	OneBuildDataZero.obj	0096efd0	name	.data	4	Y	scalar					pinned-scalar
+?g_00972750@@3JA	OneBuildDataZero.obj	00972750	name	.data	4	Y	scalar					pinned-scalar
+?g_00973834@@3MA	OneBuildDataZero.obj	00973834	name	.data	4	Y	scalar					pinned-scalar
+?g_00973838@@3MA	OneBuildDataZero.obj	00973838	name	.data	4	Y	scalar					pinned-scalar
+?g_0097383c@@3MA	OneBuildDataZero.obj	0097383c	name	.data	4	Y	scalar					pinned-scalar
+?g_00973a2c@@3JA	OneBuildDataZero.obj	00973a2c	name	.data	4	Y	scalar					pinned-scalar
+?g_00974750@@3PBXB	OneBuildDataZero.obj	00974750	name	.data	4	Y	scalar					pinned-scalar
+?g_00974768@@3PAXA	OneBuildDataZero.obj	00974768	name	.data	4	Y	scalar					pinned-scalar
+?g_0097bf20@@3PAXA	OneBuildDataZero.obj	0097bf20	name	.data	4	Y	scalar					pinned-scalar
+?g_0097bf38@@3PAXA	OneBuildDataZero.obj	0097bf38	name	.data	4	Y	scalar					pinned-scalar
+?g_0097bfd4@@3DA	OneBuildDataZero.obj	0097bfd4	name	.data	1	Y	scalar					pinned-scalar
+?g_0097dba8@@3DA	OneBuildDataZero.obj	0097dba8	name	.data	1	Y	scalar					pinned-scalar
+?g_9738a1@@3EA	OneBuildDataZero.obj	009738a1	name	.data	1	Y	scalar					pinned-scalar
+?g_enabled@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_0097e114@@3HA	OneBuildDataZero.obj	0097e114	name	.data	4	Y	scalar					pinned-scalar
+?g_96de88@@3JA	OneBuildDataZero.obj	0096de88	name	.data	4	Y	scalar					pinned-scalar
+?g_96de94@@3JA	OneBuildDataZero.obj	0096de94	name	.data	4	Y	scalar					pinned-scalar
+?g_aaTier@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_const0@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_const1@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_currentActive@@3PAXA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_flag962f64@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_flag@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_flagA@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_flag_00946790@@3_NA	OneBuildDataZero.obj	00946790	name	.data	1	N	scalar	RBX::DebugSettings	TwinInst_00565870.cpp	4	0	pinned-scalar
+?g_flag_00974e61@@3_NA	OneBuildDataZero.obj	00974e61	name	.data	1	Y	scalar					pinned-scalar
+?g_flag_00974e62@@3_NA	OneBuildDataZero.obj	00974e62	name	.data	1	Y	scalar					pinned-scalar
+?g_lowQualityFlag@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_renderBatchDirty@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_flag_96c2b0@@3JA	OneBuildDataZero.obj	0096c2b0	name	.data	4	Y	scalar				0	pinned-scalar
+?g_flag_96dd70@@3JA	OneBuildDataZero.obj	0096dd70	name	.data	4	Y	scalar					pinned-scalar
+?g_float_0084e97c@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_guiMouseX@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_guiMouseY@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_guidOnceFlag@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_ogreRoot@@3PAXA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_once@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_onceFlag@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_onceFlag_00972744@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_onceFlag_00972748@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_once_flag_00972738@@3JA	OneBuildDataZero.obj	00972738	name	.data	4	Y	scalar					pinned-scalar
+?g_registryOnce@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registryOnceFlag@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_registryOnceFlag_00972750@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_renderDeviceCreated@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_scratchB@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_skipPaintCheck_0096df64@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?valueTag@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_renderFactoryType@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_runServiceClassIndexFlag@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_scratch@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_torsoRegistryOnce@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_wedgeOnce@@3JA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?headingFactor@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?heightOffset@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?index_once@@3KA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?type_once@@3KA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?first_registration@@3IA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_0083fcf4@@3PAHA	OneBuildDataZero.obj	0083fcf4	name	.rdata	4	N	vtable	?$holder@W4InputType@Controller@RBX@@@any@boost			1	zero-stub
+?g_00976144@@3PBVName@RBX@@B	OneBuildDataZero.obj	00976144	name	.data	4	Y	unknown					zero-stub
+?initialization_flags@@3IA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?minimum_capacity@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?enabled@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?flag1@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?flag2@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?registration_data@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_96f048@@3MA	OneBuildDataZero.obj	0096f048	name	.data	4	Y	scalar					pinned-scalar
+?g_96f04c@@3MA	OneBuildDataZero.obj	0096f04c	name	.data	4	Y	scalar					pinned-scalar
+?cachedValue@@3KA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_count@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?initialized@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?buildingShadowMesh@@3_NA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?flag@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?g_009738a1@@3DA	OneBuildDataZero.obj	009738a1	name	.data	1	Y	scalar					pinned-scalar
+?g_0080b730@@3PADA	OneBuildDataZero.obj	0080b730	name	.rdata	4	N	vtable	RBX::Reflection::Descriptor			1	zero-stub
+?g_0082e308@@3PADA	OneBuildDataZero.obj	0082e308	name	.rdata	4	N	vtable	?$EnumDesc@W4AssertAction@Debugable@RBX@@@Reflection@RBX			1	zero-stub
+?g_0083c520@@3PADA	OneBuildDataZero.obj	0083c520	name	.rdata	4	N	vtable	?$BoundProp@VBrickColor@RBX@@$00@Reflection@RBX			1	zero-stub
+?g_00848370@@3PADA	OneBuildDataZero.obj	00848370	name	.rdata	4	N	vtable	?$BoundPropGetSet@V?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@@?$BoundProp@VBrickColor@RBX@@$00@Reflection@RBX			1	zero-stub
+?g_009452c4@@3PADA	OneBuildDataZero.obj	009452c4	name	.data	4	N	scalar			1	1	pinned-scalar
+?g_0096c268@@3PAULocal_00401ab0_Iface@@A	OneBuildDataZero.obj	0096c268	name	.data	4	Y	unknown				0	zero-stub
+?g_0096dd10@@3PAXA	OneBuildDataZero.obj	0096dd10	name	.data	4	Y	scalar					pinned-scalar
+?g_00971490@@3JA	OneBuildDataZero.obj	00971490	name	.data	4	Y	scalar					pinned-scalar
+?g_00972728@@3PADA	OneBuildDataZero.obj	00972728	name	.data	4	Y	scalar					pinned-scalar
+?g_0097272c@@3PAULocal_004eef30Table@@A	OneBuildDataZero.obj	0097272c	name	.data	4	Y	unknown					zero-stub
+?g_00972740@@3JA	OneBuildDataZero.obj	00972740	name	.data	4	Y	scalar					pinned-scalar
+?g_00972744@@3JA	OneBuildDataZero.obj	00972744	name	.data	4	Y	scalar					pinned-scalar
+?g_00972890@@3HA	OneBuildDataZero.obj	00972890	name	.data	4	Y	scalar					pinned-scalar
+?g_009739d4@@3JA	OneBuildDataZero.obj	009739d4	name	.data	4	Y	scalar					pinned-scalar
+?g_0097a4b0@@3PADA	OneBuildDataZero.obj	0097a4b0	name	.data	4	Y	scalar					pinned-scalar
+?g_0097a88c@@3PADA	OneBuildDataZero.obj	0097a88c	name	.data	4	Y	scalar					pinned-scalar
+?g_0097a91c@@3PADA	OneBuildDataZero.obj	0097a91c	name	.data	4	Y	scalar					pinned-scalar
+?g_0097dc3c@@3PADA	OneBuildDataZero.obj	0097dc3c	name	.data	4	Y	scalar					pinned-scalar
+?meshBevel@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?threshold@@3MA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?sampleInterval@@3NA	OneBuildDataZero.obj			?	8		scalar					zero-unresolved
+?functionTable@@3PAEA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?notification@@3PADA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?observer@@3PAUObserver@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?disabled@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?first_storage@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?second_storage@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt0@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt10@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt14@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt20@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt24@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt44@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt64@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vt84@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vta4@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?vtc4@@3DA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?tag@@3EA	OneBuildDataZero.obj			?	1		scalar					zero-unresolved
+?building@ViewNew@RBX@@3_NA	OneBuildDataZero.obj			?	1		scalar	RBX::ViewNew	AutoRecover_0045b3a0.cpp			zero-unresolved
+?enabled@ViewNew@RBX@@3_NA	OneBuildDataZero.obj			?	1		scalar	RBX::ViewNew	AutoRecover_0045b3a0.cpp			zero-unresolved
+?aggregateChunkCount@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?aggregatedChunkCount@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?g_00970c48@@3PADA	OneBuildDataZero.obj	00970c48	name	.data	4	Y	scalar					pinned-scalar
+?marker@@3HA	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?normals@@3PAUVec3@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?positions@@3PAUVec3@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?prefix0@@3PBDB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?prefix1@@3PBDB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?prefix2@@3PBDB	OneBuildDataZero.obj			?	4		scalar					zero-unresolved
+?texcoords@@3PAUVec2@@A	OneBuildDataZero.obj			?	4		unknown					zero-unresolved
+?meshValue@ViewNew@RBX@@3MA	OneBuildDataZero.obj			?	4		scalar	RBX::ViewNew	AutoRecover_0045b3a0.cpp			zero-unresolved
+_g_0097e174	OneBuildDataGaps.obj	0097e174	name	.data	64	Y	addr-data					zero
+_g_00972728	OneBuildDataGaps.obj	00972728	name	.data	4	Y	addr-data					zero
+_g_data_00972728	OneBuildDataGaps.obj	00972728	name	.data	4	Y	addr-data					zero
+_g_flag_0096ee86	OneBuildDataGaps.obj	0096ee86	name	.data	4	Y	unknown					zero
+_g_00972750	OneBuildDataGaps.obj	00972750	name	.data	64	Y	addr-data					zero
+_g_prop_0096d464	OneBuildDataGaps.obj	0096d464	name	.data	56	Y	unknown					zero
+_g_00979cd8	OneBuildDataGaps.obj	00979cd8	name	.data	64	Y	addr-data					zero
+_g_0097a88c	OneBuildDataGaps.obj	0097a88c	name	.data	64	Y	addr-data					zero
+_g_desc_0096d49c	OneBuildDataGaps.obj	0096d49c	name	.data	64	Y	unknown					zero
+_g_0096d510	OneBuildDataGaps.obj	0096d510	name	.data	64	Y	addr-data					zero
+_g_registryOnce_00972744	OneBuildDataGaps.obj	00972744	name	.data	4	Y	unknown					zero
+_g_00972744	OneBuildDataGaps.obj	00972744	name	.data	4	Y	addr-data					zero
+_g_00972740	OneBuildDataGaps.obj	00972740	name	.data	4	Y	addr-data					zero
+_g_data_00972740	OneBuildDataGaps.obj	00972740	name	.data	4	Y	addr-data					zero
+_g_flag_009738a1	OneBuildDataGaps.obj	009738a1	name	.data	64	Y	unknown					zero
+_g_009738a1	OneBuildDataGaps.obj	009738a1	name	.data	64	Y	addr-data					zero
+_g_00976644	OneBuildDataGaps.obj	00976644	name	.data	64	Y	addr-data					zero
+_g_registry_0097272c	OneBuildDataGaps.obj	0097272c	name	.data	8	Y	unknown					zero
+_g_0097272c	OneBuildDataGaps.obj	0097272c	name	.data	8	Y	addr-data					zero
+_g_once_0096dd9c	OneBuildDataGaps.obj	0096dd9c	name	.data	64	Y	unknown					zero
+_g_0083e2bc	OneBuildDataGaps.obj	0083e2bc	name	.rdata	24	N	vtable	RBX::JointInstance			6	orig-bytes-ptrs-zeroed
+_g_0083e2d4	OneBuildDataGaps.obj	0083e2d4	name	.rdata	16	N	vtable	RBX::JointInstance			4	orig-bytes-ptrs-zeroed
+_g_0083e2e4	OneBuildDataGaps.obj	0083e2e4	name	.rdata	16	N	vtable	RBX::JointInstance			4	orig-bytes-ptrs-zeroed
+_g_0083e2f4	OneBuildDataGaps.obj	0083e2f4	name	.rdata	16	N	vtable	RBX::JointInstance			4	orig-bytes-ptrs-zeroed
+_g_0083e304	OneBuildDataGaps.obj	0083e304	name	.rdata	16	N	vtable	RBX::JointInstance			4	orig-bytes-ptrs-zeroed
+_g_0083e314	OneBuildDataGaps.obj	0083e314	name	.rdata	16	N	vtable	RBX::JointInstance			4	orig-bytes-ptrs-zeroed
+_g_0083e324	OneBuildDataGaps.obj	0083e324	name	.rdata	16	N	vtable	RBX::JointInstance			4	orig-bytes-ptrs-zeroed
+_g_0083e334	OneBuildDataGaps.obj	0083e334	name	.rdata	8	N	vtable	RBX::JointInstance			2	orig-bytes-ptrs-zeroed
+_g_0083e33c	OneBuildDataGaps.obj	0083e33c	name	.rdata	8	N	vtable	RBX::JointInstance			2	orig-bytes-ptrs-zeroed
+_g_0083e344	OneBuildDataGaps.obj	0083e344	name	.rdata	16	N	vtable	RBX::JointInstance			3	orig-bytes-ptrs-zeroed
+_g_0084b2f0	OneBuildDataGaps.obj	0084b2f0	name	.rdata	8	N	vtable	?$RefPropDescriptor@VMouse@RBX@@VPartInstance@2@@Reflection@RBX			2	orig-bytes-ptrs-zeroed
+_g_0084b2f8	OneBuildDataGaps.obj	0084b2f8	name	.rdata	64	N	vtable	?$RefPropDescriptor@VMouse@RBX@@VPartInstance@2@@Reflection@RBX			16	orig-bytes-ptrs-zeroed
+_g_00853cc4	OneBuildDataGaps.obj	00853cc4	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853cd4	OneBuildDataGaps.obj	00853cd4	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853ce0	OneBuildDataGaps.obj	00853ce0	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853cf0	OneBuildDataGaps.obj	00853cf0	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853d0c	OneBuildDataGaps.obj	00853d0c	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853d18	OneBuildDataGaps.obj	00853d18	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853d24	OneBuildDataGaps.obj	00853d24	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853d40	OneBuildDataGaps.obj	00853d40	name	.rdata	4	N	addr-data			1	1	orig-bytes-ptrs-zeroed
+_g_00853d54	OneBuildDataGaps.obj	00853d54	name	.rdata	64	N	addr-data			1	16	orig-bytes-ptrs-zeroed
+?g_registry@@3PAUGuidRegistry@@A	OneBuildDataZero2.obj			?	4		unknown					zero-unresolved
+?g_contentProvider_00974d74@@3PAXA	OneBuildDataZero2.obj			?	4		scalar					zero-unresolved
+?g_materialCache@@3PAXA	OneBuildDataZero2.obj			?	4		scalar					zero-unresolved
+?g_00972728@@3PAULocal_004eea30_Registry@@A	OneBuildDataZero2.obj	00972728	name	.data	4	Y	unknown					zero-stub
+?flag1@@3EA	OneBuildDataZero2.obj			?	1		scalar					zero-unresolved
+?flag2@@3EA	OneBuildDataZero2.obj			?	1		scalar					zero-unresolved
+?g_registry@@3PAURegistry@@A	OneBuildDataZero3.obj			?	64		unknown					zero-unresolved
+_prop_BackendToolState	OneBuildDataZeroTail.obj	0097b7e0	registry	.data	64	Y	unknown					zero-stub

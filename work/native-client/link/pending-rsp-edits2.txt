@@ -1,0 +1,40 @@
+# pending-rsp-edits2.txt  (worker: undefs batch 2). Format: ADD <obj/source> | REMOVE <line> | NOTE ; reason.
+
+ADD  native source rebuild/2008-06/native-classes/TPD_noserial2008.cpp  (new; compile-checked, 12 symbols emitted, names equal the 12 live undefs)
+     ; defines TypedPropertyDescriptor<{FunctionRef, shared_ptr<Instance>, shared_ptr<DescribedBase>, shared_ptr<const vector<shared_ptr<Instance>>>}>::readValue/writeValue/setStringValue.
+     ; 2008-06 exe has no vtable/RTTI for these 4 instantiations (rtti_vtable.py), so no original bodies; // INFERRED no-op / hasStringValue()+false. Fixes the pre2057_LuaBridge2008Instance / pre2592_ScriptContext vtable refs.
+
+ADD  native source rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp  (new; compile-checked, ?CLSID_LuaFunction@@3U_GUID@@B emitted)
+     ; GUID {7FD4F714-8BA6-47D0-ABBF-0D6F1163521A} read from exe VA 0x816528 (pushed as REFCLSID to reportWorkspaceSiteError 0x429360 at 0042e391 in CLuaFunction::Call catch funclet). Fixes client_app_v8datamodel_Value.cpp.obj ref.
+
+ADD  native source rebuild/2008-06/native-classes/L1_ArrayVector4Assign_00576f90.cpp  (new; EXACT vs exe 00576f90, G3D::Array<Vector4>::operator=)
+     ; plus alias in pending-aliases2.txt for the toy name ??4Array@@QAEAAU0@ABU0@@Z used by DataModel::getRenderSettings. Also satisfies existing rsp line 696 target (@fn_00576f90@12 -> ??4?$Array@VVector4...), which was undefined in the map.
+
+ADD  native source rebuild/2008-06/native-classes/ZN_PageFormat.cpp  (existing source, not yet in rsp; compile-checked, ?pageFormat@@3QBDB emitted)
+     ; fixes ?pageFormat@@3QBDB from Stopgap6_004622e0.obj (drawPage).
+
+REBUILD rebuild/2008-06/native-classes/Stopgap6_004622e0.cpp  (edited: Point gets a user ctor -> non-POD -> hidden-sret return)
+     ; the original calls CDC::MoveTo (0x6a142a = mfc90 ord4527) with a hidden CPoint* result pointer; the toy returned a POD Point in EDX:EAX, so aliasing moveTo -> CDC::MoveTo would have corrupted the stack (callee ret 0xc vs caller pops 8).
+     ; with the edit native_check_runner reports 004622e0 EXACT (was 97% 'not exact'). Alias for moveTo in pending-aliases2.txt is valid ONLY with this rebuilt obj.
+     ; The analog lib obj 004622e0.obj has the same POD problem if it is ever the live drawPage (map currently shows Stopgap6_004622e0.obj as owner).
+
+REBUILD rebuild/2008-06/native-classes/ReplicatorRecovery_004b96b0.cpp + header native-headers/Network/Replicator2008.h  (edited)
+     ; header now declares `static Reflection::SignalDesc<Replicator, void(std::string,bool)> event_Disconnection;` (+ #include "reflection/signal.h"); the cpp's file-local static became the member definition `Replicator::event_Disconnection(...)`.
+     ; compiled symbol text equals the live undef from 004b8c20.obj exactly; dtor 004b96b0 stays EXACT. Header change touches every includer: rebuild dependents on next one-build.
+REMOVE canonical.rsp line 5: "/alternatename:?event_Disconnection@Replicator...=_event_Disconnection"  ; target _event_Disconnection is not defined anywhere (dead once the member symbol exists; harmless but misleading).
+
+NOTE already aliased in canonical.rsp after the log (verified, nothing to do): _fn_004e8fc0 -> ??_EPartChunk@ViewNew (defined, ViewNewPartChunkRecovery2008.obj); _fn_0068dec0 -> ??_E?$SharedPtr@VRbxSky (defined); MeshRef::setPointer (line 244 -> ?setPointer@MeshRef@RBX@@QAEXPAVMesh@RenderBase@2@@Z defined, folded 0x598fa0); Hat::dropAll -> Tool::dropAll (defined); Notifier<Instance,ChildAdded/DescendentAdded>::onAddListener -> Instance::onAddListener (defined). readTime: ?readTime@@YANXZ alias present and G3DSystem defines it (not in live list).
+
+REVIEW (needs owner decision; NOT in aliases file because the declared signature differs):
+  ?markerCallback@@YAXXZ -> ?checkDisconnect@@YAXPAVInstance@RBX@@@Z (defined, client_network_Replicator.cpp.obj; native source ReplicatorRecovery_004aafc0.cpp is exe 004aaf50, 1 arg Instance*).
+     toy decl void(void) is wrong (exe 004aaf50 does mov eax,[esp+4]); the toy only pushes the ADDRESS (push 0x4aaf50) into Owner::finish(fn*) (exe 0045c470) which invokes it per child with an Instance*. Alias is address-only and correct, but breaks the 'identical signature' rule.
+     ALSO still open and unowned: ?finish@Owner@@QAEXP6AXXZ@Z = exe 0045c470 (no native def exists).
+  ?onServiceProvider@IdManager@RBX@@MAEXPBVServiceProvider@2@0@Z -> ?onServiceProvider@Instance@RBX@@UAEXPBVServiceProvider@2@0@Z (defined, client_app_v8tree_Instance.cpp.obj).
+     the 2008-06 exe has no IdManager class at all (no RTTI string 'IdManager'); 004a6ea0.obj IdManager is a toy. ABI identical (thiscall, 2 ptr args, ret 8); base virtual is the only real behaviour.
+
+SKIPPED (no safe fix):
+  @fn_004097c0@20 : exe 004097c0 is a ~0x290 B SEH function (Vista+ gate via GetVersionEx dwMajorVersion>=6, builds a string from host/url/ticket via 0x409750, 0x569ae0, 0x5df620; sret + 2 args, ret 0xc, this=string holder). No native def; toy alias obj pre4258_004097c0_alias.obj defines func_004097c0 via ?create@Creator@..., which is itself undefined. Needs a full recovery of 0x409750/0x569ae0/0x5df620 first.
+  CApp::CreateGame (?CreateGame@CApp@@UAGJW4WindowType@@PAPAUIWorkspace@@@Z) : exe 004078a0; native body is PARKED under NATIVE_CAPP_CREATEGAME_PENDING (742 vs 745 B, needs decls for 0044bbf0 / 00406da0); toy ?create@AppFacet@@QAGJHPAPAUIUnknown@@@Z (target of 004078a0_alias.obj) is not defined in the link. No alias target exists.
+  ?apply@Player@@QAEXAAUSettings@@@Z (exe 004930d0) and ?apply@Players@@QAEXAAUSettings@@@Z (exe 004995d0): only mined toys exist (?f@S@@QAEXPAUReceiver@@@Z in L1_004930d0_unit/V4_004930d0.obj, not in rsp; 004995d0 only as stopgapC_004995d0@12 whose own internals (@fn_004984d0@40, _fn_004974f0@0) are undefined). Note AutoRecover_004930d0.cpp's identity of 004930d0 (MapView) conflicts with the getRenderSettings toy's 'Player::apply'.
+  ?exOnGrid@RBX@@YAXHHAAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z : toy declares cdecl(int,int,Array&); no matching callee found in 0065ac60 (calls are 0x659510 computeMinMax, 0x599a70, 0x65a6f0 thiscall ret 0xc, 0x5e7a50, 0x59a190, 0x507d20). Aliasing to 0065a6f0 would mismatch cdecl vs thiscall/ret 0xc.
+  ?dummy@Ray@G3D@@UAEXXZ : toy-only artifact (pre4524_0060d2d0 analog of ContactManager::getFastHit); real G3D::Ray has no virtuals and the exe has no such function; a stub def would be fake.
