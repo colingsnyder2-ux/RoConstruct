@@ -1,1 +1,1 @@
-GATE playsolo52 PASS undefs=268 live=10 dups=2001 probe=ok walk 2/2 fix_gate PASS
+GATE playsolo56 PASS undefs=271 usyms=80 live=8 dups=2003 probe=ok walk 2/2 fix_gate PASS

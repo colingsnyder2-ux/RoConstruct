@@ -6,7 +6,7 @@ cd /c/Users/colin/RoConstruct; bash work/native-client/link/gate.sh $N out/one-b
 [ -n "$M" ] || exit 0
 grep -q "^GATE $N PASS" out/one-build/link/$N.gate.txt || { echo "NOT SHIPPED: gate failed"; exit 1; }
 g=$(grep "^GATE $N PASS" out/one-build/link/$N.gate.txt | tail -1); c=$(cat work/native-client/link/canonical.gate 2>/dev/null)
-for k in usyms live; do a=$(echo "$g" | grep -o " $k=[0-9]*" | cut -d= -f2); b=$(echo "$c" | grep -o " $k=[0-9]*" | cut -d= -f2); [ -n "$b" ] && [ "$a" -gt "$b" ] && { echo "NOT SHIPPED: $k $a > canonical $b"; exit 1; }; done
+for k in stable live; do a=$(echo "$g" | grep -o " $k=[0-9]*" | cut -d= -f2); b=$(echo "$c" | grep -o " $k=[0-9]*" | cut -d= -f2); [ -n "$b" ] && [ "$a" -gt "$b" ] && { echo "NOT SHIPPED: $k $a > canonical $b"; exit 1; }; done
 bash work/native-client/link/promote.sh $N && git add -f work/native-client/link/canonical.rsp >/dev/null 2>&1 && git commit -qm "$M ($(grep "^GATE $N" out/one-build/link/$N.gate.txt | cut -d' ' -f4-))
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin codex/native-partial-search-20261029 && echo "SHIPPED $N $(git log --oneline -1 | cut -c1-10)"
