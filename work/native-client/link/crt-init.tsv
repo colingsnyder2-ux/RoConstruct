@@ -49,7 +49,6 @@ inst_TmplInst_00578210.obj	SAFE
 inst_TmplInst_00578480.obj	SAFE	
 client_win_WinMiscN.cpp.obj	SAFE	
 dup5_client_app_v8datamodel_BodyMovers.obj	SAFE	
-GeneratedInit_Reflection3.obj	SAFE	
 client_app_v8datamodel_V8datamodelMiscCZ.cpp.obj	SAFE	
 client_app_gui_datamodel.cpp.obj	SAFE	
 client_app_v8datamodel_V8datamodelMiscAE.cpp.obj	SAFE	
@@ -65,7 +64,6 @@ client_app_unclassified_UnclassifiedMiscBJ.cpp.obj	SAFE
 client_app_unclassified_UnclassifiedMiscDI.cpp.obj	SAFE	
 client_app_unclassified_UnclassifiedMiscIM.cpp.obj	SAFE	
 client_app_unclassified_UnclassifiedMiscLM.cpp.obj	SAFE	
-client_app_unclassified_UnclassifiedMiscN.cpp.obj	SAFE	
 client_app_unclassified_WinOstream.cpp.obj	SAFE	
 client_app_humanoid_HumanoidMiscD.cpp.obj	SAFE	
 client_network_InitStatics_NetworkClient.cpp.obj	SAFE	
@@ -154,7 +152,5 @@ client_win_CRobloxReportViewDataModel.cpp.obj	SAFE
 client_app_v8datamodel_DebugSettingsCoordinateGetters.cpp.obj	SAFE	
 client_app_v8datamodel_V8datamodelMiscER.cpp.obj	SAFE	
 PropGridScriptItemInplace.obj	SAFE	
-XTPCustomizeToolbarsPage.obj	SAFE	
-XTPXTColorPageStandard.obj	SAFE	
 Native_ProcessAccelerators_00575890.obj	SAFE	
 Native_ToolDropAll_005fdfa0.obj	SAFE	

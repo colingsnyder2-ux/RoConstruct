@@ -2,7 +2,7 @@
 import os, sys, json, struct
 C = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_objdefs.cache.json')
 def syms(p, undef=False):
-    b = open(p, 'rb').read()
+    b = p if isinstance(p, bytes) else open(p, 'rb').read()
     if b[:4] == b'\0\0\xff\xff':  # bigobj
         nsym, ptr, rec, off = struct.unpack_from('<I', b, 48)[0], struct.unpack_from('<I', b, 44)[0], 20, 4
     else:
@@ -85,3 +85,32 @@ def relocs(p):
             L.append((off, syms[idx][0] if syms[idx] else '?%d' % idx, ty))
         if L: r[si] = L
     return r
+
+
+def lib_members(path):
+    """COFF members (bytes) of a .lib archive; skips linker/longname members and import stubs."""
+    b = open(path, 'rb').read(); i = 8; out = []
+    while i + 60 <= len(b):
+        h = b[i:i + 60]; sz = int(h[48:58]); d = b[i + 60:i + 60 + sz]; i += 60 + sz + (sz & 1)
+        if d[:2] == b'\x4c\x01' or (d[:4] == b'\x00\x00\xff\xff' and d[4:6] != b'\x00\x00'): out.append(d)
+    return out
+
+def lib_undefs(rsp):
+    """Undefined externals referenced by any member of any .lib in the rsp (cached per lib mtime).
+    Conservative: a member that is never pulled still counts as a referencer."""
+    import re as _re
+    cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_libundefs.cache.json')
+    c = json.load(open(cp)) if os.path.exists(cp) else {}; u = set(); ch = 0
+    for l in open(rsp):
+        p = l.strip().strip('"')
+        if not p.lower().endswith('.lib') or not os.path.exists(p): continue
+        k = '%s|%d' % (p, os.path.getmtime(p))
+        if k not in c:
+            s = set()
+            for m in lib_members(p):
+                try: s.update(syms(m, True))
+                except Exception: pass
+            c[k] = sorted(s); ch = 1
+        u.update(c[k])
+    if ch: json.dump(c, open(cp, 'w'))
+    return u

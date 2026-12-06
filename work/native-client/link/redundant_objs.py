@@ -14,6 +14,7 @@ for l in objs:
 if ch: json.dump(cache, open(C, 'w'))
 defc = collections.Counter(s for v in D.values() for s in set(v))
 to = set(m.group(1) for l in rsp for m in [re.match(r'"?/alternatename:[^=]+=(.*?)"?$', l.strip())] if m)
+to |= objdefs.lib_undefs('canonical.rsp')  # library members referencing a symbol count as referencers (playsolo78: IDTOString)
 def dirs(p):  # (has CRT/TLS section, set of effective linker directives)
     crt, ds = False, set()
     for n, raw in objdefs.sections(p):

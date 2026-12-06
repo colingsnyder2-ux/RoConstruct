@@ -16,6 +16,7 @@ for l in objs:
 json.dump(cache, open(C, 'w'))
 defc = collections.Counter(s for v in D.values() for s in set(v))
 to = set(m.group(1) for l in rsp for m in [re.match(r'"?/alternatename:[^=]+=(.*?)"?$', l.strip())] if m)
+to |= objdefs.lib_undefs('canonical.rsp')  # library members referencing a symbol count as referencers (playsolo78: IDTOString)
 first = {}
 for l in objs:
     for s in set(D[l]): first.setdefault(s, l)
