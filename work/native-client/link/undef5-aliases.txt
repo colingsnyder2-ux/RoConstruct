@@ -1,0 +1,2 @@
+"/alternatename:?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildRemoved@2@@Z=?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildAdded@2@@Z"
+"/alternatename:?sub_0049f500@@YA?AV?$shared_ptr@VScript@RBX@@@boost@@USystemAddress@@PAVRakPeerInterface@@@Z=??$create@VReplicator@Network@RBX@@USystemAddress@@PAVRakPeerInterface@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VReplicator@Network@RBX@@@boost@@USystemAddress@@PAVRakPeerInterface@@@Z"

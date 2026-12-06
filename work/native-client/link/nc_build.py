@@ -14,6 +14,7 @@ for u in sorted(run.glob('unit-*')):
     m = re.search(r'native-classes[\\/]+([A-Za-z0-9_]+)\.cpp', txt)
     stem = m and m.group(1); obj = u / 'candidate.obj'
     if stem and obj.exists():
+        shutil.copy(obj, NS / (stem + '.obj'))
         rows = [r for p in u.glob('*.json') for d in [json.loads(p.read_text(errors='replace'))] if isinstance(d, dict) for r in d.get('checks', []) if isinstance(r, dict) and 'score' in r]
         print(stem, 'ok', NS / (stem + '.obj'), *('%s:%s:%.2f' % (r.get('addr'), r.get('status'), r.get('score', 0)) for r in rows))
     else:

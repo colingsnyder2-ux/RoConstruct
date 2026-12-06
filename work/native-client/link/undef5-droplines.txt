@@ -1,0 +1,1 @@
+"/include:?getPrimitivesTouchingExtents@ExSpatialHash@RBX@@QAEXABVExtents@2@PBVPrimitive@2@AAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z"
