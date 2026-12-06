@@ -24,3 +24,4 @@ objdefs.py builds obj-defined symbol set; use alias_resolve_check --safefix PREF
 
 ## Call-target guard
 - `roc check` 100% ignores which function a call reaches (the 004ef930 arm/leg swap passed it). Before submitting/linking a mined or native source run `python work/native-client/link/mined_calls_check.py ADDR [SRC.cpp]` (compiles, pairs call relocs with the original sites by registry name, exit 1 on MISMATCH, seconds, no link); after a link run `calltarget_check.py EXE MAP`.
+- Any game launch (tests, repros, cdb runs) must hold the gate walk lock: `until mkdir /tmp/roc_walk.lock 2>/dev/null; do sleep 5; done; ...; rmdir /tmp/roc_walk.lock`. Shared Roblox log dir: foreign script output fails gate walks (playsolo90).
