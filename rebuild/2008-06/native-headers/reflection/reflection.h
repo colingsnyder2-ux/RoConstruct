@@ -327,6 +327,11 @@ namespace RBX
 			{
 				return getset->isReadOnly();
 			}
+			// INFERRED: slot 2 override; original 00565960 tail-jumps to getset->isWriteOnly() (getset vtable +4), same fold as RefPropDescriptor.
+			virtual bool isWriteOnly() const
+			{
+				return getset->isWriteOnly();
+			}
 			Enum getValue(const DescribedBase* object) const
 			{
 				return getset->getValue(object);
@@ -372,6 +377,12 @@ namespace RBX
 			virtual std::string getStringValue(const DescribedBase* instance) const
 			{
 				return EnumDesc<Enum>::singleton().convertToString(getValue(instance));
+			}
+			// INFERRED: 18th vtable slot (slot 16, before setStringValue(Name) = slot 17). Evidence: every original EnumPropDescriptor vtable
+			// (e.g. 00832f74) has 18 slots; 00448740 (1 arg, ret 4) = convertToItem(getValue(instance)) via [this+0x20] (null when out of range).
+			virtual const EnumDescriptor::Item* getEnumItem(const DescribedBase* instance) const
+			{
+				return static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToItem(getValue(instance));
 			}
 			virtual bool setStringValue(DescribedBase* instance, const Name& name) const
 			{
@@ -440,6 +451,14 @@ namespace RBX
 			const EnumDescriptor* enumDescPtr;   // INFERRED (header-add): evidence: asm +0x20 loaded into ecx before call to EnumDescriptor::isValue(int) 0x448450 - byte-proved by 00448c20
 		public:
 			bool sub_00448c20(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20, placeholder name (identity tier), body byte-proved (Inferred_00448c20.cpp)
+		public:
+			std::string sub_005eebd0(const DescribedBase* instance) const;   // INFERRED: 005eebd0, placeholder name (identity tier), body byte-proved (Inferred_005eebd0.cpp)
+		public:
+			bool sub_005ed830(DescribedBase* instance, int intValue) const;   // INFERRED: 005ed830, placeholder name (identity tier), body byte-proved (Inferred_005ed830.cpp)
+		public:
+			std::string sub_005ee210(const DescribedBase* instance) const;   // INFERRED: 005ee210, placeholder name (identity tier), body byte-proved (Inferred_005ee210.cpp)
+		public:
+			bool sub_005ee860(RBX::Reflection::DescribedBase* instance, const RBX::Name& name) const;   // INFERRED: 005ee860, placeholder name (identity tier), body byte-proved (Inferred_005ee860.cpp)
 		};
 
 		// BoundFuncDesc
