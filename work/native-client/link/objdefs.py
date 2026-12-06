@@ -45,3 +45,43 @@ def sections(p):
         sz, rp = struct.unpack_from('<II', b, o + 16)
         out.append((n.decode('latin1'), b[rp:rp + sz] if rp else b''))
     return out
+
+def symtab(p):
+    """(secs, syms): secs = [(name, chars, relptr, nreloc, rawsize)], syms = list indexed by raw symbol slot of
+    (name, section, class, type, value) or None for aux slots."""
+    b = open(p, 'rb').read(); big = b[:4] == b'\0\0\xff\xff'
+    if big: nsec, ptr, nsym, hdr, rec = struct.unpack_from('<I', b, 44)[0], struct.unpack_from('<I', b, 48)[0], struct.unpack_from('<I', b, 52)[0], 56, 20
+    else: nsec, ptr, nsym, hdr, rec = struct.unpack_from('<H', b, 2)[0], struct.unpack_from('<I', b, 8)[0], struct.unpack_from('<I', b, 12)[0], 20 + struct.unpack_from('<H', b, 16)[0], 18
+    st = ptr + nsym * rec
+    def nm(n):
+        if n[:4] == b'\0\0\0\0':
+            o = st + struct.unpack_from('<I', n, 4)[0]; return b[o:b.index(b'\0', o)].decode('latin1')
+        return n.rstrip(b'\0').decode('latin1')
+    secs = []
+    for i in range(nsec):
+        o = hdr + i * 40; n = b[o:o + 8].rstrip(b'\0')
+        if n.startswith(b'/'): k = st + int(n[1:]); n = b[k:b.index(b'\0', k)]
+        rsz, = struct.unpack_from('<I', b, o + 16); rp, = struct.unpack_from('<I', b, o + 24)
+        nr, = struct.unpack_from('<H', b, o + 32); ch, = struct.unpack_from('<I', b, o + 36)
+        if ch & 0x01000000 and nr == 0xffff and rp: nr = struct.unpack_from('<I', b, rp)[0]
+        secs.append((n.decode('latin1'), ch, rp, nr, rsz))
+    out = [None] * nsym; i = 0
+    while i < nsym:
+        e = b[ptr + i * rec: ptr + (i + 1) * rec]
+        val, = struct.unpack_from('<I', e, 8)
+        if big: sec, typ, cls, aux = struct.unpack_from('<iH', e, 12) + (e[18], e[19])
+        else: sec, typ = struct.unpack_from('<hH', e, 12); cls, aux = e[16], e[17]
+        out[i] = (nm(e[:8]), sec, cls, typ, val); i += 1 + aux
+    return secs, out, b
+
+def relocs(p):
+    """{section_index(1-based): [(offset, symbol name, type)]}"""
+    secs, syms, b = symtab(p); r = {}
+    for si, (n, ch, rp, nr, rsz) in enumerate(secs, 1):
+        L = []
+        for k in range(nr):
+            off, idx, ty = struct.unpack_from('<IIH', b, rp + k * 10)
+            if ch & 0x01000000 and k == 0: continue
+            L.append((off, syms[idx][0] if syms[idx] else '?%d' % idx, ty))
+        if L: r[si] = L
+    return r
