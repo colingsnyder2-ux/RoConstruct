@@ -1,5 +1,5 @@
 """Stage 5 near-miss census: compare census objects against original function bytes.
-usage: python nearmiss.py [RUN_DIR]   (default: biggest recent full census, see RUN below)
+usage: python nearmiss.py [RUN_DIR ...]  (several runs are merged)   (default: biggest recent full census, see RUN below)
 writes nearmiss.tsv (addr, source, score, diff_bytes, kind, status) next to this file.
 Scope: masked-byte comparison by decorated symbol (or address embedded in the symbol);
 no call/data binding proof. Diagnostic only."""
@@ -46,7 +46,7 @@ def kind_of(t, tr, c, cr, m):
 
 
 def main():
-    run = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else RUN)
+    runs = [os.path.join(ROOT, r) for r in (sys.argv[1:] or [RUN])]
     reg = json.load(open(os.path.join(ROOT, 'work/2008-06/identity-registry.json')))
     funcs = {}
     for l in open(os.path.join(ROOT, 'work/2008-06/functions.jsonl')):
@@ -58,7 +58,8 @@ def main():
         if a in funcs and not re.match(r'(func|fn)_', v.get('name', '')):
             byname[v['name']].append(a)
     items = []
-    for u in sorted(os.listdir(run)):
+    for run in runs:
+      for u in sorted(os.listdir(run)):
         r = os.path.join(run, u, 'receipt.json')
         if u.startswith('unit-') and os.path.isfile(r):
             j = json.load(open(r))
