@@ -37,7 +37,7 @@ STAGE 4b, Recovery categories (batch bug-class passes that feed stages 3-5; run 
 - Near-miss byte exact: sources that compile "different", sorted by diff kind (regalloc, inlining, frame, flags), rc.py autovariants per class.
 - Real data: OneBuildDataZero/OneBuildDataGaps globals [~770 + 80] replaced by named, initialized data from the owning class.
 - STOPGAP recovery: rebuild/2008-06/native-classes STOPGAP sources [324, list in link/stopgap-list.txt] replaced by recovered originals (FunctorInst_* stay: VC9 SFINAE limit).
-- Real libraries: CRT/MFC/boost/G3D/Ogre analog copies replaced by recipe-built server-exact libs (roc/libs.py).
+- Real libraries: CRT/MFC/boost/G3D/Ogre analog copies replaced by recipe-built server-exact libs (roc/libs.py). [2026-12-06: all recipe libs already linked from out/one-build/libs (zlib, zlib-winapi, libpng, jpeg, Lua, LuaCpp, Boost, G3D, G3D-GL; XTP/Scintilla from ms5956/ms5955); loose fresh/G3D* objs are census-exact bodies, keep (lib1 vetoed); table link/reallibs-inventory.tsv]
 DONE: collide WRONG 0, abi real 0, every placeholder with RTTI or donor identity renamed, STOPGAP count 0 (except documented VC9 limits), OneBuildData* gone, analog lib copies of recipe libs gone; walk_test + EXEC_PROBE pass after each batch.
 
 STAGE 5, Byte exact. 518 mismatched plus 97 mixed functions, class by class: native_check_runner run, then analyze --require-proof (score 100, diff 0, reloc 0/0, no data errors, verified call and ref bindings). "draft" (masked bytes match, identity unproven, like YieldingThreads::resume 00621590) does not count. Data: data_mismatch_scan.py with 0 real scalar, string, vtable or RTTI mismatches. Section layout, import table and resources compared with the original.

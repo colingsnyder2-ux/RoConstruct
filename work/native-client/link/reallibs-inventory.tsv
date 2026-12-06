@@ -1,0 +1,16 @@
+library	canonical provider now	recipe artifact	recipe src objs/members	exactness	risk
+zlib-1.2.3	out/one-build/libs/zlib.lib (recipe, direct)	same	12 objs	server-exact recipe	none: already recipe
+zlib-1.2.3-winapi	out/one-build/libs/zlib-winapi.lib	same	12	server-exact (VS2005 50727)	none: already recipe
+jpeg-6b	out/one-build/libs/jpeg.lib (native0 analog layer 18 + upstream 46)	same	46	upstream recipe; native0 overlay analog	already linked; no loose analogs found
+libpng-1.2.5	out/one-build/libs/libpng.lib (native0 11 + upstream 15)	same	15	upstream recipe + native0 analog	already linked
+lua-5.1.4	out/one-build/libs/Lua.lib + LuaCpp.lib (C and C++ builds)	same	29+29	verified/force_verified	LuaBridge*/StopgapLua* loose objs are app code, not lib copies
+boost-1.34.1	out/one-build/libs/Boost.lib	same	45 objs	stock upstream	loose Boost*.obj overlap only COMDAT template syms; not a clean swap
+g3d-6.09-rbx2008	out/one-build/libs/G3D.lib (native0 54 analog + upstream 63 + ijg 46)	same	109	analog native layers (not server-scored here)	loose fresh/G3D*.obj duplicate lib members: Quat/Matrix3/CoordinateFrame/GCamera 100% covered
+g3d-gl (GLG3D)	out/one-build/libs/G3D-GL.lib (40 objs)	same	40	upstream rbx2008	fresh/G3DRenderDevice,G3Dglcalls,G3DWin32Window,G3DDraw2008,G3DTexture,G3DGPUProgram,G3DSky2008 + Unit_00438060/472f10/4711a0 duplicate members; riskier (GL ABI)
+xtp-11.2.2-lib-strlen	work/donorfree-route/linkexp/patched_devlua162x/ms5956/XTP.lib (byte-identical size to out/one-build/libs/XTP.lib)	out/one-build/libs/XTP.lib	325+12	exact configs via verified layer	loose XTP*.obj (XTPControl etc, 100% overlap) are analogs; 11609 map syms from lib; huge, skip
+scintilla-mfc-1.20	work/donorfree-route/linkexp/.../ms5955/Scintilla.lib (md5 identical to out/one-build/libs/Scintilla.lib)	same	2	recipe	none
+raknet-3.0	out/one-build/run/devlib-lua163v/RakNet.lib	out/one-build/libs/RakNet.lib (same size, different md5)	60	openrbx layer partial + upstream	410 map syms; swap path only cosmetic
+msvc-crt / mfc-9.0 / atls / comsupp	MSVCRT, mfc90 (out/native-current-audit/mfc90.lib), mfcs90, atls, comsupp from tools/	tools/libs/mfc-9.0-rtm, tools/vc2008rtm	n/a	real MS libs (exact)	none
+atl templates (21 syms)	pre5962_pre5872_analog_nodz.lib/pre5961 unplaced (CSimpleArray etc.)	atls.lib partly	21	analog	header templates, need per-symbol proof
+ogre	rgmain.dll import lib (425 syms); loose Ogre*/RbxSceneManager objs	none in canonical	n/a	imported	not in scope
+lame	none in canonical	n/a	0		not present
