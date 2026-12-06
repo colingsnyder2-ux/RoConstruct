@@ -76,6 +76,16 @@ namespace RBX
 			{
 				return allEnums().end();
 			}
+		public:
+			// INFERRED (0061f080, 110 B; called by Bridge<AllEnumDescriptorsPtr>::on_index 0061f0f0): allEnumsByName() twice, map find
+			// on &name, iterator->second or NULL.
+			static const EnumDescriptor* lookupDescriptor(const Name& name)
+			{
+				std::map<const Name*, const EnumDescriptor*>::const_iterator iter = allEnumsByName().find(&name);
+				// PARKED 0061f080: 110 B = target size, only the ebx/edi assignment of the iterator words differs. Rejected: iterator
+				// (113 B), if-return forms (113 B), `==` ternary (different block order).
+				return iter != allEnumsByName().end() ? iter->second : NULL;
+			}
 		private:
 			static std::vector<const EnumDescriptor*>& allEnums();
 			static std::map<const Name*, const EnumDescriptor*>& allEnumsByName();
@@ -177,6 +187,11 @@ namespace RBX
                 return convertToValue(Name::lookup(text), value);
             }
 
+			// INFERRED (005ed800, out of line in the 2008 client; called by Surface::readValue 005f17a0's Constraint branch): lookup + convertToValue(const Name&).
+			bool convertToValue(const char* text, Enum& value) const
+			{
+				return convertToValue(Name::lookup(text), value);
+			}
 			bool convertToValue(const Name& name, Enum& value) const
 			{
 				std::map<const Name*, Enum>::const_iterator iter = nameToEnum.find(&name);

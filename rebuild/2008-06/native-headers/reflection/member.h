@@ -229,14 +229,17 @@ namespace RBX
 		protected:
 			void mergeMembers(const MemberDescriptorContainer* source)
 			{
-				do
+				for (;;)
 				{
 					for (CollectionType::const_iterator iter = source->descriptors.begin(); iter != source->descriptors.end(); iter++)
 					{
 						declare(*iter);
 					}
+					const MemberDescriptorContainer* next = source->base;
+					if (!next)
+						break;
+					source = next;
 				}
-				while (source = source->base);
 			}
 
 		public:

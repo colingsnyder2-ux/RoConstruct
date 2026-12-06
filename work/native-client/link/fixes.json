@@ -36,7 +36,7 @@
  },
  {
   "symbol": "?onLocalPlayerNotIdle@Player@Network@RBX@@SAXPAVServiceProvider@3@@Z",
-  "obj": "client_network_Player.cpp.obj",
+  "obj": "dup5_client_network_Player.obj",
   "why": "fresh Unit_00575ba0 processEvent calls it on mouse input; old toy name notifyInput bound to lib 00492320 analog with unresolved callees (call to 0)"
  },
  {
