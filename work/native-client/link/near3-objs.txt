@@ -1,0 +1,9 @@
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_0068d120.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_0068df50.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_0068bf80.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_005f24c0.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_00569260.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_00678510.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_00406ed0.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_0056b590.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AutoRecover_005f3d80.obj
