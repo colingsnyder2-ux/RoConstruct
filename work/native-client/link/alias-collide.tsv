@@ -100,16 +100,16 @@ DEAD	?createItem@@YA?AUTemporary@@PBD@Z	?create@@YA?AUShared@@H@Z	?	0045f020.obj
 UNKNOWN	?createPartMaterial@@YAPAVMaterialBase@RenderBase@RBX@@XZ	?createMaterial@@YAPAVMaterialBase@@XZ	?	00551730.obj	1	00551730.obj	rsp	partial	ok
 RIGHT	_sub_574fe0	?f@@YAHH@Z	00574fe0	00574fe0.obj	1	00574fe0.obj	rsp	callsite	ok
 DEAD	?nodeFlag@@YAPADPAUNode@@@Z	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	nocallsite	dead
-WRONG	_flag_slot	?f@@YAPADPAUVChunk@@@Z	00542e00	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
-WRONG	?chunk_data@@YAPADPAUVChunk@@@Z	?f@@YAPADPAUVChunk@@@Z	00543640	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
-WRONG	?getPointer@@YAPADPAUVChunk@@@Z	?f@@YAPADPAUVChunk@@@Z	0054c640	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
 DEAD	_parent_slot	?f@@YAPADPAUVChunk@@@Z	?	00541da0.obj	1	00541da0.obj	rsp	nocallsite	dead
-WRONG	?nodeFlag@@YAPADPAUNode_00540b10@@@Z	?f@@YAPADPAUVChunk@@@Z	00541d90	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
 RIGHT	?rightLink@@YAPADPAUNode_00540b10@@@Z	?f@@YAPADPAUVChunk@@@Z	00541da0	00541da0.obj	1	00541da0.obj	rsp	callsite	ok
-WRONG	_next_slot	?f@@YAPAUVChunk@@PAU1@@Z	0054c630	005450f0.obj	1	005450f0.obj	rsp	callsite	ok
 RIGHT	?nodeValue@@YAPAXPAX@Z	?f@@YAPAXPAUVChunk@@@Z	0054c610	0054c610.obj	1	0054c610.obj	rsp	callsite	ok
 RIGHT	?leftLink@@YAPAPAUNode_00540b10@@PAX@Z	?f@@YAPAXPAX@Z	0054c630	0054c630.obj	1	0054c630.obj	rsp	callsite	ok
+RIGHT	_next_slot	?f@@YAPAXPAX@Z	0054c630	0054c630.obj	1	0054c630.obj	rsp	callsite	
 UNKNOWN	?sub_00469340@@YA?AVVector2@G3D@@ABUDxDeviceObjectData@@@Z	?f@@YAXPAVVector2@G3D@@PBH@Z	00469340	dup5_client_win_DxUserInput.obj	1	dup5_client_win_DxUserInput.obj	rsp	name	ok
+RIGHT	?nodeFlag@@YAPADPAUNode_00540b10@@@Z	?fn_00541d90@@YAPADPAUVChunk@@@Z	00541d90	Coll3_00541d90.obj	1	Coll3_00541d90.obj	rsp	callsite	
+RIGHT	_flag_slot	?fn_00542e00@@YAPADPAUVChunk@@@Z	00542e00	Coll3_00542e00.obj	1	Coll3_00542e00.obj	rsp	callsite	
+RIGHT	?chunk_data@@YAPADPAUVChunk@@@Z	?fn_00543640@@YAPADPAUVChunk@@@Z	00543640	Coll3_00543640.obj	1	Coll3_00543640.obj	rsp	callsite	
+RIGHT	?getPointer@@YAPADPAUVChunk@@@Z	?fn_0054c640@@YAPADPAUVChunk@@@Z	0054c640	Coll3_0054c640.obj	1	Coll3_0054c640.obj	rsp	callsite	
 UNKNOWN	?initialize_type@@YAXXZ	?func_0042d090@@YAXXZ	?	0042d090.obj	1	0042d090.obj	rsp	nocallsite	toy
 RIGHT	?find@ContentProvider@RBX@@SAPAV12@PAVInstance@2@@Z	?func_00465210@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	00465210	00465210.obj	1	00465210.obj	rsp	callsite	toy
 UNKNOWN	??1GuardOne@@QAE@XZ	?func_0047d410@@YAXXZ	?	0047d410.obj	1	0047d410.obj	rsp	partial	toy
