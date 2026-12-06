@@ -12,6 +12,7 @@ Manifest: {"jobs":[{"source":
 "thiscall":true}]}]}. Source paths relative to rebuild/2008-06; other CLI paths
 relative to cwd. Three workers default. No client run,
 link, server match or P5/P6 gate. Range hits prove masked bytes, not identity.
+A `// native-compiler: 50727` first-column source line pins that source's compiler build (overrides the manifest).
 Optional manifest compiler_build selects 21022 (default) or 50727; the recorded
 compiler is retained during analysis. Optional compiler_variant="rtm" selects
 the installed VS2005 RTM toolchain instead of the default detected 50727 release.
@@ -92,6 +93,12 @@ def selected_toolchain(data):
         if not tc['cl'].is_file() or not tc['vc_include'].is_dir():
             raise ValueError('VS2005 RTM compiler or headers unavailable')
     return tc
+
+
+def source_toolchain(source, tc):
+    """A first-column `// native-compiler: 21022|50727` line pins the compiler build for that source, like `// native-flags:`."""
+    pinned = re.search(r'^// native-compiler: (21022|50727)\s*$', Path(source).read_text(encoding='utf-8-sig'), re.M)
+    return rebuild.toolchain(int(pinned[1])) if pinned else tc
 
 
 def jobs_from(data):
@@ -742,6 +749,7 @@ def store_cached_result(key, result):
 
 
 def build_changes(receipt, tc):
+    tc = source_toolchain(receipt['source'], tc)
     changed = []
     if not receipt.get('build_inputs'):
         changed.append('build configuration unrecorded; historical evidence only')
@@ -760,6 +768,7 @@ def compile_job(job, folder, tc):
     started = time.time_ns()
     clock = time.monotonic()
     source = Path(job['source'])
+    tc = source_toolchain(source, tc)
     result = {'source': str(source), 'status': 'failed', 'object': str(folder / 'candidate.obj')}
     try:
         exhausted = native_work.over_budget(job.get('checks', []))
