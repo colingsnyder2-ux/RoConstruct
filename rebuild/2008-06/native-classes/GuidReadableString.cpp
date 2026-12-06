@@ -53,7 +53,7 @@ namespace RBX
 		if (scopeLength > 0)
 		{
 			std::string scopeName = this->scope->name;
-			scopeName = scopeName.substr(std::min<size_t>(3, scopeName.size()), std::min(scopeLength, 32));
+			scopeName = scopeName.substr((std::min<size_t>)(3, scopeName.size()), (std::min)(scopeLength, 32));
 			sprintf(result, "%s_%d", scopeName.c_str(), this->index);
 		}
 		else
