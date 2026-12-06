@@ -667,7 +667,10 @@ def convert(addr, symbol, target):
             continue
         if (os.environ.get('ROC_RENAME_DEFINED') and typ == DIR32 and 0x7c0000 <= word < 0x9a0000 and cls_of[idx] != 3
                 and not name.startswith(('??_C@', '__imp_', '??_7', '??_R')) and real_name(word) is None):
-            _ob = _data_object(word)
+            # the analog's OWN global, when the link defines it and it is a small typed global, is that variable: the
+            # 0x100 fallback size made PartInstance::showAnchoredParts (00975f8c) "prop_StudsPerTileU+0x24" -> the
+            # DebugSettings setters overwrote FaceInstance's ClassDescriptor name -> ClassDescriptor ctor crash
+            _ob = None if (name in DEFINED and _type_size(name)) else _data_object(word)
             if _ob and len({i_ for i_, t_ in mapping.items() if i_ == idx and t_ != _ob[0]}) == 0:
                 # a field of a dynamically-initialised global (dat_0096d52c = prop_profileName+0x18): bind to the
                 # object the link initialises, offset in the stored addend
@@ -767,6 +770,12 @@ def convert(addr, symbol, target):
             real = 'func_%08x' % va       # donor-free closure: a real name nothing in that link defines -> convert that address too
         if real is None and os.environ.get('ROC_RENAME_PLACEHOLDER'):  # shortcut closure pass: unnamed callee/data keep a placeholder name
             real = ('func_%08x' if va < 0x7c0000 else 'dat_%08x') % va
+        if real is None and name.startswith('__real@') and len(name) in (15, 23):
+            # content-named float constant: its name IS its value. Bind to itself when the original's bytes at va hold that value.
+            _hx = name[7:]; _n = len(_hx) // 2
+            try: _ok = image[va - base:va - base + _n] == bytes.fromhex(_hx)[::-1]
+            except Exception: _ok = False
+            if _ok: continue
         if real is None:
             blockers.append('%s -> %08x (no real name known)' % (name, va))
         elif real and real != name:
@@ -1128,6 +1137,8 @@ def main():
         HEADER_NAMES.update(json.load(open(NC / 'link/names.json')))
     CHAIN.update({a: r['symbol'] for a, r in res.items() if r.get('status') == 'renamed'})
     CHAIN.update({a: s for a, s in jobs.items()})   # calls between targets resolve to their real names
+    if os.environ.get('ROC_RENAME_CHAIN'):   # original addr -> the name OUR link defines for the paired function (missing_check pairing): binds relocations to link-resolvable names
+        for k_, v_ in json.load(open(os.environ['ROC_RENAME_CHAIN'])).items(): CHAIN.setdefault(k_, v_)
     if os.environ.get('ROC_RENAME_DEFINED'):   # identical-code-folded addresses whose registry name means something else in our build
         _ov = Path(os.environ['ROC_RENAME_DEFINED']).parent / 'name_overrides.json'
         if _ov.exists():

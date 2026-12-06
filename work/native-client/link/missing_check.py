@@ -36,6 +36,8 @@ while todo:
         for x, y in zip(b, a):
             if x not in pair and x in CS: pair[x] = y; todo.append((x, y))
 cal = set(pair)
+import json  # export original addr -> our linked name (first map name at the paired address) for rename.py ROC_RENAME_CHAIN
+json.dump({'%08x' % oa: B.names[s][0] for oa, s in pair.items() if B.names.get(s)}, open('rounds/pair-map.json', 'w'))
 import re  # analogs named after the original address (fn_00489910, handle_431260, sub_...) are present, not missing
 adn = {int(h, 16) for n in mine for h in re.findall(r'(?<![0-9a-fA-F])(00[4-7][0-9a-f]{5}|[4-7][0-9a-f]{5})(?![0-9a-fA-F])', n)}
 c = collections.Counter(); rows = []

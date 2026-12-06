@@ -14,8 +14,9 @@ def gate(gn, its):
     n[0] += 1; pre = 'rounds-bs%d' % n[0]
     for k in ('inserts', 'objs'):
         open('%s-%s.txt' % (pre, k), 'w').write(''.join(l + '\n' for kk, l in its if kk == k))
-    out = subprocess.run(['bash', 'try.sh', gn, pre, '--', 'autobisect %s: %d proposal lines' % (gn, len(its))], capture_output=True, text=True).stdout
+    out = subprocess.run([__import__('shutil').which('bash'), 'try.sh', gn, pre, '--', 'autobisect %s: %d proposal lines' % (gn, len(its))], capture_output=True, text=True).stdout
     for k in ('inserts', 'objs'): os.remove('%s-%s.txt' % (pre, k))
+    open('rounds/bisect-%s.log' % gn, 'w').write(out)  # keep try.sh output: a FAIL without a reason cost a manual rerun
     ok = 'SHIPPED ' in out
     print(gn, len(its), 'SHIPPED' if ok else 'FAIL', flush=True); return ok
 def run(gn, its):

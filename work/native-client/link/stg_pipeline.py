@@ -1,9 +1,11 @@
-"""stg_pipeline.py [--map MAP] [--census] [--limit N] [--addrs A B ...] [--out stg2]   (run from link/; rerunnable)
+"""stg_pipeline.py [--map MAP] [--census] [--limit N] [--addrs A B ... (only those; add --all for the full candidate sweep too)] [--out stg2]   (run from link/; rerunnable)
 Bulk stopgap -> exact per-function natives. Candidates: map first-definers whose obj comes from a stopgap/draft/AutoRecover source
 (stopgap-list.txt + filename patterns), with a registry original address; --census adds stage5-census 'different' rows; --addrs adds explicit
 ORIGINAL addresses. Per candidate: extract_fn.py ADDR (nc_build exact 100.00 + thr5_check), then a call-target check (our call relocs vs original
 call sites by registry name: ours must be a superset-in-order match, placeholders func_/sub_ count as unverified). Exact + calls OK -> PREFIX-inserts.txt
 (skips lines already present). Everything else -> PREFIX-manual.tsv (addr, symbol, reason). Already-done addresses are remembered in PREFIX-done.json."""
+import sys as _s
+if len(_s.argv) < 2 or _s.argv[1] in ('-h', '--help'): print(__doc__); _s.exit(0)
 import sys, os, re, json, struct, subprocess, collections
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(os.path.dirname(H)))
 sys.path.insert(0, R); sys.path.insert(0, H)
@@ -25,7 +27,7 @@ sg = {l.strip()[:-4] + '.obj' for l in open(os.path.join(H, 'stopgap-list.txt'))
 sg |= {f[:-4] + '.obj' for f in os.listdir(NCD) if re.match(r'(AutoRecover|Stopgap|L4_.*Stopgap)', f) and f.endswith('.cpp')}
 done_p = os.path.join(H, OUT + '-done.json'); done = json.load(open(done_p)) if os.path.exists(done_p) else {}
 cand = collections.OrderedDict()
-for l in ([] if '--only' in a else open(MAP, errors='replace')):  # --only: just --addrs (rounds.py)
+for l in ([] if ('--only' in a or '--addrs' in a and '--all' not in a) else open(MAP, errors='replace')):  # --only: just --addrs (rounds.py)
     m = re.match(r'\s*[0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s+f\s+(\S.*)$', l)
     if m and not m[1].startswith(('__', '??__E', '??__F')) and not re.search(r'@ATL@|ATL@@|\?Atl|\?Afx|@std@@|@boost@@|@_STL', m[1]) and m[3].strip().split()[-1] in sg:
         ad = n2a.get(m[1], []) or n2n.get(norm(m[1]), []) or ([x.group(1)] if (x := re.search(r'(?:fn_|Local_|sub_)([0-9a-f]{8})', m[1])) and x.group(1) in reg else [])
@@ -84,7 +86,7 @@ def folded(x, oa):
     o = nm(t, int(oa, 16)); ours = nm(bytes(im[va[x] - base:va[x] - base + len(t)]), va[x])
     return len(o) > 0 and ours[:len(o)] == o
 def calls_ok(obj, addr, sym):
-    ours = [n for n in (our_calls(obj, addr, sym) or []) if not n.startswith(('__ehhandler', '??_7'))]
+    ours = [n for n in (our_calls(obj, addr, sym) or []) if not n.startswith(('__ehhandler', '??_7')) and n != sym]  # self-recursion: orig side drops in-function targets too
     orig = orig_calls(addr)
     if ours is None: return False, 'no-sym'
     if len(ours) != len(orig): return False, 'call-count %d vs %d' % (len(ours), len(orig))
