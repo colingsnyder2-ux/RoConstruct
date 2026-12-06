@@ -36,7 +36,7 @@ for a, v in sorted(json.load(open(rj)).items()):
     if notc: c['defines names canonical lacks (%s)' % notc[0][:4]] += 1; continue
     if [u for u in objdefs.syms(o, True) if u not in thr5_check._D and u not in E.canon_map() and u not in PEND]: c['unresolved'] += 1; continue
     fd = E.first_definer(s)
-    if not fd and s.startswith('?') and s in E.canon_map():  # C++ COMDAT defined by a .lib member: an obj in the link wins, no lib pull needed
+    if os.environ.get('LIBADD') and not fd and s.startswith('?') and s in E.canon_map():  # opt-in only: playsolo128 failed (lib-member defs can be non-COMDAT, and an added obj changes which members get pulled -> lost ??_EBadConversion)
         adds.append(o); c['ADD over lib comdat'] += 1; NEED[o] = None; continue
     if not fd: c['no canonical definer'] += 1; continue
     out.append('%s=%s' % (fd[2], o)); c['OK'] += 1; NEED[o] = '%s=%s' % (fd[2], o)
