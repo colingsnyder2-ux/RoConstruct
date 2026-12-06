@@ -7,3 +7,4 @@ Report <= 15 lines: counts, files changed, PREFIX, skipped-why. No tables of eve
 Main thread then: bash work/native-client/link/try.sh NAME PREFIX... -- "msg" (apply_props + gate + promote/commit/push on GATE PASS). After a header change run stale_objs.py RSP HEADER TOKEN before proposing.
 Evidence rules: address proof = ORIGINAL exe address (identity registry / target bytes), never a VA in our own link map. An alias FROM counts as "defined elsewhere" only if a linked obj's symbol table defines it (check dumpbin/COFF), not because it shows in the map (resolved aliases show there too). Never create alias chains.
 Scripts that edit sources must restore from git on any failure and end with `git diff --quiet -- <files they touched>` unless the edit is the deliverable.
+objdefs.py builds obj-defined symbol set; use alias_resolve_check --safefix PREFIX (never --fix) for chain flattening.
