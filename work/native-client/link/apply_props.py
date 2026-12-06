@@ -6,7 +6,7 @@
 import sys, os
 src, dst, pre = sys.argv[1], sys.argv[2], sys.argv[3:]
 rd = lambda f: [x.strip() for x in open(f) if x.strip()] if os.path.exists(f) else []
-base = lambda p: p.strip().strip('"').replace('\', '/').rsplit('/', 1)[-1].lower()
+base = lambda p: p.strip().strip('"').replace(chr(92), '/').rsplit('/', 1)[-1].lower()
 out = open(src).read().splitlines(); n = {}
 for p in pre:
     drops = {'/alternatename:' + d for d in rd(p + '-drops.txt')}

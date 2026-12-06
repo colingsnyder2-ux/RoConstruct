@@ -10,7 +10,7 @@ out = subprocess.run([sys.executable, str(R / 'rebuild/2008-06/tests/native_chec
 run = pathlib.Path(json.loads(out.strip().splitlines()[-1])['run'])
 for u in sorted(run.glob('unit-*')):
     txt = ' '.join(p.read_text(errors='replace') for p in u.glob('*.json'))
-    m = re.search(r'native-classes[\/]+([A-Za-z0-9_]+)\.cpp', txt)
+    m = re.search(r'native-classes[\\/]+([A-Za-z0-9_]+)\.cpp', txt)
     stem = m and m.group(1); obj = u / 'candidate.obj'
     if stem and obj.exists():
         shutil.copy(obj, NS / (stem + '.obj')); print(stem, 'ok', NS / (stem + '.obj'))
