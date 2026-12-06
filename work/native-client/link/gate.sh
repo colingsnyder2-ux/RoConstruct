@@ -3,6 +3,7 @@ cd /c/Users/colin/RoConstruct; L=out/one-build/link; N=$1; G=$L/$N.gate.txt
 taskkill //F //IM $N.exe >/dev/null 2>&1
 P=$(pwd -W)/out/one-build/extracted-zip-maps/map-2006e-bulding-room__map.rbxl
 { python work/donorfree-route/auto_link_triage.py gate $N $2 --probe-secs 1 2>&1 | grep -E '"undefs"|fix_gate'
+  python work/native-client/link/fix_gate.py out/one-build/run/$N.map 2>&1 | tail -1
   python work/native-client/link/live_undefs.py $L/$N.link.log out/one-build/run/$N.map 2>&1 | tail -1
   echo "dups $(grep -c LNK4006 $L/$N.link.log)"
   python work/donorfree-route/test_play_solo_character.py out/one-build/run/$N.exe $P 2>&1 | grep -o 'EXEC_PROBE steps.*' | head -1

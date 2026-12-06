@@ -3,7 +3,8 @@
  PREFIX-aliases.txt raw rsp lines to add
  PREFIX-objs.txt    obj paths to add
  PREFIX-swaps.txt   old=new obj path (matched by basename) to replace
- PREFIX-remove.txt  obj paths to remove (matched by basename)"""
+ PREFIX-remove.txt  obj paths to remove (matched by basename)
+ PREFIX-droplines.txt exact rsp lines to remove (e.g. /include:...)"""
 import sys, os
 src, dst, pre = sys.argv[1], sys.argv[2], sys.argv[3:]
 rd = lambda f: [x.strip() for x in open(f) if x.strip()] if os.path.exists(f) else []
@@ -12,6 +13,8 @@ out = open(src).read().splitlines(); n = {}
 for p in pre:
     drops = {'/alternatename:' + d for d in rd(p + '-drops.txt')}
     swaps = {base(a): b.strip() for a, b in (l.split('=', 1) for l in rd(p + '-swaps.txt'))}
+    dl = {x.strip().strip('"') for x in rd(p + '-droplines.txt')}
+    out = [l for l in out if l.strip().strip('"') not in dl]
     rem = {base(x) for x in rd(p + '-remove.txt')}
     k = len(out); out = [l for l in out if l.strip('"') not in drops and not (rem and base(l) in rem and l.strip().strip('"').lower().endswith('.obj'))]; n[p + ' drop'] = k - len(out)
     seen = set(); new = []
