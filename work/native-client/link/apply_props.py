@@ -25,6 +25,7 @@ for p in pre:
             seen.add(b); l = '"%s"' % swaps[b]
         new.append(l)
     out = new; n[p + ' swap'] = len(seen)
+    if set(swaps) - seen: print('WARN', p, 'swaps matched no rsp obj (add via -objs.txt?):', sorted(set(swaps) - seen))
     have = set(out); add = [l for l in rd(p + '-aliases.txt') + ['"%s"' % o.strip('"') for o in rd(p + '-objs.txt')] if l not in have]
     out += add; n[p + ' add'] = len(add)
 open(dst, 'w').write('\n'.join(out) + '\n'); print(n)
