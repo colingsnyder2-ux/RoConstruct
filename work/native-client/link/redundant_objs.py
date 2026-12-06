@@ -22,6 +22,7 @@ def dirs(p):  # (has CRT/TLS section, set of effective linker directives)
         if n == '.drectve': ds |= {t.decode('latin1') for t in re.findall(rb'/[A-Za-z]+(?::"[^"]*"|:\S+)?', raw)}
     return crt, ds
 DI = {l: dirs(l.strip().strip('"')) for l in objs}
+to |= {d.split('=', 1)[1].strip('"') for l in objs for d in DI[l][1] if d.lower().startswith('/alternatename:') and '=' in d}  # obj .drectve alias targets (playsolo78b: IDTOString toy target)
 def active(p):  # CRT init/TLS always; directives only if no other obj carries the same directive (checked again below vs kept set)
     return DI['"%s"' % p if '"%s"' % p in DI else p][0]
 red = [l for l in objs if D[l] and not active(l.strip().strip('"')) and all(defc[s] > 1 or (not U[s] and s not in to) for s in D[l])]

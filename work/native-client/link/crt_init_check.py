@@ -29,6 +29,7 @@ def dirs(p):
         if n == '.drectve': ds |= {t.decode('latin1') for t in re.findall(rb'/[A-Za-z]+(?::"[^"]*"|:\S+)?', raw)}
     return crt, tls, ds
 DI = {l: dirs(P[l]) for l in objs}
+to |= {d.split('=', 1)[1].strip('"') for l in objs for d in DI[l][2] if d.lower().startswith('/alternatename:') and '=' in d}  # obj .drectve alias targets (playsolo78b: IDTOString toy target)
 # ---- candidates by the redundant_objs rules, CRT allowed
 def passes(l): return D[l] and not DI[l][1] and all((defc[s] > 1 and first[s] != l and pos[first[s]] < pos[l]) or (defc[s] == 1 and not any(s in Uo[o] for o in objs if o != l) and s not in to) for s in D[l])
 R0 = [l for l in objs if passes(l) and 'native-sources' not in P[l] or (passes(l) and DI[l][0])]

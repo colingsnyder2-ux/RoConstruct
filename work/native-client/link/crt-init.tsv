@@ -139,7 +139,6 @@ client_app_v8tree_SizeCheck.cpp.obj	SAFE
 client_app_v8tree_V8treeMiscJ.cpp.obj	SAFE	
 client_app_v8datamodel_CSelectionPropGrid.cpp.obj	SAFE	
 client_app_v8xml_MD5HasherLegacyHash.cpp.obj	SAFE	
-client_network_Client.cpp.obj	SAFE	
 client_network_InitStatics_ChangeHistoryService.cpp.obj	SAFE	
 client_network_NetworkAPI.cpp.obj	SAFE	
 client_network_NetworkMiscF.cpp.obj	SAFE	
