@@ -4,7 +4,7 @@ while [ $# -gt 0 ]; do [ "$1" = -- ] && { M=$2; break; }; P+=("$1"); shift; done
 H0=$(sha1sum canonical.rsp | cut -c1-40)
 python apply_props.py canonical.rsp ../../../out/one-build/link/$N.in.rsp "${P[@]}" || exit 1
 python proposal_check.py "${P[@]}"
-python drop_check.py canonical.rsp ../../../out/one-build/link/$N.in.rsp | tail -4 || true; python drop_check.py canonical.rsp ../../../out/one-build/link/$N.in.rsp >/dev/null || [ -n "$FORCE" ] || { echo "NOT SHIPPED: drop_check (FORCE=1 to link anyway)"; exit 1; }
+python drop_check.py canonical.rsp ../../../out/one-build/link/$N.in.rsp > ../../../out/one-build/link/$N.dropcheck.txt; r=$?; tail -3 ../../../out/one-build/link/$N.dropcheck.txt; [ $r = 0 ] || [ -n "$FORCE" ] || { echo "NOT SHIPPED: drop_check (FORCE=1 to link anyway)"; exit 1; }
 cd /c/Users/colin/RoConstruct; bash work/native-client/link/gate.sh $N out/one-build/link/$N.in.rsp
 [ -n "$M" ] || exit 0
 grep -q "^GATE $N PASS" out/one-build/link/$N.gate.txt || { echo "NOT SHIPPED: gate failed"; bash work/native-client/link/diag.sh $N; exit 1; }
