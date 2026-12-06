@@ -1,6 +1,6 @@
 """rounds.py CMD - multi-round byte-exact pipeline over every function that differs from the original (run from link/).
 Each round is cheaper than the next; a function moves on only when the cheaper round failed. State: rounds/state.json.
-  pool EXE MAP   pool = bodydiff_check rows (named, paired by original address), DLL thunks skipped; keeps old states
+  pool EXE MAP   pool = bodydiff_check rows (named, paired by original address), DLL thunks skipped; keeps old states, marks rows no longer differing 'gone'
   r0 [N]         script: extract_fn per-function unit + nc_build + thr5 + call-target check (stg_pipeline --only) -> exact|manual
   r2 [N] [MIN]   script: autovariants spelling sweep on r0 near misses (score >= MIN, default 85), re-verified through r0's checks
   r3 N K         write K subagent batch files of N manual functions (rounds/r3-batchK.txt), lowest tries first; max 3 model
@@ -36,11 +36,13 @@ def pend(st, n): return [a for a, v in S.items() if v['st'] == st][:n]
 cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
 if cmd == 'pool':
     o = subprocess.run([sys.executable, os.path.join(H, 'bodydiff_check.py'), sys.argv[2], sys.argv[3]], capture_output=True, text=True).stdout
+    cur = set()
     for l in o.splitlines():
         c = l.split('\t')
         if len(c) < 4 or re.search(r'\.dll$|^mfc|^msvc', c[3]) or not re.fullmatch(r'[0-9a-f]{8}', c[2]): continue
-        S.setdefault(c[2], {'sym': c[1], 'sim': float(c[0]), 'obj': c[3], 'st': 'pending', 'why': '', 'tries': 0})
+        cur.add(c[2]); S.setdefault(c[2], {'sym': c[1], 'sim': float(c[0]), 'obj': c[3], 'st': 'pending', 'why': '', 'tries': 0})
     for a, v in S.items():
+        if a not in cur and v['st'] != 'gone': v['st'] = 'gone'  # no longer differs in this build (fixed elsewhere)
         if v['st'] == 'pending' and ':' in v['obj']: v['st'], v['why'] = 'lib', 'library recipe obj: fix the recipe, not a per-function unit'
     save()
     json.dump({a: src_of(v['obj']) for a, v in S.items() if src_of(v['obj'])}, open(os.path.join(D, 'src.json'), 'w'))
@@ -76,7 +78,7 @@ elif cmd == 'r3':
     save()
 r3p = os.path.join(H, 'rounds-r3-done.json')  # subagent results (R3_BRIEF.md verify step)
 for a, st in (json.load(open(r3p)).items() if os.path.exists(r3p) else []):
-    if a in S and st == 'exact' and S[a]['st'] != 'exact': S[a]['st'] = 'exact'; S[a]['why'] = 'r3'; save()
+    if a in S and st == 'exact' and S[a]['st'] not in ('exact', 'gone'): S[a]['st'] = 'exact'; S[a]['why'] = 'r3'; save()
 c = collections.Counter(v['st'] for v in S.values())
 r = collections.Counter(re.sub(r'[\d.]+|[0-9a-f]{8}', 'N', v['why'])[:40] for v in S.values() if v['st'] == 'manual')
 print('rounds:', dict(c), 'total', len(S)); [print('  %4d %s' % (x, y)) for y, x in r.most_common(6)]
