@@ -63,6 +63,7 @@ for k, s in enumerate(st):
         j = bisect.bisect_right(codes, oa)
         while j < len(codes) and codes[j] in ph and codes[j] - oa in co: j += 1  # registry placeholder there = split inside our function: compare further, never less
         oe = min(codes[j] if j < len(codes) else oa + 0x400, oa + 0x1500)
+        if bytes(gb[oa - gbase:oa - gbase + 2]) == bytes([0xff, 0x25]): oe = oa + 6  # import thunk jmp [IAT]: one 6-byte function (an unnamed neighbour thunk is not part of it)
         try: b = norm(gb, gbase, oa, oe)
         except Exception: continue
         if b == a: best = (oa, oe, b); break

@@ -1,0 +1,1 @@
+# Room Environment 2006 map-content script errors (walk_test allowlist; regex per line). Empty: none seen yet.

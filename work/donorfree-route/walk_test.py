@@ -18,7 +18,8 @@ game:GetService('RunService'):Run()
 wait(2)
 local start = p.Character.Torso.Position
 local ref = Instance.new('Part') ref.Anchored = true ref.CanCollide = false ref.Transparency = 1 ref.Size = Vector3.new(1,1,1) ref.Position = start - Vector3.new(0, 50, 0) ref.Parent = workspace
-local corners = {Vector3.new(20,0,0), Vector3.new(20,0,20), Vector3.new(0,0,20), Vector3.new(0,0,0)}
+local sz = (start + Vector3.new(0,0,20)).magnitude > start.magnitude and -20 or 20  -- square toward map origin (Room Environment spawn z=25.5 sits near the floor edge z=32)
+local corners = {Vector3.new(20,0,0), Vector3.new(20,0,sz), Vector3.new(0,0,sz), Vector3.new(0,0,0)}
 for i = 1, 8 do
     delay(i * 3.5, function()
         local c = p.Character
