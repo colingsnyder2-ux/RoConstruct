@@ -28,3 +28,8 @@ orig_addr	registry_name	proposed(our slot name)	vtable	slot	kind	paired
 00625d80	_math_ceil	?math_floor@@YAHPAUlua_State@@@Z	-	-	mislabel (lib-match 12-06; calls floor thunk 006a1bb0)	exact
 00625d50	func_00625d50	?math_ceil@@YAHPAUlua_State@@@Z	-	-	missing-placeholder (calls __imp_ceil)	exact
 005f24c0	func_005f24c0	?close@?$indirect_streambuf@V?$basic_null_device@DUinput@iostreams@boost@@@iostreams@boost@@U?$char_traits@D@std@@V?$allocator@D@5@Uinput@23@@detail@iostreams@boost@@QAEXXZ	-	-	missing-placeholder (ICF with Uoutput twin; real boost 1.34.1 instantiation, called by stream_buffer dtors 005f3ac0/005f3a40)	exact (odis 12-07)
+004c83b0	?receivePacket@DirectPhysicsReceiver@Network@RBX@@QAE... (bound to 006a16be)	?receivePacket@DirectPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z	-	-	registry address wrong: 006a16be is inside G3D collisionLocationForMovingPointFixedAABox; vt 0x8247d0 slot 2 (RTTI) = 004c83b0; UAE spelling	exact (DirectPhysicsReceiverPacket.cpp)
+004c9120	PhysicsReceiver::receivePart	?receivePacket@InterpolatingPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z	-	-	vt 0x824ee4 slot 2	exact (InterpolatingPhysicsReceiverRecovery_004b6290.cpp)
+004a2c20	processRequestCharacter	?OnReceive@ClientProxy@Server@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@@Z	-	-	ClientProxy vt 008233c4 PluginInterface slot 5	exact (ClientProxyOnReceive.cpp)
+00411c30	func_00411c30	?OnChar@CChatPrompt@@QAEXIII@Z	-	-	placeholder is a bounds fragment; real fn 348 B, CChatPromptWindow.cpp exact and linked	exact
+0044b9a0	func_0044b9a0	?getPlayDocument@CRbxPlayDocTemplate@@QAEPAVCDocument@@XZ	-	-	590 B; AppLeaves2008PlayDocumentNoinlExt.cpp exact (unlinked: caller 0044bbf0 placeholder)	exact
