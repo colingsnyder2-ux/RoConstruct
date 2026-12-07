@@ -397,10 +397,10 @@ namespace RBX
 
 				return false;
 			}
-			virtual bool setStringValue(DescribedBase* instance, const std::string& text) const
+			virtual bool setStringValue(DescribedBase* instance, const std::string& text) const   // 004487a0: lookup(text.c_str())
 			{
 				Enum val;
-				if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(text, val))
+				if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(text.c_str(), val))
 				{
 					setValue(instance, val);
 					return true;
@@ -418,7 +418,8 @@ namespace RBX
 						if (element->getValue(text))
 						{
 							Enum val;
-							if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(text, val))
+							// 00448800: Name::lookup(const char*) on text.c_str(), then convertToValue(const Name&).
+							if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(text.c_str(), val))
 							{
 								setValue(instance, val);
 								return;
