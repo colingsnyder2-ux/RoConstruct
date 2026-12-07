@@ -32,7 +32,7 @@ INSTANTIATE(RBX::MeshId)
 INSTANTIATE(RBX::BrickColor)
 
 
-
+INSTANTIATE(boost::shared_ptr<RBX::Reflection::DescribedBase>)
 typedef boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > InstancesRef;
 
 #undef INSTANTIATE
