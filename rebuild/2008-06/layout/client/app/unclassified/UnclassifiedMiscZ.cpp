@@ -262,8 +262,7 @@ struct BinaryInputMin;
 
 extern "C" void* __cdecl fn_0051eb40(void* err);
 extern "C" void  __cdecl fn_0051e280(void* cinfo, int version, int size);
-struct jpeg_decompress_struct;
-namespace G3D { void jpeg_memory_src(jpeg_decompress_struct* cinfo, unsigned char* data, int len); } // 0050ad20, real symbol in G3DGImage_jpeg
+extern "C" void  __cdecl fn_0050ad20(void* cinfo, unsigned char* data, int len);
 extern "C" int   __cdecl fn_0051e700(void* cinfo, int require_image);
 extern "C" int   __cdecl fn_0051e8f0(void* cinfo);
 extern "C" void* __cdecl fn_00508530(unsigned size);
@@ -290,7 +289,7 @@ extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInp
     if (hi != 0) {
         throw std::exception("Cannot getCArray for a huge file");
     }
-    G3D::jpeg_memory_src((jpeg_decompress_struct*)&cinfo, *(unsigned char**)(in + 0x40), len);
+    fn_0050ad20(&cinfo, *(unsigned char**)(in + 0x40), len);
     fn_0051e700(&cinfo, 1);
     fn_0051e8f0(&cinfo);
 
