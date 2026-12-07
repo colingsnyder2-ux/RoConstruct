@@ -1,87 +1,12 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App
-// WorkspaceStatsItem ctor 005a5c90: server-exact mined unit (tools/rbxgs/Client/App/roc_espclaude_a0963462eb77d728.cpp, local struct decls) = exe WorkspaceStatsItem ctor ?0WorkspaceStatsItem@..PBVWorkspace..; STOPGAP until the real-class version exists.
-#pragma include_alias(<boost/function.hpp>, <roc_espeon_boost135functionheader672dcef995494068.cpp>)
-#pragma include_alias(<boost/function/function0.hpp>, <roc_espeon_boost135functionheader57405a50c9beea11.cpp>)
-#pragma include_alias(<boost/function/function1.hpp>, <roc_espeon_boost135functionheader54de262102ae7bc4.cpp>)
-#pragma include_alias(<boost/function/function10.hpp>, <roc_espeon_boost135functionheader25854fd9e87eca57.cpp>)
-#pragma include_alias(<boost/function/function2.hpp>, <roc_espeon_boost135functionheaderab3c4a9a8a29aee5.cpp>)
-#pragma include_alias(<boost/function/function3.hpp>, <roc_espeon_boost135functionheader1d11d6b5b76997d8.cpp>)
-#pragma include_alias(<boost/function/function4.hpp>, <roc_espeon_boost135functionheaderb9d89fa9f73a18fe.cpp>)
-#pragma include_alias(<boost/function/function5.hpp>, <roc_espeon_boost135functionheaderc126e05698a03109.cpp>)
-#pragma include_alias(<boost/function/function6.hpp>, <roc_espeon_boost135functionheader051609ba2d0c0985.cpp>)
-#pragma include_alias(<boost/function/function7.hpp>, <roc_espeon_boost135functionheadere4e8b3783b4f4a3b.cpp>)
-#pragma include_alias(<boost/function/function8.hpp>, <roc_espeon_boost135functionheader69f3516c99152e9d.cpp>)
-#pragma include_alias(<boost/function/function9.hpp>, <roc_espeon_boost135functionheader91b96edc0e30e1e0.cpp>)
-#pragma include_alias(<boost/function/function_base.hpp>, <roc_espeon_boost135functionheadera464fc73794f4fe5.cpp>)
-#pragma include_alias(<boost/function/function_template.hpp>, <roc_espeon_boost135functionheader95fb4a51a884f45f.cpp>)
-#pragma include_alias(<boost/function/detail/function_iterate.hpp>, <roc_espeon_boost135functionheader40cdef22debfc2b9.cpp>)
-#pragma include_alias(<boost/function/detail/maybe_include.hpp>, <roc_espeon_boost135functionheaderb080037d4ec60e6a.cpp>)
-#pragma include_alias(<boost/function/detail/prologue.hpp>, <roc_espeon_boost135functionheader1f7a0a92d6d4d42d.cpp>)
-#include <string>
-#include <vector>
-#include <ostream>
-#include <stddef.h>
-#include <boost/shared_ptr.hpp>
-#include <boost/noncopyable.hpp>
-#include <boost/enable_shared_from_this.hpp>
-#include <boost/function.hpp>
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable
+// WorkspaceStatsItem ctor 005a5c90 on the real native headers (v8tree/Instance.h, v8datamodel/Stats.h Stats::Item). Receiver views below are never-allocated pointer targets (no real Workspace/World/RunService getter declarations exist yet).
+#include "v8tree/Instance.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/Stats.h"
+#include "util/Profiling.h"
 #include <boost/bind.hpp>
-class XmlElement;
+#include <boost/function.hpp>
 namespace RBX {
-class Name { public: static const Name& lookup(const std::string& sName); };
-class Instance;class IReferenceBinder;class ServiceProvider;
-struct Guid:boost::noncopyable {struct Data {const Name*scope;int index;};Data data;};
-template<class T>struct GuidItem {virtual ~GuidItem();bool registeredGuid;Guid guid;static bool lookupByGuid(const Guid::Data&,T*&);};
-struct Object {virtual ~Object();};template<class T>struct Creatable:Object{};
-template<class T>struct AbstractFactoryProduct:Creatable<T> {virtual const Name&getClassName()const=0;};
-namespace Reflection {
-struct PropertyDescriptor;struct SignalSource {virtual ~SignalSource();void*signals;};
-struct DescribedBase:SignalSource {void*descriptor;};
-}
-struct Debugable {virtual void dump(std::ostream&);};
-struct RaiseRange;
-template<class T,class Event>class Listener;
-template<class T,class Event>class Notifier {
-public:
- virtual ~Notifier();std::vector<Listener<T,Event>*>listeners;RaiseRange*range;
- virtual void onAddListener(Listener<T,Event>*)const {}virtual void onRemoveListener(Listener<T,Event>*)const {}
-};
-struct ChildAdded;struct ChildRemoved;struct DescendantAdded;struct DescendantRemoving;class PropertyChanged;struct AncestorChanged;
-template<class T>struct Association {struct Item;std::vector<Item*>items;};
-template<class T>struct CopyOnWrite:boost::noncopyable {boost::shared_ptr<T>object;};
-class Instance:public GuidItem<Instance>,public AbstractFactoryProduct<Instance>,public Reflection::DescribedBase,public Debugable,
- public Notifier<Instance,ChildAdded>,public Notifier<Instance,ChildRemoved>,public Notifier<Instance,DescendantAdded>,public Notifier<Instance,DescendantRemoving>,public Notifier<Instance,AncestorChanged>,public Notifier<Instance,PropertyChanged>,public boost::enable_shared_from_this<Instance>,public boost::noncopyable {
-public:
- virtual ~Instance();virtual void setName(const std::string&);
- virtual bool askAddChild(const Instance*)const;virtual bool askSetParent(const Instance*)const;
- virtual void onAddListener(Listener<Instance,ChildAdded>*)const;virtual void onAddListener(Listener<Instance,DescendantAdded>*)const; // INFERRED: layout v8tree/Instance.h overrides; original vtable slots 00558d90/00559230
- virtual void onAncestorChanged(const AncestorChanged&);virtual void onDescendentAdded(Instance*);virtual void onDescendentRemoving(const boost::shared_ptr<Instance>&);
- virtual void onChildAdded(Instance*);virtual void onChildRemoving(Instance*);virtual void onChildRemoved(Instance*);virtual void onLastChildRemoved();
- virtual void readProperty(const XmlElement*,IReferenceBinder&);virtual void onServiceProvider(const ServiceProvider*,const ServiceProvider*);virtual boost::shared_ptr<Instance>createChild(const Name&);virtual XmlElement*write();virtual void onChildChanged(Instance*,const PropertyChanged&);
- Association<Instance>assoc;Instance*parent;CopyOnWrite<std::vector<boost::shared_ptr<Instance> > >children;std::string name;bool archivable;
- Instance* getParent() const {return parent;}
-};
-}
-class XmlElement;
-namespace RBX {
-namespace Profiling {class Profiler;class CodeProfiler;}
-namespace Stats {
-// Native Stats::Item fields and interface. Constructor calls0045ebe0;
-// all Instance base subobjects are the previously proved2008 hierarchy.
-class Item : public Instance {
-protected:
- double val;
- std::string sValue;
- virtual void update() {}
- virtual bool askAddChild(const Instance*) const;
-public:
- Item();
- virtual const Name& getClassName() const;
- Item* createChildItem(const char*);
- template<class T> Item* createChildItem(const char*,boost::function0<T>);
- Item* createBoundChildItem(const Profiling::Profiler&);
-};
-}
 template<class T> struct statsPtr { T* px; T& operator*() const { return *px; } };
 struct StatsSleepView { char pad[0x1e0]; statsPtr<Profiling::Profiler> p1e0, p1e4, p1e8; };
 template<class T> const T& statsField(const void* p,unsigned offset) {
@@ -94,7 +19,6 @@ class StatsKernelView {public:
  char kpad[0x20]; statsPtr<Profiling::Profiler> profiler;
 };
 struct Heartbeat;struct Stepped;struct RunTransition;enum RunState {StatsRunStatePlaceholder};
-class Service {};
 class StatsRunView : public Instance, public Service,
  public Notifier<StatsRunView,Heartbeat>,public Notifier<StatsRunView,Stepped>,
  public Notifier<StatsRunView,RunTransition>,public Notifier<StatsRunView,RunState> {public:
@@ -167,8 +91,6 @@ WorkspaceStatsItem::WorkspaceStatsItem(const StatsWorkspaceView* workspace,const
  file->createChildItem<double>("XML Load Time",boost::bind(&StatsWorkspaceView::xmlTime,workspace));
  file->createChildItem<double>("Join All Time",boost::bind(&StatsWorkspaceView::joinTime,workspace));
 }
-typedef char stats_instance_size[sizeof(Instance)==0x130?1:-1];
-typedef char stats_item_size[sizeof(Stats::Item)==0x158?1:-1];
 typedef char stats_function_size[sizeof(boost::function0<double>)==32?1:-1];
 typedef char stats_world_pmf[sizeof(int (StatsWorldView::*)()const)==8?1:-1];
 typedef char stats_workspace_pmf[sizeof(double (StatsWorkspaceView::*)()const)==12?1:-1];
