@@ -140,6 +140,22 @@ def samebody(da, db):  # 12-07: ICF/fold choice: our target's body equals the or
     e = lambda arr, a: arr[bisect.bisect_right(arr, a)]
     try: return BD['norm'](BD['gb'], BD['gbase'], db, e(BD['codes'], db)) == BD['norm'](BD['ob'], BD['obase'], da, e(BD['st'], da))
     except Exception: return False
+def rttikeys(b, base, rel, secs):  # 12-07: {vtable va: (type name, offset, cd offset)} from the COL pointer just before each vtable
+    out = {}
+    for r in rel:
+        if secof(secs, r) != '.rdata': continue
+        c = struct.unpack_from('<I', b, r - base)[0]
+        if secof(secs, c) != '.rdata': continue
+        try:
+            sig, off, cdo, td = struct.unpack_from('<IIII', b, c - base)
+            if sig or secof(secs, td) != '.data' or b[td - base + 8:td - base + 11] != b'.?A': continue
+            out[r + 4] = (b[td - base + 8:b.find(b'\x00', td - base + 8)], off, cdo)
+        except struct.error: pass
+    return out
+ok_, gk_ = rttikeys(ob, obase, orel, osec), rttikeys(gb, gbase, grel, gsec)
+gi_ = collections.Counter(gk_.values()); gby = {k: v for v, k in gk_.items() if gi_[k] == 1}
+for va, k in ok_.items():  # RTTI pairing overrides votes (votes rotated same-shape vtables across classes)
+    if va in names and k in gby: vmap[va] = gby[k]; conflict.discard(va); votes.setdefault(va, collections.Counter())[gby[k]] += 1
 qc = collections.Counter(vmap[s] for s in vmap if s not in conflict)
 rows = []; tot = collections.defaultdict(lambda: collections.Counter()); bad = collections.Counter()
 for s in sorted(names):
