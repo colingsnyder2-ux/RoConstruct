@@ -26,6 +26,7 @@ public:
     bool initializeToolbars(bool);
     virtual BOOL PreCreateWindow(CREATESTRUCT&);                    // 0042e500
     virtual void OnSetPreviewMode(BOOL, CPrintPreviewState*);       // 00430ae0
+    virtual void ActivateFrame(int nCmdShow = -1);                  // 0042eee0
     afx_msg void OnActivate(UINT, CWnd*, BOOL);
     afx_msg void OnGetMinMaxInfo(MINMAXINFO*);
     afx_msg void OnActivateApp(BOOL, DWORD);

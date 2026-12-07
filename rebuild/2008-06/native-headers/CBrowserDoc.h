@@ -12,6 +12,9 @@ public:
 protected:
     // INFERRED: name from draft (coldek-fork); 004332f0, protected non-virtual (?...@IAE...) per mangled symbol.
     afx_msg void OnUpdateDisabledCommand(CCmdUI* command);
+    virtual BOOL IsModified();    // vtable slot 24 -> 00416690 (xor eax,eax; ret; ICF-folded)
+    virtual BOOL SaveModified();  // vtable slot 38 -> 007286a0 (mov eax,1; ret; ICF-folded)
+    DECLARE_MESSAGE_MAP()  // GetMessageMap 00433360 -> AFX_MSGMAP 0081242c
 };
 
 // Declarations only. RTTI of vtable 0080d2c4: CBrowserDoc : CNullDoc : CDocument. CRuntimeClass 0080cfac
