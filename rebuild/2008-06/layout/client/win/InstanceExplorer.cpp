@@ -95,6 +95,9 @@ Instance* InsertObject::target() const {
     if (count == 0) return dataModel->getWorkspace();
     return NULL;
 }
+// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))
+bool InsertObject::isEnabled() const { return target() != NULL; }
+
 void InsertObject::doIt(IDataState*) {
     if (!target()) throw std::runtime_error("InsertObject: Target Instance is NULL");
     boost::shared_ptr<Instance> parent = shared_from(target());
