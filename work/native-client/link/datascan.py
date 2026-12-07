@@ -128,6 +128,15 @@ def expect(t):  # our pointer target -> expected original VA or None
         return c or None  # set of acceptable orig addrs
     sy = symof(t)
     if sy and sy[0] in vmap and sy[0] not in conflict: return {vmap[sy[0]] + t - sy[0]}
+BD = {}
+def samebody(da, db):  # 12-07: ICF/fold choice: our target's body equals the original body at db (bodydiff normalization, as exactof.py)
+    if da not in starts: return False
+    if not BD:
+        sv = sys.argv; sys.argv = [sv[0], str(exe), str(mp), '^$']; g = {'__file__': str(H / 'bodydiff_check.py')}
+        exec(open(H / 'bodydiff_check.py').read().split('rows = []')[0], g); sys.argv = sv; BD.update(g)
+    e = lambda arr, a: arr[bisect.bisect_right(arr, a)]
+    try: return BD['norm'](BD['gb'], BD['gbase'], db, e(BD['codes'], db)) == BD['norm'](BD['ob'], BD['obase'], da, e(BD['st'], da))
+    except Exception: return False
 qc = collections.Counter(vmap[s] for s in vmap if s not in conflict)
 rows = []; tot = collections.defaultdict(lambda: collections.Counter()); bad = collections.Counter()
 for s in sorted(names):
@@ -173,7 +182,7 @@ for s in sorted(names):
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
-                        if ex is not None and db not in ex: status = 'reloc-differ at +%x' % o
+                        if ex is not None and db not in ex and not samebody(da, db): status = 'reloc-differ at +%x' % o
                         elif ex is None and status == 'exact': unv += 1
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
