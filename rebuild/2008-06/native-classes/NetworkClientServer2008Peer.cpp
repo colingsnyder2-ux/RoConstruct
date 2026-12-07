@@ -60,6 +60,12 @@ public:
 // +0x20c = NULL, Log::current() (provider 00976b4c) logFile +0x24 copied, rfind('\\') / erase, RakNet::GetTime
 // 004c9910 with "PacketLog%i.csv" 00824814, fopen(.., "wt" 00818784), StandardOut::print 005693a0 with
 // "Logging packets to %s" 008247fc (MESSAGE_INFO) or "Failed to create log file %s" 008247dc (MESSAGE_WARNING).
+FilePacketLogger::~FilePacketLogger()
+{
+	if (packetLogFile)
+		fclose(packetLogFile);
+}
+
 FilePacketLogger::FilePacketLogger(RBX::Network::Peer* peer)
 	: packetLogFile(NULL)
 {

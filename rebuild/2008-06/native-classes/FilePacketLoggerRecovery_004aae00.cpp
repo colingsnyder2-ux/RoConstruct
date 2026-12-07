@@ -11,11 +11,7 @@ void FilePacketLogger::WriteLog(const char* str)
 	}
 }
 
-FilePacketLogger::~FilePacketLogger()
-{
-	if (packetLogFile)
-		fclose(packetLogFile);
-}
+// ~FilePacketLogger (004ab7f0) now defined in NetworkClientServer2008Peer.cpp (inlines into the deleting dtor).
 
 char* FilePacketLogger::UserIDTOString(unsigned char id)
 {
