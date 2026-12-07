@@ -46,11 +46,11 @@ public:
  virtual ~Notifier();std::vector<Listener<T,Event>*>listeners;RaiseRange*range;
  virtual void onAddListener(Listener<T,Event>*)const {}virtual void onRemoveListener(Listener<T,Event>*)const {}
 };
-struct ChildAdded;struct ChildRemoved;struct DescendantAdded;struct DescendentRemoving;class PropertyChanged;struct AncestorChanged;
+struct ChildAdded;struct ChildRemoved;struct DescendantAdded;struct DescendantRemoving;class PropertyChanged;struct AncestorChanged;
 template<class T>struct Association {struct Item;std::vector<Item*>items;};
 template<class T>struct CopyOnWrite:boost::noncopyable {boost::shared_ptr<T>object;};
 class Instance:public GuidItem<Instance>,public AbstractFactoryProduct<Instance>,public Reflection::DescribedBase,public Debugable,
- public Notifier<Instance,ChildAdded>,public Notifier<Instance,ChildRemoved>,public Notifier<Instance,DescendantAdded>,public Notifier<Instance,DescendentRemoving>,public Notifier<Instance,AncestorChanged>,public Notifier<Instance,PropertyChanged>,public boost::enable_shared_from_this<Instance>,public boost::noncopyable {
+ public Notifier<Instance,ChildAdded>,public Notifier<Instance,ChildRemoved>,public Notifier<Instance,DescendantAdded>,public Notifier<Instance,DescendantRemoving>,public Notifier<Instance,AncestorChanged>,public Notifier<Instance,PropertyChanged>,public boost::enable_shared_from_this<Instance>,public boost::noncopyable {
 public:
  virtual ~Instance();virtual void setName(const std::string&);
  virtual bool askAddChild(const Instance*)const;virtual bool askSetParent(const Instance*)const;
