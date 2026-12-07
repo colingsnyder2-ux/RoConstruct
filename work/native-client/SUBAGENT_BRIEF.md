@@ -69,3 +69,10 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
 - Run `python link/bodyfind.py` before assigning low-similarity rows: 18 of 46 rows <=0.6 were label/fold cases, not code.
 - Layout units (rebuild/2008-06/layout) are a pinned export: never edit them or layout-overlay. Edit the native-classes
   source the unit is exported from; the owner rebuilds via `link/layoutobj.sh TAG FILTER`.
+
+## 12-07c audit rules
+- Every obj in a swaps/objs/inserts file must be built from a source file that stays in the repo. Never link a throwaway obj whose source you delete (12-07 dsfix2 isEnabled shim: rejected).
+- If the fix needs a layout unit re-export or a read-only core header edit, stop: report "owner: <header/unit> <exact change>" in one line. Do not work around it.
+- Data scan: `python link/datascan.py` (~40 s) then `python link/dsgroup.py` groups reloc rows by target. datascan.tsv columns: our sym, our obj, ORIG va, size, status, OUR va.
+- layoutobj.sh FILTER is app/... or win/... (a client/ prefix is stripped now).
+- Scan objs for symbol bytes with a filter in the script itself (print only matches you need). Never print a per-obj listing.

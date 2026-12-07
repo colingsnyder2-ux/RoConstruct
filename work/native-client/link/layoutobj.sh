@@ -5,7 +5,7 @@
 # edits in layout-overlay are wiped (robocopy /MIR): edit the native-classes source the unit is exported from.
 cd /c/Users/colin/RoConstruct/work/native-client; T=$1; F=$2; O=layout/gates/compile-layout/obj
 C=../../out/one-build/native-sources/cand/$T; mkdir -p $C
-u=client_$(echo "$F" | sed 's#\.cpp$##; s#/#_#g').cpp.obj; [ -f $O/$u ] || u=$(ls $O | grep -i "_$(basename $F .cpp).cpp.obj$" | head -1)
+u=client_$(echo "$F" | sed 's#^client/##; s#\.cpp$##; s#/#_#g').cpp.obj; [ -f $O/$u ] || u=$(ls $O | grep -i "_$(basename $F .cpp).cpp.obj$" | head -1)
 [ -f "$O/$u" ] || { echo "no canonical obj for $F"; exit 1; }
 cp "$O/$u" $C/canon_$u; python layout/compile_layout.py --keep-snapshot --filter "$F" 2>&1 | tail -1
 cp "$O/$u" $C/$u; cp $C/canon_$u "$O/$u"
