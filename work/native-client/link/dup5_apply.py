@@ -12,7 +12,11 @@ FIXUPS = [(PG, x) for x in (
     _X % ('RBX::Soundscape::SoundId', 'RBX::Soundscape::SoundId', 'writeValue'),
     _X % ('RBX::TextureId', 'RBX::TextureId', 'update'), _X % ('RBX::TextureId', 'RBX::TextureId', 'writeValue'),
     _X % ('G3D::Vector3', 'G3D::Vector3', 'writeValue'))] + [(HP, x) for x in (
-    'Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId(', 'Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType(')]
+    'Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId(', 'Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType(',
+    'const char sBackpackItem[] =', 'Reflection::EnumDesc<HopperBin::BinType>::EnumDesc()')] + [  # 12-07 oth: data defs (extern in native headers) + EnumDesc ctors defined by native units
+    ('client/app/v8datamodel/BodyMovers.cpp', 'char %s[] =' % n) for n in ('sBodyPosition', 'sBodyVelocity', 'sBodyGyro', 'sBodyAngularVelocity', 'sBodyForce', 'sBodyThrust')] + [
+    ('client/app/humanoid/Humanoid.cpp', 'char sHumanoid[] ='), ('client/network/Player.cpp', 'char sPlayer[] ='),
+    ('client/app/v8datamodel/PartInstance.cpp', 'Reflection::EnumDesc<PartInstance::FormFactor>::EnumDesc()')]
 
 
 def groups():
@@ -45,7 +49,7 @@ def drop_def(t, prefix):
                 depth += 1; seen = True
             elif c == '}':
                 depth -= 1
-        if (seen and depth == 0) or (not seen and L[j].rstrip().endswith(';')):
+        if (seen and depth == 0) or (not seen and L[j].split('//')[0].rstrip().endswith(';')):
             break
         j += 1
     if i and L[i - 1].strip() == 'template<>':

@@ -89,7 +89,7 @@ def main():
     rsp = {}
     for l in open(H / 'canonical.rsp', errors='replace'):
         l = l.strip().strip('"')
-        if '\\dup5_' in l: rsp[Path(l).name] = l
+        if '\\dup5_' in l or '/dup5_' in l: rsp[Path(l).name] = l
     swaps = []; bad = 0
     for rel in sorted(res):
         name = 'dup5_' + rel.replace('/', '_')[:-4] + '.obj'

@@ -176,7 +176,8 @@ for k, sym, loser, winner in rows:
     for d in defs:
         di = def_info(d[2])
         if di and matches(dm, di): hit.append((d, di))
-    if len(hit) != 1: skip['nodef' if not hit else 'multi'] += 1; continue
+    if len(hit) != 1:
+        skip['nodef' if not hit else 'multi'] += 1; notes.append('%s\t%s\t%s\t%s' % ('nodef' if not hit else 'multi', loser, winner, ic._UND.get(sym))); continue
     (s, e, h), di = hit[0]
     if (s, e) in done: continue
     stem = Path(rel).stem

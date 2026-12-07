@@ -127,3 +127,12 @@ caller N: donor-only caller, cut it (1:1-safe). caller Y/A: caller body is wrong
 - Cutting/adding lines in a unit with asserts shifts __LINE__ immediates in later functions (G3DRenderDevice: 4 rows). nativededup.py pads cuts with blank lines; do the same in hand cuts. If the loser is the original's home file (asserts match its line numbers), cut the OTHER copy instead.
 - 12-07 audit: edit files containing backslashes/CRLF via a small .py script file (or the Edit tool), never inline heredoc python (escapes get mangled). Merge lane rounds with `bash work/native-client/link/mergeround.sh OUT lane1 lane2 ...`.
 - 12-07: cutting a duplicate out-of-line def the loser TU INLINES (e.g. ChildAdded ctor in Notifier::raise) changes the loser's code; quick 'rows new' catches it - revert that unit. Gates do not block bdiff growth: always compare rows new before gating.
+
+## 12-07 hourly audit notes
+- Dup count = `grep -c LNK4006 out/one-build/link/TAG.link.log` (no LNK2005 under /FORCE). Rows are in rounds/dupclass-GATE-strict.tsv.
+- Known flappers live in link/rounds/flappers.txt (quick.sh filters them; 006a16be added 12-07). Don't spend calls on a row listed there.
+- Never overwrite objs that canonical.rsp links in place: write to out/one-build/native-sources/cand/TAG/ and list swaps in rounds-TAG-swaps.txt, so the gate decides.
+- A lead that fails 2 proof attempts: stop, record why in the report (<=12 lines), don't keep probing.
+- Gate (lead only): `bash link/gaterun.sh TAG "msg"` = try.sh + verdict + gatesrc. Never name a script gate.sh (try.sh runs link/gate.sh).
+- 12-07 audit 2: no `grep -P` (Git Bash locale error -> unfiltered dumps); no sed with Windows paths in the replacement (`\U` uppercases) - use python. Round files: absolute TO paths (gate precheck rejects `out/...`). Data status diff: `python link/datadiff.py GATE TAG`.
+- Don't run links/lld/compiles while a gate runs (probe is timing-sensitive).
