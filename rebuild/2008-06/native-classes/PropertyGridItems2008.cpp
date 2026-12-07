@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include "util/Utilities.h"
 #include "v8tree/Instance.h"
-#include "DataModelLock.cpp"
+#include "v8datamodel/DataModel.h"
 #include <algorithm>
 #include <boost/bind.hpp>
 
