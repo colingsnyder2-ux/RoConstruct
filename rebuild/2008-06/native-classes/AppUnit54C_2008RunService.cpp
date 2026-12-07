@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // Inactive 2008-06 native RunService unit (util/RunStateOwner.cpp, original 00554330..00557310), recorded by
 // tests/record_native_app_unit54c_2008.py. Built against the read-only native util/RunStateOwner.h (layout 0x2d8: the
 // size create<RunService> 00405fbf passes to new; fields from the ctor 00556b00 and dtor 00555c00).
@@ -48,32 +49,7 @@ namespace RBX
 		unknownQueue0x2b4.push_back(task);
 	}
 
-	// 005559a0 (catch funclet 00555afb): pop one task under the mutex, run it outside, print std::exception text.
-	// Near miss until util/RunStateOwner.h places runThread at +0x27c (see NATIVE_RUNSERVICE_LAYOUT_PENDING below):
-	// the current header puts unknownMutex0x2ac at +0x2b0 and the deque at +0x2b8.
-	void RunService::drainTasks()
-	{
-		while (true)
-		{
-			boost::function<void()> item;
-			{
-				boost::mutex::scoped_lock lock(unknownMutex0x2ac);
-				if (unknownQueue0x2b4.empty())
-					return;
-				item = unknownQueue0x2b4.front();
-				unknownQueue0x2b4.pop_front();
-			}
-			try
-			{
-				item();
-			}
-			catch (std::exception& e)
-			{
-				StandardOut::singleton()->print(MESSAGE_ERROR, "%s", e.what());
-			}
-		}
-	}
-
+// dedup: RunService::drainTasks defined in Fn_005559a0.obj
 	// 00554440: stopRequested +0x248, stateChangedCondition +0x264 notify_all (005f1d30).
 	void RunService::onAncestorChanged(const AncestorChanged&)
 	{
@@ -165,7 +141,7 @@ namespace RBX
 	}
 }
 
-#ifdef NATIVE_RUNSERVICE_LAYOUT_PENDING
+#if 1 // was NATIVE_RUNSERVICE_LAYOUT_PENDING; header now declares callees
 // 00555190 (func_00555190, 437 B, ret 8): RunService::runProc, bound by start() 00556520 as "rbx_runProc". 2008 shape
 // (not the donor timed_wait loop): getRealTime 005f2000; with throttleAt30Fps (bool 00946790, DebugSettings
 // "30FpsThrottle") desiredTime = max(desiredTime, now - framePeriod) + framePeriod, else now; stopRequested +0x248
@@ -243,3 +219,32 @@ template class std::vector<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,std::
 template class std::vector<RBX::Listener<RBX::RunService,RBX::RunTransition> *,std::allocator<RBX::Listener<RBX::RunService,RBX::RunTransition> *> >;
 template class std::vector<RBX::Listener<RBX::RunService,RBX::Stepped> *,std::allocator<RBX::Listener<RBX::RunService,RBX::Stepped> *> >;
 template class std::vector<RBX::Listener<RBX::RunService,enum RBX::RunState> *,std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;
+
+#ifdef RUNSERVICE_HEADER_DECLARES_STEP_RAISES
+// 00557150 (registry placeholder func_00557150, 96 B, ret 4) and 005571b0 (func_005571b0, 113 B, ret 4): the 2008
+// one-float raiseHeartbeat / raiseStepped, called by DataModel 00578dfd / 00578da2. Heartbeat: drainTasks 005559a0,
+// raise(Heartbeat(float(gameTime +0x1b8), step)) 00554960 on the +0x130 notifier, then event_Heartbeat (00973b40:
+// findSignalInstance 0056b620 on the SignalSource +0x14, signal1<void(float)> 004937f0). Stepped: gameTime += step,
+// raise(Stepped(time, step)) 005549e0 on +0x150, event_Stepped (00973bb8, signal2 00556eb0) with the same float time.
+// Blocked by the core util/RunStateOwner.h, which declares raiseHeartbeat/raiseStepped(float time, float step) and no
+// event_Heartbeat (proposal: 'void raiseHeartbeat(float step); void raiseStepped(float step);' and
+// 'static Reflection::SignalDesc<RunService, void(float)> event_Heartbeat;'). Measured IDENTICAL (relocs masked) against
+// a scratch copy of that header under this unit's /fp:fast flags; without /fp:fast raiseStepped reloads the float
+// time (117 B), so /fp:fast is the unit's flag (the double -> float copies stay on the x87 stack).
+namespace RBX
+{
+	void RunService::raiseHeartbeat(float step)
+	{
+		drainTasks();
+		Notifier<RunService, Heartbeat>::raise(Heartbeat(gameTime(), step));
+		event_Heartbeat.fire(this, step);
+	}
+
+	void RunService::raiseStepped(float step)
+	{
+		float time = static_cast<float>(unknown0x1b8 += step);
+		Notifier<RunService, Stepped>::raise(Stepped(time, step));
+		event_Stepped.fire(this, time, step);
+	}
+}
+#endif

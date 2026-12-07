@@ -8,7 +8,7 @@
 //                    006021e0, create<ImageButton> 00601f00 take three by-value arguments).
 // native-headers/gui/Gui.h (pass 2) declares TopMenuBar(const std::string&, Layout::Style, bool = false) (00601fd0 pushes
 // 0 at 00602027) and TextDisplay setFontSize / setFontColor / setBorderColor inline (00604dd8, 00604e16, 00604e2e).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_GUIHUD_PENDING /I{headers}/_scratch_object
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "gui/HealthHud.h"
 #include "gui/ScoreHud.h"
@@ -49,29 +49,7 @@ namespace RBX
 	}
 #endif
 
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildMenu()
-	{
-		Layout layout;
-		layout.backdropColor = GuiItem::translucentBackdrop();
-		boost::shared_ptr<RelativePanel> menu = Creatable<Instance>::create<RelativePanel>(layout);
-		menu->setName("MainMenu");
-
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("TogglePlayMode"), "Tools"));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("ToggleToolbox"), "Insert"));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("ToggleFullScreen"), "Fullscreen"));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("Help"), "Help..."));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("Exit"), "   Exit"));
-
-		for (unsigned int i = 0; i < menu->numChildren(); ++i)
-		{
-			GuiItem* item = menu->getGuiItem(i);
-			if (item)
-				item->setGuiSize(G3D::Vector2(100.0f, 20.0f));
-		}
-
-		return menu;
-	}
-
+// dedup: GuiBuilder::buildMenu defined in Fn_00602770.obj
 #ifdef NATIVE_GUIHUD_PENDING
 	void GuiBuilder::buildRightPaletteItems(Adorn* adorn, boost::shared_ptr<TopMenuBar> palette)
 	{

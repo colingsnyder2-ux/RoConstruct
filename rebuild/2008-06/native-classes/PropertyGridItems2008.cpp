@@ -39,27 +39,14 @@ XBrickColorItem::XBrickColorItem(const RBX::Reflection::TypedPropertyDescriptor<
 {
 }
 
-BOOL XBrickColorItem::OnDrawItemValue(CDC& dc, CRect rcValue)
-{
-    if (GetValue() == "")
-        return FALSE;
-    return CXTPPropertyGridItemColor::OnDrawItemValue(dc, rcValue);
-}
-
+// dedup: XBrickColorItem::OnDrawItemValue defined in Fn_0043d5b0.obj
 Vector3Item::Vector3Item(const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid)
     : Vector3ItemBase(property, grid)
 {
     components[0] = components[1] = components[2] = NULL;
 }
 
-void Vector3Item::update(RBX::SelectionGroup* group)
-{
-    Vector3ItemBase::update(group);
-    for (int i = 0; i < 3; ++i)
-        if (components[i])
-            components[i]->update(group);
-}
-
+// dedup: Vector3Item::update defined in Fn_0043d790.obj
 BOOL Vector3Item::OnAfterEdit(CString& strValue)
 {
     G3D::Vector3 value(0.0f, 0.0f, 0.0f);
@@ -67,15 +54,7 @@ BOOL Vector3Item::OnAfterEdit(CString& strValue)
     return RBX::StringConverter<G3D::Vector3>::convertToValue(text, value);
 }
 
-void Vector3Item::OnAddChildItem()
-{
-    CXTPPropertyGridItem::OnAddChildItem();
-    for (int i = 0; i < 3; ++i) {
-        components[i] = new Vector3ComponentItem(descriptor, grid, i);
-        AddChildItem(components[i]);
-    }
-}
-
+// dedup: Vector3Item::OnAddChildItem defined in Fn_0043dae0.obj
 Vector3ComponentItem::Vector3ComponentItem(const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid, int component)
     : Vector3ItemBase(property, grid), component(component), value(0.0f, 0.0f, 0.0f)
 {
@@ -255,32 +234,7 @@ void ScriptItem::update(RBX::SelectionGroup* selection)
 	SetHidden(1);
 }
 
-// 0043dc00. Native check: exact 835-byte match with the original.
-void RefItem::update(RBX::SelectionGroup* group)
-{
-    bool found = false;
-    RBX::Instance* first;
-    const RBX::SelectionGroup::iterator groupEnd = group->end();
-    for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
-        const RBX::Reflection::ClassDescriptor* descriptor = *it;
-        RBX::SelectionGroup::iterator instances = group->find(descriptor);
-        if (instances != groupEnd) {
-            for (std::vector<boost::shared_ptr<RBX::Instance> >::iterator i = instances->second.begin(), end = instances->second.end(); i != end; ++i) {
-                if (!found) {
-                    first = static_cast<RBX::Instance*>(refDescriptor->getRefValue(i->get()));
-                    displayValue(first ? first->getName() : std::string(""));
-                } else if (first != refDescriptor->getRefValue(i->get())) {
-                    CXTPPropertyGridItem::SetValue(CString(""));
-                    SetHidden(0);
-                    return;
-                }
-                found = true;
-            }
-        }
-    }
-    SetHidden(!found);
-}
-
+// dedup: RefItem::update defined in Fn_0043dc00.obj
 // 0043e140: ScriptItem::OnInplaceButtonDown (primary slot 52). Guarded draft, never compiled yet.
 // Remaining blocker: the call target 0044ae00 is a CRobloxApp member (thiscall on AfxGetApp(), ret 8: one
 // boost::shared_ptr<RBX::Script> by value; it opens a document through the template at app+0x58 and hands it

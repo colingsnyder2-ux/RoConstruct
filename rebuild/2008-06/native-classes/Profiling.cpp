@@ -54,25 +54,7 @@ namespace RBX
 		{
 		}
 
-		void CountProfiler::sample(unsigned int count)
-		{
-			double time = G3D::System::getTick();
-			double elapsed = time - lastSampleTime;
-			if (elapsed >= bucketTimeSpan)
-			{
-				currentBucket = (currentBucket + 1) & 2047;
-				buckets[currentBucket].wallTimeSpan = count - lastCount;
-				buckets[currentBucket].sampleTimeSpan = elapsed;
-			}
-			else
-			{
-				buckets[currentBucket].wallTimeSpan += count - lastCount;
-				buckets[currentBucket].sampleTimeSpan += elapsed;
-			}
-			lastCount = count;
-			lastSampleTime = time;
-		}
-
+// dedup: CountProfiler::sample defined in Fn_005c3fd0.obj
 		void CodeProfiler::log(bool frameTick, double wallTimeElapsed)
 		{
 			double time = G3D::System::getTick();

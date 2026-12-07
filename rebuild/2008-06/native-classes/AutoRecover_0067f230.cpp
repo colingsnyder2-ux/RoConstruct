@@ -33,41 +33,5 @@
 
 namespace Ogre {
 
-void RbxSky::updateMoonAndStars(VisualEngine*, const G3D::LightingParameters& lighting)
-{
-	if (lighting.moonPosition.y > -.3f)
-	{
-		mStarsVisible = true;
-		MeshPtr mesh(MeshManager::getSingleton().getByName("starsMesh"));
-		if (!mesh.isNull())
-		{
-			if (0.3f < lighting.skyAmbient.r && lighting.skyAmbient.r < .7f)
-			{
-				for (int i = 0; i < 3; ++i)
-				{
-					MaterialManager& manager = MaterialManager::getSingleton();
-					MaterialPtr material(manager.getByName(mesh->getSubMesh((unsigned short)i)->getMaterialName()));
-					material->setSceneBlending(SBF_ONE_MINUS_DEST_COLOUR, SBF_ZERO);
-				}
-			}
-			else
-			{
-				for (int i = 0; i < 3; ++i)
-				{
-					MaterialManager& manager = MaterialManager::getSingleton();
-					MaterialPtr material(manager.getByName(mesh->getSubMesh((unsigned short)i)->getMaterialName()));
-					material->setSceneBlending(SBT_REPLACE);
-				}
-			}
-		}
-	}
-	else
-		mStarsVisible = false;
-	G3D::Vector3 moon = lighting.physicallyCorrect ? lighting.trueMoonPosition : lighting.moonPosition;
-	float alpha = std::min(1.f - lighting.skyAmbient.g + .1f, 1.f);
-	G3D::Vector3 world = moon * 2700.f;
-	mMoonNode->setPosition(world.x, world.y, world.z);
-	mMoon->getBillboard(0)->setColour(ColourValue(alpha, alpha, alpha, 1.f));
-	mMoonPosition = Vector3(world.x, world.y, world.z);
-}
+// dedup: RbxSky::updateMoonAndStars defined in client_app_unclassified_RbxSky.cpp.obj
 }

@@ -13,23 +13,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		boost::shared_ptr<Instance> Players::createLocalPlayer(int userId)
-		{
-			if (localPlayer)
-				throw std::runtime_error("Local player already exists");
-
-			{
-				Security::Impersonator impersonate(Security::Replicator);
-				localPlayer = Creatable<Instance>::create<Player>();
-			}
-			localPlayer->setUserID(userId);
-			localPlayer->setParent(this);
-			raisePropertyChanged(propLocalPlayer);
-
-			bool s = localPlayer ? Player::prop_SuperSafeChat.getValue(localPlayer.get()) : false;
-			Notifier<Players, SuperSafeChanged>::raise(SuperSafeChanged(s));
-
-			return localPlayer;
-		}
+// dedup: Players::createLocalPlayer defined in NetworkPlayers.obj
 	}
 }

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/widget-rect-2008
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUIWIDGETS_PENDING /I{headers}/widget-rect-2008
 // 2008-06 native gui widget leaves (inactive): the ChatWidget / ChatButton rows of the Button unit 0064e840..0064eaf0
 // and EquationDisplay::getLabel 00656940, which native-classes/WidgetChat.cpp and EquationDisplay.cpp (verified by
 // tests/record_native_widget.py) do not compile. Classes and layouts in native-headers/gui/WidgetChat.h and
@@ -28,37 +28,7 @@ namespace RBX
 		return players && players->getLocalPlayer() && Network::Players::clientIsPresent(this, true);
 	}
 
-	// 00574e70 (slot of the GuiTarget base at +0x130, so `this` arrives adjusted: lea esi, [edi - 0x130]). Read from the
-	// original: isVisible (Instance-side slot 21, +0x54), the inline mouse-event range test (cmp 1 / jl, cmp 7 / jg, as
-	// in Widget::process), then a jump table on menuState (+0x144): NOTHING -> 00574860, HOVER -> 00574760,
-	// SHOWN_APPEARING and SHOWN -> 00574de0 (both table entries 00574ed2); otherwise GuiResponse::notUsed() ({0, 0}).
-	// The three callees are registry placeholders; they are bound here as processNothing / processHover /
-	// processShown of gui/Gui.h by their switch cases. The default case and the else branch each return notUsed()
-	// (target stores +4 before +0, as Widget::process 00642251); rejected: one trailing `return notUsed()` after the
-	// if, which stores +0 first.
-	GuiResponse UnifiedWidget::process(const GuiEvent& event)
-	{
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
-		{
-			switch (menuState)
-			{
-			case NOTHING:
-				return processNothing(event);
-			case HOVER:
-				return processHover(event);
-			case SHOWN_APPEARING:
-			case SHOWN:
-				return processShown(event);
-			default:
-				return GuiResponse::notUsed();
-			}
-		}
-		else
-		{
-			return GuiResponse::notUsed();
-		}
-	}
-
+// dedup: UnifiedWidget::process defined in Fn_00574e70.obj
 	// 0064ead0: Rect::pointInRect(Vector2int16) out of line (call 00573130 at 0064eb3b) through the widget-rect-2008
 	// header profile of native-flags, as Widget.cpp's Widget::processMouse.
 	GuiResponse ChatWidget::process(const GuiEvent& event)
@@ -85,7 +55,8 @@ namespace RBX
 	// Instance core header).
 	std::string EquationDisplay::getLabel() const
 	{
-		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(Instance::getRootAncestor(this)))
+		// core header has only the member getRootAncestor(); the null test is the donor static's
+		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
 		{
 			std::string value = evaluator->evaluate(equation);   // a named local (EH state 0 at 006569cc)
 			return label + " " + value;

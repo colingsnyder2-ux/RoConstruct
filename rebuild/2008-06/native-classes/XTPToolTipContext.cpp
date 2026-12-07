@@ -705,60 +705,7 @@ void CXTPToolTipContextToolTip::SetVisibleTool(TOOLITEM* pVisibleTool)
 	}
 }
 
-void CXTPToolTipContextToolTip::RelayEvent(LPMSG lpMsg)
-{
-	if (!m_bActive)
-		return;
-
-	if (!((lpMsg->message >= WM_MOUSEFIRST && lpMsg->message <= WM_MOUSELAST) ||
-		(lpMsg->message >= WM_NCMOUSEMOVE && lpMsg->message <= WM_NCMBUTTONDBLCLK)))
-		return;
-
-	TOOLITEM* pVisibleTool = FindTool();
-
-	if (lpMsg->message == WM_LBUTTONDOWN)
-	{
-		if (pVisibleTool)
-		{
-			m_toolDisabled = *pVisibleTool;
-			pVisibleTool = 0;
-		}
-	}
-	if (pVisibleTool && (m_toolDisabled.IsEqual(pVisibleTool)))
-	{
-		pVisibleTool = 0;
-	}
-
-	if (m_nDelayTimer && !m_toolDelay.IsEqual(pVisibleTool))
-	{
-		KillTimer(m_nDelayTimer);
-		m_nDelayTimer = 0;
-		m_toolDelay.Reset();
-	}
-
-	if (pVisibleTool)
-	{
-		if (!m_toolVisible.IsEqual(pVisibleTool))
-		{
-			if (GetTickCount() - m_dwLastTip < m_nDelayReshow)
-			{
-				SetVisibleTool(pVisibleTool);
-			}
-			else if (!m_toolDelay.IsEqual(pVisibleTool))
-			{
-				m_toolDelay = *pVisibleTool;
-				m_nDelayTimer = SetTimer(1, m_nDelayInitial, NULL);
-			}
-		}
-	}
-	else
-	{
-		SetVisibleTool(0);
-	}
-
-
-}
-
+// dedup: CXTPToolTipContextToolTip::RelayEvent defined in Fn_0070c200.obj
 void CXTPToolTipContextToolTip::DrawEntry(CDC* pDC, TOOLITEM* lpToolInfo, CRect rc)
 {
 	CString str = lpToolInfo->strCaption;
@@ -1718,21 +1665,7 @@ void CXTPToolTipContext::SetDelayTime(DWORD dwDuration, int iTime)
 }
 
 
-void CXTPToolTipContext::RelayToolTipMessage(CWnd* pToolTip, MSG* pMsg)
-{
-	// transate the message based on TTM_WINDOWFROMPOINT
-	MSG msg = *pMsg;
-	msg.hwnd = (HWND)pToolTip->SendMessage(TTM_WINDOWFROMPOINT, 0, (LPARAM)&msg.pt);
-	CPoint pt = pMsg->pt;
-	if (msg.message >= WM_MOUSEFIRST && msg.message <= WM_MOUSELAST)
-		::ScreenToClient(msg.hwnd, &pt);
-	msg.lParam = MAKELONG(pt.x, pt.y);
-
-	// relay mouse event before deleting old tool
-	pToolTip->SendMessage(TTM_RELAYEVENT, 0, (LPARAM)&msg);
-}
-
-
+// dedup: CXTPToolTipContext::RelayToolTipMessage defined in Fn_0070bba0.obj
 void CXTPToolTipContext::FilterToolTipMessage(CWnd* pWndHost, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	MSG msg;
