@@ -156,6 +156,23 @@ ok_, gk_ = rttikeys(ob, obase, orel, osec), rttikeys(gb, gbase, grel, gsec)
 gi_ = collections.Counter(gk_.values()); gby = {k: v for v, k in gk_.items() if gi_[k] == 1}
 for va, k in ok_.items():  # RTTI pairing overrides votes (votes rotated same-shape vtables across classes)
     if va in names and k in gby: vmap[va] = gby[k]; conflict.discard(va); votes.setdefault(va, collections.Counter())[gby[k]] += 1
+def dw(b, base, va): return struct.unpack_from('<I', b, va - base)[0]
+def rpair(o, g):  # pair one of our RTTI/data symbols with the original address (only symbol starts, first pairing wins)
+    if o in names and o not in RP: RP[o] = g; vmap[o] = g; conflict.discard(o); votes.setdefault(o, collections.Counter())[g] += 1; return True
+RP = {}
+for va in list(ok_):  # 12-07: walk the RTTI graph from each RTTI-paired vtable: COL -> R0 / R3 -> R2 -> R1 -> R0, R3
+    if vmap.get(va) is None or va not in names or vmap[va] - 4 not in grel: continue
+    try:
+        co, cg = dw(ob, obase, va - 4), dw(gb, gbase, vmap[va] - 4)
+        if not rpair(co, cg) and RP.get(co) != cg: continue
+        rpair(dw(ob, obase, co + 12), dw(gb, gbase, cg + 12)); ho, hg = dw(ob, obase, co + 16), dw(gb, gbase, cg + 16)
+        rpair(ho, hg); n_ = dw(ob, obase, ho + 8)
+        if n_ != dw(gb, gbase, hg + 8) or n_ > 64: continue
+        ao, ag = dw(ob, obase, ho + 12), dw(gb, gbase, hg + 12); rpair(ao, ag)
+        for i in range(n_):
+            bo, bg = dw(ob, obase, ao + 4 * i), dw(gb, gbase, ag + 4 * i); rpair(bo, bg)
+            rpair(dw(ob, obase, bo), dw(gb, gbase, bg)); rpair(dw(ob, obase, bo + 24), dw(gb, gbase, bg + 24))
+    except struct.error: pass
 qc = collections.Counter(vmap[s] for s in vmap if s not in conflict)
 rows = []; tot = collections.defaultdict(lambda: collections.Counter()); bad = collections.Counter()
 for s in sorted(names):
@@ -208,10 +225,10 @@ for s in sorted(names):
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
                 if ob[a_ - obase] != gb[b_ - gbase]: status = 'bytes-differ +%x' % o
-    if status.startswith('bytes-differ') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
+    if (status.startswith('bytes-differ') or status == 'unmapped') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 0 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k
-    if status.startswith(('bytes-differ', 'reloc-differ')) and n0.startswith('??_R0') and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
+    if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped') and n0.startswith('??_R0') and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase + 8:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 8 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k - 8
     if status == 'exact' and unv: status = 'exact-unverified-relocs'
