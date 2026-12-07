@@ -69,9 +69,9 @@ namespace RBX
 
 	// 005e7910: out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
 	// G3D::System::alignedFree 00507d20), with an EH frame.
-	EdgeList::~EdgeList()
-	{
-	}
+	// dedup: RBX::EdgeList::~EdgeList defined in Fn_005e7df0.obj
+
+
 
 // dedup: Primitive::getFirstContact defined in Fn_005e7bd0.obj
 	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from

@@ -26,11 +26,11 @@ namespace RBX {
 }
 
 namespace RBX {
-BoxSelectCommand::BoxSelectCommand(Workspace* workspace)
-		: Base(workspace),
-		  selection(workspace)
-	{
-	}
+// dedup: RBX::BoxSelectCommand::BoxSelectCommand defined in client_app_tool_ToolMiscA.cpp.obj
+
+
+
+
 }
 
 namespace RBX {

@@ -5,11 +5,11 @@
 
 namespace RBX {
 namespace Reflection {
-template <>
-EnumDesc<NetworkSettings::PhysicsSendMethod>::EnumDesc() : EnumDescriptor("PhysicsSendMethod", typeid(NetworkSettings::PhysicsSendMethod))
-{
-	addPair(NetworkSettings::ErrorComputation, "ErrorComputation");
-	addPair(NetworkSettings::RoundRobin, "RoundRobin");
-}
+// dedup: RBX::Reflection::EnumDesc<enum RBX::NetworkSettings::PhysicsSendMethod>::EnumDesc<enum RBX::NetworkSettings::PhysicsSendMethod> defined in client_network_NetworkSettings.cpp.obj
+
+
+
+
+
 }
 }

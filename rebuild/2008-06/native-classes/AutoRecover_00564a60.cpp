@@ -5,12 +5,12 @@
 
 namespace RBX {
 namespace Reflection {
-template <>
-EnumDesc<DebugSettings::ErrorReporting>::EnumDesc() : EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
-{
-	addPair(DebugSettings::DontReport, "DontReport");
-	addPair(DebugSettings::Prompt, "Prompt");
-	addPair(DebugSettings::Report, "Report");
-}
+// dedup: RBX::Reflection::EnumDesc<enum RBX::DebugSettings::ErrorReporting>::EnumDesc<enum RBX::DebugSettings::ErrorReporting> defined in DebugSettings.obj
+
+
+
+
+
+
 }
 }

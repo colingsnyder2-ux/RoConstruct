@@ -5,14 +5,14 @@
 
 namespace RBX {
 namespace Reflection {
-template <>
-EnumDesc<CRenderSettings::GraphicsMode>::EnumDesc() : EnumDescriptor("GraphicsMode", typeid(CRenderSettings::GraphicsMode))
-{
-	addPair((CRenderSettings::GraphicsMode)1, "Automatic");
-	addPair((CRenderSettings::GraphicsMode)2, "OpenGL stable");
-	addPair((CRenderSettings::GraphicsMode)3, "Direct3D experimental");
-	addPair((CRenderSettings::GraphicsMode)4, "OpenGL experimental");
-	addPair((CRenderSettings::GraphicsMode)5, "No Graphics");
-}
+// dedup: RBX::Reflection::EnumDesc<enum CRenderSettings::GraphicsMode>::EnumDesc<enum CRenderSettings::GraphicsMode> defined in client_templates_TemplatesMiscA.cpp.obj
+
+
+
+
+
+
+
+
 }
 }
