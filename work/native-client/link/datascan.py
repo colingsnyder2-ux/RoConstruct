@@ -189,6 +189,12 @@ for s in sorted(names):
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
                 if ob[a_ - obase] != gb[b_ - gbase]: status = 'bytes-differ +%x' % o
+    if status.startswith('bytes-differ') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
+        lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
+        if k >= 0 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k
+    if status.startswith('bytes-differ') and n0.startswith('??_R0') and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
+        lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase + 8:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
+        if k >= 8 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k - 8
     if status == 'exact' and unv: status = 'exact-unverified-relocs'
     rows.append((names[s][0][:80], objof.get(s, ''), '%08x' % q if q else '', str(size), status, '%08x' % s))
     k = status.split()[0]; tot[sec][k] += 1
