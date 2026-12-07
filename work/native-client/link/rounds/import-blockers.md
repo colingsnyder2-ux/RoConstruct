@@ -12,7 +12,9 @@ Fixed today: #265 new[] (149), #3659/#3936 CRobloxApp no DECLARE_DYNAMIC (150), 
 | extra _Xlen (004908a0.obj) | analog src/2008-06/004908a0.cpp carries string code the original lacks | real unit |
 | extra codecvt<wchar_t,char> ctor/dtor (Boostconvert), ios_base ctor (Sparkles attribution) | not examined | - |
 
-Registry relabels awaiting owner: 00664ac0 = read_string (not llex), 006279d0 = scanformat (not str_format).
+Registry relabels: 00664ac0 = read_string, 006279d0 = scanformat (owner-approved, applied 12-06). Awaiting owner: 00625d80 = math_floor (not math_ceil; calls _floor); 00585420 = `?getVariant@?$RefPropDescriptor@VJointInstance@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@AAVValue@23@@Z` (ours exact 85/85 from Fn_00585420.cpp; the abstract-base label pairs bodydiff with a stand-in); 0060285d = inline GuiBuilder::getVerb, mark placeholder (it cuts buildMenu 00602770, which is exact 399/399).
+
+Remaining __FILE__ path leaks after 157: G3DWin32Window.obj / Unit_0050eef0.obj (devlib analog lib) reach Table.h/GWindow.h/GImage.cpp via native-headers/../../../tools/libs/g3d-6.09; MFC afxwin1/2.inl original path is `C:\Program Files\Microsoft Visual Studio 9.0\VC\atlmfc\include` (would need that directory on C:, owner call).
 
 ## Data axis (datascan.py, 12-06)
 - datascan.py: content-based .rdata/.data compare (46 s). Canonical 156: .rdata exact 3401 + unverified-reloc 3681, reloc-differ 594, bytes-differ 25, conflicting 84; .data exact 94 + 180, reloc-differ 43, bytes-differ 15. Most differ rows are extent/vote false positives.

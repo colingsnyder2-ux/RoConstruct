@@ -21,7 +21,7 @@ oend = lambda oa: (B.codes[bisect.bisect_right(B.codes, oa)] if bisect.bisect_ri
 send = lambda s: (B.st[bisect.bisect_right(B.st, s)] if bisect.bisect_right(B.st, s) < len(B.st) else s + 0x400)
 pair = {}  # original fn -> our fn: by name, by exact body, then transitively through aligned call lists (a renamed/unnamed callee our referrer calls)
 for s in B.st:
-    oa = next((B.by[n] for n in B.names[s] if n in B.by), None)
+    oa = next((min(B.by[n]) for n in B.names[s] if n in B.by), None)
     if oa is not None: pair.setdefault(oa, s)
 for k, oa in enumerate(B.codes):
     if oa not in pair:
