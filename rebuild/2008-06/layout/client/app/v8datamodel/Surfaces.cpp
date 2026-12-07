@@ -299,65 +299,6 @@ namespace RBX
 	}
 }
 
-extern "C" char g_005ed620[];   // INFERRED: unnamed global at 0x005ed620 in the original
-extern "C" char g_0097b11c[];   // INFERRED: unnamed global at 0x0097b11c in the original
-struct Local_005ee210_Getter {
-    virtual void slot0();
-    virtual void slot1();
-    virtual int get(int value);
-};
-
-struct Local_005ee210_EnumDesc {
-    void convert(void* result, const int* value);
-};
-
-// INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
-extern "C" void __cdecl fn_00557330(void (__cdecl* initializer)(), int* flag);
-extern "C" Local_005ee210_EnumDesc* __cdecl fn_005ed5c0();
-extern "C" void __cdecl fn_005ed620();
-
-struct Local_005ee210_Self {
-    char padding[28];
-    Local_005ee210_Getter* getter;
-};
-
-extern "C" void* __fastcall fn_005ee210(Local_005ee210_Self* self, int unusedEdx, void* result, int value)
-{
-    volatile int state = 0;
-    value = self->getter->get(value);
-    fn_00557330(
-        reinterpret_cast<void (__cdecl*)()>(((int)&g_005ed620)),
-        reinterpret_cast<int*>(((int)&g_0097b11c)));
-    Local_005ee210_EnumDesc* descriptor = fn_005ed5c0();
-    descriptor->convert(result, &value);
-    return result;
-}
-
-// INFERRED: EnumPropDescriptor::getIndexValue analog; ecx=self (+0x1c getset ptr), 1 stack arg (object).
-
-typedef unsigned int (__thiscall* Local_005ee310_GetFn)(void*, void*);
-extern "C" void __cdecl fn_005ed690();
-extern "C" int g_0097b120;
-extern "C" void __cdecl fn_00557330(void (__cdecl*)(), int*);
-extern "C" char* __cdecl fn_005ed630();
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
-
-extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
-{
-    void* source = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1c);
-    unsigned int index = (*reinterpret_cast<Local_005ee310_GetFn**>(source))[2](source, object);
-    fn_00557330(fn_005ed690, &g_0097b120);
-    char* table = fn_005ed630();
-
-    if (index < static_cast<unsigned int>(*reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc))) {
-        if (index >= static_cast<unsigned int>(*reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc)))
-            _invalid_parameter_noinfo();
-        return (*reinterpret_cast<int**>(table + 0xdc))[index];
-    }
-
-    return -1;
-}
-
 // INFERRED: sub_005eecc0 (placeholder name for 005eecc0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
 
