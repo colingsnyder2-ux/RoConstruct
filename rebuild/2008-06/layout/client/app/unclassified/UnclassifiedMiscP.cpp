@@ -375,9 +375,10 @@ extern "C" long g_0096de94;
 void* __cdecl slot_index_fn();             // fn_0045b2b0
 extern "C" void (__cdecl* invalid_parameter_noinfo)();
 
-struct RefAttach : Ref {
-    void attach(S*); // Instance::setParent (thiscall)
-};
+// Declaration-only view of the real class (this unit has stand-in Ogre/G3D types, so Instance.h cannot be included here).
+namespace RBX { class Instance { public: void setParent(Instance* newParent); }; }
+// 0055a8f0 is the real RBX::Instance::setParent(Instance*) (identity registry); Ref is the ForceField's shared_ptr control
+// block view and S the parent Instance (INFERRED: both reached by cast, no header relates these stand-ins to Instance).
 
 extern "C" Ref* __fastcall fn_0045de20(S* self, int unusedEdx)
 {
@@ -392,7 +393,7 @@ extern "C" Ref* __fastcall fn_0045de20(S* self, int unusedEdx)
         Entry& entry = self->first[index];
         entry.value = p.value;
         entry.owner = p.owner;
-        ((RefAttach*)result)->attach(self);
+        reinterpret_cast<RBX::Instance*>(result)->setParent(reinterpret_cast<RBX::Instance*>(self));
     }
     return result;
 }

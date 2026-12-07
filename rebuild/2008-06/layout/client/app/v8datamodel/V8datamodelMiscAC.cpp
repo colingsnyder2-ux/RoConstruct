@@ -17,14 +17,17 @@
 // =============================================================================
 
 #include "v8datamodel/Tool.h"
+#include "v8datamodel/ScriptMouseCommand.h"
 
 namespace RBX
 {
-	// 005fd3d0: single-instruction tail call. INFERRED: fn_00642fc0 is the unresolved target of the
-	extern void fn_00642fc0();
+	// 005fd3d0: single-instruction tail call (jmp 00642fc0 with ecx unchanged). 00642fc0 is the real
+	// ScriptMouseCommand::~ScriptMouseCommand (native-classes/ScriptMouseCommand.cpp: stores the ScriptMouseCommand vtables
+	// 0084a894 / 0084a87c, mouse->setCommand(NULL), disconnect_all_slots). INFERRED: the receiver is reached through a cast;
+	// the original owner of the 005fd3d0 body is not in the registry (the ToolMouseCommand destructor shares this shape).
 	void Tool::sub_005fd3d0()
 	{
-		fn_00642fc0();
+		reinterpret_cast<ScriptMouseCommand*>(this)->ScriptMouseCommand::~ScriptMouseCommand();
 	}
 
 	extern "C" { extern Reflection::PropDescriptor<Tool, int> prop_BackendToolState; }

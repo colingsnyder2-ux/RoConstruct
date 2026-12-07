@@ -181,44 +181,57 @@ extern "C" TreeIter* __fastcall fn_00671830(TreeObj* self, int unusedEdx, TreeIt
     return ret;
 }
 
-// INFERRED: opaque types; callees are rgmain imports / fn_ externs, member layout from disassembly only.
-struct Sub;
-struct Mesh;
-struct Vec3 { float x, y, z; };
-struct MeshPtr { void* rep; Mesh* mesh; };
+// INFERRED: declaration-only views of the real Ogre classes (rgmain imports, called through the IAT as in the binary at
+// 00671b60); Ogre headers cannot be included in this unit because it holds stand-in Ogre types for 00670210. Member names,
+// signatures and constness are the exe's import names: Mesh::getBoundingSphereRadius, Mesh::getBounds, AxisAlignedBox::
+// getCenter, Mesh::getNumSubMeshes, Mesh::getSubMesh, MeshPtr::operator=.
+#include <map>
+namespace Ogre {
+class SubMesh;
+class Vector3 { public: float x, y, z; };
+class AxisAlignedBox { public: __declspec(dllimport) Vector3 getCenter() const; };
+class Mesh {
+public:
+    __declspec(dllimport) float getBoundingSphereRadius() const;
+    __declspec(dllimport) const AxisAlignedBox& getBounds() const;
+    __declspec(dllimport) unsigned short getNumSubMeshes() const;
+    __declspec(dllimport) SubMesh* getSubMesh(unsigned short index) const;
+};
+class MeshPtr : public SharedPtr<Mesh> {
+public:
+    __declspec(dllimport) MeshPtr();
+    __declspec(dllimport) MeshPtr(const MeshPtr& r);
+    __declspec(dllimport) MeshPtr& operator=(const MeshPtr& r);
+    __declspec(dllimport) virtual ~MeshPtr();
+    Mesh* operator->() const { return pRep; }
+};
+}
 
-extern "C" MeshPtr* __fastcall fn_006719f0(void* map, int unusedEdx, void* key, const MeshPtr* src);
-extern "C" MeshPtr* __fastcall fn_MeshPtrAssign(MeshPtr* self, int unusedEdx);
-extern "C" float __fastcall fn_getBoundingSphereRadius(Mesh* m);
-extern "C" const void* __fastcall fn_getBounds(Mesh* m, int unusedEdx, void* ret);
-extern "C" Vec3* __fastcall fn_getCenter(const void* box, int unusedEdx, void* ret);
-extern "C" unsigned short __fastcall fn_getNumSubMeshes(Mesh* m);
-extern "C" Sub* __fastcall fn_getSubMesh(Mesh* m, int unusedEdx, unsigned short i);
-
-typedef void (__thiscall *SinkFn)(void*, Sub*, float*);
+typedef void (__thiscall *SinkFn)(void*, Ogre::SubMesh*, float*);
 
 struct MeshHolder {
     char pad0[0x34];
-    void** sink;      // +0x34, object whose vtable slot 0x1c4 takes (Sub*, float*)
+    void** sink;      // +0x34, RbxSceneNode* (setSphere, vtable slot 0x1c4: SubMesh*, Sphere{radius, center})
     char pad1[0x78 - 0x38];
-    char meshMap[1];  // +0x78 std::map<std::string, Ogre::MeshPtr>
+    std::map<std::string, Ogre::MeshPtr> meshes;  // +0x78 (AdornRbxGfx2008.h: meshes)
 };
 
-extern "C" void __fastcall fn_00671b60(MeshHolder* self, int unusedEdx, void* key, const MeshPtr* src)
+// 00671b60: AdornRbxGfx helper (name not in the registry): cache the mesh by name, then setSphere on every sub-mesh,
+// the same block as AdornRbxGfx::sphere's mesh creation (AdornRbxGfx.cpp).
+extern "C" void __fastcall fn_00671b60(MeshHolder* self, int unusedEdx, const std::string& key, const Ogre::MeshPtr& src)
 {
-    fn_MeshPtrAssign(fn_006719f0(self->meshMap, 0, key, src), 0);
-    Mesh* mesh = src->mesh;
+    self->meshes[key] = src;
+    Ogre::Mesh* mesh = src.pRep;
     float data[4];
-    char boxTmp[16];
-    data[0] = fn_getBoundingSphereRadius(mesh);
-    Vec3* c = fn_getCenter(fn_getBounds(mesh, 0, boxTmp), 0, boxTmp);
-    data[1] = c->x;
-    data[2] = c->y;
-    data[3] = c->z;
-    for (int i = 0; i < (int)fn_getNumSubMeshes(src->mesh); ++i) {
+    data[0] = mesh->getBoundingSphereRadius();
+    Ogre::Vector3 c = mesh->getBounds().getCenter();
+    data[1] = c.x;
+    data[2] = c.y;
+    data[3] = c.z;
+    for (int i = 0; i < (int)mesh->getNumSubMeshes(); ++i) {
         void* obj = self->sink;
         SinkFn f = *(SinkFn*)((char*)*(void**)obj + 0x1c4);
-        f(obj, fn_getSubMesh(src->mesh, 0, (unsigned short)i), data);
+        f(obj, mesh->getSubMesh((unsigned short)i), data);
     }
 }
 

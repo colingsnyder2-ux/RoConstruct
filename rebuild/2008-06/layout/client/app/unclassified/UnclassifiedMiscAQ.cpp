@@ -161,15 +161,15 @@ extern "C" OgreQuaternion* __fastcall fn_00541360(OgreVector3* self, int unusedE
     return out;
 }
 
-// INFERRED: Face type opaque; only pointers passed through to the callee.
-struct ConvexClipperFace;
-
-// Callee: std::_Destroy_range<Wml::ConvexClipper<float>::Face, std::allocator<Face>>(first, last, alloc&)
-// Third arg is pointer to allocator (this+8), cdecl.
-extern "C" void fn_00545f10(ConvexClipperFace* first, ConvexClipperFace* last, void* alloc);
+// Wml::ConvexClipper<float>::Face (WildMagic header absent from the tree): declaration only, the callee is the real
+// std::_Destroy_range<Face, std::allocator<Face>>(first, last, alloc&) template (Face is only passed by pointer).
+// Face is incomplete here, so only declare the real _Destroy_range template (its MSVC9 definition needs a complete type).
+namespace std { template <class _Ty> class allocator; template <class _Ty, class _Alloc> void _Destroy_range(_Ty*, _Ty*, _Alloc&); }
+namespace Wml { template <class Real> class ConvexClipper { public: struct Face; }; }
+typedef Wml::ConvexClipper<float>::Face ConvexClipperFace;
 
 // INFERRED: thiscall member of a std::vector-like container; self+8 is the embedded allocator.
 extern "C" void __fastcall fn_005414a0(void* self, int unusedEdx, ConvexClipperFace* first, ConvexClipperFace* last)
 {
-    fn_00545f10(first, last, (char*)self + 8);
+    std::_Destroy_range(first, last, *reinterpret_cast<std::allocator<ConvexClipperFace>*>((char*)self + 8));
 }

@@ -439,7 +439,7 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::VelocityMotor>, boo
 template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>)> >::slot(const VelocityMotorHoleBinder&);
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Hole *>;
+// 12-07: no `template class TypedPropertyDescriptor<Hole *>`: the original has only its GetSet RTTI (VelocityMotor Hole is a RefPropDescriptor), no vtable or members.
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::InOut>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::LeftRight>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::TopBottom>;

@@ -155,7 +155,7 @@ namespace RBX
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
 	}
 
-	void World::onPrimitiveCanSleepChanged(Primitive* p)
+	void World::onPrimitiveCanCollideChanged(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
 	}

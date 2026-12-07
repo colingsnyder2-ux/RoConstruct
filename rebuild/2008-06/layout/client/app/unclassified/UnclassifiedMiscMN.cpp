@@ -31,7 +31,8 @@ struct Vec3Vector {
 
 extern "C" void fn_004dca70(Vec3* dest, int count, const Vec3* val, void* alloc, const Vec3* valty, int tag);
 extern "C" int __fastcall fn_004de100(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-extern "C" void __stdcall _invalid_parameter_noinfo(void);
+// CRT import (called via the IAT, as in the binary at 004de250).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" void __fastcall fn_004de250(Vec3Vector* self, int unusedEdx, const Vec3* val)
 {

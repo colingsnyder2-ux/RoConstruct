@@ -1,7 +1,5 @@
-typedef void (__thiscall *StrCtor)(void*, const char*);
-
-// INFERRED: imported std::string(const char*) constructor, called through the IAT
-extern StrCtor g_strCtorImport;
+#include <new>
+#include <string>
 
 // INFERRED: global string object at 0x97dc3c
 extern char g_0097dc3c[];
@@ -13,7 +11,7 @@ extern "C" int __cdecl atexit(void (__cdecl *)(void));
 
 extern "C" void fn_007f9100(void)
 {
-    g_strCtorImport(g_0097dc3c, "RbxSceneManager");
+    new (g_0097dc3c) std::string("RbxSceneManager"); // real std::string(const char*) ctor (msvcp import)
     atexit(fn_008015a0);
 }
 
@@ -268,10 +266,15 @@ namespace Ogre {
     public:
         __declspec(dllimport) SubMesh* getSubMesh(unsigned short index) const;
     };
+    // Enumerators copied from OgreBlendMode.h so the imports mangle as the binary's W4SceneBlendType / W4SceneBlendFactor.
+    enum SceneBlendType { SBT_TRANSPARENT_ALPHA, SBT_TRANSPARENT_COLOUR, SBT_ADD, SBT_MODULATE, SBT_REPLACE };
+    enum SceneBlendFactor { SBF_ONE, SBF_ZERO, SBF_DEST_COLOUR, SBF_SOURCE_COLOUR, SBF_ONE_MINUS_DEST_COLOUR,
+                            SBF_ONE_MINUS_SOURCE_COLOUR, SBF_DEST_ALPHA, SBF_SOURCE_ALPHA, SBF_ONE_MINUS_DEST_ALPHA,
+                            SBF_ONE_MINUS_SOURCE_ALPHA };
     class Material {
     public:
-        __declspec(dllimport) void setSceneBlending(int src, int dst);
-        __declspec(dllimport) void setSceneBlending(int type);
+        __declspec(dllimport) void setSceneBlending(SceneBlendFactor src, SceneBlendFactor dst);
+        __declspec(dllimport) void setSceneBlending(SceneBlendType type);
     };
     class MeshPtr : public SharedPtr<Mesh> {
     public:
@@ -436,13 +439,13 @@ extern "C" void __fastcall fn_0067f230(StarsOwner* self, int unusedEdx, SkyParam
                 for (int i = 0; i < 3; ++i) {
                     Ogre::MaterialManager& mm = Ogre::MaterialManager::getSingleton();
                     Ogre::MaterialPtr mat(mm.getByName(mesh->getSubMesh((unsigned short)i)->getMaterialName()));
-                    mat->setSceneBlending(4, 1);
+                    mat->setSceneBlending(Ogre::SBF_ONE_MINUS_DEST_COLOUR, Ogre::SBF_ZERO);
                 }
             } else {
                 for (int i = 0; i < 3; ++i) {
                     Ogre::MaterialManager& mm = Ogre::MaterialManager::getSingleton();
                     Ogre::MaterialPtr mat(mm.getByName(mesh->getSubMesh((unsigned short)i)->getMaterialName()));
-                    mat->setSceneBlending(4);
+                    mat->setSceneBlending(Ogre::SBT_REPLACE);
                 }
             }
         }
