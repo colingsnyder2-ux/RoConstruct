@@ -129,6 +129,9 @@ def expect(t):  # our pointer target -> expected original VA or None
     sy = symof(t)
     if sy and sy[0] in vmap and sy[0] not in conflict: return {vmap[sy[0]] + t - sy[0]}
 BD = {}
+def sameguid(da, db):  # 12-07: pointer to a GUID/IID: the 16 bytes at both targets are equal
+    if not names.get(da, ['?'])[0].startswith(('__GUID_', '_IID_', '_CLSID_')) or not secof(gsec, db): return False
+    return ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16]
 def samebody(da, db):  # 12-07: ICF/fold choice: our target's body equals the original body at db (bodydiff normalization, as exactof.py)
     if da not in starts: return False
     if not BD:
@@ -184,7 +187,7 @@ for s in sorted(names):
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
-                        if ex is not None and db not in ex and not samebody(da, db): status = 'reloc-differ at +%x' % o
+                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db): status = 'reloc-differ at +%x' % o
                         elif ex is None and status == 'exact': unv += 1
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
@@ -192,7 +195,7 @@ for s in sorted(names):
     if status.startswith('bytes-differ') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 0 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k
-    if status.startswith('bytes-differ') and n0.startswith('??_R0') and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
+    if status.startswith(('bytes-differ', 'reloc-differ')) and n0.startswith('??_R0') and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase + 8:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 8 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k - 8
     if status == 'exact' and unv: status = 'exact-unverified-relocs'
