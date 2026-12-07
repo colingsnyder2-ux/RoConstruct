@@ -205,6 +205,7 @@
 "/alternatename:?Fn007bca0bGetModuleState@@YGPAUFn007bca0bModuleState@@XZ=?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ"
 "/SAFESEH:NO"
 "/DYNAMICBASE:NO"
+"/FIXED:NO"
 "/NXCOMPAT:NO"
 "/demangle:no"
 "/SAFESEH:NO"
