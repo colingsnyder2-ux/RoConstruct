@@ -17,6 +17,7 @@ NEVER run compile_layout.py and never write anything under work/native-client/la
 those are the canonical build's objs (two agents clobbered them on 12-06). Compile unit tests to
 out/one-build/native-sources/cand/<your-tag>/ only. Do not run try.sh/autobisect; report proposals, the owner gates.
 Git Bash rewrites /D... /I... arguments into paths: prefix python calls that pass compiler flags with MSYS_NO_PATHCONV=1.
+Proposal files: `python propw.py PREFIX swaps "OLD=NEW" ...` (never printf/echo backslash paths). Measure: `bash quick.sh qNAME PREFIX` prints rows gone/new and new unresolved vs canonical.
 Write every output (tsv, md, proposals) under work/native-client/link/ (rounds/ for data); never at the repo root.
 Never delete files you did not create (stale temp files included).
 Report ≤ 10 lines: `ADDR exact|NN.NN|blocked <reason>` per function, then any new bug class seen in 2+ functions.
