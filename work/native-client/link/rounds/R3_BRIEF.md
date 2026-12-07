@@ -13,6 +13,9 @@ Per function (stop after 3 compile→diff→fix rounds; move on):
 
 Rules: no `__emit`/byte blobs/inline asm for codegen; never invent code to force a match; lease headers before editing
 (`roc.cmd lease take`); never edit clients/ tools/ canonical.rsp; cl.exe ≤ 3; no game launches.
+NEVER run compile_layout.py and never write anything under work/native-client/layout/gates/ or rebuild/2008-06/layout*:
+those are the canonical build's objs (two agents clobbered them on 12-06). Compile unit tests to
+out/one-build/native-sources/cand/<your-tag>/ only. Do not run try.sh/autobisect; report proposals, the owner gates.
 Report ≤ 10 lines: `ADDR exact|NN.NN|blocked <reason>` per function, then any new bug class seen in 2+ functions.
 
 ## Known fixes (from batches 1-2; try first)

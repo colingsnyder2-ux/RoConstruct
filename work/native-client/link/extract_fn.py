@@ -144,6 +144,11 @@ def gen(addr, src=None):
     raise ValueError('no out-of-line definition in %s (inline header or template member: manual)' % ', '.join(c.name for c in cands[:2]))
 
 _CM = []
+def canon_unres():
+    """text of the canonical link log (its unresolved-symbol lines): a new COMDAT named there would be picked up by the link"""
+    if not _CU: _CU.append(open(R / 'out/one-build/link' / (open(H / 'canonical.gate').read().split()[1] + '.link.log'), errors='ignore').read())
+    return _CU[0]
+_CU = []
 def canon_map():
     """names in the canonical link's map (libs, CRT and imports included)"""
     if not _CM:
@@ -184,7 +189,9 @@ def main(argv):
               if notc and all(u == s or '??' + s[1:s.index('@@', 2) + 2] in u for u in notc):  # missing function: only its own symbol (+ its own function-local statics/guards, which the original fn had too) is new -> add the obj (no winner to insert before)
                   nu = [u for u in objdefs.syms(m[1], True) if u not in thr5_check._D and u not in canon_map()]  # every callee must already link, else stable unresolved grows
                   res[a] = 'ADD %s' % m[1] if not nu else 'FAIL add-obj needs unlinked %d: %s' % (len(nu), nu[0][:60]); continue
-              if notc: res[a] = 'FAIL %d defs canonical lacks: %s' % (len(notc), notc[0][:50]); continue
+              # notc are all COMDAT here (nc empty): an inline helper the fn fully inlined still emits its COMDAT, as the original's
+              # inline did; nothing in canonical references it (not in canonical's unresolved link log) -> /OPT:REF discards it (bd2: 0043e140, 00431160)
+              if notc and any(u in canon_unres() for u in notc): res[a] = 'FAIL %d defs canonical lacks: %s' % (len(notc), notc[0][:50]); continue
               nu = [u for u in objdefs.syms(m[1], True) if u not in thr5_check._D and u not in canon_map()]  # same link precheck as ADD: extern stand-ins for unit statics compile exact but never resolve (playsolo116)
               if nu: res[a] = 'FAIL needs unlinked %d: %s' % (len(nu), nu[0][:60]); continue
               fd = first_definer(s)

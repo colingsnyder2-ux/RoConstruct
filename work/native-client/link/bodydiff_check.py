@@ -8,7 +8,7 @@ reg = json.load(open(R / 'work/2008-06/identity-registry.json'))
 by = {}; codes = []; ph = set()
 for a, v in reg.items():
     if v.get('kind') == 'code': codes.append(int(a, 16)); ph.update([int(a, 16)] if v.get('placeholder') else [])
-    if v.get('name') and not v.get('placeholder') and v.get('kind') == 'code': by.setdefault(v['name'], int(a, 16))
+    if v.get('name') and not v.get('placeholder') and v.get('kind') == 'code': by.setdefault(v['name'], []).append(int(a, 16))  # all: duplicate statics (2 zlib copies) pair with the best-matching one
 codes.sort()
 names = collections.defaultdict(list); st = set(); objof = {}; cat = []
 for l in open(mp, errors='ignore'):
@@ -48,18 +48,24 @@ _mp = H / 'rounds/missing.tsv'  # missing_check.py output: original functions ou
 MISS = {int(l.split('\t')[0], 16) for l in open(_mp) if l.strip()} if _mp.exists() else set()
 for k, s in enumerate(st):
     if rx and not rx.search(names[s][0]): continue
-    oa = next((by[n] for n in names[s] if n in by), None)
-    if oa is None: continue
+    cand = next((by[n] for n in names[s] if n in by), None)
+    if cand is None: continue
     e = min(st[k + 1] if k + 1 < len(st) else s + 0x400, s + 0x1500)
     try: a = norm(ob, obase, s, e)
     except Exception: continue
     co = {c - s for c in cat[bisect.bisect_right(cat, s):bisect.bisect_left(cat, e)]}  # our catch blocks + in-function refs (catch continuations)
     co |= {int(x, 16) for t in a for x in re.findall(r'\bL([0-9a-f]+)\b', t)}
-    j = bisect.bisect_right(codes, oa)
-    while j < len(codes) and codes[j] in ph and codes[j] - oa in co: j += 1  # registry placeholder there = split inside our function: compare further, never less
-    oe = min(codes[j] if j < len(codes) else oa + 0x400, oa + 0x1500)
-    try: b = norm(gb, gbase, oa, oe)
-    except Exception: continue
+    best = None
+    for oa in cand:
+        j = bisect.bisect_right(codes, oa)
+        while j < len(codes) and codes[j] in ph and codes[j] - oa in co: j += 1  # registry placeholder there = split inside our function: compare further, never less
+        oe = min(codes[j] if j < len(codes) else oa + 0x400, oa + 0x1500)
+        try: b = norm(gb, gbase, oa, oe)
+        except Exception: continue
+        if b == a: best = (oa, oe, b); break
+        if len(cand) == 1 or best is None or difflib.SequenceMatcher(None, a, b).ratio() > difflib.SequenceMatcher(None, a, best[2]).ratio(): best = (oa, oe, b)
+    if best is None: continue
+    oa, oe, b = best
     if a != b:
         r = difflib.SequenceMatcher(None, a, b).ratio()
         d = next(((x, y) for x, y in zip(a, b) if x != y), ('len', '%d/%d' % (len(a), len(b))))

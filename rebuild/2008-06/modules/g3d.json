@@ -31,7 +31,13 @@
     "tree:g3d-6.09-rbx2008/include",
     "tree:g3d-6.09-rbx2008/boost/include",
     "tools/libs/SDL-1.2.11/include"
-   ]
+   ],
+   "exclude": [
+    "Capsule.cpp",
+    "Color3.cpp",
+    "Vector3.cpp"
+   ],
+   "note": "lib7: Capsule/Color3/Vector3 excluded; the upstream /fp:fast objs are masked-byte exact for every function (27/27, 22/22, 28/28 vs 15, 18, 19 here)."
   },
   {
    "name": "native2",
@@ -53,14 +59,14 @@
    "recipe": "g3d-6.09-rbx2008",
    "files": "G3Dcpp/*.cpp",
    "direct": true,
-   "flags": "/O2 /GS- /EHsc /MD"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   {
    "name": "ijg",
    "mode": "direct",
    "dir": "tools/libs/g3d-6.09/source/IJG",
    "files": "*.c",
-   "flags": "/O2 /GS- /MD",
+   "flags": "/O2 /GS- /MD /fp:fast",
    "defines": "WIN32 NDEBUG"
   }
  ],

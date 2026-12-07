@@ -16,6 +16,10 @@ def has_src(sym):
     if not m: return False
     if srcs is None: srcs = [open(os.path.join(NC, f), errors='replace').read() for f in os.listdir(NC) if f.endswith('.cpp') and not f.startswith('Fn_')]
     k = '%s::%s' % (m[2], m[1]); return any(k in s for s in srcs)
+def x87(a, n=400):
+    """>= 15% of the first n instructions are x87 (f*): 12-06 batches 0-2 parked every such row (operand order / scheduling class)"""
+    ins = list(cs.disasm(bytes(img[a - base:a - base + 4 * n]), a))[:n]; ret = next((k for k, i in enumerate(ins) if i.mnemonic == 'ret'), len(ins))
+    body = ins[:ret + 1] or ins; return sum(i.mnemonic.startswith('f') for i in body) >= 0.15 * len(body)
 c = collections.Counter(); keep = []
 for l in open(bd):
     r = l.rstrip('\n').split('\t')
@@ -25,6 +29,7 @@ for l in open(bd):
     k = ('iat-thunk' if s.startswith('jmp dword ptr [') else 'jmp-thunk' if ins and ins[0].mnemonic == 'jmp'
          else 'eh-stub' if len(ins) > 1 and ins[0].mnemonic == 'mov' and 'eax, 0x' in ins[0].op_str and ins[1].mnemonic == 'jmp'
          else 'lib' if r[3].startswith(('zlib', 'G3D:', 'XTP', 'Boost'))
+         else 'x87' if x87(a)
          else 'parked' if os.path.exists(fn) and 'PARKED' in ''.join(open(fn, errors='replace').readlines()[:3])
          else 'no-src' if not has_src(r[1]) else 'agent')
     c[k] += 1
