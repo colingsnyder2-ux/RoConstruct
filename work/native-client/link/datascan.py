@@ -39,7 +39,7 @@ def coffsizes(d):  # {symbol: size} for symbols in data sections: COMDAT sole sy
         vs, rs, ch = secs[sec]; end = rs or vs; l.sort()
         for i, (v, nm) in enumerate(l):
             nx = next((x for x, _ in l[i + 1:] if x > v), end)
-            out.setdefault(nm, (rs if ch & 0x1000 and len(l) == 1 and rs else max(0, nx - v)))
+            out.setdefault(nm, (rs - v if ch & 0x1000 and len(l) == 1 and rs else max(0, nx - v)))  # 12-07: minus the symbol offset (vtable COMDAT: COL ptr at +0, ??_7 at +4)
     return out
 def objsizes():  # {(map obj name, symbol): size}; cached by path+mtime in out/one-build/datascan-coff.json
     cp = R / 'out/one-build/datascan-coff.json'
