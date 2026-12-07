@@ -13,13 +13,4 @@
 
 namespace RBX
 {
-	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager, const std::vector<const Primitive*>& ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
-	{
-		RBXASSERT(G3D::fuzzyEq(unitRay.direction.squaredMagnitude(), 1.0f));
-
-		G3D::Ray searchRay = G3D::Ray::fromOriginAndDirection(unitRay.origin, unitRay.direction * 2048.0f); // MouseCommand::getSearchRay inline
-		Primitive* primitive = contactManager.getHit(searchRay, &ignore, filter, hitPoint);
-
-		return primitive ? PartInstance::fromPrimitive(primitive) : NULL;
-	}
 }

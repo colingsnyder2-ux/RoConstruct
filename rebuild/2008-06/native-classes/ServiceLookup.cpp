@@ -19,10 +19,11 @@ template class std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instan
 template class std::_Tree<std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,boost::shared_ptr<RBX::Instance> > >,0> >;
 
 namespace RBX {
-void ServiceProvider::clearServices(void)
+}
+
+namespace RBX {
+ServiceProvider::ServiceProvider(void)
 {
-    serviceArray.clear();
-    serviceMap.clear();
 }
 }
 

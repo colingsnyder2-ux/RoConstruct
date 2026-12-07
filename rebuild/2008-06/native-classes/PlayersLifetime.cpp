@@ -32,23 +32,6 @@ namespace RBX
 			}
 		};
 
-		Players::Players()
-			: players(std::vector<boost::shared_ptr<Instance>>()),
-			  peer(NULL),
-			  maxPlayers(12)
-		{
-			setName("Players");
-			plugin.reset(new Plugin(this));
-		}
-
-		Players::~Players()
-		{
-			if (peer)
-				peer->DetachPlugin(plugin.get());
-
-			peer = NULL;
-		}
-
 } }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

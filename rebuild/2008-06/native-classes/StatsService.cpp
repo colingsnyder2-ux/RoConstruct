@@ -148,14 +148,6 @@ namespace RBX
 			return dynamic_cast<const Item*>(instance) != NULL;
 		}
 
-		Item* Item::createChildItem(const char* name)
-		{
-			boost::shared_ptr<Item> item = Creatable<Instance>::create<Item>();
-			item->setName(name);
-			item->setParent(this);
-			return item.get();
-		}
-
 		Item* Item::createBoundMemChildItem(const char* name, const size_t& value)
 		{
 			boost::shared_ptr<Item> item = Creatable<Instance>::create<TypedMemItem>(&value);

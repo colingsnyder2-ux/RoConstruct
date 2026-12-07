@@ -41,35 +41,6 @@ namespace RBX
 		return false;
 	}
 
-	// 0060d770
-	Contact* ContactManager::createContact(Primitive* p0, Primitive* p1)
-	{
-		Geometry::GeometryType type0 = p0->getGeometry()->getGeometryType();
-		Geometry::GeometryType type1 = p1->getGeometry()->getGeometryType();
-
-		if (type0 > type1)
-			std::swap(p0, p1);
-
-		type0 = p0->getGeometry()->getGeometryType();
-		type1 = p1->getGeometry()->getGeometryType();
-
-		switch (type0)
-		{
-		case Geometry::GEOMETRY_BALL:
-			switch (type1)
-			{
-			case Geometry::GEOMETRY_BALL:
-				return new BallBallContact(p0, p1);
-			case Geometry::GEOMETRY_BLOCK:
-				return new BallBlockContact(p0, p1);
-			}
-		case Geometry::GEOMETRY_BLOCK:
-			return new BlockBlockContact(p0, p1);
-		default:
-			return NULL;
-		}
-	}
-
 	// 0060d6e0. PARKED near miss (141 bytes against 139): the target keeps `stopped` in the dead stack slot of the
 	// `inside` argument ([esp+0x20], after `inside` is loaded into ebx), this build adds a push ecx slot ([esp+0xf]);
 	// every call, constant and branch agrees. Rejected: declaring `stopped` before world->update() (same 141 bytes);
@@ -93,6 +64,19 @@ namespace RBX
 		}
 		return fastHit;
 	}
+
+#ifdef CONTACTMANAGER_HEADER_DECLARES_ONRELEASEPAIR
+	// 0060cc00 (registry placeholder func_0060cc00; `ret 8`, callers SpatialHash 0065a92e / 0065abba, the pair release
+	// path beside onNewPair 0060d8b0): donor ContactManager::onReleasePair with the 2008 NULL test: Primitive::getContact
+	// 005e7d30, then World::destroyContact 005e9280 through world (+0x4). GUARDED: v8world/ContactManager2008.h does not
+	// declare it (header proposal `void onReleasePair(Primitive* p0, Primitive* p1);` after onNewPair). A scratch build
+	// with that line is byte-identical (38 bytes, relocs masked).
+	void ContactManager::onReleasePair(Primitive* p0, Primitive* p1)
+	{
+		if (Contact* contact = Primitive::getContact(p0, p1))
+			world->destroyContact(contact);
+	}
+#endif
 
 	// 0060d8b0
 	void ContactManager::onNewPair(Primitive* p0, Primitive* p1)

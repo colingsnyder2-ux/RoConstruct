@@ -114,4 +114,3 @@ namespace RBX
 
 // Methods recovered from exact mined packets: field offsets mapped to this header by compiler layout.
 void RBX::Primitive::setCanSleep(bool v) { if (v != canSleep) canSleep = v; }
-void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value) { if (surfaceType[index] != value) surfaceType[index] = value; }
