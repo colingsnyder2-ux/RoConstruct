@@ -1,0 +1,1 @@
+C:\Users\colin\RoConstruct\out\one-build\libs\LuaCpp512.lib=C:\Users\colin\RoConstruct\out\one-build\libs\LuaCpp512xrbxgs.lib
