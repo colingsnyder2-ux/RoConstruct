@@ -124,7 +124,7 @@ for s, c in votes.items():
     vmap[s] = t[0][0]
 def expect(t):  # our pointer target -> expected original VA or None
     if t in names and t in starts:
-        c = {min(by_name[n]) for n in names[t] if n in by_name} | {int(m[1], 16) for n in names[t] for m in [re.search(r'func_([0-9a-f]{8})', n)] if m}
+        c = {a for n in names[t] if n in by_name for a in by_name[n]} | {int(m[1], 16) for n in names[t] for m in [re.search(r'func_([0-9a-f]{8})', n)] if m}
         return c or None  # set of acceptable orig addrs
     sy = symof(t)
     if sy and sy[0] in vmap and sy[0] not in conflict: return {vmap[sy[0]] + t - sy[0]}
@@ -145,9 +145,9 @@ for s in sorted(names):
         while ob[w:w + 2] != b'\0\0': w += 2
         size = min(size, w + 2 - ob0)
     elif n0.startswith('??_R0'): size = min(size, 8 + ob.find(b'\x00', ob0 + 8) - ob0 - 8 + 1)
-    elif n0.startswith('??_7'):  # vtable: leading run of reloc dwords
+    elif n0.startswith('??_7'):  # vtable: leading run of reloc dwords, up to the next vtable's COL pointer (12-07)
         w = 0
-        while w + 4 <= size and s + w in orel: w += 4
+        while w + 4 <= size and s + w in orel and not names.get(struct.unpack_from('<I', ob, ob0 + w)[0], ['?'])[0].startswith('??_R4'): w += 4
         size = min(size, w) if w else size
     elif n0.startswith('__real@'): size = min(size, len(n0[7:]) // 2)
     elif n0.startswith(('__CT??', '??_R1')): size = min(size, 0x1c)  # 12-07: fixed MSVC x86 EH/RTTI record sizes (was gap to the next symbol: __CT rows 'differed' over 3 KB)
