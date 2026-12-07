@@ -39,35 +39,35 @@ namespace RBX
 	// BallBallContact::computeIsColliding 00606e90), Matrix3::transpose 00513510 * Vector3 00476580,
 	// Block::projectToFace 00647b90, CoordinateFrame::pointToWorldSpace 004766a0, magnitude (fsqrt) and the ball's
 	// Geometry slot 4 getRadius.
-	bool BallBlockContact::computeIsColliding(int& onBorder, G3D::Vector3int16& clip, G3D::Vector3& projectionInBlock,
-		float overlapIgnored)
-	{
-		// The primitives stay in registers across the overlapsOrTouches call (`lea eax, [edi + 0x80]` keeps edi) and
-		// give the bodies; geometry and radius reload them through block() / ball() (00607088 / 006070e3).
-		Primitive* ballPrimitive = ballPrim();
-		Primitive* blockPrimitive = blockPrim();
+	// dedup: RBX::BallBlockContact::computeIsColliding defined in BallBlockContactStep.obj
 
-		if (Primitive::aaBoxCollide(*ballPrimitive, *blockPrimitive))
-		{
-			Body* ballBody = ballPrimitive->getBody();
-			Body* blockBody = blockPrimitive->getBody();
 
-			const PV& ballPV = ballBody->getPVUnsafe();
-			const PV& blockPV = blockBody->getPVUnsafe();
 
-			G3D::Vector3 blockToBall = ballPV.position.translation - blockPV.position.translation;
 
-			projectionInBlock = blockPV.position.rotation.transpose() * blockToBall;
 
-			block()->projectToFace(projectionInBlock, clip, onBorder);
 
-			G3D::Vector3 blockPtWorld = blockPV.position.pointToWorldSpace(projectionInBlock);
 
-			return (blockPtWorld - ballPV.position.translation).magnitude() < ball()->getRadius() - overlapIgnored;
-		}
 
-		return false;
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: BallBlockContact::stepContact
 }

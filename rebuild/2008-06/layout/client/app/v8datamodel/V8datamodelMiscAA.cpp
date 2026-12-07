@@ -25,9 +25,9 @@ namespace RBX
 char sResizeTool[] = "Resize";
 ResizeTool::ResizeTool(Workspace* w) : Named<ArrowToolBase, sResizeTool>(w), overHandle(false), moveAxis(0), movePerp(0) {}
 
-template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
-    return new ResizeTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::ResizeTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
 
 template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
     return NativeToolName<ResizeTool>::get();

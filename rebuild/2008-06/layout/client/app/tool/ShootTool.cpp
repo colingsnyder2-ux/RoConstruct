@@ -24,6 +24,6 @@ namespace RBX
 {
 char sSlingshotTool[] = "Slingshot";
 ShootTool::ShootTool(Workspace* w, bool enabled, int delay) : MouseCommand(w), enabled(enabled), delay(delay), remaining(0) {}
-template<> MouseCommand* TToolVerb<SlingshotTool, RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::SlingshotTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
 template<> const Name& Named<ShootTool, sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
 }

@@ -39,8 +39,8 @@ template<> const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const
 {
     return NativeToolName<ModelSetFrontTool>::get();
 }
-template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand()
-{
-    return new ModelSetFrontTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::ModelSetFrontTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
 }

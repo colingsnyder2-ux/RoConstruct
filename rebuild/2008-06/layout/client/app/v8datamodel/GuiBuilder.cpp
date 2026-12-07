@@ -69,20 +69,20 @@ namespace RBX
 	}
 
 #ifdef NATIVE_GUIHUD_PENDING
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatMenu(Adorn* adorn)
-	{
-		boost::shared_ptr<PercentPanel> panel = Creatable<Instance>::create<PercentPanel>(Rect::LEFT, Rect::BOTTOM, G3D::Vector2(2.0f, 26.0f));
-		panel->setName("ChatMenuPanel");
+	// dedup: RBX::GuiBuilder::buildChatMenu defined in GuiHudBuilder2008.obj
 
-		boost::shared_ptr<ChatButton> button = Creatable<Instance>::create<ChatButton>(adorn, "Chat");
-		panel->addGuiItem(button);
 
-		ChatOption* chatRoot = SafeChat::singleton().getChatRoot();
-		std::string code = "";
-		buildChatMenu(chatRoot, code, button);
 
-		return panel;
-	}
+
+
+
+
+
+
+
+
+
+
 #endif
 
 // removed: dead (OPT:REF), no original identity: GuiBuilder::buildGui

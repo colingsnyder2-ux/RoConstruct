@@ -28,16 +28,16 @@ template<class T> struct char_traits;
         ~basic_string();
     };
     typedef basic_string<char, char_traits<char>, allocator<char> > string;
- InsertDecal::InsertDecal(RBX::DataModel * value, char const * text)
-: RBX::EditSelectionVerb(std::string(text), value)
-{
-}
+ // dedup: InsertDecal::InsertDecal defined in DocumentInitialize.obj
+
+
+
 
 #include "InsertObject.h"
 #include <string>
 
- InsertObject::InsertObject(RBX::DataModel * p)
-:RBX::RunStateVerb("Insert Object",p){}
+ // dedup: InsertObject::InsertObject defined in DocumentInitialize.obj
+
 
 #include <afxwin.h>
 #include <afxdlgs.h>

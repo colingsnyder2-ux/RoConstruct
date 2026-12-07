@@ -364,21 +364,21 @@ namespace RBX
 {
     namespace Lua
     {
-        YieldingThreads2008::YieldingThreads2008(ScriptContext* context)
-            : context(context)
-        {
-        }
+        // dedup: RBX::Lua::YieldingThreads2008::YieldingThreads2008 defined in LuaBridge2008Yield.obj
 
-        void YieldingThreads2008::queueWaiter(lua_State* L)
-        {
-            queueWaiter(L, 0.0);
-        }
 
-        void YieldingThreads2008::queueWaiter(lua_State* L, double delay)
-        {
-            RobloxExtraSpace::get(L)->yieldCaptured = true;
-            waitingThreads.push_back(WaitingThread(L, delay));
-        }
+
+
+        // dedup: RBX::Lua::YieldingThreads2008::queueWaiter defined in LuaBridge2008Yield.obj
+
+
+
+
+        // dedup: RBX::Lua::YieldingThreads2008::queueWaiter defined in LuaBridge2008Yield.obj
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: YieldingThreads2008::resume
     }

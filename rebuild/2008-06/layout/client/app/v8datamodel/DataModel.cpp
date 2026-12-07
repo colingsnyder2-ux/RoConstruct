@@ -387,10 +387,10 @@ extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataMod
 double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
 
 namespace RBX {
-DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
-DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
+// dedup: RBX::DataModel::Lock::Lock defined in Fn_0043f1c0.obj
+// dedup: RBX::DataModel::Lock::Lock defined in Fn_0043f1c0.obj
 // removed: dead (OPT:REF), no original identity: Lock::doLock
-DataModel::Lock::~Lock() { delete lock; }
+// dedup: RBX::DataModel::Lock::~Lock defined in Fn_0043f1c0.obj
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

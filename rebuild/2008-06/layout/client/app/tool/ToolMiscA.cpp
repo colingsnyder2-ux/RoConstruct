@@ -12,10 +12,10 @@ template<> const Name& Named<MouseCommand, sGameTool>::getName() const
 {
     return NativeToolName<GameTool>::get();
 }
-template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand()
-{
-    return new GameTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::GameTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 
 MouseCommand* GameTool::isSticky() const { return new GameTool(workspace); }
 void GameTool::onMouseIdle(const UIEvent& event) { onMouseHover(event); }

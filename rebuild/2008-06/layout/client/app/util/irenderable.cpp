@@ -25,19 +25,19 @@ void RBX::SpatialHash::doStats() const {}
 
 namespace RBX
 {
-	IRenderable::~IRenderable()
-	{
-		RBXASSERT(index2d == -1);
-		RBXASSERT(index3d == -1);
-		RBXASSERT(bucket == NULL);
-	}
+	// dedup: RBX::IRenderable::~IRenderable defined in IRenderable.obj
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: IRenderable::shouldRenderSetDirty
-	IRenderableBucket::~IRenderableBucket()
-	{
-		RBXASSERT(renderable2ds.size() == 0);
-		RBXASSERT(renderable3ds.size() == 0);
-	}
+	// dedup: RBX::IRenderableBucket::~IRenderableBucket defined in IRenderable.obj
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: IRenderableBucket::onAdded
 // removed: dead (OPT:REF), no original identity: IRenderableBucket::recomputeShouldRender

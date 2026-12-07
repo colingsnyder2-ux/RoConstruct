@@ -71,16 +71,16 @@ namespace RBX
 }
 
 // disassociateState (inlined into removeScript 005ad030: ThreadRef node association at Script +0xec)
-void ScriptContext::disassociateState(Script* script)
-{
-	Association<Instance>& assoc = script->assoc;
+// dedup: RBX::ScriptContext::disassociateState defined in ScriptContext2008State.obj
 
-	if (assoc.contains<Lua::ThreadRef::NodePtr>())
-	{
-		assoc.get<Lua::ThreadRef::NodePtr>()->eraseAllRefs();
-		assoc.remove<Lua::ThreadRef::NodePtr>();
-	}
-}
+
+
+
+
+
+
+
+
 
 // INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by
 // closeState 005ae280, incremented by openState 005aefa0, which keeps its own copy in ScriptContextRecovery_005aefa0.cpp).
@@ -93,96 +93,96 @@ static int contextCount = 0;
 // yieldEvent +0x1a8 (~vector<WaitingThread> 005ad190), "Exception thrown while cleaning up Lua: %s" 00834728,
 // lua_close 00623e30, contextCount 00976b74, LuaAllocator::getHeapStats 005c8960 / clearHeapMax 005c8930 on
 // allocator +0x1f0 and "Script memory leaks..." 008346fc. 2008 difference: no "Script Heap Stats" info line.
-void ScriptContext::closeState()
-{
-	if (globalState)
-	{
-		commandLineSandbox.reset();
+// dedup: RBX::ScriptContext::closeState defined in ScriptContext2008State.obj
 
-		try
-		{
-			Lua::ThreadRef::Node::get(globalState)->eraseAllRefs();
 
-			std::set<Script*> copy = scripts;
-			std::for_each(copy.begin(), copy.end(), boost::bind(&ScriptContext::disassociateState, this, _1));
 
-			yieldEvent.reset(NULL);
-		}
-		catch (std::exception& e)
-		{
-			StandardOut::singleton()->print(MESSAGE_ERROR, "Exception thrown while cleaning up Lua: %s", e.what());
-		}
 
-		lua_close(globalState);
-		contextCount--;
 
-		{
-			size_t heapSize, heapCount, maxHeapSize, maxHeapCount;
-			allocator->getHeapStats(heapSize, heapCount, maxHeapSize, maxHeapCount);
-			allocator->clearHeapMax();
 
-			if (contextCount == 0 && (heapSize > 0 || heapCount > 0))
-				StandardOut::singleton()->print(MESSAGE_ERROR, "Script memory leaks: %d bytes, %d blocks", heapSize, heapCount);
-		}
 
-		globalState = NULL;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 005ad030
-void ScriptContext::removeScript(Script* script)
-{
-	if (scripts.erase(script))
-	{
-		disassociateState(script);
+// dedup: RBX::ScriptContext::removeScript defined in ScriptContext2008State.obj
 
-		std::vector<boost::shared_ptr<Script> >::iterator it = std::find(pendingScripts.begin(), pendingScripts.end(), shared_from(script));
-		if (it != pendingScripts.end())
-			pendingScripts.erase(it);
-	}
-}
+
+
+
+
+
+
+
+
+
 
 // 005ac610 (donor reportError with the 2008 differences: the "%s" error line is printed first; with stack tracing off
 // it is printed once more (jump 005ac84f); at most 12 levels, "%s, line %d[ - %s %s]" per level, "   stack end" only
 // when the walk ran out of levels before the cap).
-void ScriptContext::reportError(lua_State* thread)
-{
-	lua_Debug ar;
+// dedup: RBX::ScriptContext::reportError defined in ScriptContext2008State.obj
 
-	StandardOut::singleton()->print(MESSAGE_ERROR, "%s", lua_tostring(thread, -1));
 
-	if (DebugSettings::singleton().stackTracingEnabled)
-	{
-		if (lua_getstack(thread, 0, &ar))
-		{
-			bool hasStack = false;
-			int level = 0;
-			do
-			{
-				if (!lua_getstack(thread, level++, &ar))
-					break;
 
-				if (lua_getinfo(thread, "nSlu", &ar) && ar.currentline >= 0)
-				{
-					hasStack = true;
-					char source[0x40];
-					luaO_chunkid(source, ar.source, 0x40);
-					if (ar.name)
-						StandardOut::singleton()->print(MESSAGE_INFO, "%s, line %d - %s %s", source, ar.currentline, ar.namewhat, ar.name);
-					else
-						StandardOut::singleton()->print(MESSAGE_INFO, "%s, line %d", source, ar.currentline);
-				}
-			} while (level < 12);
 
-			if (hasStack && level < 12)
-				StandardOut::singleton()->print(MESSAGE_INFO, "   stack end");
-		}
-	}
-	else
-	{
-		StandardOut::singleton()->print(MESSAGE_ERROR, "%s", lua_tostring(thread, -1));
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 005afd60 (donor onServiceProvider without the Instance::onServiceProvider call: the original has none between the
 // statsItem release (00456e80 at 005afdf5) and the newProvider test (005afdfa), as in Script::onServiceProvider 00586bf0).
@@ -190,44 +190,44 @@ void ScriptContext::reportError(lua_State* thread)
 // create<StatsService> 00458610, create<Stats::Item, const char*> 005adb70 ("Lua" 0083498c),
 // createBoundChildItem<bool> 004b60c0 ("disabled" 00834980, scriptsDisabled +0x1ac), createChildItem<int> 005a55a0
 // ("threads" 00834978, getThreadCount 005a9120), create<RunService> 004530f0, shared_from 00618a40, addListener 004218a0.
-void ScriptContext::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-{
-	Notifier<RunService, RunTransition>::disconnect(runService, this);
-	Notifier<RunService, Heartbeat>::disconnect(runService, this);
+// dedup: RBX::ScriptContext::onServiceProvider defined in ScriptContext2008State.obj
 
-	if (oldProvider && !newProvider)
-		closeState();
 
-	if (statsItem)
-	{
-		statsItem->setParent(NULL);
-		statsItem.reset();
-	}
 
-	RunService* newRunService;
 
-	if (newProvider)
-	{
-		Stats::StatsService* statsService = newProvider->create<Stats::StatsService>();
-		if (statsService)
-		{
-			statsItem = Creatable<Instance>::create<Stats::Item>("Lua");
-			statsItem->setParent(statsService);
-			statsItem->createBoundChildItem("disabled", scriptsDisabled);
-			statsItem->createChildItem<int>("threads", boost::bind(&ScriptContext::getThreadCount, this));
-		}
 
-		newRunService = newProvider->create<RunService>();
-	}
-	else
-	{
-		newRunService = NULL;
-	}
 
-	runService = shared_from(newRunService);
-	Notifier<RunService, RunTransition>::connect(runService, this);
-	Notifier<RunService, Heartbeat>::connect(runService, this);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 005abf90 (static pushArguments of the donor; bound by executeInNewThread 005b0480 through function_obj vtable
 // 008345ac): checked vector iteration calling LuaArguments::push 005aba50 per value, summing the pushed counts.
@@ -275,10 +275,10 @@ static void readNoResults(lua_State*, size_t)
 }
 
 // 005b03b0
-void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name)
-{
-	executeInNewThread(identity, script, name, boost::bind(&pushNoArguments, _1), boost::bind(&readNoResults, _1, _2));
-}
+// dedup: RBX::ScriptContext::executeInNewThread defined in ScriptContext2008State.obj
+
+
+
 
 // 005aeb80 (registry placeholder func_005aeb80, 323 B, ret 0x44 = thread + two boost::function closures by
 // value). Identity: the donor tools/openrbx ScriptContext.cpp ScriptContext::resume(thread, pushArguments, readResults)

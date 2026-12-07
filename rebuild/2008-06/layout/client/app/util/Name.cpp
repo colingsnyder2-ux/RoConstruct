@@ -131,10 +131,10 @@ boost::mutex& moo2()
 	return mutex2;
 }
 
-void initMoo()
-{
-	moo2();
-}
+// dedup: initMoo defined in FamA_NameDeclare_00553f90.obj
+
+
+
 
 static const RBX::Name* nullName;
 static void initNullName()
@@ -161,15 +161,15 @@ namespace RBX
 		}
 	}
 
-	const Name& Name::lookup(const char* sName)
-	{
-		if (!sName)
-		{
-			return getNullName();
-		}
+	// dedup: RBX::Name::lookup defined in FamA_NameLookup_00554290.obj
 
-		return lookup(std::string(sName));
-	}
+
+
+
+
+
+
+
 }
 
 // 2008-06 native ServiceProvider / Creatable template instances for Stats::StatsService in the CRobloxReportView unit

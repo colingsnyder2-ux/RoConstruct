@@ -19,43 +19,43 @@ namespace RBX
 				Mark::markTlsIndex = TlsAlloc();
 		}
 
-		Bucket::Bucket()
-			: sampleTimeSpan(0),
-			  wallTimeSpan(0),
-			  frames(0)
-		{
-		}
+		// dedup: RBX::Profiling::Bucket::Bucket defined in Profiling.obj
 
-		Bucket& Bucket::operator+=(const Bucket& other)
-		{
-			this->sampleTimeSpan += other.sampleTimeSpan;
-			this->wallTimeSpan += other.wallTimeSpan;
-			this->frames += other.frames;
 
-			return *this;
-		}
+
+
+
+
+		// dedup: RBX::Profiling::Bucket::operator+= defined in Profiling.obj
+
+
+
+
+
+
+
 
 		// 005c4340: the bucket span is read from the process-wide setting at 0094f638 (.data, initial 0.01; defined in
 		// NativeGlobalData2008.cpp, set by DebugSettings::setProfilerBucketTimeSpan), not a literal: the target loads
 		// fld qword ptr [0094f638].
-		Profiler::Profiler(const char* name)
-			: bucketTimeSpan(profilerBucketTimeSpan),
-			  currentBucket(0),
-			  lastSampleTime(G3D::System::getTick()),
-			  name(name)
-		{
-		}
+		// dedup: RBX::Profiling::Profiler::Profiler defined in Profiling.obj
 
-		CodeProfiler::CodeProfiler(const char* name)
-			: Profiler(name),
-			  parent(NULL)
-		{
-		}
 
-		CountProfiler::CountProfiler(const char* name)
-			: Profiler(name), lastCount(0)
-		{
-		}
+
+
+
+
+
+		// dedup: RBX::Profiling::CodeProfiler::CodeProfiler defined in Profiling.obj
+
+
+
+
+
+		// dedup: RBX::Profiling::CountProfiler::CountProfiler defined in Profiling.obj
+
+
+
 
 // removed: dead (OPT:REF), no original identity: Profiler::getData
 // removed: dead (OPT:REF), no original identity: Bucket::getFrameTime

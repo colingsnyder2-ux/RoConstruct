@@ -18,7 +18,7 @@
 
 #include "ViewNew/RenderBaseMesh.h"
 namespace RBX { namespace RenderBase {
-Mesh::ShadowSurface::ShadowSurface() {}
+// dedup: RBX::RenderBase::Mesh::ShadowSurface::ShadowSurface defined in client_rbxview_ShadowSurface.cpp.obj
 Mesh::ShadowSurface::~ShadowSurface() {}
 const G3D::ReferenceCountedPointer<Mesh::Level> Mesh::detailLevel(float detail) const
 {

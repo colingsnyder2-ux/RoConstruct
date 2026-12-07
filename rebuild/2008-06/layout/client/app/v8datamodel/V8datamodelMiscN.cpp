@@ -29,9 +29,9 @@ namespace RBX
 {
 	// 0059b970: the vtable stores, the ContentId (+0x3c8) / Primitive (+0x228) / IRenderable (+0x1cc) / Notifier member
 	// teardown and the tail call of ~DescribedCreatable<PartInstance, PVInstance, sPart> (00598df0 / 00599ea0).
-	PartInstance::~PartInstance()
-	{
-	}
+	// dedup: RBX::PartInstance::~PartInstance defined in PartInstanceLifetime.obj
+
+
 
 #ifdef PRIMITIVE_HEADER_DECLARES_SET_UNKNOWN0X14
 	// 00598c20 ?setName@PartInstance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z

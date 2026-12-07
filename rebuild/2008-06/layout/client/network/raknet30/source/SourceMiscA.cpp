@@ -217,10 +217,10 @@ namespace RBX
 	{
 		// Defining the real constructor emits the class vftable (00824ee4); its slot 0 is the
 		// implicit scalar deleting destructor at 004b6290.
-		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
-			: replicator(replicator)
-		{
-		}
+		// dedup: RBX::Network::InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver defined in NetworkPhysicsSenders2008.obj
+
+
+
 	}
 }
 

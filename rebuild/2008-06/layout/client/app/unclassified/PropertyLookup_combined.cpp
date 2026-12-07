@@ -30,10 +30,10 @@ Class* Classes::lookup(const ClassDescriptor& descriptor, bool recursive) const
 }}}
 
 namespace RBX { namespace Metadata {
-RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool recursive) const
-{
-    return classes ? classes->lookup(descriptor, recursive) : NULL;
-}
+// dedup: RBX::Metadata::Reflection::lookup defined in client_app_v8datamodel_Value.cpp.obj
+
+
+
 
 RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::PropertyDescriptor& descriptor) const
 {

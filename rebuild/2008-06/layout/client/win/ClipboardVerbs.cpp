@@ -21,8 +21,8 @@
 #include <string>
 
 __declspec(noinline) void use(){CutVerb x(0);}
- CopyVerb::CopyVerb(RBX::DataModel * p)
-:RBX::EditSelectionVerb("Copy",p){}
+ // dedup: CopyVerb::CopyVerb defined in DocumentInitialize.obj
+
 
 #include <afxwin.h>
 #include <sstream>

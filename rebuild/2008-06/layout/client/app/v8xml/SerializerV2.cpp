@@ -65,12 +65,12 @@ void SerializerV2::isolateHandles(XmlElement* root)
 // CRobloxDoc::handle_455580 at 00455744 and loadXML 00593570 at 00593690; both are call sites, not functions).
 // Same ArchiveBinder object: ArchiveBinder() 00592940, the data model's Instance::readChildren 0055b6a0 (public in v8tree/Instance.h), resolveRefs 00592720 called directly,
 // ~ArchiveBinder 005931e0 (EH state 0, handler 007d1df8). Body follows openrbx v8xml/SerializerV2.cpp.
-void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
-{
-	ArchiveBinder binder;
-	dataModel->readChildren(root, binder);
-	binder.resolveRefs();
-}
+// dedup: SerializerV2::load defined in SerializerV2Load.obj
+
+
+
+
+
 
 #ifdef NATIVE_INSTANCE_READ_DECLARED
 // 00593250 (`ret 8`). Callees: findAttribute 0057c2b0, getValue(int&) 0057c4f0, ArchiveBinder() 00592940,

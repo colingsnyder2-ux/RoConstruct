@@ -27,11 +27,11 @@ namespace RBX
 
 namespace RBX
 {
-	Link::Link()
-		: body(NULL)
-	{
-		stateIndex = Body::getNextStateIndex();
-	}
+	// dedup: RBX::Link::Link defined in Leaves2008RevoluteLink.obj
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: Link::reset
 // removed: dead (OPT:REF), no original identity: RevoluteLink::computeChildInParent

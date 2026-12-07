@@ -49,17 +49,17 @@ struct UngroupOperation {
 };
 
 // INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed); see experiments/overlays/studio-verbs-ungroup evidence copy.
-void UngroupOperation::operator()(const boost::shared_ptr<Instance>& item) const {
-    if (item->numChildren() > 0) {
-        for (unsigned int i = 0; i < item->numChildren(); ++i) {
-            Instance* child = item->getChild(i);
-            children->push_back(child);
-        }
-        item->removeAllChildren();
-        item->setParent(NULL);
-        *changed = true;
-    }
-}
+// dedup: RBX::UngroupOperation::operator() defined in Fn_00580d10.obj
+
+
+
+
+
+
+
+
+
+
 
 void UngroupSelectionVerb::doIt(IDataState* state) {
     checkRunPermissions(dataModel);

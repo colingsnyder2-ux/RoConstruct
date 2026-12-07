@@ -9,15 +9,15 @@
 
 namespace RBX
 {
-	MouseCommand::MouseCommand(Workspace* workspace)
-		: workspace(workspace),
-		  capturedMouse(false)
-	{
-	}
+	// dedup: RBX::MouseCommand::MouseCommand defined in MouseCommand.obj
 
-	MouseCommand::~MouseCommand()
-	{
-	}
+
+
+
+
+	// dedup: RBX::MouseCommand::~MouseCommand defined in MouseCommand.obj
+
+
 
 	bool MouseCommand::characterCanReach(const G3D::Vector3& hitPoint) const
 	{
@@ -40,43 +40,43 @@ namespace RBX
 		return primitive ? PartInstance::fromPrimitive(primitive) : NULL;
 	}
 
-	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager, const Primitive* ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
-	{
-		std::vector<const Primitive*> ignorePrims;
-		ignorePrims.push_back(ignore);
+	// dedup: RBX::MouseCommand::getMousePart defined in MouseCommand.obj
 
-		return getMousePart(unitRay, contactManager, ignorePrims, filter, hitPoint, maxSearchGrid);
-	}
+
+
+
+
+
 
 	G3D::Ray MouseCommand::getSearchRay(const G3D::Ray& unitRay)
 	{
 		return G3D::Ray::fromOriginAndDirection(unitRay.origin, unitRay.direction * 2048.0f);
 	}
 
-	G3D::Ray MouseCommand::getSearchRay(const UIEvent& uiEvent, ICameraOwner* _workspace)
-	{
-		G3D::Ray unitRay = getUnitMouseRay(uiEvent, _workspace);
-		return getSearchRay(unitRay);
-	}
+	// dedup: RBX::MouseCommand::getSearchRay defined in MouseCommand.obj
 
-	G3D::Ray MouseCommand::getSearchRay(const UIEvent& uiEvent) const
-	{
-		return getSearchRay(uiEvent, workspace);
-	}
 
-	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent, ICameraOwner* _workspace)
-	{
-		return _workspace->getGCamera().worldRay(
-			uiEvent.mousePosition.x, 
-			uiEvent.mousePosition.y, 
-			G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y)
-		);
-	}
 
-	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent) const
-	{
-		return getUnitMouseRay(uiEvent, workspace);
-	}
+
+
+	// dedup: RBX::MouseCommand::getSearchRay defined in MouseCommand.obj
+
+
+
+
+	// dedup: RBX::MouseCommand::getUnitMouseRay defined in MouseCommand.obj
+
+
+
+
+
+
+
+
+	// dedup: RBX::MouseCommand::getUnitMouseRay defined in MouseCommand.obj
+
+
+
 
 	PartInstance* MouseCommand::getPart(const UIEvent& uiEvent, const HitTestFilter* filter, G3D::Vector3& hitWorld)
 	{

@@ -60,10 +60,10 @@ template<> const Name& Named<MouseCommand, sHammerTool>::getName() const
 {
     return NativeToolName<HammerTool>::get();
 }
-template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand()
-{
-    return new HammerTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::HammerTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }
 
 // Explicit instantiations: they give this file the same symbols as the original object,

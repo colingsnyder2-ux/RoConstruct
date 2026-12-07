@@ -22,14 +22,14 @@ namespace boost {
 template<class Target, class Source>
 Target polymorphic_cast(Source* x);
 
-template<>
-RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase* x)
-{
-	RBX::Network::Player* tmp = dynamic_cast<RBX::Network::Player*>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
+// dedup: boost::polymorphic_cast<class RBX::Network::Player *,class RBX::Reflection::DescribedBase> defined in dup5_client_network_Player.obj
+
+
+
+
+
+
+
 
 }
 

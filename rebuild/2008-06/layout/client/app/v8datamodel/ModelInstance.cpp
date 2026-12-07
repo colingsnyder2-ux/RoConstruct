@@ -47,9 +47,9 @@ namespace RBX
 // is defined, so the destructor definition below is what produces the thunk.
 namespace RBX {
 
-ModelInstance::~ModelInstance()
-{
-}
+// dedup: RBX::ModelInstance::~ModelInstance defined in client_app_v8datamodel_V8datamodelMiscBY.cpp.obj
+
+
 
 } // namespace RBX
 

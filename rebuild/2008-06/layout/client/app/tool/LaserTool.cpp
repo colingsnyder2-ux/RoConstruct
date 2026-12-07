@@ -64,8 +64,8 @@ template<> const Name& Named<MouseCommand, sLaserTool>::getName() const
 {
     return NativeToolName<LaserTool>::get();
 }
-template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand()
-{
-    return new LaserTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::LaserTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }

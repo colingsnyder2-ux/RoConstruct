@@ -218,13 +218,13 @@ namespace RBX
 	// shared): dynamic_cast<PartInstance*> (TypeDescriptor 0092dd50) -> setRenderImportance(1.0f) 0059dd50, otherwise
 	// dynamic_cast<ModelInstance*> (TypeDescriptor 00932a40) and recursion through for_eachChild. Generalizes the donor
 	// Humanoid::onLocalHumanoidEnteringWorkspace per-limb setRenderImportance(1.0f) calls to every part of the character.
-	void setCharacterRenderImportance(Instance* instance)
-	{
-		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
-			part->setRenderImportance(1.0f);
-		else if (ModelInstance* model = dynamic_cast<ModelInstance*>(instance))
-			model->for_eachChild(&setCharacterRenderImportance);
-	}
+	// dedup: RBX::setCharacterRenderImportance defined in AppUnit454_2008WndServices.obj
+
+
+
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

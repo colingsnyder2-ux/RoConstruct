@@ -163,22 +163,22 @@ public:
 };
 
 // 00559230: tail-calls for_eachChild 00558ff0
-void Instance::onAddListener(Listener<Instance, DescendantAdded>* listener) const
-{
-    for_eachChild(RaiseDescendentAdded2(this, listener));
-}
+// dedup: RBX::Instance::onAddListener defined in AppUnit558_2008Instance.obj
+
+
+
 
 // 00558d90: end() is read before begin(), as in for_eachChild
-void Instance::onAddListener(Listener<Instance, ChildAdded>* listener) const
-{
-    if (children) {
-        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator end = c->end();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin();
-        for (; iter != end; ++iter)
-            Notifier<Instance, ChildAdded>::raise(ChildAdded(iter->get()), listener);
-    }
-}
+// dedup: RBX::Instance::onAddListener defined in AppUnit558_2008Instance.obj
+
+
+
+
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: Instance::onDescendentRemoving
 // removed: dead (OPT:REF), no original identity: Instance::write
@@ -557,18 +557,18 @@ namespace RBX {
 
 namespace RBX {
 extern long instanceCount;
-Instance::Instance() : parent(0), name("Instance"), archivable(true)
-{
-    InterlockedIncrement(&instanceCount);
-}
-Instance::Instance(const char* value) : parent(0), name(value), archivable(true)
-{
-    InterlockedIncrement(&instanceCount);
-}
-Instance::~Instance()
-{
-    InterlockedDecrement(&instanceCount);
-}
+// dedup: RBX::Instance::Instance defined in InstanceLifetime.obj
+
+
+
+// dedup: RBX::Instance::Instance defined in InstanceLifetime.obj
+
+
+
+// dedup: RBX::Instance::~Instance defined in InstanceLifetime.obj
+
+
+
 }
 
 #ifndef NATIVE_INSTANCE_EXTERNAL_CREATE_CHILD

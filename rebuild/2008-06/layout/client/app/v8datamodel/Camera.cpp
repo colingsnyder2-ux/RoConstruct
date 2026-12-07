@@ -56,50 +56,50 @@ namespace RBX
 // removed: dead (OPT:REF), no original identity: Camera::setCameraFocus
 	// 005ce0d0 ?zoomExtents@Camera@RBX@@QAEXVExtents@2@ABVRect2D@G3D@@W4ZoomType@12@@Z
 	// (expand 0.1f 0081e704, scale 1.1f 0083a6e4, G3D::isFinite 004a5940)
-	void Camera::zoomExtents(Extents extents, const G3D::Rect2D& viewPort, Camera::ZoomType zoomType)
-	{
-		G3D::CoordinateFrame currentCoord = gCamera.getCoordinateFrame();
-		extents.expand(0.1f);
+	// dedup: RBX::Camera::zoomExtents defined in Camera.obj
 
-		if (zoomType != ZOOM_CHAR_PART_DRAG || cameraType == CUSTOM_CAMERA)
-		{
-			if (cameraType == FIXED_CAMERA)
-			{
-				G3D::Vector3 scaler = extents.center() - cameraFocus.translation;
-				cameraFocus.translation += scaler;
-				cameraGoal.translation += scaler;
-			}
 
-			float low;
-			if (zoomType == ZOOM_OUT_ONLY || zoomType == ZOOM_CHAR_PART_DRAG)
-				low = goalToFocusDistance();
-			else
-				low = distanceMin();
 
-			float current = goalToFocusDistance();
 
-			if (zoomType == ZOOM_CHAR_PART_DRAG)
-				extents.scale(1.1f);
 
-			if (G3D::isFinite(low) && G3D::isFinite(current) && G3D::isFinite(distanceMax()))
-				tryZoomExtents(low, current, distanceMax(), extents, viewPort);
 
-			cameraGoal = gCamera.getCoordinateFrame();
-			setGCameraCoordinateFrame(currentCoord);
-			tellCameraMoved();
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005ce400 ?zoomExtents@Camera@RBX@@QAE_NABVRect2D@G3D@@@Z (computeCameraOwnerExtents is vtable slot 0x10)
-	bool Camera::zoomExtents(const G3D::Rect2D& viewPort)
-	{
-		if (ICameraOwner* owner = getCameraOwner())
-		{
-			zoomExtents(owner->computeCameraOwnerExtents(), viewPort, ZOOM_IN_OR_OUT);
-			return true;
-		}
-		return false;
-	}
+	// dedup: RBX::Camera::zoomExtents defined in Camera.obj
+
+
+
+
+
+
+
+
 }
 
 // 005ccb50: real name from the identity registry; body byte-proved against the native headers (named lane)

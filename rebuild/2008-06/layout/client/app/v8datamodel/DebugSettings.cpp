@@ -146,31 +146,31 @@ namespace RBX
 		sing = NULL;
 	}
 
-	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc()         // 00564a60
-		: EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
-	{
-		addPair(DebugSettings::DontReport, "DontReport");
-		addPair(DebugSettings::Prompt, "Prompt");
-		addPair(DebugSettings::Report, "Report");
-	}
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::DebugSettings::ErrorReporting>::EnumDesc<enum RBX::DebugSettings::ErrorReporting> defined in DebugSettings.obj
+
+
+
+
+
+
 
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
-	Reflection::EnumDesc<World::EThrottle>::EnumDesc()                      // 00564be0
-		: EnumDescriptor("EnviromentalPhysicsThrottle", typeid(World::EThrottle))
-	{
-		addPair(World::DefaultAuto, "DefaultAuto");
-		addPair(World::Disabled, "Disabled");
-		addPair(World::Random, "Random");
-		addPair(World::Always, "Always");
-	}
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::World::EThrottle>::EnumDesc<enum RBX::World::EThrottle> defined in DebugSettings.obj
+
+
+
+
+
+
+
 #endif
 
-	Reflection::EnumDesc<Debugable::AssertAction>::EnumDesc()               // 00564d70
-		: EnumDescriptor("AssertAction", typeid(Debugable::AssertAction))
-	{
-		addPair(Debugable::CrashOnAssert, "CrashOnAssert");
-		addPair(Debugable::IgnoreAssert, "IgnoreAssert");
-	}
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::Debugable::AssertAction>::EnumDesc<enum RBX::Debugable::AssertAction> defined in DebugSettings.obj
+
+
+
+
+
 
 	// Dynamic initializers 007f2c30..007f3200, in this order (Functionality 5 = STANDARD, 4 = STREAMING).
 	static Reflection::PropDescriptor<DebugSettings, float> prop_ShaderModel("ShaderModel", "Profile", &DebugSettings::shaderModel, NULL, Reflection::PropertyDescriptor::STANDARD);
@@ -204,14 +204,14 @@ namespace RBX
 	static Reflection::EnumPropDescriptor<DebugSettings, Debugable::AssertAction> prop_AssertAction("AssertAction", "Errors", &DebugSettings::getAssertAction, &DebugSettings::setAssertAction, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::EnumPropDescriptor<DebugSettings, DebugSettings::ErrorReporting> prop_ErrorReporting("errorReporting", "Errors", &DebugSettings::getErrorReporting, &DebugSettings::setErrorReporting, Reflection::PropertyDescriptor::STANDARD);
 
-	DebugSettings::DebugSettings()
-		: stackTracingEnabled(true),
-		  ioEnabled(false),
-		  soundWarnings(false),
-		  errorReporting(Prompt)
-	{
-		setName("Diagnostics");
-	}
+	// dedup: RBX::DebugSettings::DebugSettings defined in DebugSettings.obj
+
+
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: DebugSettings::getShowPartCoordinateFrames
 #ifdef NATIVE_DEBUGSETTINGS_PENDING

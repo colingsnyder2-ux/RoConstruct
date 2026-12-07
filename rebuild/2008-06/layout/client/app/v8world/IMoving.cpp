@@ -37,10 +37,10 @@ namespace RBX
 namespace RBX
 {
 // removed: dead (OPT:REF), no original identity: IMoving::notifyMoved
-	IMovingManager::IMovingManager()
-	{
-		current = moving.end();
-	}
+	// dedup: RBX::IMovingManager::IMovingManager defined in IMovingManager.obj
+
+
+
 
 // removed: dead (OPT:REF), no original identity: IMoving::setMovingManager
 }

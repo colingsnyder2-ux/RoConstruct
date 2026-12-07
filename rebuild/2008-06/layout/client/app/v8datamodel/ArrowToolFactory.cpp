@@ -23,10 +23,10 @@
 namespace RBX
 {
 char sArrowTool[] = "Arrow";
-template<> MouseCommand* TToolVerb<ArrowTool, RunStateVerb>::newMouseCommand()
-{
-    return new ArrowTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::ArrowTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
 template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const
 {
     return NativeToolName<ArrowTool>::get();

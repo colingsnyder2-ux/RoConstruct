@@ -21,12 +21,12 @@ char sAxisMoveTool[] = "AxisMove";
 bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 void recordCameraHistory(const char*, const Instance*);
 
-AxisMoveTool::AxisMoveTool(Workspace* w)
-	: Named<ArrowToolBase, sAxisMoveTool>(w), cursor("ArrowCursor"), dragging(false) {}
+// dedup: RBX::AxisMoveTool::AxisMoveTool defined in client_app_v8datamodel_workspace.cpp.obj
 
-template<> MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand() {
-	return new AxisMoveTool(dataModel->getWorkspace());
-}
+
+// dedup: RBX::TToolVerb<class RBX::AxisMoveTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
 template<> const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const {
 	return NativeToolName<AxisMoveTool>::get();
 }

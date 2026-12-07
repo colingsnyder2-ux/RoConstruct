@@ -58,10 +58,10 @@ template<> const Name& Named<MouseCommand, sGrabTool>::getName() const
 {
     return NativeToolName<GrabTool>::get();
 }
-template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand()
-{
-    return new GrabTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::GrabTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Instance *> >;

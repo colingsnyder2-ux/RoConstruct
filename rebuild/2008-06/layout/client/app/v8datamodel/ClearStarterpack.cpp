@@ -58,9 +58,9 @@ void ClearStarterpack::doIt(IDataState*)
 
 namespace RBX
 {
-ClearStarterpack::ClearStarterpack(RBX::DataModel* dm)
-    : Verb(dm, std::string("ClearStarterpack")),
-      dataModel(dm)
-{
-}
+// dedup: RBX::ClearStarterpack::ClearStarterpack defined in BasicVerbConstructors.obj
+
+
+
+
 }

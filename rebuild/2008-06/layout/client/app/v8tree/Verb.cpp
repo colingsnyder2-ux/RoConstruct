@@ -62,16 +62,16 @@ template class std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Na
 template class std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >;
 template class std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >;
 
-RBX::Verb::~Verb()
-{
-	if (container) container->verbs.erase(&name);
-}
+// dedup: RBX::Verb::~Verb defined in VerbBaseLifetime.obj
+
+
+
 
 template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator>;
 
 #include "v8tree/VerbContainer.h"
 
-RBX::VerbContainer::VerbContainer(VerbContainer* parent) : parent(parent) {}
+// dedup: RBX::VerbContainer::VerbContainer defined in VerbContainer.obj
 
 // removed: dead (OPT:REF), no original identity: VerbContainer::setVerbParent
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> > >;

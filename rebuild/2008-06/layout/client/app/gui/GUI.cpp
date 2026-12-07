@@ -1,7 +1,7 @@
 #include "gui/Gui.h"
 
 namespace RBX {
-GuiItem::GuiItem() : guiSize(0, 0) { setName("Unnamed GuiItem"); }
+// dedup: RBX::GuiItem::GuiItem defined in GuiItem.obj
 }
 
 // removed: dead (OPT:REF), no original identity: GuiItem::onDescendentRemoving
@@ -127,10 +127,10 @@ namespace RBX
 }
 
 namespace RBX {
-PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-	: TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
-{
-}
+// dedup: RBX::PercentPanel::PercentPanel defined in GuiPanels.obj
+
+
+
 }
 
 namespace RBX

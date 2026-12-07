@@ -240,14 +240,14 @@ namespace RBX {
 
 #include <boost/date_time/posix_time/posix_time.hpp>
 
-RBX::ScriptContext::ScriptContext()
-    : globalState(NULL), scripts(std::less<Script*>()),
-      nextPendingScripts(boost::posix_time::second_clock::local_time()),
-      scriptsDisabled(false), exeTime0(0), exeTime1(0), exeState(0)
-{
-    setName("Script Context");
-}
-RBX::ScriptContext::~ScriptContext() {}
+// dedup: RBX::ScriptContext::ScriptContext defined in ScriptContextLifetime.obj
+
+
+
+
+
+
+// dedup: RBX::ScriptContext::~ScriptContext defined in ScriptContextLifetime.obj
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config>;

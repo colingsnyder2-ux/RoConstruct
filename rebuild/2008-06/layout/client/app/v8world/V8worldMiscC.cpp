@@ -24,10 +24,10 @@ namespace RBX
 // removed: dead (OPT:REF), no original identity: SpatialBox::unionOf
 	// 006592b0 (cdecl, hidden result first): the cell index of a scaled point: floor of each component to int, z evaluated first
 	// (the x87 sequence floors z, y, x through MSVCR90 floor and fistp). INFERRED name; out of line (called from 00659510).
-	__declspec(noinline) Vector3int32 floorCells(const G3D::Vector3& v)
-	{
-		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
-	}
+	// dedup: RBX::floorCells defined in SpatialHashHelpers_00659510.obj
+
+
+
 
 // removed: dead (OPT:REF), no original identity: SpatialHash::computeMinMax
 }

@@ -29,28 +29,28 @@ bool XmlNameValuePair::getValue(std::string& value) const
 	return false;
 }
 
-bool XmlNameValuePair::getValue(const RBX::Name*& value) const
-{
-	if (valueType == NAME) {
-		value = nameValue;
-		return true;
-	}
+// dedup: XmlNameValuePair::getValue defined in client_app_v8xml_XmlElement.cpp.obj
 
-	if (valueType == STRING) {
-		value = &RBX::Name::declare(stringValue->c_str(), -1);
 
-		XmlNameValuePair* self = const_cast<XmlNameValuePair*>(this);
 
-		self->clearValue();
 
-		self->nameValue = value;
-		self->valueType = NAME;
 
-		return true;
-	}
 
-	return false;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 {

@@ -28,13 +28,13 @@
 
 namespace Ogre
 {
-	TwoDManager::TwoDManager()
-	{
-	}
+	// dedup: Ogre::TwoDManager::TwoDManager defined in OgreRbxNodeTwoDManager.obj
 
-	TwoDManager::~TwoDManager()
-	{
-	}
+
+
+	// dedup: Ogre::TwoDManager::~TwoDManager defined in OgreRbxNodeTwoDManager.obj
+
+
 
 // removed: dead (OPT:REF), no original identity: TwoDManager::renderQueueEnded
 	// INFERRED (owner rule 2026-11-11): Batch, createVertexBuffer 006829a0 and prepareRenderState 006825b0 names;

@@ -33,8 +33,8 @@ namespace RBX
 
 	// The shared headers declare these copy constructors (004116f0 for ChildAdded) without a body; the raise bodies copy the
 	// event inline, so the defaults are defined here.
-	ChildAdded::ChildAdded(const ChildAdded& other) : child(other.child) {}
-	ServiceRemoving::ServiceRemoving(const ServiceRemoving& other) : service(other.service) {}
+	// dedup: RBX::ChildAdded::ChildAdded defined in fresh_NotifierRaiseTemplates2008.obj
+	// dedup: RBX::ServiceRemoving::ServiceRemoving defined in fresh_NotifierRaiseTemplates2008.obj
 	ServiceAdded::ServiceAdded(const ServiceAdded& other) : service(other.service) {}
 
 	template void Notifier<Instance, ChildAdded>::raise(ChildAdded, Listener<Instance, ChildAdded>*) const;

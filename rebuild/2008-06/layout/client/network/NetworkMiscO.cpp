@@ -28,11 +28,11 @@ void FilePacketLogger::WriteLog(const char* str)
 	}
 }
 
-FilePacketLogger::~FilePacketLogger()
-{
-	if (packetLogFile)
-		fclose(packetLogFile);
-}
+// dedup: FilePacketLogger::~FilePacketLogger defined in NetworkClientServer2008Peer.obj
+
+
+
+
 
 char* FilePacketLogger::UserIDTOString(unsigned char id)
 {

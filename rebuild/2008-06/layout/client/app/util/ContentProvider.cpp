@@ -78,10 +78,10 @@ void ContentProvider::sub_00562670(const ContentId& id, ::RBX::RequestResult& re
 }
 
 namespace RBX {
-ContentId ContentId::fromAssets(const char* path) {
- std::string prefix("rbxasset://");
- return ContentId(prefix + path);
-}
+// dedup: RBX::ContentId::fromAssets defined in ContentIdAssets.obj
+
+
+
 }
 
 // Isolated layout/lifetime trial; donor ContentProvider is a different singleton class.
@@ -132,14 +132,14 @@ template<> Reflection::ClassDescriptor& Reflection::Described<ContentProvider, s
     static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), "ContentProvider");
     return descriptor;
 }
-ContentProvider::ContentProvider()
-{
-    requestProcessor.reset(new worker_thread(boost::bind(&ContentProvider::processRequests, this), "rbx_content"));
-}
-ContentProvider::~ContentProvider()
-{
-    requestProcessor->join();
-}
+// dedup: RBX::ContentProvider::ContentProvider defined in ContentProvider.obj
+
+
+
+// dedup: RBX::ContentProvider::~ContentProvider defined in ContentProvider.obj
+
+
+
 #endif
 }
 

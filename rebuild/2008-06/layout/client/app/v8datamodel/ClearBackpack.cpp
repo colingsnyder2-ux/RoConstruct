@@ -52,10 +52,10 @@ void ClearBackpack::doIt(IDataState*) {
 
 namespace RBX
 {
-ClearBackpack::ClearBackpack(DataModel* dm)
-    : Verb(dm ? static_cast<VerbContainer*>(dm) : 0,
-           std::string("ClearBackpack")),
-      dataModel(dm)
-{
-}
+// dedup: RBX::ClearBackpack::ClearBackpack defined in BasicVerbConstructors.obj
+
+
+
+
+
 }

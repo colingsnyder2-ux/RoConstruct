@@ -53,18 +53,18 @@ RBX::RevoluteLink* MotorJoint::resetLink()
 
 namespace RBX
 {
-	MotorJoint::MotorJoint()
-		: link(new RevoluteLink()),
-		  currentAngle(0.0f),
-		  maxVelocity(0.0f),
-		  desiredAngle(0.0f)
-	{
-	}
+	// dedup: RBX::MotorJoint::MotorJoint defined in WorldJointMotor.obj
 
-	MotorJoint::~MotorJoint()
-	{
-		delete link;
-	}
+
+
+
+
+
+
+	// dedup: RBX::MotorJoint::~MotorJoint defined in WorldJointMotor.obj
+
+
+
 
 // removed: dead (OPT:REF), no original identity: MotorJoint::stepUi
 }
