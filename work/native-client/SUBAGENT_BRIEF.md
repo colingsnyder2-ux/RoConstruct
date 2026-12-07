@@ -54,3 +54,11 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
 ## 1:1 limits (12-07)
 - Never stub vendor/library classes (boost, STL, MFC, XTP, G3D, Ogre) with an inferred layout: include the real headers (tools/rbxgs/Client/boost_1_34_1, tools/libs/...). A byte-exact result built on stub vendor classes is not shipped.
 - No `volatile`, dummy locals or other constructs added only to steer codegen. Report "not exact" instead.
+
+## Before writing a missing function (12-07 audit)
+- Check `rounds/rootcall.tsv` (python link/rootcall.py): if its caller is "not in ours", an exact obj links NOTHING
+  (/OPT:REF). Work on the caller (or report its bounds) instead. 12-07: 7 exacts written for unlinked callers.
+- Check `rounds/shadow.tsv` (python link/shadow.py): a native .rows exact that is "linked but not exact" only needs the
+  native obj ahead of the winning obj (link/shadowins.py, link/shadowtry.sh), no new source.
+- Missing-placeholder sizes in missroots.tsv are instruction counts of a registry bounds fragment, not bytes.
+- Report <= 15 lines: addr, symbol, file, exact/near, integration action. No narrative.
