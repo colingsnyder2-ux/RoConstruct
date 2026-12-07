@@ -174,7 +174,8 @@ namespace RBX
 			}
 			virtual bool equalValues(const DescribedBase* a, const DescribedBase* b) const
 			{
-				return getValue(b) == getValue(a);
+				// Original order (00563ff0 double: a first; 0059b2a0 Vector3 / 0048bb40 BrickColor member operator==: argument b first).
+				return getValue(a) == getValue(b);
 			}
 
 			virtual bool hasStringValue() const
