@@ -9,6 +9,12 @@ namespace Soundscape {
 
 void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
+// 005b6590 (ICF-folded with Player::getCharacter: mov eax, [ecx+0x170]; ret): AmbientReverb getter
+ReverbType SoundService::getAmbientReverb() const
+{
+	return ambientReverb;
+}
+
 void SoundService::updateAmbientReverb()
 		{
 			if (system)
