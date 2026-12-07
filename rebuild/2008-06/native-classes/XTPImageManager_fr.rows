@@ -1,0 +1,6 @@
+006b98c0=?IsPngBitmapResource@CXTPImageManagerIcon@@SAHPAUHINSTANCE__@@PBD@Z
+006badf0=?LoadAlphaBitmap@CXTPImageManagerIcon@@SAPAUHBITMAP__@@PAUHINSTANCE__@@PBD@Z
+006b9970=?IsAlphaBitmapResource@CXTPImageManagerIcon@@SAHPAUHINSTANCE__@@PBD@Z
+006bbb80=?LoadToolbar@CXTPImageManager@@ABEHIAAPAIAAHAAVCSize@@@Z
+006ba1c0=?_ImageList_GetImageCount@CComCtlWrapper@@QAEHPAU_IMAGELIST@@@Z
+006ba410=?_ImageList_GetIcon@CComCtlWrapper@@QAEPAUHICON__@@PAU_IMAGELIST@@HI@Z
