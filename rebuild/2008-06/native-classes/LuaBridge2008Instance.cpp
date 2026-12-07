@@ -648,7 +648,6 @@ template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
 // no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >;
 // no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
 template class RBX::Reflection::TypedPropertyDescriptor<int>;
 template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
