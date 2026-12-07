@@ -125,3 +125,4 @@ caller N: donor-only caller, cut it (1:1-safe). caller Y/A: caller body is wrong
 ## 12-07 late: fresh/ and __LINE__ hazards
 - canonical.rsp links ~136 objs straight from out/one-build/fresh/. refresh_one.sh now writes out/one-build/fresh/next/STEM.obj for those (nativeswap picks it up); never copy objs into fresh/ by hand.
 - Cutting/adding lines in a unit with asserts shifts __LINE__ immediates in later functions (G3DRenderDevice: 4 rows). nativededup.py pads cuts with blank lines; do the same in hand cuts. If the loser is the original's home file (asserts match its line numbers), cut the OTHER copy instead.
+- 12-07 audit: edit files containing backslashes/CRLF via a small .py script file (or the Edit tool), never inline heredoc python (escapes get mangled). Merge lane rounds with `bash work/native-client/link/mergeround.sh OUT lane1 lane2 ...`.
