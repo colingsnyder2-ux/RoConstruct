@@ -11,7 +11,7 @@
    "dir": "rebuild/2008-06/native-layers/g3d-0",
    "files": "*.cpp *.c",
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-   "defines": "",
+   "defines": "NDEBUG",
    "extra_includes": [
     "tree:g3d-6.09-rbx2008",
     "tree:g3d-6.09-rbx2008/include",
@@ -25,7 +25,7 @@
    "dir": "rebuild/2008-06/native-layers/g3d-1",
    "files": "*.cpp *.c",
    "flags": "/O2 /GS- /EHsc /MD",
-   "defines": "",
+   "defines": "NDEBUG",
    "extra_includes": [
     "tree:g3d-6.09-rbx2008",
     "tree:g3d-6.09-rbx2008/include",
@@ -45,7 +45,7 @@
    "dir": "rebuild/2008-06/native-layers/g3d-2",
    "files": "*.cpp *.c",
    "flags": "/O2 /GS- /EHsc /MD /fp:fast",
-   "defines": "",
+   "defines": "NDEBUG",
    "extra_includes": [
     "tree:g3d-6.09-rbx2008",
     "tree:g3d-6.09-rbx2008/include",
@@ -59,7 +59,8 @@
    "recipe": "g3d-6.09-rbx2008",
    "files": "G3Dcpp/*.cpp",
    "direct": true,
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+   "extra_defines": "NDEBUG"
   },
   {
    "name": "ijg",

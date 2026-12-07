@@ -11,6 +11,9 @@ def imps(p):
         for i in e.imports: s.add((e.dll.decode().lower(), i.name.decode() if i.name else '#%d' % i.ordinal))
     return s
 io, iu = imps(o), imps(u)
+with open(os.path.join(H, 'rounds/imports-diff.tsv'), 'w') as f:  # input of import_callers.py (both directions)
+    for k, s in (('missing', io - iu), ('extra', iu - io)):
+        for d, n in sorted(s): f.write('%s\t%s\t%s\n' % (k, d, n))
 print('imports: orig %d ours %d | missing %d extra %d' % (len(io), len(iu), len(io - iu), len(iu - io)))
 for k, s in (('missing', io - iu), ('extra', iu - io)):
     c = collections.Counter(d for d, _ in s); print('  %s by dll:' % k, ' '.join('%s=%d' % x for x in c.most_common(8)))
