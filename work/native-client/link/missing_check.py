@@ -51,7 +51,8 @@ for j, oa in enumerate(B.codes):
     if tuple(x.split(' ')[0] for x in b) in shp: c['shape-present (operands differ)'] += 1; continue
     if oa in cal: c['callee-present (paired via caller)'] += 1; continue
     if oa in adn: c['addr-named analog present'] += 1; continue
-    kind = 'missing-placeholder' if phd else 'missing-named'; c[kind] += 1
+    # unaligned start = EH catch/unwind funclet or split tail: appears only when its parent links exact (never an agent row)
+    kind = 'missing-funclet' if oa & 0xf else 'missing-static-init' if 0x7f0000 <= oa < 0x80e000 else 'missing-placeholder' if phd else 'missing-named'; c[kind] += 1
     rows.append('%08x\t%s\t%d\t%s' % (oa, kind, len(b), n))
 open(out, 'w').write('\n'.join(rows) + '\n')
 for k, n in c.most_common(): print('%-22s %d' % (k, n))
