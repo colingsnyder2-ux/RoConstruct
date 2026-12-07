@@ -4,14 +4,30 @@
 #include "util/standardout.h"
 #include "security/SecurityContext.h"
 #include "Network/API.h"
+#include "CAboutRobloxDialog.h"
+#include "CRobloxDHtmlDialog.h"
+#include "CIDEDocManager.h"
+#include "CRobloxDoc.h"
+#include "CApp2008.h"
+#include "v8datamodel/DebugSettings.h"
 
-IMPLEMENT_DYNAMIC(CRobloxApp, CWinApp)
+CString applicationBaseUrl();
 
-// The original map (openrbx Roblox.cpp:125) also routes ID_APP_ABOUT, ID_HELP, 0x80de, WM_USER+2, 0x80f1 and 0x8101 to members that are not recovered yet.
+
+// Original map at 00816c58 (12 entries).
 BEGIN_MESSAGE_MAP(CRobloxApp, CWinApp)
+    ON_COMMAND(ID_APP_ABOUT, OnAppAbout)
     ON_COMMAND(ID_FILE_NEW, CWinApp::OnFileNew)
     ON_COMMAND(ID_FILE_OPEN, CWinApp::OnFileOpen)
     ON_COMMAND(ID_FILE_PRINT_SETUP, CWinApp::OnFilePrintSetup)
+    ON_COMMAND(ID_HELP, OnHelp)
+    ON_UPDATE_COMMAND_UI(ID_HELP, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x80de, OnObjectBrowser)
+    ON_UPDATE_COMMAND_UI(0x80de, OnUpdateAlwaysEnable)
+    ON_THREAD_MESSAGE(WM_USER + 2, OnQuitMessage)
+    ON_COMMAND(0x80f1, OnNewPlayDocument)
+    ON_UPDATE_COMMAND_UI(0x80f1, OnUpdateReportErrors)
+    ON_COMMAND(0x8101, OnReportErrors)
 END_MESSAGE_MAP()
 
 CRobloxApp::CRobloxApp() : CWinApp(NULL), logManager("Roblox")
@@ -20,6 +36,79 @@ CRobloxApp::CRobloxApp() : CWinApp(NULL), logManager("Roblox")
 
 CRobloxApp::~CRobloxApp()
 {
+}
+
+// Original 00449d20.
+void CRobloxApp::OnAppAbout()
+{
+    CAboutRobloxDialog dlg(NULL);
+    dlg.DoModal();
+}
+
+// Original 00449d90.
+void CRobloxApp::OnHelp()
+{
+    CString parameters;
+    parameters.Format("url.dll,FileProtocolHandler %s", "http://wiki.roblox.com");
+    ShellExecute(AfxGetMainWnd()->m_hWnd, "open", "rundll32.exe", parameters, NULL, SW_SHOWDEFAULT);
+}
+
+// Original 0042e550 (ICF-folded with CBrowserView::OnUpdateRefresh).
+void CRobloxApp::OnUpdateAlwaysEnable(CCmdUI* ui)
+{
+    ui->Enable(TRUE);
+}
+
+// Original 0044a2e0.
+void CRobloxApp::OnObjectBrowser()
+{
+    static_cast<CIDEDocManager*>(m_pDocManager)->templates[3]->OpenDocumentFile(NULL, TRUE);
+}
+
+// Original 00449550.
+void CRobloxApp::OnQuitMessage(WPARAM, LPARAM)
+{
+    if (AfxGetMainWnd()) {
+        FlashWindow(AfxGetMainWnd()->m_hWnd, FALSE);
+        AfxMessageBox(0xc4, 0, (UINT)-1);
+    }
+    AfxPostQuitMessage(0);
+}
+
+// Original 0044a300.
+void CRobloxApp::OnNewPlayDocument()
+{
+    static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->templates[1]->OpenDocumentFile(NULL, TRUE))->handle_455c30();
+}
+
+// Original 0044ce20.
+void CRobloxApp::OnUpdateReportErrors(CCmdUI* ui)
+{
+    switch (RBX::DebugSettings::singleton().errorReporting) {
+    case RBX::DebugSettings::Prompt:
+        if (CApp::hasErrorFiles()) ui->Enable(TRUE);
+        break;
+    case RBX::DebugSettings::Report:
+        ui->Enable(TRUE);
+        break;
+    }
+}
+
+// Original 0044ce70.
+void CRobloxApp::OnReportErrors()
+{
+    if (CApp::hasErrorFiles()) {
+        switch (RBX::DebugSettings::singleton().errorReporting) {
+        case RBX::DebugSettings::Prompt: {
+            CRobloxDHtmlDialog dialog(0x7c, applicationBaseUrl() + "/Error/ReportDialog.aspx", 0);
+            dialog.DoModal();
+            break;
+        }
+        case RBX::DebugSettings::Report:
+            CApp::uploadErrorFiles(applicationBaseUrl() + "/Error/Dmp.ashx");
+            break;
+        }
+    }
 }
 
 int CRobloxApp::Run()
@@ -51,11 +140,7 @@ class CBrowserDocManager : public CDocManager {
 public:
     CBrowserDocManager();              // 00449650 (sizeof 36)
 };
-class CIDEDocManager : public CDocManager {
-    CDocTemplate* templates[4];        // +20..+2c
-public:
-    CIDEDocManager(bool);              // 00449910 (sizeof 48)
-};
+// CIDEDocManager (00449910, sizeof 48) comes from CIDEDocManager.h.
 class NativeAtlModule { public: HRESULT RegisterServer(BOOL, const CLSID*); }; // 0044bea0
 // LogManager::ReportException (00428850) comes from LogManager.h via CRobloxApp.h
 class NativeClassRegistration { public: NativeClassRegistration(); };             // 005c3ca0

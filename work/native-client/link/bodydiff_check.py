@@ -48,7 +48,7 @@ _mp = H / 'rounds/missing.tsv'  # missing_check.py output: original functions ou
 MISS = {int(l.split('\t')[0], 16) for l in open(_mp) if l.strip()} if _mp.exists() else set()
 for k, s in enumerate(st):
     if rx and not rx.search(names[s][0]): continue
-    cand = next((by[n] for n in names[s] if n in by), None)
+    cand = next((by[n] for n in names[s] + [p + m[1] for n in names[s] for m in [re.match(r'\?(\w+)@@[YZ]', n)] if m for p in ('_', '')] if n in by), None)  # LuaCpp: C++-mangled free fn vs registry C name
     if cand is None: continue
     e = min(st[k + 1] if k + 1 < len(st) else s + 0x400, s + 0x1500)
     try: a = norm(ob, obase, s, e)

@@ -38,7 +38,7 @@ for p in pre:
         pb, o = l.split('=', 1); o = '"%s"' % ab(o).strip('"')
         if o in out: continue
         if not os.path.exists(o.strip('"')): sys.exit('ERROR %s: missing obj %s' % (p, o))
-        k = next((i for i, x in enumerate(out) if base(x) == pb.lower() and x.strip().strip('"').lower().endswith('.obj')), None)
+        k = next((i for i, x in enumerate(out) if base(x) == pb.lower() and x.strip().strip('"').lower().endswith(('.obj', '.lib'))), None)
         if k is None: print('WARN', p, 'insert predecessor missing, appended:', pb); out.append(o)
         else: out.insert(k + 1, o)
         ni += 1
