@@ -13,3 +13,7 @@ Fixed today: #265 new[] (149), #3659/#3936 CRobloxApp no DECLARE_DYNAMIC (150), 
 | extra codecvt<wchar_t,char> ctor/dtor (Boostconvert), ios_base ctor (Sparkles attribution) | not examined | - |
 
 Registry relabels awaiting owner: 00664ac0 = read_string (not llex), 006279d0 = scanformat (not str_format).
+
+## Data axis (datascan.py, 12-06)
+- datascan.py: content-based .rdata/.data compare (46 s). Canonical 156: .rdata exact 3401 + unverified-reloc 3681, reloc-differ 594, bytes-differ 25, conflicting 84; .data exact 94 + 180, reloc-differ 43, bytes-differ 15. Most differ rows are extent/vote false positives.
+- Real class: __FILE__ strings. Original has 13 relative (`.\glg3dcpp\VAR.cpp`, `.\Workspace.cpp`) and 7 absolute header paths (`d:\Roblox\Releases\2008.06.17\Client\Rendering\g3d\include\G3D/Table.h`, `d:\roblox\releases\2008.06.17\client\rendering\ogresdk\include\OgreAny.h`); ours has 10 `C:\Users\...\RoConstruct\...` paths (also a local path leak). Fix = build-environment: compile those units with cwd = project dir and relative source args, headers reached via a `d:\Roblox\Releases\2008.06.17\...` tree (subst/junction), case as the original.
