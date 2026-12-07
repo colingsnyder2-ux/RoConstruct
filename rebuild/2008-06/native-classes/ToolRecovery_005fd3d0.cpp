@@ -2,15 +2,17 @@
 // 2008-06 native RBX::Tool (inactive): state-walk members of the original Tool unit 005fd3a0..006004d0.
 // Statement order from donor tools/rbxgs v8datamodel/Tool.cpp (roc_espclaude_cc7153d713b9aac6.cpp.i).
 #include "v8datamodel/Tool.h"
+#include "v8datamodel/ScriptMouseCommand.h"
 
 namespace RBX
 {
-	// 005fd3d0: single-instruction tail call. INFERRED: fn_00642fc0 is the unresolved target of the
-	// original 5-byte jmp; the name is not in the identity registry, so the member is kept as sub_005fd3d0.
-	extern void fn_00642fc0();
+	// 005fd3d0: single-instruction tail call (jmp 00642fc0 with ecx unchanged). 00642fc0 is the real
+	// ScriptMouseCommand::~ScriptMouseCommand (native-classes/ScriptMouseCommand.cpp: stores the ScriptMouseCommand vtables
+	// 0084a894 / 0084a87c, mouse->setCommand(NULL), disconnect_all_slots). INFERRED: the receiver is reached through a cast;
+	// the original owner of the 005fd3d0 body is not in the registry (the ToolMouseCommand destructor shares this shape).
 	void Tool::sub_005fd3d0()
 	{
-		fn_00642fc0();
+		reinterpret_cast<ScriptMouseCommand*>(this)->ScriptMouseCommand::~ScriptMouseCommand();
 	}
 
 	// 0097b7e0 is the C-linkage data symbol _prop_BackendToolState (identity registry), defined static in

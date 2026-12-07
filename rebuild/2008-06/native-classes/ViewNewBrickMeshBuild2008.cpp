@@ -54,13 +54,10 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-#ifdef BRICKMESH_HEADER_DECLARES_APPEND_BEVEL_QUAD
 		// 004dcaa0 (thiscall ret 0x18, this unused; only caller the seven-argument buildBevel 004e3720, four calls):
 		// four shared vertices from the Mesh geometry statics (vertexArray 009738f0, normalArray 009738fc,
 		// texCoordArray 00973934) through allocVertex 00548000, stored to corners[0..3], then one quad on
 		// level->indexArray (append 004dc6a0 on copies of the four indices). INFERRED: the name.
-		// Blocked: ViewNew/BrickMesh.h must declare the member and ViewNew/RenderBaseMesh.h must give BrickMesh
-		// access to visibleGeometry / texCoordArray (both headers belong to the ViewNew owner).
 		void BrickMesh::appendBevelQuad(RenderBase::Mesh::LevelRef& level, int a, int b, int c, int d, int* corners)
 		{
 			// The int corners bind to the unsigned append parameters through copies (the original copies all four).
@@ -70,7 +67,6 @@ namespace RBX
 			corners[3] = allocVertex(visibleGeometry.vertexArray[d], visibleGeometry.normalArray[d], texCoordArray[d], true);
 			level->indexArray.append(corners[0], corners[1], corners[2], corners[3]);
 		}
-#endif
 
 		void buildShadowBox(const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices)
 		{
@@ -140,3 +136,6 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<Lookup,Variations
 template class std::allocator<std::pair<Lookup const ,Variations> >;
 template class std::vector<G3D::Vector3,std::allocator<G3D::Vector3> >;
 template class std::vector<unsigned short,std::allocator<unsigned short> >;
+
+// 004de250: std::vector<G3D::Vector3>::push_back (instantiated here; exact via rc.py check).
+template void std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >::push_back(const G3D::Vector3&);
