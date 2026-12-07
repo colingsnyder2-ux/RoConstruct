@@ -21,18 +21,31 @@ struct Holder
     virtual const void *type() const;
 };
 
-// INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
-struct BadCast
+// INFERRED: std::bad_cast as MSVCR90 exports it (std::exception base: vptr, what string, free flag); its constructor
+// is an import (0x802864), so the call goes through the import slot, not through a local definition.
+namespace std {
+class bad_cast
 {
-    unsigned long storage[3];
-    BadCast();
-    ~BadCast();
+public:
+    __declspec(dllimport) bad_cast(const char *);
+    virtual ~bad_cast();
+    virtual const char *what() const;
+private:
+    const char *_m_what;
+    int _m_doFree;
 };
+}
 
-inline BadCast::BadCast()
+namespace boost {
+// INFERRED: boost::bad_any_cast : std::bad_cast; its virtual members are defined elsewhere in the exe
+// (dtor 0040a360, scalar deleting dtor 0040a370), the constructor is inline (bad_cast ctor import, then vptr store).
+class bad_any_cast : public std::bad_cast
 {
-    construct_bad_cast(this, "bad cast");
-    storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
+public:
+    bad_any_cast() : std::bad_cast("bad cast") {}
+    virtual ~bad_any_cast();
+    virtual const char *what() const;
+};
 }
 
 extern "C" void *__cdecl fn_00584590(Holder **operand)
@@ -51,7 +64,7 @@ extern "C" void *__cdecl fn_00584590(Holder **operand)
         }
     }
 
-    BadCast error;
+    boost::bad_any_cast error;
     fn_0040a3f0(&error);
 }
 
