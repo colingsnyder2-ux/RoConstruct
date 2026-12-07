@@ -129,6 +129,19 @@ def expect(t):  # our pointer target -> expected original VA or None
     sy = symof(t)
     if sy and sy[0] in vmap and sy[0] not in conflict: return {vmap[sy[0]] + t - sy[0]}
 BD = {}
+R0Q = {}
+GIX = {}
+def equiv(da, db):  # 12-07: our pointer target da proven equivalent to original target db (registry/vote map, folded body, GUID content, or R0 name content)
+    ex = expect(da)
+    if ex is not None: return db in ex or samebody(da, db) or sameguid(da, db)
+    if not R0Q:
+        lo, hi = [(l, h) for l, h, n in gsec if n == '.data'][0]; seg = gb[lo - gbase:hi - gbase]
+        for a_ in names:
+            if names[a_][0].startswith('??_R0') and secof(osec, a_) == '.data':
+                blob = ob[a_ - obase + 8:ob.find(b'\x00', a_ - obase + 8) + 1]; k = seg.find(blob)
+                if k >= 8 and seg.find(blob, k + 1) < 0: R0Q[a_] = lo + k - 8
+        R0Q[0] = 0
+    return R0Q.get(da) == db
 def sameguid(da, db):  # 12-07: pointer to a GUID/IID: the 16 bytes at both targets are equal
     if not names.get(da, ['?'])[0].startswith(('__GUID_', '_IID_', '_CLSID_')) or not secof(gsec, db): return False
     return ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16]
@@ -173,6 +186,17 @@ for va in list(ok_):  # 12-07: walk the RTTI graph from each RTTI-paired vtable:
             bo, bg = dw(ob, obase, ao + 4 * i), dw(gb, gbase, ag + 4 * i); rpair(bo, bg)
             rpair(dw(ob, obase, bo), dw(gb, gbase, bg)); rpair(dw(ob, obase, bo + 24), dw(gb, gbase, bg + 24))
     except struct.error: pass
+for s in list(names):  # 12-07: pointers inside an already-paired record pair the pointee (vote noise paired bss 1-byte AFX_CLASSINIT objects / entry counts wrongly)
+    if s in conflict or s not in vmap: continue
+    n0, q = names[s][0], vmap[s]
+    try:
+        if n0.startswith('?class') and n0[-20:-1] == '@@2UCRuntimeClass@@' and s + 0x18 in orel and q + 0x18 in grel:
+            t_ = dw(ob, obase, s + 0x18)
+            if names.get(t_, ['?'])[0].startswith('?_init_'): rpair(t_, dw(gb, gbase, q + 0x18))
+        elif n0.startswith('?eventsinkMap@') and s + 8 in orel and q + 8 in grel:
+            t_ = dw(ob, obase, s + 8)
+            if names.get(t_, ['?'])[0].startswith('?_eventsinkEntryCount'): rpair(t_, dw(gb, gbase, q + 8))
+    except struct.error: pass
 qc = collections.Counter(vmap[s] for s in vmap if s not in conflict)
 rows = []; tot = collections.defaultdict(lambda: collections.Counter()); bad = collections.Counter()
 for s in sorted(names):
@@ -180,8 +204,9 @@ for s in sorted(names):
     if sec not in ('.rdata', '.data') or s in OI: continue
     if filt and filt not in objof.get(s, ''): continue
     end = min(symof(s)[1], [h for l, h, n in osec if l <= s < h][0]); size = end - s
-    if size <= 0: continue
+    if size <= 0 or names[s][0] in ('___rtc_izz', '___rtc_tzz'): continue  # 12-07: RTC section start/end markers carry no data
     n0 = names[s][0]; ob0 = s - obase
+    r0 = n0.startswith('??_R0') or ob[ob0 + 8:ob0 + 11] == b'.?A'  # 12-07: type descriptor, also when its symbol is a label (expected_type)
     cz = CSZ.get((objof.get(s, ''), n0))
     if cz: size = min(size, cz)
     if s in R2N: size = min(size, R2N[s])  # 12-07: base class array length from its ??_R3
@@ -193,13 +218,14 @@ for s in sorted(names):
         w = ob0
         while ob[w:w + 2] != b'\0\0': w += 2
         size = min(size, w + 2 - ob0)
-    elif n0.startswith('??_R0'): size = min(size, 8 + ob.find(b'\x00', ob0 + 8) - ob0 - 8 + 1)
-    elif n0.startswith('??_7'):  # vtable: leading run of reloc dwords, up to the next vtable's COL pointer (12-07)
+    elif r0: size = min(size, 8 + ob.find(b'\x00', ob0 + 8) - ob0 - 8 + 1)
+    elif n0.startswith(('??_7', '??_S')):  # vtable (12-07: ??_S local vftable too): leading run of reloc dwords, up to the next vtable's COL pointer (12-07)
         w = 0
         while w + 4 <= size and s + w in orel and secof(osec, struct.unpack_from('<I', ob, ob0 + w)[0]) == '.text' and not names.get(struct.unpack_from('<I', ob, ob0 + w)[0], ['?'])[0].startswith(('??_R4', '?GetThisMessageMap@', '?GetThisEventSinkMap@')): w += 4  # slots point into .text; stop at the next COL / AFX map getter
         size = min(size, w) if w else size
     elif n0.startswith(('_IID_', '__GUID_', '_CLSID_')): size = min(size, 16)
     elif n0.startswith(('___rtc_', '___xi_', '___xc_', '___xp_', '___xt_')): size = min(size, 4)
+    elif re.search(r'@@[0-3][MNHIJK][AB]$', n0): size = min(size, 8 if re.search(r'@@[0-3]N[AB]$', n0) else 4)  # 12-07: scalar static (float/double/int): gap to the next symbol over-sized scaleValue (16 B)
     elif n0.startswith('__real@'): size = min(size, len(n0[7:]) // 2)
     elif n0.startswith(('__CT??', '??_R1')): size = min(size, 0x1c)  # 12-07: fixed MSVC x86 EH/RTTI record sizes (was gap to the next symbol: __CT rows 'differed' over 3 KB)
     elif n0.startswith(('__TI', '??_R3')): size = min(size, 0x10)
@@ -221,7 +247,7 @@ for s in sorted(names):
                 if o % 4 == 0 and o + 4 <= size and (a_ in orel or b_ in grel):
                     da, db = struct.unpack_from('<I', ob, a_ - obase)[0], struct.unpack_from('<I', gb, b_ - gbase)[0]
                     if da == db and a_ in orel and b_ in grel and expect(da) is None: continue
-                    if o and n0.startswith('??_7') and b_ not in grel and db == 0: break  # 12-07: original vtable ends (zero pad); ours runs into a neighbour
+                    if o and n0.startswith(('??_7', '??_S')) and b_ not in grel and db == 0: break  # 12-07: original vtable ends (zero pad); ours runs into a neighbour
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
@@ -230,12 +256,25 @@ for s in sorted(names):
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
                 if ob[a_ - obase] != gb[b_ - gbase]: status = 'bytes-differ +%x' % o
-    if (status.startswith('bytes-differ') or status == 'unmapped') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
+    if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 0 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k
-    if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped') and n0.startswith('??_R0') and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
+    if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped') and r0 and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase + 8:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 8 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k - 8
+    if status.startswith(('bytes-differ', 'reloc-differ')) and size % 4 == 0 and size <= 64 and not r0 and any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; find the unique original record with equal bytes, equal reloc layout and every pointer target proven equivalent
+        lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; cand = []
+        if sec not in GIX:
+            GIX[sec] = collections.defaultdict(list)
+            for k in range(lo, hi - 3, 4): GIX[sec][-1 if k in grel else dw(gb, gbase, k)].append(k)
+        for k in GIX[sec][-1 if s in orel else dw(ob, obase, s)]:
+            for o in range(0, size, 4):
+                ra = s + o in orel
+                if ra != (k + o in grel) or (not ra and dw(ob, obase, s + o) != dw(gb, gbase, k + o)): break
+            else: cand.append(k)
+        if len(cand) <= 12:  # many structural matches = all-pointer record (ambiguous); verify targets only for a short list
+            cand = [k for k in cand if all(equiv(dw(ob, obase, s + o), dw(gb, gbase, k + o)) for o in range(0, size, 4) if s + o in orel)]
+            if len(cand) == 1: status, q = 'exact-moved', cand[0]
     if status == 'exact' and unv: status = 'exact-unverified-relocs'
     rows.append((names[s][0][:80], objof.get(s, ''), '%08x' % q if q else '', str(size), status, '%08x' % s))
     k = status.split()[0]; tot[sec][k] += 1
