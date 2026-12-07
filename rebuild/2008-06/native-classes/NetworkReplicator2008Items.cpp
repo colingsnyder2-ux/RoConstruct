@@ -138,7 +138,7 @@ namespace RBX
 					// Guid::readableString reads it inline (the 2008 getGuid() registers first; util/GuidItem.h proposal).
 					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s.%s >> %s",
 						instance->getClassName().c_str(),
-						(const_cast<Instance*>(instance.get())->registerGuid(), instance->getGuid()).readableString(4).c_str(),
+						instance->getGuid().readableString(4).c_str(),
 						desc.name.c_str(),
 						replicator.remotePlayerId.ToString(true));
 				}
@@ -171,7 +171,6 @@ namespace RBX
 		// `lea ecx,[instance+8]`, the instance pointer loaded once): util/GuidItem.h proposal. Unit-local, no body.
 		static inline const Guid& registeredGuidOf(const Instance* instance)
 		{
-			const_cast<Instance*>(instance)->registerGuid();
 			return instance->getGuid();
 		}
 

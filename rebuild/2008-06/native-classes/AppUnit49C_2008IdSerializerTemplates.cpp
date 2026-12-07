@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /DNATIVE_GUID_REGISTRY_LOOKUP
 // 2008-06 native STL instances of the Network/Streaming.cpp unit on the element types of RBX::Network::IdSerializer
 // and StringSender (read-only native-headers/Network/IdSerializer.h), inside the application range 0049c000..004a8000
 // (inactive). The original emits them for IdSerializer::resolvePendingBindings / deserializeInstanceRef and

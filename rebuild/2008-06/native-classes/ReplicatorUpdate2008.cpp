@@ -24,10 +24,11 @@ namespace RBX
 				// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10 (0049bba0)
 				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s >> %s",
 					instance->getClassName().c_str(),
-					(const_cast<Instance*>(instance.get())->registerGuid(), instance->getGuid()).readableString(4).c_str(),
+					instance->getGuid().readableString(4).c_str(),
 					replicator.remotePlayerId.ToString(true));
 			replicator.classNames.send(bitStream, instance->getDescriptor());
-			bitStream << replicator.remoteDeleteOnDisconnect(instance.get());
+			bool deleteOnDisconnect = replicator.remoteDeleteOnDisconnect(instance.get());
+			bitStream << deleteOnDisconnect;
 			replicator.writeProperties(instance.get(), bitStream);
 			Reflection::ConstProperty parentProp(Instance::propParent, instance.get());
 			replicator.serializeValue(parentProp, false, bitStream);
