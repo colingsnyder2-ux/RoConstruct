@@ -97,6 +97,14 @@ for s in sorted(names):
         while w + 4 <= size and s + w in orel: w += 4
         size = min(size, w) if w else size
     elif n0.startswith('__real@'): size = min(size, len(n0[7:]) // 2)
+    elif n0.startswith(('__CT??', '??_R1')): size = min(size, 0x1c)  # 12-07: fixed MSVC x86 EH/RTTI record sizes (was gap to the next symbol: __CT rows 'differed' over 3 KB)
+    elif n0.startswith(('__TI', '??_R3')): size = min(size, 0x10)
+    elif n0.startswith('??_R4'): size = min(size, 0x14)
+    elif n0.startswith('__CTA'): size = min(size, 4 + 4 * struct.unpack_from('<I', ob, ob0)[0])
+    elif n0.startswith('??_R2'):  # BaseClassArray: run of reloc dwords
+        w = 0
+        while w + 4 <= size and s + w in orel: w += 4
+        size = min(size, w) if w else size
     if s not in votes: status, q = 'unmapped', 0
     elif s in conflict or qc[vmap[s]] > 1: status, q = 'conflicting-mapping', vmap[s]
     else:
