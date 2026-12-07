@@ -74,6 +74,7 @@ for k, s in enumerate(st):
         r = difflib.SequenceMatcher(None, a, b).ratio()
         d = next(((x, y) for x, y in zip(a, b) if x != y), ('len', '%d/%d' % (len(a), len(b))))
         rows.append((round(r, 2), names[s][0][:70], '%08x' % oa, objof.get(s, ''), d[0][:40], d[1][:40]))
+        if os.environ.get('SHOWDIFF'): sys.stderr.write('\n'.join(difflib.unified_diff(b, a, 'orig', 'ours', n=2, lineterm='')) + '\n')  # SHOWDIFF=1 with REGEX: full normalized diff
     elif MISS:  # same masked body, but a call/jmp the original makes into a function our exe lacks -> ours calls something else
         tg = lambda im, base, lo, hi: [int(i.op_str, 16) for i in cs.disasm(bytes(im[lo - base:hi - base]), lo) if i.mnemonic in ('call', 'jmp') and i.op_str.startswith('0x') and not lo <= int(i.op_str, 16) < hi]
         mt = [t for t in tg(gb, gbase, oa, oe) if t in MISS]

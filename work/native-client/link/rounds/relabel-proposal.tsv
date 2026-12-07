@@ -1,0 +1,27 @@
+orig_addr	registry_name	proposed(our slot name)	vtable	slot	kind	paired
+00402d20	?destroy@?$allocator@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@st	?ClearReplacements@CRegObject@ATL@@UAGJXZ	??_7CRegObject@ATL@@6B@	4	missing-named	sim 0.21
+00403f40	func_00403f40	?AddReplacement@CRegObject@ATL@@UAGJPB_W0@Z	??_7CRegObject@ATL@@6B@	3	missing-placeholder	sim 0.68
+004096a0	?create@Creator@?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection@2@3QBDB@RBX@@UB	?create@Creator@?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection@2@3PADA@RBX@@UBE?AV?$shared_ptr@VOb	??_7Creator@?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection	0	bdiff	sim 0.64
+00409db0	?what@logic_error@std@@UBEPBDXZ	?what@exception@std@@UBEPBDXZ	??_7BadConversion@RenderNew@RBX@@6B@	1	bdiff	sim 0.0
+00409dc0	??_GBadConversion@RenderNew@RBX@@UAEPAXI@Z	??_Efailure@ios_base@std@@UAEPAXI@Z	??_7runtime_error@std@@6B@	0	bdiff	sim 0.69
+0043a700	func_0043a700	?GetInplaceEdit@CXTPPropertyGridItem@@UAEAAVCXTPPropertyGridInplaceEdit@@XZ	??_7?$XItem@MVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@M@Refle	59	missing-placeholder	EXACT
+004487a0	func_004487a0	?setStringValue@?$EnumPropDescriptor@VCRenderSettings@@W4GraphicsMode@1@@Reflection@RBX@@UBE_NPAVDescribedBase	??_7?$EnumPropDescriptor@VCRenderSettings@@W4GraphicsMode@1@@Reflectio	8	missing-placeholder	sim 0.75
+00448800	func_00448800	?readValue@?$EnumPropDescriptor@VCRenderSettings@@W4GraphicsMode@1@@Reflection@RBX@@UBEXPAVDescribedBase@23@PB	??_7?$EnumPropDescriptor@VCRenderSettings@@W4GraphicsMode@1@@Reflectio	11	missing-placeholder	sim 0.54
+00464c60	EventData@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V12@V32@@RBX::<slot 0>	?execute@EventData@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V12@V32@@RBX@@UAEXXZ	??_7EventData@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V1	0	missing-named	EXACT
+00481b40	func_00481b40	?pollEvent@Win32Window@G3D@@UAE_NAATSDL_Event@@@Z	??_7Win32Window@G3D@@6B@	20	missing-placeholder	sim 0.49
+004ab7f0	FilePacketLogger::<slot 0>	??_GFilePacketLogger@@UAEPAXI@Z	??_7FilePacketLogger@@6B@	0	missing-named	sim 0.67
+004b6d10	func_004b6d10	?write@ChangePropertyItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z	??_7ChangePropertyItem@Replicator@Network@RBX@@6B@	1	missing-placeholder	sim 0.89
+004b8620	func_004b8620	?write@NewInstanceItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z	??_7NewInstanceItem@Replicator@Network@RBX@@6B@	1	missing-placeholder	sim 0.49
+004c83b0	RBX::Network::PhysicsReceiver::receivePart	?receivePacket@DirectPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z	??_7DirectPhysicsReceiver@Network@RBX@@6B@	2	missing-named	EXACT
+004c9120	RBX::Network::PhysicsReceiver::receivePart	?receivePacket@InterpolatingPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z	??_7InterpolatingPhysicsReceiver@Network@RBX@@6B@	2	missing-named	sim 0.78
+004db7c0	?onWorkspaceDescendentAdded@ViewG3D@ViewNew@RBX@@EAEXV?$shared_ptr@VInstance@RBX@@@boost@@	?onWorkspaceDescendentAdded@ViewRbxGfx@ViewNew@RBX@@EAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z	??_7ViewRbxGfx@ViewNew@RBX@@6B@	8	bdiff	sim 0.88
+005a4750	func_005a4750	?execute@?$BoundFuncDesc@VWorkspace@RBX@@$$A6AXV?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost	??_7?$BoundFuncDesc@VWorkspace@RBX@@$$A6AXV?$shared_ptr@$$CBV?$vector@	1	missing-placeholder	sim 0.74
+0066f6e0	func_0066f6e0	?onEdgeRemoving@AssemblyStage@RBX@@UAEXPAVEdge@2@@Z	??_7AssemblyStage@RBX@@6B@	5	missing-placeholder	sim 0.2
+00671fd0	func_00671fd0	?box@AdornRbxGfx@RBX@@UAEXABVAABox@G3D@@ABVColor4@4@1@Z	??_7AdornRbxGfx@RBX@@6B@	16	missing-placeholder	sim 0.14
+006726a0	func_006726a0	?cylinderAlongX@AdornRbxGfx@RBX@@UAEXMMABVColor4@G3D@@0@Z	??_7AdornRbxGfx@RBX@@6B@	20	missing-placeholder	sim 0.16
+00672ba0	func_00672ba0	?sphere@AdornRbxGfx@RBX@@UAEXABVSphere@G3D@@ABVColor4@4@1@Z	??_7AdornRbxGfx@RBX@@6B@	17	missing-placeholder	sim 0.62
+00672f50	func_00672f50	?quad@AdornRbxGfx@RBX@@UAEXABVVector3@G3D@@000ABVColor4@4@@Z	??_7AdornRbxGfx@RBX@@6B@	24	missing-placeholder	sim 0.13
+006735a0	func_006735a0	?ray@AdornRbxGfx@RBX@@UAEXABVRay@G3D@@ABVColor4@4@M@Z	??_7AdornRbxGfx@RBX@@6B@	21	missing-placeholder	sim 0.16
+00674790	RBX::AdornRbxGfx::cylinderAlongX	?sparkle@AdornRbxGfx@RBX@@UAEXXZ	??_7AdornRbxGfx@RBX@@6B@	19	missing-named	sim 0.57
+00675360	RBX::RbxParticleEmitter::updateEntity	?explosion@AdornRbxGfx@RBX@@UAEXABVSphere@G3D@@ABVColor4@4@1@Z	??_7AdornRbxGfx@RBX@@6B@	18	missing-named	sim 0.62
+006a16be	?receivePacket@DirectPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z	??_GBallBallContact@RBX@@UAEPAXI@Z	??_7DirectPhysicsReceiver@Network@RBX@@6B@	0	bdiff	sim 0.0
