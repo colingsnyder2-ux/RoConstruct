@@ -43,3 +43,7 @@ RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, boost::share
 	"ConnectionAccepted",
 	"peer",
 	"replicator");
+
+// 00970c7c Client::event_ConnectionRejected (dynamic initializer 007f1c00: "ConnectionRejected" 0082326c, "peer" 00823258;
+// SignalDesc ctor 004a02e0; atexit 007fbae0).
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string)> RBX::Network::Client::event_ConnectionRejected("ConnectionRejected", "peer");

@@ -96,6 +96,12 @@ public:
     double getFrameRate() const;
     double getDutyCycle() const;
     void clearContents();
+    // INFERRED: 00579db0 (bound as "Load"(url) by the initializer 007f34d0); name from the rbxgs donor unit.
+    void loadContent(ContentId contentId);
+    // INFERRED: names of the inline setters bound as "SetMessage" 00574f10 / "ClearMessage" 00574f60 / "SetMessageBrickCount" 00574f80.
+    void setUiMessage(std::string message) { uiMessage = message; }
+    void clearUiMessage() { uiMessage = ""; }
+    void setUiMessageBrickCount() { uiMessage = "[[[progress]]]"; }
     // INFERRED: 00579c10 authentic save(ContentId) declaration and call shape.
     void save(ContentId contentId);
     // INFERRED: 00579f70 (DataModelGetObjectsFunctions) returns the loaded instances by ContentId.

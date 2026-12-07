@@ -1,21 +1,4 @@
-// =============================================================================
-// logmanager__MainLogManagerRecovery.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/logmanager_4.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_logfix /I{headers}/mfc-import-length /I{headers}/std-noinline-string /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}
 #include <afxwin.h>
 namespace RBX { const char* get_thread_name(); }
 #include "../../../native-donor-2007/LogManager.h"
@@ -24,7 +7,8 @@ namespace RBX { const char* get_thread_name(); }
 std::string MoveRelative(const char*, std::string);
 extern MainLogManager* mainLogManager;   // the exe global (MainLogManagerState.cpp), not the donor header's LogManager::mainLogManager static
 
-static CString __stdcall logDirectory()
+// INFERRED: ILogProvider is novtable in the original (0042a1c0 has no base vptr store); scratch header _scratch_logfix/util/Log.h; logDirectory has external linkage (00427ba0)
+CString __stdcall logDirectory()
 {
     std::string directory = RBX::FileSystem::getUserAppDataDirectory(true, "logs");
     return directory.c_str();

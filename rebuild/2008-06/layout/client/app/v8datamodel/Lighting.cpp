@@ -31,6 +31,27 @@ namespace RBX
 	// getter getTimeStr 005e0be0, setter setTimeStr 005e2730, flags 5 (STANDARD).
 	Reflection::PropDescriptor<Lighting, std::string> prop_Time("TimeOfDay", "Data", &Lighting::getTimeStr, &Lighting::setTimeStr, Reflection::PropertyDescriptor::STANDARD);
 
+	// Reflected functions, initializers 007f6a50..007f6b10 (after prop_GeographicLatitude 007f6a10, before ShadowColor):
+	// BoundFuncDesc ctors 005e1560 (float), 005e1690 (Vector3), 005e1780 (double), 005e18c0 (void(double), "minutes"),
+	// all NeedTrustedCaller (push 0). INFERRED: object names; the binary records none.
+	static Reflection::BoundFuncDesc<Lighting, float(), 0> func_GetMoonPhase(&Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a8c0
+	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetMoonDirection(&Lighting::getMoonPosition, "GetMoonDirection", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097aa18
+	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetSunDirection(&Lighting::getSunPosition, "GetSunDirection", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a9b8
+	static Reflection::BoundFuncDesc<Lighting, double(), 0> func_GetMinutesAfterMidnight(&Lighting::getMinutesAfterMidnight, "GetMinutesAfterMidnight", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097aa90
+	static Reflection::BoundFuncDesc<Lighting, void(double), 1> func_SetMinutesAfterMidnight(&Lighting::setMinutesAfterMidnight, "SetMinutesAfterMidnight", "minutes", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a938
+
+	// 005df480: fld skyParameters.moonPhase (+0x130 + 0x80). Donor Lighting::getMoonPhase.
+	float Lighting::getMoonPhase()
+	{
+		return skyParameters.moonPhase;
+	}
+
+	// 005e0610: timeOfDay.total_milliseconds() (__alldiv by 1000) * (1/60000) (0083dc60). Donor Lighting::getMinutesAfterMidnight.
+	double Lighting::getMinutesAfterMidnight()
+	{
+		return timeOfDay.total_milliseconds() / 60000.0;
+	}
+
 	// 0097aa58, dynamic initializer 007f6b40: PropDescriptor<Lighting, G3D::Color3> ctor 005e12d0, "ShadowColor"
 	// 0083dfe4 / "Appearance" 008329ac, getter 005df4a0, setter 005e2540, flags 5 (STANDARD).
 	// INFERRED: the object name (desc_ShadowColor) follows the donor desc_ClearColor pattern; the binary records none.
@@ -354,39 +375,6 @@ extern "C" void __fastcall fn_005e1f00(void* self, StackPtr arg, StackInt zero);
 extern "C" int fn_004651c0(int a1);
 extern "C" void __fastcall fn_00555350(void* self);                                // RunService::invalidateRunViews
 
-extern "C" void __fastcall fn_005e2570(LightingLike* self, int unusedEdx, const long long* arg)
-{
-    int secs = (int)(*arg / 1000000);
-    secs = secs % 86400;
-
-    if ((int)(self->timeMicro / 1000000) == secs)
-        return;
-
-    long long v;
-    if (secs < 0)
-        v = (long long)(-secs) * -1000000LL;
-    else
-        v = (long long)secs * 1000000LL;
-    self->timeMicro = v;
-
-    int t = (int)(v / 1000000);
-    fn_007b59b0(self->lightingParams, (double)t);
-    StackPtr d = { g_0097a91c };
-    fn_0040db00(self, d);
-
-    StackPtr s = { self->signalSource };
-    void* sig = fn_0056b620(g_0097a88c, s);
-    if (sig) {
-        StackPtr a = { &t };
-        StackInt z = { 0 };
-        fn_005e1f00((char*)sig + 0x10, a, z);
-    }
-
-    int rs = fn_004651c0((int)self);
-    if (rs) {
-        fn_00555350((void*)rs);
-    }
-}
 
 #include <stdlib.h>
 

@@ -130,6 +130,10 @@ static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f
 #endif
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop", "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);   // 00970ef0
 
+// 00970f38 (dynamic initializer 007f1cc0: "GetClientCount", ctor 004a4930, Server::getClientCount 004a2250, AnyCaller).
+// INFERRED: object name; the binary records none.
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(&RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
+
 // 00970ebc Server::event_IncommingConnection (donor Server.cpp): dynamic initializer 007f1d20 ("IncommingConnection"
 // 00823c14, "peer" 00823258, "replicator" 00823260) calls SignalDesc<Server, void(std::string, shared_ptr<Instance>)>
 // constructor 004a4400 (RTTI vtable 008239c8); atexit 007fbcd0.

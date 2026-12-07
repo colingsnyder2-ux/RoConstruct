@@ -63,7 +63,7 @@ FillToolColor FillTool::color;
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
 
-// 2008-06 util/Sound.cpp reflection statics: dynamic initializers 007f5220, 007f5250, 007f5280 (SoundService),
+// 2008-06 util/Sound.cpp reflection statics: dynamic initializers 007f5220, 007f5250, 007f5280 (SoundService), 007f52b0 (AmbientReverb),
 // 007f5450, 007f5480, 007f54b0, 007f54e0 (SoundChannel).  Object names from the 2007 donor util/Sound.cpp; name
 // strings, members, callbacks and flags read from the 2008 initializers (all three SoundService props push 5).
 namespace RBX {
@@ -71,6 +71,8 @@ namespace RBX {
 		Reflection::BoundProp<float, 1> SoundService::prop_dopplerscale("DopplerScale", "Data", &SoundService::dopplerscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
 		Reflection::BoundProp<float, 1> SoundService::prop_distancefactor("DistanceFactor", "Data", &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
 		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data", &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+		// 007f52b0: EnumPropDescriptor ctor 005bcb60 (name, "Data", getter, setter 005bd330, flags 5 like the three props above)
+		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb", "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb, Reflection::PropertyDescriptor::STANDARD);
 
 		Reflection::BoundProp<bool, 1> SoundChannel::sound_desc_playOnRemove("PlayOnRemove", "Behavior", &SoundChannel::playOnRemove, Reflection::PropertyDescriptor::STANDARD);
 		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_playFunction(&SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);

@@ -568,17 +568,7 @@ template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::cr
 // security 1 / "SetMessageBrickCount" 008304b4 / the 8-byte member pointer {00574f80, 0} and calls the
 // BoundFuncDesc<DataModel, void(), 0> constructor 00579920 on the static object 00974eb8 (donor openrbx
 // v8datamodel/DataModel.cpp func_SetUIMessageBrickCount; the target binary passes security 1).
-// BLOCKED: the core v8datamodel/DataModel.h does not declare it. Proposal, public section next to getGuiRoot:
-//     void setUiMessageBrickCount() { uiMessage = "[[[progress]]]"; }   // 00574f80
-// Define DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT (or drop the guard) once the core header declares it.
-#ifdef DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT
-#include "reflection/reflection.h"
-
-namespace RBX
-{
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetUIMessageBrickCount(&DataModel::setUiMessageBrickCount, "SetMessageBrickCount", static_cast<Reflection::FunctionDescriptor::Security>(1));
-}
-#endif
+// The header now declares it; the descriptor is defined with the other DataModel descriptors at the end of this file.
 
 // 00577630 / 00577670: boost::function invokers for bound string(*)(string) and string(*)(string,string),
 // instantiated by DataModel.cpp (library rbxgs v8datamodel/DataModel.cpp).
@@ -747,3 +737,7 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
+
+// The DataModel descriptors (HttpGet 007f3530, ClearContent 007f35b0, SetMessage 007f3610, ClearMessage 007f3640,
+// SetMessageBrickCount 007f3670, and get/GetObjects/Load/Save 007f3470..007f3500) live in
+// native-classes/DataModelContentDescriptors.cpp, linked beside this object (a swap of this object drifts from canonical).

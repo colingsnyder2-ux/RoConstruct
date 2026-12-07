@@ -542,11 +542,11 @@
 "inferred path"
 ],
 "00417120": [
-"client/win/CWorkspace_2.cpp",
+"client/win/AddrRange_0042a000-0042bfff.cpp",
 "inferred path"
 ],
 "00417360": [
-"client/win/dhtmlwindow_12.cpp",
+"client/win/AddrRange_00594000-00595fff.cpp",
 "inferred path"
 ],
 "004174b0": [
@@ -646,7 +646,7 @@
 "inferred path"
 ],
 "0041f340": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "inferred path"
 ],
 "0041f3c0": [
@@ -986,7 +986,7 @@
 "inferred path"
 ],
 "00423700": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "inferred path"
 ],
 "00423ac0": [
@@ -1238,7 +1238,7 @@
 "inferred path"
 ],
 "0042b330": [
-"client/win/CWorkspace_2.cpp",
+"client/win/AddrRange_0042a000-0042bfff.cpp",
 "inferred path"
 ],
 "0042b350": [
@@ -1246,11 +1246,11 @@
 "inferred path"
 ],
 "0042b400": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "0042b680": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "0042b8b0": [
@@ -2278,7 +2278,7 @@
 "inferred path"
 ],
 "00449d20": [
-"client/win/CWorkspace_2.cpp",
+"client/win/AddrRange_0042a000-0042bfff.cpp",
 "inferred path"
 ],
 "00449fb0": [
@@ -2290,7 +2290,7 @@
 "inferred path"
 ],
 "0044a060": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "0044a170": [
@@ -2318,23 +2318,23 @@
 "inferred path"
 ],
 "0044b950": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "0044b960": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "0044b970": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "0044b980": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "0044be40": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "0044c1b0": [
@@ -2990,7 +2990,7 @@
 "inferred path"
 ],
 "0045aec0": [
-"client/app/util/UserInputBase_3.cpp",
+"client/app/util/AddrRange_00466000-00467fff.cpp",
 "inferred path"
 ],
 "0045b010": [
@@ -3662,7 +3662,7 @@
 "merged unit, partial"
 ],
 "004674a0": [
-"client/app/util/UserInputBase_3.cpp",
+"client/app/util/AddrRange_00466000-00467fff.cpp",
 "inferred path"
 ],
 "00467530": [
@@ -3818,7 +3818,7 @@
 "inferred path"
 ],
 "0046a990": [
-"client/win/CWorkspace_2.cpp",
+"client/win/AddrRange_0042a000-0042bfff.cpp",
 "inferred path"
 ],
 "0046aa70": [
@@ -3826,7 +3826,7 @@
 "inferred path"
 ],
 "0046ab10": [
-"client/win/CWorkspace_2.cpp",
+"client/win/AddrRange_0042a000-0042bfff.cpp",
 "inferred path"
 ],
 "0046ab60": [
@@ -3862,7 +3862,7 @@
 "inferred path"
 ],
 "0046b5c0": [
-"client/win/CWorkspace_2.cpp",
+"client/win/AddrRange_0042a000-0042bfff.cpp",
 "inferred path"
 ],
 "0046b750": [
@@ -4042,7 +4042,7 @@
 "inferred path"
 ],
 "0046ed40": [
-"client/app/util/AtomicInt32_2.cpp",
+"client/app/util/AddrRange_005e6000-005e7fff.cpp",
 "inferred path"
 ],
 "0046ef70": [
@@ -4518,7 +4518,7 @@
 "inferred path"
 ],
 "00489aa0": [
-"client/rendering/g3d/glg3dcpp/gwindow_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00488000-00489fff.cpp",
 "inferred path"
 ],
 "0048a370": [
@@ -4598,23 +4598,23 @@
 "merged unit, partial"
 ],
 "0048f030": [
-"client/app/script/script_9.cpp",
+"client/app/script/TmplInst_0048f030.cpp",
 "inferred path"
 ],
 "0048f220": [
-"client/app/v8datamodel/spawnlocation_4.cpp",
+"client/app/v8datamodel/TmplInst_0048f2a0.cpp",
 "inferred path"
 ],
 "0048f490": [
-"client/app/v8datamodel/characterappearance_2.cpp",
+"client/app/v8datamodel/TmplInst_0048f510.cpp",
 "inferred path"
 ],
 "0048f700": [
-"client/app/v8datamodel/characterappearance_5.cpp",
+"client/app/v8datamodel/AddrRange_0041e000-0041ffff.cpp",
 "inferred path"
 ],
 "0048f780": [
-"client/app/v8datamodel/characterappearance_5.cpp",
+"client/app/v8datamodel/AddrRange_0041e000-0041ffff.cpp",
 "inferred path"
 ],
 "0048fb60": [
@@ -4642,7 +4642,7 @@
 "inferred path"
 ],
 "004914b0": [
-"client/app/v8tree/instance_10.cpp",
+"client/app/v8tree/AddrRange_00490000-00491fff.cpp",
 "inferred path"
 ],
 "004918f0": [
@@ -4734,11 +4734,11 @@
 "merged unit, partial"
 ],
 "00494940": [
-"client/app/script/script_10.cpp",
+"client/app/script/AddrRange_00494000-00495fff.cpp",
 "inferred path"
 ],
 "004949f0": [
-"client/app/script/script_11.cpp",
+"client/app/script/TmplInst_004949f0.cpp",
 "inferred path"
 ],
 "00494c60": [
@@ -5242,11 +5242,11 @@
 "inferred path"
 ],
 "004b2910": [
-"client/app/v8datamodel/jointinstance_4.cpp",
+"client/app/v8datamodel/TmplInst_004b2910.cpp",
 "inferred path"
 ],
 "004b2b80": [
-"client/app/v8datamodel/script_2.cpp",
+"client/app/v8datamodel/TmplInst_004b2b80.cpp",
 "inferred path"
 ],
 "004b35e0": [
@@ -5642,39 +5642,39 @@
 "inferred path"
 ],
 "004cdcc0": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004cdd20": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004cde00": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004cdfe0": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004ce140": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004ce1e0": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004ce280": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004ce2d0": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004ce2e0": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "merged unit, complete"
 ],
 "004ce570": [
@@ -6234,19 +6234,19 @@
 "inferred path"
 ],
 "004e6740": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004e68b0": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004e6a20": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004e6a30": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004e6b00": [
@@ -6426,15 +6426,15 @@
 "inferred path"
 ],
 "004eaae0": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004eae10": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004eafd0": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "inferred path"
 ],
 "004ebe70": [
@@ -6802,11 +6802,11 @@
 "inferred path"
 ],
 "00501590": [
-"client/rendering/renderlib/RenderScene_11.cpp",
+"client/rendering/renderlib/AddrRange_00504000-00505fff.cpp",
 "inferred path"
 ],
 "00502100": [
-"client/rendering/renderlib/RenderScene_11.cpp",
+"client/rendering/renderlib/AddrRange_00504000-00505fff.cpp",
 "inferred path"
 ],
 "00502d30": [
@@ -8438,11 +8438,11 @@
 "merged unit, partial"
 ],
 "00557a00": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "00557b20": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "00558110": [
@@ -8450,11 +8450,11 @@
 "inferred path"
 ],
 "005584c0": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "00558590": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "00559920": [
@@ -8650,7 +8650,7 @@
 "merged unit, partial"
 ],
 "00562530": [
-"client/app/util/contentprovider_4.cpp",
+"client/app/util/AddrRange_00562000-00563fff.cpp",
 "inferred path"
 ],
 "005628e0": [
@@ -9118,19 +9118,19 @@
 "inferred path"
 ],
 "0056c710": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056c750": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056c790": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056c7d0": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056ca70": [
@@ -9186,7 +9186,7 @@
 "merged unit, partial"
 ],
 "0056d090": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056d120": [
@@ -9194,11 +9194,11 @@
 "merged unit, partial"
 ],
 "0056d410": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056d530": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056d650": [
@@ -9206,31 +9206,31 @@
 "merged unit, partial"
 ],
 "0056d770": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056d890": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056d9b0": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056dae0": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056dc00": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056dd20": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056de80": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "0056e080": [
@@ -9390,7 +9390,7 @@
 "merged unit, partial"
 ],
 "005727d0": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "00572a90": [
@@ -10218,7 +10218,7 @@
 "inferred path"
 ],
 "005872a0": [
-"client/app/v8datamodel/accoutrement_3.cpp",
+"client/app/v8datamodel/AddrRange_00432000-00433fff.cpp",
 "inferred path"
 ],
 "00587a20": [
@@ -10246,7 +10246,7 @@
 "inferred path"
 ],
 "005884d0": [
-"client/app/v8datamodel/accoutrement_3.cpp",
+"client/app/v8datamodel/AddrRange_00432000-00433fff.cpp",
 "inferred path"
 ],
 "00588710": [
@@ -10470,7 +10470,7 @@
 "inferred path"
 ],
 "005947f0": [
-"client/win/dhtmlwindow_12.cpp",
+"client/win/AddrRange_00594000-00595fff.cpp",
 "inferred path"
 ],
 "00594b40": [
@@ -10666,7 +10666,7 @@
 "merged unit, partial"
 ],
 "00598ad0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598b60": [
@@ -10674,19 +10674,19 @@
 "merged unit, partial"
 ],
 "00598c60": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598c70": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598c90": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598d10": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598d20": [
@@ -10694,11 +10694,11 @@
 "merged unit, partial"
 ],
 "00598d40": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598d50": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00598d70": [
@@ -10710,7 +10710,7 @@
 "merged unit, partial"
 ],
 "00598de0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599020": [
@@ -10726,7 +10726,7 @@
 "inferred path"
 ],
 "00599220": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599250": [
@@ -10738,11 +10738,11 @@
 "merged unit, complete"
 ],
 "005993e0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "005994c0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599530": [
@@ -10750,31 +10750,31 @@
 "inferred path"
 ],
 "005995f0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599640": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599690": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599730": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599770": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "005997c0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "005997f0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599890": [
@@ -10790,7 +10790,7 @@
 "merged unit, partial"
 ],
 "00599eb0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "00599fa0": [
@@ -10798,11 +10798,11 @@
 "merged unit, partial"
 ],
 "0059a040": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059a350": [
-"client/app/v8datamodel/PartInstance_13.cpp",
+"client/app/v8datamodel/PartInstance_5.cpp",
 "inferred path"
 ],
 "0059a760": [
@@ -10810,31 +10810,31 @@
 "merged unit, partial"
 ],
 "0059aa40": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059aa90": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059aae0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059ab80": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059abb0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059abe0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059b220": [
-"client/app/v8datamodel/PartInstance_13.cpp",
+"client/app/v8datamodel/PartInstance_5.cpp",
 "inferred path"
 ],
 "0059b440": [
@@ -10842,7 +10842,7 @@
 "inferred path"
 ],
 "0059b4d0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059b4f0": [
@@ -10858,7 +10858,7 @@
 "inferred path"
 ],
 "0059bbf0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "0059bc70": [
@@ -10946,7 +10946,7 @@
 "inferred path"
 ],
 "0059e3a0": [
-"client/app/v8datamodel/PartInstance_13.cpp",
+"client/app/v8datamodel/PartInstance_5.cpp",
 "inferred path"
 ],
 "0059e3d0": [
@@ -10978,7 +10978,7 @@
 "inferred path"
 ],
 "005a31b0": [
-"client/app/v8datamodel/flag_3.cpp",
+"client/app/v8datamodel/AddrRange_005a2000-005a3fff.cpp",
 "inferred path"
 ],
 "005a3e10": [
@@ -11818,7 +11818,7 @@
 "merged unit, partial"
 ],
 "005c0b60": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "inferred path"
 ],
 "005c1330": [
@@ -11846,27 +11846,27 @@
 "inferred path"
 ],
 "005c1a80": [
-"client/app/script/script_16.cpp",
+"client/app/script/TmplInst_005c1a80.cpp",
 "inferred path"
 ],
 "005c1c70": [
-"client/app/v8datamodel/gyro_7.cpp",
+"client/app/v8datamodel/TmplInst_005c1cf0.cpp",
 "inferred path"
 ],
 "005c21d0": [
-"client/app/script/script_17.cpp",
+"client/app/script/AddrRange_005c2000-005c3fff.cpp",
 "inferred path"
 ],
 "005c2630": [
-"client/app/v8datamodel/gyro_10.cpp",
+"client/app/v8datamodel/TmplInst_005c26b0.cpp",
 "inferred path"
 ],
 "005c26b0": [
-"client/app/v8datamodel/gyro_10.cpp",
+"client/app/v8datamodel/TmplInst_005c26b0.cpp",
 "inferred path"
 ],
 "005c32f0": [
-"client/app/v8datamodel/PartInstance_13.cpp",
+"client/app/v8datamodel/PartInstance_5.cpp",
 "inferred path"
 ],
 "005c3880": [
@@ -12286,11 +12286,11 @@
 "merged unit, partial"
 ],
 "005ca3e0": [
-"client/app/v8datamodel/usercontroller_3.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "005ca400": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "inferred path"
 ],
 "005cbf50": [
@@ -13134,7 +13134,7 @@
 "merged unit, complete"
 ],
 "005dd820": [
-"client/app/util/math_3.cpp",
+"client/app/util/AddrRange_005dc000-005ddfff.cpp",
 "inferred path"
 ],
 "005dd860": [
@@ -13670,7 +13670,7 @@
 "inferred path"
 ],
 "005e6e90": [
-"client/app/util/AtomicInt32_2.cpp",
+"client/app/util/AddrRange_005e6000-005e7fff.cpp",
 "inferred path"
 ],
 "005e70a0": [
@@ -14358,7 +14358,7 @@
 "merged unit, partial"
 ],
 "006013e0": [
-"client/app/v8datamodel/globalsettings_2.cpp",
+"client/app/v8datamodel/AddrRange_00568000-00569fff.cpp",
 "inferred path"
 ],
 "00601540": [
@@ -14370,7 +14370,7 @@
 "merged unit, partial"
 ],
 "006016a0": [
-"client/app/v8datamodel/globalsettings_2.cpp",
+"client/app/v8datamodel/AddrRange_00568000-00569fff.cpp",
 "inferred path"
 ],
 "00601750": [
@@ -14398,7 +14398,7 @@
 "merged unit, partial"
 ],
 "00601af0": [
-"client/app/v8datamodel/globalsettings_2.cpp",
+"client/app/v8datamodel/AddrRange_00568000-00569fff.cpp",
 "inferred path"
 ],
 "00601c50": [
@@ -14418,7 +14418,7 @@
 "merged unit, partial"
 ],
 "00601f00": [
-"client/app/v8datamodel/globalsettings_2.cpp",
+"client/app/v8datamodel/AddrRange_00568000-00569fff.cpp",
 "inferred path"
 ],
 "006020a0": [
@@ -14430,7 +14430,7 @@
 "merged unit, partial"
 ],
 "006021e0": [
-"client/app/v8datamodel/globalsettings_2.cpp",
+"client/app/v8datamodel/AddrRange_00568000-00569fff.cpp",
 "inferred path"
 ],
 "00602280": [
@@ -14454,7 +14454,7 @@
 "merged unit, partial"
 ],
 "00602650": [
-"client/app/v8datamodel/globalsettings_2.cpp",
+"client/app/v8datamodel/AddrRange_00568000-00569fff.cpp",
 "inferred path"
 ],
 "00602770": [
@@ -15498,7 +15498,7 @@
 "inferred path"
 ],
 "00618ec0": [
-"client/app/v8datamodel/jointinstance_6.cpp",
+"client/app/v8datamodel/AddrRange_005e2000-005e3fff.cpp",
 "inferred path"
 ],
 "00618f70": [
@@ -16494,7 +16494,7 @@
 "inferred path"
 ],
 "006329e0": [
-"client/app/script/script_2.cpp",
+"client/app/script/AddrRange_00632000-00633fff.cpp",
 "inferred path"
 ],
 "00632a60": [
@@ -16610,15 +16610,15 @@
 "inferred path"
 ],
 "0063a130": [
-"client/app/util/contentprovider_4.cpp",
+"client/app/util/AddrRange_00562000-00563fff.cpp",
 "inferred path"
 ],
 "0063a1e0": [
-"client/app/util/contentprovider_4.cpp",
+"client/app/util/AddrRange_00562000-00563fff.cpp",
 "inferred path"
 ],
 "0063a290": [
-"client/app/util/contentprovider_4.cpp",
+"client/app/util/AddrRange_00562000-00563fff.cpp",
 "inferred path"
 ],
 "0063a340": [
@@ -17282,11 +17282,11 @@
 "merged unit, partial"
 ],
 "0064d300": [
-"client/app/v8world/contactmanager_4.cpp",
+"client/app/v8world/AddrRange_005e6000-005e7fff.cpp",
 "inferred path"
 ],
 "0064d380": [
-"client/app/v8world/contactmanager_4.cpp",
+"client/app/v8world/AddrRange_005e6000-005e7fff.cpp",
 "inferred path"
 ],
 "0064d3d0": [
@@ -17334,7 +17334,7 @@
 "inferred path"
 ],
 "0064df30": [
-"client/app/v8datamodel/PartInstance_13.cpp",
+"client/app/v8datamodel/PartInstance_5.cpp",
 "inferred path"
 ],
 "0064e840": [
@@ -17722,11 +17722,11 @@
 "merged unit, partial"
 ],
 "00659370": [
-"client/app/v8world/contactmanager_2.cpp",
+"client/app/v8world/AddrRange_00658000-00659fff.cpp",
 "inferred path"
 ],
 "00659460": [
-"client/app/v8world/contactmanager_3.cpp",
+"client/app/v8world/Inferred_00659460.cpp",
 "inferred path"
 ],
 "0065b4e0": [
@@ -18702,7 +18702,7 @@
 "merged unit, partial"
 ],
 "0066fe30": [
-"client/rendering/rbxogre/rbxentity_5.cpp",
+"client/rendering/rbxogre/AddrRange_0066e000-0066ffff.cpp",
 "inferred path"
 ],
 "0066ffb0": [
@@ -20730,7 +20730,7 @@
 "inferred path"
 ],
 "007a9c40": [
-"client/app/util/http_6.cpp",
+"client/app/util/AddrRange_005fa000-005fbfff.cpp",
 "inferred path"
 ],
 "007aa770": [
@@ -21150,7 +21150,7 @@
 "inferred path"
 ],
 "007ef7d0": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "007ef870": [
@@ -21974,7 +21974,7 @@
 "inferred path"
 ],
 "007fae10": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "inferred path"
 ],
 "007fae70": [
@@ -23010,7 +23010,7 @@
 "exact copy in exported unit"
 ],
 "00401a00": [
-"client/app/v8datamodel/datamodel_13.cpp",
+"client/app/v8datamodel/AddrRange_0042c000-0042dfff.cpp",
 "exact copy in exported unit"
 ],
 "00401c50": [
@@ -23050,7 +23050,7 @@
 "exact copy in exported unit"
 ],
 "00402830": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "004029c0": [
@@ -23058,7 +23058,7 @@
 "exact copy in exported unit"
 ],
 "004029f0": [
-"client/app/script/script_2.cpp",
+"client/app/script/AddrRange_00632000-00633fff.cpp",
 "exact copy in exported unit"
 ],
 "00402b20": [
@@ -23074,7 +23074,7 @@
 "exact copy in exported unit"
 ],
 "00403410": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "00403650": [
@@ -23082,7 +23082,7 @@
 "exact copy in exported unit"
 ],
 "00404fb0": [
-"client/app/script/script_2.cpp",
+"client/app/script/AddrRange_00632000-00633fff.cpp",
 "exact copy in exported unit"
 ],
 "00405aa0": [
@@ -23094,7 +23094,7 @@
 "exact copy in exported unit"
 ],
 "00405fa0": [
-"client/app/v8datamodel/datamodel_13.cpp",
+"client/app/v8datamodel/AddrRange_0042c000-0042dfff.cpp",
 "exact copy in exported unit"
 ],
 "004060f0": [
@@ -23142,7 +23142,7 @@
 "exact copy in exported unit"
 ],
 "004068c0": [
-"client/app/v8datamodel/datamodel_13.cpp",
+"client/app/v8datamodel/AddrRange_0042c000-0042dfff.cpp",
 "exact copy in exported unit"
 ],
 "00406b80": [
@@ -23166,7 +23166,7 @@
 "exact copy in exported unit"
 ],
 "00406ec0": [
-"client/app/v8datamodel/datamodel_13.cpp",
+"client/app/v8datamodel/AddrRange_0042c000-0042dfff.cpp",
 "exact copy in exported unit"
 ],
 "00406f60": [
@@ -23546,7 +23546,7 @@
 "exact copy in exported unit"
 ],
 "00413d70": [
-"client/app/v8datamodel/datamodel_11.cpp",
+"client/app/v8datamodel/DataModelRecovery_00579c10.cpp",
 "exact copy in exported unit"
 ],
 "00414070": [
@@ -23554,7 +23554,7 @@
 "exact copy in exported unit"
 ],
 "00414370": [
-"client/app/v8datamodel/datamodel_11.cpp",
+"client/app/v8datamodel/DataModelRecovery_00579c10.cpp",
 "exact copy in exported unit"
 ],
 "004143e0": [
@@ -23606,15 +23606,15 @@
 "exact copy in exported unit"
 ],
 "00415d10": [
-"client/app/script/dhtmlwindow_2.cpp",
+"client/app/script/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00415d30": [
-"client/app/script/dhtmlwindow_2.cpp",
+"client/app/script/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00415d50": [
-"client/app/script/dhtmlwindow_2.cpp",
+"client/app/script/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00415ed0": [
@@ -23666,7 +23666,7 @@
 "exact copy in exported unit"
 ],
 "004175f0": [
-"client/win/dhtmlwindow_6.cpp",
+"client/win/AddrRange_0041a000-0041bfff.cpp",
 "exact copy in exported unit"
 ],
 "00417660": [
@@ -23682,15 +23682,15 @@
 "exact copy in exported unit"
 ],
 "00417f90": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "00417fb0": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "00417fd0": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "004187b0": [
@@ -23698,15 +23698,15 @@
 "exact copy in exported unit"
 ],
 "00418800": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "004188f0": [
-"client/app/util/name_3.cpp",
+"client/app/util/AddrRange_00402000-00403fff.cpp",
 "exact copy in exported unit"
 ],
 "00418fb0": [
-"client/win/dhtmlwindow_6.cpp",
+"client/win/AddrRange_0041a000-0041bfff.cpp",
 "exact copy in exported unit"
 ],
 "00419010": [
@@ -23750,7 +23750,7 @@
 "exact copy in exported unit"
 ],
 "0041a9e0": [
-"client/network/client_2.cpp",
+"client/network/AddrRange_004a0000-004a1fff.cpp",
 "exact copy in exported unit"
 ],
 "0041aa50": [
@@ -23758,7 +23758,7 @@
 "exact copy in exported unit"
 ],
 "0041ad40": [
-"client/network/client_2.cpp",
+"client/network/AddrRange_004a0000-004a1fff.cpp",
 "exact copy in exported unit"
 ],
 "0041ade0": [
@@ -23786,7 +23786,7 @@
 "exact copy in exported unit"
 ],
 "0041bbe0": [
-"client/win/dhtmlwindow_8.cpp",
+"client/win/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "0041bdf0": [
@@ -23806,15 +23806,15 @@
 "exact copy in exported unit"
 ],
 "0041dfe0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0041e0d0": [
-"client/app/script/script_2.cpp",
+"client/app/script/AddrRange_00632000-00633fff.cpp",
 "exact copy in exported unit"
 ],
 "0041e0f0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0041f2b0": [
@@ -23822,7 +23822,7 @@
 "exact copy in exported unit"
 ],
 "0041f390": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "0041fa30": [
@@ -24058,7 +24058,7 @@
 "exact copy in exported unit"
 ],
 "004288f0": [
-"client/win/logmanager_5.cpp",
+"client/win/AddrRange_00428000-00429fff.cpp",
 "exact copy in exported unit"
 ],
 "00428990": [
@@ -24078,11 +24078,11 @@
 "exact copy in exported unit"
 ],
 "00428eb0": [
-"client/win/logmanager_5.cpp",
+"client/win/AddrRange_00428000-00429fff.cpp",
 "exact copy in exported unit"
 ],
 "00428ed0": [
-"client/win/logmanager_5.cpp",
+"client/win/AddrRange_00428000-00429fff.cpp",
 "exact copy in exported unit"
 ],
 "00428fb0": [
@@ -24146,7 +24146,7 @@
 "exact copy in exported unit"
 ],
 "0042ad40": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "exact copy in exported unit"
 ],
 "0042adb0": [
@@ -24166,7 +24166,7 @@
 "exact copy in exported unit"
 ],
 "0042b1e0": [
-"client/app/script/scriptcontext_4.cpp",
+"client/app/script/AddrRange_005ac000-005adfff.cpp",
 "exact copy in exported unit"
 ],
 "0042b390": [
@@ -24674,7 +24674,7 @@
 "exact copy in exported unit"
 ],
 "00443ec0": [
-"client/app/script/scriptcontext_4.cpp",
+"client/app/script/AddrRange_005ac000-005adfff.cpp",
 "exact copy in exported unit"
 ],
 "00443ef0": [
@@ -24802,7 +24802,7 @@
 "exact copy in exported unit"
 ],
 "00446d40": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "00446f20": [
@@ -24826,7 +24826,7 @@
 "exact copy in exported unit"
 ],
 "00448300": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "00448320": [
@@ -24834,15 +24834,15 @@
 "exact copy in exported unit"
 ],
 "00448360": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "00448420": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "00448450": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "004485b0": [
@@ -24890,7 +24890,7 @@
 "exact copy in exported unit"
 ],
 "0044b6b0": [
-"client/app/unclassified/UnclassifiedMiscA.cpp",
+"client/app/unclassified/AddrRange_00400000-00401fff.cpp",
 "exact copy in exported unit"
 ],
 "0044b7d0": [
@@ -24974,7 +24974,7 @@
 "exact copy in exported unit"
 ],
 "0044f220": [
-"client/win/robloxdoc_2.cpp",
+"client/win/AddrRange_0044e000-0044ffff.cpp",
 "exact copy in exported unit"
 ],
 "0044f2b0": [
@@ -25002,7 +25002,7 @@
 "exact copy in exported unit"
 ],
 "00455d70": [
-"client/app/util/log_2.cpp",
+"client/app/util/AddrRange_00454000-00455fff.cpp",
 "exact copy in exported unit"
 ],
 "00456e80": [
@@ -25070,7 +25070,7 @@
 "exact copy in exported unit"
 ],
 "00458150": [
-"client/app/unclassified/UnclassifiedMiscA.cpp",
+"client/app/unclassified/AddrRange_00400000-00401fff.cpp",
 "exact copy in exported unit"
 ],
 "00458e90": [
@@ -25158,7 +25158,7 @@
 "exact copy in exported unit"
 ],
 "0045b2b0": [
-"client/app/v8datamodel/camera_3.cpp",
+"client/app/v8datamodel/AddrRange_0045a000-0045bfff.cpp",
 "exact copy in exported unit"
 ],
 "0045b310": [
@@ -25246,7 +25246,7 @@
 "exact copy in exported unit"
 ],
 "0045ee60": [
-"client/app/util/sound_11.cpp",
+"client/app/util/AddrRange_0045e000-0045ffff.cpp",
 "exact copy in exported unit"
 ],
 "0045fbe0": [
@@ -25406,7 +25406,7 @@
 "exact copy in exported unit"
 ],
 "00469fa0": [
-"client/rendering/g3d/g3dcpp/vector2_2.cpp",
+"client/rendering/g3d/g3dcpp/AddrRange_00468000-00469fff.cpp",
 "exact copy in exported unit"
 ],
 "0046a200": [
@@ -25438,7 +25438,7 @@
 "exact copy in exported unit"
 ],
 "0046b1e0": [
-"client/app/v8datamodel/datamodel_11.cpp",
+"client/app/v8datamodel/DataModelRecovery_00579c10.cpp",
 "exact copy in exported unit"
 ],
 "0046cee0": [
@@ -25534,7 +25534,7 @@
 "exact copy in exported unit"
 ],
 "004731c0": [
-"client/rendering/g3d/glg3dcpp/texture_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00474000-00475fff.cpp",
 "exact copy in exported unit"
 ],
 "004734a0": [
@@ -25566,15 +25566,15 @@
 "exact copy in exported unit"
 ],
 "00474320": [
-"client/rendering/g3d/glg3dcpp/texture_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00474000-00475fff.cpp",
 "exact copy in exported unit"
 ],
 "00474440": [
-"client/rendering/g3d/glg3dcpp/texture_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00474000-00475fff.cpp",
 "exact copy in exported unit"
 ],
 "00474690": [
-"client/rendering/g3d/glg3dcpp/texture_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00474000-00475fff.cpp",
 "exact copy in exported unit"
 ],
 "00474950": [
@@ -25774,7 +25774,7 @@
 "exact copy in exported unit"
 ],
 "00479a60": [
-"client/rendering/g3d/glg3dcpp/texture_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00474000-00475fff.cpp",
 "exact copy in exported unit"
 ],
 "00479a70": [
@@ -25790,7 +25790,7 @@
 "exact copy in exported unit"
 ],
 "0047b4e0": [
-"client/rendering/g3d/glg3dcpp/texture_3.cpp",
+"client/rendering/g3d/glg3dcpp/AddrRange_00474000-00475fff.cpp",
 "exact copy in exported unit"
 ],
 "0047b510": [
@@ -26298,11 +26298,11 @@
 "exact copy in exported unit"
 ],
 "0048e080": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "exact copy in exported unit"
 ],
 "0048e290": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "exact copy in exported unit"
 ],
 "0048e410": [
@@ -26326,7 +26326,7 @@
 "exact copy in exported unit"
 ],
 "004911b0": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "exact copy in exported unit"
 ],
 "00491270": [
@@ -26346,11 +26346,11 @@
 "exact copy in exported unit"
 ],
 "004921b0": [
-"client/network/player_8.cpp",
+"client/network/AddrRange_00492000-00493fff.cpp",
 "exact copy in exported unit"
 ],
 "00492280": [
-"client/app/v8datamodel/usercontroller_4.cpp",
+"client/app/v8datamodel/AddrRange_005ca000-005cbfff.cpp",
 "exact copy in exported unit"
 ],
 "00492320": [
@@ -26450,7 +26450,7 @@
 "exact copy in exported unit"
 ],
 "00496f50": [
-"client/network/player_7.cpp",
+"client/network/FunctorInst_00493210.cpp",
 "exact copy in exported unit"
 ],
 "00497090": [
@@ -26606,7 +26606,7 @@
 "exact copy in exported unit"
 ],
 "0049f710": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004a0780": [
@@ -26646,11 +26646,11 @@
 "exact copy in exported unit"
 ],
 "004a4830": [
-"client/win/dhtmlwindow_4.cpp",
+"client/win/AddrRange_004a4000-004a5fff.cpp",
 "exact copy in exported unit"
 ],
 "004a4dc0": [
-"client/network/server_3.cpp",
+"client/network/Thunk_004a1d70.cpp",
 "exact copy in exported unit"
 ],
 "004a5050": [
@@ -26746,15 +26746,15 @@
 "exact copy in exported unit"
 ],
 "004aa0d0": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "004aae00": [
-"client/network/replicator_5.cpp",
+"client/network/AddrRange_004aa000-004abfff.cpp",
 "exact copy in exported unit"
 ],
 "004aaea0": [
-"client/network/replicator_5.cpp",
+"client/network/AddrRange_004aa000-004abfff.cpp",
 "exact copy in exported unit"
 ],
 "004aaf50": [
@@ -26766,7 +26766,7 @@
 "exact copy in exported unit"
 ],
 "004ab010": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "004ab070": [
@@ -26794,7 +26794,7 @@
 "exact copy in exported unit"
 ],
 "004abda0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "004abdf0": [
@@ -26830,7 +26830,7 @@
 "exact copy in exported unit"
 ],
 "004ac600": [
-"client/app/v8datamodel/jointinstance_7.cpp",
+"client/app/v8datamodel/AddrRange_004ac000-004adfff.cpp",
 "exact copy in exported unit"
 ],
 "004acac0": [
@@ -26850,7 +26850,7 @@
 "exact copy in exported unit"
 ],
 "004acbf0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "004accd0": [
@@ -26938,11 +26938,11 @@
 "exact copy in exported unit"
 ],
 "004aff20": [
-"client/app/script/scriptcontext_4.cpp",
+"client/app/script/AddrRange_005ac000-005adfff.cpp",
 "exact copy in exported unit"
 ],
 "004b0b90": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "004b0d80": [
@@ -27270,7 +27270,7 @@
 "exact copy in exported unit"
 ],
 "004c9cf0": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004c9d40": [
@@ -27278,7 +27278,7 @@
 "exact copy in exported unit"
 ],
 "004c9d90": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004ca2b0": [
@@ -27298,11 +27298,11 @@
 "exact copy in exported unit"
 ],
 "004cb060": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cb1b0": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cb300": [
@@ -27310,23 +27310,23 @@
 "exact copy in exported unit"
 ],
 "004cb3c0": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cb8e0": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cbfb0": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cce00": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cd920": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "004cddf0": [
@@ -27334,11 +27334,11 @@
 "exact copy in exported unit"
 ],
 "004cded0": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "exact copy in exported unit"
 ],
 "004cdf90": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "exact copy in exported unit"
 ],
 "004ced00": [
@@ -27382,7 +27382,7 @@
 "exact copy in exported unit"
 ],
 "004cf490": [
-"client/network/raknet30/source/reliabilitylayer_4.cpp",
+"client/network/raknet30/source/AddrRange_004ce000-004cffff.cpp",
 "exact copy in exported unit"
 ],
 "004cf4f0": [
@@ -27498,7 +27498,7 @@
 "exact copy in exported unit"
 ],
 "004d71a0": [
-"client/rendering/g3d/g3dcpp/vector3_43.cpp",
+"client/rendering/g3d/g3dcpp/AddrRange_004d6000-004d7fff.cpp",
 "exact copy in exported unit"
 ],
 "004d71b0": [
@@ -27710,7 +27710,7 @@
 "exact copy in exported unit"
 ],
 "004e8140": [
-"client/rendering/g3d/g3dcpp/vector3_35.cpp",
+"client/rendering/g3d/g3dcpp/AddrRange_004da000-004dbfff.cpp",
 "exact copy in exported unit"
 ],
 "004e83a0": [
@@ -28986,7 +28986,7 @@
 "exact copy in exported unit"
 ],
 "00540e80": [
-"client/templates/machinery_23.cpp",
+"client/templates/TwinInst_0054f170.cpp",
 "exact copy in exported unit"
 ],
 "00540e90": [
@@ -29010,7 +29010,7 @@
 "exact copy in exported unit"
 ],
 "00541260": [
-"client/templates/machinery_8.cpp",
+"client/templates/AddrRange_00544000-00545fff.cpp",
 "exact copy in exported unit"
 ],
 "00541290": [
@@ -29046,7 +29046,7 @@
 "exact copy in exported unit"
 ],
 "00543610": [
-"client/templates/machinery_23.cpp",
+"client/templates/TwinInst_0054f170.cpp",
 "exact copy in exported unit"
 ],
 "00544320": [
@@ -29094,7 +29094,7 @@
 "exact copy in exported unit"
 ],
 "0054ab40": [
-"client/rendering/renderlib/mesh_5.cpp",
+"client/rendering/renderlib/AddrRange_00546000-00547fff.cpp",
 "exact copy in exported unit"
 ],
 "0054ab60": [
@@ -29166,7 +29166,7 @@
 "exact copy in exported unit"
 ],
 "0054bf70": [
-"client/templates/machinery_23.cpp",
+"client/templates/TwinInst_0054f170.cpp",
 "exact copy in exported unit"
 ],
 "0054bfc0": [
@@ -29234,7 +29234,7 @@
 "exact copy in exported unit"
 ],
 "0054e320": [
-"client/templates/machinery_23.cpp",
+"client/templates/TwinInst_0054f170.cpp",
 "exact copy in exported unit"
 ],
 "0054ebc0": [
@@ -29270,7 +29270,7 @@
 "exact copy in exported unit"
 ],
 "00550b20": [
-"client/templates/machinery_23.cpp",
+"client/templates/TwinInst_0054f170.cpp",
 "exact copy in exported unit"
 ],
 "00551560": [
@@ -29338,7 +29338,7 @@
 "exact copy in exported unit"
 ],
 "00554ca0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact copy in exported unit"
 ],
 "00554da0": [
@@ -29394,11 +29394,11 @@
 "exact copy in exported unit"
 ],
 "00555fd0": [
-"client/app/util/runstateowner_6.cpp",
+"client/app/util/AddrRange_00556000-00557fff.cpp",
 "exact copy in exported unit"
 ],
 "005561e0": [
-"client/app/util/runstateowner_6.cpp",
+"client/app/util/AddrRange_00556000-00557fff.cpp",
 "exact copy in exported unit"
 ],
 "00556300": [
@@ -29410,7 +29410,7 @@
 "exact copy in exported unit"
 ],
 "00556500": [
-"client/app/util/runstateowner_6.cpp",
+"client/app/util/AddrRange_00556000-00557fff.cpp",
 "exact copy in exported unit"
 ],
 "00556aa0": [
@@ -29438,7 +29438,7 @@
 "exact copy in exported unit"
 ],
 "00557640": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "005576e0": [
@@ -29450,11 +29450,11 @@
 "exact copy in exported unit"
 ],
 "00557890": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00557920": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00557d60": [
@@ -29470,7 +29470,7 @@
 "exact copy in exported unit"
 ],
 "005581b0": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00558730": [
@@ -29490,7 +29490,7 @@
 "exact copy in exported unit"
 ],
 "00558970": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "00558ac0": [
@@ -29574,7 +29574,7 @@
 "exact copy in exported unit"
 ],
 "0055b5a0": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "0055b6a0": [
@@ -29582,7 +29582,7 @@
 "exact copy in exported unit"
 ],
 "0055b6f0": [
-"client/app/v8tree/Instance_12.cpp",
+"client/app/v8tree/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "0055b780": [
@@ -29618,7 +29618,7 @@
 "exact copy in exported unit"
 ],
 "0055bf20": [
-"client/app/v8xml/xmlserializer_2.cpp",
+"client/app/v8xml/AddrRange_0055a000-0055bfff.cpp",
 "exact copy in exported unit"
 ],
 "0055c000": [
@@ -29626,7 +29626,7 @@
 "exact copy in exported unit"
 ],
 "0055c0e0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055c100": [
@@ -29642,7 +29642,7 @@
 "exact copy in exported unit"
 ],
 "0055c170": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055c190": [
@@ -29678,11 +29678,11 @@
 "exact copy in exported unit"
 ],
 "0055ca20": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055cb20": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055cbb0": [
@@ -29698,7 +29698,7 @@
 "exact copy in exported unit"
 ],
 "0055ced0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055d000": [
@@ -29706,11 +29706,11 @@
 "exact copy in exported unit"
 ],
 "0055d150": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055d210": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055d270": [
@@ -29722,7 +29722,7 @@
 "exact copy in exported unit"
 ],
 "0055d400": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055d6b0": [
@@ -29750,7 +29750,7 @@
 "exact copy in exported unit"
 ],
 "0055db60": [
-"client/app/util/contentprovider_5.cpp",
+"client/app/util/WF_range_0055db60_0055db60_0055db60.cpp",
 "exact copy in exported unit"
 ],
 "0055ddd0": [
@@ -29766,7 +29766,7 @@
 "exact copy in exported unit"
 ],
 "0055e010": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055e250": [
@@ -29790,11 +29790,11 @@
 "exact copy in exported unit"
 ],
 "0055efc0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "0055f2c0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "00562670": [
@@ -29842,7 +29842,7 @@
 "exact copy in exported unit"
 ],
 "00563b00": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "00563c40": [
@@ -29850,11 +29850,11 @@
 "exact copy in exported unit"
 ],
 "00563ce0": [
-"client/app/v8datamodel/value_10.cpp",
+"client/app/v8datamodel/AddrRange_00638000-00639fff.cpp",
 "exact copy in exported unit"
 ],
 "00563f10": [
-"client/app/v8datamodel/value_10.cpp",
+"client/app/v8datamodel/AddrRange_00638000-00639fff.cpp",
 "exact copy in exported unit"
 ],
 "00564050": [
@@ -29970,39 +29970,39 @@
 "exact copy in exported unit"
 ],
 "0056a590": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056a5f0": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056a6e0": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056a790": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056a870": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056acc0": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056ad40": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056b060": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056b140": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "0056b500": [
@@ -30178,7 +30178,7 @@
 "exact copy in exported unit"
 ],
 "00570cb0": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00570d10": [
@@ -30186,7 +30186,7 @@
 "exact copy in exported unit"
 ],
 "00570d40": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00570d60": [
@@ -30194,39 +30194,39 @@
 "exact copy in exported unit"
 ],
 "00570e00": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00570ea0": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00571080": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00571470": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00571650": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "005716f0": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00571870": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00571a70": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "00571c10": [
-"client/app/v8tree/instance_11.cpp",
+"client/app/v8tree/AddrRange_0056a000-0056bfff.cpp",
 "exact copy in exported unit"
 ],
 "005726a0": [
@@ -30346,7 +30346,7 @@
 "exact copy in exported unit"
 ],
 "00575820": [
-"client/app/v8datamodel/datamodel_6.cpp",
+"client/app/v8datamodel/AddrRange_0057a000-0057bfff.cpp",
 "exact copy in exported unit"
 ],
 "00575840": [
@@ -30354,7 +30354,7 @@
 "exact copy in exported unit"
 ],
 "00575890": [
-"client/app/v8datamodel/datamodel_11.cpp",
+"client/app/v8datamodel/DataModelRecovery_00579c10.cpp",
 "exact copy in exported unit"
 ],
 "00576450": [
@@ -30370,11 +30370,11 @@
 "exact copy in exported unit"
 ],
 "00576dc0": [
-"client/app/v8datamodel/datamodel_6.cpp",
+"client/app/v8datamodel/AddrRange_0057a000-0057bfff.cpp",
 "exact copy in exported unit"
 ],
 "00576e50": [
-"client/app/v8datamodel/datamodel_6.cpp",
+"client/app/v8datamodel/AddrRange_0057a000-0057bfff.cpp",
 "exact copy in exported unit"
 ],
 "00576f00": [
@@ -30402,7 +30402,7 @@
 "exact copy in exported unit"
 ],
 "00577460": [
-"client/app/v8datamodel/datamodel_9.cpp",
+"client/app/v8datamodel/AddrRange_00576000-00577fff.cpp",
 "exact copy in exported unit"
 ],
 "005774b0": [
@@ -30438,7 +30438,7 @@
 "exact copy in exported unit"
 ],
 "00577aa0": [
-"client/app/v8datamodel/datamodel_12.cpp",
+"client/app/v8datamodel/FunctorInst_00578a20.cpp",
 "exact copy in exported unit"
 ],
 "00577b20": [
@@ -30458,19 +30458,19 @@
 "exact copy in exported unit"
 ],
 "00579040": [
-"client/app/v8tree/instance_6.cpp",
+"client/app/v8tree/AddrRange_00558000-00559fff.cpp",
 "exact copy in exported unit"
 ],
 "00579100": [
-"client/app/v8datamodel/datamodel_5.cpp",
+"client/app/v8datamodel/AutoRecover_00579100.cpp",
 "exact copy in exported unit"
 ],
 "00579270": [
-"client/app/v8tree/instance_6.cpp",
+"client/app/v8tree/AddrRange_00558000-00559fff.cpp",
 "exact copy in exported unit"
 ],
 "00579420": [
-"client/app/v8datamodel/commands_2.cpp",
+"client/app/v8datamodel/AddrRange_00578000-00579fff.cpp",
 "exact copy in exported unit"
 ],
 "00579b70": [
@@ -30478,7 +30478,7 @@
 "exact copy in exported unit"
 ],
 "00579c10": [
-"client/app/v8datamodel/datamodel_11.cpp",
+"client/app/v8datamodel/DataModelRecovery_00579c10.cpp",
 "exact copy in exported unit"
 ],
 "0057b170": [
@@ -30690,7 +30690,7 @@
 "exact copy in exported unit"
 ],
 "00584590": [
-"client/app/v8datamodel/modelinstance_4.cpp",
+"client/app/v8datamodel/AddrRange_00584000-00585fff.cpp",
 "exact copy in exported unit"
 ],
 "005846d0": [
@@ -30758,7 +30758,7 @@
 "exact copy in exported unit"
 ],
 "00587050": [
-"client/templates/machinery_22.cpp",
+"client/templates/AddrRange_0058a000-0058bfff.cpp",
 "exact copy in exported unit"
 ],
 "005872d0": [
@@ -31050,7 +31050,7 @@
 "exact copy in exported unit"
 ],
 "00594680": [
-"client/win/dhtmlwindow_12.cpp",
+"client/win/AddrRange_00594000-00595fff.cpp",
 "exact copy in exported unit"
 ],
 "005948f0": [
@@ -31222,15 +31222,15 @@
 "exact copy in exported unit"
 ],
 "00598cd0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "exact copy in exported unit"
 ],
 "00598e80": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "exact copy in exported unit"
 ],
 "00598f10": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "exact copy in exported unit"
 ],
 "00598fa0": [
@@ -31258,7 +31258,7 @@
 "exact copy in exported unit"
 ],
 "00599b70": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "exact copy in exported unit"
 ],
 "00599db0": [
@@ -31270,11 +31270,11 @@
 "exact copy in exported unit"
 ],
 "00599ea0": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "exact copy in exported unit"
 ],
 "00599f80": [
-"client/app/v8datamodel/partinstance_14.cpp",
+"client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp",
 "exact copy in exported unit"
 ],
 "0059a0d0": [
@@ -31290,11 +31290,11 @@
 "exact copy in exported unit"
 ],
 "0059a880": [
-"client/app/v8datamodel/pvinstance_2.cpp",
+"client/app/v8datamodel/AddrRange_0059a000-0059bfff.cpp",
 "exact copy in exported unit"
 ],
 "0059a910": [
-"client/app/v8datamodel/pvinstance_3.cpp",
+"client/app/v8datamodel/AddrRange_0059a000-0059bfff.cpp",
 "exact copy in exported unit"
 ],
 "0059a9e0": [
@@ -31310,7 +31310,7 @@
 "exact copy in exported unit"
 ],
 "0059bb20": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "0059c0d0": [
@@ -31326,7 +31326,7 @@
 "exact copy in exported unit"
 ],
 "0059d4a0": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "0059eca0": [
@@ -31714,7 +31714,7 @@
 "exact copy in exported unit"
 ],
 "005a8dd0": [
-"client/app/script/scriptcontext_10.cpp",
+"client/app/script/TwinInst_005ac0d0.cpp",
 "exact copy in exported unit"
 ],
 "005a9000": [
@@ -31758,7 +31758,7 @@
 "exact copy in exported unit"
 ],
 "005aa000": [
-"client/app/script/dhtmlwindow_2.cpp",
+"client/app/script/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "005aaa00": [
@@ -31770,11 +31770,11 @@
 "exact copy in exported unit"
 ],
 "005ab090": [
-"client/app/script/scriptcontext_10.cpp",
+"client/app/script/TwinInst_005ac0d0.cpp",
 "exact copy in exported unit"
 ],
 "005ab120": [
-"client/app/script/scriptcontext_10.cpp",
+"client/app/script/TwinInst_005ac0d0.cpp",
 "exact copy in exported unit"
 ],
 "005ab240": [
@@ -31810,7 +31810,7 @@
 "exact copy in exported unit"
 ],
 "005ac2f0": [
-"client/app/script/dhtmlwindow_2.cpp",
+"client/app/script/AddrRange_0041c000-0041dfff.cpp",
 "exact copy in exported unit"
 ],
 "005ac4f0": [
@@ -31986,7 +31986,7 @@
 "exact copy in exported unit"
 ],
 "005b2670": [
-"client/app/v8datamodel/accoutrement_3.cpp",
+"client/app/v8datamodel/AddrRange_00432000-00433fff.cpp",
 "exact copy in exported unit"
 ],
 "005b2700": [
@@ -32026,7 +32026,7 @@
 "exact copy in exported unit"
 ],
 "005b6590": [
-"client/app/util/name_4.cpp",
+"client/app/util/AddrRange_004cc000-004cdfff.cpp",
 "exact copy in exported unit"
 ],
 "005b6aa0": [
@@ -32054,7 +32054,7 @@
 "exact copy in exported unit"
 ],
 "005b7190": [
-"client/app/util/sound_9.cpp",
+"client/app/util/AddrRange_005b6000-005b7fff.cpp",
 "exact copy in exported unit"
 ],
 "005b7250": [
@@ -32082,7 +32082,7 @@
 "exact copy in exported unit"
 ],
 "005b7940": [
-"client/app/util/sound_9.cpp",
+"client/app/util/AddrRange_005b6000-005b7fff.cpp",
 "exact copy in exported unit"
 ],
 "005b82d0": [
@@ -32090,7 +32090,7 @@
 "exact copy in exported unit"
 ],
 "005b87a0": [
-"client/app/util/sound_8.cpp",
+"client/app/util/AddrRange_005b8000-005b9fff.cpp",
 "exact copy in exported unit"
 ],
 "005bbeb0": [
@@ -32202,7 +32202,7 @@
 "exact copy in exported unit"
 ],
 "005c4b20": [
-"client/app/v8datamodel/partinstance_15.cpp",
+"client/app/v8datamodel/AddrRange_00426000-00427fff.cpp",
 "exact copy in exported unit"
 ],
 "005c56e0": [
@@ -32322,7 +32322,7 @@
 "exact copy in exported unit"
 ],
 "005c8920": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "005c8990": [
@@ -32478,7 +32478,7 @@
 "exact copy in exported unit"
 ],
 "005ceaa0": [
-"client/app/util/userinputbase_4.cpp",
+"client/app/util/AddrRange_005ce000-005cffff.cpp",
 "exact copy in exported unit"
 ],
 "005cef00": [
@@ -32514,7 +32514,7 @@
 "exact copy in exported unit"
 ],
 "005cf660": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "005cf770": [
@@ -32610,7 +32610,7 @@
 "exact copy in exported unit"
 ],
 "005d31b0": [
-"client/app/v8datamodel/script_2.cpp",
+"client/app/v8datamodel/TmplInst_004b2b80.cpp",
 "exact copy in exported unit"
 ],
 "005d33a0": [
@@ -32634,11 +32634,11 @@
 "exact copy in exported unit"
 ],
 "005d6aa0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "005d6ac0": [
-"client/app/util/contentprovider_2.cpp",
+"client/app/util/AddrRange_00560000-00561fff.cpp",
 "exact copy in exported unit"
 ],
 "005d74a0": [
@@ -32666,7 +32666,7 @@
 "exact copy in exported unit"
 ],
 "005d7990": [
-"client/app/humanoid/Humanoid_17.cpp",
+"client/app/humanoid/AddrRange_00642000-00643fff.cpp",
 "exact copy in exported unit"
 ],
 "005d7b20": [
@@ -32682,7 +32682,7 @@
 "exact copy in exported unit"
 ],
 "005d7d20": [
-"client/app/humanoid/Humanoid_2.cpp",
+"client/app/humanoid/AddrRange_005d6000-005d7fff.cpp",
 "exact copy in exported unit"
 ],
 "005d8690": [
@@ -32698,7 +32698,7 @@
 "exact copy in exported unit"
 ],
 "005da1e0": [
-"client/app/humanoid/humanoid_15.cpp",
+"client/app/humanoid/AddrRange_005da000-005dbfff.cpp",
 "exact copy in exported unit"
 ],
 "005da420": [
@@ -32706,11 +32706,11 @@
 "exact copy in exported unit"
 ],
 "005da7e0": [
-"client/app/humanoid/humanoid_5.cpp",
+"client/app/humanoid/AddrRange_005da000-005dbfff.cpp",
 "exact copy in exported unit"
 ],
 "005db680": [
-"client/app/v8datamodel/partinstance_10.cpp",
+"client/app/v8datamodel/AddrRange_005da000-005dbfff.cpp",
 "exact copy in exported unit"
 ],
 "005dc090": [
@@ -32966,7 +32966,7 @@
 "exact copy in exported unit"
 ],
 "005e7ce0": [
-"client/app/v8world/contactmanager_4.cpp",
+"client/app/v8world/AddrRange_005e6000-005e7fff.cpp",
 "exact copy in exported unit"
 ],
 "005e7d80": [
@@ -33146,7 +33146,7 @@
 "exact copy in exported unit"
 ],
 "005ed300": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "005ed620": [
@@ -33158,7 +33158,7 @@
 "exact copy in exported unit"
 ],
 "005ed800": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "005edd40": [
@@ -33166,7 +33166,7 @@
 "exact copy in exported unit"
 ],
 "005ee1d0": [
-"client/app/v8datamodel/partinstance_12.cpp",
+"client/app/v8datamodel/AddrRange_00448000-00449fff.cpp",
 "exact copy in exported unit"
 ],
 "005ee210": [
@@ -33182,11 +33182,11 @@
 "exact copy in exported unit"
 ],
 "005ee860": [
-"client/app/v8datamodel/surfaces_3.cpp",
+"client/app/v8datamodel/AutoRecover_005ee860.cpp",
 "exact copy in exported unit"
 ],
 "005ee970": [
-"client/app/v8datamodel/surfaces_8.cpp",
+"client/app/v8datamodel/AutoRecover_005ee970.cpp",
 "exact copy in exported unit"
 ],
 "005eed40": [
@@ -33194,7 +33194,7 @@
 "exact copy in exported unit"
 ],
 "005ef180": [
-"client/app/v8datamodel/surfaces_4.cpp",
+"client/app/v8datamodel/AutoRecover_005ef180.cpp",
 "exact copy in exported unit"
 ],
 "005ef7a0": [
@@ -33834,7 +33834,7 @@
 "exact copy in exported unit"
 ],
 "005fb650": [
-"client/app/v8kernel/Kernel_2.cpp",
+"client/app/v8kernel/AddrRange_005fa000-005fbfff.cpp",
 "exact copy in exported unit"
 ],
 "005fd3b0": [
@@ -33946,7 +33946,7 @@
 "exact copy in exported unit"
 ],
 "00607ea0": [
-"client/app/v8world/SpatialHash_2.cpp",
+"client/app/v8world/AddrRange_00606000-00607fff.cpp",
 "exact copy in exported unit"
 ],
 "00607f90": [
@@ -33954,7 +33954,7 @@
 "exact copy in exported unit"
 ],
 "00608030": [
-"client/app/v8world/SpatialHash_2.cpp",
+"client/app/v8world/AddrRange_00606000-00607fff.cpp",
 "exact copy in exported unit"
 ],
 "00608c20": [
@@ -34846,7 +34846,7 @@
 "exact copy in exported unit"
 ],
 "0062b970": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "0062bc80": [
@@ -34866,7 +34866,7 @@
 "exact copy in exported unit"
 ],
 "0062c660": [
-"client/app/v8datamodel/feature_6.cpp",
+"client/app/v8datamodel/TmplInst_005802b0.cpp",
 "exact copy in exported unit"
 ],
 "0062ccd0": [
@@ -34898,11 +34898,11 @@
 "exact copy in exported unit"
 ],
 "0062f780": [
-"client/app/v8datamodel/gyro_2.cpp",
+"client/app/v8datamodel/AddrRange_0062e000-0062ffff.cpp",
 "exact copy in exported unit"
 ],
 "00630570": [
-"client/app/v8datamodel/gyro_3.cpp",
+"client/app/v8datamodel/AddrRange_00630000-00631fff.cpp",
 "exact copy in exported unit"
 ],
 "00631180": [
@@ -34930,7 +34930,7 @@
 "exact copy in exported unit"
 ],
 "006388b0": [
-"client/app/v8datamodel/value_9.cpp",
+"client/app/v8datamodel/AddrRange_00638000-00639fff.cpp",
 "exact copy in exported unit"
 ],
 "006390a0": [
@@ -35034,7 +35034,7 @@
 "exact copy in exported unit"
 ],
 "0063d1b0": [
-"client/app/v8datamodel/script_2.cpp",
+"client/app/v8datamodel/TmplInst_004b2b80.cpp",
 "exact copy in exported unit"
 ],
 "0063dd00": [
@@ -35082,7 +35082,7 @@
 "exact copy in exported unit"
 ],
 "00643280": [
-"client/app/humanoid/Humanoid_17.cpp",
+"client/app/humanoid/AddrRange_00642000-00643fff.cpp",
 "exact copy in exported unit"
 ],
 "006433e0": [
@@ -35110,7 +35110,7 @@
 "exact copy in exported unit"
 ],
 "006444f0": [
-"client/app/humanoid/humanoidstate_2.cpp",
+"client/app/humanoid/AddrRange_0066e000-0066ffff.cpp",
 "exact copy in exported unit"
 ],
 "006448f0": [
@@ -35478,15 +35478,15 @@
 "exact copy in exported unit"
 ],
 "006592b0": [
-"client/app/v8world/contactmanager_4.cpp",
+"client/app/v8world/AddrRange_005e6000-005e7fff.cpp",
 "exact copy in exported unit"
 ],
 "00659510": [
-"client/app/v8world/contactmanager_4.cpp",
+"client/app/v8world/AddrRange_005e6000-005e7fff.cpp",
 "exact copy in exported unit"
 ],
 "006595d0": [
-"client/app/v8world/contactmanager_4.cpp",
+"client/app/v8world/AddrRange_005e6000-005e7fff.cpp",
 "exact copy in exported unit"
 ],
 "00659f60": [
@@ -35846,7 +35846,7 @@
 "exact copy in exported unit"
 ],
 "0067c510": [
-"client/rendering/rbxogre/rbxentity_5.cpp",
+"client/rendering/rbxogre/AddrRange_0066e000-0066ffff.cpp",
 "exact copy in exported unit"
 ],
 "0067c5e0": [
@@ -37130,7 +37130,7 @@
 "exact copy in exported unit"
 ],
 "007a60ea": [
-"client/app/util/http_7.cpp",
+"client/app/util/AddrRange_007a6000-007a7fff.cpp",
 "exact copy in exported unit"
 ],
 "007a6470": [
@@ -37262,7 +37262,7 @@
 "exact copy in exported unit"
 ],
 "007bca0b": [
-"client/app/util/http_8.cpp",
+"client/app/util/AddrRange_007bc000-007bdfff.cpp",
 "exact copy in exported unit"
 ],
 "007ee940": [
@@ -37314,19 +37314,19 @@
 "exact copy in exported unit"
 ],
 "007f26a0": [
-"client/rendering/renderlib/mesh_5.cpp",
+"client/rendering/renderlib/AddrRange_00546000-00547fff.cpp",
 "exact copy in exported unit"
 ],
 "007f26c0": [
-"client/rendering/renderlib/mesh_5.cpp",
+"client/rendering/renderlib/AddrRange_00546000-00547fff.cpp",
 "exact copy in exported unit"
 ],
 "007f26e0": [
-"client/rendering/renderlib/mesh_5.cpp",
+"client/rendering/renderlib/AddrRange_00546000-00547fff.cpp",
 "exact copy in exported unit"
 ],
 "007f2700": [
-"client/rendering/renderlib/mesh_5.cpp",
+"client/rendering/renderlib/AddrRange_00546000-00547fff.cpp",
 "exact copy in exported unit"
 ],
 "007f2720": [
@@ -37354,7 +37354,7 @@
 "exact copy in exported unit"
 ],
 "007f2b50": [
-"client/app/v8tree/instance_4.cpp",
+"client/app/v8tree/AddrRange_007f2000-007f3fff.cpp",
 "exact copy in exported unit"
 ],
 "007f2b70": [
@@ -37374,7 +37374,7 @@
 "exact copy in exported unit"
 ],
 "007f3530": [
-"client/app/v8datamodel/commands_2.cpp",
+"client/app/v8datamodel/AddrRange_00578000-00579fff.cpp",
 "exact copy in exported unit"
 ],
 "007f3d50": [
@@ -37394,11 +37394,11 @@
 "exact copy in exported unit"
 ],
 "007f42d0": [
-"client/app/v8datamodel/decal_3.cpp",
+"client/app/v8datamodel/AutoRecover_004f0920.cpp",
 "exact copy in exported unit"
 ],
 "007f42f0": [
-"client/app/v8datamodel/decal_3.cpp",
+"client/app/v8datamodel/AutoRecover_004f0920.cpp",
 "exact copy in exported unit"
 ],
 "007f4310": [
@@ -37434,7 +37434,7 @@
 "exact copy in exported unit"
 ],
 "007f4ea0": [
-"client/app/v8datamodel/datamodel_6.cpp",
+"client/app/v8datamodel/AddrRange_0057a000-0057bfff.cpp",
 "exact copy in exported unit"
 ],
 "007f5450": [
@@ -37486,23 +37486,23 @@
 "exact copy in exported unit"
 ],
 "007f65d0": [
-"client/app/humanoid/humanoid_8.cpp",
+"client/app/humanoid/AddrRange_007f6000-007f7fff.cpp",
 "exact copy in exported unit"
 ],
 "007f6630": [
-"client/app/humanoid/humanoid_9.cpp",
+"client/app/humanoid/AutoRecover_007f6630.cpp",
 "exact copy in exported unit"
 ],
 "007f6690": [
-"client/app/humanoid/humanoid_10.cpp",
+"client/app/humanoid/AddrRange_007f6000-007f7fff.cpp",
 "exact copy in exported unit"
 ],
 "007f6910": [
-"client/app/humanoid/humanoid_12.cpp",
+"client/app/humanoid/AddrRange_007f6000-007f7fff.cpp",
 "exact copy in exported unit"
 ],
 "007f69b0": [
-"client/app/v8datamodel/lighting_3.cpp",
+"client/app/v8datamodel/AddrRange_007f6000-007f7fff.cpp",
 "exact copy in exported unit"
 ],
 "007f6dc0": [
@@ -37646,7 +37646,7 @@
 "exact copy in exported unit"
 ],
 "007fa270": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "007fa280": [
@@ -37658,23 +37658,23 @@
 "exact copy in exported unit"
 ],
 "007fa2b0": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "007fa2c0": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "007fa2d0": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "007fa2e0": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "007fa2f0": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact copy in exported unit"
 ],
 "007fa300": [
@@ -37922,7 +37922,7 @@
 "exact copy in exported unit"
 ],
 "007fe7d0": [
-"client/app/v8datamodel/jointinstance_6.cpp",
+"client/app/v8datamodel/AddrRange_005e2000-005e3fff.cpp",
 "exact copy in exported unit"
 ],
 "007fe860": [
@@ -38134,19 +38134,19 @@
 "exact receipt in exported unit"
 ],
 "0040bdf0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0040c0b0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0040c3a0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0040c600": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0040e130": [
@@ -38222,7 +38222,7 @@
 "exact receipt in exported unit"
 ],
 "0041bb50": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0041d570": [
@@ -38626,7 +38626,7 @@
 "exact receipt in exported unit"
 ],
 "0044bea0": [
-"client/app/v8tree/instance_13.cpp",
+"client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
 "exact receipt in exported unit"
 ],
 "0044d050": [
@@ -38730,11 +38730,11 @@
 "exact receipt in exported unit"
 ],
 "0045ecc0": [
-"client/app/v8datamodel/sound_3.cpp",
+"client/app/v8datamodel/AddrRange_005a4000-005a5fff.cpp",
 "exact receipt in exported unit"
 ],
 "0045eef0": [
-"client/app/v8datamodel/sound_3.cpp",
+"client/app/v8datamodel/AddrRange_005a4000-005a5fff.cpp",
 "exact receipt in exported unit"
 ],
 "0045f120": [
@@ -38838,7 +38838,7 @@
 "exact receipt in exported unit"
 ],
 "0046a100": [
-"client/win/dxuserinput_7.cpp",
+"client/win/AddrRange_0046a000-0046bfff.cpp",
 "exact receipt in exported unit"
 ],
 "0046b9d0": [
@@ -38878,7 +38878,7 @@
 "exact receipt in exported unit"
 ],
 "0048c9d0": [
-"client/network/player_7.cpp",
+"client/network/FunctorInst_00493210.cpp",
 "exact receipt in exported unit"
 ],
 "0048d370": [
@@ -38890,15 +38890,15 @@
 "exact receipt in exported unit"
 ],
 "0048efb0": [
-"client/app/v8datamodel/hopper_2.cpp",
+"client/app/v8datamodel/AppUnit48C_2008Creators.cpp",
 "exact receipt in exported unit"
 ],
 "0048fbe0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0048fe10": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00491720": [
@@ -38926,7 +38926,7 @@
 "exact receipt in exported unit"
 ],
 "00496c20": [
-"client/network/player_7.cpp",
+"client/network/FunctorInst_00493210.cpp",
 "exact receipt in exported unit"
 ],
 "00496d90": [
@@ -38962,11 +38962,11 @@
 "exact receipt in exported unit"
 ],
 "0049a1e0": [
-"client/app/v8datamodel/explosion_5.cpp",
+"client/app/v8datamodel/AddrRange_0060a000-0060bfff.cpp",
 "exact receipt in exported unit"
 ],
 "0049a450": [
-"client/app/script/script_2.cpp",
+"client/app/script/AddrRange_00632000-00633fff.cpp",
 "exact receipt in exported unit"
 ],
 "0049ab10": [
@@ -39034,7 +39034,7 @@
 "exact receipt in exported unit"
 ],
 "0049f590": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0049fd90": [
@@ -39090,7 +39090,7 @@
 "exact receipt in exported unit"
 ],
 "004a3cb0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "004a4400": [
@@ -39250,7 +39250,7 @@
 "exact receipt in exported unit"
 ],
 "004ae800": [
-"client/app/v8datamodel/jointinstance_6.cpp",
+"client/app/v8datamodel/AddrRange_005e2000-005e3fff.cpp",
 "exact receipt in exported unit"
 ],
 "004ae860": [
@@ -39294,7 +39294,7 @@
 "exact receipt in exported unit"
 ],
 "004b0e70": [
-"client/app/v8datamodel/jointinstance_6.cpp",
+"client/app/v8datamodel/AddrRange_005e2000-005e3fff.cpp",
 "exact receipt in exported unit"
 ],
 "004b1530": [
@@ -39306,7 +39306,7 @@
 "exact receipt in exported unit"
 ],
 "004b3570": [
-"client/app/v8datamodel/jointinstance_6.cpp",
+"client/app/v8datamodel/AddrRange_005e2000-005e3fff.cpp",
 "exact receipt in exported unit"
 ],
 "004b3e00": [
@@ -39314,7 +39314,7 @@
 "exact receipt in exported unit"
 ],
 "004b44c0": [
-"client/app/v8datamodel/jointinstance_6.cpp",
+"client/app/v8datamodel/AddrRange_005e2000-005e3fff.cpp",
 "exact receipt in exported unit"
 ],
 "004b49e0": [
@@ -39322,7 +39322,7 @@
 "exact receipt in exported unit"
 ],
 "004b5100": [
-"client/app/v8datamodel/sound_3.cpp",
+"client/app/v8datamodel/AddrRange_005a4000-005a5fff.cpp",
 "exact receipt in exported unit"
 ],
 "004b5700": [
@@ -39374,7 +39374,7 @@
 "exact receipt in exported unit"
 ],
 "004b9680": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "004b96a0": [
@@ -39590,19 +39590,19 @@
 "exact receipt in exported unit"
 ],
 "004e6520": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "exact receipt in exported unit"
 ],
 "004e6630": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "exact receipt in exported unit"
 ],
 "004e7ed0": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "exact receipt in exported unit"
 ],
 "004ea5e0": [
-"client/rbxview/part_11.cpp",
+"client/rbxview/AddrRange_004e6000-004e7fff.cpp",
 "exact receipt in exported unit"
 ],
 "004ebcc0": [
@@ -39630,11 +39630,11 @@
 "exact receipt in exported unit"
 ],
 "00504b60": [
-"client/rendering/renderlib/RenderScene_11.cpp",
+"client/rendering/renderlib/AddrRange_00504000-00505fff.cpp",
 "exact receipt in exported unit"
 ],
 "00504bf0": [
-"client/rendering/renderlib/RenderScene_11.cpp",
+"client/rendering/renderlib/AddrRange_00504000-00505fff.cpp",
 "exact receipt in exported unit"
 ],
 "00506b80": [
@@ -40090,7 +40090,7 @@
 "exact receipt in exported unit"
 ],
 "00568740": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00568760": [
@@ -40098,7 +40098,7 @@
 "exact receipt in exported unit"
 ],
 "00568eb0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00568f80": [
@@ -40150,7 +40150,7 @@
 "exact receipt in exported unit"
 ],
 "0056ff60": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0056ff80": [
@@ -40206,7 +40206,7 @@
 "exact receipt in exported unit"
 ],
 "00577670": [
-"client/app/v8datamodel/datamodel_7.cpp",
+"client/app/v8datamodel/AddrRange_00576000-00577fff.cpp",
 "exact receipt in exported unit"
 ],
 "00577840": [
@@ -40226,7 +40226,7 @@
 "exact receipt in exported unit"
 ],
 "0057a850": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0057a9b0": [
@@ -40306,7 +40306,7 @@
 "exact receipt in exported unit"
 ],
 "005863c0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005863e0": [
@@ -40622,7 +40622,7 @@
 "exact receipt in exported unit"
 ],
 "005a1810": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005a1890": [
@@ -40738,11 +40738,11 @@
 "exact receipt in exported unit"
 ],
 "005adb70": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005adbf0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005add30": [
@@ -40858,7 +40858,7 @@
 "exact receipt in exported unit"
 ],
 "005bc930": [
-"client/app/v8datamodel/sound_3.cpp",
+"client/app/v8datamodel/AddrRange_005a4000-005a5fff.cpp",
 "exact receipt in exported unit"
 ],
 "005bcb60": [
@@ -40926,7 +40926,7 @@
 "exact receipt in exported unit"
 ],
 "005c9bb0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005c9fe0": [
@@ -40946,7 +40946,7 @@
 "exact receipt in exported unit"
 ],
 "005cd220": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005cd3f0": [
@@ -40962,11 +40962,11 @@
 "exact receipt in exported unit"
 ],
 "005cfe10": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005cfe30": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005d0140": [
@@ -40990,11 +40990,11 @@
 "exact receipt in exported unit"
 ],
 "005d18c0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005d2370": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005d2b80": [
@@ -41074,7 +41074,7 @@
 "exact receipt in exported unit"
 ],
 "005e1960": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e22c0": [
@@ -41102,7 +41102,7 @@
 "exact receipt in exported unit"
 ],
 "005e2ad0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e2e10": [
@@ -41110,31 +41110,31 @@
 "exact receipt in exported unit"
 ],
 "005e3040": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e30e0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e31b0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e3290": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e3330": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e33f0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e3490": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005e3870": [
@@ -41294,7 +41294,7 @@
 "exact receipt in exported unit"
 ],
 "005eb160": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005ec9f0": [
@@ -41326,7 +41326,7 @@
 "exact receipt in exported unit"
 ],
 "005ed6a0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005ed6c0": [
@@ -41494,7 +41494,7 @@
 "exact receipt in exported unit"
 ],
 "005fadd0": [
-"client/app/util/http_6.cpp",
+"client/app/util/AddrRange_005fa000-005fbfff.cpp",
 "exact receipt in exported unit"
 ],
 "005fae00": [
@@ -41530,7 +41530,7 @@
 "exact receipt in exported unit"
 ],
 "005fbf10": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005fccd0": [
@@ -41566,7 +41566,7 @@
 "exact receipt in exported unit"
 ],
 "005fe240": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "005fe6d0": [
@@ -41610,11 +41610,11 @@
 "exact receipt in exported unit"
 ],
 "0060ab80": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0060aba0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0060acc0": [
@@ -41746,7 +41746,7 @@
 "exact receipt in exported unit"
 ],
 "00616d80": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00617de0": [
@@ -41754,7 +41754,7 @@
 "exact receipt in exported unit"
 ],
 "006182c0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "006191c0": [
@@ -42038,11 +42038,11 @@
 "exact receipt in exported unit"
 ],
 "0062c080": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0062c0a0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0062c4c0": [
@@ -42078,7 +42078,7 @@
 "exact receipt in exported unit"
 ],
 "00630800": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00635140": [
@@ -42094,7 +42094,7 @@
 "exact receipt in exported unit"
 ],
 "00635c20": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00635d60": [
@@ -42106,7 +42106,7 @@
 "exact receipt in exported unit"
 ],
 "00636110": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00636200": [
@@ -42158,7 +42158,7 @@
 "exact receipt in exported unit"
 ],
 "0063cbe0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "0063d390": [
@@ -42190,11 +42190,11 @@
 "exact receipt in exported unit"
 ],
 "00643ed0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00643ef0": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "00643f10": [
@@ -42282,7 +42282,7 @@
 "exact receipt in exported unit"
 ],
 "00659330": [
-"client/app/v8world/SpatialHash_2.cpp",
+"client/app/v8world/AddrRange_00606000-00607fff.cpp",
 "exact receipt in exported unit"
 ],
 "006597d0": [
@@ -42450,7 +42450,7 @@
 "exact receipt in exported unit"
 ],
 "00666b00": [
-"client/app/util/contentprovider_3.cpp",
+"client/app/util/AddrRange_00408000-00409fff.cpp",
 "exact receipt in exported unit"
 ],
 "006670b0": [

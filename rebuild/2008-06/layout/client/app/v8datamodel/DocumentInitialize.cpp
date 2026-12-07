@@ -1,21 +1,3 @@
-// =============================================================================
-// CComObject__DocumentInitialize.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include <afxwin.h>
 #include <boost/scoped_ptr.hpp>
 #include <stdexcept>
@@ -48,16 +30,14 @@ bool ReportAbuseVerb::isEnabled() const {
     return doc->getDataModel()->create<Network::Players>()->canReportAbuse();
 }
 #include "NativeExitCommand.h"
-namespace RBX
-{
+namespace RBX {
 inline const Name& Verb::getName() const { return name; }
 inline VerbContainer* Verb::getContainer() const { return container; }
 inline const G3D::Rect2D& RootInstance::getViewPort() { return viewPort; }
 void recordCameraHistory(const char*, const Instance*);
 }
 #include "NativeCameraCommands.h"
-namespace RBX
-{
+namespace RBX {
 CameraVerb::CameraVerb(std::string name, Workspace* ws)
     : Verb(ws, name), workspace(ws), selection(ws) {}
 void CameraVerb::doIt(IDataState* state) {
@@ -129,6 +109,8 @@ bool CameraZoomOutCommand::isEnabled() const {
     return camera->canZoom(-1);
 }
 }
+// ClipboardObject is an empty nonvirtual native base: RTTI offset is exactly
+//40(Cut)/36(Copy), without increasing those allocation sizes; Paste base12.
 #include "ClipboardVerbs.h"
 namespace RBX { template<> boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 EditSelectionVerb::EditSelectionVerb(VerbContainer* container,std::string name,DataModel* dm)
@@ -152,7 +134,7 @@ public:
 protected:
     virtual boost::shared_ptr<Decal> createInstance();
 };
-#include "InsertObject.h"
+#include "_scratch_dsfix2/InsertObject.h"
 InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
 class InsertService : public RunStateVerb {
 public:
@@ -278,4 +260,5 @@ bool InsertDecal::isEnabled() const {
     return EditSelectionVerb::isEnabled() && getTarget() != NULL;
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::scoped_ptr<RBX::StandardVerbs>;

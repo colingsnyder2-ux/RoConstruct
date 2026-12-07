@@ -254,6 +254,21 @@ namespace RBX {
 			}
 			return false;
 		}
+		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550 getEnumItem, 005ee970/005ee860 setStringValue(Name)
+		virtual const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
+		}
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const Name& name) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(name, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
 		virtual int getEnumValue(const Reflection::DescribedBase* instance) const
 		{
 			return getValue(instance);
