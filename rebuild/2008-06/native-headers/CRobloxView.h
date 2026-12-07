@@ -1,6 +1,7 @@
 #pragma once
 #include "VerbBinder.h"
 #include "CWebToolbox.h"
+#include "CMultiPlayerPane.h"
 #include "v8tree/VerbContainer.h"
 #include "v8tree/Verb.h"
 #include <boost/scoped_ptr.hpp>
@@ -8,11 +9,18 @@
 #include "util/IMetric.h"
 #include "util/RunStateOwner.h"
 #include <afxcmn.h>
+#include <atlcomcli.h>
+#include <memory>
 #include "Network/SuperSafeChanged.h"
 #include "v8tree/Service.h"
 #include <boost/shared_ptr.hpp>
 
 namespace RBX {
+class Instance;
+class RunService;
+class ViewBase;
+class Adorn;
+namespace Profiling { class CodeProfiler; }
 class ServiceProvider;
 class Name;
 class Verb;
@@ -42,26 +50,29 @@ __declspec(align(8)) class CRobloxWnd : public CWnd, public RBX::IRunView, publi
 public:
     int mode_5c;          // 0045cbf0 selects renderer mode here (3 = RbxGfx)
     int retries_60;       // incremented once after a renderer failure
-    void* slots_64_6b[2]; // zeroed by the constructor (0x64 through 0x6b)
-    void* dataModel;      // 0x6c, set by setDataModel(void*)
+    // INFERRED (dtor 0045fbe0 EH states 0..9, ctor 0045c730): every member from 0x64 to 0xb4 has a destructor. 0x64/0x68 and
+    // 0x78/0x7c are boost::shared_ptr pairs (lock xadd release), 0x6c is released through the IUnknown slot 2 with this on the
+    // stack (stdcall = CComPtr), 0x84/0x98/0xac scoped owners, 0xb0/0xb4 auto_ptr owners (setDataModel's reset shape).
+    boost::shared_ptr<RBX::Instance> slot_64;   // 0x64, setParent(0) in setDataModel 0045f7b0
+    ATL::CComPtr<IUnknown> dataModel;           // 0x6c, set by setDataModel(void*)
     // INFERRED: 0x70/0x74 is a boost::shared_ptr pair: run (0045bc80) copies both words and bumps the control
     // block count at +4 with lock xadd; finishAttach/handle only test the pointer word.
     boost::shared_ptr<RBX::DataModel> dataModelPtr;   // 0x70
-    void* slot_78;        // 0x78, zeroed by the constructor; run/doRender test it and call 005555e0(this+0x54)
-    void* slot_7c;        // 0x7c, zeroed by the constructor
+    boost::shared_ptr<RBX::RunService> slot_78;   // 0x78 (+0x7c count), run/doRender call runViewValid 005555e0(this+0x54)
     bool flag_80;         // set to 1
-    RBX::DxUserInput* userInput;   // 0x84, 0045b5d0 calls setKeyboardWanted(true) (00468050), 0045cba0 updateMouse (00468b20)
-    bool flags_88_8b[4];  // 0x88 depends on startup context, 0x8b set to 1
+    boost::scoped_ptr<RBX::DxUserInput> userInput;   // 0x84, 0045b5d0 calls setKeyboardWanted(true) (00468050), 0045cba0 updateMouse (00468b20)
+    // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b (member-initializer list: f88(arg), f89(0), f8a(0), f8b(1))
+    unsigned char f88, f89, f8a, f8b;  // 0x88 depends on startup context, 0x8b set to 1
     unsigned unaccessed_8c;    // no constructor write and no read in 53 mined CRobloxWnd methods; size from CRuntimeClass 0xc0
     double pendingThrottle;    // 0x90, ctor loads it from 008199d0, written by AdjustThrottle 0045ba60
-    void* source_98;      // 005c43a0 CodeProfiler result
+    boost::scoped_ptr<RBX::Profiling::CodeProfiler> source_98;      // 005c43a0 CodeProfiler result
     bool flag_9c;
     void* slot_a0;        // 0xa0
     G3D::GWindow* adorn;  // 0xa4, makeCurrent (vtable +0x98) and deleting dtor (vtable +0x9c) in 0045bde0
     bool flag_a8;
-    G3D::RenderDevice* renderDevice;   // 0xac, cleanup 0047c3e0 / ~RenderDevice 0047bec0 in 0045bde0
-    void* slot_b0;
-    void* slot_b4;
+    std::auto_ptr<G3D::RenderDevice> renderDevice;   // INFERRED auto_ptr: reset() deletes then stores (shutdownGraphics 0045bde0, createRenderDevice 0045ba90) // 0xac, cleanup 0047c3e0 / ~RenderDevice 0047bec0 in 0045bde0
+    std::auto_ptr<RBX::ViewBase> slot_b0;   // 0xb0, RenderSettings reads it as RBX::ViewBase
+    std::auto_ptr<RBX::Adorn> slot_b4;      // 0xb4, delete'd in releaseRenderer 0045be60
     Ogre::VisualEngine* visualEngine;  // 0xb8, new(0x808) in CRobloxView 0045cc9c (VisualEngine2008.h)
     unsigned unaccessed_bc;    // same evidence as unaccessed_8c
     explicit CRobloxWnd(int);
@@ -72,9 +83,35 @@ public:
     afx_msg void OnSize(UINT, int, int);   // 0045b010, INFERRED name (registry: resize)
     virtual BOOL PreCreateWindow(CREATESTRUCT&);   // 0045b330
     afx_msg void OnSetFocus(CWnd*);        // 0045b5d0, INFERRED name (registry: f(int))
+    afx_msg int OnCreate(LPCREATESTRUCT);  // 0045d550, WM_CREATE entry of the message map at 0081a3a8
+    // Remaining message-map handlers (entries 0081a3a8, signatures from their AfxSig codes); bodies are the converted
+    // exact functions at these addresses (qualname_alias.py binds the declaration comment's address). INFERRED names.
+    afx_msg void OnDestroy();                       // 0045fd80, WM_DESTROY AfxSig_vv
+    afx_msg BOOL OnEraseBkgnd(CDC*);                // 0045aff0, WM_ERASEBKGND AfxSig_bD
+    afx_msg void OnPaint();                         // 0045eaa0, WM_PAINT AfxSig_vv (draw 0045e6c0 -> doRender 0045e3f0)
+    afx_msg void OnSizeMessage(UINT, int, int);     // 0045d7c0, WM_SIZE AfxSig_vwii
+    afx_msg void OnKillFocus(CWnd*);                // 0045bf30, WM_KILLFOCUS AfxSig_vW
+    afx_msg LRESULT OnMessage4bb(WPARAM, LPARAM);   // 0045aeb0, message 0x4bb AfxSig_lwl
+    afx_msg void OnWindowPosChanging(WINDOWPOS*);   // 0045bf60, WM_WINDOWPOSCHANGING
+    afx_msg void OnClose();                         // 0045bf80, WM_CLOSE AfxSig_vv
+    void createRenderer(int width, int height);   // 0045d4c0, INFERRED name (mode 2: 0045d280, otherwise 0045cbf0)
+    void initG3DRenderer(int width, int height);   // 0045d280, INFERRED name (mode 2 renderer)
+    void initRbxGfxRenderer(int width, int height);// 0045cbf0, INFERRED name (RbxGfx renderer)
+    void resizeG3D(UINT type, int width, int height);   // 0045d650, INFERRED name (mode 2 WM_SIZE body, called from OnSizeMessage 0045d7c0)
+    void releaseRenderer();                // 0045be60, INFERRED name
+    virtual BOOL OnWndMsg(UINT, WPARAM, LPARAM, LRESULT*);   // 0045b4a0 (CWnd virtual override)
+    DECLARE_MESSAGE_MAP()                  // messageMap 0081a398 (base CWnd 006a1082), entries 0081a3a8
+public:   // DECLARE_MESSAGE_MAP leaves the access at protected
     void handle(int);                      // 0045cba0, 0 = run 0045beb0 then 0045c890, 1 = update the mouse; always ends in CWnd::Default
-    void sub_0045beb0();                   // INFERRED placeholder name: restores the window state when flags_88_8b[2] (0x8a) is set; body not recovered
+    void sub_0045beb0();                   // INFERRED placeholder name: restores the window state when f8a is set; body not recovered
     void sub_0045c890();                   // INFERRED placeholder name: applies pendingThrottle under the shared lock; body not recovered
+    void draw(int);                        // 0045e6c0, INFERRED name (OnPaint 0045eaa0 -> draw; mode 2 -> render 0045bc80, else doRender 0045e3f0)
+    void render(int);                      // 0045bc80, INFERRED name (AutoRecover_0045bc80 calls it run)
+    bool tryPaint();                       // 0045e910, INFERRED name: paints under a CPaintDC, returns whether it drew
+    bool repaintIfResized();               // 0045e7a0, INFERRED name: paint-rect size check, else draw(1)
+    void doRender(int);                    // 0045e3f0
+    void attachG3DAdorn();                 // 0045d850, INFERRED name (mode 2: new AdornG3D, inline)
+    void attachRbxGfxAdorn();              // 0045b3a0, INFERRED name (RbxGfx adorn)
     void shutdownGraphics();               // 0045bde0, INFERRED name (registry: f(void)): releases renderDevice (0xac) and adorn (0xa4)
     __declspec(noinline) void setActive(bool); // 0070bdf0, shared empty stub (ret 4); called from 004591e0/004593b0
     virtual ~CRobloxWnd(); // 0045fbe0, called out of line from 00459ba0
@@ -102,7 +139,7 @@ public:
     CRobloxWnd window;        // +0xb0
     boost::shared_ptr<const RBX::DataModel> owner_170;  // pointer and control block, zeroed by its constructor
     CMenu popupMenu;          // +0x178, menu resource 0x67 loaded at construction
-    CReflectorWnd reflector;  // +0x180
+    CMultiPlayerPane reflector;  // +0x180, size 0x58: ctor 00432e30 (called at 00459f46 in ctor 00459eb0), dtor 00432e50 (00459ba0), initialize 00432e60 (0045a140)
     CWebToolbox* slot_1d8;    // toolbox pane (RTTI CWebToolbox); not destroyed by 00459ba0, so not owned
     boost::scoped_ptr<RBX::Verb> slot_1dc;       // states 5-9 in 00459ba0, destroyed in reverse order
     boost::scoped_ptr<RBX::Verb> slot_1e0;
@@ -156,3 +193,4 @@ public:
     virtual void onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving);                    // 00459d60
     DECLARE_MESSAGE_MAP()
 };
+

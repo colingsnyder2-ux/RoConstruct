@@ -73,7 +73,7 @@ BOOL CRobloxWnd::PreCreateWindow(CREATESTRUCT& cs)
 void CRobloxWnd::OnSetFocus(CWnd* oldWnd)
 {
     CWnd::OnSetFocus(oldWnd);
-    if (userInput)
+    if (userInput.get())
         userInput->setKeyboardWanted(true);
 }
 
@@ -86,7 +86,7 @@ void CRobloxWnd::handle(int code)
         sub_0045c890();
         break;
     case 1:
-        if (dataModelPtr && userInput) {
+        if (dataModelPtr && userInput.get()) {
             userInput->updateMouse();
             Default();
             return;
@@ -101,11 +101,11 @@ void CRobloxWnd::handle(int code)
 // [vtbl+0x1c] of the object at 0xb0; GWindow::swapGLBuffers is slot 16 [vtbl+0x40] of the adorn at 0xa4).
 void CRobloxWnd::sub_0045beb0()
 {
-    if (flags_88_8b[2]) {
+    if (f8a) {
         // INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
-        StopwatchScope scope(static_cast<RBX::ViewBase*>(slot_b0)->getRenderStats().swapBuffer);
+        StopwatchScope scope(slot_b0->getRenderStats().swapBuffer);
         adorn->swapGLBuffers();
-        flags_88_8b[2] = false;
+        f8a = false;
     }
 }
 
@@ -114,10 +114,9 @@ void CRobloxWnd::shutdownGraphics()
 {
     if (adorn)
         adorn->makeCurrent();
-    if (renderDevice) {
+    if (renderDevice.get()) {
         renderDevice->cleanup();
-        delete renderDevice;
-        renderDevice = NULL;
+        renderDevice.reset();
     }
     if (adorn) {
         delete adorn;
@@ -201,7 +200,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
                 return "??";
             ms = visualEngine->frameHistory.get(0)->time;
         } else {
-            ms = (float)static_cast<RBX::ViewBase*>(slot_b0)->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
+            ms = (float)slot_b0->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
         }
         float fps = 1000.0f;
         if (ms >= 1.0f)
@@ -213,7 +212,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
     if (name == "Particles") {
         if (!visualEngine)
             return "N/A";
-        RBX::AdornRbxGfx* adorn = dynamic_cast<RBX::AdornRbxGfx*>(static_cast<RBX::Adorn*>(slot_b4));
+        RBX::AdornRbxGfx* adorn = dynamic_cast<RBX::AdornRbxGfx*>(slot_b4.get());
         if (!adorn)
             return "N/A";
         return Ogre::StringConverter::toString(adorn->particleCount);
@@ -222,7 +221,8 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 }
 #endif
 
-#ifdef NATIVE_CROBLOXWND_MEMBER_DECLS_PENDING
+// (was NATIVE_CROBLOXWND_MEMBER_DECLS_PENDING: CRobloxView.h now declares these members)
+#include <memory>
 #include "RbxGraphics/Adorn.h"   // complete RBX::Adorn for the virtual delete in releaseRenderer
 // PENDING (batch 29): CRobloxWnd members the maintainer-owned native-headers/CRobloxView.h does not declare yet.
 // Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy
@@ -276,8 +276,8 @@ void CRobloxWnd::releaseRenderer()
     }
     if (visualEngine) {
         // INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).
-        delete static_cast<RBX::Adorn*>(slot_b4);
-        slot_b4 = NULL;
+        // INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)
+        slot_b4.reset();
         delete visualEngine;
     }
 }
@@ -329,7 +329,7 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
     }
     if (dataModelPtr) {
         adorn->makeCurrent();
-        if (userInput)
+        if (userInput.get())
             userInput->processMessage(message, wParam, lParam);
         Invalidate();
     }
@@ -337,4 +337,69 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
         return TRUE;
     return CWnd::OnWndMsg(message, wParam, lParam, pResult);
 }
-#endif
+
+// 0045d4c0: creates the renderer for the given client size (mode 2: G3D 0045d280, otherwise RbxGfx 0045cbf0), sets the
+// render-mode global 00942ec4 (1 in G3D mode) and halves the 009326f8 scale (0.5f from 00819bac) when 00678510 reports
+// less than 0x1ab3f00 (28 MB) of video memory.
+extern "C" int fn_00678510();   // INFERRED: available video memory in bytes
+namespace RBX { extern int renderMode; }   // 00942ec4
+// INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f.
+extern "C" float g_009326f8 = 1.0f;
+void CRobloxWnd::createRenderer(int width, int height)
+{
+    if (mode_5c == 2)
+        initG3DRenderer(width, height);
+    else
+        initRbxGfxRenderer(width, height);
+    RBX::renderMode = (mode_5c == 2);
+    if (fn_00678510() < 0x1ab3f00)
+        g_009326f8 = 0.5f;
+}
+
+// 0045bf60 (WM_WINDOWPOSCHANGING; identity registry ICF-folds this with CXTPSyntaxEditColorSampleText::OnEnable)
+void CRobloxWnd::OnWindowPosChanging(WINDOWPOS* lpwndpos)
+{
+    CWnd::OnWindowPosChanging(lpwndpos);
+    sub_0045beb0();
+}
+
+// 0045bf80 (WM_CLOSE)
+void CRobloxWnd::OnClose()
+{
+    sub_0045beb0();
+    CWnd::OnClose();
+}
+
+// 0045bf30 (WM_KILLFOCUS)
+void CRobloxWnd::OnKillFocus(CWnd* newWnd)
+{
+    if (userInput.get())
+        userInput->setKeyboardWanted(false);
+    sub_0045beb0();
+    CWnd::OnKillFocus(newWnd);
+}
+
+// 0045aff0 (WM_ERASEBKGND)
+BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
+{
+    if (flag_a8)
+        return CWnd::OnEraseBkgnd(pDC);
+    return TRUE;
+}
+
+// Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are
+// declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions.
+BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
+    ON_WM_CREATE()
+    ON_WM_DESTROY()
+    ON_WM_ERASEBKGND()
+    ON_WM_PAINT()
+    { WM_SIZE, 0, 0, 0, AfxSig_vwii, (AFX_PMSG)(AFX_PMSGW)static_cast<void (AFX_MSG_CALL CWnd::*)(UINT, int, int)>(&CRobloxWnd::OnSizeMessage) },   // 0045d7c0
+    { WM_TIMER, 0, 0, 0, AfxSig_vw, (AFX_PMSG)(AFX_PMSGW)static_cast<void (AFX_MSG_CALL CWnd::*)(UINT_PTR)>(reinterpret_cast<void (AFX_MSG_CALL CRobloxWnd::*)(UINT_PTR)>(&CRobloxWnd::handle)) },   // 0045cba0
+    ON_WM_SETFOCUS()
+    ON_WM_KILLFOCUS()
+    ON_MESSAGE(0x4bb, &CRobloxWnd::OnMessage4bb)
+    ON_WM_WINDOWPOSCHANGING()
+    ON_WM_CLOSE()
+END_MESSAGE_MAP()
+
