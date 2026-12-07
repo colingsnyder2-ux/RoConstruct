@@ -113,53 +113,36 @@ extern "C" void __fastcall fn_00478a00(void* selfv, int unusedEdx, int i, const 
 }
 
 #pragma optimize("g", off)
-struct VAR {
-    void m();
-};
-extern VAR g_00973960; // INFERRED: global VAR instance at 0x973960
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-extern "C" void fn_007fc6a0(void); // INFERRED: atexit destructor stub
-
-extern "C" void fn_007f2760()
-{
-    g_00973960.m(); // INFERRED: stands in for G3D::VAR::VAR() on the global
-    atexit(fn_007fc6a0);
-}
-
-#pragma optimize("g", off)
-
-// INFERRED: Member declaration aliases the native VAR constructor.
+// INFERRED: G3D::VAR ctor 00489470 zeroes 0x20 bytes (+0x18 = 0x1406); dtor 00502a70 releases the first member.
+// Real ctor/dtor symbols (??0VAR@G3D@@QAE@XZ, ??1VAR@G3D@@QAE@XZ) are defined elsewhere in the link.
 namespace G3D {
-struct VARCtor {
-    void construct();
-};
+struct VAR { VAR(); ~VAR(); char pad[0x20]; };
 }
+struct VAR; // global-namespace tag of the existing data symbol ?g_00973960@@3UVAR@@A
+extern VAR g_00973960; // INFERRED: global G3D::VAR instance at 0x973960
+extern "C" G3D::VAR g_009738d0;
+G3D::VAR g_00973940; // INFERRED: global static G3D::VAR
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
 
-#pragma comment(linker, "/alternatename:?construct@VARCtor@G3D@@QAEXXZ=??0VAR@G3D@@QAE@XZ")
+// atexit destructor stubs 007fc680/007fc690/007fc6a0
+extern "C" void __cdecl fn_007fc680(void) { g_009738d0.~VAR(); }
+extern "C" void __cdecl fn_007fc690(void) { g_00973940.~VAR(); }
+extern "C" void __cdecl fn_007fc6a0(void) { ((G3D::VAR&)g_00973960).~VAR(); }
 
-extern "C" G3D::VARCtor g_009738d0;
-extern "C" void __cdecl fn_007fc680();
-extern "C" int __cdecl atexit(void (__cdecl*)());
-
-extern "C" void __cdecl fn_007f2720()
+extern "C" void __cdecl fn_007f2720(void)
 {
-    g_009738d0.construct();
+    g_009738d0.VAR::VAR();
     atexit(fn_007fc680);
 }
 
-#pragma optimize("g", off)
-
-namespace G3D {
-struct VAR { VAR(); char pad[1]; };
-}
-
-// INFERRED: global static VAR object constructed at startup, destructor registered via atexit
-G3D::VAR g_00973940;
-extern "C" void fn_007fc690(void);
-extern "C" int __cdecl atexit(void (__cdecl *f)(void));
-
-extern "C" void fn_007f2740(void)
+extern "C" void __cdecl fn_007f2740(void)
 {
     g_00973940.VAR::VAR();
     atexit(fn_007fc690);
+}
+
+extern "C" void __cdecl fn_007f2760(void)
+{
+    ((G3D::VAR&)g_00973960).VAR::VAR();
+    atexit(fn_007fc6a0);
 }
