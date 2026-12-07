@@ -15,6 +15,6 @@ for k in stable livestable; do a=$(echo "$g" | grep -o " $k=[0-9]*" | cut -d= -f
 [ "$(sha1sum work/native-client/link/canonical.rsp | cut -c1-40)" = "$H0" ] || { echo "NOT SHIPPED: canonical.rsp changed since $N was built (stale base) - rerun try.sh"; exit 1; }
 bash work/native-client/link/promote.sh $N && git add -f work/native-client/link/canonical.rsp work/native-client/link/canonical.gate >/dev/null 2>&1 && git commit -qm "$M ($(grep "^GATE $N" out/one-build/link/$N.gate.txt | cut -d' ' -f4-))
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin codex/native-partial-search-20261029 && echo "SHIPPED $N $(git log --oneline -1 | cut -c1-10)"
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- work/native-client/link/canonical.rsp work/native-client/link/canonical.gate && git push -q origin codex/native-partial-search-20261029 && echo "SHIPPED $N $(git log --oneline -1 | cut -c1-10)"
 # post-ship sweep: unshipped exact proposals + stopgap re-sweep (stg_pipeline remembers done addrs; new exacts land in rounds-sweep-inserts.txt)
 python work/native-client/link/objguard.py save; echo "pending:"; bash work/native-client/link/pending.sh | head -20; (cd work/native-client/link && nohup python stg_pipeline.py --out rounds-sweep > rounds/sweep.log 2>&1 &)

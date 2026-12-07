@@ -1,5 +1,5 @@
 """coffdefs.py SYMBOL... [--rsp RSP] : canonical objs whose COFF symbol table DEFINES (section > 0, external) any SYMBOL.
-Finds every competing COMDAT definer at once (the map shows only the winner). Plain COFF + bigobj headers."""
+Finds every competing COMDAT definer at once (the map shows only the winner), and every /alternatename alias of SYMBOL. Plain COFF + bigobj headers."""
 import sys, struct
 from pathlib import Path
 H = Path(__file__).resolve().parent
@@ -30,3 +30,6 @@ for l in open(rsp):
     try: r = defs(d)
     except Exception as e: print('ERR', o, e); continue
     if r: print(len(r), o)
+    for w in want:  # /alternatename:SYM=TARGET in .drectve: an alias the map shows at TARGET's address under TARGET's definer
+        k = d.find(b'alternatename:' + w + b'=')
+        if k >= 0: print('ALIAS', d[k + 14:d.find(b' ', k)].decode(errors='replace')[:160], o)
