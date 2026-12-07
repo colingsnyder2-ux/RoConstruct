@@ -10,6 +10,9 @@ for a, v in reg.items():
     if v.get('kind') == 'code': codes.append(int(a, 16)); ph.update([int(a, 16)] if v.get('placeholder') else [])
     if v.get('name') and not v.get('placeholder') and v.get('kind') == 'code': by.setdefault(v['name'], []).append(int(a, 16))  # all: duplicate statics (2 zlib copies) pair with the best-matching one
 codes.sort()
+import os
+if os.environ.get('VTPAIR'):  # opt-in (triage only, keeps the gate metric comparable): vtable-slot pairs from vtpair.py
+    for n, oa in json.load(open(H / 'rounds/vtpair.json')).items(): by.setdefault(n, [oa])
 names = collections.defaultdict(list); st = set(); objof = {}; cat = []
 for l in open(mp, errors='ignore'):
     m = re.match(r'\s*0001:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s+(f?)\s*i?\s*(\S*)', l)
