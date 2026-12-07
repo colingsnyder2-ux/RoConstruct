@@ -3867,7 +3867,7 @@
    {
     "line": 35,
     "text": [
-     "// INFERRED: 0061c790 RBX::Lua::LuaArguments \u00e2\u0080\u0094 lua_tolstring(thread, index, 0); on NULL falls back to",
+     "// INFERRED: 0061c790 RBX::Lua::LuaArguments â lua_tolstring(thread, index, 0); on NULL falls back to",
      "// the char* global at 0x95b1cc (called once by resume 005aeb80 in the error path)"
     ]
    },
@@ -3880,7 +3880,7 @@
    {
     "line": 78,
     "text": [
-     "// INFERRED: volatile \u00e2\u0080\u0094 the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
+     "// INFERRED: volatile â the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
      "// resume 005ae0d0 reads it with a plain mov/test; volatile reproduces the ctor 005ae490 store order",
      "// (fstp [0x1c0] before mov [0x1c8]) byte-exactly."
     ]
@@ -33207,7 +33207,7 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
-     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
+     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (â¦, char), the VC2008",
      "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
      "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
      "// The addresses are taken so both templates are instantiated out of line."
@@ -40896,7 +40896,7 @@
     "line": 1,
     "text": [
      "// 2008-06 native RBX::Network::Server::ClientProxy (inactive): vftable slots 17 and 19 proved byte-equal;",
-     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED \u00e2\u0080\u0094 see parking evidence below.",
+     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED â see parking evidence below.",
      "//",
      "// PARKED: 004a3290 slot 16 replicates(const Instance*) const",
      "//   Target disassembly: sub esp,8; push esi/edi; __RTDynamicCast(object,0,&instanceType,&scriptType,0)",
@@ -40909,7 +40909,7 @@
      "//     in rebuild/2008-06/native-headers/script/Script.h. Both headers are owned by another worker",
      "//     and may not be edited by this lease. A clean reproduction needs either friend/access added by",
      "//     the header owner, or raw-offset views (forbidden by project rules: no raw-offset member access,",
-     "//     no __emit/byte blobs/patched target bytes). Not three failed variants \u00e2\u0080\u0094 blocked by private-member",
+     "//     no __emit/byte blobs/patched target bytes). Not three failed variants â blocked by private-member",
      "//     access, not by compilation. Declare only; do not define until unblocked.",
      "//   Identity row present (unverified lead): ?sub_004a3290@ClientProxy@Server@Network@RBX@@QAE_NPAVInstance@4@@Z -> 004a3290",
      "//",
@@ -47691,7 +47691,7 @@
  "rebuild/2008-06/layout/client/app/v8kernel/V8kernelMiscC.cpp": {
   "source": "rebuild/2008-06/native-classes/AggregatingSceneManagerBucket2008.cpp",
   "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -48419,7 +48419,7 @@
  "rebuild/2008-06/layout/client/app/v8world/V8worldMiscI.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
