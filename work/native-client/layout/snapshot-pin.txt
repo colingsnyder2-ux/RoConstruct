@@ -1,0 +1,1 @@
+7f2cfcfbdf   # layoutpatch.py on 18f3755d46: Surfaces.cpp: drop stand-in pieces fn_005ee210/fn_005ee310 (not in canonical obj, volatile stand-ins) (owner-approved targeted re-export, 2026-12-07). Previous pin: 18f3755d46

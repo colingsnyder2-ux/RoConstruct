@@ -93,3 +93,5 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
 - Header/native fix loop: `bash link/nativeswap.sh TAG SRC.cpp` (or `link/layoutobj.sh TAG win/X.cpp`, no `app/` for win units), then `bash link/qd.sh TAG` (quick + data scan + non-exact delta). Data scan output for a candidate is rounds/datascan-TAG.tsv.
 - Layout units read native-headers directly (work/layout-stage/overlay is empty): a header-only RTTI/base fix needs no re-export, only the layout unit rebuild. Source (.cpp) edits reach a layout unit only when it is single-source (evidence "source"); merged units keep the snapshot text = owner re-export.
 - Chain gates in ONE run_in_background call (`bash try.sh a ...; bash try.sh b ...`); no pgrep in Git Bash, no hand-made waiters.
+- 12-07g: layoutobj.sh prints a defined-symbol diff vs canonical (link/coffsyms.py); any only-new symbol from a merged unit is a stand-in piece canonical never had: cut it before quick. Never grep -r under work/ or out/.
+- 12-07g: link/dupclass.py GATE classifies link duplicates (same/diff/lib) -> rounds/dupclass-GATE.tsv; b2: 939 same, 387 diff, 192 lib.

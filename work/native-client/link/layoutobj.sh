@@ -11,3 +11,4 @@ cp "$O/$u" $C/canon_$u; r=$(python layout/compile_layout.py --keep-snapshot --fi
 cp "$O/$u" $C/$u; cp $C/canon_$u "$O/$u"
 r=$(grep -F "$u" link/canonical.rsp | tr -d '"\r' | head -1); echo "$r=out/one-build/native-sources/cand/$T/$u" > link/rounds-$T-swaps.txt
 : > link/rounds-$T-objs.txt; echo "candidate cand/$T/$u; rounds-$T-swaps.txt written"
+python link/coffsyms.py "$C/canon_$u" "$C/$u"   # 12-07: review every only-new symbol (stand-in pieces) before quick
