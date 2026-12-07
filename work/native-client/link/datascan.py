@@ -1,11 +1,11 @@
 """datascan.py [OBJ_SUBSTR]: content-based data comparison, canonical exe vs original. Writes rounds/datascan.tsv."""
-import sys, re, json, bisect, collections, struct
+import os, sys, re, json, bisect, collections, struct
 from pathlib import Path
 import pefile, capstone
 from capstone.x86 import X86_OP_MEM, X86_OP_IMM
 H = Path(__file__).resolve().parent; R = H.parents[2]
 filt = sys.argv[1] if len(sys.argv) > 1 else ''
-nm = open(H / 'canonical.gate').read().split()[1]
+nm = os.environ.get('DS_GATE') or open(H / 'canonical.gate').read().split()[1]  # 12-07: DS_GATE=playsoloN to scan another gate (writes rounds/datascan-<gate>.tsv)
 exe, mp = R / 'out/one-build/run' / (nm + '.exe'), R / 'out/one-build/run' / (nm + '.map')
 orig = R / 'clients/2008-06/Roblox.exe'
 reg = json.load(open(R / 'work/2008-06/identity-registry.json'))
@@ -279,7 +279,7 @@ for s in sorted(names):
     rows.append((names[s][0][:80], objof.get(s, ''), '%08x' % q if q else '', str(size), status, '%08x' % s))
     k = status.split()[0]; tot[sec][k] += 1
     if k in ('bytes-differ', 'reloc-differ'): bad[objof.get(s, '')] += size
-with open(H / 'rounds/datascan.tsv', 'w', encoding='utf-8') as f:
+with open(H / ('rounds/datascan-%s.tsv' % nm if os.environ.get('DS_GATE') else 'rounds/datascan.tsv'), 'w', encoding='utf-8') as f:
     for r in rows: f.write('\t'.join(r) + '\n')
 print({k: dict(v) for k, v in tot.items()})
 print('top objs by differing bytes:', bad.most_common(5))
