@@ -159,7 +159,7 @@ for va, k in ok_.items():  # RTTI pairing overrides votes (votes rotated same-sh
 def dw(b, base, va): return struct.unpack_from('<I', b, va - base)[0]
 def rpair(o, g):  # pair one of our RTTI/data symbols with the original address (only symbol starts, first pairing wins)
     if o in names and o not in RP: RP[o] = g; vmap[o] = g; conflict.discard(o); votes.setdefault(o, collections.Counter())[g] += 1; return True
-RP = {}
+RP = {}; R2N = {}
 for va in list(ok_):  # 12-07: walk the RTTI graph from each RTTI-paired vtable: COL -> R0 / R3 -> R2 -> R1 -> R0, R3
     if vmap.get(va) is None or va not in names or vmap[va] - 4 not in grel: continue
     try:
@@ -168,7 +168,7 @@ for va in list(ok_):  # 12-07: walk the RTTI graph from each RTTI-paired vtable:
         rpair(dw(ob, obase, co + 12), dw(gb, gbase, cg + 12)); ho, hg = dw(ob, obase, co + 16), dw(gb, gbase, cg + 16)
         rpair(ho, hg); n_ = dw(ob, obase, ho + 8)
         if n_ != dw(gb, gbase, hg + 8) or n_ > 64: continue
-        ao, ag = dw(ob, obase, ho + 12), dw(gb, gbase, hg + 12); rpair(ao, ag)
+        ao, ag = dw(ob, obase, ho + 12), dw(gb, gbase, hg + 12); rpair(ao, ag); R2N[ao] = 4 * n_
         for i in range(n_):
             bo, bg = dw(ob, obase, ao + 4 * i), dw(gb, gbase, ag + 4 * i); rpair(bo, bg)
             rpair(dw(ob, obase, bo), dw(gb, gbase, bg)); rpair(dw(ob, obase, bo + 24), dw(gb, gbase, bg + 24))
@@ -184,6 +184,10 @@ for s in sorted(names):
     n0 = names[s][0]; ob0 = s - obase
     cz = CSZ.get((objof.get(s, ''), n0))
     if cz: size = min(size, cz)
+    if s in R2N: size = min(size, R2N[s])  # 12-07: base class array length from its ??_R3
+    if not n0.startswith('??_R'):  # 12-07: a COL pointer always starts the next vtable's prefix
+        for w in range(4, size, 4):
+            if s + w in orel and names.get(struct.unpack_from('<I', ob, ob0 + w)[0], ['?'])[0].startswith('??_R4'): size = w; break
     if n0.startswith('??_C@_0'): size = min(size, ob.find(b'\0', ob0) - ob0 + 1)
     elif n0.startswith('??_C@_1'):
         w = ob0
