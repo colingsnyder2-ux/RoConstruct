@@ -95,3 +95,19 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
 - Chain gates in ONE run_in_background call (`bash try.sh a ...; bash try.sh b ...`); no pgrep in Git Bash, no hand-made waiters.
 - 12-07g: layoutobj.sh prints a defined-symbol diff vs canonical (link/coffsyms.py); any only-new symbol from a merged unit is a stand-in piece canonical never had: cut it before quick. Never grep -r under work/ or out/.
 - 12-07g: link/dupclass.py GATE classifies link duplicates (same/diff/lib) -> rounds/dupclass-GATE.tsv; b2: 939 same, 387 diff, 192 lib.
+
+## 12-07h unresolved triage (script, seconds)
+`python work/native-client/link/refby.py GATE [OBJ..]` -> rounds/unrtriage-GATE.tsv: kind sym obj callee_orig caller_orig callers.
+Y = registry name, A = placeholder of a real original address (fn_/sub_/Local_ADDR), N = absent.
+caller N: donor-only caller, cut it (1:1-safe). caller Y/A: caller body is wrong (signature/inlining), recover the caller exactly. Run this BEFORE any name search.
+- 12-07 s4d: dropping a donor stage obj (e.g. 004ad8b0) does NOT remove its bad callers: the same donor member comes back from
+  pre5961_pre5871_unplaced.lib to satisfy shared std/IPipelined/RTTI symbols. Fix = native units for every symbol that pulls the
+  member (find the pull chain first), not a dropline. 005e92b0/004908a0 overlap existing native units
+  (AppUnit564_2008Selection, AppUnit614BoxSelect, AppUnit54C_2008RunService): check link order/winner before new code.
+- 12-07: never `find .` over the repo (s4b left one running 10+ min). Locate an obj via canonical.rsp grep; a .cpp via rebuild/2008-06/native-classes/NAME.cpp or src/2008-06/ADDR.cpp.
+- 12-07: generic bodydiff lanes (bd0/bd2/bd3, 57 rows) fixed 0: the p4 tail is parked x87/regalloc/EH-state near misses.
+  Spawn only lanes with a concrete lead (header shape, registry/bounds error, flag evidence). Leads found: G3D kProd zero-init,
+  Http::~Http noinline, fake split 0060285d, 0048dba0 wrong registry name (body releases a shared_ptr), hidden-return-ptr load
+  order in 00427310 + 00430bf0 (same pattern, flag/shape lead?).
+  More leads (bd4): 006ba1c0/006ba410 CComCtlWrapper _ImageList_* need /GS SEH4 but live in /GS- XTPDockingPaneManager TU (split TU?); nativeswap refuses stem mismatch R2_RunServiceDescriptor vs canonical _HB obj (hand swap in rounds-bd4-swaps.txt).
+- 12-07: refresh_one.sh now rebuilds when its cached prove obj is older than the source or any native header (bd1 linked stale code after a header edit).

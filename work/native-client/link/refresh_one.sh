@@ -4,4 +4,8 @@
 s=$1; st=$(basename $s .cpp)
 timeout 400 python work/native-client/prove.py $s --rounds 1 --quiet --no-register > /dev/null 2>&1
 o=$(ls -t work/native-client/prove-out/prove-$st/objects/*/candidate.obj 2>/dev/null | head -1)
+# 12-07 (bd1): prove reuses its cached obj when only a header changed -> stale code linked. Older than SRC or any native header: rebuild.
+if [ -n "$o" ] && { [ $s -nt $o ] || [ -n "$(find rebuild/2008-06/native-headers -name '*.h' -newer $o -print -quit)" ]; }; then
+  rm -rf work/native-client/prove-out/prove-$st/objects; timeout 400 python work/native-client/prove.py $s --rounds 1 --quiet --no-register > /dev/null 2>&1
+  o=$(ls -t work/native-client/prove-out/prove-$st/objects/*/candidate.obj 2>/dev/null | head -1); fi
 if [ -n "$o" ] && { [ ! -f $(dirname $o)/compile.log ] || [ "$(grep -c 'error C' $(dirname $o)/compile.log)" = "0" ]; }; then cp $o out/one-build/fresh/$st.obj; echo "OK $st"; else echo "FAIL $st"; fi
