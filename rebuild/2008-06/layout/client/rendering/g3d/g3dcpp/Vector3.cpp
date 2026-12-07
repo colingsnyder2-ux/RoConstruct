@@ -1432,54 +1432,8 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		float ViewRbxGfx::getShadingQuality() const
-		{
-			return renderLibScene->getShadingQuality();
-		}
-
-		float ViewRbxGfx::getMeshDetail() const
-		{
-			return renderLibScene->getMeshDetail();
-		}
-
-		void ViewRbxGfx::updateSettings(float shadingQuality, float meshDetail, bool shadows, float cameraDistance)
-		{
-			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
-		}
-
-		// 004d9c90: Lighting from ServiceProvider::create<Lighting>() 004b3870 on dataModel (+0x14, null-checked);
-		// renderLibScene (+0x8) slot 1 presetLighting(NULL sky, skyParameters +0x130 (copy 004d7020), ambientTop +0x228,
-		// ambientBottom +0x234); colorClearValue (+0x14) = clearColor +0x244; then __RTDynamicCast RenderSceneBase
-		// 00941194 -> RenderNew::RenderScene 009411c4 and shadowColor (+0x328) = Lighting shadowColor +0x254.
-		void ViewRbxGfx::suppressSkybox()
-		{
-			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
-			renderLibScene->presetLighting(NULL, lighting->getSkyParameters(),
-			                               lighting->getAmbientTop(), lighting->getAmbientBottom());
-			renderLibScene->colorClearValue = lighting->getClearColor();
-			dynamic_cast<RenderNew::RenderScene*>(renderLibScene.get())->shadowColor = lighting->getShadowColor();
-		}
-
-		Instance* ViewRbxGfx::getWorkspace()
-		{
-			return dataModel->getWorkspace();
-		}
-
-		RenderStats& ViewRbxGfx::getRenderStats()
-		{
-			return renderLibScene->renderStats;
-		}
-
-		void ViewRbxGfx::updateLighting()
-		{
-		}
-
-		void ViewRbxGfx::invalidateLighting(bool updateSkybox)
-		{
-			lightingValid = false;
-			if (updateSkybox)
-				skyValid = false;
-		}
+// removed: dead (OPT:REF), no original identity: ViewRbxGfx::getRenderStats
+// removed: dead (OPT:REF), no original identity: ViewRbxGfx::invalidateLighting
 	}
 }
 

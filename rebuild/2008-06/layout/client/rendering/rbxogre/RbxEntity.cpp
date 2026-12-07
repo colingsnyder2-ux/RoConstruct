@@ -291,6 +291,5 @@ void RbxEntity::setMesh(MeshPtr mesh) { mMesh = mesh; }
 #undef OGRE_NONCLIENT_BUILD
 namespace Ogre
 {
-// INFERRED name: original 0067d3d0 clears Entity::mSubEntityList.
-void RbxEntity::func_0067d3d0() { mSubEntityList.clear(); }
+// removed: dead (OPT:REF), no original identity: RbxEntity::func_0067d3d0
 }

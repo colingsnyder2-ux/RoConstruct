@@ -213,31 +213,7 @@ namespace RBX
 		setName("Diagnostics");
 	}
 
-	bool DebugSettings::getValidatingDebug() const
-	{
-		return Debugable::validatingDebug;
-	}
-
-	Debugable::AssertAction DebugSettings::getAssertAction() const
-	{
-		return Debugable::assertAction;
-	}
-
-	bool DebugSettings::getShowAnchoredParts() const
-	{
-		return PartInstance::showAnchoredParts;
-	}
-
-	bool DebugSettings::getShowUnalignedParts() const
-	{
-		return PartInstance::showUnalignedParts;
-	}
-
-	bool DebugSettings::getShowPartCoordinateFrames() const
-	{
-		return PartInstance::showPartCoord;
-	}
-
+// removed: dead (OPT:REF), no original identity: DebugSettings::getShowPartCoordinateFrames
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
 	bool DebugSettings::getShowModelCoordinateFrames() const
 	{
@@ -245,86 +221,12 @@ namespace RBX
 	}
 #endif
 
-	void DebugSettings::setShowAnchoredParts(bool value)
-	{
-		if (value != PartInstance::showAnchoredParts)
-		{
-			PartInstance::showAnchoredParts = value;
-			raisePropertyChanged(prop_ShowAnchors);
-		}
-	}
-
-	void DebugSettings::setShowUnalignedParts(bool value)
-	{
-		if (value != PartInstance::showUnalignedParts)
-		{
-			PartInstance::showUnalignedParts = value;
-			raisePropertyChanged(prop_ShowPartCoords); // 00565c20 pushes prop_ShowPartCoords (009745dc), as the donor
-		}
-	}
-
-	void DebugSettings::setShowPartCoordinateFrames(bool value)
-	{
-		if (value != PartInstance::showPartCoord)
-		{
-			PartInstance::showPartCoord = value;
-			raisePropertyChanged(prop_ShowPartCoords);
-		}
-	}
-
-	void DebugSettings::setShowModelCoordinateFrames(bool value)    // 00565c80
-	{
-		if (value != ModelInstance::showModelCoord)
-		{
-			ModelInstance::showModelCoord = value;
-			raisePropertyChanged(prop_ShowModelCoords);
-		}
-	}
-
-	void DebugSettings::setValidatingDebug(bool value)
-	{
-		if (value != Debugable::validatingDebug)
-		{
-			Debugable::validatingDebug = value;
-			raisePropertyChanged(prop_ValidatingDebug);
-		}
-	}
-
-	// 00565da0. Not counted exact: identity-registry also names 00565d40 and 00448ed0 setAssertAction (library-replay
-	// evidence); by source order and its int global 0x97ac54 / prop 0x9744f4, 00565d40 is setEnvironmentalThrottle (proposal).
-	void DebugSettings::setAssertAction(Debugable::AssertAction value)
-	{
-		if (value != Debugable::assertAction)
-		{
-			Debugable::assertAction = value;
-			raisePropertyChanged(prop_AssertAction);
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: DebugSettings::setAssertAction
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
-	World::EThrottle DebugSettings::getEnvironmentalThrottle() const
-	{
-		return World::environmentalThrottle;
-	}
-
-	void DebugSettings::setEnvironmentalThrottle(World::EThrottle value)
-	{
-		if (value != World::environmentalThrottle)
-		{
-			World::environmentalThrottle = value;
-			raisePropertyChanged(prop_PhysicsEnviromentalThrottle);
-		}
-	}
+// removed: dead (OPT:REF), no original identity: DebugSettings::setEnvironmentalThrottle
 #endif
 
-	void DebugSettings::setErrorReporting(ErrorReporting value)
-	{
-		if (value != errorReporting)
-		{
-			errorReporting = value;
-			raisePropertyChanged(prop_ErrorReporting);
-		}
-	}
+// removed: dead (OPT:REF), no original identity: DebugSettings::setErrorReporting
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
@@ -353,38 +255,23 @@ template class std::vector<enum RBX::Debugable::AssertAction,std::allocator<enum
 template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
 
 namespace RBX {
-float DebugSettings::shaderModel() const
-{
-	return Render::SpecData().shaderModel;
-}
+// removed: dead (OPT:REF), no original identity: DebugSettings::shaderModel
 }
 
 namespace RBX {
-int DebugSettings::ram(void) const
-{
-    return RBX::Render::SpecData().ram;
-}
+// removed: dead (OPT:REF), no original identity: DebugSettings::ram
 }
 
 namespace RBX {
-int DebugSettings::cpuSpeed() const
-{
-    return Render::SpecData().CPUSpeed;
-}
+// removed: dead (OPT:REF), no original identity: DebugSettings::cpuSpeed
 }
 
 namespace RBX {
-int DebugSettings::cpuCount() const
-{
-    return Render::SpecData().cpuCount;
-}
+// removed: dead (OPT:REF), no original identity: DebugSettings::cpuCount
 }
 
 namespace RBX {
-int DebugSettings::videoMemory() const
-{
-	return Render::SpecData().videoMemory;
-}
+// removed: dead (OPT:REF), no original identity: DebugSettings::videoMemory
 }
 
 // 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,

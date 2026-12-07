@@ -1,24 +1,7 @@
 #include "gui/Gui.h"
 
 namespace RBX {
-	void UnifiedWidget::init()
-	{
-		setGuiSize(G3D::Vector2(140.0f, 24.0f));
-		menuState = NOTHING;
-	}
-
-	void UnifiedWidget::render2dChildren(Adorn* adorn)
-	{
-		if (menuState >= SHOWN_APPEARING)
-		{
-			for (size_t i = 0; i < numChildren(); ++i)
-			{
-				if (GuiItem* guiItem = dynamic_cast<GuiItem*>(getChild(i)))
-					guiItem->render2d(adorn);
-			}
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: UnifiedWidget::render2dChildren
 	GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
 	{
 		UnifiedWidget* oldFocus = dynamic_cast<UnifiedWidget*>(getFocus());

@@ -240,58 +240,7 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004c8150 (602 bytes, thiscall ret 0xc; only caller receivePacket 004c9120): pushes one received sample
-		// into the 8-entry history ring and updates the smoothed interval. Strings 0082661c / 00826600, constants
-		// 008265f0 (0.8) / 008265f8 (0.2).
-		void InterpolatingPhysicsReceiver::PartItem::receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character)
-		{
-			head = (head + 9) % 8;
-			if (count < 8)
-				count++;
-
-			History& item = history[head];
-			item.timestamp = timestamp;
-
-			IPhysicsSender::readPosition(bitStream, item.frame.translation);
-
-			Quaternion q;
-			if (!bitStream.ReadNormQuat(q.w, q.x, q.y, q.z))
-				throw std::runtime_error("Failed to read Quaternion");
-			q.toRotationMatrix(item.frame.rotation);
-
-			unsigned char numMotors;
-			bitStream >> numMotors;
-			if (numMotors > 50 && NetworkSettings::singleton().printPhysicsErrors)
-				StandardOut::singleton()->print(MESSAGE_WARNING, "Physics-in has %d motors", numMotors);
-
-			int n = numMotors;
-			item.motorAngles.resize(n, 0.0f);
-			for (int i = 0; i < n; i++)
-			{
-				unsigned char value;
-				bitStream >> value;
-				float angle = Math::rotationFromByte(value);
-				item.motorAngles[i] = angle;
-			}
-
-			// The donor v8tree/Instance.h defines isDescendentOf inline (first parent compare, then the recursive call);
-			// 004c8300..004c831b expands that one level before calling the out-of-line copy 00422ae0. The native
-			// Instance.h declares it out of line only, so the first level is spelled out here.
-			Instance* parent;
-			if (character && part && (character == (parent = part->getParent()) || (parent && parent->isDescendentOf(character))))
-			{
-				interval = 0.0;
-			}
-			else if (count >= 2)
-			{
-				const History& previous = history[(head + 7) % 8];
-				double delta = (unsigned int)(item.timestamp - previous.timestamp);
-				if (delta > interval)
-					interval = interval * 0.2 + delta * 0.8;
-				else
-					interval = interval * 0.8 + delta * 0.2;
-			}
-		}
+// removed: dead (OPT:REF), no original identity: PartItem::receive
 	}
 }
 
@@ -393,87 +342,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004c6dc0 (ret 0xc): setPhysics 005997f0 of from.frame.lerp(to.frame, alpha) 00518a50; when both samples
-		// carry as many motor angles as the assembly (getAssembly 005e7570, numMotors 005e62d0), each motor
-		// (getMotor 005e6400) gets setCurrentAngle 005e5da0 of the lerped angle (to[i] bounds-checked first).
-		void InterpolatingPhysicsReceiver::PartItem::interpolate(const History& from, const History& to, float alpha)
-		{
-			part->setPhysics(from.frame.lerp(to.frame, alpha));
-			if (from.motorAngles.size() == to.motorAngles.size())
-			{
-				Assembly* assembly = part->getPrimitive()->getAssembly();
-				if (assembly && assembly->numMotors() == from.motorAngles.size())
-				{
-					for (unsigned int i = 0; i < from.motorAngles.size(); i++)
-						assembly->getMotor(i)->setCurrentAngle(G3D::lerp(from.motorAngles[i], to.motorAngles[i], alpha));
-				}
-			}
-		}
-
-		// 004c6ed0 (ret 4): setPhysics 005997f0 of the sample frame, then its motor angles as in interpolate.
-		void InterpolatingPhysicsReceiver::PartItem::setPosition(const History& history)
-		{
-			part->setPhysics(history.frame);
-			Assembly* assembly = part->getPrimitive()->getAssembly();
-			if (assembly && assembly->numMotors() == history.motorAngles.size())
-			{
-				for (unsigned int i = 0; i < history.motorAngles.size(); i++)
-					assembly->getMotor(i)->setCurrentAngle(history.motorAngles[i]);
-			}
-		}
-
-		// 004c6f70 (ret 4): false (the receiver drops the item) for a dragged part (getDragging 00598d10) or one
-		// without an assembly; otherwise plays the newest sample not later than time - interval (unsigned to double
-		// through the 2^32 corrections 00811240 / 00819778), lerping toward the next newer one.
-		bool InterpolatingPhysicsReceiver::PartItem::step(unsigned int time)
-		{
-			if (part->getDragging())
-				return false;
-			if (!part->getPrimitive()->getAssembly())
-				return false;
-			if (count == 0)
-				return true;
-			if (count == 1)
-			{
-				setPosition(history[head]);
-				return true;
-			}
-
-			double t = time - interval;
-			const History* newer = NULL;
-			for (int i = 0; i < count; i++)
-			{
-				const History& item = history[(head + 8 - i) % 8];
-				if (!(item.timestamp > t))
-				{
-					if (newer)
-					{
-						interpolate(item, *newer, (float)(t - item.timestamp) / (unsigned int)(newer->timestamp - item.timestamp));
-						return true;
-					}
-					newer = &item;
-					break;
-				}
-				newer = &item;
-			}
-			setPosition(*newer);
-			return true;
-		}
-
-		// 004c8fa0 (vtable slot 1, ret 4): walks the hashed index, erasing (inline hashed unlink, ordered
-		// rebalance_for_erase 004c69e0, ~PartItem 004af950) every item whose step returns false.
-		void InterpolatingPhysicsReceiver::step(unsigned int time)
-		{
-			PartItems::nth_index<0>::type& index = items.get<0>();
-			PartItems::nth_index<0>::type::iterator it = index.begin();
-			PartItems::nth_index<0>::type::iterator end = index.end();
-			while (it != end)
-			{
-				if (!const_cast<PartItem&>(*it).step(time))
-					it = index.erase(it);
-				else
-					++it;
-			}
-		}
+// removed: dead (OPT:REF), no original identity: InterpolatingPhysicsReceiver::step
 	}
 }

@@ -46,12 +46,7 @@ LDraw2RobloxColorMap* LDraw2RobloxMapRoot::findColor(int color)
     return it != colors.end() ? it->second : NULL;
 }
 
-int LDraw2RobloxMapRoot::mapColor(int color)
-{
-    LDraw2RobloxColorMap* mapping = findColor(color);
-    return mapping ? mapping->robloxCode : 1;
-}
-
+// removed: dead (OPT:REF), no original identity: LDraw2RobloxMapRoot::mapColor
 std::string LDraw2RobloxPartMap::getFilename() const
 {
     return filename;

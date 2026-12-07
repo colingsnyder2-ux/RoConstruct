@@ -52,27 +52,8 @@ namespace RBX
 		print(type, exp.what());
 	}
 
-	void StandardOut::print_exception(const boost::function0<void>& f, MessageType type, bool rethrow)
-	{
-		try
-		{
-			f();
-		}
-		catch (std::exception& ex)
-		{
-			singleton()->print(type, ex);
-
-			if (rethrow)
-				throw;
-		}
-	}
-
-	boost::shared_ptr<StandardOut> StandardOut::singleton()
-	{
-		static boost::shared_ptr<StandardOut> standardOut(new StandardOut());
-		return standardOut;
-	}
-
+// removed: dead (OPT:REF), no original identity: StandardOut::print_exception
+// removed: dead (OPT:REF), no original identity: StandardOut::singleton
 	StandardOut::StandardOut()
 	{
 	}

@@ -13,16 +13,7 @@
 #undef isHttp
 
 namespace RBX {
-// 0055bae0: ?isAsset@ContentId@RBX@@QBE_NXZ; substr(0, 11) (MSVCP90 import) == "rbxasset://" (0082da68).
-bool ContentId::isAsset() const {
- return id.substr(0, 11) == "rbxasset://";
-}
-
-// 0055bb50: ?isHttp@ContentId@RBX@@QBE_NXZ; substr(0, 4) == "http".
-bool ContentId::isHttp() const {
- return id.substr(0, 4) == "http";
-}
-
+// removed: dead (OPT:REF), no original identity: ContentId::isHttp
 // 0055c500: ?fromAssets@ContentId@RBX@@SA?AV12@ABV?$basic_string@...@Z (identity-registry decorated signature);
 // inline c_str() (_Myres +0x18 >= 0x10 picks the heap pointer +4, else the buffer +4), then the const char*
 // overload 0055bd80 with the hidden return slot. Caller: HopperBin::setLegacyTextureName 005d13d0.
@@ -60,11 +51,7 @@ boost::shared_ptr<const std::string> ContentProvider::sub_00562730(const Content
 
 namespace RBX {
 
-bool ContentProvider::hasContent(ContentId id)
-{
-	return loadContent(id, 0, 0) != 0;
-}
-
+// removed: dead (OPT:REF), no original identity: ContentProvider::hasContent
 }
 
 // INFERRED: RBX::ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)

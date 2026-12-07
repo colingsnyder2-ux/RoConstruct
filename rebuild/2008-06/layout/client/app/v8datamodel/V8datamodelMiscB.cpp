@@ -29,11 +29,7 @@ namespace RBX
 			return false;
 	}
 
-	TextureId MouseCommand::getCursorId() const
-	{
-		return TextureId::fromAssets("Textures\\" + getCursorName() + ".png");
-	}
-
+// removed: dead (OPT:REF), no original identity: MouseCommand::getCursorId
 	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager, const std::vector<const Primitive*>& ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
 	{
 		RBXASSERT(G3D::fuzzyEq(unitRay.direction.squaredMagnitude(), 1.0f));
@@ -106,38 +102,8 @@ namespace RBX
 		return part;
 	}
 
-	PartInstance* MouseCommand::getUnlockedPart(const UIEvent& uiEvent, G3D::Vector3& hitWorld)
-	{
-		Unlocked filter;
-		return getPart(uiEvent, &filter, hitWorld);
-	}
-
-	PartInstance* MouseCommand::getPartByLocalCharacter(const UIEvent& uiEvent, G3D::Vector3& hitWorld)
-	{
-		PartByLocalCharacter filter(workspace);
-		return getPart(uiEvent, &filter, hitWorld);
-	}
-
-	void MouseCommand::capture()
-	{
-		                                                           ;
-		capturedMouse = true;
-	}
-
-	Instance* MouseCommand::getTopSelectable3d(PartInstance* part)
-	{
-		Instance* current = part;
-		Instance* top = part;
-
-		while (!dynamic_cast<Workspace*>(current->getParent()))
-		{
-			current = current->getParent();
-			if (dynamic_cast<ISelectable3d*>(current))
-				top = current;
-		}
-		
-		return top;
-	}
+// removed: dead (OPT:REF), no original identity: MouseCommand::getPartByLocalCharacter
+// removed: dead (OPT:REF), no original identity: MouseCommand::getTopSelectable3d
 }
 
 #undef _RELEASEASSERT
@@ -222,16 +188,5 @@ bool PartInstance::lockedInPlace() const
 
 namespace RBX
 {
-	// 00598c20 ?setName@PartInstance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-	// (registry placeholder func_00598c20). Instance::setName 0055af90, then string == "Torso" (00832a1c) and
-	// primitive (+0x228) setUnknown0x14 005e7420 with 5, else 1. Guarded: part-embedded/v8world/Primitive.h does not
-	// declare setUnknown0x14 (v8world/Primitive2008.h does, line 148); header proposal filed.
-	void PartInstance::setName(const std::string& name)
-	{
-		Instance::setName(name);
-		if (name == "Torso")
-			primitive.setUnknown0x14(5);
-		else
-			primitive.setUnknown0x14(1);
-	}
+// removed: dead (OPT:REF), no original identity: PartInstance::setName
 }

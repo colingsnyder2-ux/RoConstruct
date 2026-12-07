@@ -241,13 +241,7 @@ CScintillaView::CScintillaView() : m_rMargin(0, 0, 0, 0),
   m_bUsingMetric = UserWantsMetric();
 }
 
-CScintillaCtrl& CScintillaView::GetCtrl()
-{
-  CScintillaCtrl& ctrl = m_Edit;
-
-  return ctrl;
-}
-
+// removed: dead (OPT:REF), no original identity: CScintillaView::GetCtrl
 void CScintillaView::OnDestroy()
 {
   //Close Find/Replace dialog if this is the last CScintillaView

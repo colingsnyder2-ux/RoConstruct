@@ -134,23 +134,7 @@ void Instance::setParent(Instance* newParent)
 #include <boost/bind.hpp>
 
 namespace RBX {
-// 0055af90
-void Instance::setName(const std::string& value)
-{
-    if (name != value) {
-        name = value;
-        raisePropertyChanged(desc_Name);
-    }
-}
-
-// 00557490
-void Instance::onChildChanged(Instance* instance, const PropertyChanged& event)
-{
-    Instance* p = parent;
-    if (p)
-        p->onChildChanged(instance, event);
-}
-
+// removed: dead (OPT:REF), no original identity: Instance::onChildChanged
 // 005574b0
 bool Instance::contains(const Instance* child) const
 {
@@ -161,26 +145,7 @@ bool Instance::contains(const Instance* child) const
     return false;
 }
 
-// 00557950
-Instance* Instance::findFirstChildByName(const std::string& findName) const
-{
-    if (!children)
-        return NULL;
-    const std::vector<boost::shared_ptr<Instance> >& c = *children;
-    for (size_t i = 0; i < c.size(); i++) {
-        if (c[i]->name == findName)
-            return c[i].get();
-    }
-    return NULL;
-}
-
-// 0055afd0
-void Instance::removeAllChildren()
-{
-    while (children)
-        children->back()->setParent(NULL);
-}
-
+// removed: dead (OPT:REF), no original identity: Instance::removeAllChildren
 // for_eachChild<RaiseDescendentAdded2> 00558ff0 (the functor is inlined; the class is a friend of Instance)
 class RaiseDescendentAdded2 {
     const Instance* notifier;
@@ -215,75 +180,8 @@ void Instance::onAddListener(Listener<Instance, ChildAdded>* listener) const
     }
 }
 
-// 0055acc0; Notifier<Instance, AncestorChanged>::raise 00558730
-void Instance::onAncestorChanged(const AncestorChanged& event)
-{
-    typedef std::vector<boost::shared_ptr<Instance> >::const_iterator Iterator;
-    if (children) {
-        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > r = children.read();
-        for (Iterator it = r->begin(); it != r->end(); it++)
-            (*it)->onAncestorChanged(event);
-    }
-    event_ancestryChanged.fire(this, shared_from(event.child));
-    Notifier<Instance, AncestorChanged>::raise(event);
-}
-
-// 0055ae20; DescendantAdded ctor 00558910, raise 00557e80. Batch 32: getParent() (the openrbx donor spelling) in
-// place of the direct parent field read gives the target register choice (eax / ecx); the field read loaded edx / eax.
-void Instance::onDescendentAdded(Instance* instance)
-{
-    if (Notifier<Instance, DescendantAdded>::hasListeners())
-        Notifier<Instance, DescendantAdded>::raise(DescendantAdded(instance, instance->getParent()));
-    event_descendentAdded.fire(this, shared_from(instance));
-}
-
-// 0055ae90; Notifier<Instance, DescendantRemoving>::raise 00558660
-void Instance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
-{
-    event_descendentRemoving.fire(this, instance);
-    if (Notifier<Instance, DescendantRemoving>::hasListeners())
-        Notifier<Instance, DescendantRemoving>::raise(DescendantRemoving(instance, shared_from(instance->parent)));
-}
-
-// 0055b6a0
-void Instance::readChildren(const XmlElement* element, IReferenceBinder& binder)
-{
-    if (element) {
-        for (const XmlElement* current = element->findFirstChildByTag(tag_Item); current != NULL;
-             current = element->findNextChildWithSameTag(current))
-            readChild(current, binder);
-    }
-}
-
-// 00559170
-void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
-{
-    const Name* value = NULL;
-    if (const XmlAttribute* attribute = propertyElement->findAttribute(name_name)) {
-        if (attribute->getValue(value)) {
-            Reflection::PropertyIterator iter = findProperty(*value);
-            if (iter != properties_end())
-                (*iter).read(propertyElement, binder);
-        }
-    }
-}
-
-// 00558c50; XmlElement(Name, InstanceHandle) 00417510, addAttribute<const Name*> 00557e30, addAttribute<InstanceHandle> 00558830 / XmlAttribute 00558030
-XmlElement* Instance::write()
-{
-    if (archivable) {
-        if (getClassName() != Name::getNullName()) {
-            XmlElement* element = new XmlElement(tag_Item);
-            element->addAttribute(tag_class, &getClassName());
-            element->addAttribute(name_referent, InstanceHandle(this));
-            writeProperties(element->addChild(tag_Properties));
-            writeChildren(element);
-            return element;
-        }
-    }
-    return new XmlElement(tag_External, InstanceHandle(this));
-}
-
+// removed: dead (OPT:REF), no original identity: Instance::onDescendentRemoving
+// removed: dead (OPT:REF), no original identity: Instance::write
 template<>
 inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
 Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
@@ -292,36 +190,8 @@ Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIter
     return *this;
 }
 
-// 00558b80. Batch 32: the donor while loop with a named descriptor keeps the DescribedBase conversion of this
-// inside the loop as the target does (the for loop hoisted it, 192 B).
-void Instance::writeProperties(XmlElement* container) const
-{
-    Reflection::ConstPropertyIterator iter = properties_begin();
-    while (iter != properties_end()) {
-        const Reflection::PropertyDescriptor& descriptor = iter.getDescriptor();
-        XmlElement* child = descriptor.write(this, false);
-        if (child)
-            container->addChild(child);
-        ++iter;
-    }
-}
-
-// 0055b4a0; std::for_each<bind_t<mf0<void, Instance> > > 00558fa0
-void Instance::remove()
-{
-    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
-    setParent(NULL);
-    if (c)
-        std::for_each(c->begin(), c->end(), boost::bind(&Instance::remove, _1));
-}
-
-// getChildren2 is now declared by v8tree/Instance.h (005580e0), so it left the pending block below.
-// 005580e0
-boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()
-{
-    return children.read();
-}
-
+// removed: dead (OPT:REF), no original identity: Instance::remove
+// removed: dead (OPT:REF), no original identity: Instance::getChildren2
 #ifdef NATIVE_APPUNIT558_PENDING
 // Bodies that need declarations v8tree/Instance.h does not have yet (proposal; the recorder builds them against a
 // generated copy of the header that adds them). Not counted.
@@ -447,9 +317,7 @@ template class std::vector<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,s
 template class std::vector<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
 template class std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
 
-// Methods recovered from exact mined packets: field offsets mapped to this header by compiler layout.
-bool RBX::Instance::isDescendentOf(RBX::Instance const * node) const { Instance* p = parent; while (node != p) { if (!p) return false; p = p->parent; } return true; }
-
+// removed: dead (OPT:REF), no original identity: Instance::isDescendentOf
 // 2008-06 native Instance::predelete() 0055b060 (private; static wrapper 0055b770 is in InstanceReadChild.cpp).
 // Skeleton: donor tools/openrbx v8tree/Instance.cpp:518 (read for evidence), event order as InstanceSetParent2008.cpp.
 #include "v8tree/PropertyChanged.h"
@@ -463,31 +331,7 @@ namespace RBX
 		ChildRemoved(Instance* value) : child(shared_from(value)) {}
 	};
 
-	void Instance::predelete()
-	{
-		while (children)
-		{
-			boost::shared_ptr<Instance> child;
-			{
-				boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > c = children.write();
-				child = c->back();
-
-				signalDescendentRemoving(child, this, NULL);
-				onChildRemoving(child.get());
-				child->parent = NULL;
-
-				c->pop_back();
-				if (c->size() == 0)
-					children.reset();
-			}
-
-			event_childRemoved.fire(this, child);
-			Notifier<Instance, ChildRemoved>::raise(ChildRemoved(child.get()));
-
-			child->onAncestorChanged(AncestorChanged(child.get(), this, NULL));
-			child->raisePropertyChanged(propParent);
-		}
-	}
+// removed: dead (OPT:REF), no original identity: Instance::predelete
 }
 
 // Layout probe for the inactive native Seat header; tests/record_native_seat.py checks each function body is
@@ -615,21 +459,7 @@ boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
 RBX::Reflection::SignalDesc<RBX::Instance, void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>
     RBX::Instance::event_itemChanged("ItemChanged", "object", "descriptor");
 
-void RBX::ChangeHistoryService::start()
-{
-    current = new HistoryRecord(this);
-    forward = history.end();
-    backward = history.begin();
-    context->visitDescendents(boost::bind(&ChangeHistoryService::onHistoryAdded, this, _1));
-    if (enabled) {
-        commit("base");
-        while (history.size() > 1) mergeFirst();
-    }
-    connectionAdded = Instance::event_descendentAdded.connect(context, boost::bind(&ChangeHistoryService::onHistoryAdded, this, _1), 10);
-    connectionRemoved = Instance::event_descendentRemoving.connect(context, boost::bind(&ChangeHistoryService::onHistoryRemoving, this, _1), 10);
-    connectionChanged = Instance::event_itemChanged.connect(context, boost::bind(&ChangeHistoryService::onHistoryChanged, this, _1, _2), 10);
-}
-
+// removed: dead (OPT:REF), no original identity: ChangeHistoryService::start
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Reflection::SignalDescImpl<2,void __cdecl(boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const *)>;
 template class boost::_bi::value<RBX::ChangeHistoryService *>;
@@ -719,14 +549,7 @@ namespace RBX {
 }
 
 namespace RBX {
-std::string Instance::getFullName() const {
-    if (parent) {
-        if (parent->parent)
-            return parent->getFullName() + "." + name;
-        return name;
-    }
-    return "";
-}
+// removed: dead (OPT:REF), no original identity: Instance::getFullName
 }
 
 // Inactive candidate: lifetime bodies match; dependent ABI and linkage remain open.
@@ -749,10 +572,7 @@ Instance::~Instance()
 }
 
 #ifndef NATIVE_INSTANCE_EXTERNAL_CREATE_CHILD
-boost::shared_ptr<RBX::Instance> RBX::Instance::createChild(const Name& className)
-{
-    return AbstractFactoryProduct::create(className);
-}
+// removed: dead (OPT:REF), no original identity: Instance::createChild
 #endif
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
@@ -786,11 +606,7 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first,
     return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
 }
 
-int CRobloxApp::openFileFailed(std::string file)
-{
-    return !openFile(file);
-}
-
+// removed: dead (OPT:REF), no original identity: CRobloxApp::openFileFailed
 // 2008-06 native rows of the application range 00404000..00408000 (inactive): Roblox template instances that the
 // ATL COM unit of CApp (00405da0..0040995f) emits. Verified by tests/record_native_app_unit404.py (document-swap
 // flags, VS2008 RTM 21022). Only committed native headers are included, read-only; no declaration is added.
@@ -973,16 +789,7 @@ void SelectionGroup::add(Instance* instance)
     (*this)[key].push_back(shared_from(instance));
 }
 
-void SelectionGroup::remove(Instance* instance)
-{
-    const Reflection::ClassDescriptor* key = &instance->getDescriptor();
-    iterator found = find(key);
-    if (found != end()) {
-        std::vector<boost::shared_ptr<Instance> >::iterator current =
-            std::find(found->second.begin(), found->second.end(), shared_from(instance));
-        if (current != found->second.end()) found->second.erase(current);
-    }
-}
+// removed: dead (OPT:REF), no original identity: SelectionGroup::remove
 }
 
 // 2008-06 native ServiceProvider service-template rows of the COMDAT run 004b3060..004b3d70 (inactive):

@@ -85,42 +85,7 @@ namespace RBX
 		// SoundService::onEvent 005bc2c0 (with the inlined garbageCollectSounds and the logFmodResult 005b87a0 /
 		// toFmodVector 005b70c0 declarations it uses) lives in SoundServiceEvent.cpp; not duplicated here.
 
-		// 005bdcf0: find<RunService>() const 00452c80, removeListener 005e5a80 / addListener 004218a0 (Notifier at
-		// RunService +0x130), Instance::setParent 0055a8f0, shared_ptr<Instance>::reset 00456e80, closeFmod 005ba970,
-		// openFmod 005ba060, loadStockSounds 005bdb10, create<StatsService>() const 00458610,
-		// Creatable<Instance>::create<SoundServiceStatsItem> 005bd1d0. No Instance::onServiceProvider call.
-		// Byte-identical (311 B) but held by reference identity: find<RunService>() const is bound to 004530f0 (the
-		// registry's create<RunService>) while the original calls 00452c80, as for Workspace::onServiceProvider 005a66b0;
-		// closeFmod / openFmod / create<StatsService> are unproven references. Rejected variant (do not repeat):
-		//   1. connect(newProvider->find<RunService>(), this) inside `if (newProvider)`: the listener pointer is formed
-		//      after the newProvider test and ebp is pushed late (prologue push ebx/esi/edi only).
-		void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-		{
-			Notifier<RunService, Heartbeat>::disconnect(ServiceProvider::find<RunService>(oldProvider), this);
-
-			if (statsItem)
-			{
-				statsItem->setParent(NULL);
-				statsItem.reset();
-			}
-
-			if (oldProvider)
-				closeFmod();
-
-			Notifier<RunService, Heartbeat>::connect(ServiceProvider::find<RunService>(newProvider), this);
-
-			if (newProvider)
-			{
-				openFmod();
-				loadStockSounds();
-
-				if (Stats::StatsService* stats = newProvider->create<Stats::StatsService>())
-				{
-					statsItem = Creatable<Instance>::create<SoundServiceStatsItem>(this);
-					statsItem->setParent(stats);
-				}
-			}
-		}
+// removed: dead (OPT:REF), no original identity: SoundService::onServiceProvider
 	}
 }
 

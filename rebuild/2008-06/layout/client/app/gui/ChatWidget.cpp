@@ -24,62 +24,10 @@
 
 namespace RBX
 {
-	bool ChatButton::isVisible() const
-	{
-		Network::Players* players = ServiceProvider::find<Network::Players>(this);
-		return players && players->getLocalPlayer() && Network::Players::clientIsPresent(this, true);
-	}
-
-	GuiResponse UnifiedWidget::process(const GuiEvent& event)
-	{
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
-		{
-			switch (menuState)
-			{
-			case NOTHING:
-				return processNothing(event);
-			case HOVER:
-				return processHover(event);
-			case SHOWN_APPEARING:
-			case SHOWN:
-				return processShown(event);
-			default:
-				return GuiResponse::notUsed();
-			}
-		}
-		else
-		{
-			return GuiResponse::notUsed();
-		}
-	}
-
-	GuiResponse ChatWidget::process(const GuiEvent& event)
-	{
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE
-			&& event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP
-			&& getMyRect().pointInRect(event.mousePosition))
-		{
-			if (Network::Players* players = ServiceProvider::find<Network::Players>(this))
-			{
-				ServiceProvider::create<Soundscape::SoundService>(this)->playSound(CLICK_SOUND);
-				std::string message = "/sc " + code;   // a named temporary, then copied into the by-value argument
-				players->chat(message);
-				return GuiResponse::finished();
-			}
-		}
-		return UnifiedWidget::process(event);
-	}
-
+// removed: dead (OPT:REF), no original identity: ChatButton::isVisible
+// removed: dead (OPT:REF), no original identity: ChatWidget::process
 #ifdef NATIVE_GUIWIDGETS_PENDING
-	std::string EquationDisplay::getLabel() const
-	{
-		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
-		{
-			std::string value = evaluator->evaluate(equation);   // a named local (EH state 0 at 006569cc)
-			return label + " " + value;
-		}
-		return label;
-	}
+// removed: dead (OPT:REF), no original identity: EquationDisplay::getLabel
 #endif
 }
 

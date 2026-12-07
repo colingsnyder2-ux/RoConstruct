@@ -47,11 +47,7 @@ namespace RBX
 // 005a0de0 ?joinAllHack@Workspace@RBX@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
 #include "v8world/World.h"
 
-void RBX::Workspace::joinAllHack()
-{
-    world->joinAll();
-}
-
+// removed: dead (OPT:REF), no original identity: Workspace::joinAllHack
 #include "v8datamodel/DataModel.h"
 #include "tool/MegaDragger.h"
 #include "tool/AxisMoveTool.h"

@@ -21,33 +21,8 @@ namespace RBX
 	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_Focus("Focus", "Data", &Camera::getCameraFocus, &Camera::setCameraFocus, Reflection::PropertyDescriptor::STREAMING);
 	static Reflection::RefPropDescriptor<Camera, Instance> cameraSubjectProp("CameraSubject", "Camera", &Camera::getCameraSubjectInstance, &Camera::setCameraSubject, Reflection::PropertyDescriptor::STANDARD);
 
-	// No out-of-line copy in the binary (inlined at every call site).
-	void Camera::tellCameraMoved()
-	{
-		if (ICameraOwner* owner = getCameraOwner())
-			owner->cameraMoved();
-	}
-
-	// No out-of-line copy in the binary (inlined into zoomExtents 005ce0d0).
-	void Camera::setGCameraCoordinateFrame(const G3D::CoordinateFrame& coord)
-	{
-		if (Math::legalCameraCoord(coord))
-			gCamera.setCoordinateFrame(coord);
-	}
-
-	// Out-of-line copy needed by cameraSubjectProp; inlined by getCameraSubject 005cc420, zoom 005cce80 and
-	// setCameraSubject 005cde10 (mov eax, [ecx+0x1dc]).
-	Instance* Camera::getCameraSubjectInstance() const
-	{
-		return cameraSubject.get();
-	}
-
-	// 005cbf20 ?askSetParent@Camera@RBX@@EBE_NPBVInstance@2@@Z
-	bool Camera::askSetParent(const Instance* instance) const
-	{
-		return dynamic_cast<const Workspace*>(instance) != NULL;
-	}
-
+// removed: dead (OPT:REF), no original identity: Camera::getCameraSubjectInstance
+// removed: dead (OPT:REF), no original identity: Camera::askSetParent
 	// 005cbf90 ?canZoom@Camera@RBX@@QBE_NH@Z
 	bool Camera::canZoom(int in) const
 	{
@@ -57,13 +32,7 @@ namespace RBX
 			return goalToFocusDistance() < distanceMax();
 	}
 
-	// 005cc010 ?lookAt@Camera@RBX@@QAEXABVVector3@G3D@@@Z
-	void Camera::lookAt(const G3D::Vector3& point)
-	{
-		cameraFocus.translation = point;
-		cameraGoal.lookAt(point);
-	}
-
+// removed: dead (OPT:REF), no original identity: Camera::lookAt
 	// 005cc040 ?canTilt@Camera@RBX@@QBE_NH@Z (elevationAngle 005de190; limits -/+pi/2 0081e370 / 0081e374)
 	bool Camera::canTilt(int up) const
 	{
@@ -74,28 +43,8 @@ namespace RBX
 			return elevation <= 1.5707964f;
 	}
 
-	// 005cc420 ?getCameraSubject@Camera@RBX@@QBEPAVICameraSubject@2@XZ
-	ICameraSubject* Camera::getCameraSubject() const
-	{
-		Instance* instance = getCameraSubjectInstance();
-		if (instance)
-		{
-			ICameraSubject* subject = dynamic_cast<ICameraSubject*>(instance);
-			return subject;
-		}
-		return NULL;
-	}
-
-	// 005cc450 ?autoMode@Camera@RBX@@QAEXXZ
-	void Camera::autoMode()
-	{
-		if (animationType != AUTO)
-		{
-			animationType = AUTO;
-			tellCameraMoved();
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: Camera::getCameraSubject
+// removed: dead (OPT:REF), no original identity: Camera::autoMode
 	// 005cce40 ?onWrapMouse@Camera@RBX@@QAEXABVVector2@G3D@@@Z (factors 0083a448 / 0083a444)
 	void Camera::onWrapMouse(const G3D::Vector2& wrapMouseDelta)
 	{
@@ -103,65 +52,8 @@ namespace RBX
 		panRadians(wrapMouseDelta.x * -0.0069813174f);
 	}
 
-	// 005cce80 ?zoom@Camera@RBX@@QAE_NM@Z (ICameraSubject::zoom is vtable slot 0x10)
-	bool Camera::zoom(float in)
-	{
-		if (cameraType == CUSTOM_CAMERA)
-		{
-			ICameraSubject* cameraSubject = getCameraSubject();
-			if (cameraSubject)
-				return cameraSubject->zoom(in, cameraGoal, cameraFocus);
-		}
-		else if (getCameraSubjectInstance() &&
-				 (cameraType == FOLLOW_CAMERA ||
-				  cameraType == ATTACH_CAMERA ||
-				  cameraType == TRACK_CAMERA))
-		{
-			return characterZoom(in);
-		}
-		else
-		{
-			return nonCharacterZoom(in);
-		}
-		return false;
-	}
-
-	// 005cddd0 ?setCameraType@Camera@RBX@@QAEXW4CameraType@12@@Z
-	void Camera::setCameraType(CameraType type)
-	{
-		if (cameraType != type)
-		{
-			cameraType = type;
-			raisePropertyChanged(desc_cameraType);
-			tellCameraMoved();
-		}
-	}
-
-	// 005cde10 ?setCameraSubject@Camera@RBX@@QAEXPAVInstance@2@@Z (shared_from 00618a40)
-	void Camera::setCameraSubject(Instance* newSubject)
-	{
-		if (newSubject != getCameraSubjectInstance())
-		{
-			if (dynamic_cast<ICameraSubject*>(newSubject))
-			{
-				cameraSubject = shared_from(newSubject);
-				raisePropertyChanged(cameraSubjectProp);
-				tellCameraMoved();
-			}
-		}
-	}
-
-	// 005cdf00 ?setCameraFocus@Camera@RBX@@QAEXABVCoordinateFrame@G3D@@@Z (CoordinateFrame::operator!= 004765e0)
-	void Camera::setCameraFocus(const G3D::CoordinateFrame& value)
-	{
-		if (value != cameraFocus)
-		{
-			cameraFocus = value;
-			raisePropertyChanged(desc_Focus);
-			tellCameraMoved();
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: Camera::setCameraSubject
+// removed: dead (OPT:REF), no original identity: Camera::setCameraFocus
 	// 005ce0d0 ?zoomExtents@Camera@RBX@@QAEXVExtents@2@ABVRect2D@G3D@@W4ZoomType@12@@Z
 	// (expand 0.1f 0081e704, scale 1.1f 0083a6e4, G3D::isFinite 004a5940)
 	void Camera::zoomExtents(Extents extents, const G3D::Rect2D& viewPort, Camera::ZoomType zoomType)
@@ -215,14 +107,7 @@ namespace RBX
 
 namespace RBX {
 
-void __thiscall Camera::updateFocus(void)
-{
-	if (cameraSubject)
-	{
-		cameraFocus = dynamic_cast<ICameraSubject*>(cameraSubject.get())->getLocation();
-	}
-}
-
+// removed: dead (OPT:REF), no original identity: Camera::updateFocus
 }
 
 #include "v8datamodel/ICharacterSubject.h"

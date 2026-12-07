@@ -380,36 +380,7 @@ namespace RBX
             waitingThreads.push_back(WaitingThread(L, delay));
         }
 
-        void YieldingThreads2008::resume(Heartbeat heartbeat)
-        {
-            if (waitingThreads.empty())
-                return;
-
-            std::vector<WaitingThread> copy = waitingThreads;
-            waitingThreads.erase(waitingThreads.begin(), waitingThreads.end());
-
-            std::vector<WaitingThread>::iterator it = copy.begin();
-            for (; it != copy.end(); it++)
-            {
-                if (it->thread->empty())
-                    continue;
-
-                it->elapsedTime += heartbeat.step;
-
-                if (it->elapsedTime < it->requestedDelay)
-                {
-                    waitingThreads.push_back(*it);
-                    continue;
-                }
-
-                lua_State* L = it->thread->thread();
-                const int oldTop = lua_gettop(L);
-                lua_pushnumber(L, it->elapsedTime);
-                lua_pushnumber(L, heartbeat.time);
-                context->resume(L, 2);
-                lua_settop(L, oldTop);
-            }
-        }
+// removed: dead (OPT:REF), no original identity: YieldingThreads2008::resume
     }
 }
 

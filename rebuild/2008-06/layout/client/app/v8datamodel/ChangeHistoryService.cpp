@@ -1,94 +1,13 @@
 #include "v8datamodel/ChangeHistoryService.h"
 
-void RBX::ChangeHistoryService::initializeBase()
-{
-    if (enabled) {
-        commit("base");
-        while (history.size() > 1)
-            mergeFirst();
-    }
-}
-
+// removed: dead (OPT:REF), no original identity: ChangeHistoryService::initializeBase
 #include "security/SecurityContext.h"
 
-void RBX::ChangeHistoryService::setEnabled(bool value)
-{
-    Security::Context::current().requirePermission(Security::Administrator, "ChangeHistoryService.enabled");
-    if (value != enabled) {
-        enabled = value;
-        if (value) start();
-        else {
-            reset();
-            connectionAdded.disconnect();
-            connectionRemoved.disconnect();
-            connectionChanged.disconnect();
-        }
-    }
-}
-
-void RBX::ChangeHistoryService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-{
-    if (oldProvider) {
-        reset();
-        connectionAdded.disconnect();
-        connectionRemoved.disconnect();
-        connectionChanged.disconnect();
-        context = NULL;
-    }
-    if (newProvider) context = const_cast<ServiceProvider*>(newProvider);
-}
-
+// removed: dead (OPT:REF), no original identity: ChangeHistoryService::setEnabled
+// removed: dead (OPT:REF), no original identity: ChangeHistoryService::onServiceProvider
 #include "v8datamodel/HistoryRecord.h"
 
-void RBX::ChangeHistoryService::onHistoryAdded(boost::shared_ptr<Instance> instance)
-{
-    if (playing) return;
-    if (instance.get() == this) return;
-    if (dynamic_cast<Service*>(instance.get())) return;
-    if (current) current->get(instance)->captureAll();
-}
-
-void RBX::ChangeHistoryService::onHistoryRemoving(boost::shared_ptr<Instance> instance)
-{
-    if (playing) return;
-    if (instance.get() == this) return;
-    if (dynamic_cast<Service*>(instance.get())) return;
-    if (current) current->get(instance)->reset();
-}
-
-void RBX::ChangeHistoryService::onHistoryChanged(boost::shared_ptr<Instance> instance,
-    const Reflection::PropertyDescriptor* property)
-{
-    if (!playing && instance.get() != this && current) current->get(instance)->update(property);
-}
-
-bool RBX::ChangeHistoryService::queryPlay(std::string& result, int count)
-{
-    if (!enabled) return false;
-    std::list<HistoryRecord*>::iterator it = forward;
-    for (int i = 0; i < count; ++i) {
-        if (it == history.end()) return false;
-        ++it;
-    }
-    if (it == history.end()) return false;
-    result = (*it)->name;
-    return true;
-}
-
-bool RBX::ChangeHistoryService::queryUnplay(std::string& result, int count)
-{
-    if (!enabled) return false;
-    std::list<HistoryRecord*>::iterator it = backward;
-    for (int i = 0; i < count; ++i) {
-        if (it == history.begin()) return false;
-        --it;
-    }
-    if (it == history.end()) return false;
-    if (it == history.begin()) return false;
-    result = (*it)->name;
-    return true;
-}
-
+// removed: dead (OPT:REF), no original identity: ChangeHistoryService::queryUnplay
 // RBX::ChangeHistoryService::getCanUndo / getCanRedo (00589d60 / 00589ed0)
 // INFERRED: names from BoundFuncDesc N=0 registrations at 007f40b0 ("GetCanUndo",
 // 007f40ba) and 007f40e0 ("GetCanRedo", 007f40ea) into BoundFuncDesc<ChangeHistoryService,

@@ -27,8 +27,4 @@ CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other
     return CMultiDocTemplate::CreateNewFrame(document, other);
 }
 
-void CRbxPlayDocTemplate::RemoveDocument(CDocument* value)
-{
-    CMultiDocTemplate::RemoveDocument(value);
-    if (value == document) document = NULL;
-}
+// removed: dead (OPT:REF), no original identity: CRbxPlayDocTemplate::RemoveDocument

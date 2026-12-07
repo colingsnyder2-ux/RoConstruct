@@ -66,25 +66,5 @@ namespace RBX
 		delete link;
 	}
 
-	void MotorJoint::setCurrentAngle(float value)
-	{
-		if (currentAngle != value)
-		{
-			currentAngle = value;
-			if (getWorld())
-				link->setJointAngle(value);
-		}
-	}
-
-	void MotorJoint::stepUi(int uiStepId)
-	{
-		float velocity = fabs(maxVelocity);
-		float delta = desiredAngle - currentAngle;
-		if (fabs(delta) < velocity)
-			setCurrentAngle(desiredAngle);
-		else if (delta > 0.0f)
-			setCurrentAngle(currentAngle + velocity);
-		else
-			setCurrentAngle(currentAngle - velocity);
-	}
+// removed: dead (OPT:REF), no original identity: MotorJoint::stepUi
 }

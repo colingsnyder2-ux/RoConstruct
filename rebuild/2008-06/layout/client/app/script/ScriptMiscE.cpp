@@ -47,23 +47,8 @@ void ScriptContext::sandboxThread(lua_State* thread)
     lua_replace(thread, LUA_GLOBALSINDEX);
 }
 
-size_t ScriptContext::getThreadCount() const
-{
-    if (globalState)
-        return RobloxExtraSpace::get(globalState)->getThreadCount();
-    else
-        return 0;
-}
-
-ScriptContext& ScriptContext::getContext(lua_State* thread)
-{
-    lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_SCRIPTCONTEXT);
-    lua_gettable(thread, LUA_GLOBALSINDEX);
-    ScriptContext* sc = static_cast<ScriptContext*>(lua_touserdata(thread, -1));
-    lua_pop(thread, 1);
-    return *sc;
-}
-
+// removed: dead (OPT:REF), no original identity: ScriptContext::getThreadCount
+// removed: dead (OPT:REF), no original identity: ScriptContext::getContext
 int ScriptContext::tick(lua_State* L)
 {
     lua_pushnumber(L, G3D::System::getTick());

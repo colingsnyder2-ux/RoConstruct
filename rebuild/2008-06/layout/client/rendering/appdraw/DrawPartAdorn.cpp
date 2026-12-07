@@ -49,23 +49,7 @@ namespace RBX
 		}
 	}
 
-	bool HitTest::hitTest(const Part& part, G3D::Ray& rayInPartCoords, G3D::Vector3& hitPointInPartCoords, float gridToReal)
-	{
-		switch (part.type)
-		{
-			case Part::BALL_PART:
-				return hitTestBall(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
-
-			case Part::BLOCK_PART:
-				return hitTestBox(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
-
-			case Part::CYLINDER_PART:
-				return hitTestCylinder(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
-		}
-
-		return false;
-	}
-
+// removed: dead (OPT:REF), no original identity: HitTest::hitTest
 	void DrawAdorn::cylinder(Adorn* adorn, const G3D::CoordinateFrame& worldC, int axis, float length, float radius, const G3D::Color3& color)
 	{
 		const G3D::Matrix3& axisRotation = Math::getAxisRotationMatrix(axis);

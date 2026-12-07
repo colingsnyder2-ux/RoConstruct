@@ -261,16 +261,7 @@ template class std::allocator<RBX::Script *>;
 template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >::_Node *>;
 
 namespace RBX {
-int ScriptContext::stats(lua_State* L)
-{
-    Security::Context::current().requirePermission((Security::Permissions)1, "Stats");
-    lua_pushlightuserdata(L, RBX_LUA_GLOBAL_SCRIPTCONTEXT);
-    lua_gettable(L, LUA_GLOBALSINDEX);
-    Instance* instance = (Instance*)lua_touserdata(L, -1);
-    lua_pop(L, 1);
-    Lua::SharedPtrBridge<Reflection::DescribedBase>::push(L, shared_from(ServiceProvider::create<Stats::StatsService>(instance)));
-    return 1;
-}
+// removed: dead (OPT:REF), no original identity: ScriptContext::stats
 }
 
 // INFERRED: sub_005a88d0 (placeholder name for 005a88d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
@@ -332,62 +323,14 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
 	return getValue(a) == getValue(b);
 }
 
-void RBX::Lua::newweaktable(lua_State* L, const char* mode)
-{
-    lua_newtable(L);
-    lua_pushvalue(L, -1);
-    lua_setmetatable(L, -2);
-    lua_pushliteral(L, "__mode");
-    lua_pushstring(L, mode);
-    lua_settable(L, -3);
-}
-
-// 0061a5f0 / 0061bcb0: LuaArguments size() / get(int, Value&) (vtable 00844174 slots 0 / 1).
-size_t LuaArguments2008::size() const
-{
-    return lua_gettop(L) - 1;
-}
-
-void LuaArguments2008::get(int index, Reflection::Value& value) const
-{
-    get(L, index + offset, value, true);
-}
-
+// removed: dead (OPT:REF), no original identity: LuaArguments2008::get
 const luaL_Reg ObjectBridge::classLibrary[] = 
 {
     {"new", ObjectBridge::newInstance},
     {NULL, NULL}
 };
 
-// 0061a400 ?setEnumItem@EnumPropertyDescriptor@Reflection@RBX@@QBE_NPAVDescribedBase@23@ABVItem@EnumDescriptor@23@@Z
-// Declared in reflection/property.h, defined in no other native file. Called by assignLuaValue (call 0061b6f5).
-// Compares item.owner (+8) with this->enumDescriptor (+0x18), then tail-calls setEnumValue (vtable +0x3c) with
-// item.value (+0xc); ret 8.
-bool Reflection::EnumPropertyDescriptor::setEnumItem(Reflection::DescribedBase* instance, const Reflection::EnumDescriptor::Item& item) const
-{
-    if (&item.owner != &enumDescriptor)
-        return false;
-    return setEnumValue(instance, item.value);
-}
-
-int ObjectBridge::newInstance(lua_State* thread)
-{
-    const Name& name = Name::lookup(tostringChecked(thread, 1));
-    boost::shared_ptr<Instance> instance = AbstractFactoryProduct<Instance>::create(name);
-
-    if (lua_gettop(thread) >= 2)
-    {
-        boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(thread, 2);
-
-        if (parent)
-            instance->setParent(parent.get());
-    }
-
-    ObjectBridge::push(thread, instance);
-
-    return 1;
-}
-
+// removed: dead (OPT:REF), no original identity: ObjectBridge::newInstance
 // 0061abe0: file-local pushLuaValue (called from on_index 0061c2c0 and the LuaArguments push paths). The 2008 body
 // tests p.getDescriptor().type against Type::singleton<T>() in this order: int, bool, float, double (0056cd10 /
 // getValue 004adc90), std::string, shared_ptr<Instance>, shared_ptr<DescribedBase>, Vector3, CoordinateFrame, Color3,

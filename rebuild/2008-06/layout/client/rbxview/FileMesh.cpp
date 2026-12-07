@@ -28,54 +28,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		bool FileMesh::loadFromMeshFile(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
-		{
-			try
-			{
-				std::string filename;
-				if (provider->requestContentFile(meshFile, filename) != ContentProvider::Succeeded)
-					return false;
-
-				G3D::ReferenceCountedPointer<Level> level = new Level(G3D::RenderDevice::TRIANGLES);
-				levels.append(level);
-
-				std::vector<unsigned int> vertices;
-
-				FILE* f = fopen(filename.c_str(), "r");
-				fscanf(f, "version 1.00\n");
-				int numFaces;
-				fscanf(f, "%d\n", &numFaces);
-
-				for (int i = 0; i < numFaces; i++)
-				{
-					for (int j = 0; j < 3; j++)
-					{
-						float vx, vy, vz, nx, ny, nz, tu, tv, tw;
-						fscanf(f, "[%f,%f,%f][%f,%f,%f][%f,%f,%f]", &vx, &vy, &vz, &nx, &ny, &nz, &tu, &tv, &tw);
-
-						G3D::Vector3 vertex = G3D::Vector3(vx, vy, vz) * 0.5f;
-						G3D::Vector2 tex(tu, 1.0f - tv);
-						G3D::Vector3 normal = G3D::Vector3(nx, ny, nz).direction();
-						vertices.push_back(allocVertex(vertex * scale, normal, tex, true));
-					}
-
-					level->indexArray.append(allocVertex(vertices[0], 1), allocVertex(vertices[1], 1), allocVertex(vertices[2], 1));
-
-					for (int k = 0; k < 3; k++)
-						freeVertex(vertices[k]);
-
-					vertices.clear();
-				}
-
-				fclose(f);
-			}
-			catch (std::exception&)
-			{
-				return false;
-			}
-			return true;
-		}
-
+// removed: dead (OPT:REF), no original identity: FileMesh::loadFromMeshFile
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> FileMesh::create(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
 		{
 			FileMesh* newMesh = new FileMesh;

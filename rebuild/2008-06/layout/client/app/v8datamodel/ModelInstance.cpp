@@ -59,26 +59,7 @@ namespace RBX {
 }
 
 namespace RBX {
-void ModelInstance::onDescendentAdded(Instance* instance) {
-    PVInstance::onDescendentAdded(instance);
-    LocalGridExtents.setDirty();
-    WorldGridExtents.setDirty();
-    FlagHeight.setDirty();
-    if (instance == (Instance*)candidatePrimaryPart.get()) {
-        candidatePrimaryPart.reset();
-        updatePrimaryPart((PartInstance*)instance);
-    }
-    shouldRenderSetDirty();
-}
-void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance) {
-    if (primaryPart == (PartInstance*)instance.get()) primaryPart = 0;
-    if (candidatePrimaryPart.get() == (PartInstance*)instance.get()) candidatePrimaryPart.reset();
-    LocalGridExtents.setDirty();
-    WorldGridExtents.setDirty();
-    FlagHeight.setDirty();
-    shouldRenderSetDirty();
-    PVInstance::onDescendentRemoving(instance);
-}
+// removed: dead (OPT:REF), no original identity: ModelInstance::onDescendentRemoving
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

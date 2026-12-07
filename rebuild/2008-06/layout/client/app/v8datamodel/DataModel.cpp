@@ -110,52 +110,14 @@ namespace RBX
 	// 00597110 (cdecl, __declspec-free): wraps a function0 into a named background task; default priority -1 (pushed by 0057bd0b).
 	boost::function0<void> background_function(const boost::function0<void>& f, const char* name, int priority = -1);
 
-	std::string DataModel::httpGet(std::string url, bool synchronous)
-	{
-		if (synchronous)
-		{
-			return doHttpGet(url);
-		}
-		else
-		{
-			if (url.size() > 0)
-			{
-				boost::function0<void> f = boost::bind(&DataModel::doHttpGet, url);
-				boost::function0<void> g = boost::bind(&StandardOut::print_exception, f, MESSAGE_ERROR, false);
-
-				boost::thread(background_function(g, "rbx_httpGet"));
-			}
-
-			return "";
-		}
-	}
-
-	std::string DataModel::httpPost(std::string url, std::string data, bool synchronous)
-	{
-		if (synchronous)
-		{
-			return doHttpPost(url, data);
-		}
-		else
-		{
-			boost::function0<void> f = boost::bind(&DataModel::doHttpPost, url, data);
-			boost::function0<void> g = boost::bind(&StandardOut::print_exception, f, MESSAGE_ERROR, false);
-
-			boost::thread(background_function(g, "rbx_httpPost"));
-
-			return "";
-		}
-	}
+// removed: dead (OPT:REF), no original identity: DataModel::httpPost
 }
 
 // ServiceProvider::askAddChild 00575240 (vtable slot 2): only Service instances may be children.
 #include "v8tree/Service.h"
 
 namespace RBX {
-	bool ServiceProvider::askAddChild(const Instance* instance) const
-	{
-		return dynamic_cast<const Service*>(instance) != NULL;
-	}
+// removed: dead (OPT:REF), no original identity: ServiceProvider::askAddChild
 }
 
 // 005756e0: real name from the identity registry; body byte-proved against the native headers (named lane)
@@ -419,13 +381,7 @@ extern "C" unsigned short fn_005e01b0(const std::string& s)
 namespace RBX {
 extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
-    boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
-    Lock lock(result);
-    result->initializeContents(start);
-    result->renderEnabled = true;
-    return result;
-}
+// removed: dead (OPT:REF), no original identity: DataModel::createDataModel
 }
 
 double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
@@ -433,12 +389,7 @@ double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
 namespace RBX {
 DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
 DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
-void DataModel::Lock::doLock(const DataModel* dataModel) {
-    if (dataModel) {
-        mutex = dataModel->mutex;
-        lock = new boost::recursive_mutex::scoped_lock(*mutex);
-    }
-}
+// removed: dead (OPT:REF), no original identity: Lock::doLock
 DataModel::Lock::~Lock() { delete lock; }
 }
 
@@ -455,39 +406,7 @@ double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
 
 namespace RBX
 {
-	void DataModel::onChildAdded(Instance* child)
-	{
-		ServiceProvider::onChildAdded(child);
-
-		if (child->getClassName() == "NetworkClient")
-		{
-			Verb* lockPlayMode = getVerb("LockPlayMode");
-			if (lockPlayMode)
-				lockPlayMode->doIt(NULL);
-
-			workspace->setNullMouseCommand();
-		}
-	}
-
-	void DataModel::onEvent(const RunService* source, RunTransition event)
-	{
-		if (!renderEnabled)
-			return;
-
-		switch (event.newState)
-		{
-		case RS_NORMAL:
-			if (event.oldState == RS_RUNNING)
-				workspace->reset();
-			break;
-		case RS_RUNNING:
-			workspace->start();
-			break;
-		case RS_PAUSED:
-			workspace->stop();
-			break;
-		}
-	}
+// removed: dead (OPT:REF), no original identity: DataModel::onEvent
 }
 
 // GuiBuilder is the native 2008-06 one (GuiHud2008/GuiBuilder2008.h: 8-byte dataModel/workspace, buildGui 00605c20),
@@ -501,12 +420,7 @@ namespace RBX
 #include "v8tree/PropertyChanged.h"
 
 namespace RBX {
-void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
-{
-    Instance::onChildChanged(instance, event);
-    setDirty(true);
-    Instance::event_itemChanged.fire(this, shared_from(instance), &event.getProperty().getDescriptor());
-}
+// removed: dead (OPT:REF), no original identity: DataModel::onChildChanged
 }
 
 // DataModel vtable 008303cc slots 5 / 6 (vtable-slot-base over ??_7ServiceProvider slots 5 / 6, onDescendentAdded
@@ -515,19 +429,7 @@ void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
 // v8tree/Service.h (ServiceProvider) and v8datamodel/DataModel.h (DataModel), so the former
 // DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS guard is dropped.
 namespace RBX {
-// 0057b040
-void DataModel::onDescendentAdded(Instance* instance)
-{
-    ServiceProvider::onDescendentAdded(instance);
-    setDirty(true);
-}
-
-// 0057b070
-void DataModel::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
-{
-    ServiceProvider::onDescendentRemoving(instance);
-    setDirty(true);
-}
+// removed: dead (OPT:REF), no original identity: DataModel::onDescendentRemoving
 }
 
 // 2008-06 native rows of the Creatable / ServiceProvider template instances that the DataModel translation unit

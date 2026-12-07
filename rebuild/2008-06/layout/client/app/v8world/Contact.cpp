@@ -69,42 +69,7 @@ namespace RBX
 		return false;
 	}
 
-	// 00607150: computeIsColliding(int&, Vector3int16&, Vector3&, float) 00607020 called directly with a zeroed
-	// clip / projection, createConnector 00606e00, Block::getBallBlockInfo 00647a20 or getBallInsideInfo 00647ab0,
-	// then the inline setBallBlock; else deleteAllConnectors through slot 5.
-	bool BallBlockContact::stepContact()
-	{
-		G3D::Vector3int16 clip(0, 0, 0);
-		G3D::Vector3 projectionInBlock(0.0f, 0.0f, 0.0f);
-		int onBorder;
-
-		if (BallBlockContact::computeIsColliding(onBorder, clip, projectionInBlock, 0.0f))
-		{
-			if (inStage(kernelStageType))
-			{
-				if (!ballBlockConnector)
-					ballBlockConnector = createConnector(ballPrim()->getBody(), blockPrim()->getBody());
-
-				const G3D::Vector3* offset;
-				NormalId normId;
-				GeoPairType ballInsideType;
-
-				if (onBorder)
-					ballInsideType = block()->getBallBlockInfo(onBorder, clip, offset, normId);
-				else
-					ballInsideType = block()->getBallInsideInfo(projectionInBlock, offset, normId);
-
-				ballBlockConnector->setBallBlock(ball()->getRadius(), offset, normId, ballInsideType);
-			}
-			return true;
-		}
-		else
-		{
-			deleteAllConnectors();
-		}
-
-		return false;
-	}
+// removed: dead (OPT:REF), no original identity: BallBlockContact::stepContact
 }
 
 // 2008-06 native RBX::BlockBlockContact step path (inactive): computeIsColliding 00607c20, matchContactConnector
@@ -353,36 +318,7 @@ namespace RBX
 			edgeNormal1);
 	}
 
-	// 00608030: donor v8world/Contact.cpp body; the 2008 setEdgeEdgePlane leaves the bodies to matchContactConnector.
-	// Not exact yet: 296 B, same size; edgeLength / planeID are spilled as in the original ([esp+0x14] / [esp+0x10]
-	// slots swapped) but the second getEdgeVertex argument load and the +0xc / +0x10 store order are scheduled
-	// differently. Rejected: no locals (292 B, no spill), only the block pointer in a local (same diff), offset1 in
-	// a named local (308 B), local declaration order swapped (296 B, planeID load moves before the block load).
-	void BlockBlockContact::loadGeoPairEdgeEdgePlane(int edgeBody, int planeBody, int edge0, int edge1)
-	{
-		NormalId edgeNormal0 = block(edgeBody)->getEdgeNormal(edge0);
-		NormalId edgeNormal1 = block(planeBody)->getEdgeNormal(edge1);
-
-		ContactConnector* matched = matchContactConnector(
-			getPrimitive(edgeBody)->getBody(),
-			getPrimitive(planeBody)->getBody(),
-			EDGE_EDGE_PLANE_PAIR,
-			edgeNormal0,
-			edgeNormal1);
-
-		const G3D::Vector3& gridSize = getPrimitive(edgeBody)->getGeometry()->getGridSize();
-		float edgeLength = gridSize[edgeNormal0 % 3];
-		NormalId plane = planeID;
-
-		matched->setEdgeEdgePlane(
-			block(edgeBody)->getEdgeVertex(edge0),
-			block(planeBody)->getEdgeVertex(edge1),
-			edgeNormal0,
-			edgeNormal1,
-			plane,
-			edgeLength);
-	}
-
+// removed: dead (OPT:REF), no original identity: BlockBlockContact::loadGeoPairEdgeEdgePlane
 	// 00608160 (`ret 8`; header leaves2008/BlockBlockContact2008.h): donor v8world/Contact.cpp
 	// BlockBlockContact::intersectRectQuad. The rect/quad classification loop is unrolled (quadIn [esp+0x10],
 	// quadCrossRect [esp+0x18], rectCrossQuad [esp+0x28], rect [esp+0x38], rectIn in the dead planeRect argument

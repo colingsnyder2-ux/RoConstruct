@@ -212,15 +212,7 @@ namespace RBX
 		return this;
 	}
 
-	void PartDragTool::onMouseIdle(const UIEvent& uiEvent)
-	{
-		if (captured() && dragging && megaDragger->mousePartAlive())
-		{
-			megaDragger->continueDragging();
-			runDragger->snap(getUnitMouseRay(uiEvent));
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: PartDragTool::onMouseIdle
 	void PartDragTool::onMouseMove(const UIEvent& uiEvent)
 	{
 		if ((G3D::Vector2(uiEvent.mousePosition) - downPoint).length() > 4.0f)

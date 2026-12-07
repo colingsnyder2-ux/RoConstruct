@@ -8,22 +8,7 @@ namespace RBX
 {
 	extern Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint;
 
-	void Accoutrement::setAttachmentPoint(const G3D::CoordinateFrame& value)
-	{
-		if (value != attachmentPoint)
-		{
-			attachmentPoint = value;
-
-			if (Workspace* workspace = ServiceProvider::find<Workspace>(this))
-				workspace->raiseDrawChanged();
-
-			raisePropertyChanged(prop_AttachmentPoint);
-
-			// INFERRED: weld member at +0x134 is an AutoJoint*
-			if (weld)
-				weld->setC1(attachmentPoint);
-		}
-	}
+// removed: dead (OPT:REF), no original identity: Accoutrement::setAttachmentPoint
 }
 
 // 00432790: real name from the identity registry; body byte-proved against the native headers (named lane)
@@ -81,47 +66,12 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera:
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/Instance.h"
 
-void RBX::HistoryItem::captureProperty(const Reflection::PropertyDescriptor* property)
-{
-    if (property->isReadOnly()) return;
-    if (property->isWriteOnly()) return;
-    Reflection::Value value;
-    property->getVariant(object.get(), value);
-    const Reflection::PropertyDescriptor* key = property;
-    properties[key] = value;
-}
-
-void RBX::HistoryItem::applyProperty(
-    const std::pair<const Reflection::PropertyDescriptor*, Reflection::Value>& property)
-{
-    property.first->setVariant(object.get(), property.second);
-}
-
+// removed: dead (OPT:REF), no original identity: HistoryItem::captureProperty
+// removed: dead (OPT:REF), no original identity: HistoryItem::applyProperty
 static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* record, RBX::Instance* instance)
 {
     RBX::HistoryRecord::iterator it = record->find(instance);
     return it != record->end() ? &it->second : NULL;
 }
 
-void RBX::HistoryItem::unplayProperty(
-    const std::pair<const Reflection::PropertyDescriptor*, Reflection::Value>& property)
-{
-    bool isParent = property.first == &Instance::propParent;
-    std::list<HistoryRecord*>::iterator it = service->backward;
-    while (it != service->history.begin()) {
-        --it;
-        HistoryItem* item = findHistoryItem(*it, object.get());
-        if (item) {
-            std::map<const Reflection::PropertyDescriptor*, Reflection::Value>::iterator found = item->properties.find(property.first);
-            if (found != item->properties.end()) {
-                std::pair<const Reflection::PropertyDescriptor* const, Reflection::Value> value = *found;
-                value.first->setVariant(item->object.get(), value.second);
-                return;
-            }
-            if (isParent && item->kind == 1) {
-                object->setParent(item->parent.get());
-                return;
-            }
-        }
-    }
-}
+// removed: dead (OPT:REF), no original identity: HistoryItem::unplayProperty

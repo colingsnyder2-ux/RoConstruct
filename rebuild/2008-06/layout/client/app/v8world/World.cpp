@@ -49,79 +49,9 @@ namespace RBX
 		return ignoreGroup != NULL && ignoreGroup->find(p) != ignoreGroup->end();
 	}
 
-	void World::createJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
-	{
-		this->numLinkCalls++;
-		this->tempPrimitives.fastClear();
-		this->contactManager->getPrimitivesTouchingExtents(p->getFastFuzzyExtents(), p, this->tempPrimitives);
-
-		for (int i = 0; i < this->tempPrimitives.length(); i++)
-		{
-			Primitive* currentPrim = this->tempPrimitives[i];
-
-			if (!inIgnoreGroup(ignoreGroup, currentPrim))
-			{
-				if (!Primitive::getJoint(p, currentPrim))
-				{
-					Joint* canJoin = JointBuilder::canJoin(p, currentPrim);
-					if (canJoin)
-					{
-						this->insertJoint(canJoin);
-						this->inJointNotification = true;
-						Notifier<World, AutoJoin>::raise(AutoJoin(canJoin));
-						this->inJointNotification = false;
-					}
-				}
-			}
-		}
-	}
-
-	void World::destroyJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
-	{
-		for (int i = p->getNumJoints() - 1; i >= 0; i--)
-		{
-			Joint* j = p->getJoint(i);
-			Joint::JointType jointType = j->getJointType();
-			if (jointType != Joint::FREE_JOINT && jointType != Joint::ANCHOR_JOINT)
-			{
-				Primitive* otherPrim = j->otherPrimitive(p);
-				if (!inIgnoreGroup(ignoreGroup, otherPrim))
-				{
-					this->inJointNotification = true;
-					Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
-					this->inJointNotification = false;
-				}
-			}
-		}
-	}
-
-	void World::onAssemblyExtentsChanged(Assembly* a)
-	{
-		PrimIterator end = a->assemblyPrimEnd();
-
-		for (PrimIterator it = a->assemblyPrimBegin(); it != end; ++it)
-		{
-			contactManager->onPrimitiveExtentsChanged(*it);
-		}
-	}
-	void World::doBreakJoints()
-	{
-		std::set<Joint*>::iterator it = breakableJoints.begin();
-
-		while (it != breakableJoints.end())
-		{
-			Joint* joint = *it;
-			++it;
-
-			if (joint->inKernel() && joint->isBroken())
-			{
-				this->inJointNotification = true;
-				Notifier<World, AutoDestroy>::raise(AutoDestroy(joint));
-				this->inJointNotification = false;
-			}
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: World::createJoints
+// removed: dead (OPT:REF), no original identity: World::destroyJoints
+// removed: dead (OPT:REF), no original identity: World::doBreakJoints
 	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL
 	// test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
 	static inline bool assemblyIsMoving(Assembly* a)
@@ -169,87 +99,8 @@ namespace RBX
 		}
 	}
 
-	void World::computeFallen(G3D::Array<Primitive*>& fallen) const
-	{
-		const SleepStage::AssemblySet& awake = static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->getAwakeAssemblies();
-
-		for (SleepStage::AssemblySet::const_iterator cIt = awake.begin(); cIt != awake.end(); cIt++)
-		{
-			Assembly* assembly = *cIt;
-
-			if (assembly->getRootClump()->getRootPrimitive()->getCoordinateFrame().translation.y < -500.0f)
-			{
-				PrimIterator pEnd = assembly->assemblyPrimEnd();
-
-				for (PrimIterator it = assembly->assemblyPrimBegin(); it != pEnd; ++it)
-				{
-					Primitive* p = *it;
-
-					if (p->getCoordinateFrame().translation.y < -500.0f)
-						fallen.append(p);
-				}
-			}
-		}
-	}
-
-	void World::insertPrimitive(Primitive* p)
-	{
-		primitives.fastAppend(p);
-		p->world = this;
-
-		static_cast<CleanStage*>(jointStage)->onPrimitiveAdded(p);
-		contactManager->onPrimitiveAdded(p);
-	}
-
-	void World::removePrimitive(Primitive* p)
-	{
-		destroyJoints(p, NULL);
-
-		contactManager->onPrimitiveRemoved(p);
-
-		static_cast<CleanStage*>(jointStage)->onPrimitiveRemoving(p);
-
-		primitives.fastRemove(p);
-
-		p->world = NULL;
-	}
-
-	void World::insertJoint(Joint* j)
-	{
-		Primitive* p0 = j->getPrimitive(0);
-		Primitive* p1 = j->getPrimitive(1);
-
-		if (p0 && p1 && p0 != p1)
-		{
-			if (Joint* existing = Primitive::getJoint(p0, p1))
-				destroyJoint(existing);
-		}
-
-		static_cast<IWorldStage*>(jointStage)->onEdgeAdded(j);
-		numJoints++;
-		// the set insert takes the address of the incoming argument slot (no copy), so the openrbx inline helper is open-coded
-		if (j->isBreakable())
-			breakableJoints.insert(j);
-	}
-
-	// the +0x40 (AssemblyPhysicsOn) or +0x60 (AssemblyPhysicsOff) notifier base. INFERRED name; see World2008.h.
-	void World::notifyAssemblyPhysics(Assembly* a, bool on)
-	{
-		Primitive* root = a->getRootClump()->getRootPrimitive();
-
-		if (on)
-		{
-			AssemblyPhysicsOn e;
-			e.primitive = root;
-			Notifier<World, AssemblyPhysicsOn>::raise(e);
-		}
-		else
-		{
-			AssemblyPhysicsOff e;
-			e.primitive = root;
-			Notifier<World, AssemblyPhysicsOff>::raise(e);
-		}
-	}
+// removed: dead (OPT:REF), no original identity: World::insertJoint
+// removed: dead (OPT:REF), no original identity: World::notifyAssemblyPhysics
 }
 
 #undef _RELEASEASSERT
@@ -281,10 +132,5 @@ namespace RBX
 
 namespace RBX
 {
-	void World::ticklePrimitive(Primitive* p, bool value)
-	{
-		Assembly* assembly = p->getAssembly();
-		if (assembly)
-			static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, value);
-	}
+// removed: dead (OPT:REF), no original identity: World::ticklePrimitive
 }

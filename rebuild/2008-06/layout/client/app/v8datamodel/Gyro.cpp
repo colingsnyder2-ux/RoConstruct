@@ -330,12 +330,7 @@ namespace RBX
 	}
 }
 
-// 0062e290 ?abort@Rocket@RBX@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
-void RBX::Rocket::abort()
-{
-    active = (char)0;
-}
-
+// removed: dead (OPT:REF), no original identity: Rocket::abort
 extern "C" char g_008470e4[];
 extern "C" char g_008470f0[];
 extern "C" char g_0084710c[];

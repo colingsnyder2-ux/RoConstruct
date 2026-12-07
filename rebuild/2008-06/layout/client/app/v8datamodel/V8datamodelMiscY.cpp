@@ -20,8 +20,7 @@
 #include "util/Math.h"
 namespace RBX
 {
-inline const G3D::Vector3& PartInstance::getPartSizeXml() const { return primitive.getGeometry()->getGridSize(); }
-inline const G3D::CoordinateFrame& PartInstance::getCoordinateFrame() const { return primitive.getCoordinateFrame(); }
+// removed: dead (OPT:REF), no original identity: PartInstance::getCoordinateFrame
 bool PartInstance::resize(NormalId normal,int amount) {
  if(amount==0)return false;
  G3D::Vector3 oldSize=getPartSizeXml();

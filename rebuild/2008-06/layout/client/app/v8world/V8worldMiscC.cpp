@@ -21,11 +21,7 @@ namespace RBX
 		return Vector3int32(std::max(b.x, a.x), std::max(b.y, a.y), std::max(b.z, a.z));
 	}
 
-	SpatialBox SpatialBox::unionOf(const SpatialBox& a, const SpatialBox& b)
-	{
-		return SpatialBox(vmin(a.low, b.low), vmax(a.high, b.high));
-	}
-
+// removed: dead (OPT:REF), no original identity: SpatialBox::unionOf
 	// 006592b0 (cdecl, hidden result first): the cell index of a scaled point: floor of each component to int, z evaluated first
 	// (the x87 sequence floors z, y, x through MSVCR90 floor and fistp). INFERRED name; out of line (called from 00659510).
 	__declspec(noinline) Vector3int32 floorCells(const G3D::Vector3& v)
@@ -33,18 +29,7 @@ namespace RBX
 		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
 	}
 
-	// 00659510 (cdecl): the extents' min / max scaled by 1 / (gridSize << level) and floored to int cells.
-	void __cdecl SpatialHash::computeMinMax(int level, const Extents& extents, Vector3int32& min, Vector3int32& max)
-	{
-		float scale = 1.0f / (float)(gridSize << level);
-		G3D::Vector3 lo(extents.min().x * scale, extents.min().y * scale, extents.min().z * scale);
-		Vector3int32 lowCell = floorCells(lo);
-		min = lowCell;
-		scale = 1.0f / (float)(gridSize << level);
-		G3D::Vector3 hi(extents.max().x * scale, extents.max().y * scale, extents.max().z * scale);
-		Vector3int32 highCell = floorCells(hi);
-		max = highCell;
-	}
+// removed: dead (OPT:REF), no original identity: SpatialHash::computeMinMax
 }
 
 // Draft of RBX::Primitive::getJoint (005e7ce0), the joint sibling of Contact rows (005e7d30).
@@ -54,21 +39,7 @@ namespace RBX
 
 namespace RBX
 {
-	// 005e7ce0: pick the primitive whose joint list is smaller and walk it; the joint is the edge whose other
-	// primitive is the other argument. Edge and joint lists are the EdgeList at Primitive +0x34
-	// (owner +0x34, G3D::Array<Edge*> edges +0x38 (data +0x38, num +0x3c), G3D::Array<Primitive*> otherPrimitives
-	// +0x44, sizes num at +0x48).
-	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
-	{
-		Primitive* smaller = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
-		Primitive* other = smaller == p0 ? p1 : p0;
-		for (int i = 0; i < smaller->joints.edges.size(); ++i)
-		{
-			if (smaller->joints.otherPrimitives[i] == other)
-				return static_cast<Joint*>(smaller->joints.edges[i]);
-		}
-		return NULL;
-	}
+// removed: dead (OPT:REF), no original identity: Primitive::getJoint
 }
 
 // 2008-06 native RBX::SimJobStage constructor (inactive); evidence in native-headers/v8world/SimJobStage2008.h.

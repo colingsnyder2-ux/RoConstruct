@@ -15,16 +15,7 @@ void CWorkspace::onEvent(const RBX::Selection*, RBX::SelectionChanged) {
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 
-HRESULT CWorkspace::FinalConstruct() {
-    dataModel = RBX::DataModel::createDataModel(true);
-    RBX::DataModel::Lock lock(dataModel);
-    runService = RBX::shared_from(dataModel->create<RBX::RunService>());
-    RBX::Notifier<RBX::Workspace, RBX::DrawChanged>::connect(dataModel->getWorkspace(), this);
-    // 0046b5c0 calls ServiceProvider::create<Selection>, not find.
-    RBX::Notifier<RBX::Selection, RBX::SelectionChanged>::connect(dataModel->create<RBX::Selection>(), this);
-    return S_OK;
-}
-
+// removed: dead (OPT:REF), no original identity: CWorkspace::FinalConstruct
 // 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
 #include "LuaFunctionCom2008.h"
 

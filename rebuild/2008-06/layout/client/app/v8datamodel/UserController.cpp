@@ -63,11 +63,7 @@ namespace RBX
 		}
 	}
 
-	const UserInputBase* HardwareController::getHardwareDevice() const
-	{
-		return controllerService ? controllerService->getHardwareDevice() : NULL;
-	}
-
+// removed: dead (OPT:REF), no original identity: HardwareController::getHardwareDevice
 	// Both keyboard getValue bodies inline UserInputBase::altKeyDown (keyDown RALT 0x133 / LALT 0x134 through the
 	// cached device) and call the out-of-line ctrlKeyDown (0045aec0) on a re-fetched device. The out-of-line
 	// altKeyDown copy 005ca390 of this unit shows altKeyDown was an inline header member in 2008, while the core
@@ -136,54 +132,7 @@ namespace RBX
 		}
 	}
 
-	// 005ca760
-	float KeyboardSecondaryController::getValue(Controller::InputType inputType) const
-	{
-		if (!getHardwareDevice())
-			return 0.0f;
-		const UserInputBase* hardware = getHardwareDevice();
-
-		switch (inputType)
-		{
-		case Controller::UP_DOWN_INPUT:
-			return hardware->keyDown(SDLK_RSHIFT) ? 1.0f : 0.0f;
-		default:
-			break;
-		}
-
-		if (inlineAltKeyDown(hardware))
-			return 0.0f;
-		if (getHardwareDevice()->ctrlKeyDown())
-			return 0.0f;
-
-		bool forward = getHardwareDevice()->keyDown(SDLK_w);
-		bool backward = getHardwareDevice()->keyDown(SDLK_s);
-		bool left = getHardwareDevice()->keyDown(SDLK_a);
-		bool right = getHardwareDevice()->keyDown(SDLK_d);
-
-		switch (inputType)
-		{
-		case Controller::RIGHT_LEFT_INPUT:
-			return left ? 1.0f : (right ? -1.0f : 0.0f);
-		case Controller::BACK_FORWARD_INPUT:
-			return forward ? 1.0f : (backward ? -1.0f : 0.0f);
-		case Controller::LEFT_TRACK_INPUT:
-			if ((forward && !left) || (right && !backward) || (forward && right))
-				return 1.0f;
-			if ((backward && !right) || (left && !forward) || (backward && left))
-				return -1.0f;
-			return 0.0f;
-		case Controller::RIGHT_TRACK_INPUT:
-			if ((forward && !right) || (left && !backward) || (forward && left))
-				return 1.0f;
-			if ((backward && !left) || (right && !forward) || (backward && right))
-				return -1.0f;
-			return 0.0f;
-		default:
-			return 0.0f;
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: KeyboardSecondaryController::getValue
 	AIController::AIController(const PVInstance* controlledInstance)
 		: SteppingController(controlledInstance),
 		  retargetTime(0.0f)

@@ -254,15 +254,7 @@ namespace RBX
 #include "v8datamodel/DataModel.h"
 #include "RenderLib/ViewNew2008.h"
 
-void CRobloxWnd::attachRbxGfxAdorn()
-{
-    RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
-    slot_b0.reset(view);   // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
-
-    RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
-    slot_b4.reset(adorn);
-}
-
+// removed: dead (OPT:REF), no original identity: CRobloxWnd::attachRbxGfxAdorn
 #include "OgreRbxNode/TwoDManager2008.h"
 
 namespace RBX
@@ -397,39 +389,7 @@ namespace RBX
         addMesh(mesh, world.concatenate(local), textureMaterial);
     }
 
-    void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
-                           const G3D::Vector3& v3, const G3D::Color4& color)
-    {
-        setColorMaterial(color, 0);
-        std::string name("quad0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::ManualObject* object = visualEngine->sceneManager->createManualObject("ln" + uniqueName());
-            object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
-            static const float pos[6][2] = { {0.5f, 0.5f}, {-0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, -0.5f} };
-            for (int i = 0; i < 6; ++i)
-            {
-                object->position(0.0f, pos[i][0], pos[i][1]);
-                object->normal(1.0f, 0.0f, 0.0f);
-                object->index(i);
-            }
-            object->end();
-            object->setMaterialName(0, textureMaterial->getName());
-            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "qmsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            registerBounds(mesh, renderNode);
-        }
-        G3D::Vector3 center(v0.x, (v0.y + v1.y + v2.y + v3.y) * 0.25f, (v0.z + v1.z + v2.z + v3.z) * 0.25f);
-        Ogre::Matrix4 transform;
-        getObjectToWorld(transform);
-        Ogre::Matrix4 local;
-        local.makeTransform(Ogre::Vector3(center.x, center.y, center.z), Ogre::Vector3(1.0f, v2.y - v0.y, v2.z - v0.z),
-                            Ogre::Quaternion(1, 0, 0, 0));
-        addMesh(mesh, transform.concatenate(local), textureMaterial);
-    }
-
+// removed: dead (OPT:REF), no original identity: AdornRbxGfx::quad
     void AdornRbxGfx::ray(const G3D::Ray& ray, const G3D::Color4& color, float scale)
     {
         setColorMaterial(color, 0);

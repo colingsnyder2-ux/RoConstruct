@@ -19,12 +19,7 @@
 #include "CPropGrid.h"
 #include "v8tree/Instance.h"
 
-void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
-{
-    RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
-    groups.remove(instance.get());
-}
-
+// removed: dead (OPT:REF), no original identity: CPropGrid::removeInstance
 void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
 {
     groups.add(instance.get());

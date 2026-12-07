@@ -31,17 +31,7 @@ using namespace RBX; // MarshaledListener.h names Listener<> unqualified at glob
 
 namespace RBX
 {
-	G3D::Vector2 DxUserInput::getCenteredPosition()
-	{
-		mutex.Lock();
-		CRect rect;
-		window->GetClientRect(&rect);
-		G3D::Vector2 result = G3D::Vector2((float)rect.Width(), (float)rect.Height()) * 0.5f;
-		result += lastPosition;
-		mutex.Unlock();
-		return result;
-	}
-
+// removed: dead (OPT:REF), no original identity: DxUserInput::getCenteredPosition
 	bool DxUserInput::readDeviceData(DxDeviceObjectData* data, DWORD* count, IDxInputDevice* device)
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);

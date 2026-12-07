@@ -22,14 +22,7 @@
 #include "v8datamodel/SpecialShape.h"
 
 namespace RBX { namespace ViewNew {
-void PartChunk::onChildRemoved(boost::shared_ptr<Instance> child)
-{
-    if (child.get() == specialShape) {
-        shapePropertyChangedConnection.disconnect();
-        specialShape = NULL;
-        invalidateMesh();
-    }
-}
+// removed: dead (OPT:REF), no original identity: PartChunk::onChildRemoved
 } }
 
 // Copyright Douglas Gregor 2001-2004. Use, modification and

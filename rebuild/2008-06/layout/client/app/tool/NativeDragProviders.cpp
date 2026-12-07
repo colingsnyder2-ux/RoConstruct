@@ -15,19 +15,8 @@ __declspec(noinline) void collectPrimitives(const Instance* object, std::vector<
     for (size_t i = 0; i < object->numChildren(); ++i)
         collectPrimitives(object->getChild(i), output);
 }
-void DragUtilities::getPrimitives(const Instance* object, std::vector<Primitive*>& output) {
-    collectPrimitives(object, output);
-}
-Extents Dragger::computeExtents(const std::vector<Primitive*>& primitives) {
-    Extents result = Extents::negativeInfiniteExtents();
-    for (unsigned i = 0; i < primitives.size(); ++i) {
-        Primitive* primitive = primitives[i];
-        G3D::Vector3 half = primitive->getGeometry()->getGridSize() * 0.5f;
-        Extents world = Extents(-half, half).toWorldSpace(primitive->getCoordinateFrame());
-        result.unionWith(world);
-    }
-    return result;
-}
+// removed: dead (OPT:REF), no original identity: DragUtilities::getPrimitives
+// removed: dead (OPT:REF), no original identity: Dragger::computeExtents
 }
 // ---- END DragPrimitiveBounds.cpp ----
 
@@ -80,16 +69,7 @@ float moveHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point) {
 #include "tool/DragUtilities.h"
 #include "tool/Dragger.h"
 namespace RBX {
-bool MegaDragger::anyDragPartAlive() { return DragUtilities::anyPartAlive(dragParts); }
-G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta) {
-    G3D::Array<Primitive*> primitives;
-    DragUtilities::partsToPrimitives(dragParts, primitives);
-    if (primitives.size() > 0) {
-        G3D::Vector3 result = Dragger::safeMoveAlongLine(primitives, delta, contactManager);
-        return result;
-    }
-    return G3D::Vector3::zero();
-}
+// removed: dead (OPT:REF), no original identity: MegaDragger::safeMoveAlongLine
 }
 // ---- END MegaDraggerMovement.cpp ----
 

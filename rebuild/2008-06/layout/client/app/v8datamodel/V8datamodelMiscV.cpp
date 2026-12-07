@@ -21,11 +21,8 @@
 
 namespace RBX
 {
-int DebugSettings::videoMemory() const { return Render::SpecData().videoMemory; }
-int DebugSettings::cpuSpeed() const { return Render::SpecData().CPUSpeed; }
-int DebugSettings::cpuCount() const { return Render::SpecData().CPUCount; }
-int DebugSettings::ram() const { return Render::SpecData().ram; }
-float DebugSettings::shaderModel() const { return Render::SpecData().shaderModel; }
+// removed: dead (OPT:REF), no original identity: DebugSettings::videoMemory
+// removed: dead (OPT:REF), no original identity: DebugSettings::shaderModel
 std::string DebugSettings::glVendor() const { return Render::SpecData().glVendor; }
 std::string DebugSettings::cpu() const { return Render::SpecData().cpu; }
 std::string DebugSettings::resolution() const { return Render::SpecData().resolution; }

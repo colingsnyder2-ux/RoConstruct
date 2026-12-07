@@ -32,29 +32,7 @@ extern RBX::RenderBase::MaterialBase* createPartMaterial();
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern const float decalTextureScale;
 namespace RBX { namespace ViewNew {
-G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Decal::getMaterial() {
- ContentProvider::Status status;
- try {
-  if (materialInvalid && partInstance) {
-   std::string filename;
-   ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename);
-   if (status == 1) {
-    material = createPartMaterial();
-    TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, false);
-    // INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
-    float transparency = partInstance->getAlphaModifier();
-    material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
-     decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
-    texture->setFloatProperty(decalTextureScale);
-    materialInvalid = false;
-   } else if (status == 2) {
-    material = NULL;
-    materialInvalid = false;
-   }
-  }
- } catch (...) {}
- return material;
-}
+// removed: dead (OPT:REF), no original identity: Decal::getMaterial
 G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial() {
  ContentProvider::Status status;
  try {

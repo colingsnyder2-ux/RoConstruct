@@ -481,25 +481,7 @@ const G3D::Matrix3& Math::matrixTiltNegativeZ()                                 
 		return tiltNegativeZ;
 	}
 
-	// jump table 005dea48: quadrants 0 / 2 build the X tilts, 1 / 3 copy matrixTiltZ 005de890 / matrixTiltNegativeZ
-	// 005de910, default G3D::Matrix3::identity()
-	const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant)                          // 005de990
-	{
-		switch (quadrant)
-		{
-		case 0:
-			return G3D::Matrix3(1, 0, 0, 0, 0, -1, 0, 1, 0);
-		case 1:
-			return matrixTiltZ();
-		case 2:
-			return G3D::Matrix3(1, 0, 0, 0, 0, 1, 0, -1, 0);
-		case 3:
-			return matrixTiltNegativeZ();
-		default:
-			return G3D::Matrix3::identity();
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: Math::matrixTiltQuadrant
 	// floor((heading + 9pi/4) * 4 / 2pi) % 4: constants 7.0685835f (0x40e231d6, 2 * pi() + pi() / 4) 0083db50, 4.0f 00826e6c, 1/2pi (double) 0083db48
 	int Math::toYAxisQuadrant(const G3D::CoordinateFrame& c)                           // 005dea60
 	{

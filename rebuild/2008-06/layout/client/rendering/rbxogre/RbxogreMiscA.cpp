@@ -37,28 +37,7 @@ namespace RBX
 {
     extern Ogre::SharedPtr<Ogre::RbxFont> font2d;
 
-    G3D::Vector2 AdornRbxGfx::get2DStringBounds(const std::string& s, double size, Spacing spacing) const
-    {
-        G3D::Vector2 bounds = font2d->get2DStringBounds(s, size, (Ogre::RbxFont::Spacing)spacing);
-        return G3D::Vector2(bounds.x, bounds.y);
-    }
-
-    // 00671d60: the sub-entity pool of the 3D primitives (+0x48 free, +0x60 in use; constructor 00685660 with entity +0x98).
-    Ogre::RbxSubEntity* AdornRbxGfx::allocateSubEntity()
-    {
-        Ogre::RbxSubEntity* subEntity;
-        if (freeSubEntities.size() != 0)
-        {
-            subEntity = freeSubEntities[freeSubEntities.size() - 1];
-            freeSubEntities.pop_back();
-            usedSubEntities.push_back(subEntity);
-            return subEntity;
-        }
-        subEntity = new Ogre::RbxSubEntity(entity);
-        usedSubEntities.push_back(subEntity);
-        return subEntity;
-    }
-
+// removed: dead (OPT:REF), no original identity: AdornRbxGfx::allocateSubEntity
 #ifdef NATIVE_ADORN_ADDMESH_PENDING
     // 00671f00: BLOCKED on AppUnit67C_2008/RbxSubEntity2008.h (owner: AppUnit67C / RbxSubEntity family):
     //   * the original calls an out-of-line one-argument SubMesh setter on the sub-entity (`push submesh; call

@@ -11,7 +11,4 @@ void CWorkspace::load(std::istream& stream)
     (dataModel ? dataModel->getWorkspace() : NULL)->joinAllHack();
 }
 
-RBX::Workspace* CWorkspace::getWorkspace()
-{
-    return dataModel ? dataModel->getWorkspace() : NULL;
-}
+// removed: dead (OPT:REF), no original identity: CWorkspace::getWorkspace

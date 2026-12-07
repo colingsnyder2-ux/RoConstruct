@@ -20,12 +20,7 @@ RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
 
 namespace RBX {
 
-void __thiscall DataModel::onDescendentAdded(Instance* instance)
-{
-	ServiceProvider::onDescendentAdded(instance);
-	setDirty(true);
-}
-
+// removed: dead (OPT:REF), no original identity: DataModel::onDescendentAdded
 }
 
 // INFERRED: RBX::Workspace::sub_005a0e30 (placeholder name for 005a0e30 from the identity tier; body byte-proved against the native headers by the placeholder lane)

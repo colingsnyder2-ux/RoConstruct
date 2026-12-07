@@ -24,12 +24,7 @@
 
 namespace RBX
 {
-	void Primitive::setGuid(const Guid& value)
-	{
-		guid.copyDataFrom(value);
-		guidSetExternally = true;
-	}
-
+// removed: dead (OPT:REF), no original identity: Primitive::setGuid
 	void Primitive::setClump(Clump* set)
 	{
 		if (set != clump)
@@ -46,32 +41,7 @@ namespace RBX
 		}
 	}
 
-	void Primitive::setCanSleep(bool _canSleep)
-	{
-		if (_canSleep != canSleep)
-			canSleep = _canSleep;
-	}
-
-	void Primitive::setFriction(float _friction)
-	{
-		if (_friction != friction)
-		{
-			friction = _friction;
-			if (world)
-				world->onPrimitiveContactParametersChanged(this);
-		}
-	}
-
-	void Primitive::setElasticity(float _elasticity)
-	{
-		if (_elasticity != elasticity)
-		{
-			elasticity = _elasticity;
-			if (world)
-				world->onPrimitiveContactParametersChanged(this);
-		}
-	}
-
+// removed: dead (OPT:REF), no original identity: Primitive::setElasticity
 	G3D::CoordinateFrame Primitive::getFaceCoordInObject(NormalId objectFace)
 	{
 		return G3D::CoordinateFrame(normalIdToMatrix3(objectFace), normalIdToVector3(objectFace) * geometry->getGridSize());
