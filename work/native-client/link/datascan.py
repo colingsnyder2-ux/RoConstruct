@@ -21,6 +21,57 @@ for l in open(mp, errors='ignore'):
         va = int(m[2], 16); names[va].append(m[1]); objof[va] = m[4]
         if m[3] == 'f': starts.add(va)
 st = sorted(starts); allva = sorted(names)
+BIG = bytes.fromhex('c7a1bad1dbaa1b4ba53ad05e9e3a1c45')
+def coffsizes(d):  # {symbol: size} for symbols in data sections: COMDAT sole symbol = raw size, else gap to next symbol in the section / section end (12-07)
+    if d[:4] == b'\0\0\xff\xff' and d[12:28] == BIG: nsec, ptr, n = struct.unpack_from('<III', d, 44); sh, esz, fmt = 56, 20, '<i'
+    else: nsec, = struct.unpack_from('<H', d, 2); ptr, n = struct.unpack_from('<II', d, 8); sh, esz, fmt = 20 + struct.unpack_from('<H', d, 16)[0], 18, '<h'
+    secs = {i + 1: struct.unpack_from('<IIIII', d, sh + 40 * i + 8)[0:5:2][:2] + (struct.unpack_from('<I', d, sh + 40 * i + 36)[0],) for i in range(nsec)}  # vsize, rawsize, chars
+    strt = ptr + n * esz; syms = collections.defaultdict(list); k = 0
+    while k < n:
+        e = ptr + k * esz; nm = d[e:e + 8]
+        if nm[:4] == b'\0\0\0\0': o = struct.unpack_from('<I', nm, 4)[0]; nm = d[strt + o:d.index(b'\0', strt + o)]
+        else: nm = nm.rstrip(b'\0')
+        v, sec = struct.unpack_from('<I', d, e + 8)[0], struct.unpack_from(fmt, d, e + 12)[0]; cls = d[e + esz - 2]
+        if sec in secs and cls in (2, 3) and not nm.startswith(b'.') and secs[sec][2] & 0xc0 and not secs[sec][2] & 0x20: syms[sec].append((v, nm.decode(errors='replace')))
+        k += 1 + d[e + esz - 1]
+    out = {}
+    for sec, l in syms.items():
+        vs, rs, ch = secs[sec]; end = rs or vs; l.sort()
+        for i, (v, nm) in enumerate(l):
+            nx = next((x for x, _ in l[i + 1:] if x > v), end)
+            out.setdefault(nm, (rs if ch & 0x1000 and len(l) == 1 and rs else max(0, nx - v)))
+    return out
+def objsizes():  # {(map obj name, symbol): size}; cached by path+mtime in out/one-build/datascan-coff.json
+    cp = R / 'out/one-build/datascan-coff.json'
+    try: cache = json.load(open(cp))
+    except Exception: cache = {}
+    new = {}; res = {}
+    for l in open(H / 'canonical.rsp'):
+        o = l.strip().strip('"')
+        if not o.lower().endswith(('.obj', '.lib')) or o.startswith('/'): continue
+        try: mt = Path(o).stat().st_mtime
+        except OSError: continue
+        c = cache.get(o)
+        if not c or c[0] != mt:
+            d = open(o, 'rb').read(); m = {}
+            try:
+                if o.lower().endswith('.obj'): m[Path(o).name] = coffsizes(d)
+                elif d[:8] == b'!<arch>\n':  # lib members, map name = LIBSTEM:member
+                    p = 8; ln = b''
+                    while p + 60 <= len(d):
+                        nm = d[p:p + 16].decode().strip(); sz = int(d[p + 48:p + 58]); b = d[p + 60:p + 60 + sz]
+                        if nm == '//': ln = b
+                        elif nm.startswith('/') and nm[1:].isdigit(): nm = ln[int(nm[1:]):].split(b'\0')[0].decode().replace('\\', '/').rsplit('/', 1)[-1]
+                        else: nm = nm.rstrip('/')
+                        if nm and not nm.startswith('/') and b[:2] in (b'\x4c\x01', b'\0\0'): m[Path(o).stem + ':' + nm] = coffsizes(b)
+                        p += 60 + sz + sz % 2
+            except Exception: pass
+            c = new[o] = [mt, m]
+        else: new[o] = c
+        for k, v in c[1].items(): res.update({(k, n): z for n, z in v.items()})
+    json.dump(new, open(cp, 'w'))
+    return res
+CSZ = objsizes()
 def img(p):
     pe = pefile.PE(str(p)); b = pe.OPTIONAL_HEADER.ImageBase
     rel = {r.rva + b for d in pe.DIRECTORY_ENTRY_BASERELOC for r in d.entries if r.type == 3}
@@ -86,6 +137,8 @@ for s in sorted(names):
     end = min(symof(s)[1], [h for l, h, n in osec if l <= s < h][0]); size = end - s
     if size <= 0: continue
     n0 = names[s][0]; ob0 = s - obase
+    cz = CSZ.get((objof.get(s, ''), n0))
+    if cz: size = min(size, cz)
     if n0.startswith('??_C@_0'): size = min(size, ob.find(b'\0', ob0) - ob0 + 1)
     elif n0.startswith('??_C@_1'):
         w = ob0
