@@ -3,9 +3,9 @@
 #include "util/RunStateOwner.h"
 #include "reflection/reflection.h"
 namespace RBX {
-static Reflection::BoundFuncDesc<RunService, void(), 0> runFunction(&RunService::run, "Run", Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::BoundFuncDesc<RunService, void(), 0> pauseFunction(&RunService::pause, "Pause", Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::BoundFuncDesc<RunService, void(), 0> resetFunction(&RunService::reset, "Reset", Reflection::FunctionDescriptor::AnyCaller);
+static Reflection::BoundFuncDesc<RunService, void(), 0> runFunction(&RunService::run, "Run", Reflection::FunctionDescriptor::NeedTrustedCaller);
+static Reflection::BoundFuncDesc<RunService, void(), 0> pauseFunction(&RunService::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
+static Reflection::BoundFuncDesc<RunService, void(), 0> resetFunction(&RunService::reset, "Reset", Reflection::FunctionDescriptor::NeedTrustedCaller);
 // INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat (object 00973b40, ctor 00556960,
 // signal1<void(float)>). Defined here, beside event_Stepped and the real RunService::classDescriptor, so raiseHeartbeat (Q3_RaiseHeartbeat.obj)
 // fires the same object Lua connects to. The file-local copy in UnclassifiedMiscCB.cpp was removed. _scratch_q3 header declares the member.

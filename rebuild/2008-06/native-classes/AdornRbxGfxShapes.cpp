@@ -90,31 +90,8 @@ namespace RBX
         addMesh(mesh, world.concatenate(local), solidMaterial);
     }
 
-    // 006726a0
-    void AdornRbxGfx::cylinderAlongX(float radius, float length, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
-    {
-        setColorMaterial(solidColor, 0);
-        std::string name("cyl0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::RbxAdornState state;
-            Ogre::SceneManager* manager = visualEngine->sceneManager;
-            Ogre::ManualObject* object = state.cylinder(manager, "cyl" + uniqueName(), NULL, 1.0f, 1.0f, 1.0f, 12, 1);
-            for (int i = 0; i < (int)object->getNumSections(); ++i)
-                object->setMaterialName(i, textureMaterial->getName());
-            mesh = object->convertToMesh(manager->getName() + "cmsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            registerBounds(mesh, renderNode);
-        }
-        Ogre::Matrix4 world;
-        getObjectToWorld(world);
-        Ogre::Matrix4 local;
-        local.makeTransform(Ogre::Vector3(-length * 0.5f, 0, 0), Ogre::Vector3(radius, radius, length),
-                            Ogre::Quaternion(Ogre::Degree(90.0f), Ogre::Vector3(0, 1, 0)));
-        addMesh(mesh, world.concatenate(local), textureMaterial);
-    }
+    // 006726a0 cylinderAlongX: recovered from the exe in AdornRbxGfxCylX_006726a0.cpp (cylinder + two "dsk" end caps);
+    // the old stopgap here built only the open tube, so cylinder caps (e.g. drag handles) did not draw.
 
     // 00672f50
     void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
