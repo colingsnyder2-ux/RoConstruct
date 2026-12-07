@@ -27,7 +27,7 @@ STAGE 4, Clean link without FORCE. Baseline 1091 unresolved, 4787 duplicates in 
 - Remove OneBuildDataZero and OneBuildDataGaps: each vtable, messageMap, CRuntimeClass, type_info and data pointer comes from the real class that owns it.
 - No undersized fake .bss structs (004aae80.obj, UnclassifiedMisc{CX,CQ,CY,CB} overflowed into boost tss).
 - No lib-member pull-order dependence: a symbol has one provider whatever the link order.
-DONE: VS2008 link.exe without /FORCE: exit 0, 0 unresolved, 0 duplicates, no LNK4088, no /alternatename except those the original source had.
+DONE: VS2008 link.exe without /FORCE: exit 0, 0 unresolved, 0 duplicates, no LNK4088, every remaining /alternatename passes the Stage-3 alias audit (alias target == the original call target, link/alias_audit.py). Owner decision 2026-12-07: proven aliases are fine for Stage 4; rewriting callers to remove them is a later source-cleanup step, not a Stage 4-6 blocker.
 
 STAGE 4b, Recovery categories (batch bug-class passes that feed stages 3-5; run in parallel, max 3 agents). Baseline 2026-12-06 in brackets.
 - Toy-name collision aliases: aliases whose placeholder target (??0S@@QAE@UArgument@@@Z, ?f@@YAPAXXZ ...) binds to another address's body (alias_audit.py collide pass, alias-collide.tsv) [17 WRONG, 148 UNKNOWN]. Fix with per-address unique names (Unit_ADDR pattern) or real natives.

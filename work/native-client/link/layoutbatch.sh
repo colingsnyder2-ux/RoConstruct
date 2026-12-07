@@ -1,5 +1,12 @@
-# layoutbatch.sh TAG FILTER... : layoutobj.sh for several layout units (serial: they share the canonical obj dir), collecting all
-# swaps into rounds-TAG-swaps.txt. Use after a layout HEADER patch (compile_layout only rebuilds units whose own text changed). 12-07.
-cd /c/Users/colin/RoConstruct/work/native-client/link; T=$1; shift; acc=$(mktemp)
-for F; do echo "== $F: $(bash layoutobj.sh $T "$F" 2>&1 | tail -1)"; cat rounds-$T-swaps.txt >> $acc; done
-sort -u $acc > rounds-$T-swaps.txt; rm -f $acc; echo "$(wc -l < rounds-$T-swaps.txt) swaps -> rounds-$T-swaps.txt"
+# layoutbatch.sh TAG FILTER... : compile several layout units the canonical way in ONE parallel compile_layout call (--filter 'a|b|c',
+# --workers 8), copy each new obj to cand/TAG, restore the canonical objs, write rounds-TAG-swaps.txt. 12-07 audit: was one serial
+# layoutobj per unit (68 units ~1 h). Use after a layout pin patch (compile_layout rebuilds only filtered units).
+cd /c/Users/colin/RoConstruct/work/native-client; T=$1; shift; O=layout/gates/compile-layout/obj
+C=../../out/one-build/native-sources/cand/$T; mkdir -p $C; : > link/rounds-$T-swaps.txt; us=()
+for F; do u=client_$(echo "$F" | sed 's#^client/##; s#\.cpp$##; s#/#_#g').cpp.obj; [ -f $O/$u ] || u=$(ls $O | grep -i "_$(basename $F .cpp).cpp.obj$" | head -1)
+  [ -f "$O/$u" ] && { cp "$O/$u" "$C/canon_$u"; us+=("$u"); } || echo "no canonical obj for $F"; done
+f=$(IFS='|'; echo "$*"); r=$(python layout/compile_layout.py --keep-snapshot --workers 8 --filter "$f" 2>&1 | tail -1); echo "$r"
+for u in "${us[@]}"; do cp "$O/$u" "$C/$u"; cp "$C/canon_$u" "$O/$u"
+  python link/coffsyms.py "$C/canon_$u" "$C/$u" 2>/dev/null | head -2 | sed "s#^#  $u: #" | cut -c1-160
+  r=$(grep -F "$u" link/canonical.rsp | tr -d '"\r' | head -1); [ -n "$r" ] && echo "$r=out/one-build/native-sources/cand/$T/$u" >> link/rounds-$T-swaps.txt; done
+echo "$(wc -l < link/rounds-$T-swaps.txt) swaps -> rounds-$T-swaps.txt"

@@ -1,0 +1,504 @@
+class	from	to	X	how_X	lens	note
+MISMATCH	?G1_func_0042d090@@YAXXZ	??$doDeclare@$1?sScriptContext@RBX@@3PADA@Name@RBX@@CAABV01@XZ	0042d090	hex	ours=101 X=5	
+MISMATCH	?G1_func_0045b820@@YAXXZ	??$doGetClassIndex@VControllerService@RBX@@@ServiceProvider@RBX@@SAIXZ	0045b820	hex	ours=91 X=5	
+MISMATCH	?G1_func_004968f0@@YAXXZ	??$doDeclare@$1?sClient@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ	004968f0	hex	ours=101 X=5	
+MISMATCH	?G1_func_005ed620@@YAXXZ	?doSingleton@?$EnumDesc@W4SurfaceType@RBX@@@Reflection@RBX@@CAAAV123@XZ	005ed620	hex	ours=90 X=5	
+MISMATCH	?G1_func_005ed690@@YAXXZ	?doSingleton@?$EnumDesc@W4InputType@Controller@RBX@@@Reflection@RBX@@CAAAV123@XZ	005ed690	hex	ours=90 X=5	
+MISMATCH	?fn_00412d50@@YAPADXZ	?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ	00412d50	hex	ours=266 X=266	
+MISMATCH	?g@P_func_005e7760@@QAEXXZ	?setVelocity@Body@RBX@@QAEXABVVelocity@2@@Z	005e7760	hex	ours=111 X=11	Y=00614040
+MISMATCH	?updateMesh@Part@ViewNew@RBX@@EAEXXZ	?updateMesh@Part@ViewNew@RBX@@QAEXXZ	004ef930	registry	ours=2509 X=2509	
+MISMATCH	@fn_004097c0@20	?negotiate@HttpNegotiation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z	004097c0	hex	ours=399 X=397	
+MISMATCH	@fn_00467ad0@12	?getCenteredPosition@DxUserInput@RBX@@QAE?AVVector2@G3D@@XZ	00467ad0	hex	ours=116 X=116	
+MISMATCH	@fn_004b34c0@8	??$find@VJointsService@RBX@@@ServiceProvider@RBX@@QBEPAVJointsService@1@XZ	004b34c0	hex	ours=386 X=174	
+MISMATCH	@fn_004dd610@16	?insert@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBULookup@@UVariations@@@2@@Z	004dd610	hex	ours=233 X=385	
+MISMATCH	@fn_004f0840@8	?zeroPointer@?$WeakReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D@@AAEXXZ	004f0840	hex	ours=196 X=110	
+MISMATCH	@fn_00500ca0@16	?allocVertex@Mesh@RenderBase@RBX@@SAIII@Z	00500ca0	hex	ours=60 X=133	Y=00547fc0
+MISMATCH	@fn_0055a8f0@12	?setParent@Instance@RBX@@QAEXPAV12@@Z	0055a8f0	hex	ours=959 X=967	
+MISMATCH	@fn_00562730@16	?sub_00562730@ContentProvider@RBX@@QAE?AV?$shared_ptr@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@ABVContentId@2@@Z	00562730	hex	ours=400 X=417	
+MISMATCH	@fn_00575890@16	?processAccelerators@DataModel@RBX@@QAE?AVGuiResponse@2@ABVGuiEvent@2@@Z	00575890	hex	ours=782 X=782	
+MISMATCH	@fn_00578ca0@12	?doStep@DataModel@RBX@@QAEXM@Z	00578ca0	hex	ours=429 X=428	
+MISMATCH	@fn_00673a90@8	??1AdornRbxGfx@RBX@@UAE@XZ	00673a90	hex	ours=1613 X=1613	
+MISMATCH	_fn_004057f0@16	?UpdateRegistryFromResourceS@CAtlModule@ATL@@QAGJIHPAU_ATL_REGMAP_ENTRY@2@@Z	004057f0	hex	ours=682 X=642	
+MISMATCH	_fn_00412d50	?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ	00412d50	hex	ours=266 X=266	
+MISMATCH	_fn_005690f0	?singleton@GlobalSettings@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ	005690f0	hex	ours=183 X=183	
+NOX	??$singleton@VSoundId@Soundscape@RBX@@@Type@Reflection@RBX@@SAABV012@XZ	??$singleton@VContentId@RBX@@@Type@Reflection@RBX@@SAABV012@XZ				
+NOX	??0Array@@QAE@ABU0@@Z	?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z				
+NOX	??0Base@@QAE@HHUPayload@@@Z	??0S@@QAE@HHUArgument@@@Z				
+NOX	??0Base@@QAE@PAX@Z	??0RunningBase@HUMAN@RBX@@QAE@PAVHumanoid@2@@Z				
+NOX	??0ContentProvider@RBX@@AAE@XZ	??0ContentProvider@RBX@@QAE@XZ				
+NOX	??0Error@@QAE@ABU0@@Z	??0runtime_error@std@@QAE@ABV01@@Z				
+NOX	??0Error@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z				
+NOX	??0Fn00578ca0Array@@QAE@ABU0@@Z	?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z				
+NOX	??0Function@@QAE@HHU0@@Z	??0S@@QAE@PAX0UFunction@@@Z				
+NOX	??0Function@@QAE@UResult@@H@Z	??0S@@QAE@UArgument@@@Z				
+NOX	??0Iterator@@QAE@PAXPAUBucket@@@Z	??0?$_Vector_iterator@GV?$allocator@G@std@@@std@@QAE@PAGPBV_Container_base_aux@1@@Z				
+NOX	??0Level2008@@QAE@W4Primitive@RenderDevice@G3D@@@Z	??0Level@Mesh@RenderBase@RBX@@QAE@W4Primitive@RenderDevice@G3D@@@Z				
+NOX	??0Material@Render@@QAE@XZ	??0Material@Render@RBX@@QAE@XZ				
+NOX	??0Material@RenderNew@@QAE@XZ	??0Material@RenderNew@RBX@@QAE@XZ				
+NOX	??0MutexRef@@QAE@V?$shared_ptr@VDataModel@RBX@@@boost@@@Z	??0?$args1@V?$shared_ptr@VInstance@RBX@@@boost@@H@detail@signals@boost@@QAE@V?$shared_ptr@VInstance@RBX@@@3@@Z				
+NOX	??0Object@@QAE@H@Z	??0?$TypedStatsItem@H@Stats@RBX@@QAE@PBH@Z				
+NOX	??0Object@@QAE@I@Z	??0?$TypedStatsItem@I@Stats@RBX@@QAE@PBI@Z				
+NOX	??0Object@@QAE@UFunction@@@Z	??0?$TypedStatsItem@N@Stats@RBX@@QAE@V?$function0@NV?$allocator@Vfunction_base@boost@@@std@@@boost@@@Z				
+NOX	??0ProfilerMark@@QAE@PAX_N@Z	??0Mark@Profiling@RBX@@QAE@AAVCodeProfiler@12@_N@Z				
+NOX	??0ReadError@@QAE@ABU0@@Z	??0runtime_error@std@@QAE@ABV01@@Z				
+NOX	??0ReadError@@QAE@ABUString@@@Z	??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z				
+NOX	??0Result@@QAE@PAUObject@@UEmpty@@@Z	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z				
+NOX	??0Result@@QAE@PAUObject@@UTag@@@Z	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z				
+NOX	??0Shared@@QAE@PAUObject@@H@Z	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z				
+NOX	??0Tuple@Reflection@RBX@@QAE@I@Z	??0?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@I@Z				
+NOX	??1Base@@UAE@XZ	??1Chunk@RenderBase@RBX@@UAE@XZ				
+NOX	??1ContentProvider@RBX@@AAE@XZ	??1ContentProvider@RBX@@UAE@XZ				
+NOX	??1Error@@QAE@XZ	??1runtime_error@std@@UAE@XZ				
+NOX	??1ItemPtr@Network@RBX@@QAE@XZ	??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ				
+NOX	??1Member@@QAE@XZ	??1scoped_connection@signals@boost@@QAE@XZ				
+NOX	??1ProfilerMark@@QAE@XZ	??1Mark@Profiling@RBX@@QAE@XZ				
+NOX	??1ReadError@@QAE@XZ	??1runtime_error@std@@UAE@XZ				
+NOX	??1Reference@@QAE@XZ	??1?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@XZ				
+NOX	??1StandardOutPtr@RBX@@QAE@XZ	??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ				
+NOX	??1Values@@QAE@XZ	??1?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@XZ				
+NOX	??4Array@@QAEAAU0@ABU0@@Z	??4?$Array@VVector4@G3D@@@G3D@@QAEAAV01@ABV01@@Z				
+NOX	??4Control@@QAEAAU0@ABU0@@Z	??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z				
+NOX	??5@YAAAVBitStream@RakNet@@AAV01@AAH@Z	??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAJ@Z				
+NOX	??5@YAAAVBitStream@RakNet@@AAV01@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?readString@@YAAAUStream@@AAU1@AAUString@@@Z				
+NOX	??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAVColor3@G3D@@@Z	??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAVVector3@G3D@@@Z				
+NOX	??6@YAAAVBitStream@RakNet@@AAV01@E@Z	??6Network@RBX@@YAAAVBitStream@RakNet@@AAV23@E@Z				
+NOX	??AInstanceVector@RBX@@QAEAAPAVInstance@1@I@Z	??A?$vector@PAV?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@V?$allocator@PAV?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@@std@@@std@@QAEAAPAV?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@I@Z				
+NOX	??DInstanceIterator@RBX@@QBEAAPAVInstance@1@XZ	??D?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QBEABV?$shared_ptr@VInstance@RBX@@@boost@@XZ				
+NOX	??DMatrix3@@QBE?AU0@ABU0@@Z	??DMatrix3@G3D@@QBE?AV01@ABV01@@Z				
+NOX	??EInstanceIterator@RBX@@QAEAAU01@XZ	??E?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@PAVPropertyDescriptor@Reflection@RBX@@@std@@@std@@QAEAAV01@XZ				
+NOX	??RDeleter@@QBEXPAX@Z	??RDeleter@?$Creatable@VInstance@RBX@@@RBX@@QAEXPAVInstance@2@@Z				
+NOX	?Fn007bca0bGetModuleState@@YGPAUFn007bca0bModuleState@@XZ	?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ				
+NOX	?LuaArguments@Lua@RBX@@YAPBDPAUlua_State@@H@Z	?tostringOrEmpty@Lua@RBX@@YAPBDPAUlua_State@@H@Z				
+NOX	?OnReceive_ID_TIMESTAMP@Replicator@Network@RBX@@AAE?AW4PluginReceiveResult@@PAUPacket@@@Z	?OnReceive_ID_TIMESTAMP@Replicator@Network@RBX@@AAEXPAUPacket@@@Z				
+NOX	?OnValueChanged@CXTPPropertyGridItem@@QAEXH@Z	?Refresh@CXTPPropertyGridItem@@AAEXH@Z				
+NOX	?ToString@SystemAddress@@QBEPBD_N@Z	?ToString@SystemAddress@@QBEPAD_N@Z				
+NOX	?accept@S_00562670@@QAE_NPAUNode_00562670@@@Z	?isHttp@ContentId@RBX@@QBE_NXZ				
+NOX	?addInstance@Replicator@Network@RBX@@AAEXPAVInstance@3@UData@Guid@3@@Z	?resolvePendingBindings@IdSerializer@Network@RBX@@QAEXPAVInstance@3@UData@Guid@3@@Z				
+NOX	?addNode@SpatialHash@A65A5N@@QAEXHPAUPrimitive@2@ABUVector3int32@2@@Z	?addNode@SpatialHash@RBX@@QAEXHPAVPrimitive@2@ABVVector3int32@2@@Z				
+NOX	?alignedFree@@YAXPAX@Z	?alignedFree@System@G3D@@SAXPAX@Z				
+NOX	?allocVertex@Mesh@Render@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z	?allocVertex@Mesh@RenderBase@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z				
+NOX	?allocVertex@Mesh@Render@RBX@@SAIII@Z	?allocVertex@Mesh@RenderBase@RBX@@SAIII@Z				
+NOX	?ascend@TreeStage@RBX@@QAEPAVPrimitive@2@_NPAV32@PAX2@Z	?ascend@TreeStage@RBX@@QAEPAVPrimitive@2@HPAV32@AAPAVJoint@2@AAH@Z				
+NOX	?askAddChild@Instance@RBX@@MBE_NPBV12@@Z	?askAddChild@Instance@RBX@@UBE_NPBV12@@Z				
+NOX	?askSetParent@Instance@RBX@@MBE_NPBV12@@Z	?askSetParent@Instance@RBX@@UBE_NPBV12@@Z				
+NOX	?askSetParent@ObjectValue@RBX@@MBE_NPBVInstance@2@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z				
+NOX	?assign@Holder@@QAEAAU1@ABU1@@Z	??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z				
+NOX	?begin@InstanceVector@RBX@@QAE?AUInstanceIterator@2@XZ	?begin@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@XZ				
+NOX	?begin@S@@QAEXXZ	??1?$GuidItem@VInstance@RBX@@@RBX@@QAE@XZ				
+NOX	?beginFrame@RbxRenderDeviceOps@@QAEXXZ	?beginFrame@RenderDevice@G3D@@QAEXXZ				
+NOX	?buildBevel@BrickMesh@ViewNew@RBX@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@23@VBrickColor@3@@Z	?populate@BrickMeshPlainRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@@Z				
+NOX	?buildBevel@BrickMesh@ViewNew@RBX@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@23@VBrickColor@3@HHHM@Z	?populate@BrickMeshRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@PBIPBVVector4@3@3M@Z				
+NOX	?call_once@@YAXP6AXXZPAK@Z	?call_once@boost@@YAXP6AXXZAAJ@Z				
+NOX	?clampValue@@YAHHHH@Z	?iClamp@G3D@@YAHHHH@Z				
+NOX	?collect@Fn00578ca0Collector@@QAEXPAUFn00578ca0State@@@Z	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z				
+NOX	?collect@Fn0057a6c0Collector@@QAEXPAX@Z	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z				
+NOX	?collectUnusedTextures@RenderNew@RBX@@YAXXZ	?collectUnusedTextures@PlayerNativeMaterial@@YAXXZ				
+NOX	?compareFiles@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	?isCachedFileCurrent@RBX@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z				
+NOX	?consume@Fn0057a6c0Array@@QAEXPAVAdorn@RBX@@@Z	?render@RegionRenderer@@QAEXPAVAdorn@@@Z				
+NOX	?consume@Item@@QAEXPAX@Z	?setParent@Instance@RBX@@QAEXPAV12@@Z				
+NOX	?contactFeatureHitRatio@BlockBlockContact@RBX@@SAMXZ	?contactFeatureHitRatio@Contact@RBX@@SAMXZ				
+NOX	?contactPairHitRatio@BlockBlockContact@RBX@@SAMXZ	?contactPairHitRatio@Contact@RBX@@SAMXZ				
+NOX	?convert@@YA_NABVVector3@G3D@@AAUFMOD_VECTOR@@@Z	?toFmodVector@Soundscape@RBX@@YA_NABVVector3@G3D@@AAUFMOD_VECTOR@@@Z				
+NOX	?copyStream@RBX@@YAXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@AAV?$basic_ostream@DU?$char_traits@D@std@@@3@H@Z	??$copy_impl@V?$reference_wrapper@V?$basic_istream@DU?$char_traits@D@std@@@std@@@boost@@V?$reference_wrapper@V?$basic_ostream@DU?$char_traits@D@std@@@std@@@2@@detail@iostreams@boost@@YAHV?$reference_wrapper@V?$basic_istream@DU?$char_traits@D@std@@@std@@@2@V?$reference_wrapper@V?$basic_ostream@DU?$char_traits@D@std@@@std@@@2@H@Z				
+NOX	?create@@YA?AUShared@@XZ	??$create@VGameSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGameSettings@RBX@@@boost@@XZ				
+NOX	?create@S@@QAE?AUPair@@PAX@Z	?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z				
+NOX	?create@S@@QAE?AUValue@@PAX@Z	?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z				
+NOX	?create_ff@@YA?AUPair@@XZ	??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ				
+NOX	?decrement@AtomicInt32@@QAEIXZ	?decrement@AtomicInt32@G3D@@QAEIXZ				
+NOX	?deserializeId@Replicator@Network@RBX@@AAE_NAAVBitStream@RakNet@@AAUData@Guid@3@@Z	?deserializeId@IdSerializer@Network@RBX@@QAEXAAVBitStream@RakNet@@AAUData@Guid@3@@Z				
+NOX	?destroyNode@SpatialHash@A65A5N@@QAEXPAUSpatialNode@2@@Z	?destroyNode@SpatialHash@RBX@@QAEXPAUSpatialNode@2@@Z				
+NOX	?disconnect@Connection_00595370@@QAEXXZ	?disconnect@connection@signals@boost@@QBEXXZ				
+NOX	?end@InstanceVector@RBX@@QAE?AUInstanceIterator@2@XZ	?end@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@XZ				
+NOX	?end@S@@QAEXXZ	?registerGuid@?$GuidItem@VInstance@RBX@@@RBX@@QAEXXZ				
+NOX	?endFrame@RbxRenderDeviceOps@@QAEXXZ	?endFrame@RenderDevice@G3D@@QAEXXZ				
+NOX	?execute@ScriptContext@@QAEXHPBD0V?$function1@IPAUlua_State@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@V?$function2@XPAUlua_State@@IV?$allocator@Vfunction_base@boost@@@std@@@3@@Z	?executeInNewThread@ScriptContext@RBX@@QAEXW4Identities@Security@2@PBD1V?$function1@IPAUlua_State@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@V?$function2@XPAUlua_State@@IV?$allocator@Vfunction_base@boost@@@std@@@6@@Z				
+NOX	?factory@@YA?AUShared@@XZ	?singleton@GlobalSettings@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ				
+NOX	?fallback@S_00562670@@QAE_NPBD@Z	?isUrlBad@ContentProvider@RBX@@QAE_NPBD@Z				
+NOX	?find@Container@@QAE?AUIterator@@PBI@Z	?find@?$_Tree@V?$_Tset_traits@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABQAVPrimitive@RBX@@@Z				
+NOX	?find@S@@QAEPAUNode@@HIABUKey@@@Z	?findTreeNode@SpatialHash@RBX@@QAEPAUSpatialTreeNode@2@HHABVVector3int32@2@@Z				
+NOX	?find@S_00562670@@QAEPAUNode_00562670@@UValue@@HH@Z	?loadContent@ContentProvider@RBX@@QAEPAUCachedContent@12@VContentId@2@HPBV?$function@$$A6AXW4RequestResult@RBX@@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@@ZV?$allocator@X@4@@boost@@@Z				
+NOX	?findLocalPlayer@@YAPAUPlayer@@PAUDataModel@@@Z	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z				
+NOX	?findNode@SpatialHash@A65A5N@@QAEPAUSpatialNode@2@PAUPrimitive@2@ABUVector3int32@2@@Z	?findNode@SpatialHash@RBX@@QAEPAUSpatialNode@2@PAVPrimitive@2@ABVVector3int32@2@@Z				
+NOX	?findPlayers@DataModel@@QAEPAUPlayers@@XZ	??$find@VPlayers@Network@RBX@@@ServiceProvider@RBX@@QBEPAVPlayers@Network@1@XZ				
+NOX	?findServiceByClassName@ServiceProvider@RBX@@ABE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z	?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z				
+NOX	?fire@?$SignalDesc@VReplicator@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Reflection@RBX@@QBEXPAVDescribedBase@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	?fire@?$SignalDescImpl@$01$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z				
+NOX	?forward@Q2Global9336b0@@QAEXH@Z	?containsKey@?$Table@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@G3D@@QBE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z				
+NOX	?fromAxisAngle@Matrix3@@SA?AU1@ABUVector3@@M@Z	?fromAxisAngle@Matrix3@G3D@@SA?AV12@ABVVector3@2@M@Z				
+NOX	?getC0@JointInstance@RBX@@QBEABVCoordinateFrame@G3D@@XZ	?getC0@AutoJoint@RBX@@QBEABVCoordinateFrame@G3D@@XZ				
+NOX	?getC1@JointInstance@RBX@@QBEABVCoordinateFrame@G3D@@XZ	?getC1@AutoJoint@RBX@@QBEABVCoordinateFrame@G3D@@XZ				
+NOX	?getClassName@?$NonFactoryProduct@VServiceProvider@RBX@@$1?sGlobalSettings@2@3PADA@RBX@@UBEABVName@2@XZ	?getClassName@?$NonFactoryProduct@VServiceProvider@RBX@@$1?sGlobalSettings@2@3QBDB@RBX@@UBEABVName@2@XZ				
+NOX	?getContentProvider@DataModel@RBX@@QAEPAVContentProvider@2@XZ	??$create@VContentProvider@RBX@@@ServiceProvider@RBX@@QBEPAVContentProvider@1@XZ				
+NOX	?getDefaults@@YAPAUSettings@@XZ	_fn_00577690				
+NOX	?getEncoder@@YAPAUEncoder@@XZ	?Instance@StringCompressor@@SAPAV1@XZ				
+NOX	?getLocalScope@@YAABUName@@XZ	?getLocalScope@Guid@RBX@@SAABVName@2@XZ				
+NOX	?getMode@@YAHPAUDataModel@@@Z	_fn_00574fe0				
+NOX	?getName@ScriptMouseCommand@RBX@@UBEABVName@2@XZ	?getClassName@?$NonFactoryProduct@VInstance@RBX@@$1?sMouse@2@3QBDB@RBX@@UBEABVName@2@XZ				
+NOX	?getPrimitivesInGrid@SpatialHash@RBX@@QAEXABVVector3int32@2@AAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z	?getPrimitivesAtAllLevels@SpatialHash@RBX@@QAEXABVVector3int32@2@AAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z				
+NOX	?getReader@@YAPAUReader@@XZ	?Instance@StringCompressor@@SAPAV1@XZ				
+NOX	?getShadingQuality@ViewG3D@ViewNew@RBX@@UBEMXZ	?getKernel@IStage@RBX@@UAEPAVKernel@2@XZ				
+NOX	?getSimJob@MechanismTracker@RBX@@QAEPAVSimJob@2@XZ	?GetWriteOffset@BitStream@RakNet@@QBEHXZ				
+NOX	?getTopPrimitive@TreeStage@RBX@@SAPAVPrimitive@2@PAVJoint@2@@Z	?sub_005e7490@RBX@@YAPAVPrimitive@1@PAVEdge@1@@Z				
+NOX	?getVelocity@PartInstance@RBX@@QBEABVVelocity@2@XZ	?getLinearVelocity@PartInstance@RBX@@QBEABVVector3@G3D@@XZ				
+NOX	?glLoadMatrix@G3D@@YAXABUCoordinateFrame@1@@Z	?glLoadMatrix@G3D@@YAXABVCoordinateFrame@1@@Z				
+NOX	?heartbeat@Fn00578ca0Run@@QAEXM@Z	?raiseHeartbeat@RunService@RBX@@QAEXM@Z				
+NOX	?idleCPU@StatsRunView@RBX@@QBENXZ	?getIdleCpuPercent@RunService@RBX@@QBENXZ				
+NOX	?initialize_first@@YAXXZ	?func_0049f200@@YAXXZ				
+NOX	?initialize_index@@YAXXZ	??$callDoGetClassIndex@VScriptContext@RBX@@@ServiceProvider@RBX@@SAXXZ				
+NOX	?initialize_second@@YAXXZ	?func_004968f0@@YAXXZ				
+NOX	?insertEdgeIntoPrimitives@RBX@@YAXPAVEdge@1@@Z	?insertEdge@Primitive@RBX@@SAXPAVEdge@2@@Z				
+NOX	?invoke@S@@QAEXABUString@@UFunction@@@Z	?sub_00562530@ContentProvider@RBX@@QAEXABVContentId@2@V?$function@$$A6AXW4RequestResult@RBX@@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@@ZV?$allocator@X@4@@boost@@@Z				
+NOX	?loadTexture@RenderNew@RBX@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	?loadTexture@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z				
+NOX	?lookupName@RBX@@YAABVName@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?lookup@Name@RBX@@SAABV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z				
+NOX	?makeAssetPath@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	?resolveMapPath@LDraw2Lua@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z				
+NOX	?makeCurrent@RbxGWindowOps@@QAEXXZ	?makeCurrent@GWindow@G3D@@QBEXXZ				
+NOX	?make_value_0049f030@@YGPAXXZ	?newIndex@ServiceProvider@RBX@@SAIXZ				
+NOX	?make_value_006434f0@@YGPAXXZ	?newIndex@ServiceProvider@RBX@@SAIXZ				
+NOX	?newIndex@ServiceProvider@RBX@@CAIXZ	?newIndex@ServiceProvider@RBX@@SAIXZ				
+NOX	?next@Source@@QAEPAUItem@@XZ	?f@S@@QAEPAXXZ				
+NOX	?numJoints@StatsWorldView@RBX@@QBEHXZ	?f@S_func_00574fc0@@QAEHXZ				
+NOX	?onAddListener@Instance@RBX@@MBEXPAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z	?onAddListener@Instance@RBX@@UBEXPAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z				
+NOX	?onAddListener@Instance@RBX@@MBEXPAV?$Listener@VInstance@RBX@@UDescendentAdded@2@@2@@Z	?onAddListener@Instance@RBX@@UBEXPAV?$Listener@VInstance@RBX@@UDescendantAdded@2@@2@@Z				
+NOX	?onChildChanged@Instance@RBX@@MAEXPAV12@ABVPropertyChanged@2@@Z	?onChildChanged@Instance@RBX@@UAEXPAV12@ABVPropertyChanged@2@@Z				
+NOX	?onDescendentAdded@Instance@RBX@@MAEXPAV12@@Z	?onDescendentAdded@Instance@RBX@@UAEXPAV12@@Z				
+NOX	?onHeartbeat@Fn00578e50Backpack@@QAEXXZ	?onHeartbeat@LocalBackpack@RBX@@QAEXXZ				
+NOX	?onJointPrimitiveNulling@JointStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z	?onJointPrimitiveNulling@CleanStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z				
+NOX	?onJointPrimitiveSet@JointStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z	?onJointPrimitiveSet@CleanStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z				
+NOX	?onPrimitiveRemovingAnchor@ClumpStage@RBX@@QAEXPAVPrimitive@2@@Z	?onPrimitiveRemovedAnchor@ClumpStage@RBX@@QAEXPAVPrimitive@2@@Z				
+NOX	?onSentMarker@Replicator@Network@RBX@@MAEXJ@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z				
+NOX	?onServiceProvider@IdManager@RBX@@MAEXPBVServiceProvider@2@0@Z	?onServiceProvider@Instance@RBX@@UAEXPBVServiceProvider@2@0@Z				
+NOX	?process@S@@QAEXPAUItem@@PAX@Z	?onPrimitiveExtentsChanged@SpatialHash@RBX@@QAEXPAVPrimitive@2@ABVExtents@2@@Z				
+NOX	?processEvent@DataModel@RBX@@QAEXABVUIEvent@2@@Z	?processEvent@S@@QAEXPBUEvent@@@Z				
+NOX	?processLocal@S@@QAEPAUResult@@PAU2@PBUInput@@@Z	?processAccelerators@DataModel@RBX@@QAE?AVGuiResponse@2@ABVGuiEvent@2@@Z				
+NOX	?push_back@ItemList@Network@RBX@@QAEXABUItemPtr@23@@Z	?push_back@?$list@V?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@V?$allocator@V?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@@std@@@std@@QAEXABV?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@@Z				
+NOX	?putInKernel@Clump@RBX@@QAEXPAVKernel@2@@Z	?putInKernel@Clump@RBX@@UAEXPAVKernel@2@@Z				
+NOX	?q2_findLocalPlayer@@YAPAXPAUDataModel@@@Z	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z				
+NOX	?q2_isNetworkClient@@YA_NPAUDataModel@@H@Z	?clientIsPresent@Client@Network@RBX@@SA_NPBVInstance@3@_N@Z				
+NOX	?q2_isNetworkServer@@YA_NPAUDataModel@@H@Z	?serverIsPresent@Server@Network@RBX@@SA_NPBVInstance@3@_N@Z				
+NOX	?raisePropertyChanged@PartInstance@@QAEXABUPropertyDescriptor@@@Z	?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z				
+NOX	?raycast@RayQuery@RBX@@QAE?AVVector3@G3D@@PAVInstance@2@VRay@4@@Z	?getHitLocationFilterStairs@GeometryService@RBX@@QAE?AVVector3@G3D@@PAVInstance@2@VRay@4@@Z				
+NOX	?read@Reader@@QAEXPADIPAUStream@@_N@Z	?DecodeString@StringCompressor@@QAE_NPADHPAVBitStream@RakNet@@H@Z				
+NOX	?readBits@Stream@@QAE_NPAEH_N@Z	?ReadBits@BitStream@RakNet@@QAE_NPAEH_N@Z				
+NOX	?readBits@Stream@@QAE_NPAXH_N@Z	?ReadBits@BitStream@RakNet@@QAE_NPAEH_N@Z				
+NOX	?readInstances@Replicator@Network@RBX@@AAEXAAVBitStream@RakNet@@PAVInstance@3@@Z	?readProperties@Replicator@Network@RBX@@AAEXAAVBitStream@RakNet@@PAVInstance@3@@Z				
+NOX	?readProperties@Surfaces@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z	?readValue@Surface@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z				
+NOX	?readProperty@Instance@RBX@@MAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z	?readProperty@Instance@RBX@@UAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z				
+NOX	?readResults@@YAXAAV?$auto_ptr@UValues@@@std@@PAUlua_State@@I@Z	?sub_005ad6d0@RBX@@YAXAAV?$auto_ptr@V?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@@std@@PAUlua_State@@I@Z				
+NOX	?receiveData@Replicator@Network@RBX@@AAEXPAUPacket@@@Z	?OnReceive_ID_TIMESTAMP@Replicator@Network@RBX@@AAEXPAUPacket@@@Z				
+NOX	?releaseScript@IScriptOwner@RBX@@MAEXPAVScript@2@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z				
+NOX	?removeEdgeFromPrimitives@RBX@@YAXPAVEdge@1@@Z	?removeEdge@Primitive@RBX@@SAXPAVEdge@2@@Z				
+NOX	?render@CRobloxWnd@@QAEXH@Z	?render@CRobloxWnd@@QAEX_N@Z				
+NOX	?replicates@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z				
+NOX	?resize@Vector@@QAEXIUEmptyPair@@@Z	?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z				
+NOX	?resize@Vector@@QAEXIUValue@@@Z	?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z				
+NOX	?resolveMapPath@LDraw2Lua@RBX@@YA?AUString@@PBD@Z	?resolveMapPath@LDraw2Lua@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z				
+NOX	?rotateAboutYGlobal@Math@RBX@@SAXAAVCoordinateFrame@G3D@@M@Z	?rotate@@YAXAAUMatrix3@@M@Z				
+NOX	?rotateRegion@@YAXAAVGImage@G3D@@HHHHH@Z	?smoothRegion@G3D@@YAXAAVGImage@1@HHHHH@Z				
+NOX	?rotatedPaste@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	?sub_0050e280@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z				
+NOX	?run@World5E9520@@QAEXXZ	?update@World@RBX@@QAEXXZ				
+NOX	?runScript@IScriptOwner@RBX@@MAEXPAVScript@2@PAVScriptContext@2@@Z	?GetItemMetrics@CXTPReportRecord@@UAEXPAUXTP_REPORTRECORDITEM_DRAWARGS@@PAUXTP_REPORTRECORDITEM_METRICS@@@Z				
+NOX	?segmentFrom@RBX@@YA?AVLineSegment@G3D@@ABVVector3@3@0@Z	?fromOriginAndDirection@Ray@G3D@@SA?AV12@ABVVector3@2@0@Z				
+NOX	?set@Object@@QAEXPAX@Z	?setParent@Instance@RBX@@QAEXPAV12@@Z				
+NOX	?setGuid@Instance@RBX@@QAEXABUData@Guid@2@@Z	?f@S@@QAEXABUKey@@@Z				
+NOX	?setPixel@G3D@@YAXAAVGImage@1@HHVColor4uint8@1@@Z	_fn_0050d3a0				
+NOX	?setSimJob@MechanismTracker@RBX@@QAEXPAVSimJob@2@@Z	?setSimJob@Mechanism@RBX@@QAEXPAVSimJob@2@@Z				
+NOX	?singleton@StandardOut@RBX@@SA?AUStandardOutPtr@2@XZ	?singleton@StandardOut@RBX@@SA?AV?$shared_ptr@VStandardOut@RBX@@@boost@@XZ				
+NOX	?size@Values@@QAEHXZ	?GetLabel@MTVertex@Wml@@QBEHXZ				
+NOX	?slot_index_fn@@YAPAXXZ	??$doGetClassIndex@VControllerService@RBX@@@ServiceProvider@RBX@@SAIXZ				
+NOX	?soundChannelCallback@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z	?sub_005bc6c0@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z				
+NOX	?standardOut@RBX@@YA?AUStandardOutPtr@1@XZ	?singleton@StandardOut@RBX@@SA?AV?$shared_ptr@VStandardOut@RBX@@@boost@@XZ				
+NOX	?step@SpatialHash@RBX@@QAEXABU?$Array@PAUPrimitive@RBX@@@G3D@@@Z	?onPrimitivesExtentsChanged@SpatialHash@RBX@@QAEXABV?$Array@PAVPrimitive@RBX@@@G3D@@@Z				
+NOX	?stepWith@Fn00578ca0WsStep@@QAENMPAUFn00578ca0State@@@Z	?step@Workspace@RBX@@QAEMMH@Z				
+NOX	?stepped@Fn00578ca0Run@@QAEXM@Z	?raiseStepped@RunService@RBX@@QAEXM@Z				
+NOX	?throwIfFailure@Http@RBX@@AAEX_NPBD@Z	?checkHttpResult@Http@RBX@@AAEX_NPBD@Z				
+NOX	?unknown575820@RbxDataModelOps@@QAE_NXZ	@fn_00575820@8				
+NOX	?update@Ball@@QAEXABUKey_0059d370@@@Z	?setGuid@Primitive@RBX@@QAEXABVGuid@2@@Z				
+NOX	?update@S@@QAEXHHH@Z	?UpdateAllViews@CDocument@@QAEXPAVCView@@JPAVCObject@@@Z				
+NOX	?updatePV@Body@RBX@@QBEXXZ	?updatePV@Body@RBX@@ABEXXZ				
+NOX	?updateRigidChild@Clump@RBX@@SAXPAVPrimitive@2@PAVJoint@2@0@Z	?update@@YAXPAUBody@@PAUJoint@@0@Z				
+NOX	?updateSettings@ViewG3D@ViewNew@RBX@@UAEXMM_NM@Z	?updateSettings@ViewRbxGfx@ViewNew@RBX@@UAEXMM_NM@Z				
+NOX	?valid@Value@@QBE_NXZ	?isHttp@ContentId@RBX@@QBE_NXZ				
+NOX	?write@Client@Network@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ				
+NOX	?write@Encoder@@QAEXPBDIPAUStream@@H@Z	?EncodeString@StringCompressor@@QAEXPBDHPAVBitStream@RakNet@@H@Z				
+NOX	?write@MarkerItem@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z	?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z				
+NOX	?write@Replicator@Network@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ				
+NOX	?write@Server@Network@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ				
+NOX	?writeBits@Stream@@QAEXPBIH_N@Z	?WriteBits@BitStream@RakNet@@QAEXPBEH_N@Z				
+NOX	?writeValue@?$XItem@HVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@H@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABH@Z	?writeValue@?$XItem@MVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@M@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABM@Z				
+NOX	?writeValue@?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescriptor@VColor3@G3D@@@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABVColor3@G3D@@@Z	?writeValue@?$XItem@VBrickColor@RBX@@VCPropertyGridItemBrickColor@@V?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@2@@@UAEXPAVInstance@RBX@@ABVBrickColor@3@@Z				
+NOX	_FMOD_Channel_GetUserData@8	_FMOD_Channel_GetUserData				
+NOX	_FMOD_System_Create@4	_FMOD_System_Create				
+NOX	_Function_006A067A	??3@YAXPAX@Z				
+NOX	_clockSeconds	?getRealTime@RBX@@YANXZ				
+NOX	_g_0047d410	??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ				
+NOX	_g_00598cb0	?getCoordinateFrame@PartInstance@RBX@@QBEABVCoordinateFrame@G3D@@XZ				
+NOX	_g_0059d8a0	?setCoordinateFrame@PartInstance@RBX@@QAEXABVCoordinateFrame@G3D@@@Z				
+NOX	_op	??3@YAXPAX@Z				
+NOX	_op2	??3@YAXPAX@Z				
+NOX	_register_value	?call_once@boost@@YAXP6AXXZAAJ@Z				
+NOX	_stopgap_pbb_mesh_create	?create@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@SAPAVPBBMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z				
+NOX	_sub_495E60	?clientIsPresent@Client@Network@RBX@@SA_NPBVInstance@3@_N@Z				
+NOX	_sub_495E70	?serverIsPresent@Server@Network@RBX@@SA_NPBVInstance@3@_N@Z				
+NOX	_sub_49AC80	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z				
+PROVEN	??0WorkspaceStatsItem@RBX@@QAE@PBVWorkspace@1@PBVWorld@1@PBVRunService@1@@Z	??0WorkspaceStatsItem@RBX@@QAE@PBVStatsWorkspaceView@1@PBVStatsWorldView@1@PBVStatsRunView@1@@Z	005a5c90	registry	ours=2431 X=2431	
+PROVEN	??2@YAPAXI@Z	??_U@YAPAXI@Z	006a0920	registry	ours=6 X=6	RELABEL Y=006a0956
+PROVEN	??3@YAXPAX@Z	??_V@YAXPAX@Z	006a067a	registry	ours=6 X=6	RELABEL Y=006a094a
+PROVEN	?FindAndSelect@CScintillaView@Scintilla@@MAEJKAAUTextToFind@@@Z	?FindAndSelect@CScintillaView@Scintilla@@MAEJKAAUTextToFind@2@@Z	00461970	registry	ours=57 X=57	
+PROVEN	?G1_func_0049f200@@YAXXZ	?func_0049f200@@YAXXZ	0049f200	hex	ours=5 X=5	
+PROVEN	?OnAutoCSelection@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnCallTipClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnDoubleClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnHotSpotClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnHotSpotDoubleClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnMacroRecord@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnMarginClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?OnMarginClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@2@@Z	00461a10	registry	ours=35 X=35	
+PROVEN	?OnModified@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnModifyAttemptRO@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnNeedShown@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnPainted@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnSavePointLeft@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnSavePointReached@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnStyleNeeded@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnUpdateUI@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnUserListSelection@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?OnZoom@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	0070bdf0	registry	ours=3 X=3	
+PROVEN	?PrintHeader@CScintillaView@Scintilla@@MAEXPAVCDC@@PAUCPrintInfo@@AAURangeToFormat@@@Z	?PrintHeader@CScintillaView@Scintilla@@MAEXPAVCDC@@PAUCPrintInfo@@AAURangeToFormat@2@@Z	004636e0	registry	ours=431 X=431	
+PROVEN	?askSetParent@Explosion@RBX@@EBE_NPBVInstance@2@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z	00565ff0	registry	ours=5 X=5	
+PROVEN	?askSetParent@ModelInstance@RBX@@MBE_NPBVInstance@2@@Z	?askSetParent@CharacterAppearance@RBX@@MBE_NPBVInstance@2@@Z	005d7640	registry	ours=36 X=36	
+PROVEN	?askSetParent@PartInstance@RBX@@UBE_NPBVInstance@2@@Z	?askSetParent@CharacterAppearance@RBX@@MBE_NPBVInstance@2@@Z	005d7640	registry	ours=36 X=36	
+PROVEN	?askSetParent@SoundChannel@Soundscape@RBX@@MBE_NPBVInstance@3@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z	00565ff0	registry	ours=5 X=5	
+PROVEN	?canLoseFocus@UnifiedWidget@RBX@@EAE_NXZ	?canLoseFocus@MenuItem@RBX@@MAE_NXZ	00565950	registry	ours=3 X=3	
+PROVEN	?fn_00548cb0@@YAXXZ	?makeVAR@Mesh@RenderBase@RBX@@CAXXZ	00548cb0	hex	ours=517 X=517	
+PROVEN	?func_004961d0@@YAPAXXZ	??$doDeclare@$1?sClient@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ	004961d0	hex	ours=101 X=101	
+PROVEN	?func_00577460@DxUserInput@RBX@@QAEXABVUIEvent@2@@Z	?func_00577460@DataModel@RBX@@QAEXABVUIEvent@2@@Z	00577460	hex	ours=75 X=75	
+PROVEN	?func_005a3380@@YAPAXPAUSource@@@Z	?findWorkspace@Workspace@RBX@@SAPAV12@PBVInstance@2@@Z	005a3380	hex	ours=5 X=5	
+PROVEN	?getMesh@PartChunk@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@XZ	?get@Chunk@@QAE?AUStrongPointer@@XZ	004e6b50	registry	ours=61 X=61	
+PROVEN	?getMeshDetail@ViewG3D@ViewNew@RBX@@UBEMXZ	?getMeshDetail@ViewRbxGfx@ViewNew@RBX@@UBEMXZ	004d76d0	registry	ours=10 X=10	
+PROVEN	?getRenderStats@ViewG3D@ViewNew@RBX@@UAEAAVRenderStats@@XZ	?getRenderStats@ViewRbxGfx@ViewNew@RBX@@UAEAAVRenderStats@@XZ	004db6f0	registry	ours=7 X=7	
+PROVEN	?getWorkspace@ViewG3D@ViewNew@RBX@@UAEPAVInstance@3@XZ	?getWorkspace@ViewRbxGfx@ViewNew@RBX@@UAEPAVInstance@3@XZ	004d7370	registry	ours=10 X=10	
+PROVEN	?onEvent@PlayerController@RBX@@EAEXPBVRunService@2@VHeartbeat@2@@Z	?onEvent@PlayerController@RBX@@UAEXPBURunService@2@UHeartbeat@2@@Z	005cb530	registry	ours=748 X=748	
+PROVEN	?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildRemoved@2@@Z	?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildAdded@2@@Z	00651210	registry	ours=55 X=55	
+PROVEN	?onMenuStateChanged@UnifiedWidget@RBX@@MAEXXZ	??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ	0047d410	registry	ours=1 X=1	
+PROVEN	?reportViewException@@YAXABVexception@std@@@Z	?update@@YAXPAUSource@@@Z	0044aa70	registry	ours=179 X=179	
+PROVEN	?setStringValue@?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX@@UBE_NPAVDescribedBase@23@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?setStringValue@?$TypedPropertyDescriptor@VContentId@RBX@@@Reflection@RBX@@UBE_NPAVDescribedBase@23@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	00597bd0	registry	ours=180 X=180	
+PROVEN	?sub_00469320@@YAXABVVector2@G3D@@AAV12@1@Z	?Add@@YAXPAUDxUserInput@@0@Z	00469320	hex	ours=24 X=24	
+PROVEN	?sub_00469340@@YA?AVVector2@G3D@@ABUDxDeviceObjectData@@@Z	?f@@YAXPAVVector2@G3D@@PBH@Z	00469340	hex	ours=30 X=30	
+PROVEN	?sub_004697e0@@YAHW4SDLKey@@@Z	?sub_004697e0@@YAHH@Z	004697e0	hex	ours=1138 X=1138	
+PROVEN	?sub_0049ba80@?$GuidItem@VInstance@RBX@@@RBX@@SA_NABUData@Guid@2@AAPAVInstance@2@@Z	?lookup@@YA_NABUGuid@@PAI@Z	0049ba80	hex	ours=288 X=288	
+PROVEN	?write@ScriptContext@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ	00416690	registry	ours=3 X=3	
+PROVEN	@fn_004025b0@12	??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z	004025b0	hex	ours=89 X=89	
+PROVEN	@fn_00405e30@12	??RDeleter@?$Creatable@VInstance@RBX@@@RBX@@QAEXPAVInstance@2@@Z	00405e30	hex	ours=41 X=41	
+PROVEN	@fn_004097a0@12	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z	004097a0	hex	ours=20 X=20	
+PROVEN	@fn_00409f60@8	?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@QAEXXZ	00409f60	hex	ours=108 X=108	
+PROVEN	@fn_0040aaa0@8	?increment@named_slot_map_iterator@detail@signals@boost@@QAEXXZ	0040aaa0	hex	ours=131 X=131	
+PROVEN	@fn_0040db00@12	?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z	0040db00	hex	ours=160 X=160	
+PROVEN	@fn_004125d0@8	??$find@VPlayers@Network@RBX@@@ServiceProvider@RBX@@QBEPAVPlayers@Network@1@XZ	004125d0	hex	ours=320 X=320	
+PROVEN	@fn_00416e10@16	?print@StandardOut@RBX@@QAEXW4MessageType@2@ABVexception@std@@@Z	00416e10	hex	ours=33 X=33	
+PROVEN	@fn_0041ad40@4	??0data_t@slot_base@detail@signals@boost@@QAE@XZ	0041ad40	hex	ours=85 X=85	
+PROVEN	@fn_0041b0f0@12	??$reset@Udata_t@slot_base@detail@signals@boost@@@?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@boost@@QAEXPAUdata_t@slot_base@detail@signals@1@@Z	0041b0f0	hex	ours=118 X=118	
+PROVEN	@fn_00422c60@4	??1?$storage2@V?$value@V?$shared_ptr@VDHTMLWindow@@@boost@@@_bi@boost@@V?$value@V?$shared_ptr@VInstance@RBX@@@boost@@@23@@_bi@boost@@QAE@XZ	00422c60	hex	ours=161 X=161	
+PROVEN	@fn_0042a800@12	??$?0H@shared_count@detail@boost@@QAE@PAH@Z	0042a800	hex	ours=131 X=131	
+PROVEN	@fn_0042b220@12	??$?0V?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@1@@Z	0042b220	hex	ours=89 X=89	
+PROVEN	@fn_0043b400@16	??0?$XItem@VBrickColor@RBX@@VCPropertyGridItemBrickColor@@V?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@2@@@QAE@PBV?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@RBX@@PAVCPropGrid@@@Z	0043b400	hex	ours=179 X=179	
+PROVEN	@fn_0043c020@16	??0?$XItem@VVector3@G3D@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@@@QAE@PBV?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@PAVCPropGrid@@@Z	0043c020	hex	ours=168 X=168	
+PROVEN	@fn_00442cd0@8	?GetBitmap@CXTPImageManagerIconHandle@@QBEPAUHBITMAP__@@XZ	00442cd0	hex	ours=4 X=4	
+PROVEN	@fn_00445dc0@28	?erase@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V?$_Vector_const_iterator@IV?$allocator@I@std@@@2@0@Z	00445dc0	hex	ours=141 X=141	
+PROVEN	@fn_00449060@12	?setMinMeshDetail@CRenderSettings@@QAEXM@Z	00449060	hex	ours=96 X=96	
+PROVEN	@fn_00449180@12	?setGraphicsMode@CRenderSettings@@QAEXW4GraphicsMode@1@@Z	00449180	hex	ours=34 X=34	
+PROVEN	@fn_004530f0@8	??$create@VRunService@RBX@@@ServiceProvider@RBX@@QBEPAVRunService@1@XZ	004530f0	hex	ours=228 X=228	
+PROVEN	@fn_00456f10@16	??$?0VStatsService@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@?$shared_ptr@VStatsService@Stats@RBX@@@boost@@QAE@PAVStatsService@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@4@@Z	00456f10	hex	ours=171 X=171	
+PROVEN	@fn_00458520@8	??0StatsService@Stats@RBX@@QAE@XZ	00458520	hex	ours=95 X=95	
+PROVEN	@fn_0045ace0@8	??0Settings@GWindow@G3D@@QAE@XZ	0045ace0	hex	ours=107 X=107	
+PROVEN	@fn_0045ad90@8	?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ	0045ad90	hex	ours=37 X=37	
+PROVEN	@fn_0045c0f0@16	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	0045c0f0	hex	ours=171 X=171	
+PROVEN	@fn_0045ebe0@8	??0Item@Stats@RBX@@QAE@XZ	0045ebe0	hex	ours=158 X=158	
+PROVEN	@fn_0045f120@16	??$createBoundChildItem@VStopwatch@G3D@@@Item@Stats@RBX@@QAEPAV012@PBDABVStopwatch@G3D@@@Z	0045f120	hex	ours=271 X=271	
+PROVEN	@fn_0045f230@16	??$createBoundChildItem@H@Item@Stats@RBX@@QAEPAV012@PBDABH@Z	0045f230	hex	ours=271 X=271	
+PROVEN	@fn_00468a60@12	?updateMouseWanted@DxUserInput@RBX@@QAEXABVVector2@G3D@@@Z	00468a60	hex	ours=182 X=182	
+PROVEN	@fn_004728b0@16	??0Error@GImage@G3D@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	004728b0	hex	ours=104 X=104	
+PROVEN	@fn_004782d0@8	??0CoordinateFrame@G3D@@QAE@XZ	004782d0	hex	ours=86 X=86	
+PROVEN	@fn_00478450@8	?width@RenderDevice@G3D@@QBEHXZ	00478450	hex	ours=23 X=23	
+PROVEN	@fn_0048a7c0@16	?resize@?$Array@VRect2D@G3D@@@G3D@@QAEXH_N@Z	0048a7c0	hex	ours=254 X=254	
+PROVEN	@fn_0048d9e0@16	??$?0PBD@?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@PBD0@Z	0048d9e0	hex	ours=110 X=110	
+PROVEN	@fn_0048e110@12	??$?0V?$function@$$A6AXMM@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AXMM@ZV?$allocator@X@std@@@1@@Z	0048e110	hex	ours=89 X=89	
+PROVEN	@fn_004915b0@12	?getTarget@InstanceHandle@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@XZ	004915b0	hex	ours=42 X=42	
+PROVEN	@fn_004915b0@16	?getTarget@InstanceHandle@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@XZ	004915b0	hex	ours=42 X=42	
+PROVEN	@fn_00492320@12	?onLocalPlayerNotIdle@Player@Network@RBX@@SAXPAVServiceProvider@3@@Z	00492320	hex	ours=50 X=50	
+PROVEN	@fn_00494c60@8	??1Player@Network@RBX@@UAE@XZ	00494c60	hex	ours=372 X=372	
+PROVEN	@fn_00496910@12	??R?$mf2@XVChangeHistoryService@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@2@@_mfi@boost@@QBEXAAVChangeHistoryService@RBX@@V?$shared_ptr@VInstance@RBX@@@2@PBVPropertyDescriptor@Reflection@4@@Z	00496910	hex	ours=166 X=166	
+PROVEN	@fn_00496ef0@12	?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z	00496ef0	hex	ours=95 X=95	
+PROVEN	@fn_00498e80@32	??0S@@QAE@HHUPayload@@@Z	00498e80	hex	ours=128 X=128	
+PROVEN	@fn_0049f710@8	??1?$slot@V?$function@$$A6AXH@ZV?$allocator@X@std@@@boost@@@boost@@QAE@XZ	0049f710	hex	ours=142 X=142	
+PROVEN	@fn_004ad470@16	??$?0VLighting@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VLighting@RBX@@@boost@@QAE@PAVLighting@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	004ad470	hex	ours=171 X=171	
+PROVEN	@fn_004b96b0@8	??1Replicator@Network@RBX@@UAE@XZ	004b96b0	hex	ours=877 X=877	
+PROVEN	@fn_004c7700@20	?_Ufill@?$vector@MV?$allocator@M@std@@@std@@IAEPAMPAMIABM@Z	004c7700	hex	ours=42 X=42	
+PROVEN	@fn_004d7a10@12	??0?$holder@V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AX_N@ZV?$allocator@X@std@@@2@@Z	004d7a10	hex	ours=95 X=95	
+PROVEN	@fn_004d7d50@12	??$?0V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AX_N@ZV?$allocator@X@std@@@1@@Z	004d7d50	hex	ours=89 X=89	
+PROVEN	@fn_004d83e0@12	?_Erase@?$_Tree@V?$_Tmap_traits@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@2@@Z	004d83e0	hex	ours=140 X=140	
+PROVEN	@fn_004d8470@12	?_Erase@?$_Tree@V?$_Tmap_traits@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@2@@Z	004d8470	hex	ours=140 X=140	
+PROVEN	@fn_004dc6a0@24	?append@?$Array@I@G3D@@QAEXABI000@Z	004dc6a0	hex	ours=317 X=317	
+PROVEN	@fn_004dcbb0@12	?append@?$Array@V?$ReferenceCountedPointer@VLevel@Mesh@Render@RBX@@@G3D@@@G3D@@QAEXABV?$ReferenceCountedPointer@VLevel@Mesh@Render@RBX@@@2@@Z	004dcbb0	hex	ours=288 X=288	
+PROVEN	@fn_004dcdd0@24	?_Insert@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBULookup@@UVariations@@@2@@Z	004dcdd0	hex	ours=510 X=510	
+PROVEN	@fn_004dd2e0@12	??0Level@Mesh@RenderBase@RBX@@QAE@W4Primitive@RenderDevice@G3D@@@Z	004dd2e0	hex	ours=91 X=91	
+PROVEN	@fn_004dd360@12	?reserve@?$vector@GV?$allocator@G@std@@@std@@QAEXI@Z	004dd360	hex	ours=157 X=157	
+PROVEN	@fn_004ddbc0@24	?_Insert_n@?$vector@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@std@@IAEXV?$_Vector_const_iterator@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@2@IABVVector3@Ogre@@@Z	004ddbc0	hex	ours=616 X=616	
+PROVEN	@fn_004e3720@8	?populate@BrickMeshRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@PBIPBVVector4@3@3M@Z	004e3720	hex	ours=5374 X=5374	
+PROVEN	@fn_004e53c0@36	??0BrickMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@HHHM@Z	004e53c0	hex	ours=248 X=248	
+PROVEN	@fn_004e6f50@4	?clone@Node@?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D@@QAEPAV123@XZ	004e6f50	hex	ours=151 X=151	
+PROVEN	@fn_004e8720@16	?find@?$_Tree@V?$_Tmap_traits@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@QAE?AViterator@12@ABVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@Z	004e8720	hex	ours=145 X=145	
+PROVEN	@fn_004ea000@12	??A?$map@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@@std@@QAEAAV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@ABVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@Z	004ea000	hex	ours=317 X=317	
+PROVEN	@fn_004f7a30@20	??0WedgeMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@ABVVector2@4@@Z	004f7a30	hex	ours=409 X=409	
+PROVEN	@fn_00500d80@28	??0LevelBuilder@ViewNew@RBX@@IAE@AAV?$ReferenceCountedPointer@VLevel@Mesh@RenderBase@RBX@@@G3D@@VVector3@4@VRenderSurfaceTypes@12@@Z	00500d80	hex	ours=88 X=88	
+PROVEN	@fn_005029c0@16	??$sendIndices@H@RenderDevice@G3D@@QAEXW4Primitive@01@ABV?$Array@H@1@@Z	005029c0	hex	ours=50 X=50	
+PROVEN	@fn_0050aa30@12	?getFilename@BinaryInput@G3D@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	0050aa30	hex	ours=33 X=33	
+PROVEN	@fn_005122d0@12	??0Vector2int16@G3D@@QAE@ABVVector2@1@@Z	005122d0	hex	ours=71 X=71	
+PROVEN	@fn_00540f20@12	??9?$_Vector_const_iterator@PAVChunk@RenderBase@RBX@@V?$allocator@PAVChunk@RenderBase@RBX@@@std@@@std@@QBE_NABV01@@Z	00540f20	hex	ours=35 X=35	
+PROVEN	@fn_005426f0@16	??0?$_Vector_iterator@GV?$allocator@G@std@@@std@@QAE@PAGPBV_Container_base_aux@1@@Z	005426f0	hex	ours=32 X=32	
+PROVEN	@fn_00548570@8	??0Mesh@RenderBase@RBX@@IAE@XZ	00548570	hex	ours=204 X=204	
+PROVEN	@fn_00550e50@28	??0_Node@?$_Tree_nod@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@PAVRbxSubMesh@Ogre@@@4@V?$allocator@U?$pair@QAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@4@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@QAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@D@Z	00550e50	hex	ours=73 X=73	
+PROVEN	@fn_00551b30@20	??0TextureProxy@Render@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	00551b30	hex	ours=186 X=186	
+PROVEN	@fn_00551e30@20	??0TextureProxy@RenderNew@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	00551e30	hex	ours=202 X=202	
+PROVEN	@fn_005555e0@12	?runViewValid@RunService@RBX@@QAEXPAVIRunView@2@@Z	005555e0	hex	ours=239 X=239	
+PROVEN	@fn_00563090@8	?lock@GuidRegistryMutex@RBX@@QAEXXZ	00563090	hex	ours=68 X=68	
+PROVEN	@fn_005630e0@8	?unlock@GuidRegistryMutex@RBX@@QAEXXZ	005630e0	hex	ours=32 X=32	
+PROVEN	@fn_005644a0@12	??A?$map@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@@std@@QAEAAPBVName@RBX@@ABI@Z	005644a0	hex	ours=169 X=169	
+PROVEN	@fn_00568910@8	?saveState@GlobalSettings@RBX@@QAEXXZ	00568910	hex	ours=319 X=319	
+PROVEN	@fn_0056a870@8	?clear@?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@QAEXXZ	0056a870	hex	ours=135 X=135	
+PROVEN	@fn_0056a900@20	?connect_slot@signal_base_impl@detail@signals@boost@@QAE?AVconnection@34@ABVany@4@ABVstored_group@234@V?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@4@W4connect_position@34@@Z	0056a900	hex	ours=598 X=598	
+PROVEN	@fn_0056a900@32	?connect_slot@signal_base_impl@detail@signals@boost@@QAE?AVconnection@34@ABVany@4@ABVstored_group@234@V?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@4@W4connect_position@34@@Z	0056a900	hex	ours=598 X=598	
+PROVEN	@fn_0056c590@16	??0EnumDescriptor@Reflection@RBX@@IAE@PBDABVtype_info@@@Z	0056c590	hex	ours=181 X=181	
+PROVEN	@fn_0056ea60@8	??$convert@H@Value@Reflection@RBX@@QAEAAHXZ	0056ea60	hex	ours=330 X=330	
+PROVEN	@fn_00570d40@8	?_Buynode@?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@IAEPAU_Node@?$_List_nod@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@2@XZ	00570d40	hex	ours=26 X=26	
+PROVEN	@fn_00571380@12	?begin@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ	00571380	hex	ours=47 X=47	
+PROVEN	@fn_005713b0@12	?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ	005713b0	hex	ours=45 X=45	
+PROVEN	@fn_00576f90@12	??4?$Array@VVector4@G3D@@@G3D@@QAEAAV01@ABV01@@Z	00576f90	hex	ours=81 X=81	
+PROVEN	@fn_0057b570@24	?fire@?$SignalDescImpl@$01$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@RBX@@@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@23@@Z	0057b570	hex	ours=180 X=180	
+PROVEN	@fn_005835b0@8	??1?$FactoryProduct@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX@@MAE@XZ	005835b0	hex	ours=133 X=133	
+PROVEN	@fn_00591e00@8	??0?$list@UIDREFBinding@ArchiveBinder@@V?$allocator@UIDREFBinding@ArchiveBinder@@@std@@@std@@QAE@XZ	00591e00	hex	ours=94 X=94	
+PROVEN	@fn_00595020@16	?signal_connected@trackable@signals@boost@@ABEXVconnection@23@AAUbound_object@detail@23@@Z	00595020	hex	ours=177 X=177	
+PROVEN	@fn_005950f0@12	??0connection@signals@boost@@QAE@ABV012@@Z	005950f0	hex	ours=45 X=45	
+PROVEN	@fn_00595140@20	?_Buynode@?$list@UIDREFBinding@ArchiveBinder@@V?$allocator@UIDREFBinding@ArchiveBinder@@@std@@@std@@IAEPAU_Node@?$_List_nod@UIDREFBinding@ArchiveBinder@@V?$allocator@UIDREFBinding@ArchiveBinder@@@std@@@2@PAU342@0ABUIDREFBinding@ArchiveBinder@@@Z	00595140	hex	ours=65 X=65	
+PROVEN	@fn_00595470@12	??0scoped_connection@signals@boost@@QAE@ABVconnection@12@@Z	00595470	hex	ours=49 X=49	
+PROVEN	@fn_005954b0@8	??1scoped_connection@signals@boost@@QAE@XZ	005954b0	hex	ours=79 X=79	
+PROVEN	@fn_00595500@12	?release@scoped_connection@signals@boost@@QAE?AVconnection@23@XZ	00595500	hex	ours=56 X=56	
+PROVEN	@fn_00595700@12	??$reset@Udata_t@slot_base@detail@signals@boost@@@?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@boost@@QAEXPAUdata_t@slot_base@detail@signals@1@@Z	00595700	hex	ours=118 X=118	
+PROVEN	@fn_00595f90@12	??0?$storage2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@@23@@_bi@boost@@QAE@ABU012@@Z	00595f90	hex	ours=119 X=119	
+PROVEN	@fn_005962d0@12	??0?$storage2@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@_bi@boost@@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@23@@_bi@boost@@QAE@ABU012@@Z	005962d0	hex	ours=109 X=109	
+PROVEN	@fn_00596340@68	??0?$storage2@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@_bi@boost@@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@23@@_bi@boost@@QAE@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@12@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@12@@Z	00596340	hex	ours=192 X=192	
+PROVEN	@fn_00596470@8	??1?$storage2@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@_bi@boost@@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@23@@_bi@boost@@QAE@XZ	00596470	hex	ours=100 X=100	
+PROVEN	@fn_00598fa0@12	?setPointer@?$ReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D@@AAEXPAVAggregateChunk@RenderBase@RBX@@@Z	00598fa0	hex	ours=80 X=80	
+PROVEN	@fn_0059b970@4	??1PartInstance@RBX@@UAE@XZ	0059b970	hex	ours=414 X=414	
+PROVEN	@fn_0059b970@8	??1PartInstance@RBX@@UAE@XZ	0059b970	hex	ours=414 X=414	
+PROVEN	@fn_0059c860@44	??$?0P8PartInstance@RBX@@BEABVCoordinateFrame@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@RBX@@QAE@PBD0P8PartInstance@2@BEABVCoordinateFrame@G3D@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z	0059c860	hex	ours=193 X=193	
+PROVEN	@fn_005a0610@8	?setNullMouseCommand@Workspace@RBX@@QAEXXZ	005a0610	hex	ours=76 X=76	
+PROVEN	@fn_005c92e0@16	??$?0VProfilingItem@@VDeleter@?$Creatable@VInstance@RBX@@@RBX@@@?$shared_ptr@VProfilingItem@@@boost@@QAE@PAVProfilingItem@@VDeleter@?$Creatable@VInstance@RBX@@@RBX@@@Z	005c92e0	hex	ours=171 X=171	
+PROVEN	@fn_005c9c70@12	?createChildItem@Item@Stats@RBX@@QAEPAV123@PBD@Z	005c9c70	hex	ours=193 X=193	
+PROVEN	@fn_005c9ed0@4	??0?$DescribedNonCreatable@VProfilingItem@@VItem@Stats@RBX@@$1?sProfilingItem@@3QBDB@RBX@@IAE@XZ	005c9ed0	hex	ours=146 X=146	
+PROVEN	@fn_005d8540@12	??$visitDescendents@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@ZV?$list2@V?$arg@$00@boost@@V?$reference_wrapper@V?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@2@@_bi@2@@_bi@boost@@@Instance@RBX@@QBEXV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@ZV?$list2@V?$arg@$00@boost@@V?$reference_wrapper@V?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@2@@_bi@2@@_bi@boost@@@Z	005d8540	hex	ours=327 X=327	
+PROVEN	@fn_005da640@44	??$?0P8Humanoid@RBX@@BEABVVector3@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VHumanoid@RBX@@VVector3@G3D@@@Reflection@RBX@@QAE@PBD0P8Humanoid@2@BEABVVector3@G3D@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z	005da640	hex	ours=193 X=193	
+PROVEN	@fn_005da710@44	??$?0P8Humanoid@RBX@@BE?AVVector3@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VHumanoid@RBX@@VVector3@G3D@@@Reflection@RBX@@QAE@PBD0P8Humanoid@2@BE?AVVector3@G3D@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z	005da710	hex	ours=193 X=193	
+PROVEN	@fn_005da8b0@44	??$?0P8Humanoid@RBX@@BE_NXZP801@AEX_N@Z@?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@RBX@@QAE@PBD0P8Humanoid@2@BE_NXZP832@AEX_N@ZW4Functionality@PropertyDescriptor@12@@Z	005da8b0	hex	ours=193 X=193	
+PROVEN	@fn_005dd360@12	?render3dAdornItems@IRenderableBucket@RBX@@QAEXPAVAdorn@2@@Z	005dd360	hex	ours=42 X=42	
+PROVEN	@fn_005e1a40@8	??0Lighting@RBX@@QAE@XZ	005e1a40	hex	ours=666 X=666	
+PROVEN	@fn_005fbd80@8	?onHeartbeat@LocalBackpack@RBX@@QAEXXZ	005fbd80	hex	ours=385 X=385	
+PROVEN	@fn_00600660@8	??1?$CopyOnWrite@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@RBX@@QAE@XZ	00600660	hex	ours=53 X=53	
+PROVEN	@fn_0062e320@12	??0BodyMover@RBX@@IAE@PBD@Z	0062e320	hex	ours=157 X=157	
+PROVEN	@fn_006435c0@4	??1HumanoidState@HUMAN@RBX@@UAE@XZ	006435c0	hex	ours=160 X=160	
+PROVEN	@fn_0064d530@16	?addPair@?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@AAEXW4AASamples@CRenderSettings@@PBD@Z	0064d530	hex	ours=530 X=530	
+PROVEN	@fn_0066ff20@8	?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@QAEXXZ	0066ff20	hex	ours=132 X=132	
+PROVEN	@fn_00670a50@20	?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@@Z	00670a50	hex	ours=755 X=755	
+PROVEN	@fn_00671160@12	?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@2@@Z	00671160	hex	ours=130 X=130	
+PROVEN	@fn_006719f0@16	??A?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@@std@@QAEAAVMeshPtr@Ogre@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	006719f0	hex	ours=234 X=234	
+PROVEN	@fn_0068b7e0@8	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	0068b7e0	hex	ours=6 X=6	
+PROVEN	@fn_006a107c@8	?OnDestroy@CWnd@@IAEXXZ	006a107c	hex	ours=6 X=6	
+PROVEN	@fn_007ae4b0@16	??0MegaTextureProxy@RenderNew@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	007ae4b0	hex	ours=39 X=39	
+PROVEN	@fn_007b8fb0@16	??0MegaTextureProxy@Render@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	007b8fb0	hex	ours=39 X=39	
+PROVEN	_dz3t_00433240	??_GCBrowserFrameWnd@@UAEPAXI@Z	00433240	hex	ours=36 X=36	
+PROVEN	_dz3t_004dc340	??_GViewG3D@ViewNew@RBX@@UAEPAXI@Z	004dc340	hex	ours=30 X=30	
+PROVEN	_dz3t_004e6400	?onEvent@Part@ViewNew@RBX@@MAEXPBVPartInstance@3@UCanAggregateChanged@3@@Z	004e6400	hex	ours=287 X=287	
+PROVEN	_dz3t_004e80a0	?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVDecal@ViewNew@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVDecal@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z	004e80a0	hex	ours=160 X=160	
+PROVEN	_dz3t_004e8140	?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVDecal@ViewNew@RBX@@PBVPropertyDescriptor@Reflection@3@@_mfi@boost@@V?$list2@V?$value@PAVDecal@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XPBVPropertyDescriptor@Reflection@RBX@@@function@detail@boost@@SAXAATfunction_buffer@234@PBVPropertyDescriptor@Reflection@RBX@@@Z	004e8140	hex	ours=17 X=17	
+PROVEN	_dz3t_004e8fc0	??_GPartChunk@ViewNew@RBX@@UAEPAXI@Z	004e8fc0	hex	ours=30 X=30	
+PROVEN	_dz3t_005acaf0	?invoke@?$void_function_obj_invoker0@V?$bind_t@XV?$mf0@XVPlayer@Network@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VPlayer@Network@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@X@function@detail@boost@@SAXAATfunction_buffer@234@@Z	005acaf0	hex	ours=14 X=14	
+PROVEN	_dz3t_006a0698	?OnFinalRelease@CWnd@@UAEXXZ	006a0698	hex	ours=6 X=6	
+PROVEN	_dz3t_006a069e	?IsInvokeAllowed@CCmdTarget@@UAEHJ@Z	006a069e	hex	ours=6 X=6	
+PROVEN	_dz3t_006a06a4	?GetDispatchIID@CCmdTarget@@UAEHPAU_GUID@@@Z	006a06a4	hex	ours=6 X=6	
+PROVEN	_dz3t_006a06aa	?GetTypeInfoCount@CCmdTarget@@UAEIXZ	006a06aa	hex	ours=6 X=6	
+PROVEN	_dz3t_006a06b0	?GetTypeLibCache@CCmdTarget@@UAEPAVCTypeLibCache@@XZ	006a06b0	hex	ours=6 X=6	
+PROVEN	_dz3t_006a06b6	?GetTypeLib@CCmdTarget@@UAEJKPAPAUITypeLib@@@Z	006a06b6	hex	ours=6 X=6	
+PROVEN	_dz3t_006a06bc	?GetCommandMap@CCmdTarget@@MBEPBUAFX_OLECMDMAP@@XZ	006a06bc	hex	ours=6 X=6	
+PROVEN	_dz3t_006a0d3a	?OnCmdMsg@CFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	006a0d3a	hex	ours=6 X=6	
+PROVEN	_dz3t_006a0e9c	?OnCmdMsg@CCmdTarget@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	006a0e9c	hex	ours=6 X=6	
+PROVEN	_dz3t_006e8860	?GetAccessibleChildCount@CXTPAccessible@@UAEJPAJ@Z	006e8860	hex	ours=8 X=8	
+PROVEN	_dz3t_006e8890	?GetAccessibleHelpTopic@CXTPAccessible@@UAEJPAPA_WUtagVARIANT@@PAJ@Z	006e8890	hex	ours=8 X=8	
+PROVEN	_dz3t_006e88a0	?GetAccessibleHelp@CXTPAccessible@@UAEJUtagVARIANT@@PAPA_W@Z	006e88a0	hex	ours=8 X=8	
+PROVEN	_dz3t_0070bdf0	?setActive@CRobloxWnd@@QAEX_N@Z	0070bdf0	hex	ours=3 X=3	
+PROVEN	_dz3t_00711270	?GetAccessibleName@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z	00711270	hex	ours=142 X=142	
+PROVEN	_dz3t_00711300	?GetAccessibleDescription@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z	00711300	hex	ours=140 X=140	
+PROVEN	_dz3t_00711390	?GetAccessibleRole@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAU2@@Z	00711390	hex	ours=58 X=58	
+PROVEN	_dz3t_007113d0	?GetAccessibleState@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAU2@@Z	007113d0	hex	ours=109 X=109	
+PROVEN	_dz3t_00711440	?GetAccessibleValue@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z	00711440	hex	ours=140 X=140	
+PROVEN	_dz3t_007121c0	?GetAccessibleParent@CXTPPropertyGridItem@@MAEJPAPAUIDispatch@@@Z	007121c0	hex	ours=151 X=151	
+PROVEN	_fn_00401670	??2@YAPAXIPAX@Z	00401670	hex	ours=5 X=5	
+PROVEN	_fn_0040a3f0	??$throw_exception@Vbad_any_cast@boost@@@boost@@YAXABVbad_any_cast@0@@Z	0040a3f0	hex	ours=41 X=41	
+PROVEN	_fn_00420b50	??$_Allocate@H@std@@YAPAHIPAH@Z	00420b50	hex	ours=91 X=91	RELABEL Y=00546070
+PROVEN	_fn_0042b550	?func_00418f10@@YAXPBUValue@@PAU1@H@Z	0042b550	hex	ours=155 X=155	
+PROVEN	_fn_00450850	??$callDoGetClassIndex@VChangeHistoryService@RBX@@@ServiceProvider@RBX@@SAXXZ	00450850	hex	ours=5 X=5	
+PROVEN	_fn_0047d410	??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ	0047d410	hex	ours=1 X=1	
+PROVEN	_fn_00482b30	?create@Win32Window@G3D@@SAPAV12@ABVSettings@GWindow@2@PAUHDC__@@@Z	00482b30	hex	ours=99 X=99	
+PROVEN	_fn_0048e3b0@4	??$assign_to@V?$bind_t@XV?$mf0@XVPlayer@Network@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VPlayer@Network@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@@?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@AAEXABV?$bind_t@XV?$mf0@XVPlayer@Network@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VPlayer@Network@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@1@@Z	0048e3b0	hex	ours=88 X=88	
+PROVEN	_fn_0049ac80	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z	0049ac80	hex	ours=27 X=27	
+PROVEN	_fn_0049e9a0	?classDescriptor@?$Described@VServiceProvider@RBX@@$1?sServiceProvider@2@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sServiceProvider@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	0049e9a0	hex	ours=101 X=101	
+PROVEN	_fn_0049ea10	?classDescriptor@?$Described@VPeer@Network@RBX@@$1?sPeer@23@3QBDBVInstance@3@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	0049ea10	hex	ours=101 X=101	
+PROVEN	_fn_004c6d40	?_Xlen@?$vector@EV?$allocator@E@std@@@std@@KAXXZ	004c6d40	hex	ours=112 X=112	
+PROVEN	_fn_004d9870	?initCache@?$MeshFactory@VHeadMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ	004d9870	hex	ours=96 X=96	
+PROVEN	_fn_004d98d0	?initCache@?$MeshFactory@VWedgeMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ	004d98d0	hex	ours=96 X=96	
+PROVEN	_fn_004d9930	?initCache@?$MeshFactory@VTorsoMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ	004d9930	hex	ours=96 X=96	
+PROVEN	_fn_004dc670	??$_Uninit_copy@PAVVector3@G3D@@PAV12@V?$allocator@VVector3@G3D@@@std@@@std@@YAPAVVector3@G3D@@PAV12@00AAV?$allocator@VVector3@G3D@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	004dc670	hex	ours=47 X=47	
+PROVEN	_fn_004dca70	??$_Uninit_fill_n@PAVVector3@G3D@@IV12@V?$allocator@VVector3@G3D@@@std@@@std@@YAXPAVVector3@G3D@@IABV12@AAV?$allocator@VVector3@G3D@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	004dca70	hex	ours=45 X=45	
+PROVEN	_fn_004e6740	?invalidateMesh@PartChunk@ViewNew@RBX@@IAEXXZ	004e6740	hex	ours=360 X=360	
+PROVEN	_fn_004e68b0	?invalidateMaterial@PartChunk@ViewNew@RBX@@IAEXXZ	004e68b0	hex	ours=367 X=367	
+PROVEN	_fn_00507d00	?free@System@G3D@@SAXPAX@Z	00507d00	hex	ours=17 X=17	
+PROVEN	_fn_00507d20	?alignedFree@System@G3D@@SAXPAX@Z	00507d20	hex	ours=24 X=24	
+PROVEN	_fn_00508530	?malloc@System@G3D@@SAPAXI@Z	00508530	hex	ours=66 X=66	
+PROVEN	_fn_00508580	?alignedMalloc@System@G3D@@SAPAXII@Z	00508580	hex	ours=335 X=335	
+PROVEN	_fn_00508a30	?memset@System@G3D@@SAXPAXEI@Z	00508a30	hex	ours=62 X=62	
+PROVEN	_fn_0050a6e0	?_handleErrorCheck_@_internal@G3D@@YA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HAA_N_N@Z	0050a6e0	hex	ours=598 X=598	
+PROVEN	_fn_0050ad20	?jpeg_memory_src@G3D@@YAXPAUjpeg_decompress_struct@@PAEH@Z	0050ad20	hex	ours=112 X=112	
+PROVEN	_fn_0051e280	_jpeg_CreateDecompress	0051e280	hex	ours=242 X=242	
+PROVEN	_fn_0051e380	_jpeg_destroy_compress	0051e380	hex	ours=5 X=5	
+PROVEN	_fn_0051e630	_jpeg_finish_decompress	0051e630	hex	ours=200 X=200	
+PROVEN	_fn_0051e700	_jpeg_read_header	0051e700	hex	ours=118 X=118	
+PROVEN	_fn_0051e850	_jpeg_read_scanlines	0051e850	hex	ours=152 X=152	
+PROVEN	_fn_0051e8f0	_jpeg_start_decompress	0051e8f0	hex	ours=210 X=210	
+PROVEN	_fn_0051eb40	_jpeg_std_error	0051eb40	hex	ours=76 X=76	
+PROVEN	_fn_00548000	?allocVertex@Mesh@RenderBase@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z	00548000	hex	ours=325 X=325	
+PROVEN	_fn_00553f90	?declare@Name@RBX@@SAABV12@PBDH@Z	00553f90	hex	ours=456 X=456	
+PROVEN	_fn_00557330	?call_once@boost@@YAXP6AXXZAAJ@Z	00557330	hex	ours=319 X=319	
+PROVEN	_fn_005693a0	?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ	005693a0	hex	ours=398 X=398	
+PROVEN	_fn_00569620	?singleton@StandardOut@RBX@@SA?AV?$shared_ptr@VStandardOut@RBX@@@boost@@XZ	00569620	hex	ours=173 X=173	
+PROVEN	_fn_0056cae0	??$singleton@V?$shared_ptr@VInstance@RBX@@@boost@@@Type@Reflection@RBX@@SAABV012@XZ	0056cae0	hex	ours=100 X=100	
+PROVEN	_fn_00572690	?newIndex@ServiceProvider@RBX@@SAIXZ	00572690	hex	ours=12 X=12	
+PROVEN	_fn_005767e0	??$checked_delete@Vmutex@boost@@@boost@@YAXPAVmutex@0@@Z	005767e0	hex	ours=27 X=27	
+PROVEN	_fn_00596c90	?manage@?$functor_manager@V?$bind_t@XP6AXV?$shared_ptr@Udata@worker_thread@RBX@@@boost@@ABV?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@2@@ZV?$list2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@@23@@_bi@2@@_bi@boost@@V?$allocator@Vfunction_base@boost@@@std@@@function@detail@boost@@SAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@@Z	00596c90	hex	ours=50 X=50	
+PROVEN	_fn_005c0860	?classDescriptor@?$Described@VHumanoid@RBX@@$1?sHumanoid@2@3PADAV?$FactoryProduct@VHumanoid@RBX@@VInstance@2@$1?sHumanoid@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	005c0860	hex	ours=101 X=101	
+PROVEN	_fn_005d1fa0@4	??0?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@IAE@XZ	005d1fa0	hex	ours=297 X=297	
+PROVEN	_fn_005d74d0	?getWalkDirection@Humanoid@RBX@@QBE?AVVector3@G3D@@XZ	005d74d0	hex	ours=33 X=33	
+PROVEN	_fn_005d9d10	?collectAllDescendantCharacterPrims@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@Z	005d9d10	hex	ours=158 X=158	
+PROVEN	_fn_005dbf80	?setWalkDirection@Humanoid@RBX@@QAEXABVVector3@G3D@@@Z	005dbf80	hex	ours=261 X=261	
+PROVEN	_fn_005dc090	?setWalkRotationalVelocity@Humanoid@RBX@@QAEXABM@Z	005dc090	hex	ours=43 X=43	
+PROVEN	_fn_005dc0c0	?setWalkToPoint@Humanoid@RBX@@QAEXABVVector3@G3D@@@Z	005dc0c0	hex	ours=136 X=136	
+PROVEN	_fn_005dc270	?setJump@Humanoid@RBX@@QAEX_N@Z	005dc270	hex	ours=53 X=53	
+PROVEN	_fn_005ec220	??$uvwToObject@$04@RBX@@YA?AVVector3@G3D@@ABV12@@Z	005ec220	hex	ours=29 X=29	
+PROVEN	_fn_005ec9d0	?mapToUvw_Legacy@RBX@@YA?AVVector3@G3D@@ABV23@W4NormalId@1@@Z	005ec9d0	hex	ours=26 X=26	
+PROVEN	_fn_0060a2f0	?a1_@?$storage1@V?$arg@$00@boost@@@_bi@boost@@SA?AV?$arg@$00@3@XZ	0060a2f0	hex	ours=3 X=3	
+PROVEN	_fn_00618a40	??$shared_from@$$CBVInstance@RBX@@@RBX@@YA?AV?$shared_ptr@$$CBVInstance@RBX@@@boost@@PBVInstance@0@@Z	00618a40	hex	ours=364 X=364	
+PROVEN	_fn_0063c650@4	??0?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@IAE@XZ	0063c650	hex	ours=297 X=297	
+PROVEN	_fn_00678660	??$_Push_heap@PAMHM@std@@YAXPAMHHM@Z	00678660	hex	ours=82 X=82	
+PROVEN	_fn_00678720	??$_Med3@PAM@std@@YAXPAM00@Z	00678720	hex	ours=84 X=84	
+PROVEN	_fn_00678950	??$_Insertion_sort1@PAMM@std@@YAXPAM00@Z	00678950	hex	ours=141 X=141	
+PROVEN	_fn_00678d70	??$_Sort_heap@PAM@std@@YAXPAM0@Z	00678d70	hex	ours=70 X=70	
+PROVEN	_fn_0067f1d0	??$_Copy_backward_opt@PAVVector3@G3D@@PAV12@@std@@YAPAVVector3@G3D@@PAV12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	0067f1d0	hex	ours=95 X=95	
+PROVEN	_fn_00687860	?partialDisk@RbxAdornState@Ogre@@QAEPAVManualObject@2@PAVSceneManager@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV32@MMHHMM@Z	00687860	hex	ours=5371 X=5371	
+PROVEN	_fn_006a1082	?GetThisMessageMap@CWnd@@KGPBUAFX_MSGMAP@@XZ	006a1082	hex	ours=6 X=6	
+PROVEN	_fn_006a17c6	___RTDynamicCast	006a17c6	hex	ours=6 X=6	
+PROVEN	_fn_007baf10	?zero@Color4@G3D@@SAABV12@XZ	007baf10	hex	ours=51 X=51	
