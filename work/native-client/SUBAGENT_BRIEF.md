@@ -82,3 +82,9 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
 - Report <= 8 lines: EXACT addrs, proposal file, quick line, owner one-liners, parked as `reason: addr addr ...` on one line per reason.
 - Do not leave background jobs running when you report.
 - Candidate obj stem must equal its native-classes source stem (gatesrc.sh commits sources by stem).
+
+## 12-07e audit rules (3 rejected proposals this hour)
+- quick.sh "rows new" (flappers already filtered) must be EMPTY. Any new row = proposal rejected; find which COMDAT your obj now wins (12-07 mro: XTPImageManager_fr broke 4 CDllIsolationWrapper rows).
+- Never copy a tools/rbxgs server-exact unit that has stub/stand-in classes or a `volatile` steer (12-07 OnReceive rejected).
+- Never add a helper function/use whose only job is forcing an instantiation or inline under other flags (12-07 GetModuleHandle /Ob0 shim rejected).
+- Before reporting a fix, run `bash link/bdcmp.sh <canon-gate> <your-quick-tag>`: it prints rows gone/new excluding flappers.

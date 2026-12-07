@@ -48,3 +48,6 @@ After the edits: re-export the pin, rebuild the listed units (link/layoutobj.sh)
 - AdornRbxGfx::sparkle 00674790: original calls dllimport Ogre::Quaternion(Real x4) out of line (import missing in ours); real OgreQuaternion.h ctor is inline. Draft AdornRbxGfxBounds_0066fe30.cpp near miss (frame 0x1a4 vs 0x164).
 - Humanoid.cpp layout unit: drop native-classes/AutoRecover_0069fd20.cpp (fake Ogre::Node::getLights) from its sources in layout/evidence.json, re-export; RbxSceneNode vtable slot then resolves to the rgmain getLights import (orig thunk 0069fd20).
 - mfc90 #3726 = CSimpleStringT<char>::GetString, called by CDllIsolationWrapperBase::GetModuleHandle 00412f40 out of line; ours inlines it. Find the original TU that instantiates afxcomctl32.h wrappers and its flags.
+- UnclassifiedMiscAR layout unit: drop the duplicate prop_Test3 E/F (007f1f10/007fbdd0; NetworkSettings.cpp copy already exact, registers Test3 twice).
+- UnclassifiedMiscFV: __ehhandler 007d72e8 (Ogre SubMesh map _Tree ctor) is the /GS form in ours, plain in original; unit needs /GS- (unverified).
+- ImageList_GetImageCount/GetIcon 006ba1c0/006ba410 exact in XTPImageManager_fr.obj, but inserting it early makes its CDllIsolationWrapper copies win (004111a0 00412f40 00412fc0 004130d0 break): needs XTPImageManager_fr compiled so its wrapper COMDATs match, or ordering per symbol.
