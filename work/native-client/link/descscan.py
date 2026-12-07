@@ -29,7 +29,7 @@ for k, f in enumerate(codes):
             elif 0x401000 <= v < 0x7f0000 and i.mnemonic in ('push', 'mov') and '%08x' % v in reg: fns.append('%08x%s' % (v, '*' if '%08x' % v in miss else ''))
             elif (t := s(v)) is not None: strs.append(t)
         if i.mnemonic == 'call' and strs: break  # first descriptor ctor only
-    if strs and not any(re.search(rb'\x00' + re.escape(t.encode()) + rb'\x00', ours) for t in strs if len(t) > 3 and t[0].isupper()):
+    if fns and strs and len(strs[-1]) > 2 and not any(m.start() % 4 == 0 or ours[m.start() - 1] == 0 for m in re.finditer(re.escape(strs[-1].encode()) + bytes([0]), ours)):  # descriptor name = last pushed string; literals are 4-aligned (ours may follow a float, no leading NUL)
         rows.append(('%08x' % f, obj, '|'.join(strs), ' '.join(fns)))
 with open(H / 'rounds/descmiss.tsv', 'w') as o:
     for r in rows: o.write('\t'.join(r) + '\n')

@@ -74,7 +74,16 @@ namespace RBX
 			return fmod_sound;
 		}
 
-		extern Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty; // 00977064
+		SoundId SoundChannel::getSoundId() const
+		{
+			return soundId;
+		}
+
+		Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty("SoundId", "Data", &SoundChannel::getSoundId, &SoundChannel::setSoundId, Reflection::PropertyDescriptor::STANDARD); // 00977064
+		static Reflection::PropDescriptor<SoundChannel, bool> isPlayingProperty("IsPlaying", "Data", &SoundChannel::isPlaying, NULL, Reflection::PropertyDescriptor::UI);
+		// 00977048, initializer 007f5420 (after IsPlaying 007f53f0): "IsPaused" 008383f4 / "Data", getter isPaused 005b6960, no setter, flags 1.
+		// INFERRED: object name.
+		static Reflection::PropDescriptor<SoundChannel, bool> isPausedProperty("IsPaused", "Data", &SoundChannel::isPaused, NULL, Reflection::PropertyDescriptor::UI);
 
 		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
 		// bit, GameSettings::singleton() 0044bee0 soundEnabled +0x138) -> ask the context's ContentProvider (create
