@@ -111,3 +111,8 @@ caller N: donor-only caller, cut it (1:1-safe). caller Y/A: caller body is wrong
   order in 00427310 + 00430bf0 (same pattern, flag/shape lead?).
   More leads (bd4): 006ba1c0/006ba410 CComCtlWrapper _ImageList_* need /GS SEH4 but live in /GS- XTPDockingPaneManager TU (split TU?); nativeswap refuses stem mismatch R2_RunServiceDescriptor vs canonical _HB obj (hand swap in rounds-bd4-swaps.txt).
 - 12-07: refresh_one.sh now rebuilds when its cached prove obj is older than the source or any native header (bd1 linked stale code after a header edit).
+- 12-07 audit: before reporting, kill your background jobs (bd1 re-sent its report 4x). Delete rc.py `_tmp_rc_*.cpp` leftovers in native-classes
+  (they pollute includer greps). Header edits: rebuild EVERY includer (grep -l in native-classes), never hand-copy objs.
+  Behaviour check for any header/semantic change: `SMOKE=1 bash work/native-client/link/qd.sh TAG` (crossroads play solo, 12 s).
+- 12-07 g3d lane: global empty `Vector3::Vector3() {}` REJECTED (breaks exact 00617ff0/00618160 + PartInstance/RunDragger/ArrowToolBase).
+  The original's Matrix3*Vector3 builds an uninitialised temp; next try is a Matrix3-only no-init path, unproven. Gyro rows stay parked.

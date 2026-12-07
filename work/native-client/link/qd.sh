@@ -7,3 +7,4 @@ DS_GATE=$T python datascan.py > /dev/null 2>&1
 n() { cut -f5 "$1" | grep -cv "^exact\|unmapped"; }
 [ -f rounds/datascan-$g.tsv ] || DS_GATE=$g python datascan.py > /dev/null 2>&1
 echo "DATA nonexact $g $(n rounds/datascan-$g.tsv) -> $T $(n rounds/datascan-$T.tsv)"
+[ -n "$SMOKE" ] && cd /c/Users/colin/RoConstruct && python work/native-client/link/smoke.py $T   # 12-07: SMOKE=1 bash qd.sh TAG adds a crossroads play-solo crash check
