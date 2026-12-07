@@ -51,3 +51,5 @@ orig_addr	registry_name	proposed(our slot name)	vtable	slot	kind	paired
 00714460	??1CXTPPaintManagerFont@@UAE@XZ	??1CXTPPropertyGridToolTip@@UAE@XZ	-	-	bodyfind 12-07 (gate 175): original body byte-equal (normalized) to our ??1CXTPPropertyGridToolTip@@UAE@XZ; registry label is another fold member	exact
 007f3280	??__Eprop_Color@RBX@@YAXXZ	??__Eprop_Joint_Part0@RBX@@YAXXZ	-	-	bodyfind 12-07 (gate 175): original body byte-equal (normalized) to our ??__Eprop_Joint_Part0@RBX@@YAXXZ; registry label is another fold member	exact
 007fbdd0	??__Fprop_Test3@RBX@@YAXXZ	??__Fprop_Joint_Part1@RBX@@YAXXZ	-	-	bodyfind 12-07 (gate 175): original body byte-equal (normalized) to our ??__Fprop_Joint_Part1@RBX@@YAXXZ; registry label is another fold member	exact
+007f4e60	desc_breakJoints	??__Edesc_zoomToExtents	-	-	bdc2 12-07 (gate 180): original body is the ZoomToExtents descriptor init, our zoomToExtents body exact (Fn_007f4e60.cpp)
+00674790	RBX::AdornRbxGfx::cylinderAlongX	?sparkle@AdornRbxGfx@RBX@@UAEXXZ	-	-	cyl 12-07: vtable slot 19 / AdornRbxGfx2008.h = sparkle; real cylinderAlongX is 006726a0
