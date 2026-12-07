@@ -12,7 +12,7 @@ bd() { [ -s $K/$RD/$1.bd ] && [ $K/$RD/$1.bd -nt $R/$1.exe ] || python $K/bodydi
 bd $C & bd $N; wait
 s5=$(python $K/stage5.py $N 2>/dev/null)
 i=$(echo "$s5" | head -1 | grep -o 'missing [0-9]* extra [0-9]*'); t=$(echo "$s5" | sed -n 5p | grep -o '\.text:[0-9a-f]*')
-echo "QUICK $N unresolved=$u bdiff=$(wc -l < $K/$RD/$N.bd) $i $t (canon $C)"
+uc=$(grep -c "LNK2001\|LNK2019" $L/$C.link.log 2>/dev/null); echo "QUICK $N unresolved=$u(canon $uc) bdiff=$(wc -l < $K/$RD/$N.bd) $i $t (canon $C)"
 fl() { grep -v -x -f $K/rounds/flappers.txt; }
 echo "  rows gone: $(comm -23 $K/$RD/$C.bd $K/$RD/$N.bd | fl | tr '\n' ' ')"
 echo "  rows new:  $(comm -13 $K/$RD/$C.bd $K/$RD/$N.bd | fl | tr '\n' ' ')"
