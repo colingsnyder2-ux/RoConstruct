@@ -8,5 +8,5 @@ for F; do u=client_$(echo "$F" | sed 's#^client/##; s#\.cpp$##; s#/#_#g').cpp.ob
 f=$(IFS='|'; echo "$*"); r=$(python layout/compile_layout.py --keep-snapshot --workers 8 --filter "$f" 2>&1 | tail -1); echo "$r"
 for u in "${us[@]}"; do cp "$O/$u" "$C/$u"; cp "$C/canon_$u" "$O/$u"
   python link/coffsyms.py "$C/canon_$u" "$C/$u" 2>/dev/null | head -2 | sed "s#^#  $u: #" | cut -c1-160
-  r=$(grep -F "$u" link/canonical.rsp | tr -d '"\r' | head -1); [ -n "$r" ] && echo "$r=out/one-build/native-sources/cand/$T/$u" >> link/rounds-$T-swaps.txt; done
+  r=$(grep -F "$u" link/canonical.rsp | tr -d '"\r' | head -1); case "$r" in *compile-layout*obj*|*cand?l6*) echo "$r=out/one-build/native-sources/cand/$T/$u" >> link/rounds-$T-swaps.txt;; "") ;; *) echo "HELD $u: canonical obj is not the snapshot compile ($r); port the edit to its real source" ;; esac; done  # 12-07 audit: ldd regressed on 35 such swaps
 echo "$(wc -l < link/rounds-$T-swaps.txt) swaps -> rounds-$T-swaps.txt"

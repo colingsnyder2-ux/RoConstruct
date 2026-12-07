@@ -22,7 +22,15 @@ def syms(b):
         sec = struct.unpack('<h' if sz == 18 else '<i', e[12:14] if sz == 18 else e[12:16])[0]
         tab[i] = (n, sec, struct.unpack('<I', e[8:12])[0], e[sz - 2]); i += 1 + e[sz - 1]
     return secs, tab
-for l in open(H / 'rounds' / ('unresolved-%s.tsv' % gate)):
+uf = H / 'rounds' / ('unresolved-%s.tsv' % gate)
+if not uf.exists():  # 12-07 audit: derive from the link log (kind, sym, referencing objs) instead of failing
+    import re as _re, collections as _c
+    d = _c.defaultdict(set)
+    for ln in open(H.parents[2] / 'out/one-build/link' / (gate + '.link.log'), errors='replace'):
+        m = _re.match(r'(\S+) : error LNK20(?:01|19): unresolved external symbol (?:".*?" \((\S+)\)|(\S+))', ln)
+        if m: d[m[2] or m[3]].add(m[1])
+    uf.write_text(''.join('unresolved\t%s\t%s\n' % (s, ' '.join(sorted(o))) for s, o in d.items()))
+for l in open(uf):
     k, sym, refs = (l.rstrip('\n').split('\t') + [''])[:3]
     for o in refs.split():
         if only and o.lower() not in only: continue
