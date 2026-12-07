@@ -43,3 +43,5 @@ After the edits: re-export the pin, rebuild the listed units (link/layoutobj.sh)
 - 00602770 buildMenu: registry bounds cut at 64 instructions; real function is 399 and our body is exact to its end. Fix bounds (bounds_proof.py / BOUNDS: hint).
 - 005708f0 ClassDescriptor copy ctor: exact via Q1Stop_ClassDescriptor.obj but it pulls a stub unit (Name::compare unresolved); needs a non-stub Name::compare.
 - 005187f0 lookVector: winning obj V2_pan_005df0c0.obj compiled /fp:fast; original precise. Rebuild that unit without /fp:fast.
+- CRobloxWnd ctor 0045c730: native-headers/CRobloxView.h ByteFlags -> four members `unsigned char f88,f89,f8a,f8b;` init f88(static_cast<unsigned char>(arg)), f89(0), f8a(0), f8b(1) gives an identical body with CRobloxWndCtor2008.cpp; rename flags_88_8b[i] users (AutoRecover_0045e6c0, CRobloxWndCreateRenderDeviceV3, CRobloxWndDraw, CRobloxWndInitG3DRenderer, CRobloxWndPaint).
+- Client::OnReceive 004a1070: catches end in `return RR_CONTINUE_PROCESSING;` not `break;` (exact), but the only source is a stub/volatile server unit; needs a clean native unit.
