@@ -221,6 +221,7 @@ for s in sorted(names):
                 if o % 4 == 0 and o + 4 <= size and (a_ in orel or b_ in grel):
                     da, db = struct.unpack_from('<I', ob, a_ - obase)[0], struct.unpack_from('<I', gb, b_ - gbase)[0]
                     if da == db and a_ in orel and b_ in grel and expect(da) is None: continue
+                    if o and n0.startswith('??_7') and b_ not in grel and db == 0: break  # 12-07: original vtable ends (zero pad); ours runs into a neighbour
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)

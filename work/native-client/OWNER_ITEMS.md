@@ -24,6 +24,14 @@ After the edits: re-export the pin, rebuild the listed units (link/layoutobj.sh)
 - InsertObject.h: `virtual bool isEnabled() const` (orig slot 2 0041f9a0); source ready, uncommitted: native-classes/InsertObjectAction.cpp,
   DocumentInitialize.cpp, native-headers/_scratch_dsfix2/InsertObject.h; needs win/InstanceExplorer.cpp re-export.
 
+- native-headers/Network/Replicator2008.h:184: `class __declspec(novtable) Item : private boost::noncopyable` (orig R1 attr 0x4d;
+  layout replicator.h:93 already private); rebuild NetworkReplicator2008Items.
+- native-headers/CContent.h:11-14 base order: CComObjectRootEx<CComSingleThreadModel>, CComCoClass<CContent,&CLSID_Content>,
+  ISupportErrorInfoImpl<&IID_IContent>, IDispatchImpl<IContent,...>; re-export app/win/CContentRegistration.
+- XItem<TextureId> vtable: original slot = real function 0043cc20 (SEH), ours the ICF-folded Notifier `ret 4` stub; declaring override not found.
+- native-classes/WorkspaceStatsNativeUnit.cpp uses unit-local stand-in classes (Instance etc.) instead of the real headers:
+  replace with the real v8tree/Instance.h when the unit is re-homed.
+
 ## Layout pin re-export (flags / sources)
 - AppUnit5ECSurfaces.cpp switch case order (committed) not in the pinned unit.
 - V8kernelMiscC (AggregatingSceneManagerBucket2008.cpp) pinned at /Od; original optimized (isFinite 004a5940/004a59e0 exact at /O2 /Ob1 /Oy /GF /GS-).
