@@ -34,12 +34,14 @@ def norm(im, base, lo, hi):
         ins.append(i)
     tabs = [int(x, 16) for i in ins for m in re.findall(r'\[[^]]*\]', i.op_str) for x in re.findall(r'0x[0-9a-f]{6,8}\b', m)]  # memory operands only (jump/index tables)
     ds = min([t for t in tabs if lo < t < hi] + [hi])
-    out = []
+    out = []; starts = {i.address for i in ins}  # in-range immediates are labels only on an instruction start (EH 'mov eax, L'); 12-07: a colour constant inside the range read as L5f
     for i in ins:
         if i.address >= ds: break
         if (i.mnemonic[0] == 'j' or i.mnemonic in ('call', 'loop', 'loope', 'loopne')) and i.op_str.startswith('0x'):
             t = int(i.op_str, 16); s = i.mnemonic + (' L%x' % (t - lo) if lo <= t < hi else ' EXT')
-        else: s = i.mnemonic + ' ' + re.sub(r'0x[0-9a-f]{6,8}\b', lambda m: 'L%x' % (int(m[0], 16) - lo) if lo <= int(m[0], 16) < hi else 'ADDR', i.op_str)
+        else:  # memory operands (tables): any in-range address is a label; bare immediates only on an instruction start
+            lab = lambda m, mem: 'L%x' % (int(m[0], 16) - lo) if (lo <= int(m[0], 16) < hi if mem else int(m[0], 16) in starts) else 'ADDR'
+            s = i.mnemonic + ' ' + ''.join(re.sub(r'0x[0-9a-f]{6,8}\b', lambda m, mem=q.startswith('['): lab(m, mem), q) for q in re.split(r'(\[[^]]*\])', i.op_str))
         out.append(s)
     if ds < hi:  # data tail to the function end, trailing int3 padding dropped
         tail = code[ds - lo:].rstrip(b'\xcc')
