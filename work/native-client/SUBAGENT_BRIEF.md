@@ -62,3 +62,10 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
   native obj ahead of the winning obj (link/shadowins.py, link/shadowtry.sh), no new source.
 - Missing-placeholder sizes in missroots.tsv are instruction counts of a registry bounds fragment, not bytes.
 - Report <= 15 lines: addr, symbol, file, exact/near, integration action. No narrative.
+
+## Proof and layout units (12-07b audit)
+- Final exactness check = `python link/exactof.py GATE ADDR=SYMBOL` (on a linked exe). rc.py --fast masks relocations:
+  a jump-table/case-order difference passed it (Surfaces 005eca30).
+- Run `python link/bodyfind.py` before assigning low-similarity rows: 18 of 46 rows <=0.6 were label/fold cases, not code.
+- Layout units (rebuild/2008-06/layout) are a pinned export: never edit them or layout-overlay. Edit the native-classes
+  source the unit is exported from; the owner rebuilds via `link/layoutobj.sh TAG FILTER`.
