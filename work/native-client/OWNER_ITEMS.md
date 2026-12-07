@@ -1,0 +1,32 @@
+# Owner items (read-only core headers / pinned layout re-export)
+
+Collected 2026-12-07 from GOAL_1TO1 Stage 5 data-scan and bodydiff work. Each needs a core-header edit
+(rebuild/2008-06/native-headers/**) or a layout pin re-export; agents must not work around them.
+After the edits: re-export the pin, rebuild the listed units (link/layoutobj.sh), gate.
+
+## Data scan (RTTI type-descriptor names, link/datascan.py rows ??_R0 bytes-differ)
+- Class-name strings, original `const char sX[]` (mangled 3QBDB), ours `char`: sDataModel (v8datamodel/DataModel.h:27),
+  sPVInstance (v8datamodel/PVInstance.h:20), sFaceInstance (v8datamodel/FaceInstance.h:10), sSelection (v8datamodel/Selection.h:16),
+  sAuthoringSettings (AuthoringSettings.h:10), sRunService (util/RunStateOwner.h:17), sServiceProvider (v8tree/Service.h:22),
+  sRenderSettings (CRenderSettings.h:27). Definitions follow in DataModelClassName.cpp, NameConstants2008.cpp,
+  NativeWorkspaceClassNames.cpp, AppUnit5E8_2008FaceInstance.cpp, FaceInstanceLifetime.cpp, NativeClassNames.cpp,
+  AuthoringSettings.cpp, CRenderSettingsBase.cpp. Cleanup: `extern char* sRunService/sRenderSettings` in AutoRecover_00401a00,
+  _004029f0, _00412d50; pointer defs of sRenderSettings/sAuthoringSettings in NativeLinkClassNames.cpp.
+- Reverse, original non-const `char sX[]` (3PADA): sSparkles (Sparkles.h:29), sMessage + sHint (Message.h:21,54),
+  sToolMouseCommand (ToolMouseCommand.h:7); defs in Sparkles.cpp, Message.cpp, ToolMouseCommand.cpp.
+- util/LDrawEntities.h: LDraw2Lua::LDrawItem -> LuaObjectWriter, LDrawPart -> LDrawCommand (from RTTI pairs; verify vtables).
+- reflection/Metadata.h:89-110: class Reflection + sReflection belong in RBX::Reflection::Metadata (orig `VReflection@Metadata@1RBX@@`).
+- util/MarshalWindow.h: CMarshalWindow needs DECLARE_WND_CLASS("Roblox.MarshalWindow") (orig string 0x811c60).
+- CRobloxView.h: CRobloxWnd needs DECLARE_DYNAMIC + IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd) in CRobloxWndCtor2008.cpp
+  (orig GetRuntimeClass 0045afd0 -> CRuntimeClass 0x819730).
+- Layout unit splits: IMPLEMENT_DYNCREATE(CBrowserDoc) out of win/NullDoc.cpp, CSettingsExplorer out of win/CInstanceExplorer.cpp
+  (same-TU base GetThisClass inlines; orig jmp thunks 0040df90 / 00466b70).
+- InsertObject.h: `virtual bool isEnabled() const` (orig slot 2 0041f9a0); source ready, uncommitted: native-classes/InsertObjectAction.cpp,
+  DocumentInitialize.cpp, native-headers/_scratch_dsfix2/InsertObject.h; needs win/InstanceExplorer.cpp re-export.
+
+## Layout pin re-export (flags / sources)
+- AppUnit5ECSurfaces.cpp switch case order (committed) not in the pinned unit.
+- V8kernelMiscC (AggregatingSceneManagerBucket2008.cpp) pinned at /Od; original optimized (isFinite 004a5940/004a59e0 exact at /O2 /Ob1 /Oy /GF /GS-).
+
+## Registry
+- 53 relabel rows awaiting approval: link/rounds/relabel-proposal.tsv.
