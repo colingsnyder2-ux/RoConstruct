@@ -156,8 +156,10 @@ for s in sorted(names):
     elif n0.startswith('??_R0'): size = min(size, 8 + ob.find(b'\x00', ob0 + 8) - ob0 - 8 + 1)
     elif n0.startswith('??_7'):  # vtable: leading run of reloc dwords, up to the next vtable's COL pointer (12-07)
         w = 0
-        while w + 4 <= size and s + w in orel and not names.get(struct.unpack_from('<I', ob, ob0 + w)[0], ['?'])[0].startswith('??_R4'): w += 4
+        while w + 4 <= size and s + w in orel and secof(osec, struct.unpack_from('<I', ob, ob0 + w)[0]) == '.text' and not names.get(struct.unpack_from('<I', ob, ob0 + w)[0], ['?'])[0].startswith(('??_R4', '?GetThisMessageMap@', '?GetThisEventSinkMap@')): w += 4  # slots point into .text; stop at the next COL / AFX map getter
         size = min(size, w) if w else size
+    elif n0.startswith(('_IID_', '__GUID_', '_CLSID_')): size = min(size, 16)
+    elif n0.startswith(('___rtc_', '___xi_', '___xc_', '___xp_', '___xt_')): size = min(size, 4)
     elif n0.startswith('__real@'): size = min(size, len(n0[7:]) // 2)
     elif n0.startswith(('__CT??', '??_R1')): size = min(size, 0x1c)  # 12-07: fixed MSVC x86 EH/RTTI record sizes (was gap to the next symbol: __CT rows 'differed' over 3 KB)
     elif n0.startswith(('__TI', '??_R3')): size = min(size, 0x10)
