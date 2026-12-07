@@ -1,10 +1,15 @@
-"""coffdefs.py SYMBOL... [--rsp RSP] : canonical objs whose COFF symbol table DEFINES (section > 0, external) any SYMBOL.
+"""coffdefs.py SYMBOL|vt:CLASS... [--rsp RSP] : canonical objs whose COFF symbol table DEFINES (section > 0, external) any SYMBOL.
 Finds every competing COMDAT definer at once (the map shows only the winner), and every /alternatename alias of SYMBOL. Plain COFF + bigobj headers."""
 import sys, struct
 from pathlib import Path
 H = Path(__file__).resolve().parent
 args = sys.argv[1:]; rsp = H / 'canonical.rsp'
 if '--rsp' in args: i = args.index('--rsp'); rsp = Path(args[i + 1]); del args[i:i + 2]
+vt = [a[3:] for a in args if a.startswith('vt:')]  # vt:CLASS -> every ??_7CLASS@@... in the canonical map (12-07: recompile ALL vtable definers after a header virtual change)
+if vt:
+    import re
+    g = open(H / 'canonical.gate').read().split()[1]; m = open(H.parents[2] / 'out/one-build/run' / (g + '.map'), errors='ignore').read()
+    args = [a for a in args if not a.startswith('vt:')] + sorted({x for c in vt for x in re.findall(r'\s(\?\?_7' + re.escape(c) + r'@@6B\S*)', m)})
 want = set(a.encode() for a in args)
 BIG = bytes.fromhex('c7a1bad1dbaa1b4ba53ad05e9e3a1c45')  # ANON_OBJECT_HEADER_BIGOBJ ClassID (bigobj)
 def defs(d):

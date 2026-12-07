@@ -4,7 +4,7 @@
 # to compare variants; ship the winners together with one try.sh/autobisect gate.
 cd /c/Users/colin/RoConstruct/work/native-client/link; N=$1; shift
 C=$(awk '{print $2; exit}' canonical.gate); RD=rounds/quick; mkdir -p $RD
-python apply_props.py canonical.rsp ../../../out/one-build/link/$N.in.rsp "$@" >/dev/null || exit 1
+python apply_props.py canonical.rsp ../../../out/one-build/link/$N.in.rsp "$@" | grep WARN; [ ${PIPESTATUS[0]} = 0 ] || exit 1  # show stale swaps (12-07: vt167b swap keyed on a renamed canonical obj silently did nothing)
 cd /c/Users/colin/RoConstruct; L=out/one-build/link; R=out/one-build/run; K=work/native-client/link
 python work/donorfree-route/auto_link_triage.py gate $N $L/$N.in.rsp --probe-secs 1 > $L/$N.triage.txt 2>&1
 u=$(grep -c "LNK2001\|LNK2019" $L/$N.link.log 2>/dev/null)

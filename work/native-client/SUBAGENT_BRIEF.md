@@ -1,0 +1,56 @@
+# Native-recovery subagent brief (read once; keep your tool output small)
+
+Repo `C:\Users\colin\RoConstruct` (Windows; Bash tool = Unix syntax). Task = recover exe functions natively for the 2008-06 client,
+byte-exact if possible. Rules: no commit/push, no `__emit`, mark inferred items `// INFERRED: <evidence>`, never edit existing files or
+read-only core headers (`rebuild/2008-06/native-headers/**`): copy the header to `rebuild/2008-06/native-headers/_scratch_<yourtag>/<same relative path>`
+and put `/I{headers}/_scratch_<yourtag>` FIRST among the `/I` flags of your source's first line `// native-flags:`. Write ONLY new files in
+`rebuild/2008-06/native-classes/`. Never run `compile_native_sources.py`, never use `--register`/`--census`, never touch
+`one-build-native-sources.txt` (the owner does). CPU: 20 cores, up to 3 compiles at a time (batch many -c per check).
+
+## Speed: add `--fast` to every `rc.py check|variants` call (resident daemon, ~1.5 s saved per call, verified identical status/bytes; falls back by itself). Never use `--pch` (preview only, can show phantom `different`).
+
+## Fast loop (3 commands)
+1. `python work/native-client/fn_dossier.py ADDR [ADDR..]` -> names, size, existing native sources, mined analog, donor files, condensed asm (bounded;
+   `--asm-lines N`). Do this FIRST; usually the body already exists as a guarded/unregistered draft or a donor function.
+2. `python work/native-client/rc.py check SRC -c ADDR 'MANGLED' [-c ADDR2 'MANGLED2']` : compile + compare. Prints `exact|different|missing|failed`;
+   `failed` lists compile errors; `missing` = the symbol is not DEFINED in the object (wrong spelling, guarded body, or only referenced): the
+   object's actual symbols are in `work/2008-06/native-check-runs/<run>/unit-000/candidate.obj`. Add `--no-diff` when you only need the status line.
+3. `python work/native-client/rc.py variants SRC -c ADDR 'MANGLED' v.json` : v.json = `[{"name":"a","replace":[["old text","new text"]]}, ...]`, tries
+   all spellings against ONE shared compile (cheap: batch 4-8 ideas per call; `replace` may also edit the native-flags line).
+
+## Extra tools (use them, they save tool calls)
+- `python work/native-client/autovariants.py SRC -c ADDR 'SYM' [--pairs]` : mechanical spelling sweep (flags /Ob0|/Ob1, min/max swap, `!= NULL`, ++i/i++, `+=` vs `x = x + y`, `&&` swap, decl swap) against one compile; prints exact hits and writes SRC.auto.cpp. Run it BEFORE hand-trying variants.
+- `python work/native-client/donor_draft.py Class::method ADDR 'SYM'` : extracts the 2007 donor body, drafts `DonorDraft_<ADDR>.cpp`, compiles, prints status + first errors (then add scratch-header decls).
+- `python work/native-client/families.py [N]` (owner): reached real functions grouped into agent-sized batches. The dossier prints a difficulty tag (EASY/MEDIUM/HARD) so the owner can pick the model.
+
+## BIGGEST SHORTCUT: server-exact mined units
+If the dossier prints `SERVER-EXACT UNIT: tools/rbxgs/...cpp`, that unit is a byte-exact (server-verified) compile of this function with unit-local class stubs. Copy it to a new native-classes file with first line
+`// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App` (use the unit's own `roc-flags`/`roc-cl` line if different; for `GLG3Dcpp/...` units use the matching tools/rbxgs dir), put the word STOPGAP in its header comment, then `rc.py check COPY --fast -c ADDR 'SYMBOL'`. The compiled symbol uses the UNIT's local class names (e.g. `??0WorkspaceStatsNative@RBX@@QAE@...` for the exe's WorkspaceStatsItem ctor): list the object's defined symbols (`python work/native-client/coffsyms.py <run>/unit-000/candidate.obj def`) and try the one that matches the function; same address/ABI is enough, the owner adds an alias. This turned a 2431 B function into a one-compile exact (WorkspaceStatsItem ctor).
+
+## Codegen levers that worked here (try before inventing)
+named locals / argument order; `std::min(b,a)` order; component-wise `.x +=` vs vector `+=`; single `bool result` merge; `__declspec(noinline|noalias|novtable)`;
+`/Ob0` + never-called function to force an out-of-line template-member instance; a switch instead of `!=`; open-coding an inline helper; `throw()` on a
+callee declaration (removes EH-state stores); extra call sites bias /Ob2 inlining; for `Class::member` null tests `this ? x : NULL`. If the diff
+is only register allocation or a 1-3 byte EH store after ~8 variants, STOP: mark the file `// NOT BYTE-EXACT <size>` and report.
+
+## Pitfalls
+- ICF: one exe address has several names (ctor spellings QAE/AAE, Class A vs B): check the name list in the dossier; any one spelling is fine, say which you compiled.
+- Member-template ctors (PropDescriptor/RefPropDescriptor) never appear from explicit class instantiation: construct one in a never-called function with `/Ob0`.
+- `#ifdef *_PENDING` bodies in old drafts usually just need a scratch-header declaration.
+- A concurrent-edit compile error ("inputs changed during compile") is transient: rerun.
+
+## Sidecar rows file (REQUIRED, makes registration automatic)
+For every source you create, write `<same name>.rows` next to it (rebuild/2008-06/native-classes/): one line per verified row (APPEND with >>, never overwrite; other workers write the same files) `ADDR=MANGLED` (exact) or
+`ADDR=MANGLED NEAR <size>` (near miss). The owner's `harvest_rows.py` registers/censuses from these; rows you do not list are ignored.
+
+## Queue protocol (when given a queue file `out/queue-N.txt`, lines `ADDR full-mangled-name`)
+Triage all rows with the dossier (`--asm-lines 0`): skip library (MFC/ATL/CRT/std/boost internals); FIRST `rc.py check` rows that already have a native
+source (batch per source, multi `-c`) and write their `.rows` sidecar; then EASY rows (<=120 B, no EH, batch many per file); then MEDIUM ascending.
+Run `autovariants.py` on every near miss before hand-trying. Keep going through the whole queue within ~300k tokens; do not stop at the first success.
+
+## Report format (<= 10 lines, plain text)
+per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) | blocked (why)`, then created file paths and the compiled symbol spellings.
+
+## 1:1 limits (12-07)
+- Never stub vendor/library classes (boost, STL, MFC, XTP, G3D, Ogre) with an inferred layout: include the real headers (tools/rbxgs/Client/boost_1_34_1, tools/libs/...). A byte-exact result built on stub vendor classes is not shipped.
+- No `volatile`, dummy locals or other constructs added only to steer codegen. Report "not exact" instead.

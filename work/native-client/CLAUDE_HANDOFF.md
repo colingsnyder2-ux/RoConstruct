@@ -1089,3 +1089,16 @@ Live `roc.cmd rebuild 2008-06 module ogre`: linked=True, test_exit=0, 777 select
 
 `f41a8c00c8`: `0067da50` RbxEntity subentity insertion, 27 B inactive exact; derived-pointer parameter established from original caller and selected vector helper audited. `d3b0c09be5`: `00685e10` RbxAdornState offset setter, 24 B inactive exact; donor and original callers corroborate layout. `b371c53dd5`: `006784f0` Ogre colour conversion, 31 B inactive exact; 2007 donor and 2008 caller corroborate body. Names are inferred; entity/adorn source-family comparisons show no lost exact addresses. All three are pending live-build and selection confirmation. Estimated 21–22 real Ogre functions remain from stale site data, at least five parked. Full runtime and settings sharing remain unproven.
 Live follow-up: `roc.cmd rebuild 2008-06 module ogre` linked=True, test_exit=0; 780 selected-object masked matches, +3 (`006784f0`, `0067da50`, `00685e10`) and zero losses against prior 777. All three remain absent from the smoke executable map, so selection here is module object selection, not smoke-runtime integration. `verify_ogre_subentity_bounds.py`, `verify_ogre_light_import.py`, and `verify_ogre_plane_templates.py` all passed after rebuilding. Aggregate masked ownership caveats and unresolved settings sharing still apply; full application runtime not established. Estimated 21–22 remaining, at least five parked; stale site census. No full census while other agents edit headers.
+
+## 2026-12-07 Stage 5: vtable stand-ins, flag drift, missing callees (gates 166-169)
+- 166/167: vtsim.py (link/) compares original vs our vtable-slot bodies. Fixed: CNullDoc message map + IsModified/SaveModified,
+  CMainFrame::ActivateFrame, CSelectionPropGrid::getSelection (slot 91, INFERRED name), AssemblyStage::onEdgeRemoving (Fn_0066f6e0).
+  After a header virtual change, recompile EVERY coffdefs.py definer of the ??_7 (CScriptDoc unit also emits CNullDoc's vtable).
+- cl_unit.py (out/one-build/native-sources/cand/stdinl) now applies per-unit layout evidence flags (MainFrm needs
+  mfc-noinline-pcxstr) and keys its pch by flags. unitswap.sh results before this fix may carry wrong flags.
+- 168: LiveACRobloxWndGetMetric gains /I{headers}/std-noinline-string (runtime_error::what imports c_str).
+- 169: layout RobloxView.cpp empty insertFromFile stub removed (handlers compiled to bare ret); OnInsertFromFileAt passes 2.
+- bodyfind.py: original body among all ours; math_ceil/math_floor label swap -> rounds/relabel-proposal.tsv (owner).
+- Open: calls-missing callees 005f24c0 (iostreams close), 00553e60 (~NamMap), 00583570 (ModelInstance camera-ignore body);
+  53 missing rows have unlinked drafts but are dropped as unreferenced unless their caller exists (e.g. 004b1240 -> CountProfiler::sample).
+  ServiceProvider find/create template split (research log 12-07). Slot-23 Create wrapper 00760640 = vendor header difference.
