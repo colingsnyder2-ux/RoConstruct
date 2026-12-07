@@ -119,7 +119,7 @@ namespace G3D {
 struct VAR { VAR(); ~VAR(); char pad[0x20]; };
 }
 struct VAR; // global-namespace tag of the existing data symbol ?g_00973960@@3UVAR@@A
-extern VAR g_00973960; // INFERRED: global G3D::VAR instance at 0x973960
+extern ::VAR g_00973960; // INFERRED: global G3D::VAR instance at 0x973960
 extern "C" G3D::VAR g_009738d0;
 G3D::VAR g_00973940; // INFERRED: global static G3D::VAR
 extern "C" int __cdecl atexit(void (__cdecl *)(void));

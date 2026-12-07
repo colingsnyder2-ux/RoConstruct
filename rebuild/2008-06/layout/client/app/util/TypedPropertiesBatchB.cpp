@@ -30,10 +30,10 @@ template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* ins
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
 INSTANTIATE(RBX::MeshId)
 INSTANTIATE(RBX::BrickColor)
-INSTANTIATE(RBX::Lua::FunctionRef)
-INSTANTIATE(boost::shared_ptr<RBX::Instance>)
-INSTANTIATE(boost::shared_ptr<RBX::Reflection::DescribedBase>)
+
+
+
 typedef boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > InstancesRef;
-INSTANTIATE(InstancesRef)
+
 #undef INSTANTIATE
 }}
