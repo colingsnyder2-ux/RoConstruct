@@ -1,1 +1,1 @@
-7f2cfcfbdf   # layoutpatch.py on 18f3755d46: Surfaces.cpp: drop stand-in pieces fn_005ee210/fn_005ee310 (not in canonical obj, volatile stand-ins) (owner-approved targeted re-export, 2026-12-07). Previous pin: 18f3755d46
+268a3725dd   # layoutpatch.py on 7f2cfcfbdf: Http ~Http plain inline (005c45c0 inlines, 005df620 out-of-line); drop invented TypedPropertyDescriptor<FunctionRef/shared_ptr<Instance>/shared_ptr<vector>/Instance*/ModelInstance*> instantiations (original has no vtables) (owner-approved targeted re-export, 2026-12-07). Previous pin: 7f2cfcfbdf
