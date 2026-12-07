@@ -882,7 +882,6 @@ template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >;
 template class RBX::Reflection::TypedPropertyDescriptor<int>;
 template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
 template class boost::shared_ptr<RBX::Reflection::SignalInstance>;
