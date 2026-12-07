@@ -161,7 +161,6 @@ template class RBX::Reflection::TSignalDesc<void __cdecl(RBX::BrickColor)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(bool)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(int)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >)>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Instance *>;
 template class boost::function1<void,G3D::Color3,std::allocator<void> >;
 template class boost::function1<void,G3D::CoordinateFrame,std::allocator<void> >;
 template class boost::function1<void,G3D::Vector3,std::allocator<void> >;

@@ -34,7 +34,8 @@ namespace RBX
 		}
 
 		__declspec(noinline) Http(const char* value) : url(value) {}
-		__declspec(noinline) ~Http() {}
+		// 12-07: ~Http is inlined in Visit::ping (005c45c0) and also has an out-of-line copy (005df620): plain inline, not noinline.
+		~Http() {}
 	public:
 		void post(std::istream&, bool, std::string&);
 		void get(std::string&);
