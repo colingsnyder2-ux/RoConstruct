@@ -110,4 +110,9 @@ void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
 		Selection::ToggleIterator(selection.operator->()));
 	previousItemsInBox = newItemsInBox;
 }
+// 00616d80: Named<MouseCommand, sBoxSelectCommand>::getName call_once's callDoDeclare 006162a0 then returns doDeclare 006161d0.
+template<> const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
+{
+	return Name::declare<sBoxSelectCommand>();
+}
 }

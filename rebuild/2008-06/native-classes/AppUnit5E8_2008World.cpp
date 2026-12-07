@@ -159,8 +159,8 @@ namespace RBX
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
 	}
 
-	// 005e9460: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064cda0 (donor World.cpp order: onPrimitiveCanSleepChanged)
-	void World::onPrimitiveCanSleepChanged(Primitive* p)
+	// 005e9460: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064cda0 (donor World.cpp order: onPrimitiveCanCollideChanged; Primitive::setCanCollide 005e75b0 tail-calls it)
+	void World::onPrimitiveCanCollideChanged(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
 	}
