@@ -87,6 +87,7 @@
 #endif
 #include <G3D/System.h>
 #include <boost/scoped_ptr.hpp>
+#include <boost/noncopyable.hpp>
 #include <boost/signals/connection.hpp>
 #include <boost/shared_ptr.hpp>
 #include <list>
@@ -180,7 +181,7 @@ namespace RBX
 		protected:
 			// Donor Replicator::Item (pendingItems element). Layout +0 vtable (novtable base: slot 0 destructor, slot 1
 			// write), +4 replicator reference (read by MarkerItem::write 004ae9a0, ItemSender dtor 004aba60).
-			class __declspec(novtable) Item
+			class __declspec(novtable) Item : private boost::noncopyable   // RTTI R1 attributes 0x4d (private base; layout replicator.h:93 also private). INFERRED: RTTI base array (Change/New/DeleteInstanceItem list boost::noncopyable_::noncopyable at +4)
 			{
 			public:
 				enum ItemType
