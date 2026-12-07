@@ -167,16 +167,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightType;
-		case NORM_Z:
-			return desc_BackType;
-		case NORM_X_NEG:
-			return desc_LeftType;
 		case NORM_Y_NEG:
 			return desc_BottomType;
+		case NORM_Z:
+			return desc_BackType;
 		case NORM_Z_NEG:
 			return desc_FrontType;
+		case NORM_X:
+			return desc_RightType;
+		case NORM_X_NEG:
+			return desc_LeftType;
 		default:
 		case NORM_Y:
 			return desc_TopType;
@@ -188,16 +188,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightSurfaceInput;
-		case NORM_Z:
-			return desc_BackSurfaceInput;
-		case NORM_X_NEG:
-			return desc_LeftSurfaceInput;
 		case NORM_Y_NEG:
 			return desc_BottomSurfaceInput;
+		case NORM_Z:
+			return desc_BackSurfaceInput;
 		case NORM_Z_NEG:
 			return desc_FrontSurfaceInput;
+		case NORM_X:
+			return desc_RightSurfaceInput;
+		case NORM_X_NEG:
+			return desc_LeftSurfaceInput;
 		default:
 		case NORM_Y:
 			return desc_TopSurfaceInput;
@@ -209,16 +209,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightParamA;
-		case NORM_Z:
-			return desc_BackParamA;
-		case NORM_X_NEG:
-			return desc_LeftParamA;
 		case NORM_Y_NEG:
 			return desc_BottomParamA;
+		case NORM_Z:
+			return desc_BackParamA;
 		case NORM_Z_NEG:
 			return desc_FrontParamA;
+		case NORM_X:
+			return desc_RightParamA;
+		case NORM_X_NEG:
+			return desc_LeftParamA;
 		default:
 		case NORM_Y:
 			return desc_TopParamA;
@@ -230,16 +230,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightParamB;
-		case NORM_Z:
-			return desc_BackParamB;
-		case NORM_X_NEG:
-			return desc_LeftParamB;
 		case NORM_Y_NEG:
 			return desc_BottomParamB;
+		case NORM_Z:
+			return desc_BackParamB;
 		case NORM_Z_NEG:
 			return desc_FrontParamB;
+		case NORM_X:
+			return desc_RightParamB;
+		case NORM_X_NEG:
+			return desc_LeftParamB;
 		default:
 		case NORM_Y:
 			return desc_TopParamB;
