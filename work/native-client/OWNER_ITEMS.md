@@ -56,3 +56,17 @@ After the edits: re-export the pin, rebuild the listed units (link/layoutobj.sh)
 - WorkspaceStatsItem R3 18 vs 22 bases: stopgap unit lacks DescribedNonCreatable/Described/NonFactoryProduct<StatsItem>, Described<Instance>; DescendentRemoving -> DescendantRemoving.
 - CRbxChildFrame message map placement (orig 80e648 before vtable); CRobloxReportDocView vtable 111 vs 110 slots (extra GetMessageMap@CRobloxReportView); AbstractFactoryProduct<Instance> sub-vtable 18 vs 2 slots (005e92b0.obj).
 - 004b8c20.obj defines RBX::Network::MarkerItem; original Replicator::MarkerItem (rebuild from native Replicator source).
+- CRobloxView primary vtable slot 23 (+0x5c, orig 00819398): orig = 00760640 `jmp CWnd::Create`, the ICF-folded body shared with the
+  XTP private `Create` forwarders (CXTPToolBar, CXTPPropertyGrid, CXTCaption...). Ours = CWnd::Create import. So the original
+  CRobloxView (or VerbBinder<CRobloxView,CView>) overrides `BOOL Create(LPCTSTR, LPCTSTR, DWORD, const RECT&, CWnd*, UINT, CCreateContext*)
+  { return CView::Create(...); }`. win/RobloxView.cpp is a merged layout unit (canonical obj cand/stdinl/rv168.obj): needs re-export.
+- Data relabels 12-07: sLaserTool -> 00961a44, sArrowTool -> 0095a9b0 (registry addresses 009333dc/009333e0 lie inside another
+  string, 0 refs); rows in link/rounds/relabel-proposal.tsv.
+- Replicator::OnReceive 004b8c20: native ReplicatorOnReceive2008.cpp is exact (scratch header _scratch_onrecv/Network/Replicator2008.h;
+  emits MarkerItem as Replicator::MarkerItem). Not linked: needs core Replicator2008.h changes (DescriptorDictionary<D>::Receiver
+  {descriptors, receiveBits, reserved; receive()} at +0x24 and send(); Replicator private OnReceive_ID_TIMESTAMP 004abc00 (returns
+  PluginReceiveResult) and receiveData 004b8b60 (ID_DATA branch; ReplicatorOnReceiveTimestamp.cpp binds 004b8b60 wrongly)), plus native
+  bodies for send 004addb0/004adec0 and Receiver::receive 004b1710/004b17f0 (only stand-in S::f units exist today).
+- WorkspaceStatsNativeUnit.cpp now uses the real Instance/Stats headers (R3 22 bases exact, gate pending); ctor still takes unit-local
+  views (StatsWorkspaceView...) because World2008.h / RunService / Workspace.h lack the members it reads (environmentSpeed, numPrimitives,
+  getMetric, physicsCPU..., file/sync/xml/join time getters, statsFPS): add those, then drop the view types and the sname alias.

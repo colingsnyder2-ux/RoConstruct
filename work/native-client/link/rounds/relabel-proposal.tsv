@@ -53,3 +53,6 @@ orig_addr	registry_name	proposed(our slot name)	vtable	slot	kind	paired
 007fbdd0	??__Fprop_Test3@RBX@@YAXXZ	??__Fprop_Joint_Part1@RBX@@YAXXZ	-	-	bodyfind 12-07 (gate 175): original body byte-equal (normalized) to our ??__Fprop_Joint_Part1@RBX@@YAXXZ; registry label is another fold member	exact
 007f4e60	desc_breakJoints	??__Edesc_zoomToExtents	-	-	bdc2 12-07 (gate 180): original body is the ZoomToExtents descriptor init, our zoomToExtents body exact (Fn_007f4e60.cpp)
 00674790	RBX::AdornRbxGfx::cylinderAlongX	?sparkle@AdornRbxGfx@RBX@@UAEXXZ	-	-	cyl 12-07: vtable slot 19 / AdornRbxGfx2008.h = sparkle; real cylinderAlongX is 006726a0
+00961a44	(registry has ?sLaserTool@RBX@@3PADA at 009333dc: inside another string, 0 refs)	?sLaserTool@RBX@@3PADA	-	-	data-relabel	"Laser " in .data, 1 ref
+0095a9b0	(registry has ?sArrowTool@RBX@@3PADA at 009333e0: inside another string, 0 refs)	?sArrowTool@RBX@@3PADA	-	-	data-relabel	"Arrow " in .data, 1 ref
+008d1600	(registry has __CT bad_cast at 008fc7c4: bytes are FuncInfo 19930522)	__CT??_R0?AVbad_cast@std@@@8??0bad_cast@std@@QAE@ABV01@@Z12	-	-	data-relabel	only CatchableType in orig whose R0 = bad_cast R0 0x929674

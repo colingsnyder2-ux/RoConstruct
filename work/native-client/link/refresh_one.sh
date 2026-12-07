@@ -1,6 +1,7 @@
 #!/bin/bash
+# 12-07: a reused prove object has no compile.log (counts as OK)
 # refresh_one.sh SRC: compile one native source (its native-flags) -> out/one-build/fresh/STEM.obj, log status
 s=$1; st=$(basename $s .cpp)
 timeout 400 python work/native-client/prove.py $s --rounds 1 --quiet --no-register > /dev/null 2>&1
 o=$(ls -t work/native-client/prove-out/prove-$st/objects/*/candidate.obj 2>/dev/null | head -1)
-if [ -n "$o" ] && [ "$(grep -c 'error C' $(dirname $o)/compile.log)" = "0" ]; then cp $o out/one-build/fresh/$st.obj; echo "OK $st"; else echo "FAIL $st"; fi
+if [ -n "$o" ] && { [ ! -f $(dirname $o)/compile.log ] || [ "$(grep -c 'error C' $(dirname $o)/compile.log)" = "0" ]; }; then cp $o out/one-build/fresh/$st.obj; echo "OK $st"; else echo "FAIL $st"; fi
