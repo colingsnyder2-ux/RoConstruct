@@ -76,3 +76,9 @@ per function: `ADDR name: exact | near miss (size X vs Y, first divergence ..) |
 - Data scan: `python link/datascan.py` (~40 s) then `python link/dsgroup.py` groups reloc rows by target. datascan.tsv columns: our sym, our obj, ORIG va, size, status, OUR va.
 - layoutobj.sh FILTER is app/... or win/... (a client/ prefix is stripped now).
 - Scan objs for symbol bytes with a filter in the script itself (print only matches you need). Never print a per-obj listing.
+
+## 12-07d audit rules
+- Never overwrite shared tables (rounds/bodyfind.tsv, rounds/shadow.tsv, rounds/datascan.tsv): write your runs to rounds/<tag>-*.tsv (SHADOW_OUT etc.).
+- Report <= 8 lines: EXACT addrs, proposal file, quick line, owner one-liners, parked as `reason: addr addr ...` on one line per reason.
+- Do not leave background jobs running when you report.
+- Candidate obj stem must equal its native-classes source stem (gatesrc.sh commits sources by stem).

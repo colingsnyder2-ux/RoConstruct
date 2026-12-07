@@ -37,4 +37,9 @@ After the edits: re-export the pin, rebuild the listed units (link/layoutobj.sh)
 - V8kernelMiscC (AggregatingSceneManagerBucket2008.cpp) pinned at /Od; original optimized (isFinite 004a5940/004a59e0 exact at /O2 /Ob1 /Oy /GF /GS-).
 
 ## Registry
-- 53 relabel rows awaiting approval: link/rounds/relabel-proposal.tsv.
+- 54 relabel rows awaiting approval: link/rounds/relabel-proposal.tsv.
+- G3D Table::remove 0047e1d0: assert __LINE__ values 1 higher than original (0x216/0x22e vs 0x215/0x22d): g3d-6.09-rbx2008 Table.h recipe patch drops one line above ~533 (roc/libs.py); check other Table instances.
+- StandardOut dtor 00569590: donor header declares a user dtor (extra vtable store); needs 2008 header with implicit dtor (NATIVE_STANDARDOUT_PENDING in Leaves2008StandardOut.cpp).
+- 00602770 buildMenu: registry bounds cut at 64 instructions; real function is 399 and our body is exact to its end. Fix bounds (bounds_proof.py / BOUNDS: hint).
+- 005708f0 ClassDescriptor copy ctor: exact via Q1Stop_ClassDescriptor.obj but it pulls a stub unit (Name::compare unresolved); needs a non-stub Name::compare.
+- 005187f0 lookVector: winning obj V2_pan_005df0c0.obj compiled /fp:fast; original precise. Rebuild that unit without /fp:fast.
