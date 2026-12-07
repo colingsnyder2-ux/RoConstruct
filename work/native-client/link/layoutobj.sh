@@ -7,7 +7,7 @@ cd /c/Users/colin/RoConstruct/work/native-client; T=$1; F=$2; O=layout/gates/com
 C=../../out/one-build/native-sources/cand/$T; mkdir -p $C
 u=client_$(echo "$F" | sed 's#^client/##; s#\.cpp$##; s#/#_#g').cpp.obj; [ -f $O/$u ] || u=$(ls $O | grep -i "_$(basename $F .cpp).cpp.obj$" | head -1)
 [ -f "$O/$u" ] || { echo "no canonical obj for $F"; exit 1; }
-cp "$O/$u" $C/canon_$u; python layout/compile_layout.py --keep-snapshot --filter "$F" 2>&1 | tail -1
+cp "$O/$u" $C/canon_$u; r=$(python layout/compile_layout.py --keep-snapshot --filter "$F" 2>&1 | tail -1); echo "$r"; case "$r" in "ok 0 /"*) echo "filter matched 0 units (drop app/ prefix?)"; exit 1;; esac
 cp "$O/$u" $C/$u; cp $C/canon_$u "$O/$u"
 r=$(grep -F "$u" link/canonical.rsp | tr -d '"\r' | head -1); echo "$r=out/one-build/native-sources/cand/$T/$u" > link/rounds-$T-swaps.txt
 : > link/rounds-$T-objs.txt; echo "candidate cand/$T/$u; rounds-$T-swaps.txt written"

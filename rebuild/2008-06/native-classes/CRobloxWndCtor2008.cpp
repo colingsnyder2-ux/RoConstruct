@@ -13,6 +13,8 @@
 #include "RenderLib/ViewBase2008.h"
 #include "RbxGraphics/Adorn.h"
 
+IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd)   // orig GetRuntimeClass 0045afd0, CRuntimeClass 0x819730
+
 extern int nativeStartupMode;   // 0096d358
 
 // PARKED at 94.8% (308 = 308 B, EH states 5/6/0xa and every other store now match): only the order of the byte-flag stores against

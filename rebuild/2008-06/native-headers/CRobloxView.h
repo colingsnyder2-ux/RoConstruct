@@ -100,6 +100,7 @@ public:
     void resizeG3D(UINT type, int width, int height);   // 0045d650, INFERRED name (mode 2 WM_SIZE body, called from OnSizeMessage 0045d7c0)
     void releaseRenderer();                // 0045be60, INFERRED name
     virtual BOOL OnWndMsg(UINT, WPARAM, LPARAM, LRESULT*);   // 0045b4a0 (CWnd virtual override)
+    DECLARE_DYNAMIC(CRobloxWnd)            // GetRuntimeClass 0045afd0 -> CRuntimeClass 0x819730
     DECLARE_MESSAGE_MAP()                  // messageMap 0081a398 (base CWnd 006a1082), entries 0081a3a8
 public:   // DECLARE_MESSAGE_MAP leaves the access at protected
     void handle(int);                      // 0045cba0, 0 = run 0045beb0 then 0045c890, 1 = update the mouse; always ends in CWnd::Default
