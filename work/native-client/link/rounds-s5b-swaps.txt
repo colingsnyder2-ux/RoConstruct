@@ -1,0 +1,7 @@
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AppUnit49C_2008IdSerializerTemplates.obj=out/one-build/native-sources/cand/s5b/AppUnit49C_2008IdSerializerTemplates.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_00500ca0.obj=out/one-build/native-sources/cand/s5b/Fn_00500ca0.obj
+C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/repitem/NetworkReplicator2008Items.obj=out/one-build/native-sources/cand/s5b/NetworkReplicator2008Items.obj
+C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/p4ReplicatorUpdate2008/ReplicatorUpdate2008.obj=out/one-build/native-sources/cand/s5b/ReplicatorUpdate2008.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\ViewNewQuadVolume.obj=out/one-build/native-sources/cand/s5b/ViewNewQuadVolume.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\ViewNewSphereMesh.obj=out/one-build/native-sources/cand/s5b/ViewNewSphereMesh.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\cand\NetworkPlayers.obj=out/one-build/native-sources/cand/s5b/NetworkPlayers.obj
