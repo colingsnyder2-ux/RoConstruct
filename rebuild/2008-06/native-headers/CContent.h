@@ -9,10 +9,10 @@ extern const IID LIBID_RobloxLib;
 extern const CLSID CLSID_Content;
 
 class ATL_NO_VTABLE CContent :
+    public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>,   // base order from original RTTI R2 (owner item 12-07)
+    public ATL::CComCoClass<CContent, &CLSID_Content>,
     public ATL::ISupportErrorInfoImpl<&IID_IContent>,
-    public ATL::IDispatchImpl<IContent, &IID_IContent, &LIBID_RobloxLib, 1, 0>,
-    public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>,
-    public ATL::CComCoClass<CContent, &CLSID_Content> {
+    public ATL::IDispatchImpl<IContent, &IID_IContent, &LIBID_RobloxLib, 1, 0> {
 public:
     DECLARE_REGISTRY_RESOURCEID(116)
     std::stringstream stream;
