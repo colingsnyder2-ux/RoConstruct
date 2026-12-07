@@ -9,8 +9,9 @@ idx = {base(l): i for i, l in enumerate(rsp) if l.lower().endswith('.obj')}
 out = {}
 for l in open(os.environ.get('SHADOW_IN', 'rounds/shadow.tsv')):
     a, s, w, f = l.rstrip('\n').split('\t')
-    if (keep and f not in keep) or f in out: continue
+    if keep and f not in keep: continue
     i = idx.get(w.lower())
     if i is None: print('winner not an rsp obj, skipped:', w, f); continue
-    out[f] = '%s=out/one-build/native-sources/cand/%s/%s.obj' % (base(rsp[i - 1]), tag, f)
+    if f not in out or i < out[f]: out[f] = i  # earliest winner of all this file's rows (12-07: Y1 lost 2 rows to a later winner)
+out = {f: '%s=out/one-build/native-sources/cand/%s/%s.obj' % (base(rsp[i - 1]), tag, f) for f, i in out.items()}
 open('rounds-%s-inserts.txt' % tag, 'w').write(''.join(v + '\n' for v in out.values())); print(len(out), 'inserts -> rounds-%s-inserts.txt' % tag)
