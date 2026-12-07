@@ -116,3 +116,12 @@ caller N: donor-only caller, cut it (1:1-safe). caller Y/A: caller body is wrong
   Behaviour check for any header/semantic change: `SMOKE=1 bash work/native-client/link/qd.sh TAG` (crossroads play solo, 12 s).
 - 12-07 g3d lane: global empty `Vector3::Vector3() {}` REJECTED (breaks exact 00617ff0/00618160 + PartInstance/RunDragger/ArrowToolBase).
   The original's Matrix3*Vector3 builds an uninitialised temp; next try is a Matrix3-only no-init path, unproven. Gyro rows stay parked.
+- 12-07 donor freshness: tools/rbxgs pinned 42406f1 (11-07); upstream origin/master ad6ca5c (11-24) has 6 newer commits (Replicator
+  readInstanceDelete/removeFromPending*/sendPhysicsData/onDescendentRemoving, Running::updateGoals, Constants/Extents, Lua bridge, KernelInput).
+  Fetched (not checked out): read with `git -C tools/rbxgs show origin/master:Client/<path>` as recovery reference; never move tools/ by hand.
+  openrbx upstream rewrote history (C++23, no boost, Qt): useless as a 2008 donor; keep pinned 4083cfd3.
+- 12-07 audit: layoutbatch.sh = one parallel compile_layout --filter 'a|b|c' (was serial layoutobj per unit).
+
+## 12-07 late: fresh/ and __LINE__ hazards
+- canonical.rsp links ~136 objs straight from out/one-build/fresh/. refresh_one.sh now writes out/one-build/fresh/next/STEM.obj for those (nativeswap picks it up); never copy objs into fresh/ by hand.
+- Cutting/adding lines in a unit with asserts shifts __LINE__ immediates in later functions (G3DRenderDevice: 4 rows). nativededup.py pads cuts with blank lines; do the same in hand cuts. If the loser is the original's home file (asserts match its line numbers), cut the OTHER copy instead.
