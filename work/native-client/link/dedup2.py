@@ -5,7 +5,7 @@ Layout losers (client_*.cpp.obj): cut copies of rebuild/2008-06/layout-snapshot/
 Native losers (rebuild/2008-06/native-classes/<stem>.cpp): edited in place only with --native.
 Skipped (reported): home-file loser + mined/one-build winner, no/multi match, free fn needing its own prototype, inline/static free fns.
 Only function definitions are cut; `template class X<..>;` explicit instantiation lines are never touched. 12-07 ldd3."""
-import re, sys, collections
+import re, sys, collections, json
 from pathlib import Path
 H = Path(__file__).resolve().parent; R = H.parents[2]; sys.path.insert(0, str(H)); sys.path.insert(0, str(H.parent))
 import identity_unlock_common as ic
@@ -163,7 +163,9 @@ def home(stem, dm):
 rows = [l.rstrip('\n').split('\t') for l in open(rows_f)]; rows = [r for r in rows if r[0] == 'same' and r[2] != r[3]]
 ic.undname_many([r[1] for r in rows if not r[1].startswith('_g_')])
 srcs = {}; cuts = []; skip = collections.Counter(); notes = []; seen = set()
+PINNED = {(f['symbol'], f['obj'].lower()) for f in json.load(open(H / 'fixes.json'))}  # 12-07: n19 cut a fixes.json provider (fix_gate FAIL)
 for k, sym, loser, winner in rows:
+    if (sym, loser.lower()) in PINNED: skip['pinned-fix'] += 1; continue
     if loser.lower() in layout: kind, path = 'layout', snap / layout[loser.lower()]; rel = layout[loser.lower()]
     elif (ncls / (loser[:-4] + '.cpp')).exists(): kind, path = 'native', ncls / (loser[:-4] + '.cpp'); rel = path.relative_to(R).as_posix()
     else: skip['other'] += 1; continue
@@ -199,7 +201,8 @@ for path, cs in byfile.items():
         t = t[:s] + '// dedup: %s defined in %s' % (disp, winner) + nl * t[s:e].count('\n') + t[e:]
         tsv.append((kind, rel, disp, winner)); cnt[kind] += 1
     if cs[0][0] == 'layout': dst = out / cs[0][1]; dst.parent.mkdir(parents=True, exist_ok=True)
-    elif NATIVE: dst = path
+    elif NATIVE:  # 12-07: back up first (untracked natives lost their cut bodies once; inlined cuts must be restorable)
+        dst = path; bk = out / 'backup' / path.name; bk.parent.mkdir(parents=True, exist_ok=True); bk.write_bytes(open(path, 'rb').read())
     else: continue
     open(dst, 'w', encoding='latin-1', newline='').write(t)
 out.mkdir(parents=True, exist_ok=True)
