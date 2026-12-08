@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNATIVE_DEBUGSETTINGS_PENDING /GS-
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT
 // 2008-06 native RBX::DebugSettings (inactive); evidence in native-headers/v8datamodel/DebugSettings.h.
 // Verified by tests/record_native_settings_items.py (unit profile: document-swap flags). Bodies that need World::EThrottle
 // stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
@@ -52,31 +52,31 @@ namespace RBX
 		sing = NULL;
 	}
 
-	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc()         // 00564a60
-		: EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
-	{
-		addPair(DebugSettings::DontReport, "DontReport");
-		addPair(DebugSettings::Prompt, "Prompt");
-		addPair(DebugSettings::Report, "Report");
-	}
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::DebugSettings::ErrorReporting>::EnumDesc<enum RBX::DebugSettings::ErrorReporting> defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
 
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
-	Reflection::EnumDesc<World::EThrottle>::EnumDesc()                      // 00564be0
-		: EnumDescriptor("EnviromentalPhysicsThrottle", typeid(World::EThrottle))
-	{
-		addPair(World::DefaultAuto, "DefaultAuto");
-		addPair(World::Disabled, "Disabled");
-		addPair(World::Random, "Random");
-		addPair(World::Always, "Always");
-	}
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::World::EThrottle>::EnumDesc<enum RBX::World::EThrottle> defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
 #endif
 
-	Reflection::EnumDesc<Debugable::AssertAction>::EnumDesc()               // 00564d70
-		: EnumDescriptor("AssertAction", typeid(Debugable::AssertAction))
-	{
-		addPair(Debugable::CrashOnAssert, "CrashOnAssert");
-		addPair(Debugable::IgnoreAssert, "IgnoreAssert");
-	}
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::Debugable::AssertAction>::EnumDesc<enum RBX::Debugable::AssertAction> defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
 
 	// Dynamic initializers 007f2c30..007f3200, in this order (Functionality 5 = STANDARD, 4 = STREAMING).
 	static Reflection::PropDescriptor<DebugSettings, float> prop_ShaderModel("ShaderModel", "Profile", &DebugSettings::shaderModel, NULL, Reflection::PropertyDescriptor::STANDARD);
@@ -98,139 +98,139 @@ namespace RBX
 	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowPartCoords("ShowPartCoords", "Display", &DebugSettings::getShowPartCoordinateFrames, &DebugSettings::setShowPartCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowUnalignedParts("ShowUnalignedParts", "Display", &DebugSettings::getShowUnalignedParts, &DebugSettings::setShowUnalignedParts, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowModelCoords("ShowModelCoords", "Display", &DebugSettings::getShowModelCoordinateFrames, &DebugSettings::setShowModelCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords("ShowWorldCoords", "Display", &DebugSettings::getShowWorldCoordinateFrames, &DebugSettings::setShowWorldCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords("ShowWorldCoords", "Display", &DebugSettings::getShowWorldCoordinateFrames, &DebugSettings::setShowWorldCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
 	static Reflection::EnumPropDescriptor<DebugSettings, World::EThrottle> prop_PhysicsEnviromentalThrottle("PhysicsEnviromentalThrottle", "Throttle", &DebugSettings::getEnvironmentalThrottle, &DebugSettings::setEnvironmentalThrottle, Reflection::PropertyDescriptor::STANDARD);
 #endif
-	static Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle("30FpsThrottle", "Throttle", &DebugSettings::get30FpsThrottle, &DebugSettings::set30FpsThrottle, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics("DistributedPhysics", "Throttle", &DebugSettings::getDistributedPhysics, &DebugSettings::setDistributedPhysics, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle("30FpsThrottle", "Throttle", &DebugSettings::get30FpsThrottle, &DebugSettings::set30FpsThrottle, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics("DistributedPhysics", "Throttle", &DebugSettings::getDistributedPhysics, &DebugSettings::setDistributedPhysics, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, double> prop_ProfilerWindow("ProfilerWindow", "Profiling", &DebugSettings::getProfilerWindow, &DebugSettings::setProfilerWindow, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, double> prop_ProfilerBucketTimeSpan("ProfilerBucketTimeSpan", "Profiling", &DebugSettings::getProfilerBucketTimeSpan, &DebugSettings::setProfilerBucketTimeSpan, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, bool> prop_ValidatingDebug("ValidatingDebug", "Errors", &DebugSettings::getValidatingDebug, &DebugSettings::setValidatingDebug, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::EnumPropDescriptor<DebugSettings, Debugable::AssertAction> prop_AssertAction("AssertAction", "Errors", &DebugSettings::getAssertAction, &DebugSettings::setAssertAction, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::EnumPropDescriptor<DebugSettings, DebugSettings::ErrorReporting> prop_ErrorReporting("errorReporting", "Errors", &DebugSettings::getErrorReporting, &DebugSettings::setErrorReporting, Reflection::PropertyDescriptor::STANDARD);
 
-	DebugSettings::DebugSettings()
-		: stackTracingEnabled(true),
-		  ioEnabled(false),
-		  soundWarnings(false),
-		  errorReporting(Prompt)
-	{
-		setName("Diagnostics");
-	}
+	// dedup: RBX::DebugSettings::DebugSettings defined in client_app_v8datamodel_DebugSettings.cpp.obj
 
-	bool DebugSettings::getValidatingDebug() const
-	{
-		return Debugable::validatingDebug;
-	}
 
-	Debugable::AssertAction DebugSettings::getAssertAction() const
-	{
-		return Debugable::assertAction;
-	}
 
-	bool DebugSettings::getShowAnchoredParts() const
-	{
-		return PartInstance::showAnchoredParts;
-	}
 
-	bool DebugSettings::getShowUnalignedParts() const
-	{
-		return PartInstance::showUnalignedParts;
-	}
 
-	bool DebugSettings::getShowPartCoordinateFrames() const
-	{
-		return PartInstance::showPartCoord;
-	}
+
+
+
+	// dedup: RBX::DebugSettings::getValidatingDebug defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+	// dedup: RBX::DebugSettings::getAssertAction defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+	// dedup: RBX::DebugSettings::getShowAnchoredParts defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+	// dedup: RBX::DebugSettings::getShowUnalignedParts defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+	// dedup: RBX::DebugSettings::getShowPartCoordinateFrames defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
-	bool DebugSettings::getShowModelCoordinateFrames() const
-	{
-		return ModelInstance::showModelCoord;
-	}
+	// dedup: RBX::DebugSettings::getShowModelCoordinateFrames defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 #endif
 
-	void DebugSettings::setShowAnchoredParts(bool value)
-	{
-		if (value != PartInstance::showAnchoredParts)
-		{
-			PartInstance::showAnchoredParts = value;
-			raisePropertyChanged(prop_ShowAnchors);
-		}
-	}
+	// dedup: RBX::DebugSettings::setShowAnchoredParts defined in client_app_v8datamodel_DebugSettings.cpp.obj
 
-	void DebugSettings::setShowUnalignedParts(bool value)
-	{
-		if (value != PartInstance::showUnalignedParts)
-		{
-			PartInstance::showUnalignedParts = value;
-			raisePropertyChanged(prop_ShowPartCoords); // 00565c20 pushes prop_ShowPartCoords (009745dc), as the donor
-		}
-	}
 
-	void DebugSettings::setShowPartCoordinateFrames(bool value)
-	{
-		if (value != PartInstance::showPartCoord)
-		{
-			PartInstance::showPartCoord = value;
-			raisePropertyChanged(prop_ShowPartCoords);
-		}
-	}
 
-	void DebugSettings::setShowModelCoordinateFrames(bool value)    // 00565c80
-	{
-		if (value != ModelInstance::showModelCoord)
-		{
-			ModelInstance::showModelCoord = value;
-			raisePropertyChanged(prop_ShowModelCoords);
-		}
-	}
 
-	void DebugSettings::setValidatingDebug(bool value)
-	{
-		if (value != Debugable::validatingDebug)
-		{
-			Debugable::validatingDebug = value;
-			raisePropertyChanged(prop_ValidatingDebug);
-		}
-	}
+
+
+
+
+	// dedup: RBX::DebugSettings::setShowUnalignedParts defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
+
+	// dedup: RBX::DebugSettings::setShowPartCoordinateFrames defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
+
+	// dedup: RBX::DebugSettings::setShowModelCoordinateFrames defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
+
+	// dedup: RBX::DebugSettings::setValidatingDebug defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
 
 	// 00565da0. Not counted exact: identity-registry also names 00565d40 and 00448ed0 setAssertAction (library-replay
 	// evidence); by source order and its int global 0x97ac54 / prop 0x9744f4, 00565d40 is setEnvironmentalThrottle (proposal).
-	void DebugSettings::setAssertAction(Debugable::AssertAction value)
-	{
-		if (value != Debugable::assertAction)
-		{
-			Debugable::assertAction = value;
-			raisePropertyChanged(prop_AssertAction);
-		}
-	}
+	// dedup: RBX::DebugSettings::setAssertAction defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
 
 #ifdef NATIVE_DEBUGSETTINGS_PENDING
-	World::EThrottle DebugSettings::getEnvironmentalThrottle() const
-	{
-		return World::environmentalThrottle;
-	}
+	// dedup: RBX::DebugSettings::getEnvironmentalThrottle defined in client_app_v8datamodel_DebugSettings.cpp.obj
 
-	void DebugSettings::setEnvironmentalThrottle(World::EThrottle value)
-	{
-		if (value != World::environmentalThrottle)
-		{
-			World::environmentalThrottle = value;
-			raisePropertyChanged(prop_PhysicsEnviromentalThrottle);
-		}
-	}
+
+
+
+	// dedup: RBX::DebugSettings::setEnvironmentalThrottle defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
 #endif
 
-	void DebugSettings::setErrorReporting(ErrorReporting value)
-	{
-		if (value != errorReporting)
-		{
-			errorReporting = value;
-			raisePropertyChanged(prop_ErrorReporting);
-		}
-	}
+	// dedup: RBX::DebugSettings::setErrorReporting defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
+
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
@@ -259,37 +259,37 @@ template class std::vector<enum RBX::Debugable::AssertAction,std::allocator<enum
 template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
 
 namespace RBX {
-float DebugSettings::shaderModel() const
-{
-	return Render::SpecData().shaderModel;
-}
+// dedup: RBX::DebugSettings::shaderModel defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 }
 
 namespace RBX {
-int DebugSettings::ram(void) const
-{
-    return RBX::Render::SpecData().ram;
-}
+// dedup: RBX::DebugSettings::ram defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 }
 
 namespace RBX {
-int DebugSettings::cpuSpeed() const
-{
-    return Render::SpecData().CPUSpeed;
-}
+// dedup: RBX::DebugSettings::cpuSpeed defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 }
 
 namespace RBX {
-int DebugSettings::cpuCount() const
-{
-    return Render::SpecData().cpuCount;
-}
+// dedup: RBX::DebugSettings::cpuCount defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 }
 
 namespace RBX {
-int DebugSettings::videoMemory() const
-{
-	return Render::SpecData().videoMemory;
-}
+// dedup: RBX::DebugSettings::videoMemory defined in client_app_v8datamodel_DebugSettings.cpp.obj
+
+
+
 }
 

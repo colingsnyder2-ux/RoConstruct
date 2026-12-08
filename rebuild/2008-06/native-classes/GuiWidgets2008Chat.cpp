@@ -22,46 +22,46 @@
 
 namespace RBX
 {
-	bool ChatButton::isVisible() const
-	{
-		Network::Players* players = ServiceProvider::find<Network::Players>(this);
-		return players && players->getLocalPlayer() && Network::Players::clientIsPresent(this, true);
-	}
+	// dedup: RBX::ChatButton::isVisible defined in client_app_gui_ChatWidget.cpp.obj
+
+
+
+
 
 // dedup: UnifiedWidget::process defined in Fn_00574e70.obj
 	// 0064ead0: Rect::pointInRect(Vector2int16) out of line (call 00573130 at 0064eb3b) through the widget-rect-2008
 	// header profile of native-flags, as Widget.cpp's Widget::processMouse.
-	GuiResponse ChatWidget::process(const GuiEvent& event)
-	{
-		// The range test (cmp 1 / jl, cmp 7 / jg at 0064eb0e) is the inline isMouseEvent of the 2008 build, written out
-		// as in Widget::process (native-classes/Widget.cpp): the donor UIEvent::isMouseEvent compares each type.
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE
-			&& event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP
-			&& getMyRect().pointInRect(event.mousePosition))
-		{
-			if (Network::Players* players = ServiceProvider::find<Network::Players>(this))
-			{
-				ServiceProvider::create<Soundscape::SoundService>(this)->playSound(CLICK_SOUND);
-				std::string message = "/sc " + code;   // a named temporary, then copied into the by-value argument
-				players->chat(message);
-				return GuiResponse::finished();
-			}
-		}
-		return UnifiedWidget::process(event);
-	}
+	// dedup: RBX::ChatWidget::process defined in client_app_gui_ChatWidget.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #ifdef NATIVE_GUIWIDGETS_PENDING
 	// 00656940: still needs the donor's inline Instance::getRootAncestor overloads in core v8tree/Instance.h (owner:
 	// Instance core header).
-	std::string EquationDisplay::getLabel() const
-	{
-		// core header has only the member getRootAncestor(); the null test is the donor static's
-		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
-		{
-			std::string value = evaluator->evaluate(equation);   // a named local (EH state 0 at 006569cc)
-			return label + " " + value;
-		}
-		return label;
-	}
+	// dedup: RBX::EquationDisplay::getLabel defined in client_app_gui_ChatWidget.cpp.obj
+
+
+
+
+
+
+
+
+
 #endif
 }

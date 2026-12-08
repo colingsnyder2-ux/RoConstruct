@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /U_RELEASEASSERT
 // Inactive 2008-06 native recovery: the ChangeHistoryService.cpp unit of the application range 00588000..0058c91f
 // (ChangeHistoryService, HistoryRecord, HistoryItem), one translation unit as in the original. Layout from the
 // committed read-only native v8datamodel/ChangeHistoryService.h / HistoryRecord.h (0x1a4 from 004150d0, HistoryRecord
@@ -56,15 +56,15 @@ RBX::HistoryRecord::HistoryRecord(ChangeHistoryService* owner)
 {
 }
 
-void RBX::HistoryItem::captureProperty(const Reflection::PropertyDescriptor* property)
-{
-    if (property->isReadOnly()) return;
-    if (property->isWriteOnly()) return;
-    Reflection::Value value;
-    property->getVariant(object.get(), value);
-    const Reflection::PropertyDescriptor* key = property;
-    properties[key] = value;
-}
+// dedup: RBX::HistoryItem::captureProperty defined in client_app_v8datamodel_V8datamodelMiscC.cpp.obj
+
+
+
+
+
+
+
+
 
 void RBX::HistoryItem::reset()
 {
@@ -364,27 +364,27 @@ RBX::ChangeHistoryService::~ChangeHistoryService()
     delete current;
 }
 
-void RBX::ChangeHistoryService::onHistoryAdded(boost::shared_ptr<Instance> instance)
-{
-    if (playing) return;
-    if (instance.get() == this) return;
-    if (dynamic_cast<Service*>(instance.get())) return;
-    if (current) current->get(instance)->captureAll();
-}
+// dedup: RBX::ChangeHistoryService::onHistoryAdded defined in client_app_v8datamodel_ChangeHistoryService.cpp.obj
 
-void RBX::ChangeHistoryService::onHistoryRemoving(boost::shared_ptr<Instance> instance)
-{
-    if (playing) return;
-    if (instance.get() == this) return;
-    if (dynamic_cast<Service*>(instance.get())) return;
-    if (current) current->get(instance)->reset();
-}
 
-void RBX::ChangeHistoryService::onHistoryChanged(boost::shared_ptr<Instance> instance,
-    const Reflection::PropertyDescriptor* property)
-{
-    if (!playing && instance.get() != this && current) current->get(instance)->update(property);
-}
+
+
+
+
+
+// dedup: RBX::ChangeHistoryService::onHistoryRemoving defined in client_app_v8datamodel_ChangeHistoryService.cpp.obj
+
+
+
+
+
+
+
+// dedup: RBX::ChangeHistoryService::onHistoryChanged defined in client_app_v8datamodel_ChangeHistoryService.cpp.obj
+
+
+
+
 
 typedef std::list<RBX::HistoryRecord*>::iterator HistoryIterator;
 namespace std {
@@ -410,32 +410,32 @@ void RBX::ChangeHistoryService::reset()
     backward = history.begin();
 }
 
-void RBX::ChangeHistoryService::setEnabled(bool value)
-{
-    Security::Context::current().requirePermission(Security::Administrator, "ChangeHistoryService.enabled");
-    if (value != enabled) {
-        enabled = value;
-        if (value) start();
-        else {
-            reset();
-            connectionAdded.disconnect();
-            connectionRemoved.disconnect();
-            connectionChanged.disconnect();
-        }
-    }
-}
+// dedup: RBX::ChangeHistoryService::setEnabled defined in client_app_v8datamodel_ChangeHistoryService.cpp.obj
 
-void RBX::ChangeHistoryService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-{
-    if (oldProvider) {
-        reset();
-        connectionAdded.disconnect();
-        connectionRemoved.disconnect();
-        connectionChanged.disconnect();
-        context = NULL;
-    }
-    if (newProvider) context = const_cast<ServiceProvider*>(newProvider);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// dedup: RBX::ChangeHistoryService::onServiceProvider defined in client_app_v8datamodel_ChangeHistoryService.cpp.obj
+
+
+
+
+
+
+
+
+
+
 
 namespace RBX { namespace Reflection {
 template<class S>
@@ -463,30 +463,30 @@ boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
 }}
 
 
-void RBX::ChangeHistoryService::start()
-{
-    current = new HistoryRecord(this);
-    forward = history.end();
-    backward = history.begin();
-    context->visitDescendents(boost::bind(&ChangeHistoryService::onHistoryAdded, this, _1));
-    if (enabled) {
-        commit("base");
-        while (history.size() > 1) mergeFirst();
-    }
-    connectionAdded = Instance::event_descendentAdded.connect(context, boost::bind(&ChangeHistoryService::onHistoryAdded, this, _1), 10);
-    connectionRemoved = Instance::event_descendentRemoving.connect(context, boost::bind(&ChangeHistoryService::onHistoryRemoving, this, _1), 10);
-    connectionChanged = Instance::event_itemChanged.connect(context, boost::bind(&ChangeHistoryService::onHistoryChanged, this, _1, _2), 10);
-}
+// dedup: RBX::ChangeHistoryService::start defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace RBX {
-void ChangeHistoryService::initializeBase()
-{
-    if (enabled) {
-        commit("base");
-        while (history.size() > 1)
-            mergeFirst();
-    }
-}
+// dedup: RBX::ChangeHistoryService::initializeBase defined in client_app_v8datamodel_ChangeHistoryService.cpp.obj
+
+
+
+
+
+
+
 }
 
 namespace RBX {

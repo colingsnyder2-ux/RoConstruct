@@ -8,21 +8,21 @@ boost::once_flag flag = BOOST_ONCE_INIT;
 
 boost::mutex& moo2();   // defined in FamD_Moo2.cpp
 
-void initMoo()
-{
-	moo2();
-}
+// dedup: initMoo defined in client_app_util_Name.cpp.obj
+
+
+
 
 static const RBX::Name* nullName;
 static void initNullName() { nullName = &RBX::Name::declare("", 0); }
 
 namespace RBX
 {
-	boost::mutex& Name::mutex()
-	{
-		boost::call_once(initMoo, flag);
-		return moo2();
-	}
+	// dedup: RBX::Name::mutex defined in client_app_util_Name.cpp.obj
+
+
+
+
 
 	std::map<int, Name*>& Name::dictionary()
 	{
@@ -43,29 +43,29 @@ namespace RBX
 		return *nullName;
 	}
 
-	const Name& Name::declare(const char* sName, int dictionaryIndex)
-	{
-		if (!sName)
-			return getNullName();
+	// dedup: RBX::Name::declare defined in client_app_util_Name.cpp.obj
 
-		boost::mutex::scoped_lock scoped_lock(mutex());
 
-		NamMap::iterator iter = namMap().find(std::string(sName));
-		if (iter != namMap().end())
-		{
-			if (dictionaryIndex != -1)
-			{
-				iter->second->dictionaryIndex = dictionaryIndex;
-				dictionary()[dictionaryIndex] = iter->second;
-			}
-			return *iter->second;
-		}
-		else
-		{
-			Name* name = new Name(sName, dictionaryIndex);
-			namMap()[sName] = name;
-			dictionary()[dictionaryIndex] = name;
-			return *name;
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

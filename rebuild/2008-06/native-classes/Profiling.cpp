@@ -10,11 +10,11 @@ namespace RBX
 	{
 		DWORD Mark::markTlsIndex = NULL;
 
-		void init(bool enabled)
-		{
-			if (enabled)
-				Mark::markTlsIndex = TlsAlloc();
-		}
+		// dedup: RBX::Profiling::init defined in client_app_util_Profiling.cpp.obj
+
+
+
+
 
 		Bucket::Bucket()
 			: sampleTimeSpan(0),

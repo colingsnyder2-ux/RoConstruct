@@ -24,22 +24,22 @@ void Instance::setName(const std::string& value)
 }
 
 // 00557490
-void Instance::onChildChanged(Instance* instance, const PropertyChanged& event)
-{
-    Instance* p = parent;
-    if (p)
-        p->onChildChanged(instance, event);
-}
+// dedup: RBX::Instance::onChildChanged defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
 
 // 005574b0
-bool Instance::contains(const Instance* child) const
-{
-    for (; child != NULL; child = child->parent) {
-        if (child == this)
-            return true;
-    }
-    return false;
-}
+// dedup: RBX::Instance::contains defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
 
 // 00557950
 Instance* Instance::findFirstChildByName(const std::string& findName) const
@@ -55,11 +55,11 @@ Instance* Instance::findFirstChildByName(const std::string& findName) const
 }
 
 // 0055afd0
-void Instance::removeAllChildren()
-{
-    while (children)
-        children->back()->setParent(NULL);
-}
+// dedup: RBX::Instance::removeAllChildren defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
 
 // for_eachChild<RaiseDescendentAdded2> 00558ff0 (the functor is inlined; the class is a friend of Instance)
 class RaiseDescendentAdded2 {
@@ -78,91 +78,91 @@ public:
 };
 
 // 00559230: tail-calls for_eachChild 00558ff0
-void Instance::onAddListener(Listener<Instance, DescendantAdded>* listener) const
-{
-    for_eachChild(RaiseDescendentAdded2(this, listener));
-}
+// dedup: RBX::Instance::onAddListener defined in client_app_v8tree_Instance.cpp.obj
+
+
+
 
 // 00558d90: end() is read before begin(), as in for_eachChild
-void Instance::onAddListener(Listener<Instance, ChildAdded>* listener) const
-{
-    if (children) {
-        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator end = c->end();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin();
-        for (; iter != end; ++iter)
-            Notifier<Instance, ChildAdded>::raise(ChildAdded(iter->get()), listener);
-    }
-}
+// dedup: RBX::Instance::onAddListener defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+
+
 
 // 0055acc0; Notifier<Instance, AncestorChanged>::raise 00558730
-void Instance::onAncestorChanged(const AncestorChanged& event)
-{
-    typedef std::vector<boost::shared_ptr<Instance> >::const_iterator Iterator;
-    if (children) {
-        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > r = children.read();
-        for (Iterator it = r->begin(); it != r->end(); it++)
-            (*it)->onAncestorChanged(event);
-    }
-    event_ancestryChanged.fire(this, shared_from(event.child));
-    Notifier<Instance, AncestorChanged>::raise(event);
-}
+// dedup: RBX::Instance::onAncestorChanged defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+
+
+
 
 // 0055ae20; DescendantAdded ctor 00558910, raise 00557e80. Batch 32: getParent() (the openrbx donor spelling) in
 // place of the direct parent field read gives the target register choice (eax / ecx); the field read loaded edx / eax.
-void Instance::onDescendentAdded(Instance* instance)
-{
-    if (Notifier<Instance, DescendantAdded>::hasListeners())
-        Notifier<Instance, DescendantAdded>::raise(DescendantAdded(instance, instance->getParent()));
-    event_descendentAdded.fire(this, shared_from(instance));
-}
+// dedup: RBX::Instance::onDescendentAdded defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
 
 // 0055ae90; Notifier<Instance, DescendantRemoving>::raise 00558660
-void Instance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
-{
-    event_descendentRemoving.fire(this, instance);
-    if (Notifier<Instance, DescendantRemoving>::hasListeners())
-        Notifier<Instance, DescendantRemoving>::raise(DescendantRemoving(instance, shared_from(instance->parent)));
-}
+// dedup: RBX::Instance::onDescendentRemoving defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
 
 // 0055b6a0
-void Instance::readChildren(const XmlElement* element, IReferenceBinder& binder)
-{
-    if (element) {
-        for (const XmlElement* current = element->findFirstChildByTag(tag_Item); current != NULL;
-             current = element->findNextChildWithSameTag(current))
-            readChild(current, binder);
-    }
-}
+// dedup: RBX::Instance::readChildren defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
 
 // 00559170
-void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
-{
-    const Name* value = NULL;
-    if (const XmlAttribute* attribute = propertyElement->findAttribute(name_name)) {
-        if (attribute->getValue(value)) {
-            Reflection::PropertyIterator iter = findProperty(*value);
-            if (iter != properties_end())
-                (*iter).read(propertyElement, binder);
-        }
-    }
-}
+// dedup: RBX::Instance::readProperty defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+
+
+
 
 // 00558c50; XmlElement(Name, InstanceHandle) 00417510, addAttribute<const Name*> 00557e30, addAttribute<InstanceHandle> 00558830 / XmlAttribute 00558030
-XmlElement* Instance::write()
-{
-    if (archivable) {
-        if (getClassName() != Name::getNullName()) {
-            XmlElement* element = new XmlElement(tag_Item);
-            element->addAttribute(tag_class, &getClassName());
-            element->addAttribute(name_referent, InstanceHandle(this));
-            writeProperties(element->addChild(tag_Properties));
-            writeChildren(element);
-            return element;
-        }
-    }
-    return new XmlElement(tag_External, InstanceHandle(this));
-}
+// dedup: RBX::Instance::write defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 template<>
 inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
@@ -174,26 +174,33 @@ Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIter
 
 // 00558b80. Batch 32: the donor while loop with a named descriptor keeps the DescribedBase conversion of this
 // inside the loop as the target does (the for loop hoisted it, 192 B).
-void Instance::writeProperties(XmlElement* container) const
-{
-    Reflection::ConstPropertyIterator iter = properties_begin();
-    while (iter != properties_end()) {
-        const Reflection::PropertyDescriptor& descriptor = iter.getDescriptor();
-        XmlElement* child = descriptor.write(this, false);
-        if (child)
-            container->addChild(child);
-        ++iter;
-    }
-}
+// dedup: RBX::Instance::writeProperties defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+
+
+
 
 // 0055b4a0; std::for_each<bind_t<mf0<void, Instance> > > 00558fa0
-void Instance::remove()
-{
-    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
-    setParent(NULL);
-    if (c)
-        std::for_each(c->begin(), c->end(), boost::bind(&Instance::remove, _1));
-}
+// dedup: RBX::Instance::remove defined in client_app_v8tree_Instance.cpp.obj
+
+
+
+
+
+
+
+// getChildren2 is now declared by v8tree/Instance.h (005580e0), so it left the pending block below.
+// 005580e0
+// dedup: RBX::Instance::getChildren2 defined in client_app_v8tree_Instance.cpp.obj
+
+
+
 
 #ifdef NATIVE_APPUNIT558_PENDING
 // Bodies that need declarations v8tree/Instance.h does not have yet (proposal; the recorder builds them against a
@@ -262,12 +269,6 @@ Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) c
     return NULL;
 }
 
-// 005580e0
-boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()
-{
-    return children.read();
-}
-
 // 00558970
 boost::shared_ptr<Instance> Instance::findFirstChildByName2(std::string findName, bool recursive)
 {
@@ -284,6 +285,28 @@ template class RBX::Reflection::TSignalDesc<void __cdecl(boost::shared_ptr<RBX::
 // (registry name is the void(float,float) twin) calls signal1<void, const PropertyDescriptor*>::connect(slot, at)
 // 005594c0 (registry placeholder func_005594c0, 275 B, ret 0xc); the GenericSlotAdapter functor_manager manager 00559430
 // / manage 005595e0 follow it in this unit.
+// SignalDescImpl<1, S> members that reflection/signal.h only declares (same shape as ValueDouble2008.cpp). 0055b3c0
+// reads type_info 00943ad0 in manager 00559430 (GenericSlotAdapter functor) and calls the slot<function<...> >
+// ctor 0055a830 from 0055b414, the signal1 connect 005594c0 from 0055b434.
+namespace RBX
+{
+	namespace Reflection
+	{
+		// slot ctor 0055a830, functor_manager manager 00559430 / manage 005595e0 instantiate from this body
+		template<typename S>
+		SignalDescImpl<1, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper)
+			: wrapper(wrapper)
+		{
+		}
+
+		// 0055b3c0
+		template<typename S>
+		boost::signals::connection SignalDescImpl<1, S>::connectGeneric(SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		{
+			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+		}
+	}
+}
 template class RBX::Reflection::SignalDescImpl<1,void __cdecl(const RBX::Reflection::PropertyDescriptor*)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(const RBX::Reflection::PropertyDescriptor*)>;
 template class boost::signal1<void,const RBX::Reflection::PropertyDescriptor*,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(const RBX::Reflection::PropertyDescriptor*),std::allocator<void> > >;
@@ -305,4 +328,4 @@ template class std::vector<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> 
 template class std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
 
 // Methods recovered from exact mined packets: field offsets mapped to this header by compiler layout.
-bool RBX::Instance::isDescendentOf(RBX::Instance const * node) const { Instance* p = parent; while (node != p) { if (!p) return false; p = p->parent; } return true; }
+// dedup: RBX::Instance::isDescendentOf defined in client_app_v8tree_Instance.cpp.obj
