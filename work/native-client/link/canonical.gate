@@ -1,1 +1,1 @@
-GATE n25 PASS undefs=1 usyms=1 stable=1 usyms_old=1 stable_old=1 live=1 livestable=1 dups=603 probe=ok walk 2/2 fix_gate PASS bdiff=80
+GATE n28 PASS undefs=1 usyms=1 stable=1 usyms_old=1 stable_old=1 live=1 livestable=1 dups=492 probe=ok walk 2/2 fix_gate PASS bdiff=79
