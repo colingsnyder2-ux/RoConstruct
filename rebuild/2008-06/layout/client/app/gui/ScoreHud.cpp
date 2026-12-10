@@ -126,17 +126,22 @@ namespace RBX
 #include "v8datamodel/Team.h"
 #include "util/Color.h"
 // dedup anchor: ChatOutput::onEvent (cut) was the TU emitting header-inline Color::* COMDATs;
-// this TU references them extern. Address-take forces emission here (same symbols, COMDAT-folded).
-namespace {
-const G3D::Color3& (*volatile roc_color_pink)() = &RBX::Color::pink;
-const G3D::Color3& (*volatile roc_color_yellow)() = &RBX::Color::yellow;
-const G3D::Color3& (*volatile roc_color_orange)() = &RBX::Color::orange;
-const G3D::Color3& (*volatile roc_color_purple)() = &RBX::Color::purple;
-const G3D::Color3& (*volatile roc_color_green)() = &RBX::Color::green;
-const G3D::Color3& (*volatile roc_color_blue)() = &RBX::Color::blue;
-const G3D::Color3& (*volatile roc_color_red)() = &RBX::Color::red;
-const G3D::Color3& (*volatile roc_color_fromIndex8)(int) = &RBX::Color::colorFromIndex8;
+// this TU references them extern. Call (auto_inline off) forces emission here (COMDAT-folded).
+#pragma auto_inline(off)
+__declspec(noinline) void roc_color_anchor()
+{
+	volatile const G3D::Color3* sink;
+	sink = &RBX::Color::pink();
+	sink = &RBX::Color::yellow();
+	sink = &RBX::Color::orange();
+	sink = &RBX::Color::purple();
+	sink = &RBX::Color::green();
+	sink = &RBX::Color::blue();
+	sink = &RBX::Color::red();
+	sink = &RBX::Color::colorFromIndex8(0);
+	(void)sink;
 }
+#pragma auto_inline(on)
 #include <boost/lexical_cast.hpp>
 
 namespace RBX
