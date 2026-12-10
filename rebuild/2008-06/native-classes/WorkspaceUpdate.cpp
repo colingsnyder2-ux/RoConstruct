@@ -113,50 +113,50 @@ namespace RBX
 	// from the disassembly: find<ControllerService> 005a32e0, hardwareDevice (+0x130), then UserInputBase::centerCursor
 	// (slot +0x10) and setWrapMode(WRAP_CENTER) (slot +8) when entering, else setWrapMode(WRAP_AUTO) unless
 	// inMouselookMode (+0x3f8) is set. The 2008 body does not store the field.
-	void Workspace::setInMouselookMode(bool value)
-	{
-		if (ControllerService* controllerService = ServiceProvider::find<ControllerService>(this))
-		{
-			if (UserInputBase* userInput = controllerService->getHardwareDevice())
-			{
-				if (value)
-				{
-					userInput->centerCursor();
-					userInput->setWrapMode(UserInputBase::WRAP_CENTER);
-				}
-				else if (!inMouselookMode)
-				{
-					userInput->setWrapMode(UserInputBase::WRAP_AUTO);
-				}
-			}
-		}
-	}
+	// dedup: RBX::Workspace::setInMouselookMode defined in OneBuildWorkspaceOnServiceProvider.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// @005a3470 ?onEvent@Workspace@RBX@@EAEXPBVRunService@2@VHeartbeat@2@@Z
 	// Entered with the Listener<RunService, Heartbeat> subobject (Workspace+0x384).
-	void Workspace::onEvent(const RunService*, Heartbeat)
-	{
-		onMovingHeartbeat();
+	// dedup: RBX::Workspace::onEvent defined in OneBuildWorkspaceOnServiceProvider.obj
 
-		if (idleMouseEvent.eventType == UIEvent::MOUSE_IDLE)
-			currentCommand->onMouseIdle(idleMouseEvent);
 
-		if (!Network::Players::findLocalCharacter(this))
-		{
-			if (ControllerService* controllerService = ServiceProvider::find<ControllerService>(this))
-			{
-				if (UserInputBase* userInput = controllerService->getHardwareDevice())
-				{
-					MovementKeys keys;
-					userInput->getMovementKeys(keys);
-					if (keys.any())
-						getCamera()->moveWithKeys(keys, unknown0x3cc++);
-					else
-						unknown0x3cc = 0;
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 	// INFERRED: render3dAdorn's `if (sel)` is a direct createService(true) 00581cc0 call (no out-of-line conversion);
@@ -165,33 +165,33 @@ namespace RBX
 	template<> inline ServiceClient<Selection>::operator Selection*() { return createService(true); }
 
 	// @005a5890 ?setImageServerView@Workspace@RBX@@QAEXABVRect2D@G3D@@@Z
-	void Workspace::setImageServerView(const G3D::Rect2D& viewPortRect)
-	{
-		verifyCamera();
+	// dedup: RBX::Workspace::setImageServerView defined in OneBuildWorkspaceOnServiceProvider.obj
 
-		HopperBin* superHack = NULL;
 
-		for (size_t i = 0; i < numChildren(); i++)
-		{
-			HopperBin* hopperBin = dynamic_cast<HopperBin*>(getChild(i));
-			ILocation* location = dynamic_cast<ILocation*>(getChild(i));
-			IRenderable* renderable = dynamic_cast<IRenderable*>(getChild(i));
 
-			if (location && renderable)
-			{
-				G3D::CoordinateFrame modelCoord = location->getLocation();
-				getCamera()->setImageServerViewNoLerp(modelCoord, viewPortRect);
-			}
 
-			if (hopperBin)
-				superHack = hopperBin;
-		}
 
-		if (superHack)
-			superHack->setParent(ServiceProvider::create<StarterPackService>(this));
 
-		imageServerViewHack = (imageServerViewHack <= 0);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// @005a0690 (unit-local helper of render3dAdorn, bound through boost::bind; for_each instance 005a1890)
 	static void DrawAdorn(boost::shared_ptr<Instance> wsi, Adorn* adorn, SelectState selectState, Workspace* workspace)
@@ -204,42 +204,42 @@ namespace RBX
 	}
 
 	// @005a59e0 ?render3dAdorn@Workspace@RBX@@UAEXPAVAdorn@2@@Z
-	void Workspace::render3dAdorn(Adorn* adorn)
-	{
-		verifyCamera();
+	// dedup: RBX::Workspace::render3dAdorn defined in OneBuildWorkspaceOnServiceProvider.obj
 
-		viewPort = adorn->getViewport();
 
-		ServiceClient<Selection> sel(this);
-		if (sel)
-			std::for_each(sel->selection->begin(), sel->selection->end(), boost::bind(&DrawAdorn, _1, adorn, SELECT_NORMAL, this));
 
-		render3dAdornItems(adorn);
 
-		if (showWorldCoord)
-		{
-			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
-			adorn->axes(G3D::Color3::red(), G3D::Color3::green(), G3D::Color3::blue(), 50.0f);
-		}
 
-		if (showHashGrid)
-		{
-			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
-			adorn->box(G3D::AABox(G3D::Vector3(28, 4, 12), G3D::Vector3(32, 8, 16)), G3D::Color4(1.0f, 0.2f, 0.2f, 0.5f), G3D::Color4::zero());
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// @005a3d40 (205 B, registry placeholder func_005a3d40; INFERRED name startDecalDrag, later Roblox
 	// Workspace::startDecalDrag). Identity: called by RootInstance::insertInstances 005911d0 with the inserted Decal;
 	// ServiceClient<Selection> local (createService 00581cc0) then Selection::setSelection 00567770 when decal is set,
 	// new DecalTool (0x50, inline ctor 005a19f0 emitted in this unit) and setMouseCommand 005a1fc0.
-	void Workspace::startDecalDrag(Decal* decal)
-	{
-		ServiceClient<Selection> selection(this);
-		if (decal)
-			selection->setSelection(decal);
-		setMouseCommand(new DecalTool(this, decal));
-	}
+	// dedup: RBX::Workspace::startDecalDrag defined in OneBuildWorkspaceOnServiceProvider.obj
+
+
+
+
+
+
 
 #ifdef NATIVE_WORKSPACE_STATSCREATE_PENDING
 	// @005a66b0 ?onServiceProvider@Workspace@RBX@@EAEXPBVServiceProvider@2@0@Z

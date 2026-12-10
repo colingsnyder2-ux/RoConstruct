@@ -111,19 +111,19 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, int& value)                    // 004a6250
-		{
-			if (!stream.Read(value))
-				throw std::runtime_error("BitStream >> int failed");
-			return stream;
-		}
+		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value)           // 004a62d0
-		{
-			if (!stream.Read(value))
-				throw std::runtime_error("BitStream >> size_t failed");
-			return stream;
-		}
+
+
+
+
+
+		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
+
+
+
+
+
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned char value)           // 004a6350
 		{
@@ -131,12 +131,12 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned char& value)          // 004a6380
-		{
-			if (!stream.Read(value))
-				throw std::runtime_error("BitStream >> unsigned char failed");
-			return stream;
-		}
+		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
+
+
+
+
+
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, float value)                   // 004a6400
 		{
@@ -238,13 +238,13 @@ namespace RBX
 			}
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Vector3& value)     // 004a69a0
-		{
-			stream.Write(value.x);
-			stream.Write(value.y);
-			stream.Write(value.z);
-			return stream;
-		}
+		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
+
+
+
+
+
+
 
 		void rationalize(G3D::CoordinateFrame& value)                                           // 004a6a00
 		{
@@ -260,25 +260,25 @@ namespace RBX
 			}
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::CoordinateFrame& value) // 004a6ab0
-		{
-			G3D::CoordinateFrame cf = value;
-			rationalize(cf);
-			writeBrickVector(stream, cf.translation);
-			if (Math::isAxisAligned(cf.rotation))
-			{
-				stream.Write(true);
-				int orientId = Math::getOrientId(cf.rotation);
-				stream.WriteBits((unsigned char*)&orientId, 6);
-			}
-			else
-			{
-				stream.Write(false);
-				Quaternion q(cf.rotation);
-				stream.WriteNormQuat(q.w, q.x, q.y, q.z);
-			}
-			return stream;
-		}
+		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value)   // 004a6b80
 		{
@@ -362,12 +362,20 @@ namespace RBX
 
 	namespace Network
 	{
+		// INFERRED: an inline by-value BrickColor writer. 004a7570 copies the getValue<BrickColor> 004a7460 result into a
+		// second local before getClosestPaletteIndex 005b5c90 and loads the stream after it, the shape of a by-value
+		// parameter of an inlined helper (the out-of-line reader is operator>> 004a7000).
+		inline RakNet::BitStream& operator<<(RakNet::BitStream& stream, BrickColor value)
+		{
+			int index = value.getClosestPaletteIndex();
+			stream.WriteBits((unsigned char*)&index, 5);
+			return stream;
+		}
+
 		template<>
 		void serialize<BrickColor>(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a7570
 		{
-			BrickColor value = property.getValue<BrickColor>();
-			int index = value.getClosestPaletteIndex();
-			bitStream.WriteBits((unsigned char*)&index, 5);
+			bitStream << property.getValue<BrickColor>();
 		}
 
 		template<>

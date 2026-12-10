@@ -1460,42 +1460,42 @@ void CXTPToolTipContext::CHTMLToolTip::OnVisibleChanged(BOOL bVisble)
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-CXTPToolTipContext::CXTPToolTipContext()
-{
-	m_pToolTip = 0;
-	m_bShowTitleAndDescription = FALSE;
-	m_bShowImage = FALSE;
-	m_nImageSize = ICON_BIG;
-	m_nImageBase = 0;
-	m_toolStyle = xtpToolTipStandard;
-	m_nMaxTipWidth = ::GetSystemMetrics(SM_CXSCREEN) / 2;
-	ZeroMemory(&m_lastInfo, sizeof(m_lastInfo));
-
-	m_dwComCtlVersion = XTPSystemVersion()->GetComCtlVersion();
-
-	m_clrTipTextColor = m_clrTipBkColor = COLORREF_NULL;
-	m_nIconTitle = TTI_INFO;
-	m_dwStyle = TTS_NOPREFIX;
-	m_rcMargin.SetRect(0, 0, 0, 0);
-
-	m_nDelayAutoPop = m_nDelayInitial = m_nDelayReshow = -1;
+// dedup: CXTPToolTipContext::CXTPToolTipContext defined in Fn_0070b8e0.obj
 
 
-	NONCLIENTMETRICS ncm;
-	::ZeroMemory(&ncm, sizeof(NONCLIENTMETRICS));
-
-	ncm.cbSize = sizeof(NONCLIENTMETRICS);
-	VERIFY(::SystemParametersInfo(SPI_GETNONCLIENTMETRICS,
-		sizeof(NONCLIENTMETRICS), &ncm, 0));
-
-	ncm.lfStatusFont.lfWeight = FW_NORMAL;
-	m_fnt.CreateFontIndirect(&ncm.lfStatusFont);
-
-	ncm.lfStatusFont.lfWeight = FW_BOLD;
-	m_fntTitle.CreateFontIndirect(&ncm.lfStatusFont);
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 CXTPToolTipContext::~CXTPToolTipContext()
 {

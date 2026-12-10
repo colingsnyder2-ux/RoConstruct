@@ -92,10 +92,10 @@ namespace RBX
 	// 00598d20: getter of the "CanCollide" descriptor (initializer 007f4892). Reads Primitive +0xa8 (dragging) and
 	// +0xab; the 2008 +0xab flag is the inverted collide flag (setter 0059dd80 stores !value there), which the shared
 	// Primitive header currently names canSleep.
-	bool PartInstance::getCanCollide() const
-	{
-		return !primitive.getDragging() && !primitive.getCanSleep();
-	}
+	// dedup: RBX::PartInstance::getCanCollide defined in Fn_00598d20.obj
+
+
+
 
 	// 0059dd80: setter of the "CanCollide" descriptor (initializer 007f487b); Primitive 005e75e0, prop 00976000.
 	void PartInstance::setCanCollide(bool value)
@@ -108,38 +108,16 @@ namespace RBX
 		}
 	}
 
-	// 00598d70: out-of-line Primitive::getExtentsWorld 00598b60
-	Extents PartInstance::getExtentsWorld() const
-	{
-		return primitive.getExtentsWorld();
-	}
-
 	// 00598d90
-	Extents PartInstance::getExtentsLocal() const
-	{
-		return primitive.getExtentsLocal();
-	}
+	// dedup: RBX::PartInstance::getExtentsLocal defined in Fn_00598d90.obj
+
+
+
 
 	// 00975f89: debug flag (rbxgs patch name showContactPoints), the byte before highlightSleepParts 00975f8a in the
 	// 0x975f89..8f run of PartInstance debug bools; tested first by shouldRender3dAdorn 00599fa0 (00599ff6) and by the
 	// contact loop of render3dAdorn 0059e4d0 (0059e99e). Zero-initialized like its neighbours.
 	bool PartInstance::showContactPoints = false;
-
-	// 00599fa0: IRenderable override (this = PartInstance + 0x1cc). Tests the static bools in the order 00975f89
-	// (showContactPoints), 8a highlightSleepParts, 8b highlightAwakeParts, 8d showPartCoord, 8c showAnchoredParts,
-	// 8e showUnalignedParts, 8f showSpanningTree (render3dAdorn 0059e4d0 reads 8a/8b at 0059e581/0059e633).
-	bool PartInstance::shouldRender3dAdorn() const
-	{
-		return partType == Part::CYLINDER_PART ||
-			   SurfacesNeedAdorn ||
-			   showContactPoints ||
-			   highlightSleepParts ||
-			   highlightAwakeParts ||
-			   showPartCoord ||
-			   showAnchoredParts ||
-			   showUnalignedParts ||
-			   showSpanningTree;
-	}
 
 	// 0059b4f0: Workspace::getWorldIfInWorkspace 005a3390, Array append 0059a190,
 	// Dragger::safeMoveNoDrop 00610930 with World contact manager (+0x84 in the 2008 World: native-headers/engine-world,
@@ -170,11 +148,11 @@ namespace RBX
 	}
 
 	// 0059d370: GuidItem<Instance>::registerGuid 0049bba0, Primitive::setGuid 005e7450 (guid at +0x8)
-	void PartInstance::onGuidChanged()
-	{
-		registerGuid();
-		primitive.setGuid(guid);
-	}
+	// dedup: RBX::PartInstance::onGuidChanged defined in Fn_0059d370.obj
+
+
+
+
 
 	// 0059db90: Vector3::xxx 00518630, getGridCorner 005e82e0 / setGridSize 005e8470 / setGridCorner 005e8500,
 	// prop_Size 00976148 then prop_SizeUi 00976250, PersistentPart (+0x398) dirty, onExtentsChanged (vtable +0x50).
@@ -260,29 +238,6 @@ namespace RBX
 		}
 	}
 
-	// 0059ddc0: Primitive::setAnchor 005e80d0, prop_Anchored 00975fe4
-	void PartInstance::setAnchored(bool value)
-	{
-		if (value != primitive.getAnchor())
-		{
-			primitive.setAnchor(value);
-			raisePropertyChanged(prop_Anchored);
-		}
-	}
-
-	// 0059deb0: setter of the "Transparency" descriptor (initializer 007f46fb, getter 00598be0 reads +0x1e8).
-	// The identity registry (library-replay) labels this row setAlphaModifier; the descriptor and the +0x1e8 store
-	// prove it is setTransparency (transparency +0x1e8, prop_Transparency 00976128). The real setAlphaModifier is the
-	// next row 0059dee0 (+0x328, the field onCameraNear 0059e430 writes).
-	void PartInstance::setTransparency(float value)
-	{
-		if (value != transparency)
-		{
-			transparency = value;
-			raisePropertyChanged(prop_Transparency);
-		}
-	}
-
 	// 0059dee0 (registry placeholder func_0059dee0): alphaModifier +0x328, raises prop_Transparency 00976128. Also
 	// inlined into onCameraNear 0059e430, render3dAdorn 0059e80d and 0062d241.
 	void PartInstance::setAlphaModifier(float value)
@@ -307,15 +262,15 @@ namespace RBX
 	}
 
 	// 0059df40: color +0x1e4, prop_BrickColor 009762d0 then prop_Color 0097610c
-	void PartInstance::setColor(BrickColor value)
-	{
-		if (value != color)
-		{
-			color = value;
-			raisePropertyChanged(prop_BrickColor);
-			raisePropertyChanged(prop_Color);
-		}
-	}
+	// dedup: RBX::PartInstance::setColor defined in Fn_0059df40.obj
+
+
+
+
+
+
+
+
 
 	// 0059df10: setter of the "Reflectance" descriptor (initializer 007f4750); reflectance +0x1ec, prop_Reflectance 0097601c.
 	void PartInstance::setReflectance(float value)

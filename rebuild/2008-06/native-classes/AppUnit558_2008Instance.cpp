@@ -15,13 +15,13 @@
 
 namespace RBX {
 // 0055af90
-void Instance::setName(const std::string& value)
-{
-    if (name != value) {
-        name = value;
-        raisePropertyChanged(desc_Name);
-    }
-}
+// dedup: RBX::Instance::setName defined in OneBuildLayoutInstance.obj
+
+
+
+
+
+
 
 // 00557490
 // dedup: RBX::Instance::onChildChanged defined in client_app_v8tree_Instance.cpp.obj

@@ -434,33 +434,33 @@ bool GLCaps::hasBug_glMultiTexCoord3fvARB() {
     return bug_glMultiTexCoord3fvARB;
 }
 
-bool GLCaps::hasBug_normalMapTexGen() {
-    alwaysAssertM(_initialized, "GLCaps has not been initialized.");
-    return bug_normalMapTexGen;
-}
+// dedup: G3D::GLCaps::hasBug_normalMapTexGen defined in G3DGLCaps.obj
 
 
-bool GLCaps::hasBug_redBlueMipmapSwap() {
-    alwaysAssertM(_initialized, "GLCaps has not been initialized.");
-    return bug_redBlueMipmapSwap;
-}
 
 
-bool GLCaps::hasBug_mipmapGeneration() {
-    alwaysAssertM(_initialized, "GLCaps has not been initialized.");
-    return bug_mipmapGeneration;
-}
+
+// dedup: G3D::GLCaps::hasBug_redBlueMipmapSwap defined in G3DGLCaps.obj
 
 
-bool GLCaps::hasBug_slowVBO() {
-    alwaysAssertM(_initialized, "GLCaps has not been initialized.");
-    return bug_slowVBO;
-}
 
 
-bool GLCaps::supports(const std::string& extension) {
-    return extensionSet.contains(extension);
-}
+
+// dedup: G3D::GLCaps::hasBug_mipmapGeneration defined in G3DGLCaps.obj
+
+
+
+
+
+// dedup: G3D::GLCaps::hasBug_slowVBO defined in G3DGLCaps.obj
+
+
+
+
+
+// dedup: G3D::GLCaps::supports defined in G3DGLCaps.obj
+
+
 
 
 // dedup: G3D::GLCaps::supports defined in G3DGLCaps.obj

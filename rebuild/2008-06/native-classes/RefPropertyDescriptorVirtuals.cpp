@@ -10,12 +10,12 @@ namespace Reflection {
 // "Object" type instead, but this header's getRefValue() returns a raw
 // DescribedBase*, so provide the raw-pointer singleton using the same authentic
 // explicit-specialization pattern as AppUnit564_2008Type.cpp (0056ca70).
-template<>
-const Type& Type::singleton<DescribedBase*>()
-{
-    static Type type("Object", typeid(DescribedBase*));
-    return type;
-}
+// dedup: RBX::Reflection::Type::singleton<class RBX::Reflection::DescribedBase *> defined in dup5_client_app_v8tree_enumproperty.obj
+
+
+
+
+
 
 bool RefPropertyDescriptor::isWriteOnly() const
 {

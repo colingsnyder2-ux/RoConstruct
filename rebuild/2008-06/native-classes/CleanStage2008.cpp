@@ -13,10 +13,10 @@
 namespace RBX
 {
 	// 0064a310
-	CleanStage::CleanStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new JointStage(this, world), world)
-	{
-	}
+	// dedup: RBX::CleanStage::CleanStage defined in Fn_0064a310.obj
+
+
+
 
 	// 00416690 (folded `xor eax, eax`): CLEAN_STAGE 0 of the 2008 StageType (opt-in native-headers/kernel-stages
 	// v8kernel/IStage.h through the native-flags line; the default flags of this file plus that overlay).
