@@ -682,8 +682,8 @@ namespace RBX {
 
 #endif
 
-// dedup: RBX::Instance::askAddChild defined in OneBuildLayoutInstance.obj
-// dedup: RBX::Instance::askSetParent defined in OneBuildLayoutInstance.obj
+bool RBX::Instance::askAddChild(const Instance*) const { return false; }  // restored: OneBuildLayoutInstance dropped in n21
+bool RBX::Instance::askSetParent(const Instance*) const { return false; }  // restored: OneBuildLayoutInstance dropped in n21
 
 void RBX::Instance::onChildAdded(Instance*) {}
 void RBX::Instance::onChildRemoving(Instance*) {}
@@ -691,7 +691,7 @@ void RBX::Instance::onChildRemoved(Instance*) {}
 void RBX::Instance::onLastChildRemoved() {}
 // Original 00458e90 returns without modifying either service provider.
 #ifndef NATIVE_INSTANCE_EXTERNAL_BASE_CALLBACKS
-// dedup: RBX::Instance::onServiceProvider defined in OneBuildLayoutInstance.obj
+void RBX::Instance::onServiceProvider(const ServiceProvider*, const ServiceProvider*) {}  // restored: OneBuildLayoutInstance dropped in n21
 #endif
 
 
