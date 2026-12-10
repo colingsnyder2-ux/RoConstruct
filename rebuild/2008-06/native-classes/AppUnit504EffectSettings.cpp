@@ -7,16 +7,16 @@ namespace RBX
 {
 	namespace Render
 	{
-		G3D::ToneMap* EffectSettings::getToneMap()
-		{
-			static std::auto_ptr<G3D::ToneMap> toneMap(new G3D::ToneMap());
-			return toneMap.get();
-		}
+		// dedup: RBX::Render::EffectSettings::getToneMap defined in client_rendering_renderlib_DepthBlur.cpp.obj
 
-		DepthBlur* EffectSettings::getDepthBlur()
-		{
-			static std::auto_ptr<DepthBlur> depthBlur(new DepthBlur());
-			return depthBlur.get();
-		}
+
+
+
+
+		// dedup: RBX::Render::EffectSettings::getDepthBlur defined in client_rendering_renderlib_DepthBlur.cpp.obj
+
+
+
+
 	}
 }
