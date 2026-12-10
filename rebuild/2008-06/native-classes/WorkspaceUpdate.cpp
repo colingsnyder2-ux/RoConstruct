@@ -48,65 +48,65 @@ namespace RBX
 	// neg/sbb/and null conversion), `captured ? used(this) : used()` (8-byte temporary), a `GuiTarget* target` local
 	// (same as the form kept). Earlier fixes kept: range test 1..7, case 1 after KEY_DOWN, userInput read before the
 	// inMouselookMode store.
-	GuiResponse Workspace::process(const GuiEvent& event)
-	{
-		// Range test (cmp 1 / cmp 7), not the donor's seven-way UIEvent::isMouseEvent() chain.
-		if (event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
-		{
-			idleMouseEvent = event;
-			idleMouseEvent.eventType = UIEvent::MOUSE_IDLE;
-		}
+	// dedup: RBX::Workspace::process defined in 005a20e0.s.obj
 
-		switch (event.eventType)
-		{
-		// Event types 12 and 13 are past the donor UIEvent enum (KEY_UP = 11); the 2008 enumerator names are not
-		// recovered (header proposal for util/UIEvent.h). Both raise DrawChanged and leave mouselook.
-		case 12:
-		case 13:
-			raiseDrawChanged();
-		case UIEvent::MOUSE_RIGHT_BUTTON_UP:
-			{
-				UserInputBase* userInput = event.userInput;
-				inMouselookMode = false;
-				userInput->setWrapMode(UserInputBase::WRAP_AUTO);
-			}
-			break;
-		case UIEvent::KEY_DOWN:
-			currentCommand->onPeekKeyDown(event);
-			if (!currentCommand->captured())
-				return GuiResponse::notUsed();
-			setMouseCommand(currentCommand->onKeyDown(event));
-			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_DOWN:
-			{
-				UserInputBase* userInput = event.userInput;
-				inMouselookMode = true;
-				userInput->setWrapMode(UserInputBase::WRAP_CENTER);
-			}
-			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-			if (!currentCommand->captured())
-				setMouseCommand(currentCommand->onMouseDown(event));
-			break;
-		case UIEvent::MOUSE_MOVE:
-			if (currentCommand->captured())
-				currentCommand->onMouseMove(event);
-			else
-				currentCommand->onMouseHover(event);
-			break;
-		case UIEvent::MOUSE_DELTA:
-			if (currentCommand->captured())
-				currentCommand->onMouseDelta(event);
-			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_UP:
-			setMouseCommand(currentCommand->onMouseUp(event));
-			break;
-		default:
-			return GuiResponse::notUsed();
-		}
 
-		return GuiResponse::used(currentCommand->captured() ? this : NULL);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005a3970 (84 B, registry placeholder func_005a3970): ?setInMouselookMode@Workspace@RBX@@QAEX_N@Z. Only caller
 	// ICharacterSubject::onHeartBeat 00641cb1 (native ICharacterSubject.cpp calls workspace->setInMouselookMode). Body

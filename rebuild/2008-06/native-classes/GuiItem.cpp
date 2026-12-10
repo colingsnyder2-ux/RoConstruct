@@ -170,11 +170,11 @@ const GuiItem* GuiItem::getGuiParent() const
 }
 
 namespace RBX {
-const G3D::Color4& GuiItem::menuSelect()
-{
-    static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
-    return c;
-}
+// dedup: RBX::GuiItem::menuSelect defined in GUI_UnifiedWidgetLayout_exact.obj
+
+
+
+
 }
 
 namespace RBX {

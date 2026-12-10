@@ -156,49 +156,49 @@ namespace RBX
 	}
 
 	// 005e9550 (registry placeholder func_005e9550; `ret 4`, caller World::step 005ea193); see World2008.h.
-	void World::sub_005e9550(int unused)
-	{
-		for (int i = 0; i < primitives.size(); i++)
-		{
-			Primitive* p = primitives[i];
-			Assembly* a = p->getAssembly();
-			if (!a)
-				continue;
-			bool moving = assemblyIsMoving(a);
+	// dedup: RBX::World::sub_005e9550 defined in client_app_v8world_World.cpp.obj
 
-			if (moving && p != a->getRootClump()->getRootPrimitive())
-				continue;
 
-			p->getCoordinateFrame();
 
-			if (!moving)
-				p->getFastFuzzyExtents();
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005e9bb0 (registry placeholder func_005e9bb0; caller World::step 005e9fd0 inside a Profiling::Mark); see World2008.h.
-	void World::sub_005e9bb0()
-	{
-		unknownB8.resize(0);
+	// dedup: RBX::World::sub_005e9bb0 defined in client_app_v8world_World.cpp.obj
 
-		for (int i = 0; i < primitives.size(); i++)
-		{
-			Primitive* p = primitives[i];
-			Assembly* a = p->getAssembly();
-			if (!a)
-				continue;
 
-			if (assemblyIsMoving(a))
-			{
-				unknownB8.append(p);
 
-				if (p != a->getRootClump()->getRootPrimitive())
-					p->getCoordinateFrame();
 
-				p->getFastFuzzyExtents();
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005e9c40 (registry placeholder func_005e9c40; openrbx World::computeFallen, caller Workspace::step 005a2580): IStage
 	// findStage(SLEEP_STAGE 5) from the first stage (+0x88), the awake assemblies (+0x120), the assembly root primitive's

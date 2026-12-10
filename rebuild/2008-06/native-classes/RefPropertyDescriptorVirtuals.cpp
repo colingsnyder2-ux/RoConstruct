@@ -31,10 +31,10 @@ void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& val
     value = getRefValue(instance);
 }
 
-void RefPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const
-{
-    setRefValue(instance, value.cast<DescribedBase*>());
-}
+// dedup: RBX::Reflection::RefPropertyDescriptor::setVariant defined in Fn_005da5b0.obj
+
+
+
 
 
 // 005defb0 FOLDED (openrbx reflection/property.h inline body).

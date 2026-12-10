@@ -11,6 +11,13 @@
 #include "CApp2008.h"
 #include "v8datamodel/DebugSettings.h"
 
+// dedup anchors: InitInstance (cut; defined in 0044d810.s.obj) was this TU's user of these;
+// retained asm references them extern. Explicit instantiation / call forces COMDAT emission here.
+template void boost::scoped_ptr<ErrorUploader>::reset(ErrorUploader*);
+template void boost::scoped_ptr<ErrorUploader>::swap(boost::scoped_ptr<ErrorUploader>&);
+#pragma auto_inline(off)
+__declspec(noinline) void roc_atl_anchor() { ATL::AtlComModuleRegisterClassObjects(&ATL::_AtlComModule, 0, 0); }
+#pragma auto_inline(on)
 CString applicationBaseUrl();
 
 
@@ -161,90 +168,90 @@ void nativeInitializeCallbacks();                     // 0044cbb0
 // 00412d50 is GlobalSettingsItem<CRenderSettings>::singleton(); its +0x130 field is graphicsMode.
 void __stdcall nativeSetRegistrationMode(bool);       // 0044d150
 
-BOOL CRobloxApp::InitInstance()
-{
-    try {
-        nativeSetOutputMode(0);
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "ROBLOX InitInstance");
-        RBX::Security::Impersonator impersonator(RBX::Security::LocalGUI);
-        errorUploader.reset(new ErrorUploader);
-        InitCommonControls();
-        if (!CWinApp::InitInstance()) return FALSE;
-        {
-            CVersionInfo info;
-            CString file;
-            AfxGetModuleShortFileName(m_hInstance, file);
-            info.Load(file);
-            version = info.GetFileVersionAsString();
-        }
-        {
-            ATL::CRegKey key;
-            if (key.Open(HKEY_CURRENT_USER, "Software\\ROBLOX Corporation\\Roblox", KEY_READ) == ERROR_SUCCESS) {
-                DWORD enabled = 1;
-                key.QueryDWORDValue("CrashReport", enabled);
-                const DWORD crashReportingEnabled = enabled;
-                nativeCrashReportText.ReleaseBuffer();
-                if (crashReportingEnabled) logManager.startCrashReporter();
-            } else logManager.startCrashReporter();
-        }
-        if (!AfxOleInit()) {
-            AfxMessageBox(100, 0, static_cast<UINT>(-1));
-            return FALSE;
-        }
-        nativeInitializeCom();
-        CRobloxCommandLineInfo command;
-        ParseCommandLine(command);
-        if (command.m_nShellCommand == CCommandLineInfo::AppUnregister) {
-            nativeSetRegistrationMode(false);
-            if (!nativeRegistrationCallback || SUCCEEDED(nativeRegistrationCallback()))
-                ATL::AtlComModuleUnregisterServer(&ATL::_AtlComModule, TRUE, 0);
-            return FALSE;
-        }
-        if (command.m_nShellCommand == CCommandLineInfo::AppRegister) {
-            nativeSetRegistrationMode(true);
-            nativeAtlModule.RegisterServer(TRUE, 0);
-            return FALSE;
-        }
-        nativeProfilerEnable(true);
-        nativeInitializeTypes();
-        static NativeClassRegistration classes;
-        nativeRegisterNames1();
-        nativeRegisterNames2();
-        RBX::Network::API::init(version.c_str());
-        AfxEnableControlContainer(0);
-        initializeSettings();
-        nativeInitializeCallbacks();
-        if (!nativeStartupMode) nativeStartupMode = CRenderSettings::singleton().graphicsMode;
-        if (nativeStartupMode == 5) command.noStartPage = true;
-        nativeRegisterNames3();
-        if (command.m_bRunEmbedded || command.m_bRunAutomated) {
-            m_pDocManager = new CIDEDocManager(command.noStartPage);
-            if (FAILED(ATL::AtlComModuleRegisterClassObjects(&ATL::_AtlComModule, CLSCTX_LOCAL_SERVER, REGCLS_MULTIPLEUSE))) return FALSE;
-            return TRUE;
-        }
-        if (command.embeddedIde) {
-            m_pDocManager = new CBrowserDocManager;
-            return ProcessShellCommand(command);
-        }
-        m_pDocManager = new CIDEDocManager(command.noStartPage);
-        if (!initializeFramework(0) || FAILED(ATL::AtlComModuleRegisterClassObjects(&ATL::_AtlComModule, CLSCTX_LOCAL_SERVER, REGCLS_MULTIPLEUSE))) return FALSE;
-        if (command.m_nShellCommand == CCommandLineInfo::FileNew) {
-            if (command.files.size()) {
-                ProcessShellCommand(command);
-                return openFiles(command.files.begin(), command.files.end());
-            }
-            if (!command.noStartPage) initializeEmptyDocument();
-            return TRUE;
-        }
-        if (command.m_nShellCommand == CCommandLineInfo::FileOpen)
-            return ProcessShellCommand(command) && openFiles(command.files.begin(), command.files.end());
-        return ProcessShellCommand(command);
-    } catch (const std::runtime_error& error) {
-        LogManager::ReportException(error);
-        AfxMessageBox(error.what(), MB_ICONSTOP, 0);
-        return FALSE;
-    }
-}
+// dedup: CRobloxApp::InitInstance defined in 0044d810.s.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 int CRobloxApp::ExitInstance()
 {
