@@ -129,42 +129,42 @@ namespace RBX
 
 namespace RBX
 {
-	void ScoreHud::BuildBoardData(BoardData& board)
-	{
-		if (!players)
-			return;
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > list = players->getPlayers();
-		for (size_t i = 0; i < list->size(); ++i)
-		{
-			Instance* player = list->at(i).get();
-			Instance* stats = player->findFirstChildByName("leaderstats");
-			if (stats)
-			{
-				board.SetSize((int)list->size(), (int)stats->numChildren() + 1);
-				board.AddField("Player", 0);
-				for (size_t j = 0; j < stats->numChildren(); ++j)
-					board.AddField(stats->getChild(j)->getName(), (int)j + 1);
-				board.data[i][0] = player->getName();
-				for (size_t j = 0; j < stats->numChildren(); ++j)
-				{
-					dynamic_cast<IntValue*>(stats->getChild(j));
-					int value = IntValue::desc_Value.getValue(stats->getChild(j));
-					board.data[i][j + 1] = boost::lexical_cast<std::string>(value);
-				}
-			}
-			else
-			{
-				board.SetSize((int)list->size(), 1);
-				board.AddField("Player List", 0);
-				board.data[i][0] = player->getName();
-			}
-		}
-		for (size_t i = 0; i < list->size(); ++i)
-		{
-			if (board.data[i][0].size() > 16)
-				board.data[i][0].resize(16);
-		}
-	}
+	// dedup: RBX::ScoreHud::BuildBoardData defined in Fn_00654d20.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	void ScoreHud::renderFFALeaderboard(Adorn* adorn)
 	{

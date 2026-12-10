@@ -19,15 +19,15 @@ namespace RBX
 
 
 
-	bool MouseCommand::characterCanReach(const G3D::Vector3& hitPoint) const
-	{
-		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+	// dedup: RBX::MouseCommand::characterCanReach defined in client_app_v8datamodel_mousecommand.cpp.obj
 
-		if (head)
-			return (head->getCoordinateFrame().translation - hitPoint).magnitude() < 60.0;
-		else
-			return false;
-	}
+
+
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: MouseCommand::getCursorId
 	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager, const std::vector<const Primitive*>& ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
@@ -78,29 +78,29 @@ namespace RBX
 
 
 
-	PartInstance* MouseCommand::getPart(const UIEvent& uiEvent, const HitTestFilter* filter, G3D::Vector3& hitWorld)
-	{
-		G3D::Ray unitRay = getUnitMouseRay(uiEvent);
-		ContactManager& contactManager = workspace->getWorld()->getContactManager();
+	// dedup: RBX::MouseCommand::getPart defined in MouseCommand.obj
 
-		std::vector<const Primitive*> ignorePrims;
-		static_cast<ICameraOwner*>(workspace)->getCameraIgnorePrimitives(ignorePrims);
 
-		if (Camera* camera = workspace->getCamera())
-		{
-			if (ICharacterSubject* subject = dynamic_cast<ICharacterSubject*>(camera->getCameraSubject()))
-			{
-				subject->getCameraIgnorePrimitives(ignorePrims);
-			}
-		}
 
-		PartInstance* part = getMousePart(unitRay, contactManager, ignorePrims, filter, hitWorld, 2048.0f);
 
-		if (!part)
-			hitWorld = unitRay.origin + unitRay.direction * 10000.0f;
 
-		return part;
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: MouseCommand::getPartByLocalCharacter
 // removed: dead (OPT:REF), no original identity: MouseCommand::getTopSelectable3d

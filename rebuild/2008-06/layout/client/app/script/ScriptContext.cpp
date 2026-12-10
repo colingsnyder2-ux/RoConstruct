@@ -49,32 +49,32 @@ int ScriptContext::printidentity(lua_State* L)
     return 0;
 }
 
-int ScriptContext::loadfile(lua_State* thread)
-{
-    Security::Context::current().requirePermission(Security::Administrator, "loadfile");
-    ContentId id(Lua::safe_lua_tostring(thread, -1));
-    const std::string& file = ServiceProvider::create<ContentProvider>(&getContext(thread))->getFile(id);
-    int results;
-    if (luaL_loadfile(thread, file.c_str()) == 0) results = 1;
-    else {
-        lua_pushnil(thread);
-        lua_insert(thread, -2);
-        results = 2;
-    }
-    return results;
-}
+// dedup: RBX::ScriptContext::loadfile defined in Fn_005ade40.obj
 
-int ScriptContext::dofile(lua_State* thread)
-{
-    Security::Context::current().requirePermission(Security::Administrator, "dofile");
-    const char* path = luaL_optstring(thread, 1, 0);
-    int top = lua_gettop(thread);
-    ContentId id(path);
-    const std::string& file = ServiceProvider::create<ContentProvider>(&getContext(thread))->getFile(id);
-    if (luaL_loadfile(thread, file.c_str()) != 0) lua_error(thread);
-    lua_call(thread, 0, LUA_MULTRET);
-    return lua_gettop(thread) - top;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// dedup: RBX::ScriptContext::dofile defined in Fn_005adf80.obj
+
+
+
+
+
+
+
+
+
+
 
 // Near miss in the batch 42 scratch measurement: the timeout check
 // matches once exeState is read as volatile (the target loads it with mov/test; exeState is shared with the watchdog

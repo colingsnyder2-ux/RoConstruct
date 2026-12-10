@@ -169,10 +169,10 @@ namespace RBX
 	};
 
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
-	Glue::Glue()
-		: DescribedCreatable<Glue, JointInstance, sGlue>(reinterpret_cast<Joint*>(new GlueJoint()))
-	{
-	}
+	// dedup: RBX::Glue::Glue defined in client_app_v8datamodel_GlueRotateCtors.cpp.obj
+
+
+
 }
 
 static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part0(

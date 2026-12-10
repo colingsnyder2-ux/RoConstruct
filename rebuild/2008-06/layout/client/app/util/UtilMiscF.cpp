@@ -139,12 +139,12 @@ boost::shared_ptr<Object> __stdcall sub_004a38d0()
 
 struct Matrix3;
 
-void __cdecl rotate(::Matrix3& matrix, float angle)
-{
-	G3D::Matrix3& m = reinterpret_cast<G3D::Matrix3&>(matrix);
-	G3D::Matrix3 r = G3D::Matrix3::fromAxisAngle(G3D::Vector3::unitY(), angle);
-	m = r * m;
-}
+// dedup: rotate defined in Unit_005df140.obj
+
+
+
+
+
 
 // 0076baf0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "LocalBackpack2008/LocalBackpack2008.h"

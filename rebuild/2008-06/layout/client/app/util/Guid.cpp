@@ -6,12 +6,12 @@
 
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
-void initLocalScope()
-{
-    std::string guid;
-    RBX::Guid::generateGUID(guid);
-    localScope = &RBX::Name::declare(guid.c_str(), -1);
-}
+// dedup: initLocalScope defined in Fn_005a8260.obj
+
+
+
+
+
 namespace RBX {
 __declspec(noinline) void makeGuidString(std::string& result)
 {

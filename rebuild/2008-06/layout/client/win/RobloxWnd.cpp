@@ -46,25 +46,25 @@ extern int nativeStartupMode;   // 0096d358
 // PARKED at 94.8% (308 = 308 B, EH states 5/6/0xa and every other store now match): only the order of the byte-flag stores against
 // the pendingThrottle fstp / state-5 store differs (target: fstp 0x90, push 0xc048, state 5, flags, new; here flags come first).
 // Rejected: /Oi /Ot /fp:fast flags (no change), flags assigned in the body (extra zero store of 0x98 etc.), per-member flags.
-CRobloxWnd::CRobloxWnd(int arg)
-	: flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
-	  flags_88_8b(static_cast<unsigned char>(arg)),
-	  pendingThrottle(666.0),
-	  source_98(new RBX::Profiling::CodeProfiler("Render")),
-	  flag_9c(false),
-	  slot_a0(0),
-	  adorn(0),
-	  flag_a8(false),
-	  visualEngine(0)
-{
-	retries_60 = 0;
-	CRenderSettings& settings = CRenderSettings::singleton();
-	if (!nativeStartupMode)
-		nativeStartupMode = settings.graphicsMode;
-	mode_5c = nativeStartupMode;
-	if (mode_5c == 1)
-		mode_5c = 3;
-}
+// dedup: CRobloxWnd::CRobloxWnd defined in CRobloxWndCtor2008.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "v8datamodel/DataModel.h"
 

@@ -20,18 +20,18 @@ namespace RBX
 	// The descriptor GetSetImpl bodies add the face offset to the Surfaces* from getSurfaces 00598de0 with no
 	// switch (Top +0x00 Bottom +0x08 Left +0x10 Right +0x18 Front +0x20 Back +0x28), so the lookup is inline in
 	// this unit; the out-of-line copy at 005ecc00 stays what other units call.
-	inline Surface& Surfaces::operator[](NormalId face)
-	{
-		switch (face)
-		{
-		case NORM_Y: return Top;
-		case NORM_Y_NEG: return Bottom;
-		case NORM_X_NEG: return Left;
-		case NORM_X: return Right;
-		case NORM_Z_NEG: return Front;
-		default: return Back;
-		}
-	}
+	// dedup: RBX::Surfaces::operator[] defined in SurfacePropDescriptor.obj
+
+
+
+
+
+
+
+
+
+
+
 
 	// INFERRED: nested GetSetImpl modelled on Reflection::PropDescriptor::GetSetImpl; the object is the PartInstance
 	// (DescribedBase +0x14, null-checked cast) and the member pointers (+4 getter, +8 setter) are Surface members.

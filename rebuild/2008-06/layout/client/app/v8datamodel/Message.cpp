@@ -80,20 +80,20 @@ namespace RBX
 		}
 	}
 
-	void Message::render2d(Adorn* adorn)
-	{
-		if (text.size() > 0)
-		{
-			if (!dynamic_cast<Network::Player*>(getParent()))
-			{
-				renderFullScreen(adorn);
-			}
-			else
-			{
-				renderPersonalMsg(adorn);
-			}
-		}
-	}
+	// dedup: RBX::Message::render2d defined in Fn_005dcd90.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	void Message::renderFullScreen(Adorn* adorn)
 	{

@@ -114,16 +114,16 @@ void AxisMoveTool::render3dAdorn(Adorn* adorn) {
 }
 
 MouseCommand* AxisMoveTool::isSticky() const { return new AxisMoveTool(workspace); }
-MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&) {
-	if (dragging) {
-		megaDragger->finishDragging();
-		megaDragger.release();
-		dragging = false;
-		recordCameraHistory(getName().c_str(), workspace);
-	}
-	releaseCapture();
-	return NULL;
-}
+// dedup: RBX::AxisMoveTool::onMouseUp defined in Fn_006406a0.obj
+
+
+
+
+
+
+
+
+
 void AxisMoveTool::onMouseIdle(const UIEvent& event) {
 	ArrowToolBase::onMouseIdle(event);
 	if (captured()) cursor = "DragCursor";
@@ -279,16 +279,16 @@ MouseCommand* ResizeTool::onMouseDown(const UIEvent& inputObject) {
     capture();
     return this;
 }
-MouseCommand* ResizeTool::onMouseUp(const UIEvent&) {
-    if (captured()) {
-        releaseCapture();
-        if (!targetPV.expired()) {
-            recordCameraHistory(getName().c_str(), workspace);
-            workspace->getDataState().setDirty(true);
-        }
-    }
-    return NULL;
-}
+// dedup: RBX::ResizeTool::onMouseUp defined in Fn_0063ed20.obj
+
+
+
+
+
+
+
+
+
 }
 
 #include <cmath>

@@ -115,26 +115,26 @@ namespace RBX
 			megaDragger->getMousePart().lock()->render3dSelect(adorn, SELECT_NORMAL);
 	}
 
-	MouseCommand* PartDragTool::onMouseUp(const UIEvent& uiEvent)
-	{
-		if (dragging)
-		{
-			if (megaDragger->mousePartAlive())
-				runDragger->snap(getUnitMouseRay(uiEvent));
-			megaDragger->finishDragging();
-			dragging = false;
-			recordCameraHistory(getName().c_str(), workspace);
-		}
-		else if (dragDecal)
-		{
-			ServiceClient<Selection> selection(workspace);
-			selection->clearSelection();
-			Selection* selected = selection.operator->();
-			selected->addToSelection(dragDecal.get());
-		}
-		releaseCapture();
-		return NULL;
-	}
+	// dedup: RBX::PartDragTool::onMouseUp defined in Fn_00666100.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	template<> const Name& Named<MouseCommand, sPartDragTool>::getName() const
 	{

@@ -268,66 +268,66 @@ namespace RBX
 		// updated through final_modify_ 004c8da0 with bind(&PartItem::receive, _1, ref(bitStream), timeStamp,
 		// character) (16-byte bind_t), otherwise a fresh PartItem reads the sample and is inserted (final_insert_
 		// 004c8ef0) only when the part is valid; ~PartItem 004af950.
-		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
-		{
-			PartItems::nth_index<0>::type& index = items.get<0>();
+		// dedup: RBX::Network::InterpolatingPhysicsReceiver::receivePacket defined in InterpolatingPhysicsReceiverRecovery_004b6290.obj
 
-			Player* player = replicator->findTargetPlayer();
-			ModelInstance* character = player ? player->getCharacter() : NULL;
 
-			while (true)
-			{
-				boost::shared_ptr<PartInstance> part;
 
-				Instance* instance;
-				Guid::Data id;
-				if (replicator->deserializeInstanceRef(bitStream, instance, id))
-				{
-					if (!instance)
-						return;
-					part = shared_from_polymorphic_downcast<PartInstance>(instance);
-				}
-				else if (NetworkSettings::singleton().printPhysicsErrors)
-				{
-					StandardOut::singleton()->print(MESSAGE_WARNING, "Physics-in of unidentified %s", id.readableString(4).c_str());
-				}
 
-				if (part)
-				{
-					if (!PartInstance::nonNullInWorkspace(part))
-					{
-						if (NetworkSettings::singleton().printPhysicsErrors)
-							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of part not in workspace %s", id.readableString(4).c_str());
-						part.reset();
-					}
-					else if (!part->getPrimitive()->getAssembly())
-					{
-						if (NetworkSettings::singleton().printPhysicsErrors)
-							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of primitive with no assembly %s", id.readableString(4).c_str());
-						part.reset();
-					}
-					else if (part->getPrimitive()->getAssembly()->getAnchored())
-					{
-						if (NetworkSettings::singleton().printPhysicsErrors)
-							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of anchored assembly %s", id.readableString(4).c_str());
-						part.reset();
-					}
-				}
 
-				PartItems::nth_index<0>::type::iterator it = index.find(part);
-				if (it != index.end())
-				{
-					index.modify(it, boost::bind(&PartItem::receive, _1, boost::ref(bitStream), timeStamp, character));
-				}
-				else
-				{
-					PartItem item(part);
-					item.receive(bitStream, timeStamp, character);
-					if (part)
-						index.insert(item);
-				}
-			}
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	}
 }
 

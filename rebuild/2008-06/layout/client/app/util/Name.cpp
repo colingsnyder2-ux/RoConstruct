@@ -112,11 +112,11 @@ namespace RBX {
 extern char* sRunService;
 
 // INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
-template<>
-void Name::callDoDeclare<&sRunService>()
-{
-    fn_00401a00();
-}
+// dedup: RBX::Name::callDoDeclare<&char * RBX::sRunService> defined in Q2ServicesCreateJoints.obj
+
+
+
+
 
 }
 

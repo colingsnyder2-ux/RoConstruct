@@ -92,41 +92,41 @@ namespace RBX {
 namespace RBX {
 #ifndef NATIVE_CONTENT_PROVIDER_TYPES_ONLY
 void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::string>);
-worker_thread::work_result ContentProvider::processRequests()
-{
-    ContentRequest request;
-    {
-        boost::mutex::scoped_lock lock(requestSync);
-        if (requestQueue.empty()) return worker_thread::done;
-        request = requestQueue.front();
-    }
-    boost::shared_ptr<std::string> text(new std::string);
-    ::RBX::RequestResult result;
-    try {
-        try {
-            Http(request.id.toString()).get(*text);
-            result = Succeeded;
-        } catch (std::exception&) {
-            result = Failed;
-            boost::mutex::scoped_lock lock(requestSync);
-            {
-                FailedUrl failed(request.id.c_str());
-                failedUrls.push_front(failed);
-            }
-            throw;
-        }
-        boost::mutex::scoped_lock lock(contentCacheMutex);
-        contentCache[request.id].data = text;
-    } catch (std::exception& error) {
-        StandardOut::singleton()->print(MESSAGE_ERROR, "Content failed for %s because %s", request.id.c_str(), error.what());
-    }
-    std::for_each(request.callbacks.begin(), request.callbacks.end(), boost::bind(&::RBX::readContent, _1, result, text));
-    {
-        boost::mutex::scoped_lock lock(requestSync);
-        requestQueue.erase(requestQueue.begin());
-    }
-    return worker_thread::more;
-}
+// dedup: RBX::ContentProvider::processRequests defined in ContentProvider.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 template<> Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
     NonFactoryProduct<Instance, sContentProvider> >::classDescriptor() {
     static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), "ContentProvider");
@@ -212,13 +212,13 @@ std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 }
 
 namespace RBX {
-std::string ContentProvider::getFile(ContentId ticket)
-{
-    CachedContent* content = loadContent(ticket, /* SyncHttpRequest */ 2, 0);
-    if (content && registerFile(content))
-        return *content->filename;
-    throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
-}
+// dedup: RBX::ContentProvider::getFile defined in Fn_00561e30.obj
+
+
+
+
+
+
 }
 
 #include "v8xml/XmlSerializer.h"

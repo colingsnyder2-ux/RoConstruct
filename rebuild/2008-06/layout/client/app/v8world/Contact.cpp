@@ -299,24 +299,24 @@ namespace RBX
 	// block(b) is loaded before the edge argument of each getEdgeVertex call and offset1 is spilled to the edge1 slot.
 	// Batch 17 rejected: only offset1 as a named local, offset0 left inside the setEdgeEdge call (238 B, the same
 	// insn-60 diff as the separate-statement form).
-	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
-	{
-		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
-		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
+	// dedup: RBX::BlockBlockContact::loadGeoPairEdgeEdge defined in Fn_00607ea0.obj
 
-		ContactConnector* matched = matchContactConnector(
-			getPrimitive(b0)->getBody(),
-			getPrimitive(b1)->getBody(),
-			EDGE_EDGE_PAIR,
-			edgeNormal0,
-			edgeNormal1);
 
-		matched->setEdgeEdge(
-			block(b0)->getEdgeVertex(edge0),
-			block(b1)->getEdgeVertex(edge1),
-			edgeNormal0,
-			edgeNormal1);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: BlockBlockContact::loadGeoPairEdgeEdgePlane
 	// 00608160 (`ret 8`; header leaves2008/BlockBlockContact2008.h): donor v8world/Contact.cpp

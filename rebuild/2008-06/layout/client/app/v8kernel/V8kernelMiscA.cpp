@@ -13,14 +13,14 @@ namespace RBX
 	int Kernel::numKernels;
 
 	// 005fb650 (not exact: KernelData / CodeProfiler sizes)
-	Kernel::Kernel(IStage* upstream)
-		: IStage(upstream, NULL),
-		  inStepCode(false),
-		  kernelData(new KernelData()),
-		  profilingKernel(new Profiling::CodeProfiler("Kernel"))
-	{
-		++numKernels;
-	}
+	// dedup: RBX::Kernel::Kernel defined in client_app_v8kernel_V8kernelMiscB.cpp.obj
+
+
+
+
+
+
+
 
 	// 005faca0 (not exact: the donor ~KernelData is inline)
 	Kernel::~Kernel()

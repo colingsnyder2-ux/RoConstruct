@@ -175,21 +175,21 @@ namespace RBX
 		return result;
 	}
 
-	Extents Extents::express(const G3D::CoordinateFrame& myFrame, const G3D::CoordinateFrame& expressInFrame)
-	{
-		G3D::Vector3 minC(Math::inf(), Math::inf(), Math::inf());
-		G3D::Vector3 maxC(-Math::inf(), -Math::inf(), -Math::inf());
+	// dedup: RBX::Extents::express defined in 0060f9b0.s.obj
 
-		for (int i = 0; i < 8; i++)
-		{
-			G3D::Vector3 inOther = expressInFrame.pointToObjectSpace(myFrame.pointToWorldSpace(getCorner(i)));
 
-			minC = minC.min(inOther);
-			maxC = maxC.max(inOther);
-		}
 
-		return vv(minC, maxC);
-	}
+
+
+
+
+
+
+
+
+
+
+
 
 	Extents Extents::toWorldSpace(const G3D::CoordinateFrame& localCoord)
 	{
