@@ -3489,6 +3489,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_AutoRecover_00678910.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_AutoRecover_005964f0.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\19bcd34f\004078a0_alias.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n24/CreateGame_004078a0.obj"
 "C:\Users\colin\RoConstruct\work\donorfree-route\linkexp\patched\pre4258_004097c0_alias.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\19bcd34f\0040a530_alias.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\19bcd34f\0040df40_alias.obj"
@@ -5580,3 +5581,17 @@
 /alternatename:?resize@PartArray@@QAEXH_N@Z=?resize@S@@QAEXH_N@Z
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n25/EffectSettings_combined.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n31/AppUnit504EffectSettings.obj"
+/alternatename:?checkSite@AuthenticationFacet@@QAEJXZ=?checkSite@S@@QAEHXZ
+/alternatename:?getPlayDocument@CRobloxApp@@QAEPAVCRobloxDoc@@XZ=?f@CRobloxModule@@QAEXXZ
+/alternatename:?createWorkspace@@YAJPAPAUIUnknown@@PAX@Z=?func_00406da0@@YAJPAPAUS@@@Z
+/alternatename:?f@Target@@QAEXXZ=?getPlayDocument@CRbxPlayDocTemplate@@QAEPAVCDocument@@XZ
+/alternatename:?getSiteUrl@S@@QAEHPAPAGPAH@Z=?GetOurUrl@?$CSiteLock@VCLauncher@@@@QAEJAAVCComBSTR@ATL@@AAK@Z
+/alternatename:?stringText@@3P6EPBDPBUString@@@ZA=__imp_??B?$CSimpleStringT@D$00@ATL@@QBEPBDXZ
+/alternatename:?stringFormat@@3P6AXPAUString@@PBDZZA=__imp_?Format@?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAAXPBDZZ
+/alternatename:?initialize@S@@QAEXXZ=??0CWorkspace@@QAE@XZ
+/alternatename:?flagPointer@@YAPADPAUVChunk@@@Z=?f@@YAPADPAUVChunk@@@Z
+/alternatename:?getPointer@S@@QAEPADXZ=?f@S@@QAEPADXZ
+/alternatename:?getThirdPointer@S@@QAEPADXZ=?get@S@@QAEPADXZ
+/alternatename:?acquire@S@@QAEPAUVChunk@@XZ=?_Buynode@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@XZ
+/alternatename:?stringConvert@@3P6EPAUString@@PAU1@PBG@ZA=__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@PB_W@Z
+/alternatename:?stringConstruct@@3P6EXPAUString@@@ZA=__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ
