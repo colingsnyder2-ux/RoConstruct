@@ -20,6 +20,6 @@ namespace RBX
 {
 char sWorkspace[] = "Workspace";
 char sRootInstance[] = "RootInstance";
-char sModel[] = "Model";
+// n23 data dedup: definition provided by winner TU (lane-data)
 char sPVInstance[] = "PVInstance";
 }
