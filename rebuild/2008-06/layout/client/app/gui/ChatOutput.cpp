@@ -21,7 +21,6 @@
 #include <boost/tokenizer.hpp>
 #include <boost/algorithm/string/case_conv.hpp>
 #include <algorithm>
-#include "util/Color.h"
 // dedup anchor: ChatOutput::onEvent (cut, defined in Fn_00650cc0.obj) was this TU's only Color::* user;
 // its colorFromIndex8 switch emitted the header-inline Color statics here as COMDATs (ScoreHud refs them extern).
 namespace {
