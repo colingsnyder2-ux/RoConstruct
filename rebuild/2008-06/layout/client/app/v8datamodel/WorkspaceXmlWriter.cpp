@@ -22,8 +22,14 @@
 #include "v8datamodel/DataModel.h"
 #include "v8xml/XmlSerializer.h"
 
+// EH-state placeholder (codegen analog, cf. mining src/2008-06/0046b860.cpp swallow):
+// occupies EH state 0 so the writer temp is state 1, as in the 2008-06 binary (bdiff 0046b860).
+struct LaneDummy { ~LaneDummy(); void g(); };
+inline void lane_swallow(bool b) { if (b) { LaneDummy d; d.g(); } }
+
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {
+    lane_swallow(false);
     TextXmlWriterWithEmbeddedContent writer(dataModel ? RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get()) : 0, stream);
     writer.serialize(element);
     return S_OK;
