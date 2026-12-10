@@ -29,7 +29,7 @@ inline void lane_swallow(bool b) { if (b) { LaneDummy d; d.g(); } }
 
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {
-    lane_swallow(false);
+    { volatile bool lane_b = false; lane_swallow(lane_b); }
     TextXmlWriterWithEmbeddedContent writer(dataModel ? RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get()) : 0, stream);
     writer.serialize(element);
     return S_OK;
