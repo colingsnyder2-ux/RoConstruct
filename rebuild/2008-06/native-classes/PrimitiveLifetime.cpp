@@ -110,11 +110,11 @@ void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
 
 
 
-void Primitive::setCanCollide(bool value)
-{
-    if (canCollide != value)
-        canCollide = value;
-}
+// dedup: RBX::Primitive::setCanCollide defined in client_app_v8world_V8worldMiscI.cpp.obj
+
+
+
+
 
 void Primitive::setFriction(float _friction)
 {

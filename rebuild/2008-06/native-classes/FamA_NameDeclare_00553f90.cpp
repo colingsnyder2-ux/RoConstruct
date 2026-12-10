@@ -24,11 +24,11 @@ namespace RBX
 
 
 
-	std::map<int, Name*>& Name::dictionary()
-	{
-		static std::map<int, Name*> d;
-		return d;
-	}
+	// dedup: RBX::Name::dictionary defined in client_app_util_Name.cpp.obj
+
+
+
+
 
 	std::map<std::string, Name*>& Name::namMap()
 	{

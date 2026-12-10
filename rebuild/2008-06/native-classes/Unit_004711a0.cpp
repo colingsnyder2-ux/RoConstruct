@@ -94,8 +94,8 @@ struct VS_VERSIONINFO {
     DECLARE_EXT(GL_EXT_texture_compression_s3tc);
     DECLARE_EXT(GL_EXT_texture_cube_map);
     DECLARE_EXT(GL_ARB_shadow);
-    DECLARE_EXT(GL_ARB_shader_objects);
-    DECLARE_EXT(GL_ARB_shading_language_100);
+
+
     DECLARE_EXT(GL_ARB_fragment_shader);
     DECLARE_EXT(GL_ARB_vertex_shader);
     DECLARE_EXT(GL_EXT_framebuffer_object);

@@ -28,6 +28,13 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
+	// Real Creator::create (beats stand-in 007f18c0.obj which lacked +0x10 RBX::Object upcast)
+	template<>
+	boost::shared_ptr<Object> FactoryProduct<Network::Server, Network::Peer, Network::sServer>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Network::Server>();
+	}
+
 	namespace Network
 	{
 		char sServer[] = "NetworkServer"; // 00939724 (classDescriptor 0049eba0, constructor setName)
@@ -60,10 +67,10 @@ namespace RBX
 		}
 #endif
 
-		bool Server::serverIsPresent(const Instance* context, bool testInDatamodel)
-		{
-			return ServiceProvider::find<Server>(ServiceProvider::findServiceProvider(context)) != NULL;
-		}
+		// dedup: RBX::Network::Server::serverIsPresent defined in client_network_server.cpp.obj
+
+
+
 
 		Server::~Server()
 		{

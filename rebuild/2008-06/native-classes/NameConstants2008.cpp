@@ -8,9 +8,9 @@ extern const char sRotateV[];        const char sRotateV[] = "RotateV";         
 extern const char sMotor[];          const char sMotor[] = "Motor";                     // 0083e070
 extern const char sJointInstance[];  const char sJointInstance[] = "JointInstance";     // 0083e030
 extern char sVisit[];                char sVisit[] = "Visit";                           // 0094f6cc
-extern char sDataModel[];            char sDataModel[] = "DataModel";                   // 0082fd58
-extern const char sLocalBackpack[];  const char sLocalBackpack[] = "LocalBackpack";     // 0084108c
-extern char sBodyThrust[]; char sBodyThrust[] = "BodyThrust"; // 0095c734
+
+
+
 extern char sServiceProvider[];      char sServiceProvider[] = "ServiceProvider";       // 0082f7d8
 }
 // INFERRED: sAutoJoint has no string of its own: the exe has no AutoJoint RTTI and both names resolve to 0083e030

@@ -51,16 +51,19 @@ namespace RBX
 	{
 		world->update();
 
-		bool stopped;
-		Primitive* fastHit = getFastHit(worldRay, ignorePrim, filter, hitPoint, inside, stopped);
-
-		if (stopped)
-			fastHit = NULL;
-
-		if (!fastHit)
+		Primitive* fastHit;
 		{
-			hitPoint = G3D::Vector3::zero();
-			inside = false;
+			bool stopped;
+			fastHit = getFastHit(worldRay, ignorePrim, filter, hitPoint, inside, stopped);
+
+			if (stopped)
+				fastHit = NULL;
+
+			if (!fastHit)
+			{
+				hitPoint = G3D::Vector3::zero();
+				inside = false;
+			}
 		}
 		return fastHit;
 	}
