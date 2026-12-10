@@ -18,9 +18,9 @@
 
 #include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/PluginInterface.h"
 
-PluginInterface::PluginInterface()
-{
-}
+// dedup: PluginInterface::PluginInterface defined in Q2SmallThunks.obj
+
+
 
 PluginInterface::~PluginInterface()
 {
