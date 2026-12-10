@@ -53,5 +53,15 @@
   "symbol": "??_7SphereMesh@ViewNew@RBX@@6B@",
   "obj": "ViewNewSphereMesh.obj",
   "why": "DataZero vtable stand-in _g_00827154 aliased to real vtable; needs analog lib without stale OneBuildDataZero member (lib_drop_member.py -> pre5962_pre5872_analog_nodz.lib)"
+ },
+ {
+  "symbol": "?step@DataModel@RBX@@QAEMM@Z",
+  "obj": "DataModelStep.obj",
+  "why": "n20: caller 004908a0.obj refs float-return form; exe 0x578e50 body is void (caller discards eax); rsp alternatename to void form in DataModelStep.obj"
+ },
+ {
+  "symbol": "??4Matrix3@@QAEAAU0@ABU0@@Z",
+  "obj": "G3DDraw2008.obj",
+  "why": "n20: pre4545 alias obj retargeted func_00513220->G3D form (map first provider G3DDraw2008.obj COMDAT) + rsp alternatename; exe 0x513220 9-float memcpy"
  }
 ]

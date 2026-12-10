@@ -74,6 +74,8 @@ def comp_norm(c, last):
     c = c.strip()
     if c.startswith('operator'): return re.sub(r'\s+', '', c)
     if last: c = re.sub(r'<.*>$', '', c)       # function-template args (explicit specialisation) dropped
+    c = re.sub(r'&?\s*(?:char|int|long|unsigned|short|bool|void)\s*\*', '', c)  # demangled non-type arg: &char *sX -> sX
+    c = re.sub(r'(?<=[<,])&', '', c)
     return nrm(c)
 def ptoks(p):
     p = re.sub(r'=.*$', '', p); p = strip_q(re.sub(KW, '', p)); p = re.sub(r'__ptr64|__cdecl', '', p)
@@ -168,6 +170,7 @@ for k, sym, loser, winner in rows:
     if (sym, loser.lower()) in PINNED: skip['pinned-fix'] += 1; continue
     if loser.lower() in layout: kind, path = 'layout', snap / layout[loser.lower()]; rel = layout[loser.lower()]
     elif (ncls / (loser[:-4] + '.cpp')).exists(): kind, path = 'native', ncls / (loser[:-4] + '.cpp'); rel = path.relative_to(R).as_posix()
+    elif (srcd := R / 'src/2008-06' / (loser[:-4] + '.cpp')).exists() or (srcd := R / 'src/2008-06' / (re.sub(r'^(Unit_|Fn_)', '', loser[:-4], flags=re.I) + '.cpp')).exists(): kind, path = 'native', srcd; rel = path.relative_to(R).as_posix()
     else: skip['other'] += 1; continue
     dm = parse_dem(ic._UND.get(sym))
     if not dm: skip['data/special'] += 1; continue
@@ -183,14 +186,21 @@ for k, sym, loser, winner in rows:
     (s, e, h), di = hit[0]
     if (s, e) in done: continue
     stem = Path(rel).stem
-    if winner_mined(winner) and home(stem, dm): skip['home-vs-mined'] += 1; notes.append('HOME\t%s\t%s\t%s' % (rel, dm['disp'], winner)); continue
+    if winner_mined(winner) and home(stem, dm) and not __import__('os').environ.get('DEDUP2_CUT_HOME'): skip['home-vs-mined'] += 1; notes.append('HOME\t%s\t%s\t%s' % (rel, dm['disp'], winner)); continue
     if not dm['member'] and (di['inl'] or not di['qualified']):
         nm = re.escape(di['comps'][-1])
         if di['inl']: skip['free-inline/static'] += 1; continue
         mt = mask(t)
-        others = [x for x in re.finditer(r'\b' + nm + r'\s*\(', mt) if not (s <= x.start() < e)]
+        others = [x for x in re.finditer(r'\b' + nm + r'\b', mt) if not (s <= x.start() < e)]  # any use incl. fn-ptr (call_once(initLocalScope,...) broke Guid.cpp compile)
         decl = [x for x in others if mt.find(';', x.end()) >= 0 and re.match(r'[^;{}]*\)[^;{}]*;', mt[x.start():x.start() + 400]) and x.start() < s and re.match(r'[^\n]*\n?', mt[mt.rfind('\n', 0, x.start()) + 1:x.start()]).group(0).strip() != '' and not mt[mt.rfind('\n', 0, x.start()) + 1:x.start()].lstrip().startswith(('return', 'if'))]
         if others and not decl: skip['free-needs-proto'] += 1; continue
+    # inline hazard (n19 audit): if another def in this TU calls a short function, the exe may inline it there;
+    # cutting the def changes that caller. Block small bodies (<=25 lines) called elsewhere in the file.
+    nm = re.sub(r'<.*', '', di['comps'][-1]).lstrip('~')
+    if re.match(r'^[A-Za-z_]\w*$', nm) and t[s:e].count('\n') <= 25:
+        mt = mask(t); caller = [x for x in re.finditer(r'\b' + re.escape(nm) + r'\s*\(', mt)
+                                if not (s <= x.start() < e) and any(a + len(hh) < x.start() < b for a, b, hh in defs)]
+        if caller: skip['inline-hazard'] += 1; notes.append('HAZARD\t%s\t%s\t%s' % (rel, dm['disp'], winner)); continue
     done.append((s, e)); cuts.append((kind, rel, dm['disp'], sym, winner, s, e, path))
 byfile = collections.defaultdict(list)
 for c in cuts: byfile[c[7]].append(c)

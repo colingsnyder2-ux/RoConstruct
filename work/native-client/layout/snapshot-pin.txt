@@ -1,1 +1,1 @@
-268a3725dd   # layoutpatch.py on 7f2cfcfbdf: Http ~Http plain inline (005c45c0 inlines, 005df620 out-of-line); drop invented TypedPropertyDescriptor<FunctionRef/shared_ptr<Instance>/shared_ptr<vector>/Instance*/ModelInstance*> instantiations (original has no vtables) (owner-approved targeted re-export, 2026-12-07). Previous pin: 7f2cfcfbdf
+cd7cba65d2   # layoutpatch.py on fcd8a32119: n20diff-scorehud-unanchor (owner-approved targeted re-export, 2026-12-07). Previous pin: fcd8a32119
