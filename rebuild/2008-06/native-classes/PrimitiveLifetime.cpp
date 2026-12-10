@@ -104,11 +104,11 @@ void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
 // dedup: Primitive::computeJointK defined in Fn_005e7580.obj
 // STOPGAP: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
 // (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
-void Primitive::setClump(Clump* set)
-{
-    if (clump != set)
-        clump = set;
-}
+// dedup: RBX::Primitive::setClump defined in client_app_v8world_V8worldMiscI.cpp.obj
+
+
+
+
 
 void Primitive::setCanCollide(bool value)
 {
@@ -140,11 +140,11 @@ void Primitive::setGuid(const Guid& g)
     guidSetExternally = true;
 }
 
-void Primitive::setVelocity(const Velocity& vel)
-{
-    if (body)
-        body->setVelocity(vel);
-}
+// dedup: RBX::Primitive::setVelocity defined in client_app_v8world_V8worldMiscI.cpp.obj
+
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
