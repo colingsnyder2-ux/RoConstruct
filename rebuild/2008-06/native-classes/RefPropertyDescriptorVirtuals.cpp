@@ -1,6 +1,9 @@
 #include "reflection/property.h"
 #include "reflection/type.h"
 #include "reflection/reflection.h"
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+namespace { void probe0048q2(boost::shared_ptr<RBX::Instance> v) { boost::any a; a = v; } }
 
 namespace RBX {
 namespace Reflection {
