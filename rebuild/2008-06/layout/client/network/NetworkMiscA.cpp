@@ -72,7 +72,7 @@ namespace RBX
 }
 
 // 004968f0: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-// n23 dedup: included-cpp removed (defs provided by winner TU, see lane-nodef)
+#include "network/Client2008.h"  // n23: decls only (sClient for callDoDeclare below); Client defs come from winner TU
 
 template void RBX::Name::callDoDeclare<RBX::Network::sClient>();
 
