@@ -39,26 +39,26 @@ namespace RBX
 		// from the context's ContentProvider (create 00465210, 00562730); createSound 0069fc54 result through
 		// checkFmodResult 005b6fe0. GameSettings::singleton() 0044bee0 softwareSound +0x139. Shape: openrbx 2007
 		// util/Sound.cpp Sound::get (2008 takes the context, see SoundChannel.h difference 1).
-		FMOD::Sound* Sound::get(const Instance* context)
-		{
-			if (!fmod_sound)
-			{
-				boost::shared_ptr<const std::string> data = ServiceProvider::create<ContentProvider>(context)->sub_00562730(id);
-				if (!data)
-					return NULL;
+		// dedup: RBX::Soundscape::Sound::get defined in SoundChannel.obj
 
-				FMOD_MODE mode = is3D ? FMOD_3D : 0;
-				mode |= FMOD_OPENMEMORY | (GameSettings::singleton().softwareSound ? FMOD_SOFTWARE : FMOD_HARDWARE);
 
-				FMOD_CREATESOUNDEXINFO info;
-				memset(&info, 0, sizeof(FMOD_CREATESOUNDEXINFO));
-				info.cbsize = sizeof(FMOD_CREATESOUNDEXINFO);
-				info.length = data->size();
 
-				checkFmodResult(system->createSound(data->c_str(), mode, &info, &fmod_sound));
-			}
-			return fmod_sound;
-		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 		extern Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty; // 00977064
 
