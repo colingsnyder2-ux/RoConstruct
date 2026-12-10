@@ -55,9 +55,9 @@
   "why": "DataZero vtable stand-in _g_00827154 aliased to real vtable; needs analog lib without stale OneBuildDataZero member (lib_drop_member.py -> pre5962_pre5872_analog_nodz.lib)"
  },
  {
-  "symbol": "?step@DataModel@RBX@@QAEMM@Z",
+  "symbol": "?step@DataModel@RBX@@QAEXM@Z",
   "obj": "DataModelStep.obj",
-  "why": "n20: caller 004908a0.obj refs float-return form; exe 0x578e50 body is void (caller discards eax); rsp alternatename to void form in DataModelStep.obj"
+  "why": "n20: caller 004908a0.obj refs float-return form; exe 0x578e50 body is void. n24: 004908a0.obj dropped as redundant dup, so the float-form alias no longer materializes - pin the real body (void form) in DataModelStep.obj"
  },
  {
   "symbol": "??4Matrix3@@QAEAAU0@ABU0@@Z",

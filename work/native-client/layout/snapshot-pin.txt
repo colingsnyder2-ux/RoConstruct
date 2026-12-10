@@ -1,1 +1,1 @@
-d4f2c057c7   # layoutpatch.py on 80ffbe787d: n23-rakpeer-touch (owner-approved targeted re-export, 2026-12-07). Previous pin: 80ffbe787d
+1c1596415c   # layoutpatch.py on 1e5e17a873: n31-dedup (owner-approved targeted re-export, 2026-12-07). Previous pin: 1e5e17a873
