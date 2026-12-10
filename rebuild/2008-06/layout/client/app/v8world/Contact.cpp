@@ -491,13 +491,15 @@ namespace RBX
 		G3D::Vector3 otherVertexPlaneCoords = Math::getWorldNormal(planeID, planeFrame);
 		otherPlaneID = Math::getClosestObjectNormalId(-otherVertexPlaneCoords, otherFrame.rotation);
 
-		G3D::Vector2 planeRect = planeBlock->getProjectedVertex(*(planeBlock->getFaceVertex(planeID, 0)), planeID);
+		const G3D::Vector3* planeVertex = planeBlock->getFaceVertex(planeID, 0);
+		G3D::Vector2 planeRect = planeBlock->getProjectedVertex(*planeVertex, planeID);
 
 		G3D::Vector2 otherQuad[4] = {};
 
 		for (int i = 0; i < 4; i++)
 		{
-			G3D::Vector3 world = otherToPlane.pointToWorldSpace(*(otherBlock->getFaceVertex(otherPlaneID, i)));
+			const G3D::Vector3* fv = otherBlock->getFaceVertex(otherPlaneID, i);
+			G3D::Vector3 world = otherToPlane.pointToWorldSpace(*fv);
 			otherQuad[i] = otherBlock->getProjectedVertex(world, planeID);
 		}
 		return intersectRectQuad(planeRect, otherQuad);
