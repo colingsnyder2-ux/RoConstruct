@@ -1,1 +1,1 @@
-cd7cba65d2   # layoutpatch.py on fcd8a32119: n20diff-scorehud-unanchor (owner-approved targeted re-export, 2026-12-07). Previous pin: fcd8a32119
+ed42d79bac   # layoutpatch.py on b1d9eec0df: n23-cworkspace-eh (owner-approved targeted re-export, 2026-12-07). Previous pin: b1d9eec0df
