@@ -1,1 +1,1 @@
-ed42d79bac   # layoutpatch.py on b1d9eec0df: n23-cworkspace-eh (owner-approved targeted re-export, 2026-12-07). Previous pin: b1d9eec0df
+d4f2c057c7   # layoutpatch.py on 80ffbe787d: n23-rakpeer-touch (owner-approved targeted re-export, 2026-12-07). Previous pin: 80ffbe787d

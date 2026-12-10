@@ -77,8 +77,22 @@ def comp_norm(c, last):
     c = re.sub(r'&?\s*(?:char|int|long|unsigned|short|bool|void)\s*\*', '', c)  # demangled non-type arg: &char *sX -> sX
     c = re.sub(r'(?<=[<,])&', '', c)
     return nrm(c)
+def _collapse_bs(p):
+    # demangled std::basic_string<char,traits,alloc<..>> vs source std::string: collapse balanced <> span
+    while True:
+        i = p.find('basic_string<')
+        if i < 0: return p
+        d = 0; j = i + len('basic_string')
+        while j < len(p):
+            if p[j] == '<': d += 1
+            elif p[j] == '>':
+                d -= 1
+                if d == 0: break
+            j += 1
+        if j >= len(p): return p
+        p = p[:i] + 'string' + p[j+1:]
 def ptoks(p):
-    p = re.sub(r'=.*$', '', p); p = strip_q(re.sub(KW, '', p)); p = re.sub(r'__ptr64|__cdecl', '', p)
+    p = re.sub(r'=.*$', '', p); p = _collapse_bs(p); p = strip_q(re.sub(KW, '', p)); p = re.sub(r'__ptr64|__cdecl', '', p)
     return re.findall(r'[A-Za-z_]\w*|\*|&|\.\.\.', p)
 SKIPW = {'const', 'volatile'}
 def p_ok(dm, src):
