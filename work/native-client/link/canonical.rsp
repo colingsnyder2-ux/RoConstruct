@@ -3053,7 +3053,7 @@
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n22/client_network_raknet30_source_RakPeer.cpp.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n22/client_network_raknet30_source_PluginInterface.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_v8datamodel_EngineStatsCommand.cpp.obj"
-"C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_v8datamodel_Explosion.cpp.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n25/client_app_v8datamodel_Explosion.cpp.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/heap5-layout/client_app_v8datamodel_FaceInstance.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_v8datamodel_FactoryProductCreatorsNames.cpp.obj"
 "C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/n8/client_app_v8datamodel_Feature.cpp.obj"
@@ -5577,3 +5577,5 @@
 /alternatename:??4Matrix3@@QAEAAU0@ABU0@@Z=??4Matrix3@G3D@@QAEAAV01@ABV01@@Z
 /alternatename:??$_Destroy_range@UFace@?$ConvexClipper@M@Wml@@V?$allocator@UFace@?$ConvexClipper@M@Wml@@@std@@@std@@YAXPAUFace@?$ConvexClipper@M@Wml@@0AAV?$allocator@UFace@?$ConvexClipper@M@Wml@@@0@@Z=??$_Destroy_range@V?$allocator@VFace@?$ConvexClipper@M@Wml@@@std@@@std@@YAXPAVFace@?$ConvexClipper@M@Wml@@0AAV?$allocator@VFace@?$ConvexClipper@M@Wml@@@0@@Z
 /alternatename:?resize@PartArray@@QAEXH_N@Z=?resize@S@@QAEXH_N@Z
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n25/EffectSettings_combined.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n25/AppUnit504EffectSettings.obj"
