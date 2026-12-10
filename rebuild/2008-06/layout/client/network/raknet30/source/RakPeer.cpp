@@ -1,3 +1,5 @@
+// ===== lane-raknet scratch candidate: layout-snapshot RakPeer.cpp verbatim =====
+// ===== plus appended missing bodies (see summary.txt for provenance). Scratch only. =====
 #include "RakPeer.h"
 
 void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
@@ -2294,3 +2296,1993 @@ float RakPeer::GetDecompressionRatio() const
         return (float)compressedBytesReceived / (float)rawBytesReceived;
     return 0.0f;
 }
+
+// ===== APPENDED: RakPeer ctor/dtor from layout RakPeerLifetime.cpp:65-120 (same snapshot) =====
+RakPeer::RakPeer() : processPacketsThreadHandle(0)
+{
+	StringCompressor::AddReference();
+	StringTable::AddReference();
+
+#if !defined(_CONSOLE_1)
+	usingSecurity = false;
+#endif
+	memset( frequencyTable, 0, sizeof( unsigned int ) * 256 );
+	rawBytesSent = rawBytesReceived = compressedBytesSent = compressedBytesReceived = 0;
+	outputTree = inputTree = 0;
+	defaultMTUSize = DEFAULT_MTU_SIZE;
+	trackFrequencyTable = false;
+	maximumIncomingConnections = 0;
+	maximumNumberOfPeers = 0;
+	//remoteSystemListSize=0;
+	remoteSystemList = 0;
+	bytesSentPerSecond = bytesReceivedPerSecond = 0;
+	endThreads = true;
+	isMainLoopThreadActive = false;
+	// isRecvfromThreadActive=false;
+	occasionalPing = false;
+	connectionSockets = 0;
+	connectionSocketsLength=0;
+	mySystemAddress = UNASSIGNED_SYSTEM_ADDRESS;
+	allowConnectionResponseIPMigration = false;
+	blockOnRPCReply=false;
+	//incomingPasswordLength=outgoingPasswordLength=0;
+	incomingPasswordLength=0;
+	router=0;
+	splitMessageProgressInterval=0;
+	unreliableTimeout=0;
+	networkIDManager=0;
+	maxOutgoingBPS=0;
+
+	_maxSendBPS=0.0;
+	_minExtraPing=0;
+	_extraPingVariance=0;
+}
+
+// --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// Destructor
+// --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RakPeer::~RakPeer()
+{
+//	unsigned i;
+
+	// Free the ban list.
+	ClearBanList();
+
+	Shutdown( 0, 0);
+
+	StringCompressor::RemoveReference();
+	StringTable::RemoveReference();
+	CloseHandle(processPacketsThreadHandle);
+}
+
+// ===== APPENDED: missing bodies verbatim from tools/rbxgs/Client/Network/raknet30/Source/RakPeer.cpp =====
+// Adjustments (only places the upstream text bytes differ):
+//  1) #undef USE_WAIT_FOR_MULTIPLE_EVENTS -- layout rakpeer.h has no recvEvent member;
+//     canonical layout build leaves it undefined (openrbx RakNetDefines.h). The rbxgs
+//     BitStream.h include chain would otherwise define it and activate recvEvent blocks.
+#undef USE_WAIT_FOR_MULTIPLE_EVENTS
+//  2) upstream file-scope constant (RakPeer.cpp:117), needed by ProcessNetworkPacket;
+//     the sibling SYN_COOKIE_OLD_RANDOM_NUMBER_DURATION (:116) already exists in layout cpp:100.
+static const int MAX_OFFLINE_DATA_LENGTH=400; // I set this because I limit ID_CONNECTION_REQUEST to 512 bytes, and the password is appended to that packet.
+//  3) DetachPlugin: messageHandlerList.RemoveFromEnd() -> RemoveAtIndex(messageHandlerList.Size()-1)
+//     (openrbx DS_List.h, the layout build header, has no RemoveFromEnd; semantics identical: drop last after swap-with-last).
+// --- InitializeSecurity (upstream RakPeer.cpp:445-498) ---
+void RakPeer::InitializeSecurity(const char *pubKeyE, const char *pubKeyN, const char *privKeyP, const char *privKeyQ )
+{
+#if !defined(_CONSOLE_1)
+	if ( endThreads == false )
+		return ;
+
+	// Setting the client key is e,n,
+	// Setting the server key is p,q
+	if ( //( privKeyP && privKeyQ && ( pubKeyE || pubKeyN ) ) ||
+		//( pubKeyE && pubKeyN && ( privKeyP || privKeyQ ) ) ||
+		( privKeyP && privKeyQ == 0 ) ||
+		( privKeyQ && privKeyP == 0 ) ||
+		( pubKeyE && pubKeyN == 0 ) ||
+		( pubKeyN && pubKeyE == 0 ) )
+	{
+		// Invalid parameters
+		assert( 0 );
+	}
+
+	seedMT( (unsigned int) RakNet::GetTime() );
+
+	GenerateSYNCookieRandomNumber();
+
+	usingSecurity = true;
+
+	if ( privKeyP == 0 && privKeyQ == 0 && pubKeyE == 0 && pubKeyN == 0 )
+	{
+		keysLocallyGenerated = true;
+		rsacrypt.generateKeys();
+	}
+
+	else
+	{
+		if ( pubKeyE && pubKeyN )
+		{
+			// Save public keys
+			memcpy( ( char* ) & publicKeyE, pubKeyE, sizeof( publicKeyE ) );
+			memcpy( publicKeyN, pubKeyN, sizeof( publicKeyN ) );
+		}
+
+		if ( privKeyP && privKeyQ )
+		{
+			BIGHALFSIZE( RSA_BIT_SIZE, p );
+			BIGHALFSIZE( RSA_BIT_SIZE, q );
+			memcpy( p, privKeyP, sizeof( p ) );
+			memcpy( q, privKeyQ, sizeof( q ) );
+			// Save private keys
+			rsacrypt.setPrivateKey( p, q );
+		}
+
+		keysLocallyGenerated = false;
+	}
+#endif
+}
+
+// --- DisableSecurity (upstream RakPeer.cpp:505-513) ---
+void RakPeer::DisableSecurity( void )
+{
+#if !defined(_CONSOLE_1)
+	if ( endThreads == false )
+		return ;
+
+	usingSecurity = false;
+#endif
+}
+
+// --- NumberOfConnections (upstream RakPeer.cpp:542-549) ---
+unsigned short RakPeer::NumberOfConnections(void) const
+{
+	unsigned short i, count=0;
+	for (i=0; i < maximumNumberOfPeers; i++)
+		if (remoteSystemList[i].isActive)
+			count++;
+	return count;
+}
+
+// --- Connect (upstream RakPeer.cpp:613-654) ---
+bool RakPeer::Connect( const char* host, unsigned short remotePort, const char *passwordData, int passwordDataLength, unsigned connectionSocketIndex )
+{
+	// If endThreads is true here you didn't call Startup() first.
+	if ( host == 0 || endThreads || connectionSocketIndex>=connectionSocketsLength )
+		return false;
+
+	unsigned numberOfFreeSlots;
+
+	numberOfFreeSlots = 0;
+
+	//if (passwordDataLength>MAX_OFFLINE_DATA_LENGTH)
+	//	passwordDataLength=MAX_OFFLINE_DATA_LENGTH;
+	if (passwordDataLength>255)
+		passwordDataLength=255;
+
+	if (passwordData==0)
+		passwordDataLength=0;
+
+	// Not threadsafe but it's not important enough to lock.  Who is going to change the password a lot during runtime?
+	// It won't overflow at least because outgoingPasswordLength is an unsigned char
+//	if (passwordDataLength>0)
+//		memcpy(outgoingPassword, passwordData, passwordDataLength);
+//	outgoingPasswordLength=(unsigned char) passwordDataLength;
+
+	// If the host starts with something other than 0, 1, or 2 it's (probably) a domain name.
+	if ( host[ 0 ] < '0' || host[ 0 ] > '2' )
+	{
+#if !defined(_CONSOLE_1)
+		host = ( char* ) SocketLayer::Instance()->DomainNameToIP( host );
+#else
+		return false;
+#endif
+		if (host==0)
+			return false;
+	}
+
+	// Connecting to ourselves in the same instance of the program?
+	if ( ( strcmp( host, "127.0.0.1" ) == 0 || strcmp( host, "0.0.0.0" ) == 0 ) && remotePort == mySystemAddress.port )
+		return false;
+
+	return SendConnectionRequest( host, remotePort, passwordData, passwordDataLength, connectionSocketIndex );
+}
+
+// --- Shutdown (upstream RakPeer.cpp:660-789) ---
+void RakPeer::Shutdown( unsigned int blockDuration, unsigned char orderingChannel )
+{
+	unsigned i,j;
+	bool anyActive;
+	RakNetTime startWaitingTime;
+//	SystemAddress systemAddress;
+	RakNetTime time;
+	//unsigned short systemListSize = remoteSystemListSize; // This is done for threading reasons
+	unsigned short systemListSize = maximumNumberOfPeers;
+
+	if ( blockDuration > 0 )
+	{
+		for ( i = 0; i < systemListSize; i++ )
+		{
+			// remoteSystemList in user thread
+			if (remoteSystemList[i].isActive)
+				NotifyAndFlagForShutdown(remoteSystemList[i].systemAddress, false, orderingChannel);
+		}
+
+		time = RakNet::GetTime();
+		startWaitingTime = time;
+		while ( time - startWaitingTime < blockDuration )
+		{
+			anyActive=false;
+			for (j=0; j < systemListSize; j++)
+			{
+				// remoteSystemList in user thread
+				if (remoteSystemList[j].isActive)
+				{
+					anyActive=true;
+					break;
+				}
+			}
+
+			// If this system is out of packets to send, then stop waiting
+			if ( anyActive==false )
+				break;
+
+			// This will probably cause the update thread to run which will probably
+			// send the disconnection notification
+
+			RakSleep(15);
+			time = RakNet::GetTime();
+		}
+	}
+
+	for (i=0; i < messageHandlerList.Size(); i++)
+	{
+		messageHandlerList[i]->OnShutdown(this);
+	}
+
+
+	while ( isMainLoopThreadActive )
+	{
+		endThreads = true;
+		RakSleep(15);
+	}
+
+	// remoteSystemList in Single thread
+	for ( i = 0; i < systemListSize; i++ )
+	{
+		// Reserve this reliability layer for ourselves
+		remoteSystemList[ i ].isActive = false;
+
+		// Remove any remaining packets
+		remoteSystemList[ i ].reliabilityLayer.Reset(false);
+	}
+
+	// Clear the lookup table.  Safe to call from the user thread since the network thread is now stopped
+	remoteSystemLookup.Clear();
+
+	// Setting maximumNumberOfPeers to 0 allows remoteSystemList to be reallocated in Initialize.
+	// Setting remoteSystemListSize prevents threads from accessing the reliability layer
+	maximumNumberOfPeers = 0;
+	//remoteSystemListSize = 0;
+
+	// Free any packets the user didn't deallocate
+	Packet **packet;
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[transferToPacketQueue_Mutex].Lock();
+#endif
+	packet=packetSingleProducerConsumer.ReadLock();
+	while (packet)
+	{
+		DeallocatePacket(*packet);
+		packetSingleProducerConsumer.ReadUnlock();
+		packet=packetSingleProducerConsumer.ReadLock();
+	}
+	packetSingleProducerConsumer.Clear();
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[transferToPacketQueue_Mutex].Unlock();
+#endif
+
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[packetPool_Mutex].Lock();
+#endif
+	for (i=0; i < packetPool.Size(); i++)
+		DeallocatePacket(packetPool[i]);
+	packetPool.Clear();
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[packetPool_Mutex].Unlock();
+#endif
+
+	blockOnRPCReply=false;
+
+	for (i=0; i<connectionSocketsLength; i++)
+		closesocket(connectionSockets[i]);
+	if (connectionSockets)
+		delete [] connectionSockets;
+	connectionSockets=0;
+	connectionSocketsLength=0;
+
+	ClearBufferedCommands();
+	bytesSentPerSecond = bytesReceivedPerSecond = 0;
+
+	ClearRequestedConnectionList();
+
+#if defined (_WIN32) && defined(USE_WAIT_FOR_MULTIPLE_EVENTS)
+	if (recvEvent!=INVALID_HANDLE_VALUE)
+	{
+		CloseHandle( recvEvent );
+		recvEvent = INVALID_HANDLE_VALUE;
+	}	
+#endif
+
+	// Clear out the reliability layer list in case we want to reallocate it in a successive call to Init.
+	RemoteSystemStruct * temp = remoteSystemList;
+	remoteSystemList = 0;
+	delete [] temp;
+}
+
+// --- GetConnectionList (upstream RakPeer.cpp:809-846) ---
+bool RakPeer::GetConnectionList( SystemAddress *remoteSystems, unsigned short *numberOfSystems ) const
+{
+	int count, index;
+	count=0;
+
+	if ( remoteSystemList == 0 || endThreads == true )
+	{
+		*numberOfSystems = 0;
+		return false;
+	}
+
+	// This is called a lot so I unrolled the loop
+	if ( remoteSystems )
+	{
+		// remoteSystemList in user thread
+		//for ( count = 0, index = 0; index < remoteSystemListSize; ++index )
+		for ( count = 0, index = 0; index < maximumNumberOfPeers; ++index )
+			if ( remoteSystemList[ index ].isActive && remoteSystemList[ index ].connectMode==RemoteSystemStruct::CONNECTED)
+			{
+				if ( count < *numberOfSystems )
+					remoteSystems[ count ] = remoteSystemList[ index ].systemAddress;
+
+				++count;
+			}
+	}
+	else
+	{
+		// remoteSystemList in user thread
+		//for ( count = 0, index = 0; index < remoteSystemListSize; ++index )
+		for ( count = 0, index = 0; index < maximumNumberOfPeers; ++index )
+			if ( remoteSystemList[ index ].isActive && remoteSystemList[ index ].connectMode==RemoteSystemStruct::CONNECTED)
+				++count;
+	}
+
+	*numberOfSystems = ( unsigned short ) count;
+
+	return 0;
+}
+
+// --- Send(char*) (upstream RakPeer.cpp:866-891) ---
+bool RakPeer::Send( const char *data, const int length, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast )
+{
+#ifdef _DEBUG
+	assert( data && length > 0 );
+#endif
+
+	if ( data == 0 || length < 0 )
+		return false;
+
+	if ( remoteSystemList == 0 || endThreads == true )
+		return false;
+
+	if ( broadcast == false && systemAddress == UNASSIGNED_SYSTEM_ADDRESS )
+		return false;
+
+	if (broadcast==false && router && IsConnected(systemAddress)==false)
+	{
+		return router->Send(data, BYTES_TO_BITS(length), priority, reliability, orderingChannel, systemAddress);
+	}
+	else
+	{
+		SendBuffered(data, length*8, priority, reliability, orderingChannel, systemAddress, broadcast, RemoteSystemStruct::NO_ACTION);
+	}
+
+	return true;
+}
+
+// --- Send(BitStream*) (upstream RakPeer.cpp:893-920) ---
+bool RakPeer::Send( const RakNet::BitStream * bitStream, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast )
+{
+#ifdef _DEBUG
+	assert( bitStream->GetNumberOfBytesUsed() > 0 );
+#endif
+
+	if ( bitStream->GetNumberOfBytesUsed() == 0 )
+		return false;
+
+	if ( remoteSystemList == 0 || endThreads == true )
+		return false;
+
+	if ( broadcast == false && systemAddress == UNASSIGNED_SYSTEM_ADDRESS )
+		return false;
+
+	if (broadcast==false && router && IsConnected(systemAddress)==false)
+	{
+		return router->Send((const char*)bitStream->GetData(), bitStream->GetNumberOfBitsUsed(), priority, reliability, orderingChannel, systemAddress);
+	}
+	else
+	{
+		// Sends need to be buffered and processed in the update thread because the systemAddress associated with the reliability layer can change,
+		// from that thread, resulting in a send to the wrong player!  While I could mutex the systemAddress, that is much slower than doing this
+		SendBuffered((const char*)bitStream->GetData(), bitStream->GetNumberOfBitsUsed(), priority, reliability, orderingChannel, systemAddress, broadcast, RemoteSystemStruct::NO_ACTION);
+	}
+	
+	return true;
+}
+
+// --- Receive (upstream RakPeer.cpp:932-946) ---
+Packet* RakPeer::Receive( void )
+{
+	Packet *packet = ReceiveIgnoreRPC();
+	while (packet && (packet->data[ 0 ] == ID_RPC || (packet->length>sizeof(unsigned char)+sizeof(RakNetTime) && packet->data[0]==ID_TIMESTAMP && packet->data[sizeof(unsigned char)+sizeof(RakNetTime)]==ID_RPC)))
+	{
+		// Do RPC calls from the user thread, not the network update thread
+		// If we are currently blocking on an RPC reply, send ID_RPC to the blocker to handle rather than handling RPCs automatically
+		HandleRPCPacket( ( char* ) packet->data, packet->length, packet->systemAddress );
+		DeallocatePacket( packet );
+
+		packet = ReceiveIgnoreRPC();
+	}
+
+    return packet;
+}
+
+// --- ReceiveIgnoreRPC (upstream RakPeer.cpp:954-1046) ---
+Packet* RakPeer::ReceiveIgnoreRPC( void )
+{
+	if ( !( IsActive() ) )
+		return 0;
+
+	Packet *packet;
+	Packet **threadPacket;
+	PluginReceiveResult pluginResult;
+
+	int offset;
+	unsigned int i;
+
+	for (i=0; i < messageHandlerList.Size(); i++)
+	{
+		messageHandlerList[i]->Update(this);
+	}
+
+	do 
+	{
+#ifdef _RAKNET_THREADSAFE
+		rakPeerMutexes[transferToPacketQueue_Mutex].Lock();
+#endif
+		// Take all the messages off the queue so if the user pushes them back they are really pushed back, and not just at the end of the immediate write
+		threadPacket=packetSingleProducerConsumer.ReadLock();
+		while (threadPacket)
+		{
+			packet=*threadPacket;
+			packetSingleProducerConsumer.ReadUnlock();
+			threadPacket=packetSingleProducerConsumer.ReadLock();
+			packetPool.Push(packet);
+		}
+#ifdef _RAKNET_THREADSAFE
+		rakPeerMutexes[transferToPacketQueue_Mutex].Unlock();
+#endif
+
+#ifdef _MSC_VER
+#pragma warning( disable : 4127 ) // warning C4127: conditional expression is constant
+#endif
+
+#ifdef _RAKNET_THREADSAFE
+		rakPeerMutexes[packetPool_Mutex].Lock();
+#endif
+		if (packetPool.Size()==0)
+		{
+#ifdef _RAKNET_THREADSAFE
+			rakPeerMutexes[packetPool_Mutex].Unlock();
+#endif
+			return 0;
+		}
+
+		packet = packetPool.Pop();
+#ifdef _RAKNET_THREADSAFE
+		rakPeerMutexes[packetPool_Mutex].Unlock();
+#endif
+		if ( ( packet->length >= sizeof(unsigned char) + sizeof( RakNetTime ) ) &&
+			( (unsigned char) packet->data[ 0 ] == ID_TIMESTAMP ) )
+		{
+			offset = sizeof(unsigned char);
+			ShiftIncomingTimestamp( packet->data + offset, packet->systemAddress );
+		}
+		if ( (unsigned char) packet->data[ 0 ] == ID_RPC_REPLY )
+		{
+			HandleRPCReplyPacket( ( char* ) packet->data, packet->length, packet->systemAddress );
+			DeallocatePacket( packet );
+			packet=0; // Will do the loop again and get another packet
+		}
+		else
+		{
+			for (i=0; i < messageHandlerList.Size(); i++)
+			{
+				pluginResult=messageHandlerList[i]->OnReceive(this, packet);
+				if (pluginResult==RR_STOP_PROCESSING_AND_DEALLOCATE)
+				{
+					DeallocatePacket( packet );
+					packet=0; // Will do the loop again and get another packet
+					break; // break out of the enclosing for
+				}
+				else if (pluginResult==RR_STOP_PROCESSING)
+				{
+					packet=0;
+					break;
+				}
+			}
+		}
+
+	} while(packet==0);
+
+#ifdef _DEBUG
+	assert( packet->data );
+#endif
+
+	return packet;
+}
+
+// --- DeallocatePacket (upstream RakPeer.cpp:1052-1060) ---
+void RakPeer::DeallocatePacket( Packet *packet )
+{
+	if ( packet == 0 )
+		return;
+
+	if (packet->deleteData)
+		delete [] packet->data;
+	free(packet);
+}
+
+// --- RegisterAsRemoteProcedureCall (upstream RakPeer.cpp:1081-1111) ---
+void RakPeer::RegisterAsRemoteProcedureCall( const char* uniqueID, void ( *functionPointer ) ( RPCParameters *rpcParms ) )
+{
+	if ( uniqueID == 0 || uniqueID[ 0 ] == 0 || functionPointer == 0 )
+		return;
+
+	rpcMap.AddIdentifierWithFunction(uniqueID, (void*)functionPointer, false);
+
+	/*
+	char uppercaseUniqueID[ 256 ];
+
+	int counter = 0;
+
+	while ( uniqueID[ counter ] )
+	{
+		uppercaseUniqueID[ counter ] = ( char ) toupper( uniqueID[ counter ] );
+		counter++;
+	}
+
+	uppercaseUniqueID[ counter ] = 0;
+
+	// Each id must be unique
+//#ifdef _DEBUG
+//	assert( rpcTree.IsIn( RPCNode( uppercaseUniqueID, functionName ) ) == false );
+//#endif
+
+	if (rpcTree.IsIn( RPCNode( uppercaseUniqueID, functionName ) ))
+		return;
+
+	rpcTree.Add( RPCNode( uppercaseUniqueID, functionName ) );
+	*/
+}
+
+// --- RegisterClassMemberRPC (upstream RakPeer.cpp:1113-1119) ---
+void RakPeer::RegisterClassMemberRPC( const char* uniqueID, void *functionPointer )
+{
+	if ( uniqueID == 0 || uniqueID[ 0 ] == 0 || functionPointer == 0 )
+		return;
+
+	rpcMap.AddIdentifierWithFunction(uniqueID, functionPointer, true);
+}
+
+// --- UnregisterAsRemoteProcedureCall (upstream RakPeer.cpp:1130-1165) ---
+void RakPeer::UnregisterAsRemoteProcedureCall( const char* uniqueID )
+{
+	if ( uniqueID == 0 || uniqueID[ 0 ] == 0 )
+		return;
+
+// Don't call this while running because if you remove RPCs and add them they will not match the indices on the other systems anymore
+#ifdef _DEBUG
+	assert(IsActive()==false);
+	//assert( strlen( uniqueID ) < 256 );
+#endif
+
+	rpcMap.RemoveNode(uniqueID);
+
+	/*
+	char uppercaseUniqueID[ 256 ];
+
+	strcpy( uppercaseUniqueID, uniqueID );
+
+	int counter = 0;
+
+	while ( uniqueID[ counter ] )
+	{
+		uppercaseUniqueID[ counter ] = ( char ) toupper( uniqueID[ counter ] );
+		counter++;
+	}
+
+	uppercaseUniqueID[ counter ] = 0;
+
+	// Unique ID must exist
+#ifdef _DEBUG
+	assert( rpcTree.IsIn( RPCNode( uppercaseUniqueID, 0 ) ) == true );
+#endif
+
+	rpcTree.Del( RPCNode( uppercaseUniqueID, 0 ) );
+	*/
+}
+
+// --- CloseConnection (upstream RakPeer.cpp:1470-1482) ---
+void RakPeer::CloseConnection( const SystemAddress target, bool sendDisconnectionNotification, unsigned char orderingChannel )
+{
+	CloseConnectionInternal(target, sendDisconnectionNotification, false, orderingChannel);
+
+	// This only be called from the user thread, for the user shutting down.
+	// From the network thread, this should occur because of ID_DISCONNECTION_NOTIFICATION and ID_CONNECTION_LOST
+	unsigned j;
+	for (j=0; j < messageHandlerList.Size(); j++)
+	{
+		messageHandlerList[j]->OnCloseConnection(this, target);
+	}
+
+}
+
+// --- IsConnected (upstream RakPeer.cpp:1489-1494) ---
+bool RakPeer::IsConnected( const SystemAddress systemAddress )
+{
+	int index;
+	index = GetIndexFromSystemAddress(systemAddress, false);
+	return index!=-1 && remoteSystemList[index].isActive;
+}
+
+// --- GetIndexFromSystemAddress#1arg (upstream RakPeer.cpp:1506-1509) ---
+int RakPeer::GetIndexFromSystemAddress( const SystemAddress systemAddress )
+{
+	return GetIndexFromSystemAddress(systemAddress, false);
+}
+
+// --- ClearBanList (upstream RakPeer.cpp:1628-1643) ---
+void RakPeer::ClearBanList( void )
+{
+	unsigned index;
+	index = 0;
+	banListMutex.Lock();
+
+	for ( ; index < banList.Size(); index++ )
+	{
+		delete [] banList[ index ]->IP;
+		delete [] banList[ index ];
+	}
+
+	banList.Clear();
+
+	banListMutex.Unlock();
+}
+
+// --- Ping(SystemAddress) (upstream RakPeer.cpp:1748-1751) ---
+void RakPeer::Ping( const SystemAddress target )
+{
+	PingInternal(target, false, UNRELIABLE);
+}
+
+// --- Ping(host,port,...) (upstream RakPeer.cpp:1765-1807) ---
+void RakPeer::Ping( const char* host, unsigned short remotePort, bool onlyReplyOnAcceptingConnections, unsigned connectionSocketIndex )
+{
+	if ( host == 0 )
+		return;
+
+	// If this assert hits then Startup wasn't called or the call failed.
+	RakAssert(connectionSocketIndex < connectionSocketsLength);
+
+//	if ( IsActive() == false )
+//		return;
+
+	// If the host starts with something other than 0, 1, or 2 it's (probably) a domain name.
+	if ( host[ 0 ] < '0' || host[ 0 ] > '2' )
+	{
+#if !defined(_CONSOLE_1)
+		host = ( char* ) SocketLayer::Instance()->DomainNameToIP( host );
+#else
+		return;
+#endif
+	}
+
+	SystemAddress systemAddress;
+	systemAddress.SetBinaryAddress(host);
+	systemAddress.port=remotePort;
+
+	RakNet::BitStream bitStream( sizeof(unsigned char) + sizeof(RakNetTime) );
+	if ( onlyReplyOnAcceptingConnections )
+		bitStream.Write((MessageID)ID_PING_OPEN_CONNECTIONS);
+	else
+		bitStream.Write((MessageID)ID_PING);
+
+	bitStream.Write(RakNet::GetTime());
+
+	unsigned i;
+	for (i=0; i < messageHandlerList.Size(); i++)
+		messageHandlerList[i]->OnDirectSocketSend((const char*)bitStream.GetData(), bitStream.GetNumberOfBitsUsed(), systemAddress);
+	// No timestamp for 255.255.255.255
+	SocketLayer::Instance()->SendTo( connectionSockets[connectionSocketIndex], (const char*)bitStream.GetData(), bitStream.GetNumberOfBytesUsed(), ( char* ) host, remotePort );
+
+
+
+
+}
+
+// --- GetAveragePing (upstream RakPeer.cpp:1816-1836) ---
+int RakPeer::GetAveragePing( const SystemAddress systemAddress )
+{
+	int sum, quantity;
+	RemoteSystemStruct *remoteSystem = GetRemoteSystemFromSystemAddress( systemAddress, false, false );
+
+	if ( remoteSystem == 0 )
+		return -1;
+
+	for ( sum = 0, quantity = 0; quantity < PING_TIMES_ARRAY_SIZE; quantity++ )
+	{
+		if ( remoteSystem->pingAndClockDifferential[ quantity ].pingTime == 65535 )
+			break;
+		else
+			sum += remoteSystem->pingAndClockDifferential[ quantity ].pingTime;
+	}
+
+	if ( quantity > 0 )
+		return sum / quantity;
+	else
+		return -1;
+}
+
+// --- GetLastPing (upstream RakPeer.cpp:1845-1858) ---
+int RakPeer::GetLastPing( const SystemAddress systemAddress ) const
+{
+	RemoteSystemStruct * remoteSystem = GetRemoteSystemFromSystemAddress( systemAddress, false, false );
+
+	if ( remoteSystem == 0 )
+		return -1;
+
+	return (int)(remoteSystem->reliabilityLayer.GetAckPing()/(RakNetTimeNS)1000);
+
+//	if ( remoteSystem->pingAndClockDifferentialWriteIndex == 0 )
+//		return remoteSystem->pingAndClockDifferential[ PING_TIMES_ARRAY_SIZE - 1 ].pingTime;
+//	else
+//		return remoteSystem->pingAndClockDifferential[ remoteSystem->pingAndClockDifferentialWriteIndex - 1 ].pingTime;
+}
+
+// --- GetLowestPing (upstream RakPeer.cpp:1867-1875) ---
+int RakPeer::GetLowestPing( const SystemAddress systemAddress ) const
+{
+	RemoteSystemStruct * remoteSystem = GetRemoteSystemFromSystemAddress( systemAddress, false, false );
+
+	if ( remoteSystem == 0 )
+		return -1;
+
+	return remoteSystem->lowestPing;
+}
+
+// --- SetOfflinePingResponse (upstream RakPeer.cpp:1897-1908) ---
+void RakPeer::SetOfflinePingResponse( const char *data, const unsigned int length )
+{
+	assert(length < 400);
+
+	rakPeerMutexes[ offlinePingResponse_Mutex ].Lock();
+	offlinePingResponse.Reset();
+
+	if ( data && length > 0 )
+		offlinePingResponse.Write( data, length );
+
+	rakPeerMutexes[ offlinePingResponse_Mutex ].Unlock();
+}
+
+// --- SetTimeoutTime (upstream RakPeer.cpp:1979-1985) ---
+void RakPeer::SetTimeoutTime( RakNetTime timeMS, const SystemAddress target )
+{
+	RemoteSystemStruct * remoteSystem = GetRemoteSystemFromSystemAddress( target, false, true );
+
+	if ( remoteSystem != 0 )
+		remoteSystem->reliabilityLayer.SetTimeoutTime(timeMS);
+}
+
+// --- GetMTUSize (upstream RakPeer.cpp:2031-2040) ---
+int RakPeer::GetMTUSize( const SystemAddress target ) const
+{
+	if (target!=UNASSIGNED_SYSTEM_ADDRESS)
+	{
+		RemoteSystemStruct *rss=GetRemoteSystemFromSystemAddress(target, false, true);
+		if (rss)
+			return rss->MTUSize;
+	}
+	return defaultMTUSize;
+}
+
+// --- GetNumberOfAddresses (upstream RakPeer.cpp:2046-2063) ---
+unsigned int RakPeer::GetNumberOfAddresses( void )
+{
+#if !defined(_CONSOLE_1)
+	char ipList[ 10 ][ 16 ];
+	memset( ipList, 0, sizeof( char ) * 16 * 10 );
+	SocketLayer::Instance()->GetMyIP( ipList );
+
+	int i = 0;
+
+	while ( ipList[ i ][ 0 ] )
+		i++;
+
+	return i;
+#else
+	assert(0);
+	return 0;
+#endif
+}
+
+// --- GetLocalIP (upstream RakPeer.cpp:2069-2086) ---
+const char* RakPeer::GetLocalIP( unsigned int index )
+{
+#if !defined(_CONSOLE_1)
+	static char ipList[ 10 ][ 16 ];
+
+	if ( index >= 10 )
+		index = 9;
+
+	memset( ipList, 0, sizeof( char ) * 16 * 10 );
+
+	SocketLayer::Instance()->GetMyIP( ipList );
+
+	return ipList[ index ];
+#else
+	assert(0);
+	return 0;
+#endif
+}
+
+// --- SetUnreliableTimeout (upstream RakPeer.cpp:2216-2222) ---
+void RakPeer::SetUnreliableTimeout(RakNetTime timeoutMS)
+{
+	RakAssert(timeoutMS>=0);
+	unreliableTimeout=timeoutMS;
+	for ( unsigned short i = 0; i < maximumNumberOfPeers; i++ )
+		remoteSystemList[ i ].reliabilityLayer.SetUnreliableTimeout(unreliableTimeout);
+}
+
+// --- SendTTL1 (upstream RakPeer.cpp:2229-2235) ---
+void RakPeer::SendTTL1( const char* host, unsigned short remotePort, unsigned connectionSocketIndex )
+{
+	char fakeData[2];
+	fakeData[0]=0;
+	fakeData[1]=1;
+	SocketLayer::Instance()->SendToTTL1( connectionSockets[connectionSocketIndex], (char*)fakeData, 2, (char*) host, remotePort );
+}
+
+// --- GetOutgoingFrequencyTable (upstream RakPeer.cpp:2267-2278) ---
+bool RakPeer::GetOutgoingFrequencyTable( unsigned int outputFrequencyTable[ 256 ] )
+{
+	if ( IsActive() )
+		return false;
+
+	if ( trackFrequencyTable == false )
+		return false;
+
+	memcpy( outputFrequencyTable, frequencyTable, sizeof( unsigned int ) * 256 );
+
+	return true;
+}
+
+// --- DeleteCompressionLayer (upstream RakPeer.cpp:2329-2353) ---
+bool RakPeer::DeleteCompressionLayer( bool inputLayer )
+{
+	if ( IsActive() )
+		return false;
+
+	if ( inputLayer )
+	{
+		if ( inputTree )
+		{
+			delete inputTree;
+			inputTree = 0;
+		}
+	}
+
+	else
+	{
+		if ( outputTree )
+		{
+			delete outputTree;
+			outputTree = 0;
+		}
+	}
+
+	return true;
+}
+
+// --- AttachPlugin (upstream RakPeer.cpp:2390-2397) ---
+void RakPeer::AttachPlugin( PluginInterface *plugin )
+{
+	if (messageHandlerList.GetIndexOf(plugin)==MAX_UNSIGNED_LONG)
+	{
+		messageHandlerList.Insert(plugin);
+		plugin->OnAttach(this);
+	}
+}
+
+// --- DetachPlugin (upstream RakPeer.cpp:2404-2418) ---
+void RakPeer::DetachPlugin( PluginInterface *plugin )
+{
+	if (plugin==0)
+		return;
+
+	unsigned int index;
+	index = messageHandlerList.GetIndexOf(plugin);
+	if (index!=MAX_UNSIGNED_LONG)
+	{
+		messageHandlerList[index]->OnDetach(this);
+		// Unordered list so delete from end for speed
+		messageHandlerList[index]=messageHandlerList[messageHandlerList.Size()-1];
+messageHandlerList.RemoveAtIndex(messageHandlerList.Size()-1);
+	}
+}
+
+// --- PushBackPacket (upstream RakPeer.cpp:2426-2442) ---
+void RakPeer::PushBackPacket( Packet *packet, bool pushAtHead)
+{
+	if (packet==0)
+		return;
+
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[packetPool_Mutex].Lock();
+#endif
+	RakAssert(packet);
+	if (pushAtHead)
+		packetPool.PushAtHead(packet);
+	else
+		packetPool.Push(packet);
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[packetPool_Mutex].Unlock();
+#endif
+}
+
+// --- GetRPCString (upstream RakPeer.cpp:2497-2540) ---
+char *RakPeer::GetRPCString( const char *data, const unsigned int bitSize, const SystemAddress systemAddress)
+{
+	bool nameIsEncoded;
+	static char uniqueIdentifier[256];
+	RPCIndex rpcIndex;
+	RPCMap *_rpcMap;
+	RakNet::BitStream rpcDecode((unsigned char*) data, BITS_TO_BYTES(bitSize), false);
+	rpcDecode.IgnoreBits(8);
+	if (data[0]==ID_TIMESTAMP)
+		rpcDecode.IgnoreBits(sizeof(unsigned char)+sizeof(RakNetTime));
+	rpcDecode.Read(nameIsEncoded);
+	if (nameIsEncoded)
+	{
+		stringCompressor->DecodeString((char*)uniqueIdentifier, 256, &rpcDecode);
+	}
+	else
+	{
+		rpcDecode.ReadCompressed( rpcIndex );
+		RPCNode *rpcNode;
+
+		if (systemAddress==UNASSIGNED_SYSTEM_ADDRESS)
+			_rpcMap=&rpcMap;
+		else
+		{
+			RemoteSystemStruct *rss=GetRemoteSystemFromSystemAddress(systemAddress, false, true);
+			if (rss)
+				_rpcMap=&(rss->rpcMap);
+			else
+				_rpcMap=0;
+		}
+
+		if (_rpcMap)
+			rpcNode = _rpcMap->GetNodeFromIndex(rpcIndex);
+		else
+			rpcNode=0;
+
+		if (_rpcMap && rpcNode)
+			strcpy((char*)uniqueIdentifier, rpcNode->uniqueIdentifier);
+		else
+			strcpy((char*)uniqueIdentifier, "[UNKNOWN]");
+	}
+
+	return uniqueIdentifier;
+}
+
+// --- GetStatistics (upstream RakPeer.cpp:2543-2577) ---
+RakNetStatistics * const RakPeer::GetStatistics( const SystemAddress systemAddress )
+{
+	if (systemAddress==UNASSIGNED_SYSTEM_ADDRESS)
+	{
+		bool firstWrite=false;
+		static RakNetStatistics sum;
+		RakNetStatistics *systemStats;
+		// Return a crude sum
+		for ( unsigned short i = 0; i < maximumNumberOfPeers; i++ )
+		{
+			if (remoteSystemList[ i ].isActive)
+			{
+				systemStats=remoteSystemList[ i ].reliabilityLayer.GetStatistics();
+				
+				if (firstWrite==false)
+				{
+					memcpy(&sum, systemStats, sizeof(RakNetStatistics));
+					firstWrite=true;
+				}
+				else
+					sum+=*systemStats;
+			}
+		}
+		return &sum;
+	}
+	else
+	{
+		RemoteSystemStruct * rss;
+		rss = GetRemoteSystemFromSystemAddress( systemAddress, false, false );
+		if ( rss && endThreads==false )
+			return rss->reliabilityLayer.GetStatistics();
+	}	
+
+	return 0;
+}
+
+// --- GetIndexFromSystemAddress#2arg (upstream RakPeer.cpp:2580-2609) ---
+int RakPeer::GetIndexFromSystemAddress( const SystemAddress systemAddress, bool calledFromNetworkThread )
+{
+	unsigned i;
+
+	if ( systemAddress == UNASSIGNED_SYSTEM_ADDRESS )
+		return -1;
+
+	if (calledFromNetworkThread)
+	{
+		bool objectExists;
+		unsigned index;
+		index = remoteSystemLookup.GetIndexFromKey(systemAddress, &objectExists);
+		if (objectExists)
+		{
+			assert(remoteSystemList[remoteSystemLookup[index].index].systemAddress==systemAddress);
+			return remoteSystemLookup[index].index;
+		}
+		else
+			return -1;
+	}
+	else
+	{
+		// remoteSystemList in user and network thread
+		for ( i = 0; i < maximumNumberOfPeers; i++ )
+			if ( remoteSystemList[ i ].isActive && remoteSystemList[ i ].systemAddress == systemAddress )
+				return i;
+	}
+
+	return -1;
+}
+
+// --- GetRemoteSystemFromSystemAddress (upstream RakPeer.cpp:2644-2685) ---
+RakPeer::RemoteSystemStruct *RakPeer::GetRemoteSystemFromSystemAddress( const SystemAddress systemAddress, bool calledFromNetworkThread, bool onlyActive ) const
+{
+	unsigned i;
+
+	if ( systemAddress == UNASSIGNED_SYSTEM_ADDRESS )
+		return 0;
+
+	if (calledFromNetworkThread)
+	{
+		bool objectExists;
+		unsigned index;
+		index = remoteSystemLookup.GetIndexFromKey(systemAddress, &objectExists);
+		if (objectExists)
+		{
+#ifdef _DEBUG
+			assert(remoteSystemList[ remoteSystemLookup[index].index ].systemAddress==systemAddress);
+#endif
+			return remoteSystemList + remoteSystemLookup[index].index;
+		}
+	}
+	else
+	{
+		int deadConnectionIndex=-1;
+
+		// Active connections take priority.  But if there are no active connections, return the first systemAddress match found
+		for ( i = 0; i < maximumNumberOfPeers; i++ )
+		{
+			if (remoteSystemList[ i ].systemAddress == systemAddress)
+			{
+				if ( remoteSystemList[ i ].isActive )
+					return remoteSystemList + i;
+				else if (deadConnectionIndex==-1)
+					deadConnectionIndex=i;
+			}
+		}
+
+		if (deadConnectionIndex!=-1 && onlyActive==false)
+			return remoteSystemList + deadConnectionIndex;
+	}
+
+	return 0;
+}
+
+// --- ParseConnectionRequestPacket (upstream RakPeer.cpp:2687-2735) ---
+void RakPeer::ParseConnectionRequestPacket( RakPeer::RemoteSystemStruct *remoteSystem, SystemAddress systemAddress, const char *data, int byteSize )
+{
+	// If we are full tell the sender.
+	if ( !AllowIncomingConnections() )
+	{
+		unsigned char c = ID_NO_FREE_INCOMING_CONNECTIONS;
+		SendImmediate(( char* ) & c, sizeof( char )*8, SYSTEM_PRIORITY, RELIABLE, 0, systemAddress, false, false, RakNet::GetTimeNS());
+		remoteSystem->connectMode=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY;
+	}
+	else
+	{
+		const char *password = data + sizeof(unsigned char);
+		int passwordLength = byteSize - sizeof(unsigned char);
+
+		if ( incomingPasswordLength == passwordLength &&
+			memcmp( password, incomingPassword, incomingPasswordLength ) == 0 )
+		{
+			remoteSystem->connectMode=RemoteSystemStruct::HANDLING_CONNECTION_REQUEST;
+
+#if !defined(_CONSOLE_1)
+			if ( usingSecurity == false )
+#endif
+			{
+#ifdef _TEST_AES
+				unsigned char AESKey[ 16 ];
+				// Save the AES key
+				for ( i = 0; i < 16; i++ )
+					AESKey[ i ] = i;
+
+				OnConnectionRequest( remoteSystem, AESKey, true );
+#else
+				// Connect this player assuming we have open slots
+				OnConnectionRequest( remoteSystem, 0, false );
+#endif
+			}
+#if !defined(_CONSOLE_1)
+			else
+				SecuredConnectionResponse( systemAddress );
+#endif
+		}
+		else
+		{
+			// This one we only send once since we don't care if it arrives.
+			unsigned char c = ID_INVALID_PASSWORD;
+			SendImmediate(( char* ) & c, sizeof( char )*8, SYSTEM_PRIORITY, RELIABLE, 0, systemAddress, false, false, RakNet::GetTimeNS());
+			remoteSystem->connectMode=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY;
+		}
+	}
+}
+
+// --- OnConnectionRequest (upstream RakPeer.cpp:2737-2771) ---
+void RakPeer::OnConnectionRequest( RakPeer::RemoteSystemStruct *remoteSystem, unsigned char *AESKey, bool setAESKey )
+{
+	// Already handled by caller
+	//if ( AllowIncomingConnections() )
+	{
+		RakNet::BitStream bitStream(sizeof(unsigned char)+sizeof(unsigned short)+sizeof(unsigned int)+sizeof(unsigned short)+sizeof(SystemIndex));
+		bitStream.Write((MessageID)ID_CONNECTION_REQUEST_ACCEPTED);
+		bitStream.Write(remoteSystem->systemAddress.binaryAddress);
+		bitStream.Write(remoteSystem->systemAddress.port);
+		bitStream.Write(( SystemIndex ) GetIndexFromSystemAddress( remoteSystem->systemAddress, true ));
+
+
+		SendImmediate((char*)bitStream.GetData(), bitStream.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, RELIABLE, 0, remoteSystem->systemAddress, false, false, RakNet::GetTimeNS());
+
+		// Don't set secure connections immediately because we need the ack from the remote system to know ID_CONNECTION_REQUEST_ACCEPTED
+		// As soon as a 16 byte packet arrives, we will turn on AES.  This works because all encrypted packets are multiples of 16 and the
+		// packets I happen to be sending are less than 16 bytes
+		remoteSystem->setAESKey=setAESKey;
+		if ( setAESKey )
+		{
+			memcpy(remoteSystem->AESKey, AESKey, 16);
+			remoteSystem->connectMode=RemoteSystemStruct::SET_ENCRYPTION_ON_MULTIPLE_16_BYTE_PACKET;
+		}
+	}
+	/*
+	else
+	{
+		unsigned char c = ID_NO_FREE_INCOMING_CONNECTIONS;
+		//SocketLayer::Instance()->SendTo( connectionSocket, ( char* ) & c, sizeof( char ), systemAddress.binaryAddress, systemAddress.port );
+
+		SendImmediate((char*)&c, sizeof(c)*8, SYSTEM_PRIORITY, RELIABLE, 0, remoteSystem->systemAddress, false, false, RakNet::GetTimeNS());
+		remoteSystem->connectMode=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY;
+	}
+	*/
+}
+
+// --- ValidSendTarget (upstream RakPeer.cpp:3460-3477) ---
+bool RakPeer::ValidSendTarget(SystemAddress systemAddress, bool broadcast)
+{
+	unsigned remoteSystemIndex;
+
+	// remoteSystemList in user thread.  This is slow so only do it in debug
+	for ( remoteSystemIndex = 0; remoteSystemIndex < maximumNumberOfPeers; remoteSystemIndex++ )
+	//for ( remoteSystemIndex = 0; remoteSystemIndex < remoteSystemListSize; remoteSystemIndex++ )
+	{
+		if ( remoteSystemList[ remoteSystemIndex ].isActive &&
+			remoteSystemList[ remoteSystemIndex ].connectMode==RakPeer::RemoteSystemStruct::CONNECTED && // Not fully connected players are not valid user-send targets because the reliability layer wasn't reset yet
+			( ( broadcast == false && remoteSystemList[ remoteSystemIndex ].systemAddress == systemAddress ) ||
+			( broadcast == true && remoteSystemList[ remoteSystemIndex ].systemAddress != systemAddress ) )
+			)
+			return true;
+	}
+
+	return false;
+}
+
+// --- SendBuffered (upstream RakPeer.cpp:3479-3512) ---
+void RakPeer::SendBuffered( const char *data, int numberOfBitsToSend, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast, RemoteSystemStruct::ConnectMode connectionMode )
+{
+#ifdef _DEBUG
+	assert(orderingChannel >=0 && orderingChannel < 32);
+
+	// In debug, verify that this target is potentially reachable.
+//	assert (router!=0 || ValidSendTarget(systemAddress, broadcast));
+#endif
+
+	BufferedCommandStruct *bcs;
+
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[bufferedCommands_Mutex].Lock();
+#endif
+	bcs=bufferedCommands.WriteLock();
+	bcs->data = new char[BITS_TO_BYTES(numberOfBitsToSend)]; // Making a copy doesn't lose efficiency because I tell the reliability layer to use this allocation for its own copy
+#ifdef _DEBUG
+	assert(bcs->data);
+#endif
+	memcpy(bcs->data, data, BITS_TO_BYTES(numberOfBitsToSend));
+    bcs->numberOfBitsToSend=numberOfBitsToSend;
+	bcs->priority=priority;
+	bcs->reliability=reliability;
+	bcs->orderingChannel=orderingChannel;
+	bcs->systemAddress=systemAddress;
+	bcs->broadcast=broadcast;
+	bcs->connectionMode=connectionMode;
+	bcs->command=BufferedCommandStruct::BCS_SEND;
+	bufferedCommands.WriteUnlock();
+
+#ifdef _RAKNET_THREADSAFE
+	rakPeerMutexes[bufferedCommands_Mutex].Unlock();
+#endif
+}
+
+// --- CloseConnectionInternal (upstream RakPeer.cpp:3396-3458) ---
+void RakPeer::CloseConnectionInternal( const SystemAddress target, bool sendDisconnectionNotification, bool performImmediate, unsigned char orderingChannel )
+{
+	unsigned i;
+
+#ifdef _DEBUG
+	assert(orderingChannel >=0 && orderingChannel < 32);
+#endif
+
+	if (target==UNASSIGNED_SYSTEM_ADDRESS)
+		return;
+
+	if ( remoteSystemList == 0 || endThreads == true )
+		return;
+
+	if (sendDisconnectionNotification)
+	{
+		NotifyAndFlagForShutdown(target, performImmediate, orderingChannel);
+	}
+	else
+	{
+		if (performImmediate)
+		{
+			i = 0;
+			// remoteSystemList in user thread
+			for ( ; i < maximumNumberOfPeers; i++ )
+				//for ( ; i < remoteSystemListSize; i++ )
+			{
+				if ( remoteSystemList[ i ].isActive && remoteSystemList[ i ].systemAddress == target )
+				{
+					// Found the index to stop
+					remoteSystemList[ i ].isActive=false;
+
+					// Reserve this reliability layer for ourselves
+					//remoteSystemList[ i ].systemAddress = UNASSIGNED_SYSTEM_ADDRESS;
+
+					// Clear any remaining messages
+					remoteSystemList[ i ].reliabilityLayer.Reset(false);
+
+					// Remove from the lookup list
+					remoteSystemLookup.Remove(target);
+
+					break;
+				}
+			}
+		}
+		else
+		{
+			BufferedCommandStruct *bcs;
+#ifdef _RAKNET_THREADSAFE
+			rakPeerMutexes[bufferedCommands_Mutex].Lock();
+#endif
+			bcs=bufferedCommands.WriteLock();
+			bcs->command=BufferedCommandStruct::BCS_CLOSE_CONNECTION;
+			bcs->systemAddress=target;
+			bcs->data=0;
+			bcs->orderingChannel=orderingChannel;
+			bufferedCommands.WriteUnlock();
+#ifdef _RAKNET_THREADSAFE
+			rakPeerMutexes[bufferedCommands_Mutex].Unlock();
+#endif
+		}
+	}
+}
+
+// --- Startup (upstream RakPeer.cpp:224-425) ---
+bool RakPeer::Startup( unsigned short maxConnections, int _threadSleepTimer, SocketDescriptor *socketDescriptors, unsigned socketDescriptorCount )
+{
+	if (IsActive())
+		return false;
+
+	RakAssert(socketDescriptors && socketDescriptorCount>=1);
+
+	if (socketDescriptors==0 || socketDescriptorCount<1)
+		return false;
+
+	unsigned i;
+	//unsigned short localPort;
+	//localPort=socketDescriptors[0].port;
+
+	assert( maxConnections > 0 );
+
+	if ( maxConnections <= 0 )
+		return false;
+
+	for (i=0; i<connectionSocketsLength; i++)
+		closesocket(connectionSockets[i]);
+	if (connectionSockets)
+		delete [] connectionSockets;
+	connectionSocketsLength=0;
+	connectionSockets=new SOCKET[socketDescriptorCount];
+	for (i=0; i<socketDescriptorCount; i++)
+	{
+		connectionSockets[i] = SocketLayer::Instance()->CreateBoundSocket( socketDescriptors[i].port, true, socketDescriptors[i].hostAddress );
+		if (connectionSockets[i]==INVALID_SOCKET)
+		{
+			unsigned int j;
+			for (j=0; j < i; j++)
+				closesocket(connectionSockets[j]);
+			if (connectionSockets)
+				delete [] connectionSockets;
+			connectionSocketsLength=0;
+			connectionSockets=0;
+			return false;
+		}
+	}
+
+	connectionSocketsLength=socketDescriptorCount;
+
+	/*
+	if ( connectionSocket == INVALID_SOCKET )
+	{
+		connectionSocket = SocketLayer::Instance()->CreateBoundSocket( socketDescriptors[0].port, true, socketDescriptors[0].hostAddress );
+
+		if ( connectionSocket == INVALID_SOCKET )
+			return false;
+
+		unsigned short localPort2 = SocketLayer::Instance()->GetLocalPort(connectionSocket);
+		if (localPort2!=0)
+			localPort=localPort2;
+	}
+	*/
+
+#if defined (_WIN32) && defined(USE_WAIT_FOR_MULTIPLE_EVENTS)
+	if (_threadSleepTimer>0)
+	{
+		recvEvent=CreateEvent(0,FALSE,FALSE,0);
+		for (i=0; i<socketDescriptorCount; i++)
+			WSAEventSelect(connectionSockets[i],recvEvent,FD_READ);
+	}	
+#endif
+
+	if ( maximumNumberOfPeers == 0 )
+	{
+		// Don't allow more incoming connections than we have peers.
+		if ( maximumIncomingConnections > maxConnections )
+			maximumIncomingConnections = maxConnections;
+
+		maximumNumberOfPeers = maxConnections;
+		// 04/19/2006 - Don't overallocate because I'm no longer allowing connected pings.
+		// The disconnects are not consistently processed and the process was sloppy and complicated.
+		// Allocate 10% extra to handle new connections from players trying to connect when the server is full
+		//remoteSystemListSize = maxConnections;// * 11 / 10 + 1;
+
+		// remoteSystemList in Single thread
+		//remoteSystemList = new RemoteSystemStruct[ remoteSystemListSize ];
+		remoteSystemList = new RemoteSystemStruct[ maximumNumberOfPeers ];
+
+
+		for ( i = 0; i < maximumNumberOfPeers; i++ )
+		//for ( i = 0; i < remoteSystemListSize; i++ )
+		{
+			// remoteSystemList in Single thread
+			remoteSystemList[ i ].isActive = false;
+			remoteSystemList[ i ].systemAddress = UNASSIGNED_SYSTEM_ADDRESS;
+			remoteSystemList[ i ].connectMode=RemoteSystemStruct::NO_ACTION;
+			#ifndef _RELEASE
+			remoteSystemList[ i ].reliabilityLayer.ApplyNetworkSimulator(_maxSendBPS, _minExtraPing, _extraPingVariance);
+			#endif
+		}
+
+		// Clear the lookup table.  Safe to call from the user thread since the network thread is now stopped
+		remoteSystemLookup.Clear();
+	}
+
+	// For histogram statistics
+	// nextReadBytesTime=0;
+	// lastSentBytes=lastReceivedBytes=0;
+
+	if ( endThreads )
+	{
+	//	lastUserUpdateCycle = 0;
+
+		// Reset the frequency table that we use to save outgoing data
+		memset( frequencyTable, 0, sizeof( unsigned int ) * 256 );
+
+		// Reset the statistical data
+		rawBytesSent = rawBytesReceived = compressedBytesSent = compressedBytesReceived = 0;
+
+		updateCycleIsRunning = false;
+		endThreads = false;
+		// Create the threads
+		threadSleepTimer = _threadSleepTimer;
+
+		ClearBufferedCommands();
+
+#if !defined(_CONSOLE_1)
+		char ipList[ 10 ][ 16 ];
+		SocketLayer::Instance()->GetMyIP( ipList );
+		mySystemAddress.port = SocketLayer::Instance()->GetLocalPort(connectionSockets[0]);
+		if (socketDescriptors[0].hostAddress==0 || socketDescriptors[0].hostAddress[0]==0)
+			mySystemAddress.binaryAddress = inet_addr( ipList[ 0 ] );
+		else
+			mySystemAddress.binaryAddress = inet_addr( socketDescriptors[0].hostAddress );
+#else
+		mySystemAddress=UNASSIGNED_SYSTEM_ADDRESS;
+#endif
+		{
+#ifdef _WIN32
+			if ( isMainLoopThreadActive == false )
+			{
+				unsigned ProcessPacketsThreadID = 0;
+#ifdef _CONSOLE_1
+				processPacketsThreadHandle = ( HANDLE ) _beginthreadex( NULL, 0, UpdateNetworkLoop, this, 0, &ProcessPacketsThreadID );
+#else
+				processPacketsThreadHandle = ( HANDLE ) _beginthreadex( NULL, MAX_ALLOCA_STACK_ALLOCATION*2, UpdateNetworkLoop, this, 0, &ProcessPacketsThreadID );
+#endif
+
+				//BOOL b =  SetThreadPriority(
+				//	processPacketsThreadHandle,
+				//	THREAD_PRIORITY_HIGHEST
+				//	);
+
+				if ( processPacketsThreadHandle == 0 )
+				{
+					Shutdown( 0, 0 );
+					return false;
+				}
+
+				// SetThreadPriority(processPacketsThreadHandle, THREAD_PRIORITY_HIGHEST);
+
+				CloseHandle( processPacketsThreadHandle );
+
+				processPacketsThreadHandle = 0;
+
+			}
+
+#else
+			pthread_attr_t attr;
+			pthread_attr_init( &attr );
+			pthread_attr_setdetachstate( &attr, PTHREAD_CREATE_DETACHED );
+
+			//  sched_param sp;
+			//  sp.sched_priority = sched_get_priority_max(SCHED_OTHER);
+			//  pthread_attr_setschedparam(&attr, &sp);
+
+			int error;
+
+			if ( isMainLoopThreadActive == false )
+			{
+				error = pthread_create( &processPacketsThreadHandle, &attr, &UpdateNetworkLoop, this );
+
+				if ( error )
+				{
+					Shutdown( 0 );
+					return false;
+				}
+			}
+
+			processPacketsThreadHandle = 0;
+#endif
+
+
+			// Wait for the threads to activate.  When they are active they will set these variables to true
+
+			while (  /*isRecvfromThreadActive==false || */isMainLoopThreadActive == false )
+				RakSleep(10);
+
+		}
+	}
+
+	for (i=0; i < messageHandlerList.Size(); i++)
+	{
+		messageHandlerList[i]->OnStartup(this);
+	}
+
+	return true;
+}
+
+// --- SystemAddressAndIndexComp (upstream RakPeer.cpp:69-76) ---
+int SystemAddressAndIndexComp( const SystemAddress &key, const SystemAddressAndIndex &data )
+{
+	if (key < data.systemAddress)
+		return -1;
+	if (key==data.systemAddress)
+		return 0;
+	return 1;
+}
+
+// --- AssignSystemAddressToRemoteSystemList (upstream RakPeer.cpp:2811-2866) ---
+RakPeer::RemoteSystemStruct * RakPeer::AssignSystemAddressToRemoteSystemList( const SystemAddress systemAddress, RemoteSystemStruct::ConnectMode connectionMode, unsigned connectionSocketIndex )
+{
+	RemoteSystemStruct * remoteSystem;
+	unsigned i,j;
+	RakNetTime time = RakNet::GetTime();
+#ifdef _DEBUG
+	assert(systemAddress!=UNASSIGNED_SYSTEM_ADDRESS);
+#endif
+
+	// remoteSystemList in user thread
+	for ( i = 0; i < maximumNumberOfPeers; i++ )
+	//for ( i = 0; i < remoteSystemListSize; i++ )
+	{
+		if ( remoteSystemList[ i ].isActive==false )
+		{
+			remoteSystem=remoteSystemList+i;
+			remoteSystem->rpcMap.Clear();
+			remoteSystem->systemAddress = systemAddress;
+			remoteSystem->MTUSize=defaultMTUSize;
+			remoteSystem->isActive=true; // This one line causes future incoming packets to go through the reliability layer
+			remoteSystem->reliabilityLayer.SetSplitMessageProgressInterval(splitMessageProgressInterval);
+			remoteSystem->reliabilityLayer.SetUnreliableTimeout(unreliableTimeout);
+			remoteSystem->reliabilityLayer.SetEncryptionKey( 0 );
+			remoteSystem->connectionSocketIndex=connectionSocketIndex;
+
+			for ( j = 0; j < (unsigned) PING_TIMES_ARRAY_SIZE; j++ )
+			{
+				remoteSystem->pingAndClockDifferential[ j ].pingTime = 65535;
+				remoteSystem->pingAndClockDifferential[ j ].clockDifferential = 0;
+			}
+
+			remoteSystem->connectMode=connectionMode;
+			remoteSystem->pingAndClockDifferentialWriteIndex = 0;
+			remoteSystem->lowestPing = 65535;
+			remoteSystem->nextPingTime = 0; // Ping immediately
+			remoteSystem->weInitiatedTheConnection = false;
+			remoteSystem->connectionTime = time;
+			remoteSystem->myExternalSystemAddress = UNASSIGNED_SYSTEM_ADDRESS;
+			remoteSystem->setAESKey=false;
+			remoteSystem->lastReliableSend=time;
+
+			// Reserve this reliability layer for ourselves.
+			remoteSystem->reliabilityLayer.Reset(true);
+
+			/// Add this player to the lookup tree
+			SystemAddressAndIndex systemAddressAndIndex;
+			systemAddressAndIndex.systemAddress=systemAddress;
+			systemAddressAndIndex.index=i;
+			remoteSystemLookup.Insert(systemAddress,systemAddressAndIndex, true);
+
+			return remoteSystem;
+		}
+	}
+
+	return 0;
+}
+
+// --- HandleRPCReplyPacket (upstream RakPeer.cpp:3193-3204) ---
+void RakPeer::HandleRPCReplyPacket( const char *data, int length, SystemAddress systemAddress )
+{
+	if (blockOnRPCReply)
+	{
+		if ((systemAddress==replyFromTargetPlayer && replyFromTargetBroadcast==false) ||
+			(systemAddress!=replyFromTargetPlayer && replyFromTargetBroadcast==true))
+		{
+			replyFromTargetBS->Write(data+1, length-1);
+			blockOnRPCReply=false;
+		}
+	}
+}
+
+// --- SecuredConnectionResponse (upstream RakPeer.cpp:3224-3266) ---
+void RakPeer::SecuredConnectionResponse( const SystemAddress systemAddress )
+{
+#if !defined(_CONSOLE_1)
+	CSHA1 sha1;
+	RSA_BIT_SIZE n;
+	big::u32 e;
+	unsigned char connectionRequestResponse[ 1 + sizeof( big::u32 ) + sizeof( RSA_BIT_SIZE ) + 20 ];
+	connectionRequestResponse[ 0 ] = ID_SECURED_CONNECTION_RESPONSE;
+
+	if ( randomNumberExpirationTime < RakNet::GetTime() )
+		GenerateSYNCookieRandomNumber();
+
+	// Hash the SYN-Cookie
+	// s2c syn-cookie = SHA1_HASH(source ip address + source port + random number)
+	sha1.Reset();
+	sha1.Update( ( unsigned char* ) & systemAddress.binaryAddress, sizeof( systemAddress.binaryAddress ) );
+	sha1.Update( ( unsigned char* ) & systemAddress.port, sizeof( systemAddress.port ) );
+	sha1.Update( ( unsigned char* ) & ( newRandomNumber ), 20 );
+	sha1.Final();
+
+	// Write the cookie
+	memcpy( connectionRequestResponse + 1, sha1.GetHash(), 20 );
+
+	// Write the public keys
+	rsacrypt.getPublicKey( e, n );
+#ifdef HOST_ENDIAN_IS_BIG
+	// Mangle the keys on a Big-endian machine before sending
+	BSWAPCPY( (unsigned char *)(connectionRequestResponse + 1 + 20),
+		(unsigned char *)&e, sizeof( big::u32 ) );
+	BSWAPCPY( (unsigned char *)(connectionRequestResponse + 1 + 20 + sizeof( big::u32 ) ),
+		(unsigned char *)n, sizeof( RSA_BIT_SIZE ) );
+#else
+	memcpy( connectionRequestResponse + 1 + 20, ( char* ) & e, sizeof( big::u32 ) );
+	memcpy( connectionRequestResponse + 1 + 20 + sizeof( big::u32 ), n, sizeof( RSA_BIT_SIZE ) );
+#endif
+
+	// s2c public key, syn-cookie
+	//SocketLayer::Instance()->SendTo( connectionSocket, ( char* ) connectionRequestResponse, 1 + sizeof( big::u32 ) + sizeof( RSA_BIT_SIZE ) + 20, systemAddress.binaryAddress, systemAddress.port );
+	// All secure connection requests are unreliable because the entire process needs to be restarted if any part fails.
+	// Connection requests are resent periodically
+	SendImmediate(( char* ) connectionRequestResponse, (1 + sizeof( big::u32 ) + sizeof( RSA_BIT_SIZE ) + 20) *8, SYSTEM_PRIORITY, UNRELIABLE, 0, systemAddress, false, false, RakNet::GetTimeNS());
+#endif
+}
+
+// --- AllowIncomingConnections (upstream RakPeer.cpp:3375-3378) ---
+bool RakPeer::AllowIncomingConnections(void) const
+{
+	return GetNumberOfRemoteInitiatedConnections() < GetMaximumIncomingConnections();
+}
+
+// --- ProcessNetworkPacket (upstream RakPeer.cpp:3667-3997) ---
+#ifdef _WIN32
+void __stdcall ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned short port, const char *data, const int length, RakPeer *rakPeer, unsigned connectionSocketIndex )
+#else
+void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned short port, const char *data, const int length, RakPeer *rakPeer, unsigned connectionSocketIndex )
+#endif
+{
+	Packet *packet;
+	SystemAddress systemAddress;
+	unsigned i;
+	RakPeer::RemoteSystemStruct *remoteSystem;
+	systemAddress.binaryAddress = binaryAddress;
+	systemAddress.port = port;
+
+#if !defined(_CONSOLE_1)
+	if (rakPeer->IsBanned( systemAddress.ToString(false) ))
+	{
+		for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+			rakPeer->messageHandlerList[i]->OnDirectSocketReceive(data, length*8, systemAddress);
+
+		char c[2];
+		c[0] = ID_CONNECTION_BANNED;
+		c[1] = 0; // Pad, some routers apparently block 1 byte packets
+
+		unsigned i;
+		for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+			rakPeer->messageHandlerList[i]->OnDirectSocketSend((char*)&c, 16, systemAddress);
+		SocketLayer::Instance()->SendTo( rakPeer->connectionSockets[connectionSocketIndex], (char*)&c, 2, systemAddress.binaryAddress, systemAddress.port );
+
+		return;
+	}
+#endif
+
+	// We didn't check this datagram to see if it came from a connected system or not yet.
+	// Therefore, this datagram must be under 17 bits - otherwise it may be normal network traffic as the min size for a raknet send is 17 bits
+	if ((unsigned char)(data)[0] == (MessageID)ID_OPEN_CONNECTION_REPLY && length <= sizeof(unsigned char)*2)
+	{
+		for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+			rakPeer->messageHandlerList[i]->OnDirectSocketReceive(data, length*8, systemAddress);
+
+		// Verify that we were waiting for this
+	//	bool acceptOpenConnection;
+//		int actionToTake=0;
+//		char data[MAX_OFFLINE_DATA_LENGTH];
+		RakPeer::RequestedConnectionStruct *rcsFirst, *rcs;
+		rcsFirst = rakPeer->requestedConnectionList.ReadLock();
+		rcs=rcsFirst;
+	//	acceptOpenConnection=false;
+		while (rcs)
+		{
+			// Scan through the requested connection queue and process any elements whose systemAddress matches the player we just got this packet from.
+			// If it is the first element in the queue, remove it from the queue.  Otherwise, set the systemAddress to UNASSIGNED_SYSTEM_ADDRESS to cancel it out of order.
+			if (rcs->systemAddress==systemAddress)
+			{
+				// Go ahead and process this request
+			//	acceptOpenConnection=true;
+
+				// Store the action (may be multiple actions to take at once)
+		//		actionToTake|=(int)rcs->actionToTake;
+				assert(rcs->actionToTake==RakPeer::RequestedConnectionStruct::CONNECT);
+
+				// You might get this when already connected because of cross-connections
+				remoteSystem=rakPeer->GetRemoteSystemFromSystemAddress( systemAddress, true, true );
+				if (remoteSystem==0)
+					remoteSystem=rakPeer->AssignSystemAddressToRemoteSystemList(systemAddress, RakPeer::RemoteSystemStruct::UNVERIFIED_SENDER, connectionSocketIndex);
+
+				if (remoteSystem)
+				{
+					RakNetTimeNS time = RakNet::GetTimeNS();
+					remoteSystem->connectMode=RakPeer::RemoteSystemStruct::REQUESTED_CONNECTION;
+					remoteSystem->weInitiatedTheConnection=true;
+
+					RakNet::BitStream temp;
+
+					temp.Write( (MessageID)ID_CONNECTION_REQUEST );
+					if ( rcs->outgoingPasswordLength > 0 )
+						temp.Write( ( char* ) rcs->outgoingPassword,  rcs->outgoingPasswordLength );
+					rakPeer->SendImmediate((char*)temp.GetData(), temp.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, RELIABLE, 0, systemAddress, false, false, time );
+				}
+
+				if (rcs==rcsFirst)
+				{
+					// Delete the head of the queue
+					rakPeer->requestedConnectionList.ReadUnlock();
+					rcsFirst=rakPeer->requestedConnectionList.ReadLock();
+					rcs=rcsFirst;
+					continue;
+				}
+				else
+				{
+					// Cancel this out of order element of the queue - we are handling it now.
+					rcs->systemAddress=UNASSIGNED_SYSTEM_ADDRESS;
+				}
+			}
+
+			rcs=rakPeer->requestedConnectionList.ReadLock();
+		}
+
+		// Go back to the current head of the queue
+		if (rcsFirst)
+			rakPeer->requestedConnectionList.CancelReadLock(rcsFirst);
+
+		/*
+		if (acceptOpenConnection)
+		{
+			// You might get this when already connected because of cross-connections
+			remoteSystem=rakPeer->GetRemoteSystemFromSystemAddress( systemAddress, true );
+			if (remoteSystem==0)
+			{
+				remoteSystem=rakPeer->AssignSystemAddressToRemoteSystemList(systemAddress, RakPeer::RemoteSystemStruct::UNVERIFIED_SENDER);
+			}
+			if (remoteSystem)
+			{
+				RakNetTime time = RakNet::GetTime();
+				if (actionToTake & RakPeer::RequestedConnectionStruct::CONNECT)
+				{
+					remoteSystem->connectMode=RakPeer::RemoteSystemStruct::REQUESTED_CONNECTION;
+					remoteSystem->weInitiatedTheConnection=true;
+
+					RakNet::BitStream temp;
+
+					temp.Write( (MessageID)ID_CONNECTION_REQUEST );
+					if ( rakPeer->outgoingPasswordLength > 0 )
+						temp.Write( ( char* ) rakPeer->outgoingPassword,  rakPeer->outgoingPasswordLength );
+					rakPeer->SendImmediate((char*)temp.GetData(), temp.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, RELIABLE, 0, systemAddress, false, false, time );
+				}
+			}
+		}
+		*/
+
+		return;
+	}
+	else if (((unsigned char)(data)[0] == (MessageID)ID_CONNECTION_ATTEMPT_FAILED ||
+			  (unsigned char)(data)[0] == (MessageID)ID_NO_FREE_INCOMING_CONNECTIONS ||
+			  (unsigned char)(data)[0] == (MessageID)ID_ALREADY_CONNECTED ||
+			  (unsigned char)(data)[0] == (MessageID)ID_CONNECTION_BANNED)
+				&& length <= sizeof(unsigned char)*2)
+	{
+		// Remove the connection attempt from the buffered commands
+		RakPeer::RequestedConnectionStruct *rcsFirst, *rcs;
+		rcsFirst = rakPeer->requestedConnectionList.ReadLock();
+		rcs=rcsFirst;
+		bool connectionAttemptCancelled=false;
+		while (rcs)
+		{
+			if (rcs->actionToTake==RakPeer::RequestedConnectionStruct::CONNECT && rcs->systemAddress==systemAddress)
+			{
+				connectionAttemptCancelled=true;
+				if (rcs==rcsFirst)
+				{
+					rakPeer->requestedConnectionList.ReadUnlock();
+					rcsFirst=rakPeer->requestedConnectionList.ReadLock();
+					rcs=rcsFirst;
+				}
+				else
+				{
+					// Hole in the middle
+					rcs->systemAddress=UNASSIGNED_SYSTEM_ADDRESS;
+					rcs=rakPeer->requestedConnectionList.ReadLock();
+				}
+
+				continue;
+			}
+
+			rcs=rakPeer->requestedConnectionList.ReadLock();
+		}
+
+		if (rcsFirst)
+			rakPeer->requestedConnectionList.CancelReadLock(rcsFirst);
+
+		if (connectionAttemptCancelled)
+		{
+			// Tell user of connection attempt failed
+			packet=AllocPacket(sizeof( char ));
+			packet->data[ 0 ] = data[0]; // Attempted a connection and couldn't
+			packet->bitSize = ( sizeof( char ) * 8);
+			packet->systemAddress = systemAddress;
+			packet->systemIndex = 65535;
+			rakPeer->AddPacketToProducer(packet);
+		}
+	}
+	// We didn't check this datagram to see if it came from a connected system or not yet.
+	// Therefore, this datagram must be under 17 bits - otherwise it may be normal network traffic as the min size for a raknet send is 17 bits
+	else if ((unsigned char)(data)[0] == ID_OPEN_CONNECTION_REQUEST && length == sizeof(unsigned char)*2)
+	{
+		for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+			rakPeer->messageHandlerList[i]->OnDirectSocketReceive(data, length*8, systemAddress);
+
+		// If this guy is already connected and they initiated the connection, ignore the connection request
+		RakPeer::RemoteSystemStruct *rss = rakPeer->GetRemoteSystemFromSystemAddress( systemAddress, true, true );
+		if (rss==0 || rss->weInitiatedTheConnection==true)
+		{
+			// Assign new remote system
+			if (rss==0)
+				rss=rakPeer->AssignSystemAddressToRemoteSystemList(systemAddress, RakPeer::RemoteSystemStruct::UNVERIFIED_SENDER, connectionSocketIndex);
+
+			unsigned char c[2];
+			if (rss) // If this guy is already connected remote system will be 0
+				c[0] = ID_OPEN_CONNECTION_REPLY;
+			else
+				c[0] = ID_NO_FREE_INCOMING_CONNECTIONS;
+			c[1] = 0; // Pad, some routers apparently block 1 byte packets
+
+			unsigned i;
+			for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+				rakPeer->messageHandlerList[i]->OnDirectSocketSend((char*)&c, 16, systemAddress);
+			SocketLayer::Instance()->SendTo( rakPeer->connectionSockets[connectionSocketIndex], (char*)&c, 2, systemAddress.binaryAddress, systemAddress.port );
+
+			return;
+		}
+		else if (rss!=0)
+		{
+			char c[2];
+
+			// If this is an existing connection, and they are already fully connected (not in progress), reply with connection attempt failed
+			if (rss->connectMode==RakPeer::RemoteSystemStruct::CONNECTED ||
+				rss->connectMode==RakPeer::RemoteSystemStruct::DISCONNECT_ASAP ||
+				rss->connectMode==RakPeer::RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY)
+			{
+				c[0] = ID_ALREADY_CONNECTED;
+				c[1] = 0; // Pad, some routers apparently block 1 byte packets
+				unsigned i;
+				for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+					rakPeer->messageHandlerList[i]->OnDirectSocketSend((char*)&c, 16, systemAddress);
+				SocketLayer::Instance()->SendTo( rakPeer->connectionSockets[connectionSocketIndex], (char*)&c, 2, systemAddress.binaryAddress, systemAddress.port );
+			}
+		}
+		else
+		{
+//			int i=0;
+		}
+	}
+
+	// See if this datagram came from a connected system
+	remoteSystem = rakPeer->GetRemoteSystemFromSystemAddress( systemAddress, true, true );
+	if ( remoteSystem )
+	{
+		if (remoteSystem->connectMode==RakPeer::RemoteSystemStruct::SET_ENCRYPTION_ON_MULTIPLE_16_BYTE_PACKET && (length%16)==0)
+			remoteSystem->reliabilityLayer.SetEncryptionKey( remoteSystem->AESKey );
+
+		// Handle regular incoming data
+		// HandleSocketReceiveFromConnectedPlayer is only safe to be called from the same thread as Update, which is this thread
+		if ( remoteSystem->reliabilityLayer.HandleSocketReceiveFromConnectedPlayer( data, length, systemAddress, rakPeer->messageHandlerList, remoteSystem->MTUSize ) == false )
+		{
+			// These kinds of packets may have been duplicated and incorrectly determined to be
+			// cheat packets.  Anything else really is a cheat packet
+			if ( !(
+			( (unsigned char)data[0] == ID_CONNECTION_BANNED && length <= 2 ) ||
+			( (unsigned char)data[0] == ID_OPEN_CONNECTION_REQUEST && length <= 2 ) ||
+			( (unsigned char)data[0] == ID_OPEN_CONNECTION_REPLY && length <= 2 ) ||
+			( (unsigned char)data[0] == ID_CONNECTION_ATTEMPT_FAILED && length <= 2 ) ||
+			( (unsigned char)data[0] == ID_ALREADY_CONNECTED && length <= 2 ) ||
+			( ((unsigned char)data[0] == ID_PING_OPEN_CONNECTIONS || (unsigned char)data[0] == ID_PING || (unsigned char)data[0] == ID_PONG) && length >= sizeof(unsigned char)+sizeof(RakNetTime) ) ||
+			( (unsigned char)data[0] == ID_ADVERTISE_SYSTEM && length<MAX_OFFLINE_DATA_LENGTH )
+			) )
+			{
+				// Unknown message.  Could be caused by old out of order stuff from unconnected or no longer connected systems, etc.
+				packet=AllocPacket(1);
+				packet->data[ 0 ] = ID_MODIFIED_PACKET;
+				packet->bitSize = sizeof( char ) * 8;
+				packet->systemAddress = systemAddress;
+				packet->systemIndex = ( SystemIndex ) rakPeer->GetIndexFromSystemAddress( systemAddress, true );
+				rakPeer->AddPacketToProducer(packet);
+			}
+		}
+	}
+	else
+	{
+		for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+			rakPeer->messageHandlerList[i]->OnDirectSocketReceive(data, length*8, systemAddress);
+
+		if (length > 512)
+		{
+#if !defined(_CONSOLE_1)
+			// Flood attack?  Unknown systems should never send more than a small amount of data. Do a short ban
+			rakPeer->AddToBanList(systemAddress.ToString(false), 10000);
+#endif
+			return;
+		}
+
+		// These are all messages from unconnected systems.  Messages here can be any size, but are never processed from connected systems.
+		if ( ( (unsigned char) data[ 0 ] == ID_PING_OPEN_CONNECTIONS
+			|| (unsigned char)(data)[0] == ID_PING)	&& length == sizeof(unsigned char)+sizeof(RakNetTime) )
+		{
+			if ( (unsigned char)(data)[0] == ID_PING ||
+				rakPeer->AllowIncomingConnections() ) // Open connections with players
+			{
+#if !defined(_CONSOLE_1)
+				RakNet::BitStream inBitStream( (unsigned char *) data, length, false );
+				inBitStream.IgnoreBits(8);
+				RakNetTime sendPingTime;
+				inBitStream.Read(sendPingTime);
+
+				RakNet::BitStream outBitStream;
+				outBitStream.Write((MessageID)ID_PONG); // Should be named ID_UNCONNECTED_PONG eventually
+				outBitStream.Write(sendPingTime);
+				//tempBitStream.Write( data, UnconnectedPingStruct_Size );
+				rakPeer->rakPeerMutexes[ RakPeer::offlinePingResponse_Mutex ].Lock();
+				// They are connected, so append offline ping data
+				outBitStream.Write( (char*)rakPeer->offlinePingResponse.GetData(), rakPeer->offlinePingResponse.GetNumberOfBytesUsed() );
+				rakPeer->rakPeerMutexes[ RakPeer::offlinePingResponse_Mutex ].Unlock();
+				//SocketLayer::Instance()->SendTo( connectionSocket, ( char* ) outBitStream.GetData(), outBitStream.GetNumberOfBytesUsed(), systemAddress.binaryAddress, systemAddress.port );
+
+				unsigned i;
+				for (i=0; i < rakPeer->messageHandlerList.Size(); i++)
+					rakPeer->messageHandlerList[i]->OnDirectSocketSend((const char*)outBitStream.GetData(), outBitStream.GetNumberOfBytesUsed(), systemAddress);
+
+				SocketLayer::Instance()->SendTo( rakPeer->connectionSockets[connectionSocketIndex], (const char*)outBitStream.GetData(), outBitStream.GetNumberOfBytesUsed(), systemAddress.ToString(false) , systemAddress.port );
+#endif
+			}
+		}
+		// UNCONNECTED MESSAGE Pong with no data.  TODO - Problem - this matches a reliable send of other random data.
+		else if ((unsigned char) data[ 0 ] == ID_PONG && length >= sizeof(unsigned char)+sizeof(RakNetTime) && length < sizeof(unsigned char)+sizeof(RakNetTime)+MAX_OFFLINE_DATA_LENGTH)
+		{
+			packet=AllocPacket(length);
+			memcpy(packet->data, data, length);
+			packet->bitSize = length * 8;
+			packet->systemAddress = systemAddress;
+			packet->systemIndex = ( SystemIndex ) rakPeer->GetIndexFromSystemAddress( systemAddress, true );
+			rakPeer->AddPacketToProducer(packet);
+		}
+		else if ((unsigned char) data[ 0 ] == ID_ADVERTISE_SYSTEM && length >= 2 && length < MAX_OFFLINE_DATA_LENGTH+2)
+		{
+			packet=AllocPacket(length);
+			memcpy(packet->data, data, length);
+			packet->bitSize = length * 8;
+			packet->systemAddress = systemAddress;
+			packet->systemIndex = ( SystemIndex ) rakPeer->GetIndexFromSystemAddress( systemAddress, true );
+			rakPeer->AddPacketToProducer(packet);
+		}
+	}
+}
+
