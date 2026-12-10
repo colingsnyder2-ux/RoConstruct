@@ -6,6 +6,7 @@
 
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
+void initLocalScope();  // dedup proto: defined in Fn_005a8260.obj
 // dedup: initLocalScope defined in Fn_005a8260.obj
 
 
