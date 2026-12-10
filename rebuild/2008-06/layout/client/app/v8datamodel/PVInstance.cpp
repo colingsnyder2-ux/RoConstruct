@@ -117,7 +117,7 @@ namespace RBX
 		}
 	}
 
-#ifdef NATIVE_CONTACTUNIT_PENDING
+// n22: guard dropped - Instance::readProperties now declared (native-headers/v8tree/Instance.h:190)
 	// 006089a0: "Feature" (00830598) element whose name attribute is "Part" (008329ec) or "Item" (00830584).
 	// Pending: the native v8tree/Instance.h does not declare Instance::readProperties (00557920).
 	void PVInstance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
@@ -141,7 +141,6 @@ namespace RBX
 
 		Instance::readProperty(propertyElement, binder);
 	}
-#endif
 
 	// 00608b60: dirtyAll (+0x174, +0x141, +0x159) then the PVInstance parent (vtable slot 0x48 / 4).
 	void PVInstance::onChildControllerChanged()
