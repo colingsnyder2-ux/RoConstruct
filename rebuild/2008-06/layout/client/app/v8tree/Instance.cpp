@@ -354,9 +354,9 @@ struct NativeSeatLayout
 	static size_t partSize() { return sizeof(RBX::PartInstance); }
 };
 
-// dedup: nativeSeatInstanceSize defined in OneBuildLayoutInstance.obj
-// dedup: nativeSeatPartInstanceSize defined in OneBuildLayoutInstance.obj
-// dedup: nativeSeatSize defined in OneBuildLayoutInstance.obj
+size_t nativeSeatInstanceSize() { return sizeof(RBX::Instance); }
+size_t nativeSeatPartInstanceSize() { return NativeSeatLayout::partSize(); }
+size_t nativeSeatSize() { return sizeof(RBX::Seat); }
 
 // Ownerless candidate: func_007f1c20
 // 42 bytes, symbol: func_007f1c20
@@ -472,7 +472,21 @@ template class boost::signal2<void,boost::shared_ptr<RBX::Instance>,RBX::Reflect
 #include "v8datamodel/PartInstance.h"
 
 namespace RBX {
-// dedup: RBX::Instance::applyAnchoredToChildren defined in OneBuildLayoutInstance.obj
+void Instance::applyAnchoredToChildren(AnchorAction value)
+{
+    if (children) {
+        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > list = children.read();
+        std::vector<boost::shared_ptr<Instance> >::const_iterator end = list->end();
+        std::vector<boost::shared_ptr<Instance> >::const_iterator it = list->begin();
+        for (; it != end; ++it) {
+            Instance* child = it->get();
+            if (PartInstance* part = dynamic_cast<PartInstance*>(child))
+                part->setAnchored(value.value);
+            else
+                child->applyAnchoredToChildren(value);
+        }
+    }
+}
 
 
 
@@ -493,7 +507,15 @@ namespace RBX {
 Reflection::BoundProp<bool, 1> Instance::propArchivable("archivable", "Behavior", &Instance::archivable, Reflection::PropertyDescriptor::STANDARD);
 }
 
-// dedup: RBX::Instance::findFirstChildByClassName defined in OneBuildLayoutInstance.obj
+RBX::Instance* RBX::Instance::findFirstChildByClassName(std::string className) const
+{
+    if (children) {
+        std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
+        for (std::vector<boost::shared_ptr<Instance> >::const_iterator it = children->begin(); it != end; ++it)
+            if ((*it)->getClassNameStr() == className) return it->get();
+    }
+    return NULL;
+}
 
 
 
@@ -606,7 +628,10 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first,
     return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
 }
 
-// removed: dead (OPT:REF), no original identity: CRobloxApp::openFileFailed
+int CRobloxApp::openFileFailed(std::string file)
+{
+    return !openFile(file);
+}
 // 2008-06 native rows of the application range 00404000..00408000 (inactive): Roblox template instances that the
 // ATL COM unit of CApp (00405da0..0040995f) emits. Verified by tests/record_native_app_unit404.py (document-swap
 // flags, VS2008 RTM 21022). Only committed native headers are included, read-only; no declaration is added.
@@ -642,7 +667,9 @@ template std::map<const RBX::Name*, const RBX::ICreator*>& RBX::AbstractFactoryP
 
 // Constructor 0044d0c0; allocation 0x48 in ErrorUploader's constructor.
 
-// dedup: ErrorUploader::data::data defined in OneBuildLayoutInstance.obj
+ErrorUploader::data::data()
+{
+}
 
 
 
@@ -654,7 +681,10 @@ namespace RBX {
 GuidRegistry* guidRegistry = 0;
 boost::once_flag guidRegistryInitialized = BOOST_ONCE_INIT;
 
-// dedup: RBX::initializeGuidRegistry defined in OneBuildLayoutInstance.obj
+void initializeGuidRegistry()
+{
+    guidRegistry = new GuidRegistry;
+}
 
 
 
@@ -666,7 +696,10 @@ boost::once_flag guidRegistryInitialized = BOOST_ONCE_INIT;
 
 namespace RBX {
 
-// dedup: RBX::sub_0057d540 defined in OneBuildLayoutInstance.obj
+void sub_0057d540(Controller::ControllerType type, PVInstance* pv)
+{
+	pv->setControllerType(type);
+}
 
 
 
@@ -717,7 +750,12 @@ namespace RBX {
 
 namespace RBX
 {
-	// dedup: RBX::Instance::findChildIndex defined in OneBuildLayoutInstance.obj
+int Instance::findChildIndex(const Instance* child) const
+	{
+		const std::vector<boost::shared_ptr<Instance> >& all = *children;
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it = std::find(all.begin(), all.end(), const_cast<Instance*>(child)->shared_from_this());
+		return it - all.begin();
+	}
 
 
 
@@ -783,7 +821,11 @@ namespace RBX
 #include "SelectionGroup.h"
 
 namespace RBX {
-// dedup: RBX::SelectionGroup::add defined in OneBuildLayoutInstance.obj
+void SelectionGroup::add(Instance* instance)
+{
+    const Reflection::ClassDescriptor* key = &instance->getDescriptor();
+    (*this)[key].push_back(shared_from(instance));
+}
 
 
 
