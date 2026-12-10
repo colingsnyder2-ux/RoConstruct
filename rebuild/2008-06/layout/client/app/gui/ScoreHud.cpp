@@ -125,23 +125,6 @@ namespace RBX
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Team.h"
 #include "util/Color.h"
-// dedup anchor: ChatOutput::onEvent (cut) was the TU emitting header-inline Color::* COMDATs;
-// this TU references them extern. Call (auto_inline off) forces emission here (COMDAT-folded).
-#pragma auto_inline(off)
-__declspec(noinline) void roc_color_anchor()
-{
-	volatile const G3D::Color3* sink;
-	sink = &RBX::Color::pink();
-	sink = &RBX::Color::yellow();
-	sink = &RBX::Color::orange();
-	sink = &RBX::Color::purple();
-	sink = &RBX::Color::green();
-	sink = &RBX::Color::blue();
-	sink = &RBX::Color::red();
-	sink = &RBX::Color::colorFromIndex8(0);
-	(void)sink;
-}
-#pragma auto_inline(on)
 #include <boost/lexical_cast.hpp>
 
 namespace RBX
