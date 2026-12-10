@@ -54,19 +54,19 @@ namespace RBX
 #endif
 
 // removed: dead (OPT:REF), no original identity: GuiBuilder::buildChatHud
-	void GuiBuilder::buildChatMenu(ChatOption* parentOption, std::string parentCode, boost::shared_ptr<UnifiedWidget> parentGui)
-	{
-		for (size_t i = 0; i < parentOption->children.size(); ++i)
-		{
-			ChatOption* option = parentOption->children[i];
-			std::string code = parentCode + " " + boost::lexical_cast<std::string>(i);
+	// dedup: RBX::GuiBuilder::buildChatMenu defined in GuiHudBuilder2008.obj
 
-			boost::shared_ptr<ChatWidget> button = Creatable<Instance>::create<ChatWidget>(option->text, code);
-			parentGui->addGuiItem(button);
 
-			buildChatMenu(option, code, button);
-		}
-	}
+
+
+
+
+
+
+
+
+
+
 
 #ifdef NATIVE_GUIHUD_PENDING
 	// dedup: RBX::GuiBuilder::buildChatMenu defined in GuiHudBuilder2008.obj

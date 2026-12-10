@@ -276,10 +276,10 @@ void destroyCommandLineInfo(CRobloxCommandLineInfo* info)
 // 0044a950 ?openFileFailed@CRobloxApp@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
 #include <string>
 
-int CRobloxApp::openFileFailed(std::basic_string<char,std::char_traits<char>,std::allocator<char> > value)
-{
-    return !openFile(value);
-}
+// dedup: CRobloxApp::openFileFailed defined in OneBuildLayoutInstance.obj
+
+
+
 
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/BrickColor.h"

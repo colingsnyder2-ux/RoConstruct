@@ -8,10 +8,10 @@ char sGameTool[] = "GameTool";
 GameTool::GameTool(Workspace* workspace) : Named<MouseCommand, sGameTool>(workspace) {}
 GameTool::~GameTool() {}
 
-template<> const Name& Named<MouseCommand, sGameTool>::getName() const
-{
-    return NativeToolName<GameTool>::get();
-}
+// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sGameTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
 // dedup: RBX::TToolVerb<class RBX::GameTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 
 

@@ -42,10 +42,10 @@ template<typename C, typename B, const char* N>
 FactoryProduct<C, B, N>::FactoryProduct() {}
 template<typename C, typename B, const char* N>
 DescribedCreatable<C, B, N>::DescribedCreatable() {}
-template<> const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item, Reflection::Metadata::sClass>::getClassName() const
-{
-    return Name::declare<Reflection::Metadata::sClass>();
-}
+// dedup: RBX::FactoryProduct<class RBX::Reflection::Metadata::Class,class RBX::Reflection::Metadata::Item,&char * RBX::Reflection::Metadata::sClass>::getClassName defined in client_app_v8datamodel_V8datamodelMiscG.cpp.obj
+
+
+
 namespace Reflection { namespace Metadata {
 Class::Class() : unknown_150(-1), unknown_154(0) {}
 bool Class::askAddChild(const Instance* child) const

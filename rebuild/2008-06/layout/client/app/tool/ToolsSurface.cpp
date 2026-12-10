@@ -27,9 +27,9 @@ void recordCameraHistory(const char*, const Instance*);
 // dedup: RBX::TToolVerb<class RBX::AxisMoveTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 
 
-template<> const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const {
-	return NativeToolName<AxisMoveTool>::get();
-}
+// dedup: RBX::Named<class RBX::ArrowToolBase,&char * RBX::sAxisMoveTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
+
+
 
 void __cdecl collectPart(boost::shared_ptr<Instance> value, std::vector<Primitive*>* parts) {
 	DragUtilities::getPrimitives(value.get(), *parts);

@@ -354,9 +354,9 @@ struct NativeSeatLayout
 	static size_t partSize() { return sizeof(RBX::PartInstance); }
 };
 
-size_t nativeSeatInstanceSize() { return sizeof(RBX::Instance); }
-size_t nativeSeatPartInstanceSize() { return NativeSeatLayout::partSize(); }
-size_t nativeSeatSize() { return sizeof(RBX::Seat); }
+// dedup: nativeSeatInstanceSize defined in OneBuildLayoutInstance.obj
+// dedup: nativeSeatPartInstanceSize defined in OneBuildLayoutInstance.obj
+// dedup: nativeSeatSize defined in OneBuildLayoutInstance.obj
 
 // Ownerless candidate: func_007f1c20
 // 42 bytes, symbol: func_007f1c20
@@ -472,36 +472,36 @@ template class boost::signal2<void,boost::shared_ptr<RBX::Instance>,RBX::Reflect
 #include "v8datamodel/PartInstance.h"
 
 namespace RBX {
-void Instance::applyAnchoredToChildren(AnchorAction value)
-{
-    if (children) {
-        boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > list = children.read();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator end = list->end();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator it = list->begin();
-        for (; it != end; ++it) {
-            Instance* child = it->get();
-            if (PartInstance* part = dynamic_cast<PartInstance*>(child))
-                part->setAnchored(value.value);
-            else
-                child->applyAnchoredToChildren(value);
-        }
-    }
-}
+// dedup: RBX::Instance::applyAnchoredToChildren defined in OneBuildLayoutInstance.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 namespace RBX {
 Reflection::BoundProp<bool, 1> Instance::propArchivable("archivable", "Behavior", &Instance::archivable, Reflection::PropertyDescriptor::STANDARD);
 }
 
-RBX::Instance* RBX::Instance::findFirstChildByClassName(std::string className) const
-{
-    if (children) {
-        std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
-        for (std::vector<boost::shared_ptr<Instance> >::const_iterator it = children->begin(); it != end; ++it)
-            if ((*it)->getClassNameStr() == className) return it->get();
-    }
-    return NULL;
-}
+// dedup: RBX::Instance::findFirstChildByClassName defined in OneBuildLayoutInstance.obj
+
+
+
+
+
+
+
+
 
 namespace RBX {
 	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
@@ -642,9 +642,9 @@ template std::map<const RBX::Name*, const RBX::ICreator*>& RBX::AbstractFactoryP
 
 // Constructor 0044d0c0; allocation 0x48 in ErrorUploader's constructor.
 
-ErrorUploader::data::data()
-{
-}
+// dedup: ErrorUploader::data::data defined in OneBuildLayoutInstance.obj
+
+
 
 #include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>
@@ -654,10 +654,10 @@ namespace RBX {
 GuidRegistry* guidRegistry = 0;
 boost::once_flag guidRegistryInitialized = BOOST_ONCE_INIT;
 
-void initializeGuidRegistry()
-{
-    guidRegistry = new GuidRegistry;
-}
+// dedup: RBX::initializeGuidRegistry defined in OneBuildLayoutInstance.obj
+
+
+
 }
 
 // INFERRED: sub_0057d540 (placeholder name for 0057d540 from the identity tier; body byte-proved against the native headers by the placeholder lane)
@@ -666,10 +666,10 @@ void initializeGuidRegistry()
 
 namespace RBX {
 
-void sub_0057d540(Controller::ControllerType type, PVInstance* pv)
-{
-	pv->setControllerType(type);
-}
+// dedup: RBX::sub_0057d540 defined in OneBuildLayoutInstance.obj
+
+
+
 
 }
 
@@ -682,8 +682,8 @@ namespace RBX {
 
 #endif
 
-bool RBX::Instance::askAddChild(const Instance*) const { return false; }
-bool RBX::Instance::askSetParent(const Instance*) const { return false; }
+// dedup: RBX::Instance::askAddChild defined in OneBuildLayoutInstance.obj
+// dedup: RBX::Instance::askSetParent defined in OneBuildLayoutInstance.obj
 
 void RBX::Instance::onChildAdded(Instance*) {}
 void RBX::Instance::onChildRemoving(Instance*) {}
@@ -691,7 +691,7 @@ void RBX::Instance::onChildRemoved(Instance*) {}
 void RBX::Instance::onLastChildRemoved() {}
 // Original 00458e90 returns without modifying either service provider.
 #ifndef NATIVE_INSTANCE_EXTERNAL_BASE_CALLBACKS
-void RBX::Instance::onServiceProvider(const ServiceProvider*, const ServiceProvider*) {}
+// dedup: RBX::Instance::onServiceProvider defined in OneBuildLayoutInstance.obj
 #endif
 
 
@@ -717,12 +717,12 @@ namespace RBX {
 
 namespace RBX
 {
-	int Instance::findChildIndex(const Instance* child) const
-	{
-		const std::vector<boost::shared_ptr<Instance> >& all = *children;
-		std::vector<boost::shared_ptr<Instance> >::const_iterator it = std::find(all.begin(), all.end(), const_cast<Instance*>(child)->shared_from_this());
-		return it - all.begin();
-	}
+	// dedup: RBX::Instance::findChildIndex defined in OneBuildLayoutInstance.obj
+
+
+
+
+
 }
 
 
@@ -783,11 +783,11 @@ namespace RBX
 #include "SelectionGroup.h"
 
 namespace RBX {
-void SelectionGroup::add(Instance* instance)
-{
-    const Reflection::ClassDescriptor* key = &instance->getDescriptor();
-    (*this)[key].push_back(shared_from(instance));
-}
+// dedup: RBX::SelectionGroup::add defined in OneBuildLayoutInstance.obj
+
+
+
+
 
 // removed: dead (OPT:REF), no original identity: SelectionGroup::remove
 }

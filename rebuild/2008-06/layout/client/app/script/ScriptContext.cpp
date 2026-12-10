@@ -7,15 +7,15 @@
 
 namespace RBX {
 namespace Lua {
-const char* safe_lua_tostring(lua_State* thread, int index)
-{
-    const char* value = lua_tolstring(thread, index, 0);
-    if (!value) {
-        std::string message("String expected");
-        throw std::runtime_error(message);
-    }
-    return value;
-}
+// dedup: RBX::Lua::safe_lua_tostring defined in Fn_005adf80.obj
+
+
+
+
+
+
+
+
 }
 
 inline ScriptContext& ScriptContext::getContext(lua_State* thread)
