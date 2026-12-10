@@ -125,6 +125,18 @@ namespace RBX
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Team.h"
 #include "util/Color.h"
+// dedup anchor: ChatOutput::onEvent (cut) was the TU emitting header-inline Color::* COMDATs;
+// this TU references them extern. Address-take forces emission here (same symbols, COMDAT-folded).
+namespace {
+const G3D::Color3& (*volatile roc_color_pink)() = &RBX::Color::pink;
+const G3D::Color3& (*volatile roc_color_yellow)() = &RBX::Color::yellow;
+const G3D::Color3& (*volatile roc_color_orange)() = &RBX::Color::orange;
+const G3D::Color3& (*volatile roc_color_purple)() = &RBX::Color::purple;
+const G3D::Color3& (*volatile roc_color_green)() = &RBX::Color::green;
+const G3D::Color3& (*volatile roc_color_blue)() = &RBX::Color::blue;
+const G3D::Color3& (*volatile roc_color_red)() = &RBX::Color::red;
+const G3D::Color3& (*volatile roc_color_fromIndex8)(int) = &RBX::Color::colorFromIndex8;
+}
 #include <boost/lexical_cast.hpp>
 
 namespace RBX
