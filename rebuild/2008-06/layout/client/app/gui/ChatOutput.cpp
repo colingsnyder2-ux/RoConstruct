@@ -21,6 +21,19 @@
 #include <boost/tokenizer.hpp>
 #include <boost/algorithm/string/case_conv.hpp>
 #include <algorithm>
+#include "util/Color.h"
+// dedup anchor: ChatOutput::onEvent (cut, defined in Fn_00650cc0.obj) was this TU's only Color::* user;
+// its colorFromIndex8 switch emitted the header-inline Color statics here as COMDATs (ScoreHud refs them extern).
+namespace {
+const G3D::Color3& (*volatile roc_color_pink)() = &RBX::Color::pink;
+const G3D::Color3& (*volatile roc_color_yellow)() = &RBX::Color::yellow;
+const G3D::Color3& (*volatile roc_color_orange)() = &RBX::Color::orange;
+const G3D::Color3& (*volatile roc_color_purple)() = &RBX::Color::purple;
+const G3D::Color3& (*volatile roc_color_green)() = &RBX::Color::green;
+const G3D::Color3& (*volatile roc_color_blue)() = &RBX::Color::blue;
+const G3D::Color3& (*volatile roc_color_red)() = &RBX::Color::red;
+const G3D::Color3& (*volatile roc_color_fromIndex8)(int) = &RBX::Color::colorFromIndex8;
+}
 
 namespace RBX
 {
